@@ -1,0 +1,104 @@
+// scripts/generate-sitemap.ts
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { DISORDERS_DATA } from '../src/data/disordersData';
+import { MEDICATIONS_DATA } from '../src/data/medicationsData';
+import { SCALES_DATA } from '../src/data/scalesData';
+import { EMERGENCY_TOPICS_DATA } from '../src/data/emergencyData';
+import { SPECIAL_AREAS_DATA } from '../src/data/specialAreasData';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const DOMAIN = 'https://psikiyatri.tr';
+const today = new Date().toISOString().split('T')[0];
+
+interface SitemapEntry {
+  loc: string;
+  lastmod: string;
+  changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
+  priority: string;
+}
+
+const entries: SitemapEntry[] = [];
+
+function addUrl(pathStr: string, priority = '0.8', changefreq: SitemapEntry['changefreq'] = 'weekly') {
+  const loc = `${DOMAIN}${pathStr === '/' ? '' : pathStr}`;
+  if (!entries.some(e => e.loc === loc)) {
+    entries.push({
+      loc,
+      lastmod: today,
+      changefreq,
+      priority
+    });
+  }
+}
+
+// 1. Root & Portals
+addUrl('/', '1.0', 'daily');
+addUrl('/bireysel', '0.9', 'weekly');
+addUrl('/bireysel/hastaliklar', '0.8', 'weekly');
+addUrl('/bireysel/yaklasimlar-ve-bilgiler', '0.8', 'weekly');
+addUrl('/bireysel/ilaclar-sss', '0.8', 'weekly');
+addUrl('/bireysel/acil-durumlar', '0.8', 'monthly');
+
+// 2. Psychodynamic Hub & Articles
+addUrl('/psikodinamik', '0.9', 'weekly');
+for (let i = 1; i <= 20; i++) {
+  addUrl(`/psikodinamik/makale/${i}`, '0.7', 'monthly');
+}
+
+// 3. Clinical Hub & Modules
+addUrl('/klinik', '0.9', 'daily');
+addUrl('/klinik/tablolar', '0.8', 'weekly');
+addUrl('/klinik/degerlendirme', '0.8', 'weekly');
+addUrl('/klinik/olcekler', '0.9', 'weekly');
+addUrl('/klinik/tanilar', '0.9', 'weekly');
+addUrl('/klinik/tedaviler', '0.9', 'weekly');
+addUrl('/klinik/acil', '0.8', 'monthly');
+addUrl('/klinik/ozel-alanlar', '0.8', 'monthly');
+addUrl('/klinik/kilavuzlar', '0.8', 'monthly');
+
+// 4. All 22 Disorders
+DISORDERS_DATA.forEach(d => {
+  addUrl(`/klinik/tanilar/${d.id}`, '0.85', 'monthly');
+  // Also provide patient disorder direct path
+  addUrl(`/bireysel/hastalik/${d.id}`, '0.75', 'monthly');
+});
+
+// 5. All 41 Clinical Scales
+SCALES_DATA.forEach(s => {
+  addUrl(`/klinik/olcekler/${s.id}`, '0.75', 'monthly');
+});
+
+// 6. All 18 Medications
+MEDICATIONS_DATA.forEach(m => {
+  addUrl(`/klinik/tedaviler/${m.id}`, '0.85', 'monthly');
+});
+
+// 7. All 6 Emergency Topics
+EMERGENCY_TOPICS_DATA.forEach(e => {
+  addUrl(`/klinik/acil/${e.id}`, '0.8', 'monthly');
+});
+
+// 8. All 8 Special Areas
+SPECIAL_AREAS_DATA.forEach(s => {
+  addUrl(`/klinik/ozel-alanlar/${s.id}`, '0.75', 'monthly');
+});
+
+// Build XML string
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.map(e => `  <url>
+    <loc>${e.loc}</loc>
+    <lastmod>${e.lastmod}</lastmod>
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+
+const outputPath = path.resolve(__dirname, '../public/sitemap.xml');
+fs.writeFileSync(outputPath, xml.trim(), 'utf-8');
+console.log(`Generated sitemap with ${entries.length} URLs at ${outputPath}`);

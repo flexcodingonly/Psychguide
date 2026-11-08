@@ -188,20 +188,7 @@ Detaylı Kılavuz: https://ais-pre-db7o6dm5ieo2ftplwqkmvl-615853755795.europe-we
           </button>
         </div>
 
-        {/* Doctor's Sincere Open Letter to Families */}
-        <div className="mt-4 p-4 bg-white/90 dark:bg-neutral-900/90 border border-neutral-200/80 dark:border-neutral-800 rounded-xl space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-bold text-neutral-900 dark:text-white font-display">
-            <MessageSquareHeart className="w-4 h-4 text-rose-500" />
-            <span>Dr. Doğuş Sönmez'den Ailelere Açık Not: "Yalnız Değilsiniz"</span>
-          </div>
-          <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
-            "Klinik pratiğimde psikiyatri odasının kapısını çalan hastalar kadar; koridorda gözlerinde çaresizlik, korku ve derin bir suçlulukla bekleyen anne-babaları, eşleri ve kardeşleri çok iyi bilirim. Ruhsal bir hastalıkla yaşayan bir yakına sahip olmak hem büyük bir sevgi hem de yıpratıcı bir sabır sınavıdır. Ancak şunu bilin: <strong>Bu bir karakter kusuru değil, biyolojik bir beyin rahatsızlığıdır.</strong> Tıpkı kırık bir kemiğe 'iradenle kaynat' diyemeyeceğimiz gibi, çökmüş bir beyin kimyasına da 'gayret et' diyemeyiz. Doğru hekim kontrolü, sabırlı aile desteği ve bilimsel ilaçlarla <strong>hastalarımızın %85'inden fazlası eski sağlıklı yaşamına dönmektedir</strong>. Bu rehber ailenize şefkatli bir yol feneri olsun."
-          </p>
-          <div className="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 pt-1 border-t border-neutral-100 dark:border-neutral-800">
-            <span className="font-mono">Dr. Doğuş Sönmez • Psikiyatri Hekimi & Klinik Araştırmacı</span>
-            <span className="font-mono text-neutral-400">TPD / APA Standartları</span>
-          </div>
-        </div>
+
       </div>
 
       {/* Sub-navigation inside Family Hub */}

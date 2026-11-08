@@ -1,0 +1,532 @@
+import express from 'express';
+import type { Request, Response, NextFunction } from 'express';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const isProduction = process.env.NODE_ENV === 'production';
+const PORT = parseInt(process.env.PORT || '3000', 10);
+const PRODUCTION_DOMAIN = 'https://psikiyatri.tr';
+
+// Psychodynamic 20 Articles Titles Dictionary
+const PSYCHODYNAMIC_TITLES: Record<number, { title: string; concept: string; summary: string }> = {
+  1: {
+    title: 'Neden Sürekli Aynı Hatalı İnsanları Çekiyorum?',
+    concept: 'Tekrarlama Zorlantısı & Bilinçdışı Çekim',
+    summary: 'Freud\'un Wiederholungszwang kavramı: Bilinçdışı, çocuklukta çözülmemiş duygusal travmaları tanıdık gelen yeni ilişkilerde tekrar sahneye koyarak iyileştirmeye çalışır.'
+  },
+  2: {
+    title: 'Kendini Sabote Etme: Başarıdan Neden Korkarız?',
+    concept: 'Bilinçdışı Suçluluk & Kendi Kendini Cezalandırma',
+    summary: 'Kişi ebeveyninden daha başarılı olmaktan veya sevgiyi kaybetmekten korktuğunda görünmez bir içsel fren mekanizması devreye girer.'
+  },
+  3: {
+    title: 'Aşırı Uyumlu İnsanların Gizli Öfkesi',
+    concept: 'Sahte Benlik (Winnicott) & Pasif Agresyon',
+    summary: 'Çocuklukta sevilmek için kendi özgün duygularını bastıran bireyler, yetişkinlikte aşırı uyumlu bir maske geliştirir; ancak bastırılan öfke tükenmişlik ve bedensel belirtilerle patlar.'
+  },
+  4: {
+    title: 'Başkalarında En Çok Rahatsız Olduğumuz Şey',
+    concept: 'Gölge Arketipleri & Projeksiyon (Yansıtma)',
+    summary: 'Jung\'un gölge teorisi: Kendi içimizde kabul edemediğimiz hırs, kıskançlık veya öfkeyi başkalarına yansıtarak onları yargılarız.'
+  },
+  5: {
+    title: 'Mükemmeliyetçilik Bir Başarı Tutkusu Değildir',
+    concept: 'İlkel Utanç Kalkanı & Kırılgan Narsisizm',
+    summary: 'Mükemmeliyetçilik yetenek göstergesi değil; kusurlu olma korkusuna karşı inşa edilmiş katı bir ego savunma zırhıdır.'
+  },
+  6: {
+    title: 'İnsanları Ya Göklere Çıkarıp Ya Yerin Dibine Batırmak',
+    concept: 'Bölme (Splitting) & Nesne İlişkileri',
+    summary: 'Borderline dinamiklerde sık görülen nesneleri ya tamamen iyi ya tamamen kötü olarak algılama savunması.'
+  },
+  7: {
+    title: 'Öfkeyi Kendine Yöneltmek: Depresyonun Psikanalizi',
+    concept: 'İçe Yansıtılmış Öfke (Freud)',
+    summary: 'Sevilen nesneye duyulan ancak ifade edilemeyen öfke, egonun kendisine yöneldiğinde derin suçluluk ve depresif çökkünlük yaratır.'
+  },
+  8: {
+    title: 'Sürekli Verici Olmak: Kurtarıcı Fantezisi',
+    concept: 'Karşı-Bağımlılık & Reaksiyon Formasyon',
+    summary: 'Kendi muhtaçlığını ve kırılganlığını inkar etmek için başkalarını sürekli kurtarma rolüne bürünme.'
+  },
+  9: {
+    title: 'Duyguları Mantığa Boğmak: Zihinselleştirme',
+    concept: 'İzolasyon & Entelektüalizasyon',
+    summary: 'Ağır duygusal acıdan kaçınmak için olayları aşırı teorik ve rasyonel analizlerle hissizleştirme.'
+  },
+  10: {
+    title: 'Aşkta Yakınlaşınca Kaçma Arzusu',
+    concept: 'Yutulma & Terk Edilme İkilemi',
+    summary: 'Bağlanma travması yaşayanlarda yakınlaşmanın bağımsızlığı yok edeceği fantezisi.'
+  },
+  11: {
+    title: 'Kötü Muameleye Rağmen İlişkiden Kopamamak',
+    concept: 'Travmatik Bağlanma & Tanıdık Cehennem',
+    summary: 'Çocuklukta sevgi ile acının eşleştiği ortamlarda büyüyenlerin sakin ilişkileri sıkıcı, kaotik ilişkileri ise çekici bulması.'
+  },
+  12: {
+    title: 'Gereksiz Eşya İstifleme ve Kontrol Tutkusu',
+    concept: 'Anatomi & Düzen Savunmaları',
+    summary: 'İç dünyadaki kontrol kaybı kaygısını dış dünyadaki nesneleri biriktirerek yatıştırma girişimi.'
+  },
+  13: {
+    title: 'Hastalık Hastalığı (Hipokondriazis) ve Beden Dili',
+    concept: 'Somatizasyon & Ruhsal Acının Bedenlenmesi',
+    summary: 'Söze dökülemeyen duyguların bedensel belirtiler, ağrılar ve çarpıntılar üzerinden yardım çağrısına dönüşmesi.'
+  },
+  14: {
+    title: 'Sürekli Şakaya Vurmak: Mizahın Savunma Rolü',
+    concept: 'Manik Savunma & İnkar',
+    summary: 'Hüzün ve kayıp duygularını aşırı neşe ve alaycılıkla örtme çabası.'
+  },
+  15: {
+    title: 'İlişkilerde Partnerinize Hissettirdikleriniz',
+    concept: 'Yansıtmalı Özdeşim (Projective Identification)',
+    summary: 'Melanie Klein kavramı: Kendi dayanılmaz kaygısını bilinçdışı sinyallerle partnerine aktarıp ona o duyguyu yaşatma mekanizması.'
+  },
+  16: {
+    title: 'Sınır Koyamamaktan Doğan Tükenmişlik',
+    concept: 'Ayrışma-Bireyleşme Güçlüğü (Mahler)',
+    summary: '"Hayır" demenin terk edilmeyle eşdeğer hissedildiği erken dönem bağımlı ilişki modelleri.'
+  },
+  17: {
+    title: 'Geçmişi İdealize Etme: Nostalji Tuzağı',
+    concept: 'Gerileme (Regresyon) & Güvenli Anne Kucağı',
+    summary: 'Bugünün zorluklarıyla yüzleşmek yerine geçmişi kusursuzlaştırarak ruhsal sığınak arama.'
+  },
+  18: {
+    title: 'Sorumlulukları Erteleme (Procrastination)',
+    concept: 'Oidipal Çatışma & Yargılayıcı Üstbenlik',
+    summary: 'Başarısızlık korkusu veya otoriteye karşı pasif direncin erteleme davranışı olarak ortaya çıkışı.'
+  },
+  19: {
+    title: 'Sürekli Yargılayan İç Ses: Yıkıcı Üstbenlik',
+    concept: 'Sert Superego & İçselleştirilmiş Ebeveyn',
+    summary: 'Kişinin kendine karşı acımasız ve suçlayıcı bir hakim gibi davranmasının psikanalitik kökenleri.'
+  },
+  20: {
+    title: 'Ruhsal İyileşme Nedir: Sağlıklı Bir Benlik',
+    concept: 'Bütünleşme, Yas ve Gerçeklikle Barışma',
+    summary: 'Freud\'un "Sevmek ve çalışmak" tanımı: Ruhsal sağlık kusursuzluk değil; çelişkileri, kayıpları ve insan olmanın sınırlarını kabullenebilmektir.'
+  }
+};
+
+const CLINICAL_SECTION_TITLES: Record<string, { title: string; desc: string }> = {
+  tablolar: {
+    title: 'Hızlı Klinik Tablolar & Hesaplayıcılar (QTc, CYP, CrCl) | PSYCHDS',
+    desc: 'QTc otomatik hesaplayıcı, Cockcroft-Gault CrCl, CYP450 etkileşim matrisi, antipsikotik ve benzodiazepin eşdeğerlik tabloları.'
+  },
+  degerlendirme: {
+    title: 'Klinik Değerlendirme & Ruhsal Durum Muayenesi (MSE) Atlası | PSYCHDS',
+    desc: 'Yapılandırılmış psikiyatrik görüşme adımları, SAFE-T intihar risk protokolü ve interaktif Mental Durum Muayenesi (MSE) atlası.'
+  },
+  olcekler: {
+    title: 'Valide Edilmiş 41 Klinik Psikiyatri Ölçeği & Puanlama | PSYCHDS',
+    desc: 'PHQ-9, GAD-7, YMRS, HAM-D, PANSS, ASRS, BDI ve SMMT dahil 41 psikiyatrik ölçek ve otomatik klinik yorumlama.'
+  },
+  tanilar: {
+    title: 'Psikiyatrik Tanılar & DSM-5-TR / ICD-11 Hastalık Rehberleri | PSYCHDS',
+    desc: '22 majör psikiyatrik bozukluğun tanı kriterleri, ayırıcı tanı tabloları ve kanıta dayalı birinci basamak tedavi algoritmaları.'
+  },
+  tedaviler: {
+    title: 'Tedaviler, Psikotrop İlaç Monografları & Algoritmalar | PSYCHDS',
+    desc: '18 temel psikotrop ilaç monografı, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetim algoritmaları.'
+  },
+  acil: {
+    title: 'Acil Psikiyatri Protokolleri & Kriz Müdahale Rehberi | PSYCHDS',
+    desc: 'Akut ajitasyon, malign katatoni, deliryum, intihar riski, alkol/BZD yoksunluğu ve NMS/Serotonin sendromu acil protokolleri.'
+  },
+  'ozel-alanlar': {
+    title: 'Özel Alanlar & Konsültasyon-Liyezon Psikiyatrisi (CLP) | PSYCHDS',
+    desc: 'CLP, gebelik ve emzirme (perinatal), geriatri, bağımlılık, çocuk-ergen, uyku bozuklukları ve adli psikiyatri kılavuzları.'
+  },
+  kilavuzlar: {
+    title: 'Uluslararası Psikiyatri Kılavuzları & Literatür Matrisi | PSYCHDS',
+    desc: 'Hangi hastalıkta hangi kılavuz? CANMAT, APA, NICE, RANZCP, BAP ve Maudsley kılavuzlarının tam haritası.'
+  }
+};
+
+// Known Valid Slugs for Routing Verification
+const VALID_SECTION_SLUGS = new Set([
+  'tablolar', 'degerlendirme', 'olcekler', 'tanilar', 'tedaviler', 'acil', 'ozel-alanlar', 'kilavuzlar'
+]);
+
+interface ServerRouteState {
+  portal: 'patient' | 'professional' | 'psychodynamic';
+  section?: string;
+  targetId?: string;
+  isNotFound?: boolean;
+}
+
+interface ServerSeoMetadata {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  is404?: boolean;
+}
+
+function resolveServerRoute(rawPath: string): ServerRouteState {
+  let cleaned = rawPath.trim();
+  if (cleaned.startsWith('#')) {
+    cleaned = cleaned.replace(/^#\/?/, '/');
+  }
+  cleaned = cleaned.split('?')[0].split('#')[0];
+  if (cleaned.length > 1 && cleaned.endsWith('/')) {
+    cleaned = cleaned.slice(0, -1);
+  }
+
+  if (!cleaned || cleaned === '/') {
+    return { portal: 'professional', section: 'tablolar' };
+  }
+
+  const segments = cleaned.split('/').filter(Boolean).map(decodeURIComponent);
+  const first = segments[0]?.toLowerCase();
+
+  // 1. Bireysel / Patient Portal
+  if (first === 'bireysel' || first === 'patient') {
+    const second = segments[1]?.toLowerCase();
+    if (!second) {
+      return { portal: 'patient' };
+    }
+    if (second === 'hastalik' && segments[2]) {
+      return { portal: 'patient', targetId: segments[2] };
+    }
+    const validBireyselSubpages = new Set(['hastaliklar', 'yaklasimlar-ve-bilgiler', 'ilaclar-sss', 'acil-durumlar']);
+    if (validBireyselSubpages.has(second)) {
+      return { portal: 'patient', targetId: second };
+    }
+    return { portal: 'patient', targetId: second };
+  }
+
+  // 2. Psikodinamik / Psychodynamic Portal
+  if (first === 'psikodinamik' || first === 'psychodynamic') {
+    const second = segments[1]?.toLowerCase();
+    if (second === 'makale' && segments[2]) {
+      const artNum = parseInt(segments[2], 10);
+      if (artNum >= 1 && artNum <= 20) {
+        return { portal: 'psychodynamic', targetId: String(artNum) };
+      }
+      return { portal: 'psychodynamic', isNotFound: true };
+    }
+    if (!second) {
+      return { portal: 'psychodynamic' };
+    }
+    return { portal: 'psychodynamic', targetId: second };
+  }
+
+  // 3. Klinik / Professional Portal
+  if (first === 'klinik' || first === 'professional' || first === 'clinical') {
+    const second = segments[1]?.toLowerCase();
+    if (!second) {
+      return { portal: 'professional', section: 'tablolar' };
+    }
+    if (VALID_SECTION_SLUGS.has(second)) {
+      return {
+        portal: 'professional',
+        section: second,
+        targetId: segments[2]
+      };
+    }
+    return { portal: 'professional', section: 'tablolar', isNotFound: true };
+  }
+
+  // 4. Direct top-level shortcuts (e.g. /tanilar/mdd)
+  if (VALID_SECTION_SLUGS.has(first)) {
+    return {
+      portal: 'professional',
+      section: first,
+      targetId: segments[1]
+    };
+  }
+
+  return { portal: 'professional', section: 'tablolar', isNotFound: true };
+}
+
+function getServerSeoMetadata(route: ServerRouteState, rawPath: string): ServerSeoMetadata {
+  const cleanPath = rawPath.split('?')[0].split('#')[0];
+  const canonicalUrl = `${PRODUCTION_DOMAIN}${cleanPath === '/' ? '' : cleanPath}`;
+
+  if (route.isNotFound) {
+    return {
+      title: 'Sayfa Bulunamadı (404) | PSYCHDS',
+      description: 'Aradığınız klinik psikiyatri rehberi veya içerik sayfası bulunamadı.',
+      canonicalUrl,
+      is404: true
+    };
+  }
+
+  // 1. Bireysel Portal
+  if (route.portal === 'patient') {
+    if (!route.targetId) {
+      return {
+        title: 'Ruh Sağlığı & Aile Bilgilendirme Rehberi | PSYCHDS',
+        description: 'Hasta ve aileler için anlaşılır, sıcak ve tıbbi olarak doğrulanmış psikiyatri rehberi. Depresyon, anksiyete, panik atak ve kriz destek hatları.',
+        canonicalUrl
+      };
+    }
+    if (route.targetId === 'hastaliklar') {
+      return {
+        title: 'Sık Görülen Ruh Sağlığı Sorunları ve Belirtileri | Hasta & Aile | PSYCHDS',
+        description: 'Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB ve travma hakkında en çok merak edilen sorular ve anlaşılır yanıtlar.',
+        canonicalUrl
+      };
+    }
+    if (route.targetId === 'yaklasimlar-ve-bilgiler') {
+      return {
+        title: '50 Önemli Ruh Sağlığı Gerçeği & Doğru Bilinen Yanlışlar (Mitler) | PSYCHDS',
+        description: 'Psikiyatri ilaçları bağımlılık yapar mı? İradeyle geçer mi? Toplumda sık rastlanan yanılgıların bilimsel ve net açıklamaları.',
+        canonicalUrl
+      };
+    }
+    if (route.targetId === 'ilaclar-sss') {
+      return {
+        title: 'Psikiyatri İlaçları Hakkında Merak Edilenler (Sıkça Sorulan Sorular) | PSYCHDS',
+        description: 'Antidepresanlar ne zaman etki eder? Kilo aldırır mı? İlaç nasıl bırakılır? Hekim onaylı açık ve net cevaplar.',
+        canonicalUrl
+      };
+    }
+    if (route.targetId === 'acil-durumlar') {
+      return {
+        title: 'Acil Durumlar & 7/24 Kriz Destek Hatları (112, 182, 115 YEDAM) | PSYCHDS',
+        description: 'Psikiyatrik kriz anında ve acil durumlarda nereye başvurulmalı? 112 Acil Çağrı, 182 MHRS ve YEDAM ücretsiz destek hatları.',
+        canonicalUrl
+      };
+    }
+
+    const key = route.targetId.toLowerCase();
+    if (key === 'depression' || key === 'depresyon') {
+      return {
+        title: 'Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Geçer? | PSYCHDS',
+        description: 'Depresyon nedir, neden olur? En yaygın 8 belirtisi, tatile gidince neden geçmediği, bilimsel tedavi seçenekleri ve ailelerin yaklaşım rehberi.',
+        canonicalUrl
+      };
+    }
+    if (key === 'anxiety' || key === 'anksiyete' || key === 'yab') {
+      return {
+        title: 'Anksiyete (Kaygı Bozukluğu) Nedir ve Nasıl Geçer? | PSYCHDS',
+        description: 'Sürekli kötü bir şey olacak hissi ve nefes darlığı. Anksiyete belirtileri, bedensel yansımaları ve kanıtlanmış tedavi yolları.',
+        canonicalUrl
+      };
+    }
+    if (key === 'panic' || key === 'panik' || key === 'panik-atak') {
+      return {
+        title: 'Panik Atak Nedir, Belirtileri ve Kalp Krizinden Farkı | PSYCHDS',
+        description: 'Panik atak anında bedende neler olur? Ölüm korkusu, nefes açlığı, çarpıntı ve atak anında yapılması gerekenler.',
+        canonicalUrl
+      };
+    }
+    if (key === 'bipolar') {
+      return {
+        title: 'Bipolar Bozukluk Nedir, Evreleri ve Belirtileri Nelerdir? | PSYCHDS',
+        description: 'Mani, hipomani ve ağır depresyon döngüleri. İki uçlu duygudurum bozukluğu nedir, nasıl tedavi edilir ve aileler nasıl destek olur?',
+        canonicalUrl
+      };
+    }
+    if (key === 'ocd' || key === 'okb') {
+      return {
+        title: 'OKB (Obsesif Kompulsif Bozukluk) Nedir, Takıntılar Nasıl Geçer? | PSYCHDS',
+        description: 'Zihne gelen takıntılı düşünceler ve tekrarlayıcı davranışlar. OKB neden olur, iradeyle düzelir mi ve etkili tedavisi nasıldır?',
+        canonicalUrl
+      };
+    }
+    if (key === 'adhd' || key === 'dehb') {
+      return {
+        title: 'Yetişkin DEHB Nedir, Belirtileri Nelerdir? | PSYCHDS',
+        description: 'Sürekli erteleme, dikkat dağınıklığı ve içsel huzursuzluk. Yetişkinlerde dikkat eksikliği ve hiperaktivite tanı ve tedavisi.',
+        canonicalUrl
+      };
+    }
+    if (key === 'ptsd' || key === 'travma' || key === 'tssb') {
+      return {
+        title: 'Travma Sonrası Stres Bozukluğu (TSSB) Nedir ve Nasıl Tedavi Edilir? | PSYCHDS',
+        description: 'Travmatik anıların zihinden silinmemesi, flashback ve kabuslar. Travma neden kronikleşir ve EMDR/terapi ile nasıl iyileşir?',
+        canonicalUrl
+      };
+    }
+
+    return {
+      title: `${route.targetId.toUpperCase()} Nedir, Belirtileri ve Tedavisi | PSYCHDS`,
+      description: `${route.targetId} hakkında anlaşılır hasta ve aile bilgilendirme rehberi.`,
+      canonicalUrl
+    };
+  }
+
+  // 2. Psikodinamik Portal
+  if (route.portal === 'psychodynamic') {
+    const artNum = route.targetId ? parseInt(route.targetId, 10) : 0;
+    if (artNum && PSYCHODYNAMIC_TITLES[artNum]) {
+      const art = PSYCHODYNAMIC_TITLES[artNum];
+      return {
+        title: `#${artNum} ${art.title} (${art.concept}) | PSYCHDS`,
+        description: `${art.summary} Dr. Doğuş Sönmez psikanalitik psikiyatri içgörüleri.`,
+        canonicalUrl
+      };
+    }
+    return {
+      title: 'Psikodinamik Yaklaşım & İçgörüler (20 Klinik Makale) | PSYCHDS',
+      description: 'Bilinçdışı süreçler, ego savunma mekanizmaları, aktarım-karşı aktarım ve günlük yaşamda psikanalitik farkındalık rehberi.',
+      canonicalUrl
+    };
+  }
+
+  // 3. Klinik Portal
+  const sec = route.section || 'tablolar';
+  if (route.targetId) {
+    const secName = sec.toUpperCase();
+    return {
+      title: `${route.targetId.toUpperCase()} - ${secName} Klinik Rehberi & Detaylar | PSYCHDS`,
+      description: `${route.targetId} hakkında DSM-5-TR, Maudsley, APA ve TPD kılavuzlarına dayalı kanıta dayalı klinik bilgiler.`,
+      canonicalUrl
+    };
+  }
+
+  if (CLINICAL_SECTION_TITLES[sec]) {
+    return {
+      title: CLINICAL_SECTION_TITLES[sec].title,
+      description: CLINICAL_SECTION_TITLES[sec].desc,
+      canonicalUrl
+    };
+  }
+
+  return {
+    title: 'PSYCHDS | Kanıta Dayalı Klinik Psikiyatri Rehberi & Karar Destek',
+    description: 'Dr. Doğuş Sönmez koordinatörlüğünde hazırlanan, DSM-5-TR, Maudsley, Stahl, Oxford, APA ve TPD kılavuzlarıyla yapılandırılmış akademik psikiyatri portalı.',
+    canonicalUrl
+  };
+}
+
+function injectSeoIntoHtml(html: string, seo: ServerSeoMetadata): string {
+  let result = html;
+
+  // 1. Replace Title
+  result = result.replace(/<title>.*?<\/title>/is, `<title>${seo.title}</title>`);
+
+  // 2. Replace Meta Description
+  result = result.replace(
+    /<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/is,
+    `<meta name="description" content="${seo.description}" />`
+  );
+
+  // 3. Replace Canonical Link
+  result = result.replace(
+    /<link\s+rel=["']canonical["']\s+href=["'].*?["']\s*\/?>/is,
+    `<link rel="canonical" href="${seo.canonicalUrl}" />`
+  );
+
+  // 4. Replace OpenGraph
+  result = result.replace(
+    /<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/is,
+    `<meta property="og:title" content="${seo.title}" />`
+  );
+  result = result.replace(
+    /<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/is,
+    `<meta property="og:description" content="${seo.description}" />`
+  );
+  result = result.replace(
+    /<meta\s+property=["']og:url["']\s+content=["'].*?["']\s*\/?>/is,
+    `<meta property="og:url" content="${seo.canonicalUrl}" />`
+  );
+
+  // 5. Replace Twitter
+  result = result.replace(
+    /<meta\s+name=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/is,
+    `<meta name="twitter:title" content="${seo.title}" />`
+  );
+  result = result.replace(
+    /<meta\s+name=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/is,
+    `<meta name="twitter:description" content="${seo.description}" />`
+  );
+
+  return result;
+}
+
+async function startServer() {
+  const app = express();
+
+  // 1. Robots.txt explicit route
+  app.get('/robots.txt', (_req: Request, res: Response) => {
+    const robotsPath = path.resolve(__dirname, 'public/robots.txt');
+    if (fs.existsSync(robotsPath)) {
+      res.type('text/plain').sendFile(robotsPath);
+    } else {
+      res.type('text/plain').send('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://psikiyatri.tr/sitemap.xml\n');
+    }
+  });
+
+  // 2. Sitemap.xml explicit route
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    const sitemapPath = path.resolve(__dirname, 'public/sitemap.xml');
+    if (fs.existsSync(sitemapPath)) {
+      res.type('application/xml').sendFile(sitemapPath);
+    } else {
+      res.status(404).send('Sitemap not found');
+    }
+  });
+
+  // 3. Setup Vite (Development) vs Express Static (Production)
+  let viteDevServer: any = null;
+
+  if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
+    viteDevServer = await createViteServer({
+      server: { middlewareMode: true, host: '0.0.0.0', port: PORT },
+      appType: 'custom'
+    });
+    app.use(viteDevServer.middlewares);
+  } else {
+    // Serve production static assets from dist
+    app.use(express.static(path.resolve(__dirname, 'dist'), { index: false }));
+  }
+
+  // 4. Universal SPA Fallback with Route-Aware SEO & 404 Status
+  app.get('*', async (req: Request, res: Response, next: NextFunction) => {
+    const url = req.originalUrl;
+
+    // Don't intercept static assets or files with extensions (.js, .css, .ico, etc.)
+    if (url.includes('.') && !url.endsWith('.html')) {
+      return next();
+    }
+
+    try {
+      let rawTemplate = '';
+      if (!isProduction && viteDevServer) {
+        const indexPath = path.resolve(__dirname, 'index.html');
+        rawTemplate = fs.readFileSync(indexPath, 'utf-8');
+        rawTemplate = await viteDevServer.transformIndexHtml(url, rawTemplate);
+      } else {
+        const indexPath = path.resolve(__dirname, 'dist/index.html');
+        if (fs.existsSync(indexPath)) {
+          rawTemplate = fs.readFileSync(indexPath, 'utf-8');
+        } else {
+          rawTemplate = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
+        }
+      }
+
+      // Resolve route and fetch accurate medical metadata
+      const route = resolveServerRoute(url);
+      const seo = getServerSeoMetadata(route, url);
+      const htmlWithSeo = injectSeoIntoHtml(rawTemplate, seo);
+
+      const statusCode = seo.is404 ? 404 : 200;
+      res.status(statusCode).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(htmlWithSeo);
+    } catch (err) {
+      if (!isProduction && viteDevServer) {
+        viteDevServer.ssrFixStacktrace(err as Error);
+      }
+      next(err);
+    }
+  });
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`PSYCHDS SEO-enabled server running on http://0.0.0.0:${PORT} [mode: ${isProduction ? 'production' : 'development'}]`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});

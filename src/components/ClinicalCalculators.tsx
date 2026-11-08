@@ -447,140 +447,201 @@ export const ClinicalCalculators: React.FC = () => {
               )}
             </div>
 
-            {/* Main Result Cards: Fridericia vs Bazett */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {/* Fridericia (Recommended) */}
-              <div className="p-4 bg-white border-2 border-neutral-900 rounded-lg relative shadow-xs">
-                <div className="absolute top-2 right-2 px-1.5 py-0.5 bg-neutral-900 text-white text-[9px] font-mono font-bold uppercase rounded-md">
-                  Altın Standart (FDA)
+            {/* ========================================================
+                2. BÜYÜK VE BELİRGİN BİRİNCİL SONUÇ (FRIDERICIA - QTcF)
+                ======================================================== */}
+            <div className="p-5 sm:p-6 bg-white dark:bg-[#111215] border-2 border-neutral-900 dark:border-neutral-700 rounded-2xl relative shadow-md space-y-3 transition-colors">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
+                    Birincil Klinik Referans (FDA & Kardiyoloji Altın Standardı)
+                  </span>
                 </div>
-                <div className="text-[11px] font-mono text-neutral-500">Fridericia (QTcF):</div>
-                <div className="text-3xl font-mono font-black text-neutral-900 mt-1">
-                  {qtcFridericia} <span className="text-sm font-normal text-neutral-500">ms</span>
-                </div>
-                <p className="text-[10px] text-neutral-500 mt-1 leading-tight">
-                  Formül: QT / ∛RR (Taşikardi ve bradikardide en doğru sonucu verir).
-                </p>
+                <span className="px-2.5 py-0.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-[10px] font-mono font-bold uppercase rounded-md shadow-2xs">
+                  Fridericia (QTcF) Formülü
+                </span>
               </div>
 
-              {/* Bazett */}
-              <div className="p-4 bg-white border border-neutral-200 rounded-lg">
-                <div className="text-[11px] font-mono text-neutral-500">Bazett (QTcB):</div>
-                <div className="text-3xl font-mono font-bold text-neutral-800 mt-1">
-                  {qtcBazett} <span className="text-sm font-normal text-neutral-500">ms</span>
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pt-1">
+                <div>
+                  <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+                    Hesaplanan Düzeltilmiş QTc:
+                  </div>
+                  <div className="text-4xl sm:text-5xl font-mono font-black text-neutral-900 dark:text-white tracking-tight mt-0.5">
+                    {qtcFridericia} <span className="text-lg font-normal text-neutral-500 dark:text-neutral-400">ms</span>
+                  </div>
                 </div>
-                <p className="text-[10px] text-neutral-500 mt-1 leading-tight">
-                  Formül: QT / √RR (KAH &gt;85 iken aşırı yüksek, &lt;60 iken düşük gösterir).
-                </p>
+
+                <div className="text-left sm:text-right space-y-0.5 font-mono text-xs text-neutral-600 dark:text-neutral-300">
+                  <div>Ölçülen Ham QT: <strong className="text-neutral-900 dark:text-white">{effectiveQt} ms</strong></div>
+                  <div>Kalp Hızı: <strong className="text-neutral-900 dark:text-white">{effectiveHr} bpm</strong> (RR: {rrSeconds.toFixed(2)} sn)</div>
+                  {deltaQtc !== null && (
+                    <div className={deltaQtc >= 60 ? 'text-red-600 dark:text-red-400 font-bold' : ''}>
+                      ΔQTc Artışı: <strong>+{deltaQtc} ms</strong>
+                    </div>
+                  )}
+                </div>
               </div>
 
-              {/* Framingham */}
-              <div className="p-4 bg-white border border-neutral-200 rounded-lg">
-                <div className="text-[11px] font-mono text-neutral-500">Framingham (QTcLc):</div>
-                <div className="text-2xl font-mono font-bold text-neutral-700 mt-1">
-                  {qtcFramingham} <span className="text-xs font-normal text-neutral-500">ms</span>
-                </div>
-                <p className="text-[10px] text-neutral-500 mt-1 leading-tight">
-                  Doğrusal regresyon formülü: QT + 0.154(1-RR).
-                </p>
-              </div>
-
-              {/* Hodges */}
-              <div className="p-4 bg-white border border-neutral-200 rounded-lg">
-                <div className="text-[11px] font-mono text-neutral-500">Hodges (QTcH):</div>
-                <div className="text-2xl font-mono font-bold text-neutral-700 mt-1">
-                  {qtcHodges} <span className="text-xs font-normal text-neutral-500">ms</span>
-                </div>
-                <p className="text-[10px] text-neutral-500 mt-1 leading-tight">
-                  Formül: QT + 1.75(KAH - 60).
-                </p>
-              </div>
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pt-2 border-t border-neutral-100 dark:border-neutral-800/80 leading-relaxed">
+                <strong>Neden Fridericia?</strong> Bazett formülü taşikardide (&gt;80 bpm) QTc'yi yanıltıcı biçimde aşırı yüksek, bradikardide (&lt;60 bpm) ise düşük gösterir. Amerikan Kalp Cemiyeti (AHA) ve FDA klinik psikofarmakolojide Fridericia küpkök düzeltmesini önermektedir.
+              </p>
             </div>
 
-            {/* Clinical Evaluation Banner */}
-            <div className={`p-4 border rounded-lg ${
+            {/* ========================================================
+                3. KLİNİK UYARI VE YORUM BANDI (RENKLİ & AÇIK MESAJ)
+                ======================================================== */}
+            <div className={`p-5 border rounded-2xl transition-all shadow-2xs ${
               qtcSeverity === 'danger' || isDeltaDanger
-                ? 'bg-red-50 border-red-300 text-red-900'
+                ? 'bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-900 text-red-900 dark:text-red-200'
                 : qtcSeverity === 'prolonged'
-                ? 'bg-amber-50 border-amber-300 text-amber-950'
+                ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-900 text-amber-950 dark:text-amber-200'
                 : qtcSeverity === 'borderline'
-                ? 'bg-neutral-100 border-neutral-300 text-neutral-900'
-                : 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                ? 'bg-neutral-100 dark:bg-neutral-800/70 border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-neutral-200'
+                : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-900 text-emerald-950 dark:text-emerald-200'
             }`}>
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1">
+              <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+                <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-2">
                     {qtcSeverity === 'danger' || isDeltaDanger ? (
-                      <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 animate-bounce" />
+                      <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 animate-bounce" />
                     ) : qtcSeverity === 'normal' ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
-                      <Info className="w-5 h-5 text-amber-700 shrink-0" />
+                      <Info className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0" />
                     )}
                     <span className="font-bold text-sm tracking-wide uppercase font-mono">
                       {qtcSeverity === 'danger' || isDeltaDanger
-                        ? '🚨 KRİTİK UZAMIŞ QTc / TORSADES DE POINTES (TdP) RİSKİ'
+                        ? '🚨 KRİTİK UZAMIŞ QTc / TORSADES DE POINTES (TdP) ACİL RİSKİ'
                         : qtcSeverity === 'prolonged'
-                        ? '⚠️ UZAMIŞ QTc ARALIĞI (YAKIN İZLEM GEREKİR)'
+                        ? '⚠️ UZAMIŞ QTc ARALIĞI (YAKIN İZLEM VE DOZ GÖZDEN GEÇİRME GEREKİR)'
                         : qtcSeverity === 'borderline'
                         ? 'SINIRDA (BORDERLINE) QTc ARALIĞI'
-                        : '✅ NORMAL QTc ARALIĞI'}
+                        : '✅ NORMAL FİZYOLOJİK QTc ARALIĞI'}
                     </span>
                   </div>
 
-                  <p className="text-xs leading-relaxed opacity-90 pl-7">
+                  <p className="text-xs leading-relaxed opacity-95 pl-7">
                     {qtcSeverity === 'danger' || isDeltaDanger
-                      ? 'QTc >500 ms veya bazalden >60 ms artış ölümcül ventriküler aritmi (TdP) riskini belirgin artırır. Şüpheli psikotrop ilaç (sitolopram, essitolopram, haloperidol, ziprasidon) derhal kesilmeli veya dozu azaltılmalıdır. Serum K+ (>4.0 mEq/L) ve Mg2+ (>2.0 mg/dL) replasmanı yapılmalı ve kardiyoloji konsültasyonu istenmelidir.'
+                      ? 'QTc >500 ms veya bazalden >60 ms artış ölümcül polimorfik ventriküler aritmi (Torsades de Pointes) riskini belirgin artırır. Şüpheli psikotrop ilaç (Sitalopram, Essitalopram, Haloperidol, Ziprasidon, Ketiapin) derhal kesilmeli veya dozu yarıya indirilmelidir. Serum K+ (>4.0 mEq/L) ve Mg2+ (>2.0 mg/dL) replasmanı yapılmalı ve ivedi kardiyoloji konsültasyonu istenmelidir.'
                       : qtcSeverity === 'prolonged'
-                      ? `${gender === 'male' ? 'Erkek (>450 ms)' : 'Kadın (>470 ms)'} için patolojik eşik aşılmıştır. İlaç artışları durdurulmalı, EKG haftalık tekrarlanmalı, elektrolitler kontrol edilmeli ve konkomitan QTc uzatıcı veya CYP inhibitörü ajanlar sorgulanmalıdır.`
+                      ? `${gender === 'male' ? 'Erkek için patolojik eşik (>450 ms)' : 'Kadın için patolojik eşik (>470 ms)'} aşılmıştır. Psikotrop ilaç artışları durdurulmalı, haftalık EKG takibi yapılmalı, serum elektrolitleri incelenmeli ve QTc uzatan ek ilaçlar / CYP inhibitörleri (makrolidler, kinolonlar, antiemetikler) kesilmelidir.`
                       : qtcSeverity === 'borderline'
-                      ? `${gender === 'male' ? 'Erkek (430-450 ms)' : 'Kadın (450-470 ms)'} sınır aralığındadır. Başka bir QTc uzatan ilaç eklenirken dikkatli olunmalı, hipokalemi/hipomagnezemi ekarte edilmelidir.`
-                      : `${gender === 'male' ? 'Erkek (≤430 ms)' : 'Kadın (≤450 ms)'} normal fizyolojik aralıktadır. Terapötik dozlarda güvenle devam edilebilir.`}
+                      ? `${gender === 'male' ? 'Erkek için sınır aralıktadır (430-450 ms)' : 'Kadın için sınır aralıktadır (450-470 ms)'}. Yeni bir QTc uzatıcı ajan eklenirken dikkatli olunmalı, hipokalemi/hipomagnezemi ekarte edilmeli ve 2-4 hafta içinde kontrol EKG çekilmelidir.`
+                      : `${gender === 'male' ? 'Erkek fizyolojik sınırlarındadır (≤430 ms)' : 'Kadın fizyolojik sınırlarındadır (≤450 ms)'}. Terapötik dozlarda güvenle devam edilebilir.`}
                   </p>
                 </div>
 
+                {/* Copy Clinical Report Button with Feedback */}
                 <button
                   type="button"
                   onClick={() => {
                     const text = `=== EKG QTc HESAPLAMA RAPORU ===\n` +
                       `Cinsiyet: ${gender === 'male' ? 'Erkek' : 'Kadın'}\n` +
-                      `Ham QT: ${effectiveQt} ms | Kalp Hızı: ${effectiveHr} bpm (RR: ${rrSeconds.toFixed(2)} s)\n` +
-                      `Fridericia (QTcF): ${qtcFridericia} ms [Altın Standart]\n` +
+                      `Ham QT: ${effectiveQt} ms | Kalp Hızı: ${effectiveHr} bpm (RR: ${rrSeconds.toFixed(2)} sn)\n` +
+                      `Fridericia (QTcF) [Altın Standart]: ${qtcFridericia} ms\n` +
                       `Bazett (QTcB): ${qtcBazett} ms\n` +
+                      `Framingham (QTcLc): ${qtcFramingham} ms\n` +
+                      `Hodges (QTcH): ${qtcHodges} ms\n` +
                       (deltaQtc !== null ? `Bazalden Artış (ΔQTc): +${deltaQtc} ms\n` : '') +
-                      `Değerlendirme: ${qtcSeverity.toUpperCase()}\n` +
-                      `Kaynak: PSYCHDS Klinik Psikiyatri Rehberi`;
+                      `Klinik Değerlendirme: ${qtcSeverity.toUpperCase()}\n` +
+                      `Tarih: ${new Date().toLocaleDateString('tr-TR')}\n` +
+                      `Kaynak: PSYCHDS Klinik Psikiyatri Karar Destek`;
                     handleCopy(text, 'qtc');
                   }}
-                  className="px-3 py-1.5 bg-neutral-100 hover:bg-neutral-100 border border-neutral-300 text-neutral-800 text-xs font-mono flex items-center gap-1.5 shrink-0 rounded-lg transition-colors cursor-pointer"
+                  className="px-3.5 py-2 bg-white dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white text-xs font-mono font-bold flex items-center gap-1.5 shrink-0 rounded-xl transition-all shadow-2xs cursor-pointer active:scale-95"
                 >
-                  {copiedId === 'qtc' ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedId === 'qtc' ? 'Kopyalandı' : 'Raporu Kopyala'}</span>
+                  {copiedId === 'qtc' ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedId === 'qtc' ? 'Rapor Kopyalandı!' : 'Raporu Kopyala'}</span>
                 </button>
               </div>
             </div>
 
-            {/* Quick Reference Table for Squares */}
-            <div className="overflow-x-auto bg-white border border-neutral-200 p-3 rounded-lg text-xs">
-              <div className="font-bold text-neutral-800 font-mono mb-2 text-[11px] uppercase">
-                📐 EKG Kağıdı Hızlı Hatırlatıcı (25 mm/s standart):
+            {/* ========================================================
+                4. KARŞILAŞTIRMALI ALTERNATİF FORMÜLLER (BAZETT, FRAMINGHAM, HODGES)
+                ======================================================== */}
+            <div className="space-y-2">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Karşılaştırmalı Diğer QTc Formülleri:
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-neutral-700 font-mono text-[11px]">
-                <div className="p-2 bg-neutral-50 border border-neutral-200 rounded-2xs">
-                  <span className="text-neutral-500 block text-[10px]">1 KÜÇÜK KARE (1 mm):</span>
-                  <span className="text-neutral-900 font-bold">40 milisaniye (0.04 s)</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {/* Bazett */}
+                <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+                  <div className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Bazett (QTcB):</div>
+                  <div className="text-2xl font-mono font-bold text-neutral-800 dark:text-neutral-200">
+                    {qtcBazett} <span className="text-xs font-normal text-neutral-500">ms</span>
+                  </div>
+                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400 leading-tight">
+                    Formül: QT / √RR. Rutin pratikte çok kullanılır ancak hızlı nabızda aşırı yüksek çıkartır.
+                  </p>
                 </div>
-                <div className="p-2 bg-neutral-50 border border-neutral-200 rounded-2xs">
-                  <span className="text-neutral-500 block text-[10px]">1 BÜYÜK KARE (5 mm):</span>
-                  <span className="text-neutral-900 font-bold">200 milisaniye (0.20 s)</span>
+
+                {/* Framingham */}
+                <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+                  <div className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Framingham (QTcLc):</div>
+                  <div className="text-2xl font-mono font-bold text-neutral-800 dark:text-neutral-200">
+                    {qtcFramingham} <span className="text-xs font-normal text-neutral-500">ms</span>
+                  </div>
+                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400 leading-tight">
+                    Doğrusal regresyon: QT + 0.154(1-RR). Kardiyoloji kohortlarında doğrulanmıştır.
+                  </p>
                 </div>
-                <div className="p-2 bg-neutral-50 border border-neutral-200 rounded-2xs">
-                  <span className="text-neutral-500 block text-[10px]">10 KÜÇÜK KARE:</span>
-                  <span className="text-neutral-900 font-bold">400 milisaniye</span>
+
+                {/* Hodges */}
+                <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+                  <div className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Hodges (QTcH):</div>
+                  <div className="text-2xl font-mono font-bold text-neutral-800 dark:text-neutral-200">
+                    {qtcHodges} <span className="text-xs font-normal text-neutral-500">ms</span>
+                  </div>
+                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400 leading-tight">
+                    Doğrusal formül: QT + 1.75(KAH - 60). Kalp pili ve iletim gecikmelerinde alternatif.
+                  </p>
                 </div>
-                <div className="p-2 bg-neutral-50 border border-neutral-200 rounded-2xs">
-                  <span className="text-neutral-500 block text-[10px]">12.5 KÜÇÜK KARE:</span>
-                  <span className="text-red-600 font-bold">500 ms (KRİTİK EŞİK)</span>
+              </div>
+            </div>
+
+            {/* ========================================================
+                5. KATLANABİLİR TEKNİK AÇIKLAMALAR & EKG KARE KILAVUZU
+                ======================================================== */}
+            <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden transition-colors">
+              <button
+                type="button"
+                onClick={() => setTaperSpeed(prev => prev === 'standard' ? 'slow' : 'standard')}
+                className="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-neutral-800 dark:text-neutral-200 hover:text-black dark:hover:text-white cursor-pointer bg-neutral-50 dark:bg-neutral-900"
+              >
+                <span className="flex items-center gap-2">
+                  <Info className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
+                  <span>Teknik Kılavuz: EKG Kare Ölçümü, Formül Karşılaştırması & Patolojik Eşikler</span>
+                </span>
+                <span className="text-[11px] font-mono text-neutral-500">
+                  [Detaylar]
+                </span>
+              </button>
+
+              <div className="p-4 space-y-3 text-xs border-t border-neutral-200 dark:border-neutral-800">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-neutral-700 dark:text-neutral-300 font-mono text-[11px]">
+                  <div className="p-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg">
+                    <span className="text-neutral-500 block text-[10px]">1 KÜÇÜK KARE (1 mm):</span>
+                    <span className="text-neutral-900 dark:text-white font-bold">40 ms (0.04 s)</span>
+                  </div>
+                  <div className="p-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg">
+                    <span className="text-neutral-500 block text-[10px]">1 BÜYÜK KARE (5 mm):</span>
+                    <span className="text-neutral-900 dark:text-white font-bold">200 ms (0.20 s)</span>
+                  </div>
+                  <div className="p-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg">
+                    <span className="text-neutral-500 block text-[10px]">10 KÜÇÜK KARE:</span>
+                    <span className="text-neutral-900 dark:text-white font-bold">400 ms</span>
+                  </div>
+                  <div className="p-2.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-lg">
+                    <span className="text-rose-600 dark:text-rose-400 block text-[10px] font-bold">12.5 KÜÇÜK KARE:</span>
+                    <span className="text-rose-700 dark:text-rose-300 font-bold">500 ms (KRİTİK EŞİK)</span>
+                  </div>
+                </div>
+
+                <div className="text-[11px] text-neutral-600 dark:text-neutral-400 space-y-1 leading-relaxed">
+                  <p>• <strong>Eşik Değerler:</strong> Normal Erkek ≤430 ms, Kadın ≤450 ms. Sınırda Erkek 430-450 ms, Kadın 450-470 ms. Uzamış Erkek &gt;450 ms, Kadın &gt;470 ms. Her iki cinsiyette &gt;500 ms veya bazalden &gt;60 ms artış acil risk teşkil eder.</p>
+                  <p>• <strong>Ölçüm Kuralı:</strong> QT aralığı, Q dalgasının ilk sapmasından T dalgasının izoelektrik hatta döndüğü teğet noktasına kadar en uzun görüldüğü derivasyonda (genellikle II veya V5) ölçülmelidir.</p>
                 </div>
               </div>
             </div>

@@ -8,6 +8,8 @@ export type NavSection =
   | 'special_areas' // 7. Diğer / Özel Alanlar
   | 'references';   // 8. Kaynakça & Literatür
 
+export type UserPortalMode = 'patient' | 'professional' | 'psychodynamic';
+
 export interface GuidelineAlgorithmStep {
   stepNumber: number;
   stepTitle: string;

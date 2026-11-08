@@ -6,7 +6,8 @@ import {
   Award, 
   Activity, 
   Flame,
-  Users
+  Users,
+  Compass
 } from 'lucide-react';
 import { NavSection } from '../types';
 
@@ -23,6 +24,15 @@ export const ViralFeaturesBanner: React.FC<ViralFeaturesBannerProps> = ({
   onSwitchUserMode
 }) => {
   const viralTools = [
+    {
+      id: 'guidelines',
+      label: 'Kılavuz Matrisi (CANMAT/NICE/APA)',
+      icon: <Compass className="w-3.5 h-3.5 text-blue-500 shrink-0" />,
+      action: () => {
+        onSwitchUserMode('professional');
+        onNavigateSection('references');
+      }
+    },
     {
       id: 'family',
       label: 'Aile & Yakınlar Rehberi',

@@ -1,1036 +1,1152 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Heart,
   AlertTriangle,
   HelpCircle,
-  Shield,
-  ShieldAlert,
   PhoneCall,
-  Activity,
   CheckCircle2,
   ArrowRight,
   Brain,
-  Quote,
   BookOpen,
-  FileText,
   Clock,
-  ExternalLink,
   ChevronDown,
   ChevronUp,
   Stethoscope,
-  Copy,
+  Users,
+  ShieldCheck,
   Check,
-  Users
+  X,
+  Compass,
+  MessageCircle,
+  Sparkles,
+  Info
 } from 'lucide-react';
 
 import { PsychiatricFactsExplorer } from './PsychiatricFactsExplorer';
-import { FamilyGuidanceHub } from './FamilyGuidanceHub';
+import { updateRouteUrl, syncSeoMetadata, RouteState } from '../utils/navigation';
 
 interface PatientGuideViewProps {
   onSwitchToProfessional: () => void;
+  initialTarget?: string;
 }
 
+export type DisorderKey = 'depression' | 'anxiety' | 'panic' | 'bipolar' | 'ocd' | 'adhd' | 'ptsd';
+
+interface DisorderInfo {
+  key: DisorderKey;
+  slug: string;
+  name: string;
+  shortTag: string;
+  seoHeading: string;
+  warmIntro: string;
+  whatIs: string;
+  whatIsNot: string;
+  symptomsEmotions: string[];
+  symptomsBody: string[];
+  symptomsMind: string[];
+  causes: string[];
+  treatments: {
+    therapy: string;
+    meds: string;
+    lifestyle: string;
+  };
+  familyGuide: {
+    whatToSay: string[];
+    whatNotToSay: string[];
+  };
+  whenToDoctor: string;
+  faqs: { q: string; a: string }[];
+}
+
+const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
+  depression: {
+    key: 'depression',
+    slug: 'depression',
+    name: 'Depresyon (Majör Depresif Bozukluk)',
+    shortTag: 'Depresyon Nedir?',
+    seoHeading: 'Depresyon Nedir? Belirtileri, Nedenleri ve Tedavi Yolları',
+    warmIntro: 'Depresyon bir irade zayıflığı, tembellik veya şımarıklık değildir. Beynin duygu, motivasyon ve enerji merkezlerini etkileyen, tıbbi tedavisi olan biyolojik bir sağlık durumudur. Yalnız değilsiniz; her 5 kişiden biri yaşamının bir döneminde bu tabloyu deneyimler ve doğru tedaviyle iyileşme oranı %80\'in üzerindedir.',
+    whatIs: 'Depresyon, kişinin günün büyük bölümünde derin bir hüzün, içsel boşluk, çaresizlik hissetmesi ve eskiden keyif aldığı hiçbir şeyden zevk alamaması (anhedoni) ile seyreden tıbbi bir durumdur. Sıradan can sıkıntısı birkaç günde geçer; depresyon ise haftalarca sürer ve kişinin sabah yataktan kalkmasını, ailesiyle konuşmasını ve günlük sorumluluklarını yerine getirmesini zorlaştırır.',
+    whatIsNot: 'Depresyon "kafaya takmamakla", "tatile gitmekle" ya da "iradeni zorlamakla" geçmez. Kırık bir bacağı olan birine "iradenle yürü" denilemeyeceği gibi, depresyondaki birine de "iradenle neşelen" denilemez.',
+    symptomsEmotions: [
+      'Sürekli bir hüzün, keder, içsel boşluk ve ağlama hissi',
+      'Hiçbir şeyden zevk alamama (en sevilen yemekler, hobiler veya sohbetler anlamsız gelir)',
+      'Aşırı değersizlik hissi ve geçmişteki küçük hatalar için kendini acımasızca suçlama',
+      'Geleceğe dair yoğun umutsuzluk ("Hiçbir şey asla düzelmeyecek" inancı)'
+    ],
+    symptomsBody: [
+      'Sürekli kronik yorgunluk; sabahları hiç uyumamış gibi tükenmiş uyanma',
+      'Uyku bozukluğu (özellikle sabaha karşı 04:00-05:00 gibi uyanıp tekrar uyuyamama veya aşırı uyuma)',
+      'İştah ve kilo değişiklikleri (yemeden içmeden kesilme ya da tam tersine aşırı yeme)',
+      'Tıbbi bir sebebi bulunamayan baş ağrıları, boyun ve sırt tutulmaları, mide-bağırsak krampları'
+    ],
+    symptomsMind: [
+      'Dikkati toplayamama, okunan bir sayfayı defalarca baştan okuma',
+      'Karar vermede felç olma (en basit gündelik kararları bile verememe)',
+      'Unutkanlık ve zihinsel yavaşlama',
+      'Yaşamın anlamsızlaştığı hissi ve ölüme dair tekrarlayan düşünceler'
+    ],
+    causes: [
+      'Beyin Kimyası: Nöronlar arası iletişimi sağlayan serotonin, noradrenalin ve dopamin ileticilerinin dengesi ve beyin nöroplastisitesinin azalması.',
+      'Genetik Yatkınlık: Ailede benzer öykü bulunması kişinin biyolojik hassasiyetini artırabilir.',
+      'Ağır Yaşam Olayları: Yas, ayrılık, boşanma, iş kaybı, ekonomik kriz ya da çocukluk dönemi travmaları.',
+      'Kronik Beden Hastalıkları: Tiroid bozuklukları, vitamin eksiklikleri (B12, D), kronik ağrılar veya kalp hastalıkları.'
+    ],
+    treatments: {
+      therapy: 'Bilişsel Davranışçı Terapi (BDT): Kişinin kendisi, dünya ve gelecek hakkındaki otomatik olumsuz düşünce kalıplarını fark edip sağlıklı alternatifler geliştirmesine ve davranışsal aktivasyonla hayata dönmesine yardımcı olur.',
+      meds: 'Antidepresan İlaçlar: Beyindeki biyokimyasal dengeyi ve nöral bağları (BDNF) onarır. Kesinlikle uyuşturucu veya bağımlılık yapıcı değildir; kişiyi robotlaştırmaz, tam tersine hastalığın örttüğü kendi doğal canlılığına kavuşturur. Etkisi 2-4 haftada başlar.',
+      lifestyle: 'Düzenli sabah güneşi, sirkadiyen uyku ritmi, her gün 20-30 dakika hafif tempolu yürüyüş ve sosyal izolasyonu kademeli olarak kırmak iyileşmeyi hızlandırır.'
+    },
+    familyGuide: {
+      whatToSay: [
+        '“Senin yanındayım, yalnız değilsin.”',
+        '“Bu bir hastalık, senin suçun ya da iradesizliğin değil.”',
+        '“Nasıl hissettiğini tam olarak anlayamasam da hissettiklerine saygı duyuyorum.”',
+        '“Birlikte bir psikiyatri uzmanına gidelim, ben seni destekleyeceğim.”',
+        '“Bugün canın hiçbir şey yapmak istemiyorsa sadece yanında oturabilirim.”'
+      ],
+      whatNotToSay: [
+        '“Kafaya takma, geçer.” (Hastalığı değersizleştirir ve yalnız hissettirir)',
+        '“Neyin eksik ki? Bak senden daha kötü durumda olanlar var.” (Ağır suçluluk yaratır)',
+        '“Her şey insanın kendi beyninde biter, iradeni topla.” (Biyolojik gerçeği inkar eder)',
+        '“Tatile gidelim, biraz hava al düzelirsin.” (Tatilde de beyin biyokimyası değişmez)'
+      ]
+    },
+    whenToDoctor: 'Belirtileriniz aralıksız 2 haftayı aştıysa, günlük işlerinizi yapmanızı engelliyorsa, sabahları yataktan kalkmak bir dağa tırmanmak gibi geliyorsa veya yaşamdan vazgeçme düşünceleriniz varsa vakit kaybetmeden bir psikiyatri hekimine başvurunuz.',
+    faqs: [
+      {
+        q: 'Depresyon kendi kendine geçer mi?',
+        a: 'Bazen aylar sonra hafifleme görülebilir ancak profesyonel tedavi alınmadığında hastalığın kronikleşme ve tekrarlama (nüks) riski çok yüksektir. Doğru tedavi hem süreci kısaltır hem de beyni kalıcı hasardan korur.'
+      },
+      {
+        q: 'Antidepresanlar insanı uyuşturur mu ya da bağımlılık yapar mı?',
+        a: 'Hayır. Antidepresanlar uyuşturucu değildir ve bağımlılık yapmaz. Doğru dozda kullanıldığında zihni köreltmez; bilakis çökkünlüğü ve zihinsel sisi kaldırarak dikkati ve berraklığı artırır.'
+      },
+      {
+        q: 'İlacımı ne kadar süre kullanmalıyım?',
+        a: 'Belirtiler tamamen düzeldikten sonra dahi beynin onarım sürecini kalıcı kılmak için ilk atakta en az 6 ila 9 ay hekim kontrolünde sürdürüm tedavisi önerilir. Erken bırakmak nüksün en büyük nedenidir.'
+      }
+    ]
+  },
+  anxiety: {
+    key: 'anxiety',
+    slug: 'anxiety',
+    name: 'Yaygın Anksiyete (Kaygı Bozukluğu)',
+    shortTag: 'Anksiyete Nedir?',
+    seoHeading: 'Anksiyete (Kaygı Bozukluğu) Nedir? Belirtileri ve Nasıl Geçer?',
+    warmIntro: 'Anksiyete aslında insanı tehlikelerden koruyan doğal bir alarm mekanizmasıdır. Ancak bu alarm sistemi aşırı hassaslaşıp ortada gerçek bir tehlike yokken bile sürekli “Kötü bir şey olacak!” uyarısı veriyorsa buna Yaygın Anksiyete Bozukluğu denir. Bu bir kuruntu değil, tedavi edilebilir bir otonom sinir sistemi tablosudur.',
+    whatIs: 'Kişinin en az 6 aydır kontrol etmekte zorlandığı; sağlık, aile, para ya da günlük işler hakkında orantısız ve yıpratıcı bir endişe hali yaşamasıdır. Zihin sürekli en kötü senaryoları (felaket senaryoları) üretir ve beden sanki her an bir tehditle savaşacakmış gibi gergin bekler.',
+    whatIsNot: 'Anksiyete “evhamlılık” ya da “boş yere dert aramak” değildir. Beyindeki amigdala (alarm radarı) bölgesinin susturulamayan bir yangın dedektörü gibi aşırı aktif çalışmasıdır.',
+    symptomsEmotions: [
+      'Günün büyük bölümünde içsel huzursuzluk ve “tetikte olma” hissi',
+      'Endişeleri ve felaket senaryolarını bir türlü durduramama',
+      'Tahammülsüzlük, çabuk parlama veya kolayca irkilme',
+      'Belirsizliğe hiç dayanamama (her şeyin garantisini arama)'
+    ],
+    symptomsBody: [
+      'Sürekli boyun, omuz ve sırt kaslarında gerginlik ve ağrılar',
+      'Göğüste daralma hissi, nefes açlığı ve kalp çarpıntısı',
+      'Mide bulantısı, karın ağrısı veya huzursuz bağırsak (IBS)',
+      'Uykuya dalarken zihnin susmaması ve çene sıkma (bruksizm)'
+    ],
+    symptomsMind: [
+      'Zihnin birden boşalması veya dikkatini toparlayamama',
+      'Sürekli en kötü ihtimali düşünme döngüsü',
+      'Olayları kontrol etme ihtiyacı ve aşırı plan yapma'
+    ],
+    causes: [
+      'Biyolojik Yatkınlık: Beyindeki GABA ve serotonin reseptörlerinin sinirsel uyarımı yatıştırmada yetersiz kalması.',
+      'Çocukluk Dönemi Güvensizliği: Öngörülemeyen veya aşırı kaygılı aile ortamında büyümek.',
+      'Kronik Günlük Stres: Yoğun iş temposu, ekonomik belirsizlik ve tükenmişlik.'
+    ],
+    treatments: {
+      therapy: 'Bilişsel Davranışçı Terapi (özellikle Belirsizliğe Tahammül Çalışmaları): Zihnin ürettiği felaket senaryolarını gerçekçi delillerle sorgulamayı ve bedensel kaygıyı yatıştırma egzersizlerini öğretir.',
+      meds: 'SSRI / SNRI grubu tedaviler: Beynin alarm merkezinin aşırı duyarlılığını sakinleştirir. Bağımlılık yapmaz.',
+      lifestyle: 'Kafein ve enerji içeceklerini sınırlandırmak, diyafram nefesi ve ilerleyici kas gevşetme egzersizleri otonom sinir sistemini dengeler.'
+    },
+    familyGuide: {
+      whatToSay: [
+        '“Endişelendiğini görüyorum, şu an yanındayım ve güvendesin.”',
+        '“Birlikte derin bir nefes alalım, acelemiz yok.”',
+        '“Zihninin sana en kötüyü düşündürdüğünü biliyorum, gel gerçekçi ihtimalleri konuşalım.”'
+      ],
+      whatNotToSay: [
+        '“Boşuna büyütüyorsun, ne var bunda dert edecek?”',
+        '“Sakin ol desene kendine!” (Kaygı yaşayan birine sakin ol demek kaygıyı ikiye katlar)'
+      ]
+    },
+    whenToDoctor: 'Kaygılarınız uyku kalitenizi bozuyorsa, kas ağrıları ve mide problemleri yapıyorsa ve gününüzün çoğunu endişeyle geçiriyorsanız yardım alınız.',
+    faqs: [
+      {
+        q: 'Anksiyete kalp krizine ya da felce yol açar mı?',
+        a: 'Hayır. Anksiyete çarpıntı ve göğüs sıkışması yapsa da doğrudan kalbi durdurmaz veya damar tıkamaz. Bedensel bir tehlike yaratmaz.'
+      },
+      {
+        q: 'Kaygıyla yaşamak zorunda mıyım?',
+        a: 'Kesinlikle hayır. Anksiyete bozukluğu psikiyatride tedavisi en yüz güldürücü durumlardan biridir; terapi ve gerekirse ilaçla hayat kalitesi tamamen geri kazanılır.'
+      }
+    ]
+  },
+  panic: {
+    key: 'panic',
+    slug: 'panic',
+    name: 'Panik Atak & Panik Bozukluk',
+    shortTag: 'Panik Atak Nedir?',
+    seoHeading: 'Panik Atak Nedir? Belirtileri ve Kalp Krizinden Farkı',
+    warmIntro: 'Panik atak o kadar şiddetli hissedilir ki kişiler sıklıkla kalp krizi geçirdiğini, boğulduğunu ya da aklını kaybetmek üzere olduğunu düşünür. Ancak kritik tıbbi gerçek şudur: Panik atak ne kadar korkutucu olursa olsun kesinlikle ölümcül değildir, kalbi durdurmaz ve aklı kaybettirmez. Bu sadece sempatik sinir sisteminin yanlış bir yangın alarmıdır.',
+    whatIs: 'Aniden başlayan, dakikalar içinde doruk noktasına ulaşan, yoğun bir dehşet hissi, göğüs sıkışması, kalp çarpıntısı ve nefes darlığı ile seyreden epizodik bir tablodur. Kişi acil servise koşar ancak yapılan EKG ve tahliller tamamen temiz çıkar.',
+    whatIsNot: 'Panik atak kalp krizi, beyin kanaması ya da delirme belirtisi değildir. Bedende bir yangın olmadığı halde duman dedektörünün çalması gibidir.',
+    symptomsEmotions: [
+      'Yoğun ölüm korkusu (“Ölüyorum / kalp krizi geçiriyorum”)',
+      'Kontrolünü kaybetme veya çıldırma korkusu',
+      'Kendine yabancılaşma (depersonalizasyon) ya da ortamın rüya gibi gerçekdışı gelmesi (derealizasyon)'
+    ],
+    symptomsBody: [
+      'Kalbin göğüsten fırlayacakmış gibi hızlı ve sert atması (taşikardi)',
+      'Nefes alamama, boğazda tıkanma ve hava açlığı hissi',
+      'Göğüste baskı, batma veya yanma hissi',
+      'Ellerde, kollarda veya dudaklarda uyuşma ve karıncalanma',
+      'Baş dönmesi, sersemlik ve bayılacak gibi olma hissi'
+    ],
+    symptomsMind: [
+      '“Ya yine olursa?” korkusuyla evden yalnız çıkamama (beklenti anksiyetesi)',
+      'Hastanelere, acil servislere ya da kaçması zor kalabalık yerlere girmekten kaçınma (Agorafobi)'
+    ],
+    causes: [
+      'Otonom Sinir Sistemi Boşalması: Sempatik sinir sisteminin "Savaş ya da Kaç" tepkisinin sebepsiz yere tetiklenmesi.',
+      'Bedensel Duyumları Felaketleştirme: Normal bir kalp atışı hızlanmasını "kalp krizi geçiriyorum" şeklinde yanlış yorumlama.',
+      'Ağır Stres veya Uykusuzluk: Fazla kafein, uykusuzluk veya yoğun stres dönemlerinde eşiğin düşmesi.'
+    ],
+    treatments: {
+      therapy: 'Panik Odaklı BDT: Bedensel duyumların tehlikesiz olduğunu öğretir; nefes kontrolü ve kaçınılan yerlere kademeli maruz bırakma (exposure) ile atak döngüsünü tamamen kırar.',
+      meds: 'SSRI / SNRI tedavisi: Beynin panik eşiğini yükselterek atakların frekansını ve şiddetini sıfırlar.',
+      lifestyle: 'Atak geldiğinde 4 saniye burundan nefes alıp 6 saniye yavaşça ağızdan vermek sempatik sistemi yatıştırır.'
+    },
+    familyGuide: {
+      whatToSay: [
+        '“Bu bir panik atak, kalbin sağlıklı ve tehlikede değilsin.”',
+        '“En fazla 10-15 dakika sürecek ve bedeninin alarmı yatışacak, yanındayım.”',
+        '“Nefesini yavaşça ver, ayaklarını yere bas ve benim sesime odaklan.”'
+      ],
+      whatNotToSay: [
+        '“Yine mi numara yapıyorsun?”',
+        '“Hemen acile koşalım bir şeyin var!” (Kişinin panik inancını pekiştirir)'
+      ]
+    },
+    whenToDoctor: 'İlk kez yaşanıyorsa organik kalp hastalığını dışlamak için acil kardiyoloji kontrolü önemlidir; kalp temiz çıktığı halde tekrarlıyorsa doğrudan psikiyatriye başvurulmalıdır.',
+    faqs: [
+      {
+        q: 'Panik atak ne kadar sürer?',
+        a: 'Genellikle 10 ila 20 dakika içinde fizyolojik olarak doruğa ulaşıp kendiliğinden yatışır. Beden sonsuza kadar o alarm durumunda kalamaz.'
+      },
+      {
+        q: 'Panik ataktan ölen kimse var mıdır?',
+        a: 'Tıp tarihinde sadece panik atak geçirdiği için ölen veya kalbi duran tek bir vaka bile yoktur.'
+      }
+    ]
+  },
+  bipolar: {
+    key: 'bipolar',
+    slug: 'bipolar',
+    name: 'Bipolar Bozukluk (İki Uçlu Duygudurum)',
+    shortTag: 'Bipolar Nedir?',
+    seoHeading: 'Bipolar Bozukluk Nedir? Evreleri, Belirtileri ve Tedavisi',
+    warmIntro: 'Bipolar bozukluk, kişinin duygudurumunun, enerjisinin ve aktivitesinin taştığı dönemler (Mani/Hipomani) ile derin bir çökkünlük (Depresyon) dönemleri arasında dalgalandığı biyolojik bir sağlık tablosudur. Doğru koruyucu tedavi ile bireyler tamamen sağlıklı, üretken ve dengeli bir yaşam sürerler.',
+    whatIs: 'Kişi mani döneminde günlerce sadece 2-3 saat uyuyup enerjik hisseder, düşünceleri yarışır, aşırı para harcayabilir veya büyük projelere girişebilir. Depresif dönemde ise yataktan çıkamayacak kadar yorgun, moralsiz ve içine kapanık hale gelir.',
+    whatIsNot: 'Bipolar bozukluk gün içinde aniden bir gülüp bir ağlamak (ani mizaç değişimi) değildir. Ataklar genellikle haftalar veya aylar sürer ve biyolojik sirkadiyen ritimlerle ilişkilidir.',
+    symptomsEmotions: [
+      'Mani Dönemi: Aşırı coşku, öfori, büyüklük fikirleri ya da aşırı öfke ve tahammülsüzlük',
+      'Depresyon Dönemi: Derin keder, hiçbir şeyden tat alamama, boşluk hissi ve ağlama krizleri'
+    ],
+    symptomsBody: [
+      'Mani Dönemi: Uyku ihtiyacında dramatik azalma (Günde 2 saat uyuyup hiç yorulmama)',
+      'Mani Dönemi: Çok hızlı ve kesintisiz konuşma, yerinde duramama',
+      'Depresyon Dönemi: Sürekli uyuma isteği ya da uyuyamama, aşırı bitkinlik'
+    ],
+    symptomsMind: [
+      'Mani Dönemi: Fikirlerin zihinde yarışması, aşırı riskli kararlar (büyük borçlar, riskli yatırımlar)',
+      'Depresyon Dönemi: Düşüncelerin yavaşlaması, karar verememe ve derin umutsuzluk'
+    ],
+    causes: [
+      'Genetik Yatkınlık: Psikiyatride genetik geçişi en yüksek tablolardan biridir.',
+      'Nörobiyoloji ve Sirkadiyen Saat: Beynin biyolojik saati ve nörotransmitter regülasyonundaki hassasiyet. Uykusuzluk mani atağını tetikleyebilir.'
+    ],
+    treatments: {
+      therapy: 'Psikoeğitim & Sosyal Ritim Terapisi: Hastaya ve ailesine erken atak işaretlerini tanımayı ve düzenli uyku ritmini korumayı öğretir.',
+      meds: 'Duygudurum Dengeleyiciler (Lityum vb.) ve yeni nesil tedaviler: Atakları tamamen önlemenin ve dengede kalmanın altın standardıdır.',
+      lifestyle: 'En kritik kural: Her gün aynı saatte yatıp aynı saatte kalkmak; uyku düzenini asla bozmamak.'
+    },
+    familyGuide: {
+      whatToSay: [
+        '“İlacını düzenli aldığın sürece hayatının kontrolü senin elinde, yanındayız.”',
+        '“Uyku saatlerinin bozulduğunu fark ettim, gel bir hekimimizle konuşalım.”'
+      ],
+      whatNotToSay: [
+        '“Biraz moralin düzelince hemen havalandın.” (Hastalık belirtisiyle dalga geçmeyin)',
+        '“İyileştin artık ilacı bırakabilirsin.” (En tehlikeli tavsiyedir, yeni bir maniyi tetikler)'
+      ]
+    },
+    whenToDoctor: 'Uyku ihtiyacında ani azalma, çok hızlı konuşma, riskli harcamalar veya derin çökkünlük fark edildiğinde hemen psikiyatri uzmanına başvurulmalıdır.',
+    faqs: [
+      {
+        q: 'Bipolar bireyler evlenebilir, çocuk sahibi olabilir mi?',
+        a: 'Evet. Düzenli hekim takibi ve koruyucu tedavi ile bipolar bireyler mutlu bir aile kurabilir, kariyerlerinde son derece başarılı olabilirler.'
+      }
+    ]
+  },
+  ocd: {
+    key: 'ocd',
+    slug: 'ocd',
+    name: 'Obsesif Kompulsif Bozukluk (OKB & Takıntı)',
+    shortTag: 'OKB Nedir?',
+    seoHeading: 'OKB (Obsesif Kompulsif Bozukluk) Nedir? Takıntılar Nasıl Geçer?',
+    warmIntro: 'OKB, kişinin aklına iradesi dışında gelen rahatsız edici düşünceler (obsesyonlar) ve bu düşüncelerin yarattığı yoğun sıkıntıyı dindirmek için yaptığı tekrarlayıcı davranışlardır (kompulsiyonlar). Kişi bu düşüncelerin mantıksız olduğunu bilir ama durduramaz. Bu bir karakter kusuru değil, beynin filtreleme sistemindeki bir aksamadır.',
+    whatIs: 'Örneğin; ellerin mikroplu olduğu takıntısıyla saatlerce el yıkamak, kapının kilitli olduğundan emin olamayıp 10 kere kontrol etmek ya da zihne gelen dini/cinsel rahatsız edici düşünceleri içinden sayılar sayarak savuşturmaya çalışmak tipik OKB örnekleridir.',
+    whatIsNot: 'OKB sıradan bir titizlik ya da düzen merakı değildir. Kişiye saatlerce acı çektiren ve günlük yaşamını felç eden bir kaygı tablosudur.',
+    symptomsEmotions: [
+      'İstenmeyen bir düşünce akla geldiğinde duyulan yoğun suçluluk ve panik hissi',
+      'Bir şeylerin eksik, kirli ya da tam olmadığına dair dayanılmaz iç sıkıntısı'
+    ],
+    symptomsBody: [
+      'Aşırı el yıkamaktan tahriş olmuş ve kanayan eller',
+      'Kontrol etmekten ve ritüelleri tekrarlamaktan kaynaklanan fiziksel tükenmişlik'
+    ],
+    symptomsMind: [
+      'Bulaşma ve kirlenme takıntısı (kapı kollarına, paralara dokunamama)',
+      'Kuşku takıntısı (ocağı, ütüyü, kapıyı defalarca kontrol etme)',
+      'Simetri ve düzen takıntısı',
+      'Zihinsel ritüeller (içinden dua tekrarlama, kötü kelimeleri iyi kelimelerle iptal etme)'
+    ],
+    causes: [
+      'Beyindeki Striatum ve Ön Beyin Devresi (CSTC): Önemsiz düşünceleri filtreleyen beyin filtresinin takılı kalması.',
+      'Serotonin İletimindeki Dengesizlikler ve genetik faktörler.'
+    ],
+    treatments: {
+      therapy: 'Maruz Bırakma ve Tepki Önleme (ERP): OKB tedavisinde kanıtlanmış en güçlü psikoterapi yöntemidir; kişiye kaygıyla ritüel yapmadan kalabilmeyi öğretir.',
+      meds: 'Serotonin geri-alım inhibitörleri (SSRI) yüksek dozlarda beyin devresini rahatlatır.',
+      lifestyle: 'Ritüelleri ertelemeyi denemek (örneğin el yıkamayı 5 dakika geciktirmek).'
+    },
+    familyGuide: {
+      whatToSay: [
+        '“Takıntının sana acı verdiğini biliyorum, bu senin karakterin değil bir hastalık.”',
+        '“Sana kapının kilitli olduğunu 10 kere teyit etmem takıntını büyütüyor, gel birlikte terapistimizin önerisine uyalım.”'
+      ],
+      whatNotToSay: [
+        '“Yıkama şu elini, saçmalama!” (Kişi zaten saçma olduğunu bilir ama durduramaz)',
+        'Ritüellere ortak olmak (onun yerine kapıları kontrol etmek OKB\'yi besler)'
+      ]
+    },
+    whenToDoctor: 'Takıntılar ve ritüeller günde 1 saatten fazla vaktinizi alıyorsa ve hayatınızı kısıtlıyorsa mutlaka uzmana danışınız.',
+    faqs: [
+      {
+        q: 'Aklıma gelen kötü düşünceler benim kötü bir insan olduğumu mu gösterir?',
+        a: 'Kesinlikle hayır! OKB zihni en çok korktuğunuz ve en değer verdiğiniz şeylerle tehdit eder. Bu düşünceler sizin gerçek arzularınız değil, beynin ürettiği parazit sinyallerdir.'
+      }
+    ]
+  },
+  adhd: {
+    key: 'adhd',
+    slug: 'adhd',
+    name: 'Yetişkin DEHB (Dikkat Eksikliği ve Hiperaktivite)',
+    shortTag: 'Yetişkin DEHB Nedir?',
+    seoHeading: 'Yetişkin DEHB Nedir? Belirtileri ve Tanı Yolları',
+    warmIntro: 'Yetişkin DEHB bir tembellik, disiplinsizlik ya da zeka eksikliği değildir. Beynin ön bölgesinde odaklanmayı, plan yapmayı ve motivasyonu yöneten dopamin sinyallerindeki biyolojik yetersizliktir. Kişi bir işe başlamakta devasa bir zihinsel felç yaşar ama ilgi duyduğu bir alanda saatlerce odaklanabilir (hiperfokus).',
+    whatIs: 'Çocukluktan itibaren süregelen; işleri sürekli son dakikaya erteleme, zamanın nasıl geçtiğini tahmin edememe (zaman körlüğü), eşyaları sürekli kaybetme ve içsel huzursuzlukla seyreden nörogelişimsel bir tablodur.',
+    whatIsNot: 'DEHB sadece "çocukların yaramazlığı" değildir; yetişkinlerin kariyer, evlilik ve günlük düzenlerinde büyük kayıplara yol açan gerçek bir durumdur.',
+    symptomsEmotions: [
+      'Sürekli bir yetersizlik hissi ve potansiyelini hayata geçirememe hayal kırıklığı',
+      'Duygusal iniş çıkışlar ve çabuk hayal kırıklığına uğrama (Rejection Sensitive Dysphoria)'
+    ],
+    symptomsBody: [
+      'Yerinde duramama, sürekli ayak sallama ya da parmaklarla ritim tutma',
+      'İçsel motorun hiç durmadan çalıştığı hissi'
+    ],
+    symptomsMind: [
+      'Kronik erteleme (procrastination) ve işlere başlamada felç olma',
+      'Zaman körlüğü (işlerin ne kadar süreceğini hesaplayamama, sürekli randevulara geç kalma)',
+      'Sık sık telefon, anahtar, cüzdan kaybetme',
+      'Birini dinlerken zihnin uçup gitmesi ve önemli detayları kaçırma'
+    ],
+    causes: [
+      'Prefrontal Korteks Dopamin Yetersizliği: Beynin ödül ve odaklanma mekanizmasındaki genetik temelli sinyal düşüklüğü.'
+    ],
+    treatments: {
+      therapy: 'DEHB Koçluğu ve BDT: Zaman yönetimi, ajanda kullanımı, görevleri küçük parçalara bölme stratejileri.',
+      meds: 'Psikiyatrist kontrolünde verilen stimülan ve noradrenerjik ilaçlar beyindeki odaklanma kimyasını dengeleyerek olağanüstü verim artışı sağlar.',
+      lifestyle: 'Çalışma alanındaki görsel dağınıklığı kaldırmak, Pomodoro tekniği (25 dk odaklanma, 5 dk mola) ve düzenli kardiyo egzersizleri dopamin salınımını destekler.'
+    },
+    familyGuide: {
+      whatToSay: [
+        '“Bunu beni umursamadığın için unutmadığını biliyorum.”',
+        '“İşleri küçük parçalara bölelim, ilk adımı birlikte atalım.”'
+      ],
+      whatNotToSay: [
+        '“Biraz kafanı versen her şeyi yaparsın ama tembelsin!”',
+        '“Neden herkes gibi düzenli olamıyorsun?”'
+      ]
+    },
+    whenToDoctor: 'Çocukluğunuzdan beri süregelen dikkat dağınıklığı ve erteleme iş veya evlilik hayatınızı baltalıyorsa psikiyatri uzmanına danışınız.',
+    faqs: [
+      {
+        q: 'DEHB ilaçları bağımlılık yapar mı?',
+        a: 'Uzman psikiyatrist takibinde uygun dozda kullanıldığında bağımlılık yapmaz; aksine DEHB\'li bireylerin madde ve sigara bağımlılığına yönelmesini engeller.'
+      }
+    ]
+  },
+  ptsd: {
+    key: 'ptsd',
+    slug: 'ptsd',
+    name: 'Travma Sonrası Stres Bozukluğu (TSSB)',
+    shortTag: 'Travma (TSSB) Nedir?',
+    seoHeading: 'Travma Sonrası Stres Bozukluğu (TSSB) Nedir? Belirtileri ve Tedavisi',
+    warmIntro: 'Ağır bir kaza, deprem, afet, fiziksel şiddet veya kayıp sonrası zihin olayı geride bırakamayabilir. TSSB\'de travmatik anı beyinde "geçmişte kalmış bir anı" olarak arşivlenemez; sanki olay her an yeniden yaşanıyormuş gibi bedende dehşet hissi uyandırır. Bu durum iyileşebilen bir travma tablosudur.',
+    whatIs: 'Olay anının zihne istemsizce hücum etmesi (flashback), kabuslar, travmayı hatırlatan mekanlardan kaçınma ve sürekli tetikte olma haliyle seyreden nöropsikiyatrik bir durumdur.',
+    whatIsNot: 'TSSB "unutamamaktan" ibaret değildir; beynin hafıza merkezi olan Hipokampus ile alarm merkezi Amigdala arasındaki iletişimin kopmasıdır.',
+    symptomsEmotions: [
+      'Duygusal hissizleşme, kimseye sevgi hissedememe',
+      'Geleceğe dair plan yapamama ve derin bir güvensizlik hissi'
+    ],
+    symptomsBody: [
+      'Ani seslerde veya beklenmedik durumlarda yerinden sıçrama (aşırı irkilme)',
+      'Geceleri ter içinde kabuslarla uyanma ve uykuya dalamama'
+    ],
+    symptomsMind: [
+      'Flashback: Olay sanki şu an tekrar yaşanıyormuş gibi hissetme',
+      'Olayı hatırlatan kişilerden, sokaklardan ya da konuşmalardan yoğun kaçınma'
+    ],
+    causes: [
+      'Amigdala-Hipokampus Aşırı Yüklenmesi: Beynin travma anındaki dehşet nedeniyle olayı normal hafıza kütüphanesine yerleştirememesi.'
+    ],
+    treatments: {
+      therapy: 'EMDR (Göz Hareketleriyle Duyarsızlaştırma) ve Travma Odaklı BDT: Travmatik anının güvenli şekilde yeniden işlenip güvenli arşive kaldırılmasını sağlar.',
+      meds: 'Yoğun anksiyete, kabus ve çökkünlüğü yatıştırmak için hekim kontrolünde ilaç tedavisi.',
+      lifestyle: 'Topraklama teknikleri (5-4-3-2-1 duyusal farkındalık egzersizi), güvenli ortam oluşturma ve destekleyici sosyal çevre.'
+    },
+    familyGuide: {
+      whatToSay: [
+        '“Olay geçti, şu an benimlesin ve güvendesin.”',
+        '“Konuşmak istediğinde buradayım, anlatmak istemezsen de seni zorlamayacağım.”'
+      ],
+      whatNotToSay: [
+        '“Üzerinden aylar geçti, artık unutmalısın.”',
+        '“Sürekli bunu konuşarak hayatı kendine zindan ediyorsun.”'
+      ]
+    },
+    whenToDoctor: 'Olayın üzerinden 1 ay geçmesine rağmen kabuslar ve irkilmeler devam ediyorsa travma uzmanı bir hekime başvurulmalıdır.',
+    faqs: [
+      {
+        q: 'EMDR terapisi nasıl etki eder?',
+        a: 'EMDR, iki yönlü göz hareketleri veya dokunsal uyarımlarla beynin travmatik anıyı işleme mekanizmasını yeniden aktive eder; anı silinmez ama artık acı vermeyen normal bir geçmiş anısına dönüşür.'
+      }
+    ]
+  }
+};
+
 export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
-  onSwitchToProfessional
+  onSwitchToProfessional,
+  initialTarget
 }) => {
-  // 5 Primary Formal Tabs:
-  // 1. psychiatric_info (Unified: 50 Bilgi, Hastalıklar, Mitler & Gerçekler, TPD & APA Kanıtları)
-  // 2. family_guide (Aile & Yakınlar Danışma Rehberi - Empatik İletişim, 4 Kriz Algoritması, Google SSS)
-  // 3. meds_faq (İlaçlar SSS & Farmakoloji)
-  // 4. prep_visit (Hekim Görüşmesine Hazırlık)
-  // 5. emergencies (Acil Hatlar: 112, 182, YEDAM)
-  const [activeTab, setActiveTab] = useState<
-    'psychiatric_info' | 'family_guide' | 'meds_faq' | 'prep_visit' | 'emergencies'
-  >('psychiatric_info');
+  // 4 Main Tabs:
+  // 1. disorders -> "Hastalıklar & Kılavuzlar"
+  // 2. approaches_info -> "50 Önemli Gerçek & Mitler"
+  // 3. meds_faq -> "İlaçlar Sıkça Sorulan Sorular"
+  // 4. emergencies -> "Acil Durumlar (112)"
+  const getInitialTab = (target?: string): 'disorders' | 'approaches_info' | 'meds_faq' | 'emergencies' => {
+    if (!target || target === 'hastaliklar' || target === 'disorders') return 'disorders';
+    if (target === 'yaklasimlar-ve-bilgiler' || target === 'yaklasimlar_bilgiler') return 'approaches_info';
+    if (target === 'ilaclar-sss' || target === 'ilaclar_sss') return 'meds_faq';
+    if (target === 'acil-durumlar' || target === 'acil_durumlar') return 'emergencies';
+    return 'disorders';
+  };
 
-  // Sub-tab inside the unified "Psikiyatri Bilgileri & Kanıtlar" section
-  const [infoSubTab, setInfoSubTab] = useState<'facts' | 'disorders' | 'myths' | 'quotes'>('facts');
+  const getInitialDisorderKey = (target?: string): DisorderKey => {
+    if (!target) return 'depression';
+    const clean = target.toLowerCase();
+    if (clean === 'depression' || clean === 'depresyon') return 'depression';
+    if (clean === 'anxiety' || clean === 'anksiyete' || clean === 'yab') return 'anxiety';
+    if (clean === 'panic' || clean === 'panik' || clean === 'panik-atak') return 'panic';
+    if (clean === 'bipolar') return 'bipolar';
+    if (clean === 'ocd' || clean === 'okb') return 'ocd';
+    if (clean === 'adhd' || clean === 'dehb') return 'adhd';
+    if (clean === 'ptsd' || clean === 'travma' || clean === 'tssb') return 'ptsd';
+    return 'depression';
+  };
 
-  const [copiedQuoteId, setCopiedQuoteId] = useState<string | null>(null);
-  const [copiedQuestions, setCopiedQuestions] = useState(false);
-  const [expandedMyth, setExpandedMyth] = useState<number | null>(0);
-  const [quoteFilter, setQuoteFilter] = useState<'all' | 'tpd' | 'apa' | 'meds' | 'therapy'>('all');
-  const [selectedDisorderKey, setSelectedDisorderKey] = useState<
-    'depression' | 'anxiety' | 'panic' | 'bipolar' | 'ocd' | 'adhd' | 'ptsd'
-  >('depression');
+  const [activeTab, setActiveTab] = useState<'disorders' | 'approaches_info' | 'meds_faq' | 'emergencies'>(() =>
+    getInitialTab(initialTarget)
+  );
+  const [selectedDisorder, setSelectedDisorder] = useState<DisorderKey>(() =>
+    getInitialDisorderKey(initialTarget)
+  );
 
-  // Evidence-based Quotes from Türkiye Psikiyatri Derneği (TPD) & American Psychiatric Association (APA)
-  const clinicalQuotes = [
-    {
-      id: 'tpd-1',
-      org: 'TPD',
-      orgTitle: 'Türkiye Psikiyatri Derneği',
-      source: 'TPD Depresyon Tedavi Rehberi & Klinik Bilgilendirme',
-      topic: 'İlaçlar & Bağımlılık Miti',
-      category: 'meds',
-      badge: 'Resmi Klinik İlke',
-      quote: 'Psikiyatri hekimi kontrolünde reçete edilen antidepresan ve duygudurum dengeleyici ilaçlar kesinlikle uyuşturucu ya da bağımlılık yapıcı değildir. Bu ilaçlar kişinin iradesini elinden almaz veya kişiliğini değiştirmez; aksine hastalığın yarattığı biyokimyasal dengesizliği onararak kişinin kendi sağlıklı potansiyeline dönmesini sağlar.',
-      implication: 'Hekim önerisiyle ilaç kullanmaktan çekinmeyin; ilaçlar bağımlılık yapmaz, beynin iyileşme mekanizmasını destekler.'
-    },
-    {
-      id: 'apa-1',
-      org: 'APA',
-      orgTitle: 'American Psychiatric Association',
-      source: 'APA Clinical Practice Guideline for MDD (American Psychiatric Association)',
-      topic: 'Tedaviye Yanıt ve İyileşme Hedefi',
-      category: 'apa',
-      badge: 'Altın Standart Rehber',
-      quote: 'Depresyon, psikiyatride en yüksek tedavi başarısına sahip tıbbi rahatsızlıklardan biridir. Doğru tanı ve kanıta dayalı kılavuz tedavileriyle hastaların %80 ila %90\'ı zaman içinde tedaviye belirgin ve kalıcı yanıt verir. Nihai amaç yalnızca semptomların hafiflemesi değil; tam düzelme (remisyon) ve eski yaşam kalitesine kavuşmaktır.',
-      implication: 'Umutsuzluk hissi hastalığın bir semptomudur; bilimsel tedaviye başvurulduğunda iyileşme oranı son derece yüksektir.'
-    },
-    {
-      id: 'tpd-2',
-      org: 'TPD',
-      orgTitle: 'Türkiye Psikiyatri Derneği',
-      source: 'TPD Ruhsal Bozukluklar ve Biyopsikososyal Yaklaşım Bildirgesi',
-      topic: 'İrade Yanılgısı ve Tıbbi Köken',
-      category: 'tpd',
-      badge: 'Konsensüs Raporu',
-      quote: 'Ruhsal bozukluklar bir karakter zayıflığı, inanç eksikliği veya irade yetersizliği değildir. Tıpkı diyabet veya hipertansiyon gibi; genetik yatkınlık, beyin nörokimyası ve çevresel stres faktörlerinin etkileşimi sonucu ortaya çıkan gerçek ve tıbbi hastalıklardır. \'İradeyle geçer\' demek, kırık bir bacağa \'iradenle yürü\' demekle farksızdır.',
-      implication: 'Kendinizi ya da bir yakınınızı suçlamayın. Profesyonel yardım aramak zayıflık değil, bilinçli bir adımdır.'
-    },
-    {
-      id: 'apa-2',
-      org: 'APA',
-      orgTitle: 'American Psychiatric Association',
-      source: 'APA Practice Guidelines & Diagnostic and Statistical Manual (DSM-5-TR)',
-      topic: 'Psikoterapi vs. İlaç Entegrasyonu',
-      category: 'therapy',
-      badge: 'Kanıt Kanıtı (Level 1A)',
-      quote: 'Hafif ve orta düzey depresyon ile anksiyete bozukluklarında kanıta dayalı psikoterapi (özellikle Bilişsel Davranışçı Terapi - BDT) ve farmakoterapi tek başlarına benzer etkinlik düzeyine sahiptir. Ancak orta-ağır şiddetteki tablolarda, bipolar bozuklukta ve yineleyici durumlarda ilaç tedavisi ile psikoterapinin kombine edilmesi nüks oranını en aza indiren en etkili yöntemdir.',
-      implication: 'Hekiminiz hem ilaç hem de terapi öneriyorsa, ikisi birbirini tamamlayan güçlü bilimsel ortaklardır.'
-    },
-    {
-      id: 'tpd-3',
-      org: 'TPD',
-      orgTitle: 'Türkiye Psikiyatri Derneği',
-      source: 'TPD Depresyon ve Anksiyete Çalışma Birimi',
-      topic: 'Koruyucu Tedavi Süresi ve Nüksün Önlenmesi',
-      category: 'meds',
-      badge: 'Klinik Kılavuz Kuralı',
-      quote: 'Depresyon belirtileri tamamen düzeldikten sonra dahi, beynin nöroplastisite ve reseptör dengesini kalıcı hale getirmek için ilk atakta en az 6 ila 9 ay koruyucu tedaviye devam edilmelidir. İyileşir iyileşmez ilacı hekime sormadan bırakmak, hastalığın 1 yıl içinde nüksetme (tekrarlama) riskini 4 katına çıkarmaktadır.',
-      implication: 'İyi hissetseniz dahi ilacı hekiminizle planlamadan birden kesmeyiniz; nüksü önleyen süreç koruyucu fazdır.'
-    },
-    {
-      id: 'apa-3',
-      org: 'APA',
-      orgTitle: 'American Psychiatric Association',
-      source: 'APA Patient Guidance on Panic Disorder & Anxiety',
-      topic: 'Panik Atak ve Bedenin Acil Alarmı',
-      category: 'apa',
-      badge: 'Klinik Açıklama',
-      quote: 'Panik atak sırasında yaşanan göğüs sıkışması, çarpıntı ve hava açlığı; bedenin otonom sempatik sinir sisteminin \'savaş ya da kaç\' mekanizmasının yanlış alarm vermesidir. Bu tablo son derece dehşet verici hissettirse de doğrudan kalbi durdurmaz, felç yapmaz veya akıl sağlığını kaybettirmez. Birkaç dakika içinde tepe noktasına ulaşıp kendiliğinden yatışır.',
-      implication: 'Panik atak anında bedeninizin tehlikede olmadığını, yanlış bir biyolojik alarm çaldığını hatırlayın.'
-    },
-    {
-      id: 'tpd-4',
-      org: 'TPD',
-      orgTitle: 'Türkiye Psikiyatri Derneği',
-      source: 'TPD Damgalamayla Mücadele ve İnsan Hakları Komisyonu',
-      topic: 'Damgalanma (Stigma) ve Yardım Arama',
-      category: 'tpd',
-      badge: 'Etik & Hak Bildirgesi',
-      quote: 'Toplumdaki önyargılar ve yanlış tabular, ruhsal sıkıntı yaşayan bireylerin uzman hekime başvurmasını ortalama 2 ila 8 yıl geciktirmektedir. Psikiyatrik yardım almak temel bir sağlık hakkıdır ve tıbbi mahremiyet yasalar ve hekimlik meslek etiği kurallarıyla güvence altındadır.',
-      implication: 'Ruh sağlığı sorunları gizlenmesi gereken bir ayıp değildir; her 4 kişiden biri hayatında bu süreci yaşamaktadır.'
-    },
-    {
-      id: 'apa-4',
-      org: 'APA',
-      orgTitle: 'American Psychiatric Association',
-      source: 'APA Practice Guideline for Bipolar Disorder & Mood Stabilizers',
-      topic: 'Bipolar Bozuklukta Koruyucu Tedavi',
-      category: 'apa',
-      badge: 'Uzlaşı Raporu',
-      quote: 'Bipolar bozuklukta duygudurum dengeleyiciler (örneğin Lityum, Valproat veya yeni nesil atipik antipsikotikler) hem mani hem de depresyon ataklarını önlemede uluslararası kılavuzların altın standardıdır. Düzenli hekim takibi ve düzenli uyku ritmi ile hastalar tamamen işlevsel, üretken ve dengeli bir yaşam sürdürebilir.',
-      implication: 'Bipolar bozukluk kontrol edilebilir biyolojik bir durumdur; koruyucu tedavi ile ataklar tamamen durdurulabilir.'
+  const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
+  const [expandedMythIndex, setExpandedMythIndex] = useState<number | null>(0);
+
+  useEffect(() => {
+    if (initialTarget) {
+      setActiveTab(getInitialTab(initialTarget));
+      if (initialTarget !== 'hastaliklar' && initialTarget !== 'disorders') {
+        setSelectedDisorder(getInitialDisorderKey(initialTarget));
+      }
     }
-  ];
+  }, [initialTarget]);
 
-  // Myths vs Evidence Truths
+  const handleSelectTab = (tab: 'disorders' | 'approaches_info' | 'meds_faq' | 'emergencies') => {
+    setActiveTab(tab);
+    let target = 'hastaliklar';
+    if (tab === 'disorders') target = selectedDisorder;
+    else if (tab === 'approaches_info') target = 'yaklasimlar-ve-bilgiler';
+    else if (tab === 'meds_faq') target = 'ilaclar-sss';
+    else if (tab === 'emergencies') target = 'acil-durumlar';
+
+    const route: RouteState = { portal: 'patient', targetId: target };
+    updateRouteUrl(route, true);
+    syncSeoMetadata(route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectDisorder = (key: DisorderKey) => {
+    setSelectedDisorder(key);
+    const route: RouteState = { portal: 'patient', targetId: key };
+    updateRouteUrl(route, true);
+    syncSeoMetadata(route);
+  };
+
+  const currentDisorder = DISORDERS_PATIENT_DATA[selectedDisorder];
+
+  // Common Myths
   const mythsData = [
     {
-      myth: 'Psikiyatri ilaçları insanı uyuşturur, robot gibi yapar ve kalıcı bağımlılık yaratır.',
-      truth: 'Antidepresanlar, antipsikotikler ve duygudurum dengeleyiciler bağımlılık yapmaz. Doğru dozda verilen ilaç insanı uyuşturmaz; aksine hastalığın üzerinize örttüğü çökkünlük, sis veya aşırı korkuyu kaldırarak zihinsel berraklığınızı ve günlük enerjinizi geri kazandırır.',
-      evidence: 'Türkiye Psikiyatri Derneği ve APA Depresyon Kılavuzu: SSRI/SNRI grubu ilaçlar tolerans ve kimyasal bağımlılık yapmaz. Hekimsiz aniden kesildiğinde görülen geçici huzursuzluk bağımlılık değil, "kesilme sendromu"dur.',
-      keyFact: 'Bağımlılık yapmaz • Zihni köreltmez • Doğal mizacı bozmaz'
+      myth: '“Psikiyatri ilaçları insanı uyuşturur, bağımlı yapar ve kişiliğini bozar.”',
+      truth: 'Antidepresanlar ve duygudurum dengeleyiciler bağımlılık yapmaz. Doğru dozda verilen ilaç insanı uyuşturmaz; aksine hastalığın üzerinize örttüğü çökkünlük ve zihinsel sisi kaldırarak kendi doğal mizacınızı ve canlılığınızı geri kazandırır.',
+      doctorNote: 'Hekimsiz aniden kesildiğinde görülen geçici sersemlik bağımlılık değil, "kesilme sendromu"dur. Kademeli bırakıldığında hiç yaşanmaz.'
     },
     {
-      myth: 'Depresyon bir hastalık değildir; kişi kafaya takmazsa, tatile çıkarsa veya iradesini zorlarsa geçer.',
-      truth: 'Majör depresyon, beyindeki nörotrofik faktörlerin (BDNF), hipokampus hacminin ve nörotransmitter iletiminin etkilendiği somut bir biyolojik tablodur. "Kafaya takma" veya "tatile git" demek, enfeksiyonu olan birine "ateşini kafana takma" demek gibidir.',
-      evidence: 'APA DSM-5-TR & TPD: Klinik depresyon nörobiyolojik bir hastalıktır. Profesyonel tedavi olmaksızın sadece moral vermek yetersiz kalır.',
-      keyFact: 'Tıbbi bir tablodur • İrade zafiyeti değildir • Nörolojik mekanizması vardır'
+      myth: '“Depresyon bir hastalık değildir; kafaya takmazsan, tatile çıkarsan veya iradeni zorlarsan geçer.”',
+      truth: 'Depresyon beyindeki nöral bağların ve kimyasalların etkilendiği somut bir biyolojik tablodur. Kırık bir bacağı olan birine "iradenle yürü" denilemeyeceği gibi, depresyondaki birine de "iradenle neşelen" demek bilim dışıdır.',
+      doctorNote: 'Profesyonel destek almak zayıflık değil, bilinçli bir sağlık adımıdır.'
     },
     {
-      myth: 'Kendimi iyi hissettiğim gün ilacı hemen bırakabilirim; devam etmek boşuna kimyasal almaktır.',
-      truth: 'İlacı erken kesmek, hastalığın nüksetmesine (tekrarlamasına) yol açan en yaygın klinik nedendir. İyilik hali ilacın çalıştığını gösterir. Beyindeki nöral ağların bu iyilik halini kalıcı kılması için ilk atakta en az 6-9 ay koruyucu sürdürüm şarttır.',
-      evidence: 'Cochrane ve TPD Konsensüsü: Tedaviyi erken sonlandıran hastalarda nüks riski %50-70 iken, koruyucu süreyi tamamlayanlarda bu risk %15 seviyesine iner.',
-      keyFact: 'İlk atakta 6-9 ay kuralı • Kademeli bırakılmalıdır • Hekimle planlanmalıdır'
+      myth: '“Kendimi iyi hissettiğim gün ilacı hemen bırakabilirim.”',
+      truth: 'En sık yapılan ve hastalığın tekrarlamasına (nüks) yol açan hata budur. Kendinizi iyi hissetmeniz ilacın çalıştığını gösterir. Beyindeki nöral iyileşmenin kalıcı hale gelmesi için ilk atakta en az 6-9 ay hekim kontrolünde sürdürüm şarttır.',
+      doctorNote: 'İlacı bırakma kararı mutlaka doktorla birlikte kademeli olarak planlanmalıdır.'
     },
     {
-      myth: 'Panik atak sırasında kalp krizi geçirebilirim, nefesim kesilip boğulabilirim ya da çıldırabilirim.',
-      truth: 'Panik atak ne kadar korkutucu olursa olsun kalbi durdurmaz, akciğeri tıkamaz ve insanı delirtmez. Bedenin acil durum alarmı olan sempatik otonom sinir sistemi uyarılmıştır ve genellikle 10-20 dakika içinde fizyolojik olarak yatışır.',
-      evidence: 'APA Practice Guidelines for Panic Disorder: Panik bozukluk hayati tehlike yaratmaz. Bilişsel Davranışçı Terapi (BDT) ve nefes egzersizleri ile kontrolü tamamen öğrenilebilir.',
-      keyFact: 'Ölümcül değildir • Kalp krizi değildir • 10-20 dakikada yatışır'
+      myth: '“Panik atak sırasında kalp krizi geçirebilirim, nefesim kesilip ölebilirim ya da çıldırabilirim.”',
+      truth: 'Panik atak son derece korkutucu hissettirse de bedenin yanlış bir yangın alarmıdır. Doğrudan kalbi durdurmaz, felç yapmaz ve delirtmez. Genellikle 10-20 dakika içinde beden kendiliğinden yatışır.',
+      doctorNote: 'Panik atak anında bedeninizin tehlikede olmadığını, yanlış bir biyolojik alarm çaldığını hatırlayın.'
     },
     {
-      myth: 'Psikiyatriye başvurursam sicilime işler, iş bulamam veya geleceğim olumsuz etkilenir.',
-      truth: 'Sağlık verileri T.C. Kişisel Verilerin Korunması Kanunu (KVKK) ve hekimlik meslek etiği ile korunan en üst düzey gizli verilerdir. Rutin psikiyatri muayeneleri adli bir suç kaydı oluşturmaz; kişinin sağlığını koruma hakkıdır.',
-      evidence: 'TPD Hekimlik Etiği & TCK 136: Tıbbi muayene ve danışmanlık kayıtları hekim-hasta sırrı kapsamındadır, ilgisiz üçüncü şahıslarla paylaşılamaz.',
-      keyFact: 'Adli sicil değildir • KVKK koruması altındadır • Hekim-hasta sırrıdır'
-    },
-    {
-      myth: 'Sadece konuşarak iyileşemez miyim, ilaç içmek zorunda mıyım?',
-      truth: 'Hafif ve orta düzey sorunlarda kanıta dayalı psikoterapi (BDT vb.) tek başına çok başarılıdır. Ancak biyolojik olarak ağır çökkünlük, bipolar bozukluk veya psikotik durumlarda ilaç tedavisi şarttır. İlaç beynin biyolojik yangısını söndürürken, psikoterapi baş etme becerilerini güçlendirir.',
-      evidence: 'NICE Kılavuzları & APA: İkisi rakip değil; duruma göre tek başına veya birlikte kullanılan kanıta dayalı bilimsel araçlardır.',
-      keyFact: 'Hafif tabloda terapi tek başına etkilidir • Ağır tabloda kombine edilir'
+      myth: '“Psikiyatriye başvurursam sicilime işler, geleceğim olumsuz etkilenir.”',
+      truth: 'Sağlık verileri KVKK ve hekimlik meslek etiği kurallarıyla korunan en üst düzey gizli verilerdir. Rutin psikiyatri muayeneleri adli bir suç kaydı oluşturmaz; kişinin temel sağlık hakkıdır.',
+      doctorNote: 'Toplumdaki tabular yardım arayışını ortalama 3-8 yıl geciktirmektedir. Sağlığınızı ertelemeyiniz.'
     }
   ];
 
-  // Emergency contacts
-  const emergencyContacts = [
-    {
-      name: '112 Acil Çağrı Merkezi',
-      desc: 'Akut hayati tehlike, kendine veya başkasına zarar verme riski, aşırı ilaç alımı veya bilinç bulanıklığında 7/24 ücretsiz ambulans ve acil müdahale.',
-      badge: 'Acil Yardım / 7-24',
-      phone: '112'
-    },
-    {
-      name: '182 MHRS (Hastane Randevu)',
-      desc: 'Devlet hastaneleri, eğitim ve araştırma hastaneleri ile üniversite hastanelerinden psikiyatri poliklinik randevusu oluşturmak için.',
-      badge: 'Poliklinik Randevu',
-      phone: '182'
-    },
-    {
-      name: 'Yeşilay Danışmanlık Merkezi (YEDAM)',
-      desc: 'Alkol, tütün, madde, internet ve kumar bağımlılığı yaşayan kişiler ve aile yakınları için tamamen ücretsiz ve gizli klinik psikolojik destek.',
-      badge: 'Bağımlılık Destek / Ücretsiz',
-      phone: '115'
-    },
-    {
-      name: 'Alo 183 Sosyal Destek Hattı',
-      desc: 'Aile ve Sosyal Hizmetler Bakanlığı; kadın, çocuk, engelli, yaşlı ve aile bireylerine yönelik psikososyal rehberlik ve acil koruma yönlendirmesi.',
-      badge: 'Psikososyal Destek',
-      phone: '183'
-    }
-  ];
-
-  // Comprehensive Disorders Guide with Prevalences and Biology
-  const disordersData = {
-    depression: {
-      title: 'Majör Depresif Bozukluk (Klinik Depresyon)',
-      subtitle: 'DSM-5-TR Kriterleri, Nörobiyolojisi ve Toplum Sıklığı',
-      prevalence: 'Türkiye & Dünya Sıklığı: Yaşam Boyu %15 - %20 (Her 5 kişiden 1\'i).',
-      demographics: 'Kadın / Erkek Oranı: ~2:1. Ortalama başlangıç yaşı: 25-35.',
-      whoRank: 'Dünya Sağlık Örgütü (WHO) verilerine göre küresel çapta yeti yitimine (iş/sosyal kayba) en çok yol açan 1. sağlık sorunudur.',
-      desc: 'Depresyon geçici bir can sıkıntısı, moral bozukluğu ya da irade zayıflığı değildir. Günün büyük bölümünde, en az 2 hafta boyunca süren derin çökkünlük, hiçbir şeyden zevk alamama (anhedoni), enerji tükenmesi ve suçluluk hissiyle seyreden tıbbi bir beyin hastalığıdır.',
-      strikingFacts: [
-        'Beyinde Nöroplastisite Kaybı: Depresyonda hafıza ve duygu merkezi olan Hipokampus hacmi küçülür; kılavuz tedavisi ve BDNF artışı ile bu nöral ağlar yeniden büyüyüp onarılır.',
-        'En Yüksek Tedavi Başarısı: Psikiyatride tedaviye en iyi yanıt veren hastalıklardan biridir. Doğru tedaviyle hastaların %80\'inden fazlası tam iyileşir (remisyona girer).',
-        'Fiziksel Belirtilerle Başlar: Hastaların %65\'i ilk olarak açıklanamayan baş ağrısı, boyun tutulması, sırt ağrısı veya mide krampları gibi bedensel şikayetlerle doktora başvurur.',
-        'İradeyle Düzelmez: "Kafaya takma, tatile çık" demek, diyabet hastasına "insülin üretmeyi iradenle seç" demek kadar bilim dışıdır.'
-      ],
-      symptoms: [
-        'Sürekli keder, içsel boşluk, hüzün ve moralsizlik hissi',
-        'Zevk ve ilgi kaybı (Anhedoni - hiçbir şeyden tat alamama hali)',
-        'İştah azalması veya tam tersine aşırı karbonhidrat yeme, kilo değişimi',
-        'Uykusuzluk (özellikle sabah 04-05 gibi erken uyanıp uyuyamama) ya da aşırı uyuma',
-        'Sürekli kronik tükenmişlik, küçük bir işi yaparken dahi felç olmuş gibi yorulma',
-        'Değersizlik, kendini suçlama ve mantıksız vicdan azabı döngüsü',
-        'Konsantrasyon bozukluğu, karar vermede felç olma ve unutkanlık',
-        'Yaşamın anlamsızlaşması, ölüme dair tekrarlayan düşünceler'
-      ],
-      evidenceRecommendation: 'Maudsley, APA & TPD Kılavuzları: İlk basamakta SSRI/SNRI farmakoterapisi ve Bilişsel Davranışçı Terapi (BDT) altın standarttır. İlk atakta en az 6-9 ay koruyucu sürdürüm nüksü önler.',
-      whenToSeeDoctor: 'Belirtiler kesintisiz 2 haftayı aştıysa veya günlük iş/aile hayatınızı aksatıyorsa vakit kaybetmeden psikiyatri polikliniğine başvurunuz.'
-    },
-    anxiety: {
-      title: 'Yaygın Anksiyete Bozukluğu (YAB)',
-      subtitle: 'Sürekli Kötü Bir Şey Olacak Hissi ve Otonom Hiperaktivite',
-      prevalence: 'Toplumda yaşam boyu sıklığı %5 - %8 arasındadır.',
-      demographics: 'Kadınlarda erkeklere göre 2 kat daha sıktır. Genellikle 20\'li yaşlarda yavaş başlangıç gösterir.',
-      whoRank: 'Birinci basamak sağlık kuruluşlarına (aile hekimliği) en sık bedensel somatik yakınmalarla başvuran gruptur.',
-      desc: 'Kişinin kontrol etmekte son derece zorlandığı; sağlık, aile, para ya da iş gibi gündelik konular hakkında en az 6 aydır süregelen aşırı, orantısız ve yıpratıcı bir endişe halidir.',
-      strikingFacts: [
-        'Aşırı Aktif Amigdala: Beyindeki "tehdit ve alarm radarı" olan Amigdala susturulamayan bir yangın dedektörü gibi sürekli sahte alarm üretir.',
-        'Bedensel Yansıma: Anksiyete sadece zihinsel değildir; boyun-sırt kas sertliği, çene sıkma (bruksizm), huzursuz bağırsak (IBS) ve ellerde titreme ile seyreder.',
-        'Erken Teşhis Gücü: İlaç ve bilişsel terapi kombinasyonu ile beynin prefrontal denetim mekanizması hızla yeniden güçlendirilebilir.'
-      ],
-      symptoms: [
-        'Endişeyi ve felaket senaryolarını durduramama hissi',
-        'Sürekli tetikte olma hali, huzursuzluk ve patlamaya hazır hissetme',
-        'Kolay yorulma, kaslarda kronik gerginlik ve boyun-bel ağrıları',
-        'Zihnin boşalması, konsantrasyon kuramama, dikkat dağınıklığı',
-        'Uykuya dalmakta zorlanma (zihnin susmaması)',
-        'Mide bulantısı, sık idrara çıkma, çarpıntı veya yutma güçlüğü'
-      ],
-      evidenceRecommendation: 'NICE, Oxford & TPD Kılavuzları: SSRI/SNRI grubu düzenli tedaviler ile Bilişsel Davranışçı Terapi (özellikle belirsizliğe tahammülsüzlük modülü) en güçlü kanıt düzeyine sahiptir.',
-      whenToSeeDoctor: 'Kaygı ve endişeleriniz uyku kalitenizi bozuyor ve zihninizi durduramıyorsanız uzman hekime danışınız.'
-    },
-    panic: {
-      title: 'Panik Bozukluk & Panik Ataklar',
-      subtitle: 'Sempatik Sinir Sisteminin Yanlış Acil Durum Alarmı',
-      prevalence: 'Yaşam boyu sıklık %3 - %5; tekil panik atak geçirme sıklığı toplumda %10-\'dur.',
-      demographics: 'Genç erişkinlikte (20-30 yaş arası) pik yapar. Kadınlarda 2-3 kat daha yaygındır.',
-      whoRank: 'Acil servislere "kalp krizi geçiriyorum" şüphesiyle yapılan kardiyolojik başvuruların %25-\'inin ardındaki asıl tıbbi tablodur.',
-      desc: 'Aniden ortaya çıkan; dakikalar içinde doruk noktasına ulaşan, yoğun dehşet hissi, kalp çarpıntısı, nefes darlığı ve "ölüyorum / delireceğim / kalp krizi geçiriyorum" korkusuyla seyreden epizodik ataklardır.',
-      strikingFacts: [
-        'Ölümcül Değildir: Panik atak kalbi durdurmaz, damar tıkamaz, felç yapmaz veya akıl sağlığını kaybettirmez.',
-        'Biyolojik Süre: Otonom sempatik sistemin boşalması 10-20 dakika içinde fizyolojik olarak tükenir ve beden kendiliğinden yatışır.',
-        'Beklenti Kaygısı: Hastaları asıl kısıtlayan atak anı değil, "ya yine olursa" korkusuyla evden çıkamama (Agorafobi) döngüsüdür.'
-      ],
-      symptoms: [
-        'Çarpıntı, kalbin çok hızlı veya sert atması',
-        'Terleme, titreme veya sarsılma hissi',
-        'Nefes darlığı, göğüste boğulma veya hava açlığı hissi',
-        'Göğüs kafesinde baskı, ağrı veya batma hissi',
-        'Baş dönmesi, sersemlik, düşecek gibi veya bayılacak gibi olma',
-        'Gerçekdışılık (Derealizasyon) veya kendine yabancılaşma (Depersonalizasyon)',
-        'Kontrolünü kaybetme veya çıldırma korkusu',
-        'Ölüm korkusu (Kritik DSM-5 kriteri)'
-      ],
-      evidenceRecommendation: 'APA, Maudsley & TPD: SSRI/SNRI tedavisi ve panik BDT\'si ile agorafobik kaçınmaların kırılması vakaların %85-\'inde tam kontrol sağlar.',
-      whenToSeeDoctor: 'Acil kardiyoloji muayenesinde organik patoloji saptanmadıysa ve ataklar tekrarlıyorsa doğrudan psikiyatri uzmanına gidiniz.'
-    },
-    bipolar: {
-      title: 'Bipolar Bozukluk (İki Uçlu Duygudurum Bozukluğu)',
-      subtitle: 'Mani, Hipomani ve Ağır Depresyon Salınımları',
-      prevalence: 'Tip I ve Tip II toplamı toplumda yaklaşık %2 - %3 oranındadır.',
-      demographics: 'Kadın ve erkeklerde eşit oranda görülür. Tipik başlangıç 18-25 yaş aralığıdır.',
-      whoRank: 'Genç yaş grubunda küresel ekonomik ve üretkenlik kaybına yol açan en kritik nöropsikiyatrik tablolardan biridir.',
-      desc: 'Kişinin duygudurumunun, enerjisinin ve aktivite düzeyinin olağan sınırların çok ötesine taştığı dönemler (Mani/Hipomani) ile derin çökkünlük (Depresyon) dönemleri arasında dalgalanmasıdır.',
-      strikingFacts: [
-        'Biyolojik Ritim Hassasiyeti: Bipolar beyin sirkadiyen ritimlere (özellikle uyku-uyanıklık döngüsüne) son derece duyarlıdır. 1 gece uykusuz kalmak mani atağını tetikleyebilir.',
-        'Lityumun Mucizesi: 70 yıldır kullanılan doğal tuz Lityum, intihar riskini 6 kat düşüren ve beyinde gri maddeyi artıran kanıtlanmış tek ajandır.',
-        'Tam İşlevsellik Mümkündür: Düzenli koruyucu tedavi kullanan bipolar bireyler iş, sanat ve akademik hayatta son derece başarılı ve dengeli bir ömür sürerler.'
-      ],
-      symptoms: [
-        'Manik Dönem: Uyku ihtiyacında dramatik azalma (3 saat uyuyup bomba gibi hissetme)',
-        'Manik Dönem: Fikir uçuşması, çok hızlı konuşma, düşüncelerin yarışması',
-        'Manik Dönem: Aşırı büyüklük (grandiyözite) fikirleri, riskli yatırımlar ve para harcama',
-        'Depresif Dönem: Yataktan çıkamama, konuşacak enerji bulamama, derin suçluluk',
-        'Depresif Dönem: Hayattan tamamen kopma hissi ve yoğun anhedoni'
-      ],
-      evidenceRecommendation: 'CANMAT, Maudsley, APA & TPD Kılavuzları: Duygudurum dengeleyiciler (Lityum, Valproat) ve yeni nesil atipik ajanlar temel tedavidir. Tek başına antidepresan kullanımı atakları tetikleyebileceğinden hekimsiz asla alınmamalıdır.',
-      whenToSeeDoctor: 'Duygudurumunuzda aşırı coşku, uyku ihtiyacında ani azalma veya derin çöküşler gözlemliyorsanız uzman hekim değerlendirmesi hayati önemdedir.'
-    },
-    ocd: {
-      title: 'Obsesif Kompulsif Bozukluk (OKB & Takıntı)',
-      subtitle: 'Kortiko-Striato-Talamo-Kortikal (CSTC) Döngü Kilitlenmesi',
-      prevalence: 'Toplumda yaşam boyu sıklığı %2 - %3 düzeyindedir.',
-      demographics: 'Erkeklerde çocukluk/ergenlikte, kadınlarda ise 20\'li yaşlarda başlama eğilimindedir.',
-      whoRank: 'DSÖ tarafından hastaların günlük yaşam kalitesini en çok düşüren 10 tıbbi hastalıktan biri olarak listelenmiştir.',
-      desc: 'Zihne istemsizce gelen, yoğun kaygı yaratan takıntılı düşünceler (Obsesyon) ve bu kaygıyı geçici olarak dindirmek için yapılan tekrarlayıcı ritüellerdir (Kompulsiyon).',
-      strikingFacts: [
-        'Kişilik Özelliği Değildir: Titizlik veya simetri sevgisi değildir; beynin "tamamlandı / güvendesin" sinyalini ileten devresinin biyolojik olarak takılmasıdır.',
-        'Gizlilik Yılları: Hastalar utanç ve suçluluk nedeniyle takıntılarını ortalama 7-10 yıl boyunca yakınlarından ve hekimlerden gizlerler.',
-        'Kompulsiyon Kaygıyı Besler: El yıkamak veya kontrol etmek anlık rahatlama sağlasa da beynin takıntı devresini daha da pekiştirir.'
-      ],
-      symptoms: [
-        'Bulaşma ve kirlenme korkusu (kapı kolu, para, toksin takıntıları)',
-        'Kuşku ve kontrol etme (ocak açık mı, kapı kilitli mi diye onlarca kez kontrol)',
-        'Simetri, düzen, dokunma veya belirli sayılarda sayma zorlantısı',
-        'Dini, cinsel veya saldırganlık içerikli kabul edilemez zihinsel görüntüler',
-        'Yakınlarına zarar geleceğine dair mantık dışı felaket beklentisi'
-      ],
-      evidenceRecommendation: 'Maudsley, APA & TPD Kılavuzları: Yüksek doz SSRI farmakoterapisi ile Maruz Bırakma ve Tepkiyi Önleme (ERP - BDT) yönteminin birlikte uygulanması en başarılı klinik çözümdür.',
-      whenToSeeDoctor: 'Tekrarlayan kontroller veya zihinsel şüpheler günde 1 saatten fazla vaktinizi alıyorsa uzman desteği alınız.'
-    },
-    adhd: {
-      title: 'Yetişkin Dikkat Eksikliği ve Hiperaktivite (DEHB)',
-      subtitle: 'Yürütücü İşlevler, Zaman Yönetimi ve Dopamin Düşüklüğü',
-      prevalence: 'Çocuklukta %5 - %7, yetişkinlikte %2.5 - %4 oranında devam eder.',
-      demographics: 'Erkeklerde dışa vuran hiperaktivite, kadınlarda ise içe dönük dikkat dağınıklığı nedeniyle kadınlarda geç tanı alır.',
-      whoRank: 'Tedavi edilmemiş yetişkin DEHB; işten ayrılma riskini 3 kat, trafik kazası riskini 2-4 kat artırır.',
-      desc: 'Çocukluktan itibaren var olan; dikkati sürdürme, işleri organize etme, erteleme (prokrastinasyon) ve dürtü kontrolünde belirgin güçlükle seyreden nörogelişimsel bir tablodur.',
-      strikingFacts: [
-        'Tembellik Değildir: DEHB karakter zayıflığı ya da irade eksikliği değil; prefrontal korteksteki dopamin taşınma farklılığıdır.',
-        'Hiperfokus Yeteneği: DEHB\'li birey sıkıcı bir işte 5 dakika odaklanamazken, ilgisini çeken bir konuda 8 saat aralıksız dahi gibi çalışabilir.',
-        'Tedaviyle Değişen Yaşam: İlaç tedavisiyle dikkat odağı saatler içinde berraklaşır ve hastaların hayat kalitesi dramatik olarak yükselir.'
-      ],
-      symptoms: [
-        'Önemli görevleri sürekli erteleme ve son gece sabahlama',
-        'Konuşmaları, toplantıları ve detayları dinlerken dalıp gitme',
-        'Eşyaları sürekli kaybetme (telefon, cüzdan, gözlük, anahtar)',
-        'Aynı anda birden fazla işe başlayıp hiçbirini bitirememe',
-        'İçsel huzursuzluk, bacak sallama, sırada bekleyememe',
-        'Dürtüsel kararlar ve ani para harcama eğilimi'
-      ],
-      evidenceRecommendation: 'CADDRA, Stahl & TPD Rehberleri: Hekim kontrolünde merkezi sinir sistemi düzenleyici veya non-stimülan ilaçlar ile DEHB bilişsel koçluğu son derece etkilidir.',
-      whenToSeeDoctor: 'Unutkanlık ve organizasyon sorunları iş veya okul hayatınızı tehdit ediyorsa hekime başvurunuz.'
-    },
-    ptsd: {
-      title: 'Travma Sonrası Stres Bozukluğu (TSSB)',
-      subtitle: 'Ağır Travma, Flashbackler ve Amigdala Tetiklenmesi',
-      prevalence: 'Ağır travma yaşayan bireylerin yaklaşık %10 ila %20\'sinde gelişir.',
-      demographics: 'Deprem, kaza, savaş, saldırı veya ani kayıp sonrasında her yaşta görülebilir.',
-      whoRank: 'Doğal afetler (örneğin depremler) sonrasında toplumda en sık takip edilen tablodur.',
-      desc: 'Ölüm, ağır yaralanma veya cinsel şiddet tehdidi içeren travmatik bir olayın ardından; olayın zihinde yeniden yaşanması (flashback), kabuslar ve aşırı irkilme ile karakterizedir.',
-      strikingFacts: [
-        'Zaman Algısı Kopması: Normal anılar hipokampusta "geçmişte kaldı" olarak saklanırken, travmatik anı sanki "şu an yeniden yaşanıyormuş" gibi hissedilir.',
-        'Tetikleyiciler: Olay anındaki bir koku, korna sesi ya da siren sesi amigdalayı tetikleyerek bedeni panik moduna sokabilir.',
-        'EMDR Kanıtı: Göz hareketleriyle duyarsızlaştırma (EMDR) ve Travma Odaklı BDT ile anı güvenli arşive kaldırılır.'
-      ],
-      symptoms: [
-        'Olay anının zihne kontrolsüzce hücum etmesi (Flashback)',
-        'Travmayı hatırlatan mekanlardan, kişilerden veya konuşmalardan kaçınma',
-        'Sürekli kabuslar ve geceleri ter içinde uyanma',
-        'Aşırı irkilme tepkisi, ani seslerde yerinden sıçrama',
-        'Duygusal hissizleşme ve geleceğe dair umutsuzluk'
-      ],
-      evidenceRecommendation: 'WHO, APA & TPD Kılavuzları: Travma Odaklı BDT, EMDR terapisi ve gerekirse SSRI farmakoterapisi birinci basamak bilimsel tedavidir.',
-      whenToSeeDoctor: 'Travmatik olayın üzerinden 1 aydan fazla zaman geçmesine rağmen belirtiler azalmıyorsa uzmana danışınız.'
-    }
-  };
-
-  // 5 Evidence-based questions for the doctor
-  const doctorQuestions = [
-    {
-      num: 1,
-      q: 'Belirtilerim tıbbi olarak hangi tanı veya durum ile açıklanabilir?',
-      desc: 'Şikayetlerinizin klinik karşılığı hakkında net ve anlaşılır bilgi edinin.'
-    },
-    {
-      num: 2,
-      q: 'Önerdiğiniz tedavinin (ilaç/terapi) hedeflenen etki süresi nedir ve ilk olumlu belirtileri ne zaman beklemeliyim?',
-      desc: 'İlacın 2-4 haftalık nöroplastisite sürecini hekiminizle birlikte takvime bağlayın.'
-    },
-    {
-      num: 3,
-      q: 'İlk 1-2 haftada karşılaşabileceğim olası geçici yan etkiler nelerdir ve bu etkiler olursa ne yapmalıyım?',
-      desc: 'Hangi yan etkilerin olağan, hangilerinin acil değerlendirme gerektirdiğini öğrenin.'
-    },
-    {
-      num: 4,
-      q: 'Bu tedaviyi ne kadar süre kullanmamız planlanıyor ve ilk kontrol randevum ne zaman olmalıdır?',
-      desc: 'Koruyucu fazın süresi (genellikle 6-9 ay) ve kontrol aralıkları hakkında yol haritanızı netleştirin.'
-    },
-    {
-      num: 5,
-      q: 'İlaç tedavisine ek olarak yaşam tarzı düzenlemeleri (uyku, egzersiz) ve psikoterapi desteği önerir misiniz?',
-      desc: 'Biyopsikososyal yaklaşımın terapi ve yaşam tarzı ayağını hekiminizle konuşun.'
-    }
-  ];
-
-  // Medication FAQs with high scientific detail
+  // Common Medication FAQs
   const medicationFaqs = [
     {
-      q: 'Antidepresanlar ve psikiyatri ilaçları bağımlılık yapar mı?',
-      a: 'Kesinlikle hayır. Yaygın kullanılan antidepresanlar (SSRI, SNRI), antipsikotikler ve duygudurum dengeleyiciler kimyasal bağımlılık yapmaz, tolerans geliştirmez (aynı etki için dozu sürekli artırmak gerekmez). Hekime sormadan birdenbire kesildiğinde ortaya çıkabilen baş dönmesi, grip benzeri his veya huzursuzluk "kesilme sendromu"dur. Bu durum bağımlılık değil, reseptörlerin ani ilaç kesilmesine verdiği biyolojik tepkidir ve kademeli bırakıldığında hiç yaşanmaz.'
+      q: 'Antidepresanlar bağımlılık yapar mı?',
+      a: 'Kesinlikle hayır. SSRI ve SNRI grubu antidepresanlar, antipsikotikler ve duygudurum dengeleyiciler kimyasal bağımlılık yapmaz ve tolerans geliştirmez. İlaç aniden kesildiğinde görülen huzursuzluk bağımlılık değil kesilme belirtisidir ve kademeli bırakıldığında görülmez.'
     },
     {
-      q: 'İlacımı almaya başladım; neden ilk günden iyi hissetmiyorum?',
-      a: 'Psikiyatri ilaçları ağrı kesiciler gibi anlık semptom baskılayıcı değildir. Beyinde nöronlar arası iletişimi sağlayan serotonin, noradrenalin düzeylerinin dengelenmesi ve asıl önemlisi yeni nöronal bağlantıların oluşması (nöroplastisite ve BDNF artışı) ortalama 2 ila 4 hafta sürer. İlk 1-2 haftada hafif mide bulantısı veya baş ağrısı gibi geçici yan etkiler olabilir; bu yan etkiler hızla azalırken tedavi edici esas etki 2-4. haftalarda başlar.'
+      q: 'İlacımı almaya başladım, neden ilk günden iyi hissetmiyorum?',
+      a: 'Psikiyatri ilaçları ağrı kesiciler gibi anlık etki etmez. Beyindeki nöronlar arası iletişimin dengelenmesi ve yeni nöral yolların onarılması (nöroplastisite) ortalama 2 ila 4 hafta sürer. İlk 1-2 haftadaki hafif yan etkiler hızla geçerken asıl tedavi edici etki 3. haftadan itibaren hissedilir.'
     },
     {
-      q: 'İlaçlar duygularımı köreltir mi veya kişiliğimi değiştirir mi?',
-      a: 'Hayır. Doğru seçilmiş ve dozlanmış bir psikiyatri ilacı sizi robotlaştırmaz, uyuşturmaz veya karakterinizi değiştirmez. Aksine depresyonun üzerinize örttüğü çökkünlüğü, neşesizliği ve enerjisizliği kaldırarak kendi doğal canlılığınıza, espri yeteneğinize ve üretkenliğinize yeniden kavuşmanızı sağlar.'
+      q: 'Psikiyatri ilaçları kilo aldırır mı?',
+      a: 'Her ilaç kilo aldırmaz. Bazı ilaçlar iştahı artırabilirken, bazıları nötrdür veya iştahı azaltabilir. Kilo kontrolü sizin için önemli bir kriterse bunu hekiminize açıkça belirtiniz; hekiminiz kilonuza ve yaşam tarzınıza en uygun ilacı seçecektir.'
     },
     {
-      q: 'Hafif-orta depresyonda psikoterapi mi yoksa ilaç mı daha iyidir?',
-      a: 'Her ikisi de kanıta dayalıdır. Hafif ve orta düzey vakalarda Bilişsel Davranışçı Terapi (BDT) tek başına ilaç kadar etkilidir. Ancak biyolojik kökenli, ağır depresyon veya bipolar bozukluk gibi durumlarda ilaç tedavisi vazgeçilmezdir. APA ve TPD konsensüsüne göre orta-ağır vakalarda ilaç ve psikoterapinin birlikte uygulanması en yüksek başarıyı sağlar.'
+      q: 'İlaç kullanırken alkol tüketebilir miyim?',
+      a: 'Psikiyatri ilaçları karaciğerde metabolize edilir ve santral sinir sistemini etkiler. Alkol ise sinir sistemi baskılayıcıdır; ilacın tedavi edici etkisini bozar ve ertesi gün çökkünlüğü/kaygıyı tetikler. Tedavi sürecinde alkolden kaçınılmalıdır.'
     },
     {
-      q: 'Kendimi tamamen iyi hissettiğimde ilacı kendi başıma bırakabilir miyim?',
-      a: 'Hayır, en sık yapılan ve nükse yol açan hata budur. Kendinizi iyi hissetmeniz ilacın işe yaradığını gösterir. Beyindeki nöral iyileşmenin kalıcı hale gelmesi için ilk atakta belirtiler tamamen düzeldikten sonra en az 6-9 ay koruyucu sürdürüm tedavisi gerekir. Bırakma kararı mutlaka hekimle birlikte verilmeli ve doz kademeli olarak azaltılmalıdır.'
-    },
-    {
-      q: 'İlaç kullanırken alkol ve diğer maddeleri tüketebilir miyim?',
-      a: 'Psikiyatri ilaçları karaciğerde metabolize edilir ve santral sinir sistemini etkiler. Alkol ise bir sinir sistemi baskılayıcıdır (depresandır); ilacın tedavi edici etkisini bozar, karaciğeri yorar ve ertesi gün anksiyete/depresyonu şiddetlendirir. Tedavi sürecinde alkolden uzak durulması uluslararası kılavuzlarca önemle tavsiye edilir.'
+      q: 'Hafif-orta düzey durumlarda terapi mi yoksa ilaç mı daha iyidir?',
+      a: 'Hafif ve orta düzey depresyon ile anksiyetede kanıta dayalı Bilişsel Davranışçı Terapi (BDT) tek başına ilaç kadar etkilidir. Ancak şiddetli tablolarda ve bipolar bozukluk gibi biyolojik süreçlerde ilaç tedavisi vazgeçilmezdir. İkisi birbirinin rakibi değil, birbirini güçlendiren müttefikleridir.'
     }
   ];
 
-  const handleCopyQuote = (quote: typeof clinicalQuotes[0]) => {
-    const text = `"${quote.quote}"\n— ${quote.source} (${quote.orgTitle})\n[Kaynak: PSYCHDS Kanıta Dayalı Psikiyatri Rehberi]`;
-    navigator.clipboard.writeText(text);
-    setCopiedQuoteId(quote.id);
-    setTimeout(() => setCopiedQuoteId(null), 2500);
-  };
-
-  const handleCopyQuestions = () => {
-    const text = `PSİKİYATRİ HEKİM GÖRÜŞMESİNE HAZIRLIK SORULARI:\n` +
-      doctorQuestions.map(item => `${item.num}. ${item.q}\n   (Açıklama: ${item.desc})`).join('\n\n') +
-      `\n\nKaynak: PSYCHDS Kanıta Dayalı Rehber (TPD & APA Kılavuz İlkeleri)`;
-    navigator.clipboard.writeText(text);
-    setCopiedQuestions(true);
-    setTimeout(() => setCopiedQuestions(false), 2500);
-  };
-
-  const filteredQuotes = clinicalQuotes.filter(item => {
-    if (quoteFilter === 'all') return true;
-    if (quoteFilter === 'tpd') return item.org === 'TPD';
-    if (quoteFilter === 'apa') return item.org === 'APA';
-    if (quoteFilter === 'meds') return item.category === 'meds';
-    if (quoteFilter === 'therapy') return item.category === 'therapy';
-    return true;
-  });
-
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4">
-      {/* Sleek Top Banner (Tactile & Dark Mode) */}
-      <div className="bg-white/95 dark:bg-[#111215]/95 backdrop-blur-xs border border-neutral-200/90 dark:border-neutral-800 px-3.5 py-2.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-2xs transition-colors">
-        <div className="flex items-center gap-2.5 text-xs text-neutral-700 dark:text-neutral-300 min-w-0">
-          <span className="px-2.5 py-0.5 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-mono text-[10px] font-bold text-neutral-900 dark:text-neutral-100 rounded-md shrink-0">
-            WHO • TPD • APA • Maudsley
-          </span>
-          <span className="truncate text-neutral-600 dark:text-neutral-400 hidden md:inline text-xs">
-            Bireysel & Aile Rehberi: Bilimsel psikiyatri gerçekleri, klinik tanılar ve kriz hatları
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={onSwitchToProfessional}
-          className="flex items-center justify-center gap-1.5 px-3 py-1 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 hover:bg-black dark:hover:bg-neutral-100 font-semibold text-xs rounded-lg transition-all cursor-pointer shrink-0 self-end sm:self-auto shadow-2xs active:translate-y-[1px]"
-        >
-          <Stethoscope className="w-3.5 h-3.5" />
-          <span>Klinik Portala Geç</span>
-          <ArrowRight className="w-3 h-3" />
-        </button>
-      </div>
-
-      {/* Primary 5 Formal Tabs (Tactile) */}
-      <div className="bg-white/95 dark:bg-[#111215]/95 backdrop-blur-xs border border-neutral-200/90 dark:border-neutral-800 rounded-xl p-1.5 flex flex-wrap items-center gap-1.5 shadow-2xs transition-colors">
-        {[
-          { id: 'psychiatric_info', label: '1. Psikiyatri Bilgileri & Kanıtlar', icon: <BookOpen className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" /> },
-          { id: 'family_guide', label: '2. Aile & Yakınlar Danışma Rehberi', icon: <Users className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" /> },
-          { id: 'meds_faq', label: '3. İlaçlar SSS & Farmakoloji', icon: <HelpCircle className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" /> },
-          { id: 'prep_visit', label: '4. Hekim Görüşmesine Hazırlık', icon: <FileText className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" /> },
-          { id: 'emergencies', label: '5. Acil Kriz Hatları (112)', icon: <AlertTriangle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" /> }
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setActiveTab(tab.id as any)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer whitespace-nowrap select-none shadow-2xs active:translate-y-[1px] active:scale-[0.98] ${
-              activeTab === tab.id
-                ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-xs font-bold'
-                : 'bg-neutral-50 dark:bg-neutral-900/90 hover:bg-neutral-900 dark:hover:bg-neutral-100 text-neutral-700 dark:text-neutral-300 hover:text-white dark:hover:text-neutral-950 border-neutral-200 dark:border-neutral-750 hover:border-neutral-900 dark:hover:border-neutral-300'
-            }`}
-          >
-            {tab.icon}
-            <span>{tab.label}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* ========================================================
-          1. MERGED MASTER TAB: PSİKİYATRİ BİLGİLERİ & KANITLAR
-          (Combines: 50 Bilgi, Hastalıklar, Mitler & Gerçekler, TPD & APA Kanıtları)
-          ======================================================== */}
-      {activeTab === 'psychiatric_info' && (
-        <div className="space-y-4">
-          {/* Sub-selector Segmented Bar */}
-          <div className="bg-neutral-100/80 dark:bg-neutral-900/90 p-1 rounded-xl border border-neutral-200 dark:border-neutral-800 flex flex-wrap gap-1 transition-colors">
-            {[
-              { id: 'facts', label: '1. 50 Kritik Bilgi (WHO/TPD/APA)', count: '50 Bilgi' },
-              { id: 'disorders', label: '2. Sık Görülen Hastalıklar', count: '7 Tablo' },
-              { id: 'myths', label: '3. Mitler ve Gerçekler', count: '6 Bilimsel Gerçek' },
-              { id: 'quotes', label: '4. TPD & APA İlkeleri', count: '8 Konsensüs' }
-            ].map((sub) => (
-              <button
-                key={sub.id}
-                type="button"
-                onClick={() => setInfoSubTab(sub.id as any)}
-                className={`flex-1 min-w-[140px] flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer active:scale-[0.99] ${
-                  infoSubTab === sub.id
-                    ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-2xs font-bold border border-neutral-200/60 dark:border-neutral-700'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-                }`}
-              >
-                <span>{sub.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-md ${
-                  infoSubTab === sub.id ? 'bg-neutral-100 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200 font-mono' : 'text-neutral-400 dark:text-neutral-500'
-                }`}>
-                  {sub.count}
-                </span>
-              </button>
-            ))}
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-6">
+      {/* Editorial Reassuring Welcome Header (Zero AI-slop, Human & Medical) */}
+      <header className="bg-white border border-neutral-200/90 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 border border-blue-200 text-blue-800 rounded-full text-xs font-semibold">
+              <Heart className="w-3.5 h-3.5 text-blue-600 fill-blue-600/20" />
+              <span>Hasta & Aile Rehberi</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-display">
+              Ruh Sağlığı & Aile Bilgilendirme Portalı
+            </h1>
+            <p className="text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
+              Kendiniz veya bir yakınınız için anlaşılır, tıbbi olarak doğrulanmış ve şefkatli rehber. Yalnız değilsiniz; her ruhsal sorunun bilimsel bir açıklaması ve kanıtlanmış bir tedavisi vardır.
+            </p>
           </div>
 
-          {/* Sub-Section 1: 50 Essential Psychiatric Facts */}
-          {infoSubTab === 'facts' && (
-            <div className="space-y-4">
-              <PsychiatricFactsExplorer />
+          <button
+            type="button"
+            onClick={onSwitchToProfessional}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-neutral-900 hover:bg-black text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-sm active:scale-[0.98] shrink-0 self-start sm:self-auto"
+          >
+            <Stethoscope className="w-4 h-4 text-emerald-400" />
+            <span>Klinik Portala Geç (Hekimler İçin)</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Primary 4 Warm Navigation Tabs */}
+        <nav aria-label="Bireysel Rehber Bölümleri" className="pt-2 border-t border-neutral-100 flex items-center gap-2 overflow-x-auto scrollbar-none">
+          {[
+            { id: 'disorders', href: '/bireysel/hastaliklar', label: 'Hastalıklar & Rehberler', icon: <BookOpen className="w-4 h-4 text-blue-600" /> },
+            { id: 'approaches_info', href: '/bireysel/yaklasimlar-ve-bilgiler', label: '50 Gerçek & Mitler', icon: <Sparkles className="w-4 h-4 text-purple-600" /> },
+            { id: 'meds_faq', href: '/bireysel/ilaclar-sss', label: 'İlaçlar Sıkça Sorulanlar', icon: <HelpCircle className="w-4 h-4 text-teal-600" /> },
+            { id: 'emergencies', href: '/bireysel/acil-durumlar', label: 'Acil Kriz Destek (112)', icon: <AlertTriangle className="w-4 h-4 text-rose-600" /> }
+          ].map((tab) => (
+            <a
+              key={tab.id}
+              href={tab.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleSelectTab(tab.id as any);
+              }}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer select-none active:scale-[0.98] ${
+                activeTab === tab.id
+                  ? 'bg-neutral-900 text-white shadow-xs font-bold'
+                  : 'bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border border-neutral-200/80 hover:border-neutral-300'
+              }`}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      {/* ========================================================
+          TAB 1: HASTALIKLAR & TANI REHBERLERİ (SEO "NEDİR?" FORMATI)
+          ======================================================== */}
+      {activeTab === 'disorders' && (
+        <main className="space-y-6">
+          {/* Friendly Disease Selector Tabs */}
+          <section aria-label="Hastalık Seçimi" className="bg-white border border-neutral-200/80 rounded-2xl p-4 shadow-2xs space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 font-mono">
+                Bilgi Almak İstediğiniz Konuyu Seçin:
+              </span>
+              <span className="text-xs text-neutral-400">7 Temel Konu</span>
             </div>
-          )}
 
-          {/* Sub-Section 2: Sık Görülen Hastalıklar (Disorders) */}
-          {infoSubTab === 'disorders' && (
-            <div className="space-y-4">
-              <div className="p-4 bg-white border border-neutral-200/80 rounded-xl shadow-2xs space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <h2 className="text-base font-bold text-neutral-900 font-display">
-                      Sık Görülen Ruh Sağlığı Tabloları & Klinik Ölçütler
-                    </h2>
-                    <p className="text-xs text-neutral-500 leading-relaxed mt-0.5">
-                      Toplumdaki yaygınlıkları, başlangıç yaşları, nörobiyolojik mekanizmaları ve kanıta dayalı çözümleri inceleyin.
-                    </p>
-                  </div>
-                </div>
+            <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
+              {[
+                { key: 'depression', label: 'Depresyon Nedir?' },
+                { key: 'anxiety', label: 'Anksiyete Nedir?' },
+                { key: 'panic', label: 'Panik Atak Nedir?' },
+                { key: 'bipolar', label: 'Bipolar Nedir?' },
+                { key: 'ocd', label: 'OKB (Takıntı) Nedir?' },
+                { key: 'adhd', label: 'Yetişkin DEHB Nedir?' },
+                { key: 'ptsd', label: 'Travma (TSSB) Nedir?' }
+              ].map((d) => (
+                <a
+                  key={d.key}
+                  href={`/bireysel/hastalik/${d.key}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectDisorder(d.key as DisorderKey);
+                  }}
+                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer select-none active:scale-[0.98] inline-flex items-center ${
+                    selectedDisorder === d.key
+                      ? 'bg-blue-600 text-white shadow-xs font-bold'
+                      : 'bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border border-neutral-200 hover:border-neutral-300'
+                  }`}
+                >
+                  {d.label}
+                </a>
+              ))}
+            </div>
+          </section>
 
-                {/* Disorder Sub-selector Pills */}
-                <div className="flex flex-wrap gap-1.5 pt-1 border-t border-neutral-100">
-                  {[
-                    { key: 'depression', label: '1. Depresyon' },
-                    { key: 'anxiety', label: '2. Anksiyete (YAB)' },
-                    { key: 'panic', label: '3. Panik Bozukluk' },
-                    { key: 'bipolar', label: '4. Bipolar Bozukluk' },
-                    { key: 'ocd', label: '5. OKB & Takıntı' },
-                    { key: 'adhd', label: '6. Yetişkin DEHB' },
-                    { key: 'ptsd', label: '7. Travma (TSSB)' }
-                  ].map((d) => (
-                    <button
-                      key={d.key}
-                      type="button"
-                      onClick={() => setSelectedDisorderKey(d.key as any)}
-                      className={`px-3 py-1 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${
-                        selectedDisorderKey === d.key
-                          ? 'bg-neutral-900 text-white border-neutral-900 shadow-2xs'
-                          : 'bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200'
-                      }`}
-                    >
-                      {d.label}
-                    </button>
-                  ))}
+          {/* Active Disease Comprehensive Human Guide Card */}
+          <article className="bg-white border border-neutral-200/90 rounded-2xl p-6 sm:p-8 shadow-xs space-y-8">
+            {/* Main Header & Warm Reassurance */}
+            <header className="space-y-3 border-b border-neutral-100 pb-6">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-neutral-100 border border-neutral-200 rounded-lg text-xs font-mono font-semibold text-neutral-700">
+                <span>Hasta & Aile Kılavuzu</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-display">
+                {currentDisorder.seoHeading}
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed bg-blue-50/60 border border-blue-100 rounded-xl p-4">
+                {currentDisorder.warmIntro}
+              </p>
+            </header>
+
+            {/* Section 1: What is it & What is it not */}
+            <section className="space-y-4">
+              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 font-display flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <span>1. {currentDisorder.name} Nedir?</span>
+              </h3>
+              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
+                {currentDisorder.whatIs}
+              </p>
+              <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-xl text-xs sm:text-sm text-amber-900 leading-relaxed flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <div>
+                  <strong className="font-semibold block mb-0.5">Önemli Bir Yanılgı:</strong>
+                  <span>{currentDisorder.whatIsNot}</span>
                 </div>
               </div>
+            </section>
 
-              {/* Active Disorder Detail Card */}
-              {(() => {
-                const data = disordersData[selectedDisorderKey];
-                return (
-                  <div className="bg-white border border-neutral-200/80 rounded-xl p-5 space-y-5 shadow-2xs">
-                    {/* Header */}
-                    <div className="space-y-1.5 border-b border-neutral-200/70 pb-4">
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-neutral-100 border border-neutral-200 text-[10px] font-mono text-neutral-700 font-bold uppercase">
-                        <span>DSM-5-TR Klinik Rehber</span>
-                      </div>
-                      <h3 className="text-xl font-bold text-neutral-900 tracking-tight">
-                        {data.title}
-                      </h3>
-                      <p className="text-xs text-neutral-500 font-medium">
-                        {data.subtitle}
-                      </p>
-                    </div>
+            {/* Section 2: Symptoms categorized cleanly */}
+            <section className="space-y-4">
+              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 font-display flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <span>2. En Yaygın Belirtileri Nelerdir?</span>
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-500">
+                Aşağıdaki belirtilerin birden fazlası en az 2 haftadır sürüyorsa ve günlük hayatınızı kısıtlıyorsa profesyonel değerlendirme önerilir.
+              </p>
 
-                    {/* Prevalences & WHO ranking grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <div className="p-3 bg-neutral-50 border border-neutral-200/80 rounded-lg space-y-1">
-                        <span className="text-[10px] font-mono font-bold text-neutral-500 uppercase tracking-wide">
-                          Toplum Sıklığı
-                        </span>
-                        <p className="text-xs font-semibold text-neutral-900">
-                          {data.prevalence}
-                        </p>
-                      </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                {/* Emotional */}
+                <div className="bg-neutral-50 border border-neutral-200/80 rounded-xl p-4 space-y-2.5">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-600 block">
+                    Duygusal Belirtiler
+                  </span>
+                  <ul className="space-y-2 text-xs sm:text-sm text-neutral-700">
+                    {currentDisorder.symptomsEmotions.map((s, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0" />
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                      <div className="p-3 bg-neutral-50 border border-neutral-200/80 rounded-lg space-y-1">
-                        <span className="text-[10px] font-mono font-bold text-neutral-500 uppercase tracking-wide">
-                          Demografik Dağılım
-                        </span>
-                        <p className="text-xs font-semibold text-neutral-900">
-                          {data.demographics}
-                        </p>
-                      </div>
+                {/* Body */}
+                <div className="bg-neutral-50 border border-neutral-200/80 rounded-xl p-4 space-y-2.5">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-600 block">
+                    Bedensel & Fiziksel Belirtiler
+                  </span>
+                  <ul className="space-y-2 text-xs sm:text-sm text-neutral-700">
+                    {currentDisorder.symptomsBody.map((s, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                      <div className="p-3 bg-neutral-50 border border-neutral-200/80 rounded-lg space-y-1">
-                        <span className="text-[10px] font-mono font-bold text-neutral-500 uppercase tracking-wide">
-                          WHO Küresel Yük Sırası
-                        </span>
-                        <p className="text-xs font-semibold text-neutral-900">
-                          {data.whoRank}
-                        </p>
-                      </div>
-                    </div>
+                {/* Mind */}
+                <div className="bg-neutral-50 border border-neutral-200/80 rounded-xl p-4 space-y-2.5">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-600 block">
+                    Zihinsel Belirtiler
+                  </span>
+                  <ul className="space-y-2 text-xs sm:text-sm text-neutral-700">
+                    {currentDisorder.symptomsMind.map((s, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-purple-600 mt-2 shrink-0" />
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
 
-                    {/* Description */}
-                    <div className="p-4 bg-neutral-50/70 border border-neutral-200/70 rounded-xl text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                      {data.desc}
-                    </div>
-
-                    {/* Striking Scientific Facts */}
-                    <div className="space-y-2">
-                      <h4 className="text-xs font-mono uppercase font-bold text-neutral-900 flex items-center gap-1.5">
-                        <Activity className="w-3.5 h-3.5 text-blue-600" />
-                        <span>Nörobiyolojik Mekanizmalar & Çarpıcı Bilgiler</span>
-                      </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {data.strikingFacts.map((fact, idx) => (
-                          <div key={idx} className="p-3 bg-white border border-neutral-200/80 rounded-lg text-xs text-neutral-700 leading-relaxed shadow-2xs">
-                            <span className="font-bold text-neutral-900 block mb-0.5">• {fact.split(':')[0]}:</span>
-                            <span className="text-neutral-600">{fact.split(':')[1] || fact}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Symptoms List */}
-                    <div className="space-y-2">
-                      <h4 className="text-xs font-mono uppercase font-bold text-neutral-900 flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Tanı Ölçütleri & Temel Belirtiler</span>
-                      </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {data.symptoms.map((sym, idx) => (
-                          <div key={idx} className="flex items-start gap-2 p-2 bg-neutral-50/80 border border-neutral-200/60 rounded-md text-xs text-neutral-700">
-                            <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0 mt-1.5" />
-                            <span>{sym}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Evidence Recommendation */}
-                    <div className="p-3.5 bg-neutral-50 border border-neutral-200/80 rounded-xl space-y-1">
-                      <span className="text-[10px] font-mono font-bold text-neutral-900 uppercase tracking-wide">
-                        Kılavuz Tedavi Önerisi (APA & TPD Konsensüsü):
-                      </span>
-                      <p className="text-xs text-neutral-700 leading-relaxed">
-                        {data.evidenceRecommendation}
-                      </p>
-                    </div>
-
-                    {/* When to see a doctor */}
-                    <div className="p-3 bg-neutral-50 border border-neutral-200/70 rounded-lg text-xs text-neutral-700 flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-neutral-800 shrink-0" />
-                      <div>
-                        <strong className="text-neutral-900">Ne Zaman Randevu Alınmalı? </strong>
-                        <span>{data.whenToSeeDoctor}</span>
-                      </div>
-                    </div>
+            {/* Section 3: Causes */}
+            <section className="space-y-4">
+              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 font-display flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <span>3. Neden Olur? (Biyolojik ve Çevresel Nedenler)</span>
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {currentDisorder.causes.map((c, idx) => (
+                  <div key={idx} className="p-4 bg-neutral-50 border border-neutral-200/80 rounded-xl text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                    <span className="font-bold text-neutral-900 block mb-1">
+                      {c.split(':')[0]}:
+                    </span>
+                    <span>{c.split(':')[1] || c}</span>
                   </div>
-                );
-              })()}
-            </div>
-          )}
+                ))}
+              </div>
+            </section>
 
-          {/* Sub-Section 3: Mitler ve Gerçekler (Myths) */}
-          {infoSubTab === 'myths' && (
-            <div className="space-y-4">
-              <div className="p-4 bg-white border border-neutral-200/80 rounded-xl shadow-2xs space-y-1">
-                <h2 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-                  <ShieldAlert className="w-4 h-4 text-neutral-800" />
-                  <span>Psikiyatri Hakkında Yaygın Mitler vs. Bilimsel Gerçekler</span>
-                </h2>
-                <p className="text-xs text-neutral-500 leading-relaxed">
-                  Toplumdaki tabular, damgalamalar ve yanlış bilgiler yerine uluslararası psikiyatri kılavuzlarının kanıt temelli gerçekleri.
+            {/* Section 4: How it's treated */}
+            <section className="space-y-4">
+              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 font-display flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <span>4. Nasıl Tedavi Edilir ve Nasıl Geçer?</span>
+              </h3>
+              <div className="space-y-3">
+                <div className="p-4 bg-blue-50/50 border border-blue-200 rounded-xl space-y-1">
+                  <strong className="text-sm font-bold text-blue-900 block">
+                    Psikoterapi (Konuşma Tedavisi):
+                  </strong>
+                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                    {currentDisorder.treatments.therapy}
+                  </p>
+                </div>
+
+                <div className="p-4 bg-emerald-50/50 border border-emerald-200 rounded-xl space-y-1">
+                  <strong className="text-sm font-bold text-emerald-900 block">
+                    İlaç Tedavisi (Hekim Kontrolünde):
+                  </strong>
+                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                    {currentDisorder.treatments.meds}
+                  </p>
+                </div>
+
+                <div className="p-4 bg-purple-50/50 border border-purple-200 rounded-xl space-y-1">
+                  <strong className="text-sm font-bold text-purple-900 block">
+                    Günlük Yaşam ve Yaşam Tarzı Destekleri:
+                  </strong>
+                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                    {currentDisorder.treatments.lifestyle}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Section 5: Family & Loved Ones Communication Guide */}
+            <section className="space-y-4 border-t border-neutral-100 pt-6">
+              <div className="space-y-1">
+                <h3 className="text-lg sm:text-xl font-bold text-neutral-900 font-display flex items-center gap-2">
+                  <Users className="w-5 h-5 text-blue-600" />
+                  <span>5. Aileler ve Yakınlar İçin Rehber: Ne Söylemeli, Ne Söylememeli?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600">
+                  Bir yakınınız bu süreci yaşarken kelimeleriniz iyileştirici de olabilir, farkında olmadan yaralayıcı da.
                 </p>
               </div>
 
-              <div className="space-y-2.5">
-                {mythsData.map((item, idx) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* What to say */}
+                <div className="p-5 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-3">
+                  <div className="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                    <Check className="w-4 h-4 text-emerald-600" />
+                    <span>Ne Söylenmeli? (Destekleyici Yaklaşım)</span>
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-emerald-950">
+                    {currentDisorder.familyGuide.whatToSay.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="text-emerald-600 font-bold">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* What NOT to say */}
+                <div className="p-5 bg-rose-50/70 border border-rose-200 rounded-xl space-y-3">
+                  <div className="flex items-center gap-2 text-rose-900 font-bold text-sm">
+                    <X className="w-4 h-4 text-rose-600" />
+                    <span>Ne Asla Söylenmemeli? (Kaçınılması Gerekenler)</span>
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-rose-950">
+                    {currentDisorder.familyGuide.whatNotToSay.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="text-rose-600 font-bold">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            {/* Section 6: When to see a doctor */}
+            <section className="p-4 bg-neutral-100 border border-neutral-300 rounded-xl flex items-start gap-3">
+              <Clock className="w-5 h-5 text-neutral-800 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <strong className="text-sm font-bold text-neutral-900 block">
+                  Ne Zaman Bir Psikiyatri Hekimine Başvurmalısınız?
+                </strong>
+                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                  {currentDisorder.whenToDoctor}
+                </p>
+              </div>
+            </section>
+
+            {/* Section 7: FAQs Accordion for SEO and Rich Results */}
+            <section className="space-y-3 border-t border-neutral-100 pt-6">
+              <h3 className="text-lg font-bold text-neutral-900 font-display flex items-center gap-2">
+                <HelpCircle className="w-5 h-5 text-blue-600" />
+                <span>Sıkça Sorulan Sorular (SSS)</span>
+              </h3>
+
+              <div className="space-y-2">
+                {currentDisorder.faqs.map((faq, idx) => {
+                  const isOpen = expandedFaqIndex === idx;
+                  return (
+                    <div
+                      key={idx}
+                      className="border border-neutral-200 rounded-xl overflow-hidden transition-all"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setExpandedFaqIndex(isOpen ? null : idx)}
+                        className="w-full p-4 text-left flex items-center justify-between gap-3 bg-neutral-50/70 hover:bg-neutral-100 text-neutral-900 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                      >
+                        <span>{faq.q}</span>
+                        {isOpen ? (
+                          <ChevronUp className="w-4 h-4 text-neutral-500 shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-neutral-500 shrink-0" />
+                        )}
+                      </button>
+                      {isOpen && (
+                        <div className="p-4 bg-white text-xs sm:text-sm text-neutral-700 leading-relaxed border-t border-neutral-100">
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          </article>
+        </main>
+      )}
+
+      {/* ========================================================
+          TAB 2: 50 GERÇEK & DOĞRU BİLİNEN YANLIŞLAR (MİTLER)
+          ======================================================== */}
+      {activeTab === 'approaches_info' && (
+        <main className="space-y-6">
+          {/* Top Myths Card */}
+          <section className="bg-white border border-neutral-200/90 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-50 border border-purple-200 rounded-lg text-xs font-mono font-semibold text-purple-900">
+                <span>Toplum Bilgilendirme</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-display mt-2">
+                Doğru Bilinen Yanlışlar (Mitler vs. Bilimsel Gerçekler)
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+                Toplumda kulaktan kulağa yayılan önyargılar insanların uzman hekime başvurmasını geciktirir. İşte bilimsel gerçekler:
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {mythsData.map((m, idx) => {
+                const isOpen = expandedMythIndex === idx;
+                return (
                   <div
                     key={idx}
-                    className="bg-white border border-neutral-200/80 rounded-xl overflow-hidden shadow-2xs transition-all"
+                    className="border border-neutral-200 rounded-xl overflow-hidden transition-all bg-white"
                   >
                     <button
                       type="button"
-                      onClick={() => setExpandedMyth(expandedMyth === idx ? null : idx)}
-                      className="w-full p-3.5 text-left flex items-center justify-between gap-3 cursor-pointer hover:bg-neutral-50 transition-colors"
+                      onClick={() => setExpandedMythIndex(isOpen ? null : idx)}
+                      className="w-full p-4 text-left flex items-start justify-between gap-3 bg-neutral-50/70 hover:bg-neutral-100 text-neutral-900 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-6 h-6 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-mono font-bold flex items-center justify-center shrink-0">
-                          M{idx + 1}
-                        </span>
-                        <div className="min-w-0">
-                          <span className="text-xs font-bold text-neutral-900 block truncate">
-                            MİT: "{item.myth}"
-                          </span>
-                          <span className="text-[11px] text-neutral-500 font-mono">
-                            {item.keyFact}
-                          </span>
-                        </div>
+                      <div className="flex items-start gap-2.5">
+                        <span className="text-rose-600 font-bold text-sm shrink-0">YANLIŞ:</span>
+                        <span>{m.myth}</span>
                       </div>
-                      {expandedMyth === idx ? (
-                        <ChevronUp className="w-4 h-4 text-neutral-500 shrink-0" />
+                      {isOpen ? (
+                        <ChevronUp className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
                       ) : (
-                        <ChevronDown className="w-4 h-4 text-neutral-500 shrink-0" />
+                        <ChevronDown className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
                       )}
                     </button>
-
-                    {expandedMyth === idx && (
-                      <div className="p-4 pt-1 border-t border-neutral-100 space-y-3 bg-neutral-50/50">
-                        <div className="p-3 bg-white border border-neutral-200/80 rounded-lg space-y-1 shadow-2xs">
-                          <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wide">
-                            ✓ BİLİMSEL GERÇEK:
-                          </span>
-                          <p className="text-xs text-neutral-800 leading-relaxed">
-                            {item.truth}
-                          </p>
+                    {isOpen && (
+                      <div className="p-5 bg-white space-y-3 border-t border-neutral-100 text-xs sm:text-sm leading-relaxed">
+                        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl">
+                          <strong className="text-emerald-900 font-bold block mb-1">
+                            DOĞRUSU (Bilimsel Gerçek):
+                          </strong>
+                          <p className="text-emerald-950">{m.truth}</p>
                         </div>
-
-                        <div className="p-3 bg-neutral-100/70 border border-neutral-200/60 rounded-lg space-y-0.5">
-                          <span className="text-[10px] font-mono font-bold text-neutral-600 uppercase tracking-wide">
-                            Akademik Kanıt Kaynağı:
-                          </span>
-                          <p className="text-[11px] text-neutral-600 leading-relaxed font-sans">
-                            {item.evidence}
-                          </p>
-                        </div>
+                        <p className="text-neutral-600 text-xs italic pl-1">
+                          • Hekim Notu: {m.doctorNote}
+                        </p>
                       </div>
                     )}
                   </div>
-                ))}
-              </div>
+                );
+              })}
             </div>
-          )}
+          </section>
 
-          {/* Sub-Section 4: TPD & APA İlkeleri (Quotes) */}
-          {infoSubTab === 'quotes' && (
-            <div className="space-y-4">
-              <div className="p-4 bg-white border border-neutral-200/80 rounded-xl shadow-2xs space-y-2">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <h2 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-                      <Quote className="w-4 h-4 text-neutral-800" />
-                      <span>Türkiye Psikiyatri Derneği (TPD) & APA Kanıt ve Uzlaşı Konsensüsü</span>
-                    </h2>
-                    <p className="text-xs text-neutral-500 leading-relaxed mt-0.5">
-                      Psikiyatrinin köklü otoritelerinin kılavuzlarından, kamu bilgilendirme metinlerinden ve klinik uzlaşı raporlarından doğrudan alıntılar.
-                    </p>
-                  </div>
-
-                  {/* Filter Pills */}
-                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                    {[
-                      { id: 'all', label: 'Tümü' },
-                      { id: 'tpd', label: 'TPD Alıntıları' },
-                      { id: 'apa', label: 'APA Alıntıları' },
-                      { id: 'meds', label: 'İlaç Tedavisi' },
-                      { id: 'therapy', label: 'Psikoterapi' }
-                    ].map((f) => (
-                      <button
-                        key={f.id}
-                        type="button"
-                        onClick={() => setQuoteFilter(f.id as any)}
-                        className={`px-2.5 py-1 text-[11px] font-semibold border rounded-lg transition-all cursor-pointer ${
-                          quoteFilter === f.id
-                            ? 'bg-neutral-900 text-white border-neutral-900 shadow-2xs'
-                            : 'bg-neutral-50 border-neutral-200 text-neutral-600 hover:text-black hover:bg-neutral-100'
-                        }`}
-                      >
-                        {f.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Quote Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {filteredQuotes.map((item) => (
-                  <div
-                    key={item.id}
-                    className="p-4 bg-white border border-neutral-200/80 rounded-xl flex flex-col justify-between space-y-3.5 shadow-2xs hover:border-neutral-400 transition-all"
-                  >
-                    <div className="space-y-2.5">
-                      {/* Top Meta info */}
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-md font-bold uppercase tracking-wider bg-neutral-900 text-white">
-                            {item.orgTitle}
-                          </span>
-                          <span className="text-[10px] text-neutral-500 font-mono">
-                            {item.topic}
-                          </span>
-                        </div>
-
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 bg-neutral-50 border border-neutral-200 text-neutral-600 rounded-md">
-                          {item.badge}
-                        </span>
-                      </div>
-
-                      {/* Quote Text */}
-                      <blockquote className="text-xs sm:text-sm text-neutral-900 font-medium leading-relaxed italic border-l-2 border-neutral-900 pl-3">
-                        "{item.quote}"
-                      </blockquote>
-
-                      {/* Practical takeaway */}
-                      <div className="p-2.5 bg-neutral-50 border border-neutral-200/70 rounded-lg space-y-1">
-                        <div className="text-[10px] font-mono font-bold text-neutral-500 uppercase tracking-wider">
-                          💡 Birey ve Yakınları İçin Önemi:
-                        </div>
-                        <p className="text-xs text-neutral-700 leading-relaxed">
-                          {item.implication}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Bottom Source & Copy */}
-                    <div className="pt-2.5 border-t border-neutral-100 flex items-center justify-between text-xs">
-                      <span className="text-[11px] text-neutral-500 font-mono truncate max-w-[200px] sm:max-w-[280px]" title={item.source}>
-                        {item.source}
-                      </span>
-
-                      <button
-                        type="button"
-                        onClick={() => handleCopyQuote(item)}
-                        className="flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 text-neutral-800 font-mono text-[11px] rounded-lg cursor-pointer transition-all"
-                        title="Alıntıyı Kopyala"
-                      >
-                        {copiedQuoteId === item.id ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-emerald-700" />
-                            <span className="text-emerald-700 font-semibold">Kopyalandı</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5 text-neutral-800" />
-                            <span>Kopyala</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          {/* 50 Facts Explorer Section */}
+          <section className="bg-white border border-neutral-200/90 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+            <div>
+              <h3 className="text-xl font-bold tracking-tight text-neutral-900 font-display">
+                50 Kritik Ruh Sağlığı Gerçeği (WHO / TPD / APA)
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+                Dünya Sağlık Örgütü ve psikiyatri derneklerinin resmi kılavuzlarından derlenen temel bilgiler.
+              </p>
             </div>
-          )}
-        </div>
+            <PsychiatricFactsExplorer />
+          </section>
+        </main>
       )}
 
       {/* ========================================================
-          2. FAMILY & CAREGIVERS GUIDANCE HUB (AİLE REHBERİ)
-          Empatik İletişim, 4 Kriz Algoritması, Google Trend SSS
-          ======================================================== */}
-      {activeTab === 'family_guide' && (
-        <FamilyGuidanceHub />
-      )}
-
-      {/* ========================================================
-          3. MEDICATION FAQS TAB (İLAÇLAR SSS)
+          TAB 3: İLAÇLAR SSS (SIKÇA SORULAN SORULAR)
           ======================================================== */}
       {activeTab === 'meds_faq' && (
-        <div className="space-y-4">
-          <div className="p-4 bg-white border border-neutral-200/80 rounded-xl shadow-2xs space-y-1">
-            <h2 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-neutral-800" />
-              <span>Psikiyatri İlaçları ve Tedavi Süreci Hakkında Sıkça Sorulan Sorular</span>
+        <main className="bg-white border border-neutral-200/90 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 border border-teal-200 rounded-lg text-xs font-mono font-semibold text-teal-900">
+              <span>İlaç Rehberi</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-display mt-2">
+              Psikiyatri İlaçları Hakkında En Çok Merak Edilenler
             </h2>
-            <p className="text-xs text-neutral-500 leading-relaxed">
-              Maudsley Prescribing Guidelines ve TPD kılavuzlarına göre hazırlanmış bilimsel psikofarmakoloji yanıtları.
+            <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+              İlaç tedavisine başlarken aklınıza takılan sorular ve bilimsel, tarafsız hekim açıklamaları.
             </p>
           </div>
 
           <div className="space-y-3">
             {medicationFaqs.map((faq, idx) => (
-              <div key={idx} className="p-4 bg-white border border-neutral-200/80 rounded-xl space-y-2 shadow-2xs">
-                <div className="flex items-start gap-2.5">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 rounded-md shrink-0">
-                    S{idx + 1}
-                  </span>
-                  <h3 className="text-sm font-bold text-neutral-900 tracking-tight">
-                    {faq.q}
-                  </h3>
-                </div>
-                <div className="text-xs text-neutral-700 leading-relaxed pl-8 pt-1 border-t border-neutral-100">
+              <div key={idx} className="p-5 bg-neutral-50 border border-neutral-200 rounded-xl space-y-2">
+                <h3 className="text-sm sm:text-base font-bold text-neutral-900 flex items-start gap-2">
+                  <span className="text-teal-600 font-mono font-bold">Q{idx + 1}.</span>
+                  <span>{faq.q}</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed pl-6">
                   {faq.a}
-                </div>
+                </p>
               </div>
             ))}
           </div>
-        </div>
+
+          <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs sm:text-sm text-amber-900">
+            <strong>Önemli Hatırlatma:</strong> Buradaki bilgiler genel bilgilendirme amaçlıdır. Her bireyin bünyesi ve hastalığı kendine özeldir; ilaç dozu veya başlama/bırakma kararları mutlaka sizi takip eden psikiyatri hekiminizle verilmelidir.
+          </div>
+        </main>
       )}
 
       {/* ========================================================
-          3. PREPARING FOR VISIT TAB (DOKTORA SORULACAKLAR)
+          TAB 4: ACİL DURUMLAR & KRİZ DESTEK HATLARI
           ======================================================== */}
-      {activeTab === 'prep_visit' && (
-        <div className="space-y-4">
-          <div className="p-4 bg-white border border-neutral-200/80 rounded-xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {activeTab === 'emergencies' && (
+        <main className="space-y-6">
+          <section className="bg-white border border-neutral-200/90 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
             <div>
-              <h2 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-                <FileText className="w-4 h-4 text-neutral-800" />
-                <span>Psikiyatri Hekim Görüşmesine Hazırlık ve Sorulacak 5 Kilit Soru</span>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 border border-rose-200 rounded-lg text-xs font-mono font-semibold text-rose-900">
+                <span>7/24 Ücretsiz Hatlar</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-display mt-2">
+                Acil Durumlar & Kriz Destek Hatları
               </h2>
-              <p className="text-xs text-neutral-500 leading-relaxed mt-0.5">
-                Poliklinik randevusundan en yüksek klinik verimi almak ve tedavi yol haritanızı netleştirmek için hazırlanmış rehber.
+              <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+                Kendiniz ya da bir yakınınız akut bir kriz, kendine zarar verme riski veya aşırı ilaç alımı durumundaysa lütfen aşağıdaki numaraları arayınız.
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopyQuestions}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 text-white font-mono text-xs rounded-lg cursor-pointer shrink-0 transition-all shadow-2xs self-start sm:self-auto"
-            >
-              {copiedQuestions ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedQuestions ? 'Kopyalandı' : 'Soruları Kopyala'}</span>
-            </button>
-          </div>
-
-          <div className="space-y-3">
-            {doctorQuestions.map((item) => (
-              <div key={item.num} className="p-4 bg-white border border-neutral-200/80 rounded-xl space-y-1.5 shadow-2xs">
-                <div className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-neutral-900 text-white text-xs font-mono font-bold flex items-center justify-center shrink-0">
-                    {item.num}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* 112 */}
+              <div className="p-5 bg-rose-50/60 border border-rose-200 rounded-2xl space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-0.5 bg-rose-600 text-white font-mono font-bold text-xs rounded-md">
+                    Acil Müdahale
                   </span>
-                  <div>
-                    <h3 className="text-sm font-bold text-neutral-900">
-                      "{item.q}"
-                    </h3>
-                    <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-                      Neden Önemli? {item.desc}
-                    </p>
-                  </div>
+                  <span className="text-xs text-rose-700 font-semibold">7/24 Ücretsiz</span>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================
-          4. EMERGENCY & CRISIS CONTACTS TAB (112, 182, YEDAM)
-          ======================================================== */}
-      {activeTab === 'emergencies' && (
-        <div className="space-y-4">
-          <div className="p-4 bg-white border border-neutral-200/80 rounded-xl shadow-2xs space-y-1">
-            <h2 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-              <PhoneCall className="w-4 h-4 text-rose-600" />
-              <span>Resmi Kriz ve Acil Destek Hatları (Türkiye Geneli)</span>
-            </h2>
-            <p className="text-xs text-neutral-500 leading-relaxed">
-              Acil hayati tehlike, kriz durumları, poliklinik randevuları ve bağımlılık danışmanlığı için ücretsiz resmi hatlar.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {emergencyContacts.map((contact, idx) => (
-              <div
-                key={idx}
-                className="p-4 bg-white border border-neutral-200/80 rounded-xl space-y-3 flex flex-col justify-between shadow-2xs"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 rounded-md">
-                      {contact.badge}
-                    </span>
-                    <span className="text-lg font-mono font-bold text-neutral-900">
-                      {contact.phone}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-bold text-neutral-900">
-                    {contact.name}
+                <div>
+                  <h3 className="text-xl font-bold text-neutral-900 font-display">
+                    112 Acil Çağrı Merkezi
                   </h3>
-                  <p className="text-xs text-neutral-600 leading-relaxed">
-                    {contact.desc}
+                  <p className="text-xs text-neutral-600 mt-1">
+                    Hayati tehlike, akut kendine veya başkasına zarar verme riski veya aşırı ilaç alımında ambulans ve tıbbi müdahale.
                   </p>
                 </div>
-
-                <div className="pt-2 border-t border-neutral-100 flex items-center justify-between">
-                  <span className="text-[11px] text-neutral-400 font-mono">T.C. Resmi Hattı</span>
-                  <a
-                    href={`tel:${contact.phone}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 bg-neutral-900 hover:bg-black text-white text-xs font-semibold rounded-lg transition-colors shadow-2xs"
-                  >
-                    <PhoneCall className="w-3.5 h-3.5" />
-                    <span>Hemen Ara ({contact.phone})</span>
-                  </a>
-                </div>
+                <a
+                  href="tel:112"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-xl transition-all shadow-xs"
+                >
+                  <PhoneCall className="w-4 h-4" />
+                  <span>112'yi Hemen Ara</span>
+                </a>
               </div>
-            ))}
-          </div>
-        </div>
+
+              {/* 182 */}
+              <div className="p-5 bg-blue-50/60 border border-blue-200 rounded-2xl space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-0.5 bg-blue-600 text-white font-mono font-bold text-xs rounded-md">
+                    Poliklinik Randevu
+                  </span>
+                  <span className="text-xs text-blue-700 font-semibold">MHRS</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-neutral-900 font-display">
+                    182 MHRS Hastane Randevu
+                  </h3>
+                  <p className="text-xs text-neutral-600 mt-1">
+                    Devlet, eğitim-araştırma ve üniversite hastanelerinden psikiyatri poliklinik randevusu oluşturmak için.
+                  </p>
+                </div>
+                <a
+                  href="tel:182"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl transition-all shadow-xs"
+                >
+                  <PhoneCall className="w-4 h-4" />
+                  <span>182'yi Ara</span>
+                </a>
+              </div>
+
+              {/* 115 YEDAM */}
+              <div className="p-5 bg-emerald-50/60 border border-emerald-200 rounded-2xl space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-0.5 bg-emerald-600 text-white font-mono font-bold text-xs rounded-md">
+                    Bağımlılık Destek
+                  </span>
+                  <span className="text-xs text-emerald-700 font-semibold">Ücretsiz & Gizli</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-neutral-900 font-display">
+                    115 YEDAM (Yeşilay Danışmanlık)
+                  </h3>
+                  <p className="text-xs text-neutral-600 mt-1">
+                    Alkol, tütün, madde, kumar ve internet bağımlılığı yaşayan kişiler ve aileleri için uzman klinik psikolojik destek.
+                  </p>
+                </div>
+                <a
+                  href="tel:115"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-all shadow-xs"
+                >
+                  <PhoneCall className="w-4 h-4" />
+                  <span>115 YEDAM'ı Ara</span>
+                </a>
+              </div>
+
+              {/* 183 */}
+              <div className="p-5 bg-purple-50/60 border border-purple-200 rounded-2xl space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-0.5 bg-purple-600 text-white font-mono font-bold text-xs rounded-md">
+                    Psikososyal Destek
+                  </span>
+                  <span className="text-xs text-purple-700 font-semibold">Bakanlık Hattı</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-neutral-900 font-display">
+                    ALO 183 Sosyal Destek Hattı
+                  </h3>
+                  <p className="text-xs text-neutral-600 mt-1">
+                    Aile, kadın, çocuk, engelli ve yaşlı bireylere yönelik psikososyal rehberlik ve koruma yönlendirmesi.
+                  </p>
+                </div>
+                <a
+                  href="tel:183"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm rounded-xl transition-all shadow-xs"
+                >
+                  <PhoneCall className="w-4 h-4" />
+                  <span>183'ü Ara</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
       )}
     </div>
   );

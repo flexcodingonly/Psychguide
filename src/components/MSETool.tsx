@@ -34,6 +34,7 @@ type MSETutorialTab = 'generator' | 'tension_points' | 'red_flags' | 'medicolega
 
 export const MSETool: React.FC = () => {
   const [activeTab, setActiveTab] = useState<MSETutorialTab>('generator');
+  const [mseScopeMode, setMseScopeMode] = useState<'quick' | 'detailed'>('detailed');
   const [copied, setCopied] = useState(false);
   const [copiedCaseId, setCopiedCaseId] = useState<string | null>(null);
   const [glossarySearch, setGlossarySearch] = useState('');
@@ -52,6 +53,9 @@ export const MSETool: React.FC = () => {
     cognition_neuropsychiatry: ['Yönelim 4 alanda tam (Kişi, Yer, Zaman, Durum) (Puan 0)', 'Anlık Kayıt Tam (3/3 Kelime) (Puan 0)'],
     insight_judgment_legal: ['İçgörü Tam (Bilişsel ve Duygusal Kabul - Derece 6) (Puan 0)', 'Yargılama Sağlam (Gerçek Yaşam ve Hipotetik) (Puan 0)']
   });
+
+  const [customNote, setCustomNote] = useState<string>('');
+  const [isCustomEdited, setIsCustomEdited] = useState<boolean>(false);
 
   const toggleOption = (groupId: string, term: string) => {
     const current = selections[groupId] || [];
@@ -270,67 +274,109 @@ export const MSETool: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Interactive Checkboxes */}
           <div className="lg:col-span-7 space-y-4">
-            {/* Quick Profile Buttons */}
-            <div className="p-4 bg-white border border-neutral-200 space-y-3 rounded-lg">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase text-neutral-500 font-bold">Hızlı Klinik Profiller:</span>
+            {/* Scope Mode & Quick Profile Header */}
+            <div className="p-4 bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 space-y-3.5 rounded-2xl shadow-2xs transition-colors">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-neutral-100 dark:border-neutral-800">
+                <div className="flex items-center gap-1.5 bg-neutral-100 dark:bg-neutral-800 p-1 rounded-xl text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setMseScopeMode('quick')}
+                    className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+                      mseScopeMode === 'quick'
+                        ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white font-bold shadow-2xs'
+                        : 'text-neutral-600 dark:text-neutral-400'
+                    }`}
+                  >
+                    Hızlı MSE (5 Çekirdek Alan)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMseScopeMode('detailed')}
+                    className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+                      mseScopeMode === 'detailed'
+                        ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white font-bold shadow-2xs'
+                        : 'text-neutral-600 dark:text-neutral-400'
+                    }`}
+                  >
+                    Ayrıntılı MSE (10 Alan)
+                  </button>
+                </div>
+
                 <button
                   type="button"
                   onClick={handleClearAll}
-                  className="flex items-center gap-1 text-[11px] font-mono text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
+                  className="flex items-center gap-1 text-[11px] font-mono text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer self-start sm:self-auto"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Tümünü Sıfırla</span>
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <button
-                  type="button"
-                  onClick={handleSetNormalBaseline}
-                  className="px-2.5 py-2 text-xs font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 transition-colors cursor-pointer text-center rounded-lg shadow-xs"
-                >
-                  Ötimik / Normal
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSetManiaProfile}
-                  className="px-2.5 py-2 text-xs font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 transition-colors cursor-pointer text-center rounded-lg shadow-xs"
-                >
-                  Akut Mani
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSetDeliriumProfile}
-                  className="px-2.5 py-2 text-xs font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 transition-colors cursor-pointer text-center rounded-lg shadow-xs"
-                >
-                  Delirium
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSetCatatoniaProfile}
-                  className="px-2.5 py-2 text-xs font-semibold text-neutral-800 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 transition-colors cursor-pointer text-center rounded-lg shadow-xs"
-                >
-                  Katatoni
-                </button>
+              <div>
+                <span className="text-[11px] font-mono uppercase text-neutral-500 dark:text-neutral-400 font-bold block mb-2">
+                  Hazır Klinik Profiller (Tek Tıkla Uygula):
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleSetNormalBaseline}
+                    className="px-2.5 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer text-center rounded-xl shadow-2xs"
+                  >
+                    Ötimik / Normal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSetManiaProfile}
+                    className="px-2.5 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer text-center rounded-xl shadow-2xs"
+                  >
+                    Akut Mani
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSetDeliriumProfile}
+                    className="px-2.5 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer text-center rounded-xl shadow-2xs"
+                  >
+                    Delirium
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSetCatatoniaProfile}
+                    className="px-2.5 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer text-center rounded-xl shadow-2xs"
+                  >
+                    Katatoni
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* 10 Detailed Category Cards */}
+            {/* Rendered Category Cards (Filtered based on Quick vs Detailed) */}
             <div className="space-y-4">
-              {MSE_DATA.map((group) => {
+              {MSE_DATA
+                .filter(group => {
+                  if (mseScopeMode === 'quick') {
+                    return [
+                      'appearance',
+                      'psychomotor_catatonia',
+                      'mood_affect',
+                      'thought_content_delusions',
+                      'insight_judgment_legal'
+                    ].includes(group.id);
+                  }
+                  return true;
+                })
+                .map((group) => {
                 const groupSelected = selections[group.id] || [];
                 return (
-                  <div key={group.id} className="bg-white border border-neutral-200 shadow-sm p-4 space-y-3 rounded-xl">
-                    <div className="flex items-start justify-between gap-2 border-b border-neutral-200 pb-2">
+                  <div key={group.id} className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5 space-y-3 rounded-2xl shadow-2xs transition-colors">
+                    <div className="flex items-start justify-between gap-2 border-b border-neutral-100 dark:border-neutral-800 pb-2.5">
                       <div>
-                        <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-2 font-display">
-                          <span className="w-1.5 h-1.5 bg-neutral-900 rounded-full" />
+                        <h3 className="font-bold text-sm text-neutral-900 dark:text-white flex items-center gap-2 font-display">
+                          <span className="w-1.5 h-1.5 bg-neutral-900 dark:bg-white rounded-full" />
                           {group.title}
                         </h3>
-                        <p className="text-[11px] text-neutral-500 mt-0.5 leading-relaxed">{group.description}</p>
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">{group.description}</p>
                       </div>
-                      <span className="font-mono text-[10px] text-neutral-900 bg-neutral-100 border border-neutral-300 px-2 py-0.5 shrink-0 rounded-lg">
+                      <span className="font-mono text-[10px] text-neutral-900 dark:text-white bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 px-2 py-0.5 shrink-0 rounded-lg">
                         {groupSelected.length} seçildi
                       </span>
                     </div>
@@ -342,40 +388,40 @@ export const MSETool: React.FC = () => {
                           <div
                             key={idx}
                             onClick={() => toggleOption(group.id, option.term)}
-                            className={`p-2.5 border transition-all cursor-pointer flex items-start gap-3 select-none rounded-lg ${
+                            className={`p-3 border transition-all cursor-pointer flex items-start gap-3 select-none rounded-xl ${
                               isChecked
-                                ? 'bg-neutral-100 border-neutral-900 text-neutral-900 shadow-xs'
-                                : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-400 hover:text-neutral-900'
+                                ? 'bg-neutral-100 dark:bg-neutral-800/80 border-neutral-900 dark:border-neutral-600 text-neutral-900 dark:text-white shadow-2xs'
+                                : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-700'
                             }`}
                           >
                             <button
                               type="button"
-                              className="mt-0.5 shrink-0 text-neutral-800"
+                              className="mt-0.5 shrink-0 text-neutral-800 dark:text-neutral-200"
                             >
-                              {isChecked ? <CheckSquare className="w-4 h-4 text-neutral-900" /> : <Square className="w-4 h-4 text-neutral-400" />}
+                              {isChecked ? <CheckSquare className="w-4 h-4 text-neutral-900 dark:text-white" /> : <Square className="w-4 h-4 text-neutral-400" />}
                             </button>
 
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-2">
-                                <span className={`text-xs font-semibold ${isChecked ? 'text-neutral-900 font-bold' : 'text-neutral-800'}`}>
+                                <span className={`text-xs ${isChecked ? 'text-neutral-900 dark:text-white font-bold' : 'text-neutral-800 dark:text-neutral-200 font-semibold'}`}>
                                   {option.term}
                                 </span>
                                 {option.anchorScore !== undefined && (
-                                  <span className={`font-mono text-[10px] px-1.5 py-0.2 border rounded-lg ${
-                                    option.anchorScore === 3 ? 'bg-black text-white border-black font-bold shadow-xs]' :
+                                  <span className={`font-mono text-[10px] px-1.5 py-0.2 border rounded-md shrink-0 ${
+                                    option.anchorScore === 3 ? 'bg-black dark:bg-white text-white dark:text-black border-black dark:border-white font-bold' :
                                     option.anchorScore === 2 ? 'bg-neutral-800 text-white border-neutral-600' :
-                                    option.anchorScore === 1 ? 'bg-neutral-100 text-neutral-800 border-neutral-300' :
-                                    'bg-neutral-50 text-neutral-600 border-neutral-200'
+                                    option.anchorScore === 1 ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border-neutral-300 dark:border-neutral-700' :
+                                    'bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800'
                                   }`}>
                                     Çıpa: {option.anchorScore}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
+                              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
                                 {option.definition}
                               </p>
                               {option.sampleSentence && (
-                                <p className="text-[11px] text-neutral-700 font-mono italic mt-1.5 bg-white p-1.5 border-l-2 border-white rounded-lg">
+                                <p className="text-[11px] text-neutral-700 dark:text-neutral-300 font-mono italic mt-1.5 bg-neutral-50 dark:bg-neutral-950 p-2 border-l-2 border-neutral-300 dark:border-neutral-700 rounded-r-lg">
                                   "{option.sampleSentence}"
                                 </p>
                               )}
@@ -390,37 +436,72 @@ export const MSETool: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Real-time Live Generated Professional Note */}
-          <div className="lg:col-span-5 sticky top-20 space-y-4">
-            <div className="p-4 bg-white border border-neutral-200 shadow-2xl space-y-3 rounded-xl">
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+          {/* Right Column: Real-time Live Generated & Editable Professional Note */}
+          <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+            <div className="p-4 sm:p-5 bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 shadow-2xs space-y-3 rounded-2xl transition-colors">
+              <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-neutral-800" />
-                  <h3 className="font-bold text-sm text-neutral-900 font-mono uppercase">
+                  <FileText className="w-4 h-4 text-neutral-800 dark:text-neutral-200" />
+                  <h3 className="font-bold text-sm text-neutral-900 dark:text-white font-mono uppercase">
                     Canlı Epikriz Metni
                   </h3>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopyNote}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-black bg-white hover:bg-neutral-200 transition-colors cursor-pointer shadow-sm rounded-lg"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-black" /> : <Copy className="w-3.5 h-3.5 text-black" />}
-                  <span>{copied ? 'Kopyalandı!' : 'Metni Kopyala'}</span>
-                </button>
+
+                <div className="flex items-center gap-1.5">
+                  {isCustomEdited && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsCustomEdited(false);
+                        setCustomNote(generateFormattedNote());
+                      }}
+                      className="text-[11px] font-mono text-neutral-500 hover:text-neutral-900 dark:hover:text-white px-2 py-1 rounded cursor-pointer"
+                      title="Seçilen şablon kutucuklarına geri dön"
+                    >
+                      Şablondan Yenile
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const textToCopy = isCustomEdited ? customNote : generateFormattedNote();
+                      navigator.clipboard.writeText(textToCopy);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2000);
+                    }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white dark:text-neutral-950 bg-neutral-900 dark:bg-white hover:bg-black dark:hover:bg-neutral-100 transition-all cursor-pointer rounded-xl shadow-2xs active:scale-95"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-white dark:text-neutral-950" /> : <Copy className="w-3.5 h-3.5 text-white dark:text-neutral-950" />}
+                    <span>{copied ? 'Kopyalandı!' : 'Metni Kopyala'}</span>
+                  </button>
+                </div>
               </div>
 
-              <textarea
-                readOnly
-                value={generateFormattedNote()}
-                rows={22}
-                className="w-full bg-white border border-neutral-200 p-3.5 font-mono text-[11px] text-neutral-800 leading-relaxed focus:outline-none resize-none selection:bg-white selection:text-black rounded-lg"
-              />
+              {/* Editable Textarea with live character & word stats */}
+              <div className="space-y-1.5">
+                <textarea
+                  value={isCustomEdited ? customNote : generateFormattedNote()}
+                  onChange={(e) => {
+                    setCustomNote(e.target.value);
+                    setIsCustomEdited(true);
+                  }}
+                  rows={20}
+                  className="w-full bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-3.5 font-mono text-[11px] text-neutral-800 dark:text-neutral-200 leading-relaxed focus:bg-white dark:focus:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-800 dark:focus:ring-white resize-y rounded-xl"
+                  placeholder="MSE klinik notunu düzenleyin..."
+                />
 
-              <div className="p-3 bg-neutral-50 border border-neutral-200 text-[11px] text-neutral-500 space-y-1 rounded-lg">
-                <span className="font-bold text-neutral-900 block">Klinik Not Yazım İlkesi:</span>
+                <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 dark:text-neutral-400 px-1">
+                  <span>
+                    {(isCustomEdited ? customNote : generateFormattedNote()).trim().split(/\s+/).filter(Boolean).length} kelime · {(isCustomEdited ? customNote : generateFormattedNote()).length} karakter
+                  </span>
+                  <span>{isCustomEdited ? '✎ Düzenlendi (Özel Metin)' : 'Otomatik Oluşturuldu'}</span>
+                </div>
+              </div>
+
+              <div className="p-3 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-[11px] text-neutral-500 dark:text-neutral-400 space-y-1 rounded-xl">
+                <span className="font-bold text-neutral-900 dark:text-white block">Klinik Not Yazım İlkesi:</span>
                 <p className="leading-relaxed">
-                  İyi bir MSE notunda terimler yalnızca adlandırılmaz; fenomen operasyonelleştirilir. "Affekt uygunsuz" yerine neye göre uygunsuz olduğu; "içgörü yok" yerine hangi boyutta farkındalığın bozulduğu yazılmalıdır.
+                  İyi bir MSE notunda fenomenler operasyonelleştirilir: "Affekt uygunsuz" yerine neye göre uygunsuz olduğu; "içgörü yok" yerine hangi boyutta farkındalığın bozulduğu somut gözlemle yazılır.
                 </p>
               </div>
             </div>

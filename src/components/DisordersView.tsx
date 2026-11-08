@@ -18,14 +18,14 @@ import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
 
 interface DisordersViewProps {
   selectedDisorderId?: string;
-  bookmarkedIds: string[];
-  onToggleBookmark: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
+  bookmarkedIds?: string[];
+  onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
 }
 
 export const DisordersView: React.FC<DisordersViewProps> = ({
   selectedDisorderId,
   bookmarkedIds = [],
-  onToggleBookmark
+  onToggleBookmark = () => {}
 }) => {
   const [activeDisorderId, setActiveDisorderId] = useState<string>(
     selectedDisorderId || DISORDERS_DATA[0]?.id || ''
@@ -120,30 +120,30 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-3 sm:p-4 border border-neutral-200 shadow-xl flex flex-col md:flex-row gap-3 items-center justify-between rounded-xl">
+      <div className="bg-white dark:bg-[#111215] p-3 sm:p-4 border border-neutral-200 dark:border-neutral-800 shadow-xl flex flex-col md:flex-row gap-3 items-center justify-between rounded-xl transition-colors">
         {/* Search input */}
         <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tanı veya DSM kodu ara..."
-            className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-neutral-50 border border-neutral-200 text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-900 rounded-lg"
+            className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-300 rounded-lg"
           />
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Category Filter Pills (Horizontally Scrollable) */}
         <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none pb-1 md:pb-0">
-          <Filter className="w-3.5 h-3.5 text-neutral-500 shrink-0 hidden sm:block" />
+          <Filter className="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500 shrink-0 hidden sm:block" />
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border rounded-lg ${
+              className={`min-h-[38px] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border rounded-lg shrink-0 ${
                 selectedCategory === cat
-                  ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                  : 'bg-neutral-50 text-neutral-600 hover:text-black hover:bg-neutral-100 border-neutral-200'
+                  ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-xs font-bold'
+                  : 'bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 border-neutral-200 dark:border-neutral-800'
               }`}
             >
               {cat}
@@ -175,34 +175,33 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
                   }}
                   className={`p-3.5 border transition-all cursor-pointer text-left rounded-lg ${
                     isSelected
-                      ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                      : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-400 hover:bg-neutral-50'
+                      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-xs font-bold'
+                      : 'bg-white dark:bg-[#111215] border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-900/60'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className={`text-[10px] font-semibold uppercase tracking-wider font-mono ${
-                      isSelected ? 'text-neutral-300' : 'text-neutral-500'
+                      isSelected ? 'text-neutral-300 dark:text-neutral-700' : 'text-neutral-500 dark:text-neutral-400'
                     }`}>
                       {disorder.category}
                     </span>
                     <div className="flex items-center gap-1.5">
-                      {hasBookmark && <BookmarkCheck className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-neutral-600'}`} />}
                       <span className={`text-[10px] font-mono px-1.5 py-0.5 border rounded-lg ${
                         isSelected 
-                          ? 'bg-neutral-800 text-white border-neutral-700' 
-                          : 'bg-neutral-50 text-neutral-700 border-neutral-200'
+                          ? 'bg-neutral-800 dark:bg-neutral-200 text-white dark:text-neutral-900 border-neutral-700 dark:border-neutral-300' 
+                          : 'bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-800'
                       }`}>
                         {disorder.dsmCode}
                       </span>
                     </div>
                   </div>
                   <h3 className={`font-semibold text-sm mt-1 line-clamp-1 font-display ${
-                    isSelected ? 'text-white font-bold' : 'text-neutral-900'
+                    isSelected ? 'text-white dark:text-neutral-950 font-bold' : 'text-neutral-900 dark:text-white'
                   }`}>
                     {disorder.name}
                   </h3>
                   <p className={`text-xs line-clamp-2 mt-1 ${
-                    isSelected ? 'text-neutral-300' : 'text-neutral-500'
+                    isSelected ? 'text-neutral-300 dark:text-neutral-700' : 'text-neutral-500 dark:text-neutral-400'
                   }`}>
                     {disorder.summary}
                   </p>
@@ -232,21 +231,8 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => onToggleBookmark(activeDisorder.id, 'disorder')}
-                  className={`p-2 border transition-colors cursor-pointer rounded-lg ${
-                    isBookmarked
-                      ? 'bg-black text-white border-black'
-                      : 'bg-neutral-100 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
-                  }`}
-                  title={isBookmarked ? 'Vizit Listesinden Çıkar' : 'Vizit Listesine Ekle'}
-                >
-                  <Bookmark className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
                   onClick={() => handleCopyCriteria(activeDisorder)}
-                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-neutral-100 hover:bg-neutral-100 text-neutral-800 border border-neutral-200 transition-colors cursor-pointer rounded-lg"
+                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border border-neutral-200 transition-colors cursor-pointer rounded-lg shadow-2xs"
                   title="Epikriz formatında kopyala"
                 >
                   {copiedId === activeDisorder.id ? (
@@ -279,13 +265,13 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
           </div>
 
           {/* Tab Navigation */}
-          <div className="flex border-b border-neutral-200 bg-white px-4 sm:px-6 overflow-x-auto scrollbar-none gap-2">
+          <div className="flex border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111215] px-4 sm:px-6 overflow-x-auto scrollbar-none gap-2">
             <button
               onClick={() => setActiveTab('criteria')}
               className={`py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'criteria'
-                  ? 'border-white text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-bold'
+                  : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
               }`}
             >
               Tanı Ölçütleri & Belirleyiciler
@@ -294,8 +280,8 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
               onClick={() => setActiveTab('differential')}
               className={`py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'differential'
-                  ? 'border-white text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-bold'
+                  : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
               }`}
             >
               Ayırıcı Tanı Tablosu ({activeDisorder.differentialDiagnosis.length})
@@ -304,8 +290,8 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
               onClick={() => setActiveTab('treatment')}
               className={`py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'treatment'
-                  ? 'border-white text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-bold'
+                  : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
               }`}
             >
               İlk Seçenek Tedaviler ({activeDisorder.firstLineTreatments.length})
@@ -314,8 +300,8 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
               onClick={() => setActiveTab('pearls')}
               className={`py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'pearls'
-                  ? 'border-white text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-bold'
+                  : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
               }`}
             >
               Klinik İpuçları (Pearls)
@@ -401,21 +387,29 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
             {/* Treatment Tab */}
             {activeTab === 'treatment' && (
               <div className="space-y-4">
+                <div className="p-3 bg-blue-50/80 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/40 rounded-xl flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
+                  <div className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                    <strong className="text-neutral-900 dark:text-white font-bold">Resmi Uluslararası Kılavuz Standartları: </strong>
+                    Bu tanı için tedavi basamakları <strong>CANMAT (2016/2018), APA (2010/2021), NICE (2014/2019/2022)</strong> ve <strong>RANZCP (2016/2020)</strong> kanıta dayalı klinik uygulama kılavuzları doğrultusunda yapılandırılmıştır.
+                  </div>
+                </div>
+
                 <p className="text-xs text-neutral-500 mb-2">
-                  Uluslararası kanıta dayalı psikiyatri kılavuzlarına (APA, CANMAT, NICE, WFSBP) göre birinci basamak öneriler:
+                  Uluslararası kanıta dayalı psikiyatri kılavuzlarına göre birinci basamak tedavi protokolleri:
                 </p>
                 {activeDisorder.firstLineTreatments.map((treatment, idx) => (
-                  <div key={idx} className="p-4 border border-neutral-200 bg-white space-y-2 rounded-lg">
+                  <div key={idx} className="p-4 border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-2 rounded-xl shadow-2xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-neutral-900 bg-neutral-100 px-2.5 py-0.5 border border-neutral-300 rounded-lg font-mono">
+                      <span className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 border border-neutral-300 dark:border-neutral-700 rounded-lg font-mono">
                         {treatment.category}
                       </span>
-                      <span className="text-[11px] font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 border border-neutral-200 flex items-center gap-1 rounded-lg">
-                        <ShieldCheck className="w-3 h-3 text-neutral-800" />
+                      <span className="text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 border border-neutral-200 dark:border-neutral-700 flex items-center gap-1 rounded-lg">
+                        <ShieldCheck className="w-3 h-3 text-neutral-800 dark:text-neutral-200" />
                         {treatment.levelOfEvidence}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-neutral-800 leading-relaxed font-medium">
+                    <p className="text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed font-medium">
                       {treatment.recommendation}
                     </p>
                   </div>

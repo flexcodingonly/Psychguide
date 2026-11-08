@@ -1,167 +1,170 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { 
   Heart, 
   Stethoscope, 
   ArrowRight, 
-  Sparkles, 
-  ShieldCheck, 
-  AlertTriangle,
-  BookOpen,
-  Calculator,
-  Compass
+  Brain,
+  X
 } from 'lucide-react';
+import { UserPortalMode } from '../types';
 import { MedicalBrandLogo } from './MedicalThemeDecorations';
 
 interface PortalSelectModalProps {
   isOpen: boolean;
-  onSelectMode: (mode: 'patient' | 'professional') => void;
+  onSelectMode: (mode: UserPortalMode) => void;
+  onClose?: () => void;
+  canDismiss?: boolean;
 }
 
 export const PortalSelectModal: React.FC<PortalSelectModalProps> = ({
   isOpen,
-  onSelectMode
+  onSelectMode,
+  onClose,
+  canDismiss = true
 }) => {
+  // Close on Escape if dismissable
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && canDismiss && onClose) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, canDismiss, onClose]);
+
   if (!isOpen) return null;
 
+  const portals: {
+    mode: UserPortalMode;
+    name: string;
+    badge: string;
+    desc: string;
+    icon: React.ReactNode;
+    colorClasses: {
+      icon: string;
+      badge: string;
+      borderHover: string;
+      btnHover: string;
+    };
+  }[] = [
+    {
+      mode: 'patient',
+      name: 'Bireysel Portal',
+      badge: 'Hasta & Aile Rehberi',
+      desc: 'Danışanlar, bireyler ve hasta yakınları için bilimsel tanı ölçütleri, 50 kritik gerçek ve güvenilir danışma rehberi.',
+      icon: <Heart className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+      colorClasses: {
+        icon: 'text-blue-600 dark:text-blue-400',
+        badge: 'text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-900 bg-blue-50/60 dark:bg-blue-950/40',
+        borderHover: 'hover:border-blue-500/80 dark:hover:border-blue-400/80',
+        btnHover: 'group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600'
+      }
+    },
+    {
+      mode: 'professional',
+      name: 'Klinik Portal',
+      badge: 'Sağlık Profesyoneli',
+      desc: 'Hekimler ve sağlık profesyonelleri için kanıta dayalı tanı, ölçek, ilaç ve dozaj araçları.',
+      icon: <Stethoscope className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+      colorClasses: {
+        icon: 'text-emerald-600 dark:text-emerald-400',
+        badge: 'text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900 bg-emerald-50/60 dark:bg-emerald-950/40',
+        borderHover: 'hover:border-emerald-500/80 dark:hover:border-emerald-400/80',
+        btnHover: 'group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600'
+      }
+    },
+    {
+      mode: 'psychodynamic',
+      name: 'Psikodinamik Portal',
+      badge: 'Kuram & Vaka Yaklaşımı',
+      desc: 'Kuramsal derinlik, ego savunmaları, bilinçdışı dinamikler ve vaka yaklaşımları.',
+      icon: <Brain className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
+      colorClasses: {
+        icon: 'text-purple-600 dark:text-purple-400',
+        badge: 'text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-900 bg-purple-50/60 dark:bg-purple-950/40',
+        borderHover: 'hover:border-purple-500/80 dark:hover:border-purple-400/80',
+        btnHover: 'group-hover:bg-purple-600 group-hover:text-white group-hover:border-purple-600'
+      }
+    }
+  ];
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200">
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200 overflow-y-auto"
+      onClick={() => {
+        if (canDismiss && onClose) onClose();
+      }}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="portal-select-title"
+    >
       <div 
-        className="relative w-full max-w-4xl bg-white border border-neutral-200 text-neutral-900 shadow-2xl overflow-hidden rounded-2xl"
+        className="relative w-full max-w-4xl bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 shadow-2xl rounded-2xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 space-y-6 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 sm:p-8 space-y-6">
-          {/* Header */}
-          <div className="text-center space-y-2 max-w-xl mx-auto">
-            <div className="flex justify-center mb-2">
-              <MedicalBrandLogo size="md" showText={false} />
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 font-display tracking-tight">
-              PSYCH<span className="text-black">DS</span> Rehberine Hoş Geldiniz
-            </h2>
-            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-              Lütfen devam etmek istediğiniz kullanım amacını seçiniz. Dilediğiniz an ekranın üst kısmından bu seçimi değiştirebilirsiniz.
-            </p>
-          </div>
+        {/* Dismiss Button if applicable */}
+        {canDismiss && onClose && (
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 p-2 text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+            aria-label="Pencereyi Kapat"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        )}
 
-          {/* Dual Selection Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-            {/* Card 1: Non-Professional / Patient / Relative Guide */}
-            <div 
-              onClick={() => onSelectMode('patient')}
-              className="p-6 bg-neutral-50 hover:bg-white border border-neutral-200 hover:border-neutral-900 transition-all cursor-pointer rounded-xl flex flex-col justify-between group space-y-5 shadow-xs hover:shadow-md relative overflow-hidden"
+        {/* Header */}
+        <div className="text-center space-y-1.5 max-w-xl mx-auto pt-1">
+          <div className="flex justify-center mb-1">
+            <MedicalBrandLogo size="md" showText={false} />
+          </div>
+          <h2 id="portal-select-title" className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white font-display tracking-tight">
+            PSYCHDS Portallarına Hoş Geldiniz
+          </h2>
+          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed font-normal">
+            Devam etmek istediğiniz portalı seçiniz. Portalınızı dilediğiniz zaman üst çubuktan ve menüden değiştirebilirsiniz.
+          </p>
+        </div>
+
+        {/* Portals: Stacked on Mobile, 3 Columns on Tablet/Desktop */}
+        <div className="flex flex-col md:grid md:grid-cols-3 gap-3 sm:gap-4">
+          {portals.map((p) => (
+            <div
+              key={p.mode}
+              onClick={() => onSelectMode(p.mode)}
+              className={`p-4 sm:p-5 bg-neutral-50/70 dark:bg-neutral-900/50 hover:bg-white dark:hover:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 ${p.colorClasses.borderHover} transition-all cursor-pointer rounded-xl flex flex-col justify-between group space-y-3.5 shadow-2xs hover:shadow-md min-h-[160px]`}
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center text-neutral-900 group-hover:border-black transition-all shadow-xs">
-                    <Heart className="w-5 h-5 text-neutral-900" />
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center shadow-2xs shrink-0 group-hover:scale-105 transition-transform">
+                    {p.icon}
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 bg-neutral-200 border border-neutral-300 text-neutral-800 rounded uppercase tracking-wider font-bold">
-                    Bireysel & Aile Rehberi
+                  <span className={`text-[10px] font-mono px-2 py-0.5 border rounded font-medium ${p.colorClasses.badge}`}>
+                    {p.badge}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-neutral-900 font-display group-hover:text-black transition-colors">
-                    Sağlık Profesyoneli Değilim
+                  <h3 className="text-base font-semibold text-neutral-900 dark:text-white font-display">
+                    {p.name}
                   </h3>
-                  <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
-                    Bireyler, danışanlar ve hasta yakınları için Türkiye Psikiyatri Derneği (TPD) ve APA kanıtlarına dayalı, anlaşılır ve güvenilir rehber.
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed font-normal">
+                    {p.desc}
                   </p>
-                </div>
-
-                <div className="space-y-2 text-xs text-neutral-600 pt-2 border-t border-neutral-200">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>TPD & APA resmi konsensüs alıntıları ve kanıtları</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>İlaç ve terapi mitleri vs bilimsel gerçekler</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>Depresyon, panik atak, bipolar ve OKB belirtileri</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>Psikiyatrik aciller, kriz hatları (112, 182, YEDAM)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>Aile bilgilendirme, empatik iletişim ve kriz rehberi</span>
-                  </div>
                 </div>
               </div>
 
               <button
                 type="button"
-                className="w-full py-2.5 px-4 bg-white group-hover:bg-neutral-900 text-neutral-900 group-hover:text-white font-bold text-xs border border-neutral-300 group-hover:border-neutral-900 transition-all rounded-lg flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                className={`w-full min-h-[44px] py-2 px-3 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-semibold text-xs border border-neutral-300 dark:border-neutral-700 ${p.colorClasses.btnHover} transition-all rounded-lg flex items-center justify-center gap-2 shadow-2xs`}
               >
-                <span>Sağlık Profesyoneli Değilim (Rehber İle Başla)</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{p.name}'a Gir</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-
-            {/* Card 2: Health Professional */}
-            <div 
-              onClick={() => onSelectMode('professional')}
-              className="p-6 bg-neutral-50 hover:bg-white border border-neutral-200 hover:border-neutral-900 transition-all cursor-pointer rounded-xl flex flex-col justify-between group space-y-5 shadow-xs hover:shadow-md relative overflow-hidden"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center text-neutral-900 group-hover:border-black transition-all shadow-xs">
-                    <Stethoscope className="w-5 h-5 text-neutral-900" />
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 bg-black text-white font-bold rounded uppercase tracking-wider">
-                    Sağlık Profesyoneliyim
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-bold text-neutral-900 font-display group-hover:text-black transition-colors">
-                    Sağlık Profesyoneliyim
-                  </h3>
-                  <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
-                    Tıp hekimleri, asistanlar ve sağlık uzmanları için klinik farmakoloji, formüller, monograflar ve tanı algoritmaları.
-                  </p>
-                </div>
-
-                <div className="space-y-2 text-xs text-neutral-600 pt-2 border-t border-neutral-200">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>Klinik Hesaplayıcılar (QTc, CrCl, Lityum, Ashton)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>CYP450 Enzim Matrisi & İlaç Etkileşimleri</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>Ruhsal Durum Muayenesi (MSE) & Raporlama</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                    <span>DSM-5-TR, CANMAT & Maudsley Kılavuzları</span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className="w-full py-2.5 px-4 bg-black text-white font-bold text-xs border border-black transition-all rounded-lg flex items-center justify-center gap-2 cursor-pointer shadow-xs hover:bg-neutral-800"
-              >
-                <span>Sağlık Profesyoneli Modülü İle Devam Et</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Footer notice */}
-          <div className="text-center pt-2">
-            <p className="text-[11px] text-neutral-500 font-mono">
-              Dr. Doğuş Sönmez • Yalnızca eğitim ve bilgilendirme amaçlı akademik kaynaktır.
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </div>

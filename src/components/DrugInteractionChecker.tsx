@@ -15,7 +15,8 @@ import {
   Pill,
   HeartCrack,
   Flame,
-  ArrowRight
+  ArrowRight,
+  BookOpen
 } from 'lucide-react';
 
 export interface SubstanceItem {
@@ -312,11 +313,18 @@ export const INTERACTION_RULES: InteractionRule[] = [
 ];
 
 export const DrugInteractionChecker: React.FC = () => {
+  // Mode: 'simple' (Drug 1 + Drug 2) vs 'multi' (Comprehensive Matrix)
+  const [checkerMode, setCheckerMode] = useState<'simple' | 'multi'>('simple');
+  const [simpleDrug1, setSimpleDrug1] = useState<string>('sertraline');
+  const [simpleDrug2, setSimpleDrug2] = useState<string>('nsaid');
+  const [showPresets, setShowPresets] = useState<boolean>(false);
+
+  // Multi mode selection
   const [selectedIds, setSelectedIds] = useState<string[]>(['sertraline', 'nsaid']);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterSeverity, setFilterSeverity] = useState<'all' | 'contraindicated' | 'high' | 'moderate'>('all');
 
-  // Toggle selection
+  // Toggle selection for multi mode
   const handleToggleSubstance = (id: string) => {
     setSelectedIds(prev => 
       prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
@@ -324,18 +332,31 @@ export const DrugInteractionChecker: React.FC = () => {
   };
 
   const handleSelectPreset = (preset: string[]) => {
+    if (preset.length >= 2) {
+      setSimpleDrug1(preset[0]);
+      setSimpleDrug2(preset[1]);
+    }
     setSelectedIds(preset);
   };
+
+  // Active items for analysis based on mode
+  const activeAnalyzedIds = useMemo(() => {
+    if (checkerMode === 'simple') {
+      if (!simpleDrug1 || !simpleDrug2 || simpleDrug1 === simpleDrug2) return [];
+      return [simpleDrug1, simpleDrug2];
+    }
+    return selectedIds;
+  }, [checkerMode, simpleDrug1, simpleDrug2, selectedIds]);
 
   // Find all matched interactions between selected substances
   const matchedInteractions = useMemo(() => {
     const list: InteractionRule[] = [];
-    if (selectedIds.length < 2) return list;
+    if (activeAnalyzedIds.length < 2) return list;
 
-    for (let i = 0; i < selectedIds.length; i++) {
-      for (let j = i + 1; j < selectedIds.length; j++) {
-        const id1 = selectedIds[i];
-        const id2 = selectedIds[j];
+    for (let i = 0; i < activeAnalyzedIds.length; i++) {
+      for (let j = i + 1; j < activeAnalyzedIds.length; j++) {
+        const id1 = activeAnalyzedIds[i];
+        const id2 = activeAnalyzedIds[j];
 
         const match = INTERACTION_RULES.find(rule => 
           (rule.substance1 === id1 && rule.substance2 === id2) ||
@@ -348,7 +369,7 @@ export const DrugInteractionChecker: React.FC = () => {
       }
     }
     return list;
-  }, [selectedIds]);
+  }, [activeAnalyzedIds]);
 
   const filteredInteractions = useMemo(() => {
     if (filterSeverity === 'all') return matchedInteractions;
@@ -371,110 +392,233 @@ export const DrugInteractionChecker: React.FC = () => {
     switch (severity) {
       case 'contraindicated':
         return {
-          bg: 'bg-rose-50 border-rose-300 text-rose-800',
+          bg: 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-900 text-rose-800 dark:text-rose-200',
           dot: 'bg-rose-600',
-          label: '🔴 KESİNLİKLE KONTRENDİKE / HAYATİ TEHLİKE',
-          desc: 'Birlikte kullanılmamalıdır, hayati risk taşır.'
+          pill: 'bg-rose-600 text-white',
+          label: 'KONTRENDİKE / HAYATİ TEHLİKE',
+          desc: 'Birlikte kullanılmamalıdır; toksisite veya hayati komplikasyon riski yüksektir.'
         };
       case 'high':
         return {
-          bg: 'bg-amber-50 border-amber-300 text-amber-800',
+          bg: 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-900 text-amber-800 dark:text-amber-200',
           dot: 'bg-amber-600',
-          label: '🟠 YÜKSEK KLİNİK RİSK / ÖNLEM GEREKLİ',
-          desc: 'Doz ayarlaması veya yakın izlem zorunludur.'
+          pill: 'bg-amber-600 text-white',
+          label: 'YÜKSEK KLİNİK RİSK / ÖNLEM ŞART',
+          desc: 'Doz modifikasyonu, EKG/ilaç düzeyi takibi veya alternatif ajan seçimi gerekir.'
         };
       case 'moderate':
         return {
-          bg: 'bg-blue-50 border-blue-300 text-blue-800',
+          bg: 'bg-blue-50 dark:bg-blue-950/40 border-blue-300 dark:border-blue-900 text-blue-800 dark:text-blue-200',
           dot: 'bg-blue-600',
-          label: '🟡 ORTA RİSK / MONITORİZE EDİN',
-          desc: 'Klinik takip ve hasta bilgilendirmesi önerilir.'
+          pill: 'bg-blue-600 text-white',
+          label: 'ORTA DÜZEY RİSK / MONİTÖRİZE EDİN',
+          desc: 'Klinik takip, hasta eğitimi ve olası advers etki izlemi önerilir.'
         };
       default:
         return {
-          bg: 'bg-emerald-50 border-emerald-300 text-emerald-800',
+          bg: 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-900 text-emerald-800 dark:text-emerald-200',
           dot: 'bg-emerald-600',
-          label: '🟢 DÜŞÜK RİSK / GÜVENLİ',
-          desc: 'Belirgin farmakokinetik engel saptanmadı.'
+          pill: 'bg-emerald-600 text-white',
+          label: 'DÜŞÜK RİSK / GÜVENLİ',
+          desc: 'Belirgin majör farmakokinetik engel saptanmamıştır.'
         };
     }
   };
 
+  const PRESETS = [
+    { label: 'Lityum + Ağrı Kesici (İbuprofen)', ids: ['lithium', 'nsaid'], severity: 'contraindicated' },
+    { label: 'SSRI + Tramadol (Serotonin Sendromu)', ids: ['sertraline', 'tramadol'], severity: 'contraindicated' },
+    { label: 'Ketiapin + Greyfurt Suyu', ids: ['quetiapine', 'grapefruit'], severity: 'high' },
+    { label: 'Benzodiazepin + Alkol', ids: ['diazepam', 'alcohol'], severity: 'contraindicated' },
+    { label: 'Sigara + Klozapin Toksisitesi', ids: ['clozapine', 'smoking'], severity: 'high' },
+    { label: 'Valproat + Lamotrijin (Stevens-Johnson)', ids: ['valproate', 'lamotrigine'], severity: 'high' },
+    { label: 'Sarı Kantaron + Antidepresan', ids: ['sertraline', 'st_johns_wort'], severity: 'contraindicated' },
+    { label: 'Lityum + Kahve / Kafein', ids: ['lithium', 'caffeine'], severity: 'moderate' },
+    { label: 'SSRI + Mide Kanaması (NSAID)', ids: ['escitalopram', 'nsaid'], severity: 'high' },
+    { label: 'Essitalopram + Omeprazol (QTc)', ids: ['escitalopram', 'omeprazole'], severity: 'moderate' }
+  ];
+
   return (
     <div className="space-y-6">
-      {/* Top Banner */}
-      <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-3">
+      {/* Top Banner & Control Deck */}
+      <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-5 rounded-2xl shadow-2xs space-y-4 transition-colors">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-600">
-              <Zap className="w-4 h-4 text-amber-600" />
-              <span>Viral Klinik Araç #1 • İlaç-İlaç & Besin Etkileşim Radarı</span>
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <Zap className="w-4 h-4 text-amber-500" />
+              <span>Klinik Araç • İlaç, Madde & Besin Etkileşim Radarı</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-neutral-900 mt-1">
-              Akıllı İlaç, Madde & Besin Etkileşim Matrisi
+            <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white mt-1 font-display">
+              Akıllı İlaç & Besin Etkileşim Matrisi
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-600 mt-1 max-w-3xl">
-              Psikiyatrik ilaçlar, sık kullanılan ağrı kesiciler (NSAID), mide koruyucular ve günlük yaşam faktörlerini 
-              (Greyfurt, Alkol, Kahve/Kafein, Sigara, Sarı Kantaron) seçerek olası CYP yarışmalarını, serotonin toksisitesini 
-              ve kardiyak riskleri anında analiz edin.
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 mt-1 max-w-3xl leading-relaxed">
+              Psikotrop ilaçlar, sık kullanılan analjezikler (NSAID/Tramadol), mide koruyucular ve yaşam tarzı faktörleri 
+              (Greyfurt, Alkol, Kahve, Sigara, Sarı Kantaron) arasındaki CYP yarışmalarını, serotonin sendromunu ve toksisiteleri analiz edin.
             </p>
           </div>
 
-          {/* Quick Clear Button */}
-          {selectedIds.length > 0 && (
+          {/* Mode Switcher: Simple 1-to-1 vs Advanced Multi Matrix */}
+          <div className="flex items-center bg-neutral-100 dark:bg-neutral-800 p-1 rounded-xl shrink-0 self-start md:self-auto border border-neutral-200/80 dark:border-neutral-700">
             <button
-              onClick={() => setSelectedIds([])}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0 self-start md:self-auto"
+              type="button"
+              onClick={() => setCheckerMode('simple')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg cursor-pointer transition-all ${
+                checkerMode === 'simple'
+                  ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-2xs border border-neutral-200/80 dark:border-neutral-700'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+              }`}
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>Seçimleri Sıfırla ({selectedIds.length})</span>
+              Hızlı İkili Karşılaştırma
             </button>
-          )}
+            <button
+              type="button"
+              onClick={() => setCheckerMode('multi')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg cursor-pointer transition-all ${
+                checkerMode === 'multi'
+                  ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-2xs border border-neutral-200/80 dark:border-neutral-700'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+              }`}
+            >
+              Gelişmiş Çoklu Matris
+            </button>
+          </div>
         </div>
 
-        {/* Popular Preset Scenarios (High Viral Interest) */}
-        <div className="pt-2 border-t border-neutral-100">
-          <div className="text-[11px] font-bold text-neutral-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>En Sık Karşılaşılan Kritik Senaryolar (Tek Tıkla Dene):</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {[
-              { label: '🔴 Lityum + Ağrı Kesici (İbuprofen)', ids: ['lithium', 'nsaid'] },
-              { label: '🔴 SSRI + Tramadol (Serotonin Sendromu)', ids: ['sertraline', 'tramadol'] },
-              { label: '🟠 Ketiapin + Greyfurt Suyu', ids: ['quetiapine', 'grapefruit'] },
-              { label: '🔴 Benzodiazepin + Alkol', ids: ['diazepam', 'alcohol'] },
-              { label: '🟠 Sigara Bırakma & Klozapin Toksisitesi', ids: ['clozapine', 'smoking'] },
-              { label: '🟠 Valproat + Lamotrijin (Stevens-Johnson)', ids: ['valproate', 'lamotrigine'] },
-              { label: '🔴 Sarı Kantaron Çayı + Antidepresan', ids: ['sertraline', 'st_johns_wort'] },
-              { label: '🟡 Lityum + Kahve / Kafein', ids: ['lithium', 'caffeine'] },
-              { label: '🟠 SSRI + Mide Kanaması (NSAID)', ids: ['escitalopram', 'nsaid'] },
-              { label: '🟡 Essitalopram + Omeprazol (QTc)', ids: ['escitalopram', 'omeprazole'] }
-            ].map((p, idx) => (
+        {/* Collapsible Presets Accordion */}
+        <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setShowPresets(prev => !prev)}
+              className="text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1.5 cursor-pointer py-1"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span>Sık Karşılaşılan Klinik Kombinasyonlar ({PRESETS.length} Hazır Senaryo)</span>
+              <span className="text-[10px] font-mono text-neutral-400 dark:text-neutral-500 ml-1">
+                {showPresets ? '[Gizle]' : '[Genişlet]'}
+              </span>
+            </button>
+
+            {checkerMode === 'multi' && selectedIds.length > 0 && (
               <button
-                key={idx}
                 type="button"
-                onClick={() => handleSelectPreset(p.ids)}
-                className="px-2.5 py-1 text-[11px] font-medium bg-neutral-50 hover:bg-neutral-100 text-neutral-800 border border-neutral-200 rounded-md transition-colors cursor-pointer"
+                onClick={() => setSelectedIds([])}
+                className="flex items-center gap-1 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
               >
-                {p.label}
+                <RefreshCw className="w-3 h-3" />
+                <span>Seçimleri Sıfırla ({selectedIds.length})</span>
               </button>
-            ))}
+            )}
           </div>
+
+          {showPresets && (
+            <div className="flex flex-wrap gap-1.5 pt-3 animate-in fade-in duration-150">
+              {PRESETS.map((p, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => handleSelectPreset(p.ids)}
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border transition-all cursor-pointer ${
+                    p.severity === 'contraindicated'
+                      ? 'bg-rose-50/70 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 border-rose-200 dark:border-rose-900/60 hover:border-rose-400'
+                      : p.severity === 'high'
+                      ? 'bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-900/60 hover:border-amber-400'
+                      : 'bg-neutral-50 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 border-neutral-200 dark:border-neutral-800 hover:border-neutral-400'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Main Grid: Left Selector, Right Interaction Results */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column: Substance Selection (5 cols) */}
-        <div className="lg:col-span-5 bg-white border border-neutral-200 p-4 rounded-xl shadow-xs space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
-              <Pill className="w-4 h-4 text-neutral-800" />
-              <span>İlaç & Madde Seçimi ({selectedIds.length} seçildi)</span>
+      {/* ========================================================
+          MODE 1: SIMPLE 1-TO-1 COMPARISON (DEFAULT CLEAN VIEW)
+          ======================================================== */}
+      {checkerMode === 'simple' && (
+        <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-5 rounded-2xl shadow-2xs space-y-5 transition-colors">
+          <div className="border-b border-neutral-100 dark:border-neutral-800 pb-3">
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+              <Pill className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+              <span>İkili İlaç / Madde Seçimi</span>
             </h3>
-            <span className="text-[11px] font-mono text-neutral-500">
-              Min. 2 seçim yapın
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              Etkileşimini analiz etmek istediğiniz iki etken maddeyi veya besini seçin
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            {/* Drug 1 */}
+            <div className="lg:col-span-2 space-y-1">
+              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+                1. Madde / İlaç
+              </label>
+              <select
+                value={simpleDrug1}
+                onChange={(e) => setSimpleDrug1(e.target.value)}
+                className="w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl text-xs font-semibold text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-900 dark:focus:border-white transition-colors"
+              >
+                {SUBSTANCE_DATABASE.map(s => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({s.categoryLabel})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Indicator / Swap Icon */}
+            <div className="hidden lg:flex items-center justify-center pb-2 text-neutral-400 dark:text-neutral-600">
+              <ArrowRight className="w-5 h-5" />
+            </div>
+
+            {/* Drug 2 */}
+            <div className="lg:col-span-2 space-y-1">
+              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+                2. Madde / İlaç / Besin
+              </label>
+              <select
+                value={simpleDrug2}
+                onChange={(e) => setSimpleDrug2(e.target.value)}
+                className="w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl text-xs font-semibold text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-900 dark:focus:border-white transition-colors"
+              >
+                {SUBSTANCE_DATABASE.map(s => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({s.categoryLabel})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Quick Warning if same item selected */}
+          {simpleDrug1 === simpleDrug2 && (
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-xl text-xs flex items-center gap-2">
+              <Info className="w-4 h-4 text-neutral-500" />
+              <span>Lütfen karşılaştırmak için iki farklı madde seçin.</span>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ========================================================
+          MODE 2: ADVANCED MULTI-SUBSTANCE MATRIX
+          ======================================================== */}
+      {checkerMode === 'multi' && (
+        <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5 rounded-2xl shadow-2xs space-y-4 transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-100 dark:border-neutral-800 pb-3">
+            <div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-1.5 font-display">
+                <Pill className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                <span>Çoklu Madde Havuzu ({selectedIds.length} seçildi)</span>
+              </h3>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                Kombinasyon analizi için maddelerin üzerine tıklayarak seçin veya kaldırın
+              </p>
+            </div>
+            <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+              Min. 2 seçim gereklidir
             </span>
           </div>
 
@@ -485,16 +629,16 @@ export const DrugInteractionChecker: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="İlaç veya madde ara (örn: ketiapin, greyfurt, lityum)..."
-              className="w-full pl-9 pr-3 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-neutral-800"
+              placeholder="İlaç veya etken madde ara (örn: ketiapin, greyfurt, lityum, omeprazol)..."
+              className="w-full pl-9 pr-3 py-2 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs text-neutral-900 dark:text-white focus:bg-white dark:focus:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-800 dark:focus:ring-white transition-colors"
             />
           </div>
 
           {/* Selected Pills Active Bar */}
           {selectedIds.length > 0 && (
-            <div className="p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg space-y-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
-                Seçili Öğeler:
+            <div className="p-3 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Seçili Ajanlar:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {selectedIds.map(id => {
@@ -503,13 +647,13 @@ export const DrugInteractionChecker: React.FC = () => {
                   return (
                     <span 
                       key={id} 
-                      className="inline-flex items-center gap-1 px-2 py-0.5 bg-neutral-900 text-white text-[11px] font-medium rounded-md"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-xs font-semibold rounded-lg shadow-2xs"
                     >
                       <span>{item.genericName}</span>
                       <button
                         type="button"
                         onClick={() => handleToggleSubstance(id)}
-                        className="hover:text-neutral-300 cursor-pointer ml-0.5 text-xs font-bold"
+                        className="hover:opacity-70 cursor-pointer text-xs font-bold"
                         aria-label="Kaldır"
                       >
                         ×
@@ -522,37 +666,36 @@ export const DrugInteractionChecker: React.FC = () => {
           )}
 
           {/* Substance List Grouped */}
-          <div className="max-h-[500px] overflow-y-auto space-y-1.5 pr-1 text-xs">
+          <div className="max-h-72 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pr-1 text-xs">
             {filteredSubstances.map(item => {
               const isSelected = selectedIds.includes(item.id);
               return (
                 <div
                   key={item.id}
                   onClick={() => handleToggleSubstance(item.id)}
-                  className={`p-2.5 rounded-lg border transition-all cursor-pointer flex items-start justify-between gap-2 select-none ${
+                  className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-2 select-none ${
                     isSelected
-                      ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                      : 'bg-white border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50 text-neutral-800'
+                      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs'
+                      : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="font-bold text-xs truncate">{item.name}</span>
-                      {item.category === 'lifestyle' && (
-                        <span className={`px-1.5 py-0.2 font-mono text-[9px] rounded font-semibold ${
-                          isSelected ? 'bg-neutral-800 text-neutral-200' : 'bg-amber-100 text-amber-800'
-                        }`}>
-                          Besin/Madde
-                        </span>
-                      )}
                     </div>
-                    <div className={`text-[10px] font-mono mt-0.5 ${isSelected ? 'text-neutral-300' : 'text-neutral-500'}`}>
+                    <div className={`text-[10px] font-mono mt-0.5 truncate ${
+                      isSelected 
+                        ? 'text-neutral-300 dark:text-neutral-700' 
+                        : 'text-neutral-500 dark:text-neutral-400'
+                    }`}>
                       {item.cypRole || item.categoryLabel}
                     </div>
                   </div>
 
-                  <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 mt-0.5 ${
-                    isSelected ? 'bg-white border-white text-neutral-900' : 'border-neutral-300 bg-white'
+                  <div className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
+                    isSelected 
+                      ? 'bg-white dark:bg-neutral-950 border-white dark:border-neutral-950 text-neutral-900 dark:text-white' 
+                      : 'border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800'
                   }`}>
                     {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
@@ -561,154 +704,186 @@ export const DrugInteractionChecker: React.FC = () => {
             })}
           </div>
         </div>
+      )}
 
-        {/* Right Column: Interaction Analysis & Findings (7 cols) */}
-        <div className="lg:col-span-7 space-y-4">
-          {/* Header & Filter */}
-          <div className="bg-white border border-neutral-200 p-4 rounded-xl shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
-                <AlertTriangle className="w-4 h-4 text-amber-600" />
-                <span>Etkileşim Analiz Raporu ({matchedInteractions.length} etkileşim bulundu)</span>
-              </h3>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Seçilen {selectedIds.length} etken madde arasındaki ikili kombinasyonlar
-              </p>
-            </div>
-
-            {/* Filter Severity Tabs */}
-            {matchedInteractions.length > 0 && (
-              <div className="flex items-center gap-1 bg-neutral-100 p-1 rounded-lg text-[11px] font-medium shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setFilterSeverity('all')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${filterSeverity === 'all' ? 'bg-white font-bold text-neutral-900 shadow-xs' : 'text-neutral-600'}`}
-                >
-                  Tümü ({matchedInteractions.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFilterSeverity('contraindicated')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${filterSeverity === 'contraindicated' ? 'bg-rose-100 font-bold text-rose-800' : 'text-neutral-600'}`}
-                >
-                  Kontrendike
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFilterSeverity('high')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${filterSeverity === 'high' ? 'bg-amber-100 font-bold text-amber-800' : 'text-neutral-600'}`}
-                >
-                  Yüksek Risk
-                </button>
-              </div>
-            )}
+      {/* ========================================================
+          RESULTS SECTION: STRICT 5-TIER HIERARCHICAL REPORT
+          1. Klinik Önem
+          2. Etkileşim Mekanizması
+          3. Risk Faktörleri & Klinik Belirtiler
+          4. Yönetim Yaklaşımı & Öneriler
+          5. Mevcut Kaynak
+          ======================================================== */}
+      <div className="space-y-4">
+        {/* Results Header Strip */}
+        <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-4 rounded-2xl shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors">
+          <div>
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2 font-display">
+              <AlertTriangle className="w-4 h-4 text-amber-500" />
+              <span>Etkileşim Analiz Raporu ({matchedInteractions.length} Klinik Etkileşim)</span>
+            </h3>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              İncelenen {activeAnalyzedIds.length} ajan arasındaki farmakolojik etkileşimler
+            </p>
           </div>
 
-          {/* Empty / Instruction State */}
-          {selectedIds.length < 2 && (
-            <div className="bg-white border border-dashed border-neutral-300 p-8 rounded-xl text-center space-y-3">
-              <div className="w-12 h-12 rounded-full bg-neutral-100 mx-auto flex items-center justify-center text-neutral-500">
-                <Pill className="w-6 h-6" />
-              </div>
-              <h4 className="text-sm font-bold text-neutral-800">
-                Etkileşimleri görmek için sol taraftan en az 2 etken madde seçin
-              </h4>
-              <p className="text-xs text-neutral-500 max-w-md mx-auto">
-                Yukarıdaki "En Sık Karşılaşılan Kritik Senaryolar" butonlarına tıklayarak da hazır kombinasyonları tek hamlede test edebilirsiniz.
-              </p>
+          {/* Filter Severity Pills */}
+          {matchedInteractions.length > 0 && (
+            <div className="flex items-center gap-1 bg-neutral-100 dark:bg-neutral-800 p-1 rounded-xl text-xs font-semibold shrink-0 border border-neutral-200/80 dark:border-neutral-700">
+              <button
+                type="button"
+                onClick={() => setFilterSeverity('all')}
+                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-all ${
+                  filterSeverity === 'all' 
+                    ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white font-bold shadow-2xs' 
+                    : 'text-neutral-600 dark:text-neutral-400'
+                }`}
+              >
+                Tümü ({matchedInteractions.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setFilterSeverity('contraindicated')}
+                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-all ${
+                  filterSeverity === 'contraindicated' 
+                    ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 font-bold' 
+                    : 'text-neutral-600 dark:text-neutral-400'
+                }`}
+              >
+                Kontrendike
+              </button>
+              <button
+                type="button"
+                onClick={() => setFilterSeverity('high')}
+                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-all ${
+                  filterSeverity === 'high' 
+                    ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 font-bold' 
+                    : 'text-neutral-600 dark:text-neutral-400'
+                }`}
+              >
+                Yüksek Risk
+              </button>
             </div>
           )}
+        </div>
 
-          {/* No Interaction Detected for Selected Pair */}
-          {selectedIds.length >= 2 && matchedInteractions.length === 0 && (
-            <div className="bg-emerald-50 border border-emerald-200 p-6 rounded-xl space-y-2">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                <span>Belirgin Majör Farmakokinetik Etkileşim Saptanmadı</span>
-              </div>
-              <p className="text-xs text-emerald-700 leading-relaxed">
-                Seçilen maddeler arasında veri tabanımızda kayıtlı doğrudan kontrendike veya majör düzeyde toksik bir etkileşim bulunamadı. 
-                Bununla birlikte, hastaya özgü böbrek/karaciğer fonksiyonları, QTc süresi ve bireysel tolerans her zaman hekim tarafından değerlendirilmelidir.
-              </p>
+        {/* Empty State / Min Selection Needed */}
+        {activeAnalyzedIds.length < 2 && (
+          <div className="bg-white dark:bg-[#111215] border border-dashed border-neutral-300 dark:border-neutral-800 p-8 rounded-2xl text-center space-y-3 transition-colors">
+            <div className="w-12 h-12 rounded-2xl bg-neutral-100 dark:bg-neutral-800 mx-auto flex items-center justify-center text-neutral-500">
+              <Pill className="w-6 h-6" />
             </div>
-          )}
+            <h4 className="text-sm font-bold text-neutral-800 dark:text-neutral-200 font-display">
+              Etkileşim analizi için en az 2 etken madde seçilmelidir
+            </h4>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-md mx-auto">
+              Yukarıdaki açılır menülerden iki ilaç seçebilir veya hazır klinik kombinasyonları tek tıkla test edebilirsiniz.
+            </p>
+          </div>
+        )}
 
-          {/* Interaction Cards */}
-          <div className="space-y-4">
-            {filteredInteractions.map((item, idx) => {
-              const badge = getSeverityBadge(item.severity);
-              const sub1 = SUBSTANCE_DATABASE.find(s => s.id === item.substance1);
-              const sub2 = SUBSTANCE_DATABASE.find(s => s.id === item.substance2);
+        {/* Safe State: No Known Major Interaction Detected */}
+        {activeAnalyzedIds.length >= 2 && matchedInteractions.length === 0 && (
+          <div className="bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/60 p-6 rounded-2xl space-y-2 transition-colors">
+            <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm font-display">
+              <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>Belirgin Majör Farmakokinetik Etkileşim Saptanmadı</span>
+            </div>
+            <p className="text-xs text-emerald-700 dark:text-emerald-300/80 leading-relaxed">
+              Seçilen maddeler arasında veri tabanımızda kayıtlı doğrudan kontrendike veya majör düzeyde toksik bir farmakokinetik etkileşim bulunamadı. 
+              Bununla birlikte, hastaya özgü böbrek/karaciğer fonksiyonları, QTc süresi, yaş ve bireysel tolerans daima hekim tarafından klinik olarak gözetilmelidir.
+            </p>
+          </div>
+        )}
 
-              return (
-                <div 
-                  key={idx} 
-                  className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-xs space-y-0"
-                >
-                  {/* Card Header */}
-                  <div className={`px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2 ${badge.bg}`}>
-                    <div className="flex items-center gap-2">
-                      <span className={`w-2.5 h-2.5 rounded-full ${badge.dot}`} />
-                      <span className="text-xs font-mono font-bold tracking-tight">
-                        {badge.label}
-                      </span>
-                    </div>
+        {/* Interaction Results Cards with Strict 5-Level Hierarchy */}
+        <div className="space-y-4">
+          {filteredInteractions.map((item, idx) => {
+            const badge = getSeverityBadge(item.severity);
+            const sub1 = SUBSTANCE_DATABASE.find(s => s.id === item.substance1);
+            const sub2 = SUBSTANCE_DATABASE.find(s => s.id === item.substance2);
 
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800">
-                      <span>{sub1?.genericName || item.substance1}</span>
-                      <span className="text-neutral-400 font-normal">+</span>
-                      <span>{sub2?.genericName || item.substance2}</span>
-                    </div>
+            return (
+              <div 
+                key={idx} 
+                className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-2xs transition-colors"
+              >
+                {/* 1. KLİNİK ÖNEM / SEVERITY HEADER */}
+                <div className={`px-4 sm:px-5 py-3 border-b flex flex-wrap items-center justify-between gap-2.5 ${badge.bg}`}>
+                  <div className="flex items-center gap-2">
+                    <span className={`w-2.5 h-2.5 rounded-full ${badge.dot}`} />
+                    <span className="text-xs font-mono font-bold tracking-tight">
+                      1. KLİNİK ÖNEM: {badge.label}
+                    </span>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-4 space-y-3 text-xs">
-                    <h4 className="text-sm font-bold text-neutral-900 leading-snug">
-                      {item.title}
-                    </h4>
-
-                    {/* Mechanism */}
-                    <div className="p-2.5 bg-neutral-50 border border-neutral-200 rounded-lg space-y-1">
-                      <div className="flex items-center gap-1 text-[11px] font-bold text-neutral-700 font-mono uppercase">
-                        <Dna className="w-3.5 h-3.5 text-neutral-600" />
-                        <span>Farmakokinetik Mekanizma:</span>
-                      </div>
-                      <p className="text-neutral-700 leading-relaxed">
-                        {item.mechanism}
-                      </p>
-                    </div>
-
-                    {/* Clinical Impact */}
-                    <div className="space-y-1">
-                      <span className="text-[11px] font-bold text-neutral-800 uppercase tracking-wider">
-                        Klinik Tehdit & Belirtiler:
-                      </span>
-                      <p className="text-neutral-700 leading-relaxed">
-                        {item.clinicalImpact}
-                      </p>
-                    </div>
-
-                    {/* Actionable Clinical Recommendation */}
-                    <div className="p-3 bg-neutral-900 text-white rounded-lg space-y-1">
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-400 font-mono uppercase">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Klinik Eylem & Hekim Tavsiyesi:</span>
-                      </div>
-                      <p className="text-neutral-200 leading-relaxed font-sans text-xs">
-                        {item.recommendation}
-                      </p>
-                    </div>
-
-                    {/* Evidence Source Footer */}
-                    <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-[10px] text-neutral-500 font-mono">
-                      <span>Kanıt: {item.evidenceSource}</span>
-                      <span className="text-neutral-400">ICD-11 / DSM-5 Uyumlu</span>
-                    </div>
+                  <div className="flex items-center gap-1.5 text-xs font-bold font-mono">
+                    <span className="px-2 py-0.5 bg-white/80 dark:bg-neutral-900/80 rounded-md shadow-2xs">
+                      {sub1?.genericName || item.substance1}
+                    </span>
+                    <span className="text-neutral-400 font-normal">+</span>
+                    <span className="px-2 py-0.5 bg-white/80 dark:bg-neutral-900/80 rounded-md shadow-2xs">
+                      {sub2?.genericName || item.substance2}
+                    </span>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                <div className="p-4 sm:p-5 space-y-4 text-xs">
+                  {/* Title & Short Description */}
+                  <div>
+                    <h4 className="text-base font-bold text-neutral-900 dark:text-white leading-snug font-display">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                      {badge.desc}
+                    </p>
+                  </div>
+
+                  {/* 2. ETKİLEŞİM MEKANİZMASI */}
+                  <div className="p-3 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-xl space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-neutral-800 dark:text-neutral-200 font-mono uppercase tracking-wider">
+                      <Dna className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-400" />
+                      <span>2. Etkileşim Mekanizması:</span>
+                    </div>
+                    <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans text-xs">
+                      {item.mechanism}
+                    </p>
+                  </div>
+
+                  {/* 3. RİSK FAKTÖRLERİ & KLİNİK TEHDİT */}
+                  <div className="p-3 bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/50 rounded-xl space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-900 dark:text-amber-300 font-mono uppercase tracking-wider">
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                      <span>3. Risk Faktörleri & Klinik Belirtiler:</span>
+                    </div>
+                    <p className="text-neutral-800 dark:text-neutral-200 leading-relaxed font-sans text-xs">
+                      {item.clinicalImpact}
+                    </p>
+                  </div>
+
+                  {/* 4. YÖNETİM YAKLAŞIMI & HEKİM TAVSİYESİ */}
+                  <div className="p-3.5 bg-neutral-900 dark:bg-neutral-800 text-white rounded-xl space-y-1 shadow-2xs">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-400 font-mono uppercase tracking-wider">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <span>4. Yönetim Yaklaşımı & Klinik Öneri:</span>
+                    </div>
+                    <p className="text-neutral-200 dark:text-neutral-200 leading-relaxed font-sans text-xs">
+                      {item.recommendation}
+                    </p>
+                  </div>
+
+                  {/* 5. MEVCUT KAYNAK & KANIT DÜZEYİ */}
+                  <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
+                    <div className="flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-400" />
+                      <span>5. Kanıt Kaynağı: {item.evidenceSource}</span>
+                    </div>
+                    <span className="text-neutral-400 dark:text-neutral-500">Maudsley & APA Uyumludur</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
