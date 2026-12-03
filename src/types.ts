@@ -8,7 +8,7 @@ export type NavSection =
   | 'special_areas' // 7. Diğer / Özel Alanlar
   | 'references';   // 8. Kaynakça & Literatür
 
-export type UserPortalMode = 'patient' | 'professional' | 'psychodynamic';
+export type UserPortalMode = 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental';
 
 export interface GuidelineAlgorithmStep {
   stepNumber: number;
@@ -110,6 +110,7 @@ export interface Medication {
   monitoringLabs: string[];
   pregnancyLactation: string;
   clinicalPearls: string[];
+  isDraft?: boolean;
 }
 
 export type InteractionSeverity = 'contraindicated' | 'major' | 'moderate' | 'minor';

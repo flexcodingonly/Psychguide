@@ -32,12 +32,11 @@ export const PsychologyInteractiveLab: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Lab Header Banner */}
-      <div className="p-6 bg-gradient-to-r from-white via-[#fbfbfd] to-[#f5f5f7] border border-neutral-200 rounded-xl shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="p-6 bg-white border border-[#D5DEE7] rounded-2xl relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-neutral-100 border border-neutral-300 text-[10px] font-mono text-neutral-700 font-bold uppercase tracking-wider rounded-lg">
-              <Sparkles className="w-3 h-3 text-neutral-800 animate-spin" style={{ animationDuration: '6s' }} />
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-[#E9EEF3] border border-[#D5DEE7] text-[10px] font-mono text-[#1B2A41] font-bold uppercase tracking-wider rounded-lg">
+              <Sparkles className="w-3 h-3 text-[#1B2A41]" />
               <span>İnteraktif Görsel & Nöro-Psikoloji Laboratuvarı</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-neutral-900 font-display tracking-tight flex items-center gap-2.5">
@@ -432,7 +431,7 @@ const SynapticTransmissionSim: React.FC = () => {
         {[
           { id: 'normal', label: '1. Normal Homeostaz', sub: 'Dengeli monoamin', color: 'border-neutral-300' },
           { id: 'depression', label: '2. Depresif Durum', sub: 'Eksik sinaptik iletim', color: 'border-red-900/50' },
-          { id: 'ssri', label: '3. SSRI İlaç Etkisi', sub: 'Geri alım blokajı + BDNF', color: 'border-emerald-500' },
+          { id: 'ssri', label: '3. SSRI İlaç Etkisi', sub: 'Geri alım blokajı + BDNF', color: 'border-[#1B2A41]' },
           { id: 'dopamine', label: '4. Dopamin Yolu', sub: 'Ödül & motivasyon', color: 'border-sky-500' },
           { id: 'gaba', label: '5. GABA & Anksiyolitik', sub: 'Cl- akışı & sakinleşme', color: 'border-purple-500' }
         ].map((btn) => (
@@ -579,8 +578,8 @@ const CbtCycleSimulator: React.FC = () => {
           onClick={() => setIsReframed(!isReframed)}
           className={`flex items-center gap-2 px-4 py-2 font-bold text-xs transition-all cursor-pointer rounded-lg ${
             isReframed
-              ? 'bg-emerald-400 text-black shadow-[0_0_15px_rgba(52,211,153,0.4)]'
-              : 'bg-white text-black hover:bg-neutral-200 shadow-xs]'
+              ? 'bg-[#1B2A41] text-white border border-[#0F1C2E]'
+              : 'bg-white text-[#0F1C2E] hover:bg-[#E9EEF3] border border-[#D5DEE7]'
           }`}
         >
           <Sparkles className="w-4 h-4" />
@@ -628,23 +627,23 @@ const CbtCycleSimulator: React.FC = () => {
           </div>
 
           {/* Node 2: Otomatik Düşünce */}
-          <div className={`p-4 transition-all duration-500 border rounded-lg flex flex-col justify-between space-y-2 relative ${
+          <div className={`p-4 transition-all duration-300 border rounded-lg flex flex-col justify-between space-y-2 relative ${
             isReframed 
-              ? 'bg-emerald-50 border-emerald-500/80 shadow-[0_0_15px_rgba(16,185,129,0.15)]' 
-              : 'bg-red-50 border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.15)]'
+              ? 'bg-[#E9EEF3] border-[#1B2A41]' 
+              : 'bg-red-50 border-red-400'
           }`}>
             <div className="flex items-center justify-between">
               <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
-                isReframed ? 'text-emerald-700' : 'text-red-700'
+                isReframed ? 'text-[#1B2A41]' : 'text-red-700'
               }`}>
                 {isReframed ? '2. Alternatif / Dengeli Düşünce' : '2. Otomatik Olumsuz Düşünce'}
               </span>
-              <Brain className={`w-3.5 h-3.5 ${isReframed ? 'text-emerald-700' : 'text-red-700'}`} />
+              <Brain className={`w-3.5 h-3.5 ${isReframed ? 'text-[#1B2A41]' : 'text-red-700'}`} />
             </div>
-            <p className="text-xs text-neutral-900 font-semibold leading-relaxed italic">
+            <p className="text-xs text-[#0F1C2E] font-semibold leading-relaxed italic">
               "{isReframed ? curr.reframedThought : curr.automaticThought}"
             </p>
-            <div className={`text-[9px] font-mono font-medium ${isReframed ? 'text-emerald-700' : 'text-red-700'}`}>
+            <div className={`text-[9px] font-mono font-medium ${isReframed ? 'text-[#1B2A41]' : 'text-red-700'}`}>
               {isReframed ? '✓ Kanıta dayalı gerçekçi zihin' : '⚠️ Bilişsel Çarpıtma (Felaketleştirme)'}
             </div>
           </div>
@@ -663,14 +662,14 @@ const CbtCycleSimulator: React.FC = () => {
             <div className="space-y-1">
               <div className="flex items-center justify-between text-[10px] font-mono">
                 <span className="text-neutral-500">Şiddet:</span>
-                <span className={`font-bold ${curr.emotionSeverity > 50 ? 'text-red-700' : 'text-emerald-700'}`}>
+                <span className={`font-bold ${curr.emotionSeverity > 50 ? 'text-red-700' : 'text-[#1B2A41]'}`}>
                   %{curr.emotionSeverity}
                 </span>
               </div>
               <div className="w-full h-2 bg-neutral-100 border border-neutral-200 rounded-lg overflow-hidden">
                 <div 
                   className={`h-full transition-all duration-700 ${
-                    curr.emotionSeverity > 50 ? 'bg-red-500' : 'bg-emerald-400'
+                    curr.emotionSeverity > 50 ? 'bg-red-500' : 'bg-[#1B2A41]'
                   }`}
                   style={{ width: `${curr.emotionSeverity}%` }}
                 />
@@ -696,23 +695,23 @@ const CbtCycleSimulator: React.FC = () => {
           </div>
 
           {/* Node 5: Davranış */}
-          <div className={`p-4 transition-all duration-500 border rounded-lg flex flex-col justify-between space-y-2 relative ${
+          <div className={`p-4 transition-all duration-300 border rounded-lg flex flex-col justify-between space-y-2 relative ${
             isReframed 
-              ? 'bg-emerald-50 border-emerald-500/60' 
+              ? 'bg-[#E9EEF3] border-[#1B2A41]' 
               : 'bg-neutral-100/60 border-neutral-300'
           }`}>
             <div className="flex items-center justify-between">
               <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
-                isReframed ? 'text-emerald-700' : 'text-neutral-700'
+                isReframed ? 'text-[#1B2A41]' : 'text-neutral-700'
               }`}>
                 5. Davranış
               </span>
-              <CheckCircle2 className={`w-3.5 h-3.5 ${isReframed ? 'text-emerald-700' : 'text-neutral-500'}`} />
+              <CheckCircle2 className={`w-3.5 h-3.5 ${isReframed ? 'text-[#1B2A41]' : 'text-neutral-500'}`} />
             </div>
-            <p className="text-xs text-neutral-900 font-medium leading-relaxed">
+            <p className="text-xs text-[#0F1C2E] font-medium leading-relaxed">
               {curr.behavior}
             </p>
-            <div className={`text-[9px] font-mono font-medium ${isReframed ? 'text-emerald-700' : 'text-amber-700'}`}>
+            <div className={`text-[9px] font-mono font-medium ${isReframed ? 'text-[#1B2A41]' : 'text-amber-700'}`}>
               {isReframed ? '✓ Uyumlu & İyileştirici Eylem' : '⚠️ Kaçınma / Hastalığı Pekiştirme'}
             </div>
           </div>
@@ -1412,7 +1411,7 @@ const WindowOfToleranceSim: React.FC = () => {
           <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-lg ${
             zone === 'hyper' ? 'bg-red-50 text-red-800 border border-red-300' :
             zone === 'hypo' ? 'bg-sky-50 text-sky-800 border border-sky-300' :
-            'bg-emerald-50 text-emerald-800 border border-emerald-300'
+            'bg-[#E9EEF3] text-[#0F1C2E] border border-[#AAB7C4]'
           }`}>
             {zone === 'hyper' ? 'HİPERAROUSAL (SAVAŞ/KAÇ)' : zone === 'hypo' ? 'HİPOAROUSAL (DONMA/ÇÖKÜŞ)' : 'TOLERANS PENCERESİNDE'}
           </span>
@@ -1423,7 +1422,7 @@ const WindowOfToleranceSim: React.FC = () => {
       <div className="space-y-3 p-5 bg-neutral-50 border border-neutral-200 rounded-lg">
         <div className="flex items-center justify-between text-xs font-mono">
           <span className="text-sky-700 font-semibold">0: Donma / Uyuşma (Hipo)</span>
-          <span className="text-emerald-700 font-bold">50: Dengeli / Bağlantıda (Ventral Vagal)</span>
+          <span className="text-[#1B2A41] font-bold">50: Dengeli / Bağlantıda (Ventral Vagal)</span>
           <span className="text-red-700 font-semibold">100: Panik / Öfke (Hiper)</span>
         </div>
 
@@ -1433,7 +1432,7 @@ const WindowOfToleranceSim: React.FC = () => {
           max="100"
           value={arousalLevel}
           onChange={(e) => setArousalLevel(Number(e.target.value))}
-          className="w-full h-3 bg-gradient-to-r from-sky-600 via-emerald-500 to-red-600 rounded-lg appearance-none cursor-pointer accent-neutral-900"
+          className="w-full h-3 bg-gradient-to-r from-sky-700 via-[#1B2A41] to-red-600 rounded-lg appearance-none cursor-pointer accent-[#0F1C2E]"
         />
 
         <div className="flex items-center justify-between text-[11px] text-neutral-500">
@@ -1446,12 +1445,12 @@ const WindowOfToleranceSim: React.FC = () => {
       <div className={`p-5 border transition-all duration-300 rounded-lg space-y-4 ${
         zone === 'hyper' ? 'bg-red-50 border-red-500/60' :
         zone === 'hypo' ? 'bg-sky-50 border-sky-500/60' :
-        'bg-emerald-50 border-emerald-500/60'
+        'bg-[#E9EEF3] border-[#1B2A41]'
       }`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className={`w-3 h-3 rounded-full animate-ping ${
-              zone === 'hyper' ? 'bg-red-400' : zone === 'hypo' ? 'bg-sky-400' : 'bg-emerald-400'
+              zone === 'hyper' ? 'bg-red-400' : zone === 'hypo' ? 'bg-sky-400' : 'bg-[#1B2A41]'
             }`} />
             <h4 className="text-sm font-bold text-neutral-900 font-display">
               {zone === 'hyper' && '🔴 Hiperarousal (Sempatik Sistem Aşırı Yüklü — Savaş ya da Kaç)'}
@@ -1586,8 +1585,8 @@ const DefenseIcebergExplorer: React.FC = () => {
         </div>
 
         {/* Water Surface Line */}
-        <div className="absolute top-[38%] left-0 right-0 h-1 bg-cyan-400/50 shadow-[0_0_10px_#38bdf8] flex items-center justify-end px-4">
-          <span className="text-[10px] font-mono text-cyan-200 bg-black/60 px-2 py-0.5 rounded-lg">
+        <div className="absolute top-[38%] left-0 right-0 h-px bg-[#AAB7C4]/70 flex items-center justify-end px-4">
+          <span className="text-[10px] font-mono text-[#E9EEF3] bg-[#0F1C2E]/80 px-2 py-0.5 rounded-lg border border-[#AAB7C4]/30">
             Su Seviyesi: Bilinçönü Eşiği
           </span>
         </div>
@@ -1599,7 +1598,7 @@ const DefenseIcebergExplorer: React.FC = () => {
 
         {/* Central Iceberg Polygon Shape */}
         <div className="relative z-10 flex flex-col items-center justify-center pt-8 pb-4">
-          <svg viewBox="0 0 500 240" className="w-full max-w-lg h-56 drop-shadow-2xl">
+          <svg viewBox="0 0 500 240" className="w-full max-w-lg h-56">
             {/* Iceberg polygon */}
             <polygon
               points="250,15 310,75 360,95 420,180 340,230 160,230 80,180 140,95 190,75"
@@ -1682,7 +1681,7 @@ const DefenseIcebergExplorer: React.FC = () => {
           </div>
 
           <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg space-y-1">
-            <div className="font-mono text-[10px] text-emerald-800 uppercase font-bold">
+            <div className="font-mono text-[10px] text-[#1B2A41] uppercase font-bold">
               🌱 Psikolojik Büyüme & Çözüm Yolu:
             </div>
             <p className="text-neutral-700 leading-relaxed">

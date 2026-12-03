@@ -7,9 +7,13 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const isProduction = process.env.NODE_ENV === 'production';
+const isProduction =
+  process.env.NODE_ENV === 'production' ||
+  (process.env.npm_lifecycle_event === 'start' && fs.existsSync(path.resolve(__dirname, 'dist/index.html')));
 const PORT = parseInt(process.env.PORT || '3000', 10);
-const PRODUCTION_DOMAIN = 'https://psikiyatri.tr';
+const rawExplicitDomain = (process.env.SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
+const EXPLICIT_DOMAIN = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawExplicitDomain) ? rawExplicitDomain : '';
+const PRODUCTION_DOMAIN = EXPLICIT_DOMAIN || 'https://psikiyatri.tr';
 
 // Psychodynamic 20 Articles Titles Dictionary
 const PSYCHODYNAMIC_TITLES: Record<number, { title: string; concept: string; summary: string }> = {
@@ -117,35 +121,35 @@ const PSYCHODYNAMIC_TITLES: Record<number, { title: string; concept: string; sum
 
 const CLINICAL_SECTION_TITLES: Record<string, { title: string; desc: string }> = {
   tablolar: {
-    title: 'Hızlı Klinik Tablolar & Hesaplayıcılar (QTc, CYP, CrCl) | PSYCHDS',
+    title: 'Hızlı Klinik Tablolar & Hesaplayıcılar (QTc, CYP, CrCl) | PSİKİYATRİ',
     desc: 'QTc otomatik hesaplayıcı, Cockcroft-Gault CrCl, CYP450 etkileşim matrisi, antipsikotik ve benzodiazepin eşdeğerlik tabloları.'
   },
   degerlendirme: {
-    title: 'Klinik Değerlendirme & Ruhsal Durum Muayenesi (MSE) Atlası | PSYCHDS',
+    title: 'Klinik Değerlendirme & Ruhsal Durum Muayenesi (MSE) Atlası | PSİKİYATRİ',
     desc: 'Yapılandırılmış psikiyatrik görüşme adımları, SAFE-T intihar risk protokolü ve interaktif Mental Durum Muayenesi (MSE) atlası.'
   },
   olcekler: {
-    title: 'Valide Edilmiş 41 Klinik Psikiyatri Ölçeği & Puanlama | PSYCHDS',
+    title: 'Valide Edilmiş 41 Klinik Psikiyatri Ölçeği & Puanlama | PSİKİYATRİ',
     desc: 'PHQ-9, GAD-7, YMRS, HAM-D, PANSS, ASRS, BDI ve SMMT dahil 41 psikiyatrik ölçek ve otomatik klinik yorumlama.'
   },
   tanilar: {
-    title: 'Psikiyatrik Tanılar & DSM-5-TR / ICD-11 Hastalık Rehberleri | PSYCHDS',
+    title: 'Psikiyatrik Tanılar & DSM-5-TR / ICD-11 Hastalık Rehberleri | PSİKİYATRİ',
     desc: '22 majör psikiyatrik bozukluğun tanı kriterleri, ayırıcı tanı tabloları ve kanıta dayalı birinci basamak tedavi algoritmaları.'
   },
   tedaviler: {
-    title: 'Tedaviler, Psikotrop İlaç Monografları & Algoritmalar | PSYCHDS',
+    title: 'Tedaviler, Psikotrop İlaç Monografları & Algoritmalar | PSİKİYATRİ',
     desc: '18 temel psikotrop ilaç monografı, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetim algoritmaları.'
   },
   acil: {
-    title: 'Acil Psikiyatri Protokolleri & Kriz Müdahale Rehberi | PSYCHDS',
+    title: 'Acil Psikiyatri Protokolleri & Kriz Müdahale Rehberi | PSİKİYATRİ',
     desc: 'Akut ajitasyon, malign katatoni, deliryum, intihar riski, alkol/BZD yoksunluğu ve NMS/Serotonin sendromu acil protokolleri.'
   },
   'ozel-alanlar': {
-    title: 'Özel Alanlar & Konsültasyon-Liyezon Psikiyatrisi (CLP) | PSYCHDS',
+    title: 'Özel Alanlar & Konsültasyon-Liyezon Psikiyatrisi (CLP) | PSİKİYATRİ',
     desc: 'CLP, gebelik ve emzirme (perinatal), geriatri, bağımlılık, çocuk-ergen, uyku bozuklukları ve adli psikiyatri kılavuzları.'
   },
   kilavuzlar: {
-    title: 'Uluslararası Psikiyatri Kılavuzları & Literatür Matrisi | PSYCHDS',
+    title: 'Uluslararası Psikiyatri Kılavuzları & Literatür Matrisi | PSİKİYATRİ',
     desc: 'Hangi hastalıkta hangi kılavuz? CANMAT, APA, NICE, RANZCP, BAP ve Maudsley kılavuzlarının tam haritası.'
   }
 };
@@ -156,7 +160,7 @@ const VALID_SECTION_SLUGS = new Set([
 ]);
 
 interface ServerRouteState {
-  portal: 'patient' | 'professional' | 'psychodynamic';
+  portal: 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental';
   section?: string;
   targetId?: string;
   isNotFound?: boolean;
@@ -180,11 +184,19 @@ function resolveServerRoute(rawPath: string): ServerRouteState {
   }
 
   if (!cleaned || cleaned === '/') {
-    return { portal: 'professional', section: 'tablolar' };
+    return { portal: 'home' };
   }
 
   const segments = cleaned.split('/').filter(Boolean).map(decodeURIComponent);
   const first = segments[0]?.toLowerCase();
+
+  if (first === 'kaynaklar' || first === 'resources') {
+    return { portal: 'resources' };
+  }
+
+  if (first === 'deneysel' || first === 'experimental') {
+    return { portal: 'experimental', targetId: segments[1] };
+  }
 
   // 1. Bireysel / Patient Portal
   if (first === 'bireysel' || first === 'patient') {
@@ -195,7 +207,7 @@ function resolveServerRoute(rawPath: string): ServerRouteState {
     if (second === 'hastalik' && segments[2]) {
       return { portal: 'patient', targetId: segments[2] };
     }
-    const validBireyselSubpages = new Set(['hastaliklar', 'yaklasimlar-ve-bilgiler', 'ilaclar-sss', 'acil-durumlar']);
+    const validBireyselSubpages = new Set(['hastaliklar', 'yaklasimlar-ve-bilgiler', 'terapiler', 'ilaclar-sss', 'acil-durumlar']);
     if (validBireyselSubpages.has(second)) {
       return { portal: 'patient', targetId: second };
     }
@@ -222,7 +234,7 @@ function resolveServerRoute(rawPath: string): ServerRouteState {
   if (first === 'klinik' || first === 'professional' || first === 'clinical') {
     const second = segments[1]?.toLowerCase();
     if (!second) {
-      return { portal: 'professional', section: 'tablolar' };
+      return { portal: 'professional' };
     }
     if (VALID_SECTION_SLUGS.has(second)) {
       return {
@@ -243,19 +255,45 @@ function resolveServerRoute(rawPath: string): ServerRouteState {
     };
   }
 
-  return { portal: 'professional', section: 'tablolar', isNotFound: true };
+  return { portal: 'home', isNotFound: true };
 }
 
-function getServerSeoMetadata(route: ServerRouteState, rawPath: string): ServerSeoMetadata {
+function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestOrigin?: string): ServerSeoMetadata {
   const cleanPath = rawPath.split('?')[0].split('#')[0];
-  const canonicalUrl = `${PRODUCTION_DOMAIN}${cleanPath === '/' ? '' : cleanPath}`;
+  const baseDomain = (EXPLICIT_DOMAIN || requestOrigin || PRODUCTION_DOMAIN).replace(/\/+$/, '');
+  const canonicalUrl = `${baseDomain}${cleanPath === '/' ? '' : cleanPath}`;
 
   if (route.isNotFound) {
     return {
-      title: 'Sayfa Bulunamadı (404) | PSYCHDS',
+      title: 'Sayfa Bulunamadı (404) | PSİKİYATRİ',
       description: 'Aradığınız klinik psikiyatri rehberi veya içerik sayfası bulunamadı.',
       canonicalUrl,
       is404: true
+    };
+  }
+
+  // 0. Ana Sayfa & Kaynaklar
+  if (route.portal === 'home') {
+    return {
+      title: 'PSİKİYATRİ | Psikiyatri Bilgi ve Klinik Destek Platformu',
+      description: 'Ruh sağlığı, tedavi seçenekleri ve klinik uygulamalara ilişkin bilimsel, tarafsız ve pratik bir başvuru kaynağı.',
+      canonicalUrl
+    };
+  }
+
+  if (route.portal === 'resources') {
+    return {
+      title: 'Klinik Kaynaklar & Profesyonel Kaynak Merkezi | PSİKİYATRİ',
+      description: 'Tanı ölçekleri, ilaç güvenliliği, klinik kılavuzlar ve terapötik yaklaşımlar için seçilmiş psikiyatri kaynak merkezi.',
+      canonicalUrl
+    };
+  }
+
+  if (route.portal === 'experimental') {
+    return {
+      title: 'Deneysel (Experimental) — 3D İnteraktif Psikiyatri Laboratuvarı | PSİKİYATRİ',
+      description: '3D ilaç etkileşim ağı, 3D psikiyatrik zihin ve tanı haritası ile sinaptik reseptör simülasyonlarını içeren etkileşimli laboratuvar.',
+      canonicalUrl
     };
   }
 
@@ -263,35 +301,42 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string): ServerS
   if (route.portal === 'patient') {
     if (!route.targetId) {
       return {
-        title: 'Ruh Sağlığı & Aile Bilgilendirme Rehberi | PSYCHDS',
+        title: 'Ruh Sağlığı & Aile Bilgilendirme Rehberi | PSİKİYATRİ',
         description: 'Hasta ve aileler için anlaşılır, sıcak ve tıbbi olarak doğrulanmış psikiyatri rehberi. Depresyon, anksiyete, panik atak ve kriz destek hatları.',
         canonicalUrl
       };
     }
     if (route.targetId === 'hastaliklar') {
       return {
-        title: 'Sık Görülen Ruh Sağlığı Sorunları ve Belirtileri | Hasta & Aile | PSYCHDS',
+        title: 'Sık Görülen Ruh Sağlığı Sorunları ve Belirtileri | Hasta & Aile | PSİKİYATRİ',
         description: 'Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB ve travma hakkında en çok merak edilen sorular ve anlaşılır yanıtlar.',
         canonicalUrl
       };
     }
     if (route.targetId === 'yaklasimlar-ve-bilgiler') {
       return {
-        title: '50 Önemli Ruh Sağlığı Gerçeği & Doğru Bilinen Yanlışlar (Mitler) | PSYCHDS',
+        title: '50 Önemli Ruh Sağlığı Gerçeği & Doğru Bilinen Yanlışlar (Mitler) | PSİKİYATRİ',
         description: 'Psikiyatri ilaçları bağımlılık yapar mı? İradeyle geçer mi? Toplumda sık rastlanan yanılgıların bilimsel ve net açıklamaları.',
+        canonicalUrl
+      };
+    }
+    if (route.targetId === 'terapiler' || route.targetId === 'therapies') {
+      return {
+        title: 'Psikoterapi Rehberi: Hangi Terapi Ne İşe Yarar? Ekoller & Uzman Seçimi | PSİKİYATRİ',
+        description: 'Bilişsel Davranışçı Terapi (BDT), EMDR, Şema, Dinamik Terapi ve ACT. İlaç mı terapi mi? Doğru psikoterapist seçimi ve seans süreçleri.',
         canonicalUrl
       };
     }
     if (route.targetId === 'ilaclar-sss') {
       return {
-        title: 'Psikiyatri İlaçları Hakkında Merak Edilenler (Sıkça Sorulan Sorular) | PSYCHDS',
+        title: 'Psikiyatri İlaçları Hakkında Merak Edilenler (Sıkça Sorulan Sorular) | PSİKİYATRİ',
         description: 'Antidepresanlar ne zaman etki eder? Kilo aldırır mı? İlaç nasıl bırakılır? Hekim onaylı açık ve net cevaplar.',
         canonicalUrl
       };
     }
     if (route.targetId === 'acil-durumlar') {
       return {
-        title: 'Acil Durumlar & 7/24 Kriz Destek Hatları (112, 182, 115 YEDAM) | PSYCHDS',
+        title: 'Acil Durumlar & 7/24 Kriz Destek Hatları (112, 182, 115 YEDAM) | PSİKİYATRİ',
         description: 'Psikiyatrik kriz anında ve acil durumlarda nereye başvurulmalı? 112 Acil Çağrı, 182 MHRS ve YEDAM ücretsiz destek hatları.',
         canonicalUrl
       };
@@ -300,56 +345,56 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string): ServerS
     const key = route.targetId.toLowerCase();
     if (key === 'depression' || key === 'depresyon') {
       return {
-        title: 'Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Geçer? | PSYCHDS',
+        title: 'Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Geçer? | PSİKİYATRİ',
         description: 'Depresyon nedir, neden olur? En yaygın 8 belirtisi, tatile gidince neden geçmediği, bilimsel tedavi seçenekleri ve ailelerin yaklaşım rehberi.',
         canonicalUrl
       };
     }
     if (key === 'anxiety' || key === 'anksiyete' || key === 'yab') {
       return {
-        title: 'Anksiyete (Kaygı Bozukluğu) Nedir ve Nasıl Geçer? | PSYCHDS',
+        title: 'Anksiyete (Kaygı Bozukluğu) Nedir ve Nasıl Geçer? | PSİKİYATRİ',
         description: 'Sürekli kötü bir şey olacak hissi ve nefes darlığı. Anksiyete belirtileri, bedensel yansımaları ve kanıtlanmış tedavi yolları.',
         canonicalUrl
       };
     }
     if (key === 'panic' || key === 'panik' || key === 'panik-atak') {
       return {
-        title: 'Panik Atak Nedir, Belirtileri ve Kalp Krizinden Farkı | PSYCHDS',
+        title: 'Panik Atak Nedir, Belirtileri ve Kalp Krizinden Farkı | PSİKİYATRİ',
         description: 'Panik atak anında bedende neler olur? Ölüm korkusu, nefes açlığı, çarpıntı ve atak anında yapılması gerekenler.',
         canonicalUrl
       };
     }
     if (key === 'bipolar') {
       return {
-        title: 'Bipolar Bozukluk Nedir, Evreleri ve Belirtileri Nelerdir? | PSYCHDS',
+        title: 'Bipolar Bozukluk Nedir, Evreleri ve Belirtileri Nelerdir? | PSİKİYATRİ',
         description: 'Mani, hipomani ve ağır depresyon döngüleri. İki uçlu duygudurum bozukluğu nedir, nasıl tedavi edilir ve aileler nasıl destek olur?',
         canonicalUrl
       };
     }
     if (key === 'ocd' || key === 'okb') {
       return {
-        title: 'OKB (Obsesif Kompulsif Bozukluk) Nedir, Takıntılar Nasıl Geçer? | PSYCHDS',
+        title: 'OKB (Obsesif Kompulsif Bozukluk) Nedir, Takıntılar Nasıl Geçer? | PSİKİYATRİ',
         description: 'Zihne gelen takıntılı düşünceler ve tekrarlayıcı davranışlar. OKB neden olur, iradeyle düzelir mi ve etkili tedavisi nasıldır?',
         canonicalUrl
       };
     }
     if (key === 'adhd' || key === 'dehb') {
       return {
-        title: 'Yetişkin DEHB Nedir, Belirtileri Nelerdir? | PSYCHDS',
+        title: 'Yetişkin DEHB Nedir, Belirtileri Nelerdir? | PSİKİYATRİ',
         description: 'Sürekli erteleme, dikkat dağınıklığı ve içsel huzursuzluk. Yetişkinlerde dikkat eksikliği ve hiperaktivite tanı ve tedavisi.',
         canonicalUrl
       };
     }
     if (key === 'ptsd' || key === 'travma' || key === 'tssb') {
       return {
-        title: 'Travma Sonrası Stres Bozukluğu (TSSB) Nedir ve Nasıl Tedavi Edilir? | PSYCHDS',
+        title: 'Travma Sonrası Stres Bozukluğu (TSSB) Nedir ve Nasıl Tedavi Edilir? | PSİKİYATRİ',
         description: 'Travmatik anıların zihinden silinmemesi, flashback ve kabuslar. Travma neden kronikleşir ve EMDR/terapi ile nasıl iyileşir?',
         canonicalUrl
       };
     }
 
     return {
-      title: `${route.targetId.toUpperCase()} Nedir, Belirtileri ve Tedavisi | PSYCHDS`,
+      title: `${route.targetId.toUpperCase()} Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ`,
       description: `${route.targetId} hakkında anlaşılır hasta ve aile bilgilendirme rehberi.`,
       canonicalUrl
     };
@@ -361,24 +406,31 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string): ServerS
     if (artNum && PSYCHODYNAMIC_TITLES[artNum]) {
       const art = PSYCHODYNAMIC_TITLES[artNum];
       return {
-        title: `#${artNum} ${art.title} (${art.concept}) | PSYCHDS`,
+        title: `#${artNum} ${art.title} (${art.concept}) | PSİKİYATRİ`,
         description: `${art.summary} Dr. Doğuş Sönmez psikanalitik psikiyatri içgörüleri.`,
         canonicalUrl
       };
     }
     return {
-      title: 'Psikodinamik Yaklaşım & İçgörüler (20 Klinik Makale) | PSYCHDS',
+      title: 'Psikodinamik Yaklaşım & İçgörüler (20 Klinik Makale) | PSİKİYATRİ',
       description: 'Bilinçdışı süreçler, ego savunma mekanizmaları, aktarım-karşı aktarım ve günlük yaşamda psikanalitik farkındalık rehberi.',
       canonicalUrl
     };
   }
 
   // 3. Klinik Portal
-  const sec = route.section || 'tablolar';
+  if (!route.section) {
+    return {
+      title: 'Profesyoneller İçin Klinik Destek Merkezi | PSİKİYATRİ',
+      description: 'Klinik karar süreçlerinizi destekleyen hesaplayıcılar, tedavi rehberleri, ilaç güvenliği araçları ve temel kaynaklar.',
+      canonicalUrl
+    };
+  }
+  const sec = route.section;
   if (route.targetId) {
     const secName = sec.toUpperCase();
     return {
-      title: `${route.targetId.toUpperCase()} - ${secName} Klinik Rehberi & Detaylar | PSYCHDS`,
+      title: `${route.targetId.toUpperCase()} - ${secName} Klinik Rehberi & Detaylar | PSİKİYATRİ`,
       description: `${route.targetId} hakkında DSM-5-TR, Maudsley, APA ve TPD kılavuzlarına dayalı kanıta dayalı klinik bilgiler.`,
       canonicalUrl
     };
@@ -393,7 +445,7 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string): ServerS
   }
 
   return {
-    title: 'PSYCHDS | Kanıta Dayalı Klinik Psikiyatri Rehberi & Karar Destek',
+    title: 'PSİKİYATRİ | Kanıta Dayalı Klinik Psikiyatri Rehberi & Karar Destek',
     description: 'Dr. Doğuş Sönmez koordinatörlüğünde hazırlanan, DSM-5-TR, Maudsley, Stahl, Oxford, APA ve TPD kılavuzlarıyla yapılandırılmış akademik psikiyatri portalı.',
     canonicalUrl
   };
@@ -507,8 +559,12 @@ async function startServer() {
       }
 
       // Resolve route and fetch accurate medical metadata
+      const forwardedProto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim();
+      const forwardedHost = (req.headers['x-forwarded-host'] as string)?.split(',')[0]?.trim();
+      const reqHost = forwardedHost || req.get('host');
+      const reqOrigin = reqHost ? `${forwardedProto || req.protocol || 'https'}://${reqHost}` : undefined;
       const route = resolveServerRoute(url);
-      const seo = getServerSeoMetadata(route, url);
+      const seo = getServerSeoMetadata(route, url, reqOrigin);
       const htmlWithSeo = injectSeoIntoHtml(rawTemplate, seo);
 
       const statusCode = seo.is404 ? 404 : 200;
@@ -522,7 +578,7 @@ async function startServer() {
   });
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`PSYCHDS SEO-enabled server running on http://0.0.0.0:${PORT} [mode: ${isProduction ? 'production' : 'development'}]`);
+    console.log(`PSİKİYATRİ SEO-enabled server running on http://0.0.0.0:${PORT} [mode: ${isProduction ? 'production' : 'development'}]`);
   });
 }
 

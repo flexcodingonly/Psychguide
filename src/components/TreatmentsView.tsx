@@ -31,50 +31,24 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
   const [activeTab, setActiveTab] = useState<'medications' | 'algorithms' | 'psychotherapy' | 'neuromodulation' | 'side_effects'>('medications');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4">
-      {/* Compact Top Header */}
-      <div className="border border-neutral-200/80 bg-white/95 backdrop-blur-xs px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0 border border-neutral-200/70">
-            <Pill className="w-3.5 h-3.5 text-neutral-900" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">Bölüm 4</span>
-              <span className="text-neutral-300">•</span>
-              <h2 className="text-sm sm:text-base font-bold text-neutral-900 tracking-tight">
-                Tedaviler & Psikofarmakoloji (Treatments)
-              </h2>
-            </div>
-            <p className="text-[11px] text-neutral-500 line-clamp-1 max-w-2xl leading-normal">
-              Psikotrop monografları, kılavuz algoritmaları, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetimi.
-            </p>
-          </div>
-        </div>
-        <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-          <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600 text-[11px] font-medium border border-neutral-200/80">
-            5 Tedavi Modülü
-          </span>
-        </div>
-      </div>
-
-      {/* Compact Sub-Navigation Tabs (Wrapped & Fully Visible) */}
-      <div className="bg-white/95 backdrop-blur-xs border border-neutral-200/90 rounded-lg p-1.5 flex flex-wrap items-center gap-1.5 shadow-2xs">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-5">
+      {/* Sub-Navigation Tabs - Clean Editorial Strip */}
+      <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-1.5 flex flex-wrap items-center gap-1.5">
         {[
-          { id: 'medications', label: '1. İlaç Monografları', icon: <Pill className="w-3.5 h-3.5 text-blue-500" /> },
-          { id: 'algorithms', label: '2. Kılavuz Algoritmaları', icon: <GitBranch className="w-3.5 h-3.5 text-purple-500" /> },
-          { id: 'psychotherapy', label: '3. Psikoterapiler', icon: <HeartHandshake className="w-3.5 h-3.5 text-emerald-500" /> },
-          { id: 'neuromodulation', label: '4. Nöromodülasyon (EKT/TMS)', icon: <Zap className="w-3.5 h-3.5 text-amber-500" /> },
-          { id: 'side_effects', label: '5. Yan Etki Yönetimi', icon: <AlertTriangle className="w-3.5 h-3.5 text-rose-500" /> }
+          { id: 'medications', label: 'İlaç Monografları', icon: <Pill className="w-3.5 h-3.5" /> },
+          { id: 'algorithms', label: 'Kılavuz Algoritmaları', icon: <GitBranch className="w-3.5 h-3.5" /> },
+          { id: 'psychotherapy', label: 'Psikoterapiler', icon: <HeartHandshake className="w-3.5 h-3.5" /> },
+          { id: 'neuromodulation', label: 'Nöromodülasyon (EKT/TMS)', icon: <Zap className="w-3.5 h-3.5" /> },
+          { id: 'side_effects', label: 'Yan Etki Yönetimi', icon: <AlertTriangle className="w-3.5 h-3.5" /> }
         ].map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id as any)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md border transition-all cursor-pointer whitespace-nowrap select-none shadow-2xs ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap select-none ${
               activeTab === tab.id
-                ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                : 'bg-neutral-50 hover:bg-neutral-900 text-neutral-700 hover:text-white border-neutral-200 hover:border-neutral-900'
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                : 'bg-white/70 text-[#3B4E5C] hover:text-[#1B2A41] border-transparent hover:bg-white'
             }`}
           >
             {tab.icon}
@@ -86,7 +60,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
       {/* 1. Medications Monographs */}
       {activeTab === 'medications' && (
         <div>
-          <MedicationsView 
+          <MedicationsView
             selectedMedicationId={selectedMedicationId}
             bookmarkedIds={bookmarkedIds}
             onToggleBookmark={onToggleBookmark}
@@ -97,7 +71,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
       {/* 2. Clinical Guideline Algorithms */}
       {activeTab === 'algorithms' && (
         <div>
-          <GuidelinesView 
+          <GuidelinesView
             selectedGuidelineId={selectedGuidelineId}
             bookmarkedIds={bookmarkedIds}
             onToggleBookmark={onToggleBookmark}
@@ -108,31 +82,33 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
       {/* 3. Psychotherapy */}
       {activeTab === 'psychotherapy' && (
         <div className="space-y-6">
-          <div className="p-4 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 rounded-lg">
-            <h4 className="font-bold text-neutral-900 font-display">Kanıta Dayalı Psikoterapiler & Klinik Uygulama İlkeleri</h4>
-            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
+          <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
+            <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+              Kanıta Dayalı Psikoterapiler &amp; Klinik Uygulama İlkeleri
+            </h4>
+            <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
               Bilişsel Davranışçı Terapi (BDT), Diyalektik Davranış Terapisi (DBT) ve Kabul ve Kararlılık Terapisi (ACT) çekirdek mekanizmaları ve klinik vaka uygulama teknikleri.
             </p>
           </div>
 
           <div className="space-y-6">
             {PSYCHOTHERAPY_DATA.map((pt) => (
-              <div key={pt.id} className="p-5 sm:p-6 bg-white border border-neutral-200 space-y-4 rounded-xl shadow-2xl">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-3 gap-2">
+              <div key={pt.id} className="p-6 sm:p-7 bg-white border border-[#D5DEE7] space-y-5 rounded-2xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-4 gap-3">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-neutral-500 uppercase tracking-wider">{pt.shortName}</span>
-                    <h3 className="text-lg font-bold text-neutral-900 font-display">{pt.name}</h3>
+                    <span className="text-[11px] font-mono font-semibold text-[#566A77] uppercase tracking-wider">{pt.shortName}</span>
+                    <h3 className="text-xl font-serif font-semibold text-[#0F1C2E]">{pt.name}</h3>
                   </div>
-                  <span className="text-xs font-mono text-neutral-900 bg-neutral-50 px-3 py-1 border border-neutral-200 rounded-lg">
+                  <span className="text-xs font-mono text-[#1B2A41] bg-[#E9EEF3] px-3 py-1.5 border border-[#D5DEE7] rounded-lg self-start sm:self-auto">
                     {pt.durationAndStructure}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1.5">Temel Endikasyonlar:</h4>
-                  <div className="flex flex-wrap gap-1.5">
+                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2">Temel Endikasyonlar</h4>
+                  <div className="flex flex-wrap gap-2">
                     {pt.primaryIndications.map((ind, i) => (
-                      <span key={i} className="px-2.5 py-1 bg-neutral-50 border border-neutral-200 text-xs text-neutral-800 rounded-lg">
+                      <span key={i} className="px-3 py-1 bg-[#F7F8F6] border border-[#D5DEE7] text-xs text-[#0F1C2E] rounded-lg">
                         {ind}
                       </span>
                     ))}
@@ -140,13 +116,13 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
                 </div>
 
                 <div>
-                  <h4 className="text-[11px] font-mono text-neutral-500 uppercase font-bold mb-2">Çekirdek Klinik Teknikler:</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2.5">Çekirdek Klinik Teknikler</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {pt.coreTechniques.map((tech, i) => (
-                      <div key={i} className="p-3 bg-white border border-neutral-200 space-y-1.5 rounded-lg">
-                        <h5 className="font-bold text-xs text-neutral-900 font-display">{tech.techniqueName}</h5>
-                        <p className="text-[11px] text-neutral-700 leading-relaxed">{tech.description}</p>
-                        <div className="p-2 bg-neutral-50 border border-neutral-200 text-[11px] text-neutral-500 italic rounded-lg">
+                      <div key={i} className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2 rounded-xl">
+                        <h5 className="font-serif font-semibold text-sm text-[#0F1C2E]">{tech.techniqueName}</h5>
+                        <p className="text-xs text-[#3B4E5C] leading-relaxed">{tech.description}</p>
+                        <div className="p-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[11px] text-[#4E616E] rounded-lg">
                           {tech.exampleInClinic}
                         </div>
                       </div>
@@ -154,11 +130,15 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
                   </div>
                 </div>
 
-                <div className="p-3 bg-white border border-neutral-200 text-xs text-neutral-700 space-y-1 rounded-lg">
-                  <span className="font-bold text-neutral-900 block font-mono text-[10px] uppercase">💡 Maudsley & Stahl Klinik İnciler:</span>
-                  {pt.clinicalPearls.map((pearl, i) => (
-                    <p key={i} className="text-neutral-700 leading-relaxed">• {pearl}</p>
-                  ))}
+                <div className="p-4 bg-[#E9EEF3]/70 border border-[#D5DEE7] text-xs sm:text-[13px] text-[#3B4E5C] space-y-2 rounded-xl">
+                  <span className="font-semibold text-[#1B2A41] block font-mono text-[11px] uppercase tracking-wider">
+                    Klinik Uygulama &amp; Süpervizyon Notları
+                  </span>
+                  <ul className="space-y-1.5 list-disc pl-4">
+                    {pt.clinicalPearls.map((pearl, i) => (
+                      <li key={i} className="leading-relaxed">{pearl}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             ))}
@@ -169,53 +149,55 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
       {/* 4. Neuromodulation */}
       {activeTab === 'neuromodulation' && (
         <div className="space-y-6">
-          <div className="p-4 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 rounded-lg">
-            <h4 className="font-bold text-neutral-900 font-display">Girişimsel Psikiyatri & Nöromodülasyon Protokolleri</h4>
-            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-              İlaca dirençli depresyon, ağır katatoni ve akut intihar krizlerinde EKT, tekrarlayan TMS (rTMS) ve intravenöz/intranazal Ketamin protokolleri.
+          <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
+            <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+              Girişimsel Psikiyatri &amp; Nöromodülasyon Protokolleri
+            </h4>
+            <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
+              İlaca dirençli depresyon, ağır katatoni ve akut intihar krizlerinde EKT, tekrarlayan TMS (rTMS) ve ketamin/esketamin protokolleri.
             </p>
           </div>
 
           <div className="space-y-6">
             {NEUROMODULATION_DATA.map((nm, idx) => (
-              <div key={idx} className="p-5 sm:p-6 bg-white border border-neutral-200 space-y-4 rounded-xl shadow-2xl">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-3 gap-2">
+              <div key={idx} className="p-6 sm:p-7 bg-white border border-[#D5DEE7] space-y-5 rounded-2xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-4 gap-3">
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-neutral-500 uppercase tracking-wider">{nm.modality}</span>
-                    <h3 className="text-lg font-bold text-neutral-900 font-display">{nm.name}</h3>
+                    <span className="text-[11px] font-mono font-semibold text-[#566A77] uppercase tracking-wider">{nm.modality}</span>
+                    <h3 className="text-xl font-serif font-semibold text-[#0F1C2E]">{nm.name}</h3>
                   </div>
-                  <span className="text-xs font-mono font-bold text-neutral-900 bg-neutral-50 px-3 py-1 border border-neutral-300 rounded-lg">
+                  <span className="text-xs font-mono font-semibold text-[#1B2A41] bg-[#E9EEF3] px-3 py-1.5 border border-[#D5DEE7] rounded-lg self-start sm:self-auto">
                     Etkinlik: {nm.efficacyRate}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1.5">Öncelikli Endikasyonlar:</h4>
-                  <div className="flex flex-wrap gap-1.5">
+                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2">Öncelikli Endikasyonlar</h4>
+                  <div className="flex flex-wrap gap-2">
                     {nm.keyIndications.map((ind, i) => (
-                      <span key={i} className="px-2.5 py-1 bg-neutral-50 border border-neutral-200 text-xs text-neutral-800 rounded-lg">
+                      <span key={i} className="px-3 py-1 bg-[#F7F8F6] border border-[#D5DEE7] text-xs text-[#0F1C2E] rounded-lg">
                         {ind}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3 bg-white border border-neutral-200 space-y-1 rounded-lg">
-                    <h5 className="font-bold text-neutral-800 font-mono text-[11px] uppercase">Etki Mekanizması:</h5>
-                    <p className="text-neutral-500 leading-relaxed">{nm.mechanismOfAction}</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-[13px]">
+                  <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5 rounded-xl">
+                    <h5 className="font-semibold text-[#0F1C2E] font-mono text-[11px] uppercase">Etki Mekanizması</h5>
+                    <p className="text-[#3B4E5C] leading-relaxed">{nm.mechanismOfAction}</p>
                   </div>
 
-                  <div className="p-3 bg-white border border-neutral-200 space-y-1 rounded-lg">
-                    <h5 className="font-bold text-neutral-800 font-mono text-[11px] uppercase">Uygulama & Doz Protokolü:</h5>
-                    <p className="text-neutral-500 leading-relaxed">{nm.protocolAndDosing}</p>
+                  <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5 rounded-xl">
+                    <h5 className="font-semibold text-[#0F1C2E] font-mono text-[11px] uppercase">Uygulama &amp; Doz Protokolü</h5>
+                    <p className="text-[#3B4E5C] leading-relaxed">{nm.protocolAndDosing}</p>
                   </div>
                 </div>
 
-                <div className="p-3 bg-white border border-neutral-200 text-xs space-y-1 rounded-lg">
-                  <h5 className="font-bold text-neutral-900 font-mono text-[11px] uppercase">Yan Etkiler ve Kontrendikasyonlar:</h5>
-                  <p className="text-neutral-700 leading-relaxed">{nm.adverseEffectsAndManagement}</p>
-                  <p className="text-neutral-500 text-[11px] pt-1 leading-relaxed">
+                <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] text-xs sm:text-[13px] space-y-1.5 rounded-xl">
+                  <h5 className="font-semibold text-[#8c2d29] font-mono text-[11px] uppercase">Yan Etkiler ve Kontrendikasyonlar</h5>
+                  <p className="text-[#0F1C2E] leading-relaxed">{nm.adverseEffectsAndManagement}</p>
+                  <p className="text-[#8c2d29] text-xs pt-1 leading-relaxed">
                     <strong>Kontrendikasyonlar:</strong> {nm.contraindications.join(' ')}
                   </p>
                 </div>
@@ -227,43 +209,45 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
 
       {/* 5. Side Effect Management */}
       {activeTab === 'side_effects' && (
-        <div className="space-y-4">
-          <div className="p-4 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 rounded-lg">
-            <h4 className="font-bold text-neutral-900 font-display">Psikofarmakolojide Kritik Yan Etkilerin Yönetimi</h4>
-            <p className="text-xs text-neutral-700 mt-1 leading-relaxed">
-              Ekstrapiramidal semptomlar (Akatizi, Akut Distoni, Tardif Diskinezi), hiperprolaktinemi ve antipsikotik kaynaklı metabolik kilo alımına kanıta dayalı müdahale algoritmaları.
+        <div className="space-y-5">
+          <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
+            <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
+              Psikofarmakolojide Kritik Yan Etkilerin Yönetimi
+            </h4>
+            <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
+              Ekstrapiramidal semptomlar (akatizi, akut distoni, tardif diskinezi), hiperprolaktinemi ve antipsikotik kaynaklı metabolik kilo alımına kanıta dayalı müdahale algoritmaları.
             </p>
           </div>
 
           <div className="space-y-4">
             {SIDE_EFFECT_MANAGEMENT_DATA.map((se, idx) => (
-              <div key={idx} className="p-5 bg-white border border-neutral-200 space-y-3 rounded-xl">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-2 gap-2">
-                  <h4 className="font-bold text-base text-neutral-900 font-display">{se.syndrome}</h4>
-                  <div className="flex flex-wrap gap-1">
+              <div key={idx} className="p-6 bg-white border border-[#D5DEE7] space-y-4 rounded-2xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-3 gap-2">
+                  <h4 className="font-serif font-semibold text-lg text-[#0F1C2E]">{se.syndrome}</h4>
+                  <div className="flex flex-wrap gap-1.5">
                     {se.culpritDrugs.map((drug, i) => (
-                      <span key={i} className="text-[10px] font-mono px-2 py-0.5 bg-neutral-50 border border-neutral-200 text-neutral-900 rounded-lg">
+                      <span key={i} className="text-[11px] font-mono px-2.5 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] rounded-md">
                         {drug}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-[13px]">
                   <div>
-                    <span className="font-mono text-[10px] text-neutral-500 uppercase font-bold block mb-1">Klinik Tablo & Ayırıcı Özellik:</span>
-                    <p className="text-neutral-700 leading-relaxed">{se.clinicalPresentation}</p>
+                    <span className="font-mono text-[11px] text-[#566A77] uppercase font-semibold block mb-1">Klinik Tablo &amp; Ayırıcı Özellik</span>
+                    <p className="text-[#3B4E5C] leading-relaxed">{se.clinicalPresentation}</p>
                   </div>
 
                   <div>
-                    <span className="font-mono text-[10px] text-neutral-900 uppercase font-bold block mb-1">İlk Basamak Eylem:</span>
-                    <p className="text-neutral-800 font-medium leading-relaxed">{se.firstLineAction}</p>
+                    <span className="font-mono text-[11px] text-[#1B2A41] uppercase font-semibold block mb-1">İlk Basamak Eylem</span>
+                    <p className="text-[#0F1C2E] font-medium leading-relaxed">{se.firstLineAction}</p>
                   </div>
                 </div>
 
-                <div className="p-3 bg-white border border-neutral-200 text-xs rounded-lg">
-                  <span className="text-neutral-900 font-mono font-bold block mb-0.5">Farmakolojik Antidot & Spesifik Tedavi:</span>
-                  <p className="text-neutral-700 leading-relaxed">{se.pharmacologicalAntidote}</p>
+                <div className="p-4 bg-[#E9EEF3]/70 border border-[#D5DEE7] text-xs sm:text-[13px] rounded-xl">
+                  <span className="text-[#1B2A41] font-mono font-semibold block mb-1">Farmakolojik Antidot &amp; Spesifik Tedavi</span>
+                  <p className="text-[#3B4E5C] leading-relaxed">{se.pharmacologicalAntidote}</p>
                 </div>
               </div>
             ))}

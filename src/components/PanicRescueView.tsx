@@ -119,9 +119,9 @@ export const PanicRescueView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Calming Message */}
-      <div className="p-5 bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 text-white rounded-xl shadow-md border border-neutral-700 text-center space-y-2">
+      <div className="p-5 bg-[#0F1C2E] text-white rounded-xl border border-[#1B2A41] text-center space-y-2">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 border border-white/20 text-xs font-mono font-bold uppercase rounded-full text-white">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <ShieldCheck className="w-4 h-4 text-[#AAB7C4]" />
           <span>Şu Anda Tamamen Güvendesiniz</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-white">
@@ -256,7 +256,7 @@ export const PanicRescueView: React.FC = () => {
                   }`}>
                     {item.num}
                   </div>
-                  {isDone ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : item.icon}
+                  {isDone ? <CheckCircle2 className="w-4 h-4 text-[#AAB7C4]" /> : item.icon}
                 </div>
                 <div>
                   <span className={`text-[11px] font-bold block ${isDone ? 'text-white' : 'text-neutral-900'}`}>
@@ -313,7 +313,7 @@ export const PanicRescueView: React.FC = () => {
             onClick={handleCopySupportMessage}
             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-neutral-900 hover:bg-black text-white text-xs font-bold rounded-lg transition-all cursor-pointer shadow-xs"
           >
-            {copiedEmergencyMsg ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+            {copiedEmergencyMsg ? <Check className="w-4 h-4 text-[#AAB7C4]" /> : <Copy className="w-4 h-4" />}
             <span>{copiedEmergencyMsg ? 'Mesaj Kopyalandı!' : 'Yakınıma Göndermek İçin Destek Mesajını Kopyala'}</span>
           </button>
 

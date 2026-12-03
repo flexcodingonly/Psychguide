@@ -269,7 +269,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-t border-neutral-200 px-4 pt-3 pb-5 space-y-1 shadow-xl animate-in slide-in-from-top-2 duration-150">
           <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500 px-2 py-1 border-b border-neutral-200 mb-2">
-            PSİKİYATRİ KLİNİK MODÜLLERİ (1-6)
+            KLİNİK BÖLÜMLER
           </div>
           {navItems.map((item, idx) => {
             const isActive = activeSection === item.id;

@@ -2,18 +2,13 @@ import React, { useState } from 'react';
 import {
   Brain,
   ShieldAlert,
-  AlertTriangle,
-  CheckCircle2,
   Copy,
   Check,
-  RotateCcw,
   Activity,
   Zap,
   Info,
   Layers,
-  HeartPulse,
-  Droplets,
-  Scale
+  Droplets
 } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
 
@@ -231,37 +226,38 @@ export const NeuropsychCalculators: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="p-5 bg-white border border-neutral-200 text-neutral-900 rounded-xl shadow-2xl">
-        <div className="flex items-center gap-2 text-neutral-900 font-mono text-xs uppercase tracking-wider font-semibold">
-          <Brain className="w-4 h-4 text-neutral-800" />
-          <span>İleri Düzey Nöropsikiyatri & Psikofarmakoloji Hesaplayıcıları</span>
+      <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] rounded-2xl">
+        <div className="flex items-center gap-2 text-[#1B2A41] font-mono text-xs uppercase tracking-wider font-semibold">
+          <Brain className="w-4 h-4 text-[#1B2A41]" />
+          <span>İleri Düzey Nöropsikiyatri &amp; Psikofarmakoloji Hesaplayıcıları</span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold font-display mt-1 text-neutral-900">
-          Nöropsikiyatrik Hesaplama & Toksisite Analiz Araçları
+        <h2 className="text-xl sm:text-2xl font-semibold font-serif mt-1.5 text-[#0F1C2E]">
+          Nöropsikiyatrik Hesaplama &amp; Toksisite Analiz Araçları
         </h2>
-        <p className="text-xs text-neutral-700 mt-1 max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 max-w-3xl leading-relaxed">
           Klozapin Mutlak Nötrofil Sayısı (ANC) ve agranülositoz protokolü, Antikolinerjik Bilişsel Yük (ACB), 
           NMS vs Serotonin Sendromu Hunter/Levenson ayrımı, SIADH sodyum düzeltme limiti (ODS koruması), 
           AIMS Tardif Diskinezi skoru ve MoCA-MMSE kognitif dönüşümü.
         </p>
 
-        {/* Compact Sub-Nav Pills (Wrapped & Fully Visible) */}
-        <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-2.5 border-t border-neutral-200">
+        {/* Sub-Nav Tabs */}
+        <div className="flex flex-wrap items-center gap-1.5 mt-4 pt-3 border-t border-[#D5DEE7]">
           {[
-            { id: 'clozapine', label: '1. Klozapin ANC', icon: <ShieldAlert className="w-3.5 h-3.5 text-rose-500" /> },
-            { id: 'acb', label: '2. Antikolinerjik (ACB)', icon: <Layers className="w-3.5 h-3.5 text-blue-500" /> },
-            { id: 'nms_hunter', label: '3. NMS vs Serotonin', icon: <Zap className="w-3.5 h-3.5 text-amber-500" /> },
-            { id: 'hyponatremia', label: '4. Hiponatremi (SIADH)', icon: <Droplets className="w-3.5 h-3.5 text-blue-400" /> },
-            { id: 'aims', label: '5. AIMS Diskinezi', icon: <Activity className="w-3.5 h-3.5 text-purple-500" /> },
-            { id: 'moca_mmse', label: '6. MoCA ↔ MMSE', icon: <Brain className="w-3.5 h-3.5 text-emerald-500" /> }
+            { id: 'clozapine', label: '1. Klozapin ANC', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+            { id: 'acb', label: '2. Antikolinerjik (ACB)', icon: <Layers className="w-3.5 h-3.5" /> },
+            { id: 'nms_hunter', label: '3. NMS vs Serotonin', icon: <Zap className="w-3.5 h-3.5" /> },
+            { id: 'hyponatremia', label: '4. Hiponatremi (SIADH)', icon: <Droplets className="w-3.5 h-3.5" /> },
+            { id: 'aims', label: '5. AIMS Diskinezi', icon: <Activity className="w-3.5 h-3.5" /> },
+            { id: 'moca_mmse', label: '6. MoCA ↔ MMSE', icon: <Brain className="w-3.5 h-3.5" /> }
           ].map(tab => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveSubCalc(tab.id as any)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md border transition-all cursor-pointer whitespace-nowrap select-none shadow-2xs ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap select-none ${
                 activeSubCalc === tab.id
-                  ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                  : 'bg-neutral-50 hover:bg-neutral-900 text-neutral-700 hover:text-white border-neutral-200 hover:border-neutral-900'
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                  : 'bg-white hover:bg-[#F7F8F6] text-[#3B4E5C] hover:text-[#1B2A41] border-[#D5DEE7]'
               }`}
             >
               {tab.icon}
@@ -275,18 +271,19 @@ export const NeuropsychCalculators: React.FC = () => {
           1. CLOZAPINE ANC CALCULATOR
           ==================================================== */}
       {activeSubCalc === 'clozapine' && (
-        <div className="bg-white border border-neutral-200 p-5 space-y-5 rounded-xl shadow-2xl">
-          <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+        <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DEE7] pb-3.5">
             <div>
-              <h3 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-                <ShieldAlert className="w-4 h-4 text-neutral-800" />
+              <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
+                <ShieldAlert className="w-4 h-4 text-[#1B2A41]" />
                 <span>Klozapin Mutlak Nötrofil Sayısı (ANC) ve Güvenlik Protokolü</span>
               </h3>
-              <p className="text-xs text-neutral-500 mt-0.5">
+              <p className="text-xs text-[#566A77] mt-0.5">
                 Formül: ANC = Toplam Lökosit (WBC) × (% Nötrofil + % Çomak/Bant) ÷ 100
               </p>
             </div>
             <button
+              type="button"
               onClick={() => {
                 const report = `=== KLOZAPİN ANC & AGRANÜLOSİTOZ ANALİZ RAPORU ===\n` +
                   `Toplam Lökosit (WBC): ${wbc} x10^3/mcL\n` +
@@ -300,16 +297,16 @@ export const NeuropsychCalculators: React.FC = () => {
                   `Kaynak: TPD & FDA Clozapine REMS Guidelines`;
                 handleCopy(report, 'clozapine');
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-neutral-100 hover:bg-neutral-100 text-neutral-800 border border-neutral-300 rounded-lg transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] rounded-lg transition-colors cursor-pointer"
             >
-              {copiedId === 'clozapine' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedId === 'clozapine' ? <Check className="w-3.5 h-3.5 text-[#1B2A41]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedId === 'clozapine' ? 'Kopyalandı' : 'Raporu Kopyala'}</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-white p-4 border border-neutral-200 rounded-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-[#F7F8F6] p-4 border border-[#D5DEE7] rounded-xl">
             <div>
-              <label className="block text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1">
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">
                 WBC (Toplam Lökosit)
               </label>
               <div className="flex items-center">
@@ -320,16 +317,16 @@ export const NeuropsychCalculators: React.FC = () => {
                   max="50"
                   value={wbc}
                   onChange={(e) => setWbc(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-l-xs"
+                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
                 />
-                <span className="px-2.5 py-2 bg-neutral-100 border-y border-r border-neutral-200 text-neutral-500 font-mono text-[11px] rounded-r-xs">
+                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">
                   x10³/µL
                 </span>
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1">
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">
                 % Parçalı Nötrofil
               </label>
               <div className="flex items-center">
@@ -339,16 +336,16 @@ export const NeuropsychCalculators: React.FC = () => {
                   max="100"
                   value={neutrophils}
                   onChange={(e) => setNeutrophils(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-l-xs"
+                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
                 />
-                <span className="px-2.5 py-2 bg-neutral-100 border-y border-r border-neutral-200 text-neutral-500 font-mono text-[11px] rounded-r-xs">
+                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">
                   %
                 </span>
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1">
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">
                 % Çomak (Bant)
               </label>
               <div className="flex items-center">
@@ -358,25 +355,25 @@ export const NeuropsychCalculators: React.FC = () => {
                   max="100"
                   value={bands}
                   onChange={(e) => setBands(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-l-xs"
+                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
                 />
-                <span className="px-2.5 py-2 bg-neutral-100 border-y border-r border-neutral-200 text-neutral-500 font-mono text-[11px] rounded-r-xs">
+                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">
                   %
                 </span>
               </div>
             </div>
 
             <div className="flex flex-col justify-end">
-              <label className="flex items-center gap-2 p-2 bg-neutral-50 border border-neutral-200 rounded-lg cursor-pointer select-none">
+              <label className="flex items-center gap-2 p-2 bg-white border border-[#D5DEE7] rounded-lg cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={isBen}
                   onChange={(e) => setIsBen(e.target.checked)}
-                  className="w-4 h-4 rounded-lg accent-neutral-900"
+                  className="w-4 h-4 rounded accent-[#1B2A41]"
                 />
                 <div className="text-[11px] leading-tight">
-                  <span className="font-bold text-neutral-900 block">BEN Tanısı</span>
-                  <span className="text-neutral-500 text-[10px]">Benign Etnik Nötropeni</span>
+                  <span className="font-bold text-[#0F1C2E] block">BEN Tanısı</span>
+                  <span className="text-[#566A77] text-[10px]">Benign Etnik Nötropeni</span>
                 </div>
               </label>
             </div>
@@ -384,24 +381,48 @@ export const NeuropsychCalculators: React.FC = () => {
 
           {/* Results Display */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-            <div className="md:col-span-4 p-4 bg-white border border-neutral-200 rounded-lg text-center flex flex-col justify-center space-y-1">
-              <span className="text-xs font-mono font-bold text-neutral-500 uppercase">Hesaplanan ANC</span>
-              <div className="text-4xl font-extrabold font-mono text-neutral-900">
+            <div className={`md:col-span-4 p-4 border rounded-xl text-center flex flex-col justify-center space-y-1 ${
+              ancCategory === 'severe' || ancCategory === 'moderate'
+                ? 'bg-[#fdf3f2] border-[#ebcbc8]'
+                : ancCategory === 'mild'
+                ? 'bg-[#f6ecd6] border-[#e6d5ad]'
+                : 'bg-[#E9EEF3] border-[#D5DEE7]'
+            }`}>
+              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Hesaplanan ANC</span>
+              <div className={`text-4xl font-bold font-mono tabular-nums ${
+                ancCategory === 'severe' || ancCategory === 'moderate'
+                  ? 'text-[#8c2d29]'
+                  : ancCategory === 'mild'
+                  ? 'text-[#724e10]'
+                  : 'text-[#1B2A41]'
+              }`}>
                 {calculatedAnc}
-                <span className="text-sm font-normal text-neutral-500 ml-1">/µL</span>
+                <span className="text-sm font-normal text-[#566A77] ml-1">/µL</span>
               </div>
-              <span className="text-xs font-bold text-neutral-700">{ancSeverityText}</span>
+              <span className={`text-xs font-bold ${
+                ancCategory === 'severe' || ancCategory === 'moderate'
+                  ? 'text-[#8c2d29]'
+                  : ancCategory === 'mild'
+                  ? 'text-[#724e10]'
+                  : 'text-[#1B2A41]'
+              }`}>{ancSeverityText}</span>
             </div>
 
-            <div className="md:col-span-8 p-4 bg-white border border-neutral-200 rounded-lg space-y-2">
-              <span className="text-xs font-mono font-bold text-neutral-900 uppercase block">
+            <div className="md:col-span-8 p-4 bg-white border border-[#D5DEE7] rounded-xl space-y-2">
+              <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase block">
                 Zorunlu Klinik Eylem ve Protokol:
               </span>
-              <p className="text-xs text-neutral-800 leading-relaxed bg-neutral-100 p-3 border border-neutral-300 rounded-lg">
+              <p className={`text-xs leading-relaxed p-3 border rounded-lg ${
+                ancCategory === 'severe' || ancCategory === 'moderate'
+                  ? 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29] font-medium'
+                  : ancCategory === 'mild'
+                  ? 'bg-[#f6ecd6] border-[#e6d5ad] text-[#724e10]'
+                  : 'bg-[#E9EEF3] border-[#D5DEE7] text-[#0F1C2E]'
+              }`}>
                 {ancAction}
               </p>
-              <div className="text-[11px] text-neutral-500 flex items-center gap-2 pt-1">
-                <Info className="w-3.5 h-3.5 text-neutral-700 shrink-0" />
+              <div className="text-[11px] text-[#566A77] flex items-center gap-2 pt-1">
+                <Info className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
                 <span>
                   Klozapin başlanırken bazal ANC ≥ 1500 /mcL (BEN için ≥ 1000) olmalıdır. İlk 6 ay her hafta tam kan sayımı zorunludur.
                 </span>
@@ -415,40 +436,40 @@ export const NeuropsychCalculators: React.FC = () => {
           2. ANTICHOLINERGIC BURDEN (ACB / ARS)
           ==================================================== */}
       {activeSubCalc === 'acb' && (
-        <div className="bg-white border border-neutral-200 p-5 space-y-5 rounded-xl shadow-2xl">
-          <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+        <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DEE7] pb-3.5">
             <div>
-              <h3 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-                <Layers className="w-4 h-4 text-neutral-800" />
+              <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
+                <Layers className="w-4 h-4 text-[#1B2A41]" />
                 <span>Antikolinerjik Bilişsel Yük Ölçeği (ACB / ARS Score)</span>
               </h3>
-              <p className="text-xs text-neutral-500 mt-0.5">
+              <p className="text-xs text-[#566A77] mt-0.5">
                 Kümülatif antikolinerjik yük; yaşlılarda deliryum, düşme, kognitif gerileme ve demans riskini doğrudan artırır.
               </p>
             </div>
             <div className="text-right">
-              <span className="text-xs font-mono text-neutral-500 block">Kümülatif ACB Puanı:</span>
-              <span className="text-2xl font-black font-mono text-neutral-900">{totalAcbScore} Puan</span>
+              <span className="text-xs font-mono text-[#566A77] block">Kümülatif ACB Puanı:</span>
+              <span className="text-2xl font-bold font-mono tabular-nums text-[#0F1C2E]">{totalAcbScore} Puan</span>
             </div>
           </div>
 
           {/* Severity Banner */}
-          <div className={`p-4 border text-xs rounded-lg flex items-center justify-between gap-3 ${
+          <div className={`p-4 border text-xs rounded-xl flex items-center justify-between gap-3 ${
             totalAcbScore >= 3
-              ? 'bg-neutral-100 border-neutral-600 text-neutral-900 font-bold'
+              ? 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29]'
               : totalAcbScore >= 1
-              ? 'bg-neutral-100 border-neutral-300 text-neutral-800'
-              : 'bg-white border-neutral-200 text-neutral-500'
+              ? 'bg-[#f6ecd6] border-[#e6d5ad] text-[#724e10]'
+              : 'bg-[#E9EEF3] border-[#c6ded0] text-[#1B2A41]'
           }`}>
             <div>
               <span className="font-mono uppercase font-bold block">
-                {totalAcbScore >= 3 ? '🚨 YÜKSEK ANTİKOLİNERJİK YÜK (Skor ≥ 3)' :
-                 totalAcbScore >= 1 ? '⚠️ DÜŞÜK-ORTA ANTİKOLİNERJİK YÜK (Skor 1-2)' :
-                 '✅ MİNİMAL / ANTİKOLİNERJİK YÜK YOK (Skor 0)'}
+                {totalAcbScore >= 3 ? 'YÜKSEK ANTİKOLİNERJİK YÜK (Skor ≥ 3)' :
+                 totalAcbScore >= 1 ? 'DÜŞÜK-ORTA ANTİKOLİNERJİK YÜK (Skor 1-2)' :
+                 'MİNİMAL / ANTİKOLİNERJİK YÜK YOK (Skor 0)'}
               </span>
-              <p className="text-[11px] font-normal text-neutral-700 mt-0.5">
+              <p className="text-[11px] font-normal mt-0.5 opacity-90">
                 {totalAcbScore >= 3
-                  ? 'Her 1 puanlık artış demans gelişme riskini %10, deliryum sıklığını %50 artırır. İlaç depresseptrasyonu (doz azaltma/değiştirme) acilen planlanmalıdır.'
+                  ? 'Her 1 puanlık artış demans gelişme riskini %10, deliryum sıklığını %50 artırır. İlaç depreskripsiyonu (doz azaltma/değiştirme) acilen planlanmalıdır.'
                   : totalAcbScore >= 1
                   ? 'Hafif kognitif yavaşlama, ağız kuruluğu, kabızlık ve idrar retansiyonu riski. Yeni antikolinerjik ajan eklenmesinden kaçınılmalıdır.'
                   : 'Hastanın reçetesinde anlamlı antikolinerjik yük oluşturan ilaç saptanmadı.'}
@@ -459,7 +480,7 @@ export const NeuropsychCalculators: React.FC = () => {
           {/* Drug Selection Pills by Score */}
           <div className="space-y-4">
             <div>
-              <span className="text-xs font-mono font-bold text-neutral-900 uppercase block mb-2">
+              <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase block mb-2">
                 3 Puanlık İlaçlar (Şiddetli Antikolinerjik):
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -470,14 +491,14 @@ export const NeuropsychCalculators: React.FC = () => {
                       key={drug.name}
                       type="button"
                       onClick={() => toggleAcbDrug(drug.name)}
-                      className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-all ${
+                      className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-neutral-900 text-white border-neutral-900 font-bold shadow-xs'
-                          : 'bg-neutral-50 border-neutral-200 text-neutral-800 hover:text-black hover:bg-neutral-100 hover:border-neutral-300'
+                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                          : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]'
                       }`}
                     >
                       <span>{drug.name}</span>
-                      <span className="text-[10px] ml-1 opacity-70">({drug.category})</span>
+                      <span className="text-[10px] ml-1 opacity-75">({drug.category})</span>
                     </button>
                   );
                 })}
@@ -485,7 +506,7 @@ export const NeuropsychCalculators: React.FC = () => {
             </div>
 
             <div>
-              <span className="text-xs font-mono font-bold text-neutral-700 uppercase block mb-2">
+              <span className="text-xs font-mono font-bold text-[#3B4E5C] uppercase block mb-2">
                 2 Puanlık İlaçlar (Orta Düzey Antikolinerjik):
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -496,14 +517,14 @@ export const NeuropsychCalculators: React.FC = () => {
                       key={drug.name}
                       type="button"
                       onClick={() => toggleAcbDrug(drug.name)}
-                      className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-all ${
+                      className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-neutral-900 text-white border-neutral-900 font-bold shadow-xs'
-                          : 'bg-neutral-50 border-neutral-200 text-neutral-800 hover:text-black hover:bg-neutral-100 hover:border-neutral-300'
+                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                          : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]'
                       }`}
                     >
                       <span>{drug.name}</span>
-                      <span className="text-[10px] ml-1 opacity-70">({drug.category})</span>
+                      <span className="text-[10px] ml-1 opacity-75">({drug.category})</span>
                     </button>
                   );
                 })}
@@ -511,7 +532,7 @@ export const NeuropsychCalculators: React.FC = () => {
             </div>
 
             <div>
-              <span className="text-xs font-mono font-bold text-neutral-500 uppercase block mb-2">
+              <span className="text-xs font-mono font-bold text-[#566A77] uppercase block mb-2">
                 1 Puanlık İlaçlar (Düşük Antikolinerjik):
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -522,14 +543,14 @@ export const NeuropsychCalculators: React.FC = () => {
                       key={drug.name}
                       type="button"
                       onClick={() => toggleAcbDrug(drug.name)}
-                      className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-all ${
+                      className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-neutral-900 text-white border-neutral-900 font-bold shadow-xs'
-                          : 'bg-neutral-50 border-neutral-200 text-neutral-800 hover:text-black hover:bg-neutral-100 hover:border-neutral-300'
+                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                          : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]'
                       }`}
                     >
                       <span>{drug.name}</span>
-                      <span className="text-[10px] ml-1 opacity-70">({drug.category})</span>
+                      <span className="text-[10px] ml-1 opacity-75">({drug.category})</span>
                     </button>
                   );
                 })}
@@ -543,26 +564,26 @@ export const NeuropsychCalculators: React.FC = () => {
           3. NMS VS SEROTONIN SYNDROME (HUNTER & LEVENSON)
           ==================================================== */}
       {activeSubCalc === 'nms_hunter' && (
-        <div className="bg-white border border-neutral-200 p-5 space-y-5 rounded-xl shadow-2xl">
-          <div className="border-b border-neutral-200 pb-3">
-            <h3 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-              <Zap className="w-4 h-4 text-neutral-800" />
+        <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
+          <div className="border-b border-[#D5DEE7] pb-3.5">
+            <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
+              <Zap className="w-4 h-4 text-[#1B2A41]" />
               <span>Nöroleptik Malign Sendrom (NMS) vs Serotonin Sendromu Ayırıcı Tanısı</span>
             </h3>
-            <p className="text-xs text-neutral-500 mt-0.5">
+            <p className="text-xs text-[#566A77] mt-0.5">
               Hunter Toksisite Kriterleri (Serotonin Sendromu için %84 duyarlık, %97 özgüllük) ve Levenson Kriterleri (NMS).
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Hunter Criteria (Serotonin Syndrome) */}
-            <div className="p-4 bg-white border border-neutral-200 rounded-lg space-y-3">
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-2">
-                <span className="text-xs font-mono font-bold text-neutral-900 uppercase">
+            <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-3">
+              <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2">
+                <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase">
                   Hunter Serotonin Sendromu Kriterleri
                 </span>
-                <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg border ${
-                  isHunterPositive ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs' : 'bg-neutral-100 text-neutral-600 border-neutral-200'
+                <span className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded border ${
+                  isHunterPositive ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' : 'bg-[#F7F8F6] text-[#566A77] border-[#D5DEE7]'
                 }`}>
                   {isHunterPositive ? 'POZİTİF (Serotonerjik Toksisite)' : 'Negatif'}
                 </span>
@@ -577,21 +598,21 @@ export const NeuropsychCalculators: React.FC = () => {
                   { label: 'Tremor + Canlı Refleksler (Hiperrefleksi)', val: tremorPlusHyperreflexia, set: setTremorPlusHyperreflexia },
                   { label: 'Hipertoni + Ateş > 38°C', val: hypertoniaPlusFever, set: setHypertoniaPlusFever }
                 ].map((item, idx) => (
-                  <label key={idx} className="flex items-center gap-2 p-2 bg-neutral-50 border border-neutral-200 hover:border-neutral-300 rounded-lg cursor-pointer select-none">
+                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 rounded-lg cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={item.val}
                       onChange={(e) => item.set(e.target.checked)}
-                      className="w-4 h-4 accent-neutral-900 rounded-lg"
+                      className="w-4 h-4 accent-[#1B2A41] rounded"
                     />
-                    <span className="text-neutral-700">{item.label}</span>
+                    <span className="text-[#0F1C2E]">{item.label}</span>
                   </label>
                 ))}
               </div>
 
               {isHunterPositive && (
-                <div className="p-3 bg-neutral-100 border border-neutral-300 text-xs text-neutral-800 rounded-lg space-y-1">
-                  <strong className="text-neutral-900 block font-mono">SEROTONİN SENDROMU PROTOKOLÜ:</strong>
+                <div className="p-3.5 bg-[#fdf3f2] border border-[#ebcbc8] text-xs text-[#8c2d29] rounded-xl space-y-1">
+                  <strong className="text-[#8c2d29] block font-mono">SEROTONİN SENDROMU PROTOKOLÜ:</strong>
                   <p>1. Tüm serotonerjik ilaçları (SSRI, SNRI, Triptan, Tramadol, Linezolid) derhal kesin.</p>
                   <p>2. IV hidrasyon ve sedasyon için Benzodiazepin (Lorazepam 1-2 mg IV).</p>
                   <p>3. Orta-Ağır vakada 5-HT2A antagonisti <strong>Siproheptadin (Cyproheptadine 12 mg yükleme, ardından 2 saatte bir 2 mg)</strong>.</p>
@@ -600,57 +621,57 @@ export const NeuropsychCalculators: React.FC = () => {
             </div>
 
             {/* Levenson NMS Criteria */}
-            <div className="p-4 bg-white border border-neutral-200 rounded-lg space-y-3">
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-2">
-                <span className="text-xs font-mono font-bold text-neutral-900 uppercase">
+            <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-3">
+              <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2">
+                <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase">
                   Levenson NMS (Nöroleptik Malign) Kriterleri
                 </span>
-                <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg border ${
-                  isNmsProbable ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs' : 'bg-neutral-100 text-neutral-600 border-neutral-200'
+                <span className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded border ${
+                  isNmsProbable ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' : 'bg-[#F7F8F6] text-[#566A77] border-[#D5DEE7]'
                 }`}>
                   {isNmsProbable ? 'POZİTİF (NMS Olasılığı Yüksek)' : 'Negatif'}
                 </span>
               </div>
 
               <div className="space-y-2 text-xs">
-                <span className="text-[10px] font-mono text-neutral-500 uppercase font-bold block">Majör Kriterler:</span>
+                <span className="text-[10px] font-mono text-[#566A77] uppercase font-bold block">Majör Kriterler:</span>
                 {[
                   { label: 'Kurşun Boru Rijiditesi (Lead-pipe generalized rigidity)', val: leadPipeRigidity, set: setLeadPipeRigidity },
                   { label: 'Hipertermi / Yüksek Ateş (> 38.5°C)', val: highFever, set: setHighFever },
                   { label: 'Serum Kreatin Kinaz (CK) Yüksekliği (> 1000 IU/L)', val: elevatedCpk, set: setElevatedCpk }
                 ].map((item, idx) => (
-                  <label key={idx} className="flex items-center gap-2 p-2 bg-neutral-50 border border-neutral-200 hover:border-neutral-300 rounded-lg cursor-pointer select-none">
+                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 rounded-lg cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={item.val}
                       onChange={(e) => item.set(e.target.checked)}
-                      className="w-4 h-4 accent-neutral-900 rounded-lg"
+                      className="w-4 h-4 accent-[#1B2A41] rounded"
                     />
-                    <span className="text-neutral-800 font-medium">{item.label}</span>
+                    <span className="text-[#0F1C2E] font-medium">{item.label}</span>
                   </label>
                 ))}
 
-                <span className="text-[10px] font-mono text-neutral-500 uppercase font-bold block pt-1">Minör Kriterler:</span>
+                <span className="text-[10px] font-mono text-[#566A77] uppercase font-bold block pt-1">Minör Kriterler:</span>
                 {[
                   { label: 'Otonomik İnstabilite (Taşikardi / Labil Kan Basıncı / Terleme)', val: autonomicInstability, set: setAutonomicInstability },
                   { label: 'Bilinç Bozukluğu / Konfüzyon / Stupor', val: alteredMentalState, set: setAlteredMentalState },
                   { label: 'Lökositoz (WBC > 12.000 /mcL)', val: leukocytosis, set: setLeukocytosis }
                 ].map((item, idx) => (
-                  <label key={idx} className="flex items-center gap-2 p-2 bg-neutral-50 border border-neutral-200 hover:border-neutral-300 rounded-lg cursor-pointer select-none">
+                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 rounded-lg cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={item.val}
                       onChange={(e) => item.set(e.target.checked)}
-                      className="w-4 h-4 accent-neutral-900 rounded-lg"
+                      className="w-4 h-4 accent-[#1B2A41] rounded"
                     />
-                    <span className="text-neutral-700">{item.label}</span>
+                    <span className="text-[#3B4E5C]">{item.label}</span>
                   </label>
                 ))}
               </div>
 
               {isNmsProbable && (
-                <div className="p-3 bg-neutral-100 border border-neutral-300 text-xs text-neutral-800 rounded-lg space-y-1">
-                  <strong className="text-neutral-900 block font-mono">NMS ACİL MÜDAHALE PROTOKOLÜ:</strong>
+                <div className="p-3.5 bg-[#fdf3f2] border border-[#ebcbc8] text-xs text-[#8c2d29] rounded-xl space-y-1">
+                  <strong className="text-[#8c2d29] block font-mono">NMS ACİL MÜDAHALE PROTOKOLÜ:</strong>
                   <p>1. Tüm dopamin blokerlerini (antipsikotikler, metoklopramid) acilen durdurun.</p>
                   <p>2. Yoğun bakım takibi, agresif hidrasyon ve rhabdomiyoliz için idrar alkalinizasyonu.</p>
                   <p>3. Dopamin agonisti <strong>Bromokriptin (2.5 - 10 mg TID)</strong> veya <strong>Dantrolen (1-2.5 mg/kg IV)</strong>.</p>
@@ -665,20 +686,20 @@ export const NeuropsychCalculators: React.FC = () => {
           4. HYPONATREMIA & SIADH (SSRI/CARBAMAZEPINE)
           ==================================================== */}
       {activeSubCalc === 'hyponatremia' && (
-        <div className="bg-white border border-neutral-200 p-5 space-y-5 rounded-xl shadow-2xl">
-          <div className="border-b border-neutral-200 pb-3">
-            <h3 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-              <Droplets className="w-4 h-4 text-neutral-800" />
+        <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
+          <div className="border-b border-[#D5DEE7] pb-3.5">
+            <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
+              <Droplets className="w-4 h-4 text-[#1B2A41]" />
               <span>Psikotrop Kaynaklı Hiponatremi / SIADH ve Güvenli Düzeltme Hızı</span>
             </h3>
-            <p className="text-xs text-neutral-500 mt-0.5">
+            <p className="text-xs text-[#566A77] mt-0.5">
               SSRI, SNRI, Karbamazepin ve Okskarbazepin kullanan yaşlı hastalarda santral pontin miyelinolizisi (ODS) önlemek için 24 saatlik güvenli sodyum artış limiti.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-white p-4 border border-neutral-200 rounded-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-[#F7F8F6] p-4 border border-[#D5DEE7] rounded-xl">
             <div>
-              <label className="block text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1">Serum Sodyum (Na)</label>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Serum Sodyum (Na)</label>
               <div className="flex items-center">
                 <input
                   type="number"
@@ -686,14 +707,14 @@ export const NeuropsychCalculators: React.FC = () => {
                   max="160"
                   value={serumSodium}
                   onChange={(e) => setSerumSodium(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-l-xs"
+                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
                 />
-                <span className="px-2.5 py-2 bg-neutral-100 border-y border-r border-neutral-200 text-neutral-500 font-mono text-[11px] rounded-r-xs">mEq/L</span>
+                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">mEq/L</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1">Serum Glukoz</label>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Serum Glukoz</label>
               <div className="flex items-center">
                 <input
                   type="number"
@@ -701,14 +722,14 @@ export const NeuropsychCalculators: React.FC = () => {
                   max="1000"
                   value={serumGlucose}
                   onChange={(e) => setSerumGlucose(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-l-xs"
+                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
                 />
-                <span className="px-2.5 py-2 bg-neutral-100 border-y border-r border-neutral-200 text-neutral-500 font-mono text-[11px] rounded-r-xs">mg/dL</span>
+                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">mg/dL</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1">Vücut Ağırlığı</label>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Vücut Ağırlığı</label>
               <div className="flex items-center">
                 <input
                   type="number"
@@ -716,19 +737,19 @@ export const NeuropsychCalculators: React.FC = () => {
                   max="200"
                   value={patientWeight}
                   onChange={(e) => setPatientWeight(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-l-xs"
+                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
                 />
-                <span className="px-2.5 py-2 bg-neutral-100 border-y border-r border-neutral-200 text-neutral-500 font-mono text-[11px] rounded-r-xs">kg</span>
+                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">kg</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-neutral-500 uppercase font-bold mb-1">Demografi</label>
-              <div className="grid grid-cols-2 gap-1">
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Demografi</label>
+              <div className="grid grid-cols-2 gap-1.5">
                 <select
                   value={patientSex}
                   onChange={(e) => setPatientSex(e.target.value as any)}
-                  className="px-2 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none rounded-lg"
+                  className="px-2 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] text-xs font-semibold focus:outline-none focus:border-[#1B2A41] rounded-lg"
                 >
                   <option value="male">Erkek</option>
                   <option value="female">Kadın</option>
@@ -736,7 +757,7 @@ export const NeuropsychCalculators: React.FC = () => {
                 <select
                   value={patientAgeGroup}
                   onChange={(e) => setPatientAgeGroup(e.target.value as any)}
-                  className="px-2 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none rounded-lg"
+                  className="px-2 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] text-xs font-semibold focus:outline-none focus:border-[#1B2A41] rounded-lg"
                 >
                   <option value="elderly">Yaşlı (≥65)</option>
                   <option value="adult">Genç / Yetişkin</option>
@@ -746,13 +767,13 @@ export const NeuropsychCalculators: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 bg-white border border-neutral-200 rounded-lg text-center space-y-1">
-              <span className="text-xs font-mono font-bold text-neutral-500 uppercase">Düzeltilmiş Sodyum</span>
-              <div className="text-3xl font-extrabold font-mono text-neutral-900">
-                {correctedSodium} <span className="text-sm font-normal text-neutral-500">mEq/L</span>
+            <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl text-center space-y-1">
+              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Düzeltilmiş Sodyum</span>
+              <div className="text-3xl font-bold font-mono tabular-nums text-[#0F1C2E]">
+                {correctedSodium} <span className="text-sm font-normal text-[#566A77]">mEq/L</span>
               </div>
               <span className={`text-xs font-bold ${
-                correctedSodium < 125 ? 'text-red-600 font-extrabold' : correctedSodium < 130 ? 'text-amber-700' : 'text-neutral-700'
+                correctedSodium < 125 ? 'text-[#8c2d29]' : correctedSodium < 130 ? 'text-[#724e10]' : 'text-[#1B2A41]'
               }`}>
                 {correctedSodium < 120 ? 'Ağır / Kritik Hiponatremi' :
                  correctedSodium < 125 ? 'Orta-Ağır Hiponatremi' :
@@ -760,22 +781,22 @@ export const NeuropsychCalculators: React.FC = () => {
               </span>
             </div>
 
-            <div className="p-4 bg-white border border-neutral-200 rounded-lg text-center space-y-1">
-              <span className="text-xs font-mono font-bold text-neutral-500 uppercase">Tahmini Serbest Su Fazlalığı</span>
-              <div className="text-3xl font-extrabold font-mono text-neutral-900">
-                {freeWaterExcessLiters} <span className="text-sm font-normal text-neutral-500">Litre</span>
+            <div className="p-4 bg-white border border-[#D5DEE7] rounded-xl text-center space-y-1">
+              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Tahmini Serbest Su Fazlalığı</span>
+              <div className="text-3xl font-bold font-mono tabular-nums text-[#0F1C2E]">
+                {freeWaterExcessLiters} <span className="text-sm font-normal text-[#566A77]">Litre</span>
               </div>
-              <span className="text-xs text-neutral-500">Toplam Vücut Suyu: {totalBodyWater} L</span>
+              <span className="text-xs text-[#566A77]">Toplam Vücut Suyu: {totalBodyWater} L</span>
             </div>
 
-            <div className="p-4 bg-neutral-100 border border-neutral-300 text-neutral-800 rounded-lg space-y-1">
-              <span className="text-xs font-mono font-bold uppercase block text-neutral-800">
+            <div className="p-4 bg-[#f6ecd6] border border-[#e6d5ad] text-[#724e10] rounded-xl space-y-1">
+              <span className="text-xs font-mono font-bold uppercase block">
                 24 Saatlik Maksimum Güvenli Düzeltme:
               </span>
-              <div className="text-2xl font-black font-mono text-neutral-900">
+              <div className="text-2xl font-bold font-mono tabular-nums text-[#724e10]">
                 En fazla {max24hCorrectionMeq} mEq/L / 24 saat
               </div>
-              <p className="text-[11px] text-neutral-700 leading-tight">
+              <p className="text-[11px] text-[#724e10] leading-snug">
                 Hedef: {Math.min(130, correctedSodium + max24hCorrectionMeq)} mEq/L'yi geçmemelidir! Hızlı düzeltme <strong>Santral Pontin Miyelinolizis</strong> ile sonuçlanır.
               </p>
             </div>
@@ -787,48 +808,48 @@ export const NeuropsychCalculators: React.FC = () => {
           5. AIMS TARDIVE DYSKINESIA CALCULATOR
           ==================================================== */}
       {activeSubCalc === 'aims' && (
-        <div className="bg-white border border-neutral-200 p-5 space-y-5 rounded-xl shadow-2xl">
-          <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+        <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DEE7] pb-3.5">
             <div>
-              <h3 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-                <Activity className="w-4 h-4 text-neutral-800" />
+              <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
+                <Activity className="w-4 h-4 text-[#1B2A41]" />
                 <span>AIMS (Abnormal Involuntary Movement Scale) Tardif Diskinezi Hesaplayıcı</span>
               </h3>
-              <p className="text-xs text-neutral-500 mt-0.5">
+              <p className="text-xs text-[#566A77] mt-0.5">
                 Kriter: En az 2 alanda 2 (Hafif) puan VEYA en az 1 alanda 3 (Orta) veya 4 (Ağır) puan pozitif kabul edilir.
               </p>
             </div>
             <div className="text-right">
-              <span className="text-xs font-mono text-neutral-500 block">Toplam AIMS:</span>
-              <span className="text-2xl font-black font-mono text-neutral-900">{totalAimsScore} / 28</span>
+              <span className="text-xs font-mono text-[#566A77] block">Toplam AIMS:</span>
+              <span className="text-2xl font-bold font-mono tabular-nums text-[#0F1C2E]">{totalAimsScore} / 28</span>
             </div>
           </div>
 
-          <div className={`p-3.5 border rounded-lg text-xs flex items-center justify-between ${
-            isAimsPositive ? 'bg-neutral-100 border-neutral-600 text-neutral-900 font-bold' : 'bg-white border-neutral-200 text-neutral-700'
+          <div className={`p-3.5 border rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+            isAimsPositive ? 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29] font-semibold' : 'bg-[#E9EEF3] border-[#c6ded0] text-[#1B2A41]'
           }`}>
             <span>
-              {isAimsPositive ? '⚠️ POZİTİF TARDİF DİSKİNEZİ KRİTERİ KARŞILANDI' : '✅ Tardif Diskinezi Kriteri Negatif'}
+              {isAimsPositive ? 'POZİTİF TARDİF DİSKİNEZİ KRİTERİ KARŞILANDI' : 'Tardif Diskinezi Kriteri Negatif'}
             </span>
-            <span className="text-[11px] font-normal text-neutral-700">
+            <span className="text-[11px] font-normal opacity-90">
               {isAimsPositive ? 'VMAT2 inhibitörü (Valbenazin/Deutetrabenazin) veya Klozapin geçişi değerlendirilmelidir.' : 'Rutin 6 aylık AIMS taramasına devam ediniz.'}
             </span>
           </div>
 
           <div className="space-y-2.5">
             {AIMS_ITEMS.map((itemText, idx) => (
-              <div key={idx} className="p-3 bg-white border border-neutral-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-xs text-neutral-800 font-medium">{itemText}</span>
+              <div key={idx} className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span className="text-xs text-[#0F1C2E] font-medium">{itemText}</span>
                 <div className="flex items-center gap-1 shrink-0">
                   {[0, 1, 2, 3, 4].map(scoreVal => (
                     <button
                       key={scoreVal}
                       type="button"
                       onClick={() => handleAimsChange(idx, scoreVal)}
-                      className={`w-9 h-7 text-xs font-mono font-bold border rounded-lg transition-all ${
+                      className={`w-9 h-8 text-xs font-mono tabular-nums font-bold border rounded-lg transition-colors cursor-pointer ${
                         aimsScores[idx] === scoreVal
-                          ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                          : 'bg-neutral-50 border-neutral-200 text-neutral-800 hover:text-black hover:bg-neutral-100 hover:border-neutral-300'
+                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                          : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:bg-[#E9EEF3] hover:border-[#1B2A41]/40'
                       }`}
                     >
                       {scoreVal}
@@ -845,20 +866,20 @@ export const NeuropsychCalculators: React.FC = () => {
           6. MOCA TO MMSE CONVERSION
           ==================================================== */}
       {activeSubCalc === 'moca_mmse' && (
-        <div className="bg-white border border-neutral-200 p-5 space-y-5 rounded-xl shadow-2xl">
-          <div className="border-b border-neutral-200 pb-3">
-            <h3 className="text-base font-bold text-neutral-900 font-display flex items-center gap-2">
-              <Brain className="w-4 h-4 text-neutral-800" />
-              <span>MoCA ↔ MMSE Kognitif Eşdeğerlik Dönüşümü & Demans Evreleme</span>
+        <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
+          <div className="border-b border-[#D5DEE7] pb-3.5">
+            <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
+              <Brain className="w-4 h-4 text-[#1B2A41]" />
+              <span>MoCA ↔ MMSE Kognitif Eşdeğerlik Dönüşümü &amp; Demans Evreleme</span>
             </h3>
-            <p className="text-xs text-neutral-500 mt-0.5">
-              Lawton & Monsch formülü üzerinden Montreal Cognitive Assessment (MoCA) puanını Mini-Mental Test (MMSE) eşdeğerine dönüştürür.
+            <p className="text-xs text-[#566A77] mt-0.5">
+              Lawton &amp; Monsch formülü üzerinden Montreal Cognitive Assessment (MoCA) puanını Mini-Mental Test (MMSE) eşdeğerine dönüştürür.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-center">
-            <div className="p-4 bg-white border border-neutral-200 rounded-lg space-y-2">
-              <label className="block text-xs font-mono text-neutral-500 uppercase font-bold">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
+            <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-2">
+              <label className="block text-xs font-mono text-[#566A77] uppercase font-bold">
                 MoCA Puanı (0 - 30)
               </label>
               <input
@@ -867,25 +888,25 @@ export const NeuropsychCalculators: React.FC = () => {
                 max="30"
                 value={mocaInput}
                 onChange={(e) => setMocaInput(Math.min(30, Math.max(0, parseInt(e.target.value) || 0)))}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-lg font-bold focus:outline-none rounded-lg"
+                className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-lg font-bold focus:outline-none focus:border-[#1B2A41] rounded-lg"
               />
-              <span className="text-[11px] text-neutral-500 block">Eğitim &lt; 12 yıl ise +1 puan eklenmelidir.</span>
+              <span className="text-[11px] text-[#566A77] block">Eğitim &lt; 12 yıl ise +1 puan eklenmelidir.</span>
             </div>
 
-            <div className="p-4 bg-white border border-neutral-200 rounded-lg text-center space-y-1">
-              <span className="text-xs font-mono font-bold text-neutral-500 uppercase">Tahmini MMSE Eşdeğeri</span>
-              <div className="text-4xl font-extrabold font-mono text-neutral-900">
-                {estimatedMmse} <span className="text-sm font-normal text-neutral-500">/ 30</span>
+            <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl text-center flex flex-col justify-center space-y-1">
+              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Tahmini MMSE Eşdeğeri</span>
+              <div className="text-4xl font-bold font-mono tabular-nums text-[#1B2A41]">
+                {estimatedMmse} <span className="text-sm font-normal text-[#566A77]">/ 30</span>
               </div>
-              <span className="text-xs text-neutral-500 font-mono">Dönüşüm: Lawton & Monsch</span>
+              <span className="text-xs text-[#566A77] font-mono">Dönüşüm: Lawton &amp; Monsch</span>
             </div>
 
-            <div className="p-4 bg-white border border-neutral-200 rounded-lg space-y-1">
-              <span className="text-xs font-mono font-bold text-neutral-900 uppercase block">Bilişsel Evre:</span>
-              <div className="text-sm font-bold text-neutral-900 font-display">
+            <div className="p-4 bg-white border border-[#D5DEE7] rounded-xl space-y-1.5 flex flex-col justify-center">
+              <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase block">Bilişsel Evre:</span>
+              <div className="text-sm font-semibold text-[#0F1C2E] font-serif">
                 {cognitiveStage}
               </div>
-              <p className="text-[11px] text-neutral-500 mt-1">
+              <p className="text-[11px] text-[#566A77] leading-relaxed">
                 {mocaInput < 26 ? 'Hafif bilişsel bozukluk şüphesinde MoCA, MMSE\'ye göre yönetici işlevler ve yürütücü dikkat alanında daha yüksek duyarlığa (%90 vs %18) sahiptir.' : 'Normal bilişsel performans.'}
               </p>
             </div>

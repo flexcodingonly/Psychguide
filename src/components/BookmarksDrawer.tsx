@@ -2,15 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { 
   X, 
   BookmarkCheck, 
-  BookOpen, 
-  Compass, 
   Trash2, 
   ArrowRight,
   Clock,
   Heart,
   Brain,
   Stethoscope,
-  Sparkles,
   AlertTriangle
 } from 'lucide-react';
 import { DISORDERS_DATA } from '../data/disordersData';
@@ -110,33 +107,33 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black/40 backdrop-blur-xs flex justify-end animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-[#0F1C2E]/30 backdrop-blur-xs flex justify-end">
       <div 
-        className="w-full max-w-md bg-white dark:bg-[#111215] h-full shadow-2xl flex flex-col border-l border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white transition-colors"
+        className="w-full max-w-md bg-[#F7F8F6] h-full flex flex-col border-l border-[#D5DEE7] text-[#0F1C2E]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
-        <div className="p-4 sm:p-5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between bg-white dark:bg-[#111215]">
+        <div className="p-4 sm:p-5 border-b border-[#D5DEE7] flex items-center justify-between bg-white">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 flex items-center justify-center rounded-xl shadow-2xs">
+            <div className="w-9 h-9 bg-[#E9EEF3] text-[#1B2A41] flex items-center justify-center rounded-xl border border-[#D5DEE7]">
               <BookmarkCheck className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-sm font-display text-neutral-900 dark:text-white">
+              <h3 className="font-bold text-sm font-serif text-[#0F1C2E]">
                 Sabitler & Hızlı Erişim
               </h3>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+              <p className="text-[11px] text-[#566A77]">
                 Vizit, nöbet ve çalışma esnasında başvuru listeniz
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             {favoritesList.length > 0 && activeTab === 'favorites' && (
               <button
                 type="button"
                 onClick={() => setShowClearConfirm(true)}
-                className="text-xs text-neutral-400 hover:text-red-600 dark:hover:text-red-400 p-2 rounded-lg cursor-pointer transition-colors"
+                className="text-xs text-[#566A77] hover:text-[#8c2d29] p-2 rounded-lg cursor-pointer transition-colors"
                 title="Tüm Sabitleri Temizle"
               >
                 <Trash2 className="w-4 h-4" />
@@ -145,7 +142,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 text-neutral-400 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-xl cursor-pointer transition-colors"
+              className="p-2 text-[#566A77] hover:text-[#1B2A41] hover:bg-[#E9EEF3] rounded-xl cursor-pointer transition-colors"
               aria-label="Kapat"
             >
               <X className="w-5 h-5" />
@@ -154,14 +151,14 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
         </div>
 
         {/* Tab Switcher: Favorites vs Recently Viewed */}
-        <div className="px-4 pt-3 pb-2 border-b border-neutral-100 dark:border-neutral-800 flex items-center gap-2 text-xs font-semibold">
+        <div className="px-4 pt-3 pb-3 border-b border-[#D5DEE7] bg-[#F7F8F6] flex items-center gap-2 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setActiveTab('favorites')}
-            className={`flex-1 py-1.5 px-3 rounded-xl border transition-all cursor-pointer text-center ${
+            className={`flex-1 py-2 px-3 rounded-xl border transition-colors cursor-pointer text-center ${
               activeTab === 'favorites'
-                ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs font-bold'
-                : 'bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:text-black dark:hover:text-white'
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-bold'
+                : 'bg-white/70 text-[#3B4E5C] border-[#D5DEE7] hover:text-[#1B2A41] hover:bg-white'
             }`}
           >
             Sabitler & Favoriler ({favoritesList.length || (legacyDisorders.length + legacyGuidelines.length)})
@@ -169,10 +166,10 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('recent')}
-            className={`flex-1 py-1.5 px-3 rounded-xl border transition-all cursor-pointer text-center ${
+            className={`flex-1 py-2 px-3 rounded-xl border transition-colors cursor-pointer text-center ${
               activeTab === 'recent'
-                ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs font-bold'
-                : 'bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:text-black dark:hover:text-white'
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-bold'
+                : 'bg-white/70 text-[#3B4E5C] border-[#D5DEE7] hover:text-[#1B2A41] hover:bg-white'
             }`}
           >
             Son Görüntülenenler ({recentList.length})
@@ -185,12 +182,12 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
           {activeTab === 'favorites' && (
             <div className="space-y-3">
               {favoritesList.length === 0 && legacyDisorders.length === 0 && legacyGuidelines.length === 0 ? (
-                <div className="p-8 text-center border border-dashed border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
-                  <BookmarkCheck className="w-8 h-8 text-neutral-300 dark:text-neutral-600 mx-auto" />
-                  <p className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                <div className="p-8 text-center border border-dashed border-[#D5DEE7] bg-[#F7F8F6]/60 rounded-2xl space-y-2">
+                  <BookmarkCheck className="w-8 h-8 text-[#5E6E7E] mx-auto" />
+                  <p className="text-xs font-semibold text-[#0F1C2E]">
                     Henüz sabitlenmiş bir içerik bulunmuyor.
                   </p>
-                  <p className="text-[11px] text-neutral-400 dark:text-neutral-500 max-w-xs mx-auto">
+                  <p className="text-[11px] text-[#566A77] max-w-xs mx-auto leading-relaxed">
                     Tanı kriterleri, kılavuzlar veya psikodinamik içgörülerdeki yer imi simgesine tıklayarak buraya ekleyebilirsiniz.
                   </p>
                 </div>
@@ -201,22 +198,22 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                     <div
                       key={item.id}
                       onClick={() => handleItemClick(item)}
-                      className="p-3 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-700 rounded-xl transition-all cursor-pointer flex items-center justify-between group shadow-2xs"
+                      className="p-3.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]/50 rounded-xl transition-colors cursor-pointer flex items-center justify-between group"
                     >
                       <div className="min-w-0 flex-1 pr-2">
                         <div className="flex items-center gap-1.5 mb-0.5">
-                          {item.portal === 'patient' && <Heart className="w-3 h-3 text-blue-500 shrink-0" />}
-                          {item.portal === 'professional' && <Stethoscope className="w-3 h-3 text-emerald-500 shrink-0" />}
-                          {item.portal === 'psychodynamic' && <Brain className="w-3 h-3 text-purple-500 shrink-0" />}
-                          <span className="text-[10px] font-mono text-neutral-400 dark:text-neutral-500 uppercase">
+                          {item.portal === 'patient' && <Heart className="w-3 h-3 text-[#1B2A41] shrink-0" />}
+                          {item.portal === 'professional' && <Stethoscope className="w-3 h-3 text-[#1B2A41] shrink-0" />}
+                          {item.portal === 'psychodynamic' && <Brain className="w-3 h-3 text-[#3B4E5C] shrink-0" />}
+                          <span className="text-[10px] font-mono text-[#566A77] uppercase">
                             {item.category}
                           </span>
                         </div>
-                        <span className="text-xs font-bold text-neutral-900 dark:text-white font-display block truncate">
+                        <span className="text-xs font-bold text-[#0F1C2E] font-serif block truncate">
                           {item.title}
                         </span>
                         {item.subtitle && (
-                          <span className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate block">
+                          <span className="text-[11px] text-[#566A77] truncate block">
                             {item.subtitle}
                           </span>
                         )}
@@ -225,7 +222,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                       <button
                         type="button"
                         onClick={(e) => handleRemove(item.id, e)}
-                        className="text-neutral-400 hover:text-red-600 dark:hover:text-red-400 p-1.5 cursor-pointer rounded-lg transition-colors"
+                        className="text-[#566A77] hover:text-[#8c2d29] p-1.5 cursor-pointer rounded-lg transition-colors"
                         title="Sabitlerden Kaldır"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -241,13 +238,13 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                         onNavigate('disorders', disorder.id);
                         onClose();
                       }}
-                      className="p-3 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 rounded-xl transition-all cursor-pointer flex items-center justify-between group"
+                      className="p-3.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]/50 rounded-xl transition-colors cursor-pointer flex items-center justify-between group"
                     >
                       <div className="min-w-0 flex-1 pr-2">
-                        <span className="text-xs font-bold text-neutral-900 dark:text-white block truncate">
+                        <span className="text-xs font-bold text-[#0F1C2E] font-serif block truncate">
                           {disorder.name}
                         </span>
-                        <span className="text-[10px] text-neutral-500 font-mono">
+                        <span className="text-[10px] text-[#566A77] font-mono">
                           {disorder.category}
                         </span>
                       </div>
@@ -257,7 +254,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                           e.stopPropagation();
                           if (onRemoveBookmark) onRemoveBookmark(disorder.id);
                         }}
-                        className="text-neutral-400 hover:text-black p-1"
+                        className="text-[#566A77] hover:text-[#8c2d29] p-1.5"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -272,12 +269,12 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
           {activeTab === 'recent' && (
             <div className="space-y-2.5">
               {recentList.length === 0 ? (
-                <div className="p-8 text-center border border-dashed border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
-                  <Clock className="w-8 h-8 text-neutral-300 dark:text-neutral-600 mx-auto" />
-                  <p className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                <div className="p-8 text-center border border-dashed border-[#D5DEE7] bg-[#F7F8F6]/60 rounded-2xl space-y-2">
+                  <Clock className="w-8 h-8 text-[#5E6E7E] mx-auto" />
+                  <p className="text-xs font-semibold text-[#0F1C2E]">
                     Henüz son gezilen bir sayfa bulunmuyor.
                   </p>
-                  <p className="text-[11px] text-neutral-400 dark:text-neutral-500">
+                  <p className="text-[11px] text-[#566A77]">
                     Sitede dolaştıkça son incelediğiniz kılavuz ve hesaplayıcılar burada listelenir.
                   </p>
                 </div>
@@ -286,20 +283,20 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                   <div
                     key={item.id}
                     onClick={() => handleItemClick(item)}
-                    className="p-3 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-700 rounded-xl transition-all cursor-pointer flex items-center justify-between group shadow-2xs"
+                    className="p-3.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]/50 rounded-xl transition-colors cursor-pointer flex items-center justify-between group"
                   >
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="flex items-center gap-1.5 mb-0.5">
-                        <span className="text-[10px] font-mono text-neutral-400 dark:text-neutral-500 uppercase">
+                        <span className="text-[10px] font-mono text-[#566A77] uppercase">
                           {item.category}
                         </span>
                       </div>
-                      <span className="text-xs font-bold text-neutral-900 dark:text-white font-display block truncate">
+                      <span className="text-xs font-bold text-[#0F1C2E] font-serif block truncate">
                         {item.title}
                       </span>
                     </div>
 
-                    <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-[#566A77] group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 ))
               )}
@@ -308,34 +305,34 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
         </div>
 
         {/* Drawer Footer */}
-        <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-[11px] text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+        <div className="p-4 border-t border-[#D5DEE7] bg-[#F7F8F6] text-[11px] text-[#566A77] flex items-center justify-between">
           <span>Yerel Cihaz Hafızası (Gizlilik Dostu)</span>
-          <span className="font-mono text-[10px]">PSYCHDS v2.4</span>
+          <span className="font-mono text-[10px] font-semibold text-[#1B2A41]">PSİKİYATRİ</span>
         </div>
 
         {/* Clear All Confirmation Modal */}
         {showClearConfirm && (
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 space-y-3 max-w-xs w-full shadow-2xl">
-              <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
+          <div className="absolute inset-0 bg-[#0F1C2E]/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+            <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 space-y-3 max-w-xs w-full">
+              <div className="flex items-center gap-2 text-[#8c2d29] font-bold text-sm font-serif">
                 <AlertTriangle className="w-4 h-4" />
                 <span>Tüm Sabitleri Temizle</span>
               </div>
-              <p className="text-xs text-neutral-600 dark:text-neutral-300">
+              <p className="text-xs text-[#3B4E5C] leading-relaxed">
                 Kaydettiğiniz tüm favori ve sabit başlıklar yerel hafızadan silinecektir. Devam edilsin mi?
               </p>
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowClearConfirm(false)}
-                  className="px-3 py-1.5 text-xs text-neutral-600 dark:text-neutral-400 cursor-pointer"
+                  className="px-3 py-1.5 text-xs text-[#566A77] hover:text-[#0F1C2E] cursor-pointer"
                 >
                   İptal
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmClear}
-                  className="px-3 py-1.5 text-xs font-bold bg-rose-600 text-white rounded-lg cursor-pointer"
+                  className="px-3.5 py-1.5 text-xs font-bold bg-[#8c2d29] hover:bg-[#6b221e] text-white rounded-lg cursor-pointer transition-colors"
                 >
                   Evet, Temizle
                 </button>

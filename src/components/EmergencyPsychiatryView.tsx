@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { 
-  Flame, 
   AlertOctagon, 
+  AlertTriangle,
   Syringe, 
   Activity, 
   FileCheck, 
   Zap, 
-  Clock,
-  ShieldCheck
+  Clock
 } from 'lucide-react';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
-import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
 
 export const EmergencyPsychiatryView: React.FC = () => {
   const [selectedTopicId, setSelectedTopicId] = useState<string>(EMERGENCY_TOPICS_DATA[0].id);
@@ -25,35 +23,9 @@ export const EmergencyPsychiatryView: React.FC = () => {
   const currentTopic = EMERGENCY_TOPICS_DATA.find(t => t.id === selectedTopicId) || EMERGENCY_TOPICS_DATA[0];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4">
-      {/* Compact Top Header */}
-      <div className="border border-neutral-200/80 bg-white/95 backdrop-blur-xs px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0 border border-neutral-200/70">
-            <Flame className="w-3.5 h-3.5 text-neutral-900" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">Bölüm 5</span>
-              <span className="text-neutral-300">•</span>
-              <h2 className="text-sm sm:text-base font-bold text-neutral-900 tracking-tight">
-                Acil Psikiyatri & Kriz Müdahale Rehberi
-              </h2>
-            </div>
-            <p className="text-[11px] text-neutral-500 line-clamp-1 max-w-2xl leading-normal">
-              Akut ajitasyon, katatoni lorazepam testi, deliryum protokolü, intihar krizi ve toksisiteler.
-            </p>
-          </div>
-        </div>
-        <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-          <span className="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-semibold border border-rose-200/70">
-            Kritik Acil Protokolleri
-          </span>
-        </div>
-      </div>
-
-      {/* Category Filter Pills (Compact & Wrapped) */}
-      <div className="flex flex-wrap items-center gap-1.5">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
+      {/* Category Filter */}
+      <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-1.5 flex flex-wrap items-center gap-1.5">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -65,10 +37,10 @@ export const EmergencyPsychiatryView: React.FC = () => {
                 : EMERGENCY_TOPICS_DATA.find(t => t.category === cat);
               if (firstInCat) setSelectedTopicId(firstInCat.id);
             }}
-            className={`inline-flex items-center px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-all border rounded-md cursor-pointer select-none shadow-2xs ${
+            className={`inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer select-none whitespace-nowrap ${
               activeCategory === cat
-                ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                : 'bg-neutral-50 hover:bg-neutral-900 text-neutral-700 hover:text-white border-neutral-200 hover:border-neutral-900'
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                : 'bg-transparent text-[#3B4E5C] hover:text-[#1B2A41] border-transparent hover:bg-white/75'
             }`}
           >
             {cat}
@@ -85,34 +57,35 @@ export const EmergencyPsychiatryView: React.FC = () => {
             return (
               <button
                 key={topic.id}
+                type="button"
                 onClick={() => setSelectedTopicId(topic.id)}
-                className={`w-full text-left p-4 border transition-all cursor-pointer rounded-lg ${
+                className={`w-full text-left p-4 border transition-colors cursor-pointer rounded-xl ${
                   isSelected
-                    ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                    : 'bg-white border-neutral-200 text-neutral-800 hover:bg-neutral-50 hover:border-neutral-300 hover:text-black'
+                    ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                    : 'bg-white border-[#D5DEE7] text-[#0F1C2E] hover:bg-[#F7F8F6]'
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className={`text-[10px] font-mono font-bold uppercase ${
-                    isSelected ? 'text-neutral-300' : 'text-neutral-500'
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`text-[10px] font-mono font-semibold uppercase tracking-wider ${
+                    isSelected ? 'text-white/80' : 'text-[#566A77]'
                   }`}>
                     {topic.category}
                   </span>
-                  <span className={`px-2 py-0.5 text-[9px] font-bold border rounded-lg ${
+                  <span className={`px-2 py-0.5 text-[10px] font-mono font-bold border rounded ${
                     isSelected 
-                      ? 'bg-neutral-800 text-white border-neutral-700' 
-                      : 'bg-neutral-50 text-neutral-700 border-neutral-200'
+                      ? 'bg-white/15 text-white border-white/25' 
+                      : 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]'
                   }`}>
                     {topic.urgencyLevel}
                   </span>
                 </div>
-                <h4 className={`font-bold text-sm mt-1 font-display ${
-                  isSelected ? 'text-white font-bold' : 'text-neutral-900'
+                <h4 className={`font-serif font-bold text-sm sm:text-base mt-1.5 ${
+                  isSelected ? 'text-white' : 'text-[#1B2A41]'
                 }`}>
                   {topic.title}
                 </h4>
                 <p className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
-                  isSelected ? 'text-neutral-300' : 'text-neutral-500'
+                  isSelected ? 'text-white/80' : 'text-[#3B4E5C]'
                 }`}>
                   {topic.quickSummary}
                 </p>
@@ -122,44 +95,44 @@ export const EmergencyPsychiatryView: React.FC = () => {
         </div>
 
         {/* Right Side: Active Topic Deep-Dive Protocol */}
-        <div className="lg:col-span-8 bg-white border border-neutral-200 p-5 sm:p-6 space-y-6 shadow-2xl rounded-xl">
+        <div className="lg:col-span-8 bg-white border border-[#D5DEE7] p-5 sm:p-6 space-y-6 rounded-2xl">
           {/* Header */}
-          <div className="border-b border-neutral-200 pb-4">
+          <div className="border-b border-[#D5DEE7] pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-mono font-bold text-neutral-500 uppercase">{currentTopic.category}</span>
-              <span className="px-2.5 py-1 text-xs font-bold bg-neutral-100 border border-neutral-300 text-neutral-800 rounded-lg">
-                {currentTopic.urgencyLevel}
+              <span className="text-xs font-mono font-semibold text-[#566A77] uppercase tracking-wider">{currentTopic.category}</span>
+              <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] rounded-md">
+                Triyaj: {currentTopic.urgencyLevel}
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1.5 font-display">{currentTopic.title}</h2>
-            <p className="text-xs sm:text-sm text-neutral-800 mt-2 leading-relaxed bg-white p-3 border border-neutral-200 rounded-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-1.5 font-serif">{currentTopic.title}</h2>
+            <p className="text-xs sm:text-sm text-[#0F1C2E] mt-3 leading-relaxed bg-[#E9EEF3] p-4 border border-[#D5DEE7] rounded-xl">
               {currentTopic.quickSummary}
             </p>
           </div>
 
           {/* 1. Kilit Güvenlik Kontrol Listesi */}
-          <div className="space-y-2">
-            <h4 className="text-xs font-mono uppercase font-bold text-neutral-900 flex items-center gap-1.5">
-              <FileCheck className="w-4 h-4 text-neutral-800" />
-              <span>İlk 5 Dakika Kilit Güvenlik Kontrol Listesi</span>
+          <div className="space-y-2.5">
+            <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
+              <FileCheck className="w-4 h-4 text-[#1B2A41]" />
+              <span>İlk 5 Dakika Kilit Güvenlik & Triyaj Kontrol Listesi</span>
             </h4>
-            <div className="grid grid-cols-1 gap-1.5">
+            <div className="grid grid-cols-1 gap-2">
               {currentTopic.coreChecklist.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 p-2.5 bg-white border border-neutral-200 text-xs text-neutral-800 rounded-lg">
-                  <span className="text-neutral-900 font-bold shrink-0">■</span>
-                  <span>{item}</span>
+                <div key={idx} className="flex items-start gap-2.5 p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] text-xs sm:text-sm text-[#0F1C2E] rounded-xl">
+                  <span className="text-[#1B2A41] font-bold shrink-0">•</span>
+                  <span className="leading-relaxed">{item}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* 2. Tanı Kriterleri & Eşikler */}
-          <div className="space-y-2">
-            <h4 className="text-xs font-mono uppercase font-bold text-neutral-700 flex items-center gap-1.5">
-              <Activity className="w-4 h-4 text-neutral-800" />
+          <div className="space-y-2.5">
+            <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
+              <Activity className="w-4 h-4 text-[#1B2A41]" />
               <span>Tanısal Eşikler & Skorlama Kriterleri</span>
             </h4>
-            <ul className="space-y-1.5 text-xs text-neutral-700 bg-white p-3.5 border border-neutral-200 list-disc list-inside rounded-lg">
+            <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C] bg-[#F7F8F6] p-4 border border-[#D5DEE7] list-disc list-inside rounded-xl">
               {currentTopic.diagnosticCriteria.map((crit, idx) => (
                 <li key={idx} className="leading-relaxed">{crit}</li>
               ))}
@@ -168,18 +141,19 @@ export const EmergencyPsychiatryView: React.FC = () => {
 
           {/* 3. Birinci Basamak Müdahale Adımları */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono uppercase font-bold text-neutral-900 flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-neutral-800" />
+            <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
+              <Zap className="w-4 h-4 text-[#1B2A41]" />
               <span>Birinci Basamak Müdahale Adımları</span>
             </h4>
             <div className="space-y-2.5">
               {currentTopic.firstLineManagement.map((step, idx) => (
-                <div key={idx} className="p-3.5 bg-white border border-neutral-200 space-y-1.5 rounded-lg">
-                  <div className="font-bold text-xs text-neutral-900 font-display">{step.step}</div>
-                  <p className="text-xs text-neutral-800 leading-relaxed">{step.action}</p>
+                <div key={idx} className="p-4 bg-white border border-[#D5DEE7] space-y-1.5 rounded-xl">
+                  <div className="font-serif font-bold text-sm text-[#0F1C2E]">{step.step}</div>
+                  <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed">{step.action}</p>
                   {step.cautionNote && (
-                    <div className="p-2.5 bg-neutral-100 border border-neutral-300 text-[11px] font-bold text-neutral-800 mt-1.5 rounded-lg">
-                      ⚠️ {step.cautionNote}
+                    <div className="p-3 bg-[#fdf3f2] border border-[#ebcbc8] text-xs text-[#6b221e] mt-2 rounded-lg flex items-start gap-2">
+                      <AlertTriangle className="w-4 h-4 text-[#8c2d29] shrink-0 mt-0.5" />
+                      <span className="leading-relaxed"><strong className="font-semibold text-[#8c2d29]">Klinik Uyarı:</strong> {step.cautionNote}</span>
                     </div>
                   )}
                 </div>
@@ -189,29 +163,29 @@ export const EmergencyPsychiatryView: React.FC = () => {
 
           {/* 4. Farmakoterapi Dozlama Tablosu */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-mono uppercase font-bold text-neutral-900 flex items-center gap-1.5">
-              <Syringe className="w-4 h-4 text-neutral-800" />
+            <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
+              <Syringe className="w-4 h-4 text-[#1B2A41]" />
               <span>Acil Farmakoterapi İlaç Doz Tablosu</span>
             </h4>
-            <div className="overflow-x-auto border border-neutral-200 rounded-lg">
-              <table className="min-w-full text-xs text-left divide-y divide-neutral-800">
-                <thead className="bg-neutral-50 text-neutral-700 font-mono text-[11px] uppercase">
+            <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
+              <table className="min-w-full text-xs text-left divide-y divide-[#D5DEE7]">
+                <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono text-[11px] uppercase tracking-wider">
                   <tr>
-                    <th className="px-3 py-2.5">İlaç</th>
-                    <th className="px-3 py-2.5">Yol</th>
-                    <th className="px-3 py-2.5">Doz</th>
-                    <th className="px-3 py-2.5">Sıklık</th>
-                    <th className="px-3 py-2.5">Klinik Not & İnci</th>
+                    <th className="px-3.5 py-3">İlaç</th>
+                    <th className="px-3.5 py-3">Yol</th>
+                    <th className="px-3.5 py-3">Doz</th>
+                    <th className="px-3.5 py-3">Sıklık</th>
+                    <th className="px-3.5 py-3">Klinik Not & Uygulama İlkesi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-800 text-neutral-700 bg-white">
+                <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C] bg-white">
                   {currentTopic.pharmacotherapyDosing.map((d, idx) => (
-                    <tr key={idx} className="hover:bg-neutral-100/60">
-                      <td className="px-3 py-2.5 font-bold text-neutral-900 whitespace-nowrap">{d.drug}</td>
-                      <td className="px-3 py-2.5 font-mono text-neutral-900 whitespace-nowrap">{d.route}</td>
-                      <td className="px-3 py-2.5 font-mono text-neutral-900 whitespace-nowrap">{d.dose}</td>
-                      <td className="px-3 py-2.5 text-neutral-500 whitespace-nowrap">{d.frequency}</td>
-                      <td className="px-3 py-2.5 text-neutral-700 leading-relaxed">{d.pearl}</td>
+                    <tr key={idx} className="hover:bg-[#F7F8F6]">
+                      <td className="px-3.5 py-3 font-bold text-[#1B2A41] whitespace-nowrap">{d.drug}</td>
+                      <td className="px-3.5 py-3 font-mono whitespace-nowrap">{d.route}</td>
+                      <td className="px-3.5 py-3 font-mono tabular-nums whitespace-nowrap">{d.dose}</td>
+                      <td className="px-3.5 py-3 text-[#566A77] whitespace-nowrap">{d.frequency}</td>
+                      <td className="px-3.5 py-3 text-[#3B4E5C] leading-relaxed">{d.pearl}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -221,24 +195,24 @@ export const EmergencyPsychiatryView: React.FC = () => {
 
           {/* 5. Kontrendikasyonlar, Tuzaklar & İzlem Parametreleri */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            <div className="p-3.5 bg-white border border-neutral-200 space-y-1.5 rounded-lg">
-              <h5 className="text-[11px] font-mono font-bold text-neutral-900 uppercase flex items-center gap-1">
-                <AlertOctagon className="w-3.5 h-3.5 text-neutral-800" />
+            <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] space-y-2 rounded-xl">
+              <h5 className="text-[11px] font-mono font-semibold text-[#8c2d29] uppercase tracking-wider flex items-center gap-1.5">
+                <AlertOctagon className="w-3.5 h-3.5 text-[#8c2d29]" />
                 <span>Kritik Tuzaklar & Kontrendikasyonlar</span>
               </h5>
-              <ul className="space-y-1 text-xs text-neutral-700 list-disc list-inside">
+              <ul className="space-y-1.5 text-xs text-[#6b221e] list-disc list-inside">
                 {currentTopic.contraindicationsAndTraps.map((trap, idx) => (
                   <li key={idx} className="leading-relaxed">{trap}</li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-3.5 bg-white border border-neutral-200 space-y-1.5 rounded-lg">
-              <h5 className="text-[11px] font-mono font-bold text-neutral-700 uppercase flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-neutral-500" />
+            <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2 rounded-xl">
+              <h5 className="text-[11px] font-mono font-semibold text-[#0F1C2E] uppercase tracking-wider flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
                 <span>Takip & Vital Monitorizasyon</span>
               </h5>
-              <ul className="space-y-1 text-xs text-neutral-500 list-disc list-inside">
+              <ul className="space-y-1.5 text-xs text-[#3B4E5C] list-disc list-inside">
                 {currentTopic.monitoringParameters.map((mon, idx) => (
                   <li key={idx} className="leading-relaxed">{mon}</li>
                 ))}

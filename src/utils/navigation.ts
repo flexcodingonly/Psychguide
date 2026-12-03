@@ -82,7 +82,7 @@ export function updateRouteUrl(route: RouteState, replace: boolean = false): voi
 export function syncDocumentTitle(title: string): void {
   try {
     if (typeof document === 'undefined') return;
-    document.title = `${title} | PSYCHDS Klinik & Akademik Psikiyatri`;
+    document.title = `${title} | PSİKİYATRİ`;
   } catch {
     // ignore
   }

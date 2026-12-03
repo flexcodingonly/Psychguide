@@ -11,7 +11,7 @@ import { SPECIAL_AREAS_DATA } from '../src/data/specialAreasData';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DOMAIN = 'https://psikiyatri.tr';
+const DOMAIN = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://psikiyatri.tr').replace(/\/+$/, '');
 const today = new Date().toISOString().split('T')[0];
 
 interface SitemapEntry {
@@ -40,6 +40,7 @@ addUrl('/', '1.0', 'daily');
 addUrl('/bireysel', '0.9', 'weekly');
 addUrl('/bireysel/hastaliklar', '0.8', 'weekly');
 addUrl('/bireysel/yaklasimlar-ve-bilgiler', '0.8', 'weekly');
+addUrl('/bireysel/terapiler', '0.85', 'weekly');
 addUrl('/bireysel/ilaclar-sss', '0.8', 'weekly');
 addUrl('/bireysel/acil-durumlar', '0.8', 'monthly');
 
@@ -60,11 +61,20 @@ addUrl('/klinik/acil', '0.8', 'monthly');
 addUrl('/klinik/ozel-alanlar', '0.8', 'monthly');
 addUrl('/klinik/kilavuzlar', '0.8', 'monthly');
 
-// 4. All 22 Disorders
+// 4. All 22 Disorders in Clinical Portal
 DISORDERS_DATA.forEach(d => {
   addUrl(`/klinik/tanilar/${d.id}`, '0.85', 'monthly');
-  // Also provide patient disorder direct path
   addUrl(`/bireysel/hastalik/${d.id}`, '0.75', 'monthly');
+});
+
+// Explicit 15 Patient Guide Disorders
+const PATIENT_DISORDERS = [
+  'depression', 'anxiety', 'panic', 'social_anxiety', 'bipolar',
+  'ocd', 'adhd', 'ptsd', 'insomnia', 'somatization',
+  'schizophrenia', 'eating_disorders', 'burnout', 'addiction', 'grief'
+];
+PATIENT_DISORDERS.forEach(slug => {
+  addUrl(`/bireysel/hastalik/${slug}`, '0.8', 'monthly');
 });
 
 // 5. All 41 Clinical Scales

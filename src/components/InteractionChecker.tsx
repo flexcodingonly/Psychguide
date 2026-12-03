@@ -174,21 +174,21 @@ export const InteractionChecker: React.FC = () => {
         return {
           label: 'Kontrendike / Kaçınılmalı',
           badgeClass: 'bg-red-50 text-red-800 border border-red-300 font-bold',
-          dotColor: 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]',
+          dotColor: 'bg-red-500',
           borderAccent: 'border-red-600'
         };
       case 'major':
         return {
           label: 'Majör Risk / Yakın İzlem & Doz Modifikasyonu',
           badgeClass: 'bg-amber-50 text-amber-900 border border-amber-300 font-bold',
-          dotColor: 'bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]',
+          dotColor: 'bg-amber-500',
           borderAccent: 'border-amber-600'
         };
       case 'moderate':
         return {
           label: 'Orta Derece Risk / Dikkatli İzlem',
           badgeClass: 'bg-neutral-100 text-neutral-800 border border-neutral-300',
-          dotColor: 'bg-neutral-300 shadow-xs]',
+          dotColor: 'bg-neutral-400',
           borderAccent: 'border-neutral-300'
         };
       default:
@@ -204,17 +204,17 @@ export const InteractionChecker: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="border border-neutral-200 bg-white p-5 sm:p-6 text-neutral-900 relative overflow-hidden shadow-2xl rounded-lg">
+      <div className="border border-[#D5DEE7] bg-white p-5 sm:p-6 text-[#0F1C2E] relative overflow-hidden rounded-xl">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-neutral-50 border border-neutral-300 text-neutral-900 text-xs font-mono uppercase tracking-wider mb-2 rounded-lg">
-              <ShieldAlert className="w-3.5 h-3.5 text-neutral-800" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#E9EEF3] border border-[#D5DEE7] text-[#1B2A41] text-xs font-mono uppercase tracking-wider mb-2 rounded-lg">
+              <ShieldAlert className="w-3.5 h-3.5 text-[#1B2A41]" />
               İlaç Etkileşim & Toksisite Güvenliği
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-neutral-900 font-display">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1C2E] font-serif">
               Psikiyatrik İlaç Etkileşim Portalı
             </h1>
-            <p className="text-neutral-700 text-sm mt-1 max-w-2xl leading-relaxed">
+            <p className="text-[#3B4E5C] text-sm mt-1 max-w-2xl leading-relaxed">
               Önerilen resmi Medscape Drug Interaction Checker kılavuzu, dahili çift/çoklu ilaç kontrolü ve 
               sitokrom P450 (CYP) metabolik izoenzim tabloları.
             </p>
@@ -223,28 +223,30 @@ export const InteractionChecker: React.FC = () => {
       </div>
 
       {/* Main Two-Page Switcher */}
-      <div className="flex border-b border-neutral-200 bg-white p-1 gap-2 rounded-lg">
+      <div className="flex border border-[#D5DEE7] bg-white p-1 gap-2 rounded-xl">
         <button
           onClick={() => setMainPage('page1_external')}
-          className={`flex-1 py-3 px-4 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer rounded-lg ${
+          className={`flex-1 py-3 px-4 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer rounded-lg ${
             mainPage === 'page1_external'
-              ? 'bg-white text-black shadow-xs]'
-              : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50'
+              ? 'bg-[#1B2A41] text-white'
+              : 'text-[#4E616E] hover:text-[#1B2A41] hover:bg-[#E9EEF3]/60'
           }`}
         >
           <Globe className="w-4 h-4" />
           <span>1. SAYFA: Önerilen Dış Klinik Siteler (Medscape Checker)</span>
-          <span className="hidden sm:inline-block text-[10px] bg-black/40 px-1.5 py-0.5 uppercase tracking-wider">
+          <span className={`hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded uppercase tracking-wider ${
+            mainPage === 'page1_external' ? 'bg-white/15 text-white' : 'bg-[#E9EEF3] text-[#1B2A41]'
+          }`}>
             Öncelikli Başvuru
           </span>
         </button>
 
         <button
           onClick={() => setMainPage('page2_internal')}
-          className={`flex-1 py-3 px-4 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer rounded-lg ${
+          className={`flex-1 py-3 px-4 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer rounded-lg ${
             mainPage === 'page2_internal'
-              ? 'bg-white text-black shadow-xs]'
-              : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50'
+              ? 'bg-[#1B2A41] text-white'
+              : 'text-[#4E616E] hover:text-[#1B2A41] hover:bg-[#E9EEF3]/60'
           }`}
         >
           <ShieldAlert className="w-4 h-4" />
@@ -256,7 +258,7 @@ export const InteractionChecker: React.FC = () => {
       {mainPage === 'page1_external' && (
         <div className="space-y-6">
           {/* Main Medscape Recommendation Card */}
-          <div className="border border-neutral-300 bg-white p-6 sm:p-8 relative overflow-hidden shadow-2xl rounded-lg">
+          <div className="border border-[#D5DEE7] bg-white p-6 sm:p-8 relative overflow-hidden rounded-xl">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="space-y-3 flex-1">
                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-white text-black text-xs font-mono font-bold uppercase tracking-wider rounded-lg">
@@ -512,8 +514,8 @@ export const InteractionChecker: React.FC = () => {
                 {/* Dropdowns */}
                 <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center pt-2">
                   <div className="md:col-span-5 space-y-1.5">
-                    <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-white inline-block shadow-[0_0_6px_#ffffff]" />
+                    <label className="text-xs font-bold text-[#0F1C2E] uppercase tracking-wider flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#1B2A41] inline-block" />
                       1. İlaç (İlaç A)
                     </label>
                     <select
@@ -560,7 +562,7 @@ export const InteractionChecker: React.FC = () => {
                 (() => {
                   const badge = getSeverityBadge(dualResult.severity);
                   return (
-                    <div className={`border-2 ${badge.borderAccent} bg-white p-6 space-y-4 shadow-xl rounded-lg`}>
+                    <div className={`border-2 ${badge.borderAccent} bg-white p-6 space-y-4 rounded-xl`}>
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
                         <div className="flex items-center gap-2">
                           <span className={`w-3 h-3 rounded-full ${badge.dotColor} animate-pulse`} />
@@ -674,8 +676,8 @@ export const InteractionChecker: React.FC = () => {
 
               {/* Cross Match Results */}
               <div className="space-y-3">
-                <h4 className="text-sm font-bold text-neutral-900 uppercase tracking-wider font-mono flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
+                <h4 className="text-sm font-bold text-[#0F1C2E] uppercase tracking-wider font-mono flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#1B2A41]" />
                   Tespit Edilen Çapraz Etkileşimler ({multiInteractions.length})
                 </h4>
 

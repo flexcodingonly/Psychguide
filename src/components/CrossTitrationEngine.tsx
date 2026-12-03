@@ -181,7 +181,7 @@ export const CrossTitrationEngine: React.FC = () => {
       `ÖNEMLİ KLİNİK UYARI:\n${plan.danger}\n\n` +
       `GÜN GÜN KULLANIM TAKVİMİ:\n` +
       plan.steps.map(s => `[${s.period}]\n  • ${fromDrug.name}: ${s.drugA}\n  • ${toDrug.name}: ${s.drugB}\n  Açıklama: ${s.note}`).join('\n\n') +
-      `\n\nKaynak: CANMAT 2023 / APA / Maudsley Prescribing Guidelines 14th Ed. / PSYCHDS Switch Engine`;
+      `\n\nKaynak: CANMAT 2023 / APA / Maudsley Prescribing Guidelines 14th Ed. / PSİKİYATRİ`;
 
     await copyToClipboard(text);
     setCopied(true);
@@ -191,7 +191,7 @@ export const CrossTitrationEngine: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="p-5 bg-gradient-to-r from-neutral-900 to-neutral-800 text-white rounded-xl shadow-md border border-neutral-700">
+      <div className="p-5 bg-[#0F1C2E] text-white rounded-xl border border-[#1B2A41]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-neutral-800 border border-neutral-600 text-[10px] font-mono font-bold uppercase rounded text-neutral-300">
@@ -212,7 +212,7 @@ export const CrossTitrationEngine: React.FC = () => {
             onClick={handleCopySchedule}
             className="flex items-center gap-1.5 px-3.5 py-2 bg-white text-black hover:bg-neutral-100 font-semibold text-xs rounded-lg transition-all shrink-0 cursor-pointer shadow-xs"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-neutral-800" />}
+            {copied ? <Check className="w-4 h-4 text-[#1B2A41]" /> : <Copy className="w-4 h-4 text-neutral-800" />}
             <span>{copied ? 'Takvim Kopyalandı' : 'Takvimi Epkrize Kopyala'}</span>
           </button>
         </div>
@@ -282,8 +282,8 @@ export const CrossTitrationEngine: React.FC = () => {
         {/* To Drug */}
         <div className="p-4 bg-white border border-neutral-200 rounded-xl space-y-3 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono font-bold uppercase text-emerald-700 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-600" />
+            <span className="text-xs font-mono font-bold uppercase text-[#1B2A41] flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#1B2A41]" />
               2. Hedef İlaç (Başlanacak / Yükseltilecek)
             </span>
             <span className="text-[10px] font-mono text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded">
@@ -393,8 +393,8 @@ export const CrossTitrationEngine: React.FC = () => {
                   <span className="text-[10px] font-mono text-red-700 font-bold block">{fromDrug.name}</span>
                   <span className="font-bold text-neutral-900 text-sm">{step.drugA}</span>
                 </div>
-                <div className="p-2.5 bg-emerald-50/60 border border-emerald-200/80 rounded-lg">
-                  <span className="text-[10px] font-mono text-emerald-800 font-bold block">{toDrug.name}</span>
+                <div className="p-2.5 bg-[#E9EEF3]/80 border border-[#D5DEE7] rounded-lg">
+                  <span className="text-[10px] font-mono text-[#1B2A41] font-bold block">{toDrug.name}</span>
                   <span className="font-bold text-neutral-900 text-sm">{step.drugB}</span>
                 </div>
               </div>

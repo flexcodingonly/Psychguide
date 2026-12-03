@@ -62,36 +62,38 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4">
-      {/* Top Tab Mode Switcher: Comparison Map vs Full Registry List */}
-      <div className="bg-neutral-100/90 dark:bg-neutral-900/90 p-1 rounded-xl border border-neutral-200 dark:border-neutral-800 flex flex-wrap gap-1">
+    <div className="space-y-5">
+      {/* Top Tab Mode Switcher */}
+      <div className="bg-white p-1.5 rounded-xl border border-[#D5DEE7] flex flex-wrap gap-1.5">
         <button
           type="button"
           onClick={() => setActiveSubTab('comparison_map')}
-          className={`flex-1 min-w-[200px] flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex-1 min-w-[200px] min-h-[42px] flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs transition-colors cursor-pointer ${
             activeSubTab === 'comparison_map'
-              ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-2xs font-bold border border-neutral-200/80 dark:border-neutral-700'
-              : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+              ? 'bg-[#1B2A41] text-white font-semibold'
+              : 'text-[#3B4E5C] font-medium hover:text-[#0F1C2E] hover:bg-[#F7F8F6]'
           }`}
         >
-          <GitCompare className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-          <span>Kılavuz Karşılaştırma & Haritası</span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-300 font-mono">
-            CANMAT vs APA vs NICE vs RANZCP
+          <GitCompare className="w-4 h-4 shrink-0" />
+          <span>Kılavuz Karşılaştırma Haritası</span>
+          <span className={`text-[11px] font-mono hidden sm:inline ${
+            activeSubTab === 'comparison_map' ? 'text-white/80' : 'text-[#566A77]'
+          }`}>
+            · CANMAT / APA / NICE / RANZCP
           </span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveSubTab('full_list')}
-          className={`flex-1 min-w-[200px] flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex-1 min-w-[200px] min-h-[42px] flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs transition-colors cursor-pointer ${
             activeSubTab === 'full_list'
-              ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-2xs font-bold border border-neutral-200/80 dark:border-neutral-700'
-              : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+              ? 'bg-[#1B2A41] text-white font-semibold'
+              : 'text-[#3B4E5C] font-medium hover:text-[#0F1C2E] hover:bg-[#F7F8F6]'
           }`}
         >
-          <Compass className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
-          <span>Resmi Kılavuzlar Dizini & İlaç Basamakları ({OFFICIAL_GUIDELINES_REGISTRY.length})</span>
+          <Compass className="w-4 h-4 shrink-0" />
+          <span>Resmi Kılavuzlar Dizini &amp; İlaç Basamakları ({OFFICIAL_GUIDELINES_REGISTRY.length})</span>
         </button>
       </div>
 
@@ -100,201 +102,161 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
       )}
 
       {activeSubTab === 'full_list' && (
-        <div className="space-y-4">
-          {/* Overview Banner */}
-          <div className="p-4 sm:p-5 bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 rounded-2xl shadow-2xs space-y-3 transition-colors">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 flex items-center justify-center shrink-0 shadow-xs">
-                  <Compass className="w-5 h-5 text-blue-400 dark:text-blue-600" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 rounded">
-                      Uluslararası Kanıt Standartları
-                    </span>
-                    <span className="text-xs text-neutral-400 font-mono hidden sm:inline">•</span>
-                    <span className="text-xs text-neutral-500 font-mono hidden sm:inline">CANMAT • APA • NICE • RANZCP • BAP</span>
-                  </div>
-                  <h2 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white font-display mt-0.5">
-                    Hangi Hastalıkta Hangi Resmi Kılavuz Esas Alınır? (Kılavuz Matrisi)
-                  </h2>
-                </div>
+        <div className="space-y-5">
+          {/* Search & Location Filter Bar */}
+          <div className="p-4 bg-white border border-[#D5DEE7] rounded-2xl space-y-3">
+            <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
+              <div className="relative w-full md:w-96">
+                <Search className="w-4 h-4 text-[#AAB7C4] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Hastalık, kılavuz adı (CANMAT, NICE, APA) veya ilaç ara..."
+                  className="w-full min-h-[40px] pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#687887] rounded-lg focus:outline-none focus:bg-white focus:border-[#1B2A41] transition-colors"
+                />
               </div>
 
-              <div className="flex items-center gap-2 self-start sm:self-auto">
-                <span className="text-xs font-mono px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 rounded-lg">
-                  {filteredGuidelines.length} Kılavuz Listelendi
+              <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none pb-0.5">
+                <span className="text-[11px] font-medium text-[#566A77] shrink-0 mr-1 flex items-center gap-1">
+                  <Globe className="w-3.5 h-3.5" /> Ülke:
                 </span>
+                {locations.map((loc) => (
+                  <button
+                    key={loc}
+                    type="button"
+                    onClick={() => setSelectedLocation(loc)}
+                    className={`min-h-[36px] px-2.5 py-1 text-xs rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                      selectedLocation === loc
+                        ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
+                        : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium border-[#D5DEE7] hover:bg-[#E9EEF3]'
+                    }`}
+                  >
+                    {loc === 'Hepsi' ? 'Tümü' : loc}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-4xl">
-              Sitemizdeki tüm tanı kriterleri, ilaç algoritmaları, doz aralıkları ve tedavi basamakları doğrudan Kanada (CANMAT), ABD (APA), Birleşik Krallık (NICE, BAP, SIGN), Avustralya-Yeni Zelanda (RANZCP) ve uluslararası konsensüs kılavuzlarına dayanmaktadır. Aşağıda her hastalık için geçerli olan resmi kılavuzları, yayın yıllarını, birinci basamak tedavi protokollerini ve doğrudan erişim bağlantılarını inceleyebilirsiniz.
-            </p>
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-2 border-t border-[#D5DEE7]">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`min-h-[36px] px-3 py-1 text-xs rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                    selectedCategory === cat
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
+                      : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium border-[#D5DEE7] hover:bg-[#E9EEF3]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Search & Location Filter Bar */}
-          <div className="p-3 bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 rounded-xl shadow-2xs space-y-2.5">
-        <div className="flex flex-col md:flex-row gap-2.5 items-center justify-between">
-          <div className="relative w-full md:w-96">
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Hastalık, kılavuz adı (CANMAT, NICE, APA) veya ilaç ara..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white rounded-lg focus:outline-none focus:border-neutral-900 dark:focus:border-white transition-colors"
-            />
-          </div>
-
-          {/* Quick Location Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none pb-0.5">
-            <span className="text-[11px] font-mono text-neutral-500 shrink-0 mr-1 flex items-center gap-1">
-              <Globe className="w-3.5 h-3.5" /> Ülke:
-            </span>
-            {locations.map((loc) => (
-              <button
-                key={loc}
-                onClick={() => setSelectedLocation(loc)}
-                className={`px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-all cursor-pointer whitespace-nowrap ${
-                  selectedLocation === loc
-                    ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs font-bold'
-                    : 'bg-neutral-50 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:border-neutral-400'
-                }`}
+          {/* Guidelines Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredGuidelines.map((item) => (
+              <article
+                key={item.id}
+                className="p-6 bg-white border border-[#D5DEE7] rounded-2xl space-y-4 hover:border-[#AAB7C4] transition-colors flex flex-col justify-between"
               >
-                {loc === 'Hepsi' ? 'Tümü 🌐' : loc}
-              </button>
+                <div className="space-y-3">
+                  {/* Unboxed Typographic Header Meta */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77] border-b border-[#D5DEE7]/80 pb-2.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-mono font-semibold text-[#0F1C2E] uppercase">
+                        {item.organizationAcronym}
+                      </span>
+                      <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
+                      <span>{item.locationFlag} {item.location}</span>
+                      <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
+                      <span className="font-mono tabular-nums text-[#1B2A41] font-medium">{item.year}</span>
+                    </div>
+
+                    <span className="text-[11px] font-medium text-[#1B2A41] uppercase tracking-wider shrink-0">
+                      {item.category}
+                    </span>
+                  </div>
+
+                  {/* Guideline Title */}
+                  <div>
+                    {item.subCategory && (
+                      <div className="text-[11px] font-medium text-[#566A77] mb-0.5">
+                        {item.subCategory}
+                      </div>
+                    )}
+                    <h3 className="text-base font-serif font-semibold text-[#0F1C2E] leading-snug">
+                      {item.guidelineName}
+                    </h3>
+                  </div>
+
+                  {/* First-Line Therapy Highlight */}
+                  <div className="p-3.5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-1">
+                    <div className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41]">
+                      Kılavuz 1. Basamak Tedavi Protokolü
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-[#0F1C2E] leading-relaxed">
+                      {item.firstLineTherapy}
+                    </p>
+                  </div>
+
+                  {/* Scope & Key Notes */}
+                  <div className="space-y-2 text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed">
+                    <p>
+                      <strong className="font-medium text-[#0F1C2E]">Kapsam: </strong>
+                      {item.scopeAndRecommendations}
+                    </p>
+                    <p className="text-xs text-[#4E616E] border-t border-[#D5DEE7]/70 pt-2">
+                      <strong className="font-medium text-[#0F1C2E]">Klinik Not: </strong>
+                      {item.keyNotes}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Bottom Actions */}
+                <div className="pt-3 border-t border-[#D5DEE7] flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-3 text-xs">
+                    <a
+                      href={item.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>{item.websiteLabel}</span>
+                    </a>
+
+                    {item.hasPdf && (
+                      <span className="text-[11px] font-mono text-[#566A77]">· PDF</span>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyCitation(item)}
+                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] text-[11.5px] font-medium rounded-lg transition-colors cursor-pointer"
+                    title="Kılavuz Atfını Kopyala"
+                  >
+                    {copiedId === item.id ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
+                        <span className="text-[#1B2A41] font-semibold">Kopyalandı</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#566A77]" />
+                        <span>Atfı Kopyala</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </article>
             ))}
           </div>
         </div>
-
-        {/* Category Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-1 border-t border-neutral-100 dark:border-neutral-800">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg border transition-all cursor-pointer whitespace-nowrap active:scale-[0.98] ${
-                selectedCategory === cat
-                  ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs font-bold'
-                  : 'bg-neutral-50 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-750'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Guidelines Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {filteredGuidelines.map((item) => (
-          <div
-            key={item.id}
-            className="p-4 sm:p-5 bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-xl space-y-3.5 shadow-2xs hover:border-neutral-400 dark:hover:border-neutral-600 transition-all flex flex-col justify-between"
-          >
-            <div className="space-y-2.5">
-              {/* Header Badges */}
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 uppercase">
-                    {item.organizationAcronym}
-                  </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 flex items-center gap-1">
-                    <span>{item.locationFlag}</span>
-                    <span>{item.location}</span>
-                  </span>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50">
-                    {item.year}
-                  </span>
-                </div>
-
-                <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider shrink-0 font-semibold">
-                  {item.category}
-                </span>
-              </div>
-
-              {/* Guideline Title */}
-              <div>
-                {item.subCategory && (
-                  <div className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 font-mono mb-0.5">
-                    {item.subCategory}
-                  </div>
-                )}
-                <h3 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white leading-snug font-display">
-                  {item.guidelineName}
-                </h3>
-              </div>
-
-              {/* First-Line Therapy Highlight */}
-              <div className="p-3 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40 rounded-lg space-y-1">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                  <span>Kılavuz 1. Basamak Tedavi Protokolü:</span>
-                </div>
-                <p className="text-xs text-emerald-900 dark:text-emerald-200 font-medium leading-relaxed">
-                  {item.firstLineTherapy}
-                </p>
-              </div>
-
-              {/* Scope & Key Notes */}
-              <div className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed font-sans">
-                <p>
-                  <strong className="text-neutral-900 dark:text-white">Kapsam: </strong>
-                  {item.scopeAndRecommendations}
-                </p>
-                <div className="p-2.5 bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-750 rounded-md text-[11px] text-neutral-700 dark:text-neutral-300">
-                  <span className="font-bold text-neutral-900 dark:text-white font-mono">💡 Klinik İnci: </span>
-                  {item.keyNotes}
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Actions: PDF / Web Links & Citation Copy */}
-            <div className="pt-2.5 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <a
-                  href={item.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-neutral-50 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-750 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200 text-[11px] font-semibold rounded-md transition-colors"
-                >
-                  <ExternalLink className="w-3 h-3 text-neutral-500" />
-                  <span>{item.websiteLabel}</span>
-                </a>
-
-                {item.hasPdf && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-[10px] font-mono font-bold text-neutral-700 dark:text-neutral-300 rounded border border-neutral-200 dark:border-neutral-700">
-                    <FileText className="w-3 h-3 text-rose-500" />
-                    <span>PDF Mevcut</span>
-                  </span>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleCopyCitation(item)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 text-[11px] font-mono rounded-md transition-all cursor-pointer active:scale-95"
-                title="Kılavuz Atfını Kopyala"
-              >
-                {copiedId === item.id ? (
-                  <>
-                    <Check className="w-3 h-3 text-emerald-600" />
-                    <span className="text-emerald-600 font-bold">Kopyalandı</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3 h-3 text-neutral-500" />
-                    <span>Atfı Kopyala</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
       )}
     </div>
   );

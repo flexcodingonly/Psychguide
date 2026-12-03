@@ -77,7 +77,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
         `Değişim Öncesi Süre: ${s.durationBeforeSwitch}\n`
       ).join('\n') +
       `\nKlinik İnciler:\n${guideline.clinicalPearls.map(p => `• ${p}`).join('\n')}\n\n` +
-      `PSYCHDS Klinik Psikiyatri Rehberi`;
+      `Kaynak: PSİKİYATRİ`;
 
     await copyToClipboard(text);
     setCopiedId(guideline.id);
@@ -87,81 +87,70 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
   const isBookmarked = (bookmarkedIds || []).includes(activeGuideline.id);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Top Header */}
-      <div className="border border-neutral-200 bg-white p-5 sm:p-6 text-neutral-900 relative overflow-hidden shadow-2xl rounded-xl">
-        <GeometricDiamondCornerOrnament className="absolute -top-4 -right-4 hidden sm:block" />
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-neutral-900 font-semibold text-xs font-mono uppercase tracking-wider">
-              <Compass className="w-4 h-4 text-neutral-800" />
-              <span>Kanıta Dayalı Psikiyatri Kılavuzları & Algoritmalar</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 mt-1 tracking-tight font-display">
-              Klinik Uygulama ve Tedavi Rehberleri (Maudsley, APA, CANMAT & TPD)
-            </h1>
-            <p className="text-sm text-neutral-700 mt-1 max-w-2xl leading-relaxed">
-              Basamaklı tedavi protokolleri, augmentasyon stratejileri, tedaviye direnç kriterleri ve klinik karar algoritmaları.
-            </p>
-          </div>
+    <div className="space-y-5">
+      {/* Compact Action Bar */}
+      <div className="border border-[#D5DEE7] bg-white px-4 py-3 text-[#0F1C2E] rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex items-center gap-2.5 text-[#0F1C2E] font-serif font-semibold text-base">
+          <Compass className="w-4 h-4 text-[#1B2A41] shrink-0" />
+          <span>Klinik Uygulama ve Tedavi Rehberleri (Maudsley, APA, CANMAT &amp; TPD)</span>
+        </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-auto">
-            <button
-              type="button"
-              onClick={() => handleCopyGuideline(activeGuideline)}
-              className="flex items-center gap-1.5 px-3 py-2 bg-neutral-100 hover:bg-neutral-100 text-neutral-800 text-xs font-semibold border border-neutral-200 hover:border-neutral-400 transition-colors shadow-sm cursor-pointer rounded-lg"
-            >
-              {copiedId === activeGuideline.id ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-neutral-800" />
-                  <span className="text-neutral-900 font-bold">Kılavuz Kopyalandı</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-neutral-500" />
-                  <span>Kılavuzu Kopyala</span>
-                </>
-              )}
-            </button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={() => handleCopyGuideline(activeGuideline)}
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] text-xs font-semibold border border-[#D5DEE7] transition-colors cursor-pointer rounded-lg"
+          >
+            {copiedId === activeGuideline.id ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
+                <span className="font-bold">Kılavuz Kopyalandı</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5 text-[#566A77]" />
+                <span>Kılavuzu Kopyala</span>
+              </>
+            )}
+          </button>
 
-            <button
-              type="button"
-              onClick={() => onToggleBookmark(activeGuideline.id, 'guideline')}
-              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border transition-colors shadow-sm cursor-pointer rounded-lg ${
-                isBookmarked
-                  ? 'bg-black text-white border-black'
-                  : 'bg-neutral-100 hover:bg-neutral-100 border-neutral-200 text-neutral-700'
-              }`}
-            >
-              {isBookmarked ? (
-                <>
-                  <BookmarkCheck className="w-3.5 h-3.5 text-black" />
-                  <span>Listemde</span>
-                </>
-              ) : (
-                <>
-                  <Bookmark className="w-3.5 h-3.5 text-neutral-500" />
-                  <span>Rehberi Sabitle</span>
-                </>
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => onToggleBookmark(activeGuideline.id, 'guideline')}
+            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border transition-colors cursor-pointer rounded-lg ${
+              isBookmarked
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                : 'bg-white hover:bg-[#E9EEF3] border-[#D5DEE7] text-[#3B4E5C]'
+            }`}
+          >
+            {isBookmarked ? (
+              <>
+                <BookmarkCheck className="w-3.5 h-3.5" />
+                <span>Listemde</span>
+              </>
+            ) : (
+              <>
+                <Bookmark className="w-3.5 h-3.5 text-[#566A77]" />
+                <span>Rehberi Sabitle</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
       {/* Main Grid: Sidebar + Details */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Guidelines List & Filter */}
-        <div className="lg:col-span-4 bg-white border border-neutral-200 shadow-xl p-4 space-y-4 rounded-xl">
+        <div className="lg:col-span-4 bg-[#F7F8F6] border border-[#D5DEE7] p-4 space-y-4 rounded-2xl">
           {/* Search box */}
           <div className="relative">
-            <Search className="w-4 h-4 text-neutral-500 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-[#566A77] absolute left-3 top-3" />
             <input
               type="text"
               placeholder="Kılavuz veya ilaç ara (örn. Lityum, Mani)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-neutral-50 border border-neutral-200 pl-9 pr-3 py-2 text-xs text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors rounded-lg"
+              className="w-full bg-white border border-[#D5DEE7] pl-9 pr-3 py-2 text-xs sm:text-sm text-[#0F1C2E] placeholder-[#566A77] focus:outline-none focus:border-[#1B2A41] transition-colors rounded-lg"
             />
           </div>
 
@@ -173,10 +162,10 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer border rounded-lg ${
+                  className={`px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer border rounded-lg ${
                     isSelected
-                      ? 'bg-black text-white border-black shadow-sm'
-                      : 'bg-neutral-50 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 border-neutral-200 hover:border-neutral-300'
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
+                      : 'bg-white text-[#3B4E5C] hover:text-[#1B2A41] hover:bg-[#E9EEF3] border-[#D5DEE7]'
                   }`}
                 >
                   {cat}
@@ -186,9 +175,9 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
           </div>
 
           {/* Guidelines list */}
-          <div className="space-y-1.5 max-h-[640px] overflow-y-auto pr-1 scrollbar-thin">
+          <div className="space-y-2 max-h-[640px] overflow-y-auto pr-1 scrollbar-thin">
             {filteredGuidelines.length === 0 ? (
-              <div className="p-6 text-center text-xs text-neutral-500">
+              <div className="p-6 text-center text-xs text-[#566A77] bg-white rounded-xl border border-[#D5DEE7]">
                 Aramanızla eşleşen klinik rehber bulunamadı.
               </div>
             ) : (
@@ -202,35 +191,35 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                     onClick={() => {
                       setActiveGuidelineId(guideline.id);
                     }}
-                    className={`w-full text-left p-3 border transition-all cursor-pointer rounded-lg ${
+                    className={`w-full text-left p-3.5 border transition-colors cursor-pointer rounded-xl ${
                       isSelected
-                        ? 'bg-neutral-900 text-white border-neutral-900 shadow-md'
-                        : 'bg-white hover:bg-neutral-100 border-neutral-200 text-neutral-700'
+                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                        : 'bg-white hover:bg-[#E9EEF3]/60 border-[#D5DEE7] text-[#3B4E5C]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <span className={`text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 border font-mono rounded-lg ${
-                            isSelected ? 'bg-neutral-800 text-white border-neutral-700' : 'bg-neutral-100 text-neutral-700 border-neutral-200'
+                          <span className={`text-[10px] uppercase font-semibold tracking-wider px-1.5 py-0.5 border font-mono rounded ${
+                            isSelected ? 'bg-white/10 text-white border-white/20' : 'bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]'
                           }`}>
                             {guideline.category}
                           </span>
                           {bookmarked && (
-                            <BookmarkCheck className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-neutral-600'}`} />
+                            <BookmarkCheck className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`} />
                           )}
                         </div>
-                        <h3 className={`text-xs sm:text-sm font-semibold truncate font-display ${
-                          isSelected ? 'text-white font-bold' : 'text-neutral-900'
+                        <h3 className={`text-sm font-serif font-semibold truncate ${
+                          isSelected ? 'text-white' : 'text-[#1B2A41]'
                         }`}>
                           {guideline.shortTitle}
                         </h3>
-                        <p className={`text-[11px] line-clamp-2 mt-0.5 ${isSelected ? 'text-neutral-300' : 'text-neutral-500'}`}>
+                        <p className={`text-[11px] line-clamp-2 mt-0.5 ${isSelected ? 'text-[#DCE4ED]' : 'text-[#566A77]'}`}>
                           {guideline.sourceReference}
                         </p>
                       </div>
                       <ChevronRight className={`w-4 h-4 shrink-0 mt-1 ${
-                        isSelected ? 'text-white' : 'text-neutral-400'
+                        isSelected ? 'text-white' : 'text-[#566A77]'
                       }`} />
                     </div>
                   </button>
@@ -241,40 +230,40 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
         </div>
 
         {/* Right Column: Active Guideline Details */}
-        <div className="lg:col-span-8 bg-white border border-neutral-200 shadow-xl p-5 sm:p-7 space-y-6 rounded-xl">
+        <div className="lg:col-span-8 bg-white border border-[#D5DEE7] p-6 sm:p-8 space-y-6 rounded-2xl">
           {/* Header & Meta */}
-          <div className="border-b border-neutral-200 pb-5">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 text-xs font-bold bg-neutral-100 text-neutral-800 border border-neutral-300 font-mono rounded-lg">
+          <div className="border-b border-[#D5DEE7] pb-5">
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className="px-2.5 py-0.5 text-xs font-semibold bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono rounded-lg">
                 {activeGuideline.category}
               </span>
-              <span className="px-2.5 py-0.5 text-xs font-mono font-medium bg-neutral-100 text-neutral-700 border border-neutral-200 rounded-lg">
+              <span className="px-2.5 py-0.5 text-xs font-mono font-medium bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] rounded-lg">
                 {activeGuideline.sourceReference}
               </span>
-              <span className="px-2 py-0.5 text-[11px] text-neutral-500 bg-neutral-50 border border-neutral-200 font-mono rounded-lg">
+              <span className="px-2 py-0.5 text-[11px] text-[#566A77] bg-white border border-[#D5DEE7] font-mono rounded-lg">
                 {activeGuideline.lastUpdated}
               </span>
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight font-display">
+            <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
               {activeGuideline.title}
             </h2>
 
-            <p className="text-xs sm:text-sm text-neutral-800 mt-2 leading-relaxed bg-white p-3.5 border border-neutral-200 rounded-lg">
-              <strong className="text-neutral-900">Yönetici Özeti: </strong>
+            <p className="text-xs sm:text-sm text-[#3B4E5C] mt-3 leading-relaxed bg-[#E9EEF3]/60 p-4 border border-[#D5DEE7] rounded-xl">
+              <strong className="text-[#1B2A41]">Yönetici Özeti: </strong>
               {activeGuideline.executiveSummary}
             </p>
           </div>
 
           {/* Sub-tabs Navigation */}
-          <div className="flex border-b border-neutral-200 overflow-x-auto gap-1">
+          <div className="flex border-b border-[#D5DEE7] overflow-x-auto gap-4">
             <button
               type="button"
               onClick={() => setActiveTab('algorithm')}
-              className={`py-2 px-3 text-xs font-bold border-b-2 transition-colors shrink-0 cursor-pointer ${
+              className={`py-3 px-1 text-xs sm:text-sm font-semibold border-b-2 transition-colors shrink-0 cursor-pointer ${
                 activeTab === 'algorithm'
-                  ? 'border-neutral-900 text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-[#1B2A41] text-[#1B2A41]'
+                  : 'border-transparent text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
               <div className="flex items-center gap-1.5">
@@ -286,40 +275,40 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('workup')}
-              className={`py-2 px-3 text-xs font-bold border-b-2 transition-colors shrink-0 cursor-pointer ${
+              className={`py-3 px-1 text-xs sm:text-sm font-semibold border-b-2 transition-colors shrink-0 cursor-pointer ${
                 activeTab === 'workup'
-                  ? 'border-neutral-900 text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-[#1B2A41] text-[#1B2A41]'
+                  : 'border-transparent text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
               <div className="flex items-center gap-1.5">
                 <Stethoscope className="w-3.5 h-3.5" />
-                <span>Tanısal Tetkikler & İlkeler</span>
+                <span>Tanısal Tetkikler &amp; İlkeler</span>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('resistance')}
-              className={`py-2 px-3 text-xs font-bold border-b-2 transition-colors shrink-0 cursor-pointer ${
+              className={`py-3 px-1 text-xs sm:text-sm font-semibold border-b-2 transition-colors shrink-0 cursor-pointer ${
                 activeTab === 'resistance'
-                  ? 'border-neutral-900 text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-[#1B2A41] text-[#1B2A41]'
+                  : 'border-transparent text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
               <div className="flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5" />
-                <span>Direnç Yönetimi & TRD</span>
+                <span>Direnç Yönetimi</span>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('populations')}
-              className={`py-2 px-3 text-xs font-bold border-b-2 transition-colors shrink-0 cursor-pointer ${
+              className={`py-3 px-1 text-xs sm:text-sm font-semibold border-b-2 transition-colors shrink-0 cursor-pointer ${
                 activeTab === 'populations'
-                  ? 'border-neutral-900 text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-[#1B2A41] text-[#1B2A41]'
+                  : 'border-transparent text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
               <div className="flex items-center gap-1.5">
@@ -331,10 +320,10 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('pearls')}
-              className={`py-2 px-3 text-xs font-bold border-b-2 transition-colors shrink-0 cursor-pointer ${
+              className={`py-3 px-1 text-xs sm:text-sm font-semibold border-b-2 transition-colors shrink-0 cursor-pointer ${
                 activeTab === 'pearls'
-                  ? 'border-neutral-900 text-neutral-900 font-bold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+                  ? 'border-[#1B2A41] text-[#1B2A41]'
+                  : 'border-transparent text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
               <div className="flex items-center gap-1.5">
@@ -346,57 +335,57 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
 
           {/* Tab 1: Algorithm Steps */}
           {activeTab === 'algorithm' && (
-            <div className="space-y-6">
+            <div className="space-y-5">
               {activeGuideline.algorithmSteps.map((step) => (
-                <div 
+                <div
                   key={step.stepNumber}
-                  className="border border-neutral-200 bg-white p-5 space-y-4 shadow-lg rounded-xl"
+                  className="border border-[#D5DEE7] bg-[#F7F8F6] p-5 sm:p-6 space-y-4 rounded-2xl"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-neutral-200 pb-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 bg-white text-black font-extrabold flex items-center justify-center text-xs font-mono rounded-lg">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#D5DEE7] pb-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 bg-[#1B2A41] text-white font-semibold flex items-center justify-center text-xs font-mono rounded-lg">
                         {step.stepNumber}
                       </div>
-                      <h3 className="text-sm sm:text-base font-bold text-neutral-900 font-display">
+                      <h3 className="text-base sm:text-lg font-serif font-semibold text-[#0F1C2E]">
                         {step.stepTitle}
                       </h3>
                     </div>
-                    <span className="text-[11px] px-2 py-0.5 font-mono font-bold bg-neutral-100 text-neutral-800 border border-neutral-300 self-start sm:self-auto rounded-lg">
+                    <span className="text-[11px] px-2.5 py-1 font-mono font-semibold bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] self-start sm:self-auto rounded-lg">
                       {step.evidenceGrade}
                     </span>
                   </div>
 
-                  <div className="text-xs text-neutral-700">
-                    <span className="text-neutral-500 font-semibold">Endikasyon: </span>
+                  <div className="text-xs sm:text-[13px] text-[#3B4E5C]">
+                    <span className="text-[#1B2A41] font-semibold">Endikasyon: </span>
                     {step.indication}
                   </div>
 
-                  <div className="p-3 bg-neutral-50 border border-neutral-300 text-xs text-neutral-800 leading-relaxed font-medium rounded-lg">
-                    <strong className="text-neutral-900">Rehber Önerisi: </strong>
+                  <div className="p-3.5 bg-[#E9EEF3] border border-[#D5DEE7] text-xs sm:text-[13px] text-[#0F1C2E] leading-relaxed rounded-xl">
+                    <strong className="text-[#1B2A41]">Rehber Önerisi: </strong>
                     {step.recommendation}
                   </div>
 
                   {/* Options Cards */}
                   <div className="space-y-2.5">
-                    <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider block font-mono">
-                      Önerilen Ajanlar ve Doz Şeması:
+                    <span className="text-[11px] font-semibold text-[#566A77] uppercase tracking-wider block font-mono">
+                      Önerilen Ajanlar ve Doz Şeması
                     </span>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {step.options.map((opt, idx) => (
-                        <div 
+                        <div
                           key={idx}
-                          className="p-3 bg-neutral-50 border border-neutral-200 text-xs space-y-1.5 rounded-lg"
+                          className="p-3.5 bg-white border border-[#D5DEE7] text-xs space-y-1.5 rounded-xl"
                         >
-                          <div className="flex items-center justify-between">
-                            <h4 className="font-bold text-neutral-900 font-display">{opt.name}</h4>
-                            <span className="text-[10px] px-1.5 py-0.5 bg-white text-neutral-500 border border-neutral-200 font-mono rounded-lg">
+                          <div className="flex items-center justify-between gap-2">
+                            <h4 className="font-serif font-semibold text-sm text-[#0F1C2E]">{opt.name}</h4>
+                            <span className="text-[10px] px-2 py-0.5 bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] font-mono rounded">
                               {opt.classType}
                             </span>
                           </div>
-                          <p className="text-[11px] text-neutral-800 font-mono">
+                          <p className="text-xs text-[#0F1C2E] font-mono">
                             {opt.dosageGuide}
                           </p>
-                          <p className="text-[11px] text-neutral-500 leading-normal">
+                          <p className="text-xs text-[#4E616E] leading-relaxed">
                             {opt.clinicalNote}
                           </p>
                         </div>
@@ -405,19 +394,19 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                   </div>
 
                   {/* Duration and Decision Points */}
-                  <div className="pt-2 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                    <div className="flex items-center gap-1.5 text-neutral-500">
-                      <Clock className="w-3.5 h-3.5 text-neutral-800" />
-                      <span>Değişim Öncesi Değerlendirme Süresi: <strong className="text-neutral-800">{step.durationBeforeSwitch}</strong></span>
+                  <div className="pt-3 border-t border-[#D5DEE7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div className="flex items-center gap-1.5 text-[#4E616E]">
+                      <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
+                      <span>Değişim Öncesi Değerlendirme Süresi: <strong className="text-[#1B2A41]">{step.durationBeforeSwitch}</strong></span>
                     </div>
                   </div>
 
                   {step.decisionPoints.length > 0 && (
-                    <div className="bg-neutral-50 p-3 border border-neutral-200 text-xs space-y-1 rounded-lg">
-                      <span className="font-bold text-neutral-500 block mb-1 font-mono">Karar Noktaları & Sonraki Adım:</span>
+                    <div className="bg-[#F7F8F6] p-3.5 border border-[#D5DEE7] text-xs space-y-1.5 rounded-xl">
+                      <span className="font-semibold text-[#1B2A41] block font-mono text-[11px] uppercase">Karar Noktaları &amp; Sonraki Adım</span>
                       {step.decisionPoints.map((dp, dpIdx) => (
-                        <div key={dpIdx} className="flex items-start gap-1.5 text-neutral-700 text-[11px]">
-                          <ArrowRight className="w-3.5 h-3.5 text-neutral-800 shrink-0 mt-0.5" />
+                        <div key={dpIdx} className="flex items-start gap-2 text-[#3B4E5C]">
+                          <ArrowRight className="w-3.5 h-3.5 text-[#1B2A41] shrink-0 mt-0.5" />
                           <span>{dp}</span>
                         </div>
                       ))}
@@ -432,35 +421,35 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
           {activeTab === 'workup' && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-sm font-bold text-neutral-900 uppercase tracking-wider mb-3 flex items-center gap-2 font-mono">
-                  <Stethoscope className="w-4 h-4 text-neutral-800" />
+                <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] mb-3 flex items-center gap-2">
+                  <Stethoscope className="w-4 h-4 text-[#1B2A41]" />
                   <span>Başlangıçta İstenmesi Gereken Rutin Tetkikler</span>
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {activeGuideline.diagnosticWorkup.map((item, idx) => (
-                    <div 
+                    <div
                       key={idx}
-                      className="flex items-start gap-2.5 p-3 bg-white border border-neutral-200 text-xs text-neutral-800 rounded-lg"
+                      className="flex items-start gap-2.5 p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] text-xs sm:text-[13px] text-[#0F1C2E] rounded-xl"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="border-t border-neutral-200 pt-5">
-                <h3 className="text-sm font-bold text-neutral-900 uppercase tracking-wider mb-3 flex items-center gap-2 font-mono">
-                  <BookOpen className="w-4 h-4 text-neutral-800" />
+              <div className="border-t border-[#D5DEE7] pt-5">
+                <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] mb-3 flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#1B2A41]" />
                   <span>Temel Klinik Tedavi İlkeleri</span>
                 </h3>
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {activeGuideline.corePrinciples.map((principle, idx) => (
-                    <div 
+                    <div
                       key={idx}
-                      className="p-3 bg-white border border-neutral-200 text-xs text-neutral-700 flex items-start gap-2 rounded-lg"
+                      className="p-3.5 bg-white border border-[#D5DEE7] text-xs sm:text-sm text-[#3B4E5C] flex items-start gap-3 rounded-xl"
                     >
-                      <span className="w-5 h-5 bg-neutral-100 border border-neutral-300 text-neutral-800 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5 font-mono rounded-lg">
+                      <span className="w-5 h-5 bg-[#E9EEF3] border border-[#D5DEE7] text-[#1B2A41] flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5 font-mono rounded">
                         {idx + 1}
                       </span>
                       <span className="leading-relaxed">{principle}</span>
@@ -474,27 +463,27 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
           {/* Tab 3: Resistance Management */}
           {activeTab === 'resistance' && (
             <div className="space-y-5">
-              <div className="p-4 bg-neutral-50 border border-neutral-300 space-y-2 rounded-lg">
-                <div className="flex items-center gap-2 text-neutral-900 font-bold text-xs uppercase tracking-wider font-mono">
+              <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2 rounded-xl">
+                <div className="flex items-center gap-2 text-[#1B2A41] font-bold text-xs uppercase tracking-wider font-mono">
                   <ShieldAlert className="w-4 h-4" />
                   <span>Tedaviye Direnç Tanımı</span>
                 </div>
-                <p className="text-xs text-neutral-800 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
                   {activeGuideline.treatmentResistance.definition}
                 </p>
               </div>
 
               <div>
-                <h4 className="text-xs font-bold text-neutral-700 uppercase tracking-wider mb-3 font-mono">
-                  Direnç Saptandığında İzlenecek Adımlar:
+                <h4 className="text-xs font-bold text-[#566A77] uppercase tracking-wider mb-3 font-mono">
+                  Direnç Saptandığında İzlenecek Adımlar
                 </h4>
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {activeGuideline.treatmentResistance.nextSteps.map((step, idx) => (
-                    <div 
+                    <div
                       key={idx}
-                      className="p-3 bg-white border border-neutral-200 text-xs text-neutral-800 flex items-start gap-2.5 rounded-lg"
+                      className="p-3.5 bg-white border border-[#D5DEE7] text-xs sm:text-sm text-[#0F1C2E] flex items-start gap-2.5 rounded-xl"
                     >
-                      <ArrowRight className="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" />
+                      <ArrowRight className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
                       <span>{step}</span>
                     </div>
                   ))}
@@ -506,17 +495,17 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
           {/* Tab 4: Special Populations */}
           {activeTab === 'populations' && (
             <div className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {activeGuideline.specialPopulations.map((pop, idx) => (
-                  <div 
+                  <div
                     key={idx}
-                    className="p-4 bg-white border border-neutral-200 space-y-2 rounded-lg"
+                    className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2 rounded-xl"
                   >
                     <div className="flex items-center gap-2">
-                      <AlertTriangle className="w-4 h-4 text-neutral-800" />
-                      <h4 className="text-xs font-bold text-neutral-900 font-display">{pop.population}</h4>
+                      <AlertTriangle className="w-4 h-4 text-[#724e10]" />
+                      <h4 className="text-sm font-serif font-semibold text-[#0F1C2E]">{pop.population}</h4>
                     </div>
-                    <p className="text-xs text-neutral-700 leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed">
                       {pop.recommendation}
                     </p>
                   </div>
@@ -529,12 +518,12 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
           {activeTab === 'pearls' && (
             <div className="space-y-3">
               {activeGuideline.clinicalPearls.map((pearl, idx) => (
-                <div 
+                <div
                   key={idx}
-                  className="p-4 bg-white border border-neutral-200 flex items-start gap-3 rounded-lg"
+                  className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] flex items-start gap-3 rounded-xl"
                 >
-                  <Sparkles className="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" />
-                  <p className="text-xs sm:text-sm text-neutral-800 leading-relaxed font-medium">
+                  <Sparkles className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+                  <p className="text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
                     {pearl}
                   </p>
                 </div>

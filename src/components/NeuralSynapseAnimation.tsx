@@ -40,8 +40,8 @@ export const NeuralSynapseAnimation: React.FC = () => {
     gaba: {
       name: 'GABA',
       role: 'Merkezi Sinir Sisteminin Doğal Freni & Sakinlik',
-      color: '#10b981', // emerald
-      accentBg: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+      color: '#1B2A41', // navy
+      accentBg: 'bg-[#E9EEF3] border-[#D5DEE7] text-[#0F1C2E]',
       description: 'Aşırı uyarılmış sinirleri yatıştırır, kas gerginliğini azaltır ve zihinsel panik dalgalarını dengeler.'
     },
     norepinephrine: {
@@ -105,7 +105,7 @@ export const NeuralSynapseAnimation: React.FC = () => {
           </label>
           <div className="grid grid-cols-3 gap-1.5">
             {[
-              { id: 'normal', label: 'Sağlıklı Denge', icon: <CheckCircle2 className="w-3 h-3 text-emerald-600" /> },
+              { id: 'normal', label: 'Sağlıklı Denge', icon: <CheckCircle2 className="w-3 h-3 text-[#1B2A41]" /> },
               { id: 'depression', label: 'Depresyon & Stres', icon: <ShieldAlert className="w-3 h-3 text-amber-600" /> },
               { id: 'treatment', label: 'Tedavi (SSRI / İlaç)', icon: <TrendingUp className="w-3 h-3 text-blue-600" /> }
             ].map((st) => (
@@ -205,8 +205,8 @@ export const NeuralSynapseAnimation: React.FC = () => {
                 <span className="text-[9px] font-mono text-neutral-400 uppercase">Geri Alım Pompası (SERT):</span>
                 <div className="text-[11px] font-mono font-bold">
                   {simState === 'treatment' ? (
-                    <span className="text-emerald-400 flex items-center justify-end gap-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span className="text-[#C9D4E0] flex items-center justify-end gap-1">
+                      <span className="w-2 h-2 rounded-full bg-[#AAB7C4]" />
                       İlaçla Kapatıldı (Bloke)
                     </span>
                   ) : simState === 'depression' ? (
@@ -263,7 +263,7 @@ export const NeuralSynapseAnimation: React.FC = () => {
 
             <div className="text-[9px] font-mono text-center text-neutral-500">
               {simState === 'treatment' ? (
-                <span className="text-emerald-400 font-bold">
+                <span className="text-[#C9D4E0] font-bold">
                   ✓ İlaç molekülleri geri alımı durdurdu; sinaptik aralıkta bollaşan haberciler reseptörleri canlandırıyor.
                 </span>
               ) : simState === 'depression' ? (

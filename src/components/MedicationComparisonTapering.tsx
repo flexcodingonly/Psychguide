@@ -107,7 +107,7 @@ export const MedicationComparisonTapering: React.FC = () => {
 
   const getBadgeStyle = (level: string) => {
     if (level.includes('Kayıp') || level.includes('Çok Düşük')) {
-      return 'bg-emerald-50 text-emerald-900 border-emerald-300 font-bold';
+      return 'bg-[#E9EEF3] text-[#0F1C2E] border-[#AAB7C4] font-bold';
     }
     if (level.includes('Nötr') || level.includes('Düşük')) {
       return 'bg-neutral-100 text-neutral-800 border-neutral-300';
@@ -121,7 +121,7 @@ export const MedicationComparisonTapering: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="p-5 bg-gradient-to-r from-neutral-900 to-neutral-800 text-white rounded-xl shadow-md border border-neutral-700">
+      <div className="p-5 bg-[#0F1C2E] text-white rounded-xl border border-[#1B2A41]">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-neutral-800 border border-neutral-600 text-[10px] font-mono font-bold uppercase rounded text-neutral-300">
             <Sparkles className="w-3 h-3 text-amber-400" />

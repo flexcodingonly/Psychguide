@@ -1,17 +1,16 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { 
-  Search, 
-  X, 
-  BookOpen, 
-  Compass, 
-  AlertTriangle, 
-  Calculator, 
-  ArrowRight, 
-  Sparkles, 
-  Pill, 
+import {
+  Search,
+  X,
+  BookOpen,
+  Compass,
+  Calculator,
+  ArrowRight,
+  Sparkles,
+  Pill,
   Flame,
   Brain,
-  Filter 
+  Filter
 } from 'lucide-react';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
@@ -27,6 +26,7 @@ interface QuickSearchModalProps {
   onClose: () => void;
   onNavigate: (section: NavSection, targetId?: string) => void;
   onSwitchPortal?: (portal: UserPortalMode) => void;
+  initialQuery?: string;
 }
 
 type SearchCategory = 
@@ -68,9 +68,10 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   isOpen,
   onClose,
   onNavigate,
-  onSwitchPortal
+  onSwitchPortal,
+  initialQuery = ''
 }) => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<SearchCategory>('all');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -78,6 +79,9 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
+      if (initialQuery) {
+        setQuery(initialQuery);
+      }
       setTimeout(() => inputRef.current?.focus(), 50);
       setSelectedIndex(0);
     } else {
@@ -85,7 +89,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       setSelectedCategory('all');
       setSelectedIndex(0);
     }
-  }, [isOpen]);
+  }, [isOpen, initialQuery]);
 
   const normQuery = useMemo(() => normalizeTurkish(query), [query]);
 
@@ -111,7 +115,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           title: d.name,
           subtitle: `${d.category} · DSM: ${d.dsmCode} · ${d.summary.slice(0, 75)}...`,
           badge: d.dsmCode,
-          icon: <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
+          icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             onNavigate('disorders', d.id);
             onClose();
@@ -135,9 +139,11 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           category: 'medications',
           categoryLabel: 'İlaç Monografı',
           title: `${m.genericName} (${m.brandNamesTR.slice(0, 2).join(', ')})`,
-          subtitle: `${m.drugClass} · Başlangıç: ${m.startingDose} · Hedef: ${m.targetDose}`,
+          subtitle: m.isDraft
+            ? `${m.drugClass} · Henüz düzenleniyor`
+            : `${m.drugClass} · Başlangıç: ${m.startingDose} · Hedef: ${m.targetDose}`,
           badge: m.drugClass,
-          icon: <Pill className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             onNavigate('treatments', m.id);
             onClose();
@@ -162,7 +168,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           title: `[${s.code}] ${s.name}`,
           subtitle: `${s.targetCondition} · ${s.questions.length} Soru · Zaman: ${s.timeframe}`,
           badge: s.code,
-          icon: <Calculator className="w-4 h-4 text-amber-600 dark:text-amber-400" />,
+          icon: <Calculator className="w-4 h-4 text-[#724e10]" />,
           action: () => {
             onNavigate('scales', s.id);
             onClose();
@@ -194,9 +200,51 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           title: t.name,
           subtitle: t.desc,
           badge: 'Araç',
-          icon: <Calculator className="w-4 h-4 text-teal-600 dark:text-teal-400" />,
+          icon: <Calculator className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             onNavigate(t.section);
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 4b. Deneysel (Experimental) 3D Lab entries
+    const experimentalItems = [
+      {
+        id: 'exp-interactions',
+        title: 'Deneysel (Experimental): 3D İlaç Etkileşim Ağı',
+        desc: 'Lityum, Klozapin, CYP450 ve QTc ilaç etkileşimlerini 3D uzayda inceleyin'
+      },
+      {
+        id: 'exp-mindmap',
+        title: 'Deneysel (Experimental): 3D Psikiyatrik Zihin Haritası',
+        desc: 'Tanılar, nörobiyoloji/psikodinamik katman ve terapiler arası 3D ağ'
+      },
+      {
+        id: 'exp-synapse',
+        title: 'Deneysel (Experimental): 3D Sinaptik Reseptör Laboratuvarı',
+        desc: 'SERT, 5-HT2A, D2 ve GABA-A reseptör farmakolojisinin 3D simülasyonu'
+      }
+    ];
+    experimentalItems.forEach((exp) => {
+      const match =
+        normalizeTurkish(exp.title).includes(normQuery) ||
+        normalizeTurkish(exp.desc).includes(normQuery) ||
+        normalizeTurkish('experimental 3d deneysel zihin haritasi').includes(normQuery) && normQuery.length >= 2 && (
+          'experimental'.includes(normQuery) || 'deneysel'.includes(normQuery) || '3d'.includes(normQuery) || 'zihin'.includes(normQuery)
+        );
+      if (match) {
+        items.push({
+          id: exp.id,
+          category: 'tools',
+          categoryLabel: 'Deneysel (3D)',
+          title: exp.title,
+          subtitle: exp.desc,
+          badge: '3D Lab',
+          icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (onSwitchPortal) onSwitchPortal('experimental');
             onClose();
           }
         });
@@ -218,7 +266,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           title: e.title,
           subtitle: `${e.category} · ${(e.quickSummary || '').slice(0, 80)}...`,
           badge: '112 / Acil',
-          icon: <Flame className="w-4 h-4 text-rose-600 dark:text-rose-400" />,
+          icon: <Flame className="w-4 h-4 text-[#8c2d29]" />,
           action: () => {
             onNavigate('emergency');
             onClose();
@@ -276,7 +324,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           title: p.title,
           subtitle: `${p.cat} · Kuramsal ve Pratik Psikanalitik İçgörü`,
           badge: 'Psikodinamik',
-          icon: <Brain className="w-4 h-4 text-purple-600 dark:text-purple-400" />,
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             if (onSwitchPortal) onSwitchPortal('psychodynamic');
             onClose();
@@ -334,19 +382,19 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
 
   return (
     <div 
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-start justify-center pt-8 sm:pt-16 px-3 sm:px-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#0F1C2E]/40 backdrop-blur-xs flex items-start justify-center pt-8 sm:pt-16 px-3 sm:px-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="global-search-title"
     >
       <div 
-        className="w-full max-w-2xl bg-white dark:bg-[#111215] shadow-2xl border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 flex flex-col max-h-[85vh] rounded-2xl overflow-hidden my-auto"
+        className="w-full max-w-2xl bg-[#F7F8F6] shadow-xl border border-[#D5DEE7] text-[#0F1C2E] flex flex-col max-h-[85vh] rounded-2xl overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="p-3.5 sm:p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111215] flex items-center gap-3">
-          <Search className="w-5 h-5 text-neutral-500 dark:text-neutral-400 shrink-0" />
+        <div className="p-3.5 sm:p-4 border-b border-[#D5DEE7] bg-white flex items-center gap-3">
+          <Search className="w-5 h-5 text-[#1B2A41] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -357,26 +405,26 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            className="flex-1 bg-transparent border-none text-neutral-900 dark:text-white placeholder-neutral-400 text-sm sm:text-base focus:outline-none font-sans"
+            className="flex-1 bg-transparent border-none text-[#0F1C2E] placeholder-[#5E6E7E] text-sm sm:text-base focus:outline-none font-sans"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="p-1.5 text-neutral-400 hover:text-black dark:hover:text-white rounded-lg cursor-pointer min-w-[32px] min-h-[32px] flex items-center justify-center"
+              className="p-1.5 text-[#566A77] hover:text-[#1B2A41] rounded-lg cursor-pointer min-w-[32px] min-h-[32px] flex items-center justify-center"
               aria-label="Aramayı Temizle"
             >
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded">
+          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono text-[#566A77] bg-[#F7F8F6] border border-[#D5DEE7] rounded">
             ESC
           </kbd>
         </div>
 
         {/* Category Filters Bar */}
-        <div className="px-3.5 py-2 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/70 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-          <span className="text-[10px] font-mono uppercase text-neutral-500 dark:text-neutral-400 mr-1 flex items-center gap-1 font-semibold shrink-0">
+        <div className="px-3.5 py-2 border-b border-[#D5DEE7] bg-[#F7F8F6] flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <span className="text-[10px] font-mono uppercase text-[#566A77] mr-1 flex items-center gap-1 font-semibold shrink-0">
             <Filter className="w-3 h-3" />
             <span>Filtre:</span>
           </span>
@@ -399,8 +447,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               }}
               className={`min-h-[32px] px-2.5 py-1 text-xs font-medium transition-all whitespace-nowrap cursor-pointer rounded-lg border shrink-0 ${
                 selectedCategory === cat.id
-                  ? 'bg-neutral-900 dark:bg-white border-neutral-900 dark:border-white text-white dark:text-neutral-950 shadow-2xs font-semibold'
-                  : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white border-neutral-200 dark:border-neutral-700'
+                  ? 'bg-[#1B2A41] border-[#1B2A41] text-white font-semibold'
+                  : 'bg-white text-[#4E616E] hover:text-[#1B2A41] border-[#D5DEE7]'
               }`}
             >
               {cat.label}
@@ -415,13 +463,13 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         >
           {!query ? (
             <div className="py-8 text-center space-y-3">
-              <div className="w-10 h-10 bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-xl flex items-center justify-center mx-auto shadow-2xs">
-                <Sparkles className="w-5 h-5 text-neutral-600 dark:text-neutral-400" />
+              <div className="w-10 h-10 bg-[#E9EEF3] text-[#1B2A41] rounded-xl flex items-center justify-center mx-auto">
+                <Sparkles className="w-5 h-5" />
               </div>
-              <p className="text-sm font-semibold text-neutral-900 dark:text-white font-display">
-                Akademik Psikiyatri ve Klinik Başvuru Arama Motoru
+              <p className="text-sm font-semibold text-[#0F1C2E] font-serif">
+                Klinik Psikiyatri Arama
               </p>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs text-[#4E616E] max-w-sm mx-auto leading-relaxed">
                 İlaç adları, tanı kriterleri, psikometrik ölçekler, acil kriz protokolleri veya psikodinamik kavramları hızla arayın.
               </p>
               <div className="pt-2 flex flex-wrap justify-center gap-1.5 max-w-md mx-auto">
@@ -430,7 +478,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                     key={tag}
                     type="button"
                     onClick={() => setQuery(tag)}
-                    className="min-h-[32px] text-xs px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white border border-neutral-200 dark:border-neutral-700 transition-all cursor-pointer rounded-lg"
+                    className="min-h-[32px] text-xs px-2.5 py-1 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] transition-all cursor-pointer rounded-lg"
                   >
                     {tag}
                   </button>
@@ -438,8 +486,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               </div>
             </div>
           ) : filteredResults.length === 0 ? (
-            <div className="py-12 text-center text-xs text-neutral-500 dark:text-neutral-400 space-y-1">
-              <p className="font-semibold text-sm text-neutral-800 dark:text-neutral-200">Sonuç Bulunamadı</p>
+            <div className="py-12 text-center text-xs text-[#4E616E] space-y-1">
+              <p className="font-semibold text-sm text-[#0F1C2E]">Sonuç Bulunamadı</p>
               <p>&quot;{query}&quot; ile eşleşen bir tanı, ilaç, ölçek veya kılavuz bulunamadı. Yazımı kontrol ediniz.</p>
             </div>
           ) : (
@@ -453,35 +501,35 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`w-full text-left p-3 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-3 border ${
                     isSelected
-                      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-xs'
-                      : 'bg-white dark:bg-[#111215] text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-900 border-neutral-200/80 dark:border-neutral-800'
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                      : 'bg-white text-[#0F1C2E] hover:bg-[#E9EEF3] border-[#D5DEE7]'
                   }`}
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <div className={`mt-0.5 p-1.5 rounded-lg shrink-0 ${
                       isSelected 
-                        ? 'bg-neutral-800 dark:bg-neutral-200 text-white dark:text-neutral-950' 
-                        : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300'
+                        ? 'bg-white/15 text-white' 
+                        : 'bg-[#E9EEF3] text-[#1B2A41]'
                     }`}>
                       {item.icon}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className={`text-xs font-semibold truncate ${
-                          isSelected ? 'text-white dark:text-neutral-950' : 'text-neutral-900 dark:text-white'
+                          isSelected ? 'text-white' : 'text-[#0F1C2E]'
                         }`}>
                           {item.title}
                         </span>
-                        <span className={`text-[9px] font-mono uppercase px-1.5 py-0.2 rounded border shrink-0 ${
+                        <span className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border shrink-0 ${
                           isSelected
-                            ? 'bg-neutral-800 dark:bg-neutral-200 border-neutral-700 dark:border-neutral-300 text-neutral-200 dark:text-neutral-900'
-                            : 'bg-neutral-100 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400'
+                            ? 'bg-white/15 border-white/25 text-white'
+                            : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#4E616E]'
                         }`}>
                           {item.categoryLabel}
                         </span>
                       </div>
                       <p className={`text-[11px] truncate mt-0.5 ${
-                        isSelected ? 'text-neutral-300 dark:text-neutral-700' : 'text-neutral-500 dark:text-neutral-400'
+                        isSelected ? 'text-white/80' : 'text-[#4E616E]'
                       }`}>
                         {item.subtitle}
                       </p>
@@ -489,7 +537,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                   </div>
 
                   <ArrowRight className={`w-4 h-4 shrink-0 transition-transform ${
-                    isSelected ? 'translate-x-0.5 text-white dark:text-neutral-950' : 'text-neutral-400'
+                    isSelected ? 'translate-x-0.5 text-white' : 'text-[#566A77]'
                   }`} />
                 </button>
               );
@@ -498,11 +546,11 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         </div>
 
         {/* Footer info strip */}
-        <div className="px-4 py-2 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/70 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
+        <div className="px-4 py-2 border-t border-[#D5DEE7] bg-[#F7F8F6] flex items-center justify-between text-[11px] text-[#566A77]">
           <span>{filteredResults.length} sonuç bulundu</span>
           <div className="hidden sm:flex items-center gap-2">
-            <span>Seçmek için <kbd className="font-mono bg-neutral-200 dark:bg-neutral-800 px-1 rounded">↑</kbd> <kbd className="font-mono bg-neutral-200 dark:bg-neutral-800 px-1 rounded">↓</kbd></span>
-            <span>Açmak için <kbd className="font-mono bg-neutral-200 dark:bg-neutral-800 px-1 rounded">ENTER</kbd></span>
+            <span>Seçmek için <kbd className="font-mono bg-white border border-[#D5DEE7] px-1 rounded">↑</kbd> <kbd className="font-mono bg-white border border-[#D5DEE7] px-1 rounded">↓</kbd></span>
+            <span>Açmak için <kbd className="font-mono bg-white border border-[#D5DEE7] px-1 rounded">ENTER</kbd></span>
           </div>
         </div>
       </div>

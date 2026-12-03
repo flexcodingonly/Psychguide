@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { 
-  Calculator, 
   RotateCcw, 
   Copy, 
   Check, 
@@ -11,12 +10,9 @@ import {
   Layers,
   Filter,
   CheckCircle2,
-  Sparkles,
-  Zap,
   BarChart3
 } from 'lucide-react';
 import { SCALES_DATA, SCALE_CATEGORIES } from '../data/scalesData';
-import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
 import { copyToClipboard } from '../utils/clipboard';
 
 interface ScalesViewProps {
@@ -195,65 +191,38 @@ interface SubscaleData {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4">
-      {/* Compact Top Banner */}
-      <div className="border border-neutral-200/80 bg-white/95 backdrop-blur-xs px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-2xs flex flex-col gap-2.5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-7 h-7 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0 border border-neutral-200/70">
-              <Calculator className="w-3.5 h-3.5 text-neutral-900" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">Bölüm 3</span>
-                <span className="text-neutral-300">•</span>
-                <h2 className="text-sm sm:text-base font-bold text-neutral-900 tracking-tight">
-                  Psikometrik & Klinik Derecelendirme Ölçekleri
-                </h2>
-              </div>
-              <p className="text-[11px] text-neutral-500 line-clamp-1 max-w-2xl leading-normal">
-                {SCALES_DATA.length} Ölçek: PHQ-9, GAD-7, MADRS, HAM-D, PANSS, Y-BOCS, MoCA, BFCRS ve tam skorlama.
-              </p>
-            </div>
-          </div>
-          <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-            <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600 text-[11px] font-medium border border-neutral-200/80">
-              {SCALES_DATA.length} Standart Ölçek
-            </span>
-          </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 pb-24 lg:pb-8">
+      {/* Quick Search Bar */}
+      <div className="border border-[#D5DEE7] bg-white px-4 py-3 rounded-2xl flex items-center gap-2.5">
+        <div className="relative flex-1">
+          <Search className="w-4 h-4 text-[#566A77] absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Ölçek adı, kod (örn: BFCRS, MADRS, HAM-D, PANSS, Y-BOCS, CAPS, AUDIT, MMSE), hastalık veya anahtar kelime ara..."
+            className="w-full pl-9 pr-4 py-2.5 bg-[#F7F8F6] border border-[#d6dedb] text-xs sm:text-sm text-[#0F1C2E] placeholder-[#5E6E7E] rounded-xl focus:outline-none focus:border-[#1B2A41] transition-colors"
+          />
         </div>
-
-        {/* Quick Search Bar */}
-        <div className="flex items-center gap-2 pt-1 border-t border-neutral-100">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Ölçek adı, kod (örn: BFCRS, MADRS, HAM-D, PANSS, Y-BOCS, CAPS, AUDIT, MMSE), hastalık veya anahtar kelime ara..."
-              className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-300 text-xs text-neutral-900 placeholder-neutral-400 rounded-lg focus:outline-none focus:border-neutral-900 transition-colors"
-            />
-          </div>
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="px-3 py-2 text-xs font-mono text-neutral-500 hover:text-neutral-900 bg-neutral-100 border border-neutral-300 rounded-lg"
-            >
-              Temizle
-            </button>
-          )}
-        </div>
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            className="px-3.5 py-2.5 text-xs font-medium text-[#3B4E5C] hover:text-[#1B2A41] bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl cursor-pointer transition-colors"
+          >
+            Temizle
+          </button>
+        )}
       </div>
 
       {/* Category Tabs (Scrollable Bar) */}
       <div className="space-y-2">
-        <div className="flex items-center gap-1.5 text-xs font-mono text-neutral-500 uppercase tracking-wider px-1">
-          <Filter className="w-3.5 h-3.5 text-neutral-800" />
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[#566A77] uppercase tracking-wider px-1">
+          <Filter className="w-3.5 h-3.5 text-[#1B2A41]" />
           <span>Kategorik Filtreler</span>
         </div>
 
-        <div className="flex space-x-1.5 overflow-x-auto bg-white p-2 border border-neutral-200 scrollbar-none rounded-lg touch-pan-x">
+        <div className="flex space-x-1.5 overflow-x-auto bg-[#F7F8F6] p-1.5 border border-[#D5DEE7] scrollbar-none rounded-xl touch-pan-x">
           {SCALE_CATEGORIES.map(cat => {
             const count = categoryCounts[cat.id] || 0;
             const isSelected = selectedCategory === cat.id;
@@ -262,15 +231,15 @@ interface SubscaleData {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border rounded-lg shrink-0 select-none ${
+                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border rounded-lg shrink-0 select-none ${
                   isSelected
-                    ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                    : 'bg-neutral-50 border-neutral-200 text-neutral-700 hover:text-black hover:bg-neutral-100 hover:border-neutral-300'
+                    ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                    : 'bg-transparent border-transparent text-[#3B4E5C] hover:text-[#1B2A41] hover:bg-white/80'
                 }`}
               >
                 <span>{cat.shortLabel}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                  isSelected ? 'bg-neutral-800 text-white' : 'bg-neutral-200 text-neutral-800'
+                <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono tabular-nums ${
+                  isSelected ? 'bg-white/15 text-white' : 'bg-[#D5DEE7] text-[#0F1C2E]'
                 }`}>
                   {count}
                 </span>
@@ -281,18 +250,18 @@ interface SubscaleData {
       </div>
 
       {/* Scale Selector Horizontal Buttons */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs text-neutral-500 px-1 font-mono">
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-xs text-[#566A77] px-1 font-mono">
           <span className="flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-neutral-800" />
+            <Layers className="w-3.5 h-3.5 text-[#1B2A41]" />
             <span>Listelenen Ölçekler ({filteredScales.length})</span>
           </span>
           {searchQuery && (
-            <span className="text-neutral-900 font-semibold text-[11px]">"{searchQuery}" için sonuçlar</span>
+            <span className="text-[#1B2A41] font-semibold text-[11px]">"{searchQuery}" için sonuçlar</span>
           )}
         </div>
 
-        <div className="flex space-x-1.5 overflow-x-auto bg-white p-2 border border-neutral-200 scrollbar-none rounded-lg touch-pan-x">
+        <div className="flex space-x-1.5 overflow-x-auto bg-white p-2 border border-[#D5DEE7] scrollbar-none rounded-xl touch-pan-x">
           {filteredScales.map((scale) => {
             const isActive = scale.id === activeScale.id;
             const hasAnswers = answers[scale.id] && Object.keys(answers[scale.id]).length > 0;
@@ -301,18 +270,22 @@ interface SubscaleData {
                 key={scale.id}
                 type="button"
                 onClick={() => setActiveScaleId(scale.id)}
-                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border rounded-lg shrink-0 select-none ${
+                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border rounded-lg shrink-0 select-none ${
                   isActive
-                    ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
+                    ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
                     : hasAnswers
-                    ? 'text-neutral-900 bg-neutral-100 border-neutral-400 font-bold'
-                    : 'text-neutral-600 hover:text-black hover:bg-neutral-100 bg-neutral-50 border-neutral-200 hover:border-neutral-300'
+                    ? 'text-[#1B2A41] bg-[#E9EEF3] border-[#D5DEE7] font-bold'
+                    : 'text-[#3B4E5C] hover:text-[#1B2A41] hover:bg-[#F7F8F6] bg-[#F7F8F6] border-[#D5DEE7]'
                 }`}
               >
                 <span className="font-mono">{scale.code}</span>
-                <span className="hidden md:inline text-neutral-500 font-normal">({scale.targetCondition.slice(0, 26)}...)</span>
+                <span className={`hidden md:inline font-normal ${isActive ? 'text-white/75' : 'text-[#566A77]'}`}>
+                  ({scale.targetCondition.slice(0, 26)}...)
+                </span>
                 {hasAnswers && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" title="Cevaplandı" />
+                  <span className={`text-[10px] font-mono ${isActive ? 'text-[#cde2da]' : 'text-[#1B2A41]'}`} title="Cevaplandı">
+                    ✓
+                  </span>
                 )}
               </button>
             );
@@ -323,40 +296,40 @@ interface SubscaleData {
       {/* Master Content */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Questions List & Interactive Questionnaire */}
-        <div className="lg:col-span-8 bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 space-y-6 rounded-2xl shadow-2xs transition-colors">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between border-b border-neutral-200 dark:border-neutral-800 pb-4 gap-3">
+        <div className="lg:col-span-8 bg-white border border-[#D5DEE7] p-5 sm:p-6 space-y-6 rounded-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between border-b border-[#D5DEE7] pb-5 gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-white font-display">{activeScale.name}</h2>
-                <span className="text-xs font-mono font-bold px-2 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-lg">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] font-serif">{activeScale.name}</h2>
+                <span className="text-xs font-mono font-bold px-2.5 py-0.5 bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] rounded-md">
                   {activeScale.code}
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 rounded-lg">
+                <span className="text-xs font-mono px-2.5 py-0.5 bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] rounded-md">
                   {activeScale.category}
                 </span>
               </div>
-              <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-1.5 leading-relaxed">{activeScale.description}</p>
+              <p className="text-xs sm:text-sm text-[#3B4E5C] mt-2 leading-relaxed">{activeScale.description}</p>
               
-              <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs font-medium text-neutral-500 dark:text-neutral-400">
+              <div className="flex flex-wrap items-center gap-4 mt-3 text-xs font-medium text-[#566A77]">
                 <div className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
-                  <span>Değerlendirme Penceresi: <strong className="text-neutral-800 dark:text-neutral-200">{activeScale.timeframe}</strong></span>
+                  <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
+                  <span>Değerlendirme Penceresi: <strong className="text-[#0F1C2E]">{activeScale.timeframe}</strong></span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <BarChart3 className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
-                  <span>Hedef: <strong className="text-neutral-800 dark:text-neutral-200">{activeScale.targetCondition}</strong></span>
+                  <BarChart3 className="w-3.5 h-3.5 text-[#1B2A41]" />
+                  <span>Hedef: <strong className="text-[#0F1C2E]">{activeScale.targetCondition}</strong></span>
                 </div>
               </div>
             </div>
 
             {/* Quick Actions & Reset Button */}
             <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-              <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 p-1 rounded-xl">
-                <span className="px-1 text-neutral-400 dark:text-neutral-500">Simüle:</span>
+              <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono text-[#566A77] border border-[#D5DEE7] bg-[#F7F8F6] p-1 rounded-xl">
+                <span className="px-1.5 text-[#566A77]">Simüle:</span>
                 <button
                   type="button"
                   onClick={() => handleSimulateCase('min')}
-                  className="px-2 py-0.5 hover:bg-white dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-lg transition-colors cursor-pointer"
+                  className="px-2 py-1 hover:bg-white text-[#0F1C2E] rounded-lg transition-colors cursor-pointer"
                   title="Tümünü Sıfır / Normal doldur"
                 >
                   Min
@@ -364,7 +337,7 @@ interface SubscaleData {
                 <button
                   type="button"
                   onClick={() => handleSimulateCase('mild')}
-                  className="px-2 py-0.5 hover:bg-white dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-lg transition-colors cursor-pointer"
+                  className="px-2 py-1 hover:bg-white text-[#0F1C2E] rounded-lg transition-colors cursor-pointer"
                   title="Orta Düzey doldur"
                 >
                   Orta
@@ -372,7 +345,7 @@ interface SubscaleData {
                 <button
                   type="button"
                   onClick={() => handleSimulateCase('severe')}
-                  className="px-2 py-0.5 hover:bg-white dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-lg transition-colors cursor-pointer"
+                  className="px-2 py-1 hover:bg-white text-[#0F1C2E] rounded-lg transition-colors cursor-pointer"
                   title="Maksimal / Ağır doldur"
                 >
                   Maks
@@ -382,7 +355,7 @@ interface SubscaleData {
               <button
                 type="button"
                 onClick={() => setShowResetModal(true)}
-                className="flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 hover:border-neutral-400 px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-2xs"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#3B4E5C] hover:text-[#1B2A41] bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#D5DEE7] px-3 py-2 rounded-xl transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Sıfırla</span>
@@ -391,22 +364,22 @@ interface SubscaleData {
           </div>
 
           {/* Progress Indicator & Missing Questions Bar */}
-          <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono">
-              <span className="font-bold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
-                <CheckCircle2 className={`w-3.5 h-3.5 ${completionPercentage === 100 ? 'text-emerald-500' : 'text-neutral-400'}`} />
+          <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-mono tabular-nums">
+              <span className="font-bold text-[#0F1C2E] flex items-center gap-1.5">
+                <CheckCircle2 className={`w-4 h-4 ${completionPercentage === 100 ? 'text-[#1B2A41]' : 'text-[#566A77]'}`} />
                 <span>Tamamlanma Durumu: {answeredCount} / {totalQuestionsCount} Soru (%{completionPercentage})</span>
               </span>
-              <span className={`text-[11px] font-bold ${completionPercentage === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
-                {completionPercentage === 100 ? '✓ Tüm Sorular Yanıtlandı' : `${totalQuestionsCount - answeredCount} Soru Bekliyor`}
+              <span className={`text-[11px] font-bold ${completionPercentage === 100 ? 'text-[#1B2A41]' : 'text-[#724e10]'}`}>
+                {completionPercentage === 100 ? 'Tüm Sorular Yanıtlandı' : `${totalQuestionsCount - answeredCount} Soru Bekliyor`}
               </span>
             </div>
 
             {/* Visual Progress Bar */}
-            <div className="w-full h-2 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-[#D5DEE7] rounded-full overflow-hidden">
               <div 
                 className={`h-full transition-all duration-300 ${
-                  completionPercentage === 100 ? 'bg-emerald-600' : 'bg-neutral-900 dark:bg-white'
+                  completionPercentage === 100 ? 'bg-[#1B2A41]' : 'bg-[#1B2A41]'
                 }`}
                 style={{ width: `${completionPercentage}%` }}
               />
@@ -414,10 +387,10 @@ interface SubscaleData {
 
             {/* Unanswered Missing Questions Tags */}
             {unansweredIndices.length > 0 && answeredCount > 0 && (
-              <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400">
-                <span className="font-mono font-bold text-neutral-600 dark:text-neutral-300">Eksik Kalan Maddeler:</span>
+              <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[#566A77]">
+                <span className="font-mono font-bold text-[#3B4E5C]">Eksik Kalan Maddeler:</span>
                 {unansweredIndices.map(num => (
-                  <span key={num} className="px-1.5 py-0.2 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded font-mono font-bold">
+                  <span key={num} className="px-1.5 py-0.5 bg-[#f6ecd6] text-[#724e10] border border-[#e6d5ad] rounded font-mono font-bold">
                     #{num}
                   </span>
                 ))}
@@ -432,21 +405,21 @@ interface SubscaleData {
               return (
                 <div 
                   key={q.id} 
-                  className={`p-4 sm:p-5 border transition-all rounded-xl ${
+                  className={`p-4 sm:p-5 border transition-colors rounded-2xl ${
                     selectedValue !== undefined
-                      ? 'bg-neutral-50/70 dark:bg-neutral-900/40 border-neutral-400 dark:border-neutral-700 shadow-2xs'
-                      : 'bg-white dark:bg-[#111215] border-neutral-200 dark:border-neutral-800'
+                      ? 'bg-[#E9EEF3]/70 border-[#D5DEE7]'
+                      : 'bg-white border-[#D5DEE7]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3 mb-3">
-                    <p className="text-sm font-semibold text-neutral-900 dark:text-white font-display leading-snug">
-                      <span className="text-neutral-500 dark:text-neutral-400 font-mono font-bold mr-1.5">
+                  <div className="flex items-start justify-between gap-3 mb-3.5">
+                    <p className="text-sm font-semibold text-[#0F1C2E] leading-snug">
+                      <span className="text-[#1B2A41] font-mono font-bold mr-1.5 tabular-nums">
                         {q.id}.
                       </span>
                       {q.text}
                     </p>
                     {q.subscale && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-700 shrink-0 rounded-md">
+                      <span className="text-[11px] font-mono px-2 py-0.5 bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] shrink-0 rounded-md">
                         {q.subscale}
                       </span>
                     )}
@@ -461,17 +434,17 @@ interface SubscaleData {
                           key={opt.value}
                           type="button"
                           onClick={() => handleSelectOption(qIdx, opt.value)}
-                          className={`min-h-[44px] p-3 text-xs font-medium border text-left sm:text-center transition-all cursor-pointer rounded-xl flex sm:flex-col items-center justify-between sm:justify-center gap-1 ${
+                          className={`min-h-[44px] p-3 text-xs font-medium border text-left sm:text-center transition-colors cursor-pointer rounded-xl flex sm:flex-col items-center justify-between sm:justify-center gap-1 ${
                             isSelected
-                              ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white font-bold shadow-2xs'
-                              : 'bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700'
+                              ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-bold'
+                              : 'bg-white text-[#0F1C2E] border-[#D5DEE7] hover:bg-[#F7F8F6] hover:border-[#D5DEE7]'
                           }`}
                         >
                           <span className="text-xs leading-tight">{opt.label}</span>
-                          <span className={`text-[10px] font-mono ${
+                          <span className={`text-[10px] font-mono tabular-nums ${
                             isSelected 
-                              ? 'text-neutral-300 dark:text-neutral-700 font-semibold' 
-                              : 'text-neutral-500 dark:text-neutral-400'
+                              ? 'text-white/80 font-semibold' 
+                              : 'text-[#566A77]'
                           }`}>
                             ({opt.value} puan)
                           </span>
@@ -484,47 +457,47 @@ interface SubscaleData {
             })}
           </div>
 
-          <div className="pt-3 text-[11px] text-neutral-500 dark:text-neutral-400 border-t border-neutral-200 dark:border-neutral-800 flex items-center gap-1.5 font-mono">
-            <BookOpen className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
+          <div className="pt-4 text-xs text-[#566A77] border-t border-[#D5DEE7] flex items-center gap-1.5 font-mono">
+            <BookOpen className="w-3.5 h-3.5 text-[#1B2A41]" />
             <span>Referans Kaynak: {activeScale.reference}</span>
           </div>
         </div>
 
         {/* Right Column: Dynamic Score & Interpretation (Desktop Sticky) */}
-        <div className="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
-          <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-5 space-y-5 rounded-2xl shadow-2xs transition-colors">
-            <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300 font-mono">
+        <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div className="bg-white border border-[#D5DEE7] p-5 sm:p-6 space-y-5 rounded-2xl">
+            <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1B2A41] font-mono">
                 Puanlama & Klinik Yorum
               </span>
-              <span className="text-xs font-mono px-2 py-0.5 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white rounded-lg">
+              <span className="text-xs font-mono tabular-nums px-2 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] rounded-md">
                 {answeredCount}/{activeScale.questions.length} Cevaplandı
               </span>
             </div>
 
             {/* Total Score Display */}
-            <div className="p-4 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 text-center space-y-1 rounded-xl">
-              <span className="text-xs font-mono font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Toplam Puan</span>
-              <div className="text-4xl sm:text-5xl font-extrabold text-neutral-900 dark:text-white font-mono tracking-tight">
+            <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] text-center space-y-1.5 rounded-2xl">
+              <span className="text-xs font-mono font-bold text-[#3B4E5C] uppercase tracking-wider">Toplam Puan</span>
+              <div className="text-4xl sm:text-5xl font-extrabold text-[#1B2A41] font-mono tabular-nums tracking-tight">
                 {totalScore}
               </div>
-              <p className="text-xs font-bold text-neutral-800 dark:text-neutral-200">
+              <p className="text-xs sm:text-sm font-bold text-[#0F1C2E]">
                 {matchedRange?.severity || 'Ölçek Dolduruluyor...'}
               </p>
             </div>
 
             {/* Subscale Breakdown (if available) */}
             {Object.keys(subscaleScores).length > 0 && (
-              <div className="p-3 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-2">
-                <span className="text-[11px] font-mono font-bold text-neutral-900 dark:text-white uppercase block">
+              <div className="p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-2">
+                <span className="text-[11px] font-mono font-bold text-[#1B2A41] uppercase block">
                   Alt Ölçek Dağılımı:
                 </span>
                 <div className="space-y-1.5">
                   {Object.entries(subscaleScores).map(([subName, data]: [string, SubscaleData]) => (
                     <div key={subName} className="flex items-center justify-between text-xs">
-                      <span className="text-neutral-500 dark:text-neutral-400">{subName}:</span>
-                      <span className="font-mono font-bold text-neutral-900 dark:text-white">
-                        {data.total} <span className="text-neutral-400 dark:text-neutral-500 font-normal">/ {data.maxPossible}</span>
+                      <span className="text-[#3B4E5C]">{subName}:</span>
+                      <span className="font-mono tabular-nums font-bold text-[#0F1C2E]">
+                        {data.total} <span className="text-[#566A77] font-normal">/ {data.maxPossible}</span>
                       </span>
                     </div>
                   ))}
@@ -534,37 +507,49 @@ interface SubscaleData {
 
             {/* Suicide / Safety Alerts */}
             {phq9Item9Score !== undefined && phq9Item9Score > 0 && (
-              <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-900 text-rose-900 dark:text-rose-200 space-y-1 rounded-xl">
-                <div className="flex items-center gap-1.5 font-bold text-xs text-rose-800 dark:text-rose-300">
-                  <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+              <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] space-y-1.5 rounded-xl">
+                <div className="flex items-center gap-1.5 font-bold text-xs text-[#8c2d29]">
+                  <ShieldAlert className="w-4 h-4 text-[#8c2d29] shrink-0" />
                   <span>ÖZKIYIM RİSKİ ALARMI (9. Madde)</span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-rose-800 dark:text-rose-200">
+                <p className="text-xs leading-relaxed text-[#6b221e]">
                   Hasta kendine zarar verme veya ölüm düşünceleri bildirmiştir (Puan: {phq9Item9Score}). Acil detaylı intihar riski ve güvenlik planı değerlendirmesi zorunludur!
                 </p>
               </div>
             )}
 
             {edsdoItem10Score !== undefined && edsdoItem10Score > 0 && (
-              <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-900 text-rose-900 dark:text-rose-200 space-y-1 rounded-xl">
-                <div className="flex items-center gap-1.5 font-bold text-xs text-rose-800 dark:text-rose-300">
-                  <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+              <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] space-y-1.5 rounded-xl">
+                <div className="flex items-center gap-1.5 font-bold text-xs text-[#8c2d29]">
+                  <ShieldAlert className="w-4 h-4 text-[#8c2d29] shrink-0" />
                   <span>PERİNATAL ACİL GÜVENLİK ALARMI (10. Madde)</span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-rose-800 dark:text-rose-200">
+                <p className="text-xs leading-relaxed text-[#6b221e]">
                   Anne kendine veya bebeğe zarar verme düşünceleri bildirmiştir. Acil psikiyatrik kriz değerlendirmesi şarttır!
                 </p>
               </div>
             )}
 
             {bssSuicideAlert && (
-              <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-900 text-rose-900 dark:text-rose-200 space-y-1 rounded-xl">
-                <div className="flex items-center gap-1.5 font-bold text-xs text-rose-800 dark:text-rose-300">
-                  <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+              <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] space-y-1.5 rounded-xl">
+                <div className="flex items-center gap-1.5 font-bold text-xs text-[#8c2d29]">
+                  <ShieldAlert className="w-4 h-4 text-[#8c2d29] shrink-0" />
                   <span>AKTİF İNTİHAR PLANI / GİRİŞİM RİSKİ</span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-rose-800 dark:text-rose-200">
+                <p className="text-xs leading-relaxed text-[#6b221e]">
                   Hastada aktif yöntem veya hazırlık davranışı bildirilmiştir. 112 / kapalı servis yatışı ve refakat gereklidir!
+                </p>
+              </div>
+            )}
+
+            {bestSelfHarmAlert && (
+              <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] space-y-1.5 rounded-xl">
+                <div className="flex items-center gap-1.5 font-bold text-xs text-[#8c2d29]">
+                  <ShieldAlert className="w-4 h-4 text-[#8c2d29] shrink-0" />
+                  <span>KENDİNE ZARAR VERME RİSKİ</span>
+                </div>
+                <p className="text-xs leading-relaxed text-[#6b221e]">
+                  Kendine zarar verme davranışı yüksek puanlanmıştır; kriz güvenlik planı değerlendirilmelidir.
                 </p>
               </div>
             )}
@@ -573,15 +558,15 @@ interface SubscaleData {
             {matchedRange && (
               <div className="space-y-3 text-xs">
                 <div>
-                  <span className="font-bold text-neutral-500 dark:text-neutral-400 block mb-0.5 font-mono text-[10px] uppercase">Klinik Şiddet:</span>
-                  <p className="text-neutral-800 dark:text-neutral-200 leading-relaxed bg-white dark:bg-neutral-900 p-3 border border-neutral-200 dark:border-neutral-800 rounded-xl">
+                  <span className="font-bold text-[#566A77] block mb-1 font-mono text-[10px] uppercase">Klinik Şiddet:</span>
+                  <p className="text-[#0F1C2E] leading-relaxed bg-[#F7F8F6] p-3 border border-[#D5DEE7] rounded-xl">
                     {matchedRange.severity}
                   </p>
                 </div>
 
                 <div>
-                  <span className="font-bold text-neutral-900 dark:text-white block mb-0.5 font-mono text-[10px] uppercase">Kılavuz Tedavi Önerisi:</span>
-                  <p className="text-neutral-800 dark:text-neutral-200 leading-relaxed bg-neutral-50 dark:bg-neutral-900/60 p-3 border border-neutral-300 dark:border-neutral-700 font-medium rounded-xl">
+                  <span className="font-bold text-[#1B2A41] block mb-1 font-mono text-[10px] uppercase">Kılavuz Tedavi Önerisi:</span>
+                  <p className="text-[#0F1C2E] leading-relaxed bg-[#E9EEF3] p-3.5 border border-[#D5DEE7] font-medium rounded-xl">
                     {matchedRange.actionAdvice}
                   </p>
                 </div>
@@ -589,8 +574,8 @@ interface SubscaleData {
             )}
 
             {/* Scoring Thresholds Legend */}
-            <div className="border-t border-neutral-200 dark:border-neutral-800 pt-3">
-              <span className="text-[11px] font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider block mb-2 font-mono">
+            <div className="border-t border-[#D5DEE7] pt-3.5">
+              <span className="text-[11px] font-bold text-[#566A77] uppercase tracking-wider block mb-2 font-mono">
                 Kesme Puanları & Aralıklar:
               </span>
               <div className="space-y-1 max-h-48 overflow-y-auto pr-1">
@@ -599,13 +584,13 @@ interface SubscaleData {
                   return (
                     <div
                       key={idx}
-                      className={`px-2.5 py-1 text-[11px] flex items-center justify-between rounded-lg transition-colors ${
+                      className={`px-3 py-1.5 text-[11px] flex items-center justify-between rounded-lg transition-colors ${
                         isCurrent
-                          ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 font-bold shadow-2xs'
-                          : 'text-neutral-600 dark:text-neutral-400 bg-neutral-50 dark:bg-neutral-900/40'
+                          ? 'bg-[#1B2A41] text-white font-bold'
+                          : 'text-[#3B4E5C] bg-[#F7F8F6]'
                       }`}
                     >
-                      <span>{range.minScore} - {range.maxScore} Puan:</span>
+                      <span className="font-mono tabular-nums">{range.minScore} - {range.maxScore} Puan:</span>
                       <span className="font-medium truncate max-w-[170px]" title={range.severity}>
                         {range.severity}
                       </span>
@@ -619,11 +604,11 @@ interface SubscaleData {
             <button
               type="button"
               onClick={handleCopyResult}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-neutral-900 dark:bg-white hover:bg-black dark:hover:bg-neutral-100 text-white dark:text-neutral-950 transition-all cursor-pointer rounded-xl shadow-2xs active:scale-95"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-[#1B2A41] hover:bg-[#0F1C2E] text-white transition-colors cursor-pointer rounded-xl"
             >
               {copied ? (
                 <>
-                  <Check className="w-4 h-4 text-white dark:text-neutral-950" />
+                  <Check className="w-4 h-4 text-white" />
                   <span>Klinik Not Olarak Kopyalandı</span>
                 </>
               ) : (
@@ -637,18 +622,15 @@ interface SubscaleData {
         </div>
       </div>
 
-      {/* ========================================================
-          MOBILE FLOATING STICKY SCORE BAR (lg:hidden)
-          Allows clinicians to see the score and tap copy on mobile without scrolling
-          ======================================================== */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#111215]/95 backdrop-blur-md border-t border-neutral-200 dark:border-neutral-800 p-3 shadow-lg flex items-center justify-between gap-3">
+      {/* MOBILE FLOATING STICKY SCORE BAR (lg:hidden) */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#F7F8F6]/95 backdrop-blur-md border-t border-[#D5DEE7] p-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold text-neutral-500 dark:text-neutral-400">Puan:</span>
-            <span className="text-xl font-mono font-black text-neutral-900 dark:text-white">{totalScore}</span>
-            <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400">({answeredCount}/{totalQuestionsCount})</span>
+            <span className="text-xs font-mono font-bold text-[#566A77]">Puan:</span>
+            <span className="text-xl font-mono tabular-nums font-black text-[#0F1C2E]">{totalScore}</span>
+            <span className="text-[10px] font-mono tabular-nums text-[#566A77]">({answeredCount}/{totalQuestionsCount})</span>
           </div>
-          <p className="text-[11px] font-semibold text-neutral-800 dark:text-neutral-200 truncate">
+          <p className="text-[11px] font-semibold text-[#0F1C2E] truncate">
             {matchedRange?.severity || 'Dolduruluyor...'}
           </p>
         </div>
@@ -656,37 +638,35 @@ interface SubscaleData {
         <button
           type="button"
           onClick={handleCopyResult}
-          className="min-h-[44px] px-3.5 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-2xs shrink-0 cursor-pointer active:scale-95"
+          className="min-h-[44px] px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
         >
           {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
           <span>{copied ? 'Kopyalandı' : 'Kopyala'}</span>
         </button>
       </div>
 
-      {/* ========================================================
-          RESET CONFIRMATION MODAL
-          ======================================================== */}
+      {/* RESET CONFIRMATION MODAL */}
       {showResetModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 bg-[#0F1C2E]/30 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-[#D5DEE7] rounded-2xl max-w-sm w-full p-6 space-y-4">
+            <div className="w-10 h-10 rounded-xl bg-[#f6ecd6] text-[#724e10] flex items-center justify-center">
               <RotateCcw className="w-5 h-5" />
             </div>
 
-            <div className="space-y-1">
-              <h3 className="text-base font-bold text-neutral-900 dark:text-white font-display">
+            <div className="space-y-1.5">
+              <h3 className="text-base font-bold text-[#0F1C2E] font-serif">
                 Ölçeği Sıfırlamak İstiyor Musunuz?
               </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              <p className="text-xs text-[#3B4E5C] leading-relaxed">
                 Bu ölçek için işaretlediğiniz tüm yanıtlar temizlenecek ve baştan doldurulacaktır.
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#D5DEE7]">
               <button
                 type="button"
                 onClick={() => setShowResetModal(false)}
-                className="px-3 py-2 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
+                className="px-3.5 py-2 text-xs font-semibold text-[#566A77] hover:text-[#0F1C2E] cursor-pointer"
               >
                 Vazgeç
               </button>
@@ -696,7 +676,7 @@ interface SubscaleData {
                   handleResetScale();
                   setShowResetModal(false);
                 }}
-                className="px-4 py-2 text-xs font-bold bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-xl cursor-pointer shadow-2xs hover:bg-black"
+                className="px-4 py-2 text-xs font-bold bg-[#1B2A41] hover:bg-[#0F1C2E] text-white rounded-xl cursor-pointer transition-colors"
               >
                 Evet, Sıfırla
               </button>

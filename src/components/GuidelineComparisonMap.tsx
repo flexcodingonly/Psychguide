@@ -1,16 +1,8 @@
 import React, { useState } from 'react';
 import { 
   GitCompare, 
-  MapPin, 
-  Compass, 
   CheckCircle2, 
-  AlertCircle, 
-  Globe, 
-  BookOpen, 
-  ShieldCheck, 
-  Sparkles,
-  ChevronRight,
-  ExternalLink
+  AlertCircle
 } from 'lucide-react';
 
 interface GuidelineComparisonData {
@@ -303,48 +295,49 @@ export const GuidelineComparisonMap: React.FC = () => {
   const activeData = COMPARISON_MAP_DATA.find(d => d.disorderId === selectedDisorderId) || COMPARISON_MAP_DATA[0];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Top Banner */}
-      <div className="p-4 sm:p-5 bg-gradient-to-r from-neutral-900 via-neutral-900 to-neutral-800 text-white rounded-2xl shadow-sm space-y-2">
+      <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-              <GitCompare className="w-5 h-5 text-blue-400" />
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[#D5DEE7] text-[#1B2A41] flex items-center justify-center shrink-0">
+              <GitCompare className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#566A77]">
+                <span className="uppercase tracking-wider font-bold text-[#1B2A41]">
                   Hızlı Karşılaştırma Haritası
                 </span>
-                <span className="text-xs text-neutral-400 font-mono hidden sm:inline">•</span>
-                <span className="text-xs text-neutral-300 font-mono hidden sm:inline">CANMAT vs APA vs NICE vs RANZCP</span>
+                <span className="hidden sm:inline">·</span>
+                <span className="hidden sm:inline">CANMAT · APA · NICE · RANZCP</span>
               </div>
-              <h2 className="text-base sm:text-lg font-bold text-white font-display mt-0.5">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0F1C2E] font-serif mt-0.5">
                 Kılavuzlar Arası Karşılaştırma & Konsensüs Haritası
               </h2>
             </div>
           </div>
 
-          <span className="text-xs font-mono px-2.5 py-1 bg-white/10 border border-white/20 rounded-lg text-neutral-300 self-start sm:self-auto">
+          <span className="text-xs font-mono px-3 py-1 bg-white border border-[#D5DEE7] rounded-lg text-[#1B2A41] font-semibold self-start sm:self-auto">
             7 Ana Hastalık Alanı
           </span>
         </div>
 
-        <p className="text-xs text-neutral-300 leading-relaxed max-w-3xl">
+        <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed max-w-3xl">
           Farklı ülkelerin (Kanada, ABD, Birleşik Krallık, Avustralya) önde gelen psikiyatri kılavuzlarının 1. basamak ilaç, psikoterapi, güçlendirme ve kritik nüanslarını tek ekranda karşılaştırın.
         </p>
       </div>
 
       {/* Disease Selector Buttons */}
-      <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none p-1 bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 rounded-xl shadow-2xs">
+      <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none p-1.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
         {COMPARISON_MAP_DATA.map((d) => (
           <button
             key={d.disorderId}
+            type="button"
             onClick={() => setSelectedDisorderId(d.disorderId)}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer whitespace-nowrap active:scale-[0.98] ${
+            className={`px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
               selectedDisorderId === d.disorderId
-                ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs font-bold'
-                : 'bg-neutral-50 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-750'
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-bold'
+                : 'bg-transparent text-[#3B4E5C] border-transparent hover:bg-white/80 hover:text-[#1B2A41]'
             }`}
           >
             {d.disorderName}
@@ -353,201 +346,75 @@ export const GuidelineComparisonMap: React.FC = () => {
       </div>
 
       {/* Consensus & Key Differences Callout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div className="p-3.5 bg-emerald-50/80 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-xl space-y-1">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-300 font-mono uppercase tracking-wider">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span>Kılavuzlar Arası Küresel Uzlaşı (Konsensüs):</span>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="p-4 bg-[#E9EEF3] border border-[#c6ded0] rounded-2xl space-y-1.5">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1B2A41] font-mono uppercase tracking-wider">
+            <CheckCircle2 className="w-4 h-4 text-[#1B2A41] shrink-0" />
+            <span>Kılavuzlar Arası Küresel Uzlaşı (Konsensüs)</span>
           </div>
-          <p className="text-xs text-emerald-950 dark:text-emerald-200 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
             {activeData.consensusSummary}
           </p>
         </div>
 
-        <div className="p-3.5 bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-xl space-y-1">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 font-mono uppercase tracking-wider">
-            <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-            <span>Önemli Ayrışmalar & Nüanslar:</span>
+        <div className="p-4 bg-[#f6ecd6] border border-[#e6d5ad] rounded-2xl space-y-1.5">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#724e10] font-mono uppercase tracking-wider">
+            <AlertCircle className="w-4 h-4 text-[#724e10] shrink-0" />
+            <span>Önemli Ayrışmalar & Nüanslar</span>
           </div>
-          <p className="text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
             {activeData.keyDifferences}
           </p>
         </div>
       </div>
 
       {/* 4-Pillar Comparison Grid (CANMAT vs APA vs NICE vs RANZCP) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {/* 1. CANMAT (Canada) */}
-        <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 rounded-xl space-y-3 shadow-2xs flex flex-col justify-between">
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">🇨🇦</span>
-                <span className="font-bold text-xs text-neutral-900 dark:text-white font-mono uppercase">CANMAT</span>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          { code: 'CANMAT', country: 'Kanada', data: activeData.canmat },
+          { code: 'APA', country: 'ABD', data: activeData.apa },
+          { code: 'NICE', country: 'Birleşik Krallık', data: activeData.nice },
+          { code: 'RANZCP', country: 'Avustralya & YZ', data: activeData.ranzcp }
+        ].map((item) => (
+          <div key={item.code} className="p-5 bg-white border border-[#D5DEE7] rounded-2xl space-y-3.5 flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2.5">
+                <span className="font-bold text-sm text-[#1B2A41] font-mono uppercase">{item.code}</span>
+                <span className="text-[11px] font-mono px-2 py-0.5 bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] rounded-md">
+                  {item.country} · {item.data.year}
+                </span>
               </div>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 rounded">
-                Kanada • {activeData.canmat.year}
-              </span>
+
+              <div className="space-y-2.5 text-xs">
+                <div className="p-3 bg-[#E9EEF3] rounded-xl border border-[#D5DEE7]">
+                  <span className="font-bold text-[#1B2A41] block font-mono text-[10px] uppercase mb-0.5">
+                    1. Basamak İlaç:
+                  </span>
+                  <span className="text-[#0F1C2E] leading-relaxed">{item.data.firstLine}</span>
+                </div>
+
+                <div className="p-3 bg-[#F7F8F6] rounded-xl border border-[#D5DEE7]">
+                  <span className="font-bold text-[#1B2A41] block font-mono text-[10px] uppercase mb-0.5">
+                    Psikoterapi:
+                  </span>
+                  <span className="text-[#3B4E5C] leading-relaxed">{item.data.psychotherapy}</span>
+                </div>
+
+                <div className="p-3 bg-[#F7F8F6] rounded-xl border border-[#D5DEE7]">
+                  <span className="font-bold text-[#1B2A41] block font-mono text-[10px] uppercase mb-0.5">
+                    Augmentasyon:
+                  </span>
+                  <span className="text-[#3B4E5C] leading-relaxed">{item.data.augmentation}</span>
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-2 text-xs">
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-blue-600 dark:text-blue-400 mb-0.5">
-                  1. Basamak İlaç:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.canmat.firstLine}</span>
-              </div>
-
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-emerald-600 dark:text-emerald-400 mb-0.5">
-                  Psikoterapi:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.canmat.psychotherapy}</span>
-              </div>
-
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-purple-600 dark:text-purple-400 mb-0.5">
-                  Augmentasyon:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.canmat.augmentation}</span>
-              </div>
+            <div className="pt-2.5 border-t border-[#D5DEE7] text-xs text-[#3B4E5C] leading-relaxed">
+              <strong className="text-[#1B2A41] font-mono text-[10px] uppercase">Öne Çıkan: </strong>
+              {item.data.specialHighlight}
             </div>
           </div>
-
-          <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400 leading-tight">
-            <strong className="text-neutral-900 dark:text-white font-mono">Öne Çıkan: </strong>
-            {activeData.canmat.specialHighlight}
-          </div>
-        </div>
-
-        {/* 2. APA (USA) */}
-        <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 rounded-xl space-y-3 shadow-2xs flex flex-col justify-between">
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">🇺🇸</span>
-                <span className="font-bold text-xs text-neutral-900 dark:text-white font-mono uppercase">APA</span>
-              </div>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 rounded">
-                ABD • {activeData.apa.year}
-              </span>
-            </div>
-
-            <div className="space-y-2 text-xs">
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-blue-600 dark:text-blue-400 mb-0.5">
-                  1. Basamak İlaç:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.apa.firstLine}</span>
-              </div>
-
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-emerald-600 dark:text-emerald-400 mb-0.5">
-                  Psikoterapi:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.apa.psychotherapy}</span>
-              </div>
-
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-purple-600 dark:text-purple-400 mb-0.5">
-                  Augmentasyon:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.apa.augmentation}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400 leading-tight">
-            <strong className="text-neutral-900 dark:text-white font-mono">Öne Çıkan: </strong>
-            {activeData.apa.specialHighlight}
-          </div>
-        </div>
-
-        {/* 3. NICE (UK) */}
-        <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 rounded-xl space-y-3 shadow-2xs flex flex-col justify-between">
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">🇬🇧</span>
-                <span className="font-bold text-xs text-neutral-900 dark:text-white font-mono uppercase">NICE</span>
-              </div>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 rounded">
-                Birleşik Krallık • {activeData.nice.year}
-              </span>
-            </div>
-
-            <div className="space-y-2 text-xs">
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-blue-600 dark:text-blue-400 mb-0.5">
-                  1. Basamak İlaç:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.nice.firstLine}</span>
-              </div>
-
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-emerald-600 dark:text-emerald-400 mb-0.5">
-                  Psikoterapi:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.nice.psychotherapy}</span>
-              </div>
-
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-purple-600 dark:text-purple-400 mb-0.5">
-                  Augmentasyon:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.nice.augmentation}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400 leading-tight">
-            <strong className="text-neutral-900 dark:text-white font-mono">Öne Çıkan: </strong>
-            {activeData.nice.specialHighlight}
-          </div>
-        </div>
-
-        {/* 4. RANZCP (AUS, NZ) */}
-        <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 rounded-xl space-y-3 shadow-2xs flex flex-col justify-between">
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">🇦🇺 🇳🇿</span>
-                <span className="font-bold text-xs text-neutral-900 dark:text-white font-mono uppercase">RANZCP</span>
-              </div>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 rounded">
-                Avustralya & YZ • {activeData.ranzcp.year}
-              </span>
-            </div>
-
-            <div className="space-y-2 text-xs">
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-blue-600 dark:text-blue-400 mb-0.5">
-                  1. Basamak İlaç:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.ranzcp.firstLine}</span>
-              </div>
-
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-emerald-600 dark:text-emerald-400 mb-0.5">
-                  Psikoterapi:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.ranzcp.psychotherapy}</span>
-              </div>
-
-              <div className="p-2 bg-neutral-50 dark:bg-neutral-800/60 rounded border border-neutral-200/60 dark:border-neutral-750">
-                <span className="font-bold text-neutral-900 dark:text-white block font-mono text-[10px] uppercase text-purple-600 dark:text-purple-400 mb-0.5">
-                  Augmentasyon:
-                </span>
-                <span className="text-neutral-700 dark:text-neutral-300 leading-snug">{activeData.ranzcp.augmentation}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400 leading-tight">
-            <strong className="text-neutral-900 dark:text-white font-mono">Öne Çıkan: </strong>
-            {activeData.ranzcp.specialHighlight}
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );

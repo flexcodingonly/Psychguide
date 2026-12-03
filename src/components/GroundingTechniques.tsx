@@ -173,8 +173,8 @@ export const GroundingTechniques: React.FC = () => {
               onClick={() => setSelectedTechnique(tech.id)}
               className={`p-3 border rounded-xl text-left transition-all cursor-pointer flex flex-col justify-between space-y-2.5 group relative ${
                 isSelected
-                  ? 'bg-neutral-900 text-white border-neutral-900 shadow-md ring-2 ring-neutral-900 ring-offset-2'
-                  : 'bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-800 hover:border-neutral-300'
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                  : 'bg-white hover:bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:border-[#AAB7C4]'
               }`}
             >
               <div>
@@ -283,7 +283,7 @@ export const GroundingTechniques: React.FC = () => {
                             {st.label}
                           </h4>
                           {isDone && (
-                            <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-bold">
+                            <span className="text-[10px] font-mono text-[#1B2A41] bg-[#E9EEF3] px-1.5 py-0.5 rounded font-bold">
                               Tamamlandı
                             </span>
                           )}
@@ -298,8 +298,8 @@ export const GroundingTechniques: React.FC = () => {
               </div>
 
               {count54321Done === 5 && (
-                <div className="p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-950 text-xs flex items-center gap-3 animate-in fade-in">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
+                <div className="p-4 bg-[#E9EEF3] border border-[#AAB7C4] rounded-xl text-[#0F1C2E] text-xs flex items-center gap-3 animate-in fade-in">
+                  <CheckCircle2 className="w-5 h-5 text-[#1B2A41] shrink-0" />
                   <div>
                     <strong className="font-bold block">Tebrikler! 5 Duyusal Çapa Tamamlandı.</strong>
                     <span>Bedeniniz çevreye yeniden bağlandı. Şimdi burnunuzdan derin bir nefes alıp omuzlarınızı gevşetin.</span>
@@ -395,7 +395,7 @@ export const GroundingTechniques: React.FC = () => {
                 <div
                   className={`w-28 h-28 rounded-2xl flex flex-col items-center justify-center transition-all duration-300 border ${
                     isTappingActive && tapSide === 'left'
-                      ? 'bg-neutral-900 text-white border-neutral-900 scale-105 shadow-md'
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41] scale-105'
                       : 'bg-neutral-50 text-neutral-500 border-neutral-200'
                   }`}
                 >
@@ -409,7 +409,7 @@ export const GroundingTechniques: React.FC = () => {
                 <div
                   className={`w-28 h-28 rounded-2xl flex flex-col items-center justify-center transition-all duration-300 border ${
                     isTappingActive && tapSide === 'right'
-                      ? 'bg-neutral-900 text-white border-neutral-900 scale-105 shadow-md'
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41] scale-105'
                       : 'bg-neutral-50 text-neutral-500 border-neutral-200'
                   }`}
                 >

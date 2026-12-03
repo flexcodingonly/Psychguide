@@ -1,27 +1,47 @@
-import React, { useState } from 'react';
-import { 
-  Heart, 
-  Droplets, 
-  Activity, 
-  Scale, 
-  Clock, 
-  Wine, 
-  TrendingDown, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Info, 
-  Copy, 
-  Check, 
-  RefreshCw,
-  Sparkles
+import React, { useState, useEffect } from 'react';
+import {
+  Heart,
+  Droplets,
+  Activity,
+  Scale,
+  Clock,
+  Wine,
+  TrendingDown,
+  AlertTriangle,
+  CheckCircle2,
+  Info,
+  Copy,
+  Check,
+  Sparkles,
+  BookOpen
 } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
 
-export const ClinicalCalculators: React.FC = () => {
+interface ClinicalCalculatorsProps {
+  requestedCalc?: string;
+}
+
+export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ requestedCalc }) => {
   const [activeCalc, setActiveCalc] = useState<
     'qtc' | 'crcl' | 'lithium' | 'metabolic' | 'benzo_taper' | 'alcohol' | 'response'
   >('qtc');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!requestedCalc) return;
+    const base = requestedCalc.split(':')[0];
+    if (
+      base === 'qtc' ||
+      base === 'crcl' ||
+      base === 'lithium' ||
+      base === 'metabolic' ||
+      base === 'benzo_taper' ||
+      base === 'alcohol' ||
+      base === 'response'
+    ) {
+      setActiveCalc(base);
+    }
+  }, [requestedCalc]);
 
   // ==========================================
   // 1. QTc STATE & CALCULATIONS
@@ -197,25 +217,25 @@ export const ClinicalCalculators: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Compact Calculator Sub-navigation tabs (Wrapped & Fully Visible) */}
-      <div className="bg-white/95 backdrop-blur-xs border border-neutral-200/90 rounded-lg p-1.5 flex flex-wrap items-center gap-1.5 shadow-2xs">
+      {/* Calculator Sub-navigation Tabs */}
+      <div className="bg-white border border-[#D5DEE7] rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto scrollbar-none">
         {[
-          { id: 'qtc', label: '1. QTc (EKG)', icon: <Heart className="w-3.5 h-3.5 text-rose-500" /> },
-          { id: 'crcl', label: '2. CrCl (Böbrek)', icon: <Droplets className="w-3.5 h-3.5 text-blue-500" /> },
-          { id: 'lithium', label: '3. Lityum Dozu', icon: <Activity className="w-3.5 h-3.5 text-amber-500" /> },
-          { id: 'metabolic', label: '4. VKI & Metabolik', icon: <Scale className="w-3.5 h-3.5 text-purple-500" /> },
-          { id: 'benzo_taper', label: '5. Benzo (Ashton)', icon: <Clock className="w-3.5 h-3.5 text-neutral-600" /> },
-          { id: 'alcohol', label: '6. Alkol Riski', icon: <Wine className="w-3.5 h-3.5 text-red-400" /> },
-          { id: 'response', label: '7. Yanıt / Remisyon', icon: <TrendingDown className="w-3.5 h-3.5 text-emerald-500" /> }
+          { id: 'qtc', label: '1. QTc (EKG)', icon: <Heart className="w-3.5 h-3.5" /> },
+          { id: 'crcl', label: '2. CrCl (Böbrek)', icon: <Droplets className="w-3.5 h-3.5" /> },
+          { id: 'lithium', label: '3. Lityum Dozu', icon: <Activity className="w-3.5 h-3.5" /> },
+          { id: 'metabolic', label: '4. VKI & Metabolik', icon: <Scale className="w-3.5 h-3.5" /> },
+          { id: 'benzo_taper', label: '5. Benzo (Ashton)', icon: <Clock className="w-3.5 h-3.5" /> },
+          { id: 'alcohol', label: '6. Alkol Riski', icon: <Wine className="w-3.5 h-3.5" /> },
+          { id: 'response', label: '7. Yanıt / Remisyon', icon: <TrendingDown className="w-3.5 h-3.5" /> }
         ].map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setActiveCalc(item.id as any)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md border transition-all cursor-pointer whitespace-nowrap select-none shadow-2xs ${
+            className={`min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-xl border transition-colors cursor-pointer whitespace-nowrap select-none shrink-0 ${
               activeCalc === item.id
-                ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                : 'bg-neutral-50 hover:bg-neutral-900 text-neutral-700 hover:text-white border-neutral-200 hover:border-neutral-900'
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
+                : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] font-medium hover:text-[#0F1C2E] border-transparent'
             }`}
           >
             {item.icon}
@@ -225,426 +245,419 @@ export const ClinicalCalculators: React.FC = () => {
       </div>
 
       {/* ========================================================
-          1. QTc CALCULATOR (DETAILED WITH SQUARES & DUAL FORMULAS)
+          1. QTc CALCULATOR (INPUTS & RESULT FRONT-AND-CENTER)
           ======================================================== */}
       {activeCalc === 'qtc' && (
-        <div className="space-y-5">
-          <div className="p-5 bg-white border border-neutral-200 shadow-2xl space-y-4 rounded-xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-3">
-              <div className="flex items-center gap-2.5">
-                <Heart className="w-5 h-5 text-neutral-800" />
-                <div>
-                  <h2 className="font-bold text-base text-neutral-900 font-display">
-                    İleri Düzey QTc Hesaplayıcı (Fridericia, Bazett & EKG Kare Sayısı)
-                  </h2>
-                  <p className="text-xs text-neutral-500">
-                    Kardiyoloji & FDA altın standardı <strong>Fridericia (QTcF)</strong> ve klinik rutin <strong>Bazett (QTcB)</strong> formülleri. EKG kağıdındaki küçük/büyük kare sayısıyla doğrudan hesaplama imkanı.
-                  </p>
-                </div>
-              </div>
-
-              {/* Mode Switch Pills */}
-              <div className="flex items-center bg-neutral-50 p-1 border border-neutral-200 rounded-lg">
-                <button
-                  type="button"
-                  onClick={() => setQtInputMode('squares')}
-                  className={`px-3 py-1 text-xs font-bold rounded-lg cursor-pointer transition-colors ${
-                    qtInputMode === 'squares'
-                      ? 'bg-white text-black shadow-sm'
-                      : 'text-neutral-500 hover:text-neutral-900'
-                  }`}
-                >
-                  📐 EKG Kare Sayısından
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQtInputMode('ms')}
-                  className={`px-3 py-1 text-xs font-bold rounded-lg cursor-pointer transition-colors ${
-                    qtInputMode === 'ms'
-                      ? 'bg-white text-black shadow-sm'
-                      : 'text-neutral-500 hover:text-neutral-900'
-                  }`}
-                >
-                  ⏱️ Milisaniye (ms) Girişi
-                </button>
-              </div>
+        <div className="space-y-6">
+          {/* Compact Editorial Header Strip */}
+          <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+                KARDİYAK GÜVENLİLİK &amp; RİSK DEĞERLENDİRMESİ
+              </span>
+              <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
+                QTc Hesaplayıcı
+              </h2>
+              <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed">
+                İlaç güvenliliği, risk değerlendirmesi ve klinik izlemde kullanılmak üzere kalp hızına göre düzeltilmiş QT (QTc) aralığını Fridericia ve Bazett formülleriyle hesaplayın.
+              </p>
             </div>
 
-            {/* Input Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white p-4 border border-neutral-200 rounded-lg">
-              {/* Gender */}
-              <div>
-                <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
-                  Hasta Cinsiyeti
-                </label>
-                <select
-                  value={gender}
-                  onChange={(e) => setGender(e.target.value as any)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none focus:border-neutral-500 rounded-lg"
-                >
-                  <option value="male">Erkek (Eşik: &gt;430/450 ms)</option>
-                  <option value="female">Kadın (Eşik: &gt;450/470 ms)</option>
-                </select>
-              </div>
-
-              {/* Paper speed (for square mode) */}
-              {qtInputMode === 'squares' && (
-                <div>
-                  <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
-                    EKG Kağıt Hızı
-                  </label>
-                  <select
-                    value={paperSpeed}
-                    onChange={(e) => setPaperSpeed(Number(e.target.value) as any)}
-                    className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none focus:border-neutral-500 rounded-lg"
-                  >
-                    <option value={25}>Standart: 25 mm/s (1 kk = 40 ms)</option>
-                    <option value={50}>Hızlı: 50 mm/s (1 kk = 20 ms)</option>
-                  </select>
-                </div>
-              )}
-
-              {/* QT Input: Squares vs MS */}
-              {qtInputMode === 'squares' ? (
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
-                      QT Aralığı (Küçük Kare)
-                    </label>
-                    <span className="text-[10px] font-mono text-neutral-700">={effectiveQt} ms</span>
-                  </div>
-                  <input
-                    type="number"
-                    step="0.5"
-                    min="2"
-                    max="30"
-                    value={qtSmallSquares}
-                    onChange={(e) => setQtSmallSquares(Math.max(1, parseFloat(e.target.value) || 0))}
-                    className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none focus:border-neutral-500 rounded-lg"
-                    placeholder="örn: 10.5"
-                  />
-                  <span className="text-[9px] text-neutral-500">Q başlangıcından T bitişine küçük kare sayısı</span>
-                </div>
-              ) : (
-                <div>
-                  <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
-                    QT Aralığı (ms)
-                  </label>
-                  <input
-                    type="number"
-                    step="10"
-                    min="150"
-                    max="900"
-                    value={qtMsInput}
-                    onChange={(e) => setQtMsInput(Math.max(100, parseFloat(e.target.value) || 0))}
-                    className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none focus:border-neutral-500 rounded-lg"
-                  />
-                </div>
-              )}
-
-              {/* RR Input / Heart Rate */}
-              {qtInputMode === 'squares' ? (
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="text-[10px] font-mono text-neutral-500 uppercase font-bold">
-                      R-R Aralığı / Kalp Hızı
-                    </label>
-                    <span className="text-[10px] font-mono text-neutral-700">={effectiveHr} bpm</span>
-                  </div>
-                  <div className="flex gap-1.5 mb-1">
-                    <select
-                      value={rrInputType}
-                      onChange={(e) => setRrInputType(e.target.value as any)}
-                      className="w-2/5 px-1.5 py-1 bg-neutral-50 border border-neutral-200 text-[10px] font-mono text-neutral-700 focus:outline-none rounded-lg"
-                    >
-                      <option value="large_squares">Büyük Kare</option>
-                      <option value="small_squares">Küçük Kare</option>
-                      <option value="hr">Nabız (KAH)</option>
-                    </select>
-
-                    {rrInputType === 'large_squares' && (
-                      <input
-                        type="number"
-                        step="0.2"
-                        min="1"
-                        max="15"
-                        value={rrLargeSquares}
-                        onChange={(e) => setRrLargeSquares(Math.max(0.5, parseFloat(e.target.value) || 0))}
-                        className="w-3/5 px-2 py-1 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs rounded-lg"
-                        placeholder="örn: 4"
-                      />
-                    )}
-                    {rrInputType === 'small_squares' && (
-                      <input
-                        type="number"
-                        step="1"
-                        min="5"
-                        max="60"
-                        value={rrSmallSquares}
-                        onChange={(e) => setRrSmallSquares(Math.max(3, parseFloat(e.target.value) || 0))}
-                        className="w-3/5 px-2 py-1 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs rounded-lg"
-                        placeholder="örn: 20"
-                      />
-                    )}
-                    {rrInputType === 'hr' && (
-                      <input
-                        type="number"
-                        step="1"
-                        min="30"
-                        max="220"
-                        value={hrInput}
-                        onChange={(e) => setHrInput(Math.max(20, parseFloat(e.target.value) || 0))}
-                        className="w-3/5 px-2 py-1 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs rounded-lg"
-                      />
-                    )}
-                  </div>
-                  <span className="text-[9px] text-neutral-500">
-                    {rrInputType === 'large_squares' ? '300 / Büyük kare = KAH' : rrInputType === 'small_squares' ? '1500 / Küçük kare = KAH' : 'Doğrudan dakikadaki nabız'}
-                  </span>
-                </div>
-              ) : (
-                <div>
-                  <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
-                    Kalp Hızı (KAH / Nabız)
-                  </label>
-                  <input
-                    type="number"
-                    step="1"
-                    min="30"
-                    max="220"
-                    value={hrInput}
-                    onChange={(e) => setHrInput(Math.max(20, parseFloat(e.target.value) || 0))}
-                    className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none focus:border-neutral-500 rounded-lg"
-                  />
-                </div>
-              )}
+            <div className="flex items-center bg-white p-1 border border-[#D5DEE7] rounded-xl self-start lg:self-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => setQtInputMode('squares')}
+                className={`min-h-[38px] px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer transition-colors ${
+                  qtInputMode === 'squares'
+                    ? 'bg-[#1B2A41] text-white font-semibold'
+                    : 'text-[#4E616E] hover:text-[#0F1C2E]'
+                }`}
+              >
+                EKG Kare Sayısından
+              </button>
+              <button
+                type="button"
+                onClick={() => setQtInputMode('ms')}
+                className={`min-h-[38px] px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer transition-colors ${
+                  qtInputMode === 'ms'
+                    ? 'bg-[#1B2A41] text-white font-semibold'
+                    : 'text-[#4E616E] hover:text-[#0F1C2E]'
+                }`}
+              >
+                Milisaniye (ms)
+              </button>
             </div>
+          </div>
 
-            {/* Optional Baseline QTc for Delta Calculation */}
-            <div className="flex flex-wrap items-center gap-3 bg-white p-3 border border-neutral-200 rounded-lg text-xs">
-              <div className="flex items-center gap-1.5 text-neutral-700 font-medium">
-                <Sparkles className="w-3.5 h-3.5 text-neutral-500" />
-                <span>İlaç Öncesi Bazal QTc (Varsa):</span>
-              </div>
-              <input
-                type="number"
-                placeholder="örn: 410 ms"
-                value={baselineQtc}
-                onChange={(e) => setBaselineQtc(e.target.value === '' ? '' : parseFloat(e.target.value))}
-                className="w-28 px-2.5 py-1 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
-              />
-              {deltaQtc !== null && (
-                <div className={`font-mono font-bold flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border ${
-                  deltaQtc >= 60 
-                    ? 'bg-red-50 text-red-800 border-red-300 animate-pulse' 
-                    : deltaQtc >= 30 
-                    ? 'bg-amber-50 text-amber-900 border-amber-300' 
-                    : 'bg-neutral-100 text-neutral-800 border-neutral-200'
-                }`}>
-                  <span>ΔQTc Artışı: +{deltaQtc} ms</span>
-                  {deltaQtc >= 60 && <span>⚠️ KRİTİK ARTIŞ (&gt;60 ms)!</span>}
-                </div>
-              )}
-            </div>
-
-            {/* ========================================================
-                2. BÜYÜK VE BELİRGİN BİRİNCİL SONUÇ (FRIDERICIA - QTcF)
-                ======================================================== */}
-            <div className="p-5 sm:p-6 bg-white dark:bg-[#111215] border-2 border-neutral-900 dark:border-neutral-700 rounded-2xl relative shadow-md space-y-3 transition-colors">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
-                    Birincil Klinik Referans (FDA & Kardiyoloji Altın Standardı)
-                  </span>
-                </div>
-                <span className="px-2.5 py-0.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-[10px] font-mono font-bold uppercase rounded-md shadow-2xs">
-                  Fridericia (QTcF) Formülü
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pt-1">
-                <div>
-                  <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-                    Hesaplanan Düzeltilmiş QTc:
+          {/* 12-Column Editorial Calculator + Side Rail */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* LEFT 8 COLS: Prominent White Inputs + Highlighted Result */}
+            <div className="lg:col-span-8 space-y-6">
+              <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-7 space-y-6">
+                {/* Prominent Live Result Panel at top of workspace */}
+                <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+                      SONUÇ · FRİDERİCİA (QTcF)
+                    </span>
+                    <div className="font-serif font-semibold text-4xl sm:text-[42px] leading-none text-[#0F1C2E] tabular-nums pt-0.5">
+                      {qtcFridericia} <span className="text-lg font-sans font-normal text-[#4E616E]">ms</span>
+                    </div>
+                    <div className="text-xs text-[#4E616E] tabular-nums pt-1">
+                      Ham QT: {effectiveQt} ms · Kalp Hızı: {effectiveHr} atım/dk (RR {rrSeconds.toFixed(2)} sn)
+                    </div>
                   </div>
-                  <div className="text-4xl sm:text-5xl font-mono font-black text-neutral-900 dark:text-white tracking-tight mt-0.5">
-                    {qtcFridericia} <span className="text-lg font-normal text-neutral-500 dark:text-neutral-400">ms</span>
+
+                  <div className="flex-1 space-y-2.5 sm:border-l sm:border-[#D5DEE7] sm:pl-6">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border ${
+                          qtcSeverity === 'danger' || isDeltaDanger
+                            ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
+                            : qtcSeverity === 'prolonged' || qtcSeverity === 'borderline'
+                            ? 'bg-[#f8efe0] text-[#7a4b12] border-[#e7d3ae]'
+                            : 'bg-white text-[#1B2A41] border-[#D5DEE7]'
+                        }`}
+                      >
+                        {qtcSeverity === 'danger' || isDeltaDanger ? (
+                          <>
+                            <AlertTriangle className="w-3.5 h-3.5" />
+                            <span>Kritik Uzamış QTc (&gt;500 ms)</span>
+                          </>
+                        ) : qtcSeverity === 'prolonged' ? (
+                          <>
+                            <AlertTriangle className="w-3.5 h-3.5" />
+                            <span>Uzamış QTc Aralığı</span>
+                          </>
+                        ) : qtcSeverity === 'borderline' ? (
+                          <>
+                            <Info className="w-3.5 h-3.5" />
+                            <span>Sınırda Uzamış</span>
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>Normal Fizyolojik Aralık</span>
+                          </>
+                        )}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const text =
+                            `=== EKG QTc HESAPLAMA RAPORU ===\n` +
+                            `Cinsiyet: ${gender === 'male' ? 'Erkek' : 'Kadın'}\n` +
+                            `Ham QT: ${effectiveQt} ms | Kalp Hızı: ${effectiveHr} bpm (RR: ${rrSeconds.toFixed(2)} sn)\n` +
+                            `Fridericia (QTcF): ${qtcFridericia} ms\n` +
+                            `Bazett (QTcB): ${qtcBazett} ms\n` +
+                            `Framingham (QTcLc): ${qtcFramingham} ms\n` +
+                            `Hodges (QTcH): ${qtcHodges} ms\n` +
+                            (deltaQtc !== null ? `Bazalden Artış (ΔQTc): +${deltaQtc} ms\n` : '') +
+                            `Klinik Değerlendirme: ${qtcSeverity.toUpperCase()}\n` +
+                            `Kaynak: PSİKİYATRİ`;
+                          handleCopy(text, 'qtc');
+                        }}
+                        className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-medium rounded-lg transition-colors cursor-pointer shrink-0"
+                      >
+                        {copiedId === 'qtc' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>{copiedId === 'qtc' ? 'Kopyalandı' : 'Raporu Kopyala'}</span>
+                      </button>
+                    </div>
+
+                    <p className="text-xs text-[#3B4E5C] leading-relaxed">
+                      {qtcSeverity === 'danger' || isDeltaDanger
+                        ? 'QTc >500 ms veya bazalden ≥60 ms artış Torsades de Pointes riskini artırır. Otomatik ilaç kesmek yerine klinik risk-fayda değerlendirmesi, elektrolit (K+, Mg2+) kontrolü ve kardiyoloji konsültasyonu planlanmalıdır.'
+                        : qtcSeverity === 'prolonged'
+                        ? `${gender === 'male' ? 'Erkek eşiği (>450 ms)' : 'Kadın eşiği (>470 ms)'} aşılmıştır. Doz artışı durdurulmalı, eşlik eden QTc uzatıcı ilaçlar ve serum elektrolitleri gözden geçirilmelidir.`
+                        : qtcSeverity === 'borderline'
+                        ? `${gender === 'male' ? 'Erkekler için 430–450 ms' : 'Kadınlar için 450–470 ms'} arası sınırda uzama olarak değerlendirilir; klinik bağlam ve eşlik eden risk faktörleri birlikte incelenmelidir.`
+                        : `${gender === 'male' ? 'Erkek fizyolojik sınırları (≤430 ms)' : 'Kadın fizyolojik sınırları (≤450 ms)'} içindedir. Terapötik izlemle güvenle devam edilebilir.`}
+                    </p>
                   </div>
                 </div>
 
-                <div className="text-left sm:text-right space-y-0.5 font-mono text-xs text-neutral-600 dark:text-neutral-300">
-                  <div>Ölçülen Ham QT: <strong className="text-neutral-900 dark:text-white">{effectiveQt} ms</strong></div>
-                  <div>Kalp Hızı: <strong className="text-neutral-900 dark:text-white">{effectiveHr} bpm</strong> (RR: {rrSeconds.toFixed(2)} sn)</div>
-                  {deltaQtc !== null && (
-                    <div className={deltaQtc >= 60 ? 'text-red-600 dark:text-red-400 font-bold' : ''}>
-                      ΔQTc Artışı: <strong>+{deltaQtc} ms</strong>
+                {/* Parameter Inputs */}
+                <div className="space-y-4">
+                  <div className="border-b border-[#D5DEE7] pb-3">
+                    <h3 className="font-serif font-semibold text-lg text-[#0F1C2E]">
+                      QTc Parametre Girişi
+                    </h3>
+                    <p className="text-xs text-[#4E616E] mt-0.5">
+                      Ölçülen QT aralığı, kalp hızı ve tercihe bağlı bazal QTc değerini girin.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
+                        Hasta Cinsiyeti
+                      </label>
+                      <select
+                        value={gender}
+                        onChange={(e) => setGender(e.target.value as any)}
+                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] text-sm font-medium focus:outline-none focus:bg-white focus:border-[#1B2A41] rounded-xl transition-colors"
+                      >
+                        <option value="male">Erkek (Eşik: &gt;430 / 450 ms)</option>
+                        <option value="female">Kadın (Eşik: &gt;450 / 470 ms)</option>
+                      </select>
+                    </div>
+
+                    {qtInputMode === 'squares' ? (
+                      <div>
+                        <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
+                          EKG Kağıt Hızı
+                        </label>
+                        <select
+                          value={paperSpeed}
+                          onChange={(e) => setPaperSpeed(Number(e.target.value) as any)}
+                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] text-sm font-medium focus:outline-none focus:bg-white focus:border-[#1B2A41] rounded-xl transition-colors"
+                        >
+                          <option value={25}>Standart: 25 mm/s (1 kk = 40 ms)</option>
+                          <option value={50}>Hızlı: 50 mm/s (1 kk = 20 ms)</option>
+                        </select>
+                      </div>
+                    ) : (
+                      <div>
+                        <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
+                          İlaç Öncesi Bazal QTc (Opsiyonel)
+                        </label>
+                        <div className="relative">
+                          <input
+                            type="number"
+                            placeholder="örn: 410"
+                            value={baselineQtc}
+                            onChange={(e) => setBaselineQtc(e.target.value === '' ? '' : parseFloat(e.target.value))}
+                            className="w-full min-h-[44px] px-3.5 py-2.5 pr-12 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#1B2A41] rounded-xl tabular-nums transition-colors"
+                          />
+                          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[#566A77]">ms</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {qtInputMode === 'squares' ? (
+                      <div>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="text-xs font-medium text-[#0F1C2E]">
+                            QT Aralığı (Küçük Kare)
+                          </label>
+                          <span className="text-xs font-mono font-semibold text-[#1B2A41] tabular-nums">
+                            ={effectiveQt} ms
+                          </span>
+                        </div>
+                        <input
+                          type="number"
+                          step="0.5"
+                          min="2"
+                          max="30"
+                          value={qtSmallSquares}
+                          onChange={(e) => setQtSmallSquares(Math.max(1, parseFloat(e.target.value) || 0))}
+                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#1B2A41] rounded-xl tabular-nums transition-colors"
+                          placeholder="örn: 10.5"
+                        />
+                      </div>
+                    ) : (
+                      <div>
+                        <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
+                          QT Aralığı (QT)
+                        </label>
+                        <div className="relative">
+                          <input
+                            type="number"
+                            step="10"
+                            min="150"
+                            max="900"
+                            value={qtMsInput}
+                            onChange={(e) => setQtMsInput(Math.max(100, parseFloat(e.target.value) || 0))}
+                            className="w-full min-h-[44px] px-3.5 py-2.5 pr-12 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#1B2A41] rounded-xl tabular-nums transition-colors"
+                          />
+                          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[#566A77]">ms</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {qtInputMode === 'squares' ? (
+                      <div>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="text-xs font-medium text-[#0F1C2E]">
+                            R-R Aralığı / Kalp Hızı
+                          </label>
+                          <span className="text-xs font-mono font-semibold text-[#1B2A41] tabular-nums">
+                            ={effectiveHr} atım/dk
+                          </span>
+                        </div>
+                        <div className="flex gap-2">
+                          <select
+                            value={rrInputType}
+                            onChange={(e) => setRrInputType(e.target.value as any)}
+                            className="w-2/5 min-h-[44px] px-2.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-xs font-medium text-[#0F1C2E] focus:outline-none focus:bg-white focus:border-[#1B2A41] rounded-xl transition-colors"
+                          >
+                            <option value="large_squares">Büyük Kare</option>
+                            <option value="small_squares">Küçük Kare</option>
+                            <option value="hr">Nabız (atım/dk)</option>
+                          </select>
+                          {rrInputType === 'large_squares' && (
+                            <input
+                              type="number"
+                              step="0.2"
+                              min="1"
+                              max="15"
+                              value={rrLargeSquares}
+                              onChange={(e) => setRrLargeSquares(Math.max(0.5, parseFloat(e.target.value) || 0))}
+                              className="w-3/5 min-h-[44px] px-3 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm rounded-xl tabular-nums focus:outline-none focus:bg-white focus:border-[#1B2A41] transition-colors"
+                            />
+                          )}
+                          {rrInputType === 'small_squares' && (
+                            <input
+                              type="number"
+                              step="1"
+                              min="5"
+                              max="60"
+                              value={rrSmallSquares}
+                              onChange={(e) => setRrSmallSquares(Math.max(3, parseFloat(e.target.value) || 0))}
+                              className="w-3/5 min-h-[44px] px-3 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm rounded-xl tabular-nums focus:outline-none focus:bg-white focus:border-[#1B2A41] transition-colors"
+                            />
+                          )}
+                          {rrInputType === 'hr' && (
+                            <input
+                              type="number"
+                              step="1"
+                              min="30"
+                              max="220"
+                              value={hrInput}
+                              onChange={(e) => setHrInput(Math.max(20, parseFloat(e.target.value) || 0))}
+                              className="w-3/5 min-h-[44px] px-3 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm rounded-xl tabular-nums focus:outline-none focus:bg-white focus:border-[#1B2A41] transition-colors"
+                            />
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
+                          Kalp Hızı
+                        </label>
+                        <div className="relative">
+                          <input
+                            type="number"
+                            step="1"
+                            min="30"
+                            max="220"
+                            value={hrInput}
+                            onChange={(e) => setHrInput(Math.max(20, parseFloat(e.target.value) || 0))}
+                            className="w-full min-h-[44px] px-3.5 py-2.5 pr-16 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm focus:outline-none focus:bg-white focus:border-[#1B2A41] rounded-xl tabular-nums transition-colors"
+                          />
+                          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[#566A77]">atım/dk</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Baseline QTc in square mode */}
+                  {qtInputMode === 'squares' && (
+                    <div className="flex flex-wrap items-center gap-3 bg-[#F7F8F6] p-3.5 border border-[#D5DEE7] rounded-xl text-xs">
+                      <span className="text-[#3B4E5C] font-medium">
+                        İlaç Öncesi Bazal QTc (Varsa):
+                      </span>
+                      <input
+                        type="number"
+                        placeholder="örn: 410 ms"
+                        value={baselineQtc}
+                        onChange={(e) => setBaselineQtc(e.target.value === '' ? '' : parseFloat(e.target.value))}
+                        className="w-28 min-h-[38px] px-3 py-1.5 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs focus:outline-none focus:border-[#1B2A41] rounded-lg tabular-nums"
+                      />
+                      {deltaQtc !== null && (
+                        <span
+                          className={`font-mono font-medium text-xs px-2.5 py-1 rounded-lg border tabular-nums ${
+                            deltaQtc >= 60
+                              ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
+                              : deltaQtc >= 30
+                              ? 'bg-[#f8efe0] text-[#7a4b12] border-[#e7d3ae]'
+                              : 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]'
+                          }`}
+                        >
+                          ΔQTc Artışı: +{deltaQtc} ms {deltaQtc >= 60 ? '(Kritik Artış ≥60 ms)' : ''}
+                        </span>
+                      )}
                     </div>
                   )}
                 </div>
               </div>
 
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pt-2 border-t border-neutral-100 dark:border-neutral-800/80 leading-relaxed">
-                <strong>Neden Fridericia?</strong> Bazett formülü taşikardide (&gt;80 bpm) QTc'yi yanıltıcı biçimde aşırı yüksek, bradikardide (&lt;60 bpm) ise düşük gösterir. Amerikan Kalp Cemiyeti (AHA) ve FDA klinik psikofarmakolojide Fridericia küpkök düzeltmesini önermektedir.
-              </p>
-            </div>
+              {/* Alternative Formulas Comparison & Method */}
+              <div className="space-y-4">
+                <h3 className="font-serif font-semibold text-lg text-[#0F1C2E]">
+                  Hesaplama Yöntemleri ve Karşılaştırma
+                </h3>
 
-            {/* ========================================================
-                3. KLİNİK UYARI VE YORUM BANDI (RENKLİ & AÇIK MESAJ)
-                ======================================================== */}
-            <div className={`p-5 border rounded-2xl transition-all shadow-2xs ${
-              qtcSeverity === 'danger' || isDeltaDanger
-                ? 'bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-900 text-red-900 dark:text-red-200'
-                : qtcSeverity === 'prolonged'
-                ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-900 text-amber-950 dark:text-amber-200'
-                : qtcSeverity === 'borderline'
-                ? 'bg-neutral-100 dark:bg-neutral-800/70 border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-neutral-200'
-                : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-900 text-emerald-950 dark:text-emerald-200'
-            }`}>
-              <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
-                <div className="space-y-1.5 flex-1">
-                  <div className="flex items-center gap-2">
-                    {qtcSeverity === 'danger' || isDeltaDanger ? (
-                      <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 animate-bounce" />
-                    ) : qtcSeverity === 'normal' ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                    ) : (
-                      <Info className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0" />
-                    )}
-                    <span className="font-bold text-sm tracking-wide uppercase font-mono">
-                      {qtcSeverity === 'danger' || isDeltaDanger
-                        ? '🚨 KRİTİK UZAMIŞ QTc / TORSADES DE POINTES (TdP) ACİL RİSKİ'
-                        : qtcSeverity === 'prolonged'
-                        ? '⚠️ UZAMIŞ QTc ARALIĞI (YAKIN İZLEM VE DOZ GÖZDEN GEÇİRME GEREKİR)'
-                        : qtcSeverity === 'borderline'
-                        ? 'SINIRDA (BORDERLINE) QTc ARALIĞI'
-                        : '✅ NORMAL FİZYOLOJİK QTc ARALIĞI'}
-                    </span>
+                <div className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="font-serif text-lg text-[#0F1C2E] shrink-0 sm:border-r sm:border-[#D5DEE7] sm:pr-5">
+                    QTcF = QT / ∛RR
                   </div>
-
-                  <p className="text-xs leading-relaxed opacity-95 pl-7">
-                    {qtcSeverity === 'danger' || isDeltaDanger
-                      ? 'QTc >500 ms veya bazalden >60 ms artış ölümcül polimorfik ventriküler aritmi (Torsades de Pointes) riskini belirgin artırır. Şüpheli psikotrop ilaç (Sitalopram, Essitalopram, Haloperidol, Ziprasidon, Ketiapin) derhal kesilmeli veya dozu yarıya indirilmelidir. Serum K+ (>4.0 mEq/L) ve Mg2+ (>2.0 mg/dL) replasmanı yapılmalı ve ivedi kardiyoloji konsültasyonu istenmelidir.'
-                      : qtcSeverity === 'prolonged'
-                      ? `${gender === 'male' ? 'Erkek için patolojik eşik (>450 ms)' : 'Kadın için patolojik eşik (>470 ms)'} aşılmıştır. Psikotrop ilaç artışları durdurulmalı, haftalık EKG takibi yapılmalı, serum elektrolitleri incelenmeli ve QTc uzatan ek ilaçlar / CYP inhibitörleri (makrolidler, kinolonlar, antiemetikler) kesilmelidir.`
-                      : qtcSeverity === 'borderline'
-                      ? `${gender === 'male' ? 'Erkek için sınır aralıktadır (430-450 ms)' : 'Kadın için sınır aralıktadır (450-470 ms)'}. Yeni bir QTc uzatıcı ajan eklenirken dikkatli olunmalı, hipokalemi/hipomagnezemi ekarte edilmeli ve 2-4 hafta içinde kontrol EKG çekilmelidir.`
-                      : `${gender === 'male' ? 'Erkek fizyolojik sınırlarındadır (≤430 ms)' : 'Kadın fizyolojik sınırlarındadır (≤450 ms)'}. Terapötik dozlarda güvenle devam edilebilir.`}
+                  <p className="text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed">
+                    <strong className="font-medium text-[#0F1C2E]">Fridericia formülü</strong> taşikardide (&gt;80 bpm) Bazett formülünün yol açtığı yapay yüksek değerleri önlediği için AHA ve FDA tarafından psikofarmakolojide önerilen standarttır.
                   </p>
                 </div>
 
-                {/* Copy Clinical Report Button with Feedback */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    const text = `=== EKG QTc HESAPLAMA RAPORU ===\n` +
-                      `Cinsiyet: ${gender === 'male' ? 'Erkek' : 'Kadın'}\n` +
-                      `Ham QT: ${effectiveQt} ms | Kalp Hızı: ${effectiveHr} bpm (RR: ${rrSeconds.toFixed(2)} sn)\n` +
-                      `Fridericia (QTcF) [Altın Standart]: ${qtcFridericia} ms\n` +
-                      `Bazett (QTcB): ${qtcBazett} ms\n` +
-                      `Framingham (QTcLc): ${qtcFramingham} ms\n` +
-                      `Hodges (QTcH): ${qtcHodges} ms\n` +
-                      (deltaQtc !== null ? `Bazalden Artış (ΔQTc): +${deltaQtc} ms\n` : '') +
-                      `Klinik Değerlendirme: ${qtcSeverity.toUpperCase()}\n` +
-                      `Tarih: ${new Date().toLocaleDateString('tr-TR')}\n` +
-                      `Kaynak: PSYCHDS Klinik Psikiyatri Karar Destek`;
-                    handleCopy(text, 'qtc');
-                  }}
-                  className="px-3.5 py-2 bg-white dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white text-xs font-mono font-bold flex items-center gap-1.5 shrink-0 rounded-xl transition-all shadow-2xs cursor-pointer active:scale-95"
-                >
-                  {copiedId === 'qtc' ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedId === 'qtc' ? 'Rapor Kopyalandı!' : 'Raporu Kopyala'}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* ========================================================
-                4. KARŞILAŞTIRMALI ALTERNATİF FORMÜLLER (BAZETT, FRAMINGHAM, HODGES)
-                ======================================================== */}
-            <div className="space-y-2">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Karşılaştırmalı Diğer QTc Formülleri:
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {/* Bazett */}
-                <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
-                  <div className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Bazett (QTcB):</div>
-                  <div className="text-2xl font-mono font-bold text-neutral-800 dark:text-neutral-200">
-                    {qtcBazett} <span className="text-xs font-normal text-neutral-500">ms</span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#D5DEE7] bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="text-xs font-medium text-[#566A77]">Bazett (QT / √RR)</div>
+                    <div className="font-serif font-semibold text-2xl text-[#0F1C2E] tabular-nums">
+                      {qtcBazett} <span className="text-xs font-sans font-normal text-[#566A77]">ms</span>
+                    </div>
                   </div>
-                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400 leading-tight">
-                    Formül: QT / √RR. Rutin pratikte çok kullanılır ancak hızlı nabızda aşırı yüksek çıkartır.
-                  </p>
-                </div>
-
-                {/* Framingham */}
-                <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
-                  <div className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Framingham (QTcLc):</div>
-                  <div className="text-2xl font-mono font-bold text-neutral-800 dark:text-neutral-200">
-                    {qtcFramingham} <span className="text-xs font-normal text-neutral-500">ms</span>
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="text-xs font-medium text-[#566A77]">Framingham (QTcLc)</div>
+                    <div className="font-serif font-semibold text-2xl text-[#0F1C2E] tabular-nums">
+                      {qtcFramingham} <span className="text-xs font-sans font-normal text-[#566A77]">ms</span>
+                    </div>
                   </div>
-                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400 leading-tight">
-                    Doğrusal regresyon: QT + 0.154(1-RR). Kardiyoloji kohortlarında doğrulanmıştır.
-                  </p>
-                </div>
-
-                {/* Hodges */}
-                <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
-                  <div className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Hodges (QTcH):</div>
-                  <div className="text-2xl font-mono font-bold text-neutral-800 dark:text-neutral-200">
-                    {qtcHodges} <span className="text-xs font-normal text-neutral-500">ms</span>
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="text-xs font-medium text-[#566A77]">Hodges (QTcH)</div>
+                    <div className="font-serif font-semibold text-2xl text-[#0F1C2E] tabular-nums">
+                      {qtcHodges} <span className="text-xs font-sans font-normal text-[#566A77]">ms</span>
+                    </div>
                   </div>
-                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400 leading-tight">
-                    Doğrusal formül: QT + 1.75(KAH - 60). Kalp pili ve iletim gecikmelerinde alternatif.
-                  </p>
                 </div>
               </div>
             </div>
 
-            {/* ========================================================
-                5. KATLANABİLİR TEKNİK AÇIKLAMALAR & EKG KARE KILAVUZU
-                ======================================================== */}
-            <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden transition-colors">
-              <button
-                type="button"
-                onClick={() => setTaperSpeed(prev => prev === 'standard' ? 'slow' : 'standard')}
-                className="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-neutral-800 dark:text-neutral-200 hover:text-black dark:hover:text-white cursor-pointer bg-neutral-50 dark:bg-neutral-900"
-              >
-                <span className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
-                  <span>Teknik Kılavuz: EKG Kare Ölçümü, Formül Karşılaştırması & Patolojik Eşikler</span>
-                </span>
-                <span className="text-[11px] font-mono text-neutral-500">
-                  [Detaylar]
-                </span>
-              </button>
+            {/* RIGHT 4 COLS: Editorial Side Rail Cards (clean hairline divisions, zero icon boxes) */}
+            <aside className="lg:col-span-4 space-y-4">
+              <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-3">
+                <h4 className="font-serif font-semibold text-lg text-[#0F1C2E] border-b border-[#D5DEE7] pb-2">
+                  Kısa Yorum ve Klinik Yaklaşım
+                </h4>
+                <ul className="space-y-2 text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed">
+                  <li><strong className="font-medium text-[#0F1C2E]">QTc ≤ 430/450 ms:</strong> Normal fizyolojik aralık.</li>
+                  <li><strong className="font-medium text-[#0F1C2E]">QTc 450–470 ms:</strong> Sınırda uzama; risk faktörleri ve eşlik eden ilaçlar gözden geçirilmeli.</li>
+                  <li><strong className="font-medium text-[#0F1C2E]">QTc &gt; 470 ms:</strong> Uzamış; doz ayarlaması veya kardiyotoksik yükü düşük alternatif düşünülmeli.</li>
+                  <li><strong className="font-medium text-[#8c2d29]">QTc &gt; 500 ms veya Δ ≥ 60 ms:</strong> Torsades de Pointes riski artar; acil değerlendirme gerekir.</li>
+                </ul>
+              </div>
 
-              <div className="p-4 space-y-3 text-xs border-t border-neutral-200 dark:border-neutral-800">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-neutral-700 dark:text-neutral-300 font-mono text-[11px]">
-                  <div className="p-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg">
-                    <span className="text-neutral-500 block text-[10px]">1 KÜÇÜK KARE (1 mm):</span>
-                    <span className="text-neutral-900 dark:text-white font-bold">40 ms (0.04 s)</span>
-                  </div>
-                  <div className="p-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg">
-                    <span className="text-neutral-500 block text-[10px]">1 BÜYÜK KARE (5 mm):</span>
-                    <span className="text-neutral-900 dark:text-white font-bold">200 ms (0.20 s)</span>
-                  </div>
-                  <div className="p-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg">
-                    <span className="text-neutral-500 block text-[10px]">10 KÜÇÜK KARE:</span>
-                    <span className="text-neutral-900 dark:text-white font-bold">400 ms</span>
-                  </div>
-                  <div className="p-2.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-lg">
-                    <span className="text-rose-600 dark:text-rose-400 block text-[10px] font-bold">12.5 KÜÇÜK KARE:</span>
-                    <span className="text-rose-700 dark:text-rose-300 font-bold">500 ms (KRİTİK EŞİK)</span>
-                  </div>
-                </div>
+              <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-3">
+                <h4 className="font-serif font-semibold text-lg text-[#0F1C2E] border-b border-[#D5DEE7] pb-2">
+                  Önemli Risk Faktörleri
+                </h4>
+                <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed list-disc pl-4">
+                  <li>QTc&apos;yi uzatan kombine ajanlar (bazı antipsikotikler, sitalopram/essitalopram yüksek doz, makrolidler)</li>
+                  <li>Elektrolit bozuklukları (hipokalemi, hipomagnezemi, hipokalsemi)</li>
+                  <li>Yapısal kalp hastalığı, bradikardi veya konjenital uzun QT sendromu</li>
+                  <li>Kadın cinsiyet, ileri yaş (&gt;65) ve çoklu risk faktörü birikimi</li>
+                </ul>
+              </div>
 
-                <div className="text-[11px] text-neutral-600 dark:text-neutral-400 space-y-1 leading-relaxed">
-                  <p>• <strong>Eşik Değerler:</strong> Normal Erkek ≤430 ms, Kadın ≤450 ms. Sınırda Erkek 430-450 ms, Kadın 450-470 ms. Uzamış Erkek &gt;450 ms, Kadın &gt;470 ms. Her iki cinsiyette &gt;500 ms veya bazalden &gt;60 ms artış acil risk teşkil eder.</p>
-                  <p>• <strong>Ölçüm Kuralı:</strong> QT aralığı, Q dalgasının ilk sapmasından T dalgasının izoelektrik hatta döndüğü teğet noktasına kadar en uzun görüldüğü derivasyonda (genellikle II veya V5) ölçülmelidir.</p>
+              <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-2.5">
+                <h4 className="font-serif font-semibold text-lg text-[#0F1C2E] border-b border-[#D5DEE7] pb-2">
+                  İlgili Kaynaklar
+                </h4>
+                <div className="text-xs text-[#4E616E] space-y-1.5 leading-relaxed">
+                  <div>CredibleMeds® QT Drug Lists (Güncel Sürüm)</div>
+                  <div>Drew BJ, et al. <em>Circulation</em>. 2010;121:1047–1060.</div>
+                  <div>AHA / ACCF Consensus on TdP Prevention in Hospital Settings.</div>
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       )}
@@ -653,44 +666,67 @@ export const ClinicalCalculators: React.FC = () => {
           2. COCKCROFT-GAULT CrCl & RENAL DRUG DOSING
           ======================================================== */}
       {activeCalc === 'crcl' && (
-        <div className="p-5 bg-white border border-neutral-200 shadow-2xl space-y-4 rounded-xl">
-          <div className="flex items-center gap-2.5 border-b border-neutral-200 pb-3">
-            <Droplets className="w-5 h-5 text-neutral-800" />
+        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="border-b border-[#D5DEE7] pb-4 space-y-1">
+            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+              RENAL FONKSİYON &amp; DOZ AYARLAMA
+            </span>
+            <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+              Kreatinin Klerensi (Cockcroft-Gault) &amp; Psikotrop Böbrek Doz Rehberi
+            </h2>
+            <p className="text-sm text-[#4E616E]">
+              Lityum, gabapentin, pregabalin, paliperidon ve amisülprid gibi böbrekten atılan ajanlar için doz ayarlama kılavuzu.
+            </p>
+          </div>
+
+          <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="font-bold text-base text-neutral-900 font-display">
-                Kreatinin Klerensi (Cockcroft-Gault) & Psikotrop Böbrek Doz Rehberi
-              </h2>
-              <p className="text-xs text-neutral-500">
-                Lityum, Gabapentin, Pregabalin, Paliperidon ve Amisülprid gibi böbrekten atılan ajanlar için doz ayarlama kılavuzu.
-              </p>
+              <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
+                HESAPLANAN KREATİNİN KLERENSİ (CrCl)
+              </div>
+              <div className="text-4xl font-serif font-semibold text-[#0F1C2E] mt-1 tabular-nums">
+                {crcl} <span className="text-lg font-sans font-normal text-[#4E616E]">mL/dk</span>
+              </div>
+            </div>
+            <div className={`px-4 py-2 border text-xs font-medium rounded-lg ${
+              crcl >= 90 ? 'bg-white text-[#1B2A41] border-[#D5DEE7]' :
+              crcl >= 60 ? 'bg-white text-[#0F1C2E] border-[#D5DEE7]' :
+              crcl >= 30 ? 'bg-[#f8efe0] text-[#7a4b12] border-[#e7d3ae]' :
+              'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
+            }`}>
+              {crcl >= 90 ? 'Evre 1: Normal Böbrek Fonksiyonu (≥90 mL/dk)' :
+               crcl >= 60 ? 'Evre 2: Hafif Klerens Azalması (60-89 mL/dk)' :
+               crcl >= 30 ? 'Evre 3: Orta Düzey Yetmezlik (30-59 mL/dk) — Doz Azaltımı Gerekebilir' :
+               crcl >= 15 ? 'Evre 4: Ağır Böbrek Yetmezliği (15-29 mL/dk) — Yüksek Toksisite Riski' :
+               'Evre 5: Son Dönem Renal Yetmezlik (<15 mL/dk)'}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 border border-neutral-200 rounded-lg">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1">
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Yaş (Yıl)</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Yaş (Yıl)</label>
               <input
                 type="number"
                 min="18"
                 max="120"
                 value={cgAge}
                 onChange={(e) => setCgAge(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm focus:outline-none rounded-xl tabular-nums transition-colors"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Ağırlık (kg)</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Ağırlık (kg)</label>
               <input
                 type="number"
                 min="30"
                 max="250"
                 value={cgWeight}
                 onChange={(e) => setCgWeight(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm focus:outline-none rounded-xl tabular-nums transition-colors"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Serum Kreatinin (mg/dL)</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Serum Kreatinin (mg/dL)</label>
               <input
                 type="number"
                 step="0.1"
@@ -698,15 +734,15 @@ export const ClinicalCalculators: React.FC = () => {
                 max="15"
                 value={cgCreatinine}
                 onChange={(e) => setCgCreatinine(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm focus:outline-none rounded-xl tabular-nums transition-colors"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Cinsiyet</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Cinsiyet</label>
               <select
                 value={cgGender}
                 onChange={(e) => setCgGender(e.target.value as any)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] text-sm font-medium focus:outline-none rounded-xl transition-colors"
               >
                 <option value="male">Erkek</option>
                 <option value="female">Kadın (× 0.85)</option>
@@ -714,77 +750,56 @@ export const ClinicalCalculators: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 bg-white border border-neutral-200 rounded-lg flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-mono text-neutral-500">Hesaplanan Kreatinin Klerensi (CrCl):</div>
-              <div className="text-3xl font-mono font-black text-neutral-900 mt-0.5">
-                {crcl} <span className="text-sm font-normal text-neutral-500">mL/dk</span>
-              </div>
-            </div>
-            <div className={`px-4 py-2 border text-xs font-mono font-bold rounded-lg ${
-              crcl >= 90 ? 'bg-emerald-50 text-emerald-800 border-emerald-300' :
-              crcl >= 60 ? 'bg-neutral-100 text-neutral-800 border-neutral-300' :
-              crcl >= 30 ? 'bg-amber-50 text-amber-900 border-amber-300' :
-              'bg-red-50 text-red-900 border-red-300'
-            }`}>
-              {crcl >= 90 ? 'Evre 1: Normal Böbrek Fonksiyonu (≥90 mL/dk)' :
-               crcl >= 60 ? 'Evre 2: Hafif Klerens Azalması (60-89 mL/dk)' :
-               crcl >= 30 ? 'Evre 3: Orta Düzey Yetmezlik (30-59 mL/dk) - Doz Azalt!' :
-               crcl >= 15 ? 'Evre 4: Ağır Böbrek Yetmezliği (15-29 mL/dk) - Yüksek Toksisite!' :
-               'Evre 5: Son Dönem Renal Yetmezlik (<15 mL/dk)'}
-            </div>
-          </div>
-
           {/* Action Table for this CrCl */}
-          <div className="overflow-x-auto bg-white border border-neutral-200 rounded-lg">
-            <table className="min-w-full text-xs text-left divide-y divide-neutral-200">
-              <thead className="bg-neutral-50 text-neutral-700 font-mono font-bold uppercase text-[10px]">
+          <div className="overflow-x-auto bg-white border border-[#D5DEE7] rounded-xl">
+            <table className="min-w-full text-xs sm:text-[13px] text-left divide-y divide-[#D5DEE7]">
+              <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-medium">
                 <tr>
-                  <th className="px-4 py-2.5">İlaç</th>
-                  <th className="px-4 py-2.5">Mevcut CrCl ({crcl} mL/dk) İçin Doz Kararı</th>
-                  <th className="px-4 py-2.5">Kritik Uyarı</th>
+                  <th className="px-4 py-3 font-medium">İlaç</th>
+                  <th className="px-4 py-3 font-medium">Mevcut CrCl ({crcl} mL/dk) İçin Doz Yaklaşımı</th>
+                  <th className="px-4 py-3 font-medium">Klinik Uyarı</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-800 text-neutral-700">
-                <tr className="hover:bg-neutral-100/50">
-                  <td className="px-4 py-2.5 font-bold text-neutral-900">Lityum (Li2CO3)</td>
-                  <td className="px-4 py-2.5 font-mono text-neutral-900">
+              <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C]">
+                <tr className="hover:bg-[#F7F8F6] transition-colors">
+                  <td className="px-4 py-3 font-medium text-[#0F1C2E]">Lityum (Li2CO3)</td>
+                  <td className="px-4 py-3 font-mono text-[#0F1C2E]">
                     {crcl >= 60 ? 'Tam standart doz (kan düzeyi izlemi ile)' :
                      crcl >= 30 ? '%50 - %75 Doz (örn: 600 mg yerine 300-450 mg/gün)' :
                      crcl >= 15 ? '%25 - %50 Doz (yakın kan düzeyi takibi)' :
                      'KONTRENDİKE (Diyaliz hariç verilmemelidir)'}
                   </td>
-                  <td className="px-4 py-2.5 text-neutral-500">NSAİİ, ADEİ ve diüretikler lityum düzeyini toksik seviyeye fırlatır!</td>
+                  <td className="px-4 py-3 text-[#4E616E]">NSAİİ, ADEİ ve tiazid diüretikler lityum düzeyini toksik seviyeye yükseltebilir.</td>
                 </tr>
-                <tr className="hover:bg-neutral-100/50">
-                  <td className="px-4 py-2.5 font-bold text-neutral-900">Gabapentin</td>
-                  <td className="px-4 py-2.5 font-mono text-neutral-900">
+                <tr className="hover:bg-[#F7F8F6] transition-colors">
+                  <td className="px-4 py-3 font-medium text-[#0F1C2E]">Gabapentin</td>
+                  <td className="px-4 py-3 font-mono text-[#0F1C2E]">
                     {crcl >= 60 ? '900 - 3600 mg/gün (3 doza bölünmüş)' :
                      crcl >= 30 ? '400 - 1400 mg/gün (2 doza bölünmüş)' :
                      crcl >= 15 ? '200 - 700 mg/gün (tek doz)' :
                      '100 - 300 mg gün aşırı (diyaliz sonrası ek 100-200 mg)'}
                   </td>
-                  <td className="px-4 py-2.5 text-neutral-500">Doz azaltılmazsa miyoklonus ve ağır sedasyon gelişir.</td>
+                  <td className="px-4 py-3 text-[#4E616E]">Doz azaltılmazsa miyoklonus ve ağır sedasyon gelişebilir.</td>
                 </tr>
-                <tr className="hover:bg-neutral-100/50">
-                  <td className="px-4 py-2.5 font-bold text-neutral-900">Pregabalin</td>
-                  <td className="px-4 py-2.5 font-mono text-neutral-900">
+                <tr className="hover:bg-[#F7F8F6] transition-colors">
+                  <td className="px-4 py-3 font-medium text-[#0F1C2E]">Pregabalin</td>
+                  <td className="px-4 py-3 font-mono text-[#0F1C2E]">
                     {crcl >= 60 ? '150 - 600 mg/gün' :
                      crcl >= 30 ? '75 - 300 mg/gün (%50 azaltım)' :
                      crcl >= 15 ? '25 - 150 mg/gün (%75 azaltım)' :
                      '25 - 75 mg/gün (tek doz)'}
                   </td>
-                  <td className="px-4 py-2.5 text-neutral-500">Tamamen değişmeden böbrekten atılır.</td>
+                  <td className="px-4 py-3 text-[#4E616E]">Tamamen değişmeden böbrekten atılır.</td>
                 </tr>
-                <tr className="hover:bg-neutral-100/50">
-                  <td className="px-4 py-2.5 font-bold text-neutral-900">Paliperidon</td>
-                  <td className="px-4 py-2.5 font-mono text-neutral-900">
+                <tr className="hover:bg-[#F7F8F6] transition-colors">
+                  <td className="px-4 py-3 font-medium text-[#0F1C2E]">Paliperidon</td>
+                  <td className="px-4 py-3 font-mono text-[#0F1C2E]">
                     {crcl >= 80 ? '3 - 12 mg/gün' :
                      crcl >= 50 ? 'Maksimum 6 mg/gün' :
                      crcl >= 30 ? 'Maksimum 3 mg/gün' :
                      'Önerilmez (CrCl <30 mL/dk)'}
                   </td>
-                  <td className="px-4 py-2.5 text-neutral-500">Aktif metabolit böbrekle atılır.</td>
+                  <td className="px-4 py-3 text-[#4E616E]">Aktif metabolit büyük ölçüde böbrekle atılır.</td>
                 </tr>
               </tbody>
             </table>
@@ -796,22 +811,42 @@ export const ClinicalCalculators: React.FC = () => {
           3. LITHIUM DOSE & LEVEL PREDICTOR
           ======================================================== */}
       {activeCalc === 'lithium' && (
-        <div className="p-5 bg-white border border-neutral-200 shadow-2xl space-y-4 rounded-xl">
-          <div className="flex items-center gap-2.5 border-b border-neutral-200 pb-3">
-            <Activity className="w-5 h-5 text-neutral-800" />
+        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="border-b border-[#D5DEE7] pb-4 space-y-1">
+            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+              TERAPÖTİK İLAÇ DÜZEYİ İZLEMİ
+            </span>
+            <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+              Lityum Lineer Farmakokinetik Hedef Doz &amp; Düzey Hesaplayıcı
+            </h2>
+            <p className="text-sm text-[#4E616E]">
+              Lityum doğrusal (lineer) kinetik gösterir. Mevcut kararlı durum düzeyine göre hedef kan düzeyine ulaşmak için gereken yaklaşık günlük dozu öngörür.
+            </p>
+          </div>
+
+          <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="font-bold text-base text-neutral-900 font-display">
-                Lityum Lineer Farmakokinetik Hedef Doz & Düzey Hesaplayıcı
-              </h2>
-              <p className="text-xs text-neutral-500">
-                Lityum düz bir doğrusal (lineer) kinetik gösterir. Mevcut kararlı durum düzeyine göre hedef kan düzeyine ulaşmak için gereken yaklaşık günlük dozu öngörür.
+              <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
+                HEDEFLENEN {liTargetLevel} mEq/L DÜZEYİ İÇİN TAHMİNİ YENİ DOZ
+              </div>
+              <div className="text-4xl font-serif font-semibold text-[#0F1C2E] mt-1 tabular-nums">
+                ≈ {liPredictedDose} <span className="text-lg font-sans font-normal text-[#4E616E]">mg/gün</span>
+              </div>
+              <p className="text-xs text-[#4E616E] mt-1">
+                (Türkiye&apos;de 300 mg kapsül/tabletler halinde bulunur: Yaklaşık {Math.round(liPredictedDose / 300)} × 300 mg/gün)
               </p>
+            </div>
+
+            <div className="sm:text-right space-y-1 text-xs font-mono text-[#3B4E5C]">
+              <div>Akut Mani Hedefi: <span className="font-semibold text-[#0F1C2E]">0.80 – 1.20 mEq/L</span></div>
+              <div>İdame Koruma Hedefi: <span className="font-semibold text-[#0F1C2E]">0.60 – 0.80 mEq/L</span></div>
+              <div className="text-[#8c2d29] font-medium">Toksisite Başlangıcı: &gt; 1.50 mEq/L</div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 border border-neutral-200 rounded-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
                 Mevcut Günlük Doz (mg/gün)
               </label>
               <input
@@ -821,12 +856,12 @@ export const ClinicalCalculators: React.FC = () => {
                 max="2400"
                 value={liCurrentDose}
                 onChange={(e) => setLiCurrentDose(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm focus:outline-none rounded-xl tabular-nums transition-colors"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
-                Ölçülen Serum Düzeyi (mEq/L veya mmol/L)
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
+                Ölçülen Serum Düzeyi (mEq/L)
               </label>
               <input
                 type="number"
@@ -835,42 +870,24 @@ export const ClinicalCalculators: React.FC = () => {
                 max="3.0"
                 value={liCurrentLevel}
                 onChange={(e) => setLiCurrentLevel(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm focus:outline-none rounded-xl tabular-nums transition-colors"
               />
-              <span className="text-[9px] text-neutral-500 block mt-0.5">*Son akşam dozundan tam 12 saat sonra alınan kan</span>
+              <span className="text-[11px] text-[#566A77] block mt-1.5">*Son akşam dozundan tam 12 saat sonra alınan kan</span>
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
                 Hedeflenen Serum Düzeyi
               </label>
               <select
                 value={liTargetLevel}
                 onChange={(e) => setLiTargetLevel(parseFloat(e.target.value))}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] text-sm font-medium focus:outline-none rounded-xl transition-colors"
               >
                 <option value={0.80}>0.80 mEq/L (Akut Mani / Standart İdame)</option>
                 <option value={1.00}>1.00 mEq/L (Dirençli Akut Manik Dönem)</option>
                 <option value={0.65}>0.65 mEq/L (Uzun Dönem İdame / Koruma)</option>
                 <option value={0.50}>0.50 mEq/L (Geriatrik / Hassas Hasta)</option>
               </select>
-            </div>
-          </div>
-
-          <div className="p-4 bg-white border-2 border-white rounded-lg flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-mono text-neutral-500">Hedeflenen {liTargetLevel} mEq/L Düzeyi İçin Önerilen Yeni Doz:</div>
-              <div className="text-3xl font-mono font-black text-neutral-900 mt-1">
-                ≈ {liPredictedDose} <span className="text-sm font-normal text-neutral-500">mg/gün</span>
-              </div>
-              <p className="text-[11px] text-neutral-500 mt-1">
-                (Türkiye'de 300 mg kapsüller/tabletler halinde bulunur: Yaklaşık {Math.round(liPredictedDose / 300)} × 300 mg tablet/gün)
-              </p>
-            </div>
-
-            <div className="text-right space-y-1 text-xs font-mono text-neutral-700">
-              <div>Akut Mani Hedefi: <strong className="text-neutral-900">0.80 - 1.20 mEq/L</strong></div>
-              <div>İdame Koruma Hedefi: <strong className="text-neutral-900">0.60 - 0.80 mEq/L</strong></div>
-              <div className="text-red-700 font-bold">⚠️ Toksisite Başlangıcı: &gt; 1.50 mEq/L</div>
             </div>
           </div>
         </div>
@@ -880,47 +897,68 @@ export const ClinicalCalculators: React.FC = () => {
           4. METABOLIC SYNDROME & BMI (ATP III)
           ======================================================== */}
       {activeCalc === 'metabolic' && (
-        <div className="p-5 bg-white border border-neutral-200 shadow-2xl space-y-4 rounded-xl">
-          <div className="flex items-center gap-2.5 border-b border-neutral-200 pb-3">
-            <Scale className="w-5 h-5 text-neutral-800" />
-            <div>
-              <h2 className="font-bold text-base text-neutral-900 font-display">
-                Vücut Kitle İndeksi (VKI) & Metabolik Sendrom Kriterleri (NCEP ATP III)
-              </h2>
-              <p className="text-xs text-neutral-500">
-                Özellikle Olanzapin ve Klozapin tedavisi alan hastalarda metabolik riskin tespiti ve takibi.
+        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="border-b border-[#D5DEE7] pb-4 space-y-1">
+            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+              KARDİYOMETABOLİK İZLEM
+            </span>
+            <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+              Vücut Kitle İndeksi (VKİ) &amp; Metabolik Sendrom Kriterleri (NCEP ATP III)
+            </h2>
+            <p className="text-sm text-[#4E616E]">
+              Özellikle olanzapin ve klozapin tedavisi alan hastalarda metabolik riskin tespiti ve izlemi.
+            </p>
+          </div>
+
+          <div className={`p-5 border rounded-xl text-xs sm:text-[13px] leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+            hasMetabolicSyndrome ? 'bg-[#fdf3f2] border-[#ebcbc7] text-[#8c2d29]' : 'bg-[#E9EEF3] border-[#D5DEE7] text-[#0F1C2E]'
+          }`}>
+            <div className="space-y-1">
+              <span className="text-[11px] font-medium uppercase tracking-[0.09em] block opacity-85">
+                METABOLİK DEĞERLENDİRME ({metabolicCriteriaCount}/5 KRİTER)
+              </span>
+              <p>
+                {hasMetabolicSyndrome
+                  ? 'METABOLİK SENDROM MEVCUT (≥3 kriter karşılandı). Yüksek metabolik riskli ajanlar (olanzapin, klozapin) açısından dikkatli olunmalı; klinik uygunsa aripiprazol, lurasidon veya ziprasidon gibi metabolik yükü daha düşük alternatifler değerlendirilmelidir.'
+                  : 'Metabolik sendrom tanı kriteri karşılanmadı (<3 kriter). Antipsikotik başlangıcında bazal ve düzenli aralıklı metabolik izlem önerilir.'}
               </p>
+            </div>
+            <div className="shrink-0 sm:border-l sm:border-[#D5DEE7] sm:pl-5">
+              <span className="text-[11px] text-[#566A77] block">VKİ Değeri</span>
+              <span className="font-serif text-2xl font-semibold text-[#0F1C2E] tabular-nums">
+                {bmiValue} <span className="text-xs font-sans font-normal text-[#4E616E]">kg/m²</span>
+              </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {/* BMI Calculator */}
-            <div className="p-4 bg-white border border-neutral-200 space-y-3 rounded-lg">
-              <div className="font-bold text-xs text-neutral-900 uppercase font-mono">1. VKI (BMI) Hesabı</div>
+            <div className="p-5 bg-[#F7F8F6] border border-[#D5DEE7] space-y-4 rounded-xl">
+              <div className="font-semibold text-base text-[#0F1C2E] font-serif">1. VKİ (BMI) Hesabı</div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-mono text-neutral-500 uppercase">Boy (cm)</label>
+                  <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Boy (cm)</label>
                   <input
                     type="number"
                     value={bmiHeight}
                     onChange={(e) => setBmiHeight(parseFloat(e.target.value) || 0)}
-                    className="w-full mt-1 px-3 py-1.5 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs rounded-lg"
+                    className="w-full min-h-[44px] px-3 py-2 bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm rounded-xl focus:outline-none tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-mono text-neutral-500 uppercase">Kilo (kg)</label>
+                  <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Kilo (kg)</label>
                   <input
                     type="number"
                     value={bmiWeight}
                     onChange={(e) => setBmiWeight(parseFloat(e.target.value) || 0)}
-                    className="w-full mt-1 px-3 py-1.5 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs rounded-lg"
+                    className="w-full min-h-[44px] px-3 py-2 bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm rounded-xl focus:outline-none tabular-nums"
                   />
                 </div>
               </div>
-              <div className="p-3 bg-neutral-50 border border-neutral-200 flex items-center justify-between rounded-lg">
-                <span className="text-xs text-neutral-500 font-mono">VKI Değeri:</span>
-                <span className={`text-xl font-mono font-bold ${
-                  bmiValue >= 30 ? 'text-red-700' : bmiValue >= 25 ? 'text-amber-700' : 'text-emerald-700'
+              <div className="p-3.5 bg-white border border-[#D5DEE7] flex items-center justify-between rounded-xl">
+                <span className="text-xs text-[#4E616E] font-medium">Sınıflama:</span>
+                <span className={`text-sm font-mono font-semibold ${
+                  bmiValue >= 30 ? 'text-[#8c2d29]' : bmiValue >= 25 ? 'text-[#7a4b12]' : 'text-[#1B2A41]'
                 }`}>
                   {bmiValue} kg/m² ({bmiValue >= 30 ? 'Obez' : bmiValue >= 25 ? 'Fazla Kilolu' : 'Normal'})
                 </span>
@@ -928,40 +966,29 @@ export const ClinicalCalculators: React.FC = () => {
             </div>
 
             {/* ATP III 5 Criteria Checklist */}
-            <div className="p-4 bg-white border border-neutral-200 space-y-2.5 rounded-lg">
-              <div className="font-bold text-xs text-neutral-900 uppercase font-mono flex items-center justify-between">
-                <span>2. ATP III Metabolik Kriterleri (En az 3 kriter = Tanı)</span>
-                <span className="font-bold text-neutral-900">{metabolicCriteriaCount} / 5</span>
+            <div className="p-5 bg-[#F7F8F6] border border-[#D5DEE7] space-y-3 rounded-xl">
+              <div className="font-semibold text-base text-[#0F1C2E] font-serif flex items-center justify-between">
+                <span>2. ATP III Metabolik Kriterleri (≥3 = Tanı)</span>
+                <span className="font-mono text-xs px-2.5 py-1 bg-white border border-[#D5DEE7] rounded-lg text-[#1B2A41] font-medium">{metabolicCriteriaCount} / 5</span>
               </div>
 
               {[
                 { label: 'Bel Çevresi Genişliği (>102 cm erkek, >88 cm kadın)', state: waistCirc, set: setWaistCirc },
                 { label: 'Trigliserid Yüksekliği (≥ 150 mg/dL veya tedavi)', state: tgHigh, set: setTgHigh },
                 { label: 'HDL Düşüklüğü (< 40 mg/dL erkek, < 50 mg/dL kadın)', state: hdlLow, set: setHdlLow },
-                { label: 'Kan Basıncı Yüksekliği (≥ 130/85 mmHg veya antihipertansif)', state: bpHigh, set: setBpHigh },
-                { label: 'Açlık Kan Şekeri Yüksekliği (≥ 100 mg/dL veya antidiyabetik)', state: fpgHigh, set: setFpgHigh }
+                { label: 'Kan Basıncı Yüksekliği (≥ 130/85 mmHg veya tedavi)', state: bpHigh, set: setBpHigh },
+                { label: 'Açlık Kan Şekeri Yüksekliği (≥ 100 mg/dL veya tedavi)', state: fpgHigh, set: setFpgHigh }
               ].map((crit, idx) => (
-                <label key={idx} className="flex items-center gap-2 text-xs text-neutral-700 cursor-pointer select-none">
+                <label key={idx} className="flex items-center gap-3 min-h-[36px] text-xs sm:text-[13px] text-[#3B4E5C] cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={crit.state}
                     onChange={(e) => crit.set(e.target.checked)}
-                    className="w-4 h-4 rounded-2xs accent-neutral-900"
+                    className="w-4 h-4 rounded-sm accent-[#1B2A41]"
                   />
                   <span>{crit.label}</span>
                 </label>
               ))}
-            </div>
-          </div>
-
-          <div className={`p-4 border rounded-lg font-mono text-xs flex items-center justify-between ${
-            hasMetabolicSyndrome ? 'bg-red-50 border-red-300 text-red-900' : 'bg-neutral-100 border-neutral-200 text-neutral-800'
-          }`}>
-            <div>
-              <strong>Değerlendirme: </strong>
-              {hasMetabolicSyndrome 
-                ? '⚠️ METABOLİK SENDROM MEVCUT (≥3 kriter karşılandı). Olanzapin/Klozapin başlanması risklidir; Aripiprazol, Lurasidon veya Ziprasidon gibi metabolik nötr ajanlar tercih edilmelidir.'
-                : 'Metabolik sendrom tanı kriteri karşılanmadı (<3 kriter). Yılda bir rutin takip önerilir.'}
             </div>
           </div>
         </div>
@@ -971,35 +998,54 @@ export const ClinicalCalculators: React.FC = () => {
           5. BENZODIAZEPINE ASHTON TAPER CALCULATOR
           ======================================================== */}
       {activeCalc === 'benzo_taper' && (
-        <div className="p-5 bg-white border border-neutral-200 shadow-2xl space-y-4 rounded-xl">
-          <div className="flex items-center gap-2.5 border-b border-neutral-200 pb-3">
-            <Clock className="w-5 h-5 text-neutral-800" />
+        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="border-b border-[#D5DEE7] pb-4 space-y-1">
+            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+              KADEMELİ AZALTIM PLANLAMASI
+            </span>
+            <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+              Benzodiazepin Ashton Azaltım (Tapering) Planlayıcısı
+            </h2>
+            <p className="text-sm text-[#4E616E]">
+              Yoksunluk belirtilerini ve nöbet riskini en aza indirmek için uzun etkili diazepam eşdeğerine çevirerek kademeli azaltım çerçevesi.
+            </p>
+          </div>
+
+          <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl flex flex-wrap items-center justify-between gap-6">
             <div>
-              <h2 className="font-bold text-base text-neutral-900 font-display">
-                Benzodiazepin Ashton Azaltım (Tapering) Planlayıcısı
-              </h2>
-              <p className="text-xs text-neutral-500">
-                Bağımlılık ve yoksunluk nöbetlerini önlemek için uzun etkili Diazepam eşdeğerine çevirerek kademeli bırakma takvimi.
-              </p>
+              <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
+                YAKLAŞIK DİAZEPAM EŞDEĞERİ
+              </div>
+              <div className="text-4xl font-serif font-semibold text-[#0F1C2E] mt-1 tabular-nums">
+                ≈ {diazepamEquiv} <span className="text-base font-sans font-normal text-[#4E616E]">mg/gün Diazepam</span>
+              </div>
+            </div>
+            <div className="sm:border-l sm:border-[#D5DEE7] sm:pl-6">
+              <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
+                TAHMİNİ KADEMELİ BIRAKMA SÜRESİ
+              </div>
+              <div className="text-4xl font-serif font-semibold text-[#0F1C2E] mt-1 tabular-nums">
+                ≈ {weeksToTaper} Hafta <span className="text-base font-sans font-normal text-[#4E616E]">({Math.round(weeksToTaper / 4)} Ay)</span>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 border border-neutral-200 rounded-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Mevcut İlaç</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Mevcut İlaç</label>
               <select
                 value={benzoDrug}
                 onChange={(e) => setBenzoDrug(e.target.value as any)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] text-sm font-medium focus:outline-none rounded-xl transition-colors"
               >
-                <option value="alprazolam">Alprazolam (Xanax) [0.5 mg = 10 mg Diazepam]</option>
-                <option value="clonazepam">Klonazepam (Rivotril) [0.5 mg = 10 mg Diazepam]</option>
-                <option value="lorazepam">Lorazepam (Ativan) [1 mg = 10 mg Diazepam]</option>
-                <option value="diazepam">Diazepam (Nervium/Diazem)</option>
+                <option value="alprazolam">Alprazolam [0.5 mg ≈ 10 mg Diazepam]</option>
+                <option value="clonazepam">Klonazepam [0.5 mg ≈ 10 mg Diazepam]</option>
+                <option value="lorazepam">Lorazepam [1 mg ≈ 10 mg Diazepam]</option>
+                <option value="diazepam">Diazepam</option>
               </select>
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Günlük Alınan Doz (mg)</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Günlük Alınan Doz (mg)</label>
               <input
                 type="number"
                 step="0.25"
@@ -1007,39 +1053,24 @@ export const ClinicalCalculators: React.FC = () => {
                 max="20"
                 value={benzoDose}
                 onChange={(e) => setBenzoDose(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm focus:outline-none rounded-xl tabular-nums transition-colors"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Azaltım Hızı</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Azaltım Hızı</label>
               <select
                 value={taperSpeed}
                 onChange={(e) => setTaperSpeed(e.target.value as any)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] text-sm font-medium focus:outline-none rounded-xl transition-colors"
               >
-                <option value="standard">Standart (%10 - %20 haftalık - 1-2 mg diazepam/hafta)</option>
-                <option value="slow">Yavaş / Hassas (%5 - %10 haftalık - 0.5-1 mg diazepam/hafta)</option>
+                <option value="standard">Standart (haftalık %10–20)</option>
+                <option value="slow">Yavaş / Hassas (haftalık %5–10)</option>
               </select>
             </div>
           </div>
 
-          <div className="p-4 bg-white border border-neutral-200 rounded-lg flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-mono text-neutral-500">Diazepam 10 mg Doz Eşdeğeri:</div>
-              <div className="text-2xl font-mono font-bold text-neutral-900 mt-0.5">
-                ≈ {diazepamEquiv} mg/gün Diazepam
-              </div>
-            </div>
-            <div>
-              <div className="text-xs font-mono text-neutral-500">Tahmini Bırakma Süresi:</div>
-              <div className="text-2xl font-mono font-bold text-neutral-900 mt-0.5">
-                ≈ {weeksToTaper} Hafta ({Math.round(weeksToTaper / 4)} Ay)
-              </div>
-            </div>
-          </div>
-
-          <p className="text-xs text-neutral-500 leading-relaxed">
-            * <strong>Altın Kural:</strong> Son 5 mg diazepam altına inildiğinde yoksunluk anksiyetesi artabileceğinden adımlar 0.5 - 1 mg'lık düşüşlerle 2-3 haftada bir yapılmalıdır. Asla ani kesilmemelidir (status epilepticus ve deliryum riski).
+          <p className="text-xs sm:text-[13px] text-[#4E616E] leading-relaxed border-t border-[#D5DEE7] pt-4">
+            <span className="font-semibold text-[#0F1C2E]">Klinik Not:</span> Son 5 mg diazepam eşdeğerinin altına inildiğinde yoksunluk belirtileri artabileceğinden adımlar 0.5–1 mg&apos;lık düşüşlerle 2–3 haftada bir yapılmalıdır. Uzun süreli kullanımda ani kesimden kaçınılmalıdır (nöbet ve deliryum riski).
           </p>
         </div>
       )}
@@ -1048,22 +1079,42 @@ export const ClinicalCalculators: React.FC = () => {
           6. ALCOHOL INTAKE & TOXICITY RISK
           ======================================================== */}
       {activeCalc === 'alcohol' && (
-        <div className="p-5 bg-white border border-neutral-200 shadow-2xl space-y-4 rounded-xl">
-          <div className="flex items-center gap-2.5 border-b border-neutral-200 pb-3">
-            <Wine className="w-5 h-5 text-neutral-800" />
+        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="border-b border-[#D5DEE7] pb-4 space-y-1">
+            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+              ALKOL TÜKETİMİ &amp; YOKSUNLUK RİSKİ
+            </span>
+            <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+              Alkol Standart İçecek, Gram Alkol &amp; Toksisite Riski Hesaplayıcı
+            </h2>
+            <p className="text-sm text-[#4E616E]">
+              Klinik öyküde tüketilen alkol miktarını gram/birim değerine çevirerek yoksunluk (CIWA-Ar) ve Wernicke-Korsakoff riskini değerlendirme.
+            </p>
+          </div>
+
+          <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="font-bold text-base text-neutral-900 font-display">
-                Alkol Standart İçecek, Gram Alkol & Toksisite Riski Hesaplayıcı
-              </h2>
-              <p className="text-xs text-neutral-500">
-                Klinik öyküde tüketilen alkol miktarını nesnel gram/birim değerine çevirerek yoksunluk (CIWA-Ar) ve Wernicke-Korsakoff riskini belirleme.
-              </p>
+              <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
+                TOPLAM ALINAN SAF ALKOL
+              </div>
+              <div className="text-4xl font-serif font-semibold text-[#0F1C2E] mt-1 tabular-nums">
+                {totalGramsAlcohol} g <span className="text-base font-sans font-normal text-[#4E616E]">({standardDrinks} Standart İçki)</span>
+              </div>
+            </div>
+            <div className={`px-4 py-2 border text-xs font-medium rounded-lg ${
+              totalGramsAlcohol >= 80 ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]' :
+              totalGramsAlcohol >= 40 ? 'bg-[#f8efe0] text-[#7a4b12] border-[#e7d3ae]' :
+              'bg-white text-[#0F1C2E] border-[#D5DEE7]'
+            }`}>
+              {totalGramsAlcohol >= 80 ? 'YÜKSEK RİSK: Ağır Tüketim (Yoksunluk & Nöbet Riski)' :
+               totalGramsAlcohol >= 40 ? 'RİSKLİ / AĞIR TÜKETİM DÜZEYİ' :
+               'Düşük Miktar'}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 border border-neutral-200 rounded-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
                 Bira (50 cl - %5 Alkol) Adet
               </label>
               <input
@@ -1072,12 +1123,12 @@ export const ClinicalCalculators: React.FC = () => {
                 max="30"
                 value={beerCount}
                 onChange={(e) => setBeerCount(parseInt(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm rounded-xl focus:outline-none tabular-nums transition-colors"
               />
-              <span className="text-[10px] text-neutral-500 font-mono">1 şişe ≈ 20 g saf alkol</span>
+              <span className="text-[11px] text-[#566A77] font-mono mt-1.5 block">1 şişe ≈ 20 g saf alkol</span>
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
                 Şarap (1 Kadeh / 150 ml - %12) Adet
               </label>
               <input
@@ -1086,12 +1137,12 @@ export const ClinicalCalculators: React.FC = () => {
                 max="30"
                 value={wineCount}
                 onChange={(e) => setWineCount(parseInt(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm rounded-xl focus:outline-none tabular-nums transition-colors"
               />
-              <span className="text-[10px] text-neutral-500 font-mono">1 kadeh ≈ 14 g saf alkol</span>
+              <span className="text-[11px] text-[#566A77] font-mono mt-1.5 block">1 kadeh ≈ 14 g saf alkol</span>
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">
                 Rakı / Votka / Viski (Tek / 40 ml - %40) Adet
               </label>
               <input
@@ -1100,34 +1151,16 @@ export const ClinicalCalculators: React.FC = () => {
                 max="30"
                 value={spiritsCount}
                 onChange={(e) => setSpiritsCount(parseInt(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm rounded-xl focus:outline-none tabular-nums transition-colors"
               />
-              <span className="text-[10px] text-neutral-500 font-mono">1 tek ≈ 16 g saf alkol</span>
-            </div>
-          </div>
-
-          <div className="p-4 bg-white border border-neutral-200 rounded-lg flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-mono text-neutral-500">Toplam Alınan Saf Alkol:</div>
-              <div className="text-2xl font-mono font-bold text-neutral-900 mt-0.5">
-                {totalGramsAlcohol} g <span className="text-sm font-normal text-neutral-500">({standardDrinks} Standart Kadeh)</span>
-              </div>
-            </div>
-            <div className={`px-4 py-2 border text-xs font-mono font-bold rounded-lg ${
-              totalGramsAlcohol >= 80 ? 'bg-red-50 text-red-900 border-red-300' :
-              totalGramsAlcohol >= 40 ? 'bg-amber-50 text-amber-900 border-amber-300' :
-              'bg-neutral-100 text-neutral-800 border-neutral-200'
-            }`}>
-              {totalGramsAlcohol >= 80 ? '🚨 YÜKSEK RİSK: Ağır Tüketim (Akut Deliryum Tremens & Nöbet Riski!)' :
-               totalGramsAlcohol >= 40 ? '⚠️ ZARARLI KULLANIM / TOKSİK DÜZEY' :
-               'Hafif / Düşük Riskli Seviye'}
+              <span className="text-[11px] text-[#566A77] font-mono mt-1.5 block">1 tek ≈ 16 g saf alkol</span>
             </div>
           </div>
 
           {totalGramsAlcohol >= 60 && (
-            <div className="p-3 bg-red-50 border border-red-300 text-red-900 text-xs rounded-lg space-y-1">
-              <strong>Klinik Acil Öneri:</strong>
-              <p>Wernicke Ensefalopatisini önlemek için glukozlu mayi takılmadan ÖNCE mutlaka <strong>Tiamin (B1 Vitamini) 100 - 500 mg IV/IM</strong> uygulanmalıdır.</p>
+            <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc7] text-[#8c2d29] text-xs sm:text-[13px] rounded-xl space-y-1">
+              <strong className="font-semibold">Klinik Öneri:</strong>
+              <p>Wernicke ensefalopatisini önlemek için glukoz içeren sıvı verilmeden önce parenteral tiamin (B1 vitamini) desteği klinik protokole göre planlanmalıdır.</p>
             </div>
           )}
         </div>
@@ -1137,26 +1170,49 @@ export const ClinicalCalculators: React.FC = () => {
           7. RESPONSE & REMISSION CALCULATOR
           ======================================================== */}
       {activeCalc === 'response' && (
-        <div className="p-5 bg-white border border-neutral-200 shadow-2xl space-y-4 rounded-xl">
-          <div className="flex items-center gap-2.5 border-b border-neutral-200 pb-3">
-            <TrendingDown className="w-5 h-5 text-neutral-800" />
+        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="border-b border-[#D5DEE7] pb-4 space-y-1">
+            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+              TEDAVİ İZLEMİ &amp; PSİKOMETRİ
+            </span>
+            <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+              Psikometrik Ölçek Tedavi Yanıtı (% Response) &amp; Remisyon Hesaplayıcı
+            </h2>
+            <p className="text-sm text-[#4E616E]">
+              Tedavi öncesi ve sonrası ölçek puanları üzerinden klinik yanıt (en az %50 düşüş) ve remisyon durumunu değerlendirin.
+            </p>
+          </div>
+
+          <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="font-bold text-base text-neutral-900 font-display">
-                Psikometrik Ölçek Tedavi Yanıtı (% Response) & Remisyon Hesaplayıcı
-              </h2>
-              <p className="text-xs text-neutral-500">
-                Antidepresan veya antipsikotik tedavinin klinik yanıtını (en az %50 düşüş) ve tam remisyonunu objektif olarak doğrulayın.
-              </p>
+              <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
+                SEMPTOM AZALMA ORANI
+              </div>
+              <div className="text-4xl font-serif font-semibold text-[#0F1C2E] mt-1 tabular-nums">
+                %{percentReduction} <span className="text-base font-sans font-normal text-[#4E616E]">Düşüş</span>
+              </div>
+            </div>
+            <div className="flex flex-col sm:items-end gap-2">
+              <div className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border ${
+                isResponse ? 'bg-white text-[#1B2A41] border-[#D5DEE7]' : 'bg-white text-[#4E616E] border-[#D5DEE7]'
+              }`}>
+                {isResponse ? 'Klinik Yanıt Mevcut (≥ %50 Düşüş)' : 'Yetersiz Klinik Yanıt (< %50 Düşüş)'}
+              </div>
+              <div className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border ${
+                isRemission ? 'bg-[#1B2A41] text-white border-[#1B2A41]' : 'bg-white text-[#4E616E] border-[#D5DEE7]'
+              }`}>
+                {isRemission ? 'Remisyon Kriteri Karşılandı' : 'Henüz Remisyon Eşiği Altında Değil'}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 border border-neutral-200 rounded-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Kullanılan Ölçek</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Kullanılan Ölçek</label>
               <select
                 value={selectedScale}
                 onChange={(e) => setSelectedScale(e.target.value as any)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 text-xs font-semibold focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] text-sm font-medium focus:outline-none rounded-xl transition-colors"
               >
                 <option value="phq9">PHQ-9 Depresyon (Remisyon ≤ 4)</option>
                 <option value="madrs">MADRS Depresyon (Remisyon ≤ 10)</option>
@@ -1165,47 +1221,26 @@ export const ClinicalCalculators: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Tedavi Öncesi Bazal Puan</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Tedavi Öncesi Bazal Puan</label>
               <input
                 type="number"
                 min="1"
                 max="60"
                 value={preScore}
                 onChange={(e) => setPreScore(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm focus:outline-none rounded-xl tabular-nums transition-colors"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-mono text-neutral-500 uppercase font-bold mb-1">Tedavi Sonrası Güncel Puan</label>
+              <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">Tedavi Sonrası Güncel Puan</label>
               <input
                 type="number"
                 min="0"
                 max="60"
                 value={postScore}
                 onChange={(e) => setPostScore(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-xs focus:outline-none rounded-lg"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] focus:bg-white border border-[#D5DEE7] focus:border-[#1B2A41] text-[#0F1C2E] font-mono text-sm focus:outline-none rounded-xl tabular-nums transition-colors"
               />
-            </div>
-          </div>
-
-          <div className="p-4 bg-white border border-neutral-200 rounded-lg flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-mono text-neutral-500">Semptom Azalma Oranı:</div>
-              <div className="text-3xl font-mono font-black text-neutral-900 mt-0.5">
-                %{percentReduction} <span className="text-sm font-normal text-neutral-500">Düşüş</span>
-              </div>
-            </div>
-            <div className="space-y-1 text-right">
-              <div className={`px-3 py-1 text-xs font-mono font-bold rounded-lg border ${
-                isResponse ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-neutral-100 text-neutral-600 border-neutral-200'
-              }`}>
-                {isResponse ? '✅ KLİNİK YANIT MEVCUT (≥ %50 Düşüş)' : '❌ Yetersiz Yanıt (< %50 Düşüş)'}
-              </div>
-              <div className={`px-3 py-1 text-xs font-mono font-bold rounded-lg border ${
-                isRemission ? 'bg-emerald-100 text-emerald-950 border-emerald-400 font-bold' : 'bg-neutral-100 text-neutral-600 border-neutral-200'
-              }`}>
-                {isRemission ? '🌟 TAM REMİSYONDA (Eşik Altı Semptom)' : 'Henüz Tam Remisyonda Değil'}
-              </div>
             </div>
           </div>
         </div>

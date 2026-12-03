@@ -167,8 +167,8 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-600">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Viral Hayat Kurtarıcı Araç #5 • Stanley-Brown Güvenlik & Kriz Eylem Planı</span>
+              <ShieldCheck className="w-4 h-4 text-[#1B2A41]" />
+              <span>Kriz Müdahale • Stanley-Brown Güvenlik & Eylem Planı</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-neutral-900 mt-1">
               Kişisel Acil Güvenlik & Baş Etme Planı Oluşturucu
@@ -186,7 +186,7 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
               onClick={handleCopyFormattedPlan}
               className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 text-white hover:bg-black text-xs font-bold rounded-lg transition-colors cursor-pointer shadow-xs"
             >
-              {copiedPlan ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedPlan ? <Check className="w-3.5 h-3.5 text-[#AAB7C4]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedPlan ? 'Kopyalandı!' : 'Planı Kopyala'}</span>
             </button>
 
@@ -514,10 +514,10 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
 
         {/* Right Column: Live Formatted Wallet / Pocket Card Preview (5 cols) */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-neutral-900 text-white p-5 rounded-xl shadow-md space-y-4 print:bg-white print:text-black">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
+          <div className="bg-[#0F1C2E] text-white p-5 rounded-xl border border-[#1B2A41] space-y-4 print:bg-white print:text-black">
+            <div className="flex items-center justify-between border-b border-[#1B2A41] pb-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                <ShieldCheck className="w-5 h-5 text-[#AAB7C4]" />
                 <span className="font-bold text-xs uppercase font-mono tracking-wider">
                   Cepte Taşıma Kartı Önizleme
                 </span>
@@ -538,7 +538,7 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
               </div>
 
               <div>
-                <span className="text-[10px] font-bold font-mono text-emerald-400 uppercase block">
+                <span className="text-[10px] font-bold font-mono text-[#AAB7C4] uppercase block">
                   2. Kendi Başıma Baş Etme:
                 </span>
                 <p className="text-neutral-300 line-clamp-2 mt-0.5">

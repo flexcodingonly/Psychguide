@@ -36,24 +36,19 @@ interface PsychInsight {
 
 interface PsychodynamicsViewProps {
   initialArticleId?: number;
+  onNavigateHome?: () => void;
 }
 
 export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
-  initialArticleId
+  initialArticleId,
+  onNavigateHome
 }) => {
-  // Two sub-modes requested by user:
-  // 1. Toplum için psikodinamik (20 temel bilgi & içgörü)
-  // 2. Profesyoneller için psikodinamik (içerik koyma henüz - placeholder)
-  const [subPortal, setSubPortal] = useState<'public' | 'professional'>('public');
-
-  // Search & category filter for the 20 public insights
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [expandedId, setExpandedId] = useState<number | null>(1);
   const [readerArticleId, setReaderArticleId] = useState<number | null>(() => {
     return initialArticleId && initialArticleId >= 1 && initialArticleId <= 20 ? initialArticleId : null;
   });
-  const [favUpdateTrigger, setFavUpdateTrigger] = useState(0);
+  const [, setFavUpdateTrigger] = useState(0);
 
   useEffect(() => {
     if (initialArticleId && initialArticleId >= 1 && initialArticleId <= 20) {
@@ -273,301 +268,206 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
   });
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
-      {/* Portal Header */}
-      <div className="bg-white dark:bg-[#111215] border border-neutral-200/90 dark:border-neutral-800 rounded-2xl p-5 sm:p-6 shadow-2xs transition-colors">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs font-mono font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wide">
-              <Brain className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-              <span>3. Portal: Psikodinamik Yaklaşım</span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white font-display tracking-tight">
-              Bilinçdışı, Ego Savunmaları ve İnsan Doğası
-            </h1>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-2xl leading-relaxed">
-              Freud, Melanie Klein, Donald Winnicott ve Carl Gustav Jung ekollerinden hareketle insan zihninin görünmez dinamikleri.
-            </p>
-          </div>
+    <div className="space-y-6 pb-8">
+      {/* Breadcrumb */}
+      <nav aria-label="Sayfa Yolu" className="flex items-center gap-1.5 text-xs text-[#4E616E]">
+        <button
+          type="button"
+          onClick={() => onNavigateHome?.()}
+          className="hover:text-[#1B2A41] transition-colors cursor-pointer"
+        >
+          Ana Sayfa
+        </button>
+        <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
+        <span>Hepimiz İçin Psikiyatri</span>
+        <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
+        <span className="font-semibold text-[#0F1C2E]">Psikodinamik İçgörüler</span>
+      </nav>
 
-          {/* Sub-portal Selector (Toplum vs Profesyonel) */}
-          <div className="flex items-center bg-neutral-100 dark:bg-neutral-900 p-1 rounded-xl border border-neutral-200 dark:border-neutral-800 w-full sm:w-auto shrink-0 shadow-2xs overflow-x-auto scrollbar-none">
+      {/* Editorial Hero Header */}
+      <header className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-3">
+        <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+          PSİKODİNAMİK YAKLAŞIM &amp; İÇGÖRÜLER
+        </span>
+        <h1 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-4xl text-[#0F1C2E] leading-tight">
+          Bilinçdışı, Ego Savunmaları ve İnsan Doğası
+        </h1>
+        <p className="text-sm sm:text-base text-[#3B4E5C] max-w-2xl leading-relaxed">
+          Freud, Melanie Klein, Donald Winnicott ve Carl Gustav Jung kuramlarından hareketle günlük ilişkilerimizi ve iç dünyamızı anlamayı kolaylaştıran 20 sade okuma.
+        </p>
+      </header>
+
+      {/* Search & Single-Row Category Filter */}
+      <div className="bg-white border border-[#D5DEE7] rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#AAB7C4]" />
+          <input
+            type="text"
+            placeholder="Kavram veya konu ara (örn. yansıtma, yas, gölge, ebeveyn)..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full min-h-[42px] bg-[#F7F8F6] border border-[#D5DEE7] pl-10 pr-3 py-2 text-sm text-[#0F1C2E] placeholder-[#687887] rounded-xl focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
+          />
+        </div>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 md:pb-0">
+          {[
+            { id: 'all', label: 'Tümü (20)' },
+            { id: 'Savunma Mekanizmaları', label: 'Savunmalar' },
+            { id: 'İlişkiler & Aktarım', label: 'İlişkiler & Aktarım' },
+            { id: 'İç Dünya & Ego', label: 'İç Dünya & Ego' },
+            { id: 'Gelişim & Ebeveynlik', label: 'Gelişim & Ebeveynlik' }
+          ].map((cat) => (
             <button
+              key={cat.id}
               type="button"
-              onClick={() => setSubPortal('public')}
-              className={`min-h-[44px] flex-1 sm:flex-none px-3.5 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0 ${
-                subPortal === 'public'
-                  ? 'bg-white dark:bg-neutral-800 text-neutral-950 dark:text-white font-bold shadow-xs border border-neutral-200/60 dark:border-neutral-700'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`min-h-[40px] px-3.5 py-1.5 text-xs rounded-xl border transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
+                selectedCategory === cat.id
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
+                  : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium border-[#D5DEE7] hover:bg-[#E9EEF3] hover:text-[#0F1C2E]'
               }`}
             >
-              <Heart className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-              <span>1. Toplum İçin</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-700 font-mono">20 Bilgi</span>
+              {cat.label}
             </button>
-
-            <button
-              type="button"
-              onClick={() => setSubPortal('professional')}
-              className={`min-h-[44px] flex-1 sm:flex-none px-3.5 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0 ${
-                subPortal === 'professional'
-                  ? 'bg-white dark:bg-neutral-800 text-neutral-950 dark:text-white font-bold shadow-xs border border-neutral-200/60 dark:border-neutral-700'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
-              }`}
-            >
-              <UserCheck className="w-3.5 h-3.5 text-neutral-500" />
-              <span>2. Profesyoneller İçin</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-neutral-200/60 dark:bg-neutral-700 font-mono text-neutral-600 dark:text-neutral-300">Yakında</span>
-            </button>
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* ========================================================
-          SUB-PORTAL 1: TOPLUM İÇİN PSİKODİNAMİK (20 BİLGİ & İÇGÖRÜ)
-          ======================================================== */}
-      {subPortal === 'public' && (
-        <div className="space-y-4">
-          {/* Controls: Search and Categories */}
-          <div className="bg-white dark:bg-[#111215] border border-neutral-200/80 dark:border-neutral-800 rounded-xl p-3 sm:p-4 shadow-2xs space-y-3 transition-colors">
-            <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-              <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
-                <input
-                  type="text"
-                  placeholder="Kavram veya anahtar kelime ara (yansıtma, yas, gölge, ebeveyn)..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full min-h-[40px] bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 pl-9 pr-3 py-2 text-xs text-neutral-900 dark:text-white placeholder-neutral-400 rounded-lg focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-400 transition-colors"
-                />
-              </div>
+      {/* Editorial Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {filteredInsights.map((insight) => {
+          const isFav = isFavorite(`psych_${insight.id}`);
+          const readingMinutes = Math.max(
+            1,
+            Math.ceil(
+              (insight.summary.length + insight.realLifeExample.length + insight.practicalInsight.length) / 450
+            )
+          );
 
-              {/* Category selector (Horizontally Scrollable on Mobile) */}
-              <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pb-0.5 sm:flex-wrap">
-                {[
-                  { id: 'all', label: 'Tümü (20)' },
-                  { id: 'Savunma Mekanizmaları', label: 'Savunmalar' },
-                  { id: 'İlişkiler & Aktarım', label: 'İlişkiler' },
-                  { id: 'İç Dünya & Ego', label: 'İç Dünya' },
-                  { id: 'Gelişim & Ebeveynlik', label: 'Gelişim' }
-                ].map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer shrink-0 whitespace-nowrap ${
-                      selectedCategory === cat.id
-                        ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs font-bold'
-                        : 'bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Cards List */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {filteredInsights.map((insight) => {
-              const isExpanded = expandedId === insight.id;
-              const isFav = isFavorite(`psych_${insight.id}`);
-              const readingMinutes = Math.max(1, Math.ceil((insight.summary.length + insight.realLifeExample.length + insight.practicalInsight.length) / 450));
-
-              return (
-                <div
-                  key={insight.id}
-                  className="bg-white dark:bg-[#111215] border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-5 space-y-3 shadow-2xs transition-all flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-700"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-xs font-mono font-bold flex items-center justify-center shrink-0">
-                          {insight.id}
-                        </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-semibold border border-neutral-200 dark:border-neutral-700">
-                          {insight.concept}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono text-neutral-400 dark:text-neutral-500 flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-neutral-400" />
-                          <span>~{readingMinutes} dk</span>
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleFavorite({
-                              id: `psych_${insight.id}`,
-                              title: insight.title,
-                              subtitle: insight.concept,
-                              category: insight.category,
-                              portal: 'psychodynamic',
-                              targetId: String(insight.id)
-                            });
-                          }}
-                          className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
-                            isFav 
-                              ? 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 border-purple-300 dark:border-purple-800' 
-                              : 'text-neutral-400 hover:text-neutral-900 dark:hover:text-white border-transparent'
-                          }`}
-                          title={isFav ? 'Sabitlerden Kaldır' : 'Sabitle / Favoriye Ekle'}
-                        >
-                          {isFav ? <BookmarkCheck className="w-3.5 h-3.5" /> : <Bookmark className="w-3.5 h-3.5" />}
-                        </button>
-                      </div>
-                    </div>
-
-                    <h3 className="text-sm font-bold text-neutral-900 dark:text-white tracking-tight leading-snug font-display">
-                      {insight.title}
-                    </h3>
-
-                    <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                      {insight.summary}
-                    </p>
+          return (
+            <article
+              key={insight.id}
+              onClick={() => openReader(insight.id)}
+              className="group bg-white border border-[#D5DEE7] hover:border-[#AAB7C4] rounded-2xl p-6 flex flex-col justify-between space-y-4 transition-colors cursor-pointer"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 text-xs text-[#4E616E]">
+                    <span className="font-serif font-semibold text-base text-[#0F1C2E] tabular-nums">
+                      {String(insight.id).padStart(2, '0')}
+                    </span>
+                    <span className="h-3.5 w-px bg-[#D5DEE7]" />
+                    <span className="font-medium text-[#1B2A41]">{insight.category}</span>
                   </div>
 
-                  {/* Actions & Expandable Drawer */}
-                  <div className="space-y-2 pt-2 border-t border-neutral-100 dark:border-neutral-800">
-                    <div className="flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setExpandedId(isExpanded ? null : insight.id)}
-                        className="flex items-center gap-1 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white py-1 cursor-pointer"
-                      >
-                        <span>{isExpanded ? 'Örneği Gizle' : 'Günlük Hayat Örneği'}</span>
-                        <ChevronRight className={`w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
-                      </button>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-[#566A77] flex items-center gap-1 tabular-nums">
+                      <Clock className="w-3.5 h-3.5 text-[#AAB7C4]" />
+                      <span>{readingMinutes} dk</span>
+                    </span>
 
-                      <button
-                        type="button"
-                        onClick={() => setReaderArticleId(insight.id)}
-                        className="px-2.5 py-1 text-[11px] font-bold text-neutral-900 dark:text-white bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-lg transition-colors cursor-pointer"
-                      >
-                        Okuma Modu
-                      </button>
-                    </div>
-
-                    {isExpanded && (
-                      <div className="space-y-2 pt-1 text-xs animate-in fade-in duration-150">
-                        <div className="p-3 bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200/80 dark:border-neutral-800 rounded-xl space-y-1">
-                          <span className="text-[10px] font-mono uppercase font-bold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
-                            <Eye className="w-3 h-3 text-neutral-600 dark:text-neutral-400" />
-                            <span>Gündelik Yaşamdan Bir Kesit:</span>
-                          </span>
-                          <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed italic">
-                            "{insight.realLifeExample}"
-                          </p>
-                        </div>
-
-                        <div className="p-3 bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200/70 dark:border-purple-900/60 rounded-xl space-y-1">
-                          <span className="text-[10px] font-mono uppercase font-bold text-purple-900 dark:text-purple-300 flex items-center gap-1.5">
-                            <Sparkles className="w-3 h-3 text-purple-600 dark:text-purple-400" />
-                            <span>Bunu Fark Ettiğinizde Ne Yapabilirsiniz?</span>
-                          </span>
-                          <p className="text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed font-medium">
-                            {insight.practicalInsight}
-                          </p>
-                        </div>
-                      </div>
-                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFavorite({
+                          id: `psych_${insight.id}`,
+                          title: insight.title,
+                          subtitle: insight.concept,
+                          category: insight.category,
+                          portal: 'psychodynamic',
+                          targetId: String(insight.id)
+                        });
+                      }}
+                      className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                        isFav
+                          ? 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]'
+                          : 'text-[#566A77] hover:text-[#1B2A41] border-transparent'
+                      }`}
+                      title={isFav ? 'Sabitlerden Kaldır' : 'Sabitle'}
+                      aria-label={isFav ? 'Sabitlerden Kaldır' : 'Sabitle'}
+                    >
+                      {isFav ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
+                    </button>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
-      {/* ========================================================
-          SUB-PORTAL 2: PROFESYONELLER İÇİN PSİKODİNAMİK
-          ======================================================== */}
-      {subPortal === 'professional' && (
-        <div className="bg-white dark:bg-[#111215] border border-neutral-200/90 dark:border-neutral-800 rounded-2xl p-8 sm:p-12 text-center space-y-5 shadow-2xs transition-colors">
-          <div className="w-14 h-14 rounded-2xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center mx-auto text-neutral-800 dark:text-neutral-200 shadow-xs">
-            <Clock className="w-7 h-7 text-neutral-700 dark:text-neutral-300" />
-          </div>
+                <h2 className="font-serif font-semibold text-lg sm:text-xl text-[#0F1C2E] group-hover:text-[#1B2A41] leading-snug transition-colors">
+                  {insight.title}
+                </h2>
 
-          <div className="max-w-lg mx-auto space-y-2">
-            <span className="inline-block px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-xs font-mono font-bold uppercase tracking-wider">
-              Hazırlık Aşamasında • Çok Yakında
-            </span>
+                <p className="text-sm text-[#3B4E5C] leading-relaxed line-clamp-3">
+                  {insight.summary}
+                </p>
+              </div>
 
-            <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white font-display">
-              Profesyoneller İçin İleri Psikodinamik Portalı
-            </h2>
-
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
-              Bu bölüm klinisyenler, psikiyatristler ve psikoterapistler için hazırlanmaktadır. 
-              İçerik planlaması ve yapılandırması tamamlandığında yayına açılacaktır.
-            </p>
-          </div>
-
-          {/* Planned topics preview badge grid */}
-          <div className="pt-4 max-w-xl mx-auto border-t border-neutral-100 dark:border-neutral-800">
-            <span className="text-[11px] font-mono uppercase font-bold text-neutral-400 dark:text-neutral-500 block mb-3">
-              Planlanan Klinik İçerik Başlıkları:
-            </span>
-            <div className="flex flex-wrap justify-center gap-2">
-              {[
-                'Kernberg Kişilik Örgütlenmeleri (Nevrotik, Sınırda, Psikotik)',
-                'Aktarım Odaklı Terapi (TFP) Protokolleri',
-                'Klinik Görüşmede Karşı-Aktarım Yönetimi',
-                'Projektif İdentifikasyonun Terapide Çözümlenmesi',
-                'Dinamik Vaka Formülasyon Şablonu (McWilliams)',
-                'İlkel Savunmaların Yorumlanma Zamanlaması'
-              ].map((topic, i) => (
-                <span
-                  key={i}
-                  className="px-2.5 py-1 rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400 font-mono"
-                >
-                  {topic}
+              <div className="pt-3 border-t border-[#D5DEE7] flex items-center justify-between gap-3">
+                <span className="text-xs font-normal text-[#566A77]">{insight.concept}</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1B2A41] shrink-0">
+                  <span>Yazıyı Oku</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
-              ))}
-            </div>
-          </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
 
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => setSubPortal('public')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-xs font-bold rounded-xl cursor-pointer transition-all shadow-2xs"
-            >
-              <Heart className="w-3.5 h-3.5" />
-              <span>Toplum İçin Psikodinamik Bölümüne Dön (20 İçgörü)</span>
-            </button>
-          </div>
+      {filteredInsights.length === 0 && (
+        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-10 text-center space-y-3">
+          <p className="text-sm font-medium text-[#0F1C2E]">
+            Aramanızla eşleşen psikodinamik başlık bulunamadı.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('');
+              setSelectedCategory('all');
+            }}
+            className="px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-medium rounded-xl cursor-pointer transition-colors"
+          >
+            Filtreleri Temizle
+          </button>
         </div>
       )}
 
       {/* ========================================================
-          EDITORIAL READER VIEW MODAL
+          DISTRACTION-FREE EDITORIAL READER MODAL
           ======================================================== */}
       {readerArticleId !== null && (() => {
         const article = publicInsights.find(p => p.id === readerArticleId);
         if (!article) return null;
         const isFav = isFavorite(`psych_${article.id}`);
-        const readingMinutes = Math.max(1, Math.ceil((article.summary.length + article.realLifeExample.length + article.practicalInsight.length) / 450));
+        const readingMinutes = Math.max(
+          1,
+          Math.ceil(
+            (article.summary.length + article.realLifeExample.length + article.practicalInsight.length) / 450
+          )
+        );
         const currentIndex = publicInsights.findIndex(p => p.id === readerArticleId);
         const prevArticle = currentIndex > 0 ? publicInsights[currentIndex - 1] : null;
         const nextArticle = currentIndex < publicInsights.length - 1 ? publicInsights[currentIndex + 1] : null;
 
         return (
-          <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150">
-            <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-neutral-900 dark:text-white">
-              {/* Top Bar */}
-              <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-md bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-xs font-mono font-bold border border-purple-200 dark:border-purple-800">
+          <div
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#0F1C2E]/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+            onClick={closeReader}
+            role="dialog"
+            aria-modal="true"
+          >
+            <div
+              className="bg-white border border-[#D5DEE7] rounded-2xl max-w-2xl w-full p-6 sm:p-9 space-y-6 shadow-sm relative text-[#0F1C2E]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Reader Header */}
+              <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-4 gap-3">
+                <div className="flex items-center gap-2 text-xs text-[#566A77]">
+                  <span className="font-medium text-[#1B2A41]">
                     #{article.id} · {article.concept}
                   </span>
-                  <span className="text-xs text-neutral-500 font-mono">
-                    ~{readingMinutes} dakika okuma
-                  </span>
+                  <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
+                  <span className="tabular-nums">~{readingMinutes} dk okuma</span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
@@ -583,20 +483,22 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                         targetId: String(article.id)
                       });
                     }}
-                    className={`p-2 rounded-xl border transition-colors cursor-pointer ${
-                      isFav 
-                        ? 'bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-300 border-purple-300' 
-                        : 'text-neutral-400 hover:text-neutral-900 dark:hover:text-white border-neutral-200 dark:border-neutral-700'
+                    className={`min-w-[38px] min-h-[38px] p-2 rounded-lg border transition-colors cursor-pointer ${
+                      isFav
+                        ? 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]'
+                        : 'text-[#566A77] hover:text-[#1B2A41] border-[#D5DEE7]'
                     }`}
                     title={isFav ? 'Sabitlerden Kaldır' : 'Sabitle'}
+                    aria-label={isFav ? 'Sabitlerden Kaldır' : 'Sabitle'}
                   >
                     {isFav ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => setReaderArticleId(null)}
-                    className="p-2 text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-xl cursor-pointer"
+                    onClick={closeReader}
+                    className="min-w-[38px] min-h-[38px] p-2 text-[#4E616E] hover:text-[#0F1C2E] hover:bg-[#F7F8F6] rounded-lg cursor-pointer transition-colors"
+                    aria-label="Kapat"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -606,61 +508,59 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
               {/* Main Editorial Content */}
               <div className="space-y-5">
                 <div className="space-y-2">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
                     {article.category}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-bold font-display leading-tight">
+                  <h2 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
                     {article.title}
                   </h2>
                 </div>
 
-                <div className="prose dark:prose-invert max-w-none text-sm text-neutral-700 dark:text-neutral-200 leading-relaxed font-sans">
-                  <p>{article.summary}</p>
-                </div>
+                <p className="text-[15px] text-[#2C3E4A] leading-[1.75] max-w-[65ch]">
+                  {article.summary}
+                </p>
 
-                {/* Real-life Case Callout */}
-                <div className="p-4 bg-neutral-50 dark:bg-neutral-900 border-l-4 border-purple-500 rounded-r-2xl space-y-1.5">
-                  <span className="text-xs font-mono uppercase font-bold text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
-                    <Eye className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                    <span>Gündelik Yaşamdan Gerçekçi Bir Kesit:</span>
+                <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1.5">
+                  <span className="text-xs font-medium uppercase tracking-wider text-[#566A77] block">
+                    Gündelik Yaşamdan Bir Kesit
                   </span>
-                  <p className="text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed italic">
-                    "{article.realLifeExample}"
+                  <p className="text-sm text-[#0F1C2E] leading-relaxed italic">
+                    &ldquo;{article.realLifeExample}&rdquo;
                   </p>
                 </div>
 
-                {/* Practical Takeaway Action */}
-                <div className="p-4 bg-purple-50/60 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-900/60 rounded-2xl space-y-1.5">
-                  <span className="text-xs font-mono uppercase font-bold text-purple-900 dark:text-purple-300 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                    <span>Bunu Fark Ettiğinizde Ne Yapabilirsiniz? (Çözüm Pusulası)</span>
+                <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-1.5">
+                  <span className="text-xs font-medium uppercase tracking-wider text-[#1B2A41] block">
+                    Bunu Fark Ettiğinizde Ne Yapabilirsiniz?
                   </span>
-                  <p className="text-xs sm:text-sm text-neutral-800 dark:text-neutral-100 leading-relaxed font-medium">
+                  <p className="text-sm text-[#0F1C2E] leading-relaxed">
                     {article.practicalInsight}
                   </p>
                 </div>
               </div>
 
               {/* Navigation Footer */}
-              <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-3 text-xs">
+              <div className="pt-4 border-t border-[#D5DEE7] flex items-center justify-between gap-3 text-xs">
                 {prevArticle ? (
                   <button
                     type="button"
-                    onClick={() => setReaderArticleId(prevArticle.id)}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-xl cursor-pointer transition-colors"
+                    onClick={() => openReader(prevArticle.id)}
+                    className="min-h-[40px] flex items-center gap-1.5 px-3.5 py-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] rounded-lg cursor-pointer transition-colors font-medium"
                   >
                     <ChevronLeft className="w-4 h-4" />
-                    <span className="truncate max-w-[150px]">Önceki: #{prevArticle.id}</span>
+                    <span className="truncate max-w-[160px]">Önceki: #{prevArticle.id}</span>
                   </button>
-                ) : <div />}
+                ) : (
+                  <div />
+                )}
 
                 {nextArticle && (
                   <button
                     type="button"
-                    onClick={() => setReaderArticleId(nextArticle.id)}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 hover:bg-black dark:hover:bg-neutral-100 rounded-xl cursor-pointer transition-colors shadow-2xs font-bold"
+                    onClick={() => openReader(nextArticle.id)}
+                    className="min-h-[40px] flex items-center gap-1.5 px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white rounded-lg cursor-pointer transition-colors font-medium"
                   >
-                    <span className="truncate max-w-[150px]">Sonraki: #{nextArticle.id}</span>
+                    <span className="truncate max-w-[160px]">Sonraki: #{nextArticle.id}</span>
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 )}

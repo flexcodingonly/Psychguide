@@ -163,7 +163,7 @@ Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="p-5 bg-gradient-to-r from-neutral-900 to-neutral-800 text-white rounded-xl shadow-md border border-neutral-700">
+      <div className="p-5 bg-[#0F1C2E] text-white rounded-xl border border-[#1B2A41]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-neutral-800 border border-neutral-600 text-[10px] font-mono font-bold uppercase rounded text-neutral-300">
@@ -171,7 +171,7 @@ Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
               <span>Klinisyen Zaman Tasarrufu • EMR & HBYS Uyumlu</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black font-display tracking-tight text-white">
-              Akıllı Epikriz & Klinik Rapor Şablonları Motoru
+              Epikriz & Klinik Rapor Şablonları
             </h2>
             <p className="text-xs text-neutral-300 max-w-2xl">
               Poliklinik ilk muayene, kontrol epikrizi, SAFE-T intihar güvenlik planı, CLP konsültasyon ve TMK 432 istemsiz yatış notunu tek tıkla yapılandırıp panoya kopyalayın.
@@ -183,7 +183,7 @@ Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
             onClick={handleCopy}
             className="flex items-center gap-1.5 px-4 py-2.5 bg-white text-black hover:bg-neutral-100 font-bold text-xs rounded-lg transition-all shrink-0 cursor-pointer shadow-xs"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-neutral-900" />}
+            {copied ? <Check className="w-4 h-4 text-[#1B2A41]" /> : <Copy className="w-4 h-4 text-neutral-900" />}
             <span>{copied ? 'Rapor Panoya Kopyalandı' : 'Epikrizi Kopyala (Ctrl+C)'}</span>
           </button>
         </div>
@@ -300,14 +300,14 @@ Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
         <div className="p-3 bg-neutral-50 border-b border-neutral-200 flex items-center justify-between">
           <span className="text-xs font-mono font-bold text-neutral-700 uppercase flex items-center gap-1.5">
             <FileText className="w-4 h-4 text-neutral-900" />
-            <span>Oluşturulan Canlı Epikriz Metni (HBYS / E-Nabız / Epikriz Formatı)</span>
+            <span>Epikriz Metni (HBYS / E-Nabız Formatı)</span>
           </span>
           <button
             type="button"
             onClick={handleCopy}
             className="text-xs font-bold text-neutral-900 hover:text-black flex items-center gap-1 cursor-pointer"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[#1B2A41]" /> : <Copy className="w-3.5 h-3.5" />}
             <span>Kopyala</span>
           </button>
         </div>

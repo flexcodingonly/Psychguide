@@ -1,20 +1,15 @@
 import React, { useState, useMemo } from 'react';
-import { 
-  AlertTriangle, 
-  ShieldCheck, 
-  ShieldAlert, 
-  Info, 
-  Search, 
-  Zap, 
-  RefreshCw, 
-  Check, 
+import {
+  AlertTriangle,
+  ShieldCheck,
+  Info,
+  Search,
+  Zap,
+  RefreshCw,
+  Check,
   Sparkles,
   Dna,
-  Coffee,
-  Wine,
   Pill,
-  HeartCrack,
-  Flame,
   ArrowRight,
   BookOpen
 } from 'lucide-react';
@@ -392,33 +387,29 @@ export const DrugInteractionChecker: React.FC = () => {
     switch (severity) {
       case 'contraindicated':
         return {
-          bg: 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-900 text-rose-800 dark:text-rose-200',
-          dot: 'bg-rose-600',
-          pill: 'bg-rose-600 text-white',
+          bg: 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29]',
+          dot: 'bg-[#8c2d29]',
           label: 'KONTRENDİKE / HAYATİ TEHLİKE',
           desc: 'Birlikte kullanılmamalıdır; toksisite veya hayati komplikasyon riski yüksektir.'
         };
       case 'high':
         return {
-          bg: 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-900 text-amber-800 dark:text-amber-200',
-          dot: 'bg-amber-600',
-          pill: 'bg-amber-600 text-white',
+          bg: 'bg-[#f6ecd6] border-[#e6d5ad] text-[#724e10]',
+          dot: 'bg-[#724e10]',
           label: 'YÜKSEK KLİNİK RİSK / ÖNLEM ŞART',
           desc: 'Doz modifikasyonu, EKG/ilaç düzeyi takibi veya alternatif ajan seçimi gerekir.'
         };
       case 'moderate':
         return {
-          bg: 'bg-blue-50 dark:bg-blue-950/40 border-blue-300 dark:border-blue-900 text-blue-800 dark:text-blue-200',
-          dot: 'bg-blue-600',
-          pill: 'bg-blue-600 text-white',
+          bg: 'bg-[#E9EEF3] border-[#D5DEE7] text-[#1B2A41]',
+          dot: 'bg-[#1B2A41]',
           label: 'ORTA DÜZEY RİSK / MONİTÖRİZE EDİN',
           desc: 'Klinik takip, hasta eğitimi ve olası advers etki izlemi önerilir.'
         };
       default:
         return {
-          bg: 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-900 text-emerald-800 dark:text-emerald-200',
-          dot: 'bg-emerald-600',
-          pill: 'bg-emerald-600 text-white',
+          bg: 'bg-[#E9EEF3] border-[#c6ded0] text-[#1B2A41]',
+          dot: 'bg-[#1B2A41]',
           label: 'DÜŞÜK RİSK / GÜVENLİ',
           desc: 'Belirgin majör farmakokinetik engel saptanmamıştır.'
         };
@@ -441,31 +432,31 @@ export const DrugInteractionChecker: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner & Control Deck */}
-      <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-5 rounded-2xl shadow-2xs space-y-4 transition-colors">
+      <div className="bg-[#E9EEF3] border border-[#D5DEE7] p-5 rounded-2xl space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              <Zap className="w-4 h-4 text-amber-500" />
-              <span>Klinik Araç • İlaç, Madde & Besin Etkileşim Radarı</span>
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#1B2A41]">
+              <Zap className="w-4 h-4 text-[#1B2A41]" />
+              <span>Klinik Araç · İlaç, Madde &amp; Besin Etkileşim Radarı</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white mt-1 font-display">
-              Akıllı İlaç & Besin Etkileşim Matrisi
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#0F1C2E] mt-1 font-serif">
+              Akıllı İlaç &amp; Besin Etkileşim Matrisi
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 mt-1 max-w-3xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 max-w-3xl leading-relaxed">
               Psikotrop ilaçlar, sık kullanılan analjezikler (NSAID/Tramadol), mide koruyucular ve yaşam tarzı faktörleri 
               (Greyfurt, Alkol, Kahve, Sigara, Sarı Kantaron) arasındaki CYP yarışmalarını, serotonin sendromunu ve toksisiteleri analiz edin.
             </p>
           </div>
 
           {/* Mode Switcher: Simple 1-to-1 vs Advanced Multi Matrix */}
-          <div className="flex items-center bg-neutral-100 dark:bg-neutral-800 p-1 rounded-xl shrink-0 self-start md:self-auto border border-neutral-200/80 dark:border-neutral-700">
+          <div className="flex items-center bg-[#F7F8F6] p-1 rounded-xl shrink-0 self-start md:self-auto border border-[#D5DEE7]">
             <button
               type="button"
               onClick={() => setCheckerMode('simple')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg cursor-pointer transition-all ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg cursor-pointer transition-colors ${
                 checkerMode === 'simple'
-                  ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-2xs border border-neutral-200/80 dark:border-neutral-700'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                  ? 'bg-[#1B2A41] text-white'
+                  : 'text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
               Hızlı İkili Karşılaştırma
@@ -473,10 +464,10 @@ export const DrugInteractionChecker: React.FC = () => {
             <button
               type="button"
               onClick={() => setCheckerMode('multi')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg cursor-pointer transition-all ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg cursor-pointer transition-colors ${
                 checkerMode === 'multi'
-                  ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-2xs border border-neutral-200/80 dark:border-neutral-700'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                  ? 'bg-[#1B2A41] text-white'
+                  : 'text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
               Gelişmiş Çoklu Matris
@@ -485,16 +476,16 @@ export const DrugInteractionChecker: React.FC = () => {
         </div>
 
         {/* Collapsible Presets Accordion */}
-        <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
+        <div className="pt-2 border-t border-[#D5DEE7]">
           <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={() => setShowPresets(prev => !prev)}
-              className="text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1.5 cursor-pointer py-1"
+              className="text-xs font-semibold text-[#1B2A41] hover:text-[#0F1C2E] flex items-center gap-1.5 cursor-pointer py-1"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <Sparkles className="w-3.5 h-3.5 text-[#1B2A41]" />
               <span>Sık Karşılaşılan Klinik Kombinasyonlar ({PRESETS.length} Hazır Senaryo)</span>
-              <span className="text-[10px] font-mono text-neutral-400 dark:text-neutral-500 ml-1">
+              <span className="text-[10px] font-mono text-[#566A77] ml-1">
                 {showPresets ? '[Gizle]' : '[Genişlet]'}
               </span>
             </button>
@@ -503,7 +494,7 @@ export const DrugInteractionChecker: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="flex items-center gap-1 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
+                className="flex items-center gap-1 text-[11px] font-medium text-[#566A77] hover:text-[#1B2A41] cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3" />
                 <span>Seçimleri Sıfırla ({selectedIds.length})</span>
@@ -512,18 +503,18 @@ export const DrugInteractionChecker: React.FC = () => {
           </div>
 
           {showPresets && (
-            <div className="flex flex-wrap gap-1.5 pt-3 animate-in fade-in duration-150">
+            <div className="flex flex-wrap gap-1.5 pt-3">
               {PRESETS.map((p, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleSelectPreset(p.ids)}
-                  className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border transition-colors cursor-pointer ${
                     p.severity === 'contraindicated'
-                      ? 'bg-rose-50/70 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 border-rose-200 dark:border-rose-900/60 hover:border-rose-400'
+                      ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8] hover:border-[#8c2d29]/50'
                       : p.severity === 'high'
-                      ? 'bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-900/60 hover:border-amber-400'
-                      : 'bg-neutral-50 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 border-neutral-200 dark:border-neutral-800 hover:border-neutral-400'
+                      ? 'bg-[#f6ecd6] text-[#724e10] border-[#e6d5ad] hover:border-[#724e10]/50'
+                      : 'bg-white text-[#0F1C2E] border-[#D5DEE7] hover:border-[#1B2A41]'
                   }`}
                 >
                   {p.label}
@@ -535,16 +526,16 @@ export const DrugInteractionChecker: React.FC = () => {
       </div>
 
       {/* ========================================================
-          MODE 1: SIMPLE 1-TO-1 COMPARISON (DEFAULT CLEAN VIEW)
+          MODE 1: SIMPLE 1-TO-1 COMPARISON
           ======================================================== */}
       {checkerMode === 'simple' && (
-        <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-5 rounded-2xl shadow-2xs space-y-5 transition-colors">
-          <div className="border-b border-neutral-100 dark:border-neutral-800 pb-3">
-            <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-              <Pill className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+        <div className="bg-white border border-[#D5DEE7] p-5 rounded-2xl space-y-5">
+          <div className="border-b border-[#D5DEE7] pb-3">
+            <h3 className="text-sm font-semibold font-serif text-[#0F1C2E] flex items-center gap-2">
+              <Pill className="w-4 h-4 text-[#1B2A41]" />
               <span>İkili İlaç / Madde Seçimi</span>
             </h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+            <p className="text-xs text-[#566A77] mt-0.5">
               Etkileşimini analiz etmek istediğiniz iki etken maddeyi veya besini seçin
             </p>
           </div>
@@ -552,13 +543,13 @@ export const DrugInteractionChecker: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
             {/* Drug 1 */}
             <div className="lg:col-span-2 space-y-1">
-              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77]">
                 1. Madde / İlaç
               </label>
               <select
                 value={simpleDrug1}
                 onChange={(e) => setSimpleDrug1(e.target.value)}
-                className="w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl text-xs font-semibold text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-900 dark:focus:border-white transition-colors"
+                className="w-full px-3 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs font-semibold text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41] transition-colors"
               >
                 {SUBSTANCE_DATABASE.map(s => (
                   <option key={s.id} value={s.id}>
@@ -569,19 +560,19 @@ export const DrugInteractionChecker: React.FC = () => {
             </div>
 
             {/* Indicator / Swap Icon */}
-            <div className="hidden lg:flex items-center justify-center pb-2 text-neutral-400 dark:text-neutral-600">
+            <div className="hidden lg:flex items-center justify-center pb-2.5 text-[#566A77]">
               <ArrowRight className="w-5 h-5" />
             </div>
 
             {/* Drug 2 */}
             <div className="lg:col-span-2 space-y-1">
-              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77]">
                 2. Madde / İlaç / Besin
               </label>
               <select
                 value={simpleDrug2}
                 onChange={(e) => setSimpleDrug2(e.target.value)}
-                className="w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl text-xs font-semibold text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-900 dark:focus:border-white transition-colors"
+                className="w-full px-3 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs font-semibold text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41] transition-colors"
               >
                 {SUBSTANCE_DATABASE.map(s => (
                   <option key={s.id} value={s.id}>
@@ -594,8 +585,8 @@ export const DrugInteractionChecker: React.FC = () => {
 
           {/* Quick Warning if same item selected */}
           {simpleDrug1 === simpleDrug2 && (
-            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-xl text-xs flex items-center gap-2">
-              <Info className="w-4 h-4 text-neutral-500" />
+            <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C] rounded-xl text-xs flex items-center gap-2">
+              <Info className="w-4 h-4 text-[#1B2A41]" />
               <span>Lütfen karşılaştırmak için iki farklı madde seçin.</span>
             </div>
           )}
@@ -606,38 +597,38 @@ export const DrugInteractionChecker: React.FC = () => {
           MODE 2: ADVANCED MULTI-SUBSTANCE MATRIX
           ======================================================== */}
       {checkerMode === 'multi' && (
-        <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5 rounded-2xl shadow-2xs space-y-4 transition-colors">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-100 dark:border-neutral-800 pb-3">
+        <div className="bg-white border border-[#D5DEE7] p-4 sm:p-5 rounded-2xl space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#D5DEE7] pb-3">
             <div>
-              <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-1.5 font-display">
-                <Pill className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+              <h3 className="text-sm font-semibold text-[#0F1C2E] flex items-center gap-1.5 font-serif">
+                <Pill className="w-4 h-4 text-[#1B2A41]" />
                 <span>Çoklu Madde Havuzu ({selectedIds.length} seçildi)</span>
               </h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              <p className="text-xs text-[#566A77] mt-0.5">
                 Kombinasyon analizi için maddelerin üzerine tıklayarak seçin veya kaldırın
               </p>
             </div>
-            <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+            <span className="text-[11px] font-mono text-[#566A77]">
               Min. 2 seçim gereklidir
             </span>
           </div>
 
           {/* Search Input */}
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-2.5 text-neutral-400" />
+            <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#566A77]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="İlaç veya etken madde ara (örn: ketiapin, greyfurt, lityum, omeprazol)..."
-              className="w-full pl-9 pr-3 py-2 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs text-neutral-900 dark:text-white focus:bg-white dark:focus:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-800 dark:focus:ring-white transition-colors"
+              className="w-full pl-9 pr-3 py-2 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs text-[#0F1C2E] focus:bg-white focus:outline-none focus:border-[#1B2A41] transition-colors"
             />
           </div>
 
           {/* Selected Pills Active Bar */}
           {selectedIds.length > 0 && (
-            <div className="p-3 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+            <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#566A77]">
                 Seçili Ajanlar:
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -647,13 +638,13 @@ export const DrugInteractionChecker: React.FC = () => {
                   return (
                     <span 
                       key={id} 
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-xs font-semibold rounded-lg shadow-2xs"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#1B2A41] text-white text-xs font-semibold rounded-lg"
                     >
                       <span>{item.genericName}</span>
                       <button
                         type="button"
                         onClick={() => handleToggleSubstance(id)}
-                        className="hover:opacity-70 cursor-pointer text-xs font-bold"
+                        className="hover:opacity-75 cursor-pointer text-xs font-bold"
                         aria-label="Kaldır"
                       >
                         ×
@@ -673,10 +664,10 @@ export const DrugInteractionChecker: React.FC = () => {
                 <div
                   key={item.id}
                   onClick={() => handleToggleSubstance(item.id)}
-                  className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-2 select-none ${
+                  className={`p-2.5 rounded-xl border transition-colors cursor-pointer flex items-start justify-between gap-2 select-none ${
                     isSelected
-                      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs'
-                      : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200'
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                      : 'bg-white border-[#D5DEE7] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3] text-[#0F1C2E]'
                   }`}
                 >
                   <div className="min-w-0">
@@ -684,9 +675,7 @@ export const DrugInteractionChecker: React.FC = () => {
                       <span className="font-bold text-xs truncate">{item.name}</span>
                     </div>
                     <div className={`text-[10px] font-mono mt-0.5 truncate ${
-                      isSelected 
-                        ? 'text-neutral-300 dark:text-neutral-700' 
-                        : 'text-neutral-500 dark:text-neutral-400'
+                      isSelected ? 'text-white/80' : 'text-[#566A77]'
                     }`}>
                       {item.cypRole || item.categoryLabel}
                     </div>
@@ -694,8 +683,8 @@ export const DrugInteractionChecker: React.FC = () => {
 
                   <div className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
                     isSelected 
-                      ? 'bg-white dark:bg-neutral-950 border-white dark:border-neutral-950 text-neutral-900 dark:text-white' 
-                      : 'border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800'
+                      ? 'bg-white border-white text-[#1B2A41]' 
+                      : 'border-[#D5DEE7] bg-[#F7F8F6]'
                   }`}>
                     {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
@@ -708,35 +697,30 @@ export const DrugInteractionChecker: React.FC = () => {
 
       {/* ========================================================
           RESULTS SECTION: STRICT 5-TIER HIERARCHICAL REPORT
-          1. Klinik Önem
-          2. Etkileşim Mekanizması
-          3. Risk Faktörleri & Klinik Belirtiler
-          4. Yönetim Yaklaşımı & Öneriler
-          5. Mevcut Kaynak
           ======================================================== */}
       <div className="space-y-4">
         {/* Results Header Strip */}
-        <div className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-4 rounded-2xl shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors">
+        <div className="bg-white border border-[#D5DEE7] p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2 font-display">
-              <AlertTriangle className="w-4 h-4 text-amber-500" />
+            <h3 className="text-sm font-semibold text-[#0F1C2E] flex items-center gap-2 font-serif">
+              <AlertTriangle className="w-4 h-4 text-[#724e10]" />
               <span>Etkileşim Analiz Raporu ({matchedInteractions.length} Klinik Etkileşim)</span>
             </h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+            <p className="text-xs text-[#566A77] mt-0.5">
               İncelenen {activeAnalyzedIds.length} ajan arasındaki farmakolojik etkileşimler
             </p>
           </div>
 
           {/* Filter Severity Pills */}
           {matchedInteractions.length > 0 && (
-            <div className="flex items-center gap-1 bg-neutral-100 dark:bg-neutral-800 p-1 rounded-xl text-xs font-semibold shrink-0 border border-neutral-200/80 dark:border-neutral-700">
+            <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-xl text-xs font-semibold shrink-0 border border-[#D5DEE7]">
               <button
                 type="button"
                 onClick={() => setFilterSeverity('all')}
-                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-all ${
+                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
                   filterSeverity === 'all' 
-                    ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white font-bold shadow-2xs' 
-                    : 'text-neutral-600 dark:text-neutral-400'
+                    ? 'bg-[#1B2A41] text-white font-bold' 
+                    : 'text-[#566A77] hover:text-[#1B2A41]'
                 }`}
               >
                 Tümü ({matchedInteractions.length})
@@ -744,10 +728,10 @@ export const DrugInteractionChecker: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFilterSeverity('contraindicated')}
-                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-all ${
+                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
                   filterSeverity === 'contraindicated' 
-                    ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 font-bold' 
-                    : 'text-neutral-600 dark:text-neutral-400'
+                    ? 'bg-[#fdf3f2] text-[#8c2d29] font-bold border border-[#ebcbc8]' 
+                    : 'text-[#566A77] hover:text-[#8c2d29]'
                 }`}
               >
                 Kontrendike
@@ -755,10 +739,10 @@ export const DrugInteractionChecker: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFilterSeverity('high')}
-                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-all ${
+                className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
                   filterSeverity === 'high' 
-                    ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 font-bold' 
-                    : 'text-neutral-600 dark:text-neutral-400'
+                    ? 'bg-[#f6ecd6] text-[#724e10] font-bold border border-[#e6d5ad]' 
+                    : 'text-[#566A77] hover:text-[#724e10]'
                 }`}
               >
                 Yüksek Risk
@@ -769,14 +753,14 @@ export const DrugInteractionChecker: React.FC = () => {
 
         {/* Empty State / Min Selection Needed */}
         {activeAnalyzedIds.length < 2 && (
-          <div className="bg-white dark:bg-[#111215] border border-dashed border-neutral-300 dark:border-neutral-800 p-8 rounded-2xl text-center space-y-3 transition-colors">
-            <div className="w-12 h-12 rounded-2xl bg-neutral-100 dark:bg-neutral-800 mx-auto flex items-center justify-center text-neutral-500">
+          <div className="bg-white border border-dashed border-[#D5DEE7] p-8 rounded-2xl text-center space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#E9EEF3] mx-auto flex items-center justify-center text-[#1B2A41]">
               <Pill className="w-6 h-6" />
             </div>
-            <h4 className="text-sm font-bold text-neutral-800 dark:text-neutral-200 font-display">
+            <h4 className="text-sm font-semibold text-[#0F1C2E] font-serif">
               Etkileşim analizi için en az 2 etken madde seçilmelidir
             </h4>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-md mx-auto">
+            <p className="text-xs text-[#566A77] max-w-md mx-auto">
               Yukarıdaki açılır menülerden iki ilaç seçebilir veya hazır klinik kombinasyonları tek tıkla test edebilirsiniz.
             </p>
           </div>
@@ -784,12 +768,12 @@ export const DrugInteractionChecker: React.FC = () => {
 
         {/* Safe State: No Known Major Interaction Detected */}
         {activeAnalyzedIds.length >= 2 && matchedInteractions.length === 0 && (
-          <div className="bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/60 p-6 rounded-2xl space-y-2 transition-colors">
-            <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm font-display">
-              <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <div className="bg-[#E9EEF3] border border-[#c6ded0] p-6 rounded-2xl space-y-2">
+            <div className="flex items-center gap-2 text-[#1B2A41] font-semibold text-sm font-serif">
+              <ShieldCheck className="w-5 h-5 text-[#1B2A41] shrink-0" />
               <span>Belirgin Majör Farmakokinetik Etkileşim Saptanmadı</span>
             </div>
-            <p className="text-xs text-emerald-700 dark:text-emerald-300/80 leading-relaxed">
+            <p className="text-xs text-[#1B2A41] leading-relaxed">
               Seçilen maddeler arasında veri tabanımızda kayıtlı doğrudan kontrendike veya majör düzeyde toksik bir farmakokinetik etkileşim bulunamadı. 
               Bununla birlikte, hastaya özgü böbrek/karaciğer fonksiyonları, QTc süresi, yaş ve bireysel tolerans daima hekim tarafından klinik olarak gözetilmelidir.
             </p>
@@ -806,7 +790,7 @@ export const DrugInteractionChecker: React.FC = () => {
             return (
               <div 
                 key={idx} 
-                className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-2xs transition-colors"
+                className="bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden"
               >
                 {/* 1. KLİNİK ÖNEM / SEVERITY HEADER */}
                 <div className={`px-4 sm:px-5 py-3 border-b flex flex-wrap items-center justify-between gap-2.5 ${badge.bg}`}>
@@ -818,11 +802,11 @@ export const DrugInteractionChecker: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1.5 text-xs font-bold font-mono">
-                    <span className="px-2 py-0.5 bg-white/80 dark:bg-neutral-900/80 rounded-md shadow-2xs">
+                    <span className="px-2 py-0.5 bg-white/90 text-[#0F1C2E] rounded-md border border-black/10">
                       {sub1?.genericName || item.substance1}
                     </span>
-                    <span className="text-neutral-400 font-normal">+</span>
-                    <span className="px-2 py-0.5 bg-white/80 dark:bg-neutral-900/80 rounded-md shadow-2xs">
+                    <span className="opacity-60 font-normal">+</span>
+                    <span className="px-2 py-0.5 bg-white/90 text-[#0F1C2E] rounded-md border border-black/10">
                       {sub2?.genericName || item.substance2}
                     </span>
                   </div>
@@ -831,54 +815,54 @@ export const DrugInteractionChecker: React.FC = () => {
                 <div className="p-4 sm:p-5 space-y-4 text-xs">
                   {/* Title & Short Description */}
                   <div>
-                    <h4 className="text-base font-bold text-neutral-900 dark:text-white leading-snug font-display">
+                    <h4 className="text-base font-semibold text-[#0F1C2E] leading-snug font-serif">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                    <p className="text-xs text-[#566A77] mt-0.5">
                       {badge.desc}
                     </p>
                   </div>
 
                   {/* 2. ETKİLEŞİM MEKANİZMASI */}
-                  <div className="p-3 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-xl space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-neutral-800 dark:text-neutral-200 font-mono uppercase tracking-wider">
-                      <Dna className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-400" />
+                  <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#1B2A41] font-mono uppercase tracking-wider">
+                      <Dna className="w-3.5 h-3.5 text-[#1B2A41]" />
                       <span>2. Etkileşim Mekanizması:</span>
                     </div>
-                    <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans text-xs">
+                    <p className="text-[#0F1C2E] leading-relaxed font-sans text-xs">
                       {item.mechanism}
                     </p>
                   </div>
 
                   {/* 3. RİSK FAKTÖRLERİ & KLİNİK TEHDİT */}
-                  <div className="p-3 bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/50 rounded-xl space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-900 dark:text-amber-300 font-mono uppercase tracking-wider">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                      <span>3. Risk Faktörleri & Klinik Belirtiler:</span>
+                  <div className="p-3 bg-[#f6ecd6] border border-[#e6d5ad] rounded-xl space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#724e10] font-mono uppercase tracking-wider">
+                      <AlertTriangle className="w-3.5 h-3.5 text-[#724e10]" />
+                      <span>3. Risk Faktörleri &amp; Klinik Belirtiler:</span>
                     </div>
-                    <p className="text-neutral-800 dark:text-neutral-200 leading-relaxed font-sans text-xs">
+                    <p className="text-[#724e10] leading-relaxed font-sans text-xs">
                       {item.clinicalImpact}
                     </p>
                   </div>
 
                   {/* 4. YÖNETİM YAKLAŞIMI & HEKİM TAVSİYESİ */}
-                  <div className="p-3.5 bg-neutral-900 dark:bg-neutral-800 text-white rounded-xl space-y-1 shadow-2xs">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-400 font-mono uppercase tracking-wider">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                      <span>4. Yönetim Yaklaşımı & Klinik Öneri:</span>
+                  <div className="p-3.5 bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] rounded-xl space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#1B2A41] font-mono uppercase tracking-wider">
+                      <Sparkles className="w-3.5 h-3.5 text-[#1B2A41]" />
+                      <span>4. Yönetim Yaklaşımı &amp; Klinik Öneri:</span>
                     </div>
-                    <p className="text-neutral-200 dark:text-neutral-200 leading-relaxed font-sans text-xs">
+                    <p className="text-[#0F1C2E] leading-relaxed font-sans text-xs">
                       {item.recommendation}
                     </p>
                   </div>
 
                   {/* 5. MEVCUT KAYNAK & KANIT DÜZEYİ */}
-                  <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
+                  <div className="pt-2 border-t border-[#D5DEE7] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#566A77] font-mono">
                     <div className="flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-400" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#1B2A41]" />
                       <span>5. Kanıt Kaynağı: {item.evidenceSource}</span>
                     </div>
-                    <span className="text-neutral-400 dark:text-neutral-500">Maudsley & APA Uyumludur</span>
+                    <span>Maudsley &amp; APA Uyumludur</span>
                   </div>
                 </div>
               </div>

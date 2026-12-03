@@ -6,7 +6,19 @@ import { SCALES_DATA } from '../data/scalesData';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
 import { SPECIAL_AREAS_DATA } from '../data/specialAreasData';
 
-export const PRODUCTION_DOMAIN = 'https://psikiyatri.tr';
+const rawEnvSiteUrl =
+  typeof import.meta !== 'undefined' &&
+  (import.meta as unknown as { env?: Record<string, string> })?.env?.VITE_SITE_URL
+    ? (import.meta as unknown as { env?: Record<string, string> }).env.VITE_SITE_URL.trim().replace(/\/+$/, '')
+    : '';
+
+const ENV_SITE_URL = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawEnvSiteUrl) ? rawEnvSiteUrl : '';
+
+export const PRODUCTION_DOMAIN =
+  ENV_SITE_URL ||
+  (typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin.replace(/\/+$/, '')
+    : 'https://psikiyatri.tr');
 
 export interface RouteState {
   portal: UserPortalMode;
@@ -166,12 +178,27 @@ export const PSYCHODYNAMIC_TITLES: Record<number, { title: string; concept: stri
  * Generate human-readable Turkish clean URL path from route state
  */
 export function getRoutePath(portal: UserPortalMode, section?: NavSection, targetId?: string): string {
+  if (portal === 'home') {
+    return '/';
+  }
+
+  if (portal === 'resources') {
+    return '/kaynaklar';
+  }
+
+  if (portal === 'experimental') {
+    return targetId ? `/deneysel/${encodeURIComponent(targetId)}` : '/deneysel';
+  }
+
   if (portal === 'patient') {
     if (!targetId || targetId === 'hastaliklar' || targetId === 'disorders') {
       return targetId ? `/bireysel/hastaliklar` : `/bireysel`;
     }
     if (targetId === 'yaklasimlar_bilgiler' || targetId === 'yaklasimlar-ve-bilgiler') {
       return `/bireysel/yaklasimlar-ve-bilgiler`;
+    }
+    if (targetId === 'terapiler' || targetId === 'therapies') {
+      return `/bireysel/terapiler`;
     }
     if (targetId === 'ilaclar_sss' || targetId === 'ilaclar-sss') {
       return `/bireysel/ilaclar-sss`;
@@ -191,8 +218,10 @@ export function getRoutePath(portal: UserPortalMode, section?: NavSection, targe
   }
 
   // Professional / Clinical portal
-  const sec = section || 'tables';
-  const slug = SECTION_TO_SLUG[sec] || 'tablolar';
+  if (!section) {
+    return '/klinik';
+  }
+  const slug = SECTION_TO_SLUG[section] || 'tablolar';
   if (targetId) {
     return `/klinik/${slug}/${encodeURIComponent(targetId)}`;
   }
@@ -217,11 +246,19 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   }
 
   if (!cleaned || cleaned === '/') {
-    return { portal: 'professional', section: 'tables' };
+    return { portal: 'home' };
   }
 
   const segments = cleaned.split('/').filter(Boolean).map(decodeURIComponent);
   const first = segments[0]?.toLowerCase();
+
+  if (first === 'kaynaklar' || first === 'resources') {
+    return { portal: 'resources' };
+  }
+
+  if (first === 'deneysel' || first === 'experimental') {
+    return { portal: 'experimental', targetId: segments[1] };
+  }
 
   // 1. Bireysel / Patient Portal
   if (first === 'bireysel' || first === 'patient') {
@@ -231,6 +268,9 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
     }
     if (second === 'hastalik' && segments[2]) {
       return { portal: 'patient', targetId: segments[2] };
+    }
+    if (second === 'terapiler' || second === 'therapies') {
+      return { portal: 'patient', targetId: 'terapiler' };
     }
     return { portal: 'patient', targetId: second };
   }
@@ -251,7 +291,7 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   if (first === 'klinik' || first === 'professional' || first === 'clinical') {
     const second = segments[1]?.toLowerCase();
     if (!second) {
-      return { portal: 'professional', section: 'tables' };
+      return { portal: 'professional' };
     }
     const section = SLUG_TO_SECTION[second];
     if (section) {
@@ -273,7 +313,7 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
     };
   }
 
-  return { portal: 'professional', section: 'tables', isNotFound: true };
+  return { portal: 'home', isNotFound: true };
 }
 
 /**
@@ -284,12 +324,12 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   const canonicalUrl = `${PRODUCTION_DOMAIN}${path === '/' ? '' : path}`;
 
   // Default fallback
-  const baseTitle = 'PSYCHDS | Kanıta Dayalı Klinik Psikiyatri Rehberi & Karar Destek';
+  const baseTitle = 'PSİKİYATRİ | Kanıta Dayalı Klinik Psikiyatri Rehberi & Karar Destek';
   const baseDescription = 'Dr. Doğuş Sönmez koordinatörlüğünde hazırlanan, DSM-5-TR, Maudsley, Stahl, Oxford, APA ve TPD kılavuzlarıyla yapılandırılmış akademik psikiyatri portalı.';
 
   if (route.isNotFound) {
     return {
-      title: 'Sayfa Bulunamadı (404) | PSYCHDS',
+      title: 'Sayfa Bulunamadı (404) | PSİKİYATRİ',
       description: 'Aradığınız psikiyatri rehberi veya klinik içerik sayfası bulunamadı.',
       canonicalUrl,
       ogType: 'website',
@@ -297,12 +337,39 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     };
   }
 
+  if (route.portal === 'home') {
+    return {
+      title: 'PSİKİYATRİ | Psikiyatri Bilgi ve Klinik Destek Platformu',
+      description: 'Ruh sağlığı, psikoterapi yaklaşımları, psikiyatri ilaçları ve hekimler için kanıta dayalı klinik araçlara ilişkin bilimsel, tarafsız ve anlaşılır başvuru kaynağı.',
+      canonicalUrl,
+      ogType: 'website'
+    };
+  }
+
+  if (route.portal === 'resources') {
+    return {
+      title: 'Klinik Kaynaklar Merkezi | Ölçekler, İlaç Bilgileri & Kılavuzlar | PSİKİYATRİ',
+      description: 'Tanı ölçekleri, psikotrop ilaç rehberleri, uluslararası klinik kılavuzlar ve terapötik yaklaşımlar tek merkezde.',
+      canonicalUrl,
+      ogType: 'website'
+    };
+  }
+
+  if (route.portal === 'experimental') {
+    return {
+      title: 'Deneysel (Experimental) — 3D İnteraktif Psikiyatri Laboratuvarı | PSİKİYATRİ',
+      description: '3D ilaç etkileşim ağı, 3D psikiyatrik zihin ve tanı haritası ile sinaptik reseptör simülasyonlarını içeren etkileşimli laboratuvar.',
+      canonicalUrl,
+      ogType: 'website'
+    };
+  }
+
   // 1. Bireysel Portal
   if (route.portal === 'patient') {
     if (!route.targetId) {
       return {
-        title: 'Ruh Sağlığı & Aile Bilgilendirme Rehberi | PSYCHDS',
-        description: 'Hasta ve aileler için anlaşılır, sıcak ve tıbbi olarak doğrulanmış psikiyatri rehberi. Depresyon, anksiyete, panik atak ve kriz destek hatları.',
+        title: 'Hepimiz İçin Psikiyatri — Ruh Sağlığı & Aile Rehberi | PSİKİYATRİ',
+        description: 'Herkes için anlaşılır, sıcak ve tıbbi olarak doğrulanmış psikiyatri rehberi. Depresyon, anksiyete, panik atak ve kriz destek hatları.',
         canonicalUrl,
         ogType: 'website'
       };
@@ -310,7 +377,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
 
     if (route.targetId === 'hastaliklar' || route.targetId === 'disorders') {
       return {
-        title: 'Sık Görülen Ruh Sağlığı Sorunları ve Belirtileri | Hasta & Aile | PSYCHDS',
+        title: 'Sık Görülen Ruh Sağlığı Sorunları ve Belirtileri | Hasta & Aile | PSİKİYATRİ',
         description: 'Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB ve travma hakkında en çok merak edilen sorular ve anlaşılır yanıtlar.',
         canonicalUrl,
         ogType: 'article'
@@ -319,8 +386,17 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
 
     if (route.targetId === 'yaklasimlar-ve-bilgiler' || route.targetId === 'yaklasimlar_bilgiler') {
       return {
-        title: '50 Önemli Ruh Sağlığı Gerçeği & Doğru Bilinen Yanlışlar (Mitler) | PSYCHDS',
+        title: '50 Önemli Ruh Sağlığı Gerçeği & Doğru Bilinen Yanlışlar (Mitler) | PSİKİYATRİ',
         description: 'Psikiyatri ilaçları bağımlılık yapar mı? İradeyle geçer mi? Toplumda sık rastlanan yanılgıların bilimsel ve net açıklamaları.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+
+    if (route.targetId === 'terapiler' || route.targetId === 'therapies') {
+      return {
+        title: 'Psikoterapi Rehberi: Hangi Terapi Ne İşe Yarar? Ekoller & Uzman Seçimi | PSİKİYATRİ',
+        description: 'Bilişsel Davranışçı Terapi (BDT), EMDR, Şema, Dinamik Terapi ve ACT. İlaç mı terapi mi? Doğru psikoterapist seçimi ve seans süreçleri.',
         canonicalUrl,
         ogType: 'article'
       };
@@ -328,7 +404,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
 
     if (route.targetId === 'ilaclar-sss' || route.targetId === 'ilaclar_sss') {
       return {
-        title: 'Psikiyatri İlaçları Hakkında Merak Edilenler (Sıkça Sorulan Sorular) | PSYCHDS',
+        title: 'Psikiyatri İlaçları Hakkında Merak Edilenler (Sıkça Sorulan Sorular) | PSİKİYATRİ',
         description: 'Antidepresanlar ne zaman etki eder? Kilo aldırır mı? İlaç nasıl bırakılır? Hekim onaylı açık ve net cevaplar.',
         canonicalUrl,
         ogType: 'article'
@@ -337,7 +413,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
 
     if (route.targetId === 'acil-durumlar' || route.targetId === 'acil_durumlar') {
       return {
-        title: 'Acil Durumlar & 7/24 Kriz Destek Hatları (112, 182, 115 YEDAM) | PSYCHDS',
+        title: 'Acil Durumlar & 7/24 Kriz Destek Hatları (112, 182, 115 YEDAM) | PSİKİYATRİ',
         description: 'Psikiyatrik kriz anında ve acil durumlarda nereye başvurulmalı? 112 Acil Çağrı, 182 MHRS ve YEDAM ücretsiz destek hatları.',
         canonicalUrl,
         ogType: 'article'
@@ -348,7 +424,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     const key = route.targetId.toLowerCase();
     if (key === 'depression' || key === 'depresyon') {
       return {
-        title: 'Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Geçer? | PSYCHDS',
+        title: 'Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Geçer? | PSİKİYATRİ',
         description: 'Depresyon nedir, neden olur? En yaygın 8 belirtisi, tatile gidince neden geçmediği, bilimsel tedavi seçenekleri ve ailelerin yaklaşım rehberi.',
         canonicalUrl,
         ogType: 'article'
@@ -356,7 +432,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     if (key === 'anxiety' || key === 'anksiyete' || key === 'yab') {
       return {
-        title: 'Anksiyete (Kaygı Bozukluğu) Nedir ve Nasıl Geçer? | PSYCHDS',
+        title: 'Anksiyete (Kaygı Bozukluğu) Nedir ve Nasıl Geçer? | PSİKİYATRİ',
         description: 'Sürekli kötü bir şey olacak hissi ve nefes darlığı. Anksiyete belirtileri, bedensel yansımaları ve kanıtlanmış tedavi yolları.',
         canonicalUrl,
         ogType: 'article'
@@ -364,7 +440,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     if (key === 'panic' || key === 'panik' || key === 'panik-atak') {
       return {
-        title: 'Panik Atak Nedir, Belirtileri ve Kalp Krizinden Farkı | PSYCHDS',
+        title: 'Panik Atak Nedir, Belirtileri ve Kalp Krizinden Farkı | PSİKİYATRİ',
         description: 'Panik atak anında bedende neler olur? Ölüm korkusu, nefes açlığı, çarpıntı ve atak anında yapılması gerekenler.',
         canonicalUrl,
         ogType: 'article'
@@ -372,7 +448,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     if (key === 'bipolar') {
       return {
-        title: 'Bipolar Bozukluk Nedir, Evreleri ve Belirtileri Nelerdir? | PSYCHDS',
+        title: 'Bipolar Bozukluk Nedir, Evreleri ve Belirtileri Nelerdir? | PSİKİYATRİ',
         description: 'Mani, hipomani ve ağır depresyon döngüleri. İki uçlu duygudurum bozukluğu nedir, nasıl tedavi edilir ve aileler nasıl destek olur?',
         canonicalUrl,
         ogType: 'article'
@@ -380,7 +456,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     if (key === 'ocd' || key === 'okb') {
       return {
-        title: 'OKB (Obsesif Kompulsif Bozukluk) Nedir, Takıntılar Nasıl Geçer? | PSYCHDS',
+        title: 'OKB (Obsesif Kompulsif Bozukluk) Nedir, Takıntılar Nasıl Geçer? | PSİKİYATRİ',
         description: 'Zihne gelen takıntılı düşünceler ve tekrarlayıcı davranışlar. OKB neden olur, iradeyle düzelir mi ve etkili tedavisi nasıldır?',
         canonicalUrl,
         ogType: 'article'
@@ -388,7 +464,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     if (key === 'adhd' || key === 'dehb') {
       return {
-        title: 'Yetişkin DEHB Nedir, Belirtileri Nelerdir? | PSYCHDS',
+        title: 'Yetişkin DEHB Nedir, Belirtileri Nelerdir? | PSİKİYATRİ',
         description: 'Sürekli erteleme, dikkat dağınıklığı ve içsel huzursuzluk. Yetişkinlerde dikkat eksikliği ve hiperaktivite tanı ve tedavisi.',
         canonicalUrl,
         ogType: 'article'
@@ -396,16 +472,113 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     if (key === 'ptsd' || key === 'travma' || key === 'tssb') {
       return {
-        title: 'Travma Sonrası Stres Bozukluğu (TSSB) Nedir ve Nasıl Tedavi Edilir? | PSYCHDS',
+        title: 'Travma Sonrası Stres Bozukluğu (TSSB) Nedir ve Nasıl Tedavi Edilir? | PSİKİYATRİ',
         description: 'Travmatik anıların zihinden silinmemesi, flashback ve kabuslar. Travma neden kronikleşir ve EMDR/terapi ile nasıl iyileşir?',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+    if (key === 'social_anxiety' || key === 'sosyal_fobi' || key === 'sosyal-kaygi' || key === 'sosyalfobi') {
+      return {
+        title: 'Sosyal Anksiyete (Sosyal Fobi) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ',
+        description: 'Toplulukta konuşma korkusu, rezil olma endişesi ve kızarma. Sosyal anksiyete nedenleri ve kanıtlanmış BDT tedavi yöntemleri.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+    if (key === 'insomnia' || key === 'uyku' || key === 'uykusuzluk' || key === 'insomni') {
+      return {
+        title: 'Kronik Uykusuzluk (İnsomni) Nedir, Neden Olur ve Nasıl Çözülür? | PSİKİYATRİ',
+        description: 'Yatakta dönüp durma, gece uyanma ve sabah yorgunluğu. İnsomni tedavisi, uyku hijyeni kuralları ve CBT-I protokolü.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+    if (key === 'somatization' || key === 'bedensellestirme' || key === 'hipokondriazis' || key === 'hastalik-kaygisi') {
+      return {
+        title: 'Hastalık Kaygısı (Hipokondriazis) & Bedenselleştirme Nedir? | PSİKİYATRİ',
+        description: 'Tüm tahliller temizken ağrı ve çarpıntı hissetme. Ruhsal gerginliğin bedensel yansıması ve etkili tedavi yolları.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+    if (key === 'schizophrenia' || key === 'sizofreni' || key === 'psikoz') {
+      return {
+        title: 'Şizofreni Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir? | PSİKİYATRİ',
+        description: 'Gerçeklik algısında kırılma, varsanılar ve hezeyanlar. Şizofreni nedenleri, antipsikotik tedaviler ve aile yaklaşım rehberi.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+    if (key === 'eating_disorders' || key === 'yeme_bozukluklari' || key === 'anoreksiya' || key === 'bulimiya' || key === 'yeme-bozuklugu') {
+      return {
+        title: 'Yeme Bozuklukları (Anoreksiya & Bulimiya) Nedir, Nasıl Tedavi Edilir? | PSİKİYATRİ',
+        description: 'Kilo takıntısı, tıkınırcasına yeme ve kendini kusturma. Yeme bozukluklarının psikiyatrik nedenleri ve multidisipliner tedavisi.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+    if (key === 'burnout' || key === 'tukenmislik' || key === 'tukenmislik-sendromu') {
+      return {
+        title: 'Tükenmişlik Sendromu (Burnout) Nedir, Belirtileri ve Kurtulma Yolları | PSİKİYATRİ',
+        description: 'Dinlenmeyle geçmeyen yorgunluk ve işe yabancılaşma. Tükenmişliğin evreleri, sınır koyma sanatı ve psikiyatrik çözümler.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+    if (key === 'addiction' || key === 'bagimlilik' || key === 'alkol-bagimliligi') {
+      return {
+        title: 'Bağımlılık Nedir, Nasıl Tedavi Edilir ve Aile Yaklaşımı | PSİKİYATRİ',
+        description: 'Alkol, madde ve davranışsal bağımlılık bir irade sorunu değil beyin hastalığıdır. Detoks, AMATEM ve YEDAM rehberi.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+    if (key === 'grief' || key === 'yas' || key === 'komplike-yas' || key === 'uzamis-yas') {
+      return {
+        title: 'Uzamış & Komplike Yas Nedir, Normal Yastan Farkı ve Tedavisi | PSİKİYATRİ',
+        description: 'Kaybın üzerinden aylar geçmesine rağmen dinmeyen yangı. Tıkanmış yas süreci nasıl açılır ve ne zaman destek alınmalı?',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+
+    const draftDisorderTitles: Record<string, string> = {
+      borderline: 'Borderline (Sınır) Kişilik Bozukluğu',
+      'sinir-kisilik': 'Borderline (Sınır) Kişilik Bozukluğu',
+      specific_phobia: 'Özgül Fobiler',
+      'ozgul-fobi': 'Özgül Fobiler',
+      agoraphobia: 'Agorafobi',
+      agorafobi: 'Agorafobi',
+      postpartum: 'Doğum Sonrası (Postpartum) Depresyon',
+      'dogum-sonrasi': 'Doğum Sonrası (Postpartum) Depresyon',
+      pmdd: 'Adet Öncesi Disforik Bozukluk (PMDB)',
+      pmdb: 'Adet Öncesi Disforik Bozukluk (PMDB)',
+      dissociative: 'Dissosiyatif Bozukluklar',
+      dissosiyatif: 'Dissosiyatif Bozukluklar',
+      bdd: 'Beden Algısı (Beden Dismorfik) Bozukluğu',
+      'beden-dismorfik': 'Beden Algısı (Beden Dismorfik) Bozukluğu',
+      trichotillomania: 'Saç ve Deri Yolma Bozukluğu (Trikotillomani)',
+      trikotillomani: 'Saç ve Deri Yolma Bozukluğu (Trikotillomani)',
+      dementia: 'Demans ve Bilişsel Bozukluklar',
+      demans: 'Demans ve Bilişsel Bozukluklar',
+      alzheimer: 'Demans ve Bilişsel Bozukluklar',
+      autism: 'Otizm Spektrum Bozukluğu',
+      otizm: 'Otizm Spektrum Bozukluğu'
+    };
+
+    if (draftDisorderTitles[key]) {
+      return {
+        title: `${draftDisorderTitles[key]} | Hepimiz İçin Psikiyatri | PSİKİYATRİ`,
+        description: `${draftDisorderTitles[key]} rehberi henüz düzenleniyor.`,
         canonicalUrl,
         ogType: 'article'
       };
     }
 
     return {
-      title: `${route.targetId.toUpperCase()} Nedir, Belirtileri ve Tedavisi | PSYCHDS`,
-      description: `${route.targetId} hakkında anlaşılır hasta ve aile bilgilendirme rehberi.`,
+      title: `${route.targetId.toUpperCase()} Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ`,
+      description: `${route.targetId} hakkında anlaşılır bilgilendirme rehberi.`,
       canonicalUrl,
       ogType: 'article'
     };
@@ -417,7 +590,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (numId && PSYCHODYNAMIC_TITLES[numId]) {
       const insight = PSYCHODYNAMIC_TITLES[numId];
       return {
-        title: `#${numId} ${insight.title} (${insight.concept}) | PSYCHDS`,
+        title: `#${numId} ${insight.title} (${insight.concept}) | PSİKİYATRİ`,
         description: `${insight.summary} Dr. Doğuş Sönmez psikanalitik psikiyatri içgörüleri.`,
         canonicalUrl,
         ogType: 'article'
@@ -425,7 +598,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
 
     return {
-      title: 'Psikodinamik Yaklaşım & İçgörüler (20 Klinik Makale) | PSYCHDS',
+      title: 'Psikodinamik Yaklaşım & İçgörüler (20 Klinik Makale) | PSİKİYATRİ',
       description: 'Bilinçdışı süreçler, ego savunma mekanizmaları, aktarım-karşı aktarım ve günlük yaşamda psikanalitik farkındalık rehberi.',
       canonicalUrl,
       ogType: 'article'
@@ -433,12 +606,20 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   }
 
   // 3. Klinik Portal (Professional)
-  const sec = route.section || 'tables';
+  if (!route.section) {
+    return {
+      title: 'Profesyoneller İçin Klinik Destek Merkezi | PSİKİYATRİ',
+      description: 'Klinik karar süreçlerinizi destekleyen hesaplayıcılar, tedavi rehberleri, ilaç güvenliği araçları ve tanı ölçütleri.',
+      canonicalUrl,
+      ogType: 'website'
+    };
+  }
+  const sec = route.section;
 
   // Section 1: Tables
   if (sec === 'tables') {
     return {
-      title: 'Hızlı Klinik Tablolar & Hesaplayıcılar (QTc, CYP, CrCl) | PSYCHDS',
+      title: 'Hızlı Klinik Tablolar & Hesaplayıcılar (QTc, CYP, CrCl) | PSİKİYATRİ',
       description: 'QTc otomatik hesaplayıcı, Cockcroft-Gault CrCl, CYP450 etkileşim matrisi, antipsikotik ve benzodiazepin eşdeğerlik tabloları.',
       canonicalUrl,
       ogType: 'website'
@@ -448,7 +629,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   // Section 2: Assessment
   if (sec === 'assessment') {
     return {
-      title: 'Klinik Değerlendirme & Ruhsal Durum Muayenesi (MSE) Atlası | PSYCHDS',
+      title: 'Klinik Değerlendirme & Ruhsal Durum Muayenesi (MSE) Atlası | PSİKİYATRİ',
       description: 'Yapılandırılmış psikiyatrik görüşme adımları, SAFE-T intihar risk protokolü ve interaktif Mental Durum Muayenesi (MSE) atlası.',
       canonicalUrl,
       ogType: 'website'
@@ -461,7 +642,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const scale = SCALES_DATA.find(s => s.id === route.targetId);
       if (scale) {
         return {
-          title: `${scale.code} - ${scale.name} Skorlama & Yorumlama | PSYCHDS`,
+          title: `${scale.code} - ${scale.name} Skorlama & Yorumlama | PSİKİYATRİ`,
           description: `${scale.description.slice(0, 155)}...`,
           canonicalUrl,
           ogType: 'article'
@@ -469,7 +650,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       }
     }
     return {
-      title: 'Valide Edilmiş 41 Klinik Psikiyatri Ölçeği & Puanlama | PSYCHDS',
+      title: 'Valide Edilmiş 41 Klinik Psikiyatri Ölçeği & Puanlama | PSİKİYATRİ',
       description: 'PHQ-9, GAD-7, YMRS, HAM-D, PANSS, ASRS, BDI ve SMMT dahil 41 psikiyatrik ölçek ve otomatik klinik yorumlama.',
       canonicalUrl,
       ogType: 'website'
@@ -482,7 +663,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const disorder = DISORDERS_DATA.find(d => d.id === route.targetId);
       if (disorder) {
         return {
-          title: `${disorder.name} (DSM-5 / ICD-11) Tanı & Tedavi | PSYCHDS`,
+          title: `${disorder.name} (DSM-5 / ICD-11) Tanı & Tedavi | PSİKİYATRİ`,
           description: `${disorder.summary.slice(0, 155)}...`,
           canonicalUrl,
           ogType: 'article'
@@ -490,7 +671,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       }
     }
     return {
-      title: 'Psikiyatrik Tanılar & DSM-5-TR / ICD-11 Hastalık Rehberleri | PSYCHDS',
+      title: 'Psikiyatrik Tanılar & DSM-5-TR / ICD-11 Hastalık Rehberleri | PSİKİYATRİ',
       description: '22 majör psikiyatrik bozukluğun tanı kriterleri, ayırıcı tanı tabloları ve kanıta dayalı birinci basamak tedavi algoritmaları.',
       canonicalUrl,
       ogType: 'website'
@@ -503,7 +684,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const med = MEDICATIONS_DATA.find(m => m.id === route.targetId);
       if (med) {
         return {
-          title: `${med.genericName} (${med.drugClass}) Dozaj, CYP & Monograf | PSYCHDS`,
+          title: `${med.genericName} (${med.drugClass}) Dozaj, CYP & Monograf | PSİKİYATRİ`,
           description: `${med.genericName} (${med.brandNamesTR.join(', ')}): Başlangıç ve hedef dozu, yarı ömrü, CYP metabolizması ve yan etki yönetimi.`,
           canonicalUrl,
           ogType: 'article'
@@ -511,8 +692,8 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       }
     }
     return {
-      title: 'Tedaviler, Psikotrop İlaç Monografları & Algoritmalar | PSYCHDS',
-      description: '18 temel psikotrop ilaç monografı, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetim algoritmaları.',
+      title: 'Tedaviler, Psikotrop İlaç Monografları & Algoritmalar | PSİKİYATRİ',
+      description: 'Psikotrop ilaç monografları, antidepresan ve antipsikotik rehberleri, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetim algoritmaları.',
       canonicalUrl,
       ogType: 'website'
     };
@@ -524,7 +705,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const emergency = EMERGENCY_TOPICS_DATA.find(e => e.id === route.targetId);
       if (emergency) {
         return {
-          title: `${emergency.title} Acil Psikiyatri Protokolü | PSYCHDS`,
+          title: `${emergency.title} Acil Psikiyatri Protokolü | PSİKİYATRİ`,
           description: `${emergency.quickSummary.slice(0, 155)}...`,
           canonicalUrl,
           ogType: 'article'
@@ -532,7 +713,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       }
     }
     return {
-      title: 'Acil Psikiyatri Protokolleri & Kriz Müdahale Rehberi | PSYCHDS',
+      title: 'Acil Psikiyatri Protokolleri & Kriz Müdahale Rehberi | PSİKİYATRİ',
       description: 'Akut ajitasyon, malign katatoni, deliryum, intihar riski, alkol/BZD yoksunluğu ve NMS/Serotonin sendromu acil protokolleri.',
       canonicalUrl,
       ogType: 'website'
@@ -545,7 +726,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const special = SPECIAL_AREAS_DATA.find(s => s.id === route.targetId);
       if (special) {
         return {
-          title: `${special.title} Rehberi | PSYCHDS`,
+          title: `${special.title} Rehberi | PSİKİYATRİ`,
           description: `${special.summary.slice(0, 155)}...`,
           canonicalUrl,
           ogType: 'article'
@@ -553,7 +734,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       }
     }
     return {
-      title: 'Özel Alanlar & Konsültasyon-Liyezon Psikiyatrisi (CLP) | PSYCHDS',
+      title: 'Özel Alanlar & Konsültasyon-Liyezon Psikiyatrisi (CLP) | PSİKİYATRİ',
       description: 'CLP, gebelik ve emzirme (perinatal), geriatri, bağımlılık, çocuk-ergen, uyku bozuklukları ve adli psikiyatri kılavuzları.',
       canonicalUrl,
       ogType: 'website'
@@ -563,7 +744,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   // Section 8: References / Guidelines
   if (sec === 'references') {
     return {
-      title: 'Uluslararası Psikiyatri Kılavuzları & Literatür Matrisi | PSYCHDS',
+      title: 'Uluslararası Psikiyatri Kılavuzları & Literatür Matrisi | PSİKİYATRİ',
       description: 'Hangi hastalıkta hangi kılavuz? CANMAT, APA, NICE, RANZCP, BAP ve Maudsley kılavuzlarının tam haritası.',
       canonicalUrl,
       ogType: 'website'

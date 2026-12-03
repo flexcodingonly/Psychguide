@@ -89,7 +89,7 @@ const TIMELINE_STAGES: TimelineStage[] = [
     ],
     goldenRule: '4-6. haftanın sonunda hekiminizle kontrol randevunuza gidin. Dozun yeterli olup olmadığına birlikte karar verilir.',
     reassurance: 'Tebrikler! Bilimsel tedavinin en zorlu ilk aşamasını sabırla aştınız ve beyniniz iyileşme sinyallerini kalıcı hale getiriyor.',
-    iconColor: 'text-emerald-600'
+    iconColor: 'text-[#1B2A41]'
   },
   {
     id: 'month2_6',
@@ -135,8 +135,8 @@ ${activeStage.weekLabel} - ${activeStage.title}
       {/* Top Banner */}
       <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-3">
         <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-600">
-          <Calendar className="w-4 h-4 text-emerald-600" />
-          <span>Viral Hasta Aracı #3 • Görsel İyileşme & Yan Etki Zaman Çizelgesi</span>
+          <Calendar className="w-4 h-4 text-[#1B2A41]" />
+          <span>Klinik Bilgilendirme • İyileşme & Yan Etki Zaman Çizelgesi</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-black text-neutral-900 mt-1">
           Hafta Hafta Psikiyatri İlaç Yolculuğum & Bedenim
@@ -155,8 +155,8 @@ ${activeStage.weekLabel} - ${activeStage.title}
               onClick={() => setSelectedStageIndex(idx)}
               className={`p-3 rounded-lg text-left transition-all border cursor-pointer select-none ${
                 selectedStageIndex === idx
-                  ? 'bg-neutral-900 text-white border-neutral-900 shadow-md ring-2 ring-neutral-900/10'
-                  : 'bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200'
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                  : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
               }`}
             >
               <div className="text-[10px] font-mono font-bold uppercase opacity-80">
@@ -199,7 +199,7 @@ ${activeStage.weekLabel} - ${activeStage.title}
             onClick={handleCopySummary}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-white text-neutral-900 hover:bg-neutral-100 text-xs font-bold rounded-lg transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
           >
-            {copiedMemo ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedMemo ? <Check className="w-3.5 h-3.5 text-[#1B2A41]" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedMemo ? 'Kopyalandı!' : 'Özeti Kopyala'}</span>
           </button>
         </div>
@@ -220,15 +220,15 @@ ${activeStage.weekLabel} - ${activeStage.title}
           {/* Two-Column: What you feel vs Normal Side Effects */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* What to expect */}
-            <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-900 font-mono uppercase">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+            <div className="p-4 bg-[#E9EEF3]/70 border border-[#D5DEE7] rounded-xl space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0F1C2E] font-mono uppercase">
+                <CheckCircle2 className="w-4 h-4 text-[#1B2A41]" />
                 <span>Ruh Halinde ve Bedeninizde Hissedecekleriniz:</span>
               </div>
-              <ul className="space-y-1.5 text-xs text-emerald-800">
+              <ul className="space-y-1.5 text-xs text-[#1B2A41]">
                 {activeStage.expectedSymptoms.map((sym, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold mt-0.5">•</span>
+                    <span className="text-[#1B2A41] font-bold mt-0.5">•</span>
                     <span>{sym}</span>
                   </li>
                 ))}
@@ -278,18 +278,18 @@ ${activeStage.weekLabel} - ${activeStage.title}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           {/* Green Column: Normal / Expected */}
-          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 font-mono uppercase">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span>🟢 Normal & Geçici Belirtiler (Telaşlanmayın):</span>
+          <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-2">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F1C2E] font-mono uppercase">
+              <CheckCircle2 className="w-4 h-4 text-[#1B2A41]" />
+              <span>Normal & Geçici Belirtiler (Telaşlanmayın):</span>
             </div>
-            <ul className="space-y-1 text-emerald-800 list-disc list-inside leading-relaxed">
+            <ul className="space-y-1 text-[#1B2A41] list-disc list-inside leading-relaxed">
               <li>İlk 10 gün hafif mide bulantısı veya iştah azalması</li>
               <li>Sabahları hafif ağız kuruluğu (bol su içiniz)</li>
               <li>İlk günlerde hafif uykuya dalma gecikmesi veya canlı rüyalar</li>
               <li>Hafif baş dönmesi veya sersemlik (yavaşça ayağa kalkınız)</li>
             </ul>
-            <p className="text-[11px] text-emerald-700 italic pt-1 border-t border-emerald-200">
+            <p className="text-[11px] text-[#3B4E5C] italic pt-1 border-t border-[#D5DEE7]">
               Bu belirtiler beyninizin ilaca uyum sağladığını gösterir ve genellikle 2. haftada tamamen kaybolur.
             </p>
           </div>

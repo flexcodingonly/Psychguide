@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
-import { 
-  Library, 
-  ExternalLink, 
-  Copy, 
-  Check, 
+import {
+  ExternalLink,
+  Copy,
+  Check,
   Search,
   Compass,
-  BookOpen,
-  Sparkles,
-  Award
+  BookOpen
 } from 'lucide-react';
 import { ACADEMIC_REFERENCES_DATA } from '../data/referencesData';
 import { AcademicReference } from '../types';
@@ -24,7 +21,7 @@ export const AcademicReferencesView: React.FC = () => {
 
   const filteredReferences = ACADEMIC_REFERENCES_DATA.filter(ref => {
     const matchesCategory = categoryFilter === 'Hepsi' || ref.category === categoryFilter;
-    const matchesSearch = 
+    const matchesSearch =
       ref.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       ref.authors.toLowerCase().includes(searchQuery.toLowerCase()) ||
       ref.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -40,86 +37,64 @@ export const AcademicReferencesView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4">
-      {/* Compact Top Header */}
-      <div className="border border-neutral-200/80 dark:border-neutral-800 bg-white/95 dark:bg-[#111215]/95 backdrop-blur-xs px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 transition-colors">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center shrink-0 border border-neutral-200/70 dark:border-neutral-700">
-            <Library className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider font-mono">Bölüm 8</span>
-              <span className="text-neutral-300 dark:text-neutral-700">•</span>
-              <h2 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white tracking-tight">
-                Kılavuzlar, Kaynakça & Literatür
-              </h2>
-            </div>
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-1 max-w-2xl leading-normal">
-              CANMAT, APA, NICE, RANZCP resmi kılavuzları; Maudsley, Stahl, Kaplan & Sadock ve dönüm noktası RKÇ'ler.
-            </p>
-          </div>
-        </div>
-        <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-          <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 text-[11px] font-medium border border-neutral-200/80 dark:border-neutral-700">
-            Resmi Uluslararası Kılavuzlar
-          </span>
-        </div>
-      </div>
-
-      {/* Primary Section Mode Selector (Guidelines Matrix vs. Textbooks) */}
-      <div className="bg-neutral-100/80 dark:bg-neutral-900/90 p-1 rounded-xl border border-neutral-200 dark:border-neutral-800 flex flex-wrap gap-1 transition-colors">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-5">
+      {/* Primary Section Mode Selector */}
+      <div className="bg-white p-1.5 rounded-xl border border-[#D5DEE7] flex flex-wrap gap-1.5">
         <button
           type="button"
           onClick={() => setViewMode('guidelines_matrix')}
-          className={`flex-1 min-w-[200px] flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex-1 min-w-[200px] min-h-[42px] flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs transition-colors cursor-pointer ${
             viewMode === 'guidelines_matrix'
-              ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-2xs font-bold border border-neutral-200/80 dark:border-neutral-700'
-              : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+              ? 'bg-[#1B2A41] text-white font-semibold'
+              : 'text-[#3B4E5C] font-medium hover:text-[#0F1C2E] hover:bg-[#F7F8F6]'
           }`}
         >
-          <Compass className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-          <span>1. Hangi Hastalık Hangi Kılavuz? (Resmi Kılavuzlar Matrisi)</span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 font-mono font-bold">
-            CANMAT • APA • NICE
+          <Compass className="w-4 h-4 shrink-0" />
+          <span>1. Hangi Hastalık Hangi Kılavuz?</span>
+          <span className={`text-[11px] font-mono hidden sm:inline ${
+            viewMode === 'guidelines_matrix' ? 'text-white/80' : 'text-[#566A77]'
+          }`}>
+            · CANMAT / APA / NICE
           </span>
         </button>
 
         <button
           type="button"
           onClick={() => setViewMode('textbooks')}
-          className={`flex-1 min-w-[200px] flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex-1 min-w-[200px] min-h-[42px] flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs transition-colors cursor-pointer ${
             viewMode === 'textbooks'
-              ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-2xs font-bold border border-neutral-200/80 dark:border-neutral-700'
-              : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+              ? 'bg-[#1B2A41] text-white font-semibold'
+              : 'text-[#3B4E5C] font-medium hover:text-[#0F1C2E] hover:bg-[#F7F8F6]'
           }`}
         >
-          <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-          <span>2. Temel Textbooklar & Dönüm Noktası RKÇ'ler</span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded bg-neutral-200 dark:bg-neutral-750 text-neutral-700 dark:text-neutral-300 font-mono">
-            Maudsley • Stahl • STAR*D
+          <BookOpen className="w-4 h-4 shrink-0" />
+          <span>2. Temel Kaynakça &amp; Dönüm Noktası Çalışmalar</span>
+          <span className={`text-[11px] font-mono hidden sm:inline ${
+            viewMode === 'textbooks' ? 'text-white/80' : 'text-[#566A77]'
+          }`}>
+            · Maudsley / Stahl / STAR*D
           </span>
         </button>
       </div>
 
-      {/* View 1: Official International Guidelines Matrix (Requested) */}
+      {/* View 1: Official International Guidelines Matrix */}
       {viewMode === 'guidelines_matrix' && (
         <OfficialGuidelinesMatrix />
       )}
 
-      {/* View 2: Textbooks & Landmark Trials */}
+      {/* View 2: Clean Academic Bibliography */}
       {viewMode === 'textbooks' && (
-        <div className="space-y-4">
+        <div className="space-y-6">
           {/* Filter and Search Bar */}
-          <div className="bg-white dark:bg-neutral-900 p-3.5 border border-neutral-200 dark:border-neutral-800 shadow-2xs flex flex-col sm:flex-row gap-3 items-center justify-between rounded-xl">
+          <div className="bg-white p-4 border border-[#D5DEE7] flex flex-col sm:flex-row gap-3 items-center justify-between rounded-2xl">
             <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#AAB7C4] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Yazar, başlık veya çalışma ara (STAR*D, Maudsley)..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-900 dark:focus:border-white transition-colors rounded-lg"
+                className="w-full min-h-[40px] pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#687887] focus:outline-none focus:bg-white focus:border-[#1B2A41] transition-colors rounded-lg"
               />
             </div>
 
@@ -127,11 +102,12 @@ export const AcademicReferencesView: React.FC = () => {
               {categories.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setCategoryFilter(cat)}
-                  className={`px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors border cursor-pointer rounded-lg ${
+                  className={`min-h-[38px] px-3 py-1.5 text-xs whitespace-nowrap transition-colors border cursor-pointer rounded-lg ${
                     categoryFilter === cat
-                      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-2xs font-bold'
-                      : 'bg-neutral-50 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-750 border-neutral-200 dark:border-neutral-700'
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
+                      : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium hover:text-[#0F1C2E] hover:bg-[#E9EEF3] border-[#D5DEE7]'
                   }`}
                 >
                   {cat}
@@ -140,80 +116,79 @@ export const AcademicReferencesView: React.FC = () => {
             </div>
           </div>
 
-          {/* Reference Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredReferences.map((ref) => (
-              <div
+          {/* Unboxed Clean Academic Bibliography List */}
+          <div className="bg-white border border-[#D5DEE7] rounded-2xl divide-y divide-[#D5DEE7]">
+            {filteredReferences.map((ref, idx) => (
+              <article
                 key={ref.id}
-                className="p-5 bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 shadow-2xs flex flex-col justify-between space-y-4 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors rounded-xl"
+                className="p-6 sm:p-7 space-y-3 hover:bg-[#F7F8F6]/60 transition-colors"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md font-bold uppercase tracking-wider bg-neutral-900 dark:bg-white text-white dark:text-neutral-950">
-                      {ref.category}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
+                  <div className="flex items-center gap-2 font-medium">
+                    <span className="font-mono tabular-nums text-[#1B2A41]">
+                      [{String(idx + 1).padStart(2, '0')}]
                     </span>
-                    <span className="text-xs font-mono font-bold text-neutral-500">
-                      {ref.year}
-                    </span>
-                  </div>
-
-                  <h3 className="font-bold text-neutral-900 dark:text-white text-sm font-display leading-snug">
-                    {ref.title}
-                  </h3>
-
-                  <div className="text-xs text-neutral-500 dark:text-neutral-400 font-mono">
-                    {ref.authors} • <span className="italic">{ref.journalOrPublisher}</span>
-                  </div>
-
-                  <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                    {ref.summary}
-                  </p>
-
-                  <div className="p-2.5 bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/70 dark:border-neutral-750 rounded-lg space-y-1">
-                    <div className="text-[10px] font-mono font-bold text-neutral-500 uppercase tracking-wider">
-                      Klinik Uygulamadaki Yeri:
-                    </div>
-                    <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
-                      {ref.relevance}
-                    </p>
+                    <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
+                    <span className="text-[#1B2A41] uppercase tracking-wider text-[11px]">{ref.category}</span>
+                    <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
+                    <span className="font-mono tabular-nums">{ref.year}</span>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs">
+                <h3 className="font-serif font-semibold text-[#0F1C2E] text-lg leading-snug max-w-3xl">
+                  {ref.title}
+                </h3>
+
+                <div className="text-xs sm:text-[13px] text-[#4E616E]">
+                  <span>{ref.authors}</span>
+                  <span className="mx-1.5 text-[#AAB7C4]">·</span>
+                  <span className="italic">{ref.journalOrPublisher}</span>
+                </div>
+
+                <p className="text-sm text-[#3B4E5C] leading-[1.7] max-w-[68ch]">
+                  {ref.summary}
+                </p>
+
+                <div className="pt-2 text-xs sm:text-[13px] text-[#0F1C2E] leading-relaxed max-w-[68ch] border-l-2 border-[#D5DEE7] pl-3.5">
+                  <span className="font-medium text-[#1B2A41]">Klinik Uygulamadaki Yeri: </span>
+                  <span className="text-[#3B4E5C]">{ref.relevance}</span>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
                   {ref.doiOrLink ? (
                     <a
                       href={ref.doiOrLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white font-mono transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Akademik Kaynağa Git</span>
                     </a>
                   ) : (
-                    <span className="text-neutral-400 font-mono text-[11px]">Resmi Yayın</span>
+                    <span className="text-[#566A77] text-[11.5px]">Resmi Klinik Yayın</span>
                   )}
 
                   <button
                     type="button"
                     onClick={() => handleCopyCitation(ref)}
-                    className="flex items-center gap-1 px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-700 font-mono text-[11px] rounded-lg transition-all cursor-pointer"
+                    className="min-h-[36px] flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] text-[11.5px] font-medium rounded-lg transition-colors cursor-pointer"
                     title="Alıntıyı Kopyala"
                   >
                     {copiedId === ref.id ? (
                       <>
-                        <Check className="w-3 h-3 text-emerald-600" />
-                        <span className="text-emerald-600 font-bold">Kopyalandı</span>
+                        <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
+                        <span className="text-[#1B2A41] font-semibold">Kopyalandı</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3 h-3 text-neutral-500" />
+                        <Copy className="w-3.5 h-3.5 text-[#566A77]" />
                         <span>Atfı Kopyala</span>
                       </>
                     )}
                   </button>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>

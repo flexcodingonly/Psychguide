@@ -7,17 +7,13 @@ import {
   FileText, 
   CheckSquare, 
   Square, 
-  Sparkles, 
   AlertTriangle, 
   Scale, 
   BookOpen, 
   GitCompare, 
   Search,
-  ChevronRight,
   ShieldAlert,
-  ArrowRight,
-  Layers,
-  HeartPulse
+  Layers
 } from 'lucide-react';
 import { 
   MSE_DATA, 
@@ -25,10 +21,8 @@ import {
   DIAGNOSTIC_TENSION_POINTS_DATA, 
   MSE_DOCUMENTATION_ERRORS_DATA, 
   MSE_CASE_EXAMPLES_DATA, 
-  MSE_RED_FLAGS_DATA,
-  PROFESSOR_FULL_TEMPLATE 
+  MSE_RED_FLAGS_DATA
 } from '../data/mseData';
-import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
 
 type MSETutorialTab = 'generator' | 'tension_points' | 'red_flags' | 'medicolegal' | 'case_examples' | 'glossary';
 
@@ -174,7 +168,7 @@ export const MSETool: React.FC = () => {
     lines.push('--------------------------------------------------------------------------------');
     lines.push('MEDİKOLEGAL & DİNAMİK FORMÜLASYON NOTU:');
     lines.push('Klinik izlenim, risk boyutu, karar verme yeterliği ve TMK/TCK ilgili maddeleri bağlamında değerlendirilmiştir.');
-    lines.push('Raporlayan Hekim / Servis: PSYCHDS Klinik Psikiyatri Rehberi');
+    lines.push('Kaynak: PSİKİYATRİ Klinik Başvuru Rehberi');
 
     return lines.join('\n');
   };
@@ -210,41 +204,41 @@ export const MSETool: React.FC = () => {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="border border-neutral-200 bg-white p-5 sm:p-6 text-neutral-900 relative overflow-hidden shadow-2xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 rounded-xl">
-        <GeometricDiamondCornerOrnament className="absolute -top-4 -right-4 hidden sm:block" />
+      <div className="border border-[#D5DEE7] bg-[#E9EEF3] p-5 sm:p-6 text-[#0F1C2E] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 rounded-2xl">
         <div>
-          <div className="flex items-center gap-2 text-neutral-900 font-semibold text-xs font-mono uppercase tracking-wider">
-            <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
-            <ClipboardCheck className="w-4 h-4 text-white" />
-            <span>Master MSE & Deskriptif Psikopatoloji Atlası</span>
+          <div className="flex items-center gap-2 text-[#1B2A41] font-semibold text-xs font-mono uppercase tracking-wider">
+            <ClipboardCheck className="w-4 h-4 text-[#1B2A41]" />
+            <span>Deskriptif Psikopatoloji & MSE Atlası</span>
+            <span className="text-[#566A77]">·</span>
+            <span className="text-[#566A77]">Fish & Jaspers Standartları</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 mt-1 tracking-tight font-display">
-            Ruhsal Durum Muayenesi (MSE)
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] mt-1.5 tracking-tight font-serif">
+            Ruhsal Durum Muayenesi (MSE) & Dinamik Epikriz Atlası
           </h1>
-          <p className="text-sm text-neutral-700 mt-1 max-w-3xl leading-relaxed">
-            Davranış, konuşma, duygulanım, düşünce, algı, biliş, içgörü ve yargılamayı örnekleyen yapılandırılmış klinik inceleme ve epikriz aracı.
+          <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 max-w-3xl leading-relaxed">
+            Bilinç, görünüm, psikomotor, duygulanım, düşünce süreci/içeriği, algı, kognisyon, içgörü ve medikolegal yargılama parametreleri.
           </p>
         </div>
 
         {/* 4-Step Anchor Badge */}
-        <div className="bg-white border border-neutral-200 p-3 rounded-lg flex items-center gap-3 shrink-0">
-          <div className="text-right border-r border-neutral-200 pr-3 font-mono text-[11px]">
-            <span className="text-neutral-500 block">Ortak 4 Basamaklı</span>
-            <span className="text-neutral-900 font-bold">Klinik Çıpa</span>
+        <div className="bg-white border border-[#D5DEE7] p-3 rounded-xl flex items-center gap-3 shrink-0">
+          <div className="text-right border-r border-[#D5DEE7] pr-3 font-mono text-[11px]">
+            <span className="text-[#566A77] block text-[10px]">Derecelendirme</span>
+            <span className="text-[#1B2A41] font-bold">Klinik Skala</span>
           </div>
-          <div className="flex items-center gap-1.5 font-mono text-xs">
-            <span className="px-1.5 py-0.5 bg-neutral-50 border border-neutral-200 text-neutral-500 font-bold" title="0: Korunmuş / Olağan">0</span>
-            <span className="px-1.5 py-0.5 bg-neutral-50 border border-neutral-300 text-neutral-700 font-bold" title="1: Hafif sapma / Kısmen sınırlı">1</span>
-            <span className="px-1.5 py-0.5 bg-neutral-800 border border-neutral-700 text-white font-bold" title="2: Belirgin sapma / Açık bozulma">2</span>
-            <span className="px-1.5 py-0.5 bg-black text-white font-bold shadow-xs" title="3: Ağır / Acil sapma">3</span>
+          <div className="flex items-center gap-1.5 font-mono text-xs tabular-nums">
+            <span className="px-2 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C] font-semibold rounded text-[11px]" title="0: Olağan / Korunmuş">0</span>
+            <span className="px-2 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-semibold rounded text-[11px]" title="1: Hafif sapma">1</span>
+            <span className="px-2 py-0.5 bg-[#f6ecd6] border border-[#e6d5ad] text-[#724e10] font-semibold rounded text-[11px]" title="2: Belirgin bozulma">2</span>
+            <span className="px-2 py-0.5 bg-[#1B2A41] text-white font-bold rounded text-[11px]" title="3: Ağır / Acil durum">3</span>
           </div>
         </div>
       </div>
 
       {/* Navigation Sub-Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-neutral-200 pb-3">
+      <div className="flex flex-wrap gap-1.5 bg-[#F7F8F6] border border-[#D5DEE7] p-1.5 rounded-xl">
         {[
           { id: 'generator', label: 'İnteraktif Not Oluşturucu', icon: <FileText className="w-3.5 h-3.5" /> },
           { id: 'tension_points', label: 'İnce Ayırıcılar (Diagnostic Tension)', icon: <GitCompare className="w-3.5 h-3.5" /> },
@@ -256,11 +250,11 @@ export const MSETool: React.FC = () => {
           <button
             key={tab.id}
             type="button"
-            onClick={() => setActiveTab(tab.id as any)}
-            className={`flex items-center gap-2 px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer border rounded-lg ${
+            onClick={() => setActiveTab(tab.id as MSETutorialTab)}
+            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold transition-colors cursor-pointer border rounded-lg ${
               activeTab === tab.id
-                ? 'bg-white border-white text-black shadow-md'
-                : 'bg-neutral-50 border-neutral-200 text-neutral-500 hover:text-neutral-900 hover:border-neutral-400'
+                ? 'bg-[#1B2A41] border-[#1B2A41] text-white'
+                : 'bg-transparent border-transparent text-[#3B4E5C] hover:text-[#1B2A41] hover:bg-white/75'
             }`}
           >
             {tab.icon}
@@ -275,16 +269,16 @@ export const MSETool: React.FC = () => {
           {/* Left Column: Interactive Checkboxes */}
           <div className="lg:col-span-7 space-y-4">
             {/* Scope Mode & Quick Profile Header */}
-            <div className="p-4 bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 space-y-3.5 rounded-2xl shadow-2xs transition-colors">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-neutral-100 dark:border-neutral-800">
-                <div className="flex items-center gap-1.5 bg-neutral-100 dark:bg-neutral-800 p-1 rounded-xl text-xs font-semibold">
+            <div className="p-4 bg-white border border-[#D5DEE7] space-y-3.5 rounded-2xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-[#D5DEE7]">
+                <div className="flex items-center gap-1.5 bg-[#F7F8F6] p-1 rounded-xl text-xs font-semibold">
                   <button
                     type="button"
                     onClick={() => setMseScopeMode('quick')}
-                    className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+                    className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${
                       mseScopeMode === 'quick'
-                        ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white font-bold shadow-2xs'
-                        : 'text-neutral-600 dark:text-neutral-400'
+                        ? 'bg-[#1B2A41] text-white font-bold'
+                        : 'text-[#3B4E5C] hover:text-[#1B2A41]'
                     }`}
                   >
                     Hızlı MSE (5 Çekirdek Alan)
@@ -292,10 +286,10 @@ export const MSETool: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setMseScopeMode('detailed')}
-                    className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
+                    className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${
                       mseScopeMode === 'detailed'
-                        ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white font-bold shadow-2xs'
-                        : 'text-neutral-600 dark:text-neutral-400'
+                        ? 'bg-[#1B2A41] text-white font-bold'
+                        : 'text-[#3B4E5C] hover:text-[#1B2A41]'
                     }`}
                   >
                     Ayrıntılı MSE (10 Alan)
@@ -305,43 +299,43 @@ export const MSETool: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleClearAll}
-                  className="flex items-center gap-1 text-[11px] font-mono text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer self-start sm:self-auto"
+                  className="flex items-center gap-1 text-xs font-mono text-[#566A77] hover:text-[#1B2A41] transition-colors cursor-pointer self-start sm:self-auto"
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <RotateCcw className="w-3.5 h-3.5" />
                   <span>Tümünü Sıfırla</span>
                 </button>
               </div>
 
               <div>
-                <span className="text-[11px] font-mono uppercase text-neutral-500 dark:text-neutral-400 font-bold block mb-2">
+                <span className="text-[11px] font-mono uppercase text-[#566A77] font-bold block mb-2">
                   Hazır Klinik Profiller (Tek Tıkla Uygula):
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <button
                     type="button"
                     onClick={handleSetNormalBaseline}
-                    className="px-2.5 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer text-center rounded-xl shadow-2xs"
+                    className="px-3 py-2 text-xs font-semibold text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors cursor-pointer text-center rounded-xl"
                   >
                     Ötimik / Normal
                   </button>
                   <button
                     type="button"
                     onClick={handleSetManiaProfile}
-                    className="px-2.5 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer text-center rounded-xl shadow-2xs"
+                    className="px-3 py-2 text-xs font-semibold text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors cursor-pointer text-center rounded-xl"
                   >
                     Akut Mani
                   </button>
                   <button
                     type="button"
                     onClick={handleSetDeliriumProfile}
-                    className="px-2.5 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer text-center rounded-xl shadow-2xs"
+                    className="px-3 py-2 text-xs font-semibold text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors cursor-pointer text-center rounded-xl"
                   >
                     Delirium
                   </button>
                   <button
                     type="button"
                     onClick={handleSetCatatoniaProfile}
-                    className="px-2.5 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer text-center rounded-xl shadow-2xs"
+                    className="px-3 py-2 text-xs font-semibold text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors cursor-pointer text-center rounded-xl"
                   >
                     Katatoni
                   </button>
@@ -349,7 +343,7 @@ export const MSETool: React.FC = () => {
               </div>
             </div>
 
-            {/* Rendered Category Cards (Filtered based on Quick vs Detailed) */}
+            {/* Rendered Category Cards */}
             <div className="space-y-4">
               {MSE_DATA
                 .filter(group => {
@@ -367,16 +361,15 @@ export const MSETool: React.FC = () => {
                 .map((group) => {
                 const groupSelected = selections[group.id] || [];
                 return (
-                  <div key={group.id} className="bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5 space-y-3 rounded-2xl shadow-2xs transition-colors">
-                    <div className="flex items-start justify-between gap-2 border-b border-neutral-100 dark:border-neutral-800 pb-2.5">
+                  <div key={group.id} className="bg-white border border-[#D5DEE7] p-4 sm:p-5 space-y-3 rounded-2xl">
+                    <div className="flex items-start justify-between gap-2 border-b border-[#D5DEE7] pb-2.5">
                       <div>
-                        <h3 className="font-bold text-sm text-neutral-900 dark:text-white flex items-center gap-2 font-display">
-                          <span className="w-1.5 h-1.5 bg-neutral-900 dark:bg-white rounded-full" />
+                        <h3 className="font-bold text-sm sm:text-base text-[#0F1C2E] font-serif">
                           {group.title}
                         </h3>
-                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">{group.description}</p>
+                        <p className="text-xs text-[#566A77] mt-0.5 leading-relaxed">{group.description}</p>
                       </div>
-                      <span className="font-mono text-[10px] text-neutral-900 dark:text-white bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 px-2 py-0.5 shrink-0 rounded-lg">
+                      <span className="font-mono tabular-nums text-[11px] text-[#1B2A41] bg-[#E9EEF3] border border-[#D5DEE7] px-2.5 py-0.5 shrink-0 rounded-md font-semibold">
                         {groupSelected.length} seçildi
                       </span>
                     </div>
@@ -388,40 +381,40 @@ export const MSETool: React.FC = () => {
                           <div
                             key={idx}
                             onClick={() => toggleOption(group.id, option.term)}
-                            className={`p-3 border transition-all cursor-pointer flex items-start gap-3 select-none rounded-xl ${
+                            className={`p-3 border transition-colors cursor-pointer flex items-start gap-3 select-none rounded-xl ${
                               isChecked
-                                ? 'bg-neutral-100 dark:bg-neutral-800/80 border-neutral-900 dark:border-neutral-600 text-neutral-900 dark:text-white shadow-2xs'
-                                : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:border-neutral-300 dark:hover:border-neutral-700'
+                                ? 'bg-[#E9EEF3] border-[#1B2A41] text-[#0F1C2E]'
+                                : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#3B4E5C] hover:border-[#D5DEE7]'
                             }`}
                           >
                             <button
                               type="button"
-                              className="mt-0.5 shrink-0 text-neutral-800 dark:text-neutral-200"
+                              className="mt-0.5 shrink-0 text-[#1B2A41]"
                             >
-                              {isChecked ? <CheckSquare className="w-4 h-4 text-neutral-900 dark:text-white" /> : <Square className="w-4 h-4 text-neutral-400" />}
+                              {isChecked ? <CheckSquare className="w-4 h-4 text-[#1B2A41]" /> : <Square className="w-4 h-4 text-[#5E6E7E]" />}
                             </button>
 
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-2">
-                                <span className={`text-xs ${isChecked ? 'text-neutral-900 dark:text-white font-bold' : 'text-neutral-800 dark:text-neutral-200 font-semibold'}`}>
+                                <span className={`text-xs ${isChecked ? 'text-[#1B2A41] font-bold' : 'text-[#0F1C2E] font-semibold'}`}>
                                   {option.term}
                                 </span>
                                 {option.anchorScore !== undefined && (
-                                  <span className={`font-mono text-[10px] px-1.5 py-0.2 border rounded-md shrink-0 ${
-                                    option.anchorScore === 3 ? 'bg-black dark:bg-white text-white dark:text-black border-black dark:border-white font-bold' :
-                                    option.anchorScore === 2 ? 'bg-neutral-800 text-white border-neutral-600' :
-                                    option.anchorScore === 1 ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border-neutral-300 dark:border-neutral-700' :
-                                    'bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800'
+                                  <span className={`font-mono tabular-nums text-[10px] px-2 py-0.5 border rounded shrink-0 ${
+                                    option.anchorScore === 3 ? 'bg-[#8c2d29] text-white border-[#8c2d29] font-bold' :
+                                    option.anchorScore === 2 ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold' :
+                                    option.anchorScore === 1 ? 'bg-[#f6ecd6] text-[#724e10] border-[#e6d5ad]' :
+                                    'bg-[#F7F8F6] text-[#566A77] border-[#D5DEE7]'
                                   }`}>
                                     Çıpa: {option.anchorScore}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
+                              <p className="text-[11px] text-[#566A77] mt-1 leading-relaxed">
                                 {option.definition}
                               </p>
                               {option.sampleSentence && (
-                                <p className="text-[11px] text-neutral-700 dark:text-neutral-300 font-mono italic mt-1.5 bg-neutral-50 dark:bg-neutral-950 p-2 border-l-2 border-neutral-300 dark:border-neutral-700 rounded-r-lg">
+                                <p className="text-[11px] text-[#0F1C2E] font-mono italic mt-2 bg-white p-2.5 border border-[#D5DEE7] rounded-lg">
                                   "{option.sampleSentence}"
                                 </p>
                               )}
@@ -437,12 +430,12 @@ export const MSETool: React.FC = () => {
           </div>
 
           {/* Right Column: Real-time Live Generated & Editable Professional Note */}
-          <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
-            <div className="p-4 sm:p-5 bg-white dark:bg-[#111215] border border-neutral-200 dark:border-neutral-800 shadow-2xs space-y-3 rounded-2xl transition-colors">
-              <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-3">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+            <div className="p-5 bg-white border border-[#D5DEE7] space-y-3.5 rounded-2xl">
+              <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-3">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-neutral-800 dark:text-neutral-200" />
-                  <h3 className="font-bold text-sm text-neutral-900 dark:text-white font-mono uppercase">
+                  <FileText className="w-4 h-4 text-[#1B2A41]" />
+                  <h3 className="font-bold text-xs text-[#0F1C2E] font-mono uppercase tracking-wider">
                     Canlı Epikriz Metni
                   </h3>
                 </div>
@@ -455,7 +448,7 @@ export const MSETool: React.FC = () => {
                         setIsCustomEdited(false);
                         setCustomNote(generateFormattedNote());
                       }}
-                      className="text-[11px] font-mono text-neutral-500 hover:text-neutral-900 dark:hover:text-white px-2 py-1 rounded cursor-pointer"
+                      className="text-[11px] font-mono text-[#566A77] hover:text-[#1B2A41] px-2 py-1 rounded cursor-pointer"
                       title="Seçilen şablon kutucuklarına geri dön"
                     >
                       Şablondan Yenile
@@ -469,9 +462,9 @@ export const MSETool: React.FC = () => {
                       setCopied(true);
                       setTimeout(() => setCopied(false), 2000);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white dark:text-neutral-950 bg-neutral-900 dark:bg-white hover:bg-black dark:hover:bg-neutral-100 transition-all cursor-pointer rounded-xl shadow-2xs active:scale-95"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#1B2A41] hover:bg-[#0F1C2E] transition-colors cursor-pointer rounded-xl"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-white dark:text-neutral-950" /> : <Copy className="w-3.5 h-3.5 text-white dark:text-neutral-950" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5 text-white" />}
                     <span>{copied ? 'Kopyalandı!' : 'Metni Kopyala'}</span>
                   </button>
                 </div>
@@ -486,20 +479,20 @@ export const MSETool: React.FC = () => {
                     setIsCustomEdited(true);
                   }}
                   rows={20}
-                  className="w-full bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-3.5 font-mono text-[11px] text-neutral-800 dark:text-neutral-200 leading-relaxed focus:bg-white dark:focus:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-800 dark:focus:ring-white resize-y rounded-xl"
+                  className="w-full bg-[#F7F8F6] border border-[#d6dedb] p-3.5 font-mono text-[11px] text-[#0F1C2E] leading-relaxed focus:bg-white focus:outline-none focus:border-[#1B2A41] resize-y rounded-xl"
                   placeholder="MSE klinik notunu düzenleyin..."
                 />
 
-                <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 dark:text-neutral-400 px-1">
+                <div className="flex items-center justify-between text-[10px] font-mono text-[#566A77] px-1">
                   <span>
                     {(isCustomEdited ? customNote : generateFormattedNote()).trim().split(/\s+/).filter(Boolean).length} kelime · {(isCustomEdited ? customNote : generateFormattedNote()).length} karakter
                   </span>
-                  <span>{isCustomEdited ? '✎ Düzenlendi (Özel Metin)' : 'Otomatik Oluşturuldu'}</span>
+                  <span>{isCustomEdited ? 'Düzenlendi (Özel Metin)' : 'Hazır Şablon'}</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-[11px] text-neutral-500 dark:text-neutral-400 space-y-1 rounded-xl">
-                <span className="font-bold text-neutral-900 dark:text-white block">Klinik Not Yazım İlkesi:</span>
+              <div className="p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] text-xs text-[#3B4E5C] space-y-1 rounded-xl">
+                <span className="font-bold text-[#1B2A41] block">Klinik Not Yazım İlkesi:</span>
                 <p className="leading-relaxed">
                   İyi bir MSE notunda fenomenler operasyonelleştirilir: "Affekt uygunsuz" yerine neye göre uygunsuz olduğu; "içgörü yok" yerine hangi boyutta farkındalığın bozulduğu somut gözlemle yazılır.
                 </p>
@@ -512,32 +505,32 @@ export const MSETool: React.FC = () => {
       {/* TAB 2: DIAGNOSTIC TENSION POINTS */}
       {activeTab === 'tension_points' && (
         <div className="space-y-6">
-          <div className="p-5 bg-white border border-neutral-200 space-y-3 rounded-xl">
-            <div className="flex items-center gap-2 text-neutral-900">
-              <ShieldAlert className="w-5 h-5 text-neutral-800" />
-              <h3 className="font-bold text-base text-neutral-900 font-display">
-                Sık Yapılan Belgeleme Hataları vs. Profesör Düzeyi Yazım
+          <div className="p-5 sm:p-6 bg-white border border-[#D5DEE7] space-y-3 rounded-2xl">
+            <div className="flex items-center gap-2 text-[#1B2A41]">
+              <ShieldAlert className="w-5 h-5 text-[#1B2A41]" />
+              <h3 className="font-bold text-lg text-[#0F1C2E] font-serif">
+                Sık Yapılan Belgeleme Hataları vs. Klinik Referans Yazımı
               </h3>
             </div>
-            <p className="text-xs text-neutral-500 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed">
               Türk klinik ve adli pratiğinde en sık karşılaşılan belgeleme yetersizlikleri ve bunları standart, savunulabilir hale getiren doğru yazım kalıpları.
             </p>
 
-            <div className="overflow-x-auto border border-neutral-200 mt-3 rounded-lg">
-              <table className="min-w-full text-xs text-left divide-y divide-neutral-200 font-sans">
-                <thead className="bg-neutral-50 text-neutral-700 font-mono font-bold uppercase text-[11px]">
+            <div className="overflow-x-auto border border-[#D5DEE7] mt-3 rounded-xl">
+              <table className="min-w-full text-xs text-left divide-y divide-[#D5DEE7] font-sans">
+                <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono font-bold uppercase text-[11px]">
                   <tr>
-                    <th className="px-4 py-3 w-1/4 text-neutral-900">Sık Hata (Yetersiz)</th>
-                    <th className="px-4 py-3 w-1/3 text-neutral-500">Neden Sorun?</th>
-                    <th className="px-4 py-3 text-neutral-900">Daha İyi Profesör Yazımı (Örnek)</th>
+                    <th className="px-4 py-3 w-1/4">Sık Hata (Yetersiz)</th>
+                    <th className="px-4 py-3 w-1/3">Neden Sorun?</th>
+                    <th className="px-4 py-3">Doğru Klinik Yazım (Örnek)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200 text-neutral-700">
+                <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C] bg-white">
                   {MSE_DOCUMENTATION_ERRORS_DATA.map((err, idx) => (
-                    <tr key={idx} className="hover:bg-neutral-50">
-                      <td className="px-4 py-3 font-mono font-bold text-neutral-900 bg-white">{err.commonError}</td>
-                      <td className="px-4 py-3 text-neutral-500 leading-relaxed">{err.whyProblematic}</td>
-                      <td className="px-4 py-3 text-neutral-900 font-medium bg-white font-mono text-[11px] leading-relaxed">
+                    <tr key={idx} className="hover:bg-[#F7F8F6]">
+                      <td className="px-4 py-3 font-mono font-bold text-[#8c2d29] bg-[#fdf3f2]/50">{err.commonError}</td>
+                      <td className="px-4 py-3 text-[#566A77] leading-relaxed">{err.whyProblematic}</td>
+                      <td className="px-4 py-3 text-[#0F1C2E] font-medium font-mono text-[11px] leading-relaxed bg-[#E9EEF3]/40">
                         {err.betterPractice}
                       </td>
                     </tr>
@@ -548,43 +541,43 @@ export const MSETool: React.FC = () => {
           </div>
 
           {/* Diagnostic Tension Points Filter List */}
-          <div className="p-5 bg-white border border-neutral-200 space-y-4 rounded-xl">
+          <div className="p-5 sm:p-6 bg-white border border-[#D5DEE7] space-y-4 rounded-2xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-neutral-900">
-                <GitCompare className="w-5 h-5 text-neutral-800" />
-                <h3 className="font-bold text-base text-neutral-900 font-display">
+              <div className="flex items-center gap-2 text-[#1B2A41]">
+                <GitCompare className="w-5 h-5 text-[#1B2A41]" />
+                <h3 className="font-bold text-lg text-[#0F1C2E] font-serif">
                   Tanısal Gerilim Noktaları (Diagnostic Tension Points)
                 </h3>
               </div>
               <div className="relative w-full sm:w-72">
-                <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-[#566A77] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Gerilim konusu ara..."
                   value={tensionSearch}
                   onChange={(e) => setTensionSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-900 rounded-lg"
+                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F7F8F6] border border-[#d6dedb] text-[#0F1C2E] placeholder-[#5E6E7E] focus:outline-none focus:border-[#1B2A41] rounded-xl"
                 />
               </div>
             </div>
 
-            <div className="overflow-x-auto border border-neutral-200 rounded-lg">
-              <table className="min-w-full text-xs text-left divide-y divide-neutral-800">
-                <thead className="bg-neutral-50 text-neutral-700 font-mono font-bold uppercase text-[11px]">
+            <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
+              <table className="min-w-full text-xs text-left divide-y divide-[#D5DEE7]">
+                <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono font-bold uppercase text-[11px]">
                   <tr>
                     <th className="px-4 py-3">Klinik İkilem</th>
                     <th className="px-4 py-3">Örüntü A</th>
                     <th className="px-4 py-3">Örüntü B</th>
-                    <th className="px-4 py-3 text-neutral-900 font-bold">MSE'de Yüksek Getirili Ayrım</th>
+                    <th className="px-4 py-3">MSE'de Yüksek Getirili Ayrım</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-800 text-neutral-700">
+                <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C] bg-white">
                   {filteredTensionPoints.map((tp, idx) => (
-                    <tr key={idx} className="hover:bg-neutral-100/60">
-                      <td className="px-4 py-3 font-bold text-neutral-900 font-display">{tp.issue}</td>
-                      <td className="px-4 py-3 text-neutral-500">{tp.patternA}</td>
-                      <td className="px-4 py-3 text-neutral-500">{tp.patternB}</td>
-                      <td className="px-4 py-3 text-neutral-900 font-medium bg-white leading-relaxed">{tp.highYieldDistinction}</td>
+                    <tr key={idx} className="hover:bg-[#F7F8F6]">
+                      <td className="px-4 py-3 font-bold text-[#0F1C2E] font-serif">{tp.issue}</td>
+                      <td className="px-4 py-3 text-[#566A77]">{tp.patternA}</td>
+                      <td className="px-4 py-3 text-[#566A77]">{tp.patternB}</td>
+                      <td className="px-4 py-3 text-[#0F1C2E] font-medium bg-[#E9EEF3]/35 leading-relaxed">{tp.highYieldDistinction}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -597,11 +590,11 @@ export const MSETool: React.FC = () => {
       {/* TAB 3: RED FLAGS & ACUTE WORKFLOWS */}
       {activeTab === 'red_flags' && (
         <div className="space-y-6">
-          <div className="p-4 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 rounded-lg flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-neutral-800 shrink-0 mt-0.5" />
+          <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc8] text-xs sm:text-sm text-[#6b221e] rounded-2xl flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-[#8c2d29] shrink-0 mt-0.5" />
             <div>
-              <h4 className="font-bold text-neutral-900 font-display">Acil Kırmızı Bayraklar ve Eylemler</h4>
-              <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
+              <h4 className="font-bold text-[#8c2d29] font-serif text-base">Acil Kırmızı Bayraklar ve Eylemler</h4>
+              <p className="text-xs sm:text-sm text-[#6b221e] mt-1 leading-relaxed">
                 Ruhsal durum muayenesinde aşağıdaki bulgular saptandığında rutin poliklinik akışı durdurulmalı; acil organik dışlama veya güvenlik protokolü devreye sokulmalıdır.
               </p>
             </div>
@@ -609,21 +602,23 @@ export const MSETool: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {MSE_RED_FLAGS_DATA.map((rf, idx) => (
-              <div key={idx} className="p-5 bg-white border border-neutral-200 space-y-3 rounded-xl">
-                <div className="flex items-center justify-between border-b border-neutral-200 pb-2">
-                  <span className="font-mono text-[11px] font-bold text-neutral-900 uppercase tracking-wider">
+              <div key={idx} className="p-5 bg-white border border-[#D5DEE7] space-y-3 rounded-2xl">
+                <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2.5">
+                  <span className="font-serif text-sm font-bold text-[#8c2d29]">
                     {rf.title}
                   </span>
-                  <span className="w-2 h-2 bg-white rounded-full animate-pulse shadow-[0_0_6px_#ffffff]" />
+                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 bg-[#fdf3f2] text-[#8c2d29] border border-[#ebcbc8] rounded">
+                    Acil
+                  </span>
                 </div>
-                <div className="text-xs space-y-2">
+                <div className="text-xs space-y-2.5">
                   <div>
-                    <strong className="text-neutral-500 block mb-0.5 font-mono text-[10px] uppercase">Şüphelenilecek Durum / Risk:</strong>
-                    <p className="text-neutral-700 font-bold">{rf.suspectedSyndrome}</p>
+                    <strong className="text-[#566A77] block mb-0.5 font-mono text-[10px] uppercase">Şüphelenilecek Durum / Risk:</strong>
+                    <p className="text-[#0F1C2E] font-bold">{rf.suspectedSyndrome}</p>
                   </div>
                   <div>
-                    <strong className="text-neutral-900 block mb-0.5 font-mono text-[10px] uppercase">Acil Müdahale Adımı:</strong>
-                    <p className="text-neutral-800 font-medium bg-neutral-50 p-2.5 border border-neutral-300 rounded-lg">
+                    <strong className="text-[#1B2A41] block mb-1 font-mono text-[10px] uppercase">Acil Müdahale Adımı:</strong>
+                    <p className="text-[#0F1C2E] font-medium bg-[#F7F8F6] p-3 border border-[#D5DEE7] rounded-xl leading-relaxed">
                       {rf.immediateAction}
                     </p>
                   </div>
@@ -637,34 +632,34 @@ export const MSETool: React.FC = () => {
       {/* TAB 4: TURKISH MEDICOLEGAL FRAMEWORK */}
       {activeTab === 'medicolegal' && (
         <div className="space-y-6">
-          <div className="p-4 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 rounded-lg">
-            <h4 className="font-bold text-neutral-900 font-display">Türk Medeni Kanunu (TMK) ve Türk Ceza Kanunu (TCK) Bağlamında MSE</h4>
-            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
+          <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
+            <h4 className="font-bold text-[#0F1C2E] font-serif text-lg">Türk Medeni Kanunu (TMK) ve Türk Ceza Kanunu (TCK) Bağlamında MSE</h4>
+            <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 leading-relaxed">
               Mahkemeler ve adli merciler önünde hekimin düzenlediği MSE notu, vesayet, kısıtlama, hukuki ehliyet ve cezai sorumluluk değerlendirmesinde temel delildir.
             </p>
           </div>
 
           <div className="space-y-4">
             {TURKISH_MEDICOLEGAL_DATA.map((ml, idx) => (
-              <div key={idx} className="p-5 bg-white border border-neutral-200 space-y-3 rounded-xl">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-2 gap-1">
-                  <span className="font-mono font-bold text-sm text-neutral-900 bg-neutral-50 px-2.5 py-1 border border-neutral-300 rounded-lg">
+              <div key={idx} className="p-5 sm:p-6 bg-white border border-[#D5DEE7] space-y-3.5 rounded-2xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-2.5 gap-1">
+                  <span className="font-mono font-bold text-sm text-[#1B2A41] bg-[#E9EEF3] px-3 py-1 border border-[#D5DEE7] rounded-lg">
                     {ml.norm}
                   </span>
-                  <span className="text-xs text-neutral-500">Yasal Norm & Kapsam</span>
+                  <span className="text-xs text-[#566A77]">Yasal Norm & Kapsam</span>
                 </div>
-                <p className="text-xs text-neutral-700 leading-relaxed">{ml.situation}</p>
-                <div className="bg-white p-3 border border-neutral-200 space-y-1 rounded-lg">
-                  <span className="font-mono font-bold text-[10px] text-neutral-900 uppercase block">
+                <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed">{ml.situation}</p>
+                <div className="bg-[#F7F8F6] p-3.5 border border-[#D5DEE7] space-y-1 rounded-xl">
+                  <span className="font-mono font-bold text-[10px] text-[#1B2A41] uppercase block">
                     Kritik Belgeleme Kuralı:
                   </span>
-                  <p className="text-neutral-700 font-mono text-[11px] leading-relaxed">
+                  <p className="text-[#0F1C2E] font-mono text-[11px] leading-relaxed">
                     {ml.mseDocumentation}
                   </p>
                 </div>
-                <div className="bg-neutral-50 p-2.5 border border-neutral-300 rounded-lg">
-                  <span className="font-mono font-bold text-[10px] text-neutral-700 uppercase block mb-0.5">Önerilen Rapor Dili:</span>
-                  <p className="text-xs text-neutral-800 italic">{ml.recommendedReportLanguage}</p>
+                <div className="bg-[#F7F8F6] p-3.5 border border-[#D5DEE7] rounded-xl">
+                  <span className="font-mono font-bold text-[10px] text-[#1B2A41] uppercase block mb-0.5">Önerilen Rapor Dili:</span>
+                  <p className="text-xs text-[#0F1C2E] italic leading-relaxed">{ml.recommendedReportLanguage}</p>
                 </div>
               </div>
             ))}
@@ -677,32 +672,32 @@ export const MSETool: React.FC = () => {
         <div className="space-y-6">
           <div className="space-y-4">
             {MSE_CASE_EXAMPLES_DATA.map((c) => (
-              <div key={c.id} className="p-5 bg-white border border-neutral-200 space-y-4 rounded-xl shadow-xl">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-neutral-200 pb-3 gap-2">
+              <div key={c.id} className="p-5 sm:p-6 bg-white border border-[#D5DEE7] space-y-4 rounded-2xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-3.5 gap-2">
                   <div>
-                    <span className="text-[10px] font-mono font-bold uppercase text-neutral-500">{c.clinicalImpression}</span>
-                    <h4 className="text-base font-bold text-neutral-900 font-display">{c.title}</h4>
-                    <p className="text-xs text-neutral-500 mt-0.5">{c.vignette}</p>
+                    <span className="text-[11px] font-mono font-bold uppercase text-[#566A77]">{c.clinicalImpression}</span>
+                    <h4 className="text-base sm:text-lg font-bold text-[#0F1C2E] font-serif mt-0.5">{c.title}</h4>
+                    <p className="text-xs text-[#3B4E5C] mt-0.5">{c.vignette}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopyCase(c.id, c.fullMSE)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-black bg-white hover:bg-neutral-200 transition-colors cursor-pointer rounded-lg self-start sm:self-auto shrink-0"
+                    className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-[#1B2A41] hover:bg-[#0F1C2E] transition-colors cursor-pointer rounded-xl self-start sm:self-auto shrink-0"
                   >
-                    {copiedCaseId === c.id ? <Check className="w-3.5 h-3.5 text-black" /> : <Copy className="w-3.5 h-3.5 text-black" />}
+                    {copiedCaseId === c.id ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5 text-white" />}
                     <span>{copiedCaseId === c.id ? 'Kopyalandı' : 'Örnek Notu Kopyala'}</span>
                   </button>
                 </div>
 
-                <div className="bg-white p-4 border border-neutral-200 rounded-lg font-mono text-xs text-neutral-700 whitespace-pre-wrap leading-relaxed">
+                <div className="bg-[#F7F8F6] p-4 border border-[#D5DEE7] rounded-xl font-mono text-xs text-[#0F1C2E] whitespace-pre-wrap leading-relaxed">
                   {c.fullMSE}
                 </div>
 
-                <div className="bg-neutral-50 p-3 border border-neutral-300 rounded-lg">
-                  <span className="font-mono font-bold text-[10px] text-neutral-900 uppercase block mb-1">
+                <div className="bg-[#E9EEF3] p-3.5 border border-[#D5DEE7] rounded-xl">
+                  <span className="font-mono font-bold text-[10px] text-[#1B2A41] uppercase block mb-1">
                     Akut Klinik Eylem & Yönetim:
                   </span>
-                  <p className="text-neutral-800 text-xs leading-relaxed">{c.acuteAction}</p>
+                  <p className="text-[#0F1C2E] text-xs leading-relaxed">{c.acuteAction}</p>
                 </div>
               </div>
             ))}
@@ -713,48 +708,47 @@ export const MSETool: React.FC = () => {
       {/* TAB 6: GLOSSARY */}
       {activeTab === 'glossary' && (
         <div className="space-y-4">
-          <div className="p-4 bg-white border border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-lg">
+          <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl">
             <div>
-              <h4 className="font-bold text-sm text-neutral-900 font-display">Deskriptif Psikopatoloji Sözlüğü</h4>
-              <p className="text-xs text-neutral-500">Tüm MSE terimleri ve klinik karşılıkları</p>
+              <h4 className="font-bold text-base text-[#0F1C2E] font-serif">Deskriptif Psikopatoloji Sözlüğü</h4>
+              <p className="text-xs text-[#3B4E5C]">Tüm MSE terimleri ve klinik karşılıkları</p>
             </div>
             <div className="relative w-full sm:w-80">
-              <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#566A77] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Terim veya tanım ara..."
                 value={glossarySearch}
                 onChange={(e) => setGlossarySearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-neutral-50 border border-neutral-200 text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-900 rounded-lg"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#d6dedb] text-[#0F1C2E] placeholder-[#5E6E7E] focus:outline-none focus:border-[#1B2A41] rounded-xl"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {allGlossaryTerms.map((item, idx) => (
-              <div key={idx} className="p-4 bg-white border border-neutral-200 hover:border-neutral-400 transition-colors space-y-2 rounded-lg">
-                <div className="flex items-center justify-between">
-                  <h5 className="font-bold text-sm text-neutral-900 font-display flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 bg-neutral-900 rounded-full" />
-                    <span>{item.term}</span>
+              <div key={idx} className="p-4 sm:p-5 bg-white border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors space-y-2.5 rounded-2xl">
+                <div className="flex items-center justify-between gap-2">
+                  <h5 className="font-bold text-sm text-[#0F1C2E] font-serif">
+                    {item.term}
                   </h5>
                   {item.anchorScore !== undefined && (
-                    <span className={`font-mono text-[10px] px-1.5 py-0.2 border rounded-lg ${
-                      item.anchorScore === 3 ? 'bg-black text-white border-black font-bold' :
-                      item.anchorScore === 2 ? 'bg-neutral-800 text-white border-neutral-600' :
-                      'bg-neutral-100 text-neutral-700 border-neutral-200'
+                    <span className={`font-mono tabular-nums text-[10px] px-2 py-0.5 border rounded-md shrink-0 ${
+                      item.anchorScore === 3 ? 'bg-[#8c2d29] text-white border-[#8c2d29] font-bold' :
+                      item.anchorScore === 2 ? 'bg-[#1B2A41] text-white border-[#1B2A41]' :
+                      'bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]'
                     }`}>
                       Çıpa: {item.anchorScore}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-neutral-700 leading-relaxed">{item.definition}</p>
+                <p className="text-xs text-[#3B4E5C] leading-relaxed">{item.definition}</p>
                 {item.sampleSentence && (
-                  <div className="bg-neutral-50 p-2.5 border-l-2 border-neutral-800 text-[11px] font-mono text-neutral-800 rounded-r-lg">
+                  <div className="bg-[#F7F8F6] p-2.5 border border-[#D5DEE7] text-[11px] font-mono text-[#0F1C2E] rounded-lg">
                     "{item.sampleSentence}"
                   </div>
                 )}
-                <div className="pt-1 text-[10px] font-mono text-neutral-500">
+                <div className="pt-1 text-[10px] font-mono text-[#566A77]">
                   Kategori: {item.categoryTitle}
                 </div>
               </div>

@@ -31,7 +31,7 @@ export const FamilyGuidanceHub: React.FC = () => {
     {
       topic: 'Depresyon & Çökkünlük Yaşayan Yakınınıza',
       harmful: 'Kafana takma, herkesin dertleri var, haline şükret, iradenle yataktan kalkmalısın.',
-      harmfulReason: 'Bunu duyan hasta kendisini nankör, yetersiz ve suçlu hisseder; beyindeki biyokimyasal dopamin/serotonin yetersizliğini iradeyle yenemez.',
+      harmfulReason: 'Bunu duyan hasta kendisini nankör, yetersiz ve suçlu hisseder; depresyon basit bir irade meselesi değil; nöroplastisiteyi, sinir devrelerini ve stres yanıt mekanizmalarını etkileyen somut bir biyopsikososyal tablodur.',
       helpful: 'Yalnız değilsin. Bu bir irade zayıflığı değil, tedavi edilebilir biyolojik bir hastalık. Neler hissettiğini anlamak zor olsa da canının ne kadar yandığını görüyorum ve her adımda senin yanındayım.',
       helpfulReason: 'Yargılanma korkusunu yok eder, hastanın kendini güvende hissetmesini sağlar ve hekime başvurma motivasyonunu 3 kat artırır.'
     },
@@ -131,10 +131,10 @@ export const FamilyGuidanceHub: React.FC = () => {
   ];
 
   const handleShareSummary = () => {
-    const textToCopy = `🏥 PSYCHDS AİLE VE HASTA YAKINI KLİNİK REHBERİ (Dr. Doğuş Sönmez)
+    const textToCopy = `🏥 PSİKİYATRİ AİLE VE HASTA YAKINI KLİNİK REHBERİ (Dr. Mehmet Doğuş Sönmez)
 📌 1. Kural: Ruhsal rahatsızlıklar bir karakter zaafı değil, beynin biyolojik ve tedavi edilebilir hastalıklarıdır.
 📌 2. İletişim: Yakınınıza "Kafana takma / iradenle yen" demeyin. "Yalnız değilsin, bu tıbbi bir durum ve birlikte atlatacağız" deyin.
-📌 3. İlaçlar: Hekim kontrolündeki psikiyatri ilaçları bağımlılık yapmaz, beynin biyokimyasal dengesini onarır.
+📌 3. İlaçlar: Hekim kontrolündeki psikiyatri ilaçları bağımlılık yapmaz; sinir hücreleri arasındaki iletişimi ve beynin nöroplastisite (onarım) kapasitesini destekler.
 📌 4. Acil Kriz Hatları: Hayati tehlikede 112 Acil, randevu için 182 MHRS, bağımlılıkta 115 YEDAM.
 Detaylı Kılavuz: https://ais-pre-db7o6dm5ieo2ftplwqkmvl-615853755795.europe-west2.run.app/`;
 
@@ -176,8 +176,8 @@ Detaylı Kılavuz: https://ais-pre-db7o6dm5ieo2ftplwqkmvl-615853755795.europe-we
           >
             {copiedShareText ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span className="text-emerald-700 dark:text-emerald-300 font-bold">Kopyalandı!</span>
+                <Check className="w-3.5 h-3.5 text-[#1B2A41] dark:text-[#AAB7C4]" />
+                <span className="text-[#0F1C2E] dark:text-[#E9EEF3] font-bold">Kopyalandı!</span>
               </>
             ) : (
               <>
@@ -254,15 +254,15 @@ Detaylı Kılavuz: https://ais-pre-db7o6dm5ieo2ftplwqkmvl-615853755795.europe-we
                   </div>
 
                   {/* Helpful Box */}
-                  <div className="p-3 bg-emerald-50/80 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40 rounded-lg space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-400">
-                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <div className="p-3 bg-[#E9EEF3]/80 dark:bg-[#0F1C2E]/40 border border-[#D5DEE7] dark:border-[#1B2A41] rounded-lg space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F1C2E] dark:text-[#E9EEF3]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1B2A41] dark:text-[#AAB7C4] shrink-0" />
                       <span>NE SÖYLENMELİ? (İyileştirici Yaklaşım)</span>
                     </div>
-                    <p className="text-xs font-medium text-emerald-900 dark:text-emerald-300 italic leading-snug">
+                    <p className="text-xs font-medium text-[#0F1C2E] dark:text-[#E9EEF3] italic leading-snug">
                       "{item.helpful}"
                     </p>
-                    <p className="text-[11px] text-emerald-700 dark:text-emerald-400 pt-1 border-t border-emerald-200/60 dark:border-emerald-900/30">
+                    <p className="text-[11px] text-[#3B4E5C] dark:text-[#AAB7C4] pt-1 border-t border-[#D5DEE7] dark:border-[#1B2A41]">
                       <strong>Klinik Etki:</strong> {item.helpfulReason}
                     </p>
                   </div>

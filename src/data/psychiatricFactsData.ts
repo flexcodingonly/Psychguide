@@ -5,6 +5,7 @@ export interface PsychiatricFact {
   org: 'WHO' | 'TPD' | 'APA';
   orgName: string;
   sourceDoc: string;
+  sourceUrl?: string;
   category: 'Depresyon' | 'Bipolar' | 'Anksiyete & Panik' | 'Psikoz & Şizofreni' | 'İlaçlar & Tedavi' | 'Bağımlılık' | 'Kriz & İntihar Önleme' | 'Nörobiyoloji & Uyku';
   implication: string;
 }
@@ -13,13 +14,14 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   // 1-10: DEPRESYON
   {
     id: 1,
-    title: 'Küresel Yeti Yitiminde 1 Numaralı Neden',
-    fact: 'Dünya Sağlık Örgütü (WHO) verilerine göre majör depresyon, dünya genelinde engellilik ve iş gücü kaybına (YLD - Years Lived with Disability) en çok yol açan 1 numaralı sağlık sorunudur.',
+    title: 'Küresel Yeti Yitiminin Önde Gelen Nedenlerinden Biri',
+    fact: 'Dünya Sağlık Örgütü (WHO) ve Küresel Hastalık Yükü (GBD) konsorsiyumu verilerine göre majör depresyon, dünya genelinde engellilik ve iş gücü kaybına (YLD - Years Lived with Disability) en çok yol açan ilk 3 sağlık sorunundan biri olup ruhsal bozukluklar arasında küresel ölçekte açık ara 1. sıradadır.',
     org: 'WHO',
     orgName: 'Dünya Sağlık Örgütü',
     sourceDoc: 'WHO Global Health Estimates & World Mental Health Report',
+    sourceUrl: 'https://www.who.int/news-room/fact-sheets/detail/depression',
     category: 'Depresyon',
-    implication: 'Depresyon geçici bir can sıkıntısı değil; kalp hastalığı ve diyabet kadar ciddi biyolojik ve işlevsel bir tıbbi tablodur.'
+    implication: 'Depresyon geçici bir moral bozukluğu değil; küresel düzeyde yüksek işlev kaybı yaratan somut bir halk sağlığı sorunudur.'
   },
   {
     id: 2,
@@ -321,13 +323,14 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   // 31-38: İLAÇLAR & TEDAVİ GERÇEKLERİ
   {
     id: 31,
-    title: 'Antidepresanlar Uyuşturucu veya Bağımlılık Yapıcı Değildir',
-    fact: 'Türkiye Psikiyatri Derneği resmi açıklamasına göre: Hekim kontrolünde reçete edilen antidepresanlar tolerans geliştirmez, haz vermez ve kesinlikle bağımlılık yapmaz.',
+    title: 'Antidepresanlar Bağımlılık Yapıcı Değildir',
+    fact: 'Türkiye Psikiyatri Derneği ve uluslararası kılavuzlara göre: Hekim kontrolünde kullanılan antidepresanlar madde arama davranışı, haz verici etki veya kimyasal tolerans yaratmaz. Aniden kesildiğinde görülen geçici rahatsızlıklar bağımlılık değil, reseptör düzeyindeki "kesilme (discontinuation) sendromu"dur.',
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD Psikiyatri İlaçları Hakkında Bilgilendirme Metni',
+    sourceUrl: 'https://psikiyatri.org.tr/halka-yonelik/27/depresyon',
     category: 'İlaçlar & Tedavi',
-    implication: 'İlacı hekime sormadan birden kesince yaşanan grip benzeri hisler bağımlılık değil, reseptörün "kesilme sendromu"dur.'
+    implication: 'İlacı aniden bırakmak yerine hekim eşliğinde haftalara yayılarak azaltmak kesilme belirtilerini en aza indirir.'
   },
   {
     id: 32,
@@ -336,6 +339,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Healthy Minds Consumer Insights',
+    sourceUrl: 'https://www.psychiatry.org/patients-families',
     category: 'İlaçlar & Tedavi',
     implication: 'Tedavi sizi başkası yapmaz; hastalığın elinizden aldığı neşenizi ve üretkenliğinizi size geri kazandırır.'
   },
@@ -346,6 +350,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'Stahl\'s Essential Psychopharmacology & APA Consensus',
+    sourceUrl: 'https://www.psychiatry.org/psychiatrists/practice/clinical-practice-guidelines',
     category: 'İlaçlar & Tedavi',
     implication: 'İlk 1-2 haftada sabırlı olunmalıdır; beynin biyolojik yeniden yapılanması zaman ister.'
   },
@@ -356,16 +361,18 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD İlaç Yan Etkileri ve Yönetimi Kılavuzu',
+    sourceUrl: 'https://psikiyatri.org.tr',
     category: 'İlaçlar & Tedavi',
     implication: 'İlacı tok karnına almak ve bol su içmek bulantıyı önler; bu yan etki genellikle 1 haftada kendiliğinden kaybolur.'
   },
   {
     id: 35,
     title: 'EKT (Elektrokonvülsif Terapi) Güvenli Tıbbi Bir İşlemdir',
-    fact: 'Sinema filmlerinin yarattığı korku mitlerinin aksine EKT; anestezi ve kas gevşetici altında, saniyeler süren kontrollü bir beyin stimülasyonudur ve tıpta en yüksek etkinlik oranına (%85+) sahiptir.',
+    fact: 'Sinema filmlerinin yarattığı korku mitlerinin aksine EKT; anestezi ve kas gevşetici altında, saniyeler süren kontrollü bir beyin stimülasyonudur ve ağır/tedaviye dirençli depresyonda %70-85 yanıt oranıyla en etkili biyolojik yöntemlerden biridir.',
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD Elektrokonvülsif Tedavi (EKT) Uygulama Rehberi',
+    sourceUrl: 'https://psikiyatri.org.tr',
     category: 'İlaçlar & Tedavi',
     implication: 'Özellikle ağır intihar riski, katatoni ve gebelikte bebeğe ilaç geçişini önlemede hayat kurtarıcı bir altın standarttır.'
   },

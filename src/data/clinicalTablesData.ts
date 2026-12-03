@@ -237,7 +237,7 @@ export const BENZODIAZEPINE_DATA: BenzodiazepineEquivalence[] = [
     halfLifeHours: '20 - 100 saat (metabolitle)',
     onset: 'Hızlı',
     activeMetabolite: true,
-    clinicalUse: 'Alkol yoksunluğu, status epileptikus, diğer benzodiazepinlerin kademeli kesilmesinde (Aston protokolü) altın standart.'
+    clinicalUse: 'Alkol yoksunluğu, status epileptikus, diğer benzodiazepinlerin kademeli kesilmesinde (Ashton protokolü) altın standart.'
   },
   {
     name: 'Alprazolam (Xanax)',

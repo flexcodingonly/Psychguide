@@ -67,12 +67,12 @@ export const PortalSelectModal: React.FC<PortalSelectModalProps> = ({
       name: 'Klinik Portal',
       badge: 'Sağlık Profesyoneli',
       desc: 'Hekimler ve sağlık profesyonelleri için kanıta dayalı tanı, ölçek, ilaç ve dozaj araçları.',
-      icon: <Stethoscope className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+      icon: <Stethoscope className="w-5 h-5 text-[#1B2A41] dark:text-[#AAB7C4]" />,
       colorClasses: {
-        icon: 'text-emerald-600 dark:text-emerald-400',
-        badge: 'text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900 bg-emerald-50/60 dark:bg-emerald-950/40',
-        borderHover: 'hover:border-emerald-500/80 dark:hover:border-emerald-400/80',
-        btnHover: 'group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600'
+        icon: 'text-[#1B2A41] dark:text-[#AAB7C4]',
+        badge: 'text-[#1B2A41] dark:text-[#E9EEF3] border-[#D5DEE7] dark:border-[#1B2A41] bg-[#E9EEF3] dark:bg-[#0F1C2E]/40',
+        borderHover: 'hover:border-[#1B2A41] dark:hover:border-[#AAB7C4]',
+        btnHover: 'group-hover:bg-[#1B2A41] group-hover:text-white group-hover:border-[#1B2A41]'
       }
     },
     {
@@ -121,7 +121,7 @@ export const PortalSelectModal: React.FC<PortalSelectModalProps> = ({
             <MedicalBrandLogo size="md" showText={false} />
           </div>
           <h2 id="portal-select-title" className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white font-display tracking-tight">
-            PSYCHDS Portallarına Hoş Geldiniz
+            PSİKİYATRİ Portallarına Hoş Geldiniz
           </h2>
           <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed font-normal">
             Devam etmek istediğiniz portalı seçiniz. Portalınızı dilediğiniz zaman üst çubuktan ve menüden değiştirebilirsiniz.
@@ -134,14 +134,14 @@ export const PortalSelectModal: React.FC<PortalSelectModalProps> = ({
             <div
               key={p.mode}
               onClick={() => onSelectMode(p.mode)}
-              className={`p-4 sm:p-5 bg-neutral-50/70 dark:bg-neutral-900/50 hover:bg-white dark:hover:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 ${p.colorClasses.borderHover} transition-all cursor-pointer rounded-xl flex flex-col justify-between group space-y-3.5 shadow-2xs hover:shadow-md min-h-[160px]`}
+              className={`p-4 sm:p-5 bg-[#F7F8F6] dark:bg-neutral-900/50 hover:bg-white dark:hover:bg-neutral-900 border border-[#D5DEE7] dark:border-neutral-800 ${p.colorClasses.borderHover} transition-colors cursor-pointer rounded-xl flex flex-col justify-between group space-y-3.5 min-h-[160px]`}
             >
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="w-9 h-9 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center shadow-2xs shrink-0 group-hover:scale-105 transition-transform">
                     {p.icon}
                   </div>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 border rounded font-medium ${p.colorClasses.badge}`}>
+                  <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
                     {p.badge}
                   </span>
                 </div>
@@ -150,7 +150,7 @@ export const PortalSelectModal: React.FC<PortalSelectModalProps> = ({
                   <h3 className="text-base font-semibold text-neutral-900 dark:text-white font-display">
                     {p.name}
                   </h3>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed font-normal">
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed font-normal">
                     {p.desc}
                   </p>
                 </div>

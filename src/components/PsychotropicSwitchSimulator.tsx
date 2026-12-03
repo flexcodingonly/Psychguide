@@ -1,18 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { 
-  Repeat, 
-  ArrowRight, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Info, 
-  Calendar, 
-  Clock, 
-  ShieldAlert, 
-  Zap, 
-  Sparkles,
+import {
+  Repeat,
+  AlertTriangle,
   Calculator,
-  Layers,
-  ChevronRight,
   TrendingDown,
   Pill
 } from 'lucide-react';
@@ -235,21 +225,21 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-3">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-600">
-          <Repeat className="w-4 h-4 text-neutral-900" />
-          <span>Viral Klinik Araç #2 • Doz Eşdeğerliği & İlaç Değiştirme Simülatörü</span>
+      <div className="bg-[#E9EEF3] border border-[#D5DEE7] p-5 rounded-2xl space-y-3">
+        <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#1B2A41]">
+          <Repeat className="w-4 h-4 text-[#1B2A41]" />
+          <span>Doz Eşdeğerliği &amp; İlaç Değiştirme Protokolü</span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-black text-neutral-900 mt-1">
-          Psikotrop Değiştirme (Switching) & Eşdeğerlik Motoru
+        <h2 className="text-xl sm:text-2xl font-semibold text-[#0F1C2E] font-serif mt-1">
+          Psikotrop İlaç Değişimi &amp; Doz Eşdeğerliği
         </h2>
-        <p className="text-xs sm:text-sm text-neutral-600 max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#3B4E5C] max-w-3xl leading-relaxed">
           Maudsley Prescribing Guidelines ve CANMAT kılavuzlarına dayalı antidepresan çapraz titrasyon takvimi, 
           antipsikotik klorpromazin (CPZ) eşdeğer doz hesaplayıcısı ve Ashton diazepam arındırma protokolü.
         </p>
 
-        {/* Sub-Tabs (Compact & Wrapped) */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-neutral-100">
+        {/* Sub-Tabs */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#D5DEE7]">
           {[
             { id: 'antidepressant', label: '1. Antidepresan Değiştirme', icon: <Repeat className="w-3.5 h-3.5" /> },
             { id: 'antipsychotic', label: '2. Antipsikotik CPZ Eşdeğerliği', icon: <Calculator className="w-3.5 h-3.5" /> },
@@ -259,10 +249,10 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setActiveSubTab(tab.id as any)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md border transition-all cursor-pointer whitespace-nowrap select-none shadow-2xs ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap select-none ${
                 activeSubTab === tab.id
-                  ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                  : 'bg-neutral-50 hover:bg-neutral-900 text-neutral-700 hover:text-white border-neutral-200 hover:border-neutral-900'
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                  : 'bg-white hover:bg-[#F7F8F6] text-[#3B4E5C] hover:text-[#1B2A41] border-[#D5DEE7]'
               }`}
             >
               {tab.icon}
@@ -278,52 +268,52 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
       {activeSubTab === 'antidepressant' && (
         <div className="space-y-6">
           {/* Drug Selection Selectors */}
-          <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
-              <Pill className="w-4 h-4 text-neutral-800" />
+          <div className="bg-white border border-[#D5DEE7] p-5 rounded-2xl space-y-4">
+            <h3 className="text-sm font-semibold text-[#0F1C2E] font-serif flex items-center gap-1.5">
+              <Pill className="w-4 h-4 text-[#1B2A41]" />
               <span>Değiştirilecek İlaç Çiftini Seçiniz:</span>
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* FROM Drug */}
-              <div className="p-3.5 bg-neutral-50 border border-neutral-200 rounded-lg space-y-2">
-                <span className="text-[11px] font-bold uppercase font-mono text-neutral-600 block">
+              <div className="p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-2">
+                <span className="text-[11px] font-bold uppercase font-mono text-[#566A77] block">
                   A İLACI: Kesilecek Mevcut İlaç (Source)
                 </span>
                 <select
                   value={fromDrugId}
                   onChange={(e) => setFromDrugId(e.target.value)}
-                  className="w-full p-2 bg-white border border-neutral-300 rounded-md text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                  className="w-full p-2.5 bg-white border border-[#D5DEE7] rounded-lg text-xs font-semibold text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
                 >
                   {ANTIDEPRESSANTS.map(ad => (
                     <option key={ad.id} value={ad.id}>
-                      {ad.name} ({ad.class} • Yarı Ömür: {ad.halfLife})
+                      {ad.name} ({ad.class} · Yarı Ömür: {ad.halfLife})
                     </option>
                   ))}
                 </select>
-                <div className="text-[11px] text-neutral-500 flex justify-between">
+                <div className="text-[11px] text-[#566A77] flex justify-between">
                   <span>Sınıf: {ANTIDEPRESSANTS.find(a => a.id === fromDrugId)?.class}</span>
                   <span>Standart Doz: {ANTIDEPRESSANTS.find(a => a.id === fromDrugId)?.defaultDose}</span>
                 </div>
               </div>
 
               {/* TO Drug */}
-              <div className="p-3.5 bg-neutral-50 border border-neutral-200 rounded-lg space-y-2">
-                <span className="text-[11px] font-bold uppercase font-mono text-neutral-600 block">
+              <div className="p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-2">
+                <span className="text-[11px] font-bold uppercase font-mono text-[#566A77] block">
                   B İLACI: Başlanacak Hedef İlaç (Target)
                 </span>
                 <select
                   value={toDrugId}
                   onChange={(e) => setToDrugId(e.target.value)}
-                  className="w-full p-2 bg-white border border-neutral-300 rounded-md text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                  className="w-full p-2.5 bg-white border border-[#D5DEE7] rounded-lg text-xs font-semibold text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
                 >
                   {ANTIDEPRESSANTS.map(ad => (
                     <option key={ad.id} value={ad.id}>
-                      {ad.name} ({ad.class} • Doz: {ad.defaultDose})
+                      {ad.name} ({ad.class} · Doz: {ad.defaultDose})
                     </option>
                   ))}
                 </select>
-                <div className="text-[11px] text-neutral-500 flex justify-between">
+                <div className="text-[11px] text-[#566A77] flex justify-between">
                   <span>Sınıf: {ANTIDEPRESSANTS.find(a => a.id === toDrugId)?.class}</span>
                   <span>Yarı Ömür: {ANTIDEPRESSANTS.find(a => a.id === toDrugId)?.halfLife}</span>
                 </div>
@@ -332,26 +322,26 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
           </div>
 
           {/* Switching Strategy Output */}
-          <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-xs space-y-0">
+          <div className="bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
             {/* Strategy Title Banner */}
-            <div className="px-5 py-3.5 bg-neutral-900 text-white flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-3.5 bg-[#1B2A41] text-white flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block">
-                  Önerilen Klinik Strateji (Maudsley & CANMAT)
+                <span className="text-[10px] font-mono text-white/75 uppercase tracking-wider block">
+                  Önerilen Klinik Strateji (Maudsley &amp; CANMAT)
                 </span>
-                <h4 className="text-base font-bold text-white flex items-center gap-2 mt-0.5">
-                  <Repeat className="w-4 h-4 text-amber-400" />
+                <h4 className="text-base font-semibold font-serif text-white flex items-center gap-2 mt-0.5">
+                  <Repeat className="w-4 h-4 text-[#c6ded0]" />
                   <span>{switchGuidance.strategyTitle}</span>
                 </h4>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className={`px-2.5 py-1 text-xs font-mono font-bold rounded ${
+                <span className={`px-2.5 py-1 text-xs font-mono font-bold rounded border ${
                   switchGuidance.withdrawalRisk === 'high' 
-                    ? 'bg-rose-900 text-rose-200 border border-rose-700' 
+                    ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' 
                     : switchGuidance.withdrawalRisk === 'moderate'
-                    ? 'bg-amber-900 text-amber-200 border border-amber-700'
-                    : 'bg-emerald-900 text-emerald-200 border border-emerald-700'
+                    ? 'bg-[#f6ecd6] text-[#724e10] border-[#e6d5ad]'
+                    : 'bg-[#E9EEF3] text-[#1B2A41] border-[#c6ded0]'
                 }`}>
                   Kesilme Riski: {switchGuidance.withdrawalRisk === 'high' ? 'YÜKSEK' : switchGuidance.withdrawalRisk === 'moderate' ? 'ORTA' : 'DÜŞÜK'}
                 </span>
@@ -360,38 +350,38 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
 
             {/* Step-by-Step Schedule */}
             <div className="p-5 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-neutral-700 font-mono block">
-                🗓️ Adım Adım Titrasyon Takvimi:
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1B2A41] font-mono block">
+                Adım Adım Titrasyon Takvimi
               </span>
 
               <div className="space-y-3">
                 {switchGuidance.steps.map((step, idx) => (
-                  <div key={idx} className="border border-neutral-200 rounded-lg p-3.5 bg-neutral-50 space-y-2">
+                  <div key={idx} className="border border-[#D5DEE7] rounded-xl p-3.5 bg-[#F7F8F6] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 bg-neutral-900 text-white text-[11px] font-mono font-bold rounded">
+                      <span className="px-2.5 py-0.5 bg-[#1B2A41] text-white text-[11px] font-mono font-bold rounded">
                         {step.period}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
-                      <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-md">
-                        <span className="text-[10px] font-bold uppercase text-rose-800 font-mono block">
+                      <div className="p-2.5 bg-[#fdf3f2] border border-[#ebcbc8] rounded-lg">
+                        <span className="text-[10px] font-bold uppercase text-[#8c2d29] font-mono block">
                           Eski İlaç ({ANTIDEPRESSANTS.find(a => a.id === fromDrugId)?.name.split(' ')[0]}):
                         </span>
-                        <p className="text-rose-900 font-medium mt-0.5">{step.actionFrom}</p>
+                        <p className="text-[#8c2d29] font-medium mt-0.5">{step.actionFrom}</p>
                       </div>
 
-                      <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-md">
-                        <span className="text-[10px] font-bold uppercase text-emerald-800 font-mono block">
+                      <div className="p-2.5 bg-[#E9EEF3] border border-[#c6ded0] rounded-lg">
+                        <span className="text-[10px] font-bold uppercase text-[#1B2A41] font-mono block">
                           Yeni İlaç ({ANTIDEPRESSANTS.find(a => a.id === toDrugId)?.name.split(' ')[0]}):
                         </span>
-                        <p className="text-emerald-900 font-medium mt-0.5">{step.actionTo}</p>
+                        <p className="text-[#1B2A41] font-medium mt-0.5">{step.actionTo}</p>
                       </div>
                     </div>
 
                     {step.notes && (
-                      <p className="text-[11px] text-neutral-600 italic">
-                        💡 {step.notes}
+                      <p className="text-[11px] text-[#566A77]">
+                        Klinik not: {step.notes}
                       </p>
                     )}
                   </div>
@@ -399,12 +389,12 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
               </div>
 
               {/* Caveats */}
-              <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 font-mono uppercase">
-                  <AlertTriangle className="w-4 h-4 text-amber-700" />
-                  <span>Klinik Güvenlik Notları & FINISH Sendromu Uyarısı:</span>
+              <div className="p-4 bg-[#f6ecd6] border border-[#e6d5ad] rounded-xl space-y-2">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#724e10] font-mono uppercase">
+                  <AlertTriangle className="w-4 h-4 text-[#724e10]" />
+                  <span>Klinik Güvenlik Notları &amp; FINISH Sendromu Uyarısı:</span>
                 </div>
-                <ul className="list-disc list-inside text-xs text-amber-800 space-y-1 leading-relaxed">
+                <ul className="list-disc list-inside text-xs text-[#724e10] space-y-1 leading-relaxed">
                   {switchGuidance.clinicalCaveats.map((c, i) => (
                     <li key={i}>{c}</li>
                   ))}
@@ -423,21 +413,21 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
           ======================================================== */}
       {activeSubTab === 'antipsychotic' && (
         <div className="space-y-6">
-          <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
-              <Calculator className="w-4 h-4 text-neutral-800" />
-              <span>Antipsikotik Doz Girişi & Eşdeğerlik Dönüşümü:</span>
+          <div className="bg-white border border-[#D5DEE7] p-5 rounded-2xl space-y-4">
+            <h3 className="text-sm font-semibold text-[#0F1C2E] font-serif flex items-center gap-1.5">
+              <Calculator className="w-4 h-4 text-[#1B2A41]" />
+              <span>Antipsikotik Doz Girişi &amp; Eşdeğerlik Dönüşümü:</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-neutral-700 block mb-1">
+                <label className="text-xs font-bold text-[#3B4E5C] block mb-1">
                   Mevcut Antipsikotik İlaç:
                 </label>
                 <select
                   value={sourceAntipsychoticId}
                   onChange={(e) => setSourceAntipsychoticId(e.target.value)}
-                  className="w-full p-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                  className="w-full p-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg text-xs font-semibold text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
                 >
                   {ANTIPSYCHOTIC_EQUIVALENTS.map(item => (
                     <option key={item.id} value={item.id}>
@@ -448,7 +438,7 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-neutral-700 block mb-1">
+                <label className="text-xs font-bold text-[#3B4E5C] block mb-1">
                   Günlük Alınan Doz (mg/gün):
                 </label>
                 <input
@@ -457,26 +447,26 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
                   step="0.5"
                   value={sourceDose}
                   onChange={(e) => setSourceDose(parseFloat(e.target.value) || 0)}
-                  className="w-full p-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs font-bold focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                  className="w-full p-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg text-xs font-bold font-mono tabular-nums text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
                 />
               </div>
             </div>
           </div>
 
           {/* Results Table */}
-          <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-xs">
-            <div className="px-5 py-3 bg-neutral-900 text-white flex items-center justify-between">
+          <div className="bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
+            <div className="px-5 py-3 bg-[#1B2A41] text-white flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold font-mono">
                 Hesaplanan Terapötik Eşdeğer Dozlar (CPZ = 100 mg Referansına Göre)
               </span>
-              <span className="text-[11px] text-neutral-300 font-mono">
+              <span className="text-[11px] text-white/80 font-mono">
                 Kaynak: Andreasen / Gardner Equivalence Consensus
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-neutral-100 text-neutral-700 border-b border-neutral-200 font-mono text-[11px]">
+                <thead className="bg-[#E9EEF3] text-[#0F1C2E] border-b border-[#D5DEE7] font-mono text-[11px]">
                   <tr>
                     <th className="p-3">Antipsikotik İlaç</th>
                     <th className="p-3 text-right">Eşdeğer Doz</th>
@@ -486,48 +476,48 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
                     <th className="p-3 text-center">Metabolik Risk</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200">
+                <tbody className="divide-y divide-[#D5DEE7]">
                   {calculatedEquivalents.map(item => (
                     <tr 
                       key={item.id}
-                      className={item.isSource ? 'bg-amber-50/70 font-semibold' : 'hover:bg-neutral-50'}
+                      className={item.isSource ? 'bg-[#f6ecd6]/60 font-semibold' : 'hover:bg-[#E9EEF3]'}
                     >
                       <td className="p-3">
-                        <div className="font-bold text-neutral-900 flex items-center gap-1.5">
+                        <div className="font-bold text-[#0F1C2E] flex items-center gap-1.5">
                           <span>{item.name}</span>
                           {item.isSource && (
-                            <span className="px-1.5 py-0.2 bg-amber-200 text-amber-900 font-mono text-[9px] rounded font-bold">
+                            <span className="px-1.5 py-0.5 bg-[#f6ecd6] text-[#724e10] border border-[#e6d5ad] font-mono text-[9px] rounded font-bold">
                               Giriş Yapılan
                             </span>
                           )}
                         </div>
                       </td>
                       <td className="p-3 text-right">
-                        <span className="text-sm font-black font-mono text-neutral-900">
+                        <span className="text-sm font-bold font-mono tabular-nums text-[#1B2A41]">
                           {item.calculatedDose} mg
                         </span>
-                        <span className="text-[10px] text-neutral-500 block">/gün</span>
+                        <span className="text-[10px] text-[#566A77] block">/gün</span>
                       </td>
-                      <td className="p-3 text-neutral-600 font-mono text-[11px]">
+                      <td className="p-3 text-[#3B4E5C] font-mono tabular-nums text-[11px]">
                         {item.standardDoseRange}
                       </td>
                       <td className="p-3 text-center">
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                          item.sedationLevel === 'Yüksek' ? 'bg-purple-100 text-purple-800' : 'bg-neutral-100 text-neutral-700'
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                          item.sedationLevel === 'Yüksek' ? 'bg-[#F7F8F6] text-[#1B2A41] border-[#D5DEE7]' : 'bg-[#F7F8F6] text-[#566A77] border-[#D5DEE7]'
                         }`}>
                           {item.sedationLevel}
                         </span>
                       </td>
                       <td className="p-3 text-center">
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                          item.epsRisk === 'Yüksek' ? 'bg-rose-100 text-rose-800' : item.epsRisk === 'Orta' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                          item.epsRisk === 'Yüksek' ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' : item.epsRisk === 'Orta' ? 'bg-[#f6ecd6] text-[#724e10] border-[#e6d5ad]' : 'bg-[#E9EEF3] text-[#1B2A41] border-[#c6ded0]'
                         }`}>
                           {item.epsRisk}
                         </span>
                       </td>
                       <td className="p-3 text-center">
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                          item.metabolicRisk === 'Yüksek' ? 'bg-rose-100 text-rose-800' : 'bg-neutral-100 text-neutral-700'
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                          item.metabolicRisk === 'Yüksek' ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' : 'bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]'
                         }`}>
                           {item.metabolicRisk}
                         </span>
@@ -546,21 +536,21 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
           ======================================================== */}
       {activeSubTab === 'benzo' && (
         <div className="space-y-6">
-          <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
-              <TrendingDown className="w-4 h-4 text-neutral-800" />
-              <span>Benzodiazepin Diazepam Eşdeğerliği & Ashton Tapering Hesaplayıcı</span>
+          <div className="bg-white border border-[#D5DEE7] p-5 rounded-2xl space-y-4">
+            <h3 className="text-sm font-semibold text-[#0F1C2E] font-serif flex items-center gap-1.5">
+              <TrendingDown className="w-4 h-4 text-[#1B2A41]" />
+              <span>Benzodiazepin Diazepam Eşdeğerliği &amp; Ashton Tapering Hesaplayıcı</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-neutral-700 block mb-1">
+                <label className="text-xs font-bold text-[#3B4E5C] block mb-1">
                   Kullanılan Benzodiazepin Türü:
                 </label>
                 <select
                   value={benzoType}
                   onChange={(e) => setBenzoType(e.target.value as any)}
-                  className="w-full p-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                  className="w-full p-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg text-xs font-semibold text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
                 >
                   <option value="alprazolam">Alprazolam (Xanax) - Kısa etkili, yüksek bağımlılık</option>
                   <option value="lorazepam">Lorazepam (Ativan) - Orta etkili</option>
@@ -569,7 +559,7 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-neutral-700 block mb-1">
+                <label className="text-xs font-bold text-[#3B4E5C] block mb-1">
                   Günlük Toplam Alınan Doz (mg/gün):
                 </label>
                 <input
@@ -578,55 +568,55 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
                   step="0.25"
                   value={benzoDose}
                   onChange={(e) => setBenzoDose(parseFloat(e.target.value) || 0)}
-                  className="w-full p-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs font-bold focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                  className="w-full p-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg text-xs font-bold font-mono tabular-nums text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
                 />
               </div>
             </div>
 
             {/* Calculated Diazepam Equivalent Box */}
-            <div className="p-4 bg-neutral-900 text-white rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] text-[#1B2A41] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider">
+                <span className="text-[10px] font-mono text-[#566A77] uppercase tracking-wider block">
                   Ashton Manueli Diazepam Eşdeğeri:
                 </span>
-                <div className="text-2xl font-black font-mono text-amber-400">
+                <div className="text-2xl font-bold font-mono tabular-nums text-[#0F1C2E] mt-0.5">
                   {benzoDose} mg {benzoType.toUpperCase()} ≈ {diazepamEquivalent} mg Diazepam
                 </div>
               </div>
-              <p className="text-xs text-neutral-300 max-w-xs leading-tight">
+              <p className="text-xs text-[#3B4E5C] max-w-xs leading-relaxed">
                 Uzun yarı ömürlü Diazepam'a geçilerek dozun haftalık %10-25 oranında kademeli azaltılması nöbet ve rebound anksiyeteyi önler.
               </p>
             </div>
 
             {/* Ashton Weekly Schedule Card */}
             <div className="space-y-3 pt-2">
-              <span className="text-xs font-bold text-neutral-800 uppercase tracking-wider font-mono block">
+              <span className="text-xs font-bold text-[#1B2A41] uppercase tracking-wider font-mono block">
                 Önerilen Haftalık Azaltma Takvimi (Ashton Kılavuzu):
               </span>
 
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
-                <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg">
-                  <span className="text-[10px] font-mono text-neutral-500 font-bold">1. - 2. HAFTA</span>
-                  <div className="font-bold text-neutral-900 mt-1">Eşdeğer Diazepam'a Geçiş</div>
-                  <p className="text-[11px] text-neutral-600 mt-0.5">{diazepamEquivalent} mg Diazepam/gün (bölünmüş doz)</p>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+                <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
+                  <span className="text-[10px] font-mono text-[#566A77] font-bold">1. - 2. HAFTA</span>
+                  <div className="font-bold text-[#0F1C2E] mt-1">Eşdeğer Diazepam'a Geçiş</div>
+                  <p className="text-[11px] text-[#3B4E5C] mt-0.5 font-mono tabular-nums">{diazepamEquivalent} mg Diazepam/gün (bölünmüş doz)</p>
                 </div>
 
-                <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg">
-                  <span className="text-[10px] font-mono text-neutral-500 font-bold">3. - 4. HAFTA</span>
-                  <div className="font-bold text-neutral-900 mt-1">%25 Azaltma</div>
-                  <p className="text-[11px] text-neutral-600 mt-0.5">{Math.round(diazepamEquivalent * 0.75)} mg Diazepam/gün</p>
+                <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
+                  <span className="text-[10px] font-mono text-[#566A77] font-bold">3. - 4. HAFTA</span>
+                  <div className="font-bold text-[#0F1C2E] mt-1">%25 Azaltma</div>
+                  <p className="text-[11px] text-[#3B4E5C] mt-0.5 font-mono tabular-nums">{Math.round(diazepamEquivalent * 0.75)} mg Diazepam/gün</p>
                 </div>
 
-                <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg">
-                  <span className="text-[10px] font-mono text-neutral-500 font-bold">5. - 6. HAFTA</span>
-                  <div className="font-bold text-neutral-900 mt-1">%50 Azaltma</div>
-                  <p className="text-[11px] text-neutral-600 mt-0.5">{Math.round(diazepamEquivalent * 0.5)} mg Diazepam/gün</p>
+                <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
+                  <span className="text-[10px] font-mono text-[#566A77] font-bold">5. - 6. HAFTA</span>
+                  <div className="font-bold text-[#0F1C2E] mt-1">%50 Azaltma</div>
+                  <p className="text-[11px] text-[#3B4E5C] mt-0.5 font-mono tabular-nums">{Math.round(diazepamEquivalent * 0.5)} mg Diazepam/gün</p>
                 </div>
 
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <span className="text-[10px] font-mono text-emerald-700 font-bold">7.+ HAFTA</span>
-                  <div className="font-bold text-emerald-900 mt-1">Sonlandırma & Sıfırlama</div>
-                  <p className="text-[11px] text-emerald-800 mt-0.5">2-2.5 mg/gün ile tamamen kesme</p>
+                <div className="p-3 bg-[#E9EEF3] border border-[#c6ded0] rounded-xl">
+                  <span className="text-[10px] font-mono text-[#1B2A41] font-bold">7.+ HAFTA</span>
+                  <div className="font-bold text-[#1B2A41] mt-1">Sonlandırma &amp; Sıfırlama</div>
+                  <p className="text-[11px] text-[#1B2A41] mt-0.5">2-2.5 mg/gün ile tamamen kesme</p>
                 </div>
               </div>
             </div>

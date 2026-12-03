@@ -1,0 +1,9 @@
+# robots.txt for https://psikiyatri.tr
+User-agent: *
+Allow: /
+
+# Exclude private app states and internal APIs
+Disallow: /api/
+
+# Sitemaps
+Sitemap: https://psikiyatri.tr/sitemap.xml
