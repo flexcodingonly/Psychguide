@@ -1,4 +1,4 @@
-# robots.txt for https://psikiyatri.tr
+# robots.txt for https://psikiyatri.io (also serves https://trpsikiyatri.com)
 User-agent: *
 Allow: /
 
@@ -6,4 +6,4 @@ Allow: /
 Disallow: /api/
 
 # Sitemaps
-Sitemap: https://psikiyatri.tr/sitemap.xml
+Sitemap: https://psikiyatri.io/sitemap.xml

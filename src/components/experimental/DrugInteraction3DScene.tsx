@@ -1,15 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import {
-  ChevronDown,
-  ChevronUp,
-  RotateCcw,
-  Pause,
-  Play,
-  ShieldAlert,
-  ArrowRight,
-  X
-} from 'lucide-react';
+import { ShieldAlert, ArrowRight } from 'lucide-react';
 import {
   createStudioScene,
   createClinicalStageFloor,
@@ -17,6 +8,11 @@ import {
   createNodeLabelSprite,
   scheduleAfterDraw
 } from './threeUtils';
+import {
+  ExperimentalHud,
+  NarrationStep,
+  SharedSceneSettings
+} from './ExperimentalHud';
 import { DRUG_INTERACTIONS_DATA } from '../../data/interactionsData';
 import { InteractionSeverity } from '../../types';
 
@@ -215,6 +211,37 @@ const _tmpVecB = new THREE.Vector3();
 const _camGoal = new THREE.Vector3();
 const _targetGoal = new THREE.Vector3();
 
+const NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'lityum',
+    title: 'Lityum & Renal Dar Pencere',
+    subtitle: 'NSAİİ, Tiyazid & ACE/ARB Etkileşimleri',
+    body: 'Lityum neredeyse tamamen böbrekten atılır; NSAİİ veya tiyazid diüretikler proksimal tübülden geri emilimi artırarak serum düzeyini hızla yükseltir.',
+    clinicalNote: 'Tiyazid başlanması lityum klirensini %25–40 düşürür; doz ayarlaması ve 5 gün içinde düzey kontrolü gerekir.'
+  },
+  {
+    id: 'klozapin',
+    title: 'Klozapin & CYP1A2 İnhibisyonu',
+    subtitle: 'Fluvoksamin İnhibisyonu & Karbamazepin',
+    body: 'Güçlü CYP1A2 inhibitörü fluvoksamin klozapin plazma düzeyini 5–10 kat artırarak nöbet ve miyokardit riskini yükseltir.',
+    clinicalNote: 'Karbamazepin ise kemik iliği baskılanması ve CYP3A4 indüksiyonu nedeniyle klozapinle kombine edilmez.'
+  },
+  {
+    id: 'ssri_snri',
+    title: 'Serotonerjik Sinerji & CYP2D6',
+    subtitle: 'MAOİ Kontrendikasyonu & Tamoksifen',
+    body: 'SSRI/SNRI ve MAOİ birlikteliği hipertermi, klonus ve otonom instabilite ile seyreden serotonin sendromuna yol açar.',
+    clinicalNote: 'Fluoksetin ve paroksetin güçlü CYP2D6 inhibisyonu ile tamoksifenin aktif metaboliti endoksifeni azaltır.'
+  },
+  {
+    id: 'valproat',
+    title: 'Valproat–Lamotrijin & QTc Ekseni',
+    subtitle: 'UGT İnhibisyonu & Aritmi Riski',
+    body: 'Valproat, lamotrijinin glukuronidasyonunu (UGT1A4) inhibe ederek yarı ömrünü iki katına çıkarır ve Stevens-Johnson riskini artırır.',
+    clinicalNote: 'Valproat kullanan hastada lamotrijin mutlaka yarı başlangıç dozu ve yavaş titrasyonla eklenmelidir.'
+  }
+];
+
 interface DrugInteraction3DSceneProps {
   onOpenClassicInteractions?: () => void;
 }
@@ -227,10 +254,17 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
   const [selectedNodeId, setSelectedNodeId] = useState<string>('lityum');
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [severityFilter, setSeverityFilter] = useState<'all' | 'contraindicated' | 'major' | 'moderate'>('all');
-  const [isPaused, setIsPaused] = useState(false);
-  const [isDockOpen, setIsDockOpen] = useState(true);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
-  const [resetTrigger, setResetTrigger] = useState(0);
+  const [inspectMode, setInspectMode] = useState<'tour' | 'node'>('tour');
+  const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
+  const [autoTour, setAutoTour] = useState<boolean>(false);
+  const [showFloorMarkers, setShowFloorMarkers] = useState<boolean>(true);
+  const [settings, setSettings] = useState<SharedSceneSettings>({
+    showLabels: true,
+    autoRotate: false,
+    simSpeed: 1.0,
+    isPaused: false
+  });
 
   // Build graph edges cleanly from clinical DRUG_INTERACTIONS_DATA + curated QTc link
   const edgesData = useMemo<InteractionEdgeDef[]>(() => {
@@ -282,7 +316,8 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
     selectedNodeId,
     hoveredNodeId,
     severityFilter,
-    isPaused,
+    showFloorMarkers,
+    settings,
     cameraFlying: false,
     camGoal: new THREE.Vector3(0, 6.2, 18.5),
     targetGoal: new THREE.Vector3(0, 2.2, 0)
@@ -292,8 +327,9 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
     stateRef.current.selectedNodeId = selectedNodeId;
     stateRef.current.hoveredNodeId = hoveredNodeId;
     stateRef.current.severityFilter = severityFilter;
-    stateRef.current.isPaused = isPaused;
-  }, [selectedNodeId, hoveredNodeId, severityFilter, isPaused]);
+    stateRef.current.showFloorMarkers = showFloorMarkers;
+    stateRef.current.settings = settings;
+  }, [selectedNodeId, hoveredNodeId, severityFilter, showFloorMarkers, settings]);
 
   // Focus camera gently when user selects a drug node
   useEffect(() => {
@@ -308,12 +344,25 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
   }, [selectedNodeId]);
 
   useEffect(() => {
-    if (resetTrigger > 0) {
-      stateRef.current.targetGoal.set(0, 2.2, 0);
-      stateRef.current.camGoal.set(0, 6.5, 19);
-      stateRef.current.cameraFlying = true;
-    }
-  }, [resetTrigger]);
+    if (!autoTour) return;
+    const id = window.setInterval(() => {
+      setActiveStepIndex((prev) => {
+        const next = (prev + 1) % NARRATION_STEPS.length;
+        const nodeId = NARRATION_STEPS[next].id;
+        setSelectedNodeId(nodeId);
+        setSelectedEdgeId(null);
+        return next;
+      });
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [autoTour]);
+
+  const handleSelectStep = (idx: number) => {
+    setActiveStepIndex(idx);
+    setInspectMode('tour');
+    setSelectedNodeId(NARRATION_STEPS[idx].id);
+    setSelectedEdgeId(null);
+  };
 
   useEffect(() => {
     const container = mountRef.current;
@@ -361,6 +410,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
       { label: 'Serotonerjik / CYP2D6', pos: [6.8, 0.25, 2.4] },
       { label: 'Duygudurum & QTc / GABA', pos: [1.5, 0.25, 2.8] }
     ];
+    const clusterSprites: THREE.Sprite[] = [];
     clusterMarkers.forEach((cm) => {
       const sp = createNodeLabelSprite(cm.label, undefined, renderer, {
         bg: 'rgba(233, 238, 243, 0.85)',
@@ -370,6 +420,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
       });
       sp.position.set(cm.pos[0], cm.pos[1], cm.pos[2]);
       scene.add(sp);
+      clusterSprites.push(sp);
     });
 
     // Build 3D Drug Nodes
@@ -499,6 +550,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
         if (hitId) {
           setSelectedNodeId(hitId);
           setSelectedEdgeId(null);
+          setInspectMode('node');
         }
       }
     };
@@ -555,8 +607,8 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
       const dt = Math.min(clock.getDelta(), 0.08);
       const st = stateRef.current;
 
-      if (!st.isPaused) {
-        simTime += dt;
+      if (!st.settings.isPaused) {
+        simTime += dt * st.settings.simSpeed;
       }
 
       // Smooth damped camera target focus
@@ -577,7 +629,13 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
         }
       }
 
+      controls.autoRotate = st.settings.autoRotate;
+      controls.autoRotateSpeed = 0.7 * st.settings.simSpeed;
       controls.update();
+
+      clusterSprites.forEach((sp) => {
+        sp.visible = st.settings.showLabels && st.showFloorMarkers;
+      });
 
       // Identify directly connected node IDs for the active selected node
       const activeId = st.selectedNodeId;
@@ -599,11 +657,13 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
         const nextScale = THREE.MathUtils.damp(entry.group.scale.x, targetScale, 8, dt);
         entry.group.scale.setScalar(nextScale);
 
-        // Gentle orbital rotation on collar ring & floating breath
-        entry.ringMesh.rotation.z += dt * (isSel ? 0.9 : 0.35);
-        entry.coreMesh.rotation.y += dt * (isSel ? 0.45 : 0.15);
+        if (!st.settings.isPaused) {
+          entry.ringMesh.rotation.z += dt * (isSel ? 0.9 : 0.35) * st.settings.simSpeed;
+          entry.coreMesh.rotation.y += dt * (isSel ? 0.45 : 0.15) * st.settings.simSpeed;
+        }
         entry.group.position.y = entry.def.pos[1] + Math.sin(simTime * 1.4 + entry.def.pos[0]) * 0.08;
         entry.label.position.y = entry.group.position.y + 0.96 * nextScale;
+        entry.label.visible = st.settings.showLabels;
 
         const mat = entry.coreMesh.material as THREE.MeshPhysicalMaterial;
         mat.opacity = isLinked ? 1.0 : 0.45;
@@ -623,7 +683,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
           mat.opacity = involvesActive ? 0.95 : 0.18;
         }
         if (edge.pulseBead) {
-          edge.pulseBead.visible = showEdge && involvesActive && !st.isPaused;
+          edge.pulseBead.visible = showEdge && involvesActive && !st.settings.isPaused;
           if (edge.pulseBead.visible && edge.curve) {
             const u = (simTime * 0.38 + i * 0.19) % 1;
             edge.curve.getPointAt(u, _tmpVecA);
@@ -701,90 +761,85 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
   }
 
   return (
-    <div className="relative w-full h-[580px] sm:h-[640px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
-      {/* Isolated WebGL Container */}
+    <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
-      {/* Top-Left Minimal Clinical Inspector (Non-occluding) */}
-      <div className="absolute top-3.5 left-3.5 z-10 max-w-xs sm:max-w-sm bg-white/95 border border-[#D5DEE7] rounded-xl p-3.5 sm:p-4 space-y-2.5 pointer-events-auto">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <div className="text-[11px] font-medium text-[#566A77]">
-              {activeNode.groupLabel}
-            </div>
-            <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] leading-tight">
-              {activeNode.label}
-            </h3>
-          </div>
-          <span className="text-[11px] font-mono text-[#1B2A41] bg-[#E9EEF3] border border-[#D5DEE7] px-2 py-0.5 rounded shrink-0">
-            {activeConnections.length} Bağlantı
-          </span>
-        </div>
-
-        {activeConnections.length > 0 ? (
-          <div className="space-y-2 border-t border-[#D5DEE7] pt-2">
-            <div className="flex flex-wrap gap-1">
-              {activeConnections.map((conn) => {
-                const peerId = conn.from === activeNode.id ? conn.to : conn.from;
-                const peer = DRUG_NODES.find((n) => n.id === peerId);
-                const isSelected = focusedEdge?.id === conn.id;
-                const isContra = conn.severity === 'contraindicated';
-                return (
-                  <button
-                    key={conn.id}
-                    type="button"
-                    onClick={() => setSelectedEdgeId(conn.id)}
-                    className={`px-2 py-1 text-[11px] font-medium rounded-md border transition-colors cursor-pointer ${
-                      isSelected
-                        ? isContra
-                          ? 'bg-[#8c2d29] text-white border-[#8c2d29]'
-                          : 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                        : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7] hover:border-[#AAB7C4]'
-                    }`}
-                  >
-                    {peer?.label} · {getSeverityLabel(conn.severity)}
-                  </button>
-                );
-              })}
-            </div>
-
-            {focusedEdge && (
-              <div className="text-xs space-y-1.5 pt-1 max-h-40 overflow-y-auto pr-1">
-                <div className={`font-semibold ${focusedEdge.severity === 'contraindicated' ? 'text-[#8c2d29]' : 'text-[#0F1C2E]'}`}>
-                  {focusedEdge.title}
-                </div>
-                <p className="text-[#3B4E5C] leading-relaxed">
-                  <strong className="text-[#0F1C2E]">Mekanizma:</strong> {focusedEdge.mechanism}
-                </p>
-                <p className="text-[#3B4E5C] leading-relaxed">
-                  <strong className="text-[#0F1C2E]">Yönetim:</strong> {focusedEdge.management}
-                </p>
+      <ExperimentalHud
+        steps={NARRATION_STEPS}
+        activeStepIndex={activeStepIndex}
+        onSelectStep={handleSelectStep}
+        autoTour={autoTour}
+        onToggleAutoTour={() => setAutoTour((v) => !v)}
+        selectedInspection={
+          inspectMode === 'node'
+            ? {
+                eyebrow: `${activeNode.groupLabel} · ${activeConnections.length} Bağlantı`,
+                title: activeNode.label,
+                description: focusedEdge
+                  ? `${focusedEdge.title}: ${focusedEdge.mechanism}`
+                  : 'Seçili şiddet filtresinde bu molekül için doğrudan kritik bağlantı yok.',
+                highlightNote: focusedEdge?.management,
+                onClear: () => setInspectMode('tour')
+              }
+            : null
+        }
+        settings={settings}
+        onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
+        onResetCamera={() => {
+          setSeverityFilter('all');
+          setSelectedEdgeId(null);
+          setInspectMode('tour');
+          stateRef.current.targetGoal.set(0, 2.2, 0);
+          stateRef.current.camGoal.set(0, 6.5, 19);
+          stateRef.current.cameraFlying = true;
+        }}
+        footerAction={
+          <div className="border-t border-[#D5DEE7] pt-2 space-y-2">
+            {activeConnections.length > 0 && (
+              <div className="flex flex-wrap gap-1">
+                {activeConnections.map((conn) => {
+                  const peerId = conn.from === activeNode.id ? conn.to : conn.from;
+                  const peer = DRUG_NODES.find((n) => n.id === peerId);
+                  const isSelected = focusedEdge?.id === conn.id;
+                  const isContra = conn.severity === 'contraindicated';
+                  return (
+                    <button
+                      key={conn.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedEdgeId(conn.id);
+                        setInspectMode('node');
+                      }}
+                      className={`px-2 py-1 text-[11px] font-medium rounded-md border transition-colors cursor-pointer ${
+                        isSelected
+                          ? isContra
+                            ? 'bg-[#8c2d29] text-white border-[#8c2d29]'
+                            : 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                          : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7] hover:border-[#AAB7C4]'
+                      }`}
+                    >
+                      {peer?.label} · {getSeverityLabel(conn.severity)}
+                    </button>
+                  );
+                })}
               </div>
             )}
+            {onOpenClassicInteractions && (
+              <button
+                type="button"
+                onClick={onOpenClassicInteractions}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
+              >
+                <span>Klasik Etkileşim Tablosuna Geç</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
-        ) : (
-          <p className="text-xs text-[#566A77] border-t border-[#D5DEE7] pt-2">
-            Seçili şiddet filtresinde bu molekül için doğrudan kritik bağlantı yok.
-          </p>
-        )}
-      </div>
-
-      {/* Collapsible Unified Bottom Control Dock */}
-      <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 w-[94%] max-w-[900px] flex flex-col items-center pointer-events-none">
-        <button
-          type="button"
-          onClick={() => setIsDockOpen(!isDockOpen)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 px-3 py-1 bg-white/95 border border-[#D5DEE7] hover:border-[#AAB7C4] rounded-t-lg text-[11px] font-medium text-[#1B2A41] cursor-pointer transition-colors"
-        >
-          {isDockOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
-          <span>{isDockOpen ? 'Kontrolleri Gizle' : 'Kontrolleri Aç'}</span>
-        </button>
-
-        {isDockOpen && (
-          <div className="pointer-events-auto w-full bg-white/95 border border-[#D5DEE7] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-            {/* Drug Selector */}
+        }
+        parameterControls={
+          <>
             <div className="flex items-center gap-2">
-              <label htmlFor="drug-3d-select" className="text-[11px] font-medium text-[#566A77] whitespace-nowrap">
+              <label htmlFor="drug-3d-select" className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
                 Molekül:
               </label>
               <select
@@ -793,6 +848,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
                 onChange={(e) => {
                   setSelectedNodeId(e.target.value);
                   setSelectedEdgeId(null);
+                  setInspectMode('node');
                 }}
                 className="text-xs font-medium text-[#0F1C2E] bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#1B2A41]"
               >
@@ -804,8 +860,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
               </select>
             </div>
 
-            {/* Severity Filter Segmented Control */}
-            <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7]">
+            <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
               {(
                 [
                   { id: 'all', label: 'Tümü' },
@@ -828,43 +883,22 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
                 </button>
               ))}
             </div>
-
-            {/* Playback & Camera Actions */}
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setIsPaused(!isPaused)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-lg cursor-pointer transition-colors"
-                title={isPaused ? 'Devam Et' : 'Duraklat'}
-              >
-                {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                <span>{isPaused ? 'Oynat' : 'Duraklat'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setResetTrigger((v) => v + 1)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-lg cursor-pointer transition-colors"
-                title="Kamerayı Sıfırla"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Sıfırla</span>
-              </button>
-
-              {onOpenClassicInteractions && (
-                <button
-                  type="button"
-                  onClick={onOpenClassicInteractions}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-white bg-[#1B2A41] hover:bg-[#0F1C2E] rounded-lg cursor-pointer transition-colors whitespace-nowrap"
-                >
-                  <span>Klasik Tabloya Geç</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
+          </>
+        }
+        extraVisualControls={
+          <button
+            type="button"
+            onClick={() => setShowFloorMarkers((v) => !v)}
+            className={`px-2.5 py-1.5 text-[11px] font-medium rounded-lg border transition-colors cursor-pointer ${
+              showFloorMarkers
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                : 'bg-[#F7F8F6] text-[#4E616E] border-[#D5DEE7]'
+            }`}
+          >
+            Zemin Küme Yazıları: {showFloorMarkers ? 'Açık' : 'Kapalı'}
+          </button>
+        }
+      />
     </div>
   );
 };

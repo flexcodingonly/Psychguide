@@ -11,7 +11,8 @@ import { SPECIAL_AREAS_DATA } from '../src/data/specialAreasData';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DOMAIN = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://psikiyatri.tr').replace(/\/+$/, '');
+const rawDomain = (process.env.SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
+const DOMAIN = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawDomain) ? rawDomain : 'https://psikiyatri.io';
 const today = new Date().toISOString().split('T')[0];
 
 interface SitemapEntry {
@@ -60,6 +61,24 @@ addUrl('/klinik/tedaviler', '0.9', 'weekly');
 addUrl('/klinik/acil', '0.8', 'monthly');
 addUrl('/klinik/ozel-alanlar', '0.8', 'monthly');
 addUrl('/klinik/kilavuzlar', '0.8', 'monthly');
+
+// 3b. Deneysel (Experimental) 3D Lab
+addUrl('/deneysel', '0.85', 'weekly');
+const EXPERIMENTAL_SLUGS = [
+  'ilac-etkilesimi',
+  'sinaps',
+  'farmakokinetik',
+  'beyin-devreleri',
+  'uyku-mimarisi',
+  'hpa-stres',
+  'otonom-vagus',
+  'noromodulasyon',
+  'zihin-haritasi',
+  'savunma-mekanizmalari'
+];
+EXPERIMENTAL_SLUGS.forEach(slug => {
+  addUrl(`/deneysel/${slug}`, '0.8', 'monthly');
+});
 
 // 4. All 22 Disorders in Clinical Portal
 DISORDERS_DATA.forEach(d => {

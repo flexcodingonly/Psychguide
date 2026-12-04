@@ -1,13 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import {
-  ChevronDown,
-  ChevronUp,
-  RotateCcw,
-  ArrowRight,
-  Layers,
-  ShieldAlert
-} from 'lucide-react';
+import { ArrowRight, Layers, ShieldAlert } from 'lucide-react';
 import {
   createStudioScene,
   createClinicalStageFloor,
@@ -15,6 +8,11 @@ import {
   createNodeLabelSprite,
   scheduleAfterDraw
 } from './threeUtils';
+import {
+  ExperimentalHud,
+  NarrationStep,
+  SharedSceneSettings
+} from './ExperimentalHud';
 import { UserPortalMode, NavSection } from '../../types';
 
 type MindLayer = 'phenomenology' | 'mechanism' | 'intervention';
@@ -218,6 +216,37 @@ const MIND_LINKS: MindLinkDef[] = [
   { from: 'bipolar', to: 'lityum_stab', relation: 'Birinci Basamak Profilaksi' }
 ];
 
+const NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'all',
+    title: '3 Katmanlı Bütüncül Psikiyatri Ağı',
+    subtitle: 'Fenomenoloji → Mekanizma → Müdahale',
+    body: 'Üst düzlem klinik sendromları, orta düzlem nörobiyolojik ve psikodinamik çekirdeği, alt düzlem ise kanıta dayalı tedavileri gösterir.',
+    clinicalNote: 'Herhangi bir düğüme tıklayarak tanıdan mekanizmaya ve tedaviye uzanan dikey ekseni izolasyona alabilirsiniz.'
+  },
+  {
+    id: 'mood',
+    title: 'Duygudurum Spektrumu Ekseni',
+    subtitle: 'Depresyon, Bipolar & HPA / Monoamin Etkileşimi',
+    body: 'Çökkünlük ve mani kutupları; serotonin/norepinefrin dengesi, HPA kortizol yükü ve GSK-3β hücre içi yolaklarıyla bağlantılıdır.',
+    clinicalNote: 'SSRI ve lityum gibi ajanlar yalnızca semptomu değil alt katmandaki sinaptik plastisiteyi hedefler.'
+  },
+  {
+    id: 'anxiety',
+    title: 'Kaygı, OKB & Tehdit Devresi',
+    subtitle: 'Amigdala & CSTC Geri Besleme Ağları',
+    body: 'Yaygın anksiyete, OKB ve travma; tehdit algısı aşırı duyarlılığı (amigdala) ile kortiko-striatal takıntı döngülerine dayanır.',
+    clinicalNote: 'BDT ve Maruz Bırakma (ERP) amigdala sönümlenmesini sağlayarak farmakoterapiyle sinerji oluşturur.'
+  },
+  {
+    id: 'psychodynamic',
+    title: 'Psikodinamik Çekirdek & Savunmalar',
+    subtitle: 'Bölme, Yansıtma & Tekrarlama Zorlantısı',
+    body: 'Kişilik organizasyonu ve erken bağlanma kırılmaları, bilinçdışı tekrarlama şablonları ile aktarımı şekillendirir.',
+    clinicalNote: 'Aktarım odaklı ve psikodinamik terapi bu örtük örüntüleri çalışarak bütünleşmiş benlik kapasitesi kazandırır.'
+  }
+];
+
 interface MindMap3DSceneProps {
   onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
 }
@@ -226,15 +255,24 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
   const [selectedId, setSelectedId] = useState<string>('depresyon');
+  const [tourMode, setTourMode] = useState<'tour' | 'node'>('tour');
   const [axisFilter, setAxisFilter] = useState<MindAxis>('all');
-  const [layerSpread, setLayerSpread] = useState<number>(100); // 0 to 130 (%)
-  const [isDockOpen, setIsDockOpen] = useState(true);
+  const [layerSpread, setLayerSpread] = useState<number>(100);
   const [cameraPreset, setCameraPreset] = useState<'overview' | 'top' | 'profile'>('overview');
+  const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
+  const [autoTour, setAutoTour] = useState<boolean>(false);
+  const [settings, setSettings] = useState<SharedSceneSettings>({
+    showLabels: true,
+    autoRotate: false,
+    simSpeed: 1.0,
+    isPaused: false
+  });
 
   const stateRef = useRef({
     selectedId,
     axisFilter,
     layerSpread,
+    settings,
     cameraFlying: false,
     camGoal: new THREE.Vector3(10.5, 4.8, 15.5),
     targetGoal: new THREE.Vector3(0, 0, 0)
@@ -244,7 +282,8 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
     stateRef.current.selectedId = selectedId;
     stateRef.current.axisFilter = axisFilter;
     stateRef.current.layerSpread = layerSpread;
-  }, [selectedId, axisFilter, layerSpread]);
+    stateRef.current.settings = settings;
+  }, [selectedId, axisFilter, layerSpread, settings]);
 
   const applyCameraPreset = (preset: 'overview' | 'top' | 'profile') => {
     setCameraPreset(preset);
@@ -260,6 +299,49 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
     }
     stateRef.current.cameraFlying = true;
   };
+
+  const applyTourStep = (idx: number) => {
+    setActiveStepIndex(idx);
+    setTourMode('tour');
+    const step = NARRATION_STEPS[idx];
+    const ax = step.id as MindAxis;
+    setAxisFilter(ax);
+    if (ax === 'all') {
+      setSelectedId('depresyon');
+      stateRef.current.camGoal.set(10.5, 4.8, 15.5);
+      stateRef.current.targetGoal.set(0, 0, 0);
+    } else if (ax === 'mood') {
+      setSelectedId('monoamin_hpa');
+      stateRef.current.camGoal.set(-10.5, 4.2, 11.2);
+      stateRef.current.targetGoal.set(-3.2, 0.2, 2.5);
+    } else if (ax === 'anxiety') {
+      setSelectedId('amigdala_cstc');
+      stateRef.current.camGoal.set(11.2, 4.2, 9.5);
+      stateRef.current.targetGoal.set(4.2, 0.4, 0.6);
+    } else {
+      setSelectedId('bolme_yansitma');
+      stateRef.current.camGoal.set(-9.5, 3.8, -11.2);
+      stateRef.current.targetGoal.set(-2.4, 0.2, -3.4);
+    }
+    stateRef.current.cameraFlying = true;
+  };
+
+  useEffect(() => {
+    if (!autoTour) return;
+    const id = window.setInterval(() => {
+      setActiveStepIndex((prev) => {
+        const next = (prev + 1) % NARRATION_STEPS.length;
+        const ax = NARRATION_STEPS[next].id as MindAxis;
+        setAxisFilter(ax);
+        if (ax === 'all') setSelectedId('depresyon');
+        if (ax === 'mood') setSelectedId('monoamin_hpa');
+        if (ax === 'anxiety') setSelectedId('amigdala_cstc');
+        if (ax === 'psychodynamic') setSelectedId('bolme_yansitma');
+        return next;
+      });
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [autoTour]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -417,7 +499,10 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
       const hits = raycaster.intersectObjects(hitProxies, false);
       if (hits.length > 0) {
         const id = hits[0].object.userData?.nodeId as string | undefined;
-        if (id) setSelectedId(id);
+        if (id) {
+          setSelectedId(id);
+          setTourMode('node');
+        }
       }
     };
 
@@ -468,6 +553,8 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
           st.cameraFlying = false;
         }
       }
+      controls.autoRotate = st.settings.autoRotate;
+      controls.autoRotateSpeed = 0.75 * st.settings.simSpeed;
       controls.update();
 
       // Update architectural plane rings smoothly
@@ -475,6 +562,7 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
         const targetY = lr.y * spreadFactor;
         lr.ring.position.y = THREE.MathUtils.damp(lr.ring.position.y, targetY, 7, dt);
         lr.label.position.y = lr.ring.position.y + 0.35;
+        lr.label.visible = st.settings.showLabels;
       });
 
       // Connected neighbors of selected node
@@ -488,7 +576,9 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
         const targetY = entry.def.basePos[1] * spreadFactor;
         entry.currentY = THREE.MathUtils.damp(entry.currentY, targetY, 7, dt);
         entry.group.position.y = entry.currentY;
-        entry.ringMesh.rotation.z += dt * 0.32;
+        if (!st.settings.isPaused) {
+          entry.ringMesh.rotation.z += dt * 0.32 * st.settings.simSpeed;
+        }
 
         const axisOk = st.axisFilter === 'all' || entry.def.axis === st.axisFilter;
         const isSel = id === st.selectedId;
@@ -498,6 +588,7 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
         const nextScale = THREE.MathUtils.damp(entry.group.scale.x, targetScale, 8, dt);
         entry.group.scale.setScalar(nextScale);
         entry.label.position.y = entry.currentY + 0.92 * nextScale;
+        entry.label.visible = st.settings.showLabels;
 
         const mat = entry.coreMesh.material as THREE.MeshPhysicalMaterial;
         const activeVisible = isLinked || (axisOk && st.axisFilter !== 'all');
@@ -574,90 +665,79 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
   }
 
   return (
-    <div className="relative w-full h-[580px] sm:h-[640px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
+    <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
-      {/* Top-Left Clinical Node Summary */}
-      <div className="absolute top-3.5 left-3.5 z-10 max-w-xs sm:max-w-sm bg-white/95 border border-[#D5DEE7] rounded-xl p-3.5 sm:p-4 space-y-2.5 pointer-events-auto">
-        <div>
-          <div className="text-[11px] font-medium text-[#566A77]">{activeNode.sublabel}</div>
-          <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] leading-tight">
-            {activeNode.label}
-          </h3>
-        </div>
-
-        <p className="text-xs text-[#3B4E5C] leading-relaxed">{activeNode.summary}</p>
-
-        <div className="border-t border-[#D5DEE7] pt-2 space-y-1.5">
-          <div className="text-[11px] font-medium text-[#566A77]">İlişkili Düğümler</div>
-          <div className="flex flex-wrap gap-1">
-            {activeLinks.map(
-              (item, idx) =>
-                item.peer && (
-                  <button
-                    key={`${item.peer.id}-${idx}`}
-                    type="button"
-                    onClick={() => setSelectedId(item.peer!.id)}
-                    className="px-2 py-1 text-[11px] font-medium bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] rounded-md cursor-pointer transition-colors"
-                  >
-                    {item.peer.label}
-                  </button>
-                )
-            )}
-          </div>
-        </div>
-
-        {activeNode.portalTarget && onNavigatePortal && (
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={() =>
-                onNavigatePortal(
-                  activeNode.portalTarget!.portal,
-                  activeNode.portalTarget!.section,
-                  activeNode.portalTarget!.targetId
-                )
+      <ExperimentalHud
+        steps={NARRATION_STEPS}
+        activeStepIndex={activeStepIndex}
+        onSelectStep={applyTourStep}
+        autoTour={autoTour}
+        onToggleAutoTour={() => setAutoTour((v) => !v)}
+        selectedInspection={
+          tourMode === 'node'
+            ? {
+                eyebrow: activeNode.sublabel,
+                title: activeNode.label,
+                description: activeNode.summary,
+                onClear: () => setTourMode('tour')
               }
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
-            >
-              <span>İlgili rehberi aç</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Collapsible Unified Bottom Control Dock */}
-      <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 w-[94%] max-w-[920px] flex flex-col items-center pointer-events-none">
-        <button
-          type="button"
-          onClick={() => setIsDockOpen(!isDockOpen)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 px-3 py-1 bg-white/95 border border-[#D5DEE7] hover:border-[#AAB7C4] rounded-t-lg text-[11px] font-medium text-[#1B2A41] cursor-pointer transition-colors"
-        >
-          {isDockOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
-          <span>{isDockOpen ? 'Kontrolleri Gizle' : 'Kontrolleri Aç'}</span>
-        </button>
-
-        {isDockOpen && (
-          <div className="pointer-events-auto w-full bg-white/95 border border-[#D5DEE7] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            {/* Layer Explode Slider */}
-            <div className="flex items-center gap-2.5">
-              <Layers className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
-              <label htmlFor="mind-spread" className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                Katman Ayrışımı
-              </label>
-              <input
-                id="mind-spread"
-                type="range"
-                min={0}
-                max={135}
-                value={layerSpread}
-                onChange={(e) => setLayerSpread(Number(e.target.value))}
-                className="w-24 accent-[#1B2A41] cursor-pointer"
-              />
+            : null
+        }
+        settings={settings}
+        onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
+        onResetCamera={() => {
+          setLayerSpread(100);
+          setAxisFilter('all');
+          setSelectedId('depresyon');
+          setTourMode('tour');
+          setActiveStepIndex(0);
+          applyCameraPreset('overview');
+        }}
+        footerAction={
+          <div className="border-t border-[#D5DEE7] pt-2 space-y-2">
+            <div className="text-[11px] font-medium text-[#566A77]">
+              {activeNode.label} — İlişkili Düğümler
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {activeLinks.map(
+                (item, idx) =>
+                  item.peer && (
+                    <button
+                      key={`${item.peer.id}-${idx}`}
+                      type="button"
+                      onClick={() => {
+                        setSelectedId(item.peer!.id);
+                        setTourMode('node');
+                      }}
+                      className="px-2 py-1 text-[11px] font-medium bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] rounded-md cursor-pointer transition-colors"
+                    >
+                      {item.peer.label}
+                    </button>
+                  )
+              )}
             </div>
 
-            {/* Axis Filter */}
+            {activeNode.portalTarget && onNavigatePortal && (
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigatePortal(
+                    activeNode.portalTarget!.portal,
+                    activeNode.portalTarget!.section,
+                    activeNode.portalTarget!.targetId
+                  )
+                }
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
+              >
+                <span>{activeNode.label} rehberini aç</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        }
+        parameterControls={
+          <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
               {(
                 [
@@ -671,7 +751,11 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
                 <button
                   key={ax.id}
                   type="button"
-                  onClick={() => setAxisFilter(ax.id)}
+                  onClick={() => {
+                    setAxisFilter(ax.id);
+                    const idx = NARRATION_STEPS.findIndex((s) => s.id === ax.id);
+                    if (idx >= 0) setActiveStepIndex(idx);
+                  }}
                   className={`px-2 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                     axisFilter === ax.id ? 'bg-[#1B2A41] text-white' : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
@@ -681,45 +765,47 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
               ))}
             </div>
 
-            {/* Camera Presets */}
-            <div className="flex items-center gap-1">
-              {(
-                [
-                  { id: 'overview', label: '3D Perspektif' },
-                  { id: 'top', label: 'Üstten Ağ' },
-                  { id: 'profile', label: 'Katman Profili' }
-                ] as const
-              ).map((cam) => (
-                <button
-                  key={cam.id}
-                  type="button"
-                  onClick={() => applyCameraPreset(cam.id)}
-                  className={`px-2.5 py-1.5 text-[11px] font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
-                    cameraPreset === cam.id
-                      ? 'bg-[#E9EEF3] text-[#1B2A41] border-[#1B2A41]/40 font-semibold'
-                      : 'bg-[#F7F8F6] text-[#4E616E] border-[#D5DEE7] hover:text-[#0F1C2E]'
-                  }`}
-                >
-                  {cam.label}
-                </button>
-              ))}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setLayerSpread(100);
-                  setAxisFilter('all');
-                  applyCameraPreset('overview');
-                }}
-                className="p-1.5 text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-lg cursor-pointer transition-colors"
-                title="Görünümü Sıfırla"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-              </button>
+            <div className="flex items-center gap-2">
+              <Layers className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
+              <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
+                Katman Ayrışımı ({layerSpread}%)
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={135}
+                value={layerSpread}
+                onChange={(e) => setLayerSpread(Number(e.target.value))}
+                className="w-24 accent-[#1B2A41] cursor-pointer"
+              />
             </div>
+          </>
+        }
+        extraVisualControls={
+          <div className="flex items-center gap-1">
+            {(
+              [
+                { id: 'overview', label: '3D Perspektif' },
+                { id: 'top', label: 'Üstten Ağ' },
+                { id: 'profile', label: 'Katman Profili' }
+              ] as const
+            ).map((cam) => (
+              <button
+                key={cam.id}
+                type="button"
+                onClick={() => applyCameraPreset(cam.id)}
+                className={`px-2 py-1 text-[11px] font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                  cameraPreset === cam.id
+                    ? 'bg-[#E9EEF3] text-[#1B2A41] border-[#1B2A41]/40 font-semibold'
+                    : 'bg-[#F7F8F6] text-[#4E616E] border-[#D5DEE7] hover:text-[#0F1C2E]'
+                }`}
+              >
+                {cam.label}
+              </button>
+            ))}
           </div>
-        )}
-      </div>
+        }
+      />
     </div>
   );
 };

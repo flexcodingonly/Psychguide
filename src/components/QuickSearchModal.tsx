@@ -25,7 +25,7 @@ interface QuickSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigate: (section: NavSection, targetId?: string) => void;
-  onSwitchPortal?: (portal: UserPortalMode) => void;
+  onSwitchPortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
   initialQuery?: string;
 }
 
@@ -209,31 +209,78 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
-    // 4b. Deneysel (Experimental) 3D Lab entries
+    // 4b. Deneysel (Experimental) 3D Lab entries (All 10 exhibits)
     const experimentalItems = [
       {
         id: 'exp-interactions',
-        title: 'Deneysel (Experimental): 3D İlaç Etkileşim Ağı',
+        slug: 'ilac-etkilesimi',
+        title: 'Deneysel (3D): İlaç Etkileşim Ağı',
         desc: 'Lityum, Klozapin, CYP450 ve QTc ilaç etkileşimlerini 3D uzayda inceleyin'
       },
       {
+        id: 'exp-synapse',
+        slug: 'sinaps',
+        title: 'Deneysel (3D): Sinaptik Reseptör Laboratuvarı',
+        desc: 'SERT, 5-HT2A, D2 ve GABA-A reseptör farmakolojisinin 3D simülasyonu'
+      },
+      {
+        id: 'exp-pk',
+        slug: 'farmakokinetik',
+        title: 'Deneysel (3D): Farmakokinetik & Kararlı Durum',
+        desc: 'Sertralin, fluoksetin, venlafaksin ve lityum kararlı durum plazma eğrileri'
+      },
+      {
+        id: 'exp-circuits',
+        slug: 'beyin-devreleri',
+        title: 'Deneysel (3D): Beyin Devreleri & Limbik Atlas',
+        desc: 'Prefrontal korteks, amigdala, hipokampus ve OKB CSTC devrelerinin 3D modeli'
+      },
+      {
+        id: 'exp-sleep',
+        slug: 'uyku-mimarisi',
+        title: 'Deneysel (3D): Uyku Mimarisi & Sirkadiyen Ritim',
+        desc: 'REM/N3 uyku evreleri, SCN biyolojik saati ve mavi ışık/kafein simülasyonu'
+      },
+      {
+        id: 'exp-hpa',
+        slug: 'hpa-stres',
+        title: 'Deneysel (3D): HPA Ekseni & Kortizol Döngüsü',
+        desc: 'Hipotalamus CRH, hipofiz ACTH ve adrenal kortizol stres aksı simülasyonu'
+      },
+      {
+        id: 'exp-autonomic',
+        slug: 'otonom-vagus',
+        title: 'Deneysel (3D): Otonom Sinir Sistemi & Vagus',
+        desc: 'Sempatik panik yanıtı, vagal fren, kalp hızı değişkenliği (HRV) ve nefes'
+      },
+      {
+        id: 'exp-neuromodulation',
+        slug: 'noromodulasyon',
+        title: 'Deneysel (3D): rTMS, tDCS & EKT Laboratuvarı',
+        desc: 'Manyetik bobin akısı, DLPFC uyarımı ve girişimsel nöromodülasyon atlası'
+      },
+      {
         id: 'exp-mindmap',
-        title: 'Deneysel (Experimental): 3D Psikiyatrik Zihin Haritası',
+        slug: 'zihin-haritasi',
+        title: 'Deneysel (3D): Psikiyatrik Zihin & Tanı Haritası',
         desc: 'Tanılar, nörobiyoloji/psikodinamik katman ve terapiler arası 3D ağ'
       },
       {
-        id: 'exp-synapse',
-        title: 'Deneysel (Experimental): 3D Sinaptik Reseptör Laboratuvarı',
-        desc: 'SERT, 5-HT2A, D2 ve GABA-A reseptör farmakolojisinin 3D simülasyonu'
+        id: 'exp-defense',
+        slug: 'savunma-mekanizmalari',
+        title: 'Deneysel (3D): Savunma Mekanizmaları & Benlik',
+        desc: 'İlkel, nevrotik ve olgun ego savunma kalkanlarının psikodinamik 3D modeli'
       }
     ];
     experimentalItems.forEach((exp) => {
       const match =
         normalizeTurkish(exp.title).includes(normQuery) ||
         normalizeTurkish(exp.desc).includes(normQuery) ||
-        normalizeTurkish('experimental 3d deneysel zihin haritasi').includes(normQuery) && normQuery.length >= 2 && (
-          'experimental'.includes(normQuery) || 'deneysel'.includes(normQuery) || '3d'.includes(normQuery) || 'zihin'.includes(normQuery)
-        );
+        (normalizeTurkish('experimental 3d deneysel zihin haritasi').includes(normQuery) &&
+          normQuery.length >= 2 &&
+          ('experimental'.includes(normQuery) ||
+            'deneysel'.includes(normQuery) ||
+            '3d'.includes(normQuery)));
       if (match) {
         items.push({
           id: exp.id,
@@ -244,7 +291,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           badge: '3D Lab',
           icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
-            if (onSwitchPortal) onSwitchPortal('experimental');
+            if (onSwitchPortal) onSwitchPortal('experimental', undefined, exp.slug);
             onClose();
           }
         });

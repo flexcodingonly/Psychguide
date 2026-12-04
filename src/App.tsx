@@ -548,7 +548,7 @@ export default function App() {
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
         onNavigate={handleNavigate}
-        onSwitchPortal={(portal) => handleNavigatePortal(portal)}
+        onSwitchPortal={(portal, section, targetId) => handleNavigatePortal(portal, section, targetId)}
         initialQuery={searchInitialQuery}
       />
 

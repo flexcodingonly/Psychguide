@@ -92,11 +92,11 @@ AddDefaultCharset UTF-8
 
   # Direct access to index.html, robots.txt, and sitemap.xml
   RewriteRule ^index\.html$ - [L]
-  RewriteRule ^robots\.txt$ robots.txt [L]
-  RewriteRule ^sitemap\.xml$ sitemap.xml [L]
+  RewriteRule ^(robots\.txt|sitemap\.xml)$ - [L]
 
   # Route all non-file, non-directory SPA paths to /index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
   RewriteRule . /index.html [L]
 </IfModule>

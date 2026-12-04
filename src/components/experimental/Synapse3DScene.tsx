@@ -1,19 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import {
-  ChevronDown,
-  ChevronUp,
-  RotateCcw,
-  Pause,
-  Play,
-  ShieldAlert
-} from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 import {
   createStudioScene,
   createClinicalStageFloor,
   createNodeLabelSprite,
   scheduleAfterDraw
 } from './threeUtils';
+import {
+  ExperimentalHud,
+  NarrationStep,
+  SharedSceneSettings
+} from './ExperimentalHud';
 
 type SynapseScenario = 'basal' | 'ssri' | 'antipsychotic' | 'benzodiazepine';
 
@@ -77,41 +75,110 @@ const SCENARIO_META: Record<
   }
 };
 
+const NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'basal',
+    title: 'Bazal Sinaptik İletim',
+    subtitle: 'Vezikül Salınımı & Geri Alım Dengesi',
+    body: 'Presinaptik terminaldeki veziküller aksiyon potansiyeliyle aralığa nörotransmitter boşaltır; SERT pompaları fazlayı geri alır.',
+    clinicalNote: 'Fizyolojik durumda salınım ve geri alım hızı dinamik bir homeostaz içindedir.'
+  },
+  {
+    id: 'ssri',
+    title: 'SSRI ile SERT Blokajı',
+    subtitle: 'Serotonin Taşıyıcı İnhibisyonu',
+    body: 'SSRI molekülü SERT kanalına bağlanarak serotoninin geri alımını engeller ve sinaptik aralıkta 5-HT yoğunluğunu artırır.',
+    clinicalNote: 'Artan sinaptik 5-HT, haftalar içinde postsinaptik reseptör duyarlılığını ve BDNF plastisitesini düzenler.'
+  },
+  {
+    id: 'antipsychotic',
+    title: 'Atipik Antipsikotik Dengesi',
+    subtitle: 'D2 & 5-HT2A Eşzamanlı Modülasyonu',
+    body: 'Atipik ajanlar mezolimbik D2 reseptörlerini bloke ederken 5-HT2A antagonizması ile nigrostriatal dopamin akımını korur.',
+    clinicalNote: 'Bu çift reseptör profili psikotik belirtileri kontrol ederken ekstrapiramidal yan etki riskini düşürür.'
+  },
+  {
+    id: 'benzodiazepine',
+    title: 'Benzodiazepin & GABA-A Kanalı',
+    subtitle: 'Allosterik Klor İyonu Modülasyonu',
+    body: 'Benzodiazepin pentamerik GABA-A reseptörünün alfa-gama arayüzüne bağlanarak Cl⁻ porunun açılma frekansını artırır.',
+    clinicalNote: 'Hücre içi negatif yük artışı (hiperpolarizasyon) hızlı anksiyolitik ve antikonvülzan etki oluşturur.'
+  }
+];
+
 const _mat4 = new THREE.Matrix4();
 const _pos = new THREE.Vector3();
 const _quat = new THREE.Quaternion();
 const _scale = new THREE.Vector3(1, 1, 1);
+const _camGoal = new THREE.Vector3(0, 3.6, 13.5);
+const _targetGoal = new THREE.Vector3(0, 0.3, 0);
 
 export const Synapse3DScene: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
   const [scenario, setScenario] = useState<SynapseScenario>('ssri');
-  const [selectedReceptor, setSelectedReceptor] = useState<string>('sert');
+  const [selectedReceptor, setSelectedReceptor] = useState<string | null>(null);
   const [explodeAmount, setExplodeAmount] = useState<number>(20);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isDockOpen, setIsDockOpen] = useState(true);
-  const [resetTick, setResetTick] = useState(0);
+  const [densityMultiplier, setDensityMultiplier] = useState<number>(100);
+  const [activeStepIndex, setActiveStepIndex] = useState<number>(1);
+  const [autoTour, setAutoTour] = useState<boolean>(false);
+  const [settings, setSettings] = useState<SharedSceneSettings>({
+    showLabels: true,
+    autoRotate: false,
+    simSpeed: 1.0,
+    isPaused: false
+  });
 
   const stateRef = useRef({
     scenario,
     selectedReceptor,
     explodeAmount,
-    isPaused,
-    resetCamera: false
+    densityMultiplier,
+    settings,
+    cameraFly: false
   });
 
   useEffect(() => {
     stateRef.current.scenario = scenario;
     stateRef.current.selectedReceptor = selectedReceptor;
     stateRef.current.explodeAmount = explodeAmount;
-    stateRef.current.isPaused = isPaused;
-  }, [scenario, selectedReceptor, explodeAmount, isPaused]);
+    stateRef.current.densityMultiplier = densityMultiplier;
+    stateRef.current.settings = settings;
+  }, [scenario, selectedReceptor, explodeAmount, densityMultiplier, settings]);
 
   useEffect(() => {
-    if (resetTick > 0) {
-      stateRef.current.resetCamera = true;
+    if (!autoTour) return;
+    const id = window.setInterval(() => {
+      setActiveStepIndex((prev) => {
+        const next = (prev + 1) % NARRATION_STEPS.length;
+        const stepId = NARRATION_STEPS[next].id as SynapseScenario;
+        setScenario(stepId);
+        return next;
+      });
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [autoTour]);
+
+  const handleSelectStep = (idx: number) => {
+    setActiveStepIndex(idx);
+    setSelectedReceptor(null);
+    const stepId = NARRATION_STEPS[idx].id as SynapseScenario;
+    setScenario(stepId);
+    if (stepId === 'basal') {
+      _camGoal.set(0, 3.6, 13.5);
+      _targetGoal.set(0, 0.3, 0);
+    } else if (stepId === 'ssri') {
+      _camGoal.set(-4.8, 2.2, 9.4);
+      _targetGoal.set(-2.2, -0.8, 0.6);
+    } else if (stepId === 'antipsychotic') {
+      _camGoal.set(0.4, 2.6, 9.6);
+      _targetGoal.set(0.1, -1.1, -1.0);
+    } else {
+      _camGoal.set(5.2, 2.4, 9.2);
+      _targetGoal.set(2.4, -1.0, 0.8);
     }
-  }, [resetTick]);
+    stateRef.current.cameraFly = true;
+  };
 
   useEffect(() => {
     const container = mountRef.current;
@@ -134,6 +201,11 @@ export const Synapse3DScene: React.FC = () => {
 
     const { scene, camera, renderer, controls, isSoftwareGl, dispose } = studio;
     controls.target.set(0, 0.3, 0);
+
+    const onControlStart = () => {
+      stateRef.current.cameraFly = false;
+    };
+    controls.addEventListener('start', onControlStart);
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
@@ -194,6 +266,8 @@ export const Synapse3DScene: React.FC = () => {
       return { mesh: m, baseY: p[1] };
     });
 
+    const labelSprites: THREE.Sprite[] = [];
+
     const preLabel = createNodeLabelSprite('Presinaptik Terminal', undefined, renderer, {
       bg: 'rgba(233, 238, 243, 0.92)',
       border: '#C9D4E0',
@@ -202,6 +276,7 @@ export const Synapse3DScene: React.FC = () => {
     });
     preLabel.position.set(0, 2.35, 0);
     preGroup.add(preLabel);
+    labelSprites.push(preLabel);
 
     // 2. Postsynaptic Membrane Platform
     const postGroup = new THREE.Group();
@@ -307,6 +382,7 @@ export const Synapse3DScene: React.FC = () => {
       });
       label.position.set(0, 1.15, 0);
       rGroup.add(label);
+      labelSprites.push(label);
 
       // Invisible hit proxy
       const hitGeo = new THREE.CylinderGeometry(0.8, 0.8, 1.5, 12);
@@ -409,16 +485,29 @@ export const Synapse3DScene: React.FC = () => {
       const dt = Math.min(clock.getDelta(), 0.08);
       const st = stateRef.current;
 
-      if (!st.isPaused) {
-        simTime += dt;
+      if (!st.settings.isPaused) {
+        simTime += dt * st.settings.simSpeed;
       }
 
-      if (st.resetCamera) {
-        camera.position.set(0, 3.6, 13.5);
-        controls.target.set(0, 0.3, 0);
-        st.resetCamera = false;
+      if (st.cameraFly) {
+        camera.position.x = THREE.MathUtils.damp(camera.position.x, _camGoal.x, 4.5, dt);
+        camera.position.y = THREE.MathUtils.damp(camera.position.y, _camGoal.y, 4.5, dt);
+        camera.position.z = THREE.MathUtils.damp(camera.position.z, _camGoal.z, 4.5, dt);
+        controls.target.x = THREE.MathUtils.damp(controls.target.x, _targetGoal.x, 4.5, dt);
+        controls.target.y = THREE.MathUtils.damp(controls.target.y, _targetGoal.y, 4.5, dt);
+        controls.target.z = THREE.MathUtils.damp(controls.target.z, _targetGoal.z, 4.5, dt);
+        if (camera.position.distanceTo(_camGoal) < 0.08) {
+          st.cameraFly = false;
+        }
       }
+
+      controls.autoRotate = st.settings.autoRotate;
+      controls.autoRotateSpeed = 0.8 * st.settings.simSpeed;
       controls.update();
+
+      labelSprites.forEach((sp) => {
+        sp.visible = st.settings.showLabels;
+      });
 
       // Smoothly separate pre- and post-synaptic terminals based on explode slider
       const spread = (st.explodeAmount / 100) * 1.4;
@@ -447,7 +536,7 @@ export const Synapse3DScene: React.FC = () => {
 
         rec.ligandMesh.visible = docked;
         if (docked) {
-          rec.ligandMesh.rotation.y += dt * 1.1;
+          rec.ligandMesh.rotation.y += dt * 1.1 * st.settings.simSpeed;
           rec.ligandMesh.position.y = 0.58 + Math.sin(simTime * 2.4) * 0.05;
         }
 
@@ -465,7 +554,10 @@ export const Synapse3DScene: React.FC = () => {
       });
 
       // Update neurotransmitter particles in cleft
-      const activeCount = Math.round(PARTICLE_COUNT * SCENARIO_META[st.scenario].cleftDensity);
+      const activeCount = Math.min(
+        PARTICLE_COUNT,
+        Math.round(PARTICLE_COUNT * SCENARIO_META[st.scenario].cleftDensity * (st.densityMultiplier / 100))
+      );
       const topY = preGroup.position.y - 0.3;
       const botY = postGroup.position.y + 0.9;
 
@@ -508,6 +600,7 @@ export const Synapse3DScene: React.FC = () => {
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver.disconnect();
+      controls.removeEventListener('start', onControlStart);
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
@@ -516,7 +609,7 @@ export const Synapse3DScene: React.FC = () => {
     };
   }, []);
 
-  const recInfo = RECEPTOR_INFOS[selectedReceptor] || RECEPTOR_INFOS.sert;
+  const recInfo = selectedReceptor ? RECEPTOR_INFOS[selectedReceptor] : null;
   const scenInfo = SCENARIO_META[scenario];
 
   if (webglError) {
@@ -529,41 +622,38 @@ export const Synapse3DScene: React.FC = () => {
   }
 
   return (
-    <div className="relative w-full h-[580px] sm:h-[640px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
+    <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
-      {/* Top-Left Compact Pharmacology Inspector */}
-      <div className="absolute top-3.5 left-3.5 z-10 max-w-xs sm:max-w-sm bg-white/95 border border-[#D5DEE7] rounded-xl p-3.5 sm:p-4 space-y-2.5 pointer-events-auto">
-        <div>
-          <div className="text-[11px] font-medium text-[#566A77]">
-            Aktif Senaryo · {scenInfo.label}
-          </div>
-          <h3 className="font-serif font-semibold text-base sm:text-lg text-[#0F1C2E] leading-tight">
-            {recInfo.name}
-          </h3>
-        </div>
-
-        <p className="text-xs text-[#3B4E5C] leading-relaxed">{recInfo.role}</p>
-        <p className="text-xs text-[#0F1C2E] leading-relaxed bg-[#E9EEF3] border border-[#D5DEE7] rounded-lg p-2.5">
-          {recInfo.clinicalEffect}
-        </p>
-        <p className="text-[11px] text-[#4E616E] leading-snug">{scenInfo.summary}</p>
-      </div>
-
-      {/* Collapsible Unified Bottom Control Dock */}
-      <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 w-[94%] max-w-[920px] flex flex-col items-center pointer-events-none">
-        <button
-          type="button"
-          onClick={() => setIsDockOpen(!isDockOpen)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 px-3 py-1 bg-white/95 border border-[#D5DEE7] hover:border-[#AAB7C4] rounded-t-lg text-[11px] font-medium text-[#1B2A41] cursor-pointer transition-colors"
-        >
-          {isDockOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
-          <span>{isDockOpen ? 'Kontrolleri Gizle' : 'Kontrolleri Aç'}</span>
-        </button>
-
-        {isDockOpen && (
-          <div className="pointer-events-auto w-full bg-white/95 border border-[#D5DEE7] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-            {/* Scenario Switcher */}
+      <ExperimentalHud
+        steps={NARRATION_STEPS}
+        activeStepIndex={activeStepIndex}
+        onSelectStep={handleSelectStep}
+        autoTour={autoTour}
+        onToggleAutoTour={() => setAutoTour((v) => !v)}
+        selectedInspection={
+          recInfo
+            ? {
+                eyebrow: `Seçili Reseptör · ${scenInfo.label}`,
+                title: recInfo.name,
+                description: recInfo.role,
+                highlightNote: recInfo.clinicalEffect,
+                onClear: () => setSelectedReceptor(null)
+              }
+            : null
+        }
+        settings={settings}
+        onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
+        onResetCamera={() => {
+          setSelectedReceptor(null);
+          setExplodeAmount(20);
+          setDensityMultiplier(100);
+          _camGoal.set(0, 3.6, 13.5);
+          _targetGoal.set(0, 0.3, 0);
+          stateRef.current.cameraFly = true;
+        }}
+        parameterControls={
+          <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
               {(Object.keys(SCENARIO_META) as SynapseScenario[]).map((key) => (
                 <button
@@ -571,9 +661,12 @@ export const Synapse3DScene: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setScenario(key);
+                    const idx = NARRATION_STEPS.findIndex((s) => s.id === key);
+                    if (idx >= 0) setActiveStepIndex(idx);
                     if (key === 'ssri') setSelectedReceptor('sert');
                     if (key === 'antipsychotic') setSelectedReceptor('d2');
                     if (key === 'benzodiazepine') setSelectedReceptor('gabaa');
+                    if (key === 'basal') setSelectedReceptor(null);
                   }}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                     scenario === key ? 'bg-[#1B2A41] text-white' : 'text-[#4E616E] hover:text-[#0F1C2E]'
@@ -584,47 +677,58 @@ export const Synapse3DScene: React.FC = () => {
               ))}
             </div>
 
-            {/* Membrane Separation Slider */}
-            <div className="flex items-center gap-2">
-              <label htmlFor="synapse-explode" className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                Aralık Kesiti
-              </label>
-              <input
-                id="synapse-explode"
-                type="range"
-                min={0}
-                max={100}
-                value={explodeAmount}
-                onChange={(e) => setExplodeAmount(Number(e.target.value))}
-                className="w-20 accent-[#1B2A41] cursor-pointer"
-              />
-            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
+                  Reseptör:
+                </span>
+                <select
+                  value={selectedReceptor || ''}
+                  onChange={(e) => setSelectedReceptor(e.target.value || null)}
+                  className="text-xs font-medium text-[#0F1C2E] bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg px-2 py-1 focus:outline-none focus:border-[#1B2A41]"
+                >
+                  <option value="">Tümü (Anlatım)</option>
+                  {Object.values(RECEPTOR_INFOS).map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-            {/* Playback & Reset */}
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setIsPaused(!isPaused)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-lg cursor-pointer transition-colors"
-              >
-                {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                <span>{isPaused ? 'Oynat' : 'Duraklat'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setExplodeAmount(20);
-                  setResetTick((t) => t + 1);
-                }}
-                className="p-1.5 text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-lg cursor-pointer transition-colors"
-                title="Kamerayı Sıfırla"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
+                  Nörotransmitter Yoğunluğu ({densityMultiplier}%)
+                </span>
+                <input
+                  type="range"
+                  min={30}
+                  max={140}
+                  step={10}
+                  value={densityMultiplier}
+                  onChange={(e) => setDensityMultiplier(Number(e.target.value))}
+                  className="w-20 accent-[#1B2A41] cursor-pointer"
+                />
+              </div>
             </div>
+          </>
+        }
+        extraVisualControls={
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
+              Aralık Kesiti ({explodeAmount}%)
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={explodeAmount}
+              onChange={(e) => setExplodeAmount(Number(e.target.value))}
+              className="w-20 accent-[#1B2A41] cursor-pointer"
+            />
           </div>
-        )}
-      </div>
+        }
+      />
     </div>
   );
 };

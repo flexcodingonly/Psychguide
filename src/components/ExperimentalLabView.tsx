@@ -1,12 +1,44 @@
-import React, { useEffect, useState } from 'react';
-import { Boxes, Network, Sparkles, ArrowLeft, GitBranch } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Boxes,
+  Network,
+  Sparkles,
+  ArrowLeft,
+  GitBranch,
+  Brain,
+  Activity,
+  Moon,
+  Flame,
+  HeartPulse,
+  Zap,
+  Shield
+} from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { DrugInteraction3DScene } from './experimental/DrugInteraction3DScene';
 import { MindMap3DScene } from './experimental/MindMap3DScene';
 import { Synapse3DScene } from './experimental/Synapse3DScene';
+import { BrainCircuits3DScene } from './experimental/BrainCircuits3DScene';
+import { Pharmacokinetics3DScene } from './experimental/Pharmacokinetics3DScene';
+import { SleepCircadian3DScene } from './experimental/SleepCircadian3DScene';
+import { HpaStress3DScene } from './experimental/HpaStress3DScene';
+import { AutonomicVagal3DScene } from './experimental/AutonomicVagal3DScene';
+import { Neuromodulation3DScene } from './experimental/Neuromodulation3DScene';
+import { PsychodynamicDefense3DScene } from './experimental/PsychodynamicDefense3DScene';
 import { updateRouteUrl } from '../utils/navigation';
 
-export type ExperimentalSceneKey = 'interactions' | 'mindmap' | 'synapse';
+export type ExperimentalSceneKey =
+  | 'interactions'
+  | 'synapse'
+  | 'pk'
+  | 'circuits'
+  | 'sleep'
+  | 'hpa'
+  | 'autonomic'
+  | 'neuromodulation'
+  | 'mindmap'
+  | 'defense';
+
+type SceneCategory = 'all' | 'pharma' | 'neuro' | 'psyche';
 
 interface ExperimentalLabViewProps {
   initialScene?: string;
@@ -18,14 +50,133 @@ function resolveInitialScene(raw?: string): ExperimentalSceneKey {
   const s = (raw || '').toLowerCase();
   if (s.includes('zihin') || s.includes('mind')) return 'mindmap';
   if (s.includes('sinaps') || s.includes('synapse') || s.includes('reseptor')) return 'synapse';
+  if (s.includes('farmakokinetik') || s.includes('pk') || s.includes('kararli')) return 'pk';
+  if (s.includes('beyin') || s.includes('devre') || s.includes('limbik') || s.includes('circuit')) return 'circuits';
+  if (s.includes('uyku') || s.includes('sirkadiyen') || s.includes('sleep')) return 'sleep';
+  if (s.includes('hpa') || s.includes('kortizol') || s.includes('stres')) return 'hpa';
+  if (s.includes('otonom') || s.includes('vagus') || s.includes('panik')) return 'autonomic';
+  if (s.includes('noromodulasyon') || s.includes('rtms') || s.includes('ekt') || s.includes('tdcs')) return 'neuromodulation';
+  if (s.includes('savunma') || s.includes('ego') || s.includes('defense')) return 'defense';
   return 'interactions';
 }
 
 function sceneToSlug(scene: ExperimentalSceneKey): string {
-  if (scene === 'mindmap') return 'zihin-haritasi';
-  if (scene === 'synapse') return 'sinaps';
-  return 'ilac-etkilesimi';
+  switch (scene) {
+    case 'mindmap':
+      return 'zihin-haritasi';
+    case 'synapse':
+      return 'sinaps';
+    case 'pk':
+      return 'farmakokinetik';
+    case 'circuits':
+      return 'beyin-devreleri';
+    case 'sleep':
+      return 'uyku-mimarisi';
+    case 'hpa':
+      return 'hpa-stres';
+    case 'autonomic':
+      return 'otonom-vagus';
+    case 'neuromodulation':
+      return 'noromodulasyon';
+    case 'defense':
+      return 'savunma-mekanizmalari';
+    case 'interactions':
+    default:
+      return 'ilac-etkilesimi';
+  }
 }
+
+interface LabTab {
+  id: ExperimentalSceneKey;
+  category: Exclude<SceneCategory, 'all'>;
+  label: string;
+  badge: string;
+  caption: string;
+  icon: React.ReactNode;
+}
+
+const LAB_TABS: LabTab[] = [
+  {
+    id: 'interactions',
+    category: 'pharma',
+    label: 'İlaç Etkileşim Ağı',
+    badge: 'Farmakoloji',
+    caption: 'CYP450, Lityum ve QTc ağını 3 boyutlu döndürerek moleküller arası kritik bağlantıları adım adım anlatımla inceleyin.',
+    icon: <Network className="w-4 h-4" />
+  },
+  {
+    id: 'synapse',
+    category: 'pharma',
+    label: 'Sinaptik Reseptör Lab',
+    badge: 'Farmakoloji',
+    caption: 'SERT, 5-HT2A, D2 ve GABA-A reseptörleri üzerindeki farmakolojik etki mekanizmalarını yoğunluk ve kesit ayarlarıyla izleyin.',
+    icon: <Boxes className="w-4 h-4" />
+  },
+  {
+    id: 'pk',
+    category: 'pharma',
+    label: 'Farmakokinetik & Kararlı Durum',
+    badge: 'Farmakoloji',
+    caption: 'Doz, yarı ömür ve CYP/renal klirensin plazma düzeyleri ile terapötik/toksik pencereye etkisini 3D zaman sütunlarında görün.',
+    icon: <Activity className="w-4 h-4" />
+  },
+  {
+    id: 'circuits',
+    category: 'neuro',
+    label: 'Beyin Devreleri & Limbik Atlas',
+    badge: 'Nörobiyoloji',
+    caption: 'Prefrontal korteks, amigdala, hipokampus ve CSTC döngülerinin depresyon, anksiyete ve OKB’deki değişimini X-Ray kesitlerle keşfedin.',
+    icon: <Brain className="w-4 h-4" />
+  },
+  {
+    id: 'sleep',
+    category: 'neuro',
+    label: 'Uyku Mimarisi & Sirkadiyen Ritim',
+    badge: 'Nörofizyoloji',
+    caption: 'Gece boyunca REM/N3 evrelerini, SCN sirkadiyen saatini, EEG bantlarını ve ekran ışığı/kafein yükünün etkisini simüle edin.',
+    icon: <Moon className="w-4 h-4" />
+  },
+  {
+    id: 'hpa',
+    category: 'neuro',
+    label: 'HPA Ekseni & Kortizol Döngüsü',
+    badge: 'Nöroendokrin',
+    caption: 'Hipotalamus (CRH) – Hipofiz (ACTH) – Adrenal (Kortizol) aksı ile negatif geri bildirim bozulmalarını 3D katmanlarda inceleyin.',
+    icon: <Flame className="w-4 h-4" />
+  },
+  {
+    id: 'autonomic',
+    category: 'neuro',
+    label: 'Otonom Sinir Sistemi & Vagus',
+    badge: 'Fizyoloji',
+    caption: 'Sempatik alarm yanıtı ile vagal fren (HRV) arasındaki dengeyi kalp hızı, diyafram solunumu ve sinir iletimiyle gözlemleyin.',
+    icon: <HeartPulse className="w-4 h-4" />
+  },
+  {
+    id: 'neuromodulation',
+    category: 'neuro',
+    label: 'rTMS, tDCS & EKT Laboratuvarı',
+    badge: 'Girişimsel',
+    caption: 'Manyetik bobin alanları, doğru akım elektrotları ve nöromodülasyonun DLPFC–singulat korteks üzerindeki etkisini deneyimleyin.',
+    icon: <Zap className="w-4 h-4" />
+  },
+  {
+    id: 'mindmap',
+    category: 'psyche',
+    label: 'Zihin & Tanı Haritası',
+    badge: 'Bütüncül Ağ',
+    caption: 'Klinik belirtiler, nörobiyoloji/psikodinamik çekirdek ve terapiler arasındaki 3 katmanlı kavramsal ağı keşfedin.',
+    icon: <GitBranch className="w-4 h-4" />
+  },
+  {
+    id: 'defense',
+    category: 'psyche',
+    label: 'Savunma Mekanizmaları & Benlik',
+    badge: 'Psikodinamik',
+    caption: 'İd dürtü çekirdeği, süperego baskısı ve 8 ego savunma kalkanının (İlkel, Nevrotik, Olgun) kaygı karşısındaki katmanlaşmasını izleyin.',
+    icon: <Shield className="w-4 h-4" />
+  }
+];
 
 export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
   initialScene,
@@ -35,6 +186,7 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
   const [activeScene, setActiveScene] = useState<ExperimentalSceneKey>(() =>
     resolveInitialScene(initialScene)
   );
+  const [categoryFilter, setCategoryFilter] = useState<SceneCategory>('all');
 
   useEffect(() => {
     if (initialScene) {
@@ -47,37 +199,16 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
     updateRouteUrl({ portal: 'experimental', targetId: sceneToSlug(scene) });
   };
 
-  const tabs: {
-    id: ExperimentalSceneKey;
-    label: string;
-    caption: string;
-    icon: React.ReactNode;
-  }[] = [
-    {
-      id: 'interactions',
-      label: '3D İlaç Etkileşim Ağı',
-      caption: 'CYP450, Lityum ve QTc ağını 3 boyutlu döndürerek moleküller arası kritik bağlantıları inceleyin.',
-      icon: <Network className="w-4 h-4" />
-    },
-    {
-      id: 'mindmap',
-      label: '3D Zihin & Tanı Haritası',
-      caption: 'Klinik belirtiler, nörobiyoloji/psikodinamik çekirdek ve tedaviler arasındaki 3 katmanlı ilişkileri keşfedin.',
-      icon: <GitBranch className="w-4 h-4" />
-    },
-    {
-      id: 'synapse',
-      label: '3D Sinaptik Reseptör Lab',
-      caption: 'SERT, 5-HT2A, D2 ve GABA-A reseptörleri üzerindeki farmakolojik etki mekanizmalarını canlı izleyin.',
-      icon: <Boxes className="w-4 h-4" />
-    }
-  ];
+  const visibleTabs = useMemo(() => {
+    if (categoryFilter === 'all') return LAB_TABS;
+    return LAB_TABS.filter((t) => t.category === categoryFilter);
+  }, [categoryFilter]);
 
-  const currentTab = tabs.find((t) => t.id === activeScene) || tabs[0];
+  const currentTab = LAB_TABS.find((t) => t.id === activeScene) || LAB_TABS[0];
 
   return (
     <div className="space-y-5 pb-10">
-      {/* Editorial Header Strip */}
+      {/* Editorial Header & Exhibit Selector */}
       <section className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
           <div className="space-y-1.5">
@@ -85,10 +216,10 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
               <span>DENEYSEL (EXPERIMENTAL)</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#566A77]">3D İNTERAKTİF LABORATUVAR</span>
+              <span className="text-[#566A77]">10 İNTERAKTİF 3D LABORATUVAR</span>
             </div>
             <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] leading-tight [text-wrap:balance]">
-              3D Psikofarmakoloji ve Zihin Haritası
+              {currentTab.label}
             </h1>
             <p className="text-sm text-[#4E616E] max-w-2xl leading-relaxed">
               {currentTab.caption}
@@ -105,31 +236,67 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
           </button>
         </div>
 
-        {/* Clean Single-Line Segmented Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex flex-wrap sm:flex-nowrap p-1 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl gap-1">
-            {tabs.map((tab) => {
+        {/* Category Filter Strip + Clean Grid Selector */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex flex-wrap p-1 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl gap-1">
+              {(
+                [
+                  { id: 'all', label: 'Tümü (10)' },
+                  { id: 'pharma', label: 'Farmakoloji & Lab (3)' },
+                  { id: 'neuro', label: 'Beyin & Fizyoloji (5)' },
+                  { id: 'psyche', label: 'Zihin & Psikodinamik (2)' }
+                ] as const
+              ).map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setCategoryFilter(cat.id)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    categoryFilter === cat.id
+                      ? 'bg-[#1B2A41] text-white'
+                      : 'text-[#4E616E] hover:text-[#0F1C2E]'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-xs text-[#566A77] hidden lg:block">
+              Sol kart: 3D Anlatım adımları · Alt panel: Klinik Parametreler ve Sahne Ayarları
+            </div>
+          </div>
+
+          {/* Interactive 10-Module Exhibit Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {visibleTabs.map((tab) => {
               const active = activeScene === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => handleSelectScene(tab.id)}
-                  className={`min-h-[40px] inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`text-left p-3 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between gap-1.5 min-h-[74px] ${
                     active
-                      ? 'bg-[#1B2A41] text-white'
-                      : 'text-[#3B4E5C] hover:text-[#0F1C2E] hover:bg-[#E9EEF3]'
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                      : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7] hover:bg-[#E9EEF3] hover:border-[#AAB7C4]'
                   }`}
                 >
-                  {tab.icon}
-                  <span>{tab.label}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={active ? 'text-white' : 'text-[#1B2A41]'}>{tab.icon}</span>
+                    <span
+                      className={`text-[10px] font-medium uppercase tracking-[0.06em] ${
+                        active ? 'text-[#D5DEE7]' : 'text-[#566A77]'
+                      }`}
+                    >
+                      {tab.badge}
+                    </span>
+                  </div>
+                  <div className="text-xs font-semibold leading-snug">{tab.label}</div>
                 </button>
               );
             })}
-          </div>
-
-          <div className="text-xs text-[#566A77] hidden lg:block">
-            Sürükle: döndür · Tekerlek: yakınlaştır · Düğüme tıkla: detayları aç
           </div>
         </div>
       </section>
@@ -139,10 +306,17 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
         {activeScene === 'interactions' && (
           <DrugInteraction3DScene onOpenClassicInteractions={onOpenClassicInteractions} />
         )}
+        {activeScene === 'synapse' && <Synapse3DScene />}
+        {activeScene === 'pk' && <Pharmacokinetics3DScene />}
+        {activeScene === 'circuits' && <BrainCircuits3DScene />}
+        {activeScene === 'sleep' && <SleepCircadian3DScene />}
+        {activeScene === 'hpa' && <HpaStress3DScene />}
+        {activeScene === 'autonomic' && <AutonomicVagal3DScene />}
+        {activeScene === 'neuromodulation' && <Neuromodulation3DScene />}
         {activeScene === 'mindmap' && (
           <MindMap3DScene onNavigatePortal={onNavigatePortal} />
         )}
-        {activeScene === 'synapse' && <Synapse3DScene />}
+        {activeScene === 'defense' && <PsychodynamicDefense3DScene />}
       </section>
     </div>
   );

@@ -13,7 +13,7 @@ const isProduction =
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const rawExplicitDomain = (process.env.SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
 const EXPLICIT_DOMAIN = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawExplicitDomain) ? rawExplicitDomain : '';
-const PRODUCTION_DOMAIN = EXPLICIT_DOMAIN || 'https://psikiyatri.tr';
+const PRODUCTION_DOMAIN = EXPLICIT_DOMAIN || 'https://psikiyatri.io';
 
 // Psychodynamic 20 Articles Titles Dictionary
 const PSYCHODYNAMIC_TITLES: Record<number, { title: string; concept: string; summary: string }> = {
@@ -290,9 +290,52 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestO
   }
 
   if (route.portal === 'experimental') {
+    const expMeta: Record<string, { title: string; desc: string }> = {
+      'ilac-etkilesimi': {
+        title: '3D İlaç Etkileşim Ağı | Deneysel Lab | PSİKİYATRİ',
+        desc: 'Lityum, Klozapin, CYP450 ve QTc ilaç etkileşimlerini 3D ağ üzerinde adım adım anlatımla inceleyin.'
+      },
+      sinaps: {
+        title: '3D Sinaptik Reseptör Laboratuvarı | Deneysel Lab | PSİKİYATRİ',
+        desc: 'SERT, 5-HT2A, D2 ve GABA-A reseptör farmakolojisini interaktif 3D sinaps simülasyonu ile gözlemleyin.'
+      },
+      farmakokinetik: {
+        title: '3D Farmakokinetik & Kararlı Durum | Deneysel Lab | PSİKİYATRİ',
+        desc: 'Psikotrop ilaçlarda doz, yarı ömür ve klirensin plazma düzeyleri ile terapötik pencereye etkisinin 3D modeli.'
+      },
+      'beyin-devreleri': {
+        title: '3D Beyin Devreleri & Limbik Atlas | Deneysel Lab | PSİKİYATRİ',
+        desc: 'Prefrontal korteks, amigdala, hipokampus ve CSTC devrelerinin depresyon, anksiyete ve OKB’deki 3D modeli.'
+      },
+      'uyku-mimarisi': {
+        title: '3D Uyku Mimarisi & Sirkadiyen Ritim | Deneysel Lab | PSİKİYATRİ',
+        desc: 'REM/N3 evreleri, SCN sirkadiyen ritim ve mavi ışık yükünün uyku hipnogramına 3D etkisi.'
+      },
+      'hpa-stres': {
+        title: '3D HPA Ekseni & Kortizol Döngüsü | Deneysel Lab | PSİKİYATRİ',
+        desc: 'CRH, ACTH ve kortizol geri bildirim döngüsünün stres yükü altındaki 3D simülasyonu.'
+      },
+      'otonom-vagus': {
+        title: '3D Otonom Sinir Sistemi & Vagus | Deneysel Lab | PSİKİYATRİ',
+        desc: 'Sempatik alarm ve vagal regülasyonun kalp hızı ve HRV üzerindeki 3D etkileşimi.'
+      },
+      noromodulasyon: {
+        title: '3D rTMS, tDCS & EKT Laboratuvarı | Deneysel Lab | PSİKİYATRİ',
+        desc: 'Manyetik bobin alanları ve nöromodülasyon tedavilerinin kortikal etkilerinin 3D görselleştirmesi.'
+      },
+      'zihin-haritasi': {
+        title: '3D Psikiyatrik Zihin & Tanı Haritası | Deneysel Lab | PSİKİYATRİ',
+        desc: 'Klinik tanılar, nörobiyolojik/psikodinamik çekirdek ve tedaviler arasındaki 3 katmanlı 3D ağ.'
+      },
+      'savunma-mekanizmalari': {
+        title: '3D Savunma Mekanizmaları & Benlik | Deneysel Lab | PSİKİYATRİ',
+        desc: 'Ego savunma kalkanları, id dürtü çekirdeği ve süperego baskısının 3D psikodinamik modeli.'
+      }
+    };
+    const match = route.targetId ? expMeta[route.targetId] : undefined;
     return {
-      title: 'Deneysel (Experimental) — 3D İnteraktif Psikiyatri Laboratuvarı | PSİKİYATRİ',
-      description: '3D ilaç etkileşim ağı, 3D psikiyatrik zihin ve tanı haritası ile sinaptik reseptör simülasyonlarını içeren etkileşimli laboratuvar.',
+      title: match?.title || 'Deneysel (Experimental) — 10 İnteraktif 3D Psikiyatri Laboratuvarı | PSİKİYATRİ',
+      description: match?.desc || '3D ilaç etkileşim ağı, beyin devreleri, farmakokinetik, uyku mimarisi, HPA ekseni, vagal regülasyon ve psikodinamik savunma simülasyonları.',
       canonicalUrl
     };
   }
@@ -500,12 +543,17 @@ async function startServer() {
   const app = express();
 
   // 1. Robots.txt explicit route
-  app.get('/robots.txt', (_req: Request, res: Response) => {
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const forwardedProto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim();
+    const forwardedHost = (req.headers['x-forwarded-host'] as string)?.split(',')[0]?.trim();
+    const reqHost = forwardedHost || req.get('host');
+    const reqOrigin = reqHost ? `${forwardedProto || req.protocol || 'https'}://${reqHost}` : undefined;
+    const baseDomain = (EXPLICIT_DOMAIN || reqOrigin || PRODUCTION_DOMAIN).replace(/\/+$/, '');
     const robotsPath = path.resolve(__dirname, 'public/robots.txt');
-    if (fs.existsSync(robotsPath)) {
+    if (fs.existsSync(robotsPath) && !reqOrigin) {
       res.type('text/plain').sendFile(robotsPath);
     } else {
-      res.type('text/plain').send('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://psikiyatri.tr/sitemap.xml\n');
+      res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${baseDomain}/sitemap.xml\n`);
     }
   });
 
