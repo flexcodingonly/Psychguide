@@ -74,6 +74,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
       icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />
     },
     {
+      label: 'Yaygın Şikayetler & Durumlar',
+      desc: 'Mani nedir, psikoz nedir, halüsinasyon ve sık aranan terimler',
+      targetId: 'belirtiler',
+      icon: <Activity className="w-4 h-4 text-[#1B2A41]" />
+    },
+    {
       label: 'Psikoterapi Yaklaşımları',
       desc: 'BDT, EMDR, Şema, Kabul ve Kararlılık dahil 16 terapi ekolü',
       targetId: 'terapiler',

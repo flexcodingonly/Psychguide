@@ -21,12 +21,15 @@ import {
   Sparkles,
   Info,
   Search,
-  Copy
+  Copy,
+  Activity,
+  ChevronRight
 } from 'lucide-react';
 
 import { PsychiatricFactsExplorer } from './PsychiatricFactsExplorer';
 import { updateRouteUrl, syncSeoMetadata, RouteState } from '../utils/navigation';
 import { DisorderClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
+import { COMMON_SYMPTOMS_DATA, CommonSymptomTerm } from '../data/commonSymptomsData';
 
 interface PatientGuideViewProps {
   onSwitchToProfessional: () => void;
@@ -1271,18 +1274,29 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   onNavigateHome,
   initialTarget
 }) => {
-  // 4 Main Tabs:
-  // 1. disorders -> "Hastalıklar & Kılavuzlar"
-  // 2. approaches_info -> "50 Önemli Gerçek & Mitler"
-  // 3. meds_faq -> "İlaçlar Sıkça Sorulan Sorular"
-  // 4. emergencies -> "Acil Durumlar (112)"
-  const getInitialTab = (target?: string): 'disorders' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies' => {
+  // 6 Main Tabs:
+  // 1. disorders -> "Hastalıklar & Belirtiler"
+  // 2. symptoms -> "Yaygın Şikayetler & Durumlar"
+  // 3. therapies -> "Terapiler Hakkında"
+  // 4. meds_faq -> "İlaçlar Sıkça Sorulan Sorular"
+  // 5. approaches_info -> "Doğru Bilinen Yanlışlar"
+  // 6. emergencies -> "Acil Durumlar (112)"
+  const getInitialTab = (target?: string): 'disorders' | 'symptoms' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies' => {
     if (!target || target === 'hastaliklar' || target === 'disorders') return 'disorders';
+    if (target === 'belirtiler' || target === 'yaygin-sikayetler' || target.startsWith('belirtiler/')) return 'symptoms';
     if (target === 'yaklasimlar-ve-bilgiler' || target === 'yaklasimlar_bilgiler' || target === 'dogrular-yanlislar') return 'approaches_info';
     if (target === 'terapiler' || target === 'therapies') return 'therapies';
     if (target === 'ilaclar-sss' || target === 'ilaclar_sss') return 'meds_faq';
     if (target === 'acil-durumlar' || target === 'acil_durumlar') return 'emergencies';
     return 'disorders';
+  };
+
+  const getInitialSymptomSlug = (target?: string): string => {
+    if (target && target.startsWith('belirtiler/')) {
+      const slug = target.slice('belirtiler/'.length).toLowerCase();
+      if (COMMON_SYMPTOMS_DATA.some(s => s.slug === slug)) return slug;
+    }
+    return COMMON_SYMPTOMS_DATA[0].slug;
   };
 
   const getInitialDisorderKey = (target?: string): DisorderKey => {
@@ -1316,12 +1330,16 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     return 'depression';
   };
 
-  const [activeTab, setActiveTab] = useState<'disorders' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies'>(() =>
+  const [activeTab, setActiveTab] = useState<'disorders' | 'symptoms' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies'>(() =>
     getInitialTab(initialTarget)
   );
   const [selectedDisorder, setSelectedDisorder] = useState<DisorderKey>(() =>
     getInitialDisorderKey(initialTarget)
   );
+  const [selectedSymptomSlug, setSelectedSymptomSlug] = useState<string>(() =>
+    getInitialSymptomSlug(initialTarget)
+  );
+  const [symptomSearchQuery, setSymptomSearchQuery] = useState<string>('');
 
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
   const [expandedMythIndex, setExpandedMythIndex] = useState<number | null>(0);
@@ -1334,15 +1352,18 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
   useEffect(() => {
     setActiveTab(getInitialTab(initialTarget));
-    if (initialTarget && initialTarget !== 'hastaliklar' && initialTarget !== 'disorders') {
+    if (initialTarget && (initialTarget === 'belirtiler' || initialTarget.startsWith('belirtiler/'))) {
+      setSelectedSymptomSlug(getInitialSymptomSlug(initialTarget));
+    } else if (initialTarget && initialTarget !== 'hastaliklar' && initialTarget !== 'disorders') {
       setSelectedDisorder(getInitialDisorderKey(initialTarget));
     }
   }, [initialTarget]);
 
-  const handleSelectTab = (tab: 'disorders' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies') => {
+  const handleSelectTab = (tab: 'disorders' | 'symptoms' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies') => {
     setActiveTab(tab);
     let target = 'hastaliklar';
     if (tab === 'disorders') target = selectedDisorder;
+    else if (tab === 'symptoms') target = `belirtiler/${selectedSymptomSlug}`;
     else if (tab === 'approaches_info') target = 'yaklasimlar-ve-bilgiler';
     else if (tab === 'therapies') target = 'terapiler';
     else if (tab === 'meds_faq') target = 'ilaclar-sss';
@@ -1360,6 +1381,24 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
   };
+
+  const handleSelectSymptom = (term: CommonSymptomTerm) => {
+    setSelectedSymptomSlug(term.slug);
+    const route: RouteState = { portal: 'patient', targetId: `belirtiler/${term.slug}` };
+    updateRouteUrl(route, true);
+    syncSeoMetadata(route);
+  };
+
+  const activeSymptom = useMemo(
+    () => COMMON_SYMPTOMS_DATA.find(s => s.slug === selectedSymptomSlug) || COMMON_SYMPTOMS_DATA[0],
+    [selectedSymptomSlug]
+  );
+
+  const filteredSymptoms = useMemo(() => {
+    const q = symptomSearchQuery.trim().toLowerCase();
+    if (!q) return COMMON_SYMPTOMS_DATA;
+    return COMMON_SYMPTOMS_DATA.filter(s => s.label.toLowerCase().includes(q));
+  }, [symptomSearchQuery]);
 
   const currentDisorder = DISORDERS_PATIENT_DATA[selectedDisorder];
 
@@ -1590,6 +1629,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         >
           {[
             { id: 'disorders', href: '/bireysel/hastaliklar', label: 'Hastalıklar & Belirtiler', icon: <BookOpen className="w-3.5 h-3.5" /> },
+            { id: 'symptoms', href: '/bireysel/belirtiler', label: 'Yaygın Şikayetler & Durumlar', icon: <Activity className="w-3.5 h-3.5" /> },
             { id: 'therapies', href: '/bireysel/terapiler', label: 'Terapiler Hakkında', icon: <Brain className="w-3.5 h-3.5" /> },
             { id: 'meds_faq', href: '/bireysel/ilaclar-sss', label: 'İlaçlar Sıkça Sorulanlar', icon: <HelpCircle className="w-3.5 h-3.5" /> },
             { id: 'approaches_info', href: '/bireysel/yaklasimlar-ve-bilgiler', label: 'Doğru Bilinen Yanlışlar', icon: <Sparkles className="w-3.5 h-3.5" /> },
@@ -2626,6 +2666,111 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             </div>
           </section>
+        </main>
+      )}
+
+      {/* ========================================================
+          TAB 5: YAYGIN ŞİKAYETLER & DURUMLAR (TEK KELİME / KAVRAM DİZİNİ)
+          ======================================================== */}
+      {activeTab === 'symptoms' && (
+        <main className="space-y-6">
+          <section className="bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
+              <div className="space-y-1">
+                <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+                  KISA TERİM &amp; BELİRTİ DİZİNİ
+                </span>
+                <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
+                  Yaygın Şikayetler &amp; Durumlar
+                </h2>
+              </div>
+
+              <div className="relative w-full sm:w-64 shrink-0">
+                <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-[#AAB7C4]" />
+                <input
+                  type="text"
+                  value={symptomSearchQuery}
+                  onChange={(e) => setSymptomSearchQuery(e.target.value)}
+                  placeholder="Terim ara (örn. mani, psikoz)..."
+                  aria-label="Terim veya belirti ara"
+                  className="w-full min-h-[40px] pl-8 pr-3 py-2 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
+                />
+              </div>
+            </div>
+
+            {/* Clean Keyword-Only Directory Grid (No long sentences) */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              {filteredSymptoms.map((item) => {
+                const isSelected = activeSymptom.slug === item.slug;
+                return (
+                  <a
+                    key={item.slug}
+                    href={`/bireysel/belirtiler/${item.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelectSymptom(item);
+                    }}
+                    className={`min-h-[44px] px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-2 transition-colors ${
+                      isSelected
+                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                        : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
+                    }`}
+                  >
+                    <span className="truncate">{item.label}</span>
+                    <ChevronRight
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isSelected ? 'text-white/80' : 'text-[#AAB7C4]'
+                      }`}
+                    />
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Selected Term Clear Reader Card */}
+          <article className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-5 max-w-4xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DEE7] pb-4">
+              <h3 className="font-serif font-semibold text-2xl sm:text-[28px] text-[#0F1C2E]">
+                {activeSymptom.label}
+              </h3>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (activeSymptom.targetDisorderKey === 'acil-durumlar') {
+                    handleSelectTab('emergencies');
+                  } else {
+                    setActiveTab('disorders');
+                    handleSelectDisorder(activeSymptom.targetDisorderKey as DisorderKey);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#E9EEF3] hover:bg-[#1B2A41] text-[#1B2A41] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] text-xs font-medium rounded-xl transition-colors cursor-pointer"
+              >
+                <span>{activeSymptom.targetLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <p className="text-[15px] sm:text-base text-[#2D3E4A] leading-relaxed max-w-[68ch]">
+              {activeSymptom.shortAnswer}
+            </p>
+
+            <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-2.5 max-w-[68ch]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
+                Başlıca İşaretler
+              </div>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-[#2D3E4A]">
+                {activeSymptom.keySigns.map((sign, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="text-[#1B2A41] font-bold">•</span>
+                    <span>{sign}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         </main>
       )}
     </div>

@@ -193,14 +193,24 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigatePortal('patient', undefined, 'hastaliklar')}
-            className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-end transition-colors"
-          >
-            <span>Tüm hastalıkları incele</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-wrap items-center gap-4 self-start sm:self-end">
+            <button
+              type="button"
+              onClick={() => onNavigatePortal('patient', undefined, 'belirtiler')}
+              className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#3B4E5C] hover:text-[#0F1C2E] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            >
+              <span>Yaygın Şikayetler &amp; Durumlar</span>
+              <ChevronRight className="w-4 h-4 text-[#AAB7C4]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigatePortal('patient', undefined, 'hastaliklar')}
+              className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            >
+              <span>Tüm hastalıkları incele</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         {/* 6 Featured Core Conditions */}

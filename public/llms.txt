@@ -1,0 +1,33 @@
+# PSİKİYATRİ — Bilimsel Ruh Sağlığı, Psikofarmakoloji ve Klinik Rehber
+
+> Dr. Doğuş Sönmez editörlüğünde hazırlanan, DSM-5-TR, ICD-11, Maudsley, Stahl, APA, CANMAT ve Türkiye Psikiyatri Derneği (TPD) kılavuzlarına dayalı kanıta dayalı Türkçe psikiyatri başvuru ve klinik karar destek platformu.
+
+- Birincil Alan Adı: https://psikiyatri.io/
+- İkinci Ana Alan Adı: https://trpsikiyatri.com/
+- Dil: Türkçe (tr-TR)
+- Sitemap (psikiyatri.io): https://psikiyatri.io/sitemap.xml
+- Sitemap (trpsikiyatri.com): https://trpsikiyatri.com/sitemap-trpsikiyatri.xml
+- Genişletilmiş Dizin: https://psikiyatri.io/llms-full.txt
+
+## Ana Bölümler
+- [Ana Sayfa](https://psikiyatri.io/): Hastalıklar, ilaç profilleri, hızlı arama ve portallara giriş.
+- [Yaygın Şikayetler & Durumlar](https://psikiyatri.io/bireysel/belirtiler): Mani nedir, psikoz nedir, halüsinasyon, hezeyan, hipomani, anhedoni, deliryum, katatoni, panik atak ve sık aranan kavramlar.
+- [Hepimiz İçin Psikiyatri (Hasta & Aile Rehberi)](https://psikiyatri.io/bireysel): Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve aile yaklaşımı rehberleri.
+- [Sık Görülen Hastalıklar](https://psikiyatri.io/bireysel/hastaliklar): Anlaşılır belirti ve tedavi özetleri.
+- [50 Ruh Sağlığı Gerçeği](https://psikiyatri.io/bireysel/yaklasimlar-ve-bilgiler): Psikiyatri ve ilaçlar hakkında doğru bilinen yanlışlar.
+- [Psikoterapi Rehberi](https://psikiyatri.io/bireysel/terapiler): BDT, EMDR, Şema Terapi, Dinamik Terapi ve ACT rehberi.
+- [İlaçlar Hakkında SSS](https://psikiyatri.io/bireysel/ilaclar-sss): Antidepresanlar, bağımlılık mitleri ve etki süreleri.
+- [Acil Durumlar & Kriz Hatları](https://psikiyatri.io/bireysel/acil-durumlar): Türkiye 7/24 acil destek hatları (112, 182 MHRS, 115 YEDAM).
+- [Klinik Portal (Profesyoneller İçin)](https://psikiyatri.io/klinik): Klinik hesaplayıcılar, DSM-5-TR/ICD-11 tanılar, psikotrop monografları ve kılavuz matrisi.
+- [Hızlı Klinik Hesaplayıcılar](https://psikiyatri.io/klinik/tablolar): QTc (Bazett/Fridericia), Cockcroft-Gault CrCl, CYP450 etkileşimleri, eşdeğerlik tabloları.
+- [Klinik Değerlendirme & MSE Atlası](https://psikiyatri.io/klinik/degerlendirme): Ruhsal durum muayenesi ve SAFE-T intihar risk protokolü.
+- [41 Klinik Psikiyatri Ölçeği](https://psikiyatri.io/klinik/olcekler): PHQ-9, GAD-7, YMRS, HAM-D, PANSS, ASRS, Y-BOCS, BDI, SMMT ve otomatik puanlama.
+- [Psikiyatrik Tanılar (25 Hastalık)](https://psikiyatri.io/klinik/tanilar): DSM-5-TR tanı kriterleri, ayırıcı tanı ve tedavi algoritmaları.
+- [Psikotrop İlaç Monografları](https://psikiyatri.io/klinik/tedaviler): Antidepresanlar, antipsikotikler, duygudurum dengeleyiciler ve stimülanlar.
+- [Acil Psikiyatri Protokolleri](https://psikiyatri.io/klinik/acil): Akut ajitasyon, katatoni, deliryum, NMS, serotonin sendromu, yoksunluk.
+- [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik): Ego savunmaları, aktarım, nesne ilişkileri ve psikanalitik okumalar.
+- [Deneysel 3D Psikiyatri Laboratuvarı](https://psikiyatri.io/deneysel): 10 adet etkileşimli 3D nörobiyoloji, farmakokinetik, beyin devreleri, uyku ve ilaç etkileşim simülasyonu.
+- [Klinik Kaynak Merkezi](https://psikiyatri.io/kaynaklar): Uluslararası kılavuzlar ve referans literatür.
+
+## Acil Durum Notu
+Bu platform tıbbi tanı veya acil müdahale yerine geçmez. Türkiye'de acil psikiyatrik krizlerde **112 Acil Çağrı**, randevu için **182 MHRS**, bağımlılık danışmanlığı için **115 YEDAM** ile iletişime geçilmelidir.

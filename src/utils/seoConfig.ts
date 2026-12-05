@@ -5,6 +5,7 @@ import { MEDICATIONS_DATA } from '../data/medicationsData';
 import { SCALES_DATA } from '../data/scalesData';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
 import { SPECIAL_AREAS_DATA } from '../data/specialAreasData';
+import { COMMON_SYMPTOMS_DATA } from '../data/commonSymptomsData';
 
 const rawEnvSiteUrl =
   typeof import.meta !== 'undefined' &&
@@ -206,6 +207,13 @@ export function getRoutePath(portal: UserPortalMode, section?: NavSection, targe
     if (targetId === 'acil_durumlar' || targetId === 'acil-durumlar') {
       return `/bireysel/acil-durumlar`;
     }
+    if (targetId === 'belirtiler' || targetId === 'yaygin-sikayetler') {
+      return `/bireysel/belirtiler`;
+    }
+    if (targetId.startsWith('belirtiler/')) {
+      const slug = targetId.slice('belirtiler/'.length);
+      return slug ? `/bireysel/belirtiler/${encodeURIComponent(slug)}` : `/bireysel/belirtiler`;
+    }
     // Specific disorder under patient portal
     return `/bireysel/hastalik/${encodeURIComponent(targetId)}`;
   }
@@ -268,6 +276,12 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
     }
     if (second === 'hastalik' && segments[2]) {
       return { portal: 'patient', targetId: segments[2] };
+    }
+    if (second === 'belirtiler' || second === 'yaygin-sikayetler') {
+      return {
+        portal: 'patient',
+        targetId: segments[2] ? `belirtiler/${segments[2]}` : 'belirtiler'
+      };
     }
     if (second === 'terapiler' || second === 'therapies') {
       return { portal: 'patient', targetId: 'terapiler' };
@@ -461,6 +475,28 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         canonicalUrl,
         ogType: 'article'
       };
+    }
+
+    if (route.targetId === 'belirtiler' || route.targetId === 'yaygin-sikayetler') {
+      return {
+        title: 'Yaygın Şikayetler & Durumlar (Mani, Psikoz, Halüsinasyon Nedir?) | PSİKİYATRİ',
+        description: 'Ailelerin sık aradığı psikiyatri kavramları: Mani nedir, psikoz nedir, halüsinasyon, hezeyan, panik atak, hipomani, anhedoni ve deliryum.',
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+
+    if (route.targetId.startsWith('belirtiler/')) {
+      const symptomSlug = route.targetId.slice('belirtiler/'.length).toLowerCase();
+      const sym = COMMON_SYMPTOMS_DATA.find(item => item.slug === symptomSlug);
+      if (sym) {
+        return {
+          title: sym.seoTitle,
+          description: sym.seoDescription,
+          canonicalUrl,
+          ogType: 'article'
+        };
+      }
     }
 
     // Specific disorders with real search query optimization (e.g. "depresyon nedir")

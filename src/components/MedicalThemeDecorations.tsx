@@ -46,9 +46,9 @@ export const SlidePresentationHeader: React.FC<{
     <div className="py-2.5 border-b border-[#D5DEE7] bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
-          <h1 className="text-sm sm:text-base font-semibold text-[#0F1C2E] font-serif truncate">
+          <h2 className="text-sm sm:text-base font-semibold text-[#0F1C2E] font-serif truncate">
             {title}
-          </h1>
+          </h2>
           {subtitle && (
             <>
               <span className="text-[#AAB7C4] hidden sm:inline" aria-hidden="true">|</span>

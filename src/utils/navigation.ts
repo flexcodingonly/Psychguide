@@ -131,12 +131,20 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
 
+    const origin = window.location.origin.replace(/\/+$/, '');
+    const ogImageUrl = `${origin}/og-cover.jpg`;
+    const ogImage = document.querySelector('meta[property="og:image"]');
+    if (ogImage) ogImage.setAttribute('content', ogImageUrl);
+
     // 5. Twitter Card Tags
     const twTitle = document.querySelector('meta[name="twitter:title"]');
     if (twTitle) twTitle.setAttribute('content', title);
 
     const twDesc = document.querySelector('meta[name="twitter:description"]');
     if (twDesc) twDesc.setAttribute('content', description);
+
+    const twImage = document.querySelector('meta[name="twitter:image"]');
+    if (twImage) twImage.setAttribute('content', ogImageUrl);
   } catch {
     // ignore
   }

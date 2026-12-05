@@ -15,6 +15,105 @@ const rawExplicitDomain = (process.env.SITE_URL || process.env.VITE_SITE_URL || 
 const EXPLICIT_DOMAIN = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawExplicitDomain) ? rawExplicitDomain : '';
 const PRODUCTION_DOMAIN = EXPLICIT_DOMAIN || 'https://psikiyatri.io';
 
+const SYMPTOM_SEO_TITLES: Record<string, { title: string; desc: string }> = {
+  'mani-nedir': {
+    title: 'Mani Nedir? Belirtileri ve Bipolar İlişkisi | PSİKİYATRİ',
+    desc: 'Mani nedir, aileler nasıl fark eder? Azalmış uyku ihtiyacı, aşırı enerji, hızlı konuşma ve riskli davranışlar hakkında anlaşılır rehber.'
+  },
+  'psikoz-nedir': {
+    title: 'Psikoz Nedir? Belirtileri, Nedenleri ve Tedavisi | PSİKİYATRİ',
+    desc: 'Psikoz nedir? Gerçeklik algısında geçici ya da süregen bozulma, hezeyan, halüsinasyon ve aileler için erken uyarı işaretleri.'
+  },
+  'halusinasyon-nedir': {
+    title: 'Halüsinasyon (Varsanı) Nedir? Neden Olur? | PSİKİYATRİ',
+    desc: 'Halüsinasyon nedir? Dışarıda bir uyaran yokken ses duyma, görüntü görme veya dokunma hissi neden oluşur?'
+  },
+  'hezeyan-nedir': {
+    title: 'Hezeyan (Sanrı) Nedir? Nasıl Anlaşılır? | PSİKİYATRİ',
+    desc: 'Hezeyan (sanrı) nedir? Mantıklı kanıtlara rağmen değişmeyen sabit inançlar ve ailelerin nasıl yaklaşması gerektiği.'
+  },
+  'hipomani-nedir': {
+    title: 'Hipomani Nedir? Mani ile Farkı Nelerdir? | PSİKİYATRİ',
+    desc: 'Hipomani nedir? Maniye göre daha hafif seyreden ancak normalden belirgin yüksek enerji ve üretkenlik artışıyla giden dönem.'
+  },
+  'panik-atak': {
+    title: 'Panik Atak Nedir? Belirtileri ve Başa Çıkma | PSİKİYATRİ',
+    desc: 'Panik atak nedir? Ani çarpıntı, nefes darlığı, ölüm korkusu ve kalp kriziyle farkı hakkında net bilgiler.'
+  },
+  'depresyon-nedir': {
+    title: 'Depresyon Nedir? Belirtileri ve Tedavi Yolları | PSİKİYATRİ',
+    desc: 'Depresyon nedir? En az iki hafta süren çökkünlük, isteksizlik, uyku ve enerji değişimleri.'
+  },
+  'anksiyete-nedir': {
+    title: 'Anksiyete (Kaygı) Nedir? Belirtileri ve Tedavisi | PSİKİYATRİ',
+    desc: 'Anksiyete nedir? Kontrol edilemeyen endişe döngüsü, kas gerginliği ve bedensel kaygı belirtileri.'
+  },
+  uykusuzluk: {
+    title: 'Uykusuzluk (İnsomni) Nedir? Nedenleri ve Çözümü | PSİKİYATRİ',
+    desc: 'Uykusuzluk (insomni) nedir? Uykuya dalamama, gece sık uyanma ve kalıcı uyku tedavisi.'
+  },
+  'takinti-okb': {
+    title: 'Takıntı (OKB) Nedir? Obsesyon ve Kompulsiyonlar | PSİKİYATRİ',
+    desc: 'Takıntı hastalığı (OKB) nedir? İstenmeyen düşünceler ve tekrarlayan kontrol davranışları.'
+  },
+  'dikkat-eksikligi': {
+    title: 'Dikkat Eksikliği (DEHB) Nedir? Belirtileri | PSİKİYATRİ',
+    desc: 'Dikkat eksikliği ve hiperaktivite (DEHB) nedir? Unutkanlık, erteleme ve odaklanma sorunları.'
+  },
+  'sosyal-fobi': {
+    title: 'Sosyal Fobi (Sosyal Kaygı) Nedir? | PSİKİYATRİ',
+    desc: 'Sosyal fobi nedir? Kalabalıkta yargılanma korkusu, yüz kızarması ve kaçınma davranışları.'
+  },
+  tukenmislik: {
+    title: 'Tükenmişlik Sendromu (Burnout) Nedir? | PSİKİYATRİ',
+    desc: 'Tükenmişlik sendromu nedir? Kronik iş stresi, duygusal bitkinlik ve yabancılaşma belirtileri.'
+  },
+  'travma-tssb': {
+    title: 'Travma Sonrası Stres (TSSB) Nedir? | PSİKİYATRİ',
+    desc: 'Travma sonrası stres bozukluğu nedir? Kabuslar, flashback ve aşırı irkilme tepkileri.'
+  },
+  'anhedoni-nedir': {
+    title: 'Anhedoni (Keyif Alamama) Nedir? Neden Olur? | PSİKİYATRİ',
+    desc: 'Anhedoni nedir? Eskiden sevilen aktivitelere karşı ilgi ve haz kaybı neden görülür?'
+  },
+  'deliryum-nedir': {
+    title: 'Deliryum Nedir? Belirtileri ve Aciliyeti | PSİKİYATRİ',
+    desc: 'Deliryum nedir? Özellikle yaşlılarda ani başlayan bilinç bulanıklığı, yer-zaman şaşkınlığı ve halüsinasyon.'
+  },
+  'katatoni-nedir': {
+    title: 'Katatoni Nedir? Belirtileri ve Acil Müdahale | PSİKİYATRİ',
+    desc: 'Katatoni nedir? Donup kalma, konuşmama, tepkisizlik veya amaçsız aşırı hareketlilik tablosu.'
+  },
+  'dissosiyasyon-nedir': {
+    title: 'Dissosiyasyon (Çözülme) Nedir? Kendine Yabancılaşma | PSİKİYATRİ',
+    desc: 'Dissosiyasyon nedir? Kendini dışarıdan izliyormuş hissi, gerçeklikten kopma ve bellek boşlukları.'
+  },
+  'hastalik-kaygisi': {
+    title: 'Hastalık Kaygısı (Hipokondriazis) Nedir? | PSİKİYATRİ',
+    desc: 'Hastalık kaygısı nedir? Tüm tetkikler temiz çıkmasına rağmen ciddi hastalık korkusu.'
+  },
+  'yeme-bozuklugu': {
+    title: 'Yeme Bozuklukları Nedir? Anoreksiya ve Bulimiya | PSİKİYATRİ',
+    desc: 'Yeme bozukluğu nedir? Aşırı kilo verme takıntısı, tıkınırcasına yeme ve çıkarma davranışları.'
+  },
+  bagimlilik: {
+    title: 'Bağımlılık Nedir? Alkol, Madde ve Davranışsal | PSİKİYATRİ',
+    desc: 'Bağımlılık nedir? Kontrol kaybı, tolerans gelişimi, yoksunluk belirtileri ve tedavi.'
+  },
+  'uzamis-yas': {
+    title: 'Uzamış (Komplike) Yas Nedir? | PSİKİYATRİ',
+    desc: 'Uzamış yas nedir? Sevilen birinin kaybı sonrası aylarca dinmeyen derin acı ve işlev kaybı.'
+  },
+  'intihar-dusuncesi': {
+    title: 'İntihar Düşüncesi ve Kriz Durumunda Ne Yapılmalı? | PSİKİYATRİ',
+    desc: 'Kendine zarar verme veya intihar düşüncesi acil destek hatları ve ailelerin yapması gerekenler.'
+  },
+  'duygudurum-dalgalanmasi': {
+    title: 'Duygudurum Dalgalanması Nedir? Neden Olur? | PSİKİYATRİ',
+    desc: 'Aşırı neşe ve öfkeden derin çökkünlüğe geçiş nedenleri ve bipolar değerlendirmesi.'
+  }
+};
+
 // Psychodynamic 20 Articles Titles Dictionary
 const PSYCHODYNAMIC_TITLES: Record<number, { title: string; concept: string; summary: string }> = {
   1: {
@@ -207,6 +306,12 @@ function resolveServerRoute(rawPath: string): ServerRouteState {
     if (second === 'hastalik' && segments[2]) {
       return { portal: 'patient', targetId: segments[2] };
     }
+    if (second === 'belirtiler' || second === 'yaygin-sikayetler') {
+      return {
+        portal: 'patient',
+        targetId: segments[2] ? `belirtiler/${segments[2]}` : 'belirtiler'
+      };
+    }
     const validBireyselSubpages = new Set(['hastaliklar', 'yaklasimlar-ve-bilgiler', 'terapiler', 'ilaclar-sss', 'acil-durumlar']);
     if (validBireyselSubpages.has(second)) {
       return { portal: 'patient', targetId: second };
@@ -384,6 +489,24 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestO
         canonicalUrl
       };
     }
+    if (route.targetId === 'belirtiler') {
+      return {
+        title: 'Yaygın Şikayetler & Durumlar (Mani, Psikoz, Halüsinasyon Nedir?) | PSİKİYATRİ',
+        description: 'Ailelerin sık aradığı psikiyatri kavramları: Mani nedir, psikoz nedir, halüsinasyon, hezeyan, panik atak, hipomani, anhedoni ve deliryum.',
+        canonicalUrl
+      };
+    }
+    if (route.targetId.startsWith('belirtiler/')) {
+      const symSlug = route.targetId.slice('belirtiler/'.length).toLowerCase();
+      const sym = SYMPTOM_SEO_TITLES[symSlug];
+      if (sym) {
+        return {
+          title: sym.title,
+          description: sym.desc,
+          canonicalUrl
+        };
+      }
+    }
 
     const key = route.targetId.toLowerCase();
     if (key === 'depression' || key === 'depresyon') {
@@ -550,20 +673,53 @@ async function startServer() {
     const reqOrigin = reqHost ? `${forwardedProto || req.protocol || 'https'}://${reqHost}` : undefined;
     const baseDomain = (EXPLICIT_DOMAIN || reqOrigin || PRODUCTION_DOMAIN).replace(/\/+$/, '');
     const robotsPath = path.resolve(__dirname, 'public/robots.txt');
-    if (fs.existsSync(robotsPath) && !reqOrigin) {
-      res.type('text/plain').sendFile(robotsPath);
+    if (fs.existsSync(robotsPath)) {
+      const content = fs.readFileSync(robotsPath, 'utf-8').replace(/https:\/\/psikiyatri\.io\/sitemap\.xml/g, `${baseDomain}/sitemap.xml`);
+      res.type('text/plain; charset=utf-8').send(content);
     } else {
-      res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${baseDomain}/sitemap.xml\n`);
+      res.type('text/plain; charset=utf-8').send(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${baseDomain}/sitemap.xml\n`);
     }
   });
 
-  // 2. Sitemap.xml explicit route
-  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+  // 2. Sitemap.xml explicit route (serves origin-matched sitemap for psikiyatri.io & trpsikiyatri.com)
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const reqHost = ((req.headers['x-forwarded-host'] as string) || req.get('host') || '').toLowerCase();
+    const secondaryPath = path.resolve(__dirname, 'public/sitemap-trpsikiyatri.xml');
     const sitemapPath = path.resolve(__dirname, 'public/sitemap.xml');
-    if (fs.existsSync(sitemapPath)) {
+    if (reqHost.includes('trpsikiyatri.com') && fs.existsSync(secondaryPath)) {
+      res.type('application/xml').sendFile(secondaryPath);
+    } else if (fs.existsSync(sitemapPath)) {
       res.type('application/xml').sendFile(sitemapPath);
     } else {
       res.status(404).send('Sitemap not found');
+    }
+  });
+
+  app.get('/sitemap-trpsikiyatri.xml', (_req: Request, res: Response) => {
+    const secondaryPath = path.resolve(__dirname, 'public/sitemap-trpsikiyatri.xml');
+    if (fs.existsSync(secondaryPath)) {
+      res.type('application/xml').sendFile(secondaryPath);
+    } else {
+      res.status(404).send('Sitemap not found');
+    }
+  });
+
+  // 2b. AI Discoverability llms.txt routes
+  app.get('/llms.txt', (_req: Request, res: Response) => {
+    const llmsPath = path.resolve(__dirname, 'public/llms.txt');
+    if (fs.existsSync(llmsPath)) {
+      res.type('text/plain; charset=utf-8').sendFile(llmsPath);
+    } else {
+      res.status(404).send('llms.txt not found');
+    }
+  });
+
+  app.get('/llms-full.txt', (_req: Request, res: Response) => {
+    const llmsFullPath = path.resolve(__dirname, 'public/llms-full.txt');
+    if (fs.existsSync(llmsFullPath)) {
+      res.type('text/plain; charset=utf-8').sendFile(llmsFullPath);
+    } else {
+      res.status(404).send('llms-full.txt not found');
     }
   });
 
