@@ -1006,7 +1006,7 @@ const seoRoutesPayload = {
   routes: indexableRoutesByPath,
   noIndexRoutes: noIndexRoutesByPath
 };
-fs.writeFileSync(path.resolve(PUBLIC_DIR, 'seo-routes.json'), JSON.stringify(seoRoutesPayload, null, 2), 'utf-8');
+fs.writeFileSync(path.resolve(PUBLIC_DIR, 'seo-routes.json'), JSON.stringify(seoRoutesPayload), 'utf-8');
 
 // 3. Emit Bilingual public/llms.txt & public/llms-full.txt
 const llmsTxt = `# TRPsikiyatri (psikiyatri.io) — Bilingual Scientific Psychiatry & Psychopharmacology Reference

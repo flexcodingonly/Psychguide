@@ -53,15 +53,21 @@ ErrorDocument 404 /404.html
   RewriteRule ^bireysel/hastalik/adhd/?$ /bireysel/hastalik/dehb [R=301,L]
   RewriteRule ^bireysel/hastalik/ptsd/?$ /bireysel/hastalik/tssb [R=301,L]
 
-  # Serve prerendered static route HTML directly without trailing-slash redirect hop
+  # 1. Always serve root homepage directly (fixes LiteSpeed/Apache 404 on /)
+  RewriteRule ^$ /index.html [L]
+
+  # 2. Serve existing static files directly (JS, CSS, images, sitemap.xml, robots.txt, llms.txt)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # 3. Serve prerendered static route HTML directly without trailing-slash redirect hop
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.+?)/?$ /$1/index.html [L]
 
-  # Serve existing static files directly
-  RewriteCond %{REQUEST_FILENAME} -f
-  RewriteRule ^ - [L]
+  # 4. Return 404 only for missing static asset files
+  RewriteRule \.(js|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|json|xml|txt)$ - [R=404,L]
 
-  # Return true HTTP 404 using prerendered 404.html (prevents Soft 404s)
-  RewriteRule ^ - [R=404,L]
+  # 5. SPA fallback so valid React routes and legacy Google links never trigger raw server 404
+  RewriteRule ^ /index.html [L]
 </IfModule>
