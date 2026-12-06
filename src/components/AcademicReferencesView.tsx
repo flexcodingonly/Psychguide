@@ -12,26 +12,27 @@ import { AcademicReference } from '../types';
 import { OfficialGuidelinesMatrix } from './OfficialGuidelinesMatrix';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
+import {
+  ACADEMIC_REFERENCES_DATA_EN,
+  REFERENCE_CATEGORY_EN
+} from '../i18n/enOfficialRegistryAndRefs';
 
 const EN_REF_CATEGORIES: Record<string, string> = {
   Hepsi: 'All',
-  'Klinik Psikofarmakoloji': 'Clinical Psychopharmacology',
-  'Kılavuz & Kanıta Dayalı Tedavi': 'Guidelines & Evidence-Based Care',
-  'Dönüm Noktası Klinik Çalışma': 'Landmark Clinical Trial',
-  'Tanısal Sınıflandırma': 'Diagnostic Classification',
-  'Psikodinamik & Psikoterapi': 'Psychodynamics & Psychotherapy'
+  ...REFERENCE_CATEGORY_EN
 };
 
 export const AcademicReferencesView: React.FC = () => {
   const { isEn } = useLanguage();
+  const references = isEn ? ACADEMIC_REFERENCES_DATA_EN : ACADEMIC_REFERENCES_DATA;
   const [viewMode, setViewMode] = useState<'guidelines_matrix' | 'textbooks'>('guidelines_matrix');
   const [categoryFilter, setCategoryFilter] = useState<string>('Hepsi');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const categories = ['Hepsi', ...Array.from(new Set(ACADEMIC_REFERENCES_DATA.map(r => r.category)))];
+  const categories = ['Hepsi', ...Array.from(new Set(references.map(r => r.category)))];
 
-  const filteredReferences = ACADEMIC_REFERENCES_DATA.filter(ref => {
+  const filteredReferences = references.filter(ref => {
     const matchesCategory = categoryFilter === 'Hepsi' || ref.category === categoryFilter;
     const matchesSearch =
       ref.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -42,7 +43,10 @@ export const AcademicReferencesView: React.FC = () => {
   });
 
   const handleCopyCitation = async (ref: AcademicReference) => {
-    const citation = `${ref.authors} (${ref.year}). ${ref.title}. ${ref.journalOrPublisher}. ${ref.doiOrLink || ''}\nNot: Birincil yayın ve güncel revizyonlar resmi yayıncı/DOI bağlantısından doğrulanmalıdır.`;
+    const note = isEn
+      ? 'Note: Verify primary publications and latest revisions via official publisher/DOI links.'
+      : 'Not: Birincil yayın ve güncel revizyonlar resmi yayıncı/DOI bağlantısından doğrulanmalıdır.';
+    const citation = `${ref.authors} (${ref.year}). ${ref.title}. ${ref.journalOrPublisher}. ${ref.doiOrLink || ''}\n${note}`;
     await copyToClipboard(citation);
     setCopiedId(ref.id);
     setTimeout(() => setCopiedId(null), 2000);

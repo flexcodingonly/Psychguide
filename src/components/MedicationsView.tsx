@@ -21,6 +21,7 @@ import { GeometricDiamondCornerOrnament, MedicalDiamondCluster } from './Medical
 import { MedicationClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContentMap';
+import { getLocalizedMedication, AFFINITY_EN_MAP } from '../i18n/enClinicalData';
 
 interface MedicationsViewProps {
   selectedMedicationId?: string;
@@ -33,7 +34,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
   bookmarkedIds = [],
   onToggleBookmark = (_id: string, _type?: string) => {}
 }) => {
-  const { isEn } = useLanguage();
+  const { isEn, lang } = useLanguage();
   const [activeMedId, setActiveMedId] = useState<string>(
     selectedMedicationId || MEDICATIONS_DATA[0]?.id || ''
   );
@@ -80,12 +81,12 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
   }, [searchQuery, selectedClass]);
 
   const activeMed = useMemo(() => {
-    return (
+    const found =
       MEDICATIONS_DATA.find((m) => m.id === activeMedId) ||
       filteredMeds[0] ||
-      MEDICATIONS_DATA[0]
-    );
-  }, [activeMedId, filteredMeds]);
+      MEDICATIONS_DATA[0];
+    return getLocalizedMedication(found, lang);
+  }, [activeMedId, filteredMeds, lang]);
 
   const isBookmarked = (bookmarkedIds || []).includes(activeMed.id);
 
@@ -414,15 +415,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                             rec.affinity === 'Orta' ? 'bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]' : 'bg-white text-[#566A77] border-[#D5DEE7]'
                           }`}>
                             {isEn
-                              ? (rec.affinity === 'Çok Yüksek'
-                                  ? 'Very High'
-                                  : rec.affinity === 'Yüksek'
-                                  ? 'High'
-                                  : rec.affinity === 'Orta'
-                                  ? 'Moderate'
-                                  : rec.affinity === 'Düşük'
-                                  ? 'Low'
-                                  : rec.affinity)
+                              ? (AFFINITY_EN_MAP[rec.affinity] || rec.affinity)
                               : rec.affinity}
                           </span>
                         </td>

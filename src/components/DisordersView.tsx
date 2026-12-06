@@ -22,6 +22,7 @@ import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
+import { getLocalizedDisorder } from '../i18n/enClinicalData';
 
 const EN_DISORDER_CATEGORIES: Record<string, string> = {
   Tümü: 'All',
@@ -52,7 +53,7 @@ export const DisordersView: React.FC<DisordersViewProps> = ({
   bookmarkedIds = [],
   onToggleBookmark = (_id: string, _type: 'disorder' | 'medication' | 'guideline') => {}
 }) => {
-  const { isEn } = useLanguage();
+  const { isEn, lang } = useLanguage();
   const [activeDisorderId, setActiveDisorderId] = useState<string>(
     selectedDisorderId || DISORDERS_DATA[0]?.id || ''
   );
@@ -136,12 +137,12 @@ export const DisordersView: React.FC<DisordersViewProps> = ({
   }, [filteredDisorders, isEn]);
 
   const activeDisorder = useMemo(() => {
-    return (
+    const found =
       DISORDERS_DATA.find((d) => d.id === activeDisorderId) ||
       filteredDisorders[0] ||
-      DISORDERS_DATA[0]
-    );
-  }, [activeDisorderId, filteredDisorders]);
+      DISORDERS_DATA[0];
+    return getLocalizedDisorder(found, lang);
+  }, [activeDisorderId, filteredDisorders, lang]);
 
   const handleCopyCriteria = async (disorder: Disorder) => {
     const title = getDisorderName(disorder);

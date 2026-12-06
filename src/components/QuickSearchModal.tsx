@@ -14,9 +14,11 @@ import {
 } from 'lucide-react';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
+import { CLINICAL_GUIDELINES_DATA_EN } from '../i18n/enGuidelinesData';
 import { SCALES_DATA } from '../data/scalesData';
 import { MEDICATIONS_DATA } from '../data/medicationsData';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
+import { EMERGENCY_TOPICS_DATA_EN } from '../i18n/enProtocolsPart1';
 import { COMMON_SYMPTOMS_DATA } from '../data/commonSymptomsData';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -30,6 +32,12 @@ import {
   ENGLISH_PSYCHODYNAMIC_ARTICLES,
   getEnglishSymptomView
 } from '../i18n/enContentMap';
+import { getSymptomSlug } from '../i18n/enSymptomsData';
+import {
+  INTERNAL_SEARCH_SYNONYM_MAP,
+  CONVERSATIONAL_QUERY_MAPPINGS
+} from '../i18n/seoKeywordRegistry';
+import { PSYCHODYNAMIC_TITLES } from '../utils/seoConfig';
 
 interface QuickSearchModalProps {
   isOpen: boolean;
@@ -61,7 +69,32 @@ function normalizeTurkish(str: string): string {
     .replace(/ı/g, 'i')
     .replace(/ö/g, 'o')
     .replace(/ç/g, 'c')
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
+}
+
+function buildExpandedQueries(normQuery: string): string[] {
+  if (!normQuery) return [];
+  const terms = new Set<string>([normQuery]);
+  const direct = INTERNAL_SEARCH_SYNONYM_MAP[normQuery];
+  if (direct) {
+    direct.forEach(t => terms.add(normalizeTurkish(t)));
+  }
+  const tokens = normQuery.split(' ').filter(t => t.length >= 3);
+  for (const tok of tokens) {
+    const mapped = INTERNAL_SEARCH_SYNONYM_MAP[tok];
+    if (mapped) {
+      mapped.forEach(t => terms.add(normalizeTurkish(t)));
+    }
+  }
+  return Array.from(terms).filter(Boolean);
+}
+
+function matchesAnyQuery(text: string, queries: string[]): boolean {
+  if (!text) return false;
+  const norm = normalizeTurkish(text);
+  return queries.some(q => norm.includes(q));
 }
 
 interface SearchResultItem {
@@ -104,26 +137,67 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   }, [isOpen, initialQuery]);
 
   const normQuery = useMemo(() => normalizeTurkish(query), [query]);
+  const expandedQueries = useMemo(() => buildExpandedQueries(normQuery), [normQuery]);
 
   // Comprehensive multi-domain bilingual search results
   const allResults = useMemo<SearchResultItem[]>(() => {
     if (!normQuery) return [];
 
     const items: SearchResultItem[] = [];
+    const seenIds = new Set<string>();
+
+    // -1. Conversational Natural-Language & Lay Distress Intent Mappings (Educational, non-diagnostic)
+    if (normQuery.length >= 3) {
+      CONVERSATIONAL_QUERY_MAPPINGS.forEach(mapping => {
+        const exprMatch = mapping.expressions.some(expr => {
+          const normExpr = normalizeTurkish(expr);
+          if (normExpr.includes(normQuery) || normQuery.includes(normExpr)) return true;
+          const queryWords = normQuery.split(' ').filter(w => w.length >= 3);
+          return queryWords.length >= 2 && queryWords.every(w => normExpr.includes(w));
+        });
+        if (exprMatch) {
+          const itemId = `conv-${mapping.id}`;
+          if (seenIds.has(itemId)) return;
+          seenIds.add(itemId);
+          items.push({
+            id: itemId,
+            category: 'concepts',
+            categoryLabel: isEn ? 'Guided Topic' : 'Eğitici Rehber',
+            title: isEn ? mapping.titleEn : mapping.titleTr,
+            subtitle: isEn
+              ? `${mapping.subtitleEn} · ${mapping.clinicalCautionEn}`
+              : `${mapping.subtitleTr} · ${mapping.clinicalCautionTr}`,
+            badge: isEn ? 'Guide' : 'Rehber',
+            icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
+            action: () => {
+              if (mapping.targetPortal === 'professional' && mapping.targetSection) {
+                onNavigate(mapping.targetSection, mapping.targetId);
+              } else if (onSwitchPortal) {
+                onSwitchPortal(mapping.targetPortal, mapping.targetSection, mapping.targetId);
+              } else {
+                onNavigate('disorders');
+              }
+              onClose();
+            }
+          });
+        }
+      });
+    }
 
     // 0. Symptoms & Psychiatry A-Z (lay synonyms, medical terms, syndromes)
     COMMON_SYMPTOMS_DATA.forEach(sym => {
       const symEn = getEnglishSymptomView(sym);
       const match =
-        normalizeTurkish(sym.label).includes(normQuery) ||
-        normalizeTurkish(sym.medicalTerm).includes(normQuery) ||
-        normalizeTurkish(sym.englishTerm).includes(normQuery) ||
-        normalizeTurkish(sym.category).includes(normQuery) ||
-        normalizeTurkish(symEn.label).includes(normQuery) ||
-        normalizeTurkish(symEn.categoryEn).includes(normQuery) ||
-        sym.laySynonyms.some(syn => normalizeTurkish(syn).includes(normQuery));
+        matchesAnyQuery(sym.label, expandedQueries) ||
+        matchesAnyQuery(sym.medicalTerm, expandedQueries) ||
+        matchesAnyQuery(sym.englishTerm, expandedQueries) ||
+        matchesAnyQuery(sym.category, expandedQueries) ||
+        matchesAnyQuery(symEn.label, expandedQueries) ||
+        matchesAnyQuery(symEn.categoryEn, expandedQueries) ||
+        sym.laySynonyms.some(syn => matchesAnyQuery(syn, expandedQueries));
 
       if (match) {
+        const localizedSlug = getSymptomSlug(sym, isEn ? 'en' : 'tr');
         items.push({
           id: `az-${sym.slug}`,
           category: 'concepts',
@@ -138,7 +212,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             if (onSwitchPortal) {
-              onSwitchPortal('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${sym.slug}`);
+              onSwitchPortal('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`);
             } else {
               onNavigate('disorders');
             }
@@ -152,11 +226,11 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     DISORDERS_DATA.forEach(d => {
       const enMeta = ENGLISH_DISORDER_NAMES[d.id];
       const match =
-        normalizeTurkish(d.name).includes(normQuery) ||
-        normalizeTurkish(d.category).includes(normQuery) ||
-        normalizeTurkish(d.dsmCode).includes(normQuery) ||
-        normalizeTurkish(d.summary).includes(normQuery) ||
-        (enMeta && (normalizeTurkish(enMeta.name).includes(normQuery) || normalizeTurkish(enMeta.category).includes(normQuery)));
+        matchesAnyQuery(d.name, expandedQueries) ||
+        matchesAnyQuery(d.category, expandedQueries) ||
+        matchesAnyQuery(d.dsmCode, expandedQueries) ||
+        matchesAnyQuery(d.summary, expandedQueries) ||
+        (enMeta && (matchesAnyQuery(enMeta.name, expandedQueries) || matchesAnyQuery(enMeta.category, expandedQueries)));
 
       if (match) {
         items.push({
@@ -183,12 +257,12 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       const enName = ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName;
       const enClass = ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass;
       const match =
-        normalizeTurkish(m.genericName).includes(normQuery) ||
-        normalizeTurkish(enName).includes(normQuery) ||
-        normalizeTurkish(brandStr).includes(normQuery) ||
-        normalizeTurkish(m.drugClass).includes(normQuery) ||
-        normalizeTurkish(enClass).includes(normQuery) ||
-        m.indications.some(ind => normalizeTurkish(ind).includes(normQuery));
+        matchesAnyQuery(m.genericName, expandedQueries) ||
+        matchesAnyQuery(enName, expandedQueries) ||
+        matchesAnyQuery(brandStr, expandedQueries) ||
+        matchesAnyQuery(m.drugClass, expandedQueries) ||
+        matchesAnyQuery(enClass, expandedQueries) ||
+        m.indications.some(ind => matchesAnyQuery(ind, expandedQueries));
 
       if (match) {
         items.push({
@@ -219,11 +293,11 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     SCALES_DATA.forEach(s => {
       const enTitle = ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name;
       const match =
-        normalizeTurkish(s.code).includes(normQuery) ||
-        normalizeTurkish(s.name).includes(normQuery) ||
-        normalizeTurkish(enTitle).includes(normQuery) ||
-        normalizeTurkish(s.targetCondition).includes(normQuery) ||
-        normalizeTurkish(s.category).includes(normQuery);
+        matchesAnyQuery(s.code, expandedQueries) ||
+        matchesAnyQuery(s.name, expandedQueries) ||
+        matchesAnyQuery(enTitle, expandedQueries) ||
+        matchesAnyQuery(s.targetCondition, expandedQueries) ||
+        matchesAnyQuery(s.category, expandedQueries);
 
       if (match) {
         items.push({
@@ -394,7 +468,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     });
 
     // 5. Emergency Protocols
-    EMERGENCY_TOPICS_DATA.forEach(e => {
+    const emergencyList = isEn ? EMERGENCY_TOPICS_DATA_EN : EMERGENCY_TOPICS_DATA;
+    emergencyList.forEach(e => {
       const enEm = ENGLISH_EMERGENCY_META[e.id];
       const match =
         normalizeTurkish(e.title).includes(normQuery) ||
@@ -407,8 +482,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           id: `emergency-${e.id}`,
           category: 'emergency',
           categoryLabel: isEn ? 'Emergency Protocol' : 'Acil Protokol',
-          title: isEn && enEm ? enEm.title : e.title,
-          subtitle: isEn && enEm ? enEm.desc : `${e.category} · ${(e.quickSummary || '').slice(0, 80)}...`,
+          title: e.title,
+          subtitle: isEn ? (e.quickSummary || enEm?.desc || '').slice(0, 90) : `${e.category} · ${(e.quickSummary || '').slice(0, 80)}...`,
           badge: isEn ? '988 / 112' : '112 / Acil',
           icon: <Flame className="w-4 h-4 text-[#8c2d29]" />,
           action: () => {
@@ -420,7 +495,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     });
 
     // 6. Guidelines
-    CLINICAL_GUIDELINES_DATA.forEach(g => {
+    const guidelinesList = isEn ? CLINICAL_GUIDELINES_DATA_EN : CLINICAL_GUIDELINES_DATA;
+    guidelinesList.forEach(g => {
       const match =
         normalizeTurkish(g.title).includes(normQuery) ||
         normalizeTurkish(g.category).includes(normQuery) ||
@@ -444,40 +520,31 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
-    // 7. Psychodynamic Concepts
-    const psychConcepts = [
-      { id: '1', title: 'Bilinçdışı ve Buzdağı Metaforu', cat: 'İç Dünya & Ego' },
-      { id: '2', title: 'Çocukluk Şablonları & Bağlanma', cat: 'Gelişim & Ebeveynlik' },
-      { id: '3', title: 'Bölme (Splitting) Savunması', cat: 'Savunma Mekanizmaları' },
-      { id: '4', title: 'Yansıtma (Projeksiyon)', cat: 'Savunma Mekanizmaları' },
-      { id: '5', title: 'Yansıtmalı Özdeşim (Melanie Klein)', cat: 'Savunma Mekanizmaları' },
-      { id: '6', title: 'Yer Değiştirme (Displacement)', cat: 'Savunma Mekanizmaları' },
-      { id: '7', title: 'Yüceltme (Sublimasyon - Olgun Savunma)', cat: 'Savunma Mekanizmaları' }
-    ];
-
-    psychConcepts.forEach(p => {
-      const enArticle = ENGLISH_PSYCHODYNAMIC_ARTICLES[Number(p.id)];
+    // 7. Psychodynamic Concepts (All 20 articles)
+    Object.entries(PSYCHODYNAMIC_TITLES).forEach(([idStr, p]) => {
+      const enArticle = ENGLISH_PSYCHODYNAMIC_ARTICLES[Number(idStr)];
       const match =
-        normalizeTurkish(p.title).includes(normQuery) ||
-        normalizeTurkish(p.cat).includes(normQuery) ||
+        matchesAnyQuery(p.title, expandedQueries) ||
+        matchesAnyQuery(p.concept, expandedQueries) ||
+        matchesAnyQuery(p.summary, expandedQueries) ||
         (enArticle &&
-          (normalizeTurkish(enArticle.title).includes(normQuery) ||
-            normalizeTurkish(enArticle.concept).includes(normQuery) ||
-            normalizeTurkish(enArticle.categoryLabel).includes(normQuery)));
+          (matchesAnyQuery(enArticle.title, expandedQueries) ||
+            matchesAnyQuery(enArticle.concept, expandedQueries) ||
+            matchesAnyQuery(enArticle.categoryLabel, expandedQueries)));
 
       if (match) {
         items.push({
-          id: `psych-${p.id}`,
+          id: `psych-${idStr}`,
           category: 'psychodynamic',
           categoryLabel: isEn ? 'Psychodynamic' : 'Psikodinamik',
           title: isEn && enArticle ? enArticle.title : p.title,
           subtitle: isEn && enArticle
             ? `${enArticle.categoryLabel} · ${enArticle.concept}`
-            : `${p.cat} · Kuramsal ve Pratik Psikanalitik İçgörü`,
+            : `${p.concept} · ${p.summary.slice(0, 75)}...`,
           badge: isEn ? 'Psychodynamic' : 'Psikodinamik',
           icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
-            if (onSwitchPortal) onSwitchPortal('psychodynamic', undefined, p.id);
+            if (onSwitchPortal) onSwitchPortal('psychodynamic', undefined, idStr);
             onClose();
           }
         });
@@ -485,7 +552,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     });
 
     return items;
-  }, [normQuery, onNavigate, onSwitchPortal, onClose, isEn]);
+  }, [normQuery, expandedQueries, onNavigate, onSwitchPortal, onClose, isEn]);
 
   // Filtered by selected category tab
   const filteredResults = useMemo(() => {

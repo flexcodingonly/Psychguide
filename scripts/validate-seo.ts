@@ -1,0 +1,422 @@
+// scripts/validate-seo.ts
+// Automated SEO Regression & Verification Suite for TRPsikiyatri (psikiyatri.io)
+// Validates bilingual routes, metadata uniqueness, canonical/hreflang reciprocity,
+// sitemap integrity, noindex exclusions, JSON-LD parsing, prerendered HTML, and dist-cpanel sync.
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { DISORDERS_DATA } from '../src/data/disordersData';
+import { MEDICATIONS_DATA } from '../src/data/medicationsData';
+import { SCALES_DATA } from '../src/data/scalesData';
+import { COMMON_SYMPTOMS_DATA } from '../src/data/commonSymptomsData';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+const PUBLIC_DIR = path.resolve(ROOT, 'public');
+const DIST_DIR = path.resolve(ROOT, 'dist');
+const CPANEL_DIR = path.resolve(ROOT, 'dist-cpanel');
+
+interface SerializedSeoRoute {
+  path: string;
+  lang: 'tr' | 'en';
+  cluster: string;
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogType: string;
+  ogLocale: 'tr_TR' | 'en_US';
+  noIndex: boolean;
+  alternateUrls: { tr: string; en: string; xDefault: string };
+  h1: string;
+  lead: string;
+  relatedLinks: Array<{ label: string; href: string }>;
+  jsonLd?: Record<string, unknown>;
+}
+
+interface SeoRoutesPayload {
+  generatedAt: string;
+  primaryDomain: string;
+  counts: Record<string, number>;
+  routes: Record<string, SerializedSeoRoute>;
+  noIndexRoutes: Record<string, SerializedSeoRoute>;
+}
+
+interface CheckResult {
+  id: string;
+  name: string;
+  status: 'PASS' | 'WARN' | 'FAIL';
+  details: string;
+}
+
+const results: CheckResult[] = [];
+
+function record(id: string, name: string, passed: boolean, details: string, warnOnly = false) {
+  results.push({
+    id,
+    name,
+    status: passed ? 'PASS' : warnOnly ? 'WARN' : 'FAIL',
+    details
+  });
+}
+
+const seoRoutesPath = path.resolve(PUBLIC_DIR, 'seo-routes.json');
+if (!fs.existsSync(seoRoutesPath)) {
+  console.error('Missing public/seo-routes.json. Run `npm run seo:generate` first.');
+  process.exit(1);
+}
+
+const payload = JSON.parse(fs.readFileSync(seoRoutesPath, 'utf-8')) as SeoRoutesPayload;
+const routes = Object.values(payload.routes);
+const noIndexRoutes = Object.values(payload.noIndexRoutes);
+const validPaths = new Set<string>([
+  ...Object.keys(payload.routes),
+  ...Object.keys(payload.noIndexRoutes)
+]);
+
+// 1. Exact Homepage Titles & Brand Authority
+const trHome = payload.routes['/'];
+const enHome = payload.routes['/en'];
+const expectedTrHomeTitle = 'TRPsikiyatri | Psikiyatri, Ruh Sağlığı ve Klinik Rehber';
+const expectedEnHomeTitle = 'TRPsikiyatri | Psychiatry & Psychopharmacology Reference';
+record(
+  'CHK-01',
+  'Homepage Exact Titles (TR & EN)',
+  trHome?.title === expectedTrHomeTitle && enHome?.title === expectedEnHomeTitle,
+  `TR="${trHome?.title}" | EN="${enHome?.title}"`
+);
+
+// 2. Missing or Duplicate Titles / Descriptions across indexable routes
+const titleMap = new Map<string, string[]>();
+const descMap = new Map<string, string[]>();
+const legacyBrandTitles: string[] = [];
+const emptyMetaRoutes: string[] = [];
+
+for (const r of routes) {
+  if (!r.title?.trim() || !r.description?.trim()) {
+    emptyMetaRoutes.push(r.path);
+  }
+  if (/\|\s*(PSİKİYATRİ|PSYCHIATRY)\s*$/i.test(r.title)) {
+    legacyBrandTitles.push(`${r.path} -> ${r.title}`);
+  }
+  titleMap.set(r.title, [...(titleMap.get(r.title) || []), r.path]);
+  descMap.set(r.description, [...(descMap.get(r.description) || []), r.path]);
+}
+
+const dupTitles = [...titleMap.entries()].filter(([, paths]) => paths.length > 1);
+const dupDescs = [...descMap.entries()].filter(([, paths]) => paths.length > 1);
+
+record(
+  'CHK-02',
+  'Unique Titles & Descriptions Across All Indexable Routes',
+  emptyMetaRoutes.length === 0 && dupTitles.length === 0 && dupDescs.length === 0,
+  `Checked ${routes.length} routes: empty=${emptyMetaRoutes.length}, duplicateTitles=${dupTitles.length}${
+    dupTitles.length ? ` (${dupTitles.slice(0, 3).map(d => d[1].join(' & ')).join('; ')})` : ''
+  }, duplicateDescriptions=${dupDescs.length}${
+    dupDescs.length ? ` (${dupDescs.slice(0, 3).map(d => d[1].join(' & ')).join('; ')})` : ''
+  }`
+);
+
+record(
+  'CHK-03',
+  'Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes)',
+  legacyBrandTitles.length === 0,
+  legacyBrandTitles.length === 0
+    ? `All ${routes.length} indexable titles use TRPsikiyatri branding.`
+    : `Legacy suffixes found: ${legacyBrandTitles.slice(0, 5).join(', ')}`
+);
+
+// 3. Canonical Self-Reference & Reciprocal Hreflang Symmetry
+const canonicalErrors: string[] = [];
+const hreflangErrors: string[] = [];
+
+for (const r of routes) {
+  const expectedCanonical = `${payload.primaryDomain}${r.path === '/' ? '/' : r.path}`;
+  if (r.canonicalUrl !== expectedCanonical) {
+    canonicalErrors.push(`${r.path}: expected ${expectedCanonical}, got ${r.canonicalUrl}`);
+  }
+
+  const trAltPath = r.alternateUrls.tr.replace(payload.primaryDomain, '') || '/';
+  const enAltPath = r.alternateUrls.en.replace(payload.primaryDomain, '') || '/en';
+  const trPeer = payload.routes[trAltPath];
+  const enPeer = payload.routes[enAltPath];
+
+  if (!trPeer || !enPeer) {
+    hreflangErrors.push(`${r.path}: missing peer (tr=${trAltPath}, en=${enAltPath})`);
+  } else if (
+    trPeer.alternateUrls.en !== r.alternateUrls.en ||
+    enPeer.alternateUrls.tr !== r.alternateUrls.tr ||
+    r.alternateUrls.xDefault !== r.alternateUrls.tr
+  ) {
+    hreflangErrors.push(`${r.path}: non-reciprocal hreflang pair`);
+  }
+}
+
+record(
+  'CHK-04',
+  'Self-Referencing Canonical URLs (https://psikiyatri.io)',
+  canonicalErrors.length === 0,
+  canonicalErrors.length === 0
+    ? `All ${routes.length} routes emit valid self-referencing canonicals.`
+    : `${canonicalErrors.length} errors (first: ${canonicalErrors[0]})`
+);
+
+record(
+  'CHK-05',
+  'Reciprocal Bilingual Hreflang (TR <-> EN + x-default)',
+  hreflangErrors.length === 0,
+  hreflangErrors.length === 0
+    ? `All ${routes.length} routes have 100% symmetric TR <-> EN reciprocal hreflang pairs.`
+    : `${hreflangErrors.length} errors (first: ${hreflangErrors[0]})`
+);
+
+// 4. Sitemap Coverage & Strict Exclusion of Disabled Scales / Draft Pages
+const sitemapXml = fs.readFileSync(path.resolve(PUBLIC_DIR, 'sitemap.xml'), 'utf-8');
+const sitemapTrXml = fs.readFileSync(path.resolve(PUBLIC_DIR, 'sitemap-tr.xml'), 'utf-8');
+const sitemapEnXml = fs.readFileSync(path.resolve(PUBLIC_DIR, 'sitemap-en.xml'), 'utf-8');
+
+const locRegex = /<loc>(.*?)<\/loc>/g;
+const extractLocs = (xml: string): string[] => {
+  const out: string[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = locRegex.exec(xml)) !== null) out.push(m[1]);
+  return out;
+};
+
+const allLocs = extractLocs(sitemapXml);
+const trLocs = extractLocs(sitemapTrXml);
+const enLocs = extractLocs(sitemapEnXml);
+const allLocSet = new Set(allLocs);
+
+const missingFromSitemap = routes.filter(r => !allLocSet.has(r.canonicalUrl));
+const leakedNoIndex = noIndexRoutes.filter(r => allLocSet.has(r.canonicalUrl));
+const hasXhtmlLinks = sitemapXml.includes('xhtml:link rel="alternate" hreflang="en"');
+
+record(
+  'CHK-06',
+  'Bilingual Sitemap Coverage & Hreflang Annotations',
+  missingFromSitemap.length === 0 && trLocs.length + enLocs.length === allLocs.length && hasXhtmlLinks,
+  `sitemap.xml=${allLocs.length} URLs (sitemap-tr.xml=${trLocs.length}, sitemap-en.xml=${enLocs.length}), missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
+);
+
+record(
+  'CHK-07',
+  'Zero Draft Patient Guides or Disabled Scales in Sitemaps',
+  leakedNoIndex.length === 0,
+  leakedNoIndex.length === 0
+    ? `Verified all ${noIndexRoutes.length} draft/disabled-scale routes are excluded from sitemaps.`
+    : `Leaked noIndex URLs: ${leakedNoIndex.slice(0, 5).map(r => r.path).join(', ')}`
+);
+
+// 5. Internal Link Integrity in Prerendered Snapshots
+const brokenInternalLinks: string[] = [];
+for (const r of routes) {
+  for (const link of r.relatedLinks || []) {
+    const cleanHref = link.href.split('?')[0].split('#')[0];
+    if (cleanHref.startsWith('/') && !validPaths.has(cleanHref)) {
+      brokenInternalLinks.push(`${r.path} -> ${cleanHref}`);
+    }
+  }
+}
+
+record(
+  'CHK-08',
+  'Internal Related-Link Integrity (Zero Broken Internal Targets)',
+  brokenInternalLinks.length === 0,
+  brokenInternalLinks.length === 0
+    ? `All prerendered related links across ${routes.length} routes resolve to valid paths.`
+    : `${brokenInternalLinks.length} broken links (first: ${brokenInternalLinks[0]})`
+);
+
+// 6. Prerendered Static HTML Verification (dist/ & dist-cpanel/)
+const distExists = fs.existsSync(DIST_DIR);
+const cpanelExists = fs.existsSync(CPANEL_DIR);
+let missingPrerenderFiles = 0;
+let invalidJsonLdFiles = 0;
+let langMismatchFiles = 0;
+let noIndexHtmlErrors = 0;
+
+if (distExists) {
+  for (const r of routes) {
+    const htmlPath =
+      r.path === '/' ? path.resolve(DIST_DIR, 'index.html') : path.resolve(DIST_DIR, r.path.replace(/^\/+/, ''), 'index.html');
+    if (!fs.existsSync(htmlPath)) {
+      missingPrerenderFiles++;
+      continue;
+    }
+    const html = fs.readFileSync(htmlPath, 'utf-8');
+    if (!html.includes(`<html lang="${r.lang}"`)) {
+      langMismatchFiles++;
+    }
+    const jsonLdMatch = html.match(/<script\s+id=["']static-seo-jsonld["']\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
+    if (!jsonLdMatch) {
+      invalidJsonLdFiles++;
+    } else {
+      try {
+        const parsed = JSON.parse(jsonLdMatch[1]);
+        if (!parsed['@context'] || !Array.isArray(parsed['@graph'])) {
+          invalidJsonLdFiles++;
+        }
+      } catch {
+        invalidJsonLdFiles++;
+      }
+    }
+  }
+
+  for (const r of noIndexRoutes) {
+    const htmlPath = path.resolve(DIST_DIR, r.path.replace(/^\/+/, ''), 'index.html');
+    if (!fs.existsSync(htmlPath)) {
+      noIndexHtmlErrors++;
+      continue;
+    }
+    const html = fs.readFileSync(htmlPath, 'utf-8');
+    if (!html.includes('content="noindex, follow"')) {
+      noIndexHtmlErrors++;
+    }
+  }
+}
+
+record(
+  'CHK-09',
+  'Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD',
+  distExists && missingPrerenderFiles === 0 && invalidJsonLdFiles === 0 && langMismatchFiles === 0,
+  distExists
+    ? `Verified ${routes.length} static HTML files in dist/: missing=${missingPrerenderFiles}, invalidJsonLd=${invalidJsonLdFiles}, langMismatch=${langMismatchFiles}`
+    : 'dist/ directory not built yet.'
+);
+
+record(
+  'CHK-10',
+  'Noindex Directives on Draft Guides, Disabled Scales & 404.html',
+  distExists &&
+    noIndexHtmlErrors === 0 &&
+    fs.existsSync(path.resolve(DIST_DIR, '404.html')) &&
+    fs.readFileSync(path.resolve(DIST_DIR, '404.html'), 'utf-8').includes('content="noindex, follow"'),
+  `noIndexRouteErrors=${noIndexHtmlErrors}, dist/404.html exists & noindex=${
+    fs.existsSync(path.resolve(DIST_DIR, '404.html')) &&
+    fs.readFileSync(path.resolve(DIST_DIR, '404.html'), 'utf-8').includes('content="noindex, follow"')
+  }`
+);
+
+// 7. Key Pillar Pages Presence (TR & EN)
+const requiredPillars = [
+  '/bireysel/belirtiler/psikiyatri-nedir',
+  '/bireysel/belirtiler/psikiyatrist-nedir',
+  '/bireysel/belirtiler/psikiyatrist-psikolog-farki',
+  '/bireysel/belirtiler/psikiyatri-neye-bakar',
+  '/en/everyone/symptoms/what-is-psychiatry',
+  '/en/everyone/symptoms/what-is-a-psychiatrist',
+  '/en/everyone/symptoms/psychiatrist-vs-psychologist',
+  '/en/everyone/symptoms/what-does-psychiatry-treat'
+];
+const missingPillars = requiredPillars.filter(p => !payload.routes[p]);
+record(
+  'CHK-11',
+  '4 Core Psychiatry Pillar Pages Present in Both TR & EN',
+  missingPillars.length === 0,
+  missingPillars.length === 0
+    ? `All 8 bilingual pillar routes present and indexable.`
+    : `Missing: ${missingPillars.join(', ')}`
+);
+
+// 8. Synchronization Between public/, dist/, and dist-cpanel/
+const syncFiles = [
+  'sitemap.xml',
+  'sitemap-tr.xml',
+  'sitemap-en.xml',
+  'robots.txt',
+  'llms.txt',
+  'llms-full.txt',
+  '.htaccess'
+];
+const syncMismatches: string[] = [];
+if (distExists && cpanelExists) {
+  for (const f of syncFiles) {
+    const pubPath = path.resolve(PUBLIC_DIR, f);
+    const distPath = path.resolve(DIST_DIR, f);
+    const cpanelPath = path.resolve(CPANEL_DIR, f);
+    if (!fs.existsSync(pubPath) || !fs.existsSync(distPath) || !fs.existsSync(cpanelPath)) {
+      syncMismatches.push(`${f} (missing in one of public/dist/dist-cpanel)`);
+      continue;
+    }
+    const pubBuf = fs.readFileSync(pubPath);
+    const distBuf = fs.readFileSync(distPath);
+    const cpanelBuf = fs.readFileSync(cpanelPath);
+    if (!pubBuf.equals(distBuf) || !pubBuf.equals(cpanelBuf)) {
+      syncMismatches.push(`${f} (content mismatch)`);
+    }
+  }
+}
+record(
+  'CHK-12',
+  'Deployment Artifact Synchronization (public/ == dist/ == dist-cpanel/)',
+  distExists && cpanelExists && syncMismatches.length === 0,
+  syncMismatches.length === 0 && distExists && cpanelExists
+    ? `All ${syncFiles.length} SEO & Apache files match byte-for-byte across public/, dist/, and dist-cpanel/.`
+    : `Mismatches: ${syncMismatches.join(', ') || 'dist/dist-cpanel missing'}`
+);
+
+// 9. Required Root Deliverables & Clinical Reference Coverage
+const requiredDeliverables = ['SEO_KEYWORD_REGISTRY.json', 'SEO_CONTENT_MAP.json'];
+const missingDeliverables = requiredDeliverables.filter(f => !fs.existsSync(path.resolve(ROOT, f)));
+const activeScalesCount = SCALES_DATA.filter(s => s.scoringEnabled !== false).length;
+const disabledScalesCount = SCALES_DATA.filter(s => s.scoringEnabled === false).length;
+const disordersWithRefs = DISORDERS_DATA.filter(d => (d.references || []).length > 0).length;
+const medsWithRefs = MEDICATIONS_DATA.filter(m => (m.references || []).length > 0).length;
+
+record(
+  'CHK-13',
+  'SEO Deliverables & Clinical Data Integrity',
+  missingDeliverables.length === 0 && disordersWithRefs === DISORDERS_DATA.length,
+  `Deliverables missing=${missingDeliverables.length}; Disorders with refs=${disordersWithRefs}/${DISORDERS_DATA.length}; Medications with refs=${medsWithRefs}/${MEDICATIONS_DATA.length}; A-Z terms=${COMMON_SYMPTOMS_DATA.length}; Active scales=${activeScalesCount} (disabled=${disabledScalesCount})`
+);
+
+// Write SEO_VALIDATION_REPORT.md
+const passedCount = results.filter(r => r.status === 'PASS').length;
+const failedCount = results.filter(r => r.status === 'FAIL').length;
+const warnCount = results.filter(r => r.status === 'WARN').length;
+
+const reportMd = `# TRPsikiyatri — Automated SEO Validation Report
+
+- **Generated:** ${new Date().toISOString()}
+- **Primary Canonical Domain:** \`${payload.primaryDomain}\`
+- **Summary:** **${passedCount} PASS** · **${warnCount} WARN** · **${failedCount} FAIL** (${results.length} total checks)
+
+## Verified Indexable & Excluded Route Counts
+| Metric | Count |
+| --- | ---: |
+| Total Indexable URLs (\`sitemap.xml\`) | ${allLocs.length} |
+| Turkish Indexable URLs (\`sitemap-tr.xml\`) | ${trLocs.length} |
+| English Indexable URLs (\`sitemap-en.xml\`) | ${enLocs.length} |
+| Excluded \`noindex, follow\` Routes (Draft Guides + Reference-Only Scales) | ${noIndexRoutes.length} |
+| Clinical Disorders (DSM-5-TR / ICD-11) | ${DISORDERS_DATA.length} |
+| Psychotropic Medication Monographs | ${MEDICATIONS_DATA.length} |
+| Psychiatry A–Z Entries (incl. 4 Pillar Pages) | ${COMMON_SYMPTOMS_DATA.length} |
+| Interactive Validated Scales (Indexable) | ${activeScalesCount} |
+| Reference-Only Scales (\`scoringEnabled: false\`, \`noindex\`) | ${disabledScalesCount} |
+
+## Validation Suite Results
+| Check ID | Verification Check | Status | Measured Result |
+| --- | --- | :---: | --- |
+${results.map(r => `| ${r.id} | ${r.name} | **${r.status}** | ${r.details.replace(/\|/g, '\\|')} |`).join('\n')}
+
+## Re-Running This Verification Suite
+\`\`\`bash
+npm run build:cpanel
+# or standalone after build:
+npm run seo:validate
+\`\`\`
+`;
+
+fs.writeFileSync(path.resolve(ROOT, 'SEO_VALIDATION_REPORT.md'), reportMd, 'utf-8');
+
+for (const r of results) {
+  const icon = r.status === 'PASS' ? '✓' : r.status === 'WARN' ? '!' : '✗';
+  console.log(`  [${icon}] ${r.id} ${r.name}: ${r.details}`);
+}
+console.log(`\n[SEO Validator] Wrote SEO_VALIDATION_REPORT.md (${passedCount}/${results.length} PASS, ${failedCount} FAIL).`);
+
+if (failedCount > 0) {
+  process.exit(1);
+}

@@ -47,7 +47,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D Drug Interactions',
     badge: 'CYP & QTc',
     caption: 'Explore Lithium, Clozapine, SSRI/MAOI, and QT-prolonging mechanisms across a 3D interaction graph.',
-    seoTitle: '3D Drug Interaction Network | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D Drug Interaction Network | Experimental Lab | TRPsikiyatri',
     seoDesc: 'Explore Lithium, Clozapine, CYP450, and QTc psychotropic drug interactions in an interactive 3D network.'
   },
   {
@@ -57,7 +57,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D Synapse & Receptors',
     badge: '5-HT · D2 · GABA',
     caption: 'Interactive 3D synaptic cleft demonstrating SERT blockade, D2/5-HT2A occupancy, and GABA-A modulation.',
-    seoTitle: '3D Synaptic Receptor Laboratory | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D Synaptic Receptor Laboratory | Experimental Lab | TRPsikiyatri',
     seoDesc: 'Visualize SERT, 5-HT2A, D2, and GABA-A receptor pharmacology with an interactive 3D synapse simulation.'
   },
   {
@@ -67,7 +67,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D Pharmacokinetics',
     badge: 'Cmax · Css',
     caption: 'Simulate dose, half-life (t1/2), and hepatic/renal clearance effects on steady-state therapeutic windows.',
-    seoTitle: '3D Pharmacokinetics & Steady State | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D Pharmacokinetics & Steady State | Experimental Lab | TRPsikiyatri',
     seoDesc: '3D model illustrating how dosing interval, half-life, and clearance shape plasma levels and therapeutic windows.'
   },
   {
@@ -77,7 +77,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D Brain Circuits',
     badge: 'dlPFC · CSTC',
     caption: 'Visualize prefrontal cortex, amygdala, hippocampus, and CSTC loops across mood, anxiety, and OCD models.',
-    seoTitle: '3D Brain Circuits & Limbic Atlas | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D Brain Circuits & Limbic Atlas | Experimental Lab | TRPsikiyatri',
     seoDesc: 'Explore 3D neural circuit models of prefrontal cortex, amygdala, hippocampus, and CSTC pathways.'
   },
   {
@@ -87,7 +87,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D Sleep Architecture',
     badge: 'REM · N3 · SCN',
     caption: 'Observe REM/N3 sleep cycles, suprachiasmatic circadian timing, caffeine load, and blue light exposure.',
-    seoTitle: '3D Sleep Architecture & Circadian Rhythm | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D Sleep Architecture & Circadian Rhythm | Experimental Lab | TRPsikiyatri',
     seoDesc: 'Interactive 3D hypnogram demonstrating REM/N3 stages, circadian clock dynamics, and blue light effects.'
   },
   {
@@ -97,7 +97,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D HPA Axis & Stress',
     badge: 'CRH · Cortisol',
     caption: 'Follow hypothalamus-pituitary-adrenal cortisol feedback and hippocampal neuroplasticity under chronic stress.',
-    seoTitle: '3D HPA Axis & Cortisol Loop | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D HPA Axis & Cortisol Loop | Experimental Lab | TRPsikiyatri',
     seoDesc: '3D simulation of CRH, ACTH, and cortisol feedback regulation under acute and chronic stress load.'
   },
   {
@@ -107,7 +107,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D Autonomic & Vagus',
     badge: 'HRV · Paced Breathing',
     caption: 'Real-time sympathetic alarm vs. parasympathetic vagal regulation during panic and paced 4-6 breathing.',
-    seoTitle: '3D Autonomic Nervous System & Vagus | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D Autonomic Nervous System & Vagus | Experimental Lab | TRPsikiyatri',
     seoDesc: '3D interaction of sympathetic hyperarousal and vagal tone on heart rate and heart rate variability (HRV).'
   },
   {
@@ -117,7 +117,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D rTMS / tDCS / ECT',
     badge: 'dlPFC · Coil',
     caption: 'Visualize magnetic field geometry, cortical current spread, and seizure threshold models in neuromodulation.',
-    seoTitle: '3D rTMS, tDCS & ECT Laboratory | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D rTMS, tDCS & ECT Laboratory | Experimental Lab | TRPsikiyatri',
     seoDesc: '3D cortical visualization of magnetic coil geometry and neuromodulation mechanisms.'
   },
   {
@@ -127,7 +127,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D Mind & Diagnostic Map',
     badge: '40+ Nodes',
     caption: 'Three-layer orbital map linking clinical diagnoses, neurobiologic/psychodynamic cores, and first-line care.',
-    seoTitle: '3D Psychiatric Mind & Diagnostic Map | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D Psychiatric Mind & Diagnostic Map | Experimental Lab | TRPsikiyatri',
     seoDesc: 'Three-layer 3D constellation connecting psychiatric diagnoses, biological/psychodynamic cores, and treatments.'
   },
   {
@@ -137,7 +137,7 @@ export const ENGLISH_EXPERIMENTAL_META: EnglishExperimentalMeta[] = [
     label: '3D Ego Defenses',
     badge: 'Id · Ego · Shield',
     caption: 'Conceptual psychodynamic model of immature, neurotic, and mature ego shields modulating conflict pressure.',
-    seoTitle: '3D Ego Defense Mechanisms | Experimental Lab | PSYCHIATRY',
+    seoTitle: '3D Ego Defense Mechanisms | Experimental Lab | TRPsikiyatri',
     seoDesc: 'Interactive 3D conceptual model of ego defense layers mediating internal conflict and reality adaptation.'
   }
 ];
@@ -1797,41 +1797,41 @@ export const ENGLISH_SPECIAL_AREA_META: Record<string, { title: string; desc: st
 export const ENGLISH_SCALE_TITLES: Record<string, string> = {
   bfcrs: 'Bush-Francis Catatonia Rating Scale (BFCRS)',
   cgi: 'Clinical Global Impression (CGI)',
-  ddo: 'Dizziness & Discontinuation / Dyskinesia Observation',
-  hado: 'Hamilton Anxiety & Depression Screening Overview',
+  ddo: 'Delirium Rating Scale-Revised-98 (DRS-R-98)',
+  hado: 'Hospital Anxiety and Depression Scale (HADS)',
   scl90: 'Symptom Checklist-90-Revised (SCL-90-R)',
   mmse: 'Mini-Mental State Examination (MMSE)',
-  bss: 'Beck Scale for Suicide Ideation (BSS)',
-  edsdo: 'Epworth / Sleepiness Screening Scale',
-  gds30: 'Geriatric Depression Scale (GDS-30)',
-  hamd: 'Hamilton Depression Rating Scale (HAM-D)',
+  bss: 'Beck Scale for Suicide Ideation (BSS / BSSI)',
+  edsdo: 'Edinburgh Postnatal Depression Scale (EPDS)',
+  gds30: 'Geriatric Depression Scale (GDS-30 / GDS-15)',
+  hamd: 'Hamilton Depression Rating Scale (HAM-D-17)',
   phq9: 'Patient Health Questionnaire-9 (PHQ-9)',
   madrs: 'Montgomery-Åsberg Depression Rating Scale (MADRS)',
   gad7: 'Generalized Anxiety Disorder-7 (GAD-7)',
   bai: 'Beck Anxiety Inventory (BAI)',
   hama: 'Hamilton Anxiety Rating Scale (HAM-A)',
   pdss: 'Panic Disorder Severity Scale (PDSS)',
-  phq15: 'PHQ-15 Somatic Symptom Scale',
-  sascr: 'Somatic / Social Anxiety Screening Reference',
-  icgoru: 'Clinical Insight Assessment Scale',
+  phq15: 'Patient Health Questionnaire-15 (PHQ-15)',
+  sascr: 'Social Anxiety Scale for Children–Revised (SASC-R)',
+  icgoru: 'Insight Assessment Scales Overview (SAI / SUMD)',
   bprs: 'Brief Psychiatric Rating Scale (BPRS)',
   panss: 'Positive and Negative Syndrome Scale (PANSS)',
   ybocs: 'Yale-Brown Obsessive Compulsive Scale (Y-BOCS)',
-  cybocs: 'Children’s Y-BOCS (CY-BOCS)',
-  caps: 'Clinician-Administered PTSD Scale (CAPS)',
+  cybocs: 'Children’s Yale-Brown Obsessive Compulsive Scale (CY-BOCS)',
+  caps: 'Clinician-Administered PTSD Scale for DSM-5 (CAPS-5)',
   ctq28: 'Childhood Trauma Questionnaire (CTQ-28)',
-  dbgc: 'Child/Adolescent Behavioral Screening Reference',
-  icg_yas: 'Prolonged Grief Inventory Reference',
+  dbgc: 'Dissociative Disorders Interview Schedule (DDIS)',
+  icg_yas: 'Inventory of Complicated Grief (ICG)',
   lec5: 'Life Events Checklist for DSM-5 (LEC-5)',
   audit: 'Alcohol Use Disorders Identification Test (AUDIT)',
-  ciwa: 'CIWA-Ar Alcohol Withdrawal Scale',
+  ciwa: 'Clinical Institute Withdrawal Assessment for Alcohol (CIWA-Ar)',
   dast10: 'Drug Abuse Screening Test (DAST-10)',
-  fnbt: 'Fagerström Test for Nicotine Dependence',
-  yso_kf3: 'Early Maladaptive Schema Screening Reference',
-  bcsl: 'Body Dysmorphic / Compulsive Screening Reference',
-  pbq_kf: 'Postpartum Bonding Questionnaire (PBQ)',
-  dusunce_ozellikleri: 'Metacognitive / Thought Control Questionnaire Reference',
-  asrs: 'Adult ADHD Self-Report Scale (ASRS v1.1)',
+  fnbt: 'Fagerström Test for Nicotine Dependence (FTND)',
+  yso_kf3: 'Young Schema Questionnaire – Short Form 3 (YSQ-S3)',
+  bcsl: 'Cognitive Distortions Assessment Overview (BCSL)',
+  pbq_kf: 'Personality Belief Questionnaire – Short Form (PBQ-SF)',
+  dusunce_ozellikleri: 'Thought-Action Fusion & Thought Characteristics Overview (TAF)',
+  asrs: 'Adult ADHD Self-Report Scale (ASRS-v1.1 Part A)',
   ymrs: 'Young Mania Rating Scale (YMRS)',
   asex: 'Arizona Sexual Experiences Scale (ASEX)',
   borderline_best: 'Borderline Evaluation of Severity Over Time (BEST)',
@@ -1903,6 +1903,22 @@ const CURATED_EN_SYMPTOMS: Record<string, { label: string; shortAnswer: string }
   'ruminasyon-nedir': {
     label: 'What is Rumination?',
     shortAnswer: 'Rumination is repetitive, passive dwelling on distress, regrets, or perceived failures without moving toward actionable problem-solving—a major fuel for prolonged depression and burnout.'
+  },
+  'psikiyatri-nedir': {
+    label: 'What Is Psychiatry?',
+    shortAnswer: 'Psychiatry is the medical specialty dedicated to the diagnosis, prevention, and biopsychosocial treatment of mental, emotional, neurodevelopmental, cognitive, and substance-use disorders.'
+  },
+  'psikiyatrist-nedir': {
+    label: 'What Is a Psychiatrist?',
+    shortAnswer: 'A psychiatrist is a licensed medical doctor (MD/DO) who completed medical school and specialized psychiatry residency to perform medical differential diagnosis, prescribe medications, and deliver psychotherapy.'
+  },
+  'psikiyatrist-psikolog-farki': {
+    label: 'Psychiatrist vs. Psychologist: Key Differences',
+    shortAnswer: 'Psychiatrists are medical physicians authorized to evaluate organic causes, order diagnostic tests, prescribe psychotropic medications, and provide therapy; clinical psychologists focus on psychotherapy and psychometric testing without prescribing.'
+  },
+  'psikiyatri-neye-bakar': {
+    label: 'What Conditions Does Psychiatry Treat?',
+    shortAnswer: 'Psychiatry evaluates and treats depression, anxiety and panic disorders, bipolar disorder, OCD, adult ADHD, PTSD, schizophrenia-spectrum disorders, sleep disorders, eating disorders, addictions, and neurocognitive conditions.'
   }
 };
 
@@ -1911,7 +1927,7 @@ export function getEnglishSymptomSeo(sym: CommonSymptomTerm): { title: string; d
   const enTitleBase = curated?.label || `${sym.englishTerm} — Meaning, Causes & Clinical Context`;
   const catEn = ENGLISH_AZ_CATEGORIES[sym.category] || sym.category;
   const typeEn = ENGLISH_ENTRY_TYPE_LABELS[sym.entryType] || sym.entryType;
-  const title = `${enTitleBase} | Psychiatry A–Z | PSYCHIATRY`;
+  const title = `${enTitleBase} | Psychiatry A–Z | TRPsikiyatri`;
   const description = curated?.shortAnswer
     ? curated.shortAnswer.slice(0, 160)
     : `${sym.englishTerm} (${typeEn} · ${catEn}): clear clinical definition, associated psychiatric and medical causes, differential features, and when to seek medical evaluation.`;
@@ -1944,8 +1960,8 @@ export function getEnglishDisorderSeo(id: string, fallbackName: string): { title
   const cleanName = mapped ? mapped.name : fallbackName;
   const cat = mapped ? mapped.category : 'Psychiatry';
   return {
-    title: `${cleanName} (DSM-5-TR / ICD-11) Diagnosis & Treatment | PSYCHIATRY`,
-    patientTitle: `${cleanName}: Symptoms, Causes & Treatment Guide | PSYCHIATRY`,
+    title: `${cleanName} (DSM-5-TR / ICD-11) Diagnosis & Treatment | TRPsikiyatri`,
+    patientTitle: `${cleanName}: Symptoms, Causes & Treatment Guide | TRPsikiyatri`,
     desc: `${cleanName} (${cat}): DSM-5-TR and ICD-11 criteria, differential diagnosis, safety notices, and first-line evidence-based treatment guidelines.`
   };
 }
@@ -1955,7 +1971,7 @@ export function getEnglishMedicationSeo(id: string, drugClass: string, brandName
   const enClass = ENGLISH_DRUG_CLASS[drugClass] || drugClass;
   const brands = brandNamesTR.length > 0 ? ` (${brandNamesTR.slice(0, 3).join(', ')})` : '';
   return {
-    title: `${name} (${enClass}) Dosing, CYP450 & Monograph | PSYCHIATRY`,
+    title: `${name} (${enClass}) Dosing, CYP450 & Monograph | TRPsikiyatri`,
     desc: `${name}${brands}: ${enClass} monograph covering indications, starting/target dosing, half-life (${halfLife}), CYP metabolism, and monitoring guidelines.`
   };
 }

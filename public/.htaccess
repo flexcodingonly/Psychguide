@@ -1,10 +1,67 @@
 DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+# Security & Referrer Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Gzip / Deflate Compression for Core Web Vitals
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Browser Caching Policy
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+
+  # OPTIONAL: Uncomment below ONLY after confirming owner preference to consolidate
+  # secondary domains (trpsikiyatri.com/.org/.online) onto primary https://psikiyatri.io
+  # RewriteCond %{HTTP_HOST} ^(www\.)?(trpsikiyatri\.(com|org|online)|www\.psikiyatri\.io)$ [NC]
+  # RewriteRule ^(.*)$ https://psikiyatri.io/$1 [R=301,L]
+
+  # Enforce HTTPS in production (optional; safe behind reverse proxies)
+  # RewriteCond %{HTTPS} !=on
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # Legacy Path Permanent Redirects (301) to Canonical Slugs
+  RewriteRule ^hakkimizda/?$ /hakkinda [R=301,L]
+  RewriteRule ^bireysel/yaygin-sikayetler/?$ /bireysel/belirtiler [R=301,L]
+  RewriteRule ^bireysel/hastalik/depression/?$ /bireysel/hastalik/depresyon [R=301,L]
+  RewriteRule ^bireysel/hastalik/anxiety/?$ /bireysel/hastalik/anksiyete [R=301,L]
+  RewriteRule ^bireysel/hastalik/panic/?$ /bireysel/hastalik/panik-atak [R=301,L]
+  RewriteRule ^bireysel/hastalik/ocd/?$ /bireysel/hastalik/okb [R=301,L]
+  RewriteRule ^bireysel/hastalik/adhd/?$ /bireysel/hastalik/dehb [R=301,L]
+  RewriteRule ^bireysel/hastalik/ptsd/?$ /bireysel/hastalik/tssb [R=301,L]
+
+  # Serve prerendered static route HTML directly without trailing-slash redirect hop
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ /$1/index.html [L]
+
+  # Serve existing static files directly
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Return true HTTP 404 using prerendered 404.html (prevents Soft 404s)
+  RewriteRule ^ - [R=404,L]
 </IfModule>

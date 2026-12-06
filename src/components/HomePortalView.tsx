@@ -3,8 +3,7 @@ import {
   ArrowRight,
   ChevronRight,
   AlertCircle,
-  Search,
-  Globe
+  Search
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import heroWarmStudy from '../assets/images/hero_warm_study_1794669477320.jpg';
@@ -155,7 +154,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
   onOpenClinicalTool,
   onSearchWithQuery
 }) => {
-  const { lang, isEn, setLanguage } = useLanguage();
+  const { lang, isEn } = useLanguage();
   const ui = getUiStrings(lang);
 
   const [heroQuery, setHeroQuery] = useState('');
@@ -177,13 +176,13 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
     if (onSearchWithQuery) {
       onSearchWithQuery(heroQuery.trim());
     } else {
-      onNavigatePortal('patient', undefined, 'hastaliklar');
+      onNavigatePortal('patient', undefined, isEn ? 'conditions' : 'hastaliklar');
     }
   };
 
   return (
-    <div className="space-y-10 sm:space-y-12 pb-8">
-      {/* 1. HERO BANNER + ONE-CLICK LANGUAGE SWITCHER */}
+    <div className="space-y-8 sm:space-y-10 pb-8">
+      {/* 1. COMPACT HERO BANNER */}
       <section className="relative overflow-hidden rounded-2xl border border-[#D5DEE7] bg-[#E9EEF3]">
         {!heroImgFailed && (
           <div
@@ -195,68 +194,21 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               alt={ui.home.heroAlt}
               referrerPolicy="no-referrer"
               onError={() => setHeroImgFailed(true)}
-              className="w-full h-full object-cover object-center opacity-90"
+              className="w-full h-full object-cover object-center opacity-85"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#E9EEF3] via-[#E9EEF3]/92 via-35% to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#E9EEF3] via-[#E9EEF3]/95 via-40% to-transparent" />
           </div>
         )}
 
-        <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-9 sm:py-12 lg:py-14 max-w-2xl space-y-6">
-          {/* One-Click Bilingual Edition Bar */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div
-              role="group"
-              aria-label={isEn ? 'Select site language' : 'Site dili seçimi'}
-              className="inline-flex items-center bg-white/95 border border-[#D5DEE7] rounded-xl p-1 shadow-xs"
-            >
-              <span className="inline-flex items-center gap-1.5 pl-2.5 pr-2 text-[11px] font-medium text-[#566A77]">
-                <Globe className="w-3.5 h-3.5 text-[#1B2A41]" />
-                <span>{isEn ? 'Language' : 'Dil'}</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setLanguage('tr')}
-                aria-pressed={lang === 'tr'}
-                className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                  lang === 'tr'
-                    ? 'bg-[#1B2A41] text-white'
-                    : 'text-[#3B4E5C] hover:bg-[#E9EEF3]'
-                }`}
-              >
-                Türkçe
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                aria-pressed={lang === 'en'}
-                className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                  lang === 'en'
-                    ? 'bg-[#1B2A41] text-white'
-                    : 'text-[#3B4E5C] hover:bg-[#E9EEF3]'
-                }`}
-              >
-                English
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setLanguage(isEn ? 'tr' : 'en')}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#1B2A41] text-[#1B2A41] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] text-xs font-semibold rounded-xl transition-colors cursor-pointer"
-            >
-              <span>{isEn ? 'Türkçe Sürüme Geç' : 'Switch to English (/en)'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <h1 className="font-serif font-semibold text-[28px] sm:text-4xl lg:text-[44px] leading-[1.14] tracking-tight text-[#0F1C2E] [text-wrap:balance]">
+        <div className="relative z-10 px-5 sm:px-8 lg:px-10 py-6 sm:py-8 lg:py-9 max-w-xl space-y-4">
+          <h1 className="font-serif font-semibold text-[24px] sm:text-3xl lg:text-[36px] leading-[1.15] tracking-tight text-[#0F1C2E] [text-wrap:balance]">
             {ui.home.heroTitle}
           </h1>
 
           {/* Inline Search Trigger */}
           <form
             onSubmit={handleHeroSearch}
-            className="flex items-center bg-white border border-[#D5DEE7] rounded-xl p-1.5 max-w-xl focus-within:border-[#1B2A41] transition-colors"
+            className="flex items-center bg-white border border-[#D5DEE7] rounded-xl p-1 max-w-lg focus-within:border-[#1B2A41] transition-colors"
           >
             <Search className="w-4 h-4 text-[#AAB7C4] ml-3 shrink-0" />
             <input
@@ -265,21 +217,21 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onChange={(e) => setHeroQuery(e.target.value)}
               placeholder={ui.home.searchPlaceholder}
               aria-label={isEn ? 'Search platform' : 'Platformda ara'}
-              className="w-full min-h-[40px] px-3 py-1.5 bg-transparent text-sm text-[#0F1C2E] placeholder-[#687887] focus:outline-none"
+              className="w-full min-h-[38px] px-2.5 py-1 bg-transparent text-sm text-[#0F1C2E] placeholder-[#687887] focus:outline-none"
             />
             <button
               type="submit"
-              className="min-h-[40px] px-5 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[38px] px-4 py-1.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {ui.home.searchBtn}
             </button>
           </form>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             <button
               type="button"
-              onClick={() => onNavigatePortal('patient', undefined, 'hastaliklar')}
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => onNavigatePortal('patient', undefined, isEn ? 'conditions' : 'hastaliklar')}
+              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs sm:text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{ui.home.ctaEveryone}</span>
               <ArrowRight className="w-4 h-4" />
@@ -288,7 +240,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigatePortal('professional', undefined)}
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-xs sm:text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{ui.home.ctaClinical}</span>
               <ArrowRight className="w-4 h-4 text-[#1B2A41]" />
@@ -318,7 +270,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           <div className="flex flex-wrap items-center gap-4 self-start sm:self-end">
             <button
               type="button"
-              onClick={() => onNavigatePortal('patient', undefined, 'belirtiler')}
+              onClick={() => onNavigatePortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler')}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#3B4E5C] hover:text-[#0F1C2E] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               <span>{ui.home.symptomsBtn}</span>
@@ -326,7 +278,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onNavigatePortal('patient', undefined, 'hastaliklar')}
+              onClick={() => onNavigatePortal('patient', undefined, isEn ? 'conditions' : 'hastaliklar')}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               <span>{ui.home.allDisordersBtn}</span>
@@ -430,7 +382,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           <div>
             <button
               type="button"
-              onClick={() => onNavigatePortal('patient', undefined, 'ilaclar-sss')}
+              onClick={() => onNavigatePortal('patient', undefined, isEn ? 'medications-faq' : 'ilaclar-sss')}
               className="min-h-[40px] inline-flex items-center gap-2 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
               <span>{ui.home.medsBtn}</span>
@@ -463,7 +415,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           <div>
             <button
               type="button"
-              onClick={() => onNavigatePortal('patient', undefined, 'terapiler')}
+              onClick={() => onNavigatePortal('patient', undefined, isEn ? 'therapies' : 'terapiler')}
               className="min-h-[40px] inline-flex items-center gap-2 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
               <span>{ui.home.therapyBtn}</span>
@@ -550,7 +502,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
       <section className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#D5DEE7] bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
         <button
           type="button"
-          onClick={() => onNavigatePortal('patient', undefined, 'yaklasimlar-ve-bilgiler')}
+          onClick={() => onNavigatePortal('patient', undefined, isEn ? 'facts-myths' : 'yaklasimlar-ve-bilgiler')}
           className="group text-left p-5 sm:p-6 hover:bg-[#F7F8F6] transition-colors flex items-start justify-between gap-3 cursor-pointer"
         >
           <div className="space-y-1.5">
@@ -609,13 +561,13 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
       {/* 6. RESTRAINED EMERGENCY STRIP */}
       <section>
         <div
-          onClick={() => onNavigatePortal('patient', undefined, 'acil-durumlar')}
+          onClick={() => onNavigatePortal('patient', undefined, isEn ? 'emergency' : 'acil-durumlar')}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              onNavigatePortal('patient', undefined, 'acil-durumlar');
+              onNavigatePortal('patient', undefined, isEn ? 'emergency' : 'acil-durumlar');
             }
           }}
           className="bg-[#fdf3f2] hover:bg-[#fae9e7] border border-[#ebcbc7] rounded-2xl px-5 sm:px-7 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 transition-colors cursor-pointer"

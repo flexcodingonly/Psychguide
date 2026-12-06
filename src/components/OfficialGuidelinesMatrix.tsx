@@ -18,23 +18,14 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { OFFICIAL_GUIDELINES_REGISTRY, OfficialDiseaseGuideline } from '../data/officialGuidelinesRegistry';
+import {
+  OFFICIAL_GUIDELINES_REGISTRY_EN,
+  OFFICIAL_GUIDELINE_CATEGORY_EN
+} from '../i18n/enOfficialRegistryAndRefs';
 import { GuidelineComparisonMap } from './GuidelineComparisonMap';
 import { GitCompare } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
-
-const EN_MATRIX_CATEGORIES: Record<string, string> = {
-  Hepsi: 'All',
-  'Duygudurum Bozuklukları': 'Mood Disorders',
-  'Psikotik Bozukluklar': 'Psychotic Disorders',
-  'Anksiyete Bozuklukları': 'Anxiety Disorders',
-  'Obsesif Kompulsif Bozukluklar': 'OCD Spectrum',
-  'Travma ve İlişkili': 'Trauma & Stressor',
-  'Yeme Bozuklukları': 'Eating Disorders',
-  'Madde Kullanım Bozuklukları': 'Substance Use Disorders',
-  'Nörogelişimsel & Uyku': 'Neurodevelopmental & Sleep',
-  'Nörobilişsel Bozukluklar': 'Neurocognitive Disorders'
-};
 
 export const OfficialGuidelinesMatrix: React.FC = () => {
   const { isEn } = useLanguage();
@@ -44,23 +35,27 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const registry = isEn ? OFFICIAL_GUIDELINES_REGISTRY_EN : OFFICIAL_GUIDELINES_REGISTRY;
+
   const categories = useMemo(() => {
-    return ['Hepsi', ...Array.from(new Set(OFFICIAL_GUIDELINES_REGISTRY.map(g => g.category)))];
-  }, []);
+    return ['Hepsi', ...Array.from(new Set(registry.map(g => g.category)))];
+  }, [registry]);
 
   const locations = useMemo(() => {
     return ['Hepsi', 'Canada', 'USA', 'UK', 'AUS, NZ', 'International'];
   }, []);
 
   const filteredGuidelines = useMemo(() => {
-    return OFFICIAL_GUIDELINES_REGISTRY.filter(item => {
+    return registry.filter(item => {
       const matchCat = selectedCategory === 'Hepsi' || item.category === selectedCategory;
       const matchLoc = selectedLocation === 'Hepsi' || item.location.includes(selectedLocation);
       const q = searchQuery.toLowerCase().trim();
+      const catEn = OFFICIAL_GUIDELINE_CATEGORY_EN[item.category] || item.category;
       const matchSearch = !q ||
         item.guidelineName.toLowerCase().includes(q) ||
         item.organizationAcronym.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q) ||
+        catEn.toLowerCase().includes(q) ||
         (item.subCategory && item.subCategory.toLowerCase().includes(q)) ||
         item.firstLineTherapy.toLowerCase().includes(q) ||
         item.scopeAndRecommendations.toLowerCase().includes(q) ||
@@ -68,10 +63,12 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
 
       return matchCat && matchLoc && matchSearch;
     });
-  }, [selectedCategory, selectedLocation, searchQuery]);
+  }, [registry, selectedCategory, selectedLocation, searchQuery]);
 
   const handleCopyCitation = async (item: OfficialDiseaseGuideline) => {
-    const citation = `${item.guidelineName} (${item.year}). ${item.organizationAcronym}, ${item.location}. Kaynak: ${item.websiteUrl}\nNot: Bu özet klinik/akademik başvuru dizinidir; güncel klinik karar için birincil kılavuz metni ve Türkiye KÜB/mevzuat uyumu hekim tarafından doğrulanmalıdır.`;
+    const citation = isEn
+      ? `${item.guidelineName} (${item.year}). ${item.organizationAcronym}, ${item.location}. Source: ${item.websiteUrl}\nNote: Educational clinical/academic reference directory; verify primary guideline text and local regulatory labeling before making clinical decisions.`
+      : `${item.guidelineName} (${item.year}). ${item.organizationAcronym}, ${item.location}. Kaynak: ${item.websiteUrl}\nNot: Bu özet klinik/akademik başvuru dizinidir; güncel klinik karar için birincil kılavuz metni ve Türkiye KÜB/mevzuat uyumu hekim tarafından doğrulanmalıdır.`;
     await copyToClipboard(citation);
     setCopiedId(item.id);
     setTimeout(() => setCopiedId(null), 2000);
@@ -111,8 +108,8 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
           <Compass className="w-4 h-4 shrink-0" />
           <span>
             {isEn
-              ? `Official Guidelines Registry (${OFFICIAL_GUIDELINES_REGISTRY.length})`
-              : `Resmi Kılavuzlar Dizini & İlaç Basamakları (${OFFICIAL_GUIDELINES_REGISTRY.length})`}
+              ? `Official Guidelines Registry (${registry.length})`
+              : `Resmi Kılavuzlar Dizini & İlaç Basamakları (${registry.length})`}
           </span>
         </button>
       </div>
@@ -183,7 +180,11 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                       : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium border-[#D5DEE7] hover:bg-[#E9EEF3]'
                   }`}
                 >
-                  {isEn ? (EN_MATRIX_CATEGORIES[cat] || cat) : cat}
+                  {cat === 'Hepsi'
+                    ? isEn ? 'All' : 'Tümü'
+                    : isEn
+                      ? OFFICIAL_GUIDELINE_CATEGORY_EN[cat as OfficialDiseaseGuideline['category']] || cat
+                      : cat}
                 </button>
               ))}
             </div>
@@ -210,7 +211,7 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                     </div>
 
                     <span className="text-[11px] font-medium text-[#1B2A41] uppercase tracking-wider shrink-0">
-                      {item.category}
+                      {isEn ? (OFFICIAL_GUIDELINE_CATEGORY_EN[item.category] || item.category) : item.category}
                     </span>
                   </div>
 

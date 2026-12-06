@@ -23,6 +23,14 @@ import {
   MSE_CASE_EXAMPLES_DATA, 
   MSE_RED_FLAGS_DATA
 } from '../data/mseData';
+import { MSE_DATA_EN } from '../i18n/enMseGroups';
+import {
+  TURKISH_MEDICOLEGAL_DATA_EN,
+  DIAGNOSTIC_TENSION_POINTS_DATA_EN,
+  MSE_DOCUMENTATION_ERRORS_DATA_EN,
+  MSE_CASE_EXAMPLES_DATA_EN,
+  MSE_RED_FLAGS_DATA_EN
+} from '../i18n/enMseReference';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -37,29 +45,48 @@ export const MSETool: React.FC = () => {
   const [glossarySearch, setGlossarySearch] = useState('');
   const [tensionSearch, setTensionSearch] = useState('');
 
-  // Store selected terms per category: empty by default so unexamined domains are never falsely recorded as normal
-  const [selections, setSelections] = useState<Record<string, string[]>>({});
+  const mseGroups = isEn ? MSE_DATA_EN : MSE_DATA;
+  const medicolegalData = isEn ? TURKISH_MEDICOLEGAL_DATA_EN : TURKISH_MEDICOLEGAL_DATA;
+  const tensionPointsData = isEn ? DIAGNOSTIC_TENSION_POINTS_DATA_EN : DIAGNOSTIC_TENSION_POINTS_DATA;
+  const docErrorsData = isEn ? MSE_DOCUMENTATION_ERRORS_DATA_EN : MSE_DOCUMENTATION_ERRORS_DATA;
+  const caseExamplesData = isEn ? MSE_CASE_EXAMPLES_DATA_EN : MSE_CASE_EXAMPLES_DATA;
+  const redFlagsData = isEn ? MSE_RED_FLAGS_DATA_EN : MSE_RED_FLAGS_DATA;
+
+  // Store selected option indices per category so switching TR <-> EN preserves selections seamlessly
+  const [selections, setSelections] = useState<Record<string, number[]>>({});
 
   const [customNote, setCustomNote] = useState<string>('');
   const [isCustomEdited, setIsCustomEdited] = useState<boolean>(false);
 
-  const toggleOption = (groupId: string, term: string) => {
+  const buildSelectionsFromTrTerms = (trMap: Record<string, string[]>): Record<string, number[]> => {
+    const result: Record<string, number[]> = {};
+    Object.entries(trMap).forEach(([groupId, terms]) => {
+      const trGroup = MSE_DATA.find(g => g.id === groupId);
+      if (!trGroup) return;
+      result[groupId] = terms
+        .map(t => trGroup.options.findIndex(o => o.term === t))
+        .filter(idx => idx >= 0);
+    });
+    return result;
+  };
+
+  const toggleOption = (groupId: string, optionIdx: number) => {
     const current = selections[groupId] || [];
-    if (current.includes(term)) {
+    if (current.includes(optionIdx)) {
       setSelections({
         ...selections,
-        [groupId]: current.filter(t => t !== term)
+        [groupId]: current.filter(i => i !== optionIdx)
       });
     } else {
       setSelections({
         ...selections,
-        [groupId]: [...current, term]
+        [groupId]: [...current, optionIdx]
       });
     }
   };
 
   const handleSetNormalBaseline = () => {
-    setSelections({
+    setSelections(buildSelectionsFromTrTerms({
       consciousness_attention: ['Alert / Tam Uyanık / Çevresel farkındalık tam (Puan 0)'],
       appearance: ['Görünür yaş kronolojik yaşla uyumlu / Genel beden durumu iyi (Puan 0)', 'Göz teması doğal ve sürdürülebilir (Puan 0)'],
       psychomotor_catatonia: ['Psikomotor aktivite olağan / Doğal devinim (Puan 0)'],
@@ -70,11 +97,11 @@ export const MSETool: React.FC = () => {
       perception: ['Algısal bozukluk tariflemiyor / İllüzyon-Varsanı yok (Puan 0)'],
       cognition_neuropsychiatry: ['Yönelim 4 alanda tam (Kişi, Yer, Zaman, Durum) (Puan 0)', 'Anlık Kayıt Tam (3/3 Kelime) (Puan 0)'],
       insight_judgment_legal: ['İçgörü Tam (Bilişsel ve Duygusal Kabul - Derece 6) (Puan 0)', 'Yargılama Sağlam (Gerçek Yaşam ve Hipotetik) (Puan 0)']
-    });
+    }));
   };
 
   const handleSetManiaProfile = () => {
-    setSelections({
+    setSelections(buildSelectionsFromTrTerms({
       consciousness_attention: ['Alert / Tam Uyanık / Çevresel farkındalık tam (Puan 0)', 'Dikkat: Kolay Çeldirilebilirlik (Distractibility) (Puan 2)'],
       appearance: ['Aşırı gösterişli / Flamboyant / Manik giyim (Puan 2)', 'Göz teması delici / Aşırı sabit / İntrüzif (Puan 2)', 'Aşırı aşinalık / Overfamiliarity / İntrüzivite (Puan 2)'],
       psychomotor_catatonia: ['Psikomotor ajitasyon / Pacing (Puan 2-3)'],
@@ -85,11 +112,11 @@ export const MSETool: React.FC = () => {
       perception: ['Algısal bozukluk tariflemiyor / İllüzyon-Varsanı yok (Puan 0)'],
       cognition_neuropsychiatry: ['Yönelim 4 alanda tam (Kişi, Yer, Zaman, Durum) (Puan 0)', 'Çalışma Belleği / Seri İşlemler Bozuk (Puan 2)'],
       insight_judgment_legal: ['İçgörü Yok / İnkar (Derece 1) (Puan 3)', 'Yargılama Belirgin Bozulmuş (Gerçek Yaşam Hataları) (Puan 3)', 'TMK 405 Alarmı (Akıl Hastalığı Nedeniyle Kısıtlama İhtiyacı) (Puan 3)']
-    });
+    }));
   };
 
   const handleSetDeliriumProfile = () => {
-    setSelections({
+    setSelections(buildSelectionsFromTrTerms({
       consciousness_attention: ['Somnolans (Uyuşukluk / Uykuya eğilim) (Puan 2)', 'Akut Fluktuasyon (Dalgalanma - Delirium Alarmı!) (Puan 3)', 'Bilinçte Bulanıklık / Clouding of Consciousness (Puan 2)', 'Dikkat: Sürdürülen dikkat bozuk (Sustained Attention Deficit) (Puan 2)'],
       appearance: ['Olduğundan yaşlı / Kaşektik / Frajil görünüm (Puan 2)', 'Göz teması kısıtlı / Kaçınan (Puan 1-2)'],
       psychomotor_catatonia: ['Psikomotor ajitasyon / Pacing (Puan 2-3)'],
@@ -100,11 +127,11 @@ export const MSETool: React.FC = () => {
       perception: ['Görsel Varsanı (Formed / İnsan-Hayvan Figürleri) (Puan 2-3)', 'İllüzyon (Yanılsama) (Puan 1)'],
       cognition_neuropsychiatry: ['Zaman Yönelimi Bozuk (Puan 2)', 'Yer ve Mekan Yönelimi Bozuk (Puan 2)', 'Gecikmeli Geri Çağırma Bozuk (5 Dakika Sonra Recall) (Puan 2)'],
       insight_judgment_legal: ['İçgörü Yok / İnkar (Derece 1) (Puan 3)', 'Karar Verme Kapasitesi Kısıtlı (Decision-specific) (Puan 2-3)']
-    });
+    }));
   };
 
   const handleSetCatatoniaProfile = () => {
-    setSelections({
+    setSelections(buildSelectionsFromTrTerms({
       consciousness_attention: ['Alert / Tam Uyanık / Çevresel farkındalık tam (Puan 0)'],
       appearance: ['Öz bakım belirgin bozulmuş / Hijyen ihmali (Puan 2)', 'Boş / Vacant bakış (Puan 2)', 'Yüz ifadesi hipomimik / amimik (Puan 2)'],
       psychomotor_catatonia: ['Katatoni: Mutizm ve Staring (BFCRS Pozitif) (Puan 3)', 'Katatoni: Balmumu Esnekliği (Waxy Flexibility) / Katalepsi (Puan 3)', 'Katatoni: Negativizm / Gegenhalten (Karşı Koyma) (Puan 3)'],
@@ -115,12 +142,12 @@ export const MSETool: React.FC = () => {
       perception: ['Algısal bozukluk tariflemiyor / İllüzyon-Varsanı yok (Puan 0)'],
       cognition_neuropsychiatry: ['Yönelim 4 alanda tam (Kişi, Yer, Zaman, Durum) (Puan 0)'],
       insight_judgment_legal: ['Karar Verme Kapasitesi Kısıtlı (Decision-specific) (Puan 2-3)']
-    });
+    }));
   };
 
   const handleClearAll = () => {
-    const empty: Record<string, string[]> = {};
-    MSE_DATA.forEach(g => {
+    const empty: Record<string, number[]> = {};
+    mseGroups.forEach(g => {
       empty[g.id] = [];
     });
     setSelections(empty);
@@ -144,14 +171,15 @@ export const MSETool: React.FC = () => {
           '--------------------------------------------------------------------------------'
         ];
 
-    MSE_DATA.forEach(group => {
-      const selected = selections[group.id] || [];
+    mseGroups.forEach(group => {
+      const selectedIndices = selections[group.id] || [];
       lines.push(`[${group.title.toUpperCase()}]`);
-      if (selected.length > 0) {
-        selected.forEach(term => {
-          const opt = group.options.find(o => o.term === term);
-          lines.push(` • ${term}`);
-          if (opt?.sampleSentence) {
+      if (selectedIndices.length > 0) {
+        selectedIndices.forEach(optionIdx => {
+          const opt = group.options[optionIdx];
+          if (!opt) return;
+          lines.push(` • ${opt.term}`);
+          if (opt.sampleSentence) {
             lines.push(`   ${isEn ? 'Clinical Note Sentence:' : 'Epikriz Cümlesi:'} "${opt.sampleSentence}"`);
           }
         });
@@ -187,7 +215,7 @@ export const MSETool: React.FC = () => {
     setTimeout(() => setCopiedCaseId(null), 2000);
   };
 
-  const allGlossaryTerms = MSE_DATA.flatMap(g => 
+  const allGlossaryTerms = mseGroups.flatMap(g => 
     g.options.map(opt => ({
       ...opt,
       categoryTitle: g.title
@@ -198,7 +226,7 @@ export const MSETool: React.FC = () => {
     (item.sampleSentence && item.sampleSentence.toLowerCase().includes(glossarySearch.toLowerCase()))
   );
 
-  const filteredTensionPoints = DIAGNOSTIC_TENSION_POINTS_DATA.filter(tp =>
+  const filteredTensionPoints = tensionPointsData.filter(tp =>
     tp.issue.toLowerCase().includes(tensionSearch.toLowerCase()) ||
     tp.patternA.toLowerCase().includes(tensionSearch.toLowerCase()) ||
     tp.patternB.toLowerCase().includes(tensionSearch.toLowerCase()) ||
@@ -354,7 +382,7 @@ export const MSETool: React.FC = () => {
 
             {/* Rendered Category Cards */}
             <div className="space-y-4">
-              {MSE_DATA
+              {mseGroups
                 .filter(group => {
                   if (mseScopeMode === 'quick') {
                     return [
@@ -385,11 +413,11 @@ export const MSETool: React.FC = () => {
 
                     <div className="grid grid-cols-1 gap-2 pt-1">
                       {group.options.map((option, idx) => {
-                        const isChecked = groupSelected.includes(option.term);
+                        const isChecked = groupSelected.includes(idx);
                         return (
                           <div
                             key={idx}
-                            onClick={() => toggleOption(group.id, option.term)}
+                            onClick={() => toggleOption(group.id, idx)}
                             className={`p-3 border transition-colors cursor-pointer flex items-start gap-3 select-none rounded-xl ${
                               isChecked
                                 ? 'bg-[#E9EEF3] border-[#1B2A41] text-[#0F1C2E]'
@@ -545,7 +573,7 @@ export const MSETool: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C] bg-white">
-                  {MSE_DOCUMENTATION_ERRORS_DATA.map((err, idx) => (
+                  {docErrorsData.map((err, idx) => (
                     <tr key={idx} className="hover:bg-[#F7F8F6]">
                       <td className="px-4 py-3 font-mono font-bold text-[#8c2d29] bg-[#fdf3f2]/50">{err.commonError}</td>
                       <td className="px-4 py-3 text-[#566A77] leading-relaxed">{err.whyProblematic}</td>
@@ -624,7 +652,7 @@ export const MSETool: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {MSE_RED_FLAGS_DATA.map((rf, idx) => (
+            {redFlagsData.map((rf, idx) => (
               <div key={idx} className="p-5 bg-white border border-[#D5DEE7] space-y-3 rounded-2xl">
                 <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2.5">
                   <span className="font-serif text-sm font-bold text-[#8c2d29]">
@@ -673,7 +701,7 @@ export const MSETool: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            {TURKISH_MEDICOLEGAL_DATA.map((ml, idx) => (
+            {medicolegalData.map((ml, idx) => (
               <div key={idx} className="p-5 sm:p-6 bg-white border border-[#D5DEE7] space-y-3.5 rounded-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-2.5 gap-1">
                   <span className="font-mono font-bold text-sm text-[#1B2A41] bg-[#E9EEF3] px-3 py-1 border border-[#D5DEE7] rounded-lg">
@@ -706,7 +734,7 @@ export const MSETool: React.FC = () => {
       {activeTab === 'case_examples' && (
         <div className="space-y-6">
           <div className="space-y-4">
-            {MSE_CASE_EXAMPLES_DATA.map((c) => (
+            {caseExamplesData.map((c) => (
               <div key={c.id} className="p-5 sm:p-6 bg-white border border-[#D5DEE7] space-y-4 rounded-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-3.5 gap-2">
                   <div>

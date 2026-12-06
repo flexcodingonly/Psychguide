@@ -18,6 +18,7 @@ import { SCALES_DATA, SCALE_CATEGORIES } from '../data/scalesData';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_SCALE_TITLES } from '../i18n/enContentMap';
+import { getLocalizedScale } from '../i18n/enClinicalData';
 
 const EN_SCALE_CAT_LABELS: Record<string, string> = {
   all: 'All',
@@ -60,8 +61,28 @@ const CGI_I_LABELS: Record<number, string> = {
   7: 'Çok fazla kötüleşti'
 };
 
+const CGI_S_LABELS_EN: Record<number, string> = {
+  1: 'Normal, not at all ill',
+  2: 'Borderline mentally ill',
+  3: 'Mildly ill',
+  4: 'Moderately ill',
+  5: 'Markedly ill',
+  6: 'Severely ill',
+  7: 'Among the most extremely ill patients'
+};
+
+const CGI_I_LABELS_EN: Record<number, string> = {
+  1: 'Very much improved (since baseline)',
+  2: 'Much improved',
+  3: 'Minimally improved',
+  4: 'No change',
+  5: 'Minimally worse',
+  6: 'Much worse',
+  7: 'Very much worse'
+};
+
 export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
-  const { isEn } = useLanguage();
+  const { isEn, lang } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeScaleId, setActiveScaleId] = useState<string>(
@@ -106,10 +127,9 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
   }, [selectedCategory, searchQuery]);
 
   const activeScale = useMemo(() => {
-    const found = SCALES_DATA.find(s => s.id === activeScaleId);
-    if (found) return found;
-    return filteredScales[0] || SCALES_DATA[0];
-  }, [activeScaleId, filteredScales]);
+    const found = SCALES_DATA.find(s => s.id === activeScaleId) || filteredScales[0] || SCALES_DATA[0];
+    return getLocalizedScale(found, lang);
+  }, [activeScaleId, filteredScales, lang]);
 
   const getScaleTitle = (s: typeof activeScale) =>
     isEn ? (ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name) : s.name;
@@ -244,8 +264,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
         numericForRange: refScore,
         detailLine: isEn
           ? [
-              cgiS !== undefined ? `Severity (CGI-S ${cgiS}/7)` : 'CGI-S not scored',
-              cgiI !== undefined ? `Improvement (CGI-I ${cgiI}/7)` : 'CGI-I not scored'
+              cgiS !== undefined ? `Severity (CGI-S ${cgiS}/7): ${CGI_S_LABELS_EN[cgiS]}` : 'CGI-S not scored',
+              cgiI !== undefined ? `Improvement (CGI-I ${cgiI}/7): ${CGI_I_LABELS_EN[cgiI]}` : 'CGI-I not scored'
             ].join(' • ')
           : [
               cgiS !== undefined ? `Şiddet (CGI-S ${cgiS}): ${CGI_S_LABELS[cgiS]}` : 'CGI-S işaretlenmedi',
@@ -271,14 +291,16 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
               value: val,
               message:
                 activeScale.safetyAlertMessage ||
-                'Kendine zarar verme veya intihar düşüncesi bildirilmiştir; acil klinik güvenlik değerlendirmesi gerekir.'
+                (isEn
+                  ? 'Self-harm or suicidal ideation endorsed; immediate clinician-led psychosocial safety assessment is required.'
+                  : 'Kendine zarar verme veya intihar düşüncesi bildirilmiştir; acil klinik güvenlik değerlendirmesi gerekir.')
             });
           }
         }
       });
     }
     return alerts;
-  }, [activeScale, isScoringEnabled, scaleAnswers]);
+  }, [activeScale, isScoringEnabled, scaleAnswers, isEn]);
 
   const handleCopyResult = async () => {
     if (!isScoringEnabled || !computedResult) return;

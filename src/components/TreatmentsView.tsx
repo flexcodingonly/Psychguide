@@ -14,6 +14,11 @@ import {
   NEUROMODULATION_DATA,
   SIDE_EFFECT_MANAGEMENT_DATA
 } from '../data/treatmentsData';
+import {
+  PSYCHOTHERAPY_DATA_EN,
+  NEUROMODULATION_DATA_EN,
+  SIDE_EFFECT_MANAGEMENT_DATA_EN
+} from '../i18n/enProtocolsPart1';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface TreatmentsViewProps {
@@ -31,6 +36,9 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
 }) => {
   const { isEn } = useLanguage();
   const [activeTab, setActiveTab] = useState<'medications' | 'algorithms' | 'psychotherapy' | 'neuromodulation' | 'side_effects'>('medications');
+  const psychotherapies = isEn ? PSYCHOTHERAPY_DATA_EN : PSYCHOTHERAPY_DATA;
+  const neuromodulations = isEn ? NEUROMODULATION_DATA_EN : NEUROMODULATION_DATA;
+  const sideEffects = isEn ? SIDE_EFFECT_MANAGEMENT_DATA_EN : SIDE_EFFECT_MANAGEMENT_DATA;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-5">
@@ -98,7 +106,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
           </div>
 
           <div className="space-y-6">
-            {PSYCHOTHERAPY_DATA.map((pt) => (
+            {psychotherapies.map((pt) => (
               <div key={pt.id} className="p-6 sm:p-7 bg-white border border-[#D5DEE7] space-y-5 rounded-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-4 gap-3">
                   <div>
@@ -173,7 +181,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
           </div>
 
           <div className="space-y-6">
-            {NEUROMODULATION_DATA.map((nm, idx) => (
+            {neuromodulations.map((nm, idx) => (
               <div key={idx} className="p-6 sm:p-7 bg-white border border-[#D5DEE7] space-y-5 rounded-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-4 gap-3">
                   <div>
@@ -246,7 +254,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
           </div>
 
           <div className="space-y-4">
-            {SIDE_EFFECT_MANAGEMENT_DATA.map((se, idx) => (
+            {sideEffects.map((se, idx) => (
               <div key={idx} className="p-6 bg-white border border-[#D5DEE7] space-y-4 rounded-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D5DEE7] pb-3 gap-2">
                   <h4 className="font-serif font-semibold text-lg text-[#0F1C2E]">{se.syndrome}</h4>

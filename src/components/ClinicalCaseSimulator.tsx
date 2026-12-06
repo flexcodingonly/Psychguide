@@ -9,6 +9,7 @@ import {
   Brain
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { CLINICAL_CASES_EN } from '../i18n/enCasesAndComparison';
 
 interface CaseOption {
   id: string;
@@ -272,7 +273,8 @@ export const ClinicalCaseSimulator: React.FC = () => {
   const [selectedAnswerQ1, setSelectedAnswerQ1] = useState<string | null>(null);
   const [selectedAnswerQ2, setSelectedAnswerQ2] = useState<string | null>(null);
 
-  const currentCase = CLINICAL_CASES[activeCaseIndex];
+  const cases = isEn ? CLINICAL_CASES_EN : CLINICAL_CASES;
+  const currentCase = cases[activeCaseIndex];
 
   const handleRevealInvestigation = (id: string) => {
     if (!revealedInvestigations.includes(id)) {
@@ -325,7 +327,7 @@ export const ClinicalCaseSimulator: React.FC = () => {
 
         {/* Case Switcher Tabs */}
         <div className="flex flex-wrap gap-2 pt-3 border-t border-[#D5DEE7]">
-          {CLINICAL_CASES.map((c, idx) => (
+          {cases.map((c, idx) => (
             <button
               key={c.id}
               type="button"

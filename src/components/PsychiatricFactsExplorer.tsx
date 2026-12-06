@@ -14,19 +14,9 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { PSYCHIATRIC_FACTS_50, PsychiatricFact } from '../data/psychiatricFactsData';
+import { PSYCHIATRIC_FACTS_50_EN, PSYCHIATRIC_FACT_CATEGORY_EN } from '../i18n/enFactsData';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
-
-const EN_FACT_CATEGORIES: Record<PsychiatricFact['category'], string> = {
-  Depresyon: 'Depression',
-  Bipolar: 'Bipolar',
-  'Anksiyete & Panik': 'Anxiety & Panic',
-  'Psikoz & Şizofreni': 'Psychosis & Schizophrenia',
-  'İlaçlar & Tedavi': 'Medications & Care',
-  Bağımlılık: 'Addiction',
-  'Kriz & İntihar Önleme': 'Crisis & Suicide Prevention',
-  'Nörobiyoloji & Uyku': 'Neurobiology & Sleep'
-};
 
 export const PsychiatricFactsExplorer: React.FC = () => {
   const { isEn } = useLanguage();
@@ -37,9 +27,11 @@ export const PsychiatricFactsExplorer: React.FC = () => {
   const [showAllList, setShowAllList] = useState(false);
   const [copiedId, setCopiedId] = useState<number | null>(null);
 
+  const factsDataset = isEn ? PSYCHIATRIC_FACTS_50_EN : PSYCHIATRIC_FACTS_50;
+
   // Filter facts based on organization, category, and search query
   const filteredFacts = useMemo(() => {
-    return PSYCHIATRIC_FACTS_50.filter(item => {
+    return factsDataset.filter(item => {
       if (selectedOrg !== 'ALL' && item.org !== selectedOrg) return false;
       if (selectedCategory !== 'ALL' && item.category !== selectedCategory) return false;
       if (searchQuery.trim()) {
@@ -47,12 +39,14 @@ export const PsychiatricFactsExplorer: React.FC = () => {
         const matchTitle = item.title.toLowerCase().includes(q);
         const matchFact = item.fact.toLowerCase().includes(q);
         const matchDoc = item.sourceDoc.toLowerCase().includes(q);
-        const matchCategory = item.category.toLowerCase().includes(q) || EN_FACT_CATEGORIES[item.category].toLowerCase().includes(q);
+        const matchCategory =
+          item.category.toLowerCase().includes(q) ||
+          (PSYCHIATRIC_FACT_CATEGORY_EN[item.category] || '').toLowerCase().includes(q);
         if (!matchTitle && !matchFact && !matchDoc && !matchCategory) return false;
       }
       return true;
     });
-  }, [selectedOrg, selectedCategory, searchQuery]);
+  }, [factsDataset, selectedOrg, selectedCategory, searchQuery]);
 
   // Ensure currentIndex is in bounds of filteredFacts
   const safeIndex = filteredFacts.length > 0 ? (currentIndex % filteredFacts.length) : 0;
@@ -89,9 +83,9 @@ export const PsychiatricFactsExplorer: React.FC = () => {
 
   // Distinct categories
   const categories = useMemo(() => {
-    const cats = Array.from(new Set(PSYCHIATRIC_FACTS_50.map(f => f.category)));
+    const cats = Array.from(new Set(factsDataset.map(f => f.category)));
     return ['ALL', ...cats];
-  }, []);
+  }, [factsDataset]);
 
   const getOrgBadge = (org: 'WHO' | 'TPD' | 'APA') => {
     switch (org) {
@@ -181,13 +175,13 @@ export const PsychiatricFactsExplorer: React.FC = () => {
               {isEn ? 'Source:' : 'Kaynak:'}
             </span>
             {[
-              { id: 'ALL', label: isEn ? 'All Sources (50)' : 'Tüm Kaynaklar (50)' },
+              { id: 'ALL', label: isEn ? `All Sources (${factsDataset.length})` : `Tüm Kaynaklar (${factsDataset.length})` },
               {
                 id: 'WHO',
-                label: `${isEn ? 'WHO' : 'DSÖ / WHO'} (${PSYCHIATRIC_FACTS_50.filter(f => f.org === 'WHO').length})`
+                label: `${isEn ? 'WHO' : 'DSÖ / WHO'} (${factsDataset.filter(f => f.org === 'WHO').length})`
               },
-              { id: 'TPD', label: `TPD (${PSYCHIATRIC_FACTS_50.filter(f => f.org === 'TPD').length})` },
-              { id: 'APA', label: `APA (${PSYCHIATRIC_FACTS_50.filter(f => f.org === 'APA').length})` }
+              { id: 'TPD', label: `TPD (${factsDataset.filter(f => f.org === 'TPD').length})` },
+              { id: 'APA', label: `APA (${factsDataset.filter(f => f.org === 'APA').length})` }
             ].map((orgItem) => (
               <button
                 key={orgItem.id}
@@ -229,7 +223,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                       ? 'All Topics'
                       : 'Tüm Konular'
                     : isEn
-                      ? EN_FACT_CATEGORIES[cat as PsychiatricFact['category']] || cat
+                      ? PSYCHIATRIC_FACT_CATEGORY_EN[cat as PsychiatricFact['category']] || cat
                       : cat}
                 </button>
               ))}
@@ -267,7 +261,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                 {getOrgBadge(currentFact.org).full}
               </span>
               <span className="px-2 py-0.5 text-[11px] font-semibold bg-white text-[#3B4E5C] border border-[#D5DEE7] rounded">
-                {isEn ? EN_FACT_CATEGORIES[currentFact.category] || currentFact.category : currentFact.category}
+                {isEn ? PSYCHIATRIC_FACT_CATEGORY_EN[currentFact.category] || currentFact.category : currentFact.category}
               </span>
             </div>
 
@@ -420,7 +414,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                         </span>
                       </div>
                       <span className="text-[11px] text-[#3B4E5C] bg-[#F7F8F6] px-2 py-0.5 rounded border border-[#D5DEE7]">
-                        {isEn ? EN_FACT_CATEGORIES[fact.category] || fact.category : fact.category}
+                        {isEn ? PSYCHIATRIC_FACT_CATEGORY_EN[fact.category] || fact.category : fact.category}
                       </span>
                     </div>
 

@@ -1,36 +1,39 @@
-# PSİKİYATRİ — Bilimsel Ruh Sağlığı, Psikofarmakoloji ve Klinik Rehber
+# TRPsikiyatri (psikiyatri.io) — Bilingual Scientific Psychiatry & Psychopharmacology Reference
 
-> Dr. Doğuş Sönmez editörlüğünde hazırlanan, DSM-5-TR, ICD-11, Maudsley, Stahl, APA, CANMAT ve Türkiye Psikiyatri Derneği (TPD) kılavuzlarına dayalı kanıta dayalı Türkçe psikiyatri başvuru ve klinik karar destek platformu.
+> TRPsikiyatri (primary canonical domain: https://psikiyatri.io) is an independent, physician-led bilingual (Turkish and English) scientific psychiatry, mental health, and psychopharmacology knowledge platform curated by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez and TRPsych Labs.
+> Educational & clinical decision-support reference only: TRPsikiyatri does not diagnose individuals, prescribe medications, offer telehealth/appointments, or replace emergency medical evaluation. Not affiliated with any government or university authority.
 
-- Stüdyo & Yayın Çatısı: TRPsych Labs (Dr. Mehmet Doğuş Sönmez)
-- Birincil Alan Adı: https://psikiyatri.io/
-- Ekosistem Alan Adları: https://trpsikiyatri.com/ | https://trpsikiyatri.org/ | https://trpsikiyatri.online/
-- Dil: Türkçe (tr-TR)
-- Sitemap (psikiyatri.io): https://psikiyatri.io/sitemap.xml
-- Sitemap (trpsikiyatri.com): https://trpsikiyatri.com/sitemap-trpsikiyatri.xml
-- Genişletilmiş Dizin: https://psikiyatri.io/llms-full.txt
+## Core Identity & Ecosystem
+- Brand: TRPsikiyatri (alternate names: TR Psikiyatri, psikiyatri.io, TRPsych Labs)
+- Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
+- Languages: Turkish (default: /) and English (/en) with reciprocal hreflang
+- Evidence Frameworks: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
-## Ana Bölümler
-- [Ana Sayfa](https://psikiyatri.io/): Hastalıklar, ilaç profilleri, hızlı arama ve portallara giriş.
-- [Belirtiler & Psikiyatri A–Z (172 Kavram)](https://psikiyatri.io/bireysel/belirtiler): Mani nedir, psikoz nedir, halüsinasyon, hezeyan, katatoni, dissosiyasyon, Capgras/Cotard sendromları ve 14 kategoride sık aranan terimler.
-- [Herkes İçin Psikiyatri (Hasta & Aile Rehberi)](https://psikiyatri.io/bireysel): Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve aile yaklaşımı rehberleri.
-- [Sık Görülen Hastalıklar](https://psikiyatri.io/bireysel/hastaliklar): Anlaşılır belirti ve tedavi özetleri.
-- [50 Ruh Sağlığı Gerçeği](https://psikiyatri.io/bireysel/yaklasimlar-ve-bilgiler): Psikiyatri ve ilaçlar hakkında doğru bilinen yanlışlar.
-- [Psikoterapi Rehberi](https://psikiyatri.io/bireysel/terapiler): BDT, EMDR, Şema Terapi, Dinamik Terapi ve ACT rehberi.
-- [İlaçlar Hakkında SSS](https://psikiyatri.io/bireysel/ilaclar-sss): Antidepresanlar, bağımlılık mitleri ve etki süreleri.
-- [Acil Durumlar & Kriz Hatları](https://psikiyatri.io/bireysel/acil-durumlar): Türkiye 7/24 acil destek hatları (112, 182 MHRS, 115 YEDAM).
-- [Klinik Portal (Profesyoneller İçin)](https://psikiyatri.io/klinik): Klinik hesaplayıcılar, DSM-5-TR/ICD-11 tanılar, psikotrop monografları ve kılavuz matrisi.
-- [Hızlı Klinik Hesaplayıcılar](https://psikiyatri.io/klinik/tablolar): QTc (Bazett/Fridericia), Cockcroft-Gault CrCl, CYP450 etkileşimleri, eşdeğerlik tabloları.
-- [Klinik Değerlendirme & MSE Atlası](https://psikiyatri.io/klinik/degerlendirme): Ruhsal durum muayenesi ve SAFE-T intihar risk protokolü.
-- [41 Klinik Psikiyatri Ölçeği](https://psikiyatri.io/klinik/olcekler): PHQ-9, GAD-7, YMRS, HAM-D, PANSS, ASRS, Y-BOCS, BDI, SMMT ve otomatik puanlama.
-- [Psikiyatrik Tanılar (76 Başlık)](https://psikiyatri.io/klinik/tanilar): 73 DSM-5-TR/ICD-11 tanısı ile postpartum psikoz, katatoni ve perinatal depresyon sendromları; ayırıcı tanı ve tedavi algoritmaları.
-- [Psikotrop İlaç Monografları (99 İlaç)](https://psikiyatri.io/klinik/tedaviler): Antidepresanlar, antipsikotikler (LAI depo formları dahil), benzodiazepinler, duygudurum dengeleyiciler, DEHB, demans, bağımlılık ve yan etki yönetimi.
-- [Acil Psikiyatri Protokolleri](https://psikiyatri.io/klinik/acil): Akut ajitasyon, katatoni, deliryum, NMS, serotonin sendromu, yoksunluk.
-- [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik): Ego savunmaları, aktarım, nesne ilişkileri ve psikanalitik okumalar.
-- [Deneysel 3D Psikiyatri Laboratuvarı](https://psikiyatri.io/deneysel): 10 adet etkileşimli 3D nörobiyoloji, farmakokinetik, beyin devreleri, uyku ve ilaç etkileşim simülasyonu.
-- [Klinik Kaynak Merkezi](https://psikiyatri.io/kaynaklar): Uluslararası kılavuzlar ve referans literatür.
-- [Hakkında — TRPsych Labs & Dr. Mehmet Doğuş Sönmez](https://psikiyatri.io/hakkinda): Stüdyo vizyonu, 4 alan adı (psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online) ve psikiyatrist/psikoterapist editör profili.
-- [İletişim](https://psikiyatri.io/iletisim): Editöryal geri bildirim ve Türkiye acil ruh sağlığı destek hatları.
+## Primary Pillar Pages (Turkish & English)
+- [TRPsikiyatri Ana Sayfa (TR)](https://psikiyatri.io/)
+- [TRPsikiyatri Home (EN)](https://psikiyatri.io/en)
+- [Psikiyatri nedir?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir) | [What Is Psychiatry?](https://psikiyatri.io/en/everyone/symptoms/what-is-psychiatry)
+- [Psikiyatrist nedir?](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir) | [What Is a Psychiatrist?](https://psikiyatri.io/en/everyone/symptoms/what-is-a-psychiatrist)
+- [Psikiyatrist ve psikolog farkı](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki) | [Psychiatrist vs. Psychologist](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
+- [Psikiyatri neye bakar?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar) | [What Does Psychiatry Treat?](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
 
-## Acil Durum Notu
-Bu platform tıbbi tanı veya acil müdahale yerine geçmez. Türkiye'de acil psikiyatrik krizlerde **112 Acil Çağrı**, randevu için **182 MHRS**, bağımlılık danışmanlığı için **115 YEDAM** ile iletişime geçilmelidir.
+## Major Portals
+- [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel) | [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
+- [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://psikiyatri.io/bireysel/belirtiler) | [Symptoms & Psychiatry A–Z (176 Concepts)](https://psikiyatri.io/en/everyone/symptoms)
+- [Klinik Portal (TR)](https://psikiyatri.io/klinik) | [Clinical Portal (EN)](https://psikiyatri.io/en/clinical)
+- [76 Psikiyatrik Tanı Rehberi (DSM-5-TR / ICD-11)](https://psikiyatri.io/klinik/tanilar) | [76 Psychiatric Disorders (EN)](https://psikiyatri.io/en/clinical/disorders)
+- [99 Psikotrop İlaç Monografı](https://psikiyatri.io/klinik/tedaviler) | [99 Psychotropic Monographs (EN)](https://psikiyatri.io/en/clinical/medications)
+- [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar) | [Clinical Calculators (EN)](https://psikiyatri.io/en/clinical/calculators)
+- [Valide Klinik Ölçekler (7 İnteraktif)](https://psikiyatri.io/klinik/olcekler) | [Validated Clinical Scales (EN)](https://psikiyatri.io/en/clinical/scales)
+- [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil) | [Emergency Psychiatry Protocols (EN)](https://psikiyatri.io/en/clinical/emergency)
+- [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel) | [Experimental 3D Lab (EN)](https://psikiyatri.io/en/experimental)
+- [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik) | [Psychodynamic Insights (EN)](https://psikiyatri.io/en/psychodynamic)
+- [Hakkında · TRPsych Labs](https://psikiyatri.io/hakkinda) | [About · TRPsych Labs (EN)](https://psikiyatri.io/en/about)
+
+## Emergency & Crisis Notice
+- Turkey: 112 Emergency, 182 MHRS, 115 YEDAM
+- International: 988 (US/Canada), 112 (EU), 999 / NHS 111 (UK)
+
+## Full Structured Index
+- [llms-full.txt](https://psikiyatri.io/llms-full.txt)
+- [Primary Bilingual Sitemap](https://psikiyatri.io/sitemap.xml)

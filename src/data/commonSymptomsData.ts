@@ -862,6 +862,302 @@ export const CORE_COMMON_SYMPTOMS: CommonSymptomTerm[] = [
     targetDisorderKey: 'bipolar',
     targetLabel: 'Bipolar Bozukluk Rehberi',
     references: ['DSM-5-TR (APA)', 'BAP Bipolar Guidelines']
+  },
+  {
+    slug: 'psikiyatri-nedir',
+    label: 'Psikiyatri nedir?',
+    medicalTerm: 'Psikiyatri (Ruh Sağlığı ve Hastalıkları Tıp Dalı)',
+    englishTerm: 'Psychiatry (Medical Specialty)',
+    category: 'Psikoterapi & Klinik Terimler',
+    entryType: 'phenomenon',
+    laySynonyms: [
+      'psikiyatri bölümü nedir',
+      'ruh sağlığı ve hastalıkları',
+      'bilimsel psikiyatri',
+      'psikiyatri rehberi',
+      'psikiyatri bilgi merkezi',
+      'psikiyatrik değerlendirme nedir'
+    ],
+    seoTitle: 'Psikiyatri Nedir? Bilimsel Kapsamı, Tanı ve Tedavi | TRPsikiyatri',
+    seoDescription:
+      'Psikiyatri nedir? Ruhsal, duygusal ve davranışsal bozuklukların tıbbi tanı, biyopsikososyal değerlendirme, psikoterapi ve ilaç tedavisi süreçleri hakkında bilimsel rehber.',
+    shortAnswer:
+      'Psikiyatri; duygudurum, düşünce, algı, davranış ve bilişsel işlevleri etkileyen ruhsal bozuklukların önlenmesi, tıbbi tanısı, ayırıcı tanısı ve kanıta dayalı tedavisiyle ilgilenen tıp uzmanlık dalıdır. Biyopsikososyal tıp modeliyle beyin nörobiyolojisini, psikolojik süreçleri ve sosyal bağlamı birlikte değerlendirir.',
+    keySigns: [
+      'Tıbbi tıp eğitimi ve uzmanlık temelli biyolojik, psikolojik ve sosyal değerlendirme (biyopsikososyal model)',
+      'DSM-5-TR ve ICD-11 uluslararası tanı sistemlerine dayalı yapılandırılmış klinik sınıflandırma',
+      'Kanıta dayalı psikoterapiler (BDT, psikodinamik terapi, EMDR, DBT), psikofarmakoloji ve nöromodülasyon (EKT, rTMS) yaklaşımları'
+    ],
+    dailyLifeExamples: [
+      'Aylardır süren uykusuzluk, isteksizlik veya panik belirtilerinin altında tiroid/vitamin eksikliği gibi tıbbi nedenler mi yoksa bir ruhsal bozukluk mu bulunduğunun araştırılması',
+      'Kişiye özgü olarak psikoterapi, yaşam düzenlemeleri ve gerektiğinde tıbbi ilaç tedavisinin birlikte planlanması'
+    ],
+    clinicalFeatures: [
+      'Psikiyatrik değerlendirme; ayrıntılı öykü, Ruhsal Durum Muayenesi (MSE), tıbbi/nörolojik dışlama tetkikleri ve risk değerlendirmesinden oluşur',
+      'TRPsikiyatri bağımsız, hekim liderliğinde bir bilimsel bilgi ve eğitim girişimidir; muayene, randevu veya reçeteleme hizmeti sunmaz'
+    ],
+    associatedConditions: {
+      psychiatric: [
+        'Duygudurum bozuklukları (depresyon, bipolar bozukluk)',
+        'Anksiyete, panik, OKB ve travma ilişkili bozukluklar',
+        'Psikotik, nörogelişimsel, nörobilişsel ve bağımlılık bozuklukları'
+      ],
+      medicalNeuroDrug: [
+        'Endokrin (tiroid, adrenal), nörolojik (epilepsi, demans), otoimmün ve metabolik hastalıkların psikiyatrik yansımaları',
+        'İlaç yan etkileri ve madde ilişkili ruhsal sendromlar'
+      ],
+      nonPathological: [
+        'Gündelik yaşam stresleri, olağan yas süreçleri ve geçici zorlanmalar her zaman psikiyatrik tanı gerektirmez'
+      ]
+    },
+    comparisonWithSimilar:
+      'Psikiyatri bir tıp uzmanlık dalıdır ve biyolojik/tıbbi tanı ile ilaç tedavisini de kapsar; klinik psikoloji ise davranış ve ruhsal süreçleri psikoterapi ve psikometrik testlerle ele alan tamamlayıcı bir bilim disiplinidir.',
+    evaluationProcess:
+      'İlk psikiyatri muayenesinde şikayetlerin başlangıcı, süresi, şiddeti, tıbbi hastalıklar, kullanılan ilaçlar ve aile öyküsü dinlenir; gerekli görülürse kan tahlilleri (TSH, hemogram, B12 vb.) veya görüntüleme istenir.',
+    whenToSeekHelp:
+      'Duygusal, düşünsel veya davranışsal belirtiler haftalarca sürüyorsa, uyku-iş-eğitim işlevselliğini bozuyorsa ya da yoğun zorlanma yaratıyorsa bir Ruh Sağlığı ve Hastalıkları Uzmanına (psikiyatriste) başvurulması önerilir.',
+    emergencySigns: [
+      'Kendine zarar verme veya intihar düşüncesi varsa Türkiye’de 112 Acil Çağrı Merkezi’ne veya en yakın acil servise başvurun',
+      'Ani bilinç bulanıklığı, şiddetli ajitasyon veya gerçeklikten kopma durumlarında acil tıbbi değerlendirme gerekir'
+    ],
+    faqs: [
+      {
+        q: 'Psikiyatriye başvurmak mutlaka ilaç kullanmak anlamına mı gelir?',
+        a: 'Hayır. Psikiyatrist değerlendirme sonucunda yalnızca psikoeğitim, psikoterapi, yaşam tarzı düzenlemesi veya takip önerebilir; ilaç tedavisi klinik gereklilik ve kılavuz ölçütlerine göre planlanır.'
+      },
+      {
+        q: 'TRPsikiyatri üzerinden randevu veya online muayene alınabilir mi?',
+        a: 'Hayır. TRPsikiyatri yalnızca bilimsel eğitim ve bilgilendirme amaçlı bağımsız bir bilgi platformudur; muayene, randevu veya reçeteleme hizmeti sunmaz. Türkiye’de kamu hastaneleri için 182 MHRS kullanılabilir.'
+      }
+    ],
+    relatedSlugs: ['psikiyatrist-nedir', 'psikiyatrist-psikolog-farki', 'psikiyatri-neye-bakar'],
+    targetDisorderKey: 'hastaliklar',
+    targetLabel: 'Sık Görülen Ruh Sağlığı Durumları',
+    references: [
+      'American Psychiatric Association (APA). DSM-5-TR (2022)',
+      'World Health Organization (WHO). ICD-11 Clinical Descriptions (2022)',
+      'Sadock BJ, Sadock VA, Ruiz P. Kaplan & Sadock’s Synopsis of Psychiatry'
+    ]
+  },
+  {
+    slug: 'psikiyatrist-nedir',
+    label: 'Psikiyatrist nedir ve ne yapar?',
+    medicalTerm: 'Ruh Sağlığı ve Hastalıkları Uzmanı (Psikiyatri Hekimi)',
+    englishTerm: 'Psychiatrist (Medical Doctor)',
+    category: 'Psikoterapi & Klinik Terimler',
+    entryType: 'phenomenon',
+    laySynonyms: [
+      'psikiyatri doktoru nedir',
+      'psikiyatrist ne yapar',
+      'psikiyatri uzmanı',
+      'psikiyatri hekimi',
+      'ruh sağlığı doktoru',
+      'psikiyatriste ne zaman gidilmeli',
+      'psikiyatriste gitmeli miyim'
+    ],
+    seoTitle: 'Psikiyatrist Nedir? Ne Yapar ve Ne Zaman Başvurulur? | TRPsikiyatri',
+    seoDescription:
+      'Psikiyatrist (psikiyatri doktoru) kimdir, eğitimi nedir, muayenede ne yapar ve hangi durumlarda psikiyatri hekimine başvurulmalıdır?',
+    shortAnswer:
+      'Psikiyatrist; 6 yıllık tıp fakültesi eğitimini tamamladıktan sonra 4 yıllık Ruh Sağlığı ve Hastalıkları uzmanlık eğitimi alan tıp doktorudur. Tıbbi ve psikiyatrik ayırıcı tanı koyar, gerekli laboratuvar/görüntüleme tetkiklerini ister, ilaç tedavisi düzenler ve yetkinlik alanına göre psikoterapi uygular.',
+    keySigns: [
+      'Tıp doktoru (MD) unvanı ve uzmanlık eğitimi ile hem bedensel hem ruhsal nedenleri birlikte değerlendirme yetkisi',
+      'Ruhsal Durum Muayenesi (MSE), klinik görüşme ve ayırıcı tanı süreci yönetimi',
+      'Psikofarmakoloji (ilaç seçimi, doz ayarı, etkileşim ve yan etki izlemi) ile psikoterapi planlaması'
+    ],
+    dailyLifeExamples: [
+      'Çarpıntı ve nefes darlığı yaşayan bir kişide kardiyolojik/tiroid dışlamasının ardından panik bozukluk tanısı ve tedavi planının oluşturulması',
+      'Mevcut bir antidepresan veya duygudurum dengeleyici tedavinin etkinlik, kan düzeyi ve yan etki açısından düzenli takibi'
+    ],
+    clinicalFeatures: [
+      'Psikiyatri hekimleri erişkin psikiyatrisi, çocuk-ergen psikiyatrisi, konsültasyon-liyezon, geriatri, bağımlılık ve adli psikiyatri gibi alanlarda çalışır',
+      'Tedavi kararları hastayla paylaşımlı karar alma (shared decision-making) ve güncel klinik kılavuzlar doğrultusunda yürütülür'
+    ],
+    associatedConditions: {
+      psychiatric: [
+        'Depresyon, bipolar bozukluk, anksiyete ve panik bozukluklar',
+        'OKB, TSSB, şizofreni ve diğer psikotik bozukluklar',
+        'DEHB, uyku bozuklukları, yeme bozuklukları ve bağımlılıklar'
+      ],
+      medicalNeuroDrug: [
+        'Tıbbi hastalıklara ikincil psikiyatrik tablolar (deliryum, demans, postpartum bozukluklar, kanser/kronik hastalık eşlikli depresyon)'
+      ],
+      nonPathological: [
+        'Kişisel gelişim, yas veya geçici uyum zorluklarında psikoterapi veya danışmanlık yönlendirmesi yapılabilir'
+      ]
+    },
+    comparisonWithSimilar:
+      'Psikiyatrist tıp fakültesi mezunu uzman hekimdir ve tıbbi tanı koyma, tetkik isteme ve ilaç reçete etme yetkisine sahiptir. Klinik psikolog ise psikoloji alanında lisans ve klinik yüksek lisans/doktora eğitimi almış uzmandır; psikoterapi ve psikometrik testler uygular ancak ilaç reçete etmez.',
+    evaluationProcess:
+      'Psikiyatri muayenesi gizlilik ilkesi çerçevesinde yürütülen yapılandırılmış bir hekim görüşmesidir; kan tahlilleri, EKG veya nörolojik konsültasyon yalnızca klinik gereklilik olduğunda istenir.',
+    whenToSeekHelp:
+      'Belirtiler 2 haftadan uzun sürüyorsa, günlük yaşamı zorlaştırıyorsa, uyku/enerji belirgin değiştiyse, tekrarlayan panik/takıntılar varsa veya ilaç değerlendirmesi gerekiyorsa bir psikiyatriste başvurulabilir.',
+    emergencySigns: [
+      'İntihar düşüncesi, kendine zarar verme riski veya akut psikoz durumunda derhal 112’yi arayın ya da acil servise başvurun'
+    ],
+    faqs: [
+      {
+        q: 'İlk psikiyatri muayenesinde ne sorulur?',
+        a: 'Mevcut yakınmaların süresi ve seyri, uyku-iştah düzeni, geçmiş tıbbi hastalıklar, kullanılan ilaçlar, aile öyküsü ve günlük yaşamı nasıl etkilediği değerlendirilir.'
+      },
+      {
+        q: 'Psikiyatri kayıtları gizli midir?',
+        a: 'Tüm hekim-hasta görüşmeleri tıbbi gizlilik ve hasta hakları mevzuatı kapsamındadır; yalnızca kişinin veya başkalarının hayati tehlikesi ya da yasal zorunluluk hallerinde istisnalar uygulanır.'
+      }
+    ],
+    relatedSlugs: ['psikiyatri-nedir', 'psikiyatrist-psikolog-farki', 'psikiyatri-neye-bakar'],
+    targetDisorderKey: 'hastaliklar',
+    targetLabel: 'Herkes İçin Psikiyatri Rehberi',
+    references: [
+      'Türkiye Psikiyatri Derneği (TPD) Mesleki Etik İlkeleri',
+      'World Psychiatric Association (WPA) Educational Standards',
+      'Kaplan & Sadock’s Comprehensive Textbook of Psychiatry'
+    ]
+  },
+  {
+    slug: 'psikiyatrist-psikolog-farki',
+    label: 'Psikiyatrist ve psikolog farkı nedir?',
+    medicalTerm: 'Psikiyatri ve Klinik Psikoloji Disiplinleri Karşılaştırması',
+    englishTerm: 'Psychiatrist vs Psychologist',
+    category: 'Psikoterapi & Klinik Terimler',
+    entryType: 'phenomenon',
+    laySynonyms: [
+      'psikiyatrist ile psikolog arasındaki fark',
+      'psikiyatri ve psikoloji farkı',
+      'psikoloğa mı psikiyatriste mi gitmeliyim',
+      'kim ilaç yazar',
+      'psikoterapist kimdir'
+    ],
+    seoTitle: 'Psikiyatrist ve Psikolog Farkı Nedir? Hangisine Başvurulmalı? | TRPsikiyatri',
+    seoDescription:
+      'Psikiyatrist ile klinik psikolog arasındaki eğitim, tanı, ilaç reçeteleme ve psikoterapi farkları. Hangi durumda hangi uzmandan destek alınmalıdır?',
+    shortAnswer:
+      'Temel fark eğitim ve tıbbi yetkidedir: Psikiyatrist tıp fakültesi mezunu uzman doktordur; tıbbi tanı koyabilir, tahlil isteyebilir, ilaç reçete edebilir ve psikoterapi uygulayabilir. Klinik psikolog ise psikoloji lisans ve klinik yüksek lisans/doktora eğitimi almış ruh sağlığı uzmanıdır; psikoterapi ve psikolojik testler uygular ancak ilaç reçete etmez.',
+    keySigns: [
+      'Eğitim: Psikiyatrist (6 yıl Tıp + 4 yıl Psikiyatri uzmanlığı) vs. Klinik Psikolog (4 yıl Psikoloji + Klinik Psikoloji yüksek lisans/doktora)',
+      'Tıbbi Yetki: Tıbbi dışlama, kan tahlili/EKG isteme ve reçeteleme yalnızca psikiyatriste aittir',
+      'İş Birliği: Orta-ağır depresyon, OKB, bipolar veya travma gibi birçok tabloda psikiyatrist ve klinik psikolog eşgüdümlü çalışır'
+    ],
+    dailyLifeExamples: [
+      'Şiddetli uykusuzluk, iştah kaybı ve tıbbi dışlama gerektiren belirtilerde ilk adımın psikiyatrist değerlendirmesi olması',
+      'İlişki sorunları, stres yönetimi veya tanı sonrası yapılandırılmış haftalık terapi sürecinde klinik psikolog veya psikoterapist psikiyatrist ile çalışılması'
+    ],
+    clinicalFeatures: [
+      '“Psikoterapist” unvanı belirli bir terapi ekolünde (BDT, psikodinamik, EMDR, şema vb.) yapılandırılmış eğitim ve süpervizyon tamamlamış psikiyatrist veya klinik psikologlar için kullanılır',
+      'Doğru uzman seçimi belirtilerin şiddetine, tıbbi eşlikçi durumlara ve güvenlik riskine göre belirlenir'
+    ],
+    associatedConditions: {
+      psychiatric: [
+        'Bipolar bozukluk, şizofreni, ağır depresyon, şiddetli panik/OKB ve DEHB’de tıbbi psikiyatri değerlendirmesi esastır',
+        'Hafif-orta anksiyete, uyum zorlukları ve ilişki örüntülerinde kanıta dayalı psikoterapi birinci basamak seçenek olabilir'
+      ],
+      medicalNeuroDrug: [
+        'Tiroid, anemi, nörolojik hastalık veya ilaç etkileşimi şüphesinde hekim değerlendirmesi zorunludur'
+      ],
+      nonPathological: [
+        'Yaşam geçişleri, mesleki stres ve kendini tanıma amaçlı başvurularda psikolojik danışmanlık ve psikoterapi faydalı olabilir'
+      ]
+    },
+    comparisonWithSimilar:
+      'Psikiyatri ve klinik psikoloji birbirinin rakibi değil, ruh sağlığı bakımında birbirini tamamlayan iki bilimsel alandır; uluslararası kılavuzlar (NICE, APA) birçok bozuklukta bütüncül yaklaşımı önerir.',
+    evaluationProcess:
+      'Başvuru öncesinde uzmanın diploma/uzmanlık alanı ve terapi eğitimi sorgulanmalı; ağır belirti veya bedensel semptom eşlik ediyorsa öncelikle tıbbi hekim muayenesi planlanmalıdır.',
+    whenToSeekHelp:
+      'Hangi uzmana başvuracağınızdan emin değilseniz ve belirtiler işlevselliğinizi belirgin biçimde etkiliyorsa ilk değerlendirmeyi bir psikiyatri uzmanı ile yapmak güvenli bir başlangıçtır.',
+    emergencySigns: [
+      'Kendine zarar verme düşüncesi, şiddetli ajitasyon veya gerçeklik algısında bozulma acil tıbbi durumdur (112 veya acil servis)'
+    ],
+    faqs: [
+      {
+        q: 'Psikiyatristler de psikoterapi yapar mı?',
+        a: 'Evet. Psikiyatri uzmanlık eğitimi temel psikoterapi yetkinliklerini içerir ve birçok psikiyatrist BDT, psikodinamik terapi, EMDR veya destekleyici psikoterapi alanında ileri eğitim alarak aktif psikoterapi uygular.'
+      },
+      {
+        q: 'Hem ilaç hem psikoterapi birlikte alınabilir mi?',
+        a: 'Evet. Orta-ağır depresyon, OKB, panik bozukluk ve TSSB gibi birçok durumda ilaç ve psikoterapinin birlikte yürütülmesi tek başına yaklaşımlara göre daha yüksek iyileşme oranları sağlayabilir.'
+      }
+    ],
+    relatedSlugs: ['psikiyatri-nedir', 'psikiyatrist-nedir', 'psikiyatri-neye-bakar'],
+    targetDisorderKey: 'terapiler',
+    targetLabel: 'Psikoterapi Yaklaşımları Rehberi',
+    references: [
+      'NICE Clinical Guideline NG222 (Depression in Adults)',
+      'American Psychological Association & American Psychiatric Association Scope Summaries',
+      'Türkiye Psikiyatri Derneği Bilgilendirme Metinleri'
+    ]
+  },
+  {
+    slug: 'psikiyatri-neye-bakar',
+    label: 'Psikiyatri neye ve hangi hastalıklara bakar?',
+    medicalTerm: 'Psikiyatri Bölümünün İlgilendiği Klinik Alanlar',
+    englishTerm: 'What Conditions Does Psychiatry Treat?',
+    category: 'Psikoterapi & Klinik Terimler',
+    entryType: 'phenomenon',
+    laySynonyms: [
+      'psikiyatri bölümü neye bakar',
+      'psikiyatri hangi hastalıklara bakar',
+      'ruh sağlığı bölümü',
+      'psikiyatri kliniği',
+      'psikiyatrik hastalıklar listesi'
+    ],
+    seoTitle: 'Psikiyatri Neye Bakar? Hangi Hastalıklarla İlgilenir? | TRPsikiyatri',
+    seoDescription:
+      'Psikiyatri bölümü hangi hastalıklara bakar? Depresyon, anksiyete, bipolar, OKB, DEHB, uyku, yeme, bağımlılık ve nörobilişsel bozuklukların kapsamlı özeti.',
+    shortAnswer:
+      'Psikiyatri bölümü; duygudurum bozuklukları (depresyon, bipolar), anksiyete ve panik bozuklukları, OKB, travma sonrası stres, psikotik bozukluklar, DEHB, uyku ve yeme bozuklukları, bağımlılıklar, somatik belirti bozuklukları ve demans/deliryum gibi nörobilişsel tabloların tanı ve tedavisiyle ilgilenir.',
+    keySigns: [
+      'Duygudurum ve kaygı spektrumu: Depresyon, distimi, bipolar I/II, yaygın anksiyete, panik, sosyal fobi ve özgül fobiler',
+      'Takıntı, travma ve psikoz spektrumu: OKB, beden dismorfik bozukluğu, TSSB, şizofreni ve şizoaffektif bozukluk',
+      'Nörogelişimsel, davranışsal ve tıbbi-psikiyatrik alanlar: Erişkin/çocuk DEHB, otizm, insomni, yeme bozuklukları, alkol-madde bağımlılığı, deliryum ve demans'
+    ],
+    dailyLifeExamples: [
+      'Tüm tıbbi tetkikleri normal çıkmasına rağmen süregelen yoğun sağlık kaygısı veya açıklanamayan bedensel yakınmaların değerlendirilmesi',
+      'Doğum sonrası yoğun çökkünlük/kaygı (perinatal psikiyatri) veya ileri yaşta bellek ve davranış değişikliklerinin (geriatrik psikiyatri) incelenmesi'
+    ],
+    clinicalFeatures: [
+      'Alt uzmanlık ve özel klinik alanlar: Erişkin, Çocuk-Ergen, Geriatri, Perinatal (Gebelik/Emzirme), Bağımlılık, Konsültasyon-Liyezon (CLP), Uyku, Nöropsikiyatri ve Adli Psikiyatri',
+      'Belirtiler her zaman tek bir psikiyatrik tanıya işaret etmez; tıbbi dışlama psikiyatrik değerlendirmenin ayrılmaz parçasıdır'
+    ],
+    associatedConditions: {
+      psychiatric: [
+        'Majör depresif bozukluk, bipolar bozukluk, anksiyete ve panik bozukluk',
+        'OKB, TSSB, şizofreni, kişilik bozuklukları, yeme ve uyku bozuklukları',
+        'Alkol/madde ve davranışsal bağımlılıklar, DEHB ve demans sendromları'
+      ],
+      medicalNeuroDrug: [
+        'Tıbbi hastalıkların (kanser, kalp hastalığı, epilepsi, tiroid, otoimmün bozukluklar) ruhsal etkileri konsültasyon-liyezon psikiyatrisi kapsamında yönetilir'
+      ],
+      nonPathological: [
+        'Geçici stres, sınav kaygısı veya yas reaksiyonları kapsamlı değerlendirme ile bozukluklardan ayırt edilir'
+      ]
+    },
+    comparisonWithSimilar:
+      'Nöroloji öncelikle sinir sisteminin yapısal, damarsal ve elektriksel hastalıklarına (inme, epilepsi, MS, migren) odaklanırken; psikiyatri duygu, düşünce, algı ve davranış bozukluklarına odaklanır. Demans, deliryum ve fonksiyonel nörolojik bozukluklarda iki branş birlikte çalışır.',
+    evaluationProcess:
+      'Başvuruda kapsamlı öykü alınır, eşlik eden tıbbi nedenler taranır ve kişiye özel psikoterapi, psikofarmakoloji veya multidisipliner takip planlanır.',
+    whenToSeekHelp:
+      'Süreğen üzüntü, kaygı, uykusuzluk, dikkat/bellek güçlüğü, takıntılar, madde kullanım kontrol kaybı veya yoğun stres günlük işlevselliğinizi etkiliyorsa psikiyatri polikliniğine başvurabilirsiniz.',
+    emergencySigns: [
+      'Kendine veya başkasına zarar verme riski, akut konfüzyon/deliryum ya da şiddetli psikotik kriz durumlarında 112’yi arayın'
+    ],
+    faqs: [
+      {
+        q: 'Uyku sorunları veya kronik yorgunluk için psikiyatriye gidilebilir mi?',
+        a: 'Evet. Öncelikle dahili/nörolojik nedenlerin (anemi, tiroid, uyku apnesi) dışlanmasıyla birlikte kronik insomni, sirkadiyen ritim bozuklukları ve depresyon/kaygı ilişkili uyku sorunları psikiyatri alanında değerlendirilir.'
+      },
+      {
+        q: 'Çocuk ve ergenler için ayrı bir bölüm mü vardır?',
+        a: 'Evet. 18 yaş altı bireylerin ruhsal ve gelişimsel değerlendirmeleri Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları uzmanları tarafından yürütülür.'
+      }
+    ],
+    relatedSlugs: ['psikiyatri-nedir', 'psikiyatrist-nedir', 'psikiyatrist-psikolog-farki'],
+    targetDisorderKey: 'hastaliklar',
+    targetLabel: 'Tüm Ruh Sağlığı Rehberleri',
+    references: [
+      'APA DSM-5-TR (2022)',
+      'WHO ICD-11 Mental, Behavioural or Neurodevelopmental Disorders (2022)',
+      'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)'
+    ]
   }
 ];
 

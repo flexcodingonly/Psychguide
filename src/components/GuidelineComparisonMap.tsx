@@ -5,7 +5,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
+import { COMPARISON_MAP_DATA_EN } from '../i18n/enCasesAndComparison';
 
 interface GuidelineComparisonData {
   disorderId: string;
@@ -295,12 +295,8 @@ export const GuidelineComparisonMap: React.FC = () => {
   const { isEn } = useLanguage();
   const [selectedDisorderId, setSelectedDisorderId] = useState<string>('mdd');
 
-  const activeData = COMPARISON_MAP_DATA.find(d => d.disorderId === selectedDisorderId) || COMPARISON_MAP_DATA[0];
-  const getTabTitle = (d: GuidelineComparisonData) => {
-    if (!isEn) return d.disorderName;
-    const mappedId = d.disorderId === 'scz' ? 'schizophrenia' : d.disorderId === 'aud' ? 'alcohol_use' : d.disorderId;
-    return ENGLISH_DISORDER_NAMES[mappedId]?.name || d.disorderName;
-  };
+  const comparisonList = isEn ? COMPARISON_MAP_DATA_EN : COMPARISON_MAP_DATA;
+  const activeData = comparisonList.find(d => d.disorderId === selectedDisorderId) || comparisonList[0];
 
   return (
     <div className="space-y-5">
@@ -341,7 +337,7 @@ export const GuidelineComparisonMap: React.FC = () => {
 
       {/* Disease Selector Buttons */}
       <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none p-1.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
-        {COMPARISON_MAP_DATA.map((d) => (
+        {comparisonList.map((d) => (
           <button
             key={d.disorderId}
             type="button"
@@ -352,7 +348,7 @@ export const GuidelineComparisonMap: React.FC = () => {
                 : 'bg-transparent text-[#3B4E5C] border-transparent hover:bg-white/80 hover:text-[#1B2A41]'
             }`}
           >
-            {getTabTitle(d)}
+            {d.disorderName}
           </button>
         ))}
       </div>

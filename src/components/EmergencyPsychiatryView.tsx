@@ -10,31 +10,30 @@ import {
 } from 'lucide-react';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
 import { useLanguage } from '../i18n/LanguageContext';
-import { ENGLISH_EMERGENCY_META } from '../i18n/enContentMap';
+import {
+  EMERGENCY_TOPICS_DATA_EN,
+  EMERGENCY_CATEGORY_EN,
+  EMERGENCY_URGENCY_EN
+} from '../i18n/enProtocolsPart1';
 
 const EN_EMERGENCY_CATEGORIES: Record<string, string> = {
   Hepsi: 'All',
-  'Ajitasyon & Şiddet': 'Agitation & Violence',
-  Katatoni: 'Catatonia',
-  Delirium: 'Delirium',
-  'İntihar Krizi': 'Suicide Crisis',
-  'Yoksunluk Sendromları': 'Withdrawal Syndromes',
-  'Toksisiteler & Sendromlar': 'Toxicities & Syndromes'
+  ...EMERGENCY_CATEGORY_EN
 };
 
 export const EmergencyPsychiatryView: React.FC = () => {
   const { isEn } = useLanguage();
+  const topics = isEn ? EMERGENCY_TOPICS_DATA_EN : EMERGENCY_TOPICS_DATA;
   const [selectedTopicId, setSelectedTopicId] = useState<string>(EMERGENCY_TOPICS_DATA[0].id);
   const [activeCategory, setActiveCategory] = useState<string>('Hepsi');
 
   const categories = ['Hepsi', 'Ajitasyon & Şiddet', 'Katatoni', 'Delirium', 'İntihar Krizi', 'Yoksunluk Sendromları', 'Toksisiteler & Sendromlar'];
 
   const filteredTopics = activeCategory === 'Hepsi'
-    ? EMERGENCY_TOPICS_DATA
-    : EMERGENCY_TOPICS_DATA.filter(t => t.category === activeCategory);
+    ? topics
+    : topics.filter(t => t.category === activeCategory);
 
-  const currentTopic = EMERGENCY_TOPICS_DATA.find(t => t.id === selectedTopicId) || EMERGENCY_TOPICS_DATA[0];
-  const currentEnMeta = ENGLISH_EMERGENCY_META[currentTopic.id];
+  const currentTopic = topics.find(t => t.id === selectedTopicId) || topics[0];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
@@ -46,9 +45,9 @@ export const EmergencyPsychiatryView: React.FC = () => {
             type="button"
             onClick={() => {
               setActiveCategory(cat);
-              const firstInCat = cat === 'Hepsi' 
-                ? EMERGENCY_TOPICS_DATA[0] 
-                : EMERGENCY_TOPICS_DATA.find(t => t.category === cat);
+              const firstInCat = cat === 'Hepsi'
+                ? topics[0]
+                : topics.find(t => t.category === cat);
               if (firstInCat) setSelectedTopicId(firstInCat.id);
             }}
             className={`inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer select-none whitespace-nowrap ${
@@ -68,7 +67,6 @@ export const EmergencyPsychiatryView: React.FC = () => {
         <div className="lg:col-span-4 space-y-2.5">
           {filteredTopics.map((topic) => {
             const isSelected = selectedTopicId === topic.id;
-            const enTopicMeta = ENGLISH_EMERGENCY_META[topic.id];
             return (
               <button
                 key={topic.id}
@@ -91,18 +89,18 @@ export const EmergencyPsychiatryView: React.FC = () => {
                       ? 'bg-white/15 text-white border-white/25' 
                       : 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]'
                   }`}>
-                    {topic.urgencyLevel}
+                    {isEn ? (EMERGENCY_URGENCY_EN[topic.urgencyLevel] || topic.urgencyLevel) : topic.urgencyLevel}
                   </span>
                 </div>
                 <h4 className={`font-serif font-bold text-sm sm:text-base mt-1.5 ${
                   isSelected ? 'text-white' : 'text-[#1B2A41]'
                 }`}>
-                  {isEn && enTopicMeta ? enTopicMeta.title : topic.title}
+                  {topic.title}
                 </h4>
                 <p className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
                   isSelected ? 'text-white/80' : 'text-[#3B4E5C]'
                 }`}>
-                  {isEn && enTopicMeta ? enTopicMeta.desc : topic.quickSummary}
+                  {topic.quickSummary}
                 </p>
               </button>
             );
@@ -118,14 +116,14 @@ export const EmergencyPsychiatryView: React.FC = () => {
                 {isEn ? (EN_EMERGENCY_CATEGORIES[currentTopic.category] || currentTopic.category) : currentTopic.category}
               </span>
               <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] rounded-md">
-                {isEn ? 'Triage:' : 'Triyaj:'} {currentTopic.urgencyLevel}
+                {isEn ? 'Triage:' : 'Triyaj:'} {isEn ? (EMERGENCY_URGENCY_EN[currentTopic.urgencyLevel] || currentTopic.urgencyLevel) : currentTopic.urgencyLevel}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-1.5 font-serif">
-              {isEn && currentEnMeta ? currentEnMeta.title : currentTopic.title}
+              {currentTopic.title}
             </h2>
             <p className="text-xs sm:text-sm text-[#0F1C2E] mt-3 leading-relaxed bg-[#E9EEF3] p-4 border border-[#D5DEE7] rounded-xl">
-              {isEn && currentEnMeta ? `${currentEnMeta.desc} ` : ''}{currentTopic.quickSummary}
+              {currentTopic.quickSummary}
             </p>
           </div>
 

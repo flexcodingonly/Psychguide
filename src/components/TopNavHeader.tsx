@@ -77,31 +77,31 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         {
           label: 'Conditions & Symptoms',
           desc: 'Depression, anxiety, panic, bipolar, OCD, and mental health guides',
-          targetId: 'hastaliklar',
+          targetId: 'conditions',
           icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           label: 'Symptoms & Psychiatry A–Z',
           desc: 'Mania, psychosis, hallucinations, defense mechanisms & 170+ concepts',
-          targetId: 'belirtiler',
+          targetId: 'symptoms',
           icon: <Activity className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           label: 'Psychotherapy Approaches',
           desc: 'CBT, EMDR, Schema, ACT, DBT, and 19 evidence-based therapies',
-          targetId: 'terapiler',
+          targetId: 'therapies',
           icon: <Brain className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           label: 'Psychiatric Medications (FAQ)',
           desc: 'Onset timing, safe tapering, and managing common side effects',
-          targetId: 'ilaclar-sss',
+          targetId: 'medications-faq',
           icon: <HelpCircle className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           label: 'Myths & 50 Core Facts',
           desc: 'Common misconceptions answered with WHO / APA / NICE evidence',
-          targetId: 'yaklasimlar-ve-bilgiler',
+          targetId: 'facts-myths',
           icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />
         },
         {
@@ -113,7 +113,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         {
           label: 'Crisis Helplines (988 / 112)',
           desc: '24/7 emergency mental health support and urgent intervention paths',
-          targetId: 'acil-durumlar',
+          targetId: 'emergency',
           isEmergency: true,
           icon: <AlertTriangle className="w-4 h-4 text-[#8c2d29]" />
         }

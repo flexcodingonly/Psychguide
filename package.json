@@ -9,6 +9,8 @@
     "build:cpanel": "tsx scripts/build-cpanel.ts",
     "set-domain": "tsx scripts/set-domain.ts",
     "sitemap": "tsx scripts/generate-sitemap.ts",
+    "seo:generate": "tsx scripts/generate-sitemap.ts",
+    "seo:validate": "tsx scripts/validate-seo.ts",
     "start": "node server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist dist-cpanel server.js",

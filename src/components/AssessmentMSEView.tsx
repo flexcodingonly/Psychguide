@@ -12,12 +12,20 @@ import {
   ORGANIC_WORKUP_DATA, 
   SUICIDE_RISK_MATRIX 
 } from '../data/assessmentData';
+import {
+  PSYCHIATRIC_INTERVIEW_GUIDELINES_EN,
+  ORGANIC_WORKUP_DATA_EN,
+  SUICIDE_RISK_MATRIX_EN
+} from '../i18n/enProtocolsPart1';
 import { MSETool } from './MSETool';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const AssessmentMSEView: React.FC = () => {
   const { isEn } = useLanguage();
   const [activeTab, setActiveTab] = useState<'mse' | 'interview' | 'risk' | 'workup'>('mse');
+  const interviewGuides = isEn ? PSYCHIATRIC_INTERVIEW_GUIDELINES_EN : PSYCHIATRIC_INTERVIEW_GUIDELINES;
+  const workupPanels = isEn ? ORGANIC_WORKUP_DATA_EN : ORGANIC_WORKUP_DATA;
+  const suicideMatrix = isEn ? SUICIDE_RISK_MATRIX_EN : SUICIDE_RISK_MATRIX;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
@@ -67,7 +75,7 @@ export const AssessmentMSEView: React.FC = () => {
           </div>
 
           <div className="space-y-3.5">
-            {PSYCHIATRIC_INTERVIEW_GUIDELINES.map((guide, idx) => (
+            {interviewGuides.map((guide, idx) => (
               <div key={idx} className="p-5 sm:p-6 bg-white border border-[#D5DEE7] space-y-4 rounded-2xl">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5DEE7] pb-3">
                   <span className="text-[11px] font-mono font-semibold text-[#566A77] uppercase tracking-wider">{guide.phase}</span>
@@ -132,7 +140,7 @@ export const AssessmentMSEView: React.FC = () => {
 
           {/* Risk Levels Summary Matrix */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {SUICIDE_RISK_MATRIX.map((lvl, idx) => (
+            {suicideMatrix.map((lvl, idx) => (
               <div key={idx} className="p-5 bg-white border border-[#D5DEE7] space-y-4 flex flex-col justify-between rounded-2xl">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2 border-b border-[#D5DEE7] pb-2.5">
@@ -246,7 +254,7 @@ export const AssessmentMSEView: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            {ORGANIC_WORKUP_DATA.map((panel, idx) => (
+            {workupPanels.map((panel, idx) => (
               <div key={idx} className="p-5 sm:p-6 bg-white border border-[#D5DEE7] space-y-4 rounded-2xl">
                 <div className="border-b border-[#D5DEE7] pb-3">
                   <span className="text-[11px] font-mono font-bold text-[#566A77] uppercase tracking-wider">

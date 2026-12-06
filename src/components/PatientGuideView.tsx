@@ -50,6 +50,7 @@ import {
   ENGLISH_DISORDER_NAMES,
   getEnglishSymptomView
 } from '../i18n/enContentMap';
+import { findSymptomByAnySlug, getLocalizedSymptom, getSymptomSlug } from '../i18n/enSymptomsData';
 
 interface PatientGuideViewProps {
   onSwitchToProfessional: () => void;
@@ -1401,7 +1402,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     if (target && (target.startsWith('belirtiler/') || target.startsWith('symptoms/'))) {
       const prefix = target.startsWith('belirtiler/') ? 'belirtiler/' : 'symptoms/';
       const slug = target.slice(prefix.length).toLowerCase();
-      if (COMMON_SYMPTOMS_DATA.some(s => s.slug === slug)) return slug;
+      const matched = findSymptomByAnySlug(slug);
+      if (matched) return matched.slug;
     }
     return COMMON_SYMPTOMS_DATA[0].slug;
   };
@@ -1416,16 +1418,16 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     if (clean === 'ocd' || clean === 'okb' || clean === 'excoriation' || clean === 'hoarding') return 'ocd';
     if (clean === 'adhd' || clean === 'dehb' || clean === 'childhood_adhd') return 'adhd';
     if (clean === 'ptsd' || clean === 'travma' || clean === 'tssb' || clean === 'complex_ptsd' || clean === 'acute_stress' || clean === 'adjustment_disorder') return 'ptsd';
-    if (clean === 'social_anxiety' || clean === 'sosyal_fobi' || clean === 'sosyal-kaygi' || clean === 'sosyalfobi') return 'social_anxiety';
+    if (clean === 'social_anxiety' || clean === 'social-anxiety' || clean === 'sosyal_fobi' || clean === 'sosyal-kaygi' || clean === 'sosyalfobi') return 'social_anxiety';
     if (clean === 'insomnia' || clean === 'uyku' || clean === 'uykusuzluk' || clean === 'insomni' || clean === 'hypersomnolence' || clean === 'narcolepsy' || clean === 'parasomnias' || clean === 'restless_legs') return 'insomnia';
     if (clean === 'somatization' || clean === 'bedensellestirme' || clean === 'hipokondriazis' || clean === 'hastalik-kaygisi' || clean === 'somatic' || clean === 'illness_anxiety' || clean === 'fnd_conversion' || clean === 'factitious') return 'somatization';
     if (clean === 'schizophrenia' || clean === 'sizofreni' || clean === 'psikoz' || clean === 'schizoaffective' || clean === 'delusional' || clean === 'brief_psychotic' || clean === 'schizophreniform' || clean === 'substance_psychosis' || clean === 'postpartum_psychosis' || clean === 'catatonia_syndrome') return 'schizophrenia';
-    if (clean === 'eating_disorders' || clean === 'yeme_bozukluklari' || clean === 'anoreksiya' || clean === 'bulimiya' || clean === 'yeme-bozuklugu' || clean === 'anorexia' || clean === 'bulimia' || clean === 'binge_eating' || clean === 'arfid' || clean === 'pica' || clean === 'rumination_disorder') return 'eating_disorders';
+    if (clean === 'eating_disorders' || clean === 'eating-disorders' || clean === 'yeme_bozukluklari' || clean === 'anoreksiya' || clean === 'bulimiya' || clean === 'yeme-bozuklugu' || clean === 'anorexia' || clean === 'bulimia' || clean === 'binge_eating' || clean === 'arfid' || clean === 'pica' || clean === 'rumination_disorder') return 'eating_disorders';
     if (clean === 'burnout' || clean === 'tukenmislik' || clean === 'tukenmislik-sendromu') return 'burnout';
     if (clean === 'addiction' || clean === 'bagimlilik' || clean === 'alkol-bagimliligi' || clean === 'alcohol_use' || clean === 'opioid_use' || clean === 'cannabis_use' || clean === 'stimulant_use' || clean === 'sedative_use' || clean === 'gambling_disorder') return 'addiction';
     if (clean === 'grief' || clean === 'yas' || clean === 'komplike-yas' || clean === 'uzamis-yas' || clean === 'prolonged_grief') return 'grief';
     if (clean === 'borderline' || clean === 'sinir-kisilik' || clean === 'antisocial' || clean === 'narcissistic_pd' || clean === 'paranoid_pd' || clean === 'schizoid_pd' || clean === 'schizotypal_pd' || clean === 'histrionic_pd' || clean === 'avoidant_pd' || clean === 'dependent_pd' || clean === 'ocpd') return 'borderline';
-    if (clean === 'specific_phobia' || clean === 'ozgul-fobi') return 'specific_phobia';
+    if (clean === 'specific_phobia' || clean === 'specific-phobia' || clean === 'ozgul-fobi') return 'specific_phobia';
     if (clean === 'agoraphobia' || clean === 'agorafobi') return 'agoraphobia';
     if (clean === 'postpartum' || clean === 'dogum-sonrasi') return 'postpartum';
     if (clean === 'pmdd' || clean === 'pmdb') return 'pmdd';
@@ -1485,7 +1487,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     setActiveTab(tab);
     let target = 'hastaliklar';
     if (tab === 'disorders') target = selectedDisorder;
-    else if (tab === 'symptoms') target = `${isEn ? 'symptoms' : 'belirtiler'}/${selectedSymptomSlug}`;
+    else if (tab === 'symptoms') {
+      const activeTerm = COMMON_SYMPTOMS_DATA.find(s => s.slug === selectedSymptomSlug) || COMMON_SYMPTOMS_DATA[0];
+      target = `${isEn ? 'symptoms' : 'belirtiler'}/${getSymptomSlug(activeTerm, lang)}`;
+    }
     else if (tab === 'approaches_info') target = isEn ? 'facts-myths' : 'yaklasimlar-ve-bilgiler';
     else if (tab === 'therapies') target = isEn ? 'therapies' : 'terapiler';
     else if (tab === 'meds_faq') target = isEn ? 'medications-faq' : 'ilaclar-sss';
@@ -1509,19 +1514,24 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     setExpandedAzFaqIndex(0);
     const route: RouteState = {
       portal: 'patient',
-      targetId: `${isEn ? 'symptoms' : 'belirtiler'}/${term.slug}`,
+      targetId: `${isEn ? 'symptoms' : 'belirtiler'}/${getSymptomSlug(term, lang)}`,
       lang
     };
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
   };
 
-  const activeSymptom = useMemo(
+  const rawActiveSymptom = useMemo(
     () => COMMON_SYMPTOMS_DATA.find(s => s.slug === selectedSymptomSlug) || COMMON_SYMPTOMS_DATA[0],
     [selectedSymptomSlug]
   );
 
-  const activeSymptomEn = useMemo(() => getEnglishSymptomView(activeSymptom), [activeSymptom]);
+  const activeSymptom = useMemo(
+    () => getLocalizedSymptom(rawActiveSymptom, lang),
+    [rawActiveSymptom, lang]
+  );
+
+  const activeSymptomEn = useMemo(() => getEnglishSymptomView(rawActiveSymptom), [rawActiveSymptom]);
 
   const activeLetterGroups = isEn ? EN_LETTER_GROUPS : AZ_LETTER_GROUPS;
 
@@ -3285,7 +3295,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {filteredSymptoms.length > 0 ? (
               <div className="max-h-[300px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                 {filteredSymptoms.map((item) => {
-                  const isSelected = activeSymptom.slug === item.slug;
+                  const isSelected = rawActiveSymptom.slug === item.slug;
                   const symEn = getEnglishSymptomView(item);
                   return (
                     <a

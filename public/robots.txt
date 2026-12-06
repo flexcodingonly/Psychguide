@@ -1,7 +1,9 @@
-# robots.txt for https://psikiyatri.io and https://trpsikiyatri.com
+# robots.txt for TRPsikiyatri (https://psikiyatri.io)
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /*?q=
+Disallow: /*?search=
 
 # Major Search Engines & AI Search / Discovery Crawlers
 User-agent: Googlebot
@@ -31,6 +33,7 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-# Sitemaps & AI Index
+# Primary Bilingual & Language-Segmented Sitemaps
 Sitemap: https://psikiyatri.io/sitemap.xml
-Sitemap: https://trpsikiyatri.com/sitemap-trpsikiyatri.xml
+Sitemap: https://psikiyatri.io/sitemap-tr.xml
+Sitemap: https://psikiyatri.io/sitemap-en.xml

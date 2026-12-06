@@ -18,6 +18,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
+import { CLINICAL_GUIDELINES_DATA_EN, GUIDELINE_CATEGORY_EN } from '../i18n/enGuidelinesData';
 import { ClinicalGuideline } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
@@ -43,17 +44,12 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
   const [activeTab, setActiveTab] = useState<'algorithm' | 'workup' | 'resistance' | 'populations' | 'pearls'>('algorithm');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const guidelinesData = isEn ? CLINICAL_GUIDELINES_DATA_EN : CLINICAL_GUIDELINES_DATA;
+
   const getCategoryLabel = (cat: string) => {
     if (!isEn) return cat;
-    const map: Record<string, string> = {
-      Hepsi: 'All',
-      'Duygudurum Bozuklukları': 'Mood Disorders',
-      'Psikotik Bozukluklar': 'Psychotic Disorders',
-      'Anksiyete & OKB': 'Anxiety & OCD',
-      'Anksiyete Bozuklukları': 'Anxiety Disorders',
-      'Acil & Özel Durumlar': 'Emergency & Special Care'
-    };
-    return map[cat] || cat;
+    if (cat === 'Hepsi') return 'All';
+    return GUIDELINE_CATEGORY_EN[cat as ClinicalGuideline['category']] || cat;
   };
 
   React.useEffect(() => {
@@ -62,9 +58,9 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
     }
   }, [selectedGuidelineId]);
 
-  const categories = ['Hepsi', ...Array.from(new Set(CLINICAL_GUIDELINES_DATA.map(g => g.category)))];
+  const categories = ['Hepsi', ...Array.from(new Set(guidelinesData.map(g => g.category)))];
 
-  const filteredGuidelines = CLINICAL_GUIDELINES_DATA.filter(guideline => {
+  const filteredGuidelines = guidelinesData.filter(guideline => {
     const matchesCategory = selectedCategory === 'Hepsi' || guideline.category === selectedCategory;
     const matchesSearch = 
       guideline.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -77,7 +73,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
     return matchesCategory && matchesSearch;
   });
 
-  const activeGuideline = CLINICAL_GUIDELINES_DATA.find(g => g.id === activeGuidelineId) || filteredGuidelines[0] || CLINICAL_GUIDELINES_DATA[0];
+  const activeGuideline = guidelinesData.find(g => g.id === activeGuidelineId) || filteredGuidelines[0] || guidelinesData[0];
 
   const handleCopyGuideline = async (guideline: ClinicalGuideline) => {
     const text = isEn

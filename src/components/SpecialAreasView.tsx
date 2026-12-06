@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { SPECIAL_AREAS_DATA } from '../data/specialAreasData';
 import { useLanguage } from '../i18n/LanguageContext';
-import { ENGLISH_SPECIAL_AREA_META } from '../i18n/enContentMap';
+import { SPECIAL_AREAS_DATA_EN } from '../i18n/enProtocolsPart1';
 
 const EN_SPECIAL_CATEGORIES: Record<string, { full: string; short: string }> = {
   'Konsültasyon-Liyezon (CLP)': { full: 'Consultation-Liaison (CLP)', short: 'CLP Medicine' },
@@ -27,10 +27,10 @@ const EN_SPECIAL_CATEGORIES: Record<string, { full: string; short: string }> = {
 
 export const SpecialAreasView: React.FC = () => {
   const { isEn } = useLanguage();
+  const areas = isEn ? SPECIAL_AREAS_DATA_EN : SPECIAL_AREAS_DATA;
   const [selectedAreaId, setSelectedAreaId] = useState<string>(SPECIAL_AREAS_DATA[0].id);
 
-  const currentArea = SPECIAL_AREAS_DATA.find(a => a.id === selectedAreaId) || SPECIAL_AREAS_DATA[0];
-  const currentEnMeta = ENGLISH_SPECIAL_AREA_META[currentArea.id];
+  const currentArea = areas.find(a => a.id === selectedAreaId) || areas[0];
 
   const getAreaIcon = (category: string, isSelected = false) => {
     const cls = `w-4 h-4 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`;
@@ -51,7 +51,7 @@ export const SpecialAreasView: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
       {/* Horizontal Category Selector Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-        {SPECIAL_AREAS_DATA.map((area) => {
+        {areas.map((area) => {
           const isSelected = selectedAreaId === area.id;
           const catEn = EN_SPECIAL_CATEGORIES[area.category];
           return (
@@ -90,10 +90,10 @@ export const SpecialAreasView: React.FC = () => {
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-2 font-serif">
-            {isEn && currentEnMeta ? currentEnMeta.title : currentArea.title}
+            {currentArea.title}
           </h2>
           <p className="text-xs sm:text-sm text-[#0F1C2E] mt-3 leading-relaxed bg-[#E9EEF3] p-4 border border-[#D5DEE7] rounded-xl">
-            {isEn && currentEnMeta ? `${currentEnMeta.desc} ` : ''}{currentArea.summary}
+            {currentArea.summary}
           </p>
         </div>
 

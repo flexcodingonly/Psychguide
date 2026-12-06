@@ -28,13 +28,29 @@ function upsertLinkTag(rel: string, href: string, hreflang?: string): void {
   let el = document.querySelector(selector);
   if (!el) {
     el = document.createElement('link');
-    el.setAttribute('rel', rel);
+    el.setAttribute(rel, rel);
     if (hreflang) {
       el.setAttribute('hreflang', hreflang);
     }
     document.head.appendChild(el);
   }
   el.setAttribute('href', href);
+}
+
+function upsertJsonLdScript(jsonLd: Record<string, unknown> | undefined): void {
+  const existing = document.getElementById('dynamic-seo-jsonld');
+  if (!jsonLd) {
+    if (existing) existing.remove();
+    return;
+  }
+  let script = existing as HTMLScriptElement | null;
+  if (!script) {
+    script = document.createElement('script');
+    script.id = 'dynamic-seo-jsonld';
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(jsonLd);
 }
 
 /**
@@ -101,17 +117,18 @@ export function updateRouteUrl(route: RouteState, replace: boolean = false): voi
 /**
  * Update document title dynamically based on active state
  */
-export function syncDocumentTitle(title: string, lang: AppLanguage = 'tr'): void {
+export function syncDocumentTitle(title: string, _lang: AppLanguage = 'tr'): void {
   try {
     if (typeof document === 'undefined') return;
-    document.title = `${title} | ${lang === 'en' ? 'PSYCHIATRY' : 'PSİKİYATRİ'}`;
+    document.title = `${title} | TRPsikiyatri`;
   } catch {
     // ignore
   }
 }
 
 /**
- * Update complete SEO metadata (html[lang], title, description, robots, canonical, hreflang alternates, OpenGraph, Twitter)
+ * Update complete SEO metadata (html[lang], title, description, robots, canonical,
+ * reciprocal hreflang alternates, OpenGraph, Twitter, and route-level JSON-LD).
  */
 export function syncSeoMetadata(route: RouteState, customTitle?: string, customDesc?: string): void {
   try {
@@ -121,8 +138,8 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     const title = customTitle || seo.title;
     const description = customDesc || seo.description;
     const canonicalUrl = seo.canonicalUrl;
-    const origin = window.location.origin.replace(/\/+$/, '');
-    const ogImageUrl = `${origin}/og-cover.jpg`;
+    const ogImageUrl = `${PRODUCTION_DOMAIN}/og-cover.jpg`;
+    const shouldNoIndex = Boolean(seo.is404 || seo.noIndex);
 
     // 0. Document lang attribute
     document.documentElement.lang = seo.lang;
@@ -135,7 +152,9 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     upsertMetaTag(
       'name',
       'robots',
-      seo.is404 ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+      shouldNoIndex
+        ? 'noindex, follow'
+        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
     );
 
     // 3. Canonical URL & Bilingual hreflang Alternates
@@ -158,6 +177,9 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     upsertMetaTag('name', 'twitter:title', title);
     upsertMetaTag('name', 'twitter:description', description);
     upsertMetaTag('name', 'twitter:image', ogImageUrl);
+
+    // 6. Dynamic Route-Level Schema.org JSON-LD
+    upsertJsonLdScript(seo.jsonLd);
   } catch {
     // ignore
   }

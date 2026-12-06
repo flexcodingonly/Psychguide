@@ -13,14 +13,19 @@ import {
   ChevronRight
 } from 'lucide-react';
 import {
-  CLOZAPINE_ANC_PROTOCOL,
-  LITHIUM_LEVEL_PROTOCOL,
   BENZODIAZEPINE_DATA,
   QTC_RISK_DATA,
   RENAL_HEPATIC_DATA,
   CYP_MATRIX_DATA,
   METABOLIC_MONITORING_PROTOCOL
 } from '../data/clinicalTablesData';
+import {
+  BENZODIAZEPINE_DATA_EN,
+  QTC_RISK_DATA_EN,
+  RENAL_HEPATIC_DATA_EN,
+  CYP_MATRIX_DATA_EN,
+  METABOLIC_MONITORING_PROTOCOL_EN
+} from '../i18n/enProtocolsPart1';
 import { ClinicalCalculators } from './ClinicalCalculators';
 import { NeuropsychCalculators } from './NeuropsychCalculators';
 import { DrugInteractionChecker } from './DrugInteractionChecker';
@@ -56,6 +61,12 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
   const [activeCluster, setActiveCluster] = useState<ToolCluster>('calculators');
   const [activeTool, setActiveTool] = useState<ToolId>('calculators');
   const [requestedCalc, setRequestedCalc] = useState<string | undefined>(undefined);
+
+  const qtcData = isEn ? QTC_RISK_DATA_EN : QTC_RISK_DATA;
+  const cypData = isEn ? CYP_MATRIX_DATA_EN : CYP_MATRIX_DATA;
+  const renalHepaticData = isEn ? RENAL_HEPATIC_DATA_EN : RENAL_HEPATIC_DATA;
+  const benzoData = isEn ? BENZODIAZEPINE_DATA_EN : BENZODIAZEPINE_DATA;
+  const metabolicProtocol = isEn ? METABOLIC_MONITORING_PROTOCOL_EN : METABOLIC_MONITORING_PROTOCOL;
 
   useEffect(() => {
     if (!requestedTool) return;
@@ -312,7 +323,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7]">
-                  {QTC_RISK_DATA.map((row, idx) => (
+                  {qtcData.map((row, idx) => (
                     <tr key={idx} className="hover:bg-[#F7F8F6]">
                       <td className="py-3 px-4">
                         <div className="font-semibold text-[#0F1C2E]">{row.drug}</div>
@@ -354,7 +365,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {CYP_MATRIX_DATA.map((cyp, idx) => (
+              {cypData.map((cyp, idx) => (
                 <div key={idx} className="p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-3">
                   <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2.5">
                     <span className="font-mono font-bold text-base text-[#1B2A41]">{cyp.enzyme}</span>
@@ -419,7 +430,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7]">
-                  {RENAL_HEPATIC_DATA.map((row, idx) => (
+                  {renalHepaticData.map((row, idx) => (
                     <tr key={idx} className="hover:bg-[#F7F8F6]">
                       <td className="py-3 px-4">
                         <div className="font-semibold text-[#0F1C2E]">{row.drug}</div>
@@ -464,7 +475,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7]">
-                  {BENZODIAZEPINE_DATA.map((b, idx) => (
+                  {benzoData.map((b, idx) => (
                     <tr key={idx} className="hover:bg-[#F7F8F6]">
                       <td className="py-3 px-4 font-semibold text-[#0F1C2E]">{b.name}</td>
                       <td className="py-3 px-4 font-mono font-bold text-[#1B2A41]">{b.equivalentDose} mg</td>
@@ -484,14 +495,10 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
               <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                {isEn
-                  ? 'Second-Generation Antipsychotic Metabolic Monitoring Schedule'
-                  : METABOLIC_MONITORING_PROTOCOL.title}
+                {metabolicProtocol.title}
               </h3>
               <p className="text-sm text-[#4E616E] mt-1">
-                {isEn
-                  ? 'Baseline, week 4, week 8, week 12, and annual monitoring intervals for cardiometabolic safety.'
-                  : METABOLIC_MONITORING_PROTOCOL.description}
+                {metabolicProtocol.description}
               </p>
             </div>
 
@@ -508,7 +515,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7]">
-                  {METABOLIC_MONITORING_PROTOCOL.schedule.map((m, idx) => (
+                  {metabolicProtocol.schedule.map((m, idx) => (
                     <tr key={idx} className="hover:bg-[#F7F8F6]">
                       <td className="py-3 px-4 font-semibold text-[#0F1C2E]">{m.parameter}</td>
                       <td className="py-3 px-4 font-mono text-[#3B4E5C]">{m.baseline}</td>
