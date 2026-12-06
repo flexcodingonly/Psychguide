@@ -224,6 +224,9 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
             <p className="text-sm text-[#4E616E] max-w-2xl leading-relaxed">
               {currentTab.caption}
             </p>
+            <p className="text-xs text-[#566A77] bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg px-3 py-1.5 max-w-2xl">
+              Bu bölümdeki 3 boyutlu sahneler eğitim amaçlı kavramsal modellerdir; bireysel biyolojik ölçümü, farmakokinetik düzeyi veya klinik yanıtı temsil etmez.
+            </p>
           </div>
 
           <button

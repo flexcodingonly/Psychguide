@@ -44,7 +44,10 @@ export const PsychologyInteractiveLab: React.FC = () => {
               <span>Zihnin, Beynin ve Tedavinin Görsel Simülasyonu</span>
             </h2>
             <p className="text-xs sm:text-sm text-neutral-700 max-w-3xl leading-relaxed">
-              Psikiyatri ilaçlarının sinapslarda nasıl çalıştığını, düşünce-duygu kısır döngüsünü, vagus sinirini, nöroplastisiteyi ve bilinçaltı savunma mekanizmalarını canlı animasyonlarla adım adım keşfedin.
+              Psikiyatri ilaçlarının sinapslarda nasıl çalıştığını, düşünce-duygu kısır döngüsünü, otonom sinir sistemini, nöroplastisiteyi ve savunma mekanizmalarını kavramsal animasyonlarla adım adım keşfedin.
+            </p>
+            <p className="text-[11px] font-mono text-neutral-600 bg-neutral-50 border border-neutral-200 rounded-lg px-3 py-1.5 max-w-3xl">
+              Eğitim amaçlı kavramsal modeldir; bireysel biyolojik ölçümü, tanısal skoru veya klinik yanıtı temsil etmez.
             </p>
           </div>
 
@@ -471,12 +474,12 @@ const SynapticTransmissionSim: React.FC = () => {
         <p className="text-xs text-neutral-700 leading-relaxed">
           {mode === 'ssri' && (
             <span>
-              <strong>SSRI (Seçici Serotonin Geri Alım İnhibitörü):</strong> İlaç molekülleri (sarı fişler) presinaptik membrandaki <strong>SERT (Serotonin Transporter)</strong> pompalarına tutunarak serotoninin geri emilip yok edilmesini engeller. Böylece sinaptik aralıkta serotonin molekülleri birikir ve post-sinaptik 5-HT reseptörlerini uyarır. Bu uyarım hücre çekirdeğinde <strong>BDNF (Beyin Türevli Nörotrofik Faktör)</strong> genini aktifleştirerek sinir hücrelerinin büyümesini (nöroplastisite) tetikler. Bu nedenle antidepresanlar kişiliği değiştirmez veya uyuşturmaz; beynin kendini onarma fabrikasını çalıştırır.
+              <strong>SSRI (Seçici Serotonin Geri Alım İnhibitörü — Basitleştirilmiş Model):</strong> İlaç molekülleri presinaptik membrandaki <strong>SERT (Serotonin Transporter)</strong> taşıyıcılarını bloke ederek sinaptik aralıktaki serotoninin geri alımını azaltır. Bu erken biyokimyasal değişim, takip eden haftalarda post-sinaptik reseptör adaptasyonlarını ve <strong>BDNF</strong> dahil hücresel plastisite yolaklarını dolaylı olarak destekler; klinik iyileşme genellikle 2–6 haftaya yayılan süreçte ortaya çıkar.
             </span>
           )}
           {mode === 'depression' && (
             <span>
-              <strong>Depresyonda Monoamin Hipotezi:</strong> Depresif atakta sinaptik yarığa salınan serotonin, dopamin veya noradrenalin miktarı düşüktür ve salınanlar da SERT pompalarıyla hızla geri emilir. Post-sinaptik nöron yeterli elektrik sinyali üretemez; kişi zihinsel yavaşlama, çökkünlük, anhedoni (zevk alamama) ve derin umutsuzluk hisseder.
+              <strong>Depresyonda Monoamin Hipotezi (Tarihsel/Kısmi Eğitim Modeli):</strong> Depresyon yalnızca tek bir nörotransmitter eksikliğine indirgenemez; nöroendokrin stres (HPA), nöroplastisite, inflamasyon ve psikososyal etkenler birlikte rol oynar. Bu şema, klasik monoamin geri alım mekanizmasını basitleştirilmiş bir görsel model olarak özetler.
             </span>
           )}
           {mode === 'normal' && (
@@ -486,12 +489,12 @@ const SynapticTransmissionSim: React.FC = () => {
           )}
           {mode === 'dopamine' && (
             <span>
-              <strong>Dopaminerjik Ödül & Hedef Devresi:</strong> Ventral tegmental alandan (VTA) prefrontal kortekse ve nükleus akkumbense uzanan yolaklar. Hedefe ulaşma hazzı, odaklanma, motivasyon ve canlılık dopamin moleküllerinin (mavi) D1 ve D2 reseptörlerini uyarmasıyla yönetilir. DEHB ve depresif ilgisizlikte bu yolaklar zayıflamıştır.
+              <strong>Dopaminerjik Ödül & Hedef Devresi:</strong> Ventral tegmental alandan (VTA) prefrontal kortekse ve nükleus akkumbense uzanan yolaklar motivasyon, ödül beklentisi ve yürütücü işlevlerde rol oynar; dikkat ve motivasyon bozukluklarında bu ağların düzenlenmesinde güçlük görülebilir.
             </span>
           )}
           {mode === 'gaba' && (
             <span>
-              <strong>GABA-A Reseptörü & Anksiyolitik Fren:</strong> GABA beynin ana "fren" (inhibitör) sistemidir. GABA veya benzodiazepinler GABA-A reseptörüne bağlandığında klorür iyon kanalları (yeşil) açılır. Hücre içine negatif yüklü Klorür (Cl-) akışı olur (hiperpolarizasyon). Nöronun uyarılabilirliği baskılanır; panik, çarpıntı ve kas gerginliği dakikalar içinde söner.
+              <strong>GABA-A Reseptörü & Anksiyolitik Fren:</strong> GABA beynin ana inhibitör nörotransmitteridir. GABA veya benzodiazepinler GABA-A reseptörüne bağlandığında klorür kanallarının açılma sıklığı artar (hiperpolarizasyon). Akut gerilim belirtilerinde kısa sürede yatışma sağlayabilir; ancak benzodiazepinler tolerans ve bağımlılık riski nedeniyle yalnızca kısa süreli ve hekim gözetiminde kullanılmalıdır.
             </span>
           )}
         </p>
@@ -515,8 +518,8 @@ const CbtCycleSimulator: React.FC = () => {
       emotion: 'Akut Dehşet & Panik Kaygısı',
       emotionSeverity: isReframed ? 25 : 95,
       physicalReaction: isReframed ? 'Kalp hızı dengeleniyor, diyafram gevşiyor' : 'Adrenalin patlaması, taşikardi (145 bpm), titreme, hiperventilasyon',
-      behavior: isReframed ? 'Olduğu yerde durup 4-7-8 nefesi almak, beden duyumunu kabullenmek' : 'Acil servise koşmak, ambulans çağırmak, kaçmak',
-      reframedThought: 'Bu bir kalp krizi değil; sempatik sinir sistemimin yanlış alarmıdır. Daha önce onlarca kez oldu ve bana fiziksel zarar vermedi. 10 dakika içinde kendiliğinden geçecek.',
+      behavior: isReframed ? 'Olduğu yerde durup 4-6 sakin diyafram nefesi almak (nefes tutmadan), beden duyumunu kabullenmek' : 'Acil servise koşmak, ambulans çağırmak, kaçmak',
+      reframedThought: 'Bu tanıdık bir panik alarmı olabilir (ilk kez gelişen göğüs ağrısı veya kardiyak risk varsa hekimce dışlanmalıdır). Daha önceki ataklarda fiziksel zarar görmedim; otonom uyarılma dalgası genellikle 10-20 dakika içinde yatışır.',
       cbtTechnique: 'Felaketleştirmeyi Çürütme & Beden Duyumuna Maruz Bırakma (Interoceptive Exposure)'
     },
     social: {
@@ -744,27 +747,27 @@ const TacticalBreathingPacer: React.FC = () => {
 
   const configs = {
     '478': {
-      title: '4-7-8 Sakinleştirici Solunum (Dr. Andrew Weil)',
-      description: 'Parasempatik sistemi (vagus sinirini) anında devreye sokarak nabzı yavaşlatır, gece uykusuzluğu ve panik atak uyarılmasını yatıştırır.',
+      title: '4-7-8 Sakinleştirici Solunum (Gevşeme Egzersizi)',
+      description: 'Uykuya geçiş ve genel gevşeme için kullanılır. Akut panik atağı sırasında uzun nefes tutma baş dönmesini artırabileceği için nefes tutmadan 4-6 diyafram nefesi tercih edilir; baş dönmesi olursa normal nefes ritmine dönün.',
       phases: [
         { key: 'inhale', name: 'Burnundan Derin Nefes Al', duration: 4, instruction: 'Karnını şişirerek diyaframı doldur...' },
-        { key: 'hold1', name: 'Nefesini Sakince Tut', duration: 7, instruction: 'Oksijen kanında dolaşırken zihnini serbest bırak...' },
-        { key: 'exhale', name: 'Dudaklarını Büzerek Yavaşça Bırak', duration: 8, instruction: 'Vagus siniri uyarılıyor, kalp atışları yavaşlıyor...' }
+        { key: 'hold1', name: 'Nefesini Sakince Tut', duration: 7, instruction: 'Zorlanma veya baş dönmesi hissedersen tutma süresini kısalt...' },
+        { key: 'exhale', name: 'Dudaklarını Büzerek Yavaşça Bırak', duration: 8, instruction: 'Uzun ve yavaş nefes verişi gevşemeyi destekler...' }
       ]
     },
     box: {
       title: 'Kutu Solunumu (Box Breathing 4-4-4-4)',
-      description: 'Navy SEAL ve kriz terapilerinde kullanılan, otonom sinir sistemini tam dengeye getiren taktiksel solunum ritmi.',
+      description: 'Kriz yönetimi ve stres regülasyonunda kullanılan ritmik solunum tekniği (baş dönmesi olursa nefes tutmadan normal nefese dönün).',
       phases: [
         { key: 'inhale', name: '4 Saniye Nefes Al', duration: 4, instruction: 'Derin, pürüzsüz ve sakin bir dolum...' },
         { key: 'hold1', name: '4 Saniye Tut', duration: 4, instruction: 'Bedenindeki sessizliğe odaklan...' },
         { key: 'exhale', name: '4 Saniye Nefes Ver', duration: 4, instruction: 'Tüm havayı tamamen boşalt...' },
-        { key: 'hold2', name: '4 Saniye Boş Tut', duration: 4, instruction: 'Ciğerlerin boşken sakin kal...' }
+        { key: 'hold2', name: '4 Saniye Boş Tut', duration: 4, instruction: 'Zorlanırsan boş tutma süresini atlayabilirsin...' }
       ]
     },
     sigh: {
-      title: 'Fizyolojik İçe Çekiş (Physiological Sigh - Stanford / Huberman)',
-      description: 'Sönmüş alveolleri (akciğer keseciklerini) yeniden açan, en hızlı akut anksiyete durdurucu solunum mekanizması.',
+      title: 'Fizyolojik İçe Çekiş (Physiological Sigh)',
+      description: 'Üst üste iki kısa nefes alışın ardından uzun ekshalasyonla solunum döngüsünü rahatlatmaya yardımcı olan nefes tekniği.',
       phases: [
         { key: 'inhale', name: 'Burnundan Büyük Nefes Al (1. Adım)', duration: 3, instruction: 'Ciğerlerini neredeyse tamamen doldur...' },
         { key: 'hold1', name: 'Üstüne Hızlıca Biraz Daha Çek! (2. Adım)', duration: 2, instruction: 'Alveolleri maksimum aç...' },
@@ -905,7 +908,7 @@ const TacticalBreathingPacer: React.FC = () => {
               {isRunning ? activePhaseObj.instruction : currConfig.description}
             </div>
             <div className="text-xs font-mono text-neutral-500">
-              {isRunning && `Tamamlanan Döngü: ${cycleCount} • Vagus Uyarımı: %${Math.min(100, 40 + cycleCount * 15)}`}
+              {isRunning && `Tamamlanan Döngü: ${cycleCount} • Baş dönmesi olursa tutma aşamasını atlayıp normal nefese dönün.`}
             </div>
           </div>
 
@@ -959,25 +962,25 @@ const TacticalBreathingPacer: React.FC = () => {
    4. NEUROPLASTICITY & SYNAPTOGENESIS CANVAS
    ========================================================================= */
 const NeuroplasticitySim: React.FC = () => {
-  const [synapseStrength, setSynapseStrength] = useState<number>(35); // 0 to 100
+  const [synapseStrength, setSynapseStrength] = useState<number>(35); // visual density state only
   const [activeInterventions, setActiveInterventions] = useState<string[]>([]);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const interventions = [
-    { id: 'therapy', name: 'Kanıta Dayalı Psikoterapi (BDT / Dinamik)', bdnf: +25, note: 'Yeni bilişsel patikalar inşa eder' },
-    { id: 'sleep', name: 'Derin REM & NREM Uyku (7-8 Saat)', bdnf: +20, note: 'Glimfatik temizlik & hafıza pekiştirme' },
-    { id: 'exercise', name: 'Aerobik Egzersiz & Doğa Yürüyüşü', bdnf: +20, note: 'Hipokampüste BDNF ve nörogenez' },
-    { id: 'social', name: 'Güvenli Sosyal Bağ & Oksitosin', bdnf: +15, note: 'Amigdala aşırı uyarılmasını söndürür' },
-    { id: 'meds', name: 'Düzenli İlaç Sürdürümü (En Az 6 Ay)', bdnf: +20, note: 'Nöronal sinaptik bağlantıları stabilize eder' }
+    { id: 'therapy', name: 'Kanıta Dayalı Psikoterapi (BDT / Dinamik)', visualStep: 18, note: 'Yeni bilişsel patikalar ve başa çıkma becerileri desteklenir' },
+    { id: 'sleep', name: 'Düzenli & Kaliteli Uyku (7-8 Saat)', visualStep: 13, note: 'Glimfatik temizlik & bellek pekiştirme süreçlerini destekler' },
+    { id: 'exercise', name: 'Aerobik Egzersiz & Hareket', visualStep: 14, note: 'Hipokampal nörotrofik sinyallemeyi (BDNF) destekler' },
+    { id: 'social', name: 'Güvenli Sosyal Bağ & Destek', visualStep: 10, note: 'Tehdit duyarlılığını azaltmaya yardımcı olur' },
+    { id: 'meds', name: 'Düzenli Hekim Takipli İlaç Sürdürümü', visualStep: 10, note: 'Sinaptik adaptasyon ve relaps önlemeyi destekler' }
   ];
 
-  const handleToggleIntervention = (id: string, bdnfDelta: number) => {
+  const handleToggleIntervention = (id: string, visualStep: number) => {
     if (activeInterventions.includes(id)) {
       setActiveInterventions(prev => prev.filter(x => x !== id));
-      setSynapseStrength(prev => Math.max(15, prev - bdnfDelta));
+      setSynapseStrength(prev => Math.max(20, prev - visualStep));
     } else {
       setActiveInterventions(prev => [...prev, id]);
-      setSynapseStrength(prev => Math.min(100, prev + bdnfDelta));
+      setSynapseStrength(prev => Math.min(100, prev + visualStep));
     }
   };
 
@@ -1104,17 +1107,19 @@ const NeuroplasticitySim: React.FC = () => {
           </h3>
         </div>
 
-        {/* Strength Badge */}
+        {/* Qualitative Conceptual Model Badge */}
         <div className="flex items-center gap-2 px-3 py-1.5 bg-neutral-100 border border-neutral-300 text-xs rounded-lg">
-          <span className="text-neutral-500 font-mono text-[11px]">Nöronal Ağ Gücü:</span>
-          <span className="font-mono font-bold text-neutral-900 text-xs">%{synapseStrength}</span>
+          <span className="text-neutral-500 font-mono text-[11px]">Kavramsal Etkileşim (Simüle):</span>
+          <span className="font-mono font-bold text-neutral-900 text-xs">
+            {activeInterventions.length === 0 ? 'Başlangıç' : activeInterventions.length <= 2 ? 'Gelişen Ağ' : 'Çoklu Destek'} ({activeInterventions.length}/5 faktör)
+          </span>
         </div>
       </div>
 
       {/* Interactive Interventions Checkboxes */}
       <div className="space-y-2">
         <div className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
-          İyileşmeyi Hızlandıran Nöroplastik Faktörleri Ekleyin / Çıkarın:
+          Nöroplastisiteyi Destekleyen Faktörleri Ekleyin / Çıkarın (Görsel Simülasyon — Biyolojik Ölçüm Değildir):
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           {interventions.map((item) => {
@@ -1122,7 +1127,7 @@ const NeuroplasticitySim: React.FC = () => {
             return (
               <button
                 key={item.id}
-                onClick={() => handleToggleIntervention(item.id, item.bdnf)}
+                onClick={() => handleToggleIntervention(item.id, item.visualStep)}
                 className={`p-3 text-left border rounded-lg transition-all cursor-pointer flex items-start gap-2.5 ${
                   isSelected
                     ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
@@ -1137,7 +1142,7 @@ const NeuroplasticitySim: React.FC = () => {
                 <div>
                   <div className="text-xs font-bold leading-tight">{item.name}</div>
                   <div className={`text-[10px] font-mono mt-0.5 ${isSelected ? 'text-neutral-300' : 'text-neutral-500'}`}>
-                    {item.note} (+%{item.bdnf} BDNF)
+                    {item.note}
                   </div>
                 </div>
               </button>
@@ -1160,10 +1165,10 @@ const NeuroplasticitySim: React.FC = () => {
       <div className="p-4 bg-neutral-50 border border-neutral-200 rounded-lg space-y-2">
         <div className="flex items-center gap-2 text-xs font-mono font-bold text-neutral-900">
           <Info className="w-4 h-4 text-neutral-800" />
-          <span>Nöroplastisite Prensibi (TPD & Nöropsikiyatri):</span>
+          <span>Nöroplastisite Prensibi (Kavramsal Model — Gerçek BDNF/Sinaps Ölçümü Değildir):</span>
         </div>
         <p className="text-xs text-neutral-700 leading-relaxed">
-          Geçmişte erişkin beyninin değişmez olduğu düşünülürdü. Günümüz nörobilimi kanıtlamıştır ki beyin; her yeni düşünceyle, her psikoterapi seansıyla ve her sağlıklı alışkanlıkla fiziksel olarak yeniden yapılanır (<strong>Nöroplastisite</strong>). Depresyon ve kronik travmada stres hormonu olan kortizol, hipokampüsteki dendritik dalları budar ve küçültür. Kanıta dayalı tedaviler (antidepresanlar, BDT, düzenli uyku ve egzersiz), <strong>BDNF (Beyin Türevli Nörotrofik Faktör)</strong> salgılatarak bu sinir ağlarının yeniden filizlenmesini ve güçlü yeni otobanlar kurmasını sağlar.
+          Modern nörobilim bulgularına göre erişkin beyni sabit değildir; yeni öğrenme, psikoterapi süreçleri ve sağlıklı yaşam alışkanlıklarıyla sinaptik bağlantılar dinamik olarak yeniden düzenlenebilir (<strong>Nöroplastisite</strong>). Kronik stres ve ağır depresyonda hipokampal bağlantılarda zayıflama görülebilirken; kanıta dayalı farmakoterapi, BDT, düzenli uyku ve aerobik egzersiz <strong>BDNF (Beyin Türevli Nörotrofik Faktör)</strong> dahil nörotrofik sinyal yolaklarını destekleyebilir.
         </p>
       </div>
     </div>
@@ -1395,10 +1400,10 @@ const WindowOfToleranceSim: React.FC = () => {
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-mono px-2 py-0.5 bg-neutral-900 text-white font-bold rounded-lg uppercase">
-              Dr. Stephen Porges & Dan Siegel
+              Kavramsal Model (Siegel & Porges)
             </span>
             <span className="text-xs text-neutral-500 font-mono">
-              Polivagal Teori & Sinir Sistemi Termometresi
+              Polivagal Çerçeve (Nöroanatomik Temelleri Literatürde Tartışmalıdır)
             </span>
           </div>
           <h3 className="text-base font-bold text-neutral-900 font-display mt-1">
@@ -1483,7 +1488,7 @@ const WindowOfToleranceSim: React.FC = () => {
               <span>Önerilen Somatik / Psikolojik Müdahale:</span>
             </div>
             <p className="text-neutral-800 leading-relaxed">
-              {zone === 'hyper' && '1) Yavaş nefes verme (4-7-8 veya Fizyolojik İçe Çekiş). 2) Avuç içlerine soğuk su çarpmak (Dalgıç Refleksi). 3) Ayak tabanlarını yere güçlüce basıp zeminin sağlamlığını hissetmek.'}
+              {zone === 'hyper' && '1) Yavaş nefes verme (nefes tutmadan 4-6 diyafram nefesi veya Fizyolojik İçe Çekiş). 2) Soğuk su uyarısı (kardiyak aritmi/bradikardi öyküsü varsa hekime danışmadan uygulanmamalıdır). 3) Ayak tabanlarını yere güçlüce basıp zeminin sağlamlığını hissetmek.'}
               {zone === 'hypo' && '1) Bedenin donmasını kırmak için hafif esneme ve kollarını sıvazlama. 2) 5-4-3-2-1 duyusal topraklanma (çevredeki 5 nesneyi yüksek sesle saymak). 3) Boyun ve omuzları yavaşça çevirerek odayı taramak.'}
               {zone === 'window' && 'Mevcut anın tadını çıkarın. Derinleşmek için şükran günlüğü yazabilir, yaratıcı işler üretebilir veya sevdiklerinizle derin sohbetler kurabilirsiniz.'}
             </p>
@@ -1581,7 +1586,7 @@ const DefenseIcebergExplorer: React.FC = () => {
       <div className="relative border border-neutral-200 bg-gradient-to-b from-[#090d16] via-[#051329] to-[#010611] rounded-lg p-6 overflow-hidden min-h-[300px]">
         {/* Sky / Air Area */}
         <div className="absolute top-2 left-4 text-[11px] font-mono font-bold text-sky-200">
-          ☁️ BİLİNÇ (SU ÜSTÜ — Görünen %10: Mantık, Kararlar, Şimdiki An)
+          ☁️ BİLİNÇ (SU ÜSTÜ — Kavramsal Metafor ~%10: Mantık, Kararlar, Şimdiki An — Sayısal Ölçüm Değildir)
         </div>
 
         {/* Water Surface Line */}
@@ -1593,7 +1598,7 @@ const DefenseIcebergExplorer: React.FC = () => {
 
         {/* Deep Ocean Area */}
         <div className="absolute bottom-3 left-4 text-[11px] font-mono font-bold text-blue-400">
-          🌊 BİLİNÇDIŞI (DERİN OKYANUS — Görünmeyen %90: Bastırılmış Travmalar, Savunmalar, İlkel Dürtüler)
+          🌊 BİLİNÇDIŞI (DERİN OKYANUS — Kavramsal Metafor ~%90: Bastırılmış Yaşantılar, Savunmalar, Dürtüler)
         </div>
 
         {/* Central Iceberg Polygon Shape */}

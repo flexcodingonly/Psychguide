@@ -19,6 +19,7 @@ import {
   MessageSquareHeart,
   FileCheck2
 } from 'lucide-react';
+import { copyToClipboard } from '../utils/clipboard';
 
 export const FamilyGuidanceHub: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'communication' | 'crises' | 'faq' | 'letter'>('communication');
@@ -33,7 +34,7 @@ export const FamilyGuidanceHub: React.FC = () => {
       harmful: 'Kafana takma, herkesin dertleri var, haline şükret, iradenle yataktan kalkmalısın.',
       harmfulReason: 'Bunu duyan hasta kendisini nankör, yetersiz ve suçlu hisseder; depresyon basit bir irade meselesi değil; nöroplastisiteyi, sinir devrelerini ve stres yanıt mekanizmalarını etkileyen somut bir biyopsikososyal tablodur.',
       helpful: 'Yalnız değilsin. Bu bir irade zayıflığı değil, tedavi edilebilir biyolojik bir hastalık. Neler hissettiğini anlamak zor olsa da canının ne kadar yandığını görüyorum ve her adımda senin yanındayım.',
-      helpfulReason: 'Yargılanma korkusunu yok eder, hastanın kendini güvende hissetmesini sağlar ve hekime başvurma motivasyonunu 3 kat artırır.'
+      helpfulReason: 'Yargılanma korkusunu azaltır, hastanın kendini güvende hissetmesini sağlar ve hekime başvurma motivasyonunu anlamlı ölçüde artırır.'
     },
     {
       topic: 'Panik Atak ve Şiddetli Kaygı Anında',
@@ -89,7 +90,7 @@ export const FamilyGuidanceHub: React.FC = () => {
       description: 'Yakınınız takip edildiğine, kameralarla izlendiğine inanıyor veya gaipten sesler duyuyorsa:',
       actions: [
         'Hezeyanlarıyla Tartışmayın: "Saçmalama kimse seni izlemiyor" demek hastanın size olan güvenini sıfırlar. "Senin çok korktuğunu görebiliyorum, güvende olman için yanındayım" diyerek duyguyu onaylayın.',
-        'Türk Medeni Kanunu Madde 432 (Zorunlu Yatış): Kişi kendisine veya çevresine belirgin tehlike yaratıyorsa ve tedaviyi reddediyorsa, Sulh Hukuk Hakimliği veya 112 Acil hekim kararı ile koruma amacıyla zorunlu hastane yatışı yasal bir haktır.',
+        'Türk Medeni Kanunu Madde 432 (Koruma Amacıyla Özgürlüğün Kısıtlanması): Özgürlüğü kısıtlayıcı zorunlu yerleştirme kararını yalnızca yetkili Sulh Hukuk Mahkemesi verir. Akut yaşamsal tehlike varsa 112 ve acil servis ekibi acil tıbbi müdahaleyi sağlarken mahkemeye bildirim sürecini yürütür.',
         'Sakin Bir Ses Tonu Kullanın: Ani hareketlerden ve kalabalık baskısından kaçının.'
       ]
     },
@@ -114,11 +115,11 @@ export const FamilyGuidanceHub: React.FC = () => {
     },
     {
       q: 'Zorunlu psikiyatrik yatış kanunen nasıl yapılır (TMK 432)?',
-      a: 'Türk Medeni Kanunu\'nun 432. maddesi gereğince; akıl hastalığı, akıl zayıflığı, alkol veya uyuşturucu bağımlılığı sebebiyle kendisi veya toplum için tehlike oluşturan kişilerin tedavisi için yetkili Sulh Hukuk Mahkemesi veya acil durumlarda resmi sağlık kurulu raporuyla psikiyatri servisine sevki gerçekleştirilebilir. Bu süreç ailenin cezalandırması değil, hastanın yaşam hakkını koruma tedbiridir.'
+      a: 'Türk Medeni Kanunu\'nun 432. maddesi gereğince; akıl hastalığı, akıl zayıflığı, alkol veya uyuşturucu bağımlılığı sebebiyle kendisi veya toplum için tehlike oluşturan kişilerin koruma amacıyla bir kuruma yerleştirilmesine resmi sağlık kurulu/hekim değerlendirmesini takiben yetkili Sulh Hukuk Mahkemesi karar verir. Acil hayati tehlike halinde acil tıbbi müdahale yapılır ve adli süreç başlatılır.'
     },
     {
       q: 'Antidepresanlar ve psikiyatri ilaçları beyinde kalıcı hasar veya kısırlık yapar mı?',
-      a: 'Hayır, bilimsel araştırmalar bunun tam aksini kanıtlamıştır. Tedavi edilmeyen kronik depresyon ve ağır stres, beyinde hafıza merkezi olan hipokampüs hacmini küçültür. Antidepresanlar ise BDNF (Beyin Türevi Nörotrofik Faktör) üretimini artırarak nöronların yeniden büyümesini ve onarılmasını sağlar. Kısırlık yapmazlar; hekim kontrolünde güvenle kullanılırlar.'
+      a: 'Hayır. Psikiyatrik ilaçlar beyinde kalıcı yapısal hasara veya kısırlığa yol açmaz; aksine uzun süreli tedavisiz depresyon ve ağır stres sinaptik uyumu olumsuz etkileyebilirken kanıta dayalı tedaviler BDNF ilişkili nöroplastik süreçleri destekler. Bazı ilaçlarda geçici ve geri dönüşümlü cinsel yan etkiler görülebilir; bunlar hekim değerlendirmesiyle yönetilir.'
     },
     {
       q: 'Yakınımın bipolar atağı geçirdiğini önceden nasıl anlayabiliriz?',
@@ -126,19 +127,19 @@ export const FamilyGuidanceHub: React.FC = () => {
     },
     {
       q: 'Psikiyatrist ile psikolog arasındaki fark nedir, hangisine başvurmalıyız?',
-      a: 'Psikiyatrist, 6 yıllık Tıp Fakültesi bitirip üzerine 4 yıl Psikiyatri uzmanlık eğitimi almış bir tıp doktorudur; biyolojik hastalık tanısı koyar, tetkik ve beyin görüntüleme ister, ilaç ve psikoterapi uygular. Klinik psikolog ise Psikoloji lisansı ve klinik yüksek lisansı yapmış uzmandır; psikoterapi ve psikometrik testler uygular fakat ilaç reçete edemez. Ağır çökkünlük, intihar riski, hezeyan veya işlev kaybında ilk başvuru mutlaka psikiyatri hekimine olmalıdır.'
+      a: 'Psikiyatrist, 6 yıllık Tıp Fakültesi bitirip üzerine 4 yıl Psikiyatri uzmanlık eğitimi almış bir tıp doktorudur; biyolojik hastalık tanısı koyar, tetkik ister, ilaç ve psikoterapi uygular. Klinik psikolog ise Psikoloji lisansı ve klinik yüksek lisansı yapmış uzmandır; psikoterapi ve psikometrik testler uygular fakat ilaç reçete edemez. Ağır çökkünlük, intihar riski, hezeyan veya işlev kaybında ilk başvuru mutlaka psikiyatri hekimine olmalıdır.'
     }
   ];
 
-  const handleShareSummary = () => {
-    const textToCopy = `🏥 PSİKİYATRİ AİLE VE HASTA YAKINI KLİNİK REHBERİ (Dr. Mehmet Doğuş Sönmez)
-📌 1. Kural: Ruhsal rahatsızlıklar bir karakter zaafı değil, beynin biyolojik ve tedavi edilebilir hastalıklarıdır.
-📌 2. İletişim: Yakınınıza "Kafana takma / iradenle yen" demeyin. "Yalnız değilsin, bu tıbbi bir durum ve birlikte atlatacağız" deyin.
-📌 3. İlaçlar: Hekim kontrolündeki psikiyatri ilaçları bağımlılık yapmaz; sinir hücreleri arasındaki iletişimi ve beynin nöroplastisite (onarım) kapasitesini destekler.
-📌 4. Acil Kriz Hatları: Hayati tehlikede 112 Acil, randevu için 182 MHRS, bağımlılıkta 115 YEDAM.
-Detaylı Kılavuz: https://ais-pre-db7o6dm5ieo2ftplwqkmvl-615853755795.europe-west2.run.app/`;
+  const handleShareSummary = async () => {
+    const textToCopy = `PSİKİYATRİ AİLE VE HASTA YAKINI BİLGİLENDİRME ÖZETİ
+1. Kural: Ruhsal rahatsızlıklar bir karakter zaafı değil, tıbbi olarak ele alınabilen sağlık durumlarıdır.
+2. İletişim: Yakınınıza "Kafana takma / iradenle yen" demeyin. "Yalnız değilsin, bu tıbbi bir durum ve destek alabiliriz" deyin.
+3. İlaçlar: Hekim kontrolündeki psikiyatri ilaçları bağımlılık yapmaz; hekim onayı olmadan aniden kesilmemelidir.
+4. Destek Hatları: Hayati acilde 112 (7/24), hastane randevusu için 182 MHRS, bağımlılık danışmanlığı için 115 YEDAM.
+Not: Bu özet genel eğitim amaçlıdır; tanı, tedavi ve hukuki kararlar yerine geçmez.`;
 
-    navigator.clipboard.writeText(textToCopy);
+    await copyToClipboard(textToCopy);
     setCopiedShareText(true);
     setTimeout(() => setCopiedShareText(false), 2500);
   };
@@ -396,7 +397,7 @@ Detaylı Kılavuz: https://ais-pre-db7o6dm5ieo2ftplwqkmvl-615853755795.europe-we
                       <p>{item.a}</p>
                       <div className="mt-2.5 pt-2 border-t border-neutral-100 dark:border-neutral-800/60 flex items-center justify-between text-[10px] text-neutral-400 font-mono">
                         <span>Kaynak: TPD & Maudsley Prescribing Guidelines</span>
-                        <span>Dr. Doğuş Sönmez Değerlendirmesi</span>
+                        <span>Eğitim Amaçlı Özet · Hekim Onayı Gerektirir</span>
                       </div>
                     </div>
                   )}
@@ -406,6 +407,11 @@ Detaylı Kılavuz: https://ais-pre-db7o6dm5ieo2ftplwqkmvl-615853755795.europe-we
           </div>
         </div>
       )}
+
+      {/* Section 18 Family & Crisis Guidance Disclaimer */}
+      <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        <strong>Aile Bilgilendirme ve Kriz Notu:</strong> Bu bölüm genel psikoeğitim amaçlıdır; tanı veya bireysel tıbbi/hukuki danışmanlık yerine geçmez. Kendine veya başkasına zarar verme riski, akut psikoz veya şiddetli ajitasyon halinde vakit kaybetmeden <strong>112 Acil Çağrı Merkezi</strong> üzerinden tıbbi yardım isteyiniz.
+      </div>
     </div>
   );
 };

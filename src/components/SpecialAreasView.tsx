@@ -126,6 +126,11 @@ export const SpecialAreasView: React.FC = () => {
             ))}
           </ul>
         </div>
+
+        {/* Section 18 Clinical, Regulatory & Judicial Limitation Notice */}
+        <div className="p-3.5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl text-[11px] sm:text-xs text-[#3B4E5C] leading-relaxed">
+          <strong className="text-[#0F1C2E]">Klinik, Ruhsatlandırma ve Mevzuat Notu:</strong> Bu özetler eğitim ve klinik karar destek hazırlığı amaçlıdır. Yurtdışı kaynaklı ajanların (örn. pimavanserin, brekspiprazol) Türkiye ruhsat, endikasyon ve geri ödeme durumları reçeteleme öncesi güncel TİTCK KÜB/KT üzerinden doğrulanmalıdır. Adli psikiyatri maddeleri hukuki danışmanlık yerine geçmez; kısıtlama ve TMK 432 yerleştirme kararları yetkili mahkemeye aittir.
+        </div>
       </div>
     </div>
   );

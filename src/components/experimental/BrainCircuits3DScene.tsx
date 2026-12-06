@@ -63,10 +63,10 @@ const REGIONS: Record<string, BrainRegionMeta> = {
 const NARRATION_STEPS: NarrationStep[] = [
   {
     id: 'healthy',
-    title: 'Yukarıdan Aşağı Limbik Regülasyon',
-    subtitle: 'Sağlıklı Prefrontal – Amigdala Dengesi',
+    title: 'Yukarıdan Aşağı Limbik Regülasyon (Kavramsal Model)',
+    subtitle: 'Sağlıklı Prefrontal – Amigdala Dengesi · Eğitim Simülasyonu',
     body: 'Prefrontal korteks, amigdaladan gelen ham tehdit sinyallerini değerlendirip frenler; hipokampus ise güvenli bağlamı hatırlatır.',
-    clinicalNote: 'Dengeli ağda sinirsel akış çift yönlü ve yumuşaktır; duygusal tepki uyarana orantılı kalır.'
+    clinicalNote: 'Eğitim amaçlı kavramsal ağ modelidir; psikiyatrik bozukluklar tek bir beyin bölgesine indirgenemez ve tanısal görüntüleme yerine geçmez.'
   },
   {
     id: 'depression',
@@ -580,7 +580,7 @@ export const BrainCircuits3DScene: React.FC = () => {
         selectedInspection={
           selInfo
             ? {
-                eyebrow: 'Seçili Beyin Bölgesi',
+                eyebrow: 'Kavramsal Beyin Devresi Modeli',
                 title: selInfo.name,
                 description: selInfo.role,
                 highlightNote: selInfo.clinicalNote,

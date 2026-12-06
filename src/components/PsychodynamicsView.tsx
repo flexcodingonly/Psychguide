@@ -143,7 +143,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
       title: 'Bastırma vs. İnkar: Görmezden Gelmenin Ağır Bedeli',
       concept: 'Represyon & Denial',
       category: 'Savunma Mekanizmaları',
-      summary: 'Acı veren gerçekleri ya da duyguları hiç yaşanmamış gibi bilinçten kovmak (bastırma) veya gözümüzün önündeki apaçık gerçeği reddetmektir (inkar). Bastırılan hiçbir şey ölmez; kılık değiştirip belirti olarak geri döner.',
+      summary: 'Acı veren gerçekleri ya da duyguları hiç yaşanmamış gibi bilinçten kovmak (bastırma) veya gözümüzün önündeki apaçık gerçeği reddetmektir (inkar). Klasik psikodinamik kuramda bastırılan çatışmaların zamanla dolaylı belirtiler veya kaygı örüntüleri biçiminde dışavurulabildiği öne sürülür.',
       realLifeExample: 'Ciddi bir sağlık sorununu ya da eşinin aldattığını gösteren somut delilleri "yok canım, kuruntu yapıyorum" diyerek yıllarca görmezden gelmek.',
       practicalInsight: 'Gerçekle yüzleşmek anlık bir acı verir; gerçeği inkar etmek ise bir ömür süren kronik bir kaygı ve tükenmişlik yaratır.'
     },
@@ -172,7 +172,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
       category: 'İç Dünya & Ego',
       summary: 'Çocuklukta içselleştirdiğimiz talepkar, yargılayıcı ve cezalandırıcı ebeveyn sesleridir. Ne yaparsak yapalım "yetmedi, daha iyi olmalıydın, bir hiçsin" diyerek kişiyi depresyon ve tükenmişliğe iter.',
       realLifeExample: 'Büyük bir başarı elde ettikten hemen sonra sevinememek; "bu sadece şanstı, yakında rezil olacaksın" hissiyle boğuşmak.',
-      practicalInsight: 'Bu acımasız ses sizin kendi öz sesiniz değil; çocukken duyduğunuz ve ezberlediğiniz seslerin toplamıdır. Onu fark edin ve "Şu an bana haksızlık ediyorsun" deyin.'
+      practicalInsight: 'Psikodinamik yaklaşımda bu sert içsel ses, gelişim döneminde içselleştirilmiş eleştirel beklentilerin yansıması olarak kavramsallaştırılır. Onu fark edip daha gerçekçi ve şefkatli bir iç konuşma geliştirilebilirsiniz.'
     },
     {
       id: 12,
@@ -293,7 +293,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
           Bilinçdışı, Ego Savunmaları ve İnsan Doğası
         </h1>
         <p className="text-sm sm:text-base text-[#3B4E5C] max-w-2xl leading-relaxed">
-          Freud, Melanie Klein, Donald Winnicott ve Carl Gustav Jung kuramlarından hareketle günlük ilişkilerimizi ve iç dünyamızı anlamayı kolaylaştıran 20 sade okuma.
+          Freud, Melanie Klein, Donald Winnicott ve Carl Gustav Jung kuramlarından hareketle sunulan bu okumalar, ampirik nörobiyolojiden ziyade klasik psikodinamik kavramsal modeller çerçevesinde içgörü kazandırmayı amaçlar.
         </p>
       </header>
 

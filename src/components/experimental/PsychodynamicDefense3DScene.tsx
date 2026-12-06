@@ -115,10 +115,10 @@ const TIER_META: Record<
 const NARRATION_STEPS: NarrationStep[] = [
   {
     id: 'integrated',
-    title: '1. Benlik (Ego) Mimarisi: İç Çekirdek & Süperego',
-    subtitle: 'Dürtüsel Duygulanım · Yargı Halkası · Savunma Panelleri',
-    body: 'Merkezdeki kırmızı/amber çekirdek ham duygusal dürtüleri (öfke, yas, arzu), etrafındaki metalik halka ise içselleştirilmiş Süperego baskısını temsil eder.',
-    clinicalNote: 'Ego’nun görevi iç çekirdek, sert süperego ve dış gerçeklik arasında yaşanabilir bir denge kurmaktır.'
+    title: '1. Benlik (Ego) Mimarisi: Kuramsal Metafor',
+    subtitle: 'Freudian / Kernbergian Klasik Psikodinamik Model',
+    body: 'Bu şema beyin anatomisini değil, klasik psikodinamik kuramdaki benlik (ego) organizasyonunu simgeler: merkez ham duygusal dürtüleri, dış halka ise içselleştirilmiş Süperego baskısını temsil eder.',
+    clinicalNote: 'Eğitim amaçlı kavramsal metafordur; psikodinamik formülasyonda ego, içsel çatışmalar ve dış gerçeklik arasında esnek denge kurmayı hedefler.'
   },
   {
     id: 'primitive',
@@ -506,7 +506,7 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
         selectedInspection={
           selShieldObj
             ? {
-                eyebrow: `Savunma Katmanı · ${TIER_META[selShieldObj.tier].label}`,
+                eyebrow: `Klasik Psikodinamik Metafor · ${TIER_META[selShieldObj.tier].label}`,
                 title: selShieldObj.label,
                 description: selShieldObj.role,
                 highlightNote: selShieldObj.clinicalNote,

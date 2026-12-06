@@ -15,6 +15,31 @@ const rawExplicitDomain = (process.env.SITE_URL || process.env.VITE_SITE_URL || 
 const EXPLICIT_DOMAIN = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawExplicitDomain) ? rawExplicitDomain : '';
 const PRODUCTION_DOMAIN = EXPLICIT_DOMAIN || 'https://psikiyatri.io';
 
+interface SeoRoutesJson {
+  counts?: {
+    disorders?: number;
+    medications?: number;
+    symptoms?: number;
+    scales?: number;
+  };
+  disorders?: Record<string, { title: string; patientTitle?: string; desc: string }>;
+  medications?: Record<string, { title: string; desc: string }>;
+  symptoms?: Record<string, { title: string; desc: string }>;
+  scales?: Record<string, { title: string; desc: string }>;
+  emergencies?: Record<string, { title: string; desc: string }>;
+  specialAreas?: Record<string, { title: string; desc: string }>;
+}
+
+let SEO_ROUTES_CACHE: SeoRoutesJson = {};
+try {
+  const seoJsonPath = path.resolve(__dirname, 'public/seo-routes.json');
+  if (fs.existsSync(seoJsonPath)) {
+    SEO_ROUTES_CACHE = JSON.parse(fs.readFileSync(seoJsonPath, 'utf-8')) as SeoRoutesJson;
+  }
+} catch {
+  SEO_ROUTES_CACHE = {};
+}
+
 const SYMPTOM_SEO_TITLES: Record<string, { title: string; desc: string }> = {
   'mani-nedir': {
     title: 'Mani Nedir? Belirtileri ve Bipolar İlişkisi | PSİKİYATRİ',
@@ -233,11 +258,11 @@ const CLINICAL_SECTION_TITLES: Record<string, { title: string; desc: string }> =
   },
   tanilar: {
     title: 'Psikiyatrik Tanılar & DSM-5-TR / ICD-11 Hastalık Rehberleri | PSİKİYATRİ',
-    desc: '22 majör psikiyatrik bozukluğun tanı kriterleri, ayırıcı tanı tabloları ve kanıta dayalı birinci basamak tedavi algoritmaları.'
+    desc: `${SEO_ROUTES_CACHE.counts?.disorders || 76} psikiyatrik bozukluk ve klinik tablonun tanı kriterleri, ayırıcı tanı tabloları ve kanıta dayalı tedavi algoritmaları.`
   },
   tedaviler: {
     title: 'Tedaviler, Psikotrop İlaç Monografları & Algoritmalar | PSİKİYATRİ',
-    desc: '18 temel psikotrop ilaç monografı, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetim algoritmaları.'
+    desc: `${SEO_ROUTES_CACHE.counts?.medications || 99} psikotrop ilaç monografı, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetim algoritmaları.`
   },
   acil: {
     title: 'Acil Psikiyatri Protokolleri & Kriz Müdahale Rehberi | PSİKİYATRİ',
@@ -491,14 +516,14 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestO
     }
     if (route.targetId === 'belirtiler') {
       return {
-        title: 'Yaygın Şikayetler & Durumlar (Mani, Psikoz, Halüsinasyon Nedir?) | PSİKİYATRİ',
-        description: 'Ailelerin sık aradığı psikiyatri kavramları: Mani nedir, psikoz nedir, halüsinasyon, hezeyan, panik atak, hipomani, anhedoni ve deliryum.',
+        title: `Belirtiler & Psikiyatri A–Z (${SEO_ROUTES_CACHE.counts?.symptoms || 172} Kavram) | PSİKİYATRİ`,
+        description: 'Mani nedir, psikoz nedir, halüsinasyon, hezeyan, katatoni, dissosiyasyon ve sık aranan tüm psikiyatri kavramları için kanıta dayalı Türkçe ansiklopedi.',
         canonicalUrl
       };
     }
     if (route.targetId.startsWith('belirtiler/')) {
       const symSlug = route.targetId.slice('belirtiler/'.length).toLowerCase();
-      const sym = SYMPTOM_SEO_TITLES[symSlug];
+      const sym = SEO_ROUTES_CACHE.symptoms?.[symSlug] || SYMPTOM_SEO_TITLES[symSlug];
       if (sym) {
         return {
           title: sym.title,
@@ -559,6 +584,15 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestO
       };
     }
 
+    const clinicalPatientMatch = SEO_ROUTES_CACHE.disorders?.[key];
+    if (clinicalPatientMatch) {
+      return {
+        title: clinicalPatientMatch.patientTitle || clinicalPatientMatch.title,
+        description: clinicalPatientMatch.desc,
+        canonicalUrl
+      };
+    }
+
     return {
       title: `${route.targetId.toUpperCase()} Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ`,
       description: `${route.targetId} hakkında anlaşılır hasta ve aile bilgilendirme rehberi.`,
@@ -594,6 +628,28 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestO
   }
   const sec = route.section;
   if (route.targetId) {
+    const targetKey = route.targetId.toLowerCase();
+    if (sec === 'tanilar' && SEO_ROUTES_CACHE.disorders?.[targetKey]) {
+      const dMeta = SEO_ROUTES_CACHE.disorders[targetKey];
+      return { title: dMeta.title, description: dMeta.desc, canonicalUrl };
+    }
+    if (sec === 'tedaviler' && SEO_ROUTES_CACHE.medications?.[targetKey]) {
+      const mMeta = SEO_ROUTES_CACHE.medications[targetKey];
+      return { title: mMeta.title, description: mMeta.desc, canonicalUrl };
+    }
+    if (sec === 'olcekler' && SEO_ROUTES_CACHE.scales?.[targetKey]) {
+      const sMeta = SEO_ROUTES_CACHE.scales[targetKey];
+      return { title: sMeta.title, description: sMeta.desc, canonicalUrl };
+    }
+    if (sec === 'acil' && SEO_ROUTES_CACHE.emergencies?.[targetKey]) {
+      const eMeta = SEO_ROUTES_CACHE.emergencies[targetKey];
+      return { title: eMeta.title, description: eMeta.desc, canonicalUrl };
+    }
+    if (sec === 'ozel-alanlar' && SEO_ROUTES_CACHE.specialAreas?.[targetKey]) {
+      const spMeta = SEO_ROUTES_CACHE.specialAreas[targetKey];
+      return { title: spMeta.title, description: spMeta.desc, canonicalUrl };
+    }
+
     const secName = sec.toUpperCase();
     return {
       title: `${route.targetId.toUpperCase()} - ${secName} Klinik Rehberi & Detaylar | PSİKİYATRİ`,
@@ -617,46 +673,65 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestO
   };
 }
 
+function escapeHtmlAttr(str: string): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtmlText(str: string): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function injectSeoIntoHtml(html: string, seo: ServerSeoMetadata): string {
   let result = html;
+  const safeTitleText = escapeHtmlText(seo.title);
+  const safeTitleAttr = escapeHtmlAttr(seo.title);
+  const safeDescAttr = escapeHtmlAttr(seo.description);
+  const safeUrlAttr = escapeHtmlAttr(seo.canonicalUrl);
 
   // 1. Replace Title
-  result = result.replace(/<title>.*?<\/title>/is, `<title>${seo.title}</title>`);
+  result = result.replace(/<title>.*?<\/title>/is, () => `<title>${safeTitleText}</title>`);
 
   // 2. Replace Meta Description
   result = result.replace(
     /<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/is,
-    `<meta name="description" content="${seo.description}" />`
+    () => `<meta name="description" content="${safeDescAttr}" />`
   );
 
   // 3. Replace Canonical Link
   result = result.replace(
     /<link\s+rel=["']canonical["']\s+href=["'].*?["']\s*\/?>/is,
-    `<link rel="canonical" href="${seo.canonicalUrl}" />`
+    () => `<link rel="canonical" href="${safeUrlAttr}" />`
   );
 
   // 4. Replace OpenGraph
   result = result.replace(
     /<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/is,
-    `<meta property="og:title" content="${seo.title}" />`
+    () => `<meta property="og:title" content="${safeTitleAttr}" />`
   );
   result = result.replace(
     /<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/is,
-    `<meta property="og:description" content="${seo.description}" />`
+    () => `<meta property="og:description" content="${safeDescAttr}" />`
   );
   result = result.replace(
     /<meta\s+property=["']og:url["']\s+content=["'].*?["']\s*\/?>/is,
-    `<meta property="og:url" content="${seo.canonicalUrl}" />`
+    () => `<meta property="og:url" content="${safeUrlAttr}" />`
   );
 
   // 5. Replace Twitter
   result = result.replace(
     /<meta\s+name=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/is,
-    `<meta name="twitter:title" content="${seo.title}" />`
+    () => `<meta name="twitter:title" content="${safeTitleAttr}" />`
   );
   result = result.replace(
     /<meta\s+name=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/is,
-    `<meta name="twitter:description" content="${seo.description}" />`
+    () => `<meta name="twitter:description" content="${safeDescAttr}" />`
   );
 
   return result;

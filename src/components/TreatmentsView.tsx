@@ -87,7 +87,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
               Kanıta Dayalı Psikoterapiler &amp; Klinik Uygulama İlkeleri
             </h4>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
-              Bilişsel Davranışçı Terapi (BDT), Diyalektik Davranış Terapisi (DBT) ve Kabul ve Kararlılık Terapisi (ACT) çekirdek mekanizmaları ve klinik vaka uygulama teknikleri.
+              Bilişsel Davranışçı Terapi (BDT), Diyalektik Davranış Terapisi (DBT) ve Kabul ve Kararlılık Terapisi (ACT) çekirdek mekanizmaları ve klinik vaka uygulama teknikleri. Endikasyon ve seans planlaması uzman klinisyen değerlendirmesine göre bireyselleştirilir.
             </p>
           </div>
 
@@ -154,7 +154,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
               Girişimsel Psikiyatri &amp; Nöromodülasyon Protokolleri
             </h4>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
-              İlaca dirençli depresyon, ağır katatoni ve akut intihar krizlerinde EKT, tekrarlayan TMS (rTMS) ve ketamin/esketamin protokolleri.
+              İlaca dirençli depresyon, ağır katatoni ve akut intihar krizlerinde EKT, tekrarlayan TMS (rTMS) ve ketamin/esketamin protokolleri. Türkiye&apos;de ruhsat (TİTCK), geri ödeme ve uygulama merkezi protokolleri güncel olarak doğrulanmalıdır.
             </p>
           </div>
 
@@ -215,7 +215,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
               Psikofarmakolojide Kritik Yan Etkilerin Yönetimi
             </h4>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
-              Ekstrapiramidal semptomlar (akatizi, akut distoni, tardif diskinezi), hiperprolaktinemi ve antipsikotik kaynaklı metabolik kilo alımına kanıta dayalı müdahale algoritmaları.
+              Ekstrapiramidal semptomlar (akatizi, akut distoni, tardif diskinezi), hiperprolaktinemi ve antipsikotik kaynaklı metabolik kilo alımına yönelik genel klinik yaklaşım özeti. Kesin doz ve ilaç değişimi hekim sorumluluğunda yapılır; yerel TİTCK ruhsat durumu kontrol edilmelidir.
             </p>
           </div>
 

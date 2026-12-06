@@ -29,13 +29,83 @@ import {
 import { PsychiatricFactsExplorer } from './PsychiatricFactsExplorer';
 import { updateRouteUrl, syncSeoMetadata, RouteState } from '../utils/navigation';
 import { DisorderClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
-import { COMMON_SYMPTOMS_DATA, CommonSymptomTerm } from '../data/commonSymptomsData';
+import {
+  COMMON_SYMPTOMS_DATA,
+  CommonSymptomTerm,
+  PsychiatryAZCategory,
+  PsychiatryAZEntryType
+} from '../data/commonSymptomsData';
+import { DISORDERS_DATA } from '../data/disordersData';
+import { copyToClipboard } from '../utils/clipboard';
 
 interface PatientGuideViewProps {
   onSwitchToProfessional: () => void;
+  onOpenClinicalDisorder?: (id: string) => void;
   onNavigateHome?: () => void;
   initialTarget?: string;
 }
+
+const PSYCHIATRY_AZ_CATEGORIES: PsychiatryAZCategory[] = [
+  'Duygudurum & Affekt',
+  'Psikoz, Gerçeklik & Algı',
+  'Kaygı, Takıntı & Stres',
+  'Dissosiyasyon & Benlik',
+  'Düşünce Akışı, İçerik & Konuşma',
+  'Psikomotor & Katatonik Belirtiler',
+  'Uyku, Enerji & Biyolojik Ritim',
+  'Bellek, Dikkat & Bilişsel İşlevler',
+  'Psikolojik & Kişilerarası Dinamikler',
+  'Psikodinamik Temel Kavramlar',
+  'Nöropsikiyatri & Tıbbi Ayrım',
+  'Özel Psikiyatrik Sendromlar',
+  'Psikofarmakoloji, Seyir & Yan Etki',
+  'Psikoterapi & Klinik Terimler'
+];
+
+const AZ_LETTER_GROUPS: { id: string; label: string; chars: string[] }[] = [
+  { id: 'ALL', label: 'Tümü', chars: [] },
+  { id: 'A', label: 'A', chars: ['a'] },
+  { id: 'B', label: 'B', chars: ['b'] },
+  { id: 'C', label: 'C/Ç', chars: ['c', 'ç'] },
+  { id: 'D', label: 'D', chars: ['d'] },
+  { id: 'E', label: 'E', chars: ['e'] },
+  { id: 'F', label: 'F', chars: ['f'] },
+  { id: 'G', label: 'G', chars: ['g', 'ğ'] },
+  { id: 'H', label: 'H', chars: ['h'] },
+  { id: 'I', label: 'I/İ', chars: ['ı', 'i', 'İ'] },
+  { id: 'K', label: 'K', chars: ['k'] },
+  { id: 'L', label: 'L', chars: ['l'] },
+  { id: 'M', label: 'M', chars: ['m'] },
+  { id: 'N', label: 'N', chars: ['n'] },
+  { id: 'O', label: 'O/Ö', chars: ['o', 'ö'] },
+  { id: 'P', label: 'P', chars: ['p'] },
+  { id: 'R', label: 'R', chars: ['r'] },
+  { id: 'S', label: 'S/Ş', chars: ['s', 'ş'] },
+  { id: 'T', label: 'T', chars: ['t'] },
+  { id: 'U', label: 'U/Ü', chars: ['u', 'ü'] },
+  { id: 'V', label: 'V', chars: ['v'] },
+  { id: 'Y', label: 'Y', chars: ['y'] },
+  { id: 'Z', label: 'Z', chars: ['z'] }
+];
+
+function normalizeTrSearch(str: string): string {
+  return (str || '')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ı/g, 'i')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .trim();
+}
+
+const ENTRY_TYPE_LABELS: Record<PsychiatryAZEntryType, string> = {
+  symptom: 'Belirti',
+  phenomenon: 'Psikopatolojik Fenomen',
+  syndrome: 'Sendrom / Tablo',
+  treatment: 'Tedavi & Klinik Kavram'
+};
 
 export type DisorderKey = 
   | 'depression' 
@@ -276,7 +346,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       },
       {
         q: 'Panik ataktan ölen kimse var mıdır?',
-        a: 'Tıp literatüründe yalnızca panik atak geçirdiği için kalbi duran ya da hayatını kaybeden tek bir vaka bile yoktur.'
+        a: 'Daha önce tıbbi olarak değerlendirilmiş izole bir panik atak doğrudan kalbi durdurmaz; ancak ilk kez yaşanıyorsa ya da göğüs ağrısı, kola/çeneye yayılım, nefes darlığı veya bayılma eşlik ediyorsa kalp ve diğer acil tıbbi nedenleri dışlamak için mutlaka 112 veya acil servise başvurulmalıdır.'
       }
     ]
   },
@@ -609,7 +679,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     ],
     treatments: {
       therapy: 'Bilişsel Davranışçı Terapi: Bedensel kontrolleri (sürekli nabız sayma, internetten araştırma) azaltmayı ve felaket senaryolarını rasyonel düşüncelerle dönüştürmeyi öğretir.',
-      meds: 'Serotonerjik tedaviler ağrı algılama eşiğini yükseltir ve aşırı bedensel odaklanmayı yatıştırır.',
+      meds: 'Serotonerjik tedaviler ve BDT birlikte aşırı bedensel odaklanmayı ve ağrı/tehdit algısındaki aşırı duyarlılığı azaltmaya yardımcı olabilir.',
       lifestyle: 'Doktor doktor gezmeyi bırakıp tek bir hekimle düzenli takipte kalmak ve internetten belirti aramayı sınırlamak.'
     },
     familyGuide: {
@@ -1271,12 +1341,13 @@ export const THERAPIES_DATA: TherapyEntry[] = [
 
 export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   onSwitchToProfessional,
+  onOpenClinicalDisorder,
   onNavigateHome,
   initialTarget
 }) => {
   // 6 Main Tabs:
   // 1. disorders -> "Hastalıklar & Belirtiler"
-  // 2. symptoms -> "Yaygın Şikayetler & Durumlar"
+  // 2. symptoms -> "Belirtiler & Psikiyatri A–Z"
   // 3. therapies -> "Terapiler Hakkında"
   // 4. meds_faq -> "İlaçlar Sıkça Sorulan Sorular"
   // 5. approaches_info -> "Doğru Bilinen Yanlışlar"
@@ -1302,31 +1373,31 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const getInitialDisorderKey = (target?: string): DisorderKey => {
     if (!target) return 'depression';
     const clean = target.toLowerCase();
-    if (clean === 'depression' || clean === 'depresyon') return 'depression';
-    if (clean === 'anxiety' || clean === 'anksiyete' || clean === 'yab') return 'anxiety';
+    if (clean === 'depression' || clean === 'depresyon' || clean === 'mdd' || clean === 'pdd' || clean === 'perinatal_depression') return 'depression';
+    if (clean === 'anxiety' || clean === 'anksiyete' || clean === 'yab' || clean === 'gad' || clean === 'separation_anxiety' || clean === 'selective_mutism') return 'anxiety';
     if (clean === 'panic' || clean === 'panik' || clean === 'panik-atak') return 'panic';
-    if (clean === 'bipolar') return 'bipolar';
-    if (clean === 'ocd' || clean === 'okb') return 'ocd';
-    if (clean === 'adhd' || clean === 'dehb') return 'adhd';
-    if (clean === 'ptsd' || clean === 'travma' || clean === 'tssb') return 'ptsd';
+    if (clean === 'bipolar' || clean === 'bipolar2' || clean === 'cyclothymia') return 'bipolar';
+    if (clean === 'ocd' || clean === 'okb' || clean === 'excoriation' || clean === 'hoarding') return 'ocd';
+    if (clean === 'adhd' || clean === 'dehb' || clean === 'childhood_adhd') return 'adhd';
+    if (clean === 'ptsd' || clean === 'travma' || clean === 'tssb' || clean === 'complex_ptsd' || clean === 'acute_stress' || clean === 'adjustment_disorder') return 'ptsd';
     if (clean === 'social_anxiety' || clean === 'sosyal_fobi' || clean === 'sosyal-kaygi' || clean === 'sosyalfobi') return 'social_anxiety';
-    if (clean === 'insomnia' || clean === 'uyku' || clean === 'uykusuzluk' || clean === 'insomni') return 'insomnia';
-    if (clean === 'somatization' || clean === 'bedensellestirme' || clean === 'hipokondriazis' || clean === 'hastalik-kaygisi') return 'somatization';
-    if (clean === 'schizophrenia' || clean === 'sizofreni' || clean === 'psikoz') return 'schizophrenia';
-    if (clean === 'eating_disorders' || clean === 'yeme_bozukluklari' || clean === 'anoreksiya' || clean === 'bulimiya' || clean === 'yeme-bozuklugu') return 'eating_disorders';
+    if (clean === 'insomnia' || clean === 'uyku' || clean === 'uykusuzluk' || clean === 'insomni' || clean === 'hypersomnolence' || clean === 'narcolepsy' || clean === 'parasomnias' || clean === 'restless_legs') return 'insomnia';
+    if (clean === 'somatization' || clean === 'bedensellestirme' || clean === 'hipokondriazis' || clean === 'hastalik-kaygisi' || clean === 'somatic' || clean === 'illness_anxiety' || clean === 'fnd_conversion' || clean === 'factitious') return 'somatization';
+    if (clean === 'schizophrenia' || clean === 'sizofreni' || clean === 'psikoz' || clean === 'schizoaffective' || clean === 'delusional' || clean === 'brief_psychotic' || clean === 'schizophreniform' || clean === 'substance_psychosis' || clean === 'postpartum_psychosis' || clean === 'catatonia_syndrome') return 'schizophrenia';
+    if (clean === 'eating_disorders' || clean === 'yeme_bozukluklari' || clean === 'anoreksiya' || clean === 'bulimiya' || clean === 'yeme-bozuklugu' || clean === 'anorexia' || clean === 'bulimia' || clean === 'binge_eating' || clean === 'arfid' || clean === 'pica' || clean === 'rumination_disorder') return 'eating_disorders';
     if (clean === 'burnout' || clean === 'tukenmislik' || clean === 'tukenmislik-sendromu') return 'burnout';
-    if (clean === 'addiction' || clean === 'bagimlilik' || clean === 'alkol-bagimliligi') return 'addiction';
-    if (clean === 'grief' || clean === 'yas' || clean === 'komplike-yas' || clean === 'uzamis-yas') return 'grief';
-    if (clean === 'borderline' || clean === 'sinir-kisilik') return 'borderline';
+    if (clean === 'addiction' || clean === 'bagimlilik' || clean === 'alkol-bagimliligi' || clean === 'alcohol_use' || clean === 'opioid_use' || clean === 'cannabis_use' || clean === 'stimulant_use' || clean === 'sedative_use' || clean === 'gambling_disorder') return 'addiction';
+    if (clean === 'grief' || clean === 'yas' || clean === 'komplike-yas' || clean === 'uzamis-yas' || clean === 'prolonged_grief') return 'grief';
+    if (clean === 'borderline' || clean === 'sinir-kisilik' || clean === 'antisocial' || clean === 'narcissistic_pd' || clean === 'paranoid_pd' || clean === 'schizoid_pd' || clean === 'schizotypal_pd' || clean === 'histrionic_pd' || clean === 'avoidant_pd' || clean === 'dependent_pd' || clean === 'ocpd') return 'borderline';
     if (clean === 'specific_phobia' || clean === 'ozgul-fobi') return 'specific_phobia';
     if (clean === 'agoraphobia' || clean === 'agorafobi') return 'agoraphobia';
     if (clean === 'postpartum' || clean === 'dogum-sonrasi') return 'postpartum';
     if (clean === 'pmdd' || clean === 'pmdb') return 'pmdd';
-    if (clean === 'dissociative' || clean === 'dissosiyatif') return 'dissociative';
+    if (clean === 'dissociative' || clean === 'dissosiyatif' || clean === 'did' || clean === 'dissociative_amnesia' || clean === 'dpdr') return 'dissociative';
     if (clean === 'bdd' || clean === 'beden-dismorfik') return 'bdd';
     if (clean === 'trichotillomania' || clean === 'trikotillomani') return 'trichotillomania';
-    if (clean === 'dementia' || clean === 'demans' || clean === 'alzheimer') return 'dementia';
-    if (clean === 'autism' || clean === 'otizm') return 'autism';
+    if (clean === 'dementia' || clean === 'demans' || clean === 'alzheimer' || clean === 'alzheimer_ncd' || clean === 'vascular_ncd' || clean === 'lewy_body_ncd' || clean === 'frontotemporal_ncd' || clean === 'mild_ncd' || clean === 'delirium') return 'dementia';
+    if (clean === 'autism' || clean === 'otizm' || clean === 'autism_spectrum' || clean === 'tourette_tic') return 'autism';
     return 'depression';
   };
 
@@ -1340,6 +1411,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     getInitialSymptomSlug(initialTarget)
   );
   const [symptomSearchQuery, setSymptomSearchQuery] = useState<string>('');
+  const [symptomCategoryFilter, setSymptomCategoryFilter] = useState<'ALL' | PsychiatryAZCategory>('ALL');
+  const [symptomTypeFilter, setSymptomTypeFilter] = useState<'ALL' | 'symptom' | 'terminology' | 'treatment'>('ALL');
+  const [symptomLetterFilter, setSymptomLetterFilter] = useState<string>('ALL');
+  const [expandedAzFaqIndex, setExpandedAzFaqIndex] = useState<number | null>(0);
 
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
   const [expandedMythIndex, setExpandedMythIndex] = useState<number | null>(0);
@@ -1384,6 +1459,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
   const handleSelectSymptom = (term: CommonSymptomTerm) => {
     setSelectedSymptomSlug(term.slug);
+    setExpandedAzFaqIndex(0);
     const route: RouteState = { portal: 'patient', targetId: `belirtiler/${term.slug}` };
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
@@ -1395,12 +1471,39 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   );
 
   const filteredSymptoms = useMemo(() => {
-    const q = symptomSearchQuery.trim().toLowerCase();
-    if (!q) return COMMON_SYMPTOMS_DATA;
-    return COMMON_SYMPTOMS_DATA.filter(s => s.label.toLowerCase().includes(q));
-  }, [symptomSearchQuery]);
+    const q = normalizeTrSearch(symptomSearchQuery);
+    const letterObj = AZ_LETTER_GROUPS.find(l => l.id === symptomLetterFilter);
+    return COMMON_SYMPTOMS_DATA.filter(item => {
+      if (symptomCategoryFilter !== 'ALL' && item.category !== symptomCategoryFilter) return false;
+      if (symptomTypeFilter === 'symptom' && item.entryType !== 'symptom') return false;
+      if (symptomTypeFilter === 'terminology' && item.entryType !== 'phenomenon' && item.entryType !== 'syndrome') return false;
+      if (symptomTypeFilter === 'treatment' && item.entryType !== 'treatment') return false;
+      if (letterObj && letterObj.id !== 'ALL') {
+        const firstChar = item.label.trim().charAt(0).toLocaleLowerCase('tr-TR');
+        if (!letterObj.chars.some(ch => ch.toLocaleLowerCase('tr-TR') === firstChar)) return false;
+      }
+      if (q) {
+        const haystack = [
+          item.label,
+          item.medicalTerm,
+          item.englishTerm,
+          item.category,
+          item.shortAnswer,
+          ...item.laySynonyms
+        ]
+          .map(normalizeTrSearch)
+          .join(' ');
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [symptomSearchQuery, symptomCategoryFilter, symptomTypeFilter, symptomLetterFilter]);
 
   const currentDisorder = DISORDERS_PATIENT_DATA[selectedDisorder];
+  const requestedClinicalDisorder = useMemo(() => {
+    if (!initialTarget) return undefined;
+    return DISORDERS_DATA.find(d => d.id.toLowerCase() === initialTarget.toLowerCase());
+  }, [initialTarget]);
 
   // 12 Evidenced-Based Humanized Mental Health Myths & Truths
   const mythsData = [
@@ -1424,7 +1527,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       id: 3,
       category: 'İlaçlar',
       myth: '“Kendimi iyi hissettiğim gün ilacı hemen bırakabilirim; içmeye devam edersem bünyem alışır.”',
-      truth: 'Kendinizi iyi hissetmeniz ilacın görevini başarıyla yaptığını gösterir. Ancak beyindeki nöroplastik onarımın ve sinaptik dengenin kalıcı olması için belirtiler geçtikten sonra en az 6-9 ay "koruyucu tedavi" sürdürülmelidir. Erken kesmek, hastalığın tekrarlama (nüks) riskini 4 katına çıkarır.',
+      truth: 'Kendinizi iyi hissetmeniz tedavinin işe yaradığını gösterir. Ancak iyilik halinin kalıcılaşması için belirtiler geçtikten sonra hekim önerisiyle genellikle en az 6-9 ay "koruyucu tedavi" sürdürülür; ilacı erken kesmek hastalığın tekrarlama (nüks) riskini belirgin ölçüde artırır.',
       doctorNote: 'İlacı bırakma kararı mutlaka sizi takip eden hekimle birlikte, doz yavaş yavaş azaltılarak planlanmalıdır.',
       source: 'TPD Depresyon Sağaltım Kılavuzu & CANMAT Depression Guidelines'
     },
@@ -1432,8 +1535,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       id: 4,
       category: 'Hastalıklar & Tanı',
       myth: '“Panik atak sırasında kalp krizi geçirebilirim, nefesim yetmeyip ölebilirim ya da aklımı kaçırabilirim.”',
-      truth: 'Panik atak son derece korkutucu ve yoğun bir fırtına gibi hissettirse de bedenin yanlış bir yangın alarmıdır. Beynin alarm merkezi ortada fiziki bir tehlike yokken adrenalin pompalar. Bu durum doğrudan kalbi durdurmaz, felç yapmaz ve delirtmez. Beden ortalama 15-20 dakika içinde bu fırtınayı kendiliğinden dindirir.',
-      doctorNote: 'Atak anında derin ve sakin nefesler alarak kendinize "Bu sadece yanlış çalan bir alarm, bedenim fiziki bir tehlikede değil ve birazdan geçecek" demeyi hatırlatın.',
+      truth: 'Bilinen ve tıbbi olarak değerlendirilmiş panik atak son derece korkutucu hissettirse de sempatik alarm yanıtıdır; doğrudan kalbi durdurmaz, felç yapmaz ve delirtmez. Beden genellikle 10-20 dakika içinde alarmı yatıştırır. Ancak ilk kez yaşanıyorsa veya göğüs ağrısı/bayılma eşlik ediyorsa acil tıbbi dışlama şarttır.',
+      doctorNote: 'Atak anında zorlamadan rahat ve yavaş nefes alıp verin; baş dönmesi olursa hemen güvenli bir yere oturun veya uzanın.',
       source: 'American Psychiatric Association (APA) Practice Guideline for Panic Disorder'
     },
     {
@@ -1532,9 +1635,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     });
   }, [therapyCategory, therapySearchQuery]);
 
-  const handleCopyMyth = (m: (typeof mythsData)[0]) => {
-    const text = `Yanlış: ${m.myth}\n\nİşin Doğrusu: ${m.truth}\n\nHekim Notu: ${m.doctorNote}\nKaynak: ${m.source}\n[PSİKİYATRİ - Ruh Sağlığı Portalı]`;
-    navigator.clipboard.writeText(text);
+  const handleCopyMyth = async (m: (typeof mythsData)[0]) => {
+    const text = `Yanlış: ${m.myth}\n\nİşin Doğrusu: ${m.truth}\n\nHekim Notu: ${m.doctorNote}\nKaynak: ${m.source}\nNot: Eğitim ve bilgilendirme özetidir; tıbbi tanı veya reçete yerine geçmez.`;
+    await copyToClipboard(text);
     setCopiedMythId(m.id);
     setTimeout(() => setCopiedMythId(null), 2500);
   };
@@ -1548,7 +1651,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     },
     {
       q: 'Psikiyatri ilaçları ne kadar sürede etki göstermeye başlar?',
-      a: 'Tüm ilaçların etki süresi aynı değildir. Örneğin uyku düzenleyiciler ve anksiyolitikler ilk saatlerde, dikkat eksikliği ilaçları (stimülanlar) aynı gün etkisini gösterirken; antidepresanların sinir bağlantılarını ve nöroplastisiteyi onararak tam klinik iyileşme sağlaması ortalama 2 ila 6 hafta sürer. İlk günlerde görülebilen hafif uyum belirtileri (mide bulantısı, baş ağrısı) genellikle 1-2 haftada kendiliğinden yatışır.'
+      a: 'Tüm ilaçların etki süresi aynı değildir. Örneğin uyku düzenleyiciler ve anksiyolitikler ilk saatlerde, dikkat eksikliği ilaçları (stimülanlar) aynı gün etkisini gösterirken; antidepresanların klinik belirtilerde belirgin düzelme sağlaması genellikle 2 ila 6 hafta sürer. İlk günlerde görülebilen hafif uyum belirtileri (mide bulantısı, baş ağrısı) sıklıkla 1-2 haftada yatışır.'
     },
     {
       q: 'Antidepresanlar duygusal küntleşmeye (hissizleşmeye) neden olur mu?',
@@ -1629,7 +1732,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         >
           {[
             { id: 'disorders', href: '/bireysel/hastaliklar', label: 'Hastalıklar & Belirtiler', icon: <BookOpen className="w-3.5 h-3.5" /> },
-            { id: 'symptoms', href: '/bireysel/belirtiler', label: 'Yaygın Şikayetler & Durumlar', icon: <Activity className="w-3.5 h-3.5" /> },
+            { id: 'symptoms', href: '/bireysel/belirtiler', label: 'Belirtiler & Psikiyatri A–Z', icon: <Activity className="w-3.5 h-3.5" /> },
             { id: 'therapies', href: '/bireysel/terapiler', label: 'Terapiler Hakkında', icon: <Brain className="w-3.5 h-3.5" /> },
             { id: 'meds_faq', href: '/bireysel/ilaclar-sss', label: 'İlaçlar Sıkça Sorulanlar', icon: <HelpCircle className="w-3.5 h-3.5" /> },
             { id: 'approaches_info', href: '/bireysel/yaklasimlar-ve-bilgiler', label: 'Doğru Bilinen Yanlışlar', icon: <Sparkles className="w-3.5 h-3.5" /> },
@@ -1668,6 +1771,31 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           ======================================================== */}
       {activeTab === 'disorders' && (
         <main className="space-y-6">
+          {requestedClinicalDisorder && requestedClinicalDisorder.id.toLowerCase() !== currentDisorder.key && (
+            <section className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41] block">
+                  {requestedClinicalDisorder.category} · {requestedClinicalDisorder.dsmCode}
+                </span>
+                <h2 className="font-serif font-semibold text-lg text-[#0F1C2E]">
+                  {requestedClinicalDisorder.name}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#2D3E4A] max-w-[70ch]">
+                  {requestedClinicalDisorder.summary}
+                </p>
+              </div>
+              {onOpenClinicalDisorder && (
+                <button
+                  type="button"
+                  onClick={() => onOpenClinicalDisorder(requestedClinicalDisorder.id)}
+                  className="min-h-[40px] px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-medium rounded-xl inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                >
+                  <span>Ayrıntılı Klinik Rehberi Aç</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </section>
+          )}
           {/* Friendly Disease Selector Tabs */}
           <section aria-label="Hastalık Seçimi" className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
@@ -2251,9 +2379,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           <section className="pt-4 border-t border-[#D5DEE7] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
-                Dünya Sağlık Örgütü &amp; TPD Konsensüs Bilgileri (50 Kayıt)
+                Dünya Sağlık Örgütü, TPD &amp; APA Özeti (50 Kayıt)
               </span>
-              <span className="text-xs text-[#566A77]">Doğrulanmış Literatür</span>
+              <span className="text-xs text-[#566A77]">Eğitim Özeti · Kılavuz Referanslı</span>
             </div>
             <PsychiatricFactsExplorer />
           </section>
@@ -2478,7 +2606,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 },
                 {
                   q: 'Online terapi yüz yüze terapi kadar etkili midir?',
-                  a: 'Geniş kapsamlı bilimsel araştırmalar; depresyon, kaygı, panik ve travma durumlarında online terapinin yüz yüze terapiyle eşit düzeyde etki sağladığını göstermiştir.'
+                  a: 'Birçok klinik çalışmada hafif-orta depresyon, kaygı ve travma odaklı terapilerde çevrim içi uygulamaların yüz yüze terapiyle benzer düzeyde yarar sağlayabildiği bildirilmiştir; ancak aktif intihar riski, psikoz veya ağır kriz durumlarında yüz yüze tıbbi değerlendirme esastır.'
                 }
               ].map((faq, idx) => {
                 const isOpen = expandedTherapyFaqIndex === idx;
@@ -2622,13 +2750,13 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     <span className="font-medium uppercase tracking-wider text-[#1B2A41]">
                       Bağımlılık Destek
                     </span>
-                    <span className="text-[#4E616E] font-medium">Ücretsiz &amp; Gizli</span>
+                    <span className="text-[#4E616E] font-medium">Ücretsiz &amp; Gizli · Bağımlılık Danışma</span>
                   </div>
                   <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
                     115 YEDAM (Yeşilay Danışmanlık)
                   </h3>
                   <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    Alkol, tütün, madde, kumar ve internet bağımlılığı yaşayan kişiler ve aileleri için uzman klinik psikolojik destek.
+                    Alkol, tütün, madde, kumar ve internet bağımlılığı yaşayan kişiler ve aileleri için psikososyal danışmanlık hattı (güncel çalışma saatleri kurumsal olarak teyit edilmelidir; hayati acilde 112 aranmalıdır).
                   </p>
                 </div>
                 <a
@@ -2670,109 +2798,509 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       )}
 
       {/* ========================================================
-          TAB 5: YAYGIN ŞİKAYETLER & DURUMLAR (TEK KELİME / KAVRAM DİZİNİ)
+          TAB 5: BELİRTİLER VE PSİKİYATRİK KAVRAMLAR — PSİKİYATRİ A–Z
           ======================================================== */}
       {activeTab === 'symptoms' && (
         <main className="space-y-6">
+          {/* Psychiatry A-Z Header & 4 Entry Bridges */}
           <section className="bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
-              <div className="space-y-1">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
+              <div className="space-y-1.5 max-w-2xl">
                 <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-                  KISA TERİM &amp; BELİRTİ DİZİNİ
+                  TÜRKÇE PSİKİYATRİ ANSİKLOPEDİSİ · {COMMON_SYMPTOMS_DATA.length} KAVRAM · 14 KATEGORİ
                 </span>
                 <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
-                  Yaygın Şikayetler &amp; Durumlar
+                  Belirtiler &amp; Psikiyatri A–Z
                 </h2>
+                <p className="text-xs sm:text-sm text-[#4E616E] leading-relaxed">
+                  Günlük hayatta yaşanan belirtilerden psikiyatrik terimlere, özel sendromlardan tedavi kavramlarına kadar halk diliyle aranabilir ve bilimsel kaynaklı başvuru dizini.
+                </p>
               </div>
 
-              <div className="relative w-full sm:w-64 shrink-0">
+              <div className="relative w-full lg:w-72 shrink-0">
                 <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-[#AAB7C4]" />
                 <input
                   type="text"
                   value={symptomSearchQuery}
                   onChange={(e) => setSymptomSearchQuery(e.target.value)}
-                  placeholder="Terim ara (örn. mani, psikoz)..."
-                  aria-label="Terim veya belirti ara"
-                  className="w-full min-h-[40px] pl-8 pr-3 py-2 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
+                  placeholder="Kavram veya şikayet ara (örn. mani, içgörü, capgras)..."
+                  aria-label="Belirti veya psikiyatrik kavram ara"
+                  className="w-full min-h-[40px] pl-8 pr-8 py-2 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
                 />
+                {symptomSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSymptomSearchQuery('')}
+                    aria-label="Aramayı temizle"
+                    className="absolute right-2.5 top-2.5 text-[#566A77] hover:text-[#1B2A41] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
 
-            {/* Clean Keyword-Only Directory Grid (No long sentences) */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-              {filteredSymptoms.map((item) => {
-                const isSelected = activeSymptom.slug === item.slug;
-                return (
-                  <a
-                    key={item.slug}
-                    href={`/bireysel/belirtiler/${item.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleSelectSymptom(item);
-                    }}
-                    className={`min-h-[44px] px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-2 transition-colors ${
-                      isSelected
-                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                        : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
-                    }`}
-                  >
-                    <span className="truncate">{item.label}</span>
-                    <ChevronRight
-                      className={`w-3.5 h-3.5 shrink-0 ${
-                        isSelected ? 'text-white/80' : 'text-[#AAB7C4]'
-                      }`}
-                    />
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Selected Term Clear Reader Card */}
-          <article className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-5 max-w-4xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DEE7] pb-4">
-              <h3 className="font-serif font-semibold text-2xl sm:text-[28px] text-[#0F1C2E]">
-                {activeSymptom.label}
-              </h3>
-
+            {/* 4 Entry Point Bridges */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
               <button
                 type="button"
-                onClick={() => {
-                  if (activeSymptom.targetDisorderKey === 'acil-durumlar') {
-                    handleSelectTab('emergencies');
-                  } else {
-                    setActiveTab('disorders');
-                    handleSelectDisorder(activeSymptom.targetDisorderKey as DisorderKey);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }
-                }}
-                className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#E9EEF3] hover:bg-[#1B2A41] text-[#1B2A41] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] text-xs font-medium rounded-xl transition-colors cursor-pointer"
+                onClick={() => handleSelectTab('disorders')}
+                className="text-left p-3 rounded-2xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] transition-colors cursor-pointer"
               >
-                <span>{activeSymptom.targetLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <div className="text-xs font-semibold text-[#0F1C2E]">1. Psikiyatrik Hastalıklar</div>
+                <div className="text-[11px] text-[#4E616E] mt-0.5">Depresyon, bipolar, OKB rehberleri →</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSymptomTypeFilter(prev => prev === 'symptom' ? 'ALL' : 'symptom')}
+                className={`text-left p-3 rounded-2xl border transition-colors cursor-pointer ${
+                  symptomTypeFilter === 'symptom'
+                    ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                    : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
+                }`}
+              >
+                <div className="text-xs font-semibold">2. Belirtiler</div>
+                <div className={`text-[11px] mt-0.5 ${symptomTypeFilter === 'symptom' ? 'text-white/80' : 'text-[#4E616E]'}`}>
+                  Keyif alamama, uykusuzluk, çarpıntı
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSymptomTypeFilter(prev => prev === 'terminology' ? 'ALL' : 'terminology')}
+                className={`text-left p-3 rounded-2xl border transition-colors cursor-pointer ${
+                  symptomTypeFilter === 'terminology'
+                    ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                    : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
+                }`}
+              >
+                <div className="text-xs font-semibold">3. Terimler &amp; Sendromlar</div>
+                <div className={`text-[11px] mt-0.5 ${symptomTypeFilter === 'terminology' ? 'text-white/80' : 'text-[#4E616E]'}`}>
+                  Mani, psikoz, dissosiyasyon, Capgras
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSymptomTypeFilter(prev => prev === 'treatment' ? 'ALL' : 'treatment')}
+                className={`text-left p-3 rounded-2xl border transition-colors cursor-pointer ${
+                  symptomTypeFilter === 'treatment'
+                    ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                    : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
+                }`}
+              >
+                <div className="text-xs font-semibold">4. Tedavi &amp; Klinik Terimler</div>
+                <div className={`text-[11px] mt-0.5 ${symptomTypeFilter === 'treatment' ? 'text-white/80' : 'text-[#4E616E]'}`}>
+                  SSRI, lityum, EMDR, EKT, rTMS
+                </div>
               </button>
             </div>
 
-            <p className="text-[15px] sm:text-base text-[#2D3E4A] leading-relaxed max-w-[68ch]">
-              {activeSymptom.shortAnswer}
-            </p>
+            {/* Category Filters */}
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1">
+              <button
+                type="button"
+                onClick={() => setSymptomCategoryFilter('ALL')}
+                className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-medium border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  symptomCategoryFilter === 'ALL'
+                    ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                    : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]'
+                }`}
+              >
+                Tüm Kategoriler ({COMMON_SYMPTOMS_DATA.length})
+              </button>
+              {PSYCHIATRY_AZ_CATEGORIES.map((cat) => {
+                const count = COMMON_SYMPTOMS_DATA.filter(i => i.category === cat).length;
+                const isActive = symptomCategoryFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSymptomCategoryFilter(cat)}
+                    className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-medium border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                      isActive
+                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                        : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]'
+                    }`}
+                  >
+                    {cat} ({count})
+                  </button>
+                );
+              })}
+            </div>
 
-            <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-2.5 max-w-[68ch]">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
-                Başlıca İşaretler
+            {/* A-Z Alphabet Strip */}
+            <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pt-1 border-t border-[#E9EEF3]">
+              <span className="text-[11px] font-medium text-[#566A77] mr-1 shrink-0">A–Z:</span>
+              {AZ_LETTER_GROUPS.map((ltr) => {
+                const isAct = symptomLetterFilter === ltr.id;
+                return (
+                  <button
+                    key={ltr.id}
+                    type="button"
+                    onClick={() => setSymptomLetterFilter(ltr.id)}
+                    className={`min-w-[30px] h-[30px] px-1.5 rounded-lg text-xs font-medium border transition-colors shrink-0 cursor-pointer ${
+                      isAct
+                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                        : 'bg-white hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]'
+                    }`}
+                  >
+                    {ltr.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Results Counter + Reset */}
+            <div className="flex items-center justify-between text-xs text-[#566A77]">
+              <span>
+                Gösterilen kavram: <strong className="text-[#0F1C2E]">{filteredSymptoms.length}</strong> / {COMMON_SYMPTOMS_DATA.length}
+              </span>
+              {(symptomSearchQuery || symptomCategoryFilter !== 'ALL' || symptomTypeFilter !== 'ALL' || symptomLetterFilter !== 'ALL') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSymptomSearchQuery('');
+                    setSymptomCategoryFilter('ALL');
+                    setSymptomTypeFilter('ALL');
+                    setSymptomLetterFilter('ALL');
+                  }}
+                  className="text-xs font-medium text-[#1B2A41] hover:underline cursor-pointer"
+                >
+                  Tüm Filtreleri Sıfırla
+                </button>
+              )}
+            </div>
+
+            {/* Compact Scannable Directory Grid (SEO-crawlable anchors) */}
+            {filteredSymptoms.length > 0 ? (
+              <div className="max-h-[300px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                {filteredSymptoms.map((item) => {
+                  const isSelected = activeSymptom.slug === item.slug;
+                  return (
+                    <a
+                      key={item.slug}
+                      href={`/bireysel/belirtiler/${item.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectSymptom(item);
+                      }}
+                      className={`min-h-[42px] px-3 py-2 rounded-xl border text-xs font-medium flex items-center justify-between gap-2 transition-colors ${
+                        isSelected
+                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                          : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
+                      }`}
+                    >
+                      <span className="truncate">{item.label}</span>
+                      <ChevronRight
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          isSelected ? 'text-white/80' : 'text-[#AAB7C4]'
+                        }`}
+                      />
+                    </a>
+                  );
+                })}
               </div>
-              <ul className="space-y-1.5 text-xs sm:text-sm text-[#2D3E4A]">
-                {activeSymptom.keySigns.map((sign, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <span className="text-[#1B2A41] font-bold">•</span>
-                    <span>{sign}</span>
-                  </li>
-                ))}
-              </ul>
+            ) : (
+              <div className="p-6 text-center bg-[#F7F8F6] border border-dashed border-[#D5DEE7] rounded-2xl text-xs text-[#4E616E]">
+                Seçili filtre ve arama terimiyle eşleşen kavram bulunamadı. Filtreleri sıfırlayarak tüm dizini görüntüleyebilirsiniz.
+              </div>
+            )}
+          </section>
+
+          {/* Selected Psychiatry A-Z Comprehensive Encyclopedia Article */}
+          <article className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-6">
+            <header className="space-y-3 border-b border-[#D5DEE7] pb-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg bg-[#E9EEF3] text-[#1B2A41] font-medium border border-[#D5DEE7]">
+                    {activeSymptom.category}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-lg bg-[#F7F8F6] text-[#4E616E] border border-[#D5DEE7]">
+                    {ENTRY_TYPE_LABELS[activeSymptom.entryType]}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (activeSymptom.targetDisorderKey === 'acil-durumlar') {
+                        handleSelectTab('emergencies');
+                      } else if (activeSymptom.targetDisorderKey in DISORDERS_PATIENT_DATA) {
+                        setActiveTab('disorders');
+                        handleSelectDisorder(activeSymptom.targetDisorderKey as DisorderKey);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      } else if (onOpenClinicalDisorder && DISORDERS_DATA.some(d => d.id === activeSymptom.targetDisorderKey)) {
+                        onOpenClinicalDisorder(activeSymptom.targetDisorderKey);
+                      } else {
+                        setActiveTab('disorders');
+                        handleSelectDisorder(getInitialDisorderKey(activeSymptom.targetDisorderKey));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#E9EEF3] hover:bg-[#1B2A41] text-[#1B2A41] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] text-xs font-medium rounded-xl transition-colors cursor-pointer"
+                  >
+                    <span>{activeSymptom.targetLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <h3 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
+                  {activeSymptom.label}
+                </h3>
+                <div className="text-xs sm:text-sm text-[#4E616E] flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-medium text-[#1B2A41]">{activeSymptom.medicalTerm}</span>
+                  <span className="text-[#AAB7C4]">·</span>
+                  <span className="italic">{activeSymptom.englishTerm}</span>
+                </div>
+              </div>
+
+              {activeSymptom.laySynonyms.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-[11px] text-[#566A77] mr-1">Halk dilinde / İfadeler:</span>
+                  {activeSymptom.laySynonyms.map((syn, idx) => (
+                    <span
+                      key={idx}
+                      className="text-[11px] px-2 py-0.5 rounded-md bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C]"
+                    >
+                      &ldquo;{syn}&rdquo;
+                    </span>
+                  ))}
+                </div>
+              )}
+            </header>
+
+            {/* Emergency Warning Box if applicable */}
+            {activeSymptom.emergencySigns && activeSymptom.emergencySigns.length > 0 && (
+              <div className="bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8c2d29]">
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
+                    <span>Acil Uyarı İşaretleri</span>
+                  </div>
+                  <ul className="space-y-1 text-xs sm:text-sm text-[#4a2b2a]">
+                    {activeSymptom.emergencySigns.map((em, idx) => (
+                      <li key={idx}>• {em}</li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href="tel:112"
+                  className="min-h-[40px] px-4 py-2 bg-[#8c2d29] hover:bg-[#73221f] text-white text-xs font-medium rounded-xl inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
+                >
+                  <PhoneCall className="w-3.5 h-3.5" />
+                  <span>112 Acil Ara</span>
+                </a>
+              </div>
+            )}
+
+            {/* Plain-language core answer */}
+            <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-[74ch]">
+              <p className="text-[15px] sm:text-base text-[#0F1C2E] leading-relaxed">
+                {activeSymptom.shortAnswer}
+              </p>
+            </div>
+
+            {/* Grid 1: Signs & Daily Examples vs Clinical Features & Differential Comparison */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-4">
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
+                    Başlıca İşaretler
+                  </div>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-[#2D3E4A]">
+                    {activeSymptom.keySigns.map((sign, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-[#1B2A41] font-bold">•</span>
+                        <span>{sign}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {activeSymptom.dailyLifeExamples.length > 0 && (
+                  <div className="pt-3 border-t border-[#D5DEE7] space-y-2">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#4E616E]">
+                      Günlük Yaşamdan Örnekler
+                    </div>
+                    <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C]">
+                      {activeSymptom.dailyLifeExamples.map((ex, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="text-[#566A77]">–</span>
+                          <span>{ex}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-4">
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
+                    Klinik Özellikler
+                  </div>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-[#2D3E4A]">
+                    {activeSymptom.clinicalFeatures.map((feat, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-[#1B2A41] font-bold">•</span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-3 border-t border-[#D5DEE7] space-y-1.5">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#4E616E]">
+                    Benzer Kavramlarla Farkı
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                    {activeSymptom.comparisonWithSimilar}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Associated Conditions Split Cleanly: Psychiatric vs Medical/Neuro/Drug vs Non-pathological */}
+            <section className="space-y-3 border-t border-[#D5DEE7] pt-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
+                Olası Nedenler &amp; Klinik Çerçeve
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="p-4 rounded-2xl bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5">
+                  <div className="text-xs font-semibold text-[#0F1C2E]">Psikiyatrik Durumlar</div>
+                  <ul className="space-y-1 text-xs text-[#2D3E4A]">
+                    {activeSymptom.associatedConditions.psychiatric.map((c, i) => (
+                      <li key={i}>• {c}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5">
+                  <div className="text-xs font-semibold text-[#0F1C2E]">Tıbbi, Nörolojik &amp; İlaç Etkileri</div>
+                  <ul className="space-y-1 text-xs text-[#2D3E4A]">
+                    {activeSymptom.associatedConditions.medicalNeuroDrug.map((c, i) => (
+                      <li key={i}>• {c}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {activeSymptom.associatedConditions.nonPathological &&
+                  activeSymptom.associatedConditions.nonPathological.length > 0 && (
+                  <div className="p-4 rounded-2xl bg-[#E9EEF3]/70 border border-[#D5DEE7] space-y-1.5">
+                    <div className="text-xs font-semibold text-[#0F1C2E]">Hastalık Dışı / Olağan Tepkiler</div>
+                    <ul className="space-y-1 text-xs text-[#2D3E4A]">
+                      {activeSymptom.associatedConditions.nonPathological.map((c, i) => (
+                        <li key={i}>• {c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+
+            {/* Evaluation & When to Seek Help */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-[#D5DEE7] pt-5">
+              <div className="p-4 rounded-2xl bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5">
+                <div className="text-xs font-semibold text-[#0F1C2E] flex items-center gap-1.5">
+                  <Stethoscope className="w-3.5 h-3.5 text-[#1B2A41]" />
+                  <span>Hekim Değerlendirmesi Nasıl Yapılır?</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                  {activeSymptom.evaluationProcess}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#E9EEF3] border border-[#D5DEE7] space-y-1.5">
+                <div className="text-xs font-semibold text-[#0F1C2E] flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
+                  <span>Ne Zaman Başvurulmalı?</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                  {activeSymptom.whenToSeekHelp}
+                </p>
+              </div>
+            </div>
+
+            {/* Optional FAQs */}
+            {activeSymptom.faqs && activeSymptom.faqs.length > 0 && (
+              <div className="space-y-2.5 border-t border-[#D5DEE7] pt-5 max-w-[74ch]">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
+                  Sıkça Sorulan Sorular
+                </div>
+                {activeSymptom.faqs.map((f, idx) => {
+                  const isOpen = expandedAzFaqIndex === idx;
+                  return (
+                    <div key={idx} className="border border-[#D5DEE7] rounded-2xl overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedAzFaqIndex(isOpen ? null : idx)}
+                        className="w-full min-h-[40px] px-4 py-2.5 text-left flex items-center justify-between gap-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-xs sm:text-sm font-medium text-[#0F1C2E] cursor-pointer"
+                      >
+                        <span>{f.q}</span>
+                        {isOpen ? (
+                          <ChevronUp className="w-4 h-4 text-[#1B2A41] shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-[#AAB7C4] shrink-0" />
+                        )}
+                      </button>
+                      {isOpen && (
+                        <div className="px-4 py-3 bg-white text-xs sm:text-sm text-[#2D3E4A] leading-relaxed border-t border-[#D5DEE7]">
+                          {f.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Related A-Z Slugs */}
+            {activeSymptom.relatedSlugs && activeSymptom.relatedSlugs.length > 0 && (
+              <div className="border-t border-[#D5DEE7] pt-4 space-y-2">
+                <div className="text-[11px] font-medium uppercase tracking-wider text-[#566A77]">
+                  İlişkili Psikiyatri A–Z Kavramları
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {activeSymptom.relatedSlugs.map((relSlug) => {
+                    const relItem = COMMON_SYMPTOMS_DATA.find(s => s.slug === relSlug);
+                    if (!relItem) return null;
+                    return (
+                      <a
+                        key={relSlug}
+                        href={`/bireysel/belirtiler/${relItem.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleSelectSymptom(relItem);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="px-3 py-1.5 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] transition-colors inline-flex items-center gap-1"
+                      >
+                        <span>{relItem.label}</span>
+                        <ChevronRight className="w-3 h-3 text-[#AAB7C4]" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Primary References */}
+            <div className="border-t border-[#D5DEE7] pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#566A77]">
+              <span>
+                <strong className="text-[#0F1C2E]">Kaynaklar:</strong> {activeSymptom.references.join(' · ')}
+              </span>
+              <span>Bilgilendirme amaçlıdır · Klinik tanı hekim muayenesi ile konur.</span>
             </div>
           </article>
         </main>
       )}
+
+      {/* Section 18 Patient Education & Crisis Limitation Banner */}
+      <footer className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 text-xs text-[#4E616E] leading-relaxed">
+        <strong className="text-[#0F1C2E]">Bilgilendirme ve Acil Durum Notu:</strong> Bu portalda sunulan hastalık rehberleri, belirti tanımları ve tedavi özetleri genel bilgilendirme amaçlıdır; kişisel tıbbi tanı, tedavi veya acil müdahale yerine geçmez. Kendinize zarar verme düşüncesi, akut psikoz veya şiddetli bedensel belirtiler yaşıyorsanız vakit kaybetmeden <strong>112 Acil Çağrı Merkezi</strong>&apos;ni arayınız veya en yakın acil servise başvurunuz.
+      </footer>
     </div>
   );
 };

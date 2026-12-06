@@ -23,7 +23,7 @@ export const SmartEpikrizGenerator: React.FC = () => {
   const [patientAgeGender, setPatientAgeGender] = useState<string>('32 Yaşında, Kadın');
   const [diagnosis, setDiagnosis] = useState<string>('Majör Depresif Bozukluk (Tekrarlayan, Orta Şiddette, F33.1)');
   const [mseMood, setMseMood] = useState<string>('Çökkün, anhedonik, kederli');
-  const [suicideRiskLevel, setSuicideRiskLevel] = useState<string>('Düşük (Aktif plan ve niyet yok, pasif ölüm arzusu mevcut, koruyucu faktörler yüksek)');
+  const [suicideRiskLevel, setSuicideRiskLevel] = useState<string>('Değerlendirilmedi (Hekim tarafından ayrıca değerlendirilmelidir)');
   const [treatmentPlan, setTreatmentPlan] = useState<string>('Essitalopram 10 mg/gün (sabah tok), Bilişsel Davranışçı Terapi (BDT) randevusu, 3 hafta sonra poliklinik kontrolü.');
   const [clinicalNotes, setClinicalNotes] = useState<string>('Hasta uykuya dalmakta güçlük, sabah erken uyanma ve enerji azlığı tarifliyor. İlaç yan etkileri (ilk hafta hafif bulantı/baş ağrısı) ve 2-4 haftalık etki başlangıcı hakkında bilgilendirildi.');
   const [copied, setCopied] = useState<boolean>(false);
@@ -32,124 +32,126 @@ export const SmartEpikrizGenerator: React.FC = () => {
     const today = new Date().toLocaleDateString('tr-TR');
 
     if (selectedTemplate === 'initial_visit') {
-      return `=== T.C. SAĞLIK BAKANLIĞI PSİKİYATRİ POLİKLİNİK İLK MUAYENE EPİKRİZİ ===
+      return `=== PSİKİYATRİ POLİKLİNİK İLK MUAYENE EPİKRİZİ (TASLAK) ===
 Tarih: ${today}
-Protokol / Hasta Kodu: ${patientInitials} (${patientAgeGender})
+Protokol / Hasta Kodu (Anonim): ${patientInitials} (${patientAgeGender})
 
 1. ŞİKAYET VE ÖYKÜ (ANAMNEZ):
-Hasta polikliniğimize ruhsal yakınmalar nedeniyle başvurmuştur.
 Klinik Özeti: ${clinicalNotes}
 
 2. RUHSAL DURUM MUAYENESİ (MSE):
-• Genel Görünüm ve Davranış: Yaşıyla uyumlu, özbakımı doğal, göz teması kurulabiliyor.
+• Genel Görünüm ve Davranış: [Muayenede değerlendirilerek hekimce doldurulmalıdır]
 • Duygulanım (Affekt) ve Duygudurum (Mood): ${mseMood}.
-• Konuşma ve Düşünce Süreci: Konuşma hızı ve tonu doğal, çağrışımlar amaca yönelik.
-• Düşünce İçeriği: Aktif hezeyan (sanrı) saptanmadı.
-• Algı: Aktif varsanı (halüsinasyon) tariflenmedi.
-• Bilişsel İşlevler: Kişi, yer, zaman oryantasyonu tam. Dikkat ve bellek doğal.
-• İçgörü ve Yargılama: Hastalık içgörüsü tam, tedaviye istekli.
+• Konuşma ve Düşünce Süreci: [Muayenede değerlendirilerek hekimce doldurulmalıdır]
+• Düşünce İçeriği: [Sanrı, obsesyon ve risk temaları muayenede değerlendirilerek hekimce doldurulmalıdır]
+• Algı: [Varsanı ve illüzyon varlığı muayenede değerlendirilerek hekimce doldurulmalıdır]
+• Bilişsel İşlevler: [Yönelim, dikkat ve bellek muayenede değerlendirilerek hekimce doldurulmalıdır]
+• İçgörü ve Yargılama: [Hastalık içgörüsü ve yargılama muayenede değerlendirilerek hekimce doldurulmalıdır]
 
 3. RİSK DEĞERLENDİRMESİ (SAFE-T):
 • İntihar ve Kendine Zarar Riski: ${suicideRiskLevel}
-• Şiddet ve Başkalarına Zarar Riski: Yok.
+• Şiddet ve Başkalarına Zarar Riski: [Hekim tarafından ayrıca değerlendirilmelidir]
 
 4. TANI (ICD-11 / DSM-5-TR):
 ${diagnosis}
 
 5. TEDAVİ PLANI VE ÖNERİLER:
-• Farmakoterapi: ${treatmentPlan}
-• Psiko-eğitim: İlacın düzenli kullanımı, alkolden kaçınma ve acil durumlarda 112/acil servise başvuru bilgisi verildi.
-• Kontrol Planı: Planlanan kontrol randevusunda yanıt değerlendirilecektir.
+• Farmakoterapi / Plan: ${treatmentPlan}
+• Psiko-eğitim: [İlaç uyumu, yan etki uyarısı ve acil durumda 112/acil servis bilgilendirmesi hekimce teyit edilmelidir]
+• Kontrol Planı: [Kontrol randevusu ve izlem sıklığı hekimce belirlenmelidir]
 
+NOT: Eğitim ve dokümantasyon taslağıdır; tüm bulgu ve kararlar değerlendirmeyi yapan hekim sorumluluğundadır.
 Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
     }
 
     if (selectedTemplate === 'followup') {
-      return `=== PSİKİYATRİ POLİKLİNİK KONTROL & TEDAVİ YANIT EPİKRİZİ ===
+      return `=== PSİKİYATRİ POLİKLİNİK KONTROL & TEDAVİ YANIT EPİKRİZİ (TASLAK) ===
 Tarih: ${today}
-Hasta: ${patientInitials} (${patientAgeGender})
+Hasta Kodu (Anonim): ${patientInitials} (${patientAgeGender})
 Tanı: ${diagnosis}
 
 1. KONTROL DEĞERLENDİRMESİ & SEMPTOM SEYRİ:
 ${clinicalNotes}
 
 2. TEDAVİ YANITI VE TOLERABİLİTE:
-• İlaç Uyumu: Düzenli kullanıyor.
-• Yan Etki Sorgulaması: Ciddi yan etki (QTc uzaması, akatizi, alerji) bildirilmedi.
-• MSE Özeti: Duygudurum ${mseMood}. Bilişsel işlevler stabil.
+• İlaç Uyumu: [Hekim tarafından sorgulanıp doldurulmalıdır]
+• Yan Etki Sorgulaması: [QTc/kardiyak, EPS/akatizi, metabolik ve alerjik bulgular sorgulanıp doldurulmalıdır]
+• MSE Özeti: Duygudurum ${mseMood}. [Diğer MSE alanları muayenede değerlendirilerek doldurulmalıdır]
 • İntihar Riski: ${suicideRiskLevel}.
 
 3. KARAR VE İDAME PLANI:
 ${treatmentPlan}
 
+NOT: Eğitim ve dokümantasyon taslağıdır; tüm bulgu ve kararlar değerlendirmeyi yapan hekim sorumluluğundadır.
 Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
     }
 
     if (selectedTemplate === 'suicide_safet') {
-      return `=== SAFE-T İNTİHAR RİSK DEĞERLENDİRME & GÜVENLİK PROTOKOLÜ ===
+      return `=== SAFE-T İNTİHAR RİSK DEĞERLENDİRME & GÜVENLİK PROTOKOLÜ (TASLAK) ===
 Tarih / Saat: ${today}
-Hasta: ${patientInitials} (${patientAgeGender})
+Hasta Kodu (Anonim): ${patientInitials} (${patientAgeGender})
 
 1. BELİRLENEN RİSK FAKTÖRLERİ:
 • Özkıyım Düşüncesi / Niyeti: ${suicideRiskLevel}
-• Çaresizlik ve Umutsuzluk Düzeyi: Değerlendirildi.
-• Madde / Alkol Kötüye Kullanımı: Sorgulandı.
-• Ailede İntihar Öyküsü: Bilgi alındı.
+• Çaresizlik ve Umutsuzluk Düzeyi: [Hekim tarafından değerlendirilerek teyit edilmelidir]
+• Madde / Alkol Kötüye Kullanımı: [Hekim tarafından sorgulanıp doldurulmalıdır]
+• Ailede İntihar Öyküsü: [Hekim tarafından sorgulanıp doldurulmalıdır]
 
 2. BELİRLENEN KORUYUCU FAKTÖRLER:
-• Aile ve sosyal destek sistemi mevcut.
-• Yaşam amaçları ve inanç bağları koruyucu düzeyde.
-• Sağlık profesyoneline yardım arayışında bulundu.
+• Aile ve sosyal destek sistemi: [Hasta ile teyit edilerek doldurulmalıdır]
+• Yaşam amaçları ve koruyucu bağlar: [Hasta ile teyit edilerek doldurulmalıdır]
 
-3. GÜVENLİK PLANI (STANLEY-BROWN PROTOKOLÜ):
-1. Kriz anında evdeki kesici/delici alet ve ilaçlar aile yakını kontrolüne verildi.
-2. Acil kriz anında aranacak telefonlar paylaşıldı: 112 Acil Yardım.
-3. Hasta ve refakatçisine yalnız kalmaması konusunda kesin sözlü bilgilendirme yapıldı.
+3. GÜVENLİK PLANI (STANLEY-BROWN ÇERÇEVESİ):
+1. Kriz anında öldürücü araçlara erişimin kısıtlanması: [Hasta ve yakını ile planlanarak teyit edilmelidir]
+2. Acil kriz anında aranacak hatlar: 112 Acil Yardım ve hastane psikiyatri acil birimi.
+3. Hasta ve yakınlarına refakat/acil başvuru bilgilendirmesi: [Sözlü/yazılı teyit hekimce doldurulmalıdır]
 4. Tedavi ve İzlem: ${treatmentPlan}
 
+NOT: Eğitim ve dokümantasyon taslağıdır; tüm risk ve güvenlik adımları değerlendirmeyi yapan hekim sorumluluğundadır.
 Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
     }
 
     if (selectedTemplate === 'consultation_clp') {
-      return `=== KONSÜLTASYON-LİYEZON PSİKİYATRİSİ (CLP) CEVAP NOTU ===
+      return `=== KONSÜLTASYON-LİYEZON PSİKİYATRİSİ (CLP) CEVAP NOTU (TASLAK) ===
 Tarih: ${today}
-Konsültasyon İstenen Servis: Dahiliye / Cerrahi
-Hasta: ${patientInitials} (${patientAgeGender})
+Konsültasyon İstenen Servis: [İsteyen servis belirtilmelidir]
+Hasta Kodu (Anonim): ${patientInitials} (${patientAgeGender})
 
 1. KONSÜLTASYON NEDENİ:
-Klinik serviste yatan hastanın ajitasyon / konfüzyon / depresif belirtiler açısından değerlendirilmesi.
+[Yatan hastanın konsültasyon istem gerekçesi yazılmalıdır]
 
 2. KLİNİK VE MSE DEĞERLENDİRMESİ:
 ${clinicalNotes}
-MSE: Duygudurum ${mseMood}. Oryantasyon ve dikkat durumu gözden geçirildi.
+MSE: Duygudurum ${mseMood}. [Bilinç, yönelim, dikkat ve diğer MSE bulguları muayenede değerlendirilerek doldurulmalıdır]
 
 3. TANI & KANAAT:
 ${diagnosis}
 
 4. İLAÇ ETKİLEŞİMİ & TEDAVİ ÖNERİLERİ:
-• Mevcut primer tıbbi tedaviyle (antibiyotik, antikoagülan vb.) CYP etkileşimi ve QTc aralığı kontrol edildi.
-• Önerilen Psikotrop: ${treatmentPlan}
-• Vital bulgular ve elektrolit (Na, K, Mg) dengesi takip edilmelidir.
-• İhtiyaç halinde tekrar konsülte edilmesi uygundur.
+• Mevcut primer tıbbi tedaviyle CYP etkileşimi ve QTc aralığı: [Primer hekim ve klinisyen tarafından kontrol edilerek doldurulmalıdır]
+• Önerilen Psikotrop / Plan: ${treatmentPlan}
+• Vital bulgular ve elektrolit (Na, K, Mg) dengesi: [İsteyen servisle eşgüdüm içinde takip edilmelidir]
 
+NOT: Eğitim ve dokümantasyon taslağıdır; tüm bulgu ve öneriler değerlendirmeyi yapan hekim sorumluluğundadır.
 Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
     }
 
-    // Involuntary admission
-    return `=== T.C. MEDENİ KANUN 432 İSTEMSİZ YATIŞ / GÖZLEM KANAAT RAPORU ===
+    // Involuntary admission (TMK 432)
+    return `=== T.C. MEDENİ KANUN 432 KAPSAMINDA TIBBİ DEĞERLENDİRME / KANAAT RAPORU (TASLAK) ===
 Tarih: ${today}
-Hasta: ${patientInitials} (${patientAgeGender})
+Hasta Kodu (Anonim): ${patientInitials} (${patientAgeGender})
 
 1. TIBBİ DEĞERLENDİRME:
-Hasta ${clinicalNotes} tablosuyla getirilmiştir.
-Ruhsal Durum Muayenesi (MSE): Gerçeği değerlendirme yetisi ileri derecede bozulmuş olup, ağır psikotik / manik eksitasyon tablosundadır. Hastanın hastalık içgörüsü YOKTUR.
+Klinik Başvuru Özeti: ${clinicalNotes}
+Ruhsal Durum Muayenesi (MSE): [Muayenede saptanan gerçeği değerlendirme, duygudurum, düşünce, algı ve içgörü bulguları hekimce açıkça yazılmalıdır]
 
-2. GEREKÇE:
-Kişinin mevcut ağır psikiyatrik tablosu nedeniyle kendisine (özkıyım / özbakım yetersizliği) ve/veya çevresine (şiddet / saldırganlık) ciddi ve yakın tehlike oluşturduğu tespit edilmiştir. Ayaktan tedavi uyumu imkansızdır.
+2. TIBBİ GEREKÇE:
+[Kendisine veya başkalarına yönelik somut tehlike, daha az kısıtlayıcı ayaktan seçeneklerin neden yetersiz kaldığı ve güncel tanısal kanaat hekimce belgelenmelidir]
 
-3. KANAAT:
-Türk Medeni Kanunu'nun 432. maddesi kapsamında, toplum ve hasta güvenliği açısından kapalı psikiyatri servisinde İSTEMSİZ YATIŞ VE TEDAVİSİ (Korumacı Yatış) tıbben zorunlu ve ivedidir.
+3. TIBBİ KANAAT VE YASAL SÜREÇ NOTU:
+Türk Medeni Kanunu'nun 432. maddesi kapsamında koruma amaçlı özgürlüğün kısıtlanması (yerleştirme) hukuki karar yetkisi Sulh Hukuk Mahkemesi'ne aittir. Bu taslak yalnızca hekimin/sağlık kurulunun tıbbi değerlendirme ve acil koruyucu müdahale kanaatini belgelemek amacıyla hekim kontrolünde düzenlenmelidir.
 
+NOT: Eğitim ve dokümantasyon taslağıdır; klinik ve medikolegal sorumluluk değerlendirmeyi yapan hekime aittir.
 Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
   };
 
@@ -168,13 +170,13 @@ Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-neutral-800 border border-neutral-600 text-[10px] font-mono font-bold uppercase rounded text-neutral-300">
               <Sparkles className="w-3 h-3 text-amber-400" />
-              <span>Klinisyen Zaman Tasarrufu • EMR & HBYS Uyumlu</span>
+              <span>Eğitim &amp; Dokümantasyon Taslağı</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black font-display tracking-tight text-white">
-              Epikriz & Klinik Rapor Şablonları
+              Epikriz &amp; Klinik Rapor Şablonları
             </h2>
             <p className="text-xs text-neutral-300 max-w-2xl">
-              Poliklinik ilk muayene, kontrol epikrizi, SAFE-T intihar güvenlik planı, CLP konsültasyon ve TMK 432 istemsiz yatış notunu tek tıkla yapılandırıp panoya kopyalayın.
+              Poliklinik ilk muayene, kontrol epikrizi, SAFE-T intihar güvenlik planı, CLP konsültasyon ve TMK 432 tıbbi değerlendirme taslaklarını yapılandırın. Gerçek hasta kimliği veya TCKN girmeyiniz.
             </p>
           </div>
 
@@ -217,7 +219,7 @@ Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
       <div className="p-4 bg-white border border-neutral-200 rounded-xl space-y-3 shadow-xs">
         <h3 className="text-xs font-bold font-mono uppercase text-neutral-700 flex items-center gap-1.5">
           <Stethoscope className="w-4 h-4 text-neutral-800" />
-          <span>Hızlı Klinik Parametreler (Otomatik Not Entegrasyonu)</span>
+          <span>Hızlı Klinik Parametreler (KVKK: Gerçek Kişisel Veri Girmeyiniz)</span>
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -246,9 +248,10 @@ Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
               onChange={(e) => setSuicideRiskLevel(e.target.value)}
               className="w-full p-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg text-neutral-900"
             >
+              <option value="Değerlendirilmedi (Hekim tarafından ayrıca değerlendirilmelidir)">Değerlendirilmedi</option>
               <option value="Düşük (Aktif plan ve niyet yok, koruyucu faktörler güçlü)">Düşük Risk</option>
               <option value="Orta (Belirli düşünceler var, niyet belirsiz, güvenlik planı yapıldı)">Orta Risk (Güvenlik Planı)</option>
-              <option value="Yüksek (Aktif intihar planı ve yöntemi mevcut, yatış endikasyonu)">Yüksek Risk (Yatış)</option>
+              <option value="Yüksek (Aktif intihar planı ve yöntemi mevcut, yatış değerlendirmesi)">Yüksek Risk (Acil Değerlendirme)</option>
             </select>
           </div>
         </div>

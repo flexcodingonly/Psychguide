@@ -3,24 +3,39 @@ import { ClinicalScale } from '../../types';
 export const COGNITIVE_SCALES: ClinicalScale[] = [
   {
     id: 'dusunce_ozellikleri',
-    code: 'DÖÖ',
-    name: 'Düşünce Özellikleri Ölçeği (Bilişsel Çarpıtmalar & TAF)',
+    code: 'TAF / DÖÖ',
+    name: 'Düşünce-Eylem Kaynaşması / Düşünce Özellikleri Özeti',
+    officialName: 'Thought-Action Fusion Scale (TAFS) — 19 Maddelik Orijinal Ölçek',
+    officialVersion: '19 Maddelik Öz-Bildirim Ölçeği (12 Ahlaki + 4 Başkası Olasılık + 3 Kendisi Olasılık)',
+    officialItemCount: 19,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'OKB ve kaygı bozukluklarında metakognitif değerlendirme',
+    ageRange: '18+ yaş',
     category: 'Bilişsel Değerlendirme Ölçekleri',
-    targetCondition: 'Ruminasyon, Obsesif Şüphe ve Düşünce-Eylem Kaynaşması (TAF)',
-    description: 'Kişinin kendi düşüncelerine atfettiği ahlaki önem, zihinsel ruminasyon ve düşüncelerin gerçekliği etkileyeceği (büyüsel düşünme) inancını ölçen ölçek.',
+    targetCondition: 'Düşünce-Eylem Kaynaşması (TAF) ve Metakognitif İnançlar',
+    description:
+      'Orijinal Thought-Action Fusion Scale (Shafran et al., 1996) 19 maddeden oluşur (0–76 puan) ve ruminasyon ayrı ölçeklerle (örn. RRS) değerlendirilir. Bu sayfada iki farklı kavram 5 maddelik bir özetle birleştirildiği için puanlama kapalıdır.',
     timeframe: 'Genel düşünce alışkanlıkları',
+    turkishFormStatus: 'Uyarlanmış eğitim özeti (resmi ölçek değil)',
+    turkishValidationRef: 'Yorulmaz O, Yılmaz AE, Gençöz T. Psychometric properties of the Thought-Action Fusion Scale in a Turkish sample. Behav Res Ther. 2004;42(10):1203-1214 (birincil yayın detayları doğrulanmalıdır).',
+    licenseNote: 'Tam 19 maddelik TAFS formu burada bulunmadığından otomatik puanlama devre dışıdır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal TAFS 19 maddeden oluşur; buradaki 5 maddelik karmadan geçerli bir kesme puanı hesaplanamaz.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik madde (5/19) ve karma içerik nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'Düşünce-Eylem Kaynaşması ölçeği OKB şiddeti değil, bilişsel-metakognitif yatkınlık ölçer.'
+    ],
     questions: [
-      { id: 1, text: 'Aklımdan kötü bir şey geçirmek, o kötü şeyi fiilen yapmak kadar günahtır / ahlaksızcadır (Ahlaki TAF)', options: [{ label: '1: Hiç katılmıyorum', value: 1 }, { label: '2: Biraz', value: 2 }, { label: '3: Orta derecede', value: 3 }, { label: '4: Oldukça', value: 4 }, { label: '5: Tamamen katılıyorum', value: 5 }] },
-      { id: 2, text: 'Bir yakınımın kaza geçireceğini düşünürsem, bu düşüncem onun kaza yapma ihtimalini artırır (Olasılık TAF)', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] },
-      { id: 3, text: 'Geçmişte yaptığım bir hatayı saatlerce, günlerce zihnimde tekrar tekrar evirip çeviririm (Ruminasyon)', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] },
-      { id: 4, text: 'Zihnime gelen tüm düşünceleri kontrol etmek ve istenmeyenleri tamamen silmek zorundayım', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] },
-      { id: 5, text: 'Zihnimde bir şüphe varsa, o şüphe kesinleşene kadar başka hiçbir şeye odaklanamam', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] }
+      { id: 1, text: '19 Madde: Ahlaki TAF (12 madde) ve Olasılık TAF (7 madde: Kendisi/Başkası) boyutları', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 5, maxScore: 10, severity: 'Normal Bilişsel Ayrışma (Metakognisyon)', actionAdvice: 'Kişi düşünceleriyle arasına mesafe koyabilmekte, düşünceyi eylemden ayırt edebilmektedir.' },
-      { minScore: 11, maxScore: 17, severity: 'Orta Düzey Düşünce-Eylem Kaynaşması ve Ruminasyon', actionAdvice: 'Depresyon ve anksiyeteyi uzatan zihinsel geviş getirme. Metakognitif Terapi (MCT) teknikleri.' },
-      { minScore: 18, maxScore: 25, severity: 'Şiddetli Büyüsel İnanç ve Düşünce Baskılama', actionAdvice: 'OKB ve anksiyete krizlerini tetikleyen yoğun düşünce füzyonu. Düşünce kabulü ve defüzyon (bilişsel ayrışma) çalışmaları.' }
+      { minScore: 0, maxScore: 76, severity: 'Orijinal 19 Maddelik TAFS Referansı (0–76 Puan)', actionAdvice: 'Resmi 19 maddelik formda ahlaki ve olasılık alt boyutları psikoterapi formülasyonunda sürekli değişken olarak değerlendirilir.' }
     ],
-    reference: 'Shafran R, Thordarson DS, Rachman S. Thought-action fusion in obsessive compulsive disorder. J Anxiety Disord. 1996; Yorulmaz O, et al. Türkçe standardizasyonu.'
+    reference: 'Shafran R, Thordarson DS, Rachman S. Thought-action fusion in obsessive compulsive disorder. J Anxiety Disord. 1996;10(5):379-391.',
+    references: [
+      'Shafran R, Thordarson DS, Rachman S. J Anxiety Disord. 1996;10(5):379-391.'
+    ]
   }
 ];

@@ -1,5 +1,9 @@
 import { DefenseMechanism, PsychodynamicSchool } from '../types';
 
+/**
+ * Klasik ve çağdaş psikodinamik kuramsal modellerdir (Freud, Klein, Winnicott, Kernberg, Kohut);
+ * ampirik nörobiyolojik kesinlik olarak değil, klinik formülasyon ve kavramsallaştırma çerçevesi olarak sunulur.
+ */
 export const DEFENSE_MECHANISMS_DATA: DefenseMechanism[] = [
   // 1. İlkel (Patolojik / Narsistik) Savunmalar
   {

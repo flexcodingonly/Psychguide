@@ -19,6 +19,7 @@ import { MSE_DATA } from '../data/mseData';
 import { SCALES_DATA } from '../data/scalesData';
 import { MEDICATIONS_DATA } from '../data/medicationsData';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
+import { COMMON_SYMPTOMS_DATA } from '../data/commonSymptomsData';
 import { NavSection, UserPortalMode } from '../types';
 
 interface QuickSearchModalProps {
@@ -31,6 +32,7 @@ interface QuickSearchModalProps {
 
 type SearchCategory = 
   | 'all' 
+  | 'concepts'
   | 'disorders' 
   | 'medications' 
   | 'scales' 
@@ -98,6 +100,36 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     if (!normQuery) return [];
 
     const items: SearchResultItem[] = [];
+
+    // 0. Belirtiler & Psikiyatri A-Z (lay synonyms, medical terms, syndromes)
+    COMMON_SYMPTOMS_DATA.forEach(sym => {
+      const match =
+        normalizeTurkish(sym.label).includes(normQuery) ||
+        normalizeTurkish(sym.medicalTerm).includes(normQuery) ||
+        normalizeTurkish(sym.englishTerm).includes(normQuery) ||
+        normalizeTurkish(sym.category).includes(normQuery) ||
+        sym.laySynonyms.some(syn => normalizeTurkish(syn).includes(normQuery));
+
+      if (match) {
+        items.push({
+          id: `az-${sym.slug}`,
+          category: 'concepts',
+          categoryLabel: 'Psikiyatri A–Z',
+          title: `${sym.label} (${sym.medicalTerm})`,
+          subtitle: `${sym.category} · ${sym.shortAnswer.slice(0, 75)}...`,
+          badge: sym.category,
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (onSwitchPortal) {
+              onSwitchPortal('patient', undefined, `belirtiler/${sym.slug}`);
+            } else {
+              onNavigate('disorders');
+            }
+            onClose();
+          }
+        });
+      }
+    });
 
     // 1. Tanılar (Disorders)
     DISORDERS_DATA.forEach(d => {
@@ -477,6 +509,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           </span>
           {[
             { id: 'all', label: 'Tümü' },
+            { id: 'concepts', label: 'Belirtiler & A–Z' },
             { id: 'disorders', label: 'Tanılar' },
             { id: 'medications', label: 'İlaçlar' },
             { id: 'scales', label: 'Ölçekler' },

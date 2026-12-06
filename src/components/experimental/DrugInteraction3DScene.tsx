@@ -217,20 +217,20 @@ const NARRATION_STEPS: NarrationStep[] = [
     title: 'Lityum & Renal Dar Pencere',
     subtitle: 'NSAİİ, Tiyazid & ACE/ARB Etkileşimleri',
     body: 'Lityum neredeyse tamamen böbrekten atılır; NSAİİ veya tiyazid diüretikler proksimal tübülden geri emilimi artırarak serum düzeyini hızla yükseltir.',
-    clinicalNote: 'Tiyazid başlanması lityum klirensini %25–40 düşürür; doz ayarlaması ve 5 gün içinde düzey kontrolü gerekir.'
+    clinicalNote: 'Tiyazid başlanması lityum klirensini %25–40 oranında düşürebilir; doz ayarlaması ve yakın serum lityum düzeyi takibi gerekir.'
   },
   {
     id: 'klozapin',
     title: 'Klozapin & CYP1A2 İnhibisyonu',
     subtitle: 'Fluvoksamin İnhibisyonu & Karbamazepin',
-    body: 'Güçlü CYP1A2 inhibitörü fluvoksamin klozapin plazma düzeyini 5–10 kat artırarak nöbet ve miyokardit riskini yükseltir.',
-    clinicalNote: 'Karbamazepin ise kemik iliği baskılanması ve CYP3A4 indüksiyonu nedeniyle klozapinle kombine edilmez.'
+    body: 'Güçlü CYP1A2 inhibitörü fluvoksamin klozapin plazma düzeyini belirgin şekilde (5–10 kata kadar) artırarak nöbet ve miyokardit riskini yükseltebilir.',
+    clinicalNote: 'Karbamazepin ise kemik iliği baskılanması (agranülositoz aditif riski) ve CYP3A4 indüksiyonu nedeniyle klozapinle kombine edilmez.'
   },
   {
     id: 'ssri_snri',
     title: 'Serotonerjik Sinerji & CYP2D6',
     subtitle: 'MAOİ Kontrendikasyonu & Tamoksifen',
-    body: 'SSRI/SNRI ve MAOİ birlikteliği hipertermi, klonus ve otonom instabilite ile seyreden serotonin sendromuna yol açar.',
+    body: 'SSRI/SNRI ve MAOİ birlikteliği hipertermi, klonus ve otonom instabilite ile seyreden serotonin sendromuna yol açabilir.',
     clinicalNote: 'Fluoksetin ve paroksetin güçlü CYP2D6 inhibisyonu ile tamoksifenin aktif metaboliti endoksifeni azaltır.'
   },
   {
@@ -773,12 +773,14 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
         selectedInspection={
           inspectMode === 'node'
             ? {
-                eyebrow: `${activeNode.groupLabel} · ${activeConnections.length} Bağlantı`,
+                eyebrow: `${activeNode.groupLabel} · ${activeConnections.length} Seçili Bağlantı (Özet)`,
                 title: activeNode.label,
                 description: focusedEdge
                   ? `${focusedEdge.title}: ${focusedEdge.mechanism}`
                   : 'Seçili şiddet filtresinde bu molekül için doğrudan kritik bağlantı yok.',
-                highlightNote: focusedEdge?.management,
+                highlightNote: focusedEdge
+                  ? `${focusedEdge.management} (Not: Özet eğitim ağıdır; reçete kararı güncel KÜB/etkileşim veritabanı ile doğrulanmalıdır.)`
+                  : undefined,
                 onClear: () => setInspectMode('tour')
               }
             : null

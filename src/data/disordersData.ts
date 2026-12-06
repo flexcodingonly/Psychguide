@@ -1,4 +1,8 @@
 import { Disorder } from '../types';
+import { MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS } from './disorders/moodPsychoticAnxietyDisorders';
+import { TRAUMA_DISSOC_PERSONALITY_DISORDERS } from './disorders/traumaDissocPersonalityDisorders';
+import { EATING_SOMATIC_ADDICTION_DISORDERS } from './disorders/eatingSomaticAddictionDisorders';
+import { NEUROCOG_NEURODEV_SLEEP_SYNDROMES } from './disorders/neurocogNeurodevSleepSyndromes';
 
 export const DISORDERS_DATA: Disorder[] = [
   {
@@ -60,15 +64,18 @@ export const DISORDERS_DATA: Disorder[] = [
       },
       {
         category: 'Biyolojik / Diğer',
-        recommendation: 'Elektrokonvülsif Terapi (EKT): Şiddetli intihar riski, psikotik depresyon, yememe-içmeme ile katatoni veya tedaviye dirençte altın standart.',
+        recommendation: 'Elektrokonvülsif Terapi (EKT): Şiddetli intihar riski, psikotik depresyon, beslenme/sıvı reddi ile seyreden katatoni veya farmakoterapiye dirençli ağır olgularda hızlı yanıt için en güçlü endikasyonlu somatik tedavilerden biridir.',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       }
     ],
     clinicalPearls: [
-      'Akut fazda tedavi yanıtı 2-4. haftalarda başlar. Yeterli dozda en az 6-8 hafta beklenmeden etkisiz denmemelidir.',
-      'Remisyon sağlandıktan sonra ilk atakta relapsı önlemek için idame tedavisi en az 6-9 ay sürdürülmelidir.',
-      'Genç erişkinlerde (özellikle <25 yaş) antidepresan başlarken ilk 2-4 hafta intihar düşüncesi tetiklenmesi açısından yakın izlem gerekir.'
-    ]
+      'Akut fazda anlamlı klinik yanıt genellikle 2-4. haftalarda belirginleşir; yeterli doz ve uyum doğrulanmadan (en az 4-6 hafta) etkisizlik kararı erken verilmemelidir.',
+      'Remisyon sağlandıktan sonra ilk atakta nüksü önlemek için idame tedavisi genellikle en az 6-9 ay (yineleyen/kronik olgularda daha uzun) sürdürülür.',
+      'Özellikle <25 yaş genç erişkinlerde antidepresan başlangıcında veya doz değişiminde ilk haftalarda ajitasyon ve intihar düşüncesi açısından yakın klinik izlem şarttır.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR (2022), DSM-5 tanı eşiklerini büyük ölçüde korurken Uzamış Yas Bozukluğu ile yas ayrımını netleştirir; şiddet ve belirleyiciler (melankolik, atipik, karma, psikotik, peripartum) kodlanır.',
+    icd11Notes: 'ICD-11 (6A70/6A71) tek dönem ve yineleyen depresif bozukluğu ayırır; şiddet derecesini, psikotik belirtileri, panik atak eşliğini ve melankoli/mevsimsellik nitelik belirleyicilerini kodlar.',
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 CDDR (6A70/6A71)', 'CANMAT MDD 2023 Update (2024)', 'NICE NG222 (2022)']
   },
   {
     id: 'bipolar',
@@ -122,20 +129,23 @@ export const DISORDERS_DATA: Disorder[] = [
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'Bipolar Depresyon: Ketiapin, Lurasidon, Kariprazin, veya Olanzapin-Fluoksetin kombinesi. Antidepresan monoterapisi KONTRENDİKEDİR.',
+        recommendation: 'Bipolar I Akut Depresyon: Ketiapin, Lurasidon, Kariprazin veya Olanzapin-Fluoksetin kombinasyonu (FDA onaylıdır; Türkiye ruhsat ve geri ödeme durumu ayrı doğrulanmalıdır). Bipolar I depresyonda antidepresan monoterapisinden KAÇINILMALIDIR.',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       },
       {
         category: 'Psikoterapi',
-        recommendation: 'Sosyal Ritim Terapisi (IPSRT) ve Aile Odaklı Terapi (FFT): Uyku-uyanıklık döngüsünün stabilizasyonu ve relaps tanıma.',
+        recommendation: 'Sosyal Ritim Terapisi (IPSRT), Aile Odaklı Terapi (FFT) ve psikoeğitim: Uyku-uyanıklık ritminin korunması ve erken nüks sinyallerinin tanınması.',
         levelOfEvidence: 'Kanıt Düzeyi II'
       }
     ],
     clinicalPearls: [
-      'Bipolar depresyonda antidepresan monoterapisi hızlı döngüyü tetikleyebilir veya manik kaymaya (switch) yol açabilir.',
-      'Lityum intiharı önleyici (anti-suisidal) kanıtlanmış bağımsız etkisi olan yegane ajanlardan biridir.',
-      'Valproat doğurganlık çağındaki kadınlarda teratojenite (nöral tüp defekti) ve polikistik over riski nedeniyle sıkı kontrendikasyon ve kılavuz kısıtlamalarına tabidir.'
-    ]
+      'Bipolar depresyonda özellikle Bipolar I olgularında antidepresan monoterapisi manik kayma (switch) ve hızlı döngü riskini artırabilir.',
+      'Lityum, özellikle gözlemsel çalışmalar ve meta-analizlerde intihar ve kendine zarar verme riskinde azalma ile en tutarlı ilişki gösteren duygudurum dengeleyicidir (ancak tek başına ilaç, akut güvenlik planı ve klinik izlemin yerini tutmaz).',
+      'Valproat doğurganlık çağındaki kadınlarda yüksek majör konjenital malformasyon ve nörogelişimsel bozukluk riski nedeniyle Gebelik Önleme Programı (PPP) olmadan kontrendikedir; güncel EMA/MHRA/TİTCK güvenlik uyarıları erkek hastalarda da çocuk sahibi olmadan önceki 3 ayda potansiyel risk nedeniyle önlem ve bilgilendirme gerektirir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR Bipolar I için yaşam boyu en az bir manik dönem (≥7 gün veya yatış/psikoz) gerektirir; yüksek enerjili hedefe yönelik etkinlik artışı Kriter A\'nın zorunlu parçasıdır.',
+    icd11Notes: 'ICD-11 (6A60/6A61) mani ve hipomani tanımında artmış enerji/aktiviteyi temel eşik sayar; madde/antidepresan ile tetiklenen manik dönemlerin tam sendrom sürüyorsa bipolar tanısına katkısını yapılandırır.',
+    references: ['CANMAT/ISBD Bipolar Guidelines (2018)', 'NICE CG185 (Updated 2023/2025)', 'BALANCE Trial (2010)', 'EMA/TİTCK Valproat Güvenlik Uyarıları']
   },
   {
     id: 'schizophrenia',
@@ -187,20 +197,23 @@ export const DISORDERS_DATA: Disorder[] = [
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'Tedaviye Dirençli Şizofreni (TRP): İki farklı antipsikotiğin yeterli süre ve dozda denenmesine rağmen yanıtsızlıkta KLOZAPİN altın standarttır.',
+        recommendation: 'Tedaviye Dirençli Şizofreni (TRS): Uygun doz, yeterli süre (genellikle ≥6 hafta) ve doğrulanmış ilaç uyumu ile en az iki farklı antipsikotiğe yetersiz yanıtta en güçlü kanıta sahip ajan KLOZAPİN\'dir.',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       },
       {
         category: 'Psikoterapi',
-        recommendation: 'Psikososyal Beceriler Eğitimi, Psikoeğitim ve Bilişsel İyileştirme (Cognitive Remediation).',
+        recommendation: 'Psikoeğitim, aile müdahaleleri, psikoz için BDT (CBTp) ve bilişsel/mesleki rehabilitasyon.',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       }
     ],
     clinicalPearls: [
-      'Tedaviye uyumsuzlukta Uzun Etkili Enjektabl (LAI / Depo) antipsikotikler relaps ve hastaneye yatış oranlarını dramatik biçimde düşürür.',
-      'İlk psikotik atakta (FEP) D2 reseptör duyarlılığı yüksektir; düşük dozlarla başlanmalı ve ekstrapramidal yan etkiler yakından taranmalıdır.',
-      'Negatif ve bilişsel semptomlar, uzun dönemli yeti yitiminin pozitif semptomlardan daha güçlü belirleyicisidir.'
-    ]
+      'Tedavi uyumsuzluğu ve sık nüks öyküsünde Uzun Etkili Enjektabl (LAI / Depo) antipsikotikler relaps ve yeniden yatış riskini anlamlı ölçüde azaltabilir; karar hasta ile ortak verilmelidir.',
+      'İlk psikotik atakta (FEP) D2 reseptör duyarlılığı yüksektir; düşük dozlarla başlanmalı ve EPS/akut distoni ile metabolik parametreler yakından taranmalıdır.',
+      'Klozapin tedavisinde düzenli ANC (Mutlak Nötrofil Sayısı) izlemi ve KÜB/ulusal kayıt kuralları kritik önem taşır (ABD FDA 13 Haziran 2025\'te merkezi REMS programını kaldırmış olmakla birlikte hematolojik izlem gerekliliği sürmektedir).'
+    ],
+    dsm5TrNotes: 'DSM-5-TR (2022) total ≥6 ay süreyi ve en az 1 ay aktif evreyi şart koşar; negatif belirtiler ve işlevsellik düşüşü ayrıntılı tanımlanır.',
+    icd11Notes: 'ICD-11 (6A20) alt tipleri (paranoid, hebefrenik vb.) kaldırmış, bunun yerine ilk atak/çoklu atak/sürekli gidiş belirleyicilerini ve 6 boyutlu semptom şiddet profilini benimsemiştir.',
+    references: ['APA Schizophrenia Guideline (2021)', 'NICE CG178', 'CATIE Trial (2005)', 'FDA Clozapine Safety/REMS Update (June 2025)']
   },
   {
     id: 'gad',
@@ -248,9 +261,12 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'Benzodiazepinler akut krizde kısa süreli (2-4 hafta) verilebilir ancak bağımlılık, tolerans ve bilişsel küntleşme riski nedeniyle idame tedavide önerilmez.',
+      'Benzodiazepinler akut krizde yalnızca çok kısa süreli (en fazla 2-4 hafta) düşünülebilir; tolerans, bağımlılık ve düşme/bilişsel etki riski nedeniyle uzun dönem tedavide önerilmez.',
       'Anksiyolitik etkinin tam yerleşmesi 4-6 hafta sürebilir; başlangıçta geçici anksiyete artışını önlemek için düşük dozla başlanmalıdır.'
-    ]
+    ],
+    dsm5TrNotes: 'DSM-5-TR YAB tanısı için en az 6 ay süren çoklu alan endişesi ve ≥3 somatik/bilişsel belirti (çocuklarda ≥1) gerektirir.',
+    icd11Notes: 'ICD-11 (6B00) serbest yüzen kaygı veya günlük yaşama yaygın endişe ile otonomik/gerginlik belirtilerini vurgular; süre şartı esnek "birkaç ay veya daha uzun" olarak ifade edilir.',
+    references: ['NICE CG113', 'Canadian Anxiety Guidelines (2014)', 'Maudsley Prescribing Guidelines']
   },
   {
     id: 'panic',
@@ -302,9 +318,12 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'Panik hastaları sempatik uyarılmaya aşırı duyarlıdır; bu nedenle antidepresan tedavisi normal başlangıç dozunun yarısıyla (örn. Sertralin 25 mg) başlatılmalıdır.',
-      'Agorafobi sıklıkla panik atağın komplikasyonu olarak gelişir (kaçmanın zor olabileceği kalabalık, köprü, toplu taşıma yerlerinden kaçınma).'
-    ]
+      'Panik hastaları otonomik uyarılmaya duyarlıdır; antidepresan tedavisi genellikle standart başlangıç dozunun yarısıyla (örn. Sertralin 25 mg) başlatılır.',
+      'İlk kez ortaya çıkan şiddetli göğüs ağrısı, senkop veya dispne varlığında psikolojik etiketlemeden önce kardiyopulmoner/metabolik aciller ekarte edilmelidir; agorafobi kaçınma döngüsü kırılarak tedavi edilir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR panik atak belirleyicisini diğer tanılara da eklenebilir kılar; Panik Bozukluk için yineleyen beklenmedik ataklar + ≥1 ay beklenti kaygısı/kaçınma şarttır.',
+    icd11Notes: 'ICD-11 (6B01) agorafobiyi (6B02) ayrı tanımlar; yineleyen beklenmedik panik ataklarını kültürel bağlamla birlikte değerlendirir.',
+    references: ['NICE CG113', 'APA Panic Guideline', 'Canadian Anxiety Guidelines (2014)']
   },
   {
     id: 'ocd',
@@ -335,19 +354,22 @@ export const DISORDERS_DATA: Disorder[] = [
     firstLineTreatments: [
       {
         category: 'Farmakoterapi',
-        recommendation: 'Yüksek Doz SSRI (Fluoksetin 60-80 mg, Sertralin 200 mg, Paroksetin 40-60 mg, Fluvoksamin 200-300 mg). Dirençte Klomipramin veya antipsikotik güçlendirmesi (Aripiprazol, Risperidon).',
+        recommendation: 'SSRI\'lar (onaylı üst tedavi dozlarına çıkılarak: örn. Fluoksetin 60 mg, Sertralin 200 mg, Paroksetin 60 mg, Fluvoksamin 300 mg; ruhsat üstü supraterapötik dozlar yalnızca uzman değerlendirmesi, KÜB dışı onay ve yakın EKG/QTc/yan etki takibiyle düşünülür). Dirençte Klomipramin veya düşük doz antipsikotik güçlendirmesi (Aripiprazol, Risperidon).',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       },
       {
         category: 'Psikoterapi',
-        recommendation: 'Maruz Bırakma ve Tepki Önleme (ERP - Exposure and Response Prevention): Altın standart psikoterapötik müdahale.',
+        recommendation: 'Maruz Bırakma ve Tepki Önleme (ERP - Exposure and Response Prevention): Kanıt düzeyi en yüksek temel psikoterapi müdahalesidir.',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       }
     ],
     clinicalPearls: [
-      'OKB\'de antidepresan yanıtı depresyona kıyasla daha geç ortaya çıkar (en az 10-12 hafta tam doz gereklidir) ve depresyon dozlarının üzerinde yüksek dozlar gerektirir.',
-      'PANDAS / PANS: Çocukluk çağında A grubu streptokok enfeksiyonu sonrası ani başlayan OKB ve tik belirtileri akılda tutulmalıdır.'
-    ]
+      'OKB\'de antidepresan yanıtı depresyona kıyasla daha geç ortaya çıkar (tam dozda en az 8-12 hafta değerlendirme gerektirir) ve genellikle onaylı doz aralığının üst sınırlarına ihtiyaç duyulur.',
+      'Çocukluk çağında ani başlangıçlı OKB/tik tablolarında PANS/PANDAS ayırıcı tanısı da dahil olmak üzere pediatrik/nörolojik değerlendirme düşünülmelidir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR OKB\'yi Anksiyete Bozukluklarından ayrı bir bölümde sınıflandırır; içgörü belirleyicisi ve tik ilişkili alt tip içerir.',
+    icd11Notes: 'ICD-11 (6B20) içgörü düzeyini iki kategoride (iyi/orta vs zayıf/yok) sınıflar ve beden odaklı yineleyici davranışlar ile istifleme bozukluğunu aynı spektrumda ayırır.',
+    references: ['NICE CG31', 'Canadian OCD Guidelines (2014)', 'APA OCD Guideline & Watch']
   },
   {
     id: 'ptsd',
@@ -380,19 +402,22 @@ export const DISORDERS_DATA: Disorder[] = [
     firstLineTreatments: [
       {
         category: 'Psikoterapi',
-        recommendation: 'Travma Odaklı BDT (TF-CBT), Uzatılmış Maruz Bırakma (Prolonged Exposure) veya EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme).',
+        recommendation: 'Travma Odaklı BDT (TF-CBT / CPT / PE) veya EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme): VA/DoD 2023 ve NICE kılavuzlarında farmakoterapiye göre öncelikli 1. basamaktır.',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'SSRI\'lar (Sertralin, Paroksetin) veya SNRI (Venlafaksin). Travma kabusları için alfa-1 blokeri Prazosin.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        recommendation: 'SSRI\'lar (Sertralin, Paroksetin) veya SNRI (Venlafaksin). Travma ilişkili kabuslarda Prazosin değerlendirilebilir; ancak büyük çok merkezli çalışmalardaki tutarsız sonuçlar nedeniyle VA/DoD 2023 güncellemesinde kanıt düzeyi koşullu/sınırlı olarak güncellenmiştir.',
+        levelOfEvidence: 'Kanıt Düzeyi I / Koşullu (Prazosin)'
       }
     ],
     clinicalPearls: [
-      'TSSB\'de benzodiazepin kullanımı kontrendike veya etkisiz kabul edilir; travma anısının işlenmesini bozar ve bağımlılık riskini artırır.',
-      'Prazosin (alfa-1 adrenerjik antagonist) santral sempatik tonusu azaltarak travmatik kabusları ve uyku bölünmelerini belirgin şekilde azaltır.'
-    ]
+      'TSSB\'de benzodiazepinler kılavuzlar (VA/DoD 2023, NICE NG116) tarafından etkisiz ve zararlı (bağımlılık, korku sönmesinin engellenmesi, kötüleşen prognoz) kabul edildiğinden kaçınılmalıdır.',
+      'Prazosin kullanılacaksa ortostatik hipotansiyon (özellikle ilk dozda gece kalkarken senkop) riski nedeniyle düşük dozla başlanıp klinik yanıt yakından izlenmelidir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR 4 belirti kümesi (girici anılar, kaçınma, biliş/duygudurumda olumsuz değişimler, aşırı uyarılmışlık) ve dissosiyatif alt tipi tanımlar.',
+    icd11Notes: 'ICD-11 (6B40/6B41) TSSB\'yi daha dar 3 çekirdek belirti kümesine odaklar ve ek olarak Karmaşık TSSB (Complex PTSD - 6B41) tanısını ayrı tanımlar.',
+    references: ['VA/DoD PTSD CPG (2023 Update)', 'NICE NG116 (2018)', 'WHO ICD-11 (6B40/6B41)']
   },
   {
     id: 'adhd',
@@ -443,9 +468,12 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'Erişkinlerde hiperaktivite fiziksel koşuşturmadan ziyade zihinsel huzursuzluk, içsel gerginlik ve aşırı konuşmaya evrilir.',
-      'Stimülan reçete etmeden önce kardiyovasküler öykü (ani ölüm, aritmi), tansiyon ve nabız mutlaka kontrol edilmelidir.'
-    ]
+      'Erişkinlerde hiperaktivite fiziksel koşuşturmadan ziyade içsel huzursuzluk, zihinsel dağınıklık ve dürtüsel kararlarla kendini gösterebilir.',
+      'Stimülan başlamadan önce kardiyovasküler öykü (ailede ani kardiyak ölüm, aritmi, yapısal kalp hastalığı), kan basıncı ve nabız kontrol edilmeli; madde suistimali/komorbid bipolarite dışlanmalıdır.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR erişkinlerde (≥17 yaş) her kümede 5 belirtiyi yeterli görür; başlangıç yaşı <12 yaş ve ≥2 yaşam ortamında bozulma şarttır.',
+    icd11Notes: 'ICD-11 (6A05) çocukluktan süreklilik gösteren gelişimsel dikkat/hiperaktivite örüntüsünü tanımlar; baskın görünümleri kodlar.',
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 (6A05)', 'NICE NG87 ADHD Guideline']
   },
   {
     id: 'borderline',
@@ -479,19 +507,22 @@ export const DISORDERS_DATA: Disorder[] = [
     firstLineTreatments: [
       {
         category: 'Psikoterapi',
-        recommendation: 'Diyalektik Davranış Terapisi (DDT / DBT) - Altın standart. Alternatif: Mentalizasyon Temelli Terapi (MBT), Şema Terapi.',
+        recommendation: 'Yapılandırılmış Psikoterapiler birincil ve temel tedavidir: Diyalektik Davranış Terapisi (DDT / DBT), Mentalizasyon Temelli Terapi (MBT), Şema Odaklı Terapi (SFT) veya Aktarım Odaklı Psikoterapi (TFP).',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'Hedef belirtiye yönelik destekleyici tedavi (Duygudurum dengesizliği için Lamotrijin/Valproat; dürtüsellik ve paranoit düşünceler için düşük doz atipik antipsikotik). FDA onaylı primer ilaç yoktur.',
-        levelOfEvidence: 'Kanıt Düzeyi II'
+        recommendation: 'Çekirdek BPD patolojisi için onaylı ilaç YOKTUR; rutin veya uzun süreli polifarmasiden kaçınılmalıdır. Yalnızca belirgin komorbidite veya akut krizde (kısa süreli) hedef semptom odaklı değerlendirme yapılabilir; valproat üreme çağında kontrendikasyon/kısıtlamalara tabidir ve lamotrijin büyük RKÇ\'de (LABILE) plaseboya üstünlük göstermemiştir.',
+        levelOfEvidence: 'Sınırlı / Semptomatik (Komorbidite odaklı)'
       }
     ],
     clinicalPearls: [
-      'İlaç tedavisi primer tedavi değildir, sadece psikoterapiye katılımı artırmak için hedef semptom bazında kısa/orta vadeli kullanılmalıdır.',
-      'Terapötik sınırların net, şeffaf ve tutarlı çizilmesi tedavi ittifakı ve intihar krizlerinin yönetiminde kritiktir.'
-    ]
+      'İlaç tedavisi psikoterapinin yerini tutmaz; acil krizler geçtikten sonra gereksiz ilaçların azaltılarak kesilmesi (deprescribing) planlanmalıdır.',
+      'Terapötik sınırların net, şeffaf ve tutarlı çizilmesi tedavi ittifakı ve kriz güvenliğinde kritiktir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR Kategorik Bölüm II\'de 9 kriterden ≥5\'ini arar; Bölüm III\'te Alternatif Boyutsal Kişilik Modeli de yer alır.',
+    icd11Notes: 'ICD-11 (6D10/6D11.5) ayrı kişilik bozukluğu tipleri yerine şiddet temelli tek tanı + Borderline örüntü belirleyicisi kullanır.',
+    references: ['NICE CG78 Borderline Personality Disorder', 'APA BPD Guideline', 'LABILE Trial (Crawford et al., 2018)']
   },
   {
     id: 'delirium',
@@ -538,15 +569,18 @@ export const DISORDERS_DATA: Disorder[] = [
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'Yalnızca şiddetli ajitasyon ve kendine/çevreye zarar riski varsa semptomatik düşük doz Haloperidol (0.5-1 mg) veya Olanzapin/Ketiapin. Benzodiazepinler (alkol yoksunluğu hariç) deliryumu kötüleştirir!',
-        levelOfEvidence: 'Kanıt Düzeyi II'
+        recommendation: 'Antipsikotikler deliryumun rutin tedavisi DEĞİLDİR (klinik seyri veya mortaliteyi iyileştirmez). Yalnızca altta yatan neden ve çevresel önlemlerle kontrol edilemeyen ciddi tehlike/distres varsa en düşük etkin dozda çok kısa süreli düşünülür; Parkinson/Lewy Cisimcikli Demansta tipik ve çoğu yüksek potensli antipsikotikten KAÇINILMALIDIR. Benzodiazepinler (alkol/sedatif yoksunluğu hariç) deliryumu kötüleştirir.',
+        levelOfEvidence: 'Kanıt Düzeyi I-II (Kısıtlı/Semptomatik)'
       }
     ],
     clinicalPearls: [
-      'Deliryum mortalitesi yüksek bir tıbbi acildir ("beynin akut yetmezliği").',
-      'Hipoaktif deliryum yaşlılarda sıklıkla depresyonla karıştırılır ve daha kötü prognoza sahiptir.',
-      'Antikolinerjik yük (ilaç skoru) deliryumun en sık gözden kaçan nedenlerindendir.'
-    ]
+      'Deliryum mortalitesi yüksek bir tıbbi acildir; temel tedavi altta yatan enfeksiyon, hipoksi, metabolik/elektrolit bozukluğu ve suçlu ilaçların saptanıp düzeltilmesidir.',
+      'Hipoaktif deliryum yaşlılarda sıklıkla depresyonla karıştırılır ve saptanamazsa prognozu daha kötüdür.',
+      'Antikolinerjik yük ve polifarmasi deliryumun en sık iyatrojenik nedenlerindendir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR dikkat ve farkındalıkta saatler/günler içinde akut ve dalgalı bozulmayı + en az 1 ek bilişsel kusuru zorunlu kılar.',
+    icd11Notes: 'ICD-11 (6D70) deliryumu etiyolojiye göre (madde dışı fizyolojik, madde entoksikasyonu, madde yoksunluğu, çoklu/belirsiz) kodlar.',
+    references: ['NICE CG103 Delirium', 'SIGN 157 Delirium', 'Maudsley Prescribing Guidelines']
   },
   {
     id: 'bipolar2',
@@ -590,19 +624,22 @@ export const DISORDERS_DATA: Disorder[] = [
     firstLineTreatments: [
       {
         category: 'Farmakoterapi',
-        recommendation: 'Bipolar II Akut Depresyon: Ketiapin (1. sıra kanıt düzeyi), Lurasidon, Lamotrijin veya Lityum.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        recommendation: 'Bipolar II Akut Depresyon: Ketiapin 1. sıra; Lityum, Lamotrijin veya seçilmiş saf Bipolar II depresyon olgularında (kılavuzlar arası görüş ayrılığı bulunmakla birlikte CANMAT) yakın hipomani takibiyle sertralin/bupropion değerlendirilebilir; hızlı döngü/karma özellikte antidepresandan kaçınılmalıdır.',
+        levelOfEvidence: 'Kanıt Düzeyi I-II'
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'İdame Tedavi: Ketiapin, Lityum, Lamotrijin (özellikle depresif nüksleri önlemede etkin). Antidepresan monoterapisinden kesinlikle kaçınılmalıdır.',
+        recommendation: 'İdame Tedavi: Ketiapin, Lityum ve Lamotrijin (özellikle depresif nükslerin önlenmesinde). Bipolar I\'den farklı olarak Bipolar II\'de antidepresan monoterapisi konusunda kılavuzlar arasında tartışma olmakla birlikte, pek çok uzman güvenlik için duygudurum dengeleyici şemsiyesi altında veya tercihen duygudurum dengeleyici monoterapisi ile başlamayı önerir.',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       }
     ],
     clinicalPearls: [
-      'Bipolar II hastaları hayatlarının %50\'den fazlasını depresif semptomlarla geçirir; hipomanik atakları çoğunlukla "iyi ve üretken hissettiğim günler" olarak yorumlayıp hekime bildirmezler.',
-      'İntihar riski Bipolar I ile eşit veya depresif sürenin uzunluğu nedeniyle daha yüksektir.'
-    ]
+      'Bipolar II hastaları yaşamlarının büyük bölümünü depresif dönemlerde geçirir; hipomanik dönemler sıklıkla "verimli ve enerjik günler" olarak algılanıp bildirilmeyebilir.',
+      'Bipolar II\'de intihar riski yüksektir; uzun depresif yük ve karma özellikler mutlaka taranmalıdır.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR Bipolar II için ≥4 gün hipomani + ≥2 hafta majör depresif atak gerektirir ve yaşam boyu tam mani öyküsünü dışlar.',
+    icd11Notes: 'ICD-11 (6A61) hipomanide belirgin enerji artışı + duygudurum değişiminin "birkaç gün" sürmesini arar; sabit 4 gün sınırını esnetir.',
+    references: ['CANMAT/ISBD Bipolar Guidelines (2018)', 'NICE CG185', 'Parker et al. Consensus Study (2017)']
   },
   {
     id: 'schizoaffective',
@@ -648,8 +685,11 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'Klinik tanıda en kritik soru: "Duygudurumun tamamen normale döndüğü dönemlerde kulağına sesler gelmeye ya da takip edildiğin hissi devam etti mi?"'
-    ]
+      'Klinik tanıda temel ayrım sorusu: "Duygudurum belirtilerinin tamamen yatıştığı dönemde en az 2 hafta tek başına sanrı veya varsanı sürdü mü?"'
+    ],
+    dsm5TrNotes: 'DSM-5-TR şizoafektif tanı için duygudurum belirtilerinin toplam hastalık süresinin çoğunluğunda (>%50) bulunmasını ve ≥2 hafta psikoz-only pencereyi şart koşar.',
+    icd11Notes: 'ICD-11 (6A21) duygudurum ve şizofreni belirtilerinin aynı epizod içinde eşzamanlı ve belirgin olarak birlikte bulunmasını esas alır.',
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 (6A21)', 'Maudsley Prescribing Guidelines']
   },
   {
     id: 'delusional',
@@ -695,7 +735,10 @@ export const DISORDERS_DATA: Disorder[] = [
     ],
     clinicalPearls: [
       'Hekim asla sanrıyı onaylamamalı ancak hastayla doğrudan inatlaşarak sanrıyı çürütmeye de çalışmamalıdır ("Bu durumun sizi ne kadar yorduğunu ve kaygılandırdığını anlıyorum" yaklaşımı).'
-    ]
+    ],
+    dsm5TrNotes: 'DSM-5-TR (2022) en az 1 ay süren bir veya daha fazla sanrıyı arar; şizofreni Kriter A hiç karşılanmamıştır ve sanrı alanı dışında işlevsellik büyük ölçüde korunur.',
+    icd11Notes: 'ICD-11 (6A24) en az 3 ay süren (kültürel bağlama uymayan) sanrıyı temel alır; eşlik eden belirgin varsanı veya dezorganizasyon bulunmamasını vurgular.',
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 (6A24)', 'Maudsley Prescribing Guidelines']
   },
   {
     id: 'pdd',
@@ -739,8 +782,11 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'Hastalar sıklıkla "Ben kendimi bildim bileli böyleyim, bu benim karakterim" derler; doğru farmakoterapi ve psikoterapi ile remisyon mümkündür.'
-    ]
+      'Hastalar sıklıkla "Ben kendimi bildim bileli böyleyim, bu benim karakterim" derler; kanıta dayalı psikoterapi (CBASP/BDT/KİT) ve gerektiğinde farmakoterapi ile anlamlı iyileşme sağlanabilir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR önceki "Distimik Bozukluk" ve "Kronik Majör Depresyon" tanımlarını İnatçı Depresif Bozukluk (≥2 yıl; çocuk/ergende ≥1 yıl) altında birleştirir.',
+    icd11Notes: 'ICD-11 (6A72) Distimik Bozukluk için ≥2 yıl süren kalıcı çökkün duygudurumu (ilk 2 yılda MDB eşiğine ulaşmayan) kodlar.',
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 (6A72)', 'CANMAT MDD 2023 Update (2024)']
   },
   {
     id: 'social_anxiety',
@@ -786,8 +832,11 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'Performans anksiyetesinde düşük doz Propranolol periferik otonomik semptomları (titreme, taşikardi, terleme) bloke ederek performansı mükemmel korur; astım/bradikardi kontrendikasyonuna dikkat edilmelidir.'
-    ]
+      'Performans anksiyetesinde düşük doz Propranolol periferik otonomik semptomları (titreme, taşikardi, terleme) azaltabilir; astım, bradikardi ve hipotansiyon kontrendikasyonları mutlaka dışlanmalıdır.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR yalnızca performansla kısıtlı belirleyicisini ekler ve yetişkinlerde de ≥6 ay süre şartını korur.',
+    icd11Notes: 'ICD-11 (6B04) sosyal etkileşim, gözlenme ve performans korkularını içerir; korkunun olumsuz değerlendirilme/küçük düşme odaklı olmasını vurgular.',
+    references: ['NICE CG159 Social Anxiety Disorder', 'Canadian Anxiety Guidelines (2014)', 'APA DSM-5-TR (2022)']
   },
   {
     id: 'agoraphobia',
@@ -827,8 +876,11 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'Agorafobide kaçınma davranışı ikincil pekiştireçlerle hızla kemikleşir; hastanın "güvenlik aracı" (su şişesi, yakını) kullanımı kademeli olarak bırakılmalıdır.'
-    ]
+      'Agorafobide kaçınma davranışı kısa süreli rahatlama sağladığı için pekişir; güvenlik davranışlarının kademeli azaltılması maruz bırakma tedavisinin temelidir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR agorafobiyi Panik Bozukluktan bağımsız ayrı bir tanı olarak kodlar (5 ortamdan ≥2\'si, ≥6 ay).',
+    icd11Notes: 'ICD-11 (6B02) çoklu kamusal/açık/kapalı ortamlarda panik veya yetersizlik korkusuyla kaçınmayı tanımlar; panik bozukluk eşliği ayrı kodlanır.',
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 (6B02)', 'NICE CG113']
   },
   {
     id: 'antisocial',
@@ -872,9 +924,12 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      '15 yaşından önce Davranım Bozukluğu öyküsü yoksa teknik olarak ASPD tanısı konamaz.',
-      'Yeşil reçeteli ilaçlar (benzodiazepinler, uyarıcılar) suistimal ve satılma riski nedeniyle son derece katı sınırlanmalıdır.'
-    ]
+      '15 yaşından önce Davranım Bozukluğu öyküsü kanıtı yoksa teknik olarak ASPD tanısı konmaz.',
+      'Suistimal ve yönlendirme riski nedeniyle bağımlılık potansiyeli yüksek ilaçların (benzodiazepinler, stimülanlar) reçetelenmesinde son derece sıkı klinik sınırlar gözetilmelidir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR ≥18 yaş + 15 yaş öncesi Davranım Bozukluğu kanıtı şart koşar; Bölüm III alternatif modelde psikopati belirleyicisi yer alır.',
+    icd11Notes: 'ICD-11 (6D10/6D11) ayrı ASPD kategorisi yerine Kişilik Bozukluğu şiddeti + Dissosyallik ve Dürtüsellik/Disinhibisyon özellik belirleyicilerini kullanır.',
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 (6D10/6D11)', 'NICE CG77 Antisocial Personality Disorder']
   },
   {
     id: 'anorexia',
@@ -920,14 +975,17 @@ export const DISORDERS_DATA: Disorder[] = [
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'Dirençli olgularda ve kilo alımına eşlik eden yoğun obsesif kaygıda Olanzapin (2.5-10 mg) kanıtlanmış yarar sağlayabilir. Antidepresanlar düşük kiloda etkisizdir.',
-        levelOfEvidence: 'Kanıt Düzeyi II'
+        recommendation: 'Tek başına farmakoterapi kilo restorasyonu sağlamaz ve düşük kiloda antidepresanların etkinliği sınırlıdır. Seçilmiş dirençli erişkin olgularda düşük doz Olanzapin (2.5-10 mg/gün) kilo artışında mütevazı destek sağlayabilir (ruhsat dışı / off-label kullanım, somatik ve QT izlemi gerektirir).',
+        levelOfEvidence: 'Kanıt Düzeyi II (Yardımcı/Mütevazı Etki)'
       }
     ],
     clinicalPearls: [
-      'Anoreksiya psikiyatride mortalitesi en yüksek hastalıktır (kardiyak aritmiler, elektrolit dengesizliği, intihar).',
-      'Refeeding Sendromu: Kronik açlıkta karbonhidrat aniden verilince insülin fırlar, fosfat/potasyum/magnezyum hücre içine kaçar ve fatal kardiyak arrest gelişir. Serum fosfatı yakından izlenmelidir!'
-    ]
+      'Anoreksiya nervoza tıbbi risk ve mortalitesi (aritmi, elektrolit imbalansı, intihar) yüksek bir bozukluktur; bradikardi, hipotansiyon, hipotermi veya ciddi düşük BKİ hastaneye yatış ve tıbbi stabilizasyon gerektirir.',
+      'Refeeding Sendromu: Kronik açlıkta hızlı karbonhidrat yüklemesi hipofosfatemi, hipokalemi ve hipomagnezemiye yol açarak kalp yetmezliği/aritmi gelişebilir; fosfat ve elektrolitler yakından izlenmelidir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR amenore şartını kaldırmış; düşük kilo ağırlık şiddetini erişkin BKİ düzeyine göre derecelendirir.',
+    icd11Notes: 'ICD-11 (6B80) düşük kiloyu BKİ <18.5 kg/m² (ergenlerde <5. persentil) olarak tanımlar ve ciddi düşük kilo (<14.0 kg/m²) kategorisini ayırır.',
+    references: ['NICE NG69 Eating Disorders', 'APA Eating Disorders Guideline (2023)', 'Attia et al. Am J Psychiatry (2019)']
   },
   {
     id: 'bulimia',
@@ -964,21 +1022,24 @@ export const DISORDERS_DATA: Disorder[] = [
     ],
     firstLineTreatments: [
       {
-        category: 'Farmakoterapi',
-        recommendation: 'Fluoksetin Yüksek Doz (60 mg/gün) - FDA onaylı tek ilaçtır. Tıkınma ve çıkarma sıklığını %60-70 azaltır.',
+        category: 'Psikoterapi',
+        recommendation: 'Yeme Bozuklukları İçin Bilişsel Davranışçı Terapi (CBT-ED / BDT-E) erişkinlerde en güçlü ilk sıra tedavidir; ergenlerde Aile Temelli Tedavi (FBT).',
         levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       },
       {
-        category: 'Psikoterapi',
-        recommendation: 'Bilişsel Davranışçı Terapi (BDT-E) veya Kişilerarası İlişkiler Terapisi (KİT).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Altın Standart)'
+        category: 'Farmakoterapi',
+        recommendation: 'Fluoksetin (60 mg/gün hedef doz): Bulimiya Nervoza\'da tıkınma ve telafi davranışlarını azaltmada FDA onaylı antidepresandır (psikoterapiye ek veya erişilemediğinde); yanıt bireyseldir.',
+        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       }
     ],
     clinicalPearls: [
-      'Russell Belirtisi: Parmak sırtında dişlere çarpma sonucu oluşan kallus ve nedbe dokusu (gizli kusmanın fiziksel kanıtı).',
-      'Kusmaya bağlı hipokalemik hipokloremik metabolik alkaloz, diş minesi erozyonu ve parotis bezi hipertrofisi (tükürük bezi şişmesi) tipiktir.',
-      'Bupropion bulimiya ve anoreksiyada epileptik nöbet riskini artırdığı için KONTRENDİKEDİR!'
-    ]
+      'Russell Belirtisi: El sırtında tekrarlayan kendini kusturmaya bağlı kallus ve sıyrıklar.',
+      'Kusmaya bağlı hipokalemi, metabolik alkaloz, diş minesi erozyonu ve parotis hipertrofisi taranmalıdır.',
+      'Bupropion, bulimiya ve anoreksiya nervozada nöbet eşiğini düşürdüğü için KONTRENDİKEDİR.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR şiddet derecelendirmesini haftalık uygunsuz telafi edici davranış sıklığına göre yapar (≥3 ay boyunca ≥1/hafta).',
+    icd11Notes: 'ICD-11 (6B81) tıkınma-telafi sıklığını ≥1 ay boyunca haftada en az 1 kez olarak tanımlar; öznel kontrol kaybını vurgular.',
+    references: ['NICE NG69 Eating Disorders', 'APA Eating Disorders Guideline (2023)', 'Maudsley Prescribing Guidelines']
   },
   {
     id: 'somatic',
@@ -1029,8 +1090,11 @@ export const DISORDERS_DATA: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'Asla "Sizin hiçbir şeyiniz yok, hepsi psikolojik" denmemelidir; hastanın çektiği ağrı ve ıstırap tamamen gerçektir. Terapötik çerçeve "semptomları yok etmekten ziyade semptomla birlikte işlevselliği geri kazanmak" olmalıdır.'
-    ]
+      'Asla "Sizin hiçbir şeyiniz yok, hepsi psikolojik" denmemelidir; hastanın yaşadığı ağrı ve sıkıntı gerçektir. Terapötik hedef organik tetkikleri gereksiz yinelemeden işlevselliği desteklemektir.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR belirtinin tıbbi olarak açıklanabilir olup olmamasından ziyade belirtilere eşlik eden orantısız bilişsel, duygusal ve davranışsal yükü esas alır.',
+    icd11Notes: 'ICD-11 (6C20) Bedensel Sıkıntı Bozukluğu (Bodily Distress Disorder) adını kullanır ve hafif/orta/ağır şiddet derecelerini ayırır.',
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 (6C20)', 'Kaplan & Sadock Comprehensive Textbook']
   },
   {
     id: 'alcohol_use',
@@ -1066,18 +1130,21 @@ export const DISORDERS_DATA: Disorder[] = [
       },
       {
         category: 'Biyolojik / Diğer',
-        recommendation: 'Akut Detoksifikasyon & Yoksunluk: Diazepam veya Klordiazepoksit (CIWA-Ar skoruna göre semptom tetiklemeli protokol). Wernicke ensefalopatisi profilaksisi için alkol/glukozdan ÖNCE yüksek doz IV Tiamin (B1 vitamini)!',
+        recommendation: 'Akut Detoksifikasyon & Yoksunluk: Diazepam veya Klordiazepoksit (karaciğer yetersizliğinde Lorazepam/Oksazepam; CIWA-Ar takibine uygun protokol). Wernicke ensefalopatisinden şüphelenildiğinde veya riskli hastada parenteral yüksek doz Tiamin (B1) derhal başlanır; ancak hayatı tehdit eden hipoglisemi varsa glukoz tedavisi tiamin beklenerek GECİKTİRİLMEZ (tiamin glukozla eşzamanlı veya hemen ardından uygulanır).',
         levelOfEvidence: 'Kanıt Düzeyi I (Hayati)'
       },
       {
         category: 'Psikoterapi',
-        recommendation: 'Motivasyonel Görüşme (Motivational Interviewing), BDT ve 12 Basamaklı Adsız Alkolikler (AA) desteği.',
+        recommendation: 'Motivasyonel Görüşme (Motivational Interviewing), BDT ve yapılandırılmış nüks önleme programları.',
         levelOfEvidence: 'Kanıt Düzeyi I'
       }
     ],
     clinicalPearls: [
-      'Wernicke Triadı: Okülomotor bozukluk (oftalmopleji/nistagmus) + Ataksi + Konfüzyon. Asla glukozlu mayi vermeden önce Tiamin verilmesi unutulmamalıdır; glukoz mevcut tiamini tüketerek akut ölümcül Wernicke tablosunu tetikler!'
-    ]
+      'Wernicke Triadı (konfüzyon, ataksi, okülomotor bulgular) olguların yalnızca küçük bir kısmında tam bulunur; şüphede yüksek doz parenteral tiamin geciktirilmemeli, ancak akut hipoglisemide dekstroz infüzyonu da asla durdurulmamalıdır.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR bağımlılık ve kötüye kullanımı tek spektrumda (11 kriter: Hafif 2-3, Orta 4-5, Ağır ≥6) birleştirir.',
+    icd11Notes: 'ICD-11 (6C40) Zararlı Alkol Kullanımı ve Alkol Bağımlılığı ayrımını korur; bağımlılık için temel olarak 3 çekirdek özellik kümesini (kontrol kaybı, öncelik, fizyolojik nöroadaptasyon) esas alır.',
+    references: ['ASAM Alcohol Withdrawal Clinical Guideline (2020)', 'EFNS Wernicke Encephalopathy Guidelines (2010)', 'Canadian AUD Guideline (2023)']
   },
   {
     id: 'insomnia',
@@ -1114,17 +1181,25 @@ export const DISORDERS_DATA: Disorder[] = [
     firstLineTreatments: [
       {
         category: 'Psikoterapi',
-        recommendation: 'İnsomni için Bilişsel Davranışçı Terapi (CBT-I): Uyku kısıtlaması, uyaran kontrolü, uyku hijyeni ve bilişsel yeniden yapılandırma.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Altın Standart - İlaçlardan Üstün)'
+        recommendation: 'İnsomni için Bilişsel Davranışçı Terapi (CBT-I): Uyku kısıtlaması, uyaran kontrolü, uyku hijyeni ve bilişsel yeniden yapılandırma tüm kılavuzlarda 1. sıradır. Uyku kısıtlama bileşeni bipolar bozuklukta (mani tetiklenmesi), epilepside, tedavi edilmemiş uyku apnesinde ve yüksek düşme riskinde modifiye edilmeli/kaçınılmalıdır.',
+        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'Yalnızca kısa süreli akut krizde: Melatonin reseptör agonisti (Ramelteon), Düşük Doz Doksepin (3-6 mg), Z-ilaçları (Zopiklon, Zolpidem - max 2-4 hafta) veya Trazodon. Uzun süreli benzodiazepin kullanımından kaçınılmalıdır.',
+        recommendation: 'Kısa süreli değerlendirilebilecek seçenekler: Düşük doz Doksepin (uyku sürdürme), melatonin agonistleri veya dual oreksin reseptör antagonistleri (ülke ruhsat/erişim durumuna göre), kısa süreli Z-ilaçları (Zopiklon/Zolpidem ≤2-4 hafta; bağımlılık ve kompleks uyku davranışı riski). Trazodon primer insomni için ruhsat dışı (off-label) olup uzun dönem etkinliği zayıftır.',
         levelOfEvidence: 'Kanıt Düzeyi II'
       }
     ],
     clinicalPearls: [
-      'Uyaran Kontrolünün Altın Kuralı: "Yatakta 20 dakika içinde uyuyamazsanız kalkın, loş ışıkta başka odaya geçin ve uykunuz gelene kadar yatağa dönmeyin. Yatak sadece uyku ve cinsellik içindir."'
-    ]
-  }
+      'Uyaran Kontrolü: "Yatakta yaklaşık 20 dakika içinde uyuyamazsanız kalkın, loş ışıkta sakin bir etkinliğe geçin ve uykunuz geldiğinde yatağa dönün."',
+      'Sedatif-hipnotiklerde yaşlılarda düşme/deliryum riski ve parasomni (uykuda yürüme/araç kullanma) uyarıları mutlaka göz önünde bulundurulmalıdır.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR birincil/ikincil insomni ayrımını kaldırarak komorbid durumlardan bağımsız İnsomni Bozukluğu tanısını kodlar (≥3 gece/hafta, ≥3 ay).',
+    icd11Notes: 'ICD-11 (7A00) Kronik İnsomni (≥3 ay) ile Kısa Süreli İnsomniyi (7A01, <3 ay) ayrı sınıflar.',
+    references: ['ESR/European Insomnia Guideline (2023)', 'AASM Chronic Insomnia Guideline', 'VA/DoD Insomnia Guideline']
+  },
+  ...MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS,
+  ...TRAUMA_DISSOC_PERSONALITY_DISORDERS,
+  ...EATING_SOMATIC_ADDICTION_DISORDERS,
+  ...NEUROCOG_NEURODEV_SLEEP_SYNDROMES
 ];

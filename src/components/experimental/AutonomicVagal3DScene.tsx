@@ -50,7 +50,7 @@ const AUTONOMIC_MODES: Record<
     vagal: 96,
     breathHz: 0.14,
     bpm: 56,
-    note: 'Trigeminal-vagal refleks ani parasempatik yavaşlama sağlayarak akut panik taşikardisini hızla kırar.'
+    note: 'Trigeminal-vagal refleks parasempatik yavaşlama sağlayabilir; ancak kardiyak aritmi veya bradikardi öyküsü olanlarda hekime danışılmadan uygulanmamalıdır.'
   }
 };
 
@@ -67,21 +67,21 @@ const NARRATION_STEPS: NarrationStep[] = [
     title: '2. Panik Atakta Sempatik Fırtına',
     subtitle: 'Sahte Yangın Alarmı & Taşikardi',
     body: 'Lokus Seruleus tetiklendiğinde kırmızı sempatik zincir kalbi 130+ atıma çıkarır ve diyafram hızlı, sığ nefese geçer.',
-    clinicalNote: 'Panik atak sırasında kalp durmaz veya kalp krizi oluşmaz; sempatik adrenalin dalgası 10–15 dakikada metabolize olarak söner.'
+    clinicalNote: 'İlk kez göğüs ağrısı, senkop, şiddetli nefes darlığı veya kardiyak risk faktörü varsa önce 112 / acil serviste organik kardiyak nedenler dışlanmalıdır; kardiyak değerlendirmesi normal olan tipik panik atakta sempatik dalga genellikle 10–20 dakikada yatışır.'
   },
   {
     id: 'breathing46',
     title: '3. Diyafram & Uzamış Ekshalasyon Freni',
     subtitle: '4 Saniye Al · 6 Saniye Yavaşça Ver',
     body: 'Nefes verirken göğüs içi basınç değişimi baroreseptörler üzerinden vagal siniri uyarır ve kalp hızını anlık olarak düşürür.',
-    clinicalNote: 'Alttaki "Nefes Hızı" ve "Vagal Fren" ayarlarını değiştirerek kalp ve diyaframın senkron yavaşlayışını izleyin.'
+    clinicalNote: 'Alttaki "Nefes Hızı" ve "Vagal Fren" ayarlarını değiştirerek kalp ve diyaframın kavramsal senkron yavaşlayışını izleyin.'
   },
   {
     id: 'vagalCold',
-    title: '4. Polivagal Güvenlik & Somatik Çapa',
-    subtitle: 'Ventral Vagal Sosyal Güvenlik Sistemi',
-    body: 'Tehlike geçtiğinde ventral vagal kompleks devreye girer; solunum derinleşir, omuzlar gevşer ve bilişsel muhakeme geri döner.',
-    clinicalNote: 'Panik anında soğuk su veya uzamış nefes egzersizi doğrudan beyin sapı vagal çekirdeğine fizyolojik sinyal gönderir.'
+    title: '4. Polivagal Çerçeve & Somatik Çapa (Kavramsal Model)',
+    subtitle: 'Klinikte Kullanılan, Nöroanatomik Temelleri Tartışmalı Model',
+    body: 'Tehlike gerilediğinde parasempatik düzenleme solunumun derinleşmesine, kas gevşemesine ve bilişsel esnekliğe eşlik eder (Polivagal terimler klinik metafor olarak sunulmuştur).',
+    clinicalNote: 'Uzamış nefes egzersizi veya hekimce sakınca yoksa soğuk su uygulaması vagal düzenlemeyi destekleyebilir; aritmi/bradikardi öyküsünde soğuk dalma refleksinden kaçınılmalıdır.'
   }
 ];
 
@@ -419,7 +419,7 @@ export const AutonomicVagal3DScene: React.FC = () => {
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `Canlı Nabız: ~${liveBpm} atım/dk · Sempatik %${sympDrive} / Vagal %${vagalBrake}`,
+          eyebrow: `Simüle Nabız: ~${liveBpm} atım/dk · Sempatik %${sympDrive} / Vagal %${vagalBrake} (Kavramsal)`,
           title: AUTONOMIC_MODES[mode].label,
           description: AUTONOMIC_MODES[mode].note,
           highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote
@@ -460,7 +460,7 @@ export const AutonomicVagal3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Sempatik Uyarı (%{sympDrive})
+                  Simüle Sempatik (%{sympDrive})
                 </span>
                 <input
                   type="range"
@@ -473,7 +473,7 @@ export const AutonomicVagal3DScene: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Vagal Fren (%{vagalBrake})
+                  Simüle Vagal Fren (%{vagalBrake})
                 </span>
                 <input
                   type="range"

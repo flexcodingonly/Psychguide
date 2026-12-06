@@ -77,7 +77,8 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
         `Değişim Öncesi Süre: ${s.durationBeforeSwitch}\n`
       ).join('\n') +
       `\nKlinik İnciler:\n${guideline.clinicalPearls.map(p => `• ${p}`).join('\n')}\n\n` +
-      `Kaynak: PSİKİYATRİ`;
+      `Kaynak: PSİKİYATRİ (${guideline.sourceReference})\n` +
+      `Sınırlılık & Uyarı: Klinik özet eğitim/referans amaçlıdır; hasta bazlı doz, gebelik/emzirme, böbrek/karaciğer işlevi ve Türkiye KÜB/SUT uyumu hekim tarafından bireysel olarak doğrulanmalıdır.`;
 
     await copyToClipboard(text);
     setCopiedId(guideline.id);
@@ -136,6 +137,14 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             )}
           </button>
         </div>
+      </div>
+
+      {/* Section 18 Guideline Limitation Banner */}
+      <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-[#3B4E5C] leading-relaxed">
+        <ShieldAlert className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+        <p>
+          <strong className="text-[#0F1C2E]">Kılavuz Özeti &amp; Uygulama Notu:</strong> Bu sayfadaki tedavi basamakları uluslararası/ulusal kılavuzların eğitim özetidir. Reçetelendirme kararları Türkiye KÜB/ruhsat durumu, komorbiditeler, ilaç etkileşimleri ve yüz yüze uzman hekim değerlendirmesine göre bireyselleştirilmelidir.
+        </p>
       </div>
 
       {/* Main Grid: Sidebar + Details */}

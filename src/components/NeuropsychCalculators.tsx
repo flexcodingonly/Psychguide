@@ -8,9 +8,16 @@ import {
   Zap,
   Info,
   Layers,
-  Droplets
+  Droplets,
+  AlertTriangle
 } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
+
+const parseNum = (raw: string): number | null => {
+  if (raw.trim() === '') return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+};
 
 export const NeuropsychCalculators: React.FC = () => {
   const [activeSubCalc, setActiveSubCalc] = useState<
@@ -27,87 +34,111 @@ export const NeuropsychCalculators: React.FC = () => {
   // ==========================================
   // 1. CLOZAPINE ANC CALCULATOR STATE
   // ==========================================
-  const [wbc, setWbc] = useState<number>(5.8); // 10^3/mcL or k/uL
-  const [neutrophils, setNeutrophils] = useState<number>(56); // %
-  const [bands, setBands] = useState<number>(2); // %
-  const [isBen, setIsBen] = useState<boolean>(false); // Benign Ethnic Neutropenia
+  const [wbcRaw, setWbcRaw] = useState<string>('5.8');
+  const [neutrophilsRaw, setNeutrophilsRaw] = useState<string>('56');
+  const [bandsRaw, setBandsRaw] = useState<string>('2');
+  const [isBen, setIsBen] = useState<boolean>(false);
 
-  const calculatedAnc = Math.round((wbc * 1000 * (neutrophils + bands)) / 100);
+  const wbc = parseNum(wbcRaw);
+  const neutrophils = parseNum(neutrophilsRaw);
+  const bands = parseNum(bandsRaw);
+
+  const ancError =
+    wbc === null || wbc <= 0 || wbc > 100
+      ? 'WBC (lökosit) değeri 0.1–100 x10³/µL aralığında olmalıdır.'
+      : neutrophils === null || neutrophils < 0 || neutrophils > 100
+      ? 'Parçalı nötrofil yüzdesi %0–100 aralığında olmalıdır.'
+      : bands === null || bands < 0 || bands > 100
+      ? 'Çomak/bant yüzdesi %0–100 aralığında olmalıdır.'
+      : neutrophils + bands > 100
+      ? `Nötrofil (%${neutrophils}) + Çomak (%${bands}) toplamı %100'ü aşamaz!`
+      : null;
+
+  const calculatedAnc =
+    !ancError && wbc !== null && neutrophils !== null && bands !== null
+      ? Math.round((wbc * 1000 * (neutrophils + bands)) / 100)
+      : null;
 
   let ancCategory: 'normal' | 'mild' | 'moderate' | 'severe' = 'normal';
   let ancAction = '';
   let ancSeverityText = '';
 
-  if (!isBen) {
-    if (calculatedAnc >= 1500) {
-      ancCategory = 'normal';
-      ancSeverityText = 'Normal ANC (≥ 1500 /mcL)';
-      ancAction = 'Klozapin tedavisine devam edilebilir. Rutin protokol izlemi (ilk 6 ay haftalık, 6-12 ay iki haftada bir, sonrasında ayda bir CBC).';
-    } else if (calculatedAnc >= 1000) {
-      ancCategory = 'mild';
-      ancSeverityText = 'Hafif Nötropeni (1000 - 1499 /mcL)';
-      ancAction = 'Klozapin tedavisine devam edilebilir. Haftada 3 kez tam kan sayımı (CBC) izlenmelidir. Ateş, boğaz ağrısı ve enfeksiyon semptomları yakından sorgulanmalıdır.';
-    } else if (calculatedAnc >= 500) {
-      ancCategory = 'moderate';
-      ancSeverityText = 'Orta Derecede Nötropeni (500 - 999 /mcL)';
-      ancAction = 'KLOZAPİN ACİLEN KESİLMELİDİR. Günlük CBC izlemi yapılmalı; enfeksiyon belirtileri araştırılmalı; hematoloji konsültasyonu istenmelidir. ANC ≥ 1000 olana kadar ilaç yeniden başlanamaz.';
+  if (calculatedAnc !== null) {
+    if (!isBen) {
+      if (calculatedAnc >= 1500) {
+        ancCategory = 'normal';
+        ancSeverityText = 'Normal ANC (>= 1500 /µL)';
+        ancAction =
+          'Mevcut protokol izlemi altında tedavi sürdürülebilir. Türkiye/EMA izlem şemasında ilk 18 hafta haftalık, ardından 4 haftada bir tam kan sayımı (CBC); ABD FDA (13 Haziran 2025 REMS kaldırılması sonrası da klinik izlem sürer) ilk 26 hafta haftalık CBC önermektedir.';
+      } else if (calculatedAnc >= 1000) {
+        ancCategory = 'mild';
+        ancSeverityText = 'Hafif Nötropeni (1000–1499 /µL)';
+        ancAction =
+          'Yakın hematolojik izlem (haftada 3 kez CBC) ve ateş/boğaz ağrısı/enfeksiyon sorgulaması ile hekim gözetiminde değerlendirme gerekir (yerel KÜB/EMA eşiklerinde 3000–3500 WBC / 1500–2000 ANC uyarı bantları ayrıca kontrol edilmelidir).';
+      } else if (calculatedAnc >= 500) {
+        ancCategory = 'moderate';
+        ancSeverityText = 'Orta Derecede Nötropeni (500–999 /µL)';
+        ancAction =
+          'Klozapin tedavisine ara verilmesi / kesilmesi, günlük CBC takibi, enfeksiyon araştırması ve hematoloji konsültasyonu gereklidir.';
+      } else {
+        ancCategory = 'severe';
+        ancSeverityText = 'Ağır Nötropeni / AGRANÜLOSİTOZ (< 500 /µL)';
+        ancAction =
+          'ACİL HEMATOLOJİK DURUM: Klozapin derhal durdurulmalı, acil hematoloji/enfeksiyon yönetimi ve günlük CBC sağlanmalıdır. Yeniden başlama standart olarak kontrendikedir (istisnai olgular yalnızca tersiyer merkez hematoloji işbirliği ile değerlendirilir).';
+      }
     } else {
-      ancCategory = 'severe';
-      ancSeverityText = 'Ağır Nötropeni / AGRANÜLOSİTOZ (< 500 /mcL)';
-      ancAction = 'KIRMIZI ALARM: KLOZAPİN DERHAL KESİLMELİDİR. Hematolojiye acil sevk, koruyucu izolasyon, G-CSF (Granülosit Koloni Uyarıcı Faktör - Filgrastim) endikasyonu. Klozapin bir daha ASLA başlanamaz (Ömür boyu mutlak kontrendikasyon).';
-    }
-  } else {
-    // Benign Ethnic Neutropenia thresholds
-    if (calculatedAnc >= 1000) {
-      ancCategory = 'normal';
-      ancSeverityText = 'BEN İçin Normal ANC (≥ 1000 /mcL)';
-      ancAction = 'BEN tanılı hastada tedaviye devam edilir. Rutin izlem protokolü sürdürülür.';
-    } else if (calculatedAnc >= 500) {
-      ancCategory = 'mild';
-      ancSeverityText = 'BEN Hafif Nötropeni (500 - 999 /mcL)';
-      ancAction = 'Klozapine devam edilebilir; haftada 3 kez CBC izlemi yapılır; hematoloji onaylı BEN takibi.';
-    } else {
-      ancCategory = 'severe';
-      ancSeverityText = 'BEN Ağır Nötropeni / Agranülositoz (< 500 /mcL)';
-      ancAction = 'KLOZAPİN ACİLEN DURDURULMALIDIR. Günlük CBC takibi ve acil hematolojik müdahale.';
+      if (calculatedAnc >= 1000) {
+        ancCategory = 'normal';
+        ancSeverityText = 'BEN / Duffy-null İçin Hedef Aralık (>= 1000 /µL)';
+        ancAction = 'Belgelenmiş BEN / Duffy-null fenotipinde düzenli CBC izlemi altında tedavi sürdürülür.';
+      } else if (calculatedAnc >= 500) {
+        ancCategory = 'mild';
+        ancSeverityText = 'BEN / Duffy-null Hafif Nötropeni (500–999 /µL)';
+        ancAction = 'Haftada 3 kez CBC, enfeksiyon izlemi ve hematoloji doğrulaması gerekir.';
+      } else {
+        ancCategory = 'severe';
+        ancSeverityText = 'BEN Ağır Nötropeni / Agranülositoz (< 500 /µL)';
+        ancAction = 'ACİL DURUM: Klozapin derhal durdurulmalı ve acil hematolojik değerlendirme yapılmalıdır.';
+      }
     }
   }
 
   // ==========================================
-  // 2. ANTICHOLINERGIC BURDEN (ACB / ARS)
+  // 2. ANTICHOLINERGIC BURDEN (Boustani ACB 2008/2012 Scale)
   // ==========================================
   const ACB_DRUGS: { name: string; score: 1 | 2 | 3; category: string }[] = [
-    // Score 3
-    { name: 'Amitriptilin', score: 3, category: 'TCA Antidepresan' },
-    { name: 'Klomipramin', score: 3, category: 'TCA Antidepresan' },
-    { name: 'Doksepin', score: 3, category: 'TCA Antidepresan' },
-    { name: 'Biperiden (Akineton)', score: 3, category: 'Antiparkinson' },
-    { name: 'Triheksifenidil', score: 3, category: 'Antiparkinson' },
-    { name: 'Hidroksizin (Atarax)', score: 3, category: 'Antihistaminik' },
+    // Score 3 (Boustani et al. 2008 ACB Scale)
+    { name: 'Amitriptilin', score: 3, category: 'TCA' },
+    { name: 'Klomipramin', score: 3, category: 'TCA' },
+    { name: 'Doksepin', score: 3, category: 'TCA' },
+    { name: 'Paroksetin', score: 3, category: 'SSRI (ACB=3)' },
+    { name: 'Olanzapin', score: 3, category: 'Atipik Antipsikotik (ACB=3)' },
+    { name: 'Klozapin', score: 3, category: 'Atipik Antipsikotik (ACB=3)' },
+    { name: 'Ketiapin', score: 3, category: 'Atipik Antipsikotik (ACB=3)' },
+    { name: 'Klorpromazin', score: 3, category: 'Tipik Antipsikotik' },
+    { name: 'Hidroksizin', score: 3, category: 'Antihistaminik' },
     { name: 'Difenhidramin', score: 3, category: 'Antihistaminik' },
-    { name: 'Klorpromazin (Largactil)', score: 3, category: 'Tipik Antipsikotik' },
     { name: 'Oksibutinin', score: 3, category: 'Ürolojik Antispazmodik' },
     { name: 'Solifenasin', score: 3, category: 'Ürolojik Antispazmodik' },
+    { name: 'Triheksifenidil / Biperiden*', score: 3, category: 'Antikolinerjik Antiparkinson' },
     // Score 2
-    { name: 'Klozapin (Leponex)', score: 2, category: 'Atipik Antipsikotik' },
-    { name: 'Olanzapin (Zyprexa)', score: 2, category: 'Atipik Antipsikotik' },
-    { name: 'Lityum', score: 2, category: 'Duygudurum Düzenleyici' },
-    { name: 'Baklofen', score: 2, category: 'Kas Gevşetici' },
-    { name: 'Karbamazepin (Tegretol)', score: 2, category: 'Antiepileptik' },
+    { name: 'Karbamazepin', score: 2, category: 'Antiepileptik / Mizaç Dengeleyici' },
+    { name: 'Okskarbazepin', score: 2, category: 'Antiepileptik' },
+    { name: 'Pimozid', score: 2, category: 'Tipik Antipsikotik' },
+    { name: 'Siproheptadin', score: 2, category: 'Antihistaminik / 5-HT2A' },
     // Score 1
-    { name: 'Ketiapin (Seroquel)', score: 1, category: 'Atipik Antipsikotik' },
-    { name: 'Risperidon (Risperdal)', score: 1, category: 'Atipik Antipsikotik' },
-    { name: 'Aripiprazol (Abilify)', score: 1, category: 'Atipik Antipsikotik' },
-    { name: 'Haloperidol (Noridol)', score: 1, category: 'Tipik Antipsikotik' },
-    { name: 'Paroksetin (Paxil)', score: 1, category: 'SSRI' },
-    { name: 'Nortriptilin', score: 1, category: 'TCA' },
+    { name: 'Haloperidol', score: 1, category: 'Tipik Antipsikotik' },
+    { name: 'Risperidon', score: 1, category: 'Atipik Antipsikotik' },
+    { name: 'Aripiprazol', score: 1, category: 'Atipik Antipsikotik' },
+    { name: 'Paliperidon', score: 1, category: 'Atipik Antipsikotik' },
+    { name: 'Fluvoksamin', score: 1, category: 'SSRI' },
+    { name: 'Trazodon', score: 1, category: 'Antidepresan' },
     { name: 'Diazepam', score: 1, category: 'Benzodiazepin' },
     { name: 'Alprazolam', score: 1, category: 'Benzodiazepin' },
-    { name: 'Furosemid (Lasix)', score: 1, category: 'Diüretik' },
-    { name: 'Atenolol', score: 1, category: 'Beta Bloker' }
+    { name: 'Furosemid', score: 1, category: 'Diüretik' }
   ];
 
-  const [selectedAcbDrugs, setSelectedAcbDrugs] = useState<string[]>(['Ketiapin (Seroquel)']);
+  const [selectedAcbDrugs, setSelectedAcbDrugs] = useState<string[]>(['Ketiapin']);
 
   const totalAcbScore = selectedAcbDrugs.reduce((sum, drugName) => {
     const item = ACB_DRUGS.find(d => d.name === drugName);
@@ -123,8 +154,9 @@ export const NeuropsychCalculators: React.FC = () => {
   };
 
   // ==========================================
-  // 3. NMS VS SEROTONIN SYNDROME (HUNTER & LEVENSON)
+  // 3. NMS VS SEROTONIN SYNDROME
   // ==========================================
+  const [serotonergicExposure, setSerotonergicExposure] = useState<boolean>(false);
   const [spontaneousClonus, setSpontaneousClonus] = useState<boolean>(false);
   const [inducibleClonus, setInducibleClonus] = useState<boolean>(false);
   const [ocularClonus, setOcularClonus] = useState<boolean>(false);
@@ -132,65 +164,73 @@ export const NeuropsychCalculators: React.FC = () => {
   const [tremorPlusHyperreflexia, setTremorPlusHyperreflexia] = useState<boolean>(false);
   const [hypertoniaPlusFever, setHypertoniaPlusFever] = useState<boolean>(false);
 
-  // NMS Levenson inputs
   const [leadPipeRigidity, setLeadPipeRigidity] = useState<boolean>(false);
-  const [highFever, setHighFever] = useState<boolean>(false); // >38.5 C
-  const [elevatedCpk, setElevatedCpk] = useState<boolean>(false); // CK > 1000
+  const [highFever, setHighFever] = useState<boolean>(false);
+  const [elevatedCpk, setElevatedCpk] = useState<boolean>(false);
   const [autonomicInstability, setAutonomicInstability] = useState<boolean>(false);
   const [alteredMentalState, setAlteredMentalState] = useState<boolean>(false);
   const [leukocytosis, setLeukocytosis] = useState<boolean>(false);
 
-  // Hunter Criteria Calculation
-  const isHunterPositive = 
+  const hunterCriteriaMatched =
     spontaneousClonus ||
     (inducibleClonus && agitationOrDiaphoresis) ||
     (ocularClonus && agitationOrDiaphoresis) ||
     tremorPlusHyperreflexia ||
     (hypertoniaPlusFever && (ocularClonus || inducibleClonus));
 
-  // Levenson NMS Calculation
+  // Precondition: Serotonergic agent exposure is mandatory in Hunter Toxicity Criteria
+  const isHunterPositive = serotonergicExposure && hunterCriteriaMatched;
+
   const nmsMajorCount = [leadPipeRigidity, highFever, elevatedCpk].filter(Boolean).length;
   const nmsMinorCount = [autonomicInstability, alteredMentalState, leukocytosis].filter(Boolean).length;
-  const isNmsProbable = (nmsMajorCount === 3) || (nmsMajorCount >= 2 && nmsMinorCount >= 2);
+  const isNmsProbable = nmsMajorCount === 3 || (nmsMajorCount >= 2 && nmsMinorCount >= 2);
 
   // ==========================================
-  // 4. HYPONATREMIA & SIADH (SSRI/CARBAMAZEPINE)
+  // 4. HYPONATREMIA (NO AUTO FLUID/SALINE ORDERS)
   // ==========================================
-  const [serumSodium, setSerumSodium] = useState<number>(124); // mEq/L
-  const [serumGlucose, setSerumGlucose] = useState<number>(100); // mg/dL
-  const [patientWeight, setPatientWeight] = useState<number>(70); // kg
+  const [serumSodiumRaw, setSerumSodiumRaw] = useState<string>('124');
+  const [serumGlucoseRaw, setSerumGlucoseRaw] = useState<string>('100');
+  const [patientWeightRaw, setPatientWeightRaw] = useState<string>('70');
   const [patientSex, setPatientSex] = useState<'male' | 'female'>('male');
   const [patientAgeGroup, setPatientAgeGroup] = useState<'adult' | 'elderly'>('elderly');
+  const [hyponatremiaTiming, setHyponatremiaTiming] = useState<'chronic_unknown' | 'acute_severe'>('chronic_unknown');
 
-  const correctedSodium = Math.round(serumSodium + 0.016 * Math.max(0, serumGlucose - 100));
+  const serumSodium = parseNum(serumSodiumRaw);
+  const serumGlucose = parseNum(serumGlucoseRaw);
+  const patientWeight = parseNum(patientWeightRaw);
+
+  const hypoError =
+    serumSodium === null || serumSodium < 85 || serumSodium > 170
+      ? 'Serum sodyum 85–170 mEq/L aralığında olmalıdır.'
+      : serumGlucose === null || serumGlucose < 20 || serumGlucose > 1500
+      ? 'Serum glukoz 20–1500 mg/dL aralığında olmalıdır.'
+      : patientWeight === null || patientWeight < 25 || patientWeight > 250
+      ? 'Vücut ağırlığı 25–250 kg aralığında olmalıdır.'
+      : null;
+
+  // Katz (1.6 per 100 >100) vs Hillier (2.4 per 100 >100, especially when glucose > 400 mg/dL)
+  const excessGlucose100 = !hypoError && serumGlucose !== null ? Math.max(0, serumGlucose - 100) / 100 : 0;
+  const correctedNaKatz = !hypoError && serumSodium !== null ? Number((serumSodium + 1.6 * excessGlucose100).toFixed(1)) : null;
+  const correctedNaHillier = !hypoError && serumSodium !== null ? Number((serumSodium + 2.4 * excessGlucose100).toFixed(1)) : null;
 
   let tbwFraction = 0.6;
-  if (patientSex === 'male') {
-    tbwFraction = patientAgeGroup === 'elderly' ? 0.5 : 0.6;
-  } else {
-    tbwFraction = patientAgeGroup === 'elderly' ? 0.45 : 0.5;
-  }
-  const totalBodyWater = Math.round(patientWeight * tbwFraction);
-  // Free water deficit to reach target 130: TBW * ((Na / 130) - 1)
-  const freeWaterExcessLiters = correctedSodium < 130 
-    ? Math.abs(Math.round(totalBodyWater * (1 - (correctedSodium / 130)) * 10) / 10)
-    : 0;
+  if (patientSex === 'male') tbwFraction = patientAgeGroup === 'elderly' ? 0.5 : 0.6;
+  else tbwFraction = patientAgeGroup === 'elderly' ? 0.45 : 0.5;
 
-  // Maximum safe 24-hour correction
-  const max24hCorrectionMeq = 8; // to prevent Osmotic Demyelination Syndrome (ODS / CPM)
+  const totalBodyWater = !hypoError && patientWeight !== null ? Math.round(patientWeight * tbwFraction) : null;
 
   // ==========================================
-  // 5. AIMS TARDIVE DYSKINESIA
+  // 5. AIMS (FIRST 7 MOTOR ITEMS CLARIFICATION)
   // ==========================================
-  const [aimsScores, setAimsScores] = useState<number[]>([0, 0, 0, 0, 0, 0, 0]); // 7 movement items
-  const AIMS_ITEMS = [
-    '1. Yüz ve Dudak İfadeleri (puckering, grimacing, çiğneme benzeri hareketler)',
-    '2. Dil Hareketleri (dili dışarı çıkarma, yuvarlama, ağız içinde sürekli oynatma)',
-    '3. Çene Hareketleri (istemsiz lateral çene kaymaları, diş gıcırdatma)',
-    '4. Üst Ekstremiteler (ellerde piyano çalar gibi parmak hareketleri, kol tikleri)',
-    '5. Alt Ekstremiteler (ayak parmaklarında kıpırdanma, diz vurma, istemsiz adımlar)',
-    '6. Gövde Hareketleri (pelvis sallanması, gövdede bükülme, omuz silkme)',
-    '7. Global Şiddet (Muayene edenin genel istemsiz hareket şiddeti kanaati)'
+  const [aimsScores, setAimsScores] = useState<number[]>([0, 0, 0, 0, 0, 0, 0]);
+  const AIMS_MOTOR_ITEMS = [
+    '1. Yüz İfade Kasları (Alın, kaş, göz çevresi, yanaklar)',
+    '2. Dudaklar ve Ağız Çevresi (Büzme, buruşturma, şapırdatma)',
+    '3. Çene Hareketleri (Isırma, sıkma, çiğneme, lateral kayma)',
+    '4. Dil Hareketleri (Ağız içinde oynatma, dışarı çıkarma — sadece gözlenen hareket)',
+    '5. Üst Ekstremiteler (Kollar, bilekler, eller, parmaklar — tremor hariç koreoatetoid hareket)',
+    '6. Alt Ekstremiteler (Bacaklar, dizler, ayak bilekleri, ayak parmakları)',
+    '7. Boyun, Omuzlar ve Kalçalar / Gövde Hareketleri'
   ];
 
   const handleAimsChange = (index: number, val: number) => {
@@ -199,32 +239,35 @@ export const NeuropsychCalculators: React.FC = () => {
     setAimsScores(updated);
   };
 
-  const totalAimsScore = aimsScores.reduce((a, b) => a + b, 0);
+  const totalAimsMotorScore = aimsScores.reduce((a, b) => a + b, 0);
   const itemsWithModerateOrSevere = aimsScores.filter(s => s >= 3).length;
   const itemsWithMild = aimsScores.filter(s => s === 2).length;
-  const isAimsPositive = itemsWithModerateOrSevere >= 1 || itemsWithMild >= 2;
+  const isAimsMovementCriteriaMet = itemsWithModerateOrSevere >= 1 || itemsWithMild >= 2;
 
   // ==========================================
-  // 6. MOCA TO MMSE CONVERSION
+  // 6. MOCA -> ESTIMATED MMSE REGRESSION
   // ==========================================
-  const [mocaInput, setMocaInput] = useState<number>(22);
-  // Lawton & Monsch conversion table / regression:
-  // MMSE ≈ 0.8 * MoCA + 6.5 (bounded 0 to 30)
-  const estimatedMmse = Math.min(30, Math.max(0, Math.round(0.78 * mocaInput + 6.8)));
+  const [mocaRaw, setMocaRaw] = useState<string>('22');
+  const mocaInput = parseNum(mocaRaw);
+  const mocaError =
+    mocaInput === null || mocaInput < 0 || mocaInput > 30
+      ? 'MoCA puanı 0–30 aralığında bir tam sayı olmalıdır.'
+      : null;
 
-  let cognitiveStage = '';
-  if (mocaInput >= 26) {
-    cognitiveStage = 'Normal Bilişsel İşlev (Skor ≥ 26)';
-  } else if (mocaInput >= 18) {
-    cognitiveStage = 'Hafif Bilişsel Bozukluk (MBO / MCI) veya Erken Demans';
-  } else if (mocaInput >= 10) {
-    cognitiveStage = 'Orta Derecede Demans';
-  } else {
-    cognitiveStage = 'İleri / Ağır Derecede Demans';
-  }
+  const estimatedMmse =
+    !mocaError && mocaInput !== null
+      ? Math.min(30, Math.max(0, Math.round(0.78 * mocaInput + 6.8)))
+      : null;
 
   return (
     <div className="space-y-6">
+      <div className="p-4 bg-[#f6ecd6] border border-[#e6d5ad] rounded-2xl flex items-start gap-3 text-xs text-[#724e10]">
+        <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#724e10]" />
+        <p className="leading-relaxed">
+          <strong className="text-[#0F1C2E]">Nöropsikiyatri Hesaplama Araçları Uyarısı:</strong> Bu modüldeki araçlar klinik değerlendirmeye yardımcı referans hesaplamaları sunar; tek başına tanı koydurmaz, ilaç veya sıvı reçetesi oluşturmaz. Akut toksisite ve elektrolit krizleri hastane ortamında uzman ekipçe yönetilir.
+        </p>
+      </div>
+
       {/* Header */}
       <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] rounded-2xl">
         <div className="flex items-center gap-2 text-[#1B2A41] font-mono text-xs uppercase tracking-wider font-semibold">
@@ -232,23 +275,20 @@ export const NeuropsychCalculators: React.FC = () => {
           <span>İleri Düzey Nöropsikiyatri &amp; Psikofarmakoloji Hesaplayıcıları</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-semibold font-serif mt-1.5 text-[#0F1C2E]">
-          Nöropsikiyatrik Hesaplama &amp; Toksisite Analiz Araçları
+          Nöropsikiyatrik Hesaplama &amp; Güvenlik Araçları
         </h2>
         <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 max-w-3xl leading-relaxed">
-          Klozapin Mutlak Nötrofil Sayısı (ANC) ve agranülositoz protokolü, Antikolinerjik Bilişsel Yük (ACB), 
-          NMS vs Serotonin Sendromu Hunter/Levenson ayrımı, SIADH sodyum düzeltme limiti (ODS koruması), 
-          AIMS Tardif Diskinezi skoru ve MoCA-MMSE kognitif dönüşümü.
+          Klozapin ANC (FDA Haziran 2025 REMS güncellemesi ile), Boustani ACB yükü, Hunter &amp; Levenson ayırıcı tanısı, Hiponatremi düzeltme güvenliği, AIMS 7 motor alanı ve istatistiksel MoCA–MMSE kestirimi.
         </p>
 
-        {/* Sub-Nav Tabs */}
         <div className="flex flex-wrap items-center gap-1.5 mt-4 pt-3 border-t border-[#D5DEE7]">
           {[
             { id: 'clozapine', label: '1. Klozapin ANC', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
             { id: 'acb', label: '2. Antikolinerjik (ACB)', icon: <Layers className="w-3.5 h-3.5" /> },
             { id: 'nms_hunter', label: '3. NMS vs Serotonin', icon: <Zap className="w-3.5 h-3.5" /> },
-            { id: 'hyponatremia', label: '4. Hiponatremi (SIADH)', icon: <Droplets className="w-3.5 h-3.5" /> },
-            { id: 'aims', label: '5. AIMS Diskinezi', icon: <Activity className="w-3.5 h-3.5" /> },
-            { id: 'moca_mmse', label: '6. MoCA ↔ MMSE', icon: <Brain className="w-3.5 h-3.5" /> }
+            { id: 'hyponatremia', label: '4. Hiponatremi / SIADH', icon: <Droplets className="w-3.5 h-3.5" /> },
+            { id: 'aims', label: '5. AIMS (7 Motor Alan)', icon: <Activity className="w-3.5 h-3.5" /> },
+            { id: 'moca_mmse', label: '6. MoCA Tahmini Eşdeğer', icon: <Brain className="w-3.5 h-3.5" /> }
           ].map(tab => (
             <button
               key={tab.id}
@@ -267,224 +307,139 @@ export const NeuropsychCalculators: React.FC = () => {
         </div>
       </div>
 
-      {/* ====================================================
-          1. CLOZAPINE ANC CALCULATOR
-          ==================================================== */}
+      {/* 1. CLOZAPINE ANC */}
       {activeSubCalc === 'clozapine' && (
         <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DEE7] pb-3.5">
             <div>
               <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
                 <ShieldAlert className="w-4 h-4 text-[#1B2A41]" />
-                <span>Klozapin Mutlak Nötrofil Sayısı (ANC) ve Güvenlik Protokolü</span>
+                <span>Klozapin Mutlak Nötrofil Sayısı (ANC) Hesaplayıcı</span>
               </h3>
               <p className="text-xs text-[#566A77] mt-0.5">
-                Formül: ANC = Toplam Lökosit (WBC) × (% Nötrofil + % Çomak/Bant) ÷ 100
+                Formül: ANC (/µL) = WBC (x10³/µL) × 1000 × (% Nötrofil + % Çomak) ÷ 100
               </p>
             </div>
             <button
               type="button"
+              disabled={!!ancError || calculatedAnc === null}
               onClick={() => {
-                const report = `=== KLOZAPİN ANC & AGRANÜLOSİTOZ ANALİZ RAPORU ===\n` +
-                  `Toplam Lökosit (WBC): ${wbc} x10^3/mcL\n` +
-                  `Parçalı Nötrofil: %${neutrophils}\n` +
-                  `Çomak / Bant: %${bands}\n` +
-                  `BEN (Benign Etnik Nötropeni): ${isBen ? 'Evet (BEN Protokolü)' : 'Hayır (Standart Protokol)'}\n` +
-                  `Hesaplanan ANC: ${calculatedAnc} /mcL\n` +
-                  `Risk Durumu: ${ancSeverityText}\n` +
-                  `Klinik Eylem: ${ancAction}\n` +
-                  `Tarih: ${new Date().toLocaleString('tr-TR')}\n` +
-                  `Kaynak: TPD & FDA Clozapine REMS Guidelines`;
+                if (calculatedAnc === null) return;
+                const report =
+                  `=== KLOZAPİN ANC ANALİZ NOTU ===\n` +
+                  `WBC: ${wbc} x10³/µL | Nötrofil: %${neutrophils} | Çomak: %${bands}\n` +
+                  `BEN / Duffy-null: ${isBen ? 'Evet' : 'Hayır'}\n` +
+                  `Hesaplanan ANC: ${calculatedAnc} /µL (${ancSeverityText})\n` +
+                  `Not: ${ancAction}\n` +
+                  `Uyarı: Yerel ruhsatlı KÜB ve hekim değerlendirmesi esastır.`;
                 handleCopy(report, 'clozapine');
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] rounded-lg transition-colors cursor-pointer"
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border rounded-lg transition-colors ${
+                ancError ? 'bg-[#F7F8F6] text-[#566A77] cursor-not-allowed' : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7] cursor-pointer'
+              }`}
             >
-              {copiedId === 'clozapine' ? <Check className="w-3.5 h-3.5 text-[#1B2A41]" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedId === 'clozapine' ? 'Kopyalandı' : 'Raporu Kopyala'}</span>
+              {copiedId === 'clozapine' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedId === 'clozapine' ? 'Kopyalandı' : 'Notu Kopyala'}</span>
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-[#F7F8F6] p-4 border border-[#D5DEE7] rounded-xl">
             <div>
-              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">
-                WBC (Toplam Lökosit)
-              </label>
-              <div className="flex items-center">
-                <input
-                  type="number"
-                  step="0.1"
-                  min="0.1"
-                  max="50"
-                  value={wbc}
-                  onChange={(e) => setWbc(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
-                />
-                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">
-                  x10³/µL
-                </span>
-              </div>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">WBC (x10³/µL)</label>
+              <input type="number" step="0.1" value={wbcRaw} onChange={(e) => setWbcRaw(e.target.value)} className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg" />
             </div>
-
             <div>
-              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">
-                % Parçalı Nötrofil
-              </label>
-              <div className="flex items-center">
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={neutrophils}
-                  onChange={(e) => setNeutrophils(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
-                />
-                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">
-                  %
-                </span>
-              </div>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">% Parçalı Nötrofil</label>
+              <input type="number" value={neutrophilsRaw} onChange={(e) => setNeutrophilsRaw(e.target.value)} className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg" />
             </div>
-
             <div>
-              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">
-                % Çomak (Bant)
-              </label>
-              <div className="flex items-center">
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={bands}
-                  onChange={(e) => setBands(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
-                />
-                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">
-                  %
-                </span>
-              </div>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">% Çomak (Bant)</label>
+              <input type="number" value={bandsRaw} onChange={(e) => setBandsRaw(e.target.value)} className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg" />
             </div>
-
             <div className="flex flex-col justify-end">
               <label className="flex items-center gap-2 p-2 bg-white border border-[#D5DEE7] rounded-lg cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={isBen}
-                  onChange={(e) => setIsBen(e.target.checked)}
-                  className="w-4 h-4 rounded accent-[#1B2A41]"
-                />
+                <input type="checkbox" checked={isBen} onChange={(e) => setIsBen(e.target.checked)} className="w-4 h-4 accent-[#1B2A41]" />
                 <div className="text-[11px] leading-tight">
-                  <span className="font-bold text-[#0F1C2E] block">BEN Tanısı</span>
-                  <span className="text-[#566A77] text-[10px]">Benign Etnik Nötropeni</span>
+                  <span className="font-bold text-[#0F1C2E] block">BEN / Duffy-null</span>
+                  <span className="text-[#566A77] text-[10px]">Belgelenmiş düşük bazal</span>
                 </div>
               </label>
             </div>
           </div>
 
-          {/* Results Display */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-            <div className={`md:col-span-4 p-4 border rounded-xl text-center flex flex-col justify-center space-y-1 ${
-              ancCategory === 'severe' || ancCategory === 'moderate'
-                ? 'bg-[#fdf3f2] border-[#ebcbc8]'
-                : ancCategory === 'mild'
-                ? 'bg-[#f6ecd6] border-[#e6d5ad]'
-                : 'bg-[#E9EEF3] border-[#D5DEE7]'
-            }`}>
-              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Hesaplanan ANC</span>
-              <div className={`text-4xl font-bold font-mono tabular-nums ${
-                ancCategory === 'severe' || ancCategory === 'moderate'
-                  ? 'text-[#8c2d29]'
-                  : ancCategory === 'mild'
-                  ? 'text-[#724e10]'
-                  : 'text-[#1B2A41]'
-              }`}>
-                {calculatedAnc}
-                <span className="text-sm font-normal text-[#566A77] ml-1">/µL</span>
-              </div>
-              <span className={`text-xs font-bold ${
-                ancCategory === 'severe' || ancCategory === 'moderate'
-                  ? 'text-[#8c2d29]'
-                  : ancCategory === 'mild'
-                  ? 'text-[#724e10]'
-                  : 'text-[#1B2A41]'
-              }`}>{ancSeverityText}</span>
+          {ancError || calculatedAnc === null ? (
+            <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] rounded-xl flex items-start gap-2.5 text-xs text-[#8c2d29]">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{ancError}</span>
             </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+              <div className={`md:col-span-4 p-4 border rounded-xl text-center flex flex-col justify-center space-y-1 ${
+                ancCategory === 'severe' || ancCategory === 'moderate' ? 'bg-[#fdf3f2] border-[#ebcbc8]' : ancCategory === 'mild' ? 'bg-[#f6ecd6] border-[#e6d5ad]' : 'bg-[#E9EEF3] border-[#D5DEE7]'
+              }`}>
+                <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Hesaplanan ANC</span>
+                <div className="text-4xl font-bold font-mono tabular-nums text-[#0F1C2E]">
+                  {calculatedAnc} <span className="text-sm font-normal text-[#566A77]">/µL</span>
+                </div>
+                <span className="text-xs font-bold text-[#0F1C2E]">{ancSeverityText}</span>
+              </div>
 
-            <div className="md:col-span-8 p-4 bg-white border border-[#D5DEE7] rounded-xl space-y-2">
-              <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase block">
-                Zorunlu Klinik Eylem ve Protokol:
-              </span>
-              <p className={`text-xs leading-relaxed p-3 border rounded-lg ${
-                ancCategory === 'severe' || ancCategory === 'moderate'
-                  ? 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29] font-medium'
-                  : ancCategory === 'mild'
-                  ? 'bg-[#f6ecd6] border-[#e6d5ad] text-[#724e10]'
-                  : 'bg-[#E9EEF3] border-[#D5DEE7] text-[#0F1C2E]'
-              }`}>
-                {ancAction}
-              </p>
-              <div className="text-[11px] text-[#566A77] flex items-center gap-2 pt-1">
-                <Info className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
-                <span>
-                  Klozapin başlanırken bazal ANC ≥ 1500 /mcL (BEN için ≥ 1000) olmalıdır. İlk 6 ay her hafta tam kan sayımı zorunludur.
-                </span>
+              <div className="md:col-span-8 p-4 bg-white border border-[#D5DEE7] rounded-xl space-y-2 text-xs">
+                <span className="font-mono font-bold text-[#1B2A41] uppercase block">İzlem ve Düzenleyici Çerçeve:</span>
+                <p className="leading-relaxed bg-[#F7F8F6] p-3 border border-[#D5DEE7] rounded-lg text-[#0F1C2E]">{ancAction}</p>
+                <div className="text-[11px] text-[#566A77] flex items-start gap-2 pt-1">
+                  <Info className="w-3.5 h-3.5 text-[#1B2A41] shrink-0 mt-0.5" />
+                  <span>
+                    ABD FDA, 13 Haziran 2025 tarihinde merkezi Clozapine REMS programını kaldırmıştır; ancak ciddi nötropeni riski nedeniyle düzenli ANC (tam kan sayımı) takibi ve reçeteleyen hekim izlemi klinik gerekliliğini sürdürmektedir.
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       )}
 
-      {/* ====================================================
-          2. ANTICHOLINERGIC BURDEN (ACB / ARS)
-          ==================================================== */}
+      {/* 2. ANTICHOLINERGIC BURDEN */}
       {activeSubCalc === 'acb' && (
         <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DEE7] pb-3.5">
             <div>
               <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#1B2A41]" />
-                <span>Antikolinerjik Bilişsel Yük Ölçeği (ACB / ARS Score)</span>
+                <span>Antikolinerjik Bilişsel Yük Ölçeği (ACB Scale — Boustani ve ark. 2008/2012 Uyarlaması)</span>
               </h3>
               <p className="text-xs text-[#566A77] mt-0.5">
-                Kümülatif antikolinerjik yük; yaşlılarda deliryum, düşme, kognitif gerileme ve demans riskini doğrudan artırır.
+                Farklı antikolinerjik yük ölçekleri (ACB, ARS, DBI) bazı ilaçları farklı puanlayabilir; yüksek toplam yük yaşlılarda bilişsel yan etki, düşme ve deliryum riskiyle ilişkilidir.
               </p>
             </div>
             <div className="text-right">
-              <span className="text-xs font-mono text-[#566A77] block">Kümülatif ACB Puanı:</span>
+              <span className="text-xs font-mono text-[#566A77] block">Toplam ACB Puanı:</span>
               <span className="text-2xl font-bold font-mono tabular-nums text-[#0F1C2E]">{totalAcbScore} Puan</span>
             </div>
           </div>
 
-          {/* Severity Banner */}
-          <div className={`p-4 border text-xs rounded-xl flex items-center justify-between gap-3 ${
-            totalAcbScore >= 3
-              ? 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29]'
-              : totalAcbScore >= 1
-              ? 'bg-[#f6ecd6] border-[#e6d5ad] text-[#724e10]'
-              : 'bg-[#E9EEF3] border-[#c6ded0] text-[#1B2A41]'
+          <div className={`p-4 border text-xs rounded-xl ${
+            totalAcbScore >= 3 ? 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29]' : totalAcbScore >= 1 ? 'bg-[#f6ecd6] border-[#e6d5ad] text-[#724e10]' : 'bg-[#E9EEF3] border-[#D5DEE7] text-[#1B2A41]'
           }`}>
-            <div>
-              <span className="font-mono uppercase font-bold block">
-                {totalAcbScore >= 3 ? 'YÜKSEK ANTİKOLİNERJİK YÜK (Skor ≥ 3)' :
-                 totalAcbScore >= 1 ? 'DÜŞÜK-ORTA ANTİKOLİNERJİK YÜK (Skor 1-2)' :
-                 'MİNİMAL / ANTİKOLİNERJİK YÜK YOK (Skor 0)'}
-              </span>
-              <p className="text-[11px] font-normal mt-0.5 opacity-90">
-                {totalAcbScore >= 3
-                  ? 'Her 1 puanlık artış demans gelişme riskini %10, deliryum sıklığını %50 artırır. İlaç depreskripsiyonu (doz azaltma/değiştirme) acilen planlanmalıdır.'
-                  : totalAcbScore >= 1
-                  ? 'Hafif kognitif yavaşlama, ağız kuruluğu, kabızlık ve idrar retansiyonu riski. Yeni antikolinerjik ajan eklenmesinden kaçınılmalıdır.'
-                  : 'Hastanın reçetesinde anlamlı antikolinerjik yük oluşturan ilaç saptanmadı.'}
-              </p>
-            </div>
+            <span className="font-mono uppercase font-bold block">
+              {totalAcbScore >= 3 ? 'YÜKSEK ANTİKOLİNERJİK YÜK (Skor >= 3)' : totalAcbScore >= 1 ? 'DÜŞÜK-ORTA ANTİKOLİNERJİK YÜK (Skor 1–2)' : 'MİNİMAL / SEÇİLEN İLAÇ YOK'}
+            </span>
+            <p className="text-[11px] mt-1">
+              {totalAcbScore >= 3
+                ? 'Kümülatif ACB >= 3 özellikle yaşlı ve kırılgan hastalarda konfüzyon, deliryum, ağız kuruluğu, kabızlık, idrar retansiyonu ve düşme riskini artırır. İlaçların psikiyatrik endikasyonu ve risk-fayda dengesi hekim tarafından gözden geçirilmelidir; antipsikotik veya diğer ilaçlar aniden kendiliğinden kesilmemelidir.'
+                : totalAcbScore >= 1
+                ? 'Hafif-orta antikolinerjik yük; ek antikolinerjik ajan eklenirken dikkatli olunmalıdır.'
+                : 'Seçilen ajanlarda belirgin ACB yükü görülmedi.'}
+            </p>
           </div>
 
-          {/* Drug Selection Pills by Score */}
-          <div className="space-y-4">
-            <div>
+          {[3, 2, 1].map((scoreVal) => (
+            <div key={scoreVal}>
               <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase block mb-2">
-                3 Puanlık İlaçlar (Şiddetli Antikolinerjik):
+                {scoreVal} Puanlık İlaçlar:
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {ACB_DRUGS.filter(d => d.score === 3).map(drug => {
+                {ACB_DRUGS.filter(d => d.score === scoreVal).map(drug => {
                   const isSelected = selectedAcbDrugs.includes(drug.name);
                   return (
                     <button
@@ -492,9 +447,7 @@ export const NeuropsychCalculators: React.FC = () => {
                       type="button"
                       onClick={() => toggleAcbDrug(drug.name)}
                       className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                          : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]'
+                        isSelected ? 'bg-[#1B2A41] text-white border-[#1B2A41]' : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:bg-[#E9EEF3]'
                       }`}
                     >
                       <span>{drug.name}</span>
@@ -504,107 +457,52 @@ export const NeuropsychCalculators: React.FC = () => {
                 })}
               </div>
             </div>
-
-            <div>
-              <span className="text-xs font-mono font-bold text-[#3B4E5C] uppercase block mb-2">
-                2 Puanlık İlaçlar (Orta Düzey Antikolinerjik):
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {ACB_DRUGS.filter(d => d.score === 2).map(drug => {
-                  const isSelected = selectedAcbDrugs.includes(drug.name);
-                  return (
-                    <button
-                      key={drug.name}
-                      type="button"
-                      onClick={() => toggleAcbDrug(drug.name)}
-                      className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                          : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]'
-                      }`}
-                    >
-                      <span>{drug.name}</span>
-                      <span className="text-[10px] ml-1 opacity-75">({drug.category})</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <span className="text-xs font-mono font-bold text-[#566A77] uppercase block mb-2">
-                1 Puanlık İlaçlar (Düşük Antikolinerjik):
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {ACB_DRUGS.filter(d => d.score === 1).map(drug => {
-                  const isSelected = selectedAcbDrugs.includes(drug.name);
-                  return (
-                    <button
-                      key={drug.name}
-                      type="button"
-                      onClick={() => toggleAcbDrug(drug.name)}
-                      className={`px-2.5 py-1.5 text-xs font-semibold border rounded-lg transition-colors cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                          : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]'
-                      }`}
-                    >
-                      <span>{drug.name}</span>
-                      <span className="text-[10px] ml-1 opacity-75">({drug.category})</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+          ))}
+          <p className="text-[11px] text-[#566A77]">*Antikolinerjik antiparkinson ajanlar klasik yüksek potent muskarinik blokörler olup ACB=3 grubuna karşılık gelir; bazı listelerde ARS üzerinden de 3 puan alır.</p>
         </div>
       )}
 
-      {/* ====================================================
-          3. NMS VS SEROTONIN SYNDROME (HUNTER & LEVENSON)
-          ==================================================== */}
+      {/* 3. NMS VS SEROTONIN */}
       {activeSubCalc === 'nms_hunter' && (
         <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
           <div className="border-b border-[#D5DEE7] pb-3.5">
             <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
               <Zap className="w-4 h-4 text-[#1B2A41]" />
-              <span>Nöroleptik Malign Sendrom (NMS) vs Serotonin Sendromu Ayırıcı Tanısı</span>
+              <span>NMS (Levenson) vs Serotonin Toksisitesi (Hunter Kriterleri)</span>
             </h3>
             <p className="text-xs text-[#566A77] mt-0.5">
-              Hunter Toksisite Kriterleri (Serotonin Sendromu için %84 duyarlık, %97 özgüllük) ve Levenson Kriterleri (NMS).
+              Her iki tablo da hayatı tehdit eden tıbbi acillerdir; ölçek kriterleri tanıyı tek başına dışlamaz ve malign katatoni, MSS enfeksiyonu, sepsis, antikolinerjik sendrom veya madde toksisiteleriyle ayırıcı tanı gerektirir.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Hunter Criteria (Serotonin Syndrome) */}
+            {/* Hunter */}
             <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-3">
               <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2">
-                <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase">
-                  Hunter Serotonin Sendromu Kriterleri
-                </span>
+                <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase">Hunter Serotonin Toksisitesi</span>
                 <span className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded border ${
-                  isHunterPositive ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' : 'bg-[#F7F8F6] text-[#566A77] border-[#D5DEE7]'
+                  isHunterPositive ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' : 'bg-white text-[#566A77] border-[#D5DEE7]'
                 }`}>
-                  {isHunterPositive ? 'POZİTİF (Serotonerjik Toksisite)' : 'Negatif'}
+                  {!serotonergicExposure ? 'Ön Koşul Bekleniyor' : isHunterPositive ? 'KRİTER POZİTİF' : 'Kriter Karşılanmadı'}
                 </span>
               </div>
 
+              <label className="flex items-center gap-2 p-2.5 bg-[#f6ecd6] border border-[#e6d5ad] rounded-lg cursor-pointer select-none text-xs">
+                <input type="checkbox" checked={serotonergicExposure} onChange={(e) => setSerotonergicExposure(e.target.checked)} className="w-4 h-4 accent-[#1B2A41]" />
+                <span className="text-[#0F1C2E] font-bold">Zorunlu Ön Koşul: Bilinen serotonerjik ilaç/ajan maruziyeti mevcut</span>
+              </label>
+
               <div className="space-y-2 text-xs">
                 {[
-                  { label: 'Spontan Klonus (Kendiliğinden ayak bileği/patella ritmik atımı)', val: spontaneousClonus, set: setSpontaneousClonus },
-                  { label: 'İndüklenebilir Klonus (Dorsifleksiyon ile tetiklenen klonus)', val: inducibleClonus, set: setInducibleClonus },
-                  { label: 'Oküler Klonus (İstemsiz ritmik göz hareketleri)', val: ocularClonus, set: setOcularClonus },
-                  { label: 'Ajitasyon veya Diaforez (Aşırı terleme)', val: agitationOrDiaphoresis, set: setAgitationOrDiaphoresis },
-                  { label: 'Tremor + Canlı Refleksler (Hiperrefleksi)', val: tremorPlusHyperreflexia, set: setTremorPlusHyperreflexia },
-                  { label: 'Hipertoni + Ateş > 38°C', val: hypertoniaPlusFever, set: setHypertoniaPlusFever }
+                  { label: 'Spontan klonus', val: spontaneousClonus, set: setSpontaneousClonus },
+                  { label: 'İndüklenebilir klonus', val: inducibleClonus, set: setInducibleClonus },
+                  { label: 'Oküler klonus', val: ocularClonus, set: setOcularClonus },
+                  { label: 'Ajitasyon veya diaforez (aşırı terleme)', val: agitationOrDiaphoresis, set: setAgitationOrDiaphoresis },
+                  { label: 'Tremor + hiperrefleksi', val: tremorPlusHyperreflexia, set: setTremorPlusHyperreflexia },
+                  { label: 'Hipertoni + ateş > 38°C', val: hypertoniaPlusFever, set: setHypertoniaPlusFever }
                 ].map((item, idx) => (
-                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 rounded-lg cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={item.val}
-                      onChange={(e) => item.set(e.target.checked)}
-                      className="w-4 h-4 accent-[#1B2A41] rounded"
-                    />
+                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] rounded-lg cursor-pointer select-none">
+                    <input type="checkbox" checked={item.val} onChange={(e) => item.set(e.target.checked)} className="w-4 h-4 accent-[#1B2A41]" />
                     <span className="text-[#0F1C2E]">{item.label}</span>
                   </label>
                 ))}
@@ -612,232 +510,176 @@ export const NeuropsychCalculators: React.FC = () => {
 
               {isHunterPositive && (
                 <div className="p-3.5 bg-[#fdf3f2] border border-[#ebcbc8] text-xs text-[#8c2d29] rounded-xl space-y-1">
-                  <strong className="text-[#8c2d29] block font-mono">SEROTONİN SENDROMU PROTOKOLÜ:</strong>
-                  <p>1. Tüm serotonerjik ilaçları (SSRI, SNRI, Triptan, Tramadol, Linezolid) derhal kesin.</p>
-                  <p>2. IV hidrasyon ve sedasyon için Benzodiazepin (Lorazepam 1-2 mg IV).</p>
-                  <p>3. Orta-Ağır vakada 5-HT2A antagonisti <strong>Siproheptadin (Cyproheptadine 12 mg yükleme, ardından 2 saatte bir 2 mg)</strong>.</p>
+                  <strong className="block font-mono">ACİL HASTANE / TOKSİKOLOJİ YÖNETİMİ GEREKTİRİR:</strong>
+                  <p>1. Şüpheli serotonerjik ajanların kesilmesi ve acil tıbbi destek (soğutma, hidrasyon, hava yolu).</p>
+                  <p>2. Benzodiazepin veya ağır olgularda siproheptadin gibi farmakolojik tedaviler yalnızca acil/yoğun bakım hekimi tarafından uygulanır.</p>
                 </div>
               )}
             </div>
 
-            {/* Levenson NMS Criteria */}
+            {/* Levenson NMS */}
             <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-3">
               <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2">
-                <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase">
-                  Levenson NMS (Nöroleptik Malign) Kriterleri
-                </span>
+                <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase">Levenson NMS Kriterleri</span>
                 <span className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded border ${
-                  isNmsProbable ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' : 'bg-[#F7F8F6] text-[#566A77] border-[#D5DEE7]'
+                  isNmsProbable ? 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]' : 'bg-white text-[#566A77] border-[#D5DEE7]'
                 }`}>
-                  {isNmsProbable ? 'POZİTİF (NMS Olasılığı Yüksek)' : 'Negatif'}
+                  {isNmsProbable ? 'OLASI NMS' : 'Negatif (Dışlamaz!)'}
                 </span>
               </div>
 
               <div className="space-y-2 text-xs">
-                <span className="text-[10px] font-mono text-[#566A77] uppercase font-bold block">Majör Kriterler:</span>
+                <span className="text-[10px] font-mono text-[#566A77] uppercase font-bold block">Majör Kriterler (3 Majör veya 2 Majör + 2 Minör):</span>
                 {[
-                  { label: 'Kurşun Boru Rijiditesi (Lead-pipe generalized rigidity)', val: leadPipeRigidity, set: setLeadPipeRigidity },
-                  { label: 'Hipertermi / Yüksek Ateş (> 38.5°C)', val: highFever, set: setHighFever },
-                  { label: 'Serum Kreatin Kinaz (CK) Yüksekliği (> 1000 IU/L)', val: elevatedCpk, set: setElevatedCpk }
+                  { label: 'Kurşun boru rijiditesi', val: leadPipeRigidity, set: setLeadPipeRigidity },
+                  { label: 'Ateş (> 38.5°C)', val: highFever, set: setHighFever },
+                  { label: 'Serum CK yüksekliği', val: elevatedCpk, set: setElevatedCpk }
                 ].map((item, idx) => (
-                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 rounded-lg cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={item.val}
-                      onChange={(e) => item.set(e.target.checked)}
-                      className="w-4 h-4 accent-[#1B2A41] rounded"
-                    />
+                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] rounded-lg cursor-pointer select-none">
+                    <input type="checkbox" checked={item.val} onChange={(e) => item.set(e.target.checked)} className="w-4 h-4 accent-[#1B2A41]" />
                     <span className="text-[#0F1C2E] font-medium">{item.label}</span>
                   </label>
                 ))}
 
                 <span className="text-[10px] font-mono text-[#566A77] uppercase font-bold block pt-1">Minör Kriterler:</span>
                 {[
-                  { label: 'Otonomik İnstabilite (Taşikardi / Labil Kan Basıncı / Terleme)', val: autonomicInstability, set: setAutonomicInstability },
-                  { label: 'Bilinç Bozukluğu / Konfüzyon / Stupor', val: alteredMentalState, set: setAlteredMentalState },
-                  { label: 'Lökositoz (WBC > 12.000 /mcL)', val: leukocytosis, set: setLeukocytosis }
+                  { label: 'Otonomik instabilite (taşikardi, labil KB, terleme)', val: autonomicInstability, set: setAutonomicInstability },
+                  { label: 'Bilinç değişikliği / konfüzyon', val: alteredMentalState, set: setAlteredMentalState },
+                  { label: 'Lökositoz', val: leukocytosis, set: setLeukocytosis }
                 ].map((item, idx) => (
-                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 rounded-lg cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={item.val}
-                      onChange={(e) => item.set(e.target.checked)}
-                      className="w-4 h-4 accent-[#1B2A41] rounded"
-                    />
+                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white border border-[#D5DEE7] rounded-lg cursor-pointer select-none">
+                    <input type="checkbox" checked={item.val} onChange={(e) => item.set(e.target.checked)} className="w-4 h-4 accent-[#1B2A41]" />
                     <span className="text-[#3B4E5C]">{item.label}</span>
                   </label>
                 ))}
               </div>
 
-              {isNmsProbable && (
-                <div className="p-3.5 bg-[#fdf3f2] border border-[#ebcbc8] text-xs text-[#8c2d29] rounded-xl space-y-1">
-                  <strong className="text-[#8c2d29] block font-mono">NMS ACİL MÜDAHALE PROTOKOLÜ:</strong>
-                  <p>1. Tüm dopamin blokerlerini (antipsikotikler, metoklopramid) acilen durdurun.</p>
-                  <p>2. Yoğun bakım takibi, agresif hidrasyon ve rhabdomiyoliz için idrar alkalinizasyonu.</p>
-                  <p>3. Dopamin agonisti <strong>Bromokriptin (2.5 - 10 mg TID)</strong> veya <strong>Dantrolen (1-2.5 mg/kg IV)</strong>.</p>
-                </div>
-              )}
+              <div className="p-3 bg-white border border-[#D5DEE7] rounded-xl text-[11px] text-[#3B4E5C] leading-relaxed">
+                <strong>Önemli Klinik Not:</strong> Negatif Levenson skoru NMS&apos;yi kesinlikle dışlamaz (özellikle ikinci kuşak antipsikotiklerde atipik/afebril formlar görülebilir). Şüphede dopamin blokerleri bekletilip acil hastane değerlendirmesi ve CK/renal/enfeksiyon ayırıcı tanısı yapılmalıdır.
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* ====================================================
-          4. HYPONATREMIA & SIADH (SSRI/CARBAMAZEPINE)
-          ==================================================== */}
+      {/* 4. HYPONATREMIA */}
       {activeSubCalc === 'hyponatremia' && (
         <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
           <div className="border-b border-[#D5DEE7] pb-3.5">
             <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
               <Droplets className="w-4 h-4 text-[#1B2A41]" />
-              <span>Psikotrop Kaynaklı Hiponatremi / SIADH ve Güvenli Düzeltme Hızı</span>
+              <span>Psikotrop İlişkili Hiponatremi — Glukoz Düzeltmesi ve ODS Güvenlik Sınırları</span>
             </h3>
             <p className="text-xs text-[#566A77] mt-0.5">
-              SSRI, SNRI, Karbamazepin ve Okskarbazepin kullanan yaşlı hastalarda santral pontin miyelinolizisi (ODS) önlemek için 24 saatlik güvenli sodyum artış limiti.
+              Akut ciddi nörolojik acil (nöbet, koma) ile kronik/süresi belirsiz hiponatremi farklı hız kurallarına tabidir. Serum potasyumu, hacim durumu (övolemik/hipovolemik/hipervolemik), idrar osmolalitesi ve idrar sodyumu değerlendirilmeden otomatik sıvı/salin orderi verilemez.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-[#F7F8F6] p-4 border border-[#D5DEE7] rounded-xl">
             <div>
-              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Serum Sodyum (Na)</label>
-              <div className="flex items-center">
-                <input
-                  type="number"
-                  min="90"
-                  max="160"
-                  value={serumSodium}
-                  onChange={(e) => setSerumSodium(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
-                />
-                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">mEq/L</span>
-              </div>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Ölçülen Na (mEq/L)</label>
+              <input type="number" value={serumSodiumRaw} onChange={(e) => setSerumSodiumRaw(e.target.value)} className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg" />
             </div>
-
             <div>
-              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Serum Glukoz</label>
-              <div className="flex items-center">
-                <input
-                  type="number"
-                  min="40"
-                  max="1000"
-                  value={serumGlucose}
-                  onChange={(e) => setSerumGlucose(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
-                />
-                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">mg/dL</span>
-              </div>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Glukoz (mg/dL)</label>
+              <input type="number" value={serumGlucoseRaw} onChange={(e) => setSerumGlucoseRaw(e.target.value)} className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg" />
             </div>
-
             <div>
-              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Vücut Ağırlığı</label>
-              <div className="flex items-center">
-                <input
-                  type="number"
-                  min="30"
-                  max="200"
-                  value={patientWeight}
-                  onChange={(e) => setPatientWeight(parseFloat(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-xs focus:outline-none focus:border-[#1B2A41] rounded-l-lg"
-                />
-                <span className="px-2.5 py-2 bg-[#E9EEF3] border-y border-r border-[#D5DEE7] text-[#566A77] font-mono text-[11px] rounded-r-lg">kg</span>
-              </div>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Ağırlık (kg)</label>
+              <input type="number" value={patientWeightRaw} onChange={(e) => setPatientWeightRaw(e.target.value)} className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-xs rounded-lg" />
             </div>
-
             <div>
-              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Demografi</label>
-              <div className="grid grid-cols-2 gap-1.5">
-                <select
-                  value={patientSex}
-                  onChange={(e) => setPatientSex(e.target.value as any)}
-                  className="px-2 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] text-xs font-semibold focus:outline-none focus:border-[#1B2A41] rounded-lg"
-                >
-                  <option value="male">Erkek</option>
-                  <option value="female">Kadın</option>
-                </select>
-                <select
-                  value={patientAgeGroup}
-                  onChange={(e) => setPatientAgeGroup(e.target.value as any)}
-                  className="px-2 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] text-xs font-semibold focus:outline-none focus:border-[#1B2A41] rounded-lg"
-                >
-                  <option value="elderly">Yaşlı (≥65)</option>
-                  <option value="adult">Genç / Yetişkin</option>
-                </select>
-              </div>
+              <label className="block text-[11px] font-mono text-[#566A77] uppercase font-bold mb-1">Klinik Senaryo</label>
+              <select value={hyponatremiaTiming} onChange={(e) => setHyponatremiaTiming(e.target.value as any)} className="w-full px-2.5 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] text-xs font-semibold rounded-lg">
+                <option value="chronic_unknown">Kronik / Süresi Belirsiz (&gt;48s)</option>
+                <option value="acute_severe">Akut Ağır Semptomatik Acil (Nöbet/Koma)</option>
+              </select>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl text-center space-y-1">
-              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Düzeltilmiş Sodyum</span>
-              <div className="text-3xl font-bold font-mono tabular-nums text-[#0F1C2E]">
-                {correctedSodium} <span className="text-sm font-normal text-[#566A77]">mEq/L</span>
-              </div>
-              <span className={`text-xs font-bold ${
-                correctedSodium < 125 ? 'text-[#8c2d29]' : correctedSodium < 130 ? 'text-[#724e10]' : 'text-[#1B2A41]'
-              }`}>
-                {correctedSodium < 120 ? 'Ağır / Kritik Hiponatremi' :
-                 correctedSodium < 125 ? 'Orta-Ağır Hiponatremi' :
-                 correctedSodium < 135 ? 'Hafif Hiponatremi' : 'Normal Sodyum'}
-              </span>
-            </div>
-
-            <div className="p-4 bg-white border border-[#D5DEE7] rounded-xl text-center space-y-1">
-              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Tahmini Serbest Su Fazlalığı</span>
-              <div className="text-3xl font-bold font-mono tabular-nums text-[#0F1C2E]">
-                {freeWaterExcessLiters} <span className="text-sm font-normal text-[#566A77]">Litre</span>
-              </div>
-              <span className="text-xs text-[#566A77]">Toplam Vücut Suyu: {totalBodyWater} L</span>
-            </div>
-
-            <div className="p-4 bg-[#f6ecd6] border border-[#e6d5ad] text-[#724e10] rounded-xl space-y-1">
-              <span className="text-xs font-mono font-bold uppercase block">
-                24 Saatlik Maksimum Güvenli Düzeltme:
-              </span>
-              <div className="text-2xl font-bold font-mono tabular-nums text-[#724e10]">
-                En fazla {max24hCorrectionMeq} mEq/L / 24 saat
-              </div>
-              <p className="text-[11px] text-[#724e10] leading-snug">
-                Hedef: {Math.min(130, correctedSodium + max24hCorrectionMeq)} mEq/L'yi geçmemelidir! Hızlı düzeltme <strong>Santral Pontin Miyelinolizis</strong> ile sonuçlanır.
-              </p>
-            </div>
+          <div className="flex flex-wrap gap-3 text-xs">
+            <select value={patientSex} onChange={(e) => setPatientSex(e.target.value as any)} className="px-3 py-1.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg">
+              <option value="male">Erkek (TBW)</option>
+              <option value="female">Kadın (TBW)</option>
+            </select>
+            <select value={patientAgeGroup} onChange={(e) => setPatientAgeGroup(e.target.value as any)} className="px-3 py-1.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg">
+              <option value="elderly">Yaşlı (&gt;=65)</option>
+              <option value="adult">Erişkin (&lt;65)</option>
+            </select>
           </div>
+
+          {hypoError || correctedNaKatz === null ? (
+            <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] rounded-xl text-xs text-[#8c2d29]">{hypoError}</div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-1">
+                <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Glukoza Göre Düzeltilmiş Na</span>
+                <div className="text-2xl font-bold font-mono text-[#0F1C2E]">
+                  Katz (1.6): {correctedNaKatz} mEq/L
+                </div>
+                {serumGlucose !== null && serumGlucose > 400 && (
+                  <div className="text-xs font-mono font-bold text-[#724e10]">
+                    Hillier (2.4; &gt;400 mg/dL): {correctedNaHillier} mEq/L
+                  </div>
+                )}
+                <p className="text-[11px] text-[#3B4E5C]">Tahmini TBW: {totalBodyWater} L</p>
+              </div>
+
+              <div className="md:col-span-2 p-4 bg-[#f6ecd6] border border-[#e6d5ad] text-[#724e10] rounded-xl space-y-1.5 text-xs">
+                <strong className="font-mono uppercase block text-[#0F1C2E]">
+                  {hyponatremiaTiming === 'acute_severe'
+                    ? 'Akut Şiddetli Nörolojik Semptomatik Hiponatremi:'
+                    : 'Kronik / Süresi Belirsiz Hiponatremi — ODS Koruma Sınırı:'}
+                </strong>
+                {hyponatremiaTiming === 'acute_severe' ? (
+                  <p className="leading-relaxed">
+                    Nöbet, bilinç kapanması veya ciddi nörolojik bulgu varsa hastane acil/yoğun bakım ekibi tarafından erken dönemde 4–6 mEq/L hedefleyen kontrollü acil müdahale protokolü gerekebilir; yine de toplam 24 saatlik artış sınırı aşılıp ODS riski oluşturulmamalıdır.
+                  </p>
+                ) : (
+                  <p className="leading-relaxed">
+                    Kronik veya başlangıç zamanı bilinmeyen hiponatremide 24 saatte genellikle <strong>4–6 mEq/L hedef (genel üst sınır &lt;= 8 mEq/L; alkol/malnütrisyon/hipokalemi/ileri karaciğer hastalığı varsa &lt;= 6 mEq/L)</strong> uygulanır. İlaç ve sıvı tedavisi hacim durumu ve potasyum düzeyine göre hastane/hekimce düzenlenir.
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      {/* ====================================================
-          5. AIMS TARDIVE DYSKINESIA CALCULATOR
-          ==================================================== */}
+      {/* 5. AIMS */}
       {activeSubCalc === 'aims' && (
         <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5DEE7] pb-3.5">
             <div>
               <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
                 <Activity className="w-4 h-4 text-[#1B2A41]" />
-                <span>AIMS (Abnormal Involuntary Movement Scale) Tardif Diskinezi Hesaplayıcı</span>
+                <span>AIMS Tardif Diskinezi Tarama — Yalnızca İlk 7 Motor Madde (1–7)</span>
               </h3>
               <p className="text-xs text-[#566A77] mt-0.5">
-                Kriter: En az 2 alanda 2 (Hafif) puan VEYA en az 1 alanda 3 (Orta) veya 4 (Ağır) puan pozitif kabul edilir.
+                Not: Tam 12 maddelik AIMS ölçeğinin Madde 8–10 (global/sıkıntı) ve Madde 11–12 (diş/protez durumu) bu araçta yer almaz; yalnızca ilk 7 vücut bölgesi motor puanı hesaplanır.
               </p>
             </div>
             <div className="text-right">
-              <span className="text-xs font-mono text-[#566A77] block">Toplam AIMS:</span>
-              <span className="text-2xl font-bold font-mono tabular-nums text-[#0F1C2E]">{totalAimsScore} / 28</span>
+              <span className="text-xs font-mono text-[#566A77] block">Motor Toplam (1–7):</span>
+              <span className="text-2xl font-bold font-mono tabular-nums text-[#0F1C2E]">{totalAimsMotorScore} / 28</span>
             </div>
           </div>
 
-          <div className={`p-3.5 border rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
-            isAimsPositive ? 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29] font-semibold' : 'bg-[#E9EEF3] border-[#c6ded0] text-[#1B2A41]'
+          <div className={`p-3.5 border rounded-xl text-xs space-y-1 ${
+            isAimsMovementCriteriaMet ? 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29]' : 'bg-[#E9EEF3] border-[#D5DEE7] text-[#1B2A41]'
           }`}>
-            <span>
-              {isAimsPositive ? 'POZİTİF TARDİF DİSKİNEZİ KRİTERİ KARŞILANDI' : 'Tardif Diskinezi Kriteri Negatif'}
+            <span className="font-bold block">
+              {isAimsMovementCriteriaMet
+                ? 'Schooler-Kane Hareket Şiddeti Eşiği Karşılandı (>=2 alanda >=2 VEYA >=1 alanda >=3)'
+                : 'Schooler-Kane Hareket Şiddeti Eşiği Karşılanmadı'}
             </span>
-            <span className="text-[11px] font-normal opacity-90">
-              {isAimsPositive ? 'VMAT2 inhibitörü (Valbenazin/Deutetrabenazin) veya Klozapin geçişi değerlendirilmelidir.' : 'Rutin 6 aylık AIMS taramasına devam ediniz.'}
+            <span className="text-[11px] block leading-relaxed">
+              Kesin Tardif Diskinezi tanısı için en az 3 ay (yaşlılarda 1 ay) dopamin reseptör blokörü maruziyeti, kalıcılık ve Huntington, Wilson, akatizi veya diş/protez sorunlarının klinik dışlanması şarttır; tedavi değişikliği yalnızca hekimce kararlaştırılır.
             </span>
           </div>
 
           <div className="space-y-2.5">
-            {AIMS_ITEMS.map((itemText, idx) => (
+            {AIMS_MOTOR_ITEMS.map((itemText, idx) => (
               <div key={idx} className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span className="text-xs text-[#0F1C2E] font-medium">{itemText}</span>
                 <div className="flex items-center gap-1 shrink-0">
@@ -846,10 +688,8 @@ export const NeuropsychCalculators: React.FC = () => {
                       key={scoreVal}
                       type="button"
                       onClick={() => handleAimsChange(idx, scoreVal)}
-                      className={`w-9 h-8 text-xs font-mono tabular-nums font-bold border rounded-lg transition-colors cursor-pointer ${
-                        aimsScores[idx] === scoreVal
-                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                          : 'bg-[#F7F8F6] border-[#D5DEE7] text-[#0F1C2E] hover:bg-[#E9EEF3] hover:border-[#1B2A41]/40'
+                      className={`w-9 h-8 text-xs font-mono font-bold border rounded-lg transition-colors cursor-pointer ${
+                        aimsScores[idx] === scoreVal ? 'bg-[#1B2A41] text-white border-[#1B2A41]' : 'bg-white border-[#D5DEE7] text-[#0F1C2E] hover:bg-[#E9EEF3]'
                       }`}
                     >
                       {scoreVal}
@@ -862,52 +702,42 @@ export const NeuropsychCalculators: React.FC = () => {
         </div>
       )}
 
-      {/* ====================================================
-          6. MOCA TO MMSE CONVERSION
-          ==================================================== */}
+      {/* 6. MOCA -> ESTIMATED MMSE */}
       {activeSubCalc === 'moca_mmse' && (
         <div className="bg-white border border-[#D5DEE7] p-5 space-y-5 rounded-2xl">
           <div className="border-b border-[#D5DEE7] pb-3.5">
             <h3 className="text-base sm:text-lg font-semibold text-[#0F1C2E] font-serif flex items-center gap-2">
               <Brain className="w-4 h-4 text-[#1B2A41]" />
-              <span>MoCA ↔ MMSE Kognitif Eşdeğerlik Dönüşümü &amp; Demans Evreleme</span>
+              <span>MoCA → Tahmini MMSE İstatistiksel Dönüşüm Kestirimi</span>
             </h3>
             <p className="text-xs text-[#566A77] mt-0.5">
-              Lawton &amp; Monsch formülü üzerinden Montreal Cognitive Assessment (MoCA) puanını Mini-Mental Test (MMSE) eşdeğerine dönüştürür.
+              İstatistiksel regresyon tahmini olup gerçek uygulanmış bir MMSE puanının yerine geçmez; dönüşüm tabloları popülasyona ve eğitim düzeyine göre farklılık gösterir.
             </p>
           </div>
 
+          {mocaError || estimatedMmse === null ? (
+            <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] rounded-xl text-xs text-[#8c2d29]">{mocaError}</div>
+          ) : null}
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
             <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-2">
-              <label className="block text-xs font-mono text-[#566A77] uppercase font-bold">
-                MoCA Puanı (0 - 30)
-              </label>
-              <input
-                type="number"
-                min="0"
-                max="30"
-                value={mocaInput}
-                onChange={(e) => setMocaInput(Math.min(30, Math.max(0, parseInt(e.target.value) || 0)))}
-                className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono tabular-nums text-lg font-bold focus:outline-none focus:border-[#1B2A41] rounded-lg"
-              />
-              <span className="text-[11px] text-[#566A77] block">Eğitim &lt; 12 yıl ise +1 puan eklenmelidir.</span>
+              <label className="block text-xs font-mono text-[#566A77] uppercase font-bold">MoCA Puanı (0–30)</label>
+              <input type="number" value={mocaRaw} onChange={(e) => setMocaRaw(e.target.value)} className="w-full px-3 py-2 bg-white border border-[#D5DEE7] text-[#0F1C2E] font-mono text-lg font-bold rounded-lg" />
+              <span className="text-[11px] text-[#566A77] block">Resmi MoCA uygulamasında &lt;=12 yıl eğitimde +1 puan eklenir (maks 30).</span>
             </div>
 
             <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl text-center flex flex-col justify-center space-y-1">
-              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Tahmini MMSE Eşdeğeri</span>
+              <span className="text-xs font-mono font-bold text-[#566A77] uppercase">Tahmini İstatistiksel MMSE</span>
               <div className="text-4xl font-bold font-mono tabular-nums text-[#1B2A41]">
-                {estimatedMmse} <span className="text-sm font-normal text-[#566A77]">/ 30</span>
+                ≈ {estimatedMmse ?? '—'} <span className="text-sm font-normal text-[#566A77]">/ 30</span>
               </div>
-              <span className="text-xs text-[#566A77] font-mono">Dönüşüm: Lawton &amp; Monsch</span>
+              <span className="text-[11px] text-[#566A77] font-mono">Gerçek uygulanmış test değildir</span>
             </div>
 
             <div className="p-4 bg-white border border-[#D5DEE7] rounded-xl space-y-1.5 flex flex-col justify-center">
-              <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase block">Bilişsel Evre:</span>
-              <div className="text-sm font-semibold text-[#0F1C2E] font-serif">
-                {cognitiveStage}
-              </div>
-              <p className="text-[11px] text-[#566A77] leading-relaxed">
-                {mocaInput < 26 ? 'Hafif bilişsel bozukluk şüphesinde MoCA, MMSE\'ye göre yönetici işlevler ve yürütücü dikkat alanında daha yüksek duyarlığa (%90 vs %18) sahiptir.' : 'Normal bilişsel performans.'}
+              <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase block">Klinik Yorum Notu:</span>
+              <p className="text-xs text-[#3B4E5C] leading-relaxed">
+                MoCA görsel-mekansal ve yürütücü işlevleri daha ayrıntılı taradığı için hafif bilişsel bozuklukta MMSE&apos;ye göre daha erken düşüş gösterebilir. Demans evrelemesi tek başına test puanıyla değil günlük yaşam işlevselliği ve uzman nöropsikiyatrik değerlendirmeyle yapılır.
               </p>
             </div>
           </div>

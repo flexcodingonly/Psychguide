@@ -724,8 +724,8 @@ export const MSE_DATA: MSEOptionGroup[] = [
       },
       {
         term: 'TMK 432 Alarmı (Koruma Amaçlı Özgürlüğün Kısıtlanması) (Puan 3)',
-        definition: 'Toplum için tehlike oluşturan ve başka türlü korunması sağlanamayan akıl hastalığı/bağımlılık tablosu.',
-        sampleSentence: 'Toplum ve kendisi için acil tehlike varlığı ve daha az kısıtlayıcı alternatif bulunmaması nedeniyle TMK 432 kapsamında ele alındı.',
+        definition: 'Toplum veya kendisi için ciddi tehlike oluşturan ve başka türlü korunması sağlanamayan akıl hastalığı/bağımlılık tablosunda Sulh Hukuk Mahkemesi kararıyla koruma amaçlı yerleştirme için tıbbi bildirim/değerlendirme gereksinimi.',
+        sampleSentence: 'Toplum ve kendisi için acil tehlike varlığı ve daha az kısıtlayıcı alternatif bulunmaması nedeniyle TMK 432 kapsamında hekim değerlendirmesi/bildirim süreci başlatılarak Sulh Hukuk Mahkemesi kararı için yönlendirildi.',
         anchorScore: 3
       }
     ]
@@ -768,9 +768,9 @@ export const TURKISH_MEDICOLEGAL_DATA: MedicolegalItem[] = [
   },
   {
     norm: 'TMK 432',
-    situation: 'Toplum için tehlike oluşturan, kişisel korunması başka türlü sağlanamayan akıl hastalığı/bağımlılık (Koruma Amaçlı Özgürlüğün Kısıtlanması).',
-    mseDocumentation: 'Tehlikelilik, alternatiflerin yetersizliği, kişisel korunma ihtiyacı, çevreye külfet.',
-    recommendedReportLanguage: 'Toplum ve kişinin korunması bakımından daha az kısıtlayıcı seçenekler yetersiz görünmektedir; TMK 432 yönünden değerlendirme gerekebilir.'
+    situation: 'Toplum için tehlike oluşturan, kişisel korunması başka türlü sağlanamayan akıl hastalığı/bağımlılık (Koruma Amaçlı Özgürlüğün Kısıtlanması — karar mercii Sulh Hukuk Mahkemesidir).',
+    mseDocumentation: 'Tehlikelilik, daha az kısıtlayıcı alternatiflerin yetersizliği, kişisel korunma ihtiyacı ve acil müdahale gerekçesi.',
+    recommendedReportLanguage: 'Toplum ve kişinin korunması bakımından daha az kısıtlayıcı seçenekler yetersiz görünmektedir; tıbbi kanaat raporu TMK 432 kapsamında yetkili Sulh Hukuk Mahkemesi değerlendirmesine sunulmak üzere düzenlenebilir.'
   },
   {
     norm: 'TCK 32',
@@ -1082,7 +1082,7 @@ export const MSE_RED_FLAGS_DATA = [
   {
     title: 'Görsel / Taktil Varsanı + Kaba Tremor + Otonomik Hiperaktivite',
     suspectedSyndrome: 'ALKOL YOKSUNLUĞU / DELİRYUM TREMENS',
-    immediateAction: 'CIWA-Ar skoru, parenteral Tiamin (B1) 100-500 mg (Glukozdan ÖNCE!), benzodiazepin protokolü (Diazepam/Lorazepam), tıbbi monitorizasyon, yatış.'
+    immediateAction: 'CIWA-Ar skoru, glukoz içeren sıvılardan ÖNCE parenteral Tiamin (B1) 100-500 mg (Wernicke ensefalopatisini önlemek için), benzodiazepin protokolü (Diazepam/Lorazepam), tıbbi monitorizasyon, yatış.'
   },
   {
     title: 'Bradipne + Miyozis + Bilinç Baskılanması (Klasik Triad)',
@@ -1097,7 +1097,7 @@ export const MSE_RED_FLAGS_DATA = [
   {
     title: 'Buyurucu Varsanı + Aktif İntihar/Öldürme Niyeti + Silaha/Araca Erişim',
     suspectedSyndrome: 'YÜKSEK AKUT İNTİHAR / ŞİDDET RİSKİ',
-    immediateAction: 'Hastayı asla yalnız bırakmama, tehlikeli eşyalardan arındırma, sürekli birebir gözlem (1:1 observation), acil yatış, adli/idari bildirim ve güvenlik protokolü.'
+    immediateAction: 'Hastayı asla yalnız bırakmama, tehlikeli eşyalardan arındırma, sürekli birebir gözlem (1:1 observation), acil yatış ve güvenlik protokolü; gerekirse TMK 432 kapsamında ilgili vesayet/yargı makamına tıbbi bildirim.'
   },
   {
     title: 'Yeni Nöbet / Fokal Nörolojik Defisit / Hızlı Bilişsel Çöküş',

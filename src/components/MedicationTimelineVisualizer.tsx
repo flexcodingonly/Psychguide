@@ -1,22 +1,15 @@
 import React, { useState } from 'react';
-import { 
-  Clock, 
-  Calendar, 
-  Sparkles, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Brain, 
-  Heart, 
-  ShieldCheck, 
-  Zap, 
-  Info, 
-  ChevronRight, 
-  HelpCircle,
+import {
+  Calendar,
+  AlertTriangle,
+  CheckCircle2,
+  Brain,
+  Heart,
+  ShieldCheck,
+  Info,
   Copy,
   Check,
-  Printer,
-  Smile,
-  ArrowRight
+  Sparkles
 } from 'lucide-react';
 
 interface TimelineStage {
@@ -29,84 +22,87 @@ interface TimelineStage {
   normalSideEffects: string[];
   goldenRule: string;
   reassurance: string;
-  iconColor: string;
 }
 
 const TIMELINE_STAGES: TimelineStage[] = [
   {
     id: 'week1',
     weekLabel: '1. Hafta (1 - 7. Gün)',
-    title: 'Biyolojik Adaptasyon & Reseptör Alışma Evresi',
-    subtitle: 'İlaç sinapslara ulaşır, beden yeni kimyasal dengeye alışmaya başlar.',
-    biologicalAction: 'İlaç sinaptik boşluktaki serotonin ve noradrenalin geri alım pompalarını hemen bloke eder. Ancak beynin post-sinaptik reseptörleri henüz bu artışa adapte olmamıştır (down-regulation henüz başlamadı). Bu nedenle duygudurumda henüz bir düzelme hissedilmez.',
+    title: 'İlk Adaptasyon & Tolerabilite Dönemi',
+    subtitle: 'Vücut ilaca alışmaya başlar; klinik yanıtın hemen başlamaması olağandır.',
+    biologicalAction:
+      'İlaç ilk günden itibaren reseptör ve taşıyıcı hedeflerine etki etmeye başlar; ancak antidepresan veya duygudurum yanıtına karşılık gelen hücresel ve sinaptik uyum süreçleri zaman alır. İlk günlerde kesin klinik düzelme hissedilmemesi beklenen bir durumdur.',
     expectedSymptoms: [
-      'Henüz depresyon veya anksiyete hafiflemiş hissettirmez (bu tamamen normaldir).',
-      'Zihinde hemen bir "sihirli değişim" olmaması ilacın işe yaramadığı anlamına gelmez.'
+      'İlk haftada belirgin ruh hali iyileşmesi henüz görülmeyebilir; bu ilacın işe yaramadığı anlamına gelmez.',
+      'Kişiden kişiye değişmekle birlikte uyku ve enerji yanıtı genellikle daha sonraki haftalarda belirginleşir.'
     ],
     normalSideEffects: [
-      'Hafif mide bulantısı veya midede kazınma (bağırsaklarımızda yoğun serotonin reseptörü vardır)',
-      'Hafif baş ağrısı veya başta ağırlık hissi',
-      'Hafif esneme, ağız kuruluğu veya sersemlik',
-      'İlk 3-4 gün hafif iç huzursuzluğu (anksiyetenin ilk günlerde hafif kıpırdanması doğaldır)'
+      'Hafif mide bulantısı veya hazımsızlık (mide-bağırsak kanalındaki serotonin reseptörlerinin uyarılmasına bağlı)',
+      'Hafif baş ağrısı veya başta dolgunluk hissi',
+      'Ağız kuruluğu, hafif uyuklama veya geçici huzursuzluk hissi'
     ],
-    goldenRule: 'Bu ilk haftadaki hafif yan etkiler ilacın çalıştığını gösterir ve en geç 7-10 gün içinde kendiliğinden geçer. İlacı ASLA bu evrede bırakmayın!',
-    reassurance: 'Mide bulantısını önlemek için ilacınızı tok karnına (tercihen kahvaltı sonrası) bir bardak dolusu su ile alınız.',
-    iconColor: 'text-amber-600'
+    goldenRule:
+      'Hekiminizle görüşmeden ilk haftadaki hafif ve geçici yan etkiler nedeniyle tedaviyi kendiliğinden sonlandırmayın; şiddetli veya alışılmadık bir bulgu olursa hekiminize danışın.',
+    reassurance:
+      'Mide hassasiyeti yaşıyorsanız ilacı hekiminizin önerdiği saatte ve uygun durumlarda tok karnına almanız rahatlatıcı olabilir.'
   },
   {
     id: 'week2_3',
     weekLabel: '2. - 3. Hafta (8 - 21. Gün)',
-    title: 'Nöroplastisite Başlangıcı & Bedenin Rahatlaması',
-    subtitle: 'Yan etkiler hızla kaybolur, uyku ve iştah ritmi toparlanmaya başlar.',
-    biologicalAction: 'Beyin hücrelerinde BDNF (Beyin Kaynaklı Nörotrofik Faktör) gen ekspresyonu artar. Nöronlar arasındaki yeni sinaptik bağlantılar (nöroplastisite) filizlenmeye başlar. Vücut ilaca tamamen alışmıştır.',
+    title: 'Uyumun Artması & Erken Bedensel Belirtilerin Yatışması',
+    subtitle: 'İlk günlere ait hafif yan etkiler çoğunlukla geriler; uyku ve işlevsellik belirtileri izlenir.',
+    biologicalAction:
+      'Merkezi sinir sisteminde reseptör duyarlılığı ve hücre içi sinyal yolakları yeni ilaç düzeyine uyum sağlar. Bu dönem genellikle bedensel adaptasyonun tamamlandığı ara evredir.',
     expectedSymptoms: [
-      'Gece uykuları daha düzenli ve dinlendirici hale gelmeye başlar.',
-      'İştahtaki aşırı tıkanma veya aşırı yeme dalgalanmaları dengelenir.',
-      'Sabahları yataktan kalkarken hissedilen kurşun gibi ağırlık hafifler.'
+      'Uyku düzeni, iştah veya sabah yorgunluğu gibi bedensel alanlarda erken toparlanma sinyalleri görülebilir.',
+      'Ruh hali tam olarak düzelmemiş olsa da günlük işlevsellikte kademeli değişim başlayabilir.'
     ],
     normalSideEffects: [
-      'İlk haftadaki bulantı ve baş ağrısı %80-90 oranında tamamen silinir.',
-      'Bazen canlı rüyalar görülebilir (derin REM uykusunun toparlandığına işarettir).'
+      'İlk haftadaki bulantı ve hafif baş ağrısı çoğu hastada ilk 1–2 hafta içinde belirgin biçimde hafifler veya kaybolur.',
+      'Canlı rüyalar veya hafif uyku ritmi değişiklikleri izlenebilir.'
     ],
-    goldenRule: 'Duygularınız henüz tam neşeli olmayabilir, ancak bedensel enerjiniz toparlanmaktadır. Bu evre iyileşmenin temel köprü evresidir.',
-    reassurance: 'Kendinize nazik davranın. Gün içinde 20 dakikalık hafif tempolu yürüyüşler nöroplastisiteyi iki katına çıkarır.',
-    iconColor: 'text-blue-600'
+    goldenRule:
+      'Erken dönemde yalnızca bedensel enerjinin artıp ruh halinin henüz toparlanmadığı günlerde iç sıkıntısı veya huzursuzluk fark ederseniz kontrol muayenenizi erkene alın.',
+    reassurance:
+      'Düzenli uyku saatleri ve günlük hafif yürüyüş gibi yaşam alışkanlıkları genel iyilik halini destekleyebilir.'
   },
   {
     id: 'week4_6',
     weekLabel: '4. - 6. Hafta (22 - 42. Gün)',
-    title: 'Klinik İyileşme (Terapötik Yanıt) & Zihinsel Berraklık',
-    subtitle: 'Karamsar sis perdesi dağılır, hayattan keyif alma hissi geri döner.',
-    biologicalAction: 'Prefrontal korteks ile amigdala (korku ve kriz merkezi) arasındaki iletişim güçlenir. Stres hormonu kortizol dengelenir. Hipokampustaki nöronal yenilenme belirginleşir.',
+    title: 'Klinik Yanıtın Değerlendirildiği Dönem',
+    subtitle: 'Birçok antidepresan ve anksiyete tedavisinde anlamlı klinik yanıt 4–6 hafta civarında belirginleşir.',
+    biologicalAction:
+      'Duygu düzenleme devrelerindeki hücresel uyum ve sinaptik yeniden düzenlenme süreçleri klinik olarak ölçülebilir belirti azalmasına dönüşebilir; yanıt hızı ilaca ve kişiye göre değişir.',
     expectedSymptoms: [
-      'Zihni sürekli meşgul eden felaket senaryoları ve takıntılı düşünceler susmaya başlar.',
-      'Eski hobilerinize ve sevdiklerinize karşı ilgi, merak ve istek yeniden uyanır.',
-      'Geleceğe dair umutsuzluk ve çaresizlik hissi yerini çözüm odaklı düşünceye bırakır.',
-      'Çevrenizdekiler "yüzüne renk geldi, daha canlı görünüyorsun" demeye başlar.'
+      'Zihinsel meşguliyet, kaygı yoğunluğu veya çökkünlük belirtilerinde kademeli hafifleme görülebilir.',
+      'Günlük aktivitelere, ilgi alanlarına ve sosyal iletişime dönüş başlayabilir.'
     ],
     normalSideEffects: [
-      'Yan etkiler neredeyse tamamen kaybolmuştur. Bazı hastalarda hafif cinsel istekte gecikme olabilir; bu durumu kontrol randevunuzda hekiminizle paylaşabilirsiniz.'
+      'Başlangıç yan etkilerinin çoğu gerilemiş olur. Devam eden cinsel yan etki, kilo değişimi veya sedasyon varsa hekim kontrolünde ele alınmalıdır.'
     ],
-    goldenRule: '4-6. haftanın sonunda hekiminizle kontrol randevunuza gidin. Dozun yeterli olup olmadığına birlikte karar verilir.',
-    reassurance: 'Tebrikler! Bilimsel tedavinin en zorlu ilk aşamasını sabırla aştınız ve beyniniz iyileşme sinyallerini kalıcı hale getiriyor.',
-    iconColor: 'text-[#1B2A41]'
+    goldenRule:
+      '4–6. hafta civarında hekiminizle yapılacak kontrol değerlendirmesiyle doz yeterliliği, tolerabilite ve yanıt derecesi gözden geçirilir.',
+    reassurance:
+      'Kısmi yanıt durumunda doz optimizasyonu veya farklı seçenekler hekiminiz tarafından bireysel olarak planlanır.'
   },
   {
     id: 'month2_6',
-    weekLabel: '2. - 6. Ay ve Sonrası (Koruma Evresi)',
-    title: 'Tam İyileşme (Remisyon) & Koruyucu Sağlamlaştırma',
-    subtitle: 'Nüksü önleme dönemi: Beynin nöronal haritasının kalıcı onarımı.',
-    biologicalAction: 'Sinaptik bağlantılar konsolide olur, beynin stresle başa çıkma rezervi güçlenir.',
+    weekLabel: '2. - 6. Ay ve Sonrası (Sürdürüm Evresi)',
+    title: 'İyileşmenin Korunması & Relaps Riskinin Azaltılması',
+    subtitle: 'Belirtiler düzeldikten sonra da koruyucu sürdürüm dönemi hekim gözetiminde planlanır.',
+    biologicalAction:
+      'Belirtiler yatıştıktan sonraki sürdürüm tedavisi, erken nüks (relaps) riskini azaltmayı amaçlar; gerekli süre tanı, epizot sayısı ve klinik riske göre değişir.',
     expectedSymptoms: [
-      'Kişi kendini tamamen "eski sağlıklı ve üretken haline" dönmüş hisseder.',
-      'Duygusal dalgalanmalar karşısında psikolojik dayanıklılık (rezilyans) artmıştır.'
+      'Günlük yaşam kalitesi ve işlevselliğin korunması hedeflenir.',
+      'Stresörlere karşı dayanıklılık düzenli takip ve psikososyal destekle pekişir.'
     ],
     normalSideEffects: [
-      'İlaç günlük rutinin sıradan ve sorunsuz bir parçası haline gelmiştir.'
+      'Uzun dönem kullanımda metabolik parametreler, kilo, EKG veya kan düzeyleri ilaca özgü takip planına göre izlenir.'
     ],
-    goldenRule: 'EN KRİTİK KLİNİK KURAL: "Kendimi çok iyi hissediyorum, artık ilaca ihtiyacım yok" diyerek ilacı aniden kesmek, hastalığın tekrarlama riskini 4 KAT ARTIRIR! İlk atakta en az 6-9 ay koruyucu tedaviye hekim kontrolünde devam edilmelidir.',
-    reassurance: 'İlacı bırakma zamanı geldiğinde doktorunuz dozu haftalara yayarak yavaşça azaltacak ve hiçbir kesilme sıkıntısı yaşamadan tedaviyi tamamlayacaksınız.',
-    iconColor: 'text-purple-600'
+    goldenRule:
+      'Kendinizi iyi hissetmeye başladıktan sonra ilacı hekiminizle planlamadan aniden bırakmak belirtilerin geri dönme (relaps) ve kesilme/çekilme belirtileri riskini önemli ölçüde artırır.',
+    reassurance:
+      'Tedaviyi sonlandırma zamanı geldiğinde hekiminiz dozu haftalar veya aylar içinde kademeli olarak azaltarak kesilme belirtilerini en aza indirmeyi hedefler.'
   }
 ];
 
@@ -117,13 +113,14 @@ export const MedicationTimelineVisualizer: React.FC = () => {
   const activeStage = TIMELINE_STAGES[selectedStageIndex];
 
   const handleCopySummary = () => {
-    const text = `💊 PSİKİYATRİ İLACI KULLANIM REHBERİ (ZAMAN ÇİZELGESİ)
-${activeStage.weekLabel} - ${activeStage.title}
-• Biyolojik Süreç: ${activeStage.biologicalAction}
-• Beklenenler: ${activeStage.expectedSymptoms.join(' ')}
-• Geçici Yan Etkiler: ${activeStage.normalSideEffects.join(' ')}
-• Altın Kural: ${activeStage.goldenRule}
-*Kaynak: Türkiye Psikiyatri Derneği (TPD) & APA Kanıt Kılavuzları`;
+    const text =
+      `PSİKİYATRİ TEDAVİ ZAMAN ÇİZELGESİ BİLGİLENDİRME NOTU\n` +
+      `${activeStage.weekLabel} - ${activeStage.title}\n` +
+      `• Süreç: ${activeStage.biologicalAction}\n` +
+      `• Beklenenler: ${activeStage.expectedSymptoms.join(' ')}\n` +
+      `• Geçici Yan Etkiler: ${activeStage.normalSideEffects.join(' ')}\n` +
+      `• Önemli Not: ${activeStage.goldenRule}\n` +
+      `Uyarı: Genel bilgilendirme amaçlıdır; kişiye özel doz ve değişiklik kararları hekiminizce verilir.`;
 
     navigator.clipboard.writeText(text);
     setCopiedMemo(true);
@@ -132,21 +129,26 @@ ${activeStage.weekLabel} - ${activeStage.title}
 
   return (
     <div className="space-y-6">
+      <div className="p-4 bg-[#f6ecd6] border border-[#e6d5ad] rounded-xl flex items-start gap-2.5 text-xs text-[#724e10]">
+        <Info className="w-4 h-4 shrink-0 mt-0.5" />
+        <p className="leading-relaxed">
+          <strong className="text-[#0F1C2E]">Bilgilendirme:</strong> Bu zaman çizelgesi özellikle SSRI/SNRI grubu antidepresanlara yönelik genel bir adaptasyon çerçevesi sunar. Farklı ilaç gruplarının (lityum, antipsikotikler, uyarıcılar, benzodiazepinler) etki başlangıcı ve izlem kuralları birbirinden farklıdır.
+        </p>
+      </div>
+
       {/* Top Banner */}
       <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-3">
         <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-600">
           <Calendar className="w-4 h-4 text-[#1B2A41]" />
-          <span>Klinik Bilgilendirme • İyileşme & Yan Etki Zaman Çizelgesi</span>
+          <span>Klinik Bilgilendirme • İlaç Uyum &amp; Takip Zaman Çizelgesi</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-black text-neutral-900 mt-1">
-          Hafta Hafta Psikiyatri İlaç Yolculuğum & Bedenim
+          Hafta Hafta Tedavi Uyum Süreci &amp; Yan Etki Farkındalığı
         </h2>
         <p className="text-xs sm:text-sm text-neutral-600 max-w-3xl leading-relaxed">
-          "İlaç beni kötü mü yapıyor?", "Ne zaman iyi hissedeceğim?", "Yan etkiler ne zaman geçecek?" 
-          sorularının bilimsel cevabı. Beyninizin nöroplastisite adımlarını hafta hafta keşfedin.
+          Tedavinin ilk haftalarındaki geçici uyum belirtileri ile yanıtın ortaya çıkış süresini genel hatlarıyla inceleyin.
         </p>
 
-        {/* Timeline Slider Buttons */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-neutral-100">
           {TIMELINE_STAGES.map((stage, idx) => (
             <button
@@ -159,12 +161,8 @@ ${activeStage.weekLabel} - ${activeStage.title}
                   : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
               }`}
             >
-              <div className="text-[10px] font-mono font-bold uppercase opacity-80">
-                {idx + 1}. AŞAMA
-              </div>
-              <div className="text-xs font-bold truncate mt-0.5">
-                {stage.weekLabel}
-              </div>
+              <div className="text-[10px] font-mono font-bold uppercase opacity-80">{idx + 1}. AŞAMA</div>
+              <div className="text-xs font-bold truncate mt-0.5">{stage.weekLabel}</div>
               <div className={`text-[10px] truncate mt-0.5 ${selectedStageIndex === idx ? 'text-neutral-300' : 'text-neutral-500'}`}>
                 {stage.title}
               </div>
@@ -174,24 +172,17 @@ ${activeStage.weekLabel} - ${activeStage.title}
       </div>
 
       {/* Active Stage Detailed Card */}
-      <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-xs space-y-0">
-        {/* Stage Header */}
+      <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-xs">
         <div className="px-5 py-4 bg-neutral-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 bg-neutral-800 text-neutral-200 border border-neutral-700 font-mono text-[10px] font-bold rounded">
                 Aşama {selectedStageIndex + 1} / 4
               </span>
-              <span className="text-xs font-bold text-amber-400 font-mono">
-                {activeStage.weekLabel}
-              </span>
+              <span className="text-xs font-bold text-amber-400 font-mono">{activeStage.weekLabel}</span>
             </div>
-            <h3 className="text-lg font-bold text-white mt-1">
-              {activeStage.title}
-            </h3>
-            <p className="text-xs text-neutral-300 mt-0.5">
-              {activeStage.subtitle}
-            </p>
+            <h3 className="text-lg font-bold text-white mt-1">{activeStage.title}</h3>
+            <p className="text-xs text-neutral-300 mt-0.5">{activeStage.subtitle}</p>
           </div>
 
           <button
@@ -204,26 +195,20 @@ ${activeStage.weekLabel} - ${activeStage.title}
           </button>
         </div>
 
-        {/* Stage Content Grid */}
         <div className="p-5 space-y-5">
-          {/* Biological Mechanism Card */}
           <div className="p-4 bg-neutral-50 border border-neutral-200 rounded-xl space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold text-neutral-900 font-mono uppercase">
               <Brain className="w-4 h-4 text-neutral-800" />
-              <span>Beyinde ve Nöronlarda Ne Oluyor? (Biyolojik Mekanizma)</span>
+              <span>Biyolojik Uyum Süreci</span>
             </div>
-            <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-              {activeStage.biologicalAction}
-            </p>
+            <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">{activeStage.biologicalAction}</p>
           </div>
 
-          {/* Two-Column: What you feel vs Normal Side Effects */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* What to expect */}
             <div className="p-4 bg-[#E9EEF3]/70 border border-[#D5DEE7] rounded-xl space-y-2.5">
               <div className="flex items-center gap-2 text-xs font-bold text-[#0F1C2E] font-mono uppercase">
                 <CheckCircle2 className="w-4 h-4 text-[#1B2A41]" />
-                <span>Ruh Halinde ve Bedeninizde Hissedecekleriniz:</span>
+                <span>Bu Evrede Gözlenebilecekler:</span>
               </div>
               <ul className="space-y-1.5 text-xs text-[#1B2A41]">
                 {activeStage.expectedSymptoms.map((sym, idx) => (
@@ -235,11 +220,10 @@ ${activeStage.weekLabel} - ${activeStage.title}
               </ul>
             </div>
 
-            {/* Temporary Side Effects */}
             <div className="p-4 bg-amber-50/60 border border-amber-200 rounded-xl space-y-2.5">
               <div className="flex items-center gap-2 text-xs font-bold text-amber-900 font-mono uppercase">
                 <AlertTriangle className="w-4 h-4 text-amber-700" />
-                <span>Olası Geçici Yan Etkiler (Zararsız & Geçicidir):</span>
+                <span>Olası Geçici Uyum Yan Etkileri:</span>
               </div>
               <ul className="space-y-1.5 text-xs text-amber-800">
                 {activeStage.normalSideEffects.map((side, idx) => (
@@ -252,15 +236,12 @@ ${activeStage.weekLabel} - ${activeStage.title}
             </div>
           </div>
 
-          {/* Golden Rule Highlight Box */}
           <div className="p-4 bg-neutral-900 text-white rounded-xl space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold text-amber-400 font-mono uppercase">
               <Sparkles className="w-4 h-4 text-amber-400" />
-              <span>Bu Evrenin Altın Kuralı:</span>
+              <span>Önemli Klinik Hatırlatma:</span>
             </div>
-            <p className="text-xs sm:text-sm text-neutral-100 font-medium leading-relaxed">
-              {activeStage.goldenRule}
-            </p>
+            <p className="text-xs sm:text-sm text-neutral-100 font-medium leading-relaxed">{activeStage.goldenRule}</p>
             <div className="pt-2 border-t border-neutral-800 text-[11px] text-neutral-400 flex items-center gap-1.5">
               <Heart className="w-3.5 h-3.5 text-rose-400" />
               <span>{activeStage.reassurance}</span>
@@ -269,58 +250,53 @@ ${activeStage.weekLabel} - ${activeStage.title}
         </div>
       </div>
 
-      {/* Side-Effect Triage Quick Interactive Checker */}
+      {/* Side-Effect Triage */}
       <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-4">
         <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-neutral-800" />
-          <span>Yan Etki Triajı: "Normal mi, Yoksa Acilen Doktora mı Gitmeliyim?"</span>
+          <span>Yan Etki Farkındalığı: Geçici Uyum vs Acil Tıbbi Değerlendirme Gerektiren Bulgular</span>
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          {/* Green Column: Normal / Expected */}
           <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F1C2E] font-mono uppercase">
               <CheckCircle2 className="w-4 h-4 text-[#1B2A41]" />
-              <span>Normal & Geçici Belirtiler (Telaşlanmayın):</span>
+              <span>Sık Görülen Hafif &amp; Geçici Belirtiler:</span>
             </div>
             <ul className="space-y-1 text-[#1B2A41] list-disc list-inside leading-relaxed">
-              <li>İlk 10 gün hafif mide bulantısı veya iştah azalması</li>
-              <li>Sabahları hafif ağız kuruluğu (bol su içiniz)</li>
-              <li>İlk günlerde hafif uykuya dalma gecikmesi veya canlı rüyalar</li>
-              <li>Hafif baş dönmesi veya sersemlik (yavaşça ayağa kalkınız)</li>
+              <li>İlk 1–2 haftada hafif mide bulantısı veya iştah değişikliği</li>
+              <li>Hafif ağız kuruluğu</li>
+              <li>İlk günlerde geçici uyku ritmi değişikliği veya canlı rüyalar</li>
+              <li>Pozisyon değiştirirken hafif baş dönmesi (yavaşça ayağa kalkılması önerilir)</li>
             </ul>
             <p className="text-[11px] text-[#3B4E5C] italic pt-1 border-t border-[#D5DEE7]">
-              Bu belirtiler beyninizin ilaca uyum sağladığını gösterir ve genellikle 2. haftada tamamen kaybolur.
+              Bu belirtiler çoğu zaman geçicidir; sizi zorluyorsa kontrolünüzde hekiminize bilgi veriniz.
             </p>
           </div>
 
-          {/* Red Column: Red Flags */}
           <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-rose-900 font-mono uppercase">
               <AlertTriangle className="w-4 h-4 text-rose-600" />
-              <span>🔴 Kırmızı Bayraklar (Vakit Kaybetmeden Başvurun):</span>
+              <span>Kırmızı Bayraklar (Acil Tıbbi Başvuru):</span>
             </div>
             <ul className="space-y-1 text-rose-800 list-disc list-inside leading-relaxed">
-              <li>Yaygın ve hızla yayılan cilt döküntüsü, kaşıntı ve soyulma (Stevens-Johnson şüphesi)</li>
-              <li>Yüksek ateş, kaslarda tahta gibi sertlik ve terleme (NMS / Toksisite)</li>
-              <li>Aşırı hızlı kalp çarpıntısı, bayılma veya göz kararması (Senkop)</li>
-              <li>Ani gelişen aşırı saldırganlık veya kendine zarar verme düşünceleri</li>
+              <li>Yaygın ve hızla ilerleyen cilt döküntüsü, ateş, ağız/göz mukozasında yaralar veya nefes darlığı/yüzde şişme</li>
+              <li>Yüksek ateş, kaslarda şiddetli sertlik, konfüzyon ve yoğun terleme</li>
+              <li>Göğüs ağrısı, şiddetli/düzensiz çarpıntı, bayılma (senkop) veya solunum güçlüğü</li>
+              <li>Ani yükselen taşkınlık/mani, yoğun saldırganlık veya kendine zarar verme / intihar düşünceleri</li>
             </ul>
-            <p className="text-[11px] text-rose-700 italic pt-1 border-t border-rose-200 font-bold">
-              Bu belirtilerden biri varsa ilacı hemen kesip en yakın acil servise veya doktorunuza başvurunuz.
+            <p className="text-[11px] text-rose-700 pt-1 border-t border-rose-200 font-bold">
+              Bu belirtilerden biri ortaya çıkarsa vakit kaybetmeden en yakın acil servise (112) veya hekiminize başvurunuz; ilaç dozunun kesilip kesilmeyeceği veya acil müdahale gereksinimi hekim değerlendirmesiyle yönetilmelidir.
             </p>
           </div>
         </div>
 
-        {/* Forgotten Dose Rule */}
         <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg flex items-start gap-2 text-xs text-neutral-700">
           <Info className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
           <div>
-            <strong className="text-neutral-900">İlacımı Unutursam Ne Yapmalıyım?</strong>
+            <strong className="text-neutral-900">Unutulan Doz Genel Kuralı</strong>
             <p className="text-neutral-600 mt-0.5 leading-relaxed">
-              Eğer ilacınızı unuttuysanız ve bir sonraki dozun vaktine çok az kalmadıysa, hatırlar hatırlamaz alınız. 
-              Ancak bir sonraki doz saati yaklaştıysa, o dozu atlayıp normal rutininizden devam ediniz. 
-              <strong>Asla çift doz almayınız!</strong>
+              İlacınızı almayı unuttuğunuzda bir sonraki doz vaktine çok az kalmamışsa hatırladığınızda alabilir, sonraki doz saati yaklaşmışsa kaçırılan dozu atlayarak olağan düzene dönebilirsiniz (kendi ilacınızın prospektüs/KÜB talimatı ve hekiminizin önerisi esastır). Asla iki dozu üst üste almayınız.
             </p>
           </div>
         </div>

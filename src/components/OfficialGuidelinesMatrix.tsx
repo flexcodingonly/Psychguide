@@ -20,6 +20,7 @@ import {
 import { OFFICIAL_GUIDELINES_REGISTRY, OfficialDiseaseGuideline } from '../data/officialGuidelinesRegistry';
 import { GuidelineComparisonMap } from './GuidelineComparisonMap';
 import { GitCompare } from 'lucide-react';
+import { copyToClipboard } from '../utils/clipboard';
 
 export const OfficialGuidelinesMatrix: React.FC = () => {
   const [activeSubTab, setActiveSubTab] = useState<'comparison_map' | 'full_list'>('comparison_map');
@@ -54,9 +55,9 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
     });
   }, [selectedCategory, selectedLocation, searchQuery]);
 
-  const handleCopyCitation = (item: OfficialDiseaseGuideline) => {
-    const citation = `${item.guidelineName} (${item.year}). ${item.organizationAcronym}, ${item.location}. Kaynak: ${item.websiteUrl}`;
-    navigator.clipboard.writeText(citation);
+  const handleCopyCitation = async (item: OfficialDiseaseGuideline) => {
+    const citation = `${item.guidelineName} (${item.year}). ${item.organizationAcronym}, ${item.location}. Kaynak: ${item.websiteUrl}\nNot: Bu özet klinik/akademik başvuru dizinidir; güncel klinik karar için birincil kılavuz metni ve Türkiye KÜB/mevzuat uyumu hekim tarafından doğrulanmalıdır.`;
+    await copyToClipboard(citation);
     setCopiedId(item.id);
     setTimeout(() => setCopiedId(null), 2000);
   };
@@ -95,6 +96,14 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
           <Compass className="w-4 h-4 shrink-0" />
           <span>Resmi Kılavuzlar Dizini &amp; İlaç Basamakları ({OFFICIAL_GUIDELINES_REGISTRY.length})</span>
         </button>
+      </div>
+
+      {/* Section 18 Guideline Matrix Disclaimer */}
+      <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-[#3B4E5C] leading-relaxed">
+        <Compass className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+        <p>
+          <strong className="text-[#0F1C2E]">Kılavuz Sınırlılık &amp; Güncellik Notu:</strong> Buradaki özetler ilgili uluslararası kuruluşların yayınlarından derlenmiş eğitim amaçlı özetlerdir. Ruhsat durumu, doz sınırları ve güncel güvenlik güncellemeleri için birincil resmi bağlantılar ile Türkiye İlaç ve Tıbbi Cihaz Kurumu (TİTCK) KÜB metinleri esas alınmalıdır.
+        </p>
       </div>
 
       {activeSubTab === 'comparison_map' && (

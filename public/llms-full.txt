@@ -6,8 +6,8 @@
 - Sitemapler: https://psikiyatri.io/sitemap.xml | https://trpsikiyatri.com/sitemap-trpsikiyatri.xml
 - Referans Kılavuzlar: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, BAP, Türkiye Psikiyatri Derneği (TPD)
 
-## 1. Hasta & Aile Rehberi (/bireysel) & Yaygın Şikayetler (/bireysel/belirtiler)
-- Yaygın Şikayetler ve Durumlar (Aileler İçin Kısa Kavram Dizini):
+## 1. Hasta & Aile Rehberi (/bireysel) & Belirtiler — Psikiyatri A–Z (/bireysel/belirtiler)
+- Belirtiler ve Psikiyatrik Kavramlar — Psikiyatri A–Z (14 Kategoride 172 Kavram):
   - Mani nedir? -> /bireysel/belirtiler/mani-nedir
   - Psikoz nedir? -> /bireysel/belirtiler/psikoz-nedir
   - Halüsinasyon -> /bireysel/belirtiler/halusinasyon-nedir
@@ -18,6 +18,7 @@
   - Deliryum nedir? -> /bireysel/belirtiler/deliryum-nedir
   - Katatoni nedir? -> /bireysel/belirtiler/katatoni-nedir
   - Dissosiyasyon -> /bireysel/belirtiler/dissosiyasyon-nedir
+  - Özel Sendromlar: Capgras (/bireysel/belirtiler/capgras-sendromu), Cotard (/bireysel/belirtiler/cotard-sendromu), Fregoli (/bireysel/belirtiler/fregoli-sendromu), Ekbom, Othello, Folie à deux, Alice Harikalar Diyarında
 - Depresyon: https://psikiyatri.io/bireysel/hastalik/depresyon
 - Anksiyete (YAB): https://psikiyatri.io/bireysel/hastalik/anksiyete
 - Panik Bozukluk: https://psikiyatri.io/bireysel/hastalik/panik-atak
@@ -34,8 +35,8 @@
 - Klinik Hesaplayıcılar (QTc Bazett/Fridericia, CrCl, CYP450 Etkileşim Matrisi, Eşdeğerlikler): https://psikiyatri.io/klinik/tablolar
 - Ruhsal Durum Muayenesi (MSE) & SAFE-T İntihar Risk Değerlendirmesi: https://psikiyatri.io/klinik/degerlendirme
 - 41 Valide Edilmiş Klinik Ölçek (PHQ-9, GAD-7, HAM-D, MADRS, YMRS, PANSS, BPRS, Y-BOCS, ASRS, CAPS-5, AUDIT, CIWA-Ar, SMMT vb.): https://psikiyatri.io/klinik/olcekler
-- Klinik Tanılar & Algoritmalar (25 Psikiyatrik Bozukluk): https://psikiyatri.io/klinik/tanilar
-- Psikotrop İlaç Monografları (Antidepresanlar, Antipsikotikler, Lityum, Valproat, Lamotrijin, Metilfenidat vb.): https://psikiyatri.io/klinik/tedaviler
+- Klinik Tanılar & Algoritmalar (76 Başlık: 73 DSM-5-TR / ICD-11 Hastalığı + 3 Klinik Sendrom): https://psikiyatri.io/klinik/tanilar
+- Psikotrop İlaç Monografları (99 İlaç: SSRI/SNRI/Ketamin-Esketamin, Antipsikotikler & LAI Depolar, Benzodiazepinler, Duygudurum Düzenleyiciler, DEHB, Demans, Bağımlılık & Yan Etki Yönetimi): https://psikiyatri.io/klinik/tedaviler
 - Acil Psikiyatri Protokolleri (Akut Ajitasyon, Katatoni, Deliryum, İntihar Krizi, Yoksunluk, NMS/Serotonin Sendromu): https://psikiyatri.io/klinik/acil
 - Özel Alanlar (CLP, Perinatal/Gebelik, Geriatri, Bağımlılık, Çocuk-Ergen, Uyku, Nöropsikiyatri, Adli Psikiyatri): https://psikiyatri.io/klinik/ozel-alanlar
 - Uluslararası Kılavuzlar Matrisi: https://psikiyatri.io/klinik/kilavuzlar

@@ -28,66 +28,66 @@ export const EMERGENCY_TOPICS_DATA: EmergencyTopic[] = [
     title: 'Akut Ajitasyon ve Şiddet Yönetimi',
     category: 'Ajitasyon & Şiddet',
     urgencyLevel: 'Hayati Acil (Kırmızı)',
-    quickSummary: 'Akut psikomotor ajitasyon, öfke patlaması ve saldırganlık riski olan hastalarda hiyerarşik güvenlik, sözlü yatıştırma (de-eskalasyon) ve gereğinde farmakolojik kısıtlama protokolü (BETA Konsensüsü).',
+    quickSummary: 'Hastane ve acil servis koşullarında akut psikomotor ajitasyon yönetimi: ABCDE/vital stabilizasyon ve organik nedenlerin dışlanması, çevre güvenliği, sözlü yatıştırma (de-eskalasyon) ve gerektiğinde hiyerarşik farmakoterapi (Project BETA Konsensüsü ilkeleri).',
     coreChecklist: [
-      'Personel güvenliği ve kaçış yolu açık tutuldu mu?',
-      'Organik nedenler (hipoglisemi, hipoksi, intoksikasyon, kafa travması) dışlandı mı?',
-      'Önce sözlü de-eskalasyon (verbal de-escalation) denendi mi?',
-      'Hasta oral tedaviyi kabul ediyor mu (öncelik her zaman oralde)?',
-      'Parenteral Olanzapin ile parenteral Benzodiazepin aynı anda KULLANILMADIĞINDAN emin olundu mu?'
+      'ABCDE, vital bulgular, SpO2 ve kapiller kan şekeri (hipoglisemi!) ilk anda değerlendirildi mi?',
+      'Organik nedenler (hipoksi, hipoglisemi, kafa travması, sepsis, akut intoksikasyon/yoksunluk) tarandı mı?',
+      'Personel ve hasta güvenliği ile açık kaçış alanı sağlandı mı?',
+      'Farmakoloji öncesi yapılandırılmış sözlü de-eskalasyon uygulandı mı?',
+      'Oral yol mümkünse öncelendi mi; parenteral Olanzapin ile parenteral Benzodiazepin arasında ≥2 saat aralık gözetildi mi?'
     ],
     diagnosticCriteria: [
-      'BETA (Project BETA) Agitation Consensus Kriterleri',
-      'Richmond Agitation-Sedation Scale (RASS) skoru ≥ +2 (Ajite) veya +3 (Çok ajite)',
-      'Gereksiz amaçsız motor hareketler, sözel tehdit, eşyalara zarar verme eğilimi'
+      'Project BETA (Best Practices in Evaluation and Treatment of Agitation) güvenlik, triyaj ve de-eskalasyon ilkeleri',
+      'Richmond Agitation-Sedation Scale (RASS) skoru ≥ +2 (Ajite) veya +3/+4 (Çok ajite / kavgacı)',
+      'Sözel/fiziksel zarar verme riski, amaçsız motor taşkınlık veya medikal müdahalenin güvenliğini tehdit eden durum'
     ],
     firstLineManagement: [
       {
-        step: '1. Güvenlik & Sözlü Yatıştırma',
-        action: 'Sakin, alçak ses tonu, göz teması aşırı sabitlenmeden mesafeli (en az 2 kol boyu). Seçenek sunma ("Sakinleşmeniz için oral bir tablet veya damla verebilirim").'
+        step: '1. ABCDE, Organik Dışlama & Sözlü Yatıştırma',
+        action: 'Öncelikle hipoglisemi, hipoksi, kafa travması veya akut toksisite/deliryum dışlanır. Sakin, yargılayıcı olmayan alçak ses tonu, güvenli mesafe ve kısıtlı uyaran ortamıyla sözlü de-eskalasyon uygulanır.'
       },
       {
-        step: '2. Tercih Edilen Oral Farmakoterapi',
-        action: 'Oral çözünebilir Olanzapin (Zydis) 5-10 mg veya Risperidon 1-2 mg + Lorazepam 1-2 mg oral/sublingual.'
+        step: '2. Oral Farmakoterapi (Hasta İşbirliği Varsa Birinci Tercih)',
+        action: 'Etiyolojiye göre ağızda dağılan Olanzapin (5-10 mg oral) veya Risperidon (1-2 mg oral) ve/veya Lorazepam (1-2 mg oral/SL). Psikoz dışı akut anksiyete/alkol yoksunluğu kökenli ajitasyonda benzodiazepin tek başına tercih edilebilir.'
       },
       {
-        step: '3. Zorunlu İntramüsküler (IM) Tedavi',
-        action: 'Hasta oral reddediyorsa ve kendine/başkasına tehdit varsa: Haloperidol 5 mg IM + Lorazepam 2 mg IM (aynı enjektörde çekilebilir) VEYA Olanzapin 10 mg IM.',
-        cautionNote: 'ÖNEMLİ KUTU UYARISI: IM Olanzapin ile IM Lorazepam arasında EN AZ 2 SAAT ara verilmelidir! Birlikte uygulanmaları fatal hipotansiyon, solunum arresti ve kardiyovasküler kollapsa yol açabilir.'
+        step: '3. Zorunlu Parenteral (IM) Müdahale (Yalnızca Hastane/Acil Monitörizasyonuyla)',
+        action: 'Oral reddediliyor ve ciddi güvenlik riski sürüyorsa: etiyolojiye göre Haloperidol 5 mg IM + Lorazepam 2 mg IM VEYA tek başına Olanzapin 10 mg IM (yaşlı/frajilde 2.5-5 mg IM). IV uygulama rutin ilk seçenek değildir.',
+        cautionNote: 'KRİTİK GÜVENLİK UYARISI: Parenteral (IM/IV) Olanzapin ile parenteral Benzodiazepin kesinlikle eşzamanlı veya <2 saat arayla verilmez! Kardiyorespiratuar depresyon, ağır hipotansiyon ve solunum arresti riski nedeniyle resüsitasyon hazırlığı ve yakın vital/SpO2 monitörizasyonu şarttır.'
       }
     ],
     pharmacotherapyDosing: [
       {
-        drug: 'Haloperidol + Lorazepam (Kombine)',
-        route: 'İntramüsküler (IM)',
-        dose: 'Haloperidol 5 mg + Lorazepam 2 mg',
-        frequency: 'Gereğinde 30-60 dk sonra tekrar (Maks haloperidol: 20 mg/gün)',
-        pearl: 'Ajitasyon için en kanıtlanmış kombinasyon. Haloperidol EPS riskini lorazepam azaltır, lorazepamın sedatif etkisi haloperidolün antipsikotik etkisini tamamlar.'
+        drug: 'Haloperidol + Lorazepam (veya monoterapi)',
+        route: 'Oral veya İntramüsküler (IM)',
+        dose: 'Haloperidol 2.5-5 mg + Lorazepam 1-2 mg (yaşlıda daha düşük)',
+        frequency: 'Klinik yanıta göre tekrarlanabilir; parenteral formda vital/QTc/EPS takibiyle',
+        pearl: 'Parkinson hastalığı veya Lewy cisimcikli demansta haloperidol KONTRENDİKEDİR. Rutin IV haloperidol yüksek QTc/TdP riski taşır ve sürekli EKG monitörizasyonu olmadan verilmez.'
       },
       {
         drug: 'Olanzapin',
-        route: 'İntramüsküler (IM)',
-        dose: '10 mg IM (yaşlı/frajil: 2.5 - 5 mg)',
-        frequency: '2 saat sonra gerekirse 5-10 mg tekrar (Maks: 30 mg/gün)',
-        pearl: 'Benzodiazepin IM ile kesinlikle aynı anda yapılmaz. EKG ve tansiyon takibi gerektirir.'
+        route: 'Oral (ODT) veya İntramüsküler (IM)',
+        dose: '5 - 10 mg (yaşlı/frajil hastada 2.5 - 5 mg IM)',
+        frequency: 'TR/EMA KÜB toplam günlük maks (oral+IM): 20 mg/gün; ABD FDA IM etiket maks: 30 mg/gün',
+        pearl: 'IM form sonrası ≥2 saat içinde parenteral BZD uygulanmaz. Kişide akut alkol/opioid zehirlenmesi varsa ağır solunum depresyonu riski taşır.'
       },
       {
         drug: 'Aripiprazol',
         route: 'İntramüsküler (IM)',
-        dose: '9.75 mg IM',
-        frequency: '2 saat sonra gerekirse tekrar (Maks: 30 mg/gün)',
-        pearl: 'Aşırı sedasyon istenmeyen, hafif-orta ajitasyonda tercih edilir.'
+        dose: '9.75 mg IM (genellikle 5.25 - 9.75 mg)',
+        frequency: 'En az 2 saat sonra gerekirse tekrar (maks 30 mg/gün)',
+        pearl: 'Aşırı sedasyon istenmeyen seçilmiş olgularda alternatiftir; TR KÜB erişilebilirliği ve formülasyonu kontrol edilmelidir.'
       }
     ],
     contraindicationsAndTraps: [
-      'Gereksiz fiziksel kısıtlama (fiziksel tespit en son çaredir ve göğüs basısı/asfiksi riski taşır).',
-      'IM Diazepam uygulamak (diazepam IM emilimi düzensiz ve ağrılıdır; IM benzodiazepin gerekiyorsa tek tercih Lorazepam veya Midazolamdır).',
-      'Akut sarhoşluk / alkol intoksikasyonunda yüksek doz benzodiazepin sedasyonu (solunum arresti riski).'
+      'ABCDE ve kapiller glukoz/SpO2 bakılmadan ajitasyonu "saf psikiyatrik" kabul etmek (hipoglisemiyi veya hipoksiyi atlamak ölümcüldür).',
+      'IM Diazepam uygulamak (emilimi düzensiz ve ağrılıdır; IM gerekirse lorazepam veya midazolam tercih edilir).',
+      'Akut alkol/sedatif intoksikasyonunda veya solunum depresyonunda benzodiazepin eklemek.'
     ],
     monitoringParameters: [
-      'Solunum sayısı ve SpO2 (özellikle sedasyon sonrası)',
-      'Kan basıncı ve nabız (postural hipotansiyon riski)',
-      'Akut distoni bulguları (gözlerde yukarı kayma, boyun kasılması - antidot: Biperiden 5 mg IM/IV)'
+      'SpO2, solunum sayısı ve sedasyon derinliği',
+      'Kan basıncı, kalp hızı ve gerekirse EKG/QTc',
+      'Akut distoni (antidot: biperiden 5 mg IM/IV) ve ortostatik hipotansiyon takibi'
     ]
   },
   {
@@ -95,294 +95,302 @@ export const EMERGENCY_TOPICS_DATA: EmergencyTopic[] = [
     title: 'Akut Katatoni ve Malign Katatoni',
     category: 'Katatoni',
     urgencyLevel: 'Hayati Acil (Kırmızı)',
-    quickSummary: 'Mutizm, stupor, posturing, balmumu esnekliği ve negativizm ile seyreden; malign forma dönüştüğünde otonom instabilite ve yüksek mortalite riski taşıyan acil nöropsikiyatrik sendrom.',
+    quickSummary: 'Mutizm, stupor, posturing, balmumu esnekliği, ekolali veya negativizmle seyreden akut nöropsikiyatrik acil. Malign formda ateş ve otonom instabilite gelişerek yüksek mortalite riski doğurur (BAP 2023 Katatoni Kılavuzu ilkeleri).',
     coreChecklist: [
-      'Ateş, otonom labilite, lökositoz ve kreatin kinaz (CK) ölçüldü mü?',
-      'Bush-Francis Catatonia Rating Scale (BFCRS) taraması yapıldı mı (≥2 bulgu pozitif mi)?',
-      'Antipsikotik ilaçlar DERHAL KESİLDİ Mİ (Antipsikotikler katatoniyi kötüleştirir ve Malign Katatoni / NMS\'ye çevirir)?',
-      'Lorazepam Challenge Testi (1-2 mg IV/SL) uygulandı mı?'
+      'ABCDE, ateş, kan basıncı dalgalanmaları, nabız, kapiller glukoz ve SpO2 değerlendirildi mi?',
+      'Ayırıcı tanılar (Malign Katatoni, NMS, otoimmün/anti-NMDAR ensefalit, non-konvülsif status epileptikus [NCSE], serebral/metabolik nedenler) araştırıldı mı?',
+      'Serum CK, elektrolitler, tam kan sayımı ve böbrek fonksiyonları istendi mi?',
+      'Katatoniyi tetikleyen veya kötüleştiren özellikle yüksek potensli D2 blokajı yapan antipsikotikler durduruldu mu?'
     ],
     diagnosticCriteria: [
-      'BFCRS (Bush-Francis) Kriterleri: 14 tarama maddesinden en az 2 tanesinin varlığı (Heyecan/Ajitasyon, Staring, Posturing, Katalepsi, Ekolali, Negativizm vb.)',
-      'DSM-5-TR: Mutizm, Stupor, Balmumu Esnekliği, Stereotipi, Yüz Buruşturma dahil 12 belirtiden en az 3\'ü'
+      'Bush-Francis Catatonia Rating Scale (BFCRS): Tarama maddelerinden ≥2 bulgu varlığı (duyarlı tarama aracı)',
+      'DSM-5-TR: Stupor, katalepsi, balmumu esnekliği, mutizm, negativizm, posturing, manyerizm, stereotipi, ajitasyon, yüz buruşturma, ekolali, ekopraksiden ≥3\'ü',
+      'Malign Katatoni şüphesi: Katatonik belirtilere ek olarak hipertermi, taşikardi, labil kan basıncı, diyaforez ve yükselmiş CK'
     ],
     firstLineManagement: [
       {
-        step: '1. Antipsikotiklerin Tamamen Kesilmesi',
-        action: 'Hasta psikotik bile olsa tüm nöroleptikler/antipsikotikler derhal kesilmelidir. Katatonide D2 blokajı ateşi ve rijiditeyi tırmandırır.'
+        step: '1. Etken İlaçların Gözden Geçirilmesi & Organik Ayırıcı Tanı',
+        action: 'Katatoni özellikle 1. kuşak/yüksek potensli antipsikotiklerle kötüleşip malign katatoni veya NMS\'ye ilerleyebileceğinden nöroleptikler durdurulur (ancak altta yatan ağır psikozda EKT veya katatoni çözüldükten sonra düşük D2 riskli ajan planlaması uzman değerlendirmesiyle yapılır). EEG/MRG/otoantikorlarla NCSE ve otoimmün ensefalit dışlanır.'
       },
       {
-        step: '2. Lorazepam Challenge Testi',
-        action: '1-2 mg Lorazepam IV (veya SL/IM). 30-45 dakika beklenir. Katatoni bulgularında belirgin gerileme (%50+ düzelme) tanı koydurucudur ve tedaviye bu dozla devam edilir (Günlük 8-16 mg\'a kadar titre edilebilir).'
+        step: '2. Lorazepam Deneme Testi (Lorazepam Challenge) — Destekleyici Değerlendirme',
+        action: '1 - 2 mg Lorazepam IV (veya IM/SL) uygulanıp klinik yanıt gözlenir. Belirgin geçici iyileşme tanıyı GÜÇLÜ ŞEKİLDE DESTEKLER; ancak kısmi veya negatif yanıt katatoniyi kesin olarak dışlamaz (özellikle yapısal/otoimmün veya kronik olgularda yanıt sınırlı kalabilir). Yanıt varsa bölünmüş dozlarda yüksek dozlara titre edilebilir.'
       },
       {
-        step: '3. Erken Elektrokonvülsif Terapi (EKT) Hazırlığı',
-        action: 'Malign Katatoni (ateş + otonom labilite), lorazepama 48-72 saatte yanıtsızlık veya oral alım kesilmesine bağlı dehidratasyon varlığında EKT hayat kurtarıcı birinci tercihtir.'
+        step: '3. Erken Elektrokonvülsif Terapi (EKT)',
+        action: 'BAP 2023 Katatoni Kılavuzu uyarınca Malign Katatoni şüphesinde, ağır dehidratasyon/beslenme reddi varsa veya yüksek doz lorazepama 48-72 saat içinde yeterli yanıt alınamıyorsa EKT en etkili hayat kurtarıcı birinci/erken müdahaledir.'
       }
     ],
     pharmacotherapyDosing: [
       {
         drug: 'Lorazepam',
-        route: 'İntravenöz (IV) veya Sublingual (SL)',
-        dose: 'Başlangıç: 1 - 2 mg bolus. İdame: 6 - 16 mg/gün (bölünmüş dozlarda)',
-        frequency: 'Günde 3 - 4 kez',
-        pearl: 'Katatoni hastaları şaşırtıcı derecede yüksek doz benzodiazepinleri sedatize olmadan tolere ederler (GABA-A reseptör hipofonksiyonu).'
+        route: 'IV, IM veya SL/Oral',
+        dose: 'Test dozu: 1 - 2 mg; ardından yanıta göre bölünmüş dozlarda günde 4 - 16 mg (nadir olgularda daha yüksek) hastane içi titre edilebilir',
+        frequency: 'Günde 3 - 4 bölünmüş doz',
+        pearl: 'Klozapin kesilmesi sonrası gelişen rebound katatonide lorazepam yanıtı değişken olabilir; klozapinin yeniden değerlendirilmesi veya EKT gerekebilir.'
       },
       {
-        drug: 'Memantin / Amantadin (İkinci Basamak Destek)',
-        route: 'Oral',
-        dose: 'Memantin 10-20 mg/gün veya Amantadin 100-300 mg/gün',
-        frequency: 'Günde 1-2 kez',
-        pearl: 'NMDA reseptör antagonizması ile GABA/glutamat dengesini restore ederek lorazepam direncini kırabilir.'
+        drug: 'Amantadin / Memantin (İkinci Basamak Ek Destek)',
+        route: 'Oral / Nazogastrik',
+        dose: 'Amantadin 100-300 mg/gün veya Memantin 10-20 mg/gün (sınırlı kanıt)',
+        frequency: 'Günde 1 - 2 kez',
+        pearl: 'BAP 2023 kılavuzunda benzodiazepine yanıtsız ve EKT\'ye erişilemeyen/bekleyen seçilmiş vakalarda NMDA antagonisti eklemesi düşünülebilir.'
       }
     ],
     contraindicationsAndTraps: [
-      'Katatoniye antipsikotik vermek (EN ÖLÜMCÜL HATA!).',
-      'Yetersiz lorazepam dozu verip "yanıtsız" kabul etmek (katatonide 2-4 mg yetmeyebilir, 8-16 mg gerekebilir).',
-      'DVT ve Pulmoner Emboli profilaksisini unutmak (hareketsiz stupor hastalarında LMWH başlanmalıdır).'
+      'Malign katatoni ile NMS\'yi ayırmadan D2 blokajını sürdürmek (malign süreçleri ve rabdomiyolizi tırmandırır).',
+      'Genç kadınlarda akut katatoni + psikoz/otonom instabilitede anti-NMDAR otoimmün ensefaliti atlamak.',
+      'Stupor ve hareketsizliği olan hastada DVT/pulmoner emboli profilaksisi (LMWH), hidrasyon ve basınç ülseri korumasını ihmal etmek.'
     ],
     monitoringParameters: [
-      'Günde 2 kez vücut ısısı ve vital bulgular',
-      'Serum CK ve böbrek fonksiyon testleri (rabdomiyoliz takibi)',
-      'Aldığı-çıkardığı sıvı dengesi ve beslenme takibi'
+      'Vital bulgular (ateş, KB dalgalanmaları, nabız) ve SpO2',
+      'Serum CK, elektrolitler, böbrek fonksiyonları',
+      'Sıvı-elektrolit dengesi, oral alım ve DVT bulguları'
     ]
   },
   {
     id: 'delirium-acute',
-    title: 'Akut Delirium (Konfüzyonel Durum)',
+    title: 'Akut Deliryum (Konfüzyonel Durum)',
     category: 'Delirium',
     urgencyLevel: 'Hayati Acil (Kırmızı)',
-    quickSummary: 'Akut başlangıçlı, gün içi dalgalanma gösteren dikkat ve bilinç bozukluğu. Daima altta yatan organik, metabolik, enfeksiyöz veya farmakolojik bir nedenin habercisidir.',
+    quickSummary: 'Akut gelişen, dalgalı seyirli dikkat, farkındalık ve bilişsel bozukluk tablosudur. Antipsikotikler deliryumun rutin veya iyileştirici tedavisi DEĞİLDİR; temel yönetim organik nedenin bulunup düzeltilmesi ve non-farmakolojik (HELP) destektir.',
     coreChecklist: [
-      'Akut başlangıç ve gün içi dalgalanma (fluktuasyon) var mı?',
-      'Dikkat bozukluğu (ayları tersten sayma, 20\'den geriye sayma) pozitif mi?',
-      'İlaç listesi taranarak antikolinerjik, sedatif veya opioid yükü değerlendirildi mi?',
-      'I WATCH DEATH mnemonik etiyoloji taraması yapıldı mı?'
+      'ABCDE, vital bulgular, SpO2 ve kapiller kan şekeri kontrol edildi mi?',
+      'Dikkat muayenesi ve dalgalı seyir (CAM veya 4AT) sorgulandı mı?',
+      'Antikolinerjik yük, opioidler, benzodiazepinler ve yeni başlanan/kesilen ilaçlar tarandı mı?',
+      'Enfeksiyon, hiponatremi/elektrolit bozukluğu, idrar retansiyonu, fekal impaksiyon ve yoksunluk araştırıldı mı?'
     ],
     diagnosticCriteria: [
-      'CAM (Confusion Assessment Method) Pozitifliği: 1 (Akut başlangıç & Dalgalı seyir) + 2 (Dikkatsizlik) + [3 (Dezorganize düşünce) veya 4 (Bilinç düzeyinde değişme)]',
-      '4AT Skoru ≥ 4 (Delirium Olası)'
+      'CAM (Confusion Assessment Method): Akut başlangıç + dalgalı seyir + dikkatsizlik + (dezorganize düşünce veya bilinç değişikliği)',
+      '4AT Skoru ≥ 4 (olası deliryum/bilişsel bozukluk için ileri tıbbi değerlendirme gerekir)',
+      'Hipoaktif deliryum alt tipi (letarji, psikomotor yavaşlama) sıklıkla depresyonla karıştırılıp atlanır'
     ],
     firstLineManagement: [
       {
-        step: '1. Altta Yatan Organik Sebebin Düzeltilmesi',
-        action: 'Enfeksiyon (İYE, pnömoni), elektrolit imbalansı (hiponatremi), hipoksi, dehidratasyon, konstipasyon veya idrar retansiyonu derhal saptanıp tedavi edilmelidir.'
+        step: '1. Altta Yatan Tıbbi Nedenin Tedavisi',
+        action: 'Hipoksi, hipoglisemi, sepsis/enfeksiyon (İYE, pnömoni), elektrolit bozuklukları (hiponatremi, hiperkalsemi), böbrek/karaciğer yetmezliği, ilaç toksisitesi ve idrar retansiyonu acilen tedavi edilir.'
       },
       {
-        step: '2. Çevresel & Non-Farmakolojik Protokol (HELP Modeli)',
-        action: 'Gündüz ışık, gece sessizlik, saat ve takvim görünür kılma, gözlük ve işitme cihazlarının takılması, tanıdık bir yakının refakati, gereksiz kateterlerin çekilmesi.'
+        step: '2. Çevresel ve Non-Farmakolojik Girişimler (Birinci Basamak Esas Tedavi)',
+        action: 'HELP modeli ilkeleri: gündüz doğal ışık, gece sessiz uyku hijyeni, gözlük/işitme cihazının sağlanması, saat/takvim oryantasyonu, gereksiz sonda/kateterlerin çıkarılması, erken mobilizasyon ve aile desteği.'
       },
       {
-        step: '3. Güvenlik Riski Halinde Minimal Farmakoterapi',
-        action: 'Yalnızca hastanın tedaviyi çekip koparması veya kendine/başkasına zarar riski varsa: Düşük doz Haloperidol (0.5 - 1 mg oral/IM) veya Ketiapin (12.5 - 25 mg).'
+        step: '3. Seçilmiş Ağır Ajitasyon / Güvenlik Riskinde Kısa Süreli Farmakoterapi',
+        action: 'NICE/kılavuzlar uyarınca antipsikotikler deliryum süresini kısaltmaz ve rutin verilmez! Yalnızca non-farmakolojik önlemlere rağmen hastanın kendisine/tedaviye (damar yolu çekme vb.) ciddi tehlikesi veya yoğun psikotik distresi varsa en düşük etkin dozda ve mümkün en kısa sürede kullanılır.',
+        cautionNote: 'Parkinson hastalığı veya Lewy cisimcikli demansı (LBD) olan hastalarda haloperidol başta olmak üzere yüksek D2 blokajı yapan antipsikotikler CİDDİ NÖROLEPTİK DUYARLILIK REAKSİYONUNA yol açar ve KONTRENDİKEDİR!'
       }
     ],
     pharmacotherapyDosing: [
       {
-        drug: 'Haloperidol',
+        drug: 'Haloperidol (Seçilmiş Kısa Süreli Ajitasyon)',
         route: 'Oral veya IM',
-        dose: '0.25 - 0.5 mg (yaşlı/frajil) veya 1 - 2 mg (genç yetişkin)',
-        frequency: 'Gereğinde 4-6 saatte bir (Maks: 2-5 mg/gün)',
-        pearl: 'Sedasyon yapmaz, antikolinerjik etkisi en düşüktür. Parkinson/Lewy Cisimli Demansta KONTRENDİKEDİR.'
+        dose: 'Yaşlı/frajilde 0.25 - 0.5 mg (genç erişkinde 0.5 - 1 mg)',
+        frequency: 'Gereğinde 1-2 gün sınırlı, sık yeniden değerlendirmeyle (Parkinson/LBD hariç!)',
+        pearl: 'NICE NG103/deliryum kılavuzları uyarınca yaşlı demanslı hastalarda artmış inme/mortalite ve QTc uzaması riski nedeniyle yalnızca acil sıkıntıda kısa süreli kullanılır.'
       },
       {
-        drug: 'Ketiapin',
+        drug: 'Ketiapin (Parkinson / LBD Zemininde Seçilmiş Durumda)',
         route: 'Oral',
         dose: '12.5 - 25 mg',
-        frequency: 'Gece veya günde 2 kez',
-        pearl: 'Parkinson hastalığı veya Lewy Cisimli Demans zeminindeki deliriumda tercih edilecek antipsikotiktir.'
+        frequency: 'Gece veya gereğinde düşük doz',
+        pearl: 'Parkinson veya Lewy cisimcikli demansta motor kötüleşme riski görece daha düşüktür; ancak ortostatik hipotansiyon ve sedasyon izlenmelidir.'
       }
     ],
     contraindicationsAndTraps: [
-      'Deliriumda rutin olarak Benzodiazepin başlamak (Alkol veya BZD yoksunluğuna bağlı değilse benzodiazepinler deliriumu AĞIRLAŞTIRIR ve uzatır).',
-      'Hipoaktif deliriumu (sessizce yatan, letarjik hasta) "depresyon" sanıp atlamak.'
+      'Deliryumu antipsikotikle "tedavi ettiğini" sanıp altta yatan sepsis, hiponatremi veya idrar retansiyonunu atlamak.',
+      'Alkol veya benzodiazepin yoksunluğu DIŞINDAKİ deliryum olgularında benzodiazepin vermek (deliryumu ve düşme/solunum depresyonu riskini belirgin ağırlaştırır!).',
+      'Parkinson/LBD hastasına haloperidol veya metoklopramid uygulamak.'
     ],
     monitoringParameters: [
-      'Oksijen saturasyonu ve kapiller kan şekeri',
-      'Elektrolitler (Na, K, Ca), CRP, Tam İdrar Tetkiki',
-      'EKG QTc aralığı (antipsikotik başlanacaksa)'
+      'Vital bulgular, SpO2 ve kapiller kan şekeri',
+      'Elektrolitler (Na, K, Ca, Mg), tam kan, CRP, TİT, böbrek/karaciğer fonksiyonları',
+      'Antipsikotik gerekirse bazal EKG/QTc ve günlük yeniden değerlendirmeyle kesim planı'
     ]
   },
   {
     id: 'suicide-crisis',
-    title: 'Akut İntihar Krizi ve Yüksek Risk Yönetimi',
+    title: 'Akut İntihar Krizi ve Güvenlik Değerlendirmesi',
     category: 'İntihar Krizi',
     urgencyLevel: 'Hayati Acil (Kırmızı)',
-    quickSummary: 'Ölüm düşünceleri, intihar planı, niyeti veya girişim hazırlığı olan hastalarda acil risk triyajı, çevre güvenliği, güvenlik planı ve yatış endikasyonları.',
+    quickSummary: 'Aktif intihar düşüncesi, planı veya kendine zarar verme krizi olan hastalarda kapsamlı psikososyal değerlendirme, araçlara erişimin kısıtlanması, güvenlik planı ve uygun koruma düzeyinin belirlenmesi (NICE NG225 ilkeleri).',
     coreChecklist: [
-      'Doğrudan ve net sorularla intihar düşüncesi, yöntemi, planı ve niyeti soruldu mu?',
-      'Öldürücü araçlara erişim (ateşli silah, ilaç stoku, yüksek yerler) derhal kesildi mi?',
-      'Psikoz eşliği (özellikle emredici varsanılar / commanding hallucinations) var mı?',
-      'SAFE-T veya C-SSRS ile risk seviyesi yüksek olarak sınıflandırıldı mı?',
-      'Hasta refakatsiz asla yalnız bırakılmayacak şekilde güvenlik önlemi alındı mı?'
+      'Kendi kendine zarar verme / zehirlenme öyküsü varsa önce tıbbi ABCDE, vital bulgular ve toksikoloji değerlendirildi mi?',
+      'Öldürücü araçlara erişim (ilaç stokları, kesici aletler, ateşli silahlar, yüksek pencereler) kısıtlandı mı?',
+      'Gözlem ve refakat düzeyi (1:1 sürekli gözetim vb.) belirlendi mi?',
+      'Ölüm düşünceleri, plan, niyet, akut psikoz (emredici varsanılar), akatizi ve koruyucu faktörler yargısız biçimde değerlendirildi mi?'
     ],
     diagnosticCriteria: [
-      'C-SSRS (Columbia Suicidality) Madde 4-5 pozitifliği (Niyet içeren aktif intihar düşüncesi / somut plan)',
-      'Yakın zamanda intihar girişimi, umutsuzluk, şiddetli anhedoni, ağır ajitasyon / akatizi'
+      'NICE NG225 Kuralı: Gelecekteki intiharı veya kendine zarar vermeyi öngörmek, acil yatış ya da taburculuk kararı vermek için TEK BAŞINA skorlama/risk sınıflama araçları (SAD PERSONS veya ölçek puanı kesmeleri) KULLANILMAZ!',
+      'Yapılandırılmış psikososyal değerlendirme: mevcut niyet/plan, tetikleyici stresörler, akut ajitasyon/psikoz, madde kullanımı ve destek ağlarının bütüncül analizi esas alınır.'
     ],
     firstLineManagement: [
       {
-        step: '1. Anında Güvenliğin Sağlanması',
-        action: 'Kesici-delici aletler, kemer, kablo ve ilaçlar uzaklaştırılır. 1:1 kesintisiz gözetim (gözlemci refakati) başlatılır.'
+        step: '1. Tıbbi Stabilizasyon ve Fiziksel Güvenlik',
+        action: 'İlaç alımı veya fiziksel yaralanma şüphesi varsa öncelik acil tıbbi müdahaledir. Ortamdaki tehlikeli nesneler ve ilaçlar uzaklaştırılır; yüksek akut endişede kesintisiz refakat/gözetim sağlanır.'
       },
       {
-        step: '2. Yatış Kararı (Gönüllü veya TMK 432 Zorunlu)',
-        action: 'Yüksek riskte yatış zorunludur. Hasta kabul etmezse TMK 432 uyarınca acil koruma amaçlı yatış süreci başlatılır ve adli bildirim yapılır.'
+        step: '2. Kapsamlı Psikososyal Değerlendirme ve Bakım Düzeyi Kararı',
+        action: 'Skorlara göre "düşük/yüksek risk etiketi" basmak yerine bireysel güvenlik gereksinimi belirlenir. Gönüllü yatış tercih edilir; kişinin karar verme yetisi ağır biçimde bozulmuş ve yakın yaşam tehlikesi varsa ilgili Türk Medeni Kanunu (TMK m. 432 ve ilişkili vesayet/koruma süreçleri) çerçevesinde yalnızca acil tıbbi/yasal yetkili adli-idari başvuru yolları işletilir (hekim tek başına süresiz kısıtlayamaz, yasal bildirim/sulh hukuk süreci gerektirir).'
       },
       {
-        step: '3. Kanıtlanmış Antisuimodal Tedavi',
-        action: 'Bipolar bozukluk ve yineleyen depresyonda LİTYUM (uzun vadede intihar mortalitesini düşüren tek ilaç); şizofrenide KLOZAPİN; akut unipolar dirençli krizde KETAMİN / ESKETAMİN veya EKT.'
+        step: '3. Güvenlik Planlaması (Stanley-Brown) ve Uzun Dönemli Tedavi',
+        action: 'Taburculuk veya ayaktan izlemde işbirlikçi yazılı Güvenlik Planı, araçlara erişimin azaltılması (lethal means counseling) ve yakın takip randevusu oluşturulur. Uzun dönemde bipolar bozuklukta lityum, şizofrenide klozapin değerlendirilir; ancak hiçbir ilaç akut güvenlik planlamasının yerini tutmaz!'
       }
     ],
     pharmacotherapyDosing: [
       {
-        drug: 'Lityum Karbonat',
+        drug: 'Lityum Karbonat (Uzun Dönem İdame Seçeneği)',
         route: 'Oral',
-        dose: '600 - 900 mg/gün (Serum düzeyi 0.6 - 0.8 mEq/L)',
-        frequency: 'Akşam tek doz veya bölünmüş',
-        pearl: 'İntihar oranlarını kanıtlanmış olarak %60-80 oranında düşürür.'
+        dose: 'Serum trough düzeyine (genellikle 0.6 - 0.8 mEq/L) göre titre edilir',
+        frequency: 'Günlük idame (akut aşırı doz letalitesi nedeniyle krizdeki hastaya büyük kutu reçete edilmez!)',
+        pearl: 'Gözlemsel ve meta-analitik veriler uzun vadede intihar riskinde azalmayla ilişkilendirilse de kısa süreli RKÇ kanıtları heterojendir; kesin korunma garanti etmez ve akut krizde korumanın yerini almaz.'
       },
       {
-        drug: 'Klozapin',
+        drug: 'Klozapin (Şizofreni / Şizoafektif Bozuklukta)',
         route: 'Oral',
-        dose: '100 - 400 mg/gün',
-        frequency: 'Kademeli titrasyonla',
-        pearl: 'FDA onaylı antisuimodal endikasyonu olan tek antipsikotiktir (özellikle şizofreni ve şizoafektifte).'
+        dose: 'ANC ve kardiyak güvenlik izlemiyle yavaş titrasyon',
+        frequency: 'Uzman psikiyatri takibinde',
+        pearl: 'Şizofreni ve şizoafektif bozuklukta tekrarlayan intihar davranışı riskini azaltmada kanıta sahip seçenektir; ancak ani kriz yatıştırıcısı değildir.'
       },
       {
-        drug: 'Ketamin / Esketamin',
-        route: 'IV infüzyon (0.5 mg/kg 40 dk) veya İntranazal',
-        dose: '0.5 mg/kg IV',
-        frequency: 'Akut krizde tek doz veya haftada 2 kez',
-        pearl: 'Saatler içinde intihar düşüncelerini hızla baskılayan hızlı etkili ajandır.'
+        drug: 'Esketamin / Ketamin (Seçilmiş Ağır Dirençli MDB Krizinde)',
+        route: 'İntranazal (esketamin onaylı merkezde) veya IV (ketamin - endikasyon dışı uzman merkez)',
+        dose: 'Resmi protokol dozları (örn. esketamin 56-84 mg nazal; ketamin 0.5 mg/kg IV)',
+        frequency: 'İlk uygulama sonrası ≥2 saat tansiyon/dissosiyasyon monitörizasyonu',
+        pearl: 'Depresif belirtileri ve intihar düşüncesini saatler/günler içinde hızlı azaltabilse de tamamlanmış intiharı veya gelecekteki girişimleri önlediğine dair kesin kanıt henüz YOKTUR; güvenlik planının yerini alamaz.'
       }
     ],
     contraindicationsAndTraps: [
-      '"Sözleşme yaptık, intihar etmeyeceğine söz verdi" (İntihar sözleşmeleri kanıta dayalı değildir ve hukuki güvence sağlamaz).',
-      'İntihar riski yüksek hastayı yalnız başına tetkike veya tuvalete göndermek.',
-      'Yüksek dozda letal olan ilaçları (TSA, lityum) evde geniş kutularla hastanın eline reçete etmek.'
+      'Risk ölçeği puanını "düşük" bularak hastayı güvenlik planı ve destek olmadan taburcu etmek (NICE NG225 ihlali!).',
+      '"İntihar etmeyeceğine söz verdi" (sözleşme/contract for safety) yaklaşımına güvenmek (kanıta dayalı değildir).',
+      'Krizdeki hastaya yüksek dozda letal olabilen (TSA, lityum) büyük ilaç kutuları yazmak.'
     ],
     monitoringParameters: [
-      'Stanley-Brown Güvenlik Planlama Formu doldurulması',
-      'Akut ajitasyon ve içsel huzursuzluk (akatizi) varlığı'
+      'İşbirlikçi Güvenlik Planı ve 112 / acil başvuru yollarının netleştirilmesi',
+      'Yeni başlanan antidepresan veya antipsikotiklerde ilk haftalarda akatizi ve ajitasyon izlemi'
     ]
   },
   {
     id: 'withdrawal-syndromes',
-    title: 'Akut Yoksunluk Sendromları (Alkol, BZD, Opioid)',
+    title: 'Akut Yoksunluk ve Aşırı Doz Yönetimi (Alkol, BZD, Opioid)',
     category: 'Yoksunluk Sendromları',
     urgencyLevel: 'Hayati Acil (Kırmızı)',
-    quickSummary: 'Alkol yoksunluğu ve Deliryum Tremens, Benzodiazepin yoksunluğu ve Opioid yoksunluğunda protokolize değerlendirme, nöbet önleme ve replasman stratejileri.',
+    quickSummary: 'Hastane ve acil servis koşullarında alkol yoksunluğu / Deliryum Tremens (ASAM Alkol Yoksunluk Kılavuzu), benzodiazepin yoksunluğu ve opioid aşırı dozu / yoksunluğu yönetim ilkeleri.',
     coreChecklist: [
-      'Son madde/alkol kullanım saati ve miktarı öğrenildi mi?',
-      'Alkol için CIWA-Ar skoru, Opioid için COWS skoru hesaplandı mı?',
-      'Glukoz infüzyonundan ÖNCE TİAMİN (B1) 500 mg IV yapıldı mı (Wernicke Ensefalopatisi önleme)?',
-      'Alkol yoksunluğunda Deliryum Tremens risk faktörleri (önceki nöbet, >65 yaş, komorbid hastalık) tarandı mı?'
+      'ABCDE, solunum sayısı, SpO2 ve kapiller kan şekeri bakıldı mı? (HİPOGLİSEMİ VARSA DERHAL IV GLUKOZ VERİLİR — TİAMİN BEKLENMEZ!)',
+      'Son madde/alkol kullanım zamanı, miktarı ve ek madde alımı sorgulandı mı?',
+      'Alkol yoksunluğunda CIWA-Ar skoru ve hastanın puanlamaya uygunluğu (deliryum/ensefalopati yokluğu!) değerlendirildi mi?',
+      'Opioid solunum depresyonu varsa derhal hava yolu desteği + Nalokson değerlendirildi mi?'
     ],
     diagnosticCriteria: [
-      'CIWA-Ar skoru ≥ 10 (Orta-ağır yoksunluk: Farmakoterapi endikasyonu), ≥ 15 (Ciddi yoksunluk)',
-      'COWS skoru ≥ 13 (Orta şiddette opioid yoksunluğu: Buprenorfin başlama eşiği)'
+      'ASAM Alkol Yoksunluğu Kılavuzu: CIWA-Ar ≥ 19 "şiddetli yoksunluk" eşiğidir; orta-ağır yoksunluk (genellikle ≥10-15) farmakoterapi gerektirir. DİKKAT: CIWA-Ar kooperatif hasta beyanına dayanır; Deliryum Tremens, ağır hepatik ensefalopati veya iletişim engeli varsa tek başına CIWA-Ar\'a güvenilmez!',
+      'Wernicke Ensefalopatisi şüphesi (oftalmopleji, ataksi, konfüzyon — çoğu hastada klasik üçlü tam değildir!): profilaksi dozunun değil yüksek tedavi dozunun acilen başlanmasını gerektirir.',
+      'COWS (Clinical Opiate Withdrawal Scale): Opioid yoksunluğunda ≥12-13 düzeyi (yalnızca tıbbi gözetimli indüksiyon bağlamında!) değerlendirilir.'
     ],
     firstLineManagement: [
       {
-        step: '1. Tiamin (B1 Vitamini) Yüklemesi',
-        action: 'Tiamin 500 mg IV infüzyon (SF içinde 30 dk) günde 3 kez, en az 3-5 gün. KESİNLİKLE glukoz içeren mayilerden ÖNCE verilmelidir!'
+        step: '1. Acil Hipoglisemi Düzeltilmesi ve Tiamin (B1 Vitamini) Protokolü',
+        action: 'KRİTİK GÜVENLİK KURALI: Hastada hipoglisemi saptanırsa ASLA tiamin uygulaması beklenerek dekstroz geciktirilmez! Hipoglisemi derhal IV dekstrozla düzeltilir ve IV tiamin en kısa sürede eşzamanlı/hemen ardından verilir. Şüpheli Wernicke ensefalopatisinde tedavi dozu: 500 mg IV (100 mL SF içinde 30 dk) günde 3 kez (3-5 gün); yüksek riskli malnütre olguda profilaksi genellikle 250-500 mg/gün parenteral olarak uygulanır.',
+        cautionNote: 'Oral tiaminin akut alkolizm ve malnütrisyonda bağırsak emilimi çok yetersizdir; şüpheli Wernicke\'de mutlaka parenteral (IV/IM) uygulanmalıdır.'
       },
       {
-        step: '2. Semptom Tetiklemeli Benzodiazepin Protokolü (Alkol/BZD)',
-        action: 'CIWA-Ar ≥ 10 ise: Diazepam 10-20 mg oral (karaciğer yetmezliği varsa Lorazepam 2-4 mg oral/SL). 1-2 saatte bir CIWA-Ar skoruna göre tekrarlanır.'
+        step: '2. Alkol Yoksunluğu ve Deliryum Tremens (Benzodiazepin Protokolü)',
+        action: 'Klasik protokolde Diazepam 10-20 mg oral veya IV (ağır/DT tablosunda titre edilen IV dozlar) veya karaciğer yetmezliği/yaşlıda Lorazepam 1-4 mg kullanılır. Benzodiazepin dirençli yoğun bakım DT olgularında fenobarbital/propofol yalnızca yoğun bakım entübasyon koşullarında değerlendirilir.'
       },
       {
-        step: '3. Deliryum Tremens Acil Yönetimi',
-        action: 'Vital instabilite, halüsinasyon ve konfüzyon geliştiğinde yoğun bakımda Diazepam IV (5-10 mg her 5-10 dakikada bir titre edilerek sakinleşene kadar) verilir.'
+        step: '3. Opioid Aşırı Dozu (Solunum Depresyonu) ve Yoksunluk İlkeleri',
+        action: 'Solunum depresyonu/bilinç kaybında öncelik hava yolu + oksijen + Nalokson (örn. 0.04-0.4 mg IV/IM titre edilerek veya nazal 4 mg; sentetik opioidlerde tekrar doz gerekebilir). Opioid yoksunluğunda evde denetimsiz buprenorfin detoksu ÖNERİLMEZ; OUD tedavisi bağımlılık/acil hekim değerlendirmesiyle planlanır.'
       }
     ],
     pharmacotherapyDosing: [
       {
-        drug: 'Diazepam',
-        route: 'Oral veya yavaş IV',
-        dose: '10 - 20 mg oral (veya 5-10 mg yavaş IV)',
-        frequency: 'CIWA-Ar ≥ 10 oldukça 1-2 saatte bir',
-        pearl: 'Uzun yarı ömrü ve aktif metabolitleri sayesinde otomatik basamaklı kesilme (self-taper) sağlar.'
+        drug: 'Tiamin (B1 Vitamini)',
+        route: 'IV infüzyon (öncelikli)',
+        dose: 'Şüpheli Wernicke: 500 mg IV günde 3 kez (3-5 gün); yüksek risk profilaksisi: ~250-500 mg/gün parenteral',
+        frequency: 'Yukarıdaki şemaya göre; hipoglisemi düzeltmesini GECİKTİRMEDEN eşzamanlı',
+        pearl: 'Hipoglisemi beyni dakikalar içinde öldürür; önce/eşzamanlı dekstroz verilmesi zorunlu klinik önceliktir!'
       },
       {
-        drug: 'Lorazepam (Karaciğer Hasarlı Hastada)',
-        route: 'Oral, SL veya IV',
-        dose: '1 - 2 mg',
-        frequency: 'CIWA-Ar ≥ 10 oldukça',
-        pearl: 'Hepatik glukuronidasyonla atılır, aktif metaboliti yoktur. Sirozlu, hepatitli veya yaşlı hastalarda tercih edilir.'
+        drug: 'Diazepam / Lorazepam',
+        route: 'Oral veya IV (sirotik/yaşlıda Lorazepam)',
+        dose: 'Diazepam 10-20 mg veya Lorazepam 1-2 mg (DT\'de yoğun bakımda IV titre edilir)',
+        frequency: 'Semptom tetiklemeli (ASAM protokolü) veya sabit azaltmalı şema',
+        pearl: 'Antipsikotikler tek başına Deliryum Tremens\'i tedavi etmez ve nöbet eşiğini düşürür; temel ilaç benzodiazepindir.'
       },
       {
-        drug: 'Buprenorfin / Nalokson (Suboxone)',
-        route: 'Sublingual (SL)',
-        dose: 'Başlangıç: 2-4 mg SL (COWS ≥ 12-13 olduktan sonra!)',
-        frequency: 'Gereğinde günde 8-16 mg\'a titre edilir',
-        pearl: 'DİKKAT: Hasta henüz tam opioid yoksunluğuna girmeden erken verilirse parsiyel agonizma nedeniyle ŞİDDETLİ AKUT YOKSUNLUK (precipitated withdrawal) tetikler!'
+        drug: 'Nalokson (Opioid Aşırı Dozu Antidotu)',
+        route: 'IV, IM veya İntranazal',
+        dose: '0.04 - 0.4 mg IV/IM titre (şiddetli solunum arrestinde 0.4-2 mg IV/IM veya nazal 4 mg)',
+        frequency: 'Solunum düzelene kadar 2-3 dakikada bir tekrar; yarı ömrü (~30-90 dk) birçok opioidden kısa olduğundan en az 2-4 saat re-sedasyon izlemi şarttır!',
+        pearl: 'Hedef hastayı tamamen uyandırmak değil yeterli spontan solunumu sağlamaktır; aşırı hızlı yüksek doz akut şiddetli yoksunluk ve ajitasyon tetikler.'
       }
     ],
     contraindicationsAndTraps: [
-      'Tiamin vermeden önce Dekstroz (Şekerli serum) takmak (kalan son tiamini tüketerek hastayı akut Wernicke-Korsakoff komasına sokar).',
-      'Deliryum tremenste antipsikotik monoterapisi uygulamak (antipsikotikler nöbet eşiğini düşürür ve mortaliteyi artırır; BZD zorunludur).'
+      'Hipoglisemik alkolik hastada "önce tiamin gidecek" diye IV glukozu geciktirmek (hipoglisemik beyin hasarı riski!).',
+      'Deliryum gelişmiş veya iletişim kurulamayan hastada CIWA-Ar skorunu düşük/sıfır sanıp tedaviyi kesmek.',
+      'Ev ortamında denetimsiz buprenorfin veya opioid/benzodiazepin detoksu önermek.'
     ],
     monitoringParameters: [
-      '2 saatte bir CIWA-Ar skoru',
-      'Elektrolitler (özellikle Magnezyum ve Potasyum düşüklüğü aritmi riskini artırır)',
-      'Tremor, terleme ve nabız takibi'
+      'Kapiller glukoz, SpO2, solunum sayısı ve vital bulgular',
+      'Magnezyum, potasyum, fosfat (refeeding riski) ve karaciğer enzimleri',
+      'Nalokson sonrası en az 2-4 saat tekrar solunum depresyonu izlemi'
     ]
   },
   {
     id: 'toxicities-poisoning',
-    title: 'İlaç Toksisiteleri (Lityum, TSA, Valproat)',
+    title: 'İlaç Toksisiteleri ve Sendromlar (Yalnızca Hastane/Acil Protokolleri)',
     category: 'Toksisiteler & Sendromlar',
     urgencyLevel: 'Hayati Acil (Kırmızı)',
-    quickSummary: 'Lityum zehirlenmesi ve diyaliz kriterleri, Trisiklik Antidepresan (TSA) kardiyotoksisitesi ve Bikarbonat protokolü, Valproat hiperamonyemik ensefalopatisi.',
+    quickSummary: 'UYARI: Bu bölümdeki tüm müdahaleler YALNIZCA hastane acil servisi, yoğun bakım ve klinik toksikoloji/zehir danışma (UZEM 114) gözetiminde uygulanır; kesinlikle evde uygulanmaz. Lityum (EXTRIP), TSA, Valproat, Serotonin Sendromu, NMS, Antikolinerjik Toksisite ve Hiponatremi protokolleri.',
     coreChecklist: [
-      'Lityum intoksikasyonunda serum düzeyi, GFR ve nörolojik semptomlar kontrol edildi mi?',
-      'TSA aşırı dozunda EKG\'de QRS süresi (>100 ms) ve aVR\'de R dalgası (>3 mm) incelendi mi?',
-      'Valproat kullanan konfüze hastada serum Amonyak düzeyi istendi mi?'
+      'ABCDE, monitörizasyon, 12 derivasyonlu EKG (QRS >100 ms / QTc), SpO2 ve kapiller kan şekeri alındı mı?',
+      'Alınan ilaçların saati, miktarı (akut tek alım mı, kronik birikim mi?) ve eşlik eden maddeler öğrenildi mi?',
+      'Zehir Danışma Merkezi (Türkiye: 114 UZEM) ve/veya nefroloji/toksikoloji konsültasyonu istendi mi?'
     ],
     diagnosticCriteria: [
-      'Lityum Toksisitesi: Hafif (1.5-2.0 mEq/L: bulantı, kaba tremor), Orta (2.0-2.5 mEq/L: hiperrefleksi, ataksi, dizartri), Ağır (>2.5 mEq/L: nöbet, koma, SILENT sendromu)',
-      'TSA Kardiyotoksisitesi: QRS > 100 ms (Ventriküler aritmi riski %26-30), QRS > 160 ms (Aritmi riski %50+)'
+      'EXTRIP Lityum Hemodiyaliz Kriterleri (2015): KESİN ÖNERİ: >4.0 mEq/L + böbrek fonksiyon bozukluğu VEYA lityum düzeyinden bağımsız bilinç düzeyinde bozulma, nöbet ya da yaşamı tehdit eden disritmi. ÖNERİLİR: >5.0 mEq/L, belirgin konfüzyon varlığı veya beklenen sürede (>36 saat) <1.0 mEq/L\'ye düşmeyecekse.',
+      'Akut vs Kronik Lityum Farkı: Kronik toksisitede beyin dokusu lityumla doymuştur; daha düşük serum düzeylerinde (örn. 1.5-2.5 mEq/L) dahi ağır nörotoksisite gelişebilir! Seri düzeyler ve diyaliz sonrası doku geri dönüşü (rebound) mutlaka izlenmelidir.',
+      'TSA Kardiyotoksisitesi: EKG\'de QRS >100 ms (nöbet/aritmi uyarısı) veya aVR\'de R dalgası >3 mm.'
     ],
     firstLineManagement: [
       {
-        step: '1. Lityum İntoksikasyonu Tedavisi',
-        action: 'İlaç derhal kesilir. %0.9 NaCl (SF) ile agresif hidrasyon başlanır (sodyum yüklemesi lityum geri emilimini azaltır). Diüretik KESİNLİKLE VERİLMEZ.'
+        step: '1. Lityum Zehirlenmesi (Acil / Nefroloji Protokolü)',
+        action: 'Lityum kesilir; %0.9 NaCl (SF) ile övolemik hidrasyon sağlanır (diüretik VERİLMEZ; akut aşırı dozda uygun seçilmiş erken olgularda polietilen glikol tüm bağırsak irrigasyonu değerlendirilebilir, aktif kömür lityumu bağlamaz!). EXTRIP kesin/önerilen kriterlerinde acil aralıklı hemodiyaliz başlatılır ve diyaliz sonrası rebound nedeniyle 6-12 saatte bir seri lityum ölçülür.'
       },
       {
-        step: '2. Lityum Hemodiyaliz Endikasyonları',
-        action: 'Serum lityum > 4.0 mEq/L (her koşulda) VEYA böbrek yetmezliği / nörolojik bozulma eşliğinde serum lityum > 2.5 mEq/L ise ACİL HEMODİYALİZ uygulanır.'
+        step: '2. TSA, Serotonin Sendromu, NMS ve Antikolinerjik Sendrom (Hastane Protokolleri)',
+        action: 'TSA aşırı dozunda QRS >100 ms veya hipotansiyonda %8.4 Sodyum Bikarbonat (1-2 mEq/kg IV bolus, kan gazı izlemiyle). Serotonin Sendromunda (SS): destek bakım, soğutma, benzodiazepinler ve orta-ağır olguda siproheptadin değerlendirilir. NMS\'de: D2 antagonisti kesilir, agresif hidrasyon, soğutma, seçilmiş ağır olguda bromokriptin/dantrolen veya BZD/EKT. Antikolinerjik deliryumda fizostigmin yalnızca monitörize acilde, TSA/QRS genişlemesi dışlanmışsa toksikoloji/acil kararıyla düşünülür.'
       },
       {
-        step: '3. TSA Zehirlenmesinde Sodyum Bikarbonat (NaHCO3)',
-        action: 'EKG\'de QRS > 100 ms veya hipotansiyon varsa: Sodyum Bikarbonat 1-2 mEq/kg IV bolus (1-2 ampul %8.4 NaHCO3 2-3 dakikada verilir). Hedef arteriyel pH: 7.45 - 7.55 arasında tutulur.'
+        step: '3. Valproat Hiperamonyemisi & Ciddi Hiponatremi',
+        action: 'Valproat toksisitesi/hiperamonyemik ensefalopatide L-karnitin protokolü ve ağır aşırı doz/hiperamonyemide EXTRIP valproat hemodiyaliz kriterleri (örn. >1300 mg/L, serebral ödem/şok) değerlendirilir. SSRI/karbamazepin kaynaklı ciddi semptomatik hiponatremide (nöbet, bilinç değişikliği) acil hastane koşullarında %3 hipertonik salin protokolleri uygulanır; ozmotik demiyelinizasyon sendromunu (ODS) önlemek için 24 saatlik düzeltme sınırına (genellikle ≤8 mEq/L) uyulur.'
       }
     ],
     pharmacotherapyDosing: [
       {
-        drug: 'Sodyum Bikarbonat (%8.4 NaHCO3)',
-        route: 'İntravenöz (IV) Bolus ve İnfüzyon',
-        dose: 'Bolus: 1-2 mEq/kg IV. İnfüzyon: 150 mEq NaHCO3 + 1000 ml %5 Dekstroz içinde 150-250 ml/saat',
-        frequency: 'QRS daralana ve pH 7.50-7.55 olana kadar',
-        pearl: 'Hızlı sodyum yükü miyokardiyal hızlı sodyum kanallarındaki TSA blokajını geri çevirir; alkalinizasyon ilacı nötral forma sokarak reseptörden ayırır.'
+        drug: 'Sodyum Bikarbonat (%8.4 NaHCO3) [Yalnızca Acil/YB]',
+        route: 'IV Bolus & İnfüzyon',
+        dose: 'Bolus: 1 - 2 mEq/kg IV; yanıt verenlerde sürekli infüzyonla arteriyel pH ~7.45-7.55 ve QRS daralması izlenir',
+        frequency: 'Sürekli EKG ve kan gazı kontrolü altında',
+        pearl: 'TSA zehirlenmesinde Sınıf IA/IC antiaritmikler (prokainamid vb.) KESİNLİKLE kontrendikedir.'
       },
       {
-        drug: 'L-Karnitin (Levokarnitin)',
-        route: 'IV veya Oral',
-        dose: 'Yükleme: 50-100 mg/kg IV (Maks: 3 g). İdame: 50 mg/kg/gün bölünmüş',
-        frequency: 'Günde 3-4 kez',
-        pearl: 'Valproata bağlı hiperamonyemik ensefalopatide üre döngüsünü reaktive ederek amonyak düzeyini hızla düşürür.'
+        drug: 'L-Karnitin (Valproat Hiperamonyemisi - Hastane Protokolü)',
+        route: 'IV',
+        dose: 'Klinik toksikoloji protokolüne göre yükleme (örn. 50-100 mg/kg IV, maks 3 g), ardından bölünmüş idame',
+        frequency: 'Amonyak ve bilinç normale dönene kadar',
+        pearl: 'Özellikle yüksek serum amonyak ve ensefalopati varlığında acil/toksikoloji ekibiyle planlanır.'
       }
     ],
     contraindicationsAndTraps: [
-      'Lityum zehirlenmesinde atılımı artırmak için tiyazid veya furosemid vermek (felaketle sonuçlanır, lityumu tavan yaptırır).',
-      'TSA zehirlenmesinde QRS uzamasını antidisritmiklerle (Flekainid, Prokainamid) tedavi etmeye kalkışmak (bunlar da Tip 1A/1C ajandır, kardiyotoksisiteyi öldürücü hale getirir; tek çözüm BİKARBONATTIR).'
+      'Lityum toksisitesinde aktif kömürün bağlayıcı olduğunu sanmak veya tiyazid/loop diüretik vermek.',
+      'TSA zehirlenmesinde antikolinerjik bulgulara aldanıp fizostigmin uygulamak (asistoli ve nöbete yol açabilir!).',
+      'Kronik hiponatremiyi 24 saatte 8-10 mEq/L\'den hızlı düzeltmek (ozmotik demiyelinizasyon sendromu riski!).'
     ],
     monitoringParameters: [
-      'Lityum için 4-6 saatte bir serum lityum düzeyi ve elektrolitler',
-      'TSA için sürekli kardiyak monitörizasyon ve seri EKG çekimi',
-      'Arteriyel kan gazı (pH ve bikarbonat takibi)'
+      'Lityumda 4-6 saatte bir seri serum lityum, eGFR/kreatinin ve diyaliz sonrası rebound düzeyi',
+      'TSA ve diğer kardiyotoksik ajanlarda sürekli telemetri ve seri EKG (QRS, QTc)',
+      'Arteriyel kan gazı, elektrolitler (Na, K, Mg) ve vücut ısısı'
     ]
   }
 ];

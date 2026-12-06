@@ -47,35 +47,35 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
     disorderName: 'Majör Depresif Bozukluk (MDD)',
     category: 'Duygudurum Bozuklukları',
     canmat: {
-      year: '2016',
-      firstLine: 'SSRI, SNRI, Vortioksetin, Bupropion XL, Mirtazapin monoterapisi.',
-      psychotherapy: 'BDT, Kişilerarası Terapi (IPT), Davranışsal Aktivasyon.',
-      augmentation: 'Aripiprazol (Düzey 1), Ketiyapin, Risperidon veya Lityum.',
-      specialHighlight: 'Bilişsel şikayetlerde Vortioksetin; ağrılı durumlarda Duloksetin/Venlafaksin önceliklidir.'
+      year: '2023/2024 Güncellemesi',
+      firstLine: 'SSRI, SNRI, Vortioksetin, Bupropion XL, Mirtazapin ve/veya BDT/KİT.',
+      psychotherapy: 'BDT, Kişilerarası Terapi (KİT), Davranışsal Aktivasyon.',
+      augmentation: 'Aripiprazol, Brekspiprazol, Ketiapin veya Lityum (Düzey 1/yüksek kanıt).',
+      specialHighlight: '2023/2024 güncellemesi yaşam tarzı, dijital terapi ve ölçüm-temelli bakımı içerir.'
     },
     apa: {
       year: '2010',
-      firstLine: 'SSRI, SNRI, Bupropion, Mirtazapin; hafif olgularda tek başına psikoterapi.',
-      psychotherapy: 'BDT, Psikodinamik Terapi, IPT.',
+      firstLine: 'SSRI, SNRI, Bupropion, Mirtazapin; hafif-orta olgularda tek başına psikoterapi.',
+      psychotherapy: 'BDT, Psikodinamik Terapi, KİT.',
       augmentation: 'Lityum, Tiroid hormonu (T3), ikinci kuşak antipsikotik.',
-      specialHighlight: 'Akut (6-12 hf), sürdürüm (4-9 ay) ve rekürran olgularda yıllarca süren idame fazı.'
+      specialHighlight: 'Akut, sürdürüm ve rekürran olgularda uzun dönem idame planlaması.'
     },
     nice: {
-      year: '2019/2022',
-      firstLine: 'Hafif: Düşük yoğunluklu BDT, grup egzersizi. Orta-Ağır: Jenerik SSRI + BDT.',
-      psychotherapy: 'Bireysel BDT, IPT, Davranışsal Aktivasyon.',
-      augmentation: 'Lityum veya antipsikotik ekleme (uzman psikiyatrist gözetiminde).',
-      specialHighlight: 'Hafif depresyonda ilk seçenek ilaç DEĞİLDİR; hiperbolik kademeli ilaç bırakma vurgulanır.'
+      year: '2022 (NG222 · Erişkin)',
+      firstLine: 'Daha hafif: rehberli öz-yardım, grup BDT, egzersiz. Daha ağır: BDT + SSRI veya hasta seçimi.',
+      psychotherapy: 'Bireysel/grup BDT, KİT, Davranışsal Aktivasyon.',
+      augmentation: 'Lityum veya antipsikotik ekleme (uzman değerlendirmesiyle).',
+      specialHighlight: 'Yalnızca erişkinlere yöneliktir (gençler için NG134); ilaç bırakmada kademeli azaltım vurgulanır.'
     },
     ranzcp: {
       year: '2020',
-      firstLine: 'Biyopsikososyal yaklaşım + SSRI/SNRI + yaşam tarzı (uyku, beslenme).',
+      firstLine: 'Biyopsikososyal yaklaşım + SSRI/SNRI + yaşam tarzı (uyku, egzersiz).',
       psychotherapy: 'BDT, Kabul ve Kararlılık Terapisi (ACT), Psikodinamik Terapi.',
       augmentation: 'Lityum veya SGA (Aripiprazol, Ketiyapin, Olanzapin).',
       specialHighlight: 'Unipolar-bipolar ayrımı ve sirkadiyen ritim/ışık terapisi entegrasyonu.'
     },
-    consensusSummary: 'Tüm kılavuzlar orta ve ağır depresyonda SSRI/SNRI + BDT kombinasyonunu altın standart kabul eder.',
-    keyDifferences: 'NICE hafif vakalarda ilacı ertelerken, APA ve CANMAT hekim-hasta ortak kararıyla erken farmakoterapiye izin verir. CANMAT atipik antipsikotik augmentasyonunu Lityumun önüne koyarken, APA geleneksel olarak Lityumu ilk sırada tutar.'
+    consensusSummary: 'Tüm kılavuzlar orta ve ağır erişkin depresyonda kanıta dayalı psikoterapi (BDT/KİT) ve/veya ikinci kuşak antidepresanları temel alır.',
+    keyDifferences: 'NICE NG222 hafif depresyonda ilacı ertelerken CANMAT 2023/2024 ve APA ortak hekim-hasta kararıyla seçilmiş erken farmakoterapiye izin verir.'
   },
   {
     disorderId: 'bipolar',
@@ -96,11 +96,11 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
       specialHighlight: 'Terapötik serum lityum (0.8-1.2 mEq/L akut; 0.6-0.8 mEq/L idame) düzeyi izlemi.'
     },
     nice: {
-      year: '2014/2020',
+      year: '2014/2023-2025',
       firstLine: 'Mani: Haloperidol, Olanzapin, Risperidon veya Ketiyapin. İdame: Lityum.',
       psychotherapy: 'Bireysel veya grup psikoeğitimi, nüks erken uyarı işaretleri eğitimi.',
-      augmentation: 'Lityum tolere edilemezse Valproat veya Olanzapin.',
-      specialHighlight: 'Doğurganlık çağındaki kadınlarda Valproat teratojenite nedeniyle KONTRENDİKEDİR.'
+      augmentation: 'Lityum tolere edilemezse veya yetersizse Olanzapin/Ketiyapin ya da kısıtlamalara tabi Valproat.',
+      specialHighlight: 'Doğurganlık çağındaki kadınlarda PPP olmadan Valproat kullanılmaz; güncel erkek üreme uyarıları eklidir.'
     },
     ranzcp: {
       year: '2020',
@@ -109,8 +109,8 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
       augmentation: 'Kombinasyon terapisi (Lityum + Valproat veya Lityum + SGA).',
       specialHighlight: 'Bipolar II depresyonunda Lamotrijin ve Ketiyapinin monoterapi gücü vurgulanır.'
     },
-    consensusSummary: 'Lityum, tüm dünyada bipolar idame tedavisinde nüksü ve intiharı önleyen TARTIŞMASIZ ilk seçenektir.',
-    keyDifferences: 'NICE akut manide doğrudan antipsikotikleri ilk sıraya koyarken, CANMAT ve APA Lityum ve Divalproex\'i antipsikotiklerle eşdeğer ilk basamak kabul eder.'
+    consensusSummary: 'Lityum, dünya genelinde bipolar idame tedavisinde nüksü önlemede en güçlü kanıta ve gözlemsel anti-suisidal verilere sahip temel ajandır.',
+    keyDifferences: 'NICE akut manide antipsikotikleri ilk sıraya koyarken, CANMAT ve APA Lityum ve Divalproex\'i uygun hastalarda eşdeğer ilk basamak kabul eder; Bipolar II depresyonunda antidepresan monoterapisi konusunda kılavuzlar arası nüans farkları vardır.'
   },
   {
     disorderId: 'scz',
@@ -144,7 +144,7 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
       augmentation: 'Dirençte Klozapin; LAI erken evrede tartışılmalı.',
       specialHighlight: 'Kenevir ve amfetamin kullanımının nüks ve alevlenme üzerindeki yıkıcı etkisi.'
     },
-    consensusSummary: 'Tedaviye dirençli olgularda (en az iki farklı antipsikotiğe yanıtsızlık) KLOZAPİN dünya çapında tek kanıtlanmış altın standarttır.',
+    consensusSummary: 'Tedaviye dirençli şizofrenide (en az iki farklı antipsikotiğin yeterli doz/süre ve uyumlu kullanımına rağmen yanıtsızlık) KLOZAPİN en güçlü kanıta sahip seçenektir.',
     keyDifferences: 'NICE tüm hastalara en az 16 seans CBTp ve aile müdahalesini şart koşarken, APA ve Kanada kılavuzları biyolojik LAI depo geçişini ve VMAT2 inhibitörlerini daha ön planda tutar.'
   },
   {
@@ -282,9 +282,9 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
       firstLine: 'Akut yoksunlukta semptom tetiklemeli benzodiazepin; idame için Akamprosat veya Naltrekson.',
       psychotherapy: 'Zarar azaltma, BDT ve toplum destek grupları.',
       augmentation: 'Baklofen veya Topiramat.',
-      specialHighlight: 'Tiamin desteği glukoz infüzyonundan ÖNCE yapılmalıdır.'
+      specialHighlight: 'Glukoz infüzyonunda parenteral tiamin gecikmeden verilmelidir; ancak akut hipoglisemi tedavisi tiamin beklenerek ertelenmez.'
     },
-    consensusSummary: 'Naltrekson (aşermeyi azaltma) ve Akamprosat (ayıklığı sürdürme) dünya genelinde en yüksek kanıtlı birinci basamak idame ilaçlarıdır.',
+    consensusSummary: 'Naltrekson (aşermeyi azaltma) ve Akamprosat (ayıklığı sürdürme) dünya genelinde yüksek kanıtlı birinci basamak idame ilaçlarıdır.',
     keyDifferences: 'NICE ve RANZCP akut çekilmede CIWA-Ar temelli protokolleri sıkı şartlara bağlarken; Kanada ve APA kılavuzları ayaktan Naltrekson kullanımını birinci basamak hekimlerinin de rahatça başlamasını tavsiye eder.'
   }
 ];

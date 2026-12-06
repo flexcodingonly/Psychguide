@@ -75,6 +75,10 @@ export interface Disorder {
     levelOfEvidence: string;
   }[];
   clinicalPearls: string[];
+  dsm5TrNotes?: string;
+  icd11Notes?: string;
+  isSyndromeOrSpecifier?: boolean;
+  references?: string[];
 }
 
 export interface Medication {
@@ -86,14 +90,20 @@ export interface Medication {
     | 'SNRI'
     | 'Atipik Antipsikotik (2./3. Kuşak)'
     | 'Tipik Antipsikotik (1. Kuşak)'
+    | 'Uzun Etkili Depo Antipsikotik (LAI)'
     | 'Duygudurum Dengeleyici'
     | 'Trisiklik Antidepresan (TSA)'
     | 'MAOI'
     | 'Diğer Antidepresan'
     | 'Benzodiazepin'
+    | 'Anksiyolitik / Sedatif (Non-BZD)'
     | 'Non-Benzodiazepin Hipnotik'
     | 'DEHB İlacı'
-    | 'Antikolinerjik / Düzeltici';
+    | 'Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)'
+    | 'Bağımlılık Tedavisi / Antidot'
+    | 'Antikolinerjik / Düzeltici'
+    | 'Yan Etki Yönetimi / Hareket Bozukluğu Ajanı'
+    | 'Özel Klinik Psikotrop / Nöropsikiyatrik Ajan';
   indications: string[];
   startingDose: string;
   targetDose: string;
@@ -110,15 +120,28 @@ export interface Medication {
   monitoringLabs: string[];
   pregnancyLactation: string;
   clinicalPearls: string[];
+  formulationsTR?: string;
+  regulatoryNotes?: string;
+  offLabelNotes?: string[];
+  references?: string[];
   isDraft?: boolean;
 }
 
 export type InteractionSeverity = 'contraindicated' | 'major' | 'moderate' | 'minor';
 
+export type ClinicalInteractionCategory =
+  | 'official_contraindication'
+  | 'avoid_recommended'
+  | 'dose_adjust_monitor'
+  | 'variable_clinical_significance'
+  | 'theoretical_limited'
+  | 'no_data';
+
 export interface DrugInteraction {
   drugA: string;
   drugB: string;
   severity: InteractionSeverity;
+  clinicalCategory?: ClinicalInteractionCategory;
   title: string;
   mechanism: string;
   clinicalRisk: string;
@@ -185,14 +208,34 @@ export interface ClinicalScaleQuestion {
   options: { label: string; value: number }[];
 }
 
+export type ScaleValidationStatus = 'active' | 'informational_only' | 'temporarily_disabled';
+export type ScaleScoringMode = 'sum' | 'asrs_part_a' | 'asex_criteria' | 'cgi_dual' | 'disabled';
+
 export interface ClinicalScale {
   id: string;
   code: string;
   name: string;
+  officialName: string;
+  officialVersion: string;
+  officialItemCount: number;
+  administrationType: 'Öz-bildirim' | 'Klinisyen Derecelendirmeli' | 'Yarı-yapılandırılmış Görüşme';
+  targetPopulation: string;
+  ageRange: string;
   category: string;
   targetCondition: string;
   description: string;
   timeframe: string;
+  turkishFormStatus: string;
+  turkishValidationRef: string;
+  licenseNote: string;
+  scoringEnabled: boolean;
+  validationStatus: ScaleValidationStatus;
+  disabledReason?: string;
+  scoringMode: ScaleScoringMode;
+  missingItemRule: string;
+  safetyAlertQuestionIds?: number[];
+  safetyAlertMessage?: string;
+  limitations: string[];
   questions: ClinicalScaleQuestion[];
   interpretation: {
     minScore: number;
@@ -201,6 +244,7 @@ export interface ClinicalScale {
     actionAdvice: string;
   }[];
   reference: string;
+  references: string[];
 }
 
 export interface AcademicReference {

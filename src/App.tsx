@@ -385,6 +385,7 @@ export default function App() {
             <PatientGuideView
               initialTarget={patientTarget}
               onSwitchToProfessional={() => handleNavigatePortal('professional', undefined)}
+              onOpenClinicalDisorder={(id) => handleNavigatePortal('professional', 'disorders', id)}
               onNavigateHome={() => handleNavigatePortal('home')}
             />
           </div>

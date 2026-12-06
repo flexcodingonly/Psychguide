@@ -22,8 +22,8 @@ import {
 import { copyToClipboard } from '../utils/clipboard';
 
 export const PanicRescueView: React.FC = () => {
-  // Breathing Technique: '4-7-8' | 'box' | 'sigh'
-  const [breathingMode, setBreathingMode] = useState<'4-7-8' | 'box' | 'sigh'>('4-7-8');
+  // Breathing Technique: 'paced' (gentle 4-6 without breath hold) | 'box' | 'sigh'
+  const [breathingMode, setBreathingMode] = useState<'paced' | 'box' | 'sigh'>('paced');
   const [isBreathingActive, setIsBreathingActive] = useState<boolean>(true);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale' | 'hold2'>('inhale');
   const [phaseSecondsLeft, setPhaseSecondsLeft] = useState<number>(4);
@@ -42,13 +42,10 @@ export const PanicRescueView: React.FC = () => {
         if (prev > 1) return prev - 1;
 
         // Transition phases based on technique
-        if (breathingMode === '4-7-8') {
+        if (breathingMode === 'paced') {
           if (breathPhase === 'inhale') {
-            setBreathPhase('hold');
-            return 7;
-          } else if (breathPhase === 'hold') {
             setBreathPhase('exhale');
-            return 8;
+            return 6;
           } else {
             setBreathPhase('inhale');
             setCompletedCycles(c => c + 1);
@@ -128,8 +125,7 @@ export const PanicRescueView: React.FC = () => {
           Acil Panik & Kriz Rahatlama Alanı (Panic SOS)
         </h2>
         <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl mx-auto leading-relaxed">
-          Yaşadığınız çarpıntı, nefes darlığı ve dehşet hissi beyninizin amigdala merkezinin verdiği yanlış bir alarmdır. 
-          Bedeniniz tehlikede değildir. Kalp krizi geçirmeniz veya delirme ihtimaliniz biyolojik olarak sıfırdır.
+          Daha önce tıbbi olarak değerlendirilmiş bilinen panik ataklarda yaşadığınız çarpıntı ve dehşet hissi sempatik alarm yanıtıdır; kalıcı beyin hasarı veya delirme belirtisi değildir. Ancak ilk kez yaşıyorsanız veya göğüs ağrısı, nefes darlığı ya da bayılma eşlik ediyorsa mutlaka acil tıbbi değerlendirme (112) alınız.
         </p>
       </div>
 
@@ -138,14 +134,14 @@ export const PanicRescueView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
-            onClick={() => { setBreathingMode('4-7-8'); setBreathPhase('inhale'); setPhaseSecondsLeft(4); }}
+            onClick={() => { setBreathingMode('paced'); setBreathPhase('inhale'); setPhaseSecondsLeft(4); }}
             className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
-              breathingMode === '4-7-8'
+              breathingMode === 'paced'
                 ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
                 : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
             }`}
           >
-            4-7-8 Rahatlama Solunumu (Önerilen)
+            4-6 Sakin Nefes (Önerilen · Nefes Tutmadan)
           </button>
           <button
             type="button"
@@ -156,7 +152,7 @@ export const PanicRescueView: React.FC = () => {
                 : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
             }`}
           >
-            Kutu Solunumu (4-4-4-4 Box Breathing)
+            Kutu Solunumu (4-4-4-4 · Baş Dönmesi Yaparsa Durdurun)
           </button>
           <button
             type="button"
@@ -283,15 +279,15 @@ export const PanicRescueView: React.FC = () => {
           <ul className="text-xs space-y-2 text-neutral-700">
             <li className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 mt-1.5 shrink-0" />
-              <span><strong>Adrenalin Eğrisi:</strong> Panik atak anında salgılanan adrenalin kanda ortalama 10 dakika içinde metabolize edilir ve azalır. Atak sonsuza kadar sürmez.</span>
+              <span><strong>Adrenalin Dalgalanması:</strong> Tanılı panik atakta sempatik yanıt dakikalar içinde tepe noktasına ulaşıp azalma eğilimine girer; atak kalıcı değildir.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 mt-1.5 shrink-0" />
-              <span><strong>Kalp Krizi Değildir:</strong> Kalp hızının dakikada 120-140 olması tehlikeli bir aritmi değil, spor yaparken olduğu gibi kalbin sağlıklı bir stres yanıtıdır.</span>
+              <span><strong>Kalp ve Tıbbi Ayırım:</strong> Bilinen panik atakta çarpıntı sempatik stres yanıtıdır; ancak ilk ataksa veya göğüs ağrısı, kola/çeneye yayılım ya da ciddi nefes darlığı varsa acil tıbbi muayene gereklidir.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 mt-1.5 shrink-0" />
-              <span><strong>Bayılmayacaksınız:</strong> Panik atak esnasında tansiyon düşmez, aksine hafifçe yükselir. Bayılmak için tansiyonun ani düşmesi gerekir; bu nedenle bayılma riski yoktur.</span>
+              <span><strong>Baş Dönmesi ve Bayılma Önlemi:</strong> Hızlı soluk alıp verme (hiperventilasyon) veya vazovagal tepki nedeniyle baş dönmesi ya da nadiren bayılma (senkop) gelişebilir. Başınız dönüyorsa hemen güvenli bir yere oturun veya uzanın; bayılma olursa 112&apos;yi arayın.</span>
             </li>
           </ul>
         </div>
@@ -304,7 +300,7 @@ export const PanicRescueView: React.FC = () => {
               <span>Kriz Destek & Yakınına Haber Ver</span>
             </h4>
             <p className="text-xs text-neutral-600 mt-1">
-              Bir yakınınızdan destek almak isterseniz, durumu açıklayan sakinleştirici mesajı tek tıkla kopyalayıp WhatsApp veya SMS ile gönderebilirsiniz:
+              Bir yakınınızdan destek almak isterseniz, durumu açıklayan mesajı kopyalayıp paylaşabilirsiniz:
             </p>
           </div>
 
@@ -317,12 +313,17 @@ export const PanicRescueView: React.FC = () => {
             <span>{copiedEmergencyMsg ? 'Mesaj Kopyalandı!' : 'Yakınıma Göndermek İçin Destek Mesajını Kopyala'}</span>
           </button>
 
-          <div className="pt-2 border-t border-neutral-200 flex items-center justify-between text-xs font-mono text-neutral-700">
-            <span>Acil Yardım: <strong className="text-neutral-900">112</strong></span>
+          <div className="pt-2 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-neutral-700">
+            <span>Acil (7/24): <strong className="text-neutral-900">112</strong></span>
             <span>Randevu: <strong className="text-neutral-900">182 (MHRS)</strong></span>
-            <span>Bağımlılık: <strong className="text-neutral-900">115 (YEDAM)</strong></span>
+            <span>Bağımlılık Danışma: <strong className="text-neutral-900">115 (YEDAM)</strong></span>
           </div>
         </div>
+      </div>
+
+      {/* Section 18 Crisis Safety Disclaimer */}
+      <div className="p-3.5 bg-neutral-50 border border-neutral-200 rounded-xl text-[11px] text-neutral-600 leading-relaxed">
+        <strong>Tıbbi Uyarı:</strong> Bu modül tanı koymaz veya acil tıbbi müdahalenin yerini tutmaz. İlk kez gelişen göğüs ağrısı, senkop, nörolojik bulgu veya kendine zarar verme düşüncesi varsa vakit kaybetmeden <strong>112 Acil Çağrı Merkezi</strong>&apos;ni arayın veya en yakın acil servise başvurun.
       </div>
     </div>
   );

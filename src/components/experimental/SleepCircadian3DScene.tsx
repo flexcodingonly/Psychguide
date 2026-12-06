@@ -56,7 +56,7 @@ const NARRATION_STEPS: NarrationStep[] = [
   {
     id: 'n3',
     title: '2. N3 Derin Yavaş Dalga Uykusu',
-    subtitle: '00:00 – 03:00 Fiziksel Onarım & Glifatik Temizlik',
+    subtitle: '00:00 – 03:00 Fiziksel Onarım & Glimfatik Temizlik',
     body: 'Yüksek genlikli, yavaş Delta (0.5–4 Hz) dalgalarının hakim olduğu evrede metabolik artıklar temizlenir ve büyüme hormonu artar.',
     clinicalNote: 'Benzodiazepinler toplam uyku süresini uzatsa da N3 derin uykuyu baskılayabilir.'
   },
@@ -414,9 +414,9 @@ export const SleepCircadian3DScene: React.FC = () => {
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `Saat ${displayHour.toString().padStart(2, '0')}:${displayMin} · REM Latansı: ${profInfo.remLatency}`,
+          eyebrow: `Saat ${displayHour.toString().padStart(2, '0')}:${displayMin} · Kavramsal REM Latansı: ${profInfo.remLatency}`,
           title: profInfo.label,
-          description: `${profInfo.note} (Derin Uyku Oranı: ${profInfo.deepSleepRatio})`,
+          description: `${profInfo.note} (Örnek grup ortalaması: ${profInfo.deepSleepRatio}; tanısal PSG eşiği değildir.)`,
           highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote
         }}
         settings={settings}

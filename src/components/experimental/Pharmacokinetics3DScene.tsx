@@ -57,7 +57,7 @@ const PK_DRUGS: Record<PkDrugKey, PkDrugProfile> = {
     therapeuticHigh: 0.78,
     toxicThreshold: 0.92,
     cypPath: 'CYP2D6 (Güçlü İnhibitör)',
-    note: 'Aktif metaboliti norfluoksetin 4-16 gün yarı ömürlüdür; kesilme belirtisi en azdır ancak ilaç etkileşimi haftalarca sürer.'
+    note: 'Ana bileşiğin yarı ömrü yaklaşık 1–4 gün iken aktif metaboliti norfluoksetin 4–16 gün yarı ömürlüdür; kesilme belirtisi en azdır ancak ilaç etkileşimi haftalarca sürebilir.'
   },
   venlafaxine: {
     label: 'Venlafaksin (t½ 5-11s)',
@@ -500,9 +500,9 @@ export const Pharmacokinetics3DScene: React.FC = () => {
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `${drug.label} · ${drug.cypPath}`,
+          eyebrow: `${drug.label} · ${drug.cypPath} · Kavramsal 1-Kompartman Modeli`,
           title: `${doseMg} ${drug.unit}/gün · ${pkSummary.status}`,
-          description: `${drug.note} (Kararlı durum süresi: ~${pkSummary.steadyDays} gün · Klirens: %${clearancePct})`,
+          description: `${drug.note} (Eğitim illüstrasyonudur; gerçek hasta kan düzeyi, renal/hepatik doz veya toksisite hesabı yerine geçmez. ~${pkSummary.steadyDays} gün kararlı durum · Simüle Klirens: %${clearancePct})`,
           highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote
         }}
         settings={settings}

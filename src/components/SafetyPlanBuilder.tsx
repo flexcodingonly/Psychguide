@@ -17,6 +17,7 @@ import {
   Brain,
   FileCheck2
 } from 'lucide-react';
+import { copyToClipboard } from '../utils/clipboard';
 
 export interface SafetyPlanData {
   warningSigns: string[];
@@ -36,9 +37,9 @@ const DEFAULT_PLAN: SafetyPlanData = {
   ],
   internalCoping: [
     '5-4-3-2-1 Grounding tekniğiyle etrafımdaki 5 nesneye odaklanmak',
-    '4-7-8 ritmik diyafram nefesi almak (4 sn al, 7 sn tut, 8 sn ver)',
-    'Yüzümü soğuk suyla yıkamak veya avucuma buz küpü almak (TIPP tekniği)',
-    'Sakinleştirici enstrümantal bir müzik açıp 15 dakika uzanmak'
+    '4-6 ritmik nefes almak (4 sn rahatça al, 6 sn yavaşça ver — nefes tutmadan)',
+    'El ve yüzü serin suyla yıkamak (kardiyak/soğuk duyarlılık yoksa)',
+    'Sakinleştirici enstrümantal bir müzik açıp 15 dakika dinlenmek'
   ],
   distractionPlacesPeople: [
     'Hemen evden çıkıp kalabalık bir parkta veya caddede yürümek',
@@ -53,13 +54,13 @@ const DEFAULT_PLAN: SafetyPlanData = {
   professionalsAgencies: [
     '112 Acil Çağrı Merkezi (7/24 Ücretsiz Ambulans & Hayati Aciller)',
     '182 MHRS (Merkezi Hekim Randevu Sistemi)',
-    'Yeşilay Danışmanlık Merkezi YEDAM (115 - 7/24 Ücretsiz Psikolojik Destek)',
+    '115 YEDAM (Yeşilay Bağımlılık Danışma Hattı — hayati krizlerde 112)',
     'Doktorum / Psikiyatristim (Telefon veya Hastane Kliniği)'
   ],
   safeEnvironment: [
-    'Evdeki tüm ilaçları güvenilir bir aile bireyine teslim etmek ve kilitli tutmak',
-    'Zor anlarda yanımda yalnız kalmamak, güvendiğim birinin yanına gitmek',
-    'Araba veya tehlikeli araç kullanmaktan kaçınmak'
+    'Evdeki ilaçları güvenilir bir aile bireyine teslim etmek ve güvenli biçimde saklamak',
+    'Zor anlarda yalnız kalmamak, güvendiğim birinin yanına gitmek',
+    'Yoğun kriz anında araç veya tehlikeli alet kullanmaktan kaçınmak'
   ]
 };
 
@@ -118,9 +119,9 @@ export const SafetyPlanBuilder: React.FC = () => {
     }
   };
 
-  const handleCopyFormattedPlan = () => {
-    const text = `📋 STANLEY-BROWN KİŞİSEL KRİZ & ACİL GÜVENLİK EYLEM PLANI
-(Kanıta Dayalı Hayat Kurtaran Acil Baş Etme Rehberi)
+  const handleCopyFormattedPlan = async () => {
+    const text = `STANLEY-BROWN KİŞİSEL KRİZ & GÜVENLİK PLANI ŞABLONU
+(Öz-Yardım Planlama Aracı — Profesyonel Değerlendirme Yerine Geçmez)
 
 1. BENİM ERKEN UYARI İŞARETLERİM:
 ${plan.warningSigns.map((w, i) => `  ${i + 1}. ${w}`).join('\n')}
@@ -134,15 +135,15 @@ ${plan.distractionPlacesPeople.map((d, i) => `  ${i + 1}. ${d}`).join('\n')}
 4. ZOR DURUMDA DESTEK İSTEYEBİLECEĞİM GÜVENDİĞİM YAKINLARIM:
 ${plan.supportPeople.map((s, i) => `  ${i + 1}. ${s}`).join('\n')}
 
-5. ARAYABİLECEĞİM 7/24 PROFESYONEL ACİL HATLAR:
+5. ARAYABİLECEĞİM RESMİ HATLAR:
 ${plan.professionalsAgencies.map((p, i) => `  ${i + 1}. ${p}`).join('\n')}
 
 6. ORTAMI GÜVENLİ HALE GETİRME ADIMLARI:
 ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
 
-*Hatırlatma: Kriz hissi geçicidir. Yalnız değilsiniz; acil durumlarda 112'yi arayabilirsiniz.`;
+*Uyarı: Bu plan klinik bir tanı veya acil müdahale yerine geçmez. Kendinize zarar verme riski varsa vakit kaybetmeden 112'yi arayınız veya en yakın acil servise başvurunuz.`;
 
-    navigator.clipboard.writeText(text);
+    await copyToClipboard(text);
     setCopiedPlan(true);
     setTimeout(() => setCopiedPlan(false), 2500);
   };
@@ -424,10 +425,10 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
             <div className="bg-white border border-neutral-200 p-5 rounded-xl shadow-xs space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold text-rose-700 font-mono uppercase">
                 <PhoneCall className="w-4 h-4 text-rose-600" />
-                <span>Adım 5: 7/24 Arayabileceğim Profesyonel Acil Destek Hatları</span>
+                <span>Adım 5: Başvurabileceğim Profesyonel ve Resmi Hatlar</span>
               </div>
               <p className="text-xs text-neutral-600">
-                Türkiye genelinde ve bulunduğunuz ildeki resmi, ücretsiz acil yardım hatları ve hekiminizin irtibatı.
+                Hayati tehlikede 112 7/24 acil hattır; bağımlılık danışmanlığı için 115 YEDAM (çalışma saatleri teyit edilmelidir) ve randevu için 182 MHRS kullanılabilir.
               </p>
 
               <div className="space-y-2">
@@ -473,7 +474,7 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
                 <span>Adım 6: Ortamı ve Çevremi Güvenli Hale Getirme</span>
               </div>
               <p className="text-xs text-neutral-600">
-                Kriz dürtüsü yükseldiğinde kendinize zarar verme olasılığını sıfıra indirmek için fiziksel ortamı emniyete alma adımları.
+                Kriz anında kendine zarar verme riskini azaltmak için fiziksel ortamı emniyete alma adımları (tam koruma sağlamaz, profesyonel yardım ile birlikte uygulanmalıdır).
               </p>
 
               <div className="space-y-2">
@@ -566,10 +567,10 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
 
               <div>
                 <span className="text-[10px] font-bold font-mono text-rose-400 uppercase block">
-                  5. 7/24 Acil Hatlar:
+                  5. Resmi Hatlar:
                 </span>
                 <p className="text-neutral-300 font-bold mt-0.5">
-                  112 Acil • 182 MHRS • Yeşilay 115 YEDAM
+                  112 Acil (7/24) • 182 MHRS • 115 YEDAM (Bağımlılık)
                 </p>
               </div>
 
@@ -584,8 +585,7 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
             </div>
 
             <div className="pt-3 border-t border-neutral-800 text-[10px] text-neutral-400 leading-tight">
-              💡 Bu plan tarayıcınızın hafızasında şifrelenmeden sadece sizin cihazınızda saklanır. 
-              İnternet bağlantısı olmasa dahi her zaman erişebilirsiniz.
+              Not: Bu plan tarayıcınızın yerel hafızasında şifrelenmeden saklanır; ortak cihazlarda kullanmayınız. Tıbbi müdahale yerine geçmez; acil riskte 112&apos;yi arayınız.
             </div>
           </div>
         </div>

@@ -54,9 +54,9 @@ export const AssessmentMSEView: React.FC = () => {
       {activeTab === 'interview' && (
         <div className="space-y-4">
           <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
-            <h4 className="font-serif text-lg font-bold text-[#0F1C2E]">Psikiyatrik Klinik Görüşme ve Anamnez Rehberi (Kaplan & Sadock Standardı)</h4>
+            <h4 className="font-serif text-lg font-bold text-[#0F1C2E]">Psikiyatrik Klinik Görüşme ve Anamnez Rehberi (Genel Klinik Çerçeve)</h4>
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 leading-relaxed">
-              Terapötik ittifakın inşasından premorbid kişilik örüntüsüne ve genetik soygeçmiş risklerine kadar yapılandırılmış klinik sorgulama basamakları.
+              Terapötik ittifakın inşasından premorbid kişilik örüntüsüne ve genetik soygeçmiş risklerine kadar yapılandırılmış eğitim amaçlı klinik sorgulama basamakları.
             </p>
           </div>
 
@@ -116,7 +116,7 @@ export const AssessmentMSEView: React.FC = () => {
           <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc8] rounded-2xl">
             <h4 className="font-serif text-lg font-bold text-[#8c2d29]">İntihar ve Şiddet Risk Değerlendirmesi (SAFE-T Triyaj Matrisi)</h4>
             <p className="text-xs sm:text-sm text-[#6b221e] mt-1 leading-relaxed">
-              İntihar düşüncesi, planı ve eylem niyeti olan hastaların değerlendirilmesinde APA, Maudsley ve TPD kanıta dayalı klinik acil yaklaşım algoritması.
+              İntihar düşüncesi, planı ve eylem niyeti olan hastaların değerlendirilmesinde uluslararası ve ulusal klinik yaklaşım çerçevesi; kesin triyaj ve hukuki kararlar hekim muayenesine dayanır.
             </p>
           </div>
 
@@ -197,7 +197,7 @@ export const AssessmentMSEView: React.FC = () => {
           <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
             <h4 className="font-serif text-lg font-bold text-[#0F1C2E]">Psikiyatride Organik ve Tıbbi Work-Up (Etiyoloji Araştırma Panelleri)</h4>
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 leading-relaxed">
-              Her psikiyatrik başvuruda organik/medikal nedenler dışlanmalıdır. Atipik yaşta başlangıç, görsel halüsinasyonlar, kognitif dalgalanma veya tedaviye direnç durumunda ileri tetkikler zorunludur.
+              Psikiyatrik değerlendirmede organik/medikal nedenlerin dışlanması esastır. Atipik yaşta başlangıç, görsel halüsinasyonlar, kognitif dalgalanma veya tedaviye direnç durumunda ileri tetkikler hekim kararıyla planlanır.
             </p>
           </div>
 

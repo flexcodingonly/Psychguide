@@ -219,6 +219,11 @@ export const EmergencyPsychiatryView: React.FC = () => {
               </ul>
             </div>
           </div>
+
+          {/* Section 18 Emergency Safety Disclaimer */}
+          <div className="p-4 rounded-xl bg-[#fdf3f2] border border-[#ebcbc8] text-xs text-[#6b221e] leading-relaxed">
+            <strong className="font-semibold text-[#8c2d29]">Acil Klinik Güvenlik Uyarısı:</strong> Bu bölümdeki acil psikiyatri ve toksikoloji protokolleri yalnızca hastane/acil servis koşullarında hekim değerlendirmesi içindir; evde uygulama amacı taşımaz. Hayati tehlike, intihar krizi veya zehirlenme şüphesinde Türkiye&apos;de derhal <strong className="text-[#8c2d29]">112 Acil Çağrı Merkezi</strong>&apos;ne (zehirlenmelerde sağlık personeli/acil başvurusu üzerinden <strong className="text-[#8c2d29]">114 UZEM</strong>) veya en yakın hastane acil servisine başvurulmalıdır.
+          </div>
         </div>
       </div>
     </div>

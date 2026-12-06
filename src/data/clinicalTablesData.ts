@@ -1,7 +1,7 @@
 export interface AntipsychoticEquivalence {
   genericName: string;
-  chlorpromazineEq: number; // mg equivalent to Chlorpromazine 100 mg
-  olanzapineEq: number;     // mg equivalent to Olanzapine 5 mg
+  chlorpromazineEq: number; // mg approximately equivalent to Chlorpromazine 100 mg (Gardner 2010 / consensus ranges)
+  olanzapineEq: number;     // mg approximately equivalent to Olanzapine 5 mg (Leucht DDD / minimum effective / S3 consensus)
   sedation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
   epsRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
   metabolicRisk: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük';
@@ -12,7 +12,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   {
     genericName: 'Klorpromazin (Referans)',
     chlorpromazineEq: 100,
-    olanzapineEq: 5,
+    olanzapineEq: 150,
     sedation: 'Çok Yüksek',
     epsRisk: 'Orta',
     metabolicRisk: 'Yüksek',
@@ -21,7 +21,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   {
     genericName: 'Haloperidol',
     chlorpromazineEq: 2,
-    olanzapineEq: 2,
+    olanzapineEq: 2.5,
     sedation: 'Düşük',
     epsRisk: 'Çok Yüksek',
     metabolicRisk: 'Düşük',
@@ -29,7 +29,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Olanzapin',
-    chlorpromazineEq: 5,
+    chlorpromazineEq: 3.3,
     olanzapineEq: 5,
     sedation: 'Yüksek',
     epsRisk: 'Düşük',
@@ -38,7 +38,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Risperidon',
-    chlorpromazineEq: 2,
+    chlorpromazineEq: 1.5,
     olanzapineEq: 2,
     sedation: 'Orta',
     epsRisk: 'Yüksek',
@@ -47,7 +47,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Ketiapin',
-    chlorpromazineEq: 150,
+    chlorpromazineEq: 100,
     olanzapineEq: 150,
     sedation: 'Çok Yüksek',
     epsRisk: 'Çok Düşük',
@@ -56,7 +56,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Aripiprazol',
-    chlorpromazineEq: 7.5,
+    chlorpromazineEq: 5,
     olanzapineEq: 7.5,
     sedation: 'Düşük',
     epsRisk: 'Düşük',
@@ -65,8 +65,8 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Klozapin',
-    chlorpromazineEq: 100,
-    olanzapineEq: 100,
+    chlorpromazineEq: 75,
+    olanzapineEq: 150,
     sedation: 'Çok Yüksek',
     epsRisk: 'Çok Düşük',
     metabolicRisk: 'Çok Yüksek',
@@ -75,7 +75,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   {
     genericName: 'Paliperidon',
     chlorpromazineEq: 2,
-    olanzapineEq: 2,
+    olanzapineEq: 3,
     sedation: 'Düşük',
     epsRisk: 'Orta',
     metabolicRisk: 'Orta',
@@ -84,7 +84,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   {
     genericName: 'Ziprasidon',
     chlorpromazineEq: 40,
-    olanzapineEq: 40,
+    olanzapineEq: 60,
     sedation: 'Orta',
     epsRisk: 'Orta',
     metabolicRisk: 'Düşük',
@@ -93,7 +93,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   {
     genericName: 'Amisülprid',
     chlorpromazineEq: 100,
-    olanzapineEq: 100,
+    olanzapineEq: 200,
     sedation: 'Düşük',
     epsRisk: 'Orta',
     metabolicRisk: 'Düşük',
@@ -112,59 +112,59 @@ export interface EmergencyDifferentialRow {
 export const EMERGENCY_DIFFERENTIAL_DATA: EmergencyDifferentialRow[] = [
   {
     feature: 'Tetikleyici Ajanlar',
-    serotoninSyndrome: 'SSRI, SNRI, MAOI, Tramadol, Triptanlar, Linezolid, MDMA',
+    serotoninSyndrome: 'SSRI, SNRI, MAOI, Tramadol, Triptanlar, Linezolid, IV Metilen Mavisi, MDMA',
     nms: 'D2 antagonistleri (Tipik & Atipik Antipsikotikler, Metoklopramid) veya Dopaminerjik ilacın (Levodopa) aniden kesilmesi',
     anticholinergicToxicity: 'Antihistaminikler, Trisiklik Antidepresanlar (TSA), Biperiden, Atropin, Skopolamin',
     malignantHyperthermia: 'Uçucu inhalasyon anestezikleri (Halotan, Sevofluran), Süksinilkolin'
   },
   {
     feature: 'Başlangıç Süresi',
-    serotoninSyndrome: 'Hızlı (saatler içinde: <24 saatte gelişir)',
-    nms: 'Sinsi ve yavaş (1-3 gün ila 1-2 hafta içinde)',
-    anticholinergicToxicity: 'Hızlı (1-2 saat içinde)',
+    serotoninSyndrome: 'Genellikle hızlı (saatler içinde, çoğu olguda <24 saatte gelişir)',
+    nms: 'Çoğunlukla subakut/yavaş (günler ila haftalar içinde)',
+    anticholinergicToxicity: 'Hızlı (genellikle 1-2 saat içinde)',
     malignantHyperthermia: 'Peroperatif anında veya dakikalar/saatler içinde'
   },
   {
     feature: 'Kas Tonusu ve Nöromüsküler Bulgular',
-    serotoninSyndrome: 'Alt ekstremitede belirgin KLONUS (spontan/oküler), hiperrefleksi, titreme/tremor',
+    serotoninSyndrome: 'Alt ekstremitede belirgin KLONUS (spontan/indüklenen/oküler), hiperrefleksi, tremor (Hunter kriterleri serotonerjik maruziyet ön koşuluyla)',
     nms: 'Ağır "Kurşun Boru" (Lead-pipe) jeneralize rijidite, bradikinezi, azalmış refleksler',
-    anticholinergicToxicity: 'Miyoklonus veya fasikülasyon olabilir; rijidite YOKTUR',
-    malignantHyperthermia: 'Şiddetli jeneralize rijidite (özellikle masseter kas spazmı)'
+    anticholinergicToxicity: 'Miyoklonus veya fasikülasyon olabilir; belirgin rijidite beklenmez',
+    malignantHyperthermia: 'Şiddetli jeneralize rijidite (masseter kas spazmı dahil)'
   },
   {
     feature: 'Pupiller (Göz Bebeği)',
     serotoninSyndrome: 'Midriyatik (Genişlemiş pupil)',
     nms: 'Genellikle normal boyutta',
-    anticholinergicToxicity: 'Aşırı genişlemiş ve ışığa yanıtsız midriyazis ("Kör köstebek")',
+    anticholinergicToxicity: 'Aşırı genişlemiş ve ışığa zayıf yanıtlı midriyazis',
     malignantHyperthermia: 'Değişken / Normal'
   },
   {
     feature: 'Deri ve Mukozalar',
-    serotoninSyndrome: 'AŞIRI TERLEME (Diyaforez), ılık ve nemli cilt',
-    nms: 'Soluk, terli (diyaforez) veya kuru',
-    anticholinergicToxicity: 'KUPKURU CİLT VE MUKOZALAR, kuru kızarık cilt ("Kırmızı pancar, Kuru kemik")',
-    malignantHyperthermia: 'Siyanotik, benekli, terli veya kuru cilt'
+    serotoninSyndrome: 'AŞIRI TERLEME (Diyaforez), sıcak ve nemli cilt',
+    nms: 'Soluk, terli (diyaforez) veya sıcak cilt',
+    anticholinergicToxicity: 'KUPKURU CİLT VE MUKOZALAR, sıcak ve kızarık cilt',
+    malignantHyperthermia: 'Siyanotik, benekli, terli veya sıcak cilt'
   },
   {
     feature: 'Barsak Sesleri',
-    serotoninSyndrome: 'HİPERAKTİF barsak sesleri, sulu ishal, karın krampları',
+    serotoninSyndrome: 'HİPERAKTİF barsak sesleri, ishal, karın krampları',
     nms: 'Hipoaktif veya normal barsak sesleri',
-    anticholinergicToxicity: 'HİPOAKTİF VEYA KAYBOLMUŞ barsak sesleri, paralitik ileus, idrar retansiyonu',
+    anticholinergicToxicity: 'HİPOAKTİF VEYA KAYBOLMUŞ barsak sesleri, ileus, idrar retansiyonu',
     malignantHyperthermia: 'Hipoaktif'
   },
   {
     feature: 'Laboratuvar Bulguları',
-    serotoninSyndrome: 'Hafif-orta lökositoz ve CK artışı; metabolik asidoz',
-    nms: 'AŞIRI YÜKSEK CK (>1.000 - 100.000 U/L), belirgin lökositoz (WBC 15.000-30.000), miyoglobinüri',
-    anticholinergicToxicity: 'Genellikle normal biyokimya (ağır olgularda rabdomiyoliz)',
-    malignantHyperthermia: 'Aşırı yüksek CK, hiperkalemi, ağır respiratuar ve metabolik asidoz'
+    serotoninSyndrome: 'Hafif-orta lökositoz ve CK artışı; ağır olguda metabolik asidoz',
+    nms: 'Belirgin yüksek CK (sıklıkla >1.000 U/L; tipik olarak belirgin yüksek), lökositoz, miyoglobinüri; NOT: Levenson dışlama yapmaz',
+    anticholinergicToxicity: 'Genellikle normal biyokimya (ağır olgularda rabdomiyoliz; TSA alımında QRS >100 ms riski!)',
+    malignantHyperthermia: 'Çok yüksek CK, hiperkalemi, ağır respiratuar ve metabolik asidoz'
   },
   {
-    feature: 'Özgül Tedavi / Panzehir',
-    serotoninSyndrome: 'İlaçların acil kesilmesi + SİPROHEPTADİN (oral 5-HT2A antagonisti) + Benzodiazepinler + Aktif soğutma',
-    nms: 'İlacın kesilmesi + BROMOKRİPTİN (Dopamin agonisti) veya DANTROLEN + Yoğun bakımda agresif hidrasyon',
-    anticholinergicToxicity: 'FİZOSTİGMİN (Santral kolinesteraz inhibitörü - EKG\'de QRS <100ms ise) + Soğutma + Kateterizasyon',
-    malignantHyperthermia: 'DANTROLEN Sodyum (İV 2.5 mg/kg bolus) + %100 Oksijen + Hiperventilasyon'
+    feature: 'Özgül Tedavi / Hastane Acil Yönetimi',
+    serotoninSyndrome: 'Etken serotonerjik ilaçların derhal kesilmesi + Destekleyici bakım, soğutma ve Benzodiazepinler; orta-ağır olgularda ek olarak Siproheptadin değerlendirilir (Acil/YB)',
+    nms: 'D2 blokajının derhal kesilmesi + Yoğun destek/agresif hidrasyon + seçilmiş ağır olgularda Bromokriptin veya Dantrolen + dirençlide BZD/EKT değerlendirmesi (Acil/YB)',
+    anticholinergicToxicity: 'Destek bakım ve soğutma/kateterizasyon; Fizostigmin YALNIZCA hastane/acil monitörizasyonunda, TSA aşırı dozu ve QRS ≥100 ms dışlanmışsa klinik toksikoloji denetiminde düşünülür',
+    malignantHyperthermia: 'DANTROLEN Sodyum IV + %100 Oksijen + Hiperventilasyon + Aktif soğutma (Ameliyathane/YB)'
   }
 ];
 
@@ -178,52 +178,59 @@ export interface AntidepressantSwitchStrategy {
 
 export const ANTIDEPRESSANT_SWITCH_DATA: AntidepressantSwitchStrategy[] = [
   {
-    fromClass: 'SSRI (Örn. Sertralin, Essitalopram)',
-    toClass: 'Başka bir SSRI',
+    fromClass: 'SSRI (Fluoksetin hariç; örn. Sertralin, Essitalopram)',
+    toClass: 'Başka bir SSRI (Fluoksetin hariç)',
     strategy: 'Doğrudan Geçiş (Direct Switch)',
     washoutDays: 0,
-    instructions: 'Düşük-orta dozlarda doğrudan ertesi gün eşdeğer dozda diğer SSRI\'a geçilebilir. Yüksek dozlarda 3-5 gün içinde kademeli azaltılarak geçilmesi önerilir.'
+    instructions: 'NHS SPS ilkeleri uyarınca düşük-orta dozlarda birçok SSRI arası doğrudan ertesi gün geçiş veya kısa çapraz azaltma değerlendirilebilir; yüksek dozlarda veya paroksetin sonrası kademeli azaltma tercih edilir.'
   },
   {
-    fromClass: 'SSRI (Fluoksetin hariç)',
-    toClass: 'SNRI (Venlafaksin, Duloksetin)',
+    fromClass: 'SSRI (Fluoksetin hariç) veya SNRI',
+    toClass: 'SNRI / SSRI (Venlafaksin, Duloksetin)',
     strategy: 'Çapraz Azaltma (Cross-Taper)',
     washoutDays: 0,
-    instructions: 'İlk ilacın dozu 1-2 hafta içinde yarıya indirilip kesilirken, yeni SNRI ilacı düşük dozda eşzamanlı olarak başlanıp hedef doza titre edilir.'
+    instructions: 'Genellikle ilacın yarı ömrüne ve bireysel kesilme riskine göre (paroksetin/venlafaksinde daha yavaş, haftalar içinde) azaltılırken yeni ilaç düşük dozdan başlanır ve serotonerjik yük yakından izlenir.'
   },
   {
     fromClass: 'Fluoksetin',
-    toClass: 'Herhangi bir Antidepressant (SSRI / SNRI / TSA)',
-    strategy: 'Doğrudan Geçiş (Direct Switch)',
-    washoutDays: 0,
-    instructions: 'Fluoksetinin aktif metaboliti norfluoksetinin yarı ömrü 1-2 hafta olduğundan, fluoksetin kesildiği gün diğer ilaç düşük dozda başlanabilir; fluoksetin kandan yavaşça temizlenirken yeni ilaç titre edilir.'
+    toClass: 'Diğer SSRI / SNRI / TSA / Çoğu Antidepresan',
+    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    washoutDays: 4,
+    instructions: 'NHS SPS Uyarısı: Fluoksetin kesildiği gün yeni ilaç doğrudan başlanmaz! Fluoksetin durdurulur, en az 4-7 gün ara verilir ve ardından yeni ilaca en düşük dozdan başlanır. Aktif metabolit norfluoksetinin 5-6 hafta kanda kalacağı ve güçlü CYP2D6 inhibisyonu (ör. vortioksetin maks 10 mg/gün, TSA düzey artışı) unutulmamalıdır.'
   },
   {
-    fromClass: 'Herhangi bir SSRI / SNRI / TSA',
-    toClass: 'MAO İnhibitörü (Moklobemid, Tranilsipromin)',
+    fromClass: 'Herhangi bir SSRI / SNRI / Klomipramin (Fluoksetin hariç)',
+    toClass: 'Geri Dönüşümsüz MAOI (Tranilsipromin / Fenelzin)',
     strategy: 'Yıkama Süresi Gerekir (Washout)',
     washoutDays: 14,
-    instructions: 'ÖLÜMCÜL SEROTONİN SENDROMUNU ÖNLEMEK İÇİN: Standart SSRI ve SNRI\'lar için en az 14 GÜN (2 hafta) tam ilaçsız bekleme süresi şarttır! FLUOKSETİN için ise bu süre EN AZ 5 HAFTA (35 gün) olmalıdır!'
+    instructions: 'ÖLÜMCÜL SEROTONİN SENDROMUNU ÖNLEMEK İÇİN: Standart SSRI/SNRI/klomipramin sonrası en az 14 GÜN (5 yarı ömür; vortioksetin ~14 gün) tam yıkanma şarttır. FLUOKSETİN sonrası bu süre EN AZ 5-6 HAFTA (35-42 gün) olmalıdır!'
   },
   {
-    fromClass: 'MAO İnhibitörü',
+    fromClass: 'SSRI / SNRI (Fluoksetin hariç)',
+    toClass: 'RIMA (Moklobemid - Reversibl MAO-A İnhibitörü)',
+    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    washoutDays: 7,
+    instructions: 'Önceki antidepresan azaltılarak kesildikten sonra 5 yarı ömrü kadar (genellikle 4-7 gün; fluoksetin sonrası mutlaka ≥5 hafta!) tam ilaçsız bekleme sonrası moklobemid başlanır.'
+  },
+  {
+    fromClass: 'MAOI (Geri dönüşümsüz vs RIMA Moklobemid)',
     toClass: 'SSRI / SNRI / TSA',
     strategy: 'Yıkama Süresi Gerekir (Washout)',
     washoutDays: 14,
-    instructions: 'MAO enziminin vücutta yeniden sentezlenmesi için MAOI kesildikten sonra EN AZ 14 GÜN (Moklobemid için reversibl olduğundan 24-48 saat) beklenmelidir.'
+    instructions: 'Geri dönüşümsüz MAOI\'larda enzim yeniden sentezi için EN AZ 14 GÜN; reversibl Moklobemid kesildikten sonra ise genellikle 24-48 saat yıkanma süresi beklenir.'
   },
   {
-    fromClass: 'SSRI / SNRI',
+    fromClass: 'SSRI (Paroksetin/Fluoksetin hariç) veya SNRI',
     toClass: 'Vortioksetin',
-    strategy: 'Doğrudan Geçiş (Direct Switch)',
+    strategy: 'Çapraz Azaltma (Cross-Taper)',
     washoutDays: 0,
-    instructions: 'Düşük-orta doz SSRI ertesi gün 10 mg Vortioksetin ile doğrudan değiştirilebilir.'
+    instructions: 'Doğrudan geçiş veya çapraz azaltma ajana ve doza göre bireyselleştirilir. Fluoksetin sonrası 4-7 gün ara ve norfluoksetin/paroksetin CYP2D6 inhibisyonu nedeniyle vortioksetin maks 10 mg/gün sınırı gözetilmelidir.'
   }
 ];
 
 export interface BenzodiazepineEquivalence {
   name: string;
-  equivalentDose: number; // mg equivalent to Diazepam 10 mg
+  equivalentDose: number; // mg approximately equivalent to Diazepam 10 mg (Ashton Manual)
   halfLifeHours: string;
   onset: 'Çok Hızlı' | 'Hızlı' | 'Orta' | 'Yavaş';
   activeMetabolite: boolean;
@@ -234,10 +241,10 @@ export const BENZODIAZEPINE_DATA: BenzodiazepineEquivalence[] = [
   {
     name: 'Diazepam (Diazem)',
     equivalentDose: 10,
-    halfLifeHours: '20 - 100 saat (metabolitle)',
+    halfLifeHours: '20 - 100+ saat (nordiazepam metabolitiyle)',
     onset: 'Hızlı',
     activeMetabolite: true,
-    clinicalUse: 'Alkol yoksunluğu, status epileptikus, diğer benzodiazepinlerin kademeli kesilmesinde (Ashton protokolü) altın standart.'
+    clinicalUse: 'Alkol yoksunluğu, status epileptikus ve diğer benzodiazepinlerin kademeli kesilmesinde (Ashton yaklaşık referans ajanı; ileri karaciğer yetmezliği ve yaşlıda birikim riskine dikkat).'
   },
   {
     name: 'Alprazolam (Xanax)',
@@ -245,7 +252,7 @@ export const BENZODIAZEPINE_DATA: BenzodiazepineEquivalence[] = [
     halfLifeHours: '11 - 15 saat',
     onset: 'Çok Hızlı',
     activeMetabolite: false,
-    clinicalUse: 'Akut panik atak krizleri. Kısa yarı ömrü ve hızlı etkisi nedeniyle bağımlılık ve tolerans potansiyeli en yüksek ajandır.'
+    clinicalUse: 'Yaklaşık Ashton oranı 0.5 mg ≈ 10 mg diazepam (literatür aralığı 10-20x). Kısa yarı ömür nedeniyle dozlar arası rebound anksiyete ve kesilme belirtisi yüksektir.'
   },
   {
     name: 'Lorazepam (Ativan)',
@@ -253,7 +260,7 @@ export const BENZODIAZEPINE_DATA: BenzodiazepineEquivalence[] = [
     halfLifeHours: '10 - 20 saat',
     onset: 'Orta',
     activeMetabolite: false,
-    clinicalUse: 'Direkt glukuronidasyonla atılır; karaciğer yetmezliğinde, hepatik sirozda ve yaşlılarda en güvenli benzodiazepindir ("LOT" kuralı: Lorazepam, Oxazepam, Temazepam).'
+    clinicalUse: 'Yaklaşık Ashton oranı 1 mg ≈ 10 mg diazepam (literatür aralığı 5-10x). Direkt glukuronidasyonla atıldığından karaciğer yetmezliğinde ve yaşlıda ("LOT" grubu) görece tercih edilir.'
   },
   {
     name: 'Klonazepam (Rivotril)',
@@ -261,66 +268,66 @@ export const BENZODIAZEPINE_DATA: BenzodiazepineEquivalence[] = [
     halfLifeHours: '30 - 40 saat',
     onset: 'Orta',
     activeMetabolite: false,
-    clinicalUse: 'Mani ajitasyonu, REM uyku davranış bozukluğu, dirençli anksiyete, antikonvülzan profilaksi.'
+    clinicalUse: 'Yaklaşık Ashton oranı 0.5 mg ≈ 10 mg diazepam (literatür aralığı 10-20x). Uzun yarı ömürlüdür; ASAM 2025 uyarınca uzun süreli kullanımda çok yavaş (her 2-4 haftada %5-10) azaltım planlanmalıdır.'
   }
 ];
 
 export const CLOZAPINE_ANC_PROTOCOL = {
   title: 'Klozapin Mutlak Nötrofil Sayısı (ANC / ANS) İzlem Protokolü',
-  summary: 'Agranülositoz ve nötropeni riskini önlemek için zorunlu laboratuvar kılavuzu.',
-  frequency: 'İlk 18 hafta her hafta; 18-52. haftalar 2 haftada bir; 1 yıldan sonra stabilse ayda bir kez ömür boyu.',
+  summary: 'ABD FDA, 13 Haziran 2025\'te merkezi Clozapine REMS programını kaldırmış olsa da ağır nötropeni riski nedeniyle düzenli ANC izlemi klinik olarak zorunlu ve kritik önemdedir.',
+  frequency: 'TR/EMA uygulamasında genellikle ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir, 1 yıldan sonra aylık (ABD FDA etiketinde ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık); ≥48 saat ara verilirse 12.5 mg\'dan baştan başlanır.',
   zones: [
     {
       color: 'Yeşil (Normal)',
-      ancRange: 'ANC ≥ 1500 /mm³ (Benign Etnik Nötropenisi - BEN olanlarda ≥ 1000)',
-      action: 'Tedaviye tam doz devam edilir. Rutin periyodik izleme devam edilir.'
+      ancRange: 'ANC ≥ 1500 /mm³ (Benign Etnik Nötropeni / Duffy-null fenotipinde ≥ 1000)',
+      action: 'Tedaviye klinik duruma göre devam edilir ve periyodik ANC takibi sürdürülür.'
     },
     {
-      color: 'Sarı (Hafif Nötropeni)',
-      ancRange: 'ANC 1000 - 1499 /mm³ (BEN olanlarda 500 - 999)',
-      action: 'Tedaviye devam edilir ancak haftada 3 kez ANC kontrolü yapılır. Enfeksiyon belirtileri (ateş, boğaz ağrısı) yakından taranır. Hematoloji konsültasyonu düşünülür.'
+      color: 'Sarı (Hafif-Orta Nötropeni)',
+      ancRange: 'ANC 1000 - 1499 /mm³ (BEN / Duffy-null olanlarda 500 - 999)',
+      action: 'Haftada 3 kez ANC takibi (ANC ≥1500 veya bazale dönene kadar), ateş/boğaz ağrısı/enfeksiyon taraması ve gerekirse hematoloji danışımı uygulanır.'
     },
     {
       color: 'Kırmızı (Şiddetli Nötropeni / Agranülositoz)',
-      ancRange: 'ANC < 1000 /mm³ (BEN olanlarda < 500)',
-      action: 'KLOZAPİN DERHAL KESİLİR! Kesinlikle yeniden başlanmaz (re-challenge kontrendikedir). Hasta koruyucu izolasyona alınır, hematoloji konsültasyonu istenir, G-CSF (Granülosit Koloni Uyarıcı Faktör) tedavisi değerlendirilir.'
+      ancRange: 'ANC < 1000 /mm³ (<500 ciddi agranülositoz; BEN olanlarda <500)',
+      action: 'KLOZAPİN DERHAL KESİLİR! Enfeksiyon açısından yakın izlem, hematoloji konsültasyonu ve gereğinde G-CSF değerlendirilir; olası yeniden başlama ancak çok özel yarar/risk ve hematoloji ortak kararıyla değerlendirilir (≥48 saat kesintide baştan titrasyon şarttır).'
     }
   ]
 };
 
 export const LITHIUM_LEVEL_PROTOCOL = {
-  title: 'Serum Lityum Kan Düzeyi ve Toksisite Yönetim Kılavuzu',
-  samplingTime: 'Son dozdan TAM 12 SAAT SONRA (12. saat trough düzeyi) kan alınmalıdır.',
+  title: 'Serum Lityum Kan Düzeyi ve EXTRIP Toksisite Yönetim Kılavuzu',
+  samplingTime: 'Son dozdan TAM 12 SAAT SONRA (12. saat trough düzeyi; kararlı durum en erken ~5 gün sabit dozdan sonra) kan alınmalıdır.',
   levels: [
     {
       range: '0.6 - 0.8 mEq/L',
       status: 'Terapötik İdame Hedefi',
-      clinicalNote: 'Uzun dönem koruyucu idame tedavisi için optimal aralık. Nörotoksisite ve renal hasar riski düşüktür.'
+      clinicalNote: 'Uzun dönem idame tedavisinde yaygın hedeflenen aralıktır (bazı hastalarda 0.8-1.0 mEq/L, yaşlıda genellikle 0.4-0.6/0.8 mEq/L).'
     },
     {
       range: '0.8 - 1.2 mEq/L',
       status: 'Akut Manik Atak Hedefi',
-      clinicalNote: 'Akut taşkın mani tablosunu yatıştırmak için hedeflenen aralık. Yan etkiler (tremor, bulantı) daha sıktır.'
+      clinicalNote: 'Akut manik atak kontrolü için hedeflenen aralık. Tremor ve GI yan etkiler daha sık görülebilir.'
     },
     {
       range: '1.2 - 1.5 mEq/L',
       status: 'Uyarı Eşiği / Sınırda Yüksek',
-      clinicalNote: 'Doz ayarlaması gerekir. Yakın takip. İnce tremor kalınlaşabilir, halsizlik, hafif bulantı/kusma.'
+      clinicalNote: 'Klinik değerlendirme, hidrasyon kontrolü ve doz revizyonu gerekir. Kronik birikimde bu düzeylerde dahi nörotoksisite başlayabilir!'
     },
     {
-      range: '1.5 - 2.0 mEq/L',
-      status: 'Hafif - Orta Derece Toksisite',
-      clinicalNote: 'KABA EL TREMORU, dizartri (peltek konuşma), ataksi (dengesizlik), nistagmus, hiperrefleksi, belirgin gastrointestinal semptomlar.'
+      range: '1.5 - 2.5 mEq/L',
+      status: 'Hafif - Orta Derece Toksisite (Kronikte Daha Ağır Seyredebilir)',
+      clinicalNote: 'Kaba tremor, dizartri, ataksi, nistagmus, hiperrefleksi, konfüzyon ve GI semptomlar. %0.9 NaCl hidrasyonu ve seri düzey takibi yapılır.'
     },
     {
-      range: '> 2.0 - 2.5 mEq/L',
-      status: 'Ağır Hayatı Tehdit Eden Toksisite',
-      clinicalNote: 'Kardiyak aritmiler, hipotansiyon, epileptik nöbetler, koma, oligüri ve böbrek yetmezliği.'
+      range: '> 2.5 - 4.0 mEq/L',
+      status: 'Ağır Toksisite (Klinik Semptomlar Belirleyici)',
+      clinicalNote: 'Konfüzyon, miyoklonus, nöbet, aritmi veya böbrek yetmezliği gelişebilir. Yalnızca serum sayısına değil klinik bulguya bakılır.'
     },
     {
-      range: '> 2.5 mEq/L veya semptomatik böbrek yetmezliği',
-      status: 'ACİL HEMODİYALİZ ENDİKASYONU',
-      clinicalNote: 'Diyalizle lityum hızla kandan temizlenir; hücre içinden kana sekonder geri dönüş (rebound) olabileceğinden seri düzey takibi gerekir.'
+      range: 'EXTRIP Kesin/Önerilen Hemodiyaliz Kriterleri',
+      status: 'ACİL HEMODİYALİZ ENDİKASYONU (EXTRIP 2015)',
+      clinicalNote: 'KESİN ÖNERİ: Serum lityum >4.0 mEq/L + böbrek bozukluğu VEYA düzeyden bağımsız bilinç bozukluğu / nöbet / yaşamı tehdit eden disritmi. ÖNERİLİR: >5.0 mEq/L, belirgin konfüzyon veya >36 saatte <1.0 mEq/L beklenmiyorsa. Diyaliz sonrası doku geri dönüşü (rebound) için seri düzey izlenir.'
     }
   ]
 };
@@ -338,43 +345,43 @@ export const QTC_RISK_DATA: QtcRiskItem[] = [
     drug: 'Sitalopram / Essitalopram',
     drugClass: 'SSRI',
     credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)',
-    meanQcProlongation: '+10 ila +18 ms (özellikle >40 mg sitalopram veya >20 mg essitalopram)',
-    clinicalRecommendation: 'FDA uyarısı: Sitalopram >40 mg/gün (yaşlıda >20 mg) önerilmez. Bazal EKG ve elektrolit (K, Mg) takibi şarttır.'
+    meanQcProlongation: 'Doz bağımlı hafif-orta QTc uzaması (ör. sitalopram >40 mg veya essitalopram >20 mg\'da risk artar)',
+    clinicalRecommendation: 'Sitalopram erişkin maks 40 mg/gün (>60 yaş/CYP2C19 PM: 20 mg/gün); essitalopram >65 yaş/hepatik yetmezlikte EMA/TR tavanı 10 mg/gün. Riskli hastada bazal EKG ve K/Mg kontrolü şarttır.'
   },
   {
     drug: 'Haloperidol (özellikle IV)',
     drugClass: 'Tipik Antipsikotik',
     credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)',
-    meanQcProlongation: '+15 ila +30 ms (IV formda ölümcül TdP riski çok yüksektir)',
-    clinicalRecommendation: 'IV Haloperidol uygulanacaksa sürekli EKG monitörizasyonu zorunludur. Oral ve IM formda risk daha düşüktür.'
+    meanQcProlongation: 'Doz ve uygulama yoluna göre değişken (IV yüksek dozda ölümcül TdP riski belirgin artar)',
+    clinicalRecommendation: 'IV Haloperidol resmi etiket dışı yüksek risk taşır ve sürekli EKG monitörizasyonu gerektirir. Oral ve IM formda daha düşük riskli olsa da elektrolit/EKG gözetimi önerilir.'
   },
   {
-    drug: 'Tioridazin / Pimozid / Ziprasidon',
+    drug: 'Tioridazin / Pimozid / Ziprasidon / Sertindol',
     drugClass: 'Tipik / Atipik Antipsikotik',
     credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)',
-    meanQcProlongation: '+15 ila +22 ms',
-    clinicalRecommendation: 'Tioridazin yüksek TdP nedeniyle kullanımdan kalkmıştır. Ziprasidon diğer yeni kuşaklara göre daha çok uzatır; kardiyak öyküsü olanda kaçınılmalıdır.'
+    meanQcProlongation: 'Sınıf içinde belirgin QTc uzaması potansiyeli (+15-25+ ms aralığı bildirilmiştir)',
+    clinicalRecommendation: 'Tioridazin aritmi riski nedeniyle kullanımdan kaldırılmıştır. Pimozid ve Sertindolde zorunlu EKG/CYP kısıtlamaları geçerlidir; Ziprasidon bilinen QT uzamasında kontrendikedir.'
   },
   {
-    drug: 'Trisiklik Antidepresanlar (Amitriptilin, Klomipramin)',
+    drug: 'Trisiklik Antidepresanlar (Amitriptilin, Klomipramin, İmipramin)',
     drugClass: 'TSA',
-    credibleMedsCategory: 'Bilinen TdP Riski (Known Risk)',
-    meanQcProlongation: '+15 ila +25 ms (ayrıca QRS genişlemesi yapar)',
-    clinicalRecommendation: 'Geniş spektrumlu kardiyotoksik etki (Na kanal blokajı). Yaşlıda veya kardiyak hastada SSRI\'lar tercih edilmelidir.'
+    credibleMedsCategory: 'Koşullu TdP Riski (Conditional Risk)',
+    meanQcProlongation: 'Klasik olarak QTc ve özellikle aşırı dozda QRS genişlemesi yapar',
+    clinicalRecommendation: 'Hızlı Na+ kanal blokajına bağlı QRS genişlemesi ve ajana göre değişen (koşullu/olası) TdP riski taşır. Kardiyak hastalarda ve >40 yaşta başlangıç EKG önerilir.'
   },
   {
     drug: 'Ketiapin / Olanzapin / Risperidon',
     drugClass: 'Atipik Antipsikotik',
     credibleMedsCategory: 'Olası TdP Riski (Possible Risk)',
-    meanQcProlongation: '+5 ila +12 ms',
-    clinicalRecommendation: 'Monoterapide terapötik dozda risk düşüktür. Hipokalemi, hipomagnezemi veya CYP inhibitörleri eşliğinde risk artar.'
+    meanQcProlongation: 'Genellikle hafif-orta QTc değişimi (~+5 ila +10 ms civarı)',
+    clinicalRecommendation: 'Monoterapide terapötik dozlarda risk görece düşüktür; ancak ketiapin aşırı dozunda, hipokalemide veya diğer QTc uzatan ajanlarla kombinasyonda risk yükselir.'
   },
   {
     drug: 'Aripiprazol / Lurasidon',
     drugClass: 'Atipik Antipsikotik',
     credibleMedsCategory: 'Koşullu TdP Riski (Conditional Risk)',
-    meanQcProlongation: '0 ila +4 ms (Kardiyak açıdan en güvenliler)',
-    clinicalRecommendation: 'QTc uzaması riski en düşük antipsikotiklerdir. Kardiyak komorbiditesi olanlarda ilk tercihlerdendir.'
+    meanQcProlongation: 'Minimal QTc etkisi (0 ila ~+4 ms civarı)',
+    clinicalRecommendation: 'Kardiyak QTc uzaması riski görece en düşük antipsikotikler arasındadır; yine de çoklu QTc uzatan ilaç veya elektrolit bozukluğunda dikkat gerekir.'
   }
 ];
 
@@ -390,44 +397,44 @@ export const RENAL_HEPATIC_DATA: RenalHepaticAdjustment[] = [
   {
     drug: 'Lityum',
     classType: 'Duygudurum Dengeleyici',
-    renalDosing: 'CrCl 50-80: %50-75 doz; CrCl 10-50: %25-50 doz; CrCl <10 ise KONTRENDİKE veya diyalizle yakın takip.',
-    hepaticDosing: 'Doz ayarlaması gerekmez (tamamen böbrekten değişmeden atılır).',
-    keyRule: 'Renal yetmezlikte toksisite ölümcüldür. Sıkı TDM ve GFR takibi zorunludur.'
+    renalDosing: 'Azalmış eGFR\'de belirgin birikim! Hafif-orta bozulmada düşük başlangıç + sık 12h trough takibi; ağır/son dönem böbrek yetmezliğinde genellikle KONTRENDİKE (yalnızca diyaliz/nefrolog ortak protokolüyle).',
+    hepaticDosing: 'Karaciğerde metabolize edilmez; hepatik yetmezlikte doz ayarı gerekmez (ancak asit/sıvı dengesi izlenir).',
+    keyRule: 'Renal fonksiyona doğrudan bağımlıdır. Sıkı eGFR, elektrolit ve 12. saat serum lityum takibi zorunludur.'
   },
   {
     drug: 'Valproat (Depakin)',
     classType: 'Duygudurum Dengeleyici',
-    renalDosing: 'Doz ayarlaması gerekmez (serbest fraksiyon artabilir, serbest düzey bakılabilir).',
-    hepaticDosing: 'Akut hepatit, belirgin karaciğer yetmezliği veya Child-Pugh C\'de KESİNLİKLE KONTRENDİKEDİR.',
-    keyRule: 'Hepatotoksisite ve hiperamonyemi riski nedeniyle KCFT (AST/ALT/Bilirubin) rutin taranmalıdır.'
+    renalDosing: 'Genellikle doz ayarı gerekmez; ancak hipoalbüminemi/böbrek yetmezliğinde serbest fraksiyon artabileceğinden klinik toksisitede serbest düzey düşünülebilir.',
+    hepaticDosing: 'Akut/kronik aktif karaciğer hastalığı veya ağır karaciğer yetmezliğinde KESİNLİKLE KONTRENDİKEDİR.',
+    keyRule: 'Hepatotoksisite ve hiperamonyemik ensefalopati riski nedeniyle başlangıçta ve takipte KCFT (ve uyuklamada amonyak) kontrol edilir.'
   },
   {
     drug: 'Paliperidon',
     classType: 'Atipik Antipsikotik',
-    renalDosing: 'CrCl 50-80: Maks 6 mg/gün; CrCl 10-50: Maks 3 mg/gün; CrCl <10 ise önerilmez.',
-    hepaticDosing: 'Hafif-orta yetmezlikte doz ayarı gerekmez; Child-Pugh C\'de dikkatli olunmalıdır.',
-    keyRule: '%60 böbrekten değişmeden atılır; risperidona kıyasla renal fonksiyona daha bağımlıdır.'
+    renalDosing: 'CrCl 50-80 mL/dk: Oral maks 6 mg/gün; CrCl 10-50: Oral maks 3 mg/gün; CrCl <10 ise önerilmez (depo formlar CrCl <50\'de önerilmez).',
+    hepaticDosing: 'Hafif-orta hepatik yetmezlikte doz ayarı gerekmez; ağır yetmezlikte veri sınırlıdır.',
+    keyRule: '%59 böbrekten değişmeden atılır; risperidona kıyasla böbrek fonksiyonuna çok daha bağımlıdır.'
   },
   {
     drug: 'Duloksetin',
     classType: 'SNRI',
-    renalDosing: 'CrCl <30 ml/dk (Son dönem böbrek hastalığı) durumunda KULLANILMAMALIDIR.',
-    hepaticDosing: 'Kronik karaciğer hastalığı veya sirozda KESİNLİKLE KONTRENDİKEDİR.',
-    keyRule: 'Hepatik yetmezlikte plazma konsantrasyonu aşırı yükselir ve karaciğer hasarını tetikleyebilir.'
+    renalDosing: 'Ağır böbrek yetmezliğinde (CrCl <30 mL/dk) KULLANILMAMALIDIR.',
+    hepaticDosing: 'Herhangi bir derecedeki kronik karaciğer hastalığı veya hepatik yetmezlikte KONTRENDİKEDİR.',
+    keyRule: 'Hepatik yetmezlikte plazma maruziyeti belirgin artar ve karaciğer hasarı riski yükselir.'
   },
   {
     drug: 'Gabapentin / Pregabalin',
-    classType: 'GABA Analoğu / Anksiyolitik',
-    renalDosing: 'CrCl <60 ml/dk\'da doz %50; CrCl <30\'da %75 azaltılmalıdır. Diyaliz hastalarında diyaliz sonrası ek doz verilir.',
-    hepaticDosing: 'Karaciğerde metabolize olmaz; hepatik yetmezlikte tam doz verilebilir.',
-    keyRule: 'Böbrekten atılır. Yaşlıda doz azaltılmazsa miyoklonus, derin sedasyon ve solunum arresti gelişebilir.'
+    classType: 'Gabapentinoid (Alfa-2-Delta Ligandı)',
+    renalDosing: 'CrCl <60 mL/dk\'da KÜB tablosuna göre kademeli doz azaltımı şarttır; hemodiyaliz sonrası ek doz gerekir.',
+    hepaticDosing: 'Karaciğerde metabolize edilmez; hepatik yetmezlikte doz ayarı gerekmez.',
+    keyRule: 'Tamamen böbrekten atılır. Yaşlıda veya opioid/BZD ile birlikte solunum depresyonu ve miyoklonus riski taşır.'
   },
   {
     drug: 'Benzodiazepinler (Lorazepam / Oksazepam)',
     classType: 'Benzodiazepin',
-    renalDosing: 'Aktif metaboliti olmayan (Lorazepam) tercih edilmeli, orta dozlar verilmelidir.',
-    hepaticDosing: 'Karaciğer yetmezliğinde tek güvenli grup (LOT: Lorazepam, Oxazepam, Temazepam).',
-    keyRule: 'Diazepam ve klonazepam gibi CYP\'ye bağımlı ve uzun etkili BZD\'ler sirozda hepatik komayı tetikler.'
+    renalDosing: 'Düşük-orta başlangıç dozu ve sedasyon izlemi gerekir.',
+    hepaticDosing: 'Karaciğer yetmezliğinde glukuronidasyonla atılanlar ("LOT": Lorazepam, Oksazepam, Temazepam) görece tercih edilir; yine de hepatik ensefalopati riski nedeniyle dikkatle düşük dozda verilir.',
+    keyRule: 'Diazepam ve klordiazepoksit gibi CYP bağımlı uzun etkili ajanlar sirozda birikerek komayı tetikleyebilir.'
   }
 ];
 
@@ -443,30 +450,30 @@ export const CYP_MATRIX_DATA: CypMatrixRow[] = [
   {
     enzyme: 'CYP1A2',
     majorSubstrates: ['Klozapin', 'Olanzapin', 'Duloksetin', 'Agomelatin', 'Teofilin'],
-    strongInhibitors: ['Fluvoksamin', 'Siprofloksasin (Cipro)'],
+    strongInhibitors: ['Fluvoksamin', 'Siprofloksasin'],
     strongInducers: ['Tütün / Sigara dumanı (Polisiklik aromatik hidrokarbonlar)', 'Karbamazepin'],
-    clinicalSignificance: 'Sigarayı bırakan hastada klozapin düzeyi %50-100 fırlar (toksisite riski). Fluvoksamin + Klozapin kombinasyonu ölümcüldür.'
+    clinicalSignificance: 'Sigarayı bırakan hastada klozapin ve olanzapin düzeyleri belirgin yükselebilir (yakın TDM gerekir). Fluvoksamin + Agomelatin/Duloksetin/Tizanidin kontrendikedir; Klozapin + Fluvoksamin gerekmedikçe kaçınılır (zorunlu dirençli durumda DailyMed uyarınca klozapin ~1/3 doza düşürülüp sıkı TDM ile izlenir).'
   },
   {
     enzyme: 'CYP2D6',
-    majorSubstrates: ['Risperidon', 'Aripiprazol', 'Haloperidol', 'Venlafaksin', 'Atomoksetin', 'Metoprolol'],
+    majorSubstrates: ['Risperidon', 'Aripiprazol', 'Haloperidol', 'Venlafaksin', 'Atomoksetin', 'Vortioksetin', 'Tamoksifen (ön ilaç!)'],
     strongInhibitors: ['Fluoksetin', 'Paroksetin', 'Bupropion', 'Kinidin'],
-    strongInducers: ['Klasik olarak indüklenemez (Genetik polimorfizm esastır: Yavaş / Hızlı metabolize ediciler)'],
-    clinicalSignificance: 'Fluoksetin veya Paroksetin alan hastaya Risperidon eklenirse belirgin EPS ve hiperprolaktinemi ortaya çıkar.'
+    strongInducers: ['Klasik olarak farmakolojik indüksiyona dirençlidir (esas belirleyici genetik polimorfizmdir: Yavaş / Ultra-Hızlı metabolize ediciler)'],
+    clinicalSignificance: 'Fluoksetin, Paroksetin veya Bupropion kullananlarda Vortioksetin maks 10 mg/gün ile sınırlandırılır; Risperidon/Aripiprazol/Atomoksetin düzeyleri artar; Tamoksifenin aktif metaboliti endoksifen belirgin azalır (CPIC 2018 uyarınca tamoksifende paroksetin/fluoksetin/bupropiondan kaçınılmalıdır).'
   },
   {
     enzyme: 'CYP3A4',
-    majorSubstrates: ['Ketiapin', 'Aripiprazol', 'Zolpidem', 'Alprazolam', 'Midazolam', 'Sertralin'],
-    strongInhibitors: ['Ketokonazol / İtrakonazol', 'Klaritromisin', 'Greyfurt suyu'],
+    majorSubstrates: ['Ketiapin', 'Lurasidon', 'Kariprazin', 'Aripiprazol', 'Alprazolam', 'Midazolam', 'Pimozid'],
+    strongInhibitors: ['Ketokonazol / İtrakonazol', 'Klaritromisin', 'Ritonavir', 'Greyfurt suyu'],
     strongInducers: ['Karbamazepin', 'Rifampisin', 'Sarı Kantaron (St. John\'s Wort)', 'Fenitoin'],
-    clinicalSignificance: 'Vücuttaki ilaçların %50\'si bu enzimle yıkılır. Karbamazepin başlandığında Ketiapin seviyesi %80 düşer, yetersiz yanıt oluşur.'
+    clinicalSignificance: 'Karbamazepin veya Sarı Kantaron Ketiapin/Lurasidon/Kariprazin düzeylerini belirgin düşürerek yanıt kaybına yol açar; güçlü CYP3A4 inhibitörleri ise Lurasidon ve Pimozid ile KESİNLİKLE kontrendikedir.'
   },
   {
     enzyme: 'CYP2C19',
-    majorSubstrates: ['Sitalopram', 'Essitalopram', 'Sertralin', 'Diazepam'],
-    strongInhibitors: ['Fluvoksamin', 'Omeprazol / Esomeprazol', 'Flukonazol'],
-    strongInducers: ['Rifampisin', 'Karbamazepin'],
-    clinicalSignificance: 'Omeprazol (Proton pompası inhibitörü) alan hastada sitalopram kan düzeyi 2 katına çıkar; QTc uzaması riski katlanır.'
+    majorSubstrates: ['Sitalopram', 'Essitalopram', 'Sertralin', 'Diazepam', 'Klopidogrel (ön ilaç)'],
+    strongInhibitors: ['Fluvoksamin', 'Omeprazol / Esomeprazol (orta/klinik olarak anlamlı)', 'Flukonazol'],
+    strongInducers: ['Rifampisin', 'Karbamazepin', 'Sarı Kantaron'],
+    clinicalSignificance: 'Omeprazol/esomeprazol veya fluvoksamin sitalopram/essitalopram plazma düzeylerini anlamlı düzeyde artırabilir; EMA/MHRA eşzamanlı güçlü CYP2C19 inhibitörü kullanımında sitalopram/essitalopram tavan dozunun düşürülmesini ve EKG/QTc izlemini önerir.'
   }
 ];
 
@@ -482,4 +489,3 @@ export const METABOLIC_MONITORING_PROTOCOL = {
     { parameter: 'Açlık Lipid Profili (Kolesterol, Trigliserid)', baseline: 'Var', week4: '-', week8: '-', week12: 'Var', annually: 'Yılda bir (riskte 6 ayda bir)' }
   ]
 };
-

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { Disorder } from '../types';
+import { copyToClipboard } from '../utils/clipboard';
 import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
 
@@ -104,19 +105,22 @@ export const DisordersView: React.FC<DisordersViewProps> = ({
     );
   }, [activeDisorderId, filteredDisorders]);
 
-  const handleCopyCriteria = (disorder: Disorder) => {
-    const text = `PSİKİYATRİ Tanı Notu:
-Tanı: ${disorder.name} (DSM-5-TR: ${disorder.dsmCode} | ICD-11: ${disorder.icd11Code})
-Süre Kriteri: ${disorder.durationRequired}
+  const handleCopyCriteria = async (disorder: Disorder) => {
+    const text = `PSİKİYATRİ Klinik Tanı Özeti (Eğitim / Referans Notu):
+Tanı: ${disorder.name} (DSM-5-TR kodu: ${disorder.dsmCode} | ICD-11 kodu: ${disorder.icd11Code})
+Süre Çerçevesi: ${disorder.durationRequired}
 Özet: ${disorder.summary}
 
-Temel Kriterler:
+Klinik Değerlendirme Maddeleri:
 ${disorder.coreCriteria.map((c, i) => `${i + 1}. ${c}`).join('\n')}
 
-Dışlama:
-${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
+Dışlama & Organik Ayırıcılar:
+${disorder.exclusions.map((e) => `- ${e}`).join('\n')}
 
-    navigator.clipboard.writeText(text);
+Kaynakça: ${(disorder.references || ['DSM-5-TR', 'ICD-11 CDDR']).join(' · ')}
+Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM-5-TR/ICD-11 tam metninin ve tıbbi/organik dışlama dahil yüz yüze uzman hekim muayenesinin yerini almaz.`;
+
+    await copyToClipboard(text);
     setCopiedId(disorder.id);
     setTimeout(() => setCopiedId(null), 2000);
   };
@@ -164,6 +168,14 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
             <span>Hastalık İndeksi (A-Z)</span>
           </button>
         </div>
+      </div>
+
+      {/* Section 18 Diagnostic Disclaimer Banner */}
+      <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-[#3B4E5C] leading-relaxed">
+        <ShieldCheck className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+        <p>
+          <strong className="text-[#0F1C2E]">Tanısal Sınırlılık &amp; Telif Notu:</strong> Bu bölüm DSM-5-TR ve ICD-11 sınıflandırma çerçevelerinin özet eğitim sentezidir; resmi telifli metinlerin tam karşılığı değildir. Kesin psikiyatrik tanı, tıbbi/organik nedenlerin dışlanması ve kapsamlı ruh sağlığı hekimi muayenesi gerektirir.
+        </p>
       </div>
 
       {/* Filter, Search and A-Z Bar */}
@@ -392,6 +404,11 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
                 <span className="px-2.5 py-1 bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] font-medium rounded-lg">
                   {activeDisorder.category}
                 </span>
+                {activeDisorder.isSyndromeOrSpecifier && (
+                  <span className="px-2.5 py-1 bg-[#f6ecd6] text-[#724e10] border border-[#e2cf9e] font-semibold rounded-lg">
+                    Klinik Sendrom / Belirteç (Bağımsız DSM Tanısı Değildir)
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center gap-2">
@@ -499,7 +516,7 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
                 <div>
                   <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#1B2A41]" />
-                    <span>Temel Tanı Kriterleri (DSM-5-TR)</span>
+                    <span>Temel Klinik Tanı Çerçevesi (DSM-5-TR &amp; ICD-11 Özeti)</span>
                   </h3>
                   <div className="space-y-2.5">
                     {activeDisorder.coreCriteria.map((criterion, idx) => (
@@ -542,6 +559,30 @@ ${disorder.exclusions.map((e) => `- ${e}`).join('\n')}`;
                         </span>
                       ))}
                     </div>
+                  </div>
+                )}
+
+                {(activeDisorder.dsm5TrNotes || activeDisorder.icd11Notes) && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[#D5DEE7]">
+                    {activeDisorder.dsm5TrNotes && (
+                      <div className="p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs text-[#3B4E5C] leading-relaxed">
+                        <strong className="text-[#1B2A41] block mb-1 font-mono uppercase text-[11px]">DSM-5-TR Yapısal Notu</strong>
+                        {activeDisorder.dsm5TrNotes}
+                      </div>
+                    )}
+                    {activeDisorder.icd11Notes && (
+                      <div className="p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs text-[#3B4E5C] leading-relaxed">
+                        <strong className="text-[#1B2A41] block mb-1 font-mono uppercase text-[11px]">ICD-11 Farkları &amp; Çerçevesi</strong>
+                        {activeDisorder.icd11Notes}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {activeDisorder.references && activeDisorder.references.length > 0 && (
+                  <div className="p-3.5 bg-[#E9EEF3]/50 border border-[#D5DEE7] rounded-xl text-xs text-[#3B4E5C]">
+                    <strong className="text-[#1B2A41] font-mono uppercase text-[11px] mr-2">Kaynaklar:</strong>
+                    <span>{activeDisorder.references.join(' · ')}</span>
                   </div>
                 )}
               </div>

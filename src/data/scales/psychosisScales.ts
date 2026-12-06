@@ -3,71 +3,116 @@ import { ClinicalScale } from '../../types';
 export const PSYCHOSIS_SCALES: ClinicalScale[] = [
   {
     id: 'icgoru',
-    code: 'SAI',
-    name: 'İçgörü Değerlendirme Ölçeği (SAI / SUMD)',
+    code: 'SAI / SUMD',
+    name: 'İçgörü Değerlendirme Ölçekleri Özeti (SAI / SUMD)',
+    officialName: 'Schedule for the Assessment of Insight (SAI / SAI-E) & Scale to Assess Unawareness of Mental Disorder (SUMD)',
+    officialVersion: 'Ayrı İki Klinik Ölçek: SAI-E (8 Madde) ve SUMD (9–20 Madde)',
+    officialItemCount: 8,
+    administrationType: 'Klinisyen Derecelendirmeli',
+    targetPopulation: 'Psikotik veya bipolar bozukluğu olan erişkinler',
+    ageRange: '18+ yaş',
     category: 'Psikoz Ölçekleri',
-    targetCondition: 'Ruhsal Hastalığın Farkında Olma, Belirtileri Tanıma ve Tedavi Uyumu',
-    description: 'Psikotik ve bipolar hastalarda hastalığın farkında olma, semptomları patolojik kabul etme ve ilaç uyumu kararlılığını ölçen 8 maddelik içgörü ölçeği.',
+    targetCondition: 'Hastalığa Yönelik İçgörünün Değerlendirilmesi',
+    description:
+      'İçgörü değerlendirmesinde literatürde kullanılan iki farklı ölçek (David SAI/SAI-E ile Amador SUMD) burada 4 maddelik tek bir özet olarak birleştirilmişti. Standart form bütünlüğü bulunmadığından otomatik puanlama devre dışıdır.',
     timeframe: 'Klinik görüşme anı',
+    turkishFormStatus: 'Uyarlanmış eğitim özeti (resmi ölçek değil)',
+    turkishValidationRef: 'Arslan S, Günay H, et al. (SAI-E Türkçe geçerliği / Bora E, et al. SUMD Türkçe geçerliği birincil yayınlarla ayrı ayrı doğrulanmalıdır).',
+    licenseNote: 'Eğitimsel özet metindir; resmi ölçek puanlaması ve tedavi önerisi (istemsiz yatış, depo antipsikotik vb.) buradan üretilemez.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Bu kayıt birbirinden farklı iki ayrı ölçeği (SAI ve SUMD) 4 maddelik bir eğitim özetinde birleştirmektedir; geçerli bir kesme puanı yoktur.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Resmi tekil ölçek formu olmadığı için puanlama kapalıdır.',
+    limitations: [
+      'İçgörü yokluğu tek başına istemsiz yatış veya zorunlu tedavi kararı için yeterli değildir; Türk Medeni Kanunu (TMK) hukuki ölçütleri ve acil tehlikelilik ayrıca değerlendirilir.'
+    ],
     questions: [
-      { id: 1, text: 'Ruhsal bir hastalığı veya sorunu olduğunu kabul etme', options: [{ label: '0: Hiç kabul etmiyor (tam inkar)', value: 0 }, { label: '1: Kısmen veya tereddütlü kabul ediyor', value: 1 }, { label: '2: Ruhsal hastalığı olduğunu tam olarak biliyor ve kabul ediyor', value: 2 }] },
-      { id: 2, text: 'Yaşadığı sıra dışı algı ve inançların (sanrı/halüsinasyon) hastalığa bağlı olduğunu ayırt edebilme', options: [{ label: '0: Gerçek olduğuna kesin inanıyor', value: 0 }, { label: '1: Bazen şüphe duyuyor veya başkalarının bunu hastalık gördüğünü biliyor', value: 1 }, { label: '2: Belirtilerin beyninden/hastalığından kaynaklandığını tam biliyor', value: 2 }] },
-      { id: 3, text: 'İlaç tedavisinin gerekliliğini ve faydasını onaylama', options: [{ label: '0: İlacı reddediyor, gereksiz ve zararlı görüyor', value: 0 }, { label: '1: Yalnızca baskı ile veya isteksiz kabul ediyor', value: 1 }, { label: '2: İlaçların iyileşmesi için vazgeçilmez olduğunu biliyor', value: 2 }] },
-      { id: 4, text: 'Gelecekte nüks belirtileri olursa hekime başvurma bilinci', options: [{ label: '0: Asla hekime gitmeyeceğini söylüyor', value: 0 }, { label: '1: Yakınları ısrar ederse gidebilir', value: 1 }, { label: '2: Kendi isteğiyle doktora başvuracağını ifade ediyor', value: 2 }] }
+      { id: 1, text: 'Temel İçgörü Boyutları: Ruhsal hastalığın farkındalığı, belirtilerin hastalığa atfedilmesi ve tedavi gerekliliğinin kavranması', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 2, severity: 'Tam İçgörü Yokluğu (Anosognozi)', actionAdvice: 'Hastalık inkarı ve yüksek tedavi uyumsuzluğu riski. İstemsiz yatış, depo/uzun etkili antipsikotik (LAI) düşünülmelidir.' },
-      { minScore: 3, maxScore: 5, severity: 'Kısmi / Entelektüel İçgörü', actionAdvice: 'Hastalığı kavramsal olarak biliyor ancak duygusal/davranışsal olarak tam içselleştirememiş. İçgörü artırıcı psikoeğitim uygulanmalıdır.' },
-      { minScore: 6, maxScore: 8, severity: 'Tam / Gerçek İçgörü', actionAdvice: 'Mükemmel içgörü düzeyi. Tedavi uyumu yüksek; nüks erken uyarı belirtileri planı hazırlanmalıdır.' }
+      { minScore: 0, maxScore: 24, severity: 'Bilgilendirme Modu (SAI ve SUMD Farklı Puanlama Yönlerine Sahiptir)', actionAdvice: 'Dikkat: SAI\'de yüksek puan iyi içgörüyü, SUMD\'de ise yüksek puan daha zayıf içgörüyü (unawareness) gösterir; bu nedenle iki ölçek asla aynı ölçek gibi puanlanmamalıdır.' }
     ],
-    reference: 'David AS. Insight and psychosis. Br J Psychiatry. 1990; Amador XF, et al. Scale to Assess Unawareness of Mental Disorder (SUMD). 1993.'
+    reference: 'David AS. Insight and psychosis. Br J Psychiatry. 1990;156:798-808; Amador XF, et al. Arch Gen Psychiatry. 1993;50:873-882.',
+    references: [
+      'David AS. Br J Psychiatry. 1990;156:798-808.',
+      'Amador XF, Strauss DH, Yale SA, Flaum MM, Endicott J, Gorman JM. Arch Gen Psychiatry. 1993;50(11):873-882.'
+    ]
   },
   {
     id: 'bprs',
     code: 'BPRS',
     name: 'Kısa Psikiyatrik Değerlendirme Ölçeği (BPRS)',
+    officialName: 'Brief Psychiatric Rating Scale (BPRS-18 / BPRS-E 24)',
+    officialVersion: '18 Maddelik (18–126 Puan) veya Genişletilmiş 24 Maddelik Klinisyen Ölçeği',
+    officialItemCount: 18,
+    administrationType: 'Klinisyen Derecelendirmeli',
+    targetPopulation: 'Psikotik ve ağır duygudurum bozukluğu olan erişkinler',
+    ageRange: '18+ yaş',
     category: 'Psikoz Ölçekleri',
-    targetCondition: 'Majör Psikiyatrik Bozukluklarda Şiddet ve Antipsikotik Tedavi Yanıtı',
-    description: 'Somatik kaygı, anksiyete, duygusal içe çekilme, kavramsal dağınıklık, suçluluk duyguları, hezeyanlar ve halüsinasyonları içeren 18 maddelik referans klinisyen ölçeği.',
-    timeframe: 'Son 2-3 gün ve görüşme anı',
+    targetCondition: 'Genel Psikopatoloji Şiddeti ve Tedavi Takibi',
+    description:
+      'Orijinal BPRS 18 maddeden (genişletilmiş BPRS-E 24 madde) oluşur ve 1–7 arası puanlanır (18–126 puan). Arayüzde yalnızca 6 madde bulunduğu için otomatik puanlama devre dışıdır.',
+    timeframe: 'Son 2–3 gün ve görüşme anı',
+    turkishFormStatus: 'Kısmi/özet madde örneği (tam form değil)',
+    turkishValidationRef: 'Soykan Ç. Kısa Psikiyatrik Değerlendirme Ölçeği (BPRS) Türkçe güvenirlik çalışması birincil kaynaktan doğrulanmalıdır.',
+    licenseNote: 'Akademik/klinisyen eğitim ölçeğidir; tam 18/24 madde yer almadığı için puanlama kapalıdır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal BPRS 18 (veya 24) maddeden oluşur; 6 maddelik kısmi örneklemden toplam puan veya akut tedavi önerisi üretilemez.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik madde (6/18) nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'BPRS şiddet izleminde kullanılır; tanı koydurucu değildir.'
+    ],
     questions: [
-      { id: 1, text: 'Kavramsal Dağınıklık: Düşünce sürecinde teğetsellik, çağrışım çözüklüğü, enkoherans', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-Ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır (kelime salatası)', value: 7 }] },
-      { id: 2, text: 'Şüphecilik / Kötülük Görme İnancı (Perseküsyon)', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-Ağır', value: 5 }, { label: '6: Ağır hezeyan', value: 6 }, { label: '7: Aşırı persekütif hezeyan', value: 7 }] },
-      { id: 3, text: 'Halüsinatuar Davranış: İşitsel, görsel veya dokunsal halüsinasyonlara yanıt verme', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-Ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Sürekli seslerle konuşma', value: 7 }] },
-      { id: 4, text: 'Büyüklük (Grandiyözite) Fikirleri: Olağanüstü güçler, zenginlik veya ilahi görev inancı', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-Ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır', value: 7 }] },
-      { id: 5, text: 'Duygusal Küntlük: Yüz ifadesi, mimikler ve ses tonunda donukluk', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-Ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Tam duygusal donukluk', value: 7 }] },
-      { id: 6, text: 'Düşmanca Tutum (Hostilite): Muayene edene ve personele karşı öfke, saldırganlık ve hakaret', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-Ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Şiddet davranışı', value: 7 }] }
+      { id: 1, text: '18 Madde: Somatik kaygı, anksiyete, duygusal çekilme, kavramsal dağınıklık, suçluluk, gerginlik, manyerizm, grandiyözite, depresif mizaç, hostilite, şüphecilik, halüsinasyon, retardasyon, işbirliği eksikliği, olağandışı düşünce, küntlük, eksitasyon, dezoryantasyon', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 6, maxScore: 12, severity: 'Normal / Minimal Belirti', actionAdvice: 'Klinik remisyon veya hafif rezidüel belirtiler.' },
-      { minScore: 13, maxScore: 24, severity: 'Hafif-Orta Derecede Psikopatoloji', actionAdvice: 'Antipsikotik dozu gözden geçirilmeli; yan etkiler ve uyum taranmalıdır.' },
-      { minScore: 25, maxScore: 36, severity: 'Belirgin Psikotik Tablo', actionAdvice: 'Aktif psikotik alevlenme. Antipsikotik titrasyonu, sedasyon ve yakın klinik güvenlik.' },
-      { minScore: 37, maxScore: 42, severity: 'Şiddetli Akut Psikotik Kriz', actionAdvice: 'Acil yatış, IM antipsikotik/lorazepam kombinasyonu ve agresyon protokolü.' }
+      { minScore: 18, maxScore: 126, severity: 'Orijinal 18 Maddelik BPRS Referansı (18–126 Puan)', actionAdvice: 'Tam 18 maddelik görüşmede Leucht ve ark. (2005) analizine göre ~31 hafif, ~41 orta, ~53 belirgin hasta düzeyi olarak referans gösterilmiştir.' }
     ],
-    reference: 'Overall JE, Gorham DR. The Brief Psychiatric Rating Scale (BPRS). Psychol Rep. 1962.'
+    reference: 'Overall JE, Gorham DR. The Brief Psychiatric Rating Scale. Psychol Rep. 1962;10:799-812.',
+    references: [
+      'Overall JE, Gorham DR. Psychol Rep. 1962;10:799-812.',
+      'Leucht S, et al. Clinical implications of Brief Psychiatric Rating Scale scores. Br J Psychiatry. 2005;187:366-371.'
+    ]
   },
   {
     id: 'panss',
     code: 'PANSS',
     name: 'Pozitif ve Negatif Sendrom Ölçeği (PANSS)',
+    officialName: 'Positive and Negative Syndrome Scale (PANSS)',
+    officialVersion: '30 Maddelik Tam Yapılandırılmış Ölçek (P1–P7, N1–N7, G1–G16; 30–210 Puan)',
+    officialItemCount: 30,
+    administrationType: 'Yarı-yapılandırılmış Görüşme',
+    targetPopulation: 'Şizofreni ve psikotik bozukluğu olan erişkinler',
+    ageRange: '18+ yaş',
     category: 'Psikoz Ölçekleri',
-    targetCondition: 'Şizofreni ve Psikotik Bozukluklarda Pozitif, Negatif ve Genel Belirti Şiddeti',
-    description: 'Pozitif Sendrom (P1-P7), Negatif Sendrom (N1-N7) ve Genel Psikopatoloji (G1-G16) olmak üzere 30 maddeden oluşan psikoz araştırmalarında altın standart ölçek.',
-    timeframe: 'Son 1 hafta boyunca',
+    targetCondition: 'Pozitif, Negatif ve Genel Psikopatoloji Boyutları',
+    description:
+      'Orijinal PANSS 30 maddeden (30–210 puan) oluşur ve MHS Inc. telif koruması altındadır. Bu sayfada yalnızca 7 özet örnek madde bulunduğundan ve telif izni gerektirdiğinden puanlama devre dışıdır.',
+    timeframe: 'Son 1 hafta',
+    turkishFormStatus: 'Telif/izin kısıtlı veya tam Türkçe form doğrulanmadı',
+    turkishValidationRef: 'Kostakoğlu AE, Batur S, Tiryaki A, Göğüş A. Pozitif ve Negatif Sendrom Ölçeğinin (PANSS) Türkçe uyarlamasının geçerlilik ve güvenilirliği. Türk Psikoloji Dergisi. 1999;14(44):23-32.',
+    licenseNote: 'PANSS telif hakları Multi-Health Systems Inc. (MHS) tarafından korunmaktadır; ayrıca 7/30 kısmi form ile puanlama geçersizdir.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal PANSS 30 maddedir ve MHS telif/kullanım lisansı gerektirir; 7 madde üzerinden skor veya klozapin önerisi üretilemez.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Telif ve eksik madde (7/30) nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'PANSS puanı tek başına klozapin veya antipsikotik değişim endikasyonu koymaz; tedaviye dirençli şizofreni kriterleri (en az 2 yeterli doz/süreli antipsikotik denemesi + işlev kaybı) esastır.'
+    ],
     questions: [
-      { id: 1, subscale: 'Pozitif', text: 'P1: Sanrılar (Hezeyanlar) - Gerçeğe aykırı, sarsılmaz yanlış inançlar', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır', value: 7 }] },
-      { id: 2, subscale: 'Pozitif', text: 'P2: Kavramsal Dağınıklık - Düşünce akışı ve organizasyonunda bozulma', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır', value: 7 }] },
-      { id: 3, subscale: 'Pozitif', text: 'P3: Halüsinasyonlar - Dış uyarana bağlı olmayan algılar (işitsel sesler vb.)', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır', value: 7 }] },
-      { id: 4, subscale: 'Negatif', text: 'N1: Künt Duygulanım - Yüz mimikleri ve duygu ifadesinde azalma', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır', value: 7 }] },
-      { id: 5, subscale: 'Negatif', text: 'N2: Duygusal İçe Çekilme - İnsanlarla duygusal bağ kuramama', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır', value: 7 }] },
-      { id: 6, subscale: 'Negatif', text: 'N4: Pasif-Apatik Sosyal İçe Çekilme - Sosyal ilişkilerden tamamen kopma', options: [{ label: '1: Yok', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır', value: 7 }] },
-      { id: 7, subscale: 'Genel', text: 'G12: İçgörü Yokluğu - Hastalığını inkar etme ve tedaviyi reddetme', options: [{ label: '1: Yok (tam içgörü)', value: 1 }, { label: '2: Çok hafif', value: 2 }, { label: '3: Hafif', value: 3 }, { label: '4: Orta', value: 4 }, { label: '5: Orta-ağır', value: 5 }, { label: '6: Ağır', value: 6 }, { label: '7: Çok ağır (tam inkar)', value: 7 }] }
+      { id: 1, text: '30 Madde Yapısı: Pozitif Alt Ölçek (P1–P7: 7–49), Negatif Alt Ölçek (N1–N7: 7–49), Genel Psikopatoloji (G1–G16: 16–112)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 7, maxScore: 14, severity: 'Normal / Minimal Rezidüel Psikoz', actionAdvice: 'Stabil idame evresi. Pozitif belirtiler kontrol altındadır.' },
-      { minScore: 15, maxScore: 28, severity: 'Orta Derecede Psikotik Sendrom', actionAdvice: 'Klinik semptom yükü mevcuttur. Antipsikotik doz optimizasyonu ve negatif semptomlar için sosyal beceri terapisi.' },
-      { minScore: 29, maxScore: 49, severity: 'Ağır Pozitif ve Negatif Psikotik Tablo', actionAdvice: 'Akut alevlenme veya tedaviye direnç (Klozapin endikasyonu düşünülmeli).' }
+      { minScore: 30, maxScore: 210, severity: 'Orijinal 30 Maddelik PANSS Referansı (30–210 Puan)', actionAdvice: 'Lisanslı tam SCI-PANSS görüşmesinde Kay et al. (1987) ve Andreasen (2005) remisyon ölçütleri çerçevesinde değerlendirilir.' }
     ],
-    reference: 'Kay SR, Fiszbein A, Opler LA. The Positive and Negative Syndrome Scale (PANSS) for schizophrenia. Schizophr Bull. 1987; Kostakoğlu A, et al. PANSS Türkçe uyarlama: 1999.'
+    reference: 'Kay SR, Fiszbein A, Opler LA. Schizophr Bull. 1987;13(2):261-276; Kostakoğlu AE, et al. Türk Psikoloji Derg. 1999.',
+    references: [
+      'Kay SR, Fiszbein A, Opler LA. Schizophr Bull. 1987;13(2):261-276.',
+      'Kostakoğlu AE, Batur S, Tiryaki A, Göğüş A. Türk Psikoloji Dergisi. 1999;14(44):23-32.'
+    ]
   }
 ];

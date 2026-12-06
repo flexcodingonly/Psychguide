@@ -169,7 +169,7 @@ const MIND_NODES: MindNodeDef[] = [
     axis: 'treatment',
     basePos: [-5.2, -3.0, 3.6],
     color: 0x1b2a41,
-    summary: 'GSK-3β ve inozitol yolakları üzerinden duygudurum salınımlarını ve intihar riskini azaltır.',
+    summary: 'GSK-3β ve inozitol yolakları dahil hücre içi sinyalleme üzerinden duygudurum salınımlarını azaltır; seçilmiş bipolar olgularda intihar riskini azaltıcı kanıta sahiptir.',
     portalTarget: { portal: 'professional', section: 'treatments' }
   },
   {
@@ -219,10 +219,10 @@ const MIND_LINKS: MindLinkDef[] = [
 const NARRATION_STEPS: NarrationStep[] = [
   {
     id: 'all',
-    title: '3 Katmanlı Bütüncül Psikiyatri Ağı',
-    subtitle: 'Fenomenoloji → Mekanizma → Müdahale',
-    body: 'Üst düzlem klinik sendromları, orta düzlem nörobiyolojik ve psikodinamik çekirdeği, alt düzlem ise kanıta dayalı tedavileri gösterir.',
-    clinicalNote: 'Herhangi bir düğüme tıklayarak tanıdan mekanizmaya ve tedaviye uzanan dikey ekseni izolasyona alabilirsiniz.'
+    title: '3 Katmanlı Bütüncül Psikiyatri Ağı (Kavramsal Harita)',
+    subtitle: 'Fenomenoloji → Mekanizma → Müdahale · Eğitim Modeli',
+    body: 'Üst düzlem klinik sendromları, orta düzlem nörobiyolojik ve psikodinamik kavramsal çekirdeği, alt düzlem ise kanıta dayalı tedavileri gösterir.',
+    clinicalNote: 'Eğitim amaçlı kavramsal haritadır; herhangi bir düğüme tıklayarak ilişkili ekseni inceleyebilirsiniz.'
   },
   {
     id: 'mood',
@@ -677,7 +677,7 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
         selectedInspection={
           tourMode === 'node'
             ? {
-                eyebrow: activeNode.sublabel,
+                eyebrow: `Kavramsal Harita · ${activeNode.sublabel}`,
                 title: activeNode.label,
                 description: activeNode.summary,
                 onClear: () => setTourMode('tour')

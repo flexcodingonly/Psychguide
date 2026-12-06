@@ -30,7 +30,8 @@ function resolveDisorderDomain(idOrSlug: string, category?: string): DisorderDom
   if (
     key.includes('depres') ||
     key.includes('mdd') ||
-    key.includes('postpartum') ||
+    key.includes('postpartum_dep') ||
+    key.includes('perinatal') ||
     key.includes('dogum') ||
     key.includes('pmdd') ||
     key.includes('pmdb') ||
@@ -45,7 +46,9 @@ function resolveDisorderDomain(idOrSlug: string, category?: string): DisorderDom
     key.includes('gad') ||
     key.includes('fobi') ||
     key.includes('agora') ||
-    key.includes('sosyal')
+    key.includes('sosyal') ||
+    key.includes('mutizm') ||
+    key.includes('ayrilma')
   ) {
     return 'anxiety';
   }
@@ -54,9 +57,11 @@ function resolveDisorderDomain(idOrSlug: string, category?: string): DisorderDom
     key.includes('ocd') ||
     key.includes('obsesif') ||
     key.includes('triko') ||
+    key.includes('ekskori') ||
     key.includes('dismorfik') ||
     key.includes('bdd') ||
-    key.includes('istif')
+    key.includes('istif') ||
+    key.includes('biriktir')
   ) {
     return 'ocd';
   }
@@ -65,7 +70,9 @@ function resolveDisorderDomain(idOrSlug: string, category?: string): DisorderDom
     key.includes('adhd') ||
     key.includes('otizm') ||
     key.includes('autism') ||
-    key.includes('norogeli')
+    key.includes('norogeli') ||
+    key.includes('tik') ||
+    key.includes('tourette')
   ) {
     return 'neuro';
   }
@@ -74,34 +81,43 @@ function resolveDisorderDomain(idOrSlug: string, category?: string): DisorderDom
     key.includes('ptsd') ||
     key.includes('travma') ||
     key.includes('dissosiy') ||
+    key.includes('depersonal') ||
+    key.includes('amnez') ||
     key.includes('yas') ||
     key.includes('grief') ||
-    key.includes('uyum')
+    key.includes('uyum') ||
+    key.includes('stres')
   ) {
     return 'trauma';
   }
-  if (key.includes('uyku') || key.includes('insomni')) return 'sleep';
-  if (key.includes('sizofren') || key.includes('schizo') || key.includes('psikoz')) return 'psychosis';
+  if (key.includes('uyku') || key.includes('insomni') || key.includes('narkolepsi') || key.includes('parasomni') || key.includes('hipersomnolans') || key.includes('huzursuz')) return 'sleep';
+  if (key.includes('sizofren') || key.includes('schizo') || key.includes('psikoz') || key.includes('psikotik') || key.includes('katatoni')) return 'psychosis';
   if (
     key.includes('yeme') ||
     key.includes('eating') ||
     key.includes('anoreks') ||
     key.includes('bulim') ||
+    key.includes('arfid') ||
+    key.includes('pika') ||
+    key.includes('ruminasyon') ||
     key.includes('somat') ||
     key.includes('beden') ||
     key.includes('hipokondri') ||
+    key.includes('islevsel') ||
+    key.includes('yapay') ||
+    key.includes('hastalik_kaygi') ||
     key.includes('tuken') ||
     key.includes('burnout')
   ) {
     return 'somatic';
   }
-  if (key.includes('bagimli') || key.includes('addict') || key.includes('alkol') || key.includes('madde')) {
+  if (key.includes('bagimli') || key.includes('addict') || key.includes('alkol') || key.includes('madde') || key.includes('opioid') || key.includes('kannabis') || key.includes('stimulan') || key.includes('sedatif') || key.includes('kumar')) {
     return 'addiction';
   }
-  if (key.includes('demans') || key.includes('dement') || key.includes('alzheimer') || key.includes('deliryum') || key.includes('bilis')) {
+  if (key.includes('demans') || key.includes('dement') || key.includes('alzheimer') || key.includes('vaskuler') || key.includes('lewy') || key.includes('frontotemporal') || key.includes('deliryum') || key.includes('bilis')) {
     return 'cognitive';
   }
-  if (key.includes('borderline') || key.includes('kisilik') || key.includes('sinir')) {
+  if (key.includes('borderline') || key.includes('kisilik') || key.includes('sinir') || key.includes('narsis') || key.includes('paranoid') || key.includes('sizoid') || key.includes('sizotipal') || key.includes('histriyonik') || key.includes('kacingan') || key.includes('bagimli_kisilik')) {
     return 'personality';
   }
   return 'mood';
@@ -239,10 +255,10 @@ type MedicationVisualClass =
 
 function resolveMedicationVisualClass(drugClass: string): MedicationVisualClass {
   const c = drugClass.toLocaleLowerCase('tr-TR');
-  if (c.includes('antipsikotik')) return 'antipsychotic';
+  if (c.includes('antipsikotik') || c.includes('depo') || c.includes('lai')) return 'antipsychotic';
   if (c.includes('duygudurum')) return 'stabilizer';
-  if (c.includes('benzodiazepin') || c.includes('hipnotik')) return 'gaba';
-  if (c.includes('dehb')) return 'stimulant';
+  if (c.includes('benzodiazepin') || c.includes('hipnotik') || c.includes('anksiyolitik') || c.includes('sedatif')) return 'gaba';
+  if (c.includes('dehb') || c.includes('demans') || c.includes('kognitif') || c.includes('bağımlılık') || c.includes('hareket') || c.includes('antikolinerjik') || c.includes('nöropsikiyatrik')) return 'stimulant';
   return 'antidepressant';
 }
 

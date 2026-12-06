@@ -1,0 +1,1707 @@
+{
+  "generatedAt": "2026-12-05",
+  "counts": {
+    "disorders": 76,
+    "medications": 99,
+    "symptoms": 172,
+    "scales": 41,
+    "emergencies": 6,
+    "specialAreas": 8
+  },
+  "disorders": {
+    "mdd": {
+      "title": "Major Depresif Bozukluk (MDB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Major Depresif Bozukluk (MDB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az 2 hafta süren çökkün duygudurum veya ilgi/istek kaybı ile birlikte otonomik ve bilişsel semptom kümesi."
+    },
+    "bipolar": {
+      "title": "Bipolar I ve II Bozukluk (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Bipolar I ve II Bozukluk Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Taşkın, kabarmış veya irritabl duygudurum ve artmış amaca yönelik etkinlik atakları ile seyreden kronik döngüsel bozukluk."
+    },
+    "schizophrenia": {
+      "title": "Şizofreni ve Psikotik Bozukluklar (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Şizofreni ve Psikotik Bozukluklar Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Gerçeği değerlendirme yetisinde bozulma, pozitif semptomlar (sanrılar, halüsinasyonlar), negatif semptomlar ve bilişsel yıkımla karakterize kronik nörogelişim"
+    },
+    "gad": {
+      "title": "Yaygın Anksiyete Bozukluğu (YAB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Yaygın Anksiyete Bozukluğu (YAB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Birçok olay veya etkinlik hakkında aşırı, kontrol edilemeyen endişe ve kuruntu ile birlikte somatik gerginlik semptomları."
+    },
+    "panic": {
+      "title": "Panik Bozukluk ve Agorafobi (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Panik Bozukluk ve Agorafobi Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Beklenmedik tekrarlayan panik atakları ve atakların ardından gelen sürekli yeni bir atak geçirme kaygısı (beklenti anksiyetesi) veya davranış değişiklikleri."
+    },
+    "ocd": {
+      "title": "Obsesif Kompulsif Bozukluk (OKB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Obsesif Kompulsif Bozukluk (OKB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "İstenmeden gelen, yineleyici, rahatsız edici düşünceler (obsesyonlar) ve bunları nötralize etmek için yapılan yineleyici davranışlar veya zihinsel eylemler (k"
+    },
+    "ptsd": {
+      "title": "Travma Sonrası Stres Bozukluğu (TSSB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Travma Sonrası Stres Bozukluğu (TSSB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Gerçek veya tehdit edici ölüm, ağır yaralanma ya da cinsel şiddet olayına maruz kalmanın ardından gelişen yeniden yaşantılama, kaçınma, bilişsel/duygudurum de"
+    },
+    "adhd": {
+      "title": "Erişkin Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Erişkin Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Gelişimsel düzeye uygun olmayan kalıcı dikkatsizlik, dağınıklık ve/veya hiperaktivite-dürtüsellik örüntüsü."
+    },
+    "borderline": {
+      "title": "Sınırda (Borderline) Kişilik Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Sınırda (Borderline) Kişilik Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Kişilerarası ilişkilerde, benlik algısında ve duygulanımda tutarsızlık ve belirgin dürtüsellik ile giden yaygın örüntü."
+    },
+    "delirium": {
+      "title": "Deliryum (Akut Konfüzyonel Durum) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Deliryum (Akut Konfüzyonel Durum) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Dikkat ve farkındalıkta akut başlangıçlı, dalgalanma gösteren bozulma ve bilişsel değişikliklerle seyreden tıbbi acil durum."
+    },
+    "bipolar2": {
+      "title": "Bipolar II Bozukluk (Hipomani + Depresyon) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Bipolar II Bozukluk (Hipomani + Depresyon) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az bir hipomanik atak ve en az bir majör depresif atak ile karakterizedir; hiçbir zaman tam manik atak yaşanmamıştır."
+    },
+    "schizoaffective": {
+      "title": "Şizoaffektif Bozukluk (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Şizoaffektif Bozukluk Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Şizofreninin A ölçütü semptomları ile birlikte majör duygudurum atağının (depresif veya manik) eşzamanlı bulunduğu ve duygudurum atağı yokken en az 2 hafta sü"
+    },
+    "delusional": {
+      "title": "Sanrılı (Hezeyanlı) Bozukluk (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Sanrılı (Hezeyanlı) Bozukluk Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az 1 ay süren bir veya daha fazla sanrının varlığı ile karakterize; şizofreni A ölçütünün karşılanmadığı ve sanrının etkisi dışında işlevselliğin belirgin "
+    },
+    "pdd": {
+      "title": "İnatçı Depresif Bozukluk (Distimi) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "İnatçı Depresif Bozukluk (Distimi) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az 2 yıl boyunca (çocuk/ergenlerde 1 yıl) günün büyük bölümünde çökkün duygudurum ve kronik depresif semptomlar."
+    },
+    "social_anxiety": {
+      "title": "Sosyal Anksiyete Bozukluğu (Sosyal Fobi) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Sosyal Anksiyete Bozukluğu (Sosyal Fobi) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Başkaları tarafından incelenebilecek olduğu bir ya da birden fazla toplumsal durumda belirgin korku ya da kaygı duyma."
+    },
+    "agoraphobia": {
+      "title": "Agorafobi (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Agorafobi Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Panik benzeri belirtiler veya çaresizlik durumunda kaçmanın zor olabileceği veya yardım sağlanamayabileceği 5 durumdan en az 2'sinde belirgin korku veya kaygı"
+    },
+    "antisocial": {
+      "title": "Antisosyal Kişilik Bozukluğu (ASPD) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Antisosyal Kişilik Bozukluğu (ASPD) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "15 yaşından beri süregelen, başkalarının haklarını hiçe sayma ve çiğneme ile karakterize yaygın örüntü; en az 18 yaşında olma şartı."
+    },
+    "anorexia": {
+      "title": "Anoreksiya Nervoza (AN) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Anoreksiya Nervoza (AN) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Gereksinimlere göre enerji alımını kısıtlama, belirgin düşük vücut ağırlığı, kilo almaktan aşırı korkma ve beden imgesinde ciddi bozukluk."
+    },
+    "bulimia": {
+      "title": "Bulimiya Nervoza (BN) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Bulimiya Nervoza (BN) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Yineleyen tıkınırcasına yeme nöbetleri ve kilo almayı önlemek için uygunsuz telafi edici davranışlar (kusma, laksatif, aşırı egzersiz)."
+    },
+    "somatic": {
+      "title": "Somatik Belirti Bozukluğu (SSD) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Somatik Belirti Bozukluğu (SSD) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Sıkıntı veren veya günlük yaşamı aksatan bir veya daha fazla bedensel belirti ile bu belirtilere yönelik aşırı ve orantısız düşünce, kaygı ve davranışlar."
+    },
+    "alcohol_use": {
+      "title": "Alkol Kullanım Bozukluğu (AUD) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Alkol Kullanım Bozukluğu (AUD) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Klinik olarak belirgin bozulma veya sıkıntıya yol açan, son 12 aylık dönemde en az 2 kriterin karşılandığı problemli alkol kullanım örüntüsü."
+    },
+    "insomnia": {
+      "title": "İnsomni (Uykusuzluk) Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "İnsomni (Uykusuzluk) Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Uyku için yeterli fırsat olmasına karşın uykuya dalma, uykuyu sürdürme veya sabah erken uyanmada güçlük ve gün içi işlevsellik bozulması."
+    },
+    "cyclothymia": {
+      "title": "Siklotimik Bozukluk (Siklotimi) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Siklotimik Bozukluk (Siklotimi) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az 2 yıl boyunca (çocuk/ergende 1 yıl) tam hipomani ve majör depresyon eşiklerini karşılamayan, ancak çok sayıda hipomanik ve depresif belirti dönemleriyle"
+    },
+    "pmdd": {
+      "title": "Adet Öncesi Disforik Bozukluk (PMDB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Adet Öncesi Disforik Bozukluk (PMDB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Menstrüel döngünün geç luteal fazında başlayıp kanamanın başlamasından birkaç gün sonra hızla düzelen, belirgin emosyonel labilite, irritabilite ve işlevselli"
+    },
+    "brief_psychotic": {
+      "title": "Kısa Psikotik Bozukluk (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Kısa Psikotik Bozukluk Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az 1 gün süren ancak 1 aydan kısa sürede tam premorbid işlevselliğe dönüşle sonlanan ani başlangıçlı psikotik tablo."
+    },
+    "schizophreniform": {
+      "title": "Şizofreniform Bozukluk (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Şizofreniform Bozukluk Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Semptom profili şizofreni ile aynı olan, ancak prodromal, aktif ve rezidüel evrelerin toplam süresi en az 1 ay olup 6 aydan kısa süren psikotik bozukluk."
+    },
+    "substance_psychosis": {
+      "title": "Madde / İlaç İlişkili Psikotik Bozukluk (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Madde / İlaç İlişkili Psikotik Bozukluk Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Bir maddenin (kannabis, metamfetamin, kokain, halüsinojen, alkol) veya ilacın (kortikosteroidler, L-dopa, stimülanlar) zehirlenmesi ya da yoksunluğu sırasında"
+    },
+    "specific_phobia": {
+      "title": "Özgül Fobi (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Özgül Fobi Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Belirli bir nesneye veya duruma (yükseklik, uçak, kan/iğne, hayvan, kapalı alan) karşı orantısız, ani ve ısrarcı korku ya da aktif kaçınma davranışı."
+    },
+    "separation_anxiety": {
+      "title": "Ayrılma Anksiyetesi Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Ayrılma Anksiyetesi Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Bağlanma figürlerinden (ebeveyn, eş, çocuk) ayrılmayla ilgili gelişimsel olarak uygunsuz, aşırı korku ve kaygı durumu; çocuklarda olduğu kadar erişkinlerde de"
+    },
+    "selective_mutism": {
+      "title": "Selektif Mutizm (Seçici Konuşmazlık) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Selektif Mutizm (Seçici Konuşmazlık) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Konuşma beklentisi olan belirli sosyal ortamlarda (örn. okul) konuşma becerisi ve anlama kapasitesi normal olmasına karşın kişinin tutarlı biçimde konuşamamas"
+    },
+    "trichotillomania": {
+      "title": "Trikotillomani (Saç Yolma Bozukluğu) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Trikotillomani (Saç Yolma Bozukluğu) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Saç veya vücut kıllarını (kaş, kirpik, sakal vb.) yineleyici biçimde yolma ve buna bağlı gözle görülür kıl kaybı ile azaltma girişimlerinin başarısız kalması."
+    },
+    "excoriation": {
+      "title": "Ekskoriyasyon (Deri Yolma) Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Ekskoriyasyon (Deri Yolma) Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Cilt lezyonlarına (yara, kabuk, enfeksiyon, skar) yol açacak düzeyde yineleyici deri yolma ve azaltma çabalarına rağmen sürdürülmesi."
+    },
+    "hoarding": {
+      "title": "Biriktirme (İstifleme) Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Biriktirme (İstifleme) Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Gerçek değerinden bağımsız olarak eşyalardan vazgeçme veya onları elden çıkarma konusunda kalıcı güçlük; yaşam alanlarının işlevini yitirecek biçimde eşyayla "
+    },
+    "bdd": {
+      "title": "Beden Dismorfik Bozukluğu (BDB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Beden Dismorfik Bozukluğu (BDB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Başkalarınca fark edilmeyen ya da önemsiz görülen bir veya daha fazla bedensel görünüm kusuruyla aşırı zihinsel meşguliyet ve buna eşlik eden yineleyici kontr"
+    },
+    "acute_stress": {
+      "title": "Akut Stres Bozukluğu (ASB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Akut Stres Bozukluğu (ASB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Ölüm, ağır yaralanma veya cinsel şiddete maruz kalma sonrası ilk 3 gün ile 1 ay arasında ortaya çıkan istemsiz anılar, dissosiyasyon, kaçınma ve aşırı uyarılm"
+    },
+    "complex_ptsd": {
+      "title": "Kompleks Travma Sonrası Stres Bozukluğu (K-TSSB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Kompleks Travma Sonrası Stres Bozukluğu (K-TSSB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Çoğunlukla uzun süreli, tekrarlayan ve kaçışın zor olduğu travmalara (çocukluk çağı istismarı, savaş esareti, aile içi şiddet) maruziyet sonrası klasik TSSB ç"
+    },
+    "adjustment_disorder": {
+      "title": "Uyum Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Uyum Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Boşanma, iş kaybı, göç, kronik hastalık tanısı gibi tanımlanabilir bir yaşam stresörüne yanıt olarak 3 ay içinde başlayan, toplumsal/kültürel normlara göre or"
+    },
+    "prolonged_grief": {
+      "title": "Uzamış Yas Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Uzamış Yas Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Sevilen bir kişinin kaybının ardından beklenen kültürel süreyi aşacak biçimde (DSM-5-TR ≥12 ay, ICD-11 ≥6 ay) süren yoğun özlem, zihinsel meşguliyet ve işlev "
+    },
+    "did": {
+      "title": "Dissosiyatif Kimlik Bozukluğu (DKB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Dissosiyatif Kimlik Bozukluğu (DKB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Bilinç, bellek, kimlik, algı veya motor kontrolde süreksizlikle birlikte iki veya daha fazla belirgin kişilik durumunun varlığı ve günlük olaylara dair yinele"
+    },
+    "dissociative_amnesia": {
+      "title": "Dissosiyatif Amnezi (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Dissosiyatif Amnezi Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Sıradan unutkanlıkla açıklanamayan, çoğunlukla travmatik veya yoğun stresli otobiyografik bilgileri anımsayamama; nadiren amaçlı yolculuk/kayıp kimlik içeren "
+    },
+    "dpdr": {
+      "title": "Depersonalizasyon / Derealizasyon Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Depersonalizasyon / Derealizasyon Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Gerçeklik değerlendirmesi tamamen sağlam kalmakla birlikte kişinin kendi bedenine/zihnine dışarıdan bakıyormuş gibi yabancılaşması (depersonalizasyon) veya çe"
+    },
+    "narcissistic_pd": {
+      "title": "Narsisistik Kişilik Bozukluğu (NKB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Narsisistik Kişilik Bozukluğu (NKB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Görkemlilik (grandiyözite), hayranlık beklentisi ve empati kısıtlılığıyla giden; sıklıkla kırılgan özsaygı ve eleştiriye aşırı öfke/utanç duyarlılığını gizley"
+    },
+    "paranoid_pd": {
+      "title": "Paranoid Kişilik Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Paranoid Kişilik Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Başkalarının güdülerini kötü niyetli ve aldatıcı yorumlama eğilimiyle karakterize, erken erişkinlikte başlayan yaygın güvensizlik ve kuşkuculuk örüntüsü."
+    },
+    "schizoid_pd": {
+      "title": "Şizoid Kişilik Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Şizoid Kişilik Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Toplumsal ilişkilerden yaygın kopukluk ve kişilerarası ortamlarda duygusal ifade kısıtlılığıyla giden, yalnızlığı bilinçli tercih eden kişilik örüntüsü."
+    },
+    "schizotypal_pd": {
+      "title": "Şizotipal Kişilik Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Şizotipal Kişilik Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Yakın ilişkilerde akut rahatsızlık, bilişsel/algısal çarpıtmalar (büyüsel düşünce, referans fikirleri) ve garip/eksantrik davranışlarla seyreden, biyolojik ol"
+    },
+    "histrionic_pd": {
+      "title": "Histriyonik Kişilik Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Histriyonik Kişilik Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Aşırı duygusallık ve sürekli ilgi odağı olma arayışı; dramatik, kolay etkilenen ve yüzeyel/değişken duygulanımlı kişilerarası stil."
+    },
+    "avoidant_pd": {
+      "title": "Kaçıngan (Çekingen) Kişilik Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Kaçıngan (Çekingen) Kişilik Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Toplumsal ketlenme, yetersizlik duyguları ve olumsuz değerlendirilmeye aşırı duyarlılıkla giden; yakınlık arzulamasına karşın reddedilme korkusuyla geri çekil"
+    },
+    "dependent_pd": {
+      "title": "Bağımlı Kişilik Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Bağımlı Kişilik Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Bakılma ve gözetilme yönünde yaygın ve aşırı gereksinim; boyun eğici, yapışkan davranışlar ve ayrılma korkusu."
+    },
+    "ocpd": {
+      "title": "Obsesif Kompulsif Kişilik Bozukluğu (OKKB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Obsesif Kompulsif Kişilik Bozukluğu (OKKB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Esneklik, açıklık ve verimlilik pahasına düzenlilik, mükemmeliyetçilik, zihinsel ve kişilerarası kontrolle aşırı uğraşı."
+    },
+    "binge_eating": {
+      "title": "Tıkınırcasına Yeme Bozukluğu (TYB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Tıkınırcasına Yeme Bozukluğu (TYB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Kontrol kaybı hissiyle belirli bir sürede olağandışı miktarda yiyecek tüketilen yineleyici tıkınırcasına yeme dönemleri; Bulimiya Nervoza’dan farklı olarak dü"
+    },
+    "arfid": {
+      "title": "Kaçıngan / Kısıtlı Besin Alımı Bozukluğu (ARFID) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Kaçıngan / Kısıtlı Besin Alımı Bozukluğu (ARFID) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Kilo alma korkusu veya beden algısı bozukluğu olmaksızın duyusal hassasiyet, boğulma/kusma korkusu ya da beslenmeye ilgi azlığı nedeniyle ciddi kilo kaybı, bü"
+    },
+    "pica": {
+      "title": "Pika (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Pika Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az 1 ay boyunca besleyici değeri olmayan ve gıda dışı maddelerin (toprak, kil, kireç, kağıt, saç, buz dışı katı cisimler vb.) gelişimsel düzeye uygunsuz şe"
+    },
+    "rumination_disorder": {
+      "title": "Ruminasyon (Geri Çıkarma) Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Ruminasyon (Geri Çıkarma) Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az 1 ay boyunca yutulmuş besinlerin bulantı, öğürme veya tiksinti olmaksızın zahmetsizce ağza geri getirilip tekrar çiğnenmesi, yutulması ya da tükürülmesi"
+    },
+    "illness_anxiety": {
+      "title": "Hastalık Kaygısı Bozukluğu (Hipokondriazis) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Hastalık Kaygısı Bozukluğu (Hipokondriazis) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Bedensel belirtiler hiç yokken ya da çok hafif düzeydeyken ciddi ve tanı konmamış bir hastalığa sahip olma ya da yakalanma konusunda en az 6 ay süren aşırı zi"
+    },
+    "fnd_conversion": {
+      "title": "İşlevsel Nörolojik Belirti Bozukluğu (Konversiyon Bozukluğu) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "İşlevsel Nörolojik Belirti Bozukluğu (Konversiyon Bozukluğu) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "İstemli motor veya duyusal işlevlerde (paralizi, psikojenik non-epileptik nöbet, afoni, körlük, yürüyüş bozukluğu) bilinen nörolojik/tıbbi hastalıklarla uyums"
+    },
+    "factitious": {
+      "title": "Yapay Bozukluk (Kendine / Başkasına Yönelik) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Yapay Bozukluk (Kendine / Başkasına Yönelik) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Belirgin dışsal çıkar (para, hukuki kaçış, işten kaytarma) olmaksızın tıbbi/psikiyatrik belirtileri kasıtlı olarak üretme, çarpıtma veya hastalık/yaralanma ol"
+    },
+    "opioid_use": {
+      "title": "Opioid Kullanım Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Opioid Kullanım Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Opioidlerin (eroin, morfin, oksikodon, tramadol, fentanil) tolerans, şiddetli yoksunluk, kontrol kaybı ve hayati risklere karşın süregen kullanımı."
+    },
+    "cannabis_use": {
+      "title": "Kannabis (Esrar) Kullanım Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Kannabis (Esrar) Kullanım Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Doğal esrar veya sentetik kannabinoidlerin işlevsellikte bozulmaya, motivasyon düşüklüğüne, psikoz riskine veya yoksunluk belirtilerine karşın kontrolsüz ve y"
+    },
+    "stimulant_use": {
+      "title": "Stimülan (Uyarıcı) Kullanım Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Stimülan (Uyarıcı) Kullanım Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Kokain, metamfetamin, amfetamin veya diğer stimülanların tekrarlayan tüketimi; şiddetli aşerme, paranoid psikoz, kardiyovasküler toksisite ve bırakma sonrası "
+    },
+    "sedative_use": {
+      "title": "Sedatif, Hipnotik veya Anksiyolitik Kullanım Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Sedatif, Hipnotik veya Anksiyolitik Kullanım Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Benzodiazepinler, Z-ilaçları (zolpidem, zopiklon) veya barbitüratların reçete sınırlarının dışında ya da tolerans-yoksunluk döngüsüyle süregen kullanımı."
+    },
+    "gambling_disorder": {
+      "title": "Kumar Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Kumar Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Madde dışı davranışsal bağımlılık modeli: büyüyen bahis ihtiyacı (tolerans), bırakınca huzursuzluk (yoksunluk), kayıpları telafi etmek için tekrar oynama (\"ka"
+    },
+    "alzheimer_ncd": {
+      "title": "Alzheimer Hastalığına Bağlı Nörobilişsel Bozukluk (Demans) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Alzheimer Hastalığına Bağlı Nörobilişsel Bozukluk (Demans) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Sinsi başlangıçlı ve yavaş ilerleyici epizodik bellek (yeni bilgi öğrenme ve hatırlama) kaybıyla başlayıp zamanla dil, yürütücü işlev, görsel-mekansal beceri "
+    },
+    "vascular_ncd": {
+      "title": "Vasküler Nörobilişsel Bozukluk (Vasküler Demans) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Vasküler Nörobilişsel Bozukluk (Vasküler Demans) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Serebrovasküler olaylar (inme, laküner infarktlar, kronik subkortikal iskemi) ile zamansal ve nörogörüntüleme ilişkili yürütücü işlev yavaşlaması ve bilişsel "
+    },
+    "lewy_body_ncd": {
+      "title": "Lewy Cisimcikli Nörobilişsel Bozukluk (DLB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Lewy Cisimcikli Nörobilişsel Bozukluk (DLB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Dalgalanan dikkat ve uyanıklık, erken dönem tekrarlayan ayrıntılı görsel halüsinasyonlar, REM uykusu davranış bozukluğu (RBD) ve spontan parkinsonizmle karakt"
+    },
+    "frontotemporal_ncd": {
+      "title": "Frontotemporal Nörobilişsel Bozukluk (FTD) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Frontotemporal Nörobilişsel Bozukluk (FTD) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Genellikle 45–65 yaş aralığında başlayan; erken dönemde belirgin kişilik-davranış değişikliği (disinhibisyon, apati, empati kaybı, hiperfaji) veya ilerleyici "
+    },
+    "mild_ncd": {
+      "title": "Hafif Nörobilişsel Bozukluk (Mild Cognitive Impairment — MCI) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Hafif Nörobilişsel Bozukluk (Mild Cognitive Impairment — MCI) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Kişinin önceki performansına göre bilişsel bir alanda hafif ama nesnel olarak ölçülebilen gerileme bulunması; buna karşın temel günlük yaşam aktivitelerinde b"
+    },
+    "autism_spectrum": {
+      "title": "Otizm Spektrum Bozukluğu (OSB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Otizm Spektrum Bozukluğu (OSB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Erken gelişim döneminde başlayan; tüm ortamlarda toplumsal iletişim ve etkileşimde kalıcı yetersizlikler ile kısıtlı, yineleyici davranış örüntüleri, ilgi ala"
+    },
+    "childhood_adhd": {
+      "title": "Çocukluk Çağı DEHB ve Gelişimsel Farklılaşma (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Çocukluk Çağı DEHB ve Gelişimsel Farklılaşma Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "12 yaşından önce başlayan ve en az iki farklı ortamda (ev ve okul) gelişimsel düzeye uyumsuz dikkatsizlik ve/veya hiperaktivite-dürtüsellik belirtileri; erişk"
+    },
+    "tourette_tic": {
+      "title": "Tourette Bozukluğu ve Kronik Tik Bozuklukları (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Tourette Bozukluğu ve Kronik Tik Bozuklukları Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "18 yaşından önce başlayan ve en az 1 yıl süren çoklu motor tikler ile en az bir vokal (ses) tikin eşlik ettiği nörogelişimsel bozukluk (Tourette); yalnızca mo"
+    },
+    "hypersomnolence": {
+      "title": "Hipersomnolans Bozukluğu (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Hipersomnolans Bozukluğu Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "En az 7 saatlik gece uykusuna rağmen aşırı gündüz uykululuğu, uzun ve dinlendirici olmayan gündüz şekerlemeleri ile uyanmakta ağır güçlük (\"uyku sarhoşluğu\")."
+    },
+    "narcolepsy": {
+      "title": "Narkolepsi (Tip 1 ve Tip 2) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Narkolepsi (Tip 1 ve Tip 2) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Gündüz karşı konulamaz uyku atakları ile birlikte katapleksi (güçlü duygularla tetiklenen ani kas tonusu kaybı), uyku paralizisi, hipnagojik halüsinasyonlar v"
+    },
+    "parasomnias": {
+      "title": "Parasomniler (NREM Uyanma Bozuklukları & REM Uyku Davranış Bozukluğu) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Parasomniler (NREM Uyanma Bozuklukları & REM Uyku Davranış Bozukluğu) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Uyku sırasında ortaya çıkan istenmeyen fiziksel davranış ve yaşantılar: NREM uyurgezerlik/uyku terörü (genellikle gecenin ilk üçte birinde, amnezili) ve REM u"
+    },
+    "restless_legs": {
+      "title": "Huzursuz Bacak Sendromu (Willis-Ekbom Hastalığı) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Huzursuz Bacak Sendromu (Willis-Ekbom Hastalığı) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Özellikle akşam saatlerinde ve dinlenme halinde ortaya çıkan, bacaklarda tarif edilmesi güç rahatsız edici hislere eşlik eden karşı konulamaz bacak hareket et"
+    },
+    "postpartum_psychosis": {
+      "title": "Postpartum Psikoz (Doğum Sonrası Psikotik Sendrom) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Postpartum Psikoz (Doğum Sonrası Psikotik Sendrom) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Doğumdan sonraki ilk 2–4 hafta (sıklıkla ilk 3–14 gün) içinde hızla gelişen; deliryum benzeri şaşkınlık, hızlı duygu değişimleri, sanrılar, varsanılar, uykusu"
+    },
+    "catatonia_syndrome": {
+      "title": "Katatoni (Klinik Sendrom & Belirteç) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Katatoni (Klinik Sendrom & Belirteç) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Stupor, mutizm, postür alma, balmumu esnekliği, negativizm, ekolali veya amaçsız aşırı eksitasyon gibi ≥3 psikomotor belirtinin kümelendiği; duygudurum bozukl"
+    },
+    "perinatal_depression": {
+      "title": "Perinatal Depresyon (Gebelik ve Doğum Sonrası Başlangıçlı MDB) (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ",
+      "patientTitle": "Perinatal Depresyon (Gebelik ve Doğum Sonrası Başlangıçlı MDB) Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Gebelik sırasında veya doğumu takip eden ilk 4 hafta (klinik pratikte ilk 1 yıl) içinde başlayan Majör Depresif Epizod; bebek bağlanması, anne sağlığı ve peri"
+    }
+  },
+  "medications": {
+    "sertraline": {
+      "title": "Sertralin (SSRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Sertralin (Lustral, Selectra, Seralin): Başlangıç 50 mg/gün (Panik, TSSB ve Sosyal Anksiyetede 25 mg/gün ile başlanıp 1 hafta sonra 50 mg'a çıkılır), hedef 50 - 150 mg/gün, yarı ömür 26 saat (Aktif zayıf metabolit N-desmetilsertralin: ~62-104 saat)."
+    },
+    "escitalopram": {
+      "title": "Essitalopram (SSRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Essitalopram (Cipralex, Secita, Citoles): Başlangıç 10 mg/gün (Yaşlılarda, panikte ve hepatik yetmezlikte 5 mg/gün), hedef 10 - 20 mg/gün, yarı ömür 27 - 32 saat."
+    },
+    "fluoxetine": {
+      "title": "Fluoksetin (SSRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Fluoksetin (Prozac, Depreks, Fulsac): Başlangıç 20 mg/gün sabah (Panik bozuklukta ilk hafta 10 mg/gün düşünülebilir), hedef 20 - 40 mg/gün (Bulimiya nervozada 60 mg/gün), yarı ömür Fluoksetin: 4-6 gün (kronik kullanımda); Aktif metabolit Norfluoksetin: 4-16 gün."
+    },
+    "venlafaxine": {
+      "title": "Venlafaksin (SNRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Venlafaksin (Efexor XR, Veniba, Venegis): Başlangıç 37.5 - 75 mg/gün XR, hedef 75 - 225 mg/gün XR, yarı ömür Venlafaksin: ~5 saat; Aktif metabolit O-desmetilvenlafaksin: ~11 saat."
+    },
+    "duloxetine": {
+      "title": "Duloksetin (SNRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Duloksetin (Cymbalta, Duxet, Dyloxia): Başlangıç 30 mg/gün (1 hafta bulantı toleransı için), ardından 60 mg/gün, hedef 60 mg/gün, yarı ömür 12 saat."
+    },
+    "bupropion": {
+      "title": "Bupropion (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Bupropion (Wellbutrin XL, Zyban): Başlangıç 150 mg/gün sabah (XL), hedef 150 - 300 mg/gün (XL), yarı ömür Bupropion: ~21 saat; Aktif metabolitler (hidroksibupropion vb.): 20 - 37 saat."
+    },
+    "mirtazapine": {
+      "title": "Mirtazapin (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Mirtazapin (Remeron, Zestat, Redepra): Başlangıç 15 mg/gün gece yatarken, hedef 15 - 45 mg/gün, yarı ömür 20 - 40 saat."
+    },
+    "olanzapine": {
+      "title": "Olanzapin (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Olanzapin (Zyprexa, Rexapin, Ozaprin): Başlangıç 5 - 10 mg/gün oral (Mani başlangıcı genellikle 10-15 mg/gün; yaşlı/frajil olgularda 2.5-5 mg/gün), hedef 10 - 20 mg/gün, yarı ömür 21 - 54 saat (ortalama ~30 saat)."
+    },
+    "quetiapine": {
+      "title": "Ketiapin (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Ketiapin (Seroquel, Cedrina, Gyrex): Başlangıç Şizofreni/Manide 50-100 mg/gün titre edilir; Bipolar Depresyonda 50 mg/gün gece; MDB eklemede 50 mg/gün XR, hedef Bipolar depresyon: 300 mg/gün; MDB ekleme: 150-300 mg/gün; Şizofreni/Mani: 400 - 800 mg/gün, yarı ömür Ketiapin: ~6-7 saat; Aktif metabolit Norketiapin: ~12 saat."
+    },
+    "risperidone": {
+      "title": "Risperidon (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Risperidon (Risperdal, Rizap, Ricus): Başlangıç 1 - 2 mg/gün (Yaşlı/frajil olgularda 0.25 - 0.5 mg/gün), hedef 2 - 6 mg/gün, yarı ömür Risperidon: ~3 saat (hızlı metabolize edicide); Aktif metabolit 9-OH-risperidon (Paliperidon): ~21-24 saat."
+    },
+    "aripiprazole": {
+      "title": "Aripiprazol (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Aripiprazol (Abilify, Aripa, Abizol): Başlangıç Şizofreni/Mani: 10 - 15 mg/gün; MDB güçlendirme: 2 - 5 mg/gün, hedef Şizofreni/Mani: 15 - 30 mg/gün; MDB güçlendirme: 5 - 10 mg/gün (maks 15 mg/gün), yarı ömür 75 saat (Aktif metabolit Dehidroaripiprazol: ~94 saat)."
+    },
+    "clozapine": {
+      "title": "Klozapin (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Klozapin (Leponex, Clonex): Başlangıç 12.5 mg günde 1-2 kez (yavaş titrasyon), hedef 300 - 450 mg/gün (terapötik plazma düzeyi genellikle ≥350 ng/mL hedeflenir), yarı ömür 12 saat (aralık: 6-26 saat)."
+    },
+    "lithium": {
+      "title": "Lityum Karbonat (Duygudurum Dengeleyici) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Lityum Karbonat (Lithuril): Başlangıç 300 - 600 mg/gün (serum düzeyi, yaş ve eGFR'ye göre), hedef İdame: 0.6 - 0.8 mEq/L (bazı hastalarda 0.8 - 1.0 mEq/L); Akut Mani: 0.8 - 1.2 mEq/L (12. saat trough), yarı ömür 18 - 24 saat (yaşlıda ve böbrek yetmezliğinde ≥36 saate uzar)."
+    },
+    "valproate": {
+      "title": "Sodyum Valproat / Divalproeks (Duygudurum Dengeleyici) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Sodyum Valproat / Divalproeks (Depakin, Convulex): Başlangıç 500 - 750 mg/gün (akut manide yatan hastada uzman gözetiminde 20-30 mg/kg/gün yükleme değerlendirilebilir), hedef 50 - 100 mcg/mL (bazen akut manide 85-125 mcg/mL trough), yarı ömür 9 - 16 saat."
+    },
+    "lamotrigine": {
+      "title": "Lamotrijin (Duygudurum Dengeleyici) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Lamotrijin (Lamictal, Lameptil, Hepitec): Başlangıç Monoterapide: 25 mg/gün (1-2. hafta), sonra 50 mg/gün (3-4. hafta); Valproat ile: gün aşırı 25 mg (1-2. hafta)!; Karbamazepin ile: 50 mg/gün (1-2. hafta), hedef Monoterapide 200 mg/gün (Valproat ile genellikle 100 mg/gün; güçlü UGT indükleyicilerle 300-400 mg/gün), yarı ömür 25 - 33 saat (Valproatla ~60-70 saat; Karbamazepinle ~13-14 saat)."
+    },
+    "haloperidol": {
+      "title": "Haloperidol (Tipik Antipsikotik (1. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Haloperidol (Norodol, Haldol): Başlangıç Oral: 1 - 5 mg/gün (yaşlıda 0.5 mg); IM ajitasyonda: 2.5 - 5 mg IM, hedef 2 - 10 mg/gün (D2 doygunluğu genellikle düşük-orta dozlarda sağlanır), yarı ömür Oral/IM: 14 - 37 saat (depo dekanoat formu: ~3 hafta)."
+    },
+    "diazepam": {
+      "title": "Diazepam (Benzodiazepin) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Diazepam (Diazem, Nervium, Valium): Başlangıç Anksiyetede 2 - 5 mg günde 2-3 kez; Alkol yoksunluğunda protokole/CIWA-Ar'a göre 10-20 mg, hedef 5 - 20 mg/gün (kısa süreli), yarı ömür Diazepam: 20 - 50 saat; Aktif metabolit Nordiazepam: 36 - 200 saat."
+    },
+    "methylphenidate": {
+      "title": "Metilfenidat (DEHB İlacı) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Metilfenidat (Concerta (OROS), Ritalin, Medikinet): Başlangıç Erişkin OROS: 18 mg/gün sabah; Çocuk IR: 5 mg günde 1-2 kez, hedef Erişkin OROS: 36 - 54 mg/gün (IR: 20 - 30 mg/gün bölünmüş), yarı ömür IR: 2-3.5 saat; OROS uzatılmış salım klinik etki: ~10-12 saat."
+    },
+    "paroxetine": {
+      "title": "Paroksetin (SSRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Paroksetin (Paxil, Paxera, Seroxat): Başlangıç 20 mg/gün (Panik ve OKB'de 10 mg/gün ile başlanması tolerabiliteyi artırır), hedef 20 - 50 mg/gün (OKB/Panik'te genellikle 40 mg/gün), yarı ömür 21 saat (non-lineer farmakokinetik: yüksek dozda kendi metabolizmasını inhibe ederek t½ uzar)."
+    },
+    "fluvoxamine": {
+      "title": "Fluvoksamin (SSRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Fluvoksamin (Faverin): Başlangıç 50 mg/gün gece (≥100 mg dozlarda genellikle bölünmüş veya XR), hedef 100 - 200 mg/gün, yarı ömür 15 - 26 saat."
+    },
+    "citalopram": {
+      "title": "Sitalopram (SSRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Sitalopram (Cipram, Citara, Citol): Başlangıç 20 mg/gün (yaşlılarda ve hepatik yetmezlikte 10 mg/gün), hedef 20 - 40 mg/gün, yarı ömür 35 saat."
+    },
+    "desvenlafaxine": {
+      "title": "Desvenlafaksin (SNRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Desvenlafaksin (Pristiq, Desvenax): Başlangıç 50 mg/gün (tek doz), hedef 50 mg/gün, yarı ömür 11 saat."
+    },
+    "milnacipran": {
+      "title": "Milnasipran (SNRI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Milnasipran (Ixel): Başlangıç MDB: 50 mg/gün veya 2x25 mg; Fibromiyalji: 12.5 mg ile başlanıp 100 mg/güne çıkılır, hedef 100 mg/gün (genellikle günde 2 bölünmüş doz: 2x50 mg), yarı ömür 6 - 8 saat."
+    },
+    "vortioxetine": {
+      "title": "Vortioksetin (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Vortioksetin (Brintellix, Fonkea): Başlangıç 10 mg/gün (yaşlıda veya hassas hastada 5 mg/gün; güçlü CYP2D6 inhibitörleriyle maks 10 mg/gün!), hedef 10 - 20 mg/gün, yarı ömür ~66 saat."
+    },
+    "trazodone": {
+      "title": "Trazodon (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Trazodon (Desyrel): Başlangıç Antidepresan: 50-150 mg/gün bölünmüş veya gece (düşük doz uyku için endikasyon dışı 25-100 mg kullanılır), hedef Antidepresan: 150 - 300 mg/gün, yarı ömür 5 - 9 saat (bifazik eliminasyon)."
+    },
+    "agomelatine": {
+      "title": "Agomelatin (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Agomelatin (Valdoxan): Başlangıç 25 mg/gün yatmadan önce, hedef 25 - 50 mg/gün, yarı ömür 1 - 2 saat."
+    },
+    "moclobemide": {
+      "title": "Moklobemid (MAOI) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Moklobemid (Aurorix): Başlangıç 300 mg/gün (2-3 bölünmüş dozda, yemeklerden sonra), hedef 300 - 600 mg/gün, yarı ömür 1 - 2 saat (karaciğer yetmezliğinde 4-6 saate uzar)."
+    },
+    "tianeptine": {
+      "title": "Tianeptin (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Tianeptin (Stablon): Başlangıç 12.5 mg günde 3 kez (37.5 mg/gün; yemeklerden önce; 70 yaş üstü ve ağır renal yetmezlikte 2x12.5 mg), hedef 37.5 mg/gün, yarı ömür 2.5 - 3 saat (aktif metabolit ~7 saat)."
+    },
+    "reboxetine": {
+      "title": "Reboksetin (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Reboksetin (Edronax): Başlangıç 4 mg günde 2 kez (8 mg/gün; yaşlıda önerilmez veya 2x2 mg), hedef 8 mg/gün (3-4 hafta sonunda yanıt yoksa 10 mg/güne çıkılabilir), yarı ömür 13 saat."
+    },
+    "amitriptyline": {
+      "title": "Amitriptilin (Trisiklik Antidepresan (TSA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Amitriptilin (Laroxyl): Başlangıç Depresyonda 25-50 mg/gün gece; ağrı/migrende 10-25 mg/gün gece, hedef Depresyonda 75 - 150 mg/gün (ağrı/migrende 25 - 75 mg/gün), yarı ömür 10 - 28 saat (Aktif metabolit Nortriptilin: ~18-44 saat)."
+    },
+    "clomipramine": {
+      "title": "Klomipramin (Trisiklik Antidepresan (TSA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Klomipramin (Anafranil): Başlangıç 25 mg/gün (yavaşça artırılır), hedef 100 - 200 mg/gün, yarı ömür Klomipramin: 20-32 saat; Aktif metabolit Desmetilklomipramin: ~69 saat."
+    },
+    "imipramine": {
+      "title": "İmipramin (Trisiklik Antidepresan (TSA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "İmipramin (Tofranil): Başlangıç Erişkin depresyon: 25-75 mg/gün (bölünmüş veya gece), hedef 75 - 150 mg/gün (ayaktan), yarı ömür 8 - 20 saat (Aktif metabolit Desipramin: 12-30 saat)."
+    },
+    "opipramol": {
+      "title": "Opipramol (Trisiklik Antidepresan (TSA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Opipramol (İnsidon, Deprenil): Başlangıç 50 mg/gün akşam (veya 50 mg sabah-öğle, 100 mg akşam), hedef 150 - 200 mg/gün, yarı ömür 6 - 11 saat."
+    },
+    "paliperidone": {
+      "title": "Paliperidon (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Paliperidon (Invega, Xeplion, Trevicta): Başlangıç Oral OROS: 6 mg/gün sabah; Depo (Xeplion 1 aylık): Gün 1: 150 mg eq, Gün 8: 100 mg eq deltoid, hedef Oral: 6 - 12 mg/gün; 1 aylık depo idame: 50 - 150 mg eq, yarı ömür Oral: ~23 saat; 1 aylık palmitat depo: 25 - 49 gün; 3 aylık (Trevicta): 84 - 139 gün."
+    },
+    "amisulpride": {
+      "title": "Amisülprid (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Amisülprid (Solian): Başlangıç Negatif semptomlar baskınsa: 50-300 mg/gün; Pozitif/akut psikozda: 400-800 mg/gün (2 bölünmüş doz >400 mg), hedef 400 - 800 mg/gün (pozitif psikoz); 50 - 300 mg/gün (negatif baskın), yarı ömür 12 saat."
+    },
+    "sulpiride": {
+      "title": "Sülpirid (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Sülpirid (Dogmatil, Sülpir, Merese): Başlangıç 200 - 400 mg/gün (2 bölünmüş dozda), hedef 400 - 800 mg/gün (negatif belirtiler için genellikle 200-800 mg/gün), yarı ömür 6 - 8 saat."
+    },
+    "ziprasidone": {
+      "title": "Ziprasidon (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Ziprasidon (Zeldox): Başlangıç Oral: 20 - 40 mg günde 2 kez YEMEKLE BİRLİKTE; IM: 10 - 20 mg, hedef Oral: 40 - 80 mg günde 2 kez (80-160 mg/gün), yarı ömür 7 saat (oral); 2 - 5 saat (IM)."
+    },
+    "sertindole": {
+      "title": "Sertindol (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Sertindol (Serdolect): Başlangıç 4 mg/gün (her 4-5 günde bir 4 mg artırılarak çok yavaş titre edilir; hızlı titrasyonda ağır ortostaz gelişir!), hedef 12 - 20 mg/gün, yarı ömür ~3 gün (72 saat)."
+    },
+    "lurasidone": {
+      "title": "Lurasidon (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Lurasidon (Latuda): Başlangıç Şizofreni: 40 mg/gün; Bipolar Depresyon: 20 mg/gün — MUTLAKA ≥350 kcal YEMEKLE!, hedef Şizofreni: 40 - 80 mg/gün; Bipolar Depresyon: 20 - 60 mg/gün, yarı ömür 18 - 40 saat."
+    },
+    "cariprazine": {
+      "title": "Kariprazin (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Kariprazin (Reagila): Başlangıç 1.5 mg/gün, hedef Şizofreni: 1.5 - 6 mg/gün; Bipolar Depresyon: 1.5 - 3 mg/gün, yarı ömür Kariprazin: 2-4 gün; Aktif metabolit Didestilkariprazin (DDCAR): 1 - 3 HAFTA!."
+    },
+    "brexpiprazole": {
+      "title": "Brekspiprazol (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Brekspiprazol (Rexulti): Başlangıç Şizofreni: 1 mg/gün (4 günde bir titre edilir); MDB ekleme: 0.5 - 1 mg/gün, hedef Şizofreni: 2 - 4 mg/gün; MDB ekleme: 2 mg/gün (maks 3 mg), yarı ömür ~91 saat."
+    },
+    "chlorpromazine": {
+      "title": "Klorpromazin (Tipik Antipsikotik (1. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Klorpromazin (Largactil): Başlangıç 25 - 50 mg/gün (IM ajitasyonda 25-50 mg dikkatle, şiddetli ortostatik hipotansiyon izlemiyle), hedef 200 - 600 mg/gün (bölünmüş veya gece), yarı ömür ~30 saat."
+    },
+    "zuclopenthixol": {
+      "title": "Zuklopentiksol (Tipik Antipsikotik (1. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Zuklopentiksol (Clopixol): Başlangıç Oral: 10 - 30 mg/gün; Acuphase (asetat IM - yalnızca yatan hastada kısa süreli akut psikoz/mani): 50 - 150 mg derin IM (2-3 günde bir, maks 4 enjeksiyon/400 mg); Depo (dekanoat IM): 200-400 mg / 2-4 haftada bir, hedef Oral: 20 - 50 mg/gün; Depo: 200 - 400 mg 2-4 haftada bir, yarı ömür Oral: ~20 saat; Asetat (Acuphase): ~36 saat (etki 2-3 gün); Dekanoat (Depo): ~19 gün."
+    },
+    "flupenthixol": {
+      "title": "Flupentiksol (Tipik Antipsikotik (1. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Flupentiksol (Fluanxol): Başlangıç Psikoz oral: 3 - 6 mg/gün; Depo (dekanoat): başlangıç test dozu 20 mg IM, idame genellikle 20 - 40 mg 2-4 haftada bir, hedef Psikoz oral: 3 - 18 mg/gün (negatif belirtide düşük doz), yarı ömür Oral: ~35 saat; Dekanoat depo: ~17 gün."
+    },
+    "trifluoperazine": {
+      "title": "Trifluoperazin (Tipik Antipsikotik (1. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Trifluoperazin (Stilizan): Başlangıç Psikozda: 2 - 5 mg günde 2 kez (yaşlıda daha düşük), hedef 10 - 20 mg/gün, yarı ömür 12 - 24 saat."
+    },
+    "pimozide": {
+      "title": "Pimozid (Tipik Antipsikotik (1. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Pimozid (Nörofren): Başlangıç 1 - 2 mg/gün (bölünmüş dozda), hedef 2 - 6 mg/gün, yarı ömür ~55 saat (bireyler arası çok değişken: 29 - 100+ saat)."
+    },
+    "alprazolam": {
+      "title": "Alprazolam (Benzodiazepin) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Alprazolam (Xanax, TR eşdeğerleri (TİTCK KÜB teyitli)): Başlangıç 0.25–0.5 mg günde 2–3 kez (yaşlı/düşkünlerde 0.25 mg), hedef 0.5–4 mg/gün (bölünmüş dozlarda; kısa süreli), yarı ömür 11–15 saat (hızlı absorbsiyon ve kısa-orta klinik etki)."
+    },
+    "lorazepam": {
+      "title": "Lorazepam (Benzodiazepin) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Lorazepam (Ativan, Lorazepam (TR ticari ruhsat/erişim durumu TİTCK listesi üzerinden teyit edilmelidir)): Başlangıç 0.5–1 mg 1–3x1 (katatonide 1–2 mg test dozu), hedef 1–4 mg/gün (katatonide yanıt alındıktan sonra kısa süreli yüksek doz gerekebilir), yarı ömür 10–20 saat (aktif metaboliti YOK)."
+    },
+    "clonazepam": {
+      "title": "Klonazepam (Benzodiazepin) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Klonazepam (Rivotril): Başlangıç 0.25–0.5 mg akşam veya 2x0.25 mg, hedef 0.5–2 mg/gün (RBD’de 0.25–1 mg gece), yarı ömür 30–40 saat (uzun yarı ömür)."
+    },
+    "oxazepam": {
+      "title": "Oksazepam (Benzodiazepin) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Oksazepam (Serax (Türkiye’de aktif ticari müstahzar bulunmayabilir — TİTCK teyit edilmelidir)): Başlangıç 10–15 mg günde 3–4 kez (yaşlı/hepatik yetmezlikte 10 mg), hedef 30–60 mg/gün (bölünmüş dozlarda), yarı ömür 5–15 saat (aktif metaboliti YOK)."
+    },
+    "midazolam": {
+      "title": "Midazolam (Benzodiazepin) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Midazolam (Dormicum, Demizolam, Miloz): Başlangıç Acil IM/IV ajitasyonda 2.5–5 mg IM (yalnızca hastane/acil koşullarında solunum desteği hazır iken), hedef Klinik sedasyon/nöbet kontrolüne göre titre edilir (tek doz veya sınırlı tekrar), yarı ömür 1.5–3 saat (ultra-kısa; lipofilik hızlı başlangıç)."
+    },
+    "clorazepate": {
+      "title": "Klorazepat Dipotasyum (Benzodiazepin) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Klorazepat Dipotasyum (Tranxilene): Başlangıç 5–10 mg gece veya bölünmüş 10–15 mg/gün (yaşlılarda 5–7.5 mg), hedef 15–30 mg/gün (bölünmüş veya tek gece dozu), yarı ömür Aktif metaboliti desmetildiazepam (nordazepam) 40–100+ saat!."
+    },
+    "buspirone": {
+      "title": "Buspiron (Anksiyolitik / Sedatif (Non-BZD)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Buspiron (Buspon (Türkiye piyasasındaki aktif bulunurluğu TİTCK KÜB/ecza stoğu ile teyit edilmelidir)): Başlangıç 5 mg günde 2–3 kez (veya 7.5 mg 2x1), hedef 20–30 mg/gün (2–3 bölünmüş dozda), yarı ömür 2–3 saat (bu nedenle günde 2–3 kez verilir)."
+    },
+    "pregabalin": {
+      "title": "Pregabalin (Anksiyolitik / Sedatif (Non-BZD)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Pregabalin (Lyrica, Regapen, Alyse): Başlangıç 75–150 mg/gün (2 bölünmüş dozda; yaşlı/böbrek hastada 25–50 mg), hedef 150–450 mg/gün (2–3 bölünmüş dozda), yarı ömür 6 saat (%90–98 BÖBREKTEN DEĞİŞMEDEN ATILIR!)."
+    },
+    "hydroxyzine": {
+      "title": "Hidroksizin (Anksiyolitik / Sedatif (Non-BZD)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Hidroksizin (Atarax, Validol (hidroksizin formları TİTCK KÜB üzerinden teyit edilmelidir)): Başlangıç 12.5–25 mg lüzum halinde veya akşam (yaşlılarda antikolinerjik/QT riski nedeniyle kaçınılır), hedef 25–100 mg/gün (bölünmüş dozlarda), yarı ömür 14–25 saat (ana metaboliti setirizindir)."
+    },
+    "zolpidem": {
+      "title": "Zolpidem (Non-Benzodiazepin Hipnotik) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Zolpidem (Ambien / Stilnox (Türkiye’de aktif ticari bulunurluğu TİTCK üzerinden teyit edilmelidir)): Başlangıç Kadınlarda 5 mg gece; erkeklerde 5–10 mg gece (yatmadan hemen önce, ≥7–8 saat uyku süresi kalmışsa!), hedef 5–10 mg gece (yaşlıda maks 5 mg; ≤2–4 hafta), yarı ömür 2.5 saat (hızlı etki başlangıcı)."
+    },
+    "zopiclone": {
+      "title": "Zopiklon (Non-Benzodiazepin Hipnotik) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Zopiklon (Imovane): Başlangıç 3.75 mg yatmadan hemen önce (yaşlı ve hepatik/renal yetmezlikte 3.75 mg), hedef 3.75–7.5 mg gece, yarı ömür 5 saat."
+    },
+    "melatonin": {
+      "title": "Melatonin (Hızlı ve Uzatılmış Salımlı) (Non-Benzodiazepin Hipnotik) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Melatonin (Hızlı ve Uzatılmış Salımlı) (Circadin (uzatılmış salımlı 2 mg KÜB onaylı), çeşitli ruhsatlı/takviye formlar (kalite ve doz TİTCK onaylı müstahzardan seçilmelidir!)): Başlangıç Sirkadiyen faz kaymasında 0.5–3 mg (hedef uykudan 3–5 saat önce); 55+ yaş PRM insomnide 2 mg yatmadan 1–2 saat önce, hedef 2–5 mg (RBD için 3–12 mg — off-label), yarı ömür 35–50 dakika (hızlı salımlı); uzatılmış salımlı (PRM) 3.5–4 saat."
+    },
+    "carbamazepine": {
+      "title": "Karbamazepin (Duygudurum Dengeleyici) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Karbamazepin (Tegretol, Karazepin, Temporol): Başlangıç 200 mg akşam veya 2x100–200 mg, hedef 400–1200 mg/gün (Hedef kan düzeyi genellikle 4–12 mcg/mL), yarı ömür Başlangıçta 25–65 saat; OTO-İNDÜKSİYON sonrası kronikte 12–17 saat!."
+    },
+    "oxcarbazepine": {
+      "title": "Okskarbazepin (Duygudurum Dengeleyici) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Okskarbazepin (Trileptal): Başlangıç 150–300 mg günde 2 kez (bölünmüş dozda), hedef 600–1200 mg/gün, yarı ömür Ana aktif metabolit MHD (10-monohidroksi türevi) 8–10 saat."
+    },
+    "atomoxetine": {
+      "title": "Atomoksetin (DEHB İlacı) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Atomoksetin (Strattera, Atominex, Atomoksetin jenerikleri): Başlangıç Erişkin/≥70 kg: 40 mg/gün (≥3 gün–1 hafta); <70 kg çocuk: 0.5 mg/kg/gün, hedef Erişkin: 80 mg/gün; Çocuk: ~1.2 mg/kg/gün (etki 4–8 haftada tam oturur!), yarı ömür 5 saat (CYP2D6 yavaş metabolize edicilerde ~21 saat!)."
+    },
+    "lisdexamfetamine": {
+      "title": "Lisdeksamfetamin Dimesilat (DEHB İlacı) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Lisdeksamfetamin Dimesilat (Elvanse / Vyvanse (Türkiye’de aktif ruhsatlı ticari bulunurluğu TİTCK listesi üzerinden mutlaka doğrulanmalıdır)): Başlangıç 20–30 mg sabahları günde tek doz, hedef 30–50 mg/gün, yarı ömür Ön-ilaç <1 saat (eritrositlerde L-lizin + D-amfetamine dönüşür); D-amfetamin t½ ~10–12 saat; klinik etki 12–14 saat."
+    },
+    "guanfacine": {
+      "title": "Guanfasin (Uzatılmış Salımlı — XR) (DEHB İlacı) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Guanfasin (Uzatılmış Salımlı — XR) (Intuniv (Türkiye piyasasındaki aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden doğrulanmalıdır)): Başlangıç 1 mg/gün (ezilmeden/çiğnenmeden tam yutulur, yüksek yağlı öğünle verilmez!), hedef 0.05–0.12 mg/kg/gün (genellikle 2–4 mg/gün), yarı ömür 17 saat (XR formülasyon)."
+    },
+    "clonidine": {
+      "title": "Klonidin (Oral / Uzatılmış Salımlı) (DEHB İlacı) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Klonidin (Oral / Uzatılmış Salımlı) (Catapres / Kapvay (Türkiye’de aktif bulunurluğu TİTCK üzerinden teyit edilmelidir)): Başlangıç 0.05–0.1 mg gece (veya DEHB XR: 0.1 mg gece; yavaş titre edilir), hedef 0.1–0.4 mg/gün (2 bölünmüş dozda), yarı ömür 12–16 saat (böbrek yetmezliğinde uzar)."
+    },
+    "donepezil": {
+      "title": "Donepezil (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Donepezil (Aricept, Doenza, Alzil): Başlangıç 5 mg günde 1 kez (genellikle akşam veya canlı rüya varsa sabah!) en az 4–6 hafta, hedef 10 mg günde 1 kez, yarı ömür ~70 saat (uzun yarı ömür — günde tek doz avantajı)."
+    },
+    "rivastigmine": {
+      "title": "Rivastigmin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Rivastigmin (Exelon, Rivastigmin transdermal / kapsül eşdeğerleri): Başlangıç Transdermal Flaster: 4.6 mg/24 saat (en az 4 hafta); Oral: 1.5 mg 2x1 yemekle, hedef Transdermal: 9.5 mg/24 saat (veya 13.3 mg/24 saat); Oral: 3–6 mg 2x1, yarı ömür Plazma 1.5 saat (psödo-irreversibl enzim inhibisyonu ~9–10 saat sürer!)."
+    },
+    "galantamine": {
+      "title": "Galantamin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Galantamin (Reminyl, Galantamin jenerikleri): Başlangıç 4 mg günde 2 kez (veya uzatılmış salımlı 8 mg sabah) en az 4 hafta, hedef 16–24 mg/gün, yarı ömür 7 saat."
+    },
+    "memantine": {
+      "title": "Memantin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Memantin (Ebixa, Alzant, Demax): Başlangıç 5 mg günde 1 kez (haftalık 5 mg artışlarla 4 haftada hedefe çıkılır!), hedef 20 mg/gün (günde tek doz veya 10 mg 2x1; ağır böbrek yetmezliğinde CrCl 5–29 maks 10 mg/gün), yarı ömür 60–80 saat (uzun yarı ömür)."
+    },
+    "naltrexone": {
+      "title": "Naltrekson (Oral & Uzun Etkili Depo) (Bağımlılık Tedavisi / Antidot) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Naltrekson (Oral & Uzun Etkili Depo) (Ethylex / Nalorex / Vivitrol (Türkiye ruhsat ve aktif stok durumu TİTCK listesi üzerinden kontrol edilmelidir)): Başlangıç Oral: 25 mg/gün 1–3 gün (GI tolerabilite), ardından 50 mg/gün; Opioid için ÖNCE ≥7–10 gün tam temizlik + nalokson testi şart!, hedef Oral 50 mg/gün (veya 380 mg IM her 4 haftada bir — depo form erişime bağlı), yarı ömür Oral naltrekson 4 saat; aktif metabolit 6-beta-naltreksol 13 saat."
+    },
+    "acamprosate": {
+      "title": "Akamprosat Kalsiyum (Bağımlılık Tedavisi / Antidot) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Akamprosat Kalsiyum (Campral (Türkiye aktif bulunurluğu TİTCK üzerinden kontrol edilmelidir)): Başlangıç 666 mg (2x333 mg tablet) günde 3 kez (yemeklerle); orta böbrek yetmezliğinde (CrCl 30–50) 333 mg 3x1, hedef 1998 mg/gün (666 mg 3x1), yarı ömür 20–33 saat (oral emilimi düşük, %11)."
+    },
+    "disulfiram": {
+      "title": "Disülfiram (Bağımlılık Tedavisi / Antidot) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Disülfiram (Antabuse / Esperal / Disülfiram (Türkiye güncel ruhsat/erişim durumu TİTCK listesinden teyit edilmelidir)): Başlangıç En az 12–24 saat hiç alkol alınmadığından emin olduktan sonra 250–500 mg/gün 1–2 hafta, hedef 250 mg günde 1 kez (sıklıkla aile/klinik gözetimli alım en etkilidir), yarı ömür 60–120 saat (ALDH enzimini İRREVERSİBL bloke ettiği için etki kesildikten sonra 7–14 GÜN SÜRER!)."
+    },
+    "buprenorphine": {
+      "title": "Buprenorfin / Nalokson (Bağımlılık Tedavisi / Antidot) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Buprenorfin / Nalokson (Suboxone (dil altı film/tablet — Türkiye AMATEM’lerde kırmızı/özel protokol reçeteli)): Başlangıç İndüksiyon yalnızca hastada OBJEKTİF ORTA YOKSUNLUK (COWS ≥8–12) başladıktan sonra 2–4 mg dil altı ile başlatılır!, hedef 8–16 mg/gün (çoğu hastada idame aralığı), yarı ömür 24–42 saat (dil altı)."
+    },
+    "methadone": {
+      "title": "Metadon (Bağımlılık Tedavisi / Antidot) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Metadon (Dolophine / Methadose (DİKKAT: Türkiye’de opioid bağımlılığı idamesinde ruhsatlı/erişilebilir standart preparat DEĞİLDİR!)): Başlangıç Opioid idamesinde 10–30 mg/gün (ilk 1–2 haftada ASLA hızlı artırılmaz — birikim ölümcül solunum depresyonu yapar!), hedef 60–120 mg/gün (özel klinik gözetim), yarı ömür 24–36+ saat (8–59 saat arası geniş bireysel değişkenlik! Kararlı durum 5–7 gün)."
+    },
+    "varenicline": {
+      "title": "Vareniklin (Bağımlılık Tedavisi / Antidot) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Vareniklin (Champix (Türkiye’de aktif tedarik/ruhsat ve N-nitrozo-vareniklin geri çağırma/jenerik durumu TİTCK üzerinden kontrol edilmelidir)): Başlangıç Gün 1–3: 0.5 mg 1x1 -> Gün 4–7: 0.5 mg 2x1 -> Gün 8+: 1 mg 2x1 (8. gün veya ilk ay içinde sigara bırakma günü belirlenir; total 12 hafta), hedef 1 mg günde 2 kez (tok karnına ve bir bardak su ile!), yarı ömür 24 saat."
+    },
+    "naloxone": {
+      "title": "Nalokson (Bağımlılık Tedavisi / Antidot) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Nalokson (Nalokson HCl parenteral ampuller (hastane acil; intranazal sprey erişimi ülkeye bağlıdır)): Başlangıç Acil IV/IM/SC/IN: 0.4–2 mg IV/IM (veya 4 mg intranazal sprey); yanıt yoksa 2–3 dk’da bir tekrarlanabilir (total 10 mg yanıt vermezse opioid dışı neden araştır!) — kronik bağımlıda solunumu döndürecek en düşük titre doz (0.04–0.4 mg) ağır yoksunluğu önleyebilir, hedef Spontan yeterli solunumun (SpO2 & solunum hızı) geri gelmesi, yarı ömür 30–90 dakika (ÖNEMLİ: Çoğu opioid — özellikle metadon, uzun salımlı oksikodon, buprenorfin — naloksondan ÇOK DAHA UZUN YARI ÖMÜRLÜDÜR -> RE-SEDATİVE NÜKS RİSKİ!)."
+    },
+    "biperiden": {
+      "title": "Biperiden (Antikolinerjik / Düzeltici) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Biperiden (Akineton): Başlangıç Oral: 1–2 mg günde 1–3 kez; Akut Distoni Acili: 2.5–5 mg IM veya yavaş IV (gerekirse 30 dk sonra bir kez tekrar), hedef 2–6 mg/gün (bölünmüş dozlarda), yarı ömür 18–24 saat."
+    },
+    "propranolol": {
+      "title": "Propranolol (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Propranolol (Dideral): Başlangıç 10–20 mg günde 2–3 kez (performans kaygısında sunumdan 30–60 dk önce tek doz 10–40 mg), hedef Akatizi ve lityum tremorunda 30–80 mg/gün (bölünmüş dozlarda; veya LA formu), yarı ömür 3–6 saat."
+    },
+    "trihexyphenidyl": {
+      "title": "Triheksifenidil (Antikolinerjik / Düzeltici) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Triheksifenidil (Artane (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)): Başlangıç 1 mg gün 1 -> 2 mg/gün (yavaş titre edilir), hedef 4–10 mg/gün (2–3 bölünmüş dozda yemeklerle), yarı ömür 6–10 saat."
+    },
+    "valbenazine": {
+      "title": "Valbenazin (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Valbenazin (Ingrezza (Türkiye’de aktif ruhsatı ve standart eczane erişimi bulunmamaktadır; yurtdışı/APA kılavuz referansıdır)): Başlangıç 40 mg günde 1 kez (1 hafta), ardından 80 mg/gün, hedef 40–80 mg/gün, yarı ömür 15–22 saat (günde tek doz!)."
+    },
+    "deutetrabenazine": {
+      "title": "Deutetrabenazin (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Deutetrabenazin (Austedo (Türkiye’de aktif standart ruhsatı ve eczane erişimi bulunmamaktadır)): Başlangıç TD’de 12 mg/gün (6 mg 2x1 yemekle; haftalık 6 mg artış; yeni XR formu günde tek doz), hedef 24–36 mg/gün (yemeklerle; yetersiz yanıtta 48 mg), yarı ömür Döteryum ikameli aktif metabolitler ~9–10 saat."
+    },
+    "modafinil": {
+      "title": "Modafinil (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Modafinil (Modiodal, Modiwake, Sleepvigil): Başlangıç 100 mg sabahları (bölünmüş veya tek doz; öğleden sonra alınırsa uykusuzluk yapar), hedef 200 mg/gün (sabah), yarı ömür 12–15 saat."
+    },
+    "topiramate": {
+      "title": "Topiramat (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Topiramat (Topamax, Xamate, Topiramate jenerikleri): Başlangıç 25 mg akşam (1 hafta; KOGNİTİF YAN ETKİLERİ ÖNLEMEK İÇİN ÇOK YAVAŞ ARTIŞ!), hedef 100–200 mg/gün (bölünmüş dozlarda), yarı ömür 21 saat."
+    },
+    "gabapentin": {
+      "title": "Gabapentin (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Gabapentin (Neurontin, Gabaset, Gabateva): Başlangıç 100–300 mg gece veya 300 mg/gün, hedef 900–1800 mg/gün (günde 3 bölünmüş dozda — absorpsiyonu saturabldır!), yarı ömür 5–7 saat (CrCl düştükçe uzar)."
+    },
+    "prazosin": {
+      "title": "Prazosin (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Prazosin (Minipress (DİKKAT: Türkiye piyasasında aktif ticari preparatı bulunmayabilir / temin güçlüğü — TİTCK kontrol edilmelidir)): Başlangıç 1 mg YATMADAN HEMEN ÖNCE (\"İlk Doz Senkopu\" riskini önlemek için yatağın kenarında alınıp hemen yatılmalıdır!), hedef 2–10 mg/gün (kabuslarda akşam/bölünmüş; erkek savaş gazilerinde daha yüksek dozlar çalışılmıştır), yarı ömür 2–3 saat."
+    },
+    "fluphenazine": {
+      "title": "Flufenazin (Oral / Dekanoat Depo) (Tipik Antipsikotik (1. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Flufenazin (Oral / Dekanoat Depo) (Modecate / Prolixin (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)): Başlangıç Oral: 2.5–5 mg/gün; Dekanoat Depo: 12.5–25 mg IM 2–4 haftada bir (test toleransı sonrası), hedef Oral 2.5–10 mg/gün; Depo 12.5–50 mg IM her 2–4 hafta, yarı ömür Oral 15 saat; Dekanoat IM tek doz ~7–10 gün (kararlı durumda ~14+ gün)."
+    },
+    "asenapine": {
+      "title": "Asenapin (Atipik Antipsikotik (2./3. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Asenapin (Sycrest / Saphris (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)): Başlangıç 5 mg DİL ALTI (SUBLİNGUAL) günde 2 kez (Bipolar manide doğrudan 10 mg 2x1 başlanabilir), hedef 10–20 mg/gün (5–10 mg 2x1), yarı ömür 24 saat."
+    },
+    "levomepromazine": {
+      "title": "Levomepromazin (Metotrimeprazin) (Tipik Antipsikotik (1. Kuşak)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Levomepromazin (Metotrimeprazin) (Nozinan (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)): Başlangıç Ayaktan 25–50 mg/gün (bölünmüş veya akşam); palyatifte 6.25–25 mg/gün; yaşlılarda belirgin ortostatik risk nedeniyle kaçınılır, hedef 75–200 mg/gün (ajitasyon/psikozda), yarı ömür 15–30 saat."
+    },
+    "esketamine": {
+      "title": "Esketamin Nazal Sprey (S-Ketamin) (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Esketamin Nazal Sprey (S-Ketamin) (Spravato (Türkiye’de aktif ticari erişimi, ruhsat ve özel klinik REMS/uygulama koşulları TİTCK üzerinden doğrulanmalıdır)): Başlangıç 56 mg intranazal (2 sprey cihazı) haftada 2 kez (1–4. haftalar) -> sonrasında klinik yanıtla 56–84 mg haftada 1 ve 2 haftada 1 idame; genellikle oral antidepresana eklenir (FDA yeni monoterapi onay güncellemesi mevcut), hedef 56 mg veya 84 mg intranazal seans başı (ASLA EVE VERİLMEZ — yalnızca sertifikalı klinikte uygulanır!), yarı ömür 7–12 saat (S-izomer ketamin; pik plazma 20–40 dk)."
+    },
+    "racemic_ketamine": {
+      "title": "Rasemik Ketamin (IV / SC — Depresyon İçin Off-Label) (Diğer Antidepresan) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Rasemik Ketamin (IV / SC — Depresyon İçin Off-Label) (Ketalar (Türkiye’de anestezik olarak ruhsatlıdır; DEPRESYONDA KULLANIMI ENDİKASYON DIŞIDIR — OFF-LABEL!)): Başlangıç Sub-anestezik IV infüzyon: 0.5 mg/kg (ideal/düzeltilmiş vücut ağırlığı üzerinden) 40 dakikada yavaş IV infüzyon (sadece tam monitörize hastane/klinik ortamda!), hedef 0.5 mg/kg IV (haftada 2 kez 2–4 hafta akut faz; yanıt sonrası klinik takip), yarı ömür 2.5–3 saat (antidepresan etki metabolit ve sinaptogenez nedeniyle 3–7 gün sürebilir!)."
+    },
+    "nortriptyline": {
+      "title": "Nortriptilin (Trisiklik Antidepresan (TSA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Nortriptilin (Pamelor / Aventyl (DİKKAT: Türkiye piyasasında standart ticari oral tablet müstahzarı bulunmamaktadır!)): Başlangıç 25 mg gece (yaşlılarda 10–25 mg), hedef 75–150 mg/gün (TERAPÖTİK KAN PENCERESİ: 50–150 ng/mL! Hem altı hem üstü etkisiz/toksik — \"terapötik pencere\" özelliği!), yarı ömür 18–44 saat."
+    },
+    "doxepin": {
+      "title": "Doksepin (Düşük Doz İnsomni vs Antidepresan Doz) (Trisiklik Antidepresan (TSA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Doksepin (Düşük Doz İnsomni vs Antidepresan Doz) (Silenor / Sinequan (Türkiye’de oral psikiyatrik tablet/kapsül bulunurluğu sınırlı/yoktur; TİTCK listesi teyit edilmelidir)): Başlangıç İnsomnide 3–6 mg yatmadan 30 dk önce; Depresyonda 25–50 mg gece, hedef İnsomnide 3–6 mg/gün; Depresyonda 75–150 mg/gün, yarı ömür 15 saat (aktif metabolit desmetildoksepin 31 saat)."
+    },
+    "maprotiline": {
+      "title": "Maprotilin (Trisiklik Antidepresan (TSA)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Maprotilin (Ludiomil (Türkiye’de aktif ticari erişimi TİTCK üzerinden doğrulanmalıdır)): Başlangıç 25–75 mg/gün (tek akşam veya bölünmüş), hedef 75–150 mg/gün (Nöbet riski nedeniyle >150–200 mg kesinlikle çıkılmaması önerilir), yarı ömür 27–58 saat (çok uzun)."
+    },
+    "paliperidone_lai_1m": {
+      "title": "Paliperidon Palmitat — 1 Aylık Depo (PP1M) (Uzun Etkili Depo Antipsikotik (LAI)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Paliperidon Palmitat — 1 Aylık Depo (PP1M) (Xeplion (50, 75, 100, 150 mg kullanıma hazır şırınga)): Başlangıç YÜKLEME ŞEMASI ZORUNLUDUR: Gün 1: 150 mg DELTOİD IM + Gün 8 (±4 gün): 100 mg DELTOİD IM! (Oral takviye gerektirmez; ilk iki doz deltoid kasından yapılır!), hedef İdame (Gün 36’dan itibaren ayda 1): 75 mg IM (aralık: 25–150 mg deltoid veya gluteal — çoğu hastada 75–100 mg/ay), yarı ömür 25–49 GÜN (tek enjeksiyondan sonra aylarca plazmada kalabilir)."
+    },
+    "paliperidone_lai_3m": {
+      "title": "Paliperidon Palmitat — 3 Aylık (PP3M) & 6 Aylık (PP6M) Depo (Uzun Etkili Depo Antipsikotik (LAI)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Paliperidon Palmitat — 3 Aylık (PP3M) & 6 Aylık (PP6M) Depo (Trevicta (3 aylık: 175, 263, 350, 525 mg), Byannli (6 aylık: 700, 1000 mg — TR erişimi/SGK durumu TİTCK/SUT üzerinden doğrulanmalıdır)): Başlangıç Son PP1M dozunun 3.5 katı eşdeğeri PP3M (örn. 100 mg PP1M -> 350 mg PP3M; 150 mg PP1M -> 525 mg PP3M) bir sonraki planlı 1 aylık enjeksiyon gününde uygulanır, hedef 3 Ayda Bir: 175–525 mg IM (veya PP3M/PP1M stabilizasyonu sonrası 6 Ayda Bir PP6M 700/1000 mg YALNIZCA gluteal), yarı ömür Deltoid PP3M: 84–95 gün; Gluteal PP3M: 118–139 gün (6 aylık formda aylarca sistemde kalır!)."
+    },
+    "aripiprazole_lai": {
+      "title": "Aripiprazol Uzun Etkili Enjeksiyon — 1 Aylık / 2 Aylık (LAI) (Uzun Etkili Depo Antipsikotik (LAI)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Aripiprazol Uzun Etkili Enjeksiyon — 1 Aylık / 2 Aylık (LAI) (Abilify Maintena (300/400 mg aylık — TR ruhsatlı), Abilify Asimtufii (2 aylık) / Aristada (aripiprazol lauroksil — ABD; TR’de erişim TİTCK üzerinden teyit edilmelidir)): Başlangıç Abilify Maintena 400 mg IM (gluteal veya deltoid): İlk enjeksiyonda 14 GÜN BOYUNCA ORAL ARİPİPRAZOL (10–20 mg/gün) TAKVİYESİ VEYA alternatif 2x400 mg tek gün başlangıç + tek oral doz (KÜB teyitli protokol!), hedef 400 mg IM her 28 günde bir (yan etki veya CYP2D6/3A4 inhibitörleriyle 300 mg IM’ye düşülür; ikili güçlü inhibitörde 200 mg!), yarı ömür 30–47 gün (300–400 mg sonrası)."
+    },
+    "risperidone_lai": {
+      "title": "Risperidon Uzun Etkili Enjeksiyon (Mikrosfer 2 Haftalık / SC Aylık) (Uzun Etkili Depo Antipsikotik (LAI)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Risperidon Uzun Etkili Enjeksiyon (Mikrosfer 2 Haftalık / SC Aylık) (Risperdal Consta (25, 37.5, 50 mg 2 haftada bir IM — TR ruhsatlı), Perseris / Uzedy / Okedi (aylık SC/ISM formlar — TR erişimi TİTCK teyit edilmelidir)): Başlangıç Risperdal Consta: 25 mg IM 2 haftada bir + İLK ENJEKSİYONDAN SONRA 3 HAFTA (21 GÜN!) KESİNTİSİZ ORAL ANTİPSİKOTİK TAKVİYESİ ŞARTTIR! (Mikrosferlerden ilaç salımı ~3. haftaya dek başlamaz!), hedef 25–50 mg IM her 2 haftada bir (gluteal veya deltoid; böbrek/karaciğer yetmezliğinde ve yaşlıda 12.5–25 mg), yarı ömür Salım gecikmesi 3 hafta -> 4–6. haftalarda ana salım; kesildikten ~7–8 hafta sonra tamamen temizlenir."
+    },
+    "olanzapine_lai": {
+      "title": "Olanzapin Pamoat Uzun Etkili Depo (LAI) (Uzun Etkili Depo Antipsikotik (LAI)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Olanzapin Pamoat Uzun Etkili Depo (LAI) (Zypadhera (210, 300, 405 mg — Türkiye’de özel hastane/klinik gözlem ve ruhsat/erişim durumu TİTCK üzerinden kontrol edilmelidir)): Başlangıç Oral eşdeğere göre yükleme (ör. 10 mg/gün oral -> 210 mg/2 hafta veya 405 mg/4 hafta; 15–20 mg/gün oral -> ilk 8 hafta 300 mg/2 hafta); ORAL TAKVİYE GEREKMEZ, ANCAK HER ENJEKSİYONDAN SONRA 3 SAAT SAĞLIK KURULUŞUNDA GÖZLEM ZORUNLUDUR!, hedef 150–300 mg / 2 hafta veya 300–405 mg / 4 hafta (yalnızca DERİN GLUTEAL IM), yarı ömür ~30 gün (yalnızca derin gluteal kas içi)."
+    },
+    "zuclopenthixol_depo": {
+      "title": "Zuklopentiksol Dekanoat (Depo) vs Asetat (Acuphase) — Formülasyon Rehberi (Uzun Etkili Depo Antipsikotik (LAI)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Zuklopentiksol Dekanoat (Depo) vs Asetat (Acuphase) — Formülasyon Rehberi (Clopixol Depot 200 mg/mL (2–4 haftalık idame), Clopixol Acuphase 50 mg/mL (2–3 günlük akut ara form — KARIŞTIRILMAMALI!)): Başlangıç Dekanoat: Test sonrası 200–400 mg IM her 2–4 haftada bir; Acuphase: 50–150 mg IM (etki 2–3 gün sürer; en fazla 2–3 enjeksiyonluk akut faz!), hedef Dekanoat: 200–400 mg IM 2–4 haftada bir, yarı ömür Dekanoat IM ~19 gün; Asetat (Acuphase) IM ~32 saat (2–3 gün)."
+    },
+    "haloperidol_depo": {
+      "title": "Haloperidol Dekanoat (Uzun Etkili Depo — LAI) (Uzun Etkili Depo Antipsikotik (LAI)) Dozaj, CYP & Monograf | PSİKİYATRİ",
+      "desc": "Haloperidol Dekanoat (Uzun Etkili Depo — LAI) (Haldol Decanoate (Türkiye aktif ticari erişimi/ruhsatı dönemsel değişebilir — TİTCK kontrol edilmelidir)): Başlangıç Oral günlük haloperidol dozunun 10–15 katı (yaşlıda veya yüksek dozda 10x) ilk ayda IM; ASLA IV VERİLMEZ (yağ bazlı susam yağı taşıyıcısı ölümcül yağ embolisi yapar!), hedef 50–200 mg IM her 4 haftada bir (genellikle 100 mg/ay civarı), yarı ömür ~21 gün (susam yağı ester salımı — 3 ayda kararlı durum)."
+    }
+  },
+  "symptoms": {
+    "mani-nedir": {
+      "title": "Mani Nedir? Belirtileri ve Bipolar İlişkisi | PSİKİYATRİ",
+      "desc": "Mani nedir, aileler nasıl fark eder? Azalmış uyku ihtiyacı, aşırı enerji, hızlı konuşma ve riskli davranışlar hakkında anlaşılır rehber."
+    },
+    "psikoz-nedir": {
+      "title": "Psikoz Nedir? Belirtileri, Nedenleri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Psikoz nedir? Gerçeklik algısında geçici ya da süregen bozulma, hezeyan, halüsinasyon ve aileler için erken uyarı işaretleri."
+    },
+    "halusinasyon-nedir": {
+      "title": "Halüsinasyon (Varsanı) Nedir? Neden Olur? | PSİKİYATRİ",
+      "desc": "Halüsinasyon nedir? Dışarıda bir uyaran yokken ses duyma, görüntü görme veya dokunma hissi neden oluşur?"
+    },
+    "hezeyan-nedir": {
+      "title": "Hezeyan (Sanrı) Nedir? Nasıl Anlaşılır? | PSİKİYATRİ",
+      "desc": "Hezeyan (sanrı) nedir? Mantıklı kanıtlara rağmen değişmeyen sabit inançlar ve ailelerin nasıl yaklaşması gerektiği."
+    },
+    "hipomani-nedir": {
+      "title": "Hipomani Nedir? Mani ile Farkı Nelerdir? | PSİKİYATRİ",
+      "desc": "Hipomani nedir? Maniye göre daha hafif seyreden ancak normalden belirgin yüksek enerji ve üretkenlik artışıyla giden dönem."
+    },
+    "panik-atak": {
+      "title": "Panik Atak Nedir? Belirtileri ve Başa Çıkma | PSİKİYATRİ",
+      "desc": "Panik atak nedir? Ani çarpıntı, nefes darlığı, ölüm korkusu ve kalp kriziyle farkı hakkında net bilgiler."
+    },
+    "depresyon-nedir": {
+      "title": "Depresyon Nedir? Belirtileri ve Tedavi Yolları | PSİKİYATRİ",
+      "desc": "Depresyon nedir? En az iki hafta süren çökkünlük, isteksizlik, uyku ve enerji değişimleri."
+    },
+    "anksiyete-nedir": {
+      "title": "Anksiyete (Kaygı) Nedir? Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Anksiyete nedir? Kontrol edilemeyen endişe döngüsü, kas gerginliği ve bedensel kaygı belirtileri."
+    },
+    "uykusuzluk": {
+      "title": "Uykusuzluk (İnsomni) Nedir? Nedenleri ve Çözümü | PSİKİYATRİ",
+      "desc": "Uykusuzluk (insomni) nedir? Uykuya dalamama, gece sık uyanma ve kalıcı uyku tedavisi."
+    },
+    "takinti-okb": {
+      "title": "Takıntı (OKB) Nedir? Obsesyon ve Kompulsiyonlar | PSİKİYATRİ",
+      "desc": "Takıntı hastalığı (OKB) nedir? İstenmeyen düşünceler ve tekrarlayan kontrol davranışları."
+    },
+    "dikkat-eksikligi": {
+      "title": "Dikkat Eksikliği (DEHB) Nedir? Belirtileri | PSİKİYATRİ",
+      "desc": "Dikkat eksikliği ve hiperaktivite (DEHB) nedir? Unutkanlık, erteleme ve odaklanma sorunları."
+    },
+    "sosyal-fobi": {
+      "title": "Sosyal Fobi (Sosyal Kaygı) Nedir? | PSİKİYATRİ",
+      "desc": "Sosyal fobi nedir? Kalabalıkta yargılanma korkusu, yüz kızarması ve kaçınma davranışları."
+    },
+    "tukenmislik": {
+      "title": "Tükenmişlik Sendromu (Burnout) Nedir? | PSİKİYATRİ",
+      "desc": "Tükenmişlik sendromu nedir? Kronik iş stresi, duygusal bitkinlik ve yabancılaşma belirtileri."
+    },
+    "travma-tssb": {
+      "title": "Travma Sonrası Stres (TSSB) Nedir? | PSİKİYATRİ",
+      "desc": "Travma sonrası stres bozukluğu nedir? Kabuslar, flashback ve aşırı irkilme tepkileri."
+    },
+    "anhedoni-nedir": {
+      "title": "Anhedoni (Keyif Alamama) Nedir? Neden Olur? | PSİKİYATRİ",
+      "desc": "Anhedoni nedir? Eskiden sevilen aktivitelere karşı ilgi ve haz kaybı neden görülür?"
+    },
+    "deliryum-nedir": {
+      "title": "Deliryum Nedir? Belirtileri ve Aciliyeti | PSİKİYATRİ",
+      "desc": "Deliryum nedir? Özellikle yaşlılarda ani başlayan bilinç bulanıklığı, yer-zaman şaşkınlığı ve halüsinasyon."
+    },
+    "katatoni-nedir": {
+      "title": "Katatoni Nedir? Belirtileri ve Acil Müdahale | PSİKİYATRİ",
+      "desc": "Katatoni nedir? Donup kalma, konuşmama, tepkisizlik veya amaçsız aşırı hareketlilik tablosu."
+    },
+    "dissosiyasyon-nedir": {
+      "title": "Dissosiyasyon (Çözülme) Nedir? Kendine Yabancılaşma | PSİKİYATRİ",
+      "desc": "Dissosiyasyon nedir? Kendini dışarıdan izliyormuş hissi, gerçeklikten kopma ve bellek boşlukları."
+    },
+    "hastalik-kaygisi": {
+      "title": "Hastalık Kaygısı (Hipokondriazis) Nedir? | PSİKİYATRİ",
+      "desc": "Hastalık kaygısı nedir? Tüm tetkikler temiz çıkmasına rağmen ciddi hastalık korkusu."
+    },
+    "yeme-bozuklugu": {
+      "title": "Yeme Bozuklukları Nedir? Anoreksiya ve Bulimiya | PSİKİYATRİ",
+      "desc": "Yeme bozukluğu nedir? Aşırı kilo verme takıntısı, tıkınırcasına yeme ve çıkarma davranışları."
+    },
+    "bagimlilik": {
+      "title": "Bağımlılık Nedir? Alkol, Madde ve Davranışsal | PSİKİYATRİ",
+      "desc": "Bağımlılık nedir? Kontrol kaybı, tolerans gelişimi, yoksunluk belirtileri ve tedavi."
+    },
+    "uzamis-yas": {
+      "title": "Uzamış (Komplike) Yas Nedir? | PSİKİYATRİ",
+      "desc": "Uzamış yas nedir? Sevilen birinin kaybı sonrası aylarca dinmeyen derin acı ve işlev kaybı."
+    },
+    "intihar-dusuncesi": {
+      "title": "İntihar Düşüncesi ve Kriz Durumunda Ne Yapılmalı? | PSİKİYATRİ",
+      "desc": "Kendine zarar verme veya intihar düşüncesi acil destek hatları ve ailelerin yapması gerekenler."
+    },
+    "duygudurum-dalgalanmasi": {
+      "title": "Duygudurum Dalgalanması Nedir? Neden Olur? | PSİKİYATRİ",
+      "desc": "Aşırı neşe ve öfkeden derin çökkünlüğe geçiş nedenleri ve bipolar değerlendirmesi."
+    },
+    "disfori-nedir": {
+      "title": "Disfori Nedir? Belirtileri ve Nedenleri | PSİKİYATRİ",
+      "desc": "Disfori nedir? Yoğun hoşnutsuzluk, içsel sıkıntı, huzursuzluk ve öfkeyle karışık duygudurum hali hakkında kısa rehber."
+    },
+    "ofori-nedir": {
+      "title": "Öfori Nedir? Klinik Anlamı ve Mani İlişkisi | PSİKİYATRİ",
+      "desc": "Öfori nedir? Gerçek yaşam koşullarıyla orantısız aşırı neşe ve taşkınlık hali neden görülür?"
+    },
+    "apati-nedir": {
+      "title": "Apati Nedir? Depresyondan Farkı ve Nedenleri | PSİKİYATRİ",
+      "desc": "Apati nedir? Duygusal, bilişsel ve davranışsal ilgisizlik hali ile depresyondan nasıl ayırt edilir?"
+    },
+    "avolisyon-nedir": {
+      "title": "Avolisyon Nedir? Tembellikten Farkı ve Nedenleri | PSİKİYATRİ",
+      "desc": "Avolisyon nedir? Amaçlı eylemleri başlatma ve sürdürme güçlüğü nasıl anlaşılır, tembellikten farkı nedir?"
+    },
+    "irritabilite-nedir": {
+      "title": "İrritabilite (Aşırı Sinirlilik) Nedir? Neden Olur? | PSİKİYATRİ",
+      "desc": "İrritabilite nedir? Küçük uyaranlara abartılı öfke ve tahammülsüzlük nedenleri."
+    },
+    "duygulanmada-kuntlesme": {
+      "title": "Duygulanımda Küntleşme (Blunted Affect) Nedir? | PSİKİYATRİ",
+      "desc": "Duygulanımda küntleşme nedir? Mimik, ses tonu ve duygusal tepki şiddetinde azalma nedenleri."
+    },
+    "duygulanmada-duzlesme": {
+      "title": "Duygulanımda Düzleşme (Flat Affect) Nedir? | PSİKİYATRİ",
+      "desc": "Duygusal düzleşme nedir? Klinik muayenede dışavurumun tamamen kaybolması ve ayırıcı nedenleri."
+    },
+    "duygulanmada-daralma": {
+      "title": "Daralmış Duygulanım (Restricted Affect) Nedir? | PSİKİYATRİ",
+      "desc": "Ruhsal durum muayenesinde duygulanım daralması ne anlama gelir? Kısıtlı affekt ile küntleşme farkı."
+    },
+    "aleksitimi-nedir": {
+      "title": "Aleksitimi (Duygu Körlüğü) Nedir? Belirtileri | PSİKİYATRİ",
+      "desc": "Aleksitimi nedir? Kişinin kendi duygularını tanıma ve sözcüklerle ifade etme güçlüğü."
+    },
+    "affektif-labilite": {
+      "title": "Affektif Labilite (Duygusal Oynaklık) Nedir? | PSİKİYATRİ",
+      "desc": "Affektif labilite nedir? Hızlı, abartılı ve kontrolü güç duygusal geçişlerin psikiyatrik ve nörolojik nedenleri."
+    },
+    "uygunsuz-duygulanma": {
+      "title": "Uygunsuz Duygulanım (Inappropriate Affect) Nedir? | PSİKİYATRİ",
+      "desc": "Uygunsuz duygulanım nedir? Düşünce içeriğiyle duygusal ifadenin tamamen uyumsuz olması neyi gösterir?"
+    },
+    "ambivalans-nedir": {
+      "title": "Ambivalans (Çifte Değerlilik) Nedir? | PSİKİYATRİ",
+      "desc": "Ambivalans nedir? Aynı kişi veya duruma karşı aynı anda iki zıt duygu ve dürtü beslemenin klinik ve psikodinamik anlamı."
+    },
+    "duygu-duzenleme-guclugu": {
+      "title": "Duygu Düzenleme Güçlüğü (Emosyonel Disregülasyon) Nedir? | PSİKİYATRİ",
+      "desc": "Emosyonel disregülasyon nedir? Duyguların çok hızlı yükselmesi, aşırı yoğun yaşanması ve yavaş yatışması."
+    },
+    "melankoli-nedir": {
+      "title": "Melankoli (Melankolik Depresyon) Nedir? | PSİKİYATRİ",
+      "desc": "Psikiyatride melankoli nedir? Sabah erken uyanma, tam anhedoni, ağır suçluluk ve biyolojik belirtiler."
+    },
+    "abuli-nedir": {
+      "title": "Abuli Nedir? Avolisyon ve Stupor ile Farkı | PSİKİYATRİ",
+      "desc": "Abuli nedir? Nöropsikiyatride irade, karar başlatma ve spontane konuşma-hareket azalması."
+    },
+    "beklenti-anksiyetesi": {
+      "title": "Beklenti Anksiyetesi (Ya Yine Olursa Korkusu) Nedir? | PSİKİYATRİ",
+      "desc": "Beklenti anksiyetesi nedir? Panik atak veya kötü olay henüz yaşanmadan önce duyulan yoğun ön kaygı nasıl kırılır?"
+    },
+    "obsesyon-nedir": {
+      "title": "Obsesyon Nedir? Türleri ve Sanrıdan Farkı | PSİKİYATRİ",
+      "desc": "Obsesyon nedir? Zihne istemsiz giren tekrarlayıcı düşünce, görüntü ve dürtülerin klinik açıklaması."
+    },
+    "kompulsiyon-nedir": {
+      "title": "Kompulsiyon (Zorlantı) Nedir? Örnekleri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Kompulsiyon nedir? Takıntının yarattığı kaygıyı azaltmak için yapılan tekrarlayıcı eylem ve zihinsel ritüeller."
+    },
+    "ruminasyon-nedir": {
+      "title": "Ruminasyon (Aşırı Düşünme Döngüsü) Nedir? | PSİKİYATRİ",
+      "desc": "Ruminasyon nedir? Çözüm üretmeden aynı olumsuz düşünceyi zihinde tekrar tekrar döndürmenin depresyon ve kaygıyla ilişkisi."
+    },
+    "intruzif-dusunce": {
+      "title": "İntruzif Düşünceler (İstem Dışı Düşünceler) Nedir? | PSİKİYATRİ",
+      "desc": "Aklıma istemediğim kötü düşünceler geliyor diyenler için intruzif düşüncelerin bilimsel açıklaması ve OKB ilişkisi."
+    },
+    "kacinma-davranisi": {
+      "title": "Kaçınma Davranışı Nedir? Kaygıyı Nasıl Büyütür? | PSİKİYATRİ",
+      "desc": "Psikiyatride kaçınma davranışı nedir? Kısa vadede rahatlatıp uzun vadede korkuyu nasıl besler?"
+    },
+    "fobi-nedir": {
+      "title": "Fobi Nedir? En Sık Görülen Fobiler ve Tedavisi | PSİKİYATRİ",
+      "desc": "Fobi nedir? Gerçek tehlikeyle orantısız korku ve panik tepkisi nasıl tedavi edilir?"
+    },
+    "hipervijilans-nedir": {
+      "title": "Hipervijilans (Aşırı Tetikte Olma) Nedir? | PSİKİYATRİ",
+      "desc": "Hipervijilans nedir? Travma ve yoğun kaygıda sinir sisteminin sürekli tehlike taraması yapması."
+    },
+    "felaketlestirme": {
+      "title": "Felaketleştirme (Katastrofizasyon) Nedir? | PSİKİYATRİ",
+      "desc": "Felaketleştirme bilişsel çarpıtması nedir? En küçük belirtiyi veya hatayı büyük felaket olarak yorumlama döngüsü."
+    },
+    "guvence-arama": {
+      "title": "Güvence Arama Davranışı Nedir? Kaygıyı Nasıl Sürdürür? | PSİKİYATRİ",
+      "desc": "Güvence arama davranışı nedir? OKB, hastalık kaygısı ve ilişkilerde sürekli onay isteme döngüsü."
+    },
+    "ego-distonik-dusunce": {
+      "title": "Ego-Distonik ve Ego-Sintonik Ne Demek? | PSİKİYATRİ",
+      "desc": "Ego-distonik ve ego-sintonik kavramları nedir? OKB ile Obsesif Kompulsif Kişilik Bozukluğu arasındaki temel fark."
+    },
+    "agorafobi-nedir": {
+      "title": "Agorafobi Nedir? Belirtileri ve Tedavisi | PSİKİYATRİ",
+      "desc": "Agorafobi nedir? Sadece açık alan korkusu mu, yoksa kaçmanın veya yardım almanın zor olduğu yerlerden duyulan korku mu?"
+    },
+    "olum-korkusu-tanatofobi": {
+      "title": "Ölüm Korkusu (Panik ve Kaygı Kaynaklı) Nedir? | PSİKİYATRİ",
+      "desc": "Panik atak ve kaygı bozukluğunda aniden gelen ölüm korkusu neden olur? İntihar düşüncesinden farkı nedir?"
+    },
+    "illuzyon-nedir": {
+      "title": "İllüzyon (Yanılsama) Nedir? Halüsinasyondan Farkı | PSİKİYATRİ",
+      "desc": "İllüzyon nedir? Gerçek bir nesnenin veya sesin zihin tarafından yanlış yorumlanması ile halüsinasyon farkı."
+    },
+    "paranoya-nedir": {
+      "title": "Paranoya Nedir? Kuşkuculuk ve Sanrı Farkı | PSİKİYATRİ",
+      "desc": "Paranoya nedir? Hafif güvensizlikten klinik perseküsyon sanrısına uzanan spektrum ve nedenleri."
+    },
+    "referans-dusunceleri": {
+      "title": "Referans Düşünceleri ve Sanrıları Nedir? | PSİKİYATRİ",
+      "desc": "Referans düşüncesi nedir? Rastlantısal olayları, bakışları veya medya yayınlarını doğrudan kendine yönelik sanma durumu."
+    },
+    "buyukluk-sanrisi": {
+      "title": "Grandiyöz (Büyüklük) Sanrısı Nedir? | PSİKİYATRİ",
+      "desc": "Büyüklük sanrısı nedir? Olağanüstü güç, servet, kimlik veya misyona sahip olma yönündeki sarsılmaz yanlış inanç."
+    },
+    "persekusyon-sanrisi": {
+      "title": "Perseküsyon (Kötülük Görme) Sanrısı Nedir? | PSİKİYATRİ",
+      "desc": "Perseküsyon sanrısı nedir? Takip edilme, komplo, zehirlenme veya zarar görme inançları ve aile tutumu."
+    },
+    "dusunce-okunmasi": {
+      "title": "Düşünce Okunması Yaşantısı Nedir? | PSİKİYATRİ",
+      "desc": "Başkalarının zihninden geçenleri okuyabildiği inancı nedir? Klinik psikiyatride ego sınırları ve pasiflik yaşantıları."
+    },
+    "dusunce-sokulmasi": {
+      "title": "Düşünce Sokulması (Thought Insertion) Nedir? | PSİKİYATRİ",
+      "desc": "Düşünce sokulması nedir? Kişinin zihnindeki düşüncelerin dış bir güç tarafından yerleştirildiği yaşantısı."
+    },
+    "dusunce-cekilmesi": {
+      "title": "Düşünce Çekilmesi (Thought Withdrawal) Nedir? | PSİKİYATRİ",
+      "desc": "Düşünce çekilmesi nedir? Zihnin aniden boşalmasının dış bir güç tarafından düşüncelerin çalınmasına bağlanması."
+    },
+    "dusunce-yayinlanmasi": {
+      "title": "Düşünce Yayınlanması (Thought Broadcasting) Nedir? | PSİKİYATRİ",
+      "desc": "Düşünce yayınlanması nedir? Kişinin düşüncelerinin bir hoparlör veya dalga gibi çevreye yayıldığı yaşantısı."
+    },
+    "somatik-sanri": {
+      "title": "Somatik Sanrı (Bedensel Hezeyan) Nedir? | PSİKİYATRİ",
+      "desc": "Somatik sanrı nedir? Hastalık kaygısı ve bedensel belirti bozukluğundan nasıl ayırt edilir?"
+    },
+    "psedohalusinasyon": {
+      "title": "Psödohalüsinasyon (Yalancı Varsanı) Nedir? | PSİKİYATRİ",
+      "desc": "Psödohalüsinasyon nedir? Dış dünyadan değil öznel zihinsel alandan gelen canlı ses ve imgelerin klinik anlamı."
+    },
+    "icgoru-kaybi": {
+      "title": "Psikiyatride İçgörü Kaybı Nedir? İnatlaşma mı Hastalık mı? | PSİKİYATRİ",
+      "desc": "Klinik içgörü kaybı nedir? Hasta neden hasta olduğunu fark edemez ve aileler nasıl yaklaşmalıdır?"
+    },
+    "depersonalizasyon-nedir": {
+      "title": "Depersonalizasyon Nedir? \"Kendimi Dışarıdan İzliyorum\" | PSİKİYATRİ",
+      "desc": "Depersonalizasyon nedir? Bedenine dışarıdan bakıyor gibi hissetme, gerçeklik testinin korunması ve nedenleri."
+    },
+    "derealizasyon-nedir": {
+      "title": "Derealizasyon Nedir? \"Dünya Rüya Gibi Geliyor\" | PSİKİYATRİ",
+      "desc": "Derealizasyon nedir? Çevrenin sisli, yapay, cansız veya bir cam duvarın arkasındaymış gibi hissedilmesi."
+    },
+    "dissosiyatif-amnezi": {
+      "title": "Dissosiyatif Amnezi Nedir? Organik Unutmadan Farkı | PSİKİYATRİ",
+      "desc": "Dissosiyatif amnezi nedir? Önemli kişisel bilgilerin veya travmatik anıların sıradan unutkanlıkla açıklanamayacak biçimde hatırlanamaması."
+    },
+    "dissosiyatif-fug": {
+      "title": "Dissosiyatif Füg Nedir? Belirtileri ve Tıbbi Ayrımı | PSİKİYATRİ",
+      "desc": "Dissosiyatif füg nedir? Ağır stres altında geçmişini ve kimliğini unutarak plansızca başka bir yere gitme durumu."
+    },
+    "kimlik-karmasasi": {
+      "title": "Kimlik Karmaşası ve Dissosiyatif Benlik Hissi Nedir? | PSİKİYATRİ",
+      "desc": "Kimlik karmaşası nedir? Benlik sürekliliğinde kesinti, içsel çatışma ve dissosiyatif kimlik süreçleri."
+    },
+    "flashback-nedir": {
+      "title": "Flashback (Travmayı Yeniden Yaşama) Nedir? | PSİKİYATRİ",
+      "desc": "Flashback nedir? Anı hatırlamaktan farklı olarak travmatik olayın o an gerçekten oluyormuş gibi hissedilmesi."
+    },
+    "emosyonel-uyusma": {
+      "title": "Emosyonel Uyuşma (Duygusal Donuklaşma) Nedir? | PSİKİYATRİ",
+      "desc": "Emosyonel uyuşma nedir? Travma, ağır stres veya uzun kaygı sonrası beynin duygusal hisleri kapatması."
+    },
+    "otoskopik-fenomen": {
+      "title": "Otoskopi & Beden Dışı Deneyim (Heautoskopi) Nedir? | PSİKİYATRİ",
+      "desc": "Otoskopik fenomen nedir? Kişinin kendi bedenini dışarıdan veya bir ikiz olarak görmesinin nöropsikiyatrik nedenleri."
+    },
+    "deja-vu-psikiyatri": {
+      "title": "Déjà Vu Nedir? Ne Zaman Normal, Ne Zaman Tıbbi İşaret? | PSİKİYATRİ",
+      "desc": "Déjà vu nedir? Sağlıklı insanlarda neden olur, sık tekrarlaması ne zaman epilepsi veya dissosiyasyonu düşündürür?"
+    },
+    "jamais-vu-nedir": {
+      "title": "Jamais Vu Nedir? Déjà Vu ile Farkı ve Nedenleri | PSİKİYATRİ",
+      "desc": "Jamais vu nedir? Her gün görülen oda, kelime veya yüzün aniden hiç tanınmıyormuş gibi yabancı gelmesi."
+    },
+    "fikir-ucusmasi": {
+      "title": "Fikir Uçuşması (Flight of Ideas) Nedir? | PSİKİYATRİ",
+      "desc": "Fikir uçuşması nedir? Düşüncelerin hızla birbirini kovalaması, kelimeler arası kafiye/ses çağrışımları ve mani ilişkisi."
+    },
+    "cagrisim-gevsekligi": {
+      "title": "Çağrışım Gevşekliği (Derailment) Nedir? | PSİKİYATRİ",
+      "desc": "Çağrışım gevşekliği nedir? Cümleler arası mantık bağının kaybolması ve fikir uçuşmasından farkı."
+    },
+    "dusunce-blokaji": {
+      "title": "Düşünce Blokajı (Thought Blocking) Nedir? | PSİKİYATRİ",
+      "desc": "Düşünce blokajı nedir? Cümlenin ortasında düşüncenin aniden kesilmesi ve zihnin boşalması."
+    },
+    "perseverasyon-nedir": {
+      "title": "Perseverasyon Nedir? Nöropsikiyatrik Anlamı | PSİKİYATRİ",
+      "desc": "Perseverasyon nedir? Yeni soru sorulmasına rağmen önceki kelime veya eylemi yinelemeye devam etme durumu."
+    },
+    "neolojizm-nedir": {
+      "title": "Neolojizm Nedir? Psikiyatri ve Afazi Farkı | PSİKİYATRİ",
+      "desc": "Psikiyatride neolojizm nedir? Kişinin yalnızca kendine özel anlam taşıyan yeni kelimeler türetmesi."
+    },
+    "tangansiyalite-nedir": {
+      "title": "Tangansiyalite (Teğet Geçme) ve Çevresellik Farkı | PSİKİYATRİ",
+      "desc": "Tangansiyalite nedir? Sorulan sorunun kenarından geçip asla hedef cevaba dönemeyen konuşma biçimi."
+    },
+    "cevresellik-nedir": {
+      "title": "Çevresellik (Circumstantiality) Nedir? | PSİKİYATRİ",
+      "desc": "Psikiyatride çevresellik nedir? Gereksiz ayrıntılara girerek dolaylı anlatım ama sonunda hedefe ulaşma."
+    },
+    "dezorganize-konusma": {
+      "title": "Dezorganize Konuşma ve Enkoherans (Kelime Salatası) Nedir? | PSİKİYATRİ",
+      "desc": "Dezorganize konuşma nedir? Kelime salatası (enkoherans) ve şizofreni/deliryum/afazi ayrımı."
+    },
+    "logore-nedir": {
+      "title": "Logore (Aşırı Konuşma) Nedir? Basınçlı Konuşmayla Farkı | PSİKİYATRİ",
+      "desc": "Logore nedir? Aşırı ve kontrolsüz konuşkanlığın psikiyatrik ve nörolojik nedenleri."
+    },
+    "basincli-konusma": {
+      "title": "Basınçlı Konuşma (Pressured Speech) Nedir? | PSİKİYATRİ",
+      "desc": "Basınçlı konuşma nedir? Bipolar manide içeriden itiliyormuş gibi durdurulamayan hızlı konuşma belirtisi."
+    },
+    "aloji-nedir": {
+      "title": "Aloji (Konuşma Fakirliği) Nedir? | PSİKİYATRİ",
+      "desc": "Aloji nedir? Şizofreni ve depresyonda görülen konuşma miktarında ve içerik zenginliğinde belirgin azalma."
+    },
+    "mutizm-nedir": {
+      "title": "Mutizm (Konuşmama) Nedir? Katatoni ve Seçici Mutizm | PSİKİYATRİ",
+      "desc": "Mutizm nedir? Hiç konuşmama durumunun katatoni, seçici mutizm, ağır depresyon ve nörolojik nedenleri."
+    },
+    "ekolali-nedir": {
+      "title": "Ekolali Nedir? Otizm, Katatoni ve Nörolojik Nedenleri | PSİKİYATRİ",
+      "desc": "Ekolali nedir? Karşısındakinin söylediği kelimeleri veya soruları anlamsızca ya da gecikmeli tekrarlama durumu."
+    },
+    "bradipsisi-nedir": {
+      "title": "Bradipsişi (Düşünce Yavaşlaması) Nedir? | PSİKİYATRİ",
+      "desc": "Bradipsişi nedir? Zihinsel süreçlerin ve düşünce akışının ağırlaşması, psikomotor yavaşlama ve tıbbi nedenleri."
+    },
+    "takipsisi-nedir": {
+      "title": "Takipsişi (Düşünce Yarışması) Nedir? | PSİKİYATRİ",
+      "desc": "Takipsişi nedir? Zihinde aynı anda onlarca fikrin aşırı hızla akmasının mani, karma depresyon ve kaygıdaki farkları."
+    },
+    "ajitasyon-nedir": {
+      "title": "Psikomotor Ajitasyon Nedir? Nedenleri ve Acil Ayrım | PSİKİYATRİ",
+      "desc": "Psikomotor ajitasyon nedir? İçsel gerginliğin amaçsız hareketlilik, volta atma ve taşkınlıkla dışavurumu."
+    },
+    "psikomotor-retardasyon": {
+      "title": "Psikomotor Retardasyon (Psikomotor Yavaşlama) Nedir? | PSİKİYATRİ",
+      "desc": "Psikomotor retardasyon nedir? Depresyon ve bipolar çökkünlükte beden hareketlerinin ve konuşmanın gözle görülür ağırlaşması."
+    },
+    "stupor-nedir": {
+      "title": "Stupor (Donakalım) Nedir? Katatoni ve Nörolojik Nedenler | PSİKİYATRİ",
+      "desc": "Stupor nedir? Psikiyatrik (katatonik/depresif) stupor ile tıbbi koma ve inme arasındaki acil ayrım."
+    },
+    "akatizi-nedir": {
+      "title": "Akatizi Nedir? \"İlaç Kullanınca Yerimde Duramıyorum\" | PSİKİYATRİ",
+      "desc": "Akatizi nedir? Antipsikotik ve bazı bulantı/antidepresan ilaçların yarattığı dayanılmaz motor huzursuzluk ve tedavisi."
+    },
+    "akut-distoni": {
+      "title": "Akut Distoni (İlaç Kaynaklı Ani Kas Kasılması) Nedir? | PSİKİYATRİ",
+      "desc": "Akut distoni nedir? Antipsikotik veya metoklopramid sonrası boyun eğrilmesi, gözlerin yukarı kayması ve acil müdahale."
+    },
+    "diskinezi-nedir": {
+      "title": "Diskinezi (İstemsiz Hareketler) Nedir? | PSİKİYATRİ",
+      "desc": "Diskinezi nedir? Yüzde, dilde veya uzuvlarda istemsiz, akıcı ya da kıvrılan hareketlerin ilaç ve nörolojik nedenleri."
+    },
+    "tardif-diskinezi": {
+      "title": "Tardif Diskinezi (Geç Diskinezi) Nedir? Önleme ve Tedavi | PSİKİYATRİ",
+      "desc": "Tardif diskinezi nedir? Aylar-yıllar süren dopamin blokajı sonrası gelişen istemsiz hareketler ve VMAT2 tedavileri."
+    },
+    "ilac-parkinsonizmi": {
+      "title": "İlaca Bağlı Parkinsonizm (Maske Yüz & Titreme) Nedir? | PSİKİYATRİ",
+      "desc": "İlaca bağlı parkinsonizm nedir? Antipsikotikler veya valproat/lityum sonrası hareket yavaşlaması, kas katılığı ve titreme."
+    },
+    "tremor-psikiyatri": {
+      "title": "Psikiyatride Tremor (El Titremesi): Lityum, Valproat ve Kaygı | PSİKİYATRİ",
+      "desc": "El titremesi neden olur? Kaygı, lityum/valproat/SSRI yan etkisi ve Lityum zehirlenmesinin kaba titreme uyarısı."
+    },
+    "ekopraksi-nedir": {
+      "title": "Ekopraksi Nedir? Katatoni ve Nöropsikiyatrik Nedenler | PSİKİYATRİ",
+      "desc": "Ekopraksi nedir? Karşısındaki kişinin jest ve hareketlerini istemsizce tekrarlama belirtisinin klinik anlamı."
+    },
+    "negativizm-nedir": {
+      "title": "Psikiyatride Negativizm (Katatonik Karşıtlık) Nedir? | PSİKİYATRİ",
+      "desc": "Negativizm nedir? Yönergelere veya pasif hareketlere karşı amaçsız motor ve sözel direnç gösterme."
+    },
+    "stereotipi-nedir": {
+      "title": "Stereotipi (Tekrarlayıcı Hareketler) Nedir? Tikten Farkı | PSİKİYATRİ",
+      "desc": "Stereotipi nedir? İleri geri sallanma, el çırpma gibi amaçsız yineleyici hareketlerin otizm, katatoni ve tiklerden ayrımı."
+    },
+    "balmumu-esnekligi": {
+      "title": "Balmumu Esnekliği (Waxy Flexibility) Nedir? | PSİKİYATRİ",
+      "desc": "Balmumu esnekliği nedir? Katatonide hastanın uzvunu hareket ettirirken hissedilen hafif direnç ve pozisyonu koruma."
+    },
+    "katalepsi-posturing": {
+      "title": "Katalepsi ve Postür Alma (Psikolojik Yastık) Nedir? | PSİKİYATRİ",
+      "desc": "Katalepsi nedir? Yerçekimine karşı zor veya tuhaf bir duruşu ağrı belirtisi olmadan uzun süre koruma."
+    },
+    "hipersomni-nedir": {
+      "title": "Hipersomni (Aşırı Uyuma İsteği) Nedir? Neden Olur? | PSİKİYATRİ",
+      "desc": "Hipersomni nedir? Çok uyumaya rağmen dinlenememe, atipik depresyon, uyku apnesi ve narkolepsi ayrımı."
+    },
+    "uyku-ihtiyacinda-azalma": {
+      "title": "Uyku İhtiyacında Azalma ile Uykusuzluk Farkı Nedir? | PSİKİYATRİ",
+      "desc": "Azalmış uyku ihtiyacı nedir? İnsomniden farkı ve Bipolar Mani/Hipomani erken uyarı işareti olarak önemi."
+    },
+    "uyku-paralizisi": {
+      "title": "Uyku Paralizisi (Karabasan) Nedir? Neden Olur? | PSİKİYATRİ",
+      "desc": "Uyku paralizisi (karabasan) nedir? Bilinç uyanıkken kasların kısa süre kımıldayamaması ve eşlik eden canlı hayallerin bilimsel açıklaması."
+    },
+    "hipnagojik-varsani": {
+      "title": "Hipnagojik ve Hipnopompik Varsanılar Nedir? | PSİKİYATRİ",
+      "desc": "Uykuya dalarken (hipnagojik) ve uyanırken (hipnopompik) duyulan sesler veya görülen şekiller şizofreni belirtisi midir?"
+    },
+    "sirkadiyen-ritim-bozuklugu": {
+      "title": "Sirkadiyen Ritim (Biyolojik Saat) Bozulması Nedir? | PSİKİYATRİ",
+      "desc": "Sirkadiyen ritim bozulması nedir? Gecikmiş uyku fazı, mavi ışık, depresyon ve bipolar bozukluktaki rolü."
+    },
+    "parasomni-nedir": {
+      "title": "Parasomni Nedir? Uyurgezerlik, Gece Terörü ve REM Davranışı | PSİKİYATRİ",
+      "desc": "Parasomni nedir? Uykuda yürüme, gece terörü ve rüyaları fiziksel olarak oynama (RBD) arasındaki kritik fark."
+    },
+    "mental-yorgunluk": {
+      "title": "Zihinsel Yorgunluk ve Kronik Bitkinlik Neden Olur? | PSİKİYATRİ",
+      "desc": "Zihinsel yorgunluk nedir? Uykuyla geçmeyen bitkinliğin depresyon, kaygı, tükenmişlik ve demir/tiroid eksikliğiyle ilişkisi."
+    },
+    "libido-azalmasi": {
+      "title": "Psikiyatride Libido Azalması ve İlaç Etkileri | PSİKİYATRİ",
+      "desc": "Cinsel isteksizlik neden olur? Depresyonun kendi etkisi ile SSRI/SNRI veya prolaktin yükselten ilaçların yan etkisi arasındaki fark."
+    },
+    "istah-kilo-degisimi": {
+      "title": "Psikiyatride İştah ve Kilo Değişiklikleri Neden Olur? | PSİKİYATRİ",
+      "desc": "Ruhsal durumlar ve psikotrop ilaçlar iştahı nasıl etkiler? Depresyonda kilo kaybı vs artışı ve metabolik izlem."
+    },
+    "konfabulasyon-nedir": {
+      "title": "Konfabulasyon (Masallama) Nedir? Yalan Söylemekten Farkı | PSİKİYATRİ",
+      "desc": "Konfabulasyon nedir? Kişinin yalan söyleme kastı olmaksızın bellek boşluklarını gerçek dışı anılarla otomatik doldurması."
+    },
+    "beyin-sisi": {
+      "title": "Beyin Sisi (Brain Fog) Nedir? Nedenleri ve Çözümleri | PSİKİYATRİ",
+      "desc": "Beyin sisi nedir? Zihinsel bulanıklık, yavaşlık ve odaklanamamanın uyku, kaygı, depresyon ve tıbbi nedenleri."
+    },
+    "yurutucu-islev-bozuklugu": {
+      "title": "Yürütücü İşlev Bozukluğu (Executive Dysfunction) Nedir? | PSİKİYATRİ",
+      "desc": "Yürütücü işlev nedir? Beynin planlama, başlatma, zaman yönetimi ve dürtü frenleme sistemlerinin aksaması."
+    },
+    "calisma-bellegi-sorunu": {
+      "title": "Çalışma Belleği (Working Memory) Nedir? | PSİKİYATRİ",
+      "desc": "Çalışma belleği nedir? Bilgiyi birkaç saniye zihinde tutup işleyememenin DEHB, kaygı ve depresyonla ilişkisi."
+    },
+    "amnezi-turleri": {
+      "title": "Amnezi Türleri: Anterograd ve Retrograd Amnezi Nedir? | PSİKİYATRİ",
+      "desc": "Anterograd amnezi ile retrograd amnezi farkı nedir? Hafıza kaybında organik ve psikojenik nedenler."
+    },
+    "apraksi-ve-agnozi": {
+      "title": "Apraksi ve Agnozi Nedir? Demans ve İnme İşaretleri | PSİKİYATRİ",
+      "desc": "Apraksi (öğrenilmiş motor beceri kaybı) ve agnozi (nesne/yüz tanıma kaybı) nedir, hangi hastalıklarda görülür?"
+    },
+    "dikkat-daginikligi": {
+      "title": "Konsantrasyon Bozukluğu (Dikkat Dağınıklığı) Neden Olur? | PSİKİYATRİ",
+      "desc": "Odaklanma ve konsantrasyon bozukluğu neden olur? DEHB, depresyon, anksiyete ve tiroid/uyku etkilerinin ayrımı."
+    },
+    "bolme-splitting": {
+      "title": "Bölme (Splitting) Savunma Mekanizması Nedir? | PSİKİYATRİ",
+      "desc": "Psikolojide bölme (splitting) nedir? Bir kişiyi önce kusursuz görüp küçük bir kırılmada tamamen kötü ilan etme mekanizması."
+    },
+    "idealizasyon-nedir": {
+      "title": "İdealizasyon (Aşırı Yüceltme) Nedir? İlişki Döngüsü | PSİKİYATRİ",
+      "desc": "Psikodinamikte idealizasyon nedir? Bir kişiyi gerçek dışı biçimde kusursuzlaştırmanın ardından neden değersizleştirme gelir?"
+    },
+    "degersizlestirme": {
+      "title": "Değersizleştirme (Devaluation) Nedir? | PSİKİYATRİ",
+      "desc": "Psikolojide değersizleştirme nedir? İdealize edilen bir kişinin ya da kendinin birdenbire tamamen değersizleştirilmesi."
+    },
+    "gaslighting-nedir": {
+      "title": "Gaslighting Nedir? Belirtileri ve Psikolojik Etkileri | PSİKİYATRİ",
+      "desc": "Gaslighting nedir? Bir ilişkide karşı tarafın hafıza ve gerçeklik algısını sistemli biçimde sorgulatarak kontrol kurması."
+    },
+    "reddedilme-duyarliligi": {
+      "title": "Reddedilme Duyarlılığı (RSD) Nedir? DEHB ve Atipik Depresyon | PSİKİYATRİ",
+      "desc": "Reddedilme duyarlılığı nedir? Gerçek ya da algılanan eleştiri ve reddedilme karşısında duyulan şiddetli duygusal acı."
+    },
+    "terk-edilme-korkusu": {
+      "title": "Terk Edilme Korkusu Nedir? İlişkileri Nasıl Etkiler? | PSİKİYATRİ",
+      "desc": "Terk edilme korkusu nedir? Gerçek ya da hayali ayrılık sinyallerine karşı yaşanan panik, yapışma veya öfke tepkileri."
+    },
+    "durtusellik-nedir": {
+      "title": "Dürtüsellik (İmpulsivite) Nedir? Kompulsiviteden Farkı | PSİKİYATRİ",
+      "desc": "Dürtüsellik nedir? Sonuçlarını tartmadan anlık ödül veya boşalma peşinde koşmanın DEHB, mani ve bağımlılıktaki rolü."
+    },
+    "kompulsivite-nedir": {
+      "title": "Kompulsivite ve Dürtüsellik Farkı Nedir? | PSİKİYATRİ",
+      "desc": "Kompulsivite nedir? Kısa vadeli haz değil rahatsızlığı giderme amacıyla süren katı tekrar davranışlarının nörobiyolojisi."
+    },
+    "projeksiyon-yansitma": {
+      "title": "Projeksiyon (Yansıtma) Savunma Mekanizması Nedir? | PSİKİYATRİ",
+      "desc": "Psikodinamikte projeksiyon (yansıtma) nedir? Kişinin kendisinde kabul edemediği öfke veya arzuyu karşısındakinde görmesi."
+    },
+    "projektif-identifikasyon": {
+      "title": "Yansıtmalı Özdeşim (Projective Identification) Nedir? | PSİKİYATRİ",
+      "desc": "Melanie Klein kavramı olan yansıtmalı özdeşim nedir? İlişkilerde bilinçdışı baskıyla karşısındakine kendi duygusunu yaşatma."
+    },
+    "aktarim-transferans": {
+      "title": "Aktarım (Transferans) Nedir? Psikoterapide Rolü | PSİKİYATRİ",
+      "desc": "Aktarım (transferans) nedir? Çocukluktaki önemli figürlere yönelik duyguların bugünkü ilişkilere ve terapiste taşınması."
+    },
+    "karsi-aktarim": {
+      "title": "Karşı Aktarım (Countertransference) Nedir? | PSİKİYATRİ",
+      "desc": "Karşı aktarım nedir? Klinisyenin danışan karşısında yaşadığı bilinçdışı duygusal tepkinin tanı ve tedavideki önemi."
+    },
+    "mentalizasyon-nedir": {
+      "title": "Mentalizasyon (Zihinselleştirme) Nedir? MBT Terapisi | PSİKİYATRİ",
+      "desc": "Mentalizasyon nedir? Kendinin ve başkalarının davranışlarını niyet, duygu ve düşünce temelli anlayabilme becerisi."
+    },
+    "baglanma-bicimleri": {
+      "title": "Bağlanma Biçimleri (Güvenli, Kaygılı, Kaçıngan, Dezorganize) | PSİKİYATRİ",
+      "desc": "Bağlanma teorisi nedir? Çocukluk bakım deneyiminin yetişkinlikteki yakınlık, güven ve terk edilme tepkilerine etkisi."
+    },
+    "savunma-mekanizmalari": {
+      "title": "Psikolojik Savunma Mekanizmaları (Vaillant Sınıflaması) | PSİKİYATRİ",
+      "desc": "Ego savunma mekanizmaları nedir? İlkel (inkar, bölme), nevrotik (bastırma, rasyonalizasyon) ve olgun (mizah, yüceltme) savunmalar."
+    },
+    "bilincdisi-catisma": {
+      "title": "Bilinçdışı Çatışma ve Tekrarlama Zorlantısı Nedir? | PSİKİYATRİ",
+      "desc": "Bilinçdışı çatışma nedir? Kişinin mantıken istemediği halde neden sürekli aynı yaralayıcı ilişki ve sabote kalıplarını tekrarladığı."
+    },
+    "anosognozi-nedir": {
+      "title": "Anosognozi Nedir? İnkar ve İnatçılıktan Farkı | PSİKİYATRİ",
+      "desc": "Anosognozi nedir? Beynin sağ parietal veya frontal ağlarındaki etkilenme nedeniyle kişinin kendi hastalığını ya da felcini hiç algılayamaması."
+    },
+    "apati-vs-depresyon": {
+      "title": "Apati ve Depresyon Nasıl Ayırt Edilir? | PSİKİYATRİ",
+      "desc": "Apati ve depresyon farkı nedir? Nörolojik hastalıklarda ve yaşlılarda apatiye yanlışlıkla antidepresan başlamadan önce bilmeniz gerekenler."
+    },
+    "organik-beyin-sendromu": {
+      "title": "Tıbbi Hastalıklara Bağlı Psikiyatrik Belirtiler (Organik Ayrım) | PSİKİYATRİ",
+      "desc": "Hipotiroidi, B12, kortizol, enfeksiyon ve beyin hastalıkları psikiyatrik belirtileri nasıl taklit eder?"
+    },
+    "otoimmun-ensefalit-psikoz": {
+      "title": "Otoimmün Ensefalit (Anti-NMDAR) ve Ani Psikoz Ayrımı | PSİKİYATRİ",
+      "desc": "Otoimmün ensefalit nedir? Gençlerde hızlı başlayan psikoz, katatoni, nöbet ve otonomik dengesizlik neden atlanmamalıdır?"
+    },
+    "demans-davranissal-belirti": {
+      "title": "Demansta Davranışsal & Psikotik Belirtiler (BPSD) Nedir? | PSİKİYATRİ",
+      "desc": "BPSD nedir? Alzheimer ve demansta gelişen akşam ajitasyonu (sundowning), hırsızlık/aldatma sanrıları ve güvenli yaklaşım."
+    },
+    "capgras-sendromu": {
+      "title": "Capgras Sendromu Nedir? \"Sevdiklerimin Yerine Başkası Konmuş\" | PSİKİYATRİ",
+      "desc": "Capgras sendromu nedir? Yakın aile bireyinin birebir aynı görünmesine rağmen bir dublör veya yabancıyla değiştirildiğine inanılması."
+    },
+    "fregoli-sendromu": {
+      "title": "Fregoli Sendromu Nedir? Capgras Sendromuyla Farkı | PSİKİYATRİ",
+      "desc": "Fregoli sendromu nedir? Birbirinden tamamen farklı yabancıların aslında kılık değiştirmiş tek bir kişi olduğuna inanılması."
+    },
+    "cotard-sendromu": {
+      "title": "Cotard Sendromu (Nihilistik Sanrı) Nedir? | PSİKİYATRİ",
+      "desc": "Cotard sendromu nedir? Kişinin kendisinin öldüğüne, organlarının çürüdüğüne veya artık var olmadığına kesin inanması."
+    },
+    "othello-sendromu": {
+      "title": "Othello Sendromu (Sanrısal Kıskançlık) Nedir? | PSİKİYATRİ",
+      "desc": "Othello sendromu nedir? Hiçbir nesnel kanıt olmadan eşinin kendisini aldattığına dair sarsılmaz sanrı ve yüksek riskleri."
+    },
+    "erotomani-clerambault": {
+      "title": "Erotomani (de Clérambault Sendromu) Nedir? | PSİKİYATRİ",
+      "desc": "Erotomani nedir? Genellikle statüce yüksek veya ünlü bir kişinin kendisine gizli mesajlarla aşık olduğuna dair sanrısal inanç."
+    },
+    "folie-a-deux": {
+      "title": "Folie à Deux (Paylaşılmış Sanrı) Nedir? | PSİKİYATRİ",
+      "desc": "Folie à deux nedir? İzole bir ilişkide birincil hastadaki sanrının yakınındaki ikinci kişiye de geçmesi ve ayrılınca düzelme."
+    },
+    "ekbom-sendromu": {
+      "title": "Ekbom Sendromu (Delüzyonel Parazitoz) Nedir? | PSİKİYATRİ",
+      "desc": "Ekbom sendromu nedir? Hiçbir tıbbi parazit olmamasına rağmen deri altında böcek/kurt yaşadığına kesin inanma."
+    },
+    "ganser-sendromu": {
+      "title": "Ganser Sendromu (Yaklaşık Yanıtlar) Nedir? | PSİKİYATRİ",
+      "desc": "Ganser sendromu nedir? Basit sorulara konuyu anladığını gösteren ama kıl payı yanlış (\"atın 5 ayağı var\") cevaplar verme tablosu."
+    },
+    "alice-harikalar-diyarinda-sendromu": {
+      "title": "Alice Harikalar Diyarında Sendromu (AIWS) Nedir? | PSİKİYATRİ",
+      "desc": "AIWS nedir? Nesnelerin veya kendi bedeninin dev gibi (makropsi) ya da minicik (mikropsi) algılanmasının migren, enfeksiyon ve psikiyatrik nedenleri."
+    },
+    "prosopagnozi-nedir": {
+      "title": "Prosopagnozi (Yüz Körlüğü) Nedir? Neden Olur? | PSİKİYATRİ",
+      "desc": "Prosopagnozi nedir? Görme sağlam olduğu halde tanıdık insanların yüzlerini tanıyamama durumunun gelişimsel ve nörolojik yönleri."
+    },
+    "alien-hand-sendromu": {
+      "title": "Yabancı El Sendromu (Alien Hand) Nedir? | PSİKİYATRİ",
+      "desc": "Alien hand sendromu nedir? Nörolojik nedenlerle bir elin kişinin bilinci dışında bağımsız ve amaçlıymış gibi hareket etmesi."
+    },
+    "double-bookkeeping": {
+      "title": "Çifte Muhasebe (Double Bookkeeping) Nedir? | PSİKİYATRİ",
+      "desc": "Bleuler'in tanımladığı çifte muhasebe kavramı nedir? Hastanın sanrısına rağmen günlük sıradan gerçeklikle uyum içinde yaşayabilmesi."
+    },
+    "ssri-nedir": {
+      "title": "SSRI Nedir? Etki Süresi, Kullanımı ve Yan Etkileri | PSİKİYATRİ",
+      "desc": "SSRI antidepresan grubu nedir? Sertralin, fluoksetin, essitalopram gibi ilaçlar nasıl çalışır, bağımlılık yapar mı?"
+    },
+    "snri-nedir": {
+      "title": "SNRI Nedir? SSRI ile Farkı ve Klinik Kullanımı | PSİKİYATRİ",
+      "desc": "SNRI (venlafaksin, duloksetin, desvenlafaksin) nedir? Depresyon, kaygı ve nöropatik ağrıdaki ikili etki mekanizması."
+    },
+    "antipsikotik-nedir": {
+      "title": "Antipsikotik İlaçlar Nedir? Ne İşe Yarar ve Yan Etkileri | PSİKİYATRİ",
+      "desc": "Antipsikotik ilaçlar nedir? Yalnızca şizofrenide değil bipolar bozukluk ve dirençli depresyon güçlendirmesinde kullanımı."
+    },
+    "duygudurum-duzenleyici": {
+      "title": "Duygudurum Düzenleyici İlaçlar (Lityum, Valproat, Lamotrijin) | PSİKİYATRİ",
+      "desc": "Duygudurum düzenleyici nedir? Bipolar bozuklukta mani ve depresyon ataklarını önleyen koruyucu tedaviler."
+    },
+    "augmentasyon-nedir": {
+      "title": "Psikiyatride Augmentasyon (Tedavi Güçlendirme) Nedir? | PSİKİYATRİ",
+      "desc": "Augmentasyon nedir? Birincil antidepresan veya antipsikotiğe kısmi yanıt alındığında ikinci bir ajan ekleme mantığı."
+    },
+    "remisyon-nedir": {
+      "title": "Psikiyatride Remisyon ve Klinik Yanıt Ne Demektir? | PSİKİYATRİ",
+      "desc": "Remisyon nedir? %50 azalma (yanıt) ile belirtisiz tam düzelme (remisyon) farkı ve neden koruyucu tedavi gerekir?"
+    },
+    "relaps-vs-rekurrens": {
+      "title": "Relaps (Nüks) ve Rekürrens (Yeni Atak) Farkı Nedir? | PSİKİYATRİ",
+      "desc": "Relaps ve rekürrens farkı nedir? Aynı atağın alevlenmesi (ilacı erken kesince) ile yıllar sonra çıkan yeni epizod arasındaki ayrım."
+    },
+    "tedavi-direnci": {
+      "title": "Tedaviye Dirençli Depresyon ve Şizofreni Nedir? | PSİKİYATRİ",
+      "desc": "Tedavi direnci nedir? Yalancı direnç (yanlış tanı/yetersiz doz) elendikten sonra uygulanan klozapin, esketamin, TMS ve EKT seçenekleri."
+    },
+    "tolerans-vs-bagimlilik": {
+      "title": "Tolerans, Fiziksel Bağımlılık ve Bağımlılık Farkı | PSİKİYATRİ",
+      "desc": "Antidepresan bırakınca baş dönmesi neden bağımlılık değildir? Tolerans, fiziksel kesilme ve madde bağımlılığının kesin farkları."
+    },
+    "kesilme-sendromu": {
+      "title": "Antidepresan Kesilme Sendromu (\"Elektrik Çarpması\") Nedir? | PSİKİYATRİ",
+      "desc": "Kesilme sendromu nedir? İlaç aniden kesilince çıkan baş dönmesi, grip benzeri his ve elektrik çarpması (brain zaps) nasıl önlenir?"
+    },
+    "serotonin-sendromu": {
+      "title": "Serotonin Sendromu Nedir? Belirtileri ve Acil Müdahale | PSİKİYATRİ",
+      "desc": "Serotonin sendromu nedir? Çift serotonerjik ilaç etkileşimi sonrası gelişen ateş, aşırı terleme, kalp hızlanması, titreme ve klonus acili."
+    },
+    "noroleptik-malign-sendrom": {
+      "title": "Nöroleptik Malign Sendrom (NMS) Nedir? Acil Belirtileri | PSİKİYATRİ",
+      "desc": "NMS nedir? Antipsikotik kullanımı veya Parkinson ilacı kesilmesi sonrası ateş, kurşun boru kas sertliği ve yüksek CK ile giden hayati acil."
+    },
+    "qtc-uzamasi-psikiyatri": {
+      "title": "Psikiyatri İlaçlarında QTc Uzaması Nedir? EKG Takibi | PSİKİYATRİ",
+      "desc": "QTc uzaması nedir? Ziprasidon, haloperidol, sitalopram, pimozid gibi ilaçlarda neden EKG kontrolü istenir ve risk nasıl düşürülür?"
+    },
+    "bdt-nedir": {
+      "title": "BDT (Bilişsel Davranışçı Terapi) Nedir? Kimlere Uygulanır? | PSİKİYATRİ",
+      "desc": "BDT nedir? Düşünce kalıpları, duygular ve kaçınma davranışları arasındaki döngüyü nasıl değiştirir? Seans süresi ve kanıt düzeyi."
+    },
+    "emdr-nedir": {
+      "title": "EMDR Terapisi Nedir? Nasıl Uygulanır ve Neleri Tedavi Eder? | PSİKİYATRİ",
+      "desc": "EMDR terapisi nedir? Anıları siler mi, yoksa travmatik anının duygusal yükünü işleyerek normale mi dönüştürür?"
+    },
+    "erp-terapisi": {
+      "title": "ERP (Maruz Bırakma ve Tepki Önleme) Terapisi Nedir? | PSİKİYATRİ",
+      "desc": "ERP terapisi nedir? OKB tedavisinde neden altın standart kabul edilir? Kaygıyı ritüelsiz atlatarak beyni yeniden eğitme."
+    },
+    "dbt-nedir": {
+      "title": "DBT (Diyalektik Davranışçı Terapi) Nedir? | PSİKİYATRİ",
+      "desc": "DBT nedir? Marsha Linehan tarafından geliştirilen kabul ve değişim dengesi ile 4 temel beceri modülü."
+    },
+    "sema-terapi": {
+      "title": "Şema Terapi Nedir? Erken Dönem Şemaları ve Modlar | PSİKİYATRİ",
+      "desc": "Şema terapi nedir? Jeffrey Young modeliyle çocukluktan gelen köklü yaşam tuzaklarını (şemaları) ve baş etme modlarını dönüştürme."
+    },
+    "ekt-nedir": {
+      "title": "EKT (Elektrokonvülsif Tedavi) Nedir? Modern Uygulama & Güvenlik | PSİKİYATRİ",
+      "desc": "EKT nedir? Filmlerdeki yanlış algının aksine genel anestezi ve kas gevşetici altında ağrısız uygulanışı, endikasyonları ve hafıza yan etkileri."
+    },
+    "tms-nedir": {
+      "title": "TMS (Transkraniyal Manyetik Uyarım) Tedavisi Nedir? | PSİKİYATRİ",
+      "desc": "rTMS nedir? Anestezi gerektirmeden odaklanmış manyetik darbelerle depresyon ve OKB tedavisindeki yeri, yan etkileri ve kontrendikasyonları."
+    }
+  },
+  "scales": {
+    "bfcrs": {
+      "title": "BFCRS - Bush-Francis Katatoni Derecelendirme Ölçeği (BFCRS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Katatonik sendromun ilk 14 maddelik tarama (BFCSI) ve 23 maddelik tam şiddet değerlendirmesi için yapılandırılmış klinisyen muayene ölçeğidir. Bu modülde yaln"
+    },
+    "cgi": {
+      "title": "CGI - Klinik Global İzlenim Ölçeği (CGI) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Klinisyenin mevcut genel hastalık şiddetini (CGI-S, 1–7) ve tedavi başlangıcına göre genel değişimi (CGI-I, 1–7) iki bağımsız 7 puanlı ölçekte değerlendirdiği"
+    },
+    "ddo": {
+      "title": "DRS-R-98 - Deliryum Derecelendirme Ölçeği (DRS-R-98) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal DRS-R-98 13 şiddet maddesi (0–39) ve 3 tanısal maddeden (toplam 16 madde, 0–46 puan) oluşur. Bu modülde yalnızca 7 özet alan bulunduğundan otomatik p"
+    },
+    "hado": {
+      "title": "HADÖ - Hastane Anksiyete ve Depresyon Ölçeği (HADÖ / HADS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "HADS, somatik belirtilerden arındırılmış 7 anksiyete ve 7 depresyon maddesi (toplam 14 madde) içerir. Telif hakkı kısıtlaması ve arayüzde yalnızca 10 madde bu"
+    },
+    "scl90": {
+      "title": "SCL-90-R - SCL-90-R Psikolojik Belirti Tarama Listesi Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "SCL-90-R, 90 maddeden oluşan ve Genel Semptom İndeksi (GSI = toplam/90) ile 9 alt boyutu ölçen telif korumalı bir envanterdir. Bu sayfada yalnızca alan özeti "
+    },
+    "mmse": {
+      "title": "SMMT / MMSE - Standardize Mini Mental Test (SMMT / MMSE) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "MMSE, yönelim, kayıt, dikkat/hesaplama, hatırlama, adlandırma, tekrarlama, 3 aşamalı komut, okuma, yazma ve şekil kopyalama basamaklarını içeren yapılandırılm"
+    },
+    "bss": {
+      "title": "BSS - Beck İntihar Düşüncesi Ölçeği (BSS / BSSI) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal BSSI 21 maddeden oluşur ve ilk 5 tarama maddesine göre dallanmalı puanlama kullanır. Telif hakkı (Pearson) ve arayüzde yalnızca 10 özet madde yer alm"
+    },
+    "edsdo": {
+      "title": "EDSDÖ / EPDS - Edinburgh Doğum Sonrası Depresyon Ölçeği (EDSDÖ / EPDS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Gebelik ve doğum sonrası dönemde depresif belirtileri somatik yakınmalardan (yorgunluk, uyku/iştah değişimi) bağımsız olarak taramak için geliştirilmiş 10 mad"
+    },
+    "gds30": {
+      "title": "GDS-30 / GDS-15 - Geriatrik Depresyon Ölçeği (GDS-30) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal GDS-30 30 maddeden oluşurken burada 15 madde yer almakta ve kesme aralıkları 30 maddelik uzun form ile 15 maddelik kısa form arasında uyumsuzluk göst"
+    },
+    "hamd": {
+      "title": "HAM-D-17 - Hamilton Depresyon Derecelendirme Ölçeği (HAM-D-17) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal HAM-D-17 17 maddeden oluşur (maksimum puan 52; bazı maddeler 0–2, bazıları 0–4). Arayüzde yalnızca 8 madde yer aldığı için puanlama ve kesme eşiği he"
+    },
+    "phq9": {
+      "title": "PHQ-9 - Hasta Sağlığı Anketi-9 (PHQ-9) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "DSM majör depresyon tanı ölçütlerinin 9 belirtisini son 2 hafta sıklığına göre (0–3) tarayan tam 9 maddelik ücretsiz ve açık erişimli öz-bildirim ölçeğidir. K"
+    },
+    "madrs": {
+      "title": "MADRS - Montgomery-Åsberg Depresyon Değerlendirme Ölçeği (MADRS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal MADRS 10 maddeden oluşur ve klinisyenin ara değerleri (1, 3, 5) de kullanabildiği 0–6 arası puanlama içerir. Mevcut dijital formda ara puanlar eksik "
+    },
+    "gad7": {
+      "title": "GAD-7 - Yaygın Anksiyete Bozukluğu Ölçeği-7 (GAD-7) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Son 2 haftadaki kaygı, huzursuzluk ve gerginlik sıklığını 7 maddede (0–21) değerlendiren tam ve açık erişimli tarama ölçeğidir. Panik bozukluğu, sosyal anksiy"
+    },
+    "bai": {
+      "title": "BAI - Beck Anksiyete Ölçeği (BAI) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal BAI 21 maddeden (0–63) oluşur ve Pearson Assessments telif hakkı altındadır. Arayüzde yalnızca 10 özet madde yer aldığı için puanlama ve kesme eşiği "
+    },
+    "hama": {
+      "title": "HAM-A - Hamilton Anksiyete Değerlendirme Ölçeği (HAM-A) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal HAM-A 14 maddeden (0–56 puan) oluşur. Arayüzde yalnızca 7 madde bulunduğu için puanlama ve kesme eşiği hesaplaması devre dışıdır."
+    },
+    "pdss": {
+      "title": "PDSS - Panik Bozukluğu Şiddet Ölçeği (PDSS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal PDSS 7 boyut içerir ancak resmi yapılandırılmış görüşme kılavuzu ve ayrıntılı davranışsal puanlama çapaları (anchors) ile izin gerektirir; mevcut met"
+    },
+    "phq15": {
+      "title": "PHQ-15 - Hasta Sağlığı Anketi-15 (PHQ-15) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal PHQ-15 toplam 15 bedensel semptomdan (0–30 puan) oluşur. Bu sayfada yalnızca 10 madde yer aldığı (adet ağrısı, cinsel ağrı, bayılma vb. 5 madde eksik"
+    },
+    "sascr": {
+      "title": "SASC-R - Çocuklar İçin Sosyal Anksiyete Ölçeği — Yenilenmiş (SASC-R) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal SASC-R 18 maddeden ve 5 basamaklı Likert puanlamasından oluşur. Arayüzde yalnızca 6 madde ve 3 basamaklı özet puanlama yer aldığı için puanlama devre"
+    },
+    "icgoru": {
+      "title": "SAI / SUMD - İçgörü Değerlendirme Ölçekleri Özeti (SAI / SUMD) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "İçgörü değerlendirmesinde literatürde kullanılan iki farklı ölçek (David SAI/SAI-E ile Amador SUMD) burada 4 maddelik tek bir özet olarak birleştirilmişti. St"
+    },
+    "bprs": {
+      "title": "BPRS - Kısa Psikiyatrik Değerlendirme Ölçeği (BPRS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal BPRS 18 maddeden (genişletilmiş BPRS-E 24 madde) oluşur ve 1–7 arası puanlanır (18–126 puan). Arayüzde yalnızca 6 madde bulunduğu için otomatik puanl"
+    },
+    "panss": {
+      "title": "PANSS - Pozitif ve Negatif Sendrom Ölçeği (PANSS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal PANSS 30 maddeden (30–210 puan) oluşur ve MHS Inc. telif koruması altındadır. Bu sayfada yalnızca 7 özet örnek madde bulunduğundan ve telif izni gere"
+    },
+    "ybocs": {
+      "title": "Y-BOCS - Yale-Brown Obsesif Kompulsif Ölçeği (Y-BOCS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal Y-BOCS 10 şiddet maddesinden (0–40 puan) ve kapsamlı belirti kontrol listesinden oluşur. Bu sayfada yalnızca 7 madde bulunduğu ve orijinal kullanım/t"
+    },
+    "cybocs": {
+      "title": "Ç-YBOCS / CY-BOCS - Çocuklar İçin Yale-Brown Obsesyon Kompülsiyon Ölçeği (CY-BOCS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal CY-BOCS çocuk ve ebeveynle birlikte uygulanan 10 şiddet maddesinden (0–40 puan) oluşur. Arayüzde yalnızca 5 özet madde yer aldığı için puanlama kapal"
+    },
+    "caps": {
+      "title": "CAPS-5 - Klinisyen Tarafından Uygulanan TSSB Ölçeği (CAPS-5) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "CAPS-5, 20 DSM-5 semptom maddesi (0–80 toplam şiddet puanı) ve 10 ek tanı/işlev/dissosiyasyon maddesiyle toplam 30 maddelik yapılandırılmış görüşmedir. Arayüz"
+    },
+    "ctq28": {
+      "title": "CTQ-28 - Çocukluk Çağı Travmaları Ölçeği (CTQ-28) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal CTQ-28 28 maddeden oluşur ve Pearson Assessments telif koruması altındadır. Arayüzde yalnızca 5 örnek madde yer aldığı için puanlama ve kesme değerle"
+    },
+    "dbgc": {
+      "title": "DBGÇ / DDIS - Dissosiyatif Bozukluklar İçin Görüşme Çizelgesi (DBGÇ / DDIS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal DDIS (DBGÇ) 131 maddelik yarı-yapılandırılmış bir tanısal görüşme çizelgesidir (toplam skor ölçeği değildir). Arayüzde yalnızca 5 özet madde bulunduğ"
+    },
+    "icg_yas": {
+      "title": "ICG - Komplike Yas Ölçeği (ICG) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal ICG 19 maddeden (0–76 puan; kesme eşiği genellikle >25 veya >=30) oluşur. Ayrıca DSM-5-TR Uzamış Yas Bozukluğu (PGD) süre ölçütü erişkinlerde en az 1"
+    },
+    "lec5": {
+      "title": "LEC-5 - Yaşam Olayları Kontrol Listesi - 5 (LEC-5) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "LEC-5 toplam şiddet skoru üreten bir ölçek değildir; 17 yaşam olayında \"Başıma geldi / Tanık oldum / Öğrendim / İşim gereği / Emin değilim / Geçerli değil\" ma"
+    },
+    "audit": {
+      "title": "AUDIT - Alkol Kullanım Bozuklukları Tanıma Testi (AUDIT) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal DSÖ AUDIT ölçeği 10 maddeden (0–40 puan) oluşur. Arayüzde son 3 madde (hafıza kaybı/blackout, yaralanma ve çevre endişesi) yer almadığı için puanlama"
+    },
+    "ciwa": {
+      "title": "CIWA-Ar - CIWA-Ar Alkol Yoksunluğu Değerlendirme Ölçeği Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal CIWA-Ar 10 maddeden (0–67 puan; ilk 9 madde 0–7 arası tüm tam sayılar, oryantasyon 0–4) oluşur. Arayüzde yalnızca 7 özet madde yer aldığı ve ara puan"
+    },
+    "dast10": {
+      "title": "DAST-10 - Madde Kötüye Kullanımı Tarama Testi (DAST-10) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal DAST-10 10 maddeden (0–10 puan) oluşur ve 3. madde ters puanlanır. Arayüzde yalnızca 8 madde yer aldığı ve 3. madde yönergesi/puanlaması orijinalle u"
+    },
+    "fnbt": {
+      "title": "FNBT - Fagerström Nikotin Bağımlılık Testi (FNBT) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Günün ilk sigarasını yakma süresi ve günlük sigara miktarı ağırlıklı olmak üzere sigaraya bağlı fiziksel bağımlılık düzeyini 6 maddede (0–10 puan) ölçen tam v"
+    },
+    "yso_kf3": {
+      "title": "YSÖ-KF3 - Young Şema Ölçeği - Kısa Form 3 (YSÖ-KF3) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal YSQ-S3 18 erken dönem uyumsuz şemayı 90 maddede (her şema 5 madde) ölçer ve Schema Therapy Institute telif hakkı altındadır. Arayüzde yalnızca 7 özet"
+    },
+    "bcsl": {
+      "title": "BCSL / BÇÖ - Bilişsel Çarpıtmalar Değerlendirme Özeti (BCSL) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Bu kayıt Beck ve Leahy literatüründeki temel bilişsel çarpıtmaların 6 maddelik bir eğitim özetidir; doğrulanmış bir Türkçe kesme puanı ve tekil orijinal BCSL "
+    },
+    "pbq_kf": {
+      "title": "PBQ-KF - Kişilik İnançları Ölçeği - Kısa Form (PBQ-KF) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal PBQ-SF 65 maddeden oluşur ve Beck Institute / Aaron T. Beck telif koruması altındadır. Arayüzde yalnızca 6 özet madde yer aldığı için puanlama ve eks"
+    },
+    "dusunce_ozellikleri": {
+      "title": "TAF / DÖÖ - Düşünce-Eylem Kaynaşması / Düşünce Özellikleri Özeti Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal Thought-Action Fusion Scale (Shafran et al., 1996) 19 maddeden oluşur (0–76 puan) ve ruminasyon ayrı ölçeklerle (örn. RRS) değerlendirilir. Bu sayfad"
+    },
+    "asrs": {
+      "title": "ASRS-v1.1 (A) - Erişkin DEHB Öz-Bildirim Ölçeği (ASRS-v1.1 — Bölüm A Tarama) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Dünya Sağlık Örgütü (DSÖ) işbirliğiyle geliştirilen ASRS-v1.1 ölçeğinin 6 maddelik resmi Bölüm A tarama formudur. Resmi puanlama toplam ham skorla DEĞİL, madd"
+    },
+    "ymrs": {
+      "title": "YMRS - Young Mani Derecelendirme Ölçeği (YMRS) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal YMRS 11 maddeden oluşur ve 0–60 arası puanlanır (Madde 5 İrritabilite, 6 Konuşma, 8 Düşünce İçeriği, 9 Yıkıcı-Saldırgan Davranış 0–8 puanlıdır). Aray"
+    },
+    "asex": {
+      "title": "ACYÖ / ASEX - Arizona Cinsel Yaşantılar Ölçeği (ACYÖ / ASEX) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Cinsel dürtü, psikolojik uyarılma, fizyolojik yanıt (erkeklerde ereksiyon [3A] / kadınlarda vajinal ıslanma [3B]), orgazm kolaylığı ve orgazm doyumunu 5 madde"
+    },
+    "borderline_best": {
+      "title": "BEST - Borderline Şiddet Değerlendirme Ölçeği (BEST) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal BEST 15 maddeden (3 alt ölçek: A Düşünce/Duygular, B Olumsuz Davranışlar, C Olumlu Davranışlar ters) ve 12–72 puan aralığından oluşur. Arayüzde yalnı"
+    },
+    "pid5": {
+      "title": "PID-5 - DSM-5 İçin Kişilik Envanteri (PID-5) Skorlama & Yorumlama | PSİKİYATRİ",
+      "desc": "Orijinal PID-5 tam formu 220 madde (PID-5-BF kısa tarama ise 25 madde) içerir ve American Psychiatric Association (APA) telif haklarına tabidir. Arayüzde yaln"
+    }
+  },
+  "emergencies": {
+    "agitation-violence": {
+      "title": "Akut Ajitasyon ve Şiddet Yönetimi Acil Psikiyatri Protokolü | PSİKİYATRİ",
+      "desc": "Hastane ve acil servis koşullarında akut psikomotor ajitasyon yönetimi: ABCDE/vital stabilizasyon ve organik nedenlerin dışlanması, çevre güvenliği, sözlü yat"
+    },
+    "catatonia-emergency": {
+      "title": "Akut Katatoni ve Malign Katatoni Acil Psikiyatri Protokolü | PSİKİYATRİ",
+      "desc": "Mutizm, stupor, posturing, balmumu esnekliği, ekolali veya negativizmle seyreden akut nöropsikiyatrik acil. Malign formda ateş ve otonom instabilite gelişerek"
+    },
+    "delirium-acute": {
+      "title": "Akut Deliryum (Konfüzyonel Durum) Acil Psikiyatri Protokolü | PSİKİYATRİ",
+      "desc": "Akut gelişen, dalgalı seyirli dikkat, farkındalık ve bilişsel bozukluk tablosudur. Antipsikotikler deliryumun rutin veya iyileştirici tedavisi DEĞİLDİR; temel"
+    },
+    "suicide-crisis": {
+      "title": "Akut İntihar Krizi ve Güvenlik Değerlendirmesi Acil Psikiyatri Protokolü | PSİKİYATRİ",
+      "desc": "Aktif intihar düşüncesi, planı veya kendine zarar verme krizi olan hastalarda kapsamlı psikososyal değerlendirme, araçlara erişimin kısıtlanması, güvenlik pla"
+    },
+    "withdrawal-syndromes": {
+      "title": "Akut Yoksunluk ve Aşırı Doz Yönetimi (Alkol, BZD, Opioid) Acil Psikiyatri Protokolü | PSİKİYATRİ",
+      "desc": "Hastane ve acil servis koşullarında alkol yoksunluğu / Deliryum Tremens (ASAM Alkol Yoksunluk Kılavuzu), benzodiazepin yoksunluğu ve opioid aşırı dozu / yoksu"
+    },
+    "toxicities-poisoning": {
+      "title": "İlaç Toksisiteleri ve Sendromlar (Yalnızca Hastane/Acil Protokolleri) Acil Psikiyatri Protokolü | PSİKİYATRİ",
+      "desc": "UYARI: Bu bölümdeki tüm müdahaleler YALNIZCA hastane acil servisi, yoğun bakım ve klinik toksikoloji/zehir danışma (UZEM 114) gözetiminde uygulanır; kesinlikl"
+    }
+  },
+  "specialAreas": {
+    "clp-medicine": {
+      "title": "Konsültasyon-Liyezon Psikiyatrisi (CLP) Rehberi | PSİKİYATRİ",
+      "desc": "Genel tıp servislerinde (dahiliye, cerrahi, yoğun bakım, onkoloji) yatan hastalarda psikiyatrik semptomların yönetimi, preoperatif değerlendirme, steroid psik"
+    },
+    "addiction-psychiatry": {
+      "title": "Bağımlılık Psikiyatrisi & Toksikoloji Rehberi | PSİKİYATRİ",
+      "desc": "Alkol, opioid, kannabinoid ve stimülan kullanım bozukluklarında kanıta dayalı sürdürüm tedavileri, idrar tarama pencereleri ve nüks önleme farmakoterapileri."
+    },
+    "child-adolescent": {
+      "title": "Çocuk ve Ergen Psikiyatrisi Rehberi | PSİKİYATRİ",
+      "desc": "Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB), Otizm Spektrum Bozukluğu, Ergenlikte Depresyon/Anksiyete ve FDA SSRI \"Black Box\" intihar düşüncesi uyarısı"
+    },
+    "geriatric-psychiatry": {
+      "title": "Geriatrik Psikiyatri & Demans Rehberi | PSİKİYATRİ",
+      "desc": "Yaşlı popülasyonda farmakokinetik değişiklikler, Beers Kriterleri, Antikolinerjik Bilişsel Yük (ACB), Demansın Davranışsal ve Psikolojik Belirtileri (BPSD)."
+    },
+    "perinatal-pregnancy": {
+      "title": "Perinatal Psikiyatri (Gebelik ve Emzirme) Rehberi | PSİKİYATRİ",
+      "desc": "Gebelikte psikotrop kullanımı, organogenez dönemi riskleri, teratojenite, neonatal adaptasyon sendromu, emzirme güvenliği ve postpartum psikoz acili."
+    },
+    "sleep-disorders": {
+      "title": "Uyku Bozuklukları & İnsomni Algoritması Rehberi | PSİKİYATRİ",
+      "desc": "Kronik insomni tanı ve tedavisi, BDT-I (İnsomni Bilişsel Davranışçı Terapisi), hipnotik ilaçların rasyonel kullanımı ve huzursuz bacaklar sendromu."
+    },
+    "neuropsychiatry": {
+      "title": "Nöropsikiyatri & Organik Sendromlar Rehberi | PSİKİYATRİ",
+      "desc": "Frontal lob sendromları, İnme Sonrası Depresyon (PSD), Parkinson Hastalığı Psikozu, Temporal Lob Epilepsisi ve Normal Basınçlı Hidrosefali."
+    },
+    "forensic-psychiatry": {
+      "title": "Adli Psikiyatri ve Türk Hukuk Mevzuatı Rehberi | PSİKİYATRİ",
+      "desc": "Türk Medeni Kanunu (TMK) vesayet ve kısıtlama maddeleri, TMK 432 koruma amacıyla özgürlüğün kısıtlanması, Türk Ceza Kanunu (TCK) m. 32 ceza sorumluluğu ve res"
+    }
+  }
+}

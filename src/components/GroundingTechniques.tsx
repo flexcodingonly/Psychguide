@@ -83,32 +83,32 @@ export const GroundingTechniques: React.FC = () => {
     {
       id: 'box_breath',
       title: 'Kutu Nefesi (4-4-4-4 Pacing)',
-      subtitle: 'Vagus sinirini uyararak kalp hızını ve panik atağı sakinleştirin.',
+      subtitle: 'Kontrollü solunumla gevşemeyi destekleyin; nefes tutma baş dönmesi yaparsa atlayın.',
       duration: '2-4 Dakika',
-      badge: 'Vagus Freni',
+      badge: 'Solunum Pacing',
       icon: <Wind className="w-4 h-4 text-neutral-800" />,
       color: 'border-neutral-900',
-      evidence: 'Navy SEAL & APA Protokolü: Kalp hızı değişkenliğini (HRV) anında artırır.'
+      evidence: 'Otonom Regülasyon: Yavaş nefes temposu gevşemeyi destekleyebilir; hava açlığı veya baş dönmesi olursa nefes tutma aşamasını yapmayınız.'
     },
     {
       id: 'butterfly',
       title: 'Kelebek Kucaklaması (EMDR)',
-      subtitle: 'Bilateral ritmik dokunuşla beynin iki lobunu dengeleyin.',
+      subtitle: 'Bilateral ritmik dokunuşla sakinleşmeyi destekleyin; travma anısı tetiklenirse durdurun.',
       duration: '2 Dakika',
       badge: 'Bilateral Stimülasyon',
       icon: <Heart className="w-4 h-4 text-neutral-800" />,
       color: 'border-neutral-900',
-      evidence: 'EMDR Vakfı: Akut travmatik tetiklenme ve yoğun kaygıda merkezi sinir sistemini yatıştırır.'
+      evidence: 'EMDR Öz-Regülasyon: Bazı travma/dissosiyasyon yaşantılarında göz kapama veya bedensel dokunuş tetikleyici olabilir; rahatsızlık hissederseniz gözlerinizi açık tutun veya 5-4-3-2-1 tekniğine geçin.'
     },
     {
       id: 'dive_reflex',
-      title: 'Dalgıç Refleksi (Soğuk Su / TIPP)',
-      subtitle: 'Yüze soğuk su uygulamasıyla biyolojik acil freni çekin.',
+      title: 'Soğuk Su / TIPP Becerisi',
+      subtitle: 'Yüze serin su/havlu uygulamasıyla parasempatik yanıtı destekleyin (kardiyak/soğuk riskte kaçının).',
       duration: '30 Saniye',
-      badge: 'Fizyolojik Şok',
+      badge: 'Fizyolojik Tepki',
       icon: <Droplets className="w-4 h-4 text-neutral-800" />,
       color: 'border-neutral-900',
-      evidence: 'DBT (Diyalektik Davranış Terapisi): Kalp hızını dakikada 10-25 atım anında düşürür.'
+      evidence: 'DBT TIPP: Memeli dalış refleksi parasempatik yavaşlama sağlayabilir. Kalp ritim bozukluğu, ciddi bradikardi, yeme bozukluğu tıbbi instabilitesi veya soğuk duyarlılığında uygulanmamalıdır.'
     },
     {
       id: 'pmr',
@@ -441,15 +441,15 @@ export const GroundingTechniques: React.FC = () => {
                   <span>Memeli Dalış Refleksi Nedir?</span>
                 </div>
                 <p className="leading-relaxed">
-                  İnsan bedeni yüzünü soğuk suyla (özellikle göz altları ve elmacık kemikleri) temas ettirdiğinde, evrimsel olarak kalbin hızını ve oksijen tüketimini otomatik düşüren <strong>dalgıç refleksi</strong> tetiklenir. Bu fizyolojik refleks, panik atağın bedensel çarpıntısını saniyeler içinde kesmenin en hızlı yoludur.
+                  Yüzün serin/soğuk suyla (özellikle göz çevresi ve elmacık kemikleri) teması parasempatik dalış refleksini tetikleyebilir. Kalp hastalığı, ritim bozukluğu veya aşırı düşük tansiyon öykünüz varsa ya da su korkusu tetikleniyorsa bu tekniği uygulamayın.
                 </p>
               </div>
 
               <div className="space-y-2.5">
                 {[
-                  { step: '1', title: 'Soğuk Su Hazırlayın', desc: 'Bir kaba soğuk su doldurun veya elinize buz küpleri alın ya da lavaboyu soğuk suyla akıtın.' },
-                  { step: '2', title: 'Nefesinizi Tutup Eğilin', desc: 'Derin bir nefes alıp tutun ve yüzünüzü (özellikle burun ve göz çevresi) 10 ila 15 saniye soğuk suya batırın veya soğuk ıslak bir havluyu yüzünüze bastırın.' },
-                  { step: '3', title: 'Fizyolojik Değişimi İzleyin', desc: 'Başınızı kaldırdığınızda vagus sinirinin kalbinizi yavaşlattığını ve zihninizdeki panik sisinin durulduğunu fark edeceksiniz.' }
+                  { step: '1', title: 'Serin Su / Nemli Havlu Hazırlayın', desc: 'Aşırı buzlu su yerine serin/soğuk su veya soğuk nemli bir havlu kullanın.' },
+                  { step: '2', title: 'Kısa ve Rahat Uygulama', desc: 'Nefesinizi zorlayarak tutmadan yüzünüze serin havluyu 10-15 saniye hafifçe tutun; baş dönmesi olursa durdurun.' },
+                  { step: '3', title: 'Fizyolojik Değişimi İzleyin', desc: 'Rahatsızlık hissederseniz hemen bırakıp normal nefes ve 5-4-3-2-1 tekniğine geçin.' }
                 ].map((s) => (
                   <div key={s.step} className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg flex items-start gap-3 text-xs">
                     <span className="w-6 h-6 rounded-md bg-neutral-900 text-white font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
@@ -510,6 +510,11 @@ export const GroundingTechniques: React.FC = () => {
           )}
         </div>
       )}
+
+      {/* Section 18 Safety & Trauma Caution */}
+      <div className="p-3.5 bg-neutral-50 border border-neutral-200 rounded-xl text-[11px] text-neutral-600 leading-relaxed">
+        <strong>Kullanım ve Güvenlik Notu:</strong> Bu egzersizler yardımcı öz-düzenleme araçlarıdır; tıbbi tedavi yerine geçmez. Uygulama sırasında çözülme (dissosiyasyon), flashback, baş dönmesi veya kaygıda artış hissederseniz egzersizi hemen durdurun, gözlerinizi açık tutarak etrafa bakın ve gerekirse uzman desteği veya <strong>112</strong> üzerinden yardım alın.
+      </div>
     </div>
   );
 };

@@ -4,71 +4,112 @@ export const SCHEMA_SCALES: ClinicalScale[] = [
   {
     id: 'yso_kf3',
     code: 'YSÖ-KF3',
-    name: 'Young Şema Ölçeği (YSÖ-KF3)',
+    name: 'Young Şema Ölçeği - Kısa Form 3 (YSÖ-KF3)',
+    officialName: 'Young Schema Questionnaire — Short Form 3 (YSQ-S3)',
+    officialVersion: '90 Maddelik Öz-Bildirim Envanteri (18 Şema x 5 Madde)',
+    officialItemCount: 90,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Erişkin psikoterapi danışanları',
+    ageRange: '18+ yaş',
     category: 'Şema Ölçekleri',
-    targetCondition: 'Erken Dönem Uyumsuz Şemaların (Terk Edilme, Kusurluluk, Başarısızlık vb.) Kapsamlı Taraması',
-    description: 'Şema Terapinin temel tanı aracı olan, 5 şema alanında (Ayrılma ve Reddedilme, Zedelenmiş Özerklik, Zedelenmiş Sınırlar, Başkaları Yönelimlilik, Aşırı Tetikte Olma) uluslararası altın standart kısa form.',
-    timeframe: 'Tüm yaşam boyu kalıcı inançlar',
+    targetCondition: '18 Erken Dönem Uyumsuz Şema Boyutu',
+    description:
+      'Orijinal YSQ-S3 18 erken dönem uyumsuz şemayı 90 maddede (her şema 5 madde) ölçer ve Schema Therapy Institute telif hakkı altındadır. Arayüzde yalnızca 7 özet madde yer aldığı için puanlama kapalıdır.',
+    timeframe: 'Süreğen yaşam örüntüleri',
+    turkishFormStatus: 'Telif/izin kısıtlı veya tam Türkçe form doğrulanmadı',
+    turkishValidationRef: 'Soygüt G, Karaosmanoğlu A, Çakır Z. Erken Dönem Uyumsuz Şemaların Değerlendirilmesi: Young Şema Ölçeği Kısa Form-3\'ün Psikometrik Özelliklerine İlişkin Bir İnceleme. Türk Psikiyatri Dergisi. 2009;20(1):75-84.',
+    licenseNote: 'Young JE & Schema Therapy Institute telif/kullanım haklarına tabidir; 7/90 özet form ile skorlama yapılamaz.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal YSÖ-KF3 90 maddeden oluşur ve 18 şema alt boyutu ayrı ayrı hesaplanır; 7 madde üzerinden şema skoru üretilemez.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Telif ve eksik madde (7/90) nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'YSÖ-KF3 psikiyatrik tanı koyma ölçeği değil, psikoterapi formülasyon aracıdır; toplam skor yerine şema alt ölçek ortalamaları yorumlanır.'
+    ],
     questions: [
-      { id: 1, subscale: 'Terk Edilme', text: 'Önem verdiğim insanların beni bir gün bırakıp gideceğinden korkarım', options: [{ label: '1: Benim için tamamen yanlış', value: 1 }, { label: '2: Çoğunlukla yanlış', value: 2 }, { label: '3: Kısmen doğru', value: 3 }, { label: '4: Oldukça doğru', value: 4 }, { label: '5: Çoğunlukla doğru', value: 5 }, { label: '6: Beni mükemmel anlatıyor', value: 6 }] },
-      { id: 2, subscale: 'Kuşkuculuk / Kötüye Kullanılma', text: 'İnsanların arkamdan iş çevireceğini veya beni sömüreceğini hissederim', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }, { label: '6', value: 6 }] },
-      { id: 3, subscale: 'Duygusal Yoksunluk', text: 'Kimsenin beni gerçekten derinden anlayacağını, seveceğini ve sarılacağını düşünmüyorum', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }, { label: '6', value: 6 }] },
-      { id: 4, subscale: 'Kusurluluk / Utanç', text: 'Gerçek benliğimi görselerdi beni kimse sevemezdi, içimde büyük bir kusur var', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }, { label: '6', value: 6 }] },
-      { id: 5, subscale: 'Sosyal İzolasyon', text: 'Hiçbir gruba ait değilim, her zaman dışarıda kalan yabancı gibiyim', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }, { label: '6', value: 6 }] },
-      { id: 6, subscale: 'Başarısızlık', text: 'İş ve okul hayatında başkalarına göre çok daha beceriksiz ve yetersizim', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }, { label: '6', value: 6 }] },
-      { id: 7, subscale: 'Yüksek Standartlar', text: 'Her şeyi mükemmel yapmalıyım, en küçük kusura tahammülüm yoktur', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }, { label: '6', value: 6 }] }
+      { id: 1, text: '18 Şema / 5 Üst Alan: Ayrılma-Reddedilme, Zedelenmiş Özerklik, Zedelenmiş Sınırlar, Başkalarına Yönelimlilik, Aşırı Tetikte Olma ve Baskılama (90 madde)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 7, maxScore: 14, severity: 'Normal / Sağlıklı Şema Düzeyi', actionAdvice: 'Kişinin erken dönem uyumsuz şemaları aktif değildir. Sağlıklı yetişkin modu baskındır.' },
-      { minScore: 15, maxScore: 28, severity: 'Orta Düzeyde Şema Tetiklenmesi', actionAdvice: 'Belirli alanlarda (duygusal yoksunluk / terk edilme) incinmiş çocuk modu tetikleniyor. Bireysel Şema Terapi önerilir.' },
-      { minScore: 29, maxScore: 42, severity: 'Ağır Çoklu Uyumsuz Şema Ağı', actionAdvice: 'Kişilik işlevselliğini bozan yaygın erken dönem uyumsuz şemalar. Yaşantısal teknikler (imajinasyonla yeniden senaryolaştırma, sandalye diyaloğu) içeren kapsamlı Şema Terapi.' }
+      { minScore: 1, maxScore: 6, severity: 'Orijinal 90 Maddelik YSÖ-KF3 Referansı (Her Şema 1–6 Ortalama / 5–30 Toplam)', actionAdvice: 'Resmi 90 maddelik uygulamada her şema alt ölçeği ayrı hesaplanır ve Soygüt ve ark. (2009) Türk örneklemi faktör yapısı dikkate alınır.' }
     ],
-    reference: 'Young JE, Klosko JS, Weishaar ME. Schema Therapy: A Practitioner\'s Guide. 2003; Soygüt G, et al. YSÖ-KF3 Türkçe uyarlama: 2009.'
+    reference: 'Young JE, Klosko JS, Weishaar ME. Schema Therapy. Guilford Press; 2003; Soygüt G, et al. Türk Psikiyatri Derg. 2009.',
+    references: [
+      'Soygüt G, Karaosmanoğlu A, Çakır Z. Türk Psikiyatri Dergisi. 2009;20(1):75-84.'
+    ]
   },
   {
     id: 'bcsl',
-    code: 'BCSL',
-    name: 'Bilişsel Çarpıtmalar Soru Listesi (BCSL)',
+    code: 'BCSL / BÇÖ',
+    name: 'Bilişsel Çarpıtmalar Değerlendirme Özeti (BCSL)',
+    officialName: 'Cognitive Distortions Scale / Bilişsel Çarpıtmalar Ölçeği Uyarlama Özeti',
+    officialVersion: 'Özetlenmiş 6 Maddelik Eğitim Listesi (Standart tam ölçek formu doğrulanmadı)',
+    officialItemCount: 20,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Psikoterapi eğitimi ve bilişsel formülasyon',
+    ageRange: '18+ yaş',
     category: 'Şema Ölçekleri',
-    targetCondition: 'Bilişsel Hatalar (Hep ya da Hiç, Zihin Okuma, Felaketleştirme, Aşırı Genelleme)',
-    description: 'Bilişsel Terapide tanımlanan otomatik düşünce çarpıtmalarının sıklığını ve inanılırlık derecesini ölçen klinik liste.',
-    timeframe: 'Son 1 ay boyunca',
+    targetCondition: 'Bilişsel Çarpıtma Örüntülerinin Tanıtımı',
+    description:
+      'Bu kayıt Beck ve Leahy literatüründeki temel bilişsel çarpıtmaların 6 maddelik bir eğitim özetidir; doğrulanmış bir Türkçe kesme puanı ve tekil orijinal BCSL formu bulunmadığı için puanlama devre dışıdır.',
+    timeframe: 'Son 1 ay (eğitim özeti)',
+    turkishFormStatus: 'Uyarlanmış eğitim özeti (resmi ölçek değil)',
+    turkishValidationRef: 'Bu 6 maddelik biçim ve "BCSL" kodu için doğrulanmış bir Türkçe geçerlik-güvenirlik yayını bulunmamaktadır (UNRESOLVED).',
+    licenseNote: 'Eğitsel kavram özetidir; doğrulanmış psikometrik normu ve kesme puanı olmadığından puanlama kapatılmıştır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Bu içerik standart/valide edilmiş tekil bir resmi ölçek formu değil, 6 maddelik eğitsel bir bilişsel çarpıtma özetidir.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Valide tam ölçek formu olmadığı için puanlama kapalıdır.',
+    limitations: [
+      'Klinik BDT uygulamalarında onaylı Türkçe bilişsel çarpıtma/otomatik düşünce ölçekleri (örn. Otomatik Düşünceler Ölçeği / ATQ veya Covin CDS Türkçe geçerleme çalışmaları) birincil yayınlarıyla kullanılmalıdır.'
+    ],
     questions: [
-      { id: 1, text: 'Hep ya da Hiç Düşüncesi: Bir şey kusursuz değilse tamamen berbat ve başarısızdır', options: [{ label: '1: Asla aklıma gelmez', value: 1 }, { label: '2: Nadiren', value: 2 }, { label: '3: Bazen', value: 3 }, { label: '4: Sık sık', value: 4 }, { label: '5: Neredeyse her zaman', value: 5 }] },
-      { id: 2, text: 'Zihin Okuma: İnsanların benim hakkımda kötü şeyler düşündüğünü hiçbir kanıt olmadan bilirim', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] },
-      { id: 3, text: 'Felaketleştirme: Ufak bir aksilikte en kötü senaryonun gerçekleşeceğine inanırım', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] },
-      { id: 4, text: '-Meli / -Malı Cümleleri: Kendime ve başkalarına karşı katı "asla yapmamalıyım / mutlaka yapmalı" kurallarım vardır', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] },
-      { id: 5, text: 'Kişiselleştirme: Benim kontrolümde olmayan kötü olayların suçlusu olarak kendimi görürüm', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] },
-      { id: 6, text: 'Aşırı Genelleme: Bir kez ters giden bir şeyin her zaman ters gideceğini düşünürüm', options: [{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }, { label: '5', value: 5 }] }
+      { id: 1, text: 'Temel Bilişsel Hatalar: Hep ya da hiç düşüncesi, zihin okuma, felaketleştirme, -meli/-malı zorunlulukları, kişiselleştirme, aşırı genelleme', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 6, maxScore: 12, severity: 'Gerçekçi / Esnek Düşünce Yapısı', actionAdvice: 'Bilişsel esneklik yüksek; çarpıtmalar sınırlı.' },
-      { minScore: 13, maxScore: 21, severity: 'Orta Düzey Bilişsel Çarpıtma Eğilimi', actionAdvice: 'Stres altında otomatik düşünce tuzaklarına düşme. BDT otomatik düşünce kayıt formu (3 sütun tekniği) önerilir.' },
-      { minScore: 22, maxScore: 30, severity: 'Yoğun Bilişsel Çarpıtmalar', actionAdvice: 'Katı bilişsel filtreler depresyon ve kaygıyı besliyor. BDT bilişsel yeniden yapılandırma ve kanıt inceleme çalışmaları.' }
+      { minScore: 0, maxScore: 0, severity: 'Eğitsel Kavram Özeti — Geçerli Kesme Puanı Yoktur', actionAdvice: 'BDT psikoeğitimi ve otomatik düşünce farkındalığı amacıyla bilgilendirme olarak kullanılır.' }
     ],
-    reference: 'Beck AT. Cognitive Therapy of Depression. 1979; Leahy RL. Cognitive Therapy Techniques. 2003.'
+    reference: 'Beck AT. Cognitive Therapy of Depression. Guilford Press; 1979; Leahy RL. Cognitive Therapy Techniques. 2003.',
+    references: [
+      'Beck AT, Rush AJ, Shaw BF, Emery G. Cognitive Therapy of Depression. Guilford Press; 1979.'
+    ]
   },
   {
     id: 'pbq_kf',
     code: 'PBQ-KF',
     name: 'Kişilik İnançları Ölçeği - Kısa Form (PBQ-KF)',
+    officialName: 'Personality Belief Questionnaire — Short Form (PBQ-SF)',
+    officialVersion: '65 Maddelik Öz-Bildirim Envanteri (10 Kişilik Örüntüsü Alt Ölçeği)',
+    officialItemCount: 65,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Kişilik örüntüsü değerlendirilen erişkinler',
+    ageRange: '18+ yaş',
     category: 'Şema Ölçekleri',
-    targetCondition: 'Kişilik Bozukluklarına Özgü Temel Çekirdek İnançlar',
-    description: 'Kaçıngan, bağımlı, obsesif-kompulsif, pasif-agresif, paranoid, antisosyal, narsisistik, histriyonik ve sınırda (borderline) temel inançları ölçen Beck BDT envanteri.',
-    timeframe: 'Genel yaşam inançları',
+    targetCondition: 'Kişilik Bozukluklarına Özgü Çekirdek İnançlar',
+    description:
+      'Orijinal PBQ-SF 65 maddeden oluşur ve Beck Institute / Aaron T. Beck telif koruması altındadır. Arayüzde yalnızca 6 özet madde yer aldığı için puanlama ve eksen/tanısal yorum kapalıdır.',
+    timeframe: 'Süreğen inançlar',
+    turkishFormStatus: 'Telif/izin kısıtlı veya tam Türkçe form doğrulanmadı',
+    turkishValidationRef: 'Taymur İ, Türkçapar MH, Örsel S, Sargın E, Akkoyunlu S. Kişilik İnanç Ölçeği-Kısa Formu\'nun (PBQ-SF) Türkçe uyarlaması, geçerlik ve güvenirliği. Klinik Psikiyatri Dergisi (birincil yayın detayları doğrulanmalıdır).',
+    licenseNote: 'Beck Institute telif haklarına tabi olup 6/65 özet maddeden skor üretilemez.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal PBQ-SF 65 maddedir (her kişilik boyutu ayrı alt ölçekte değerlendirilir) ve telif koruması altındadır.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Telif ve eksik madde (6/65) nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'PBQ-SF kişilik bozukluğu tanısı koymaz; BDT formülasyonunda baskın inanç örüntülerini tanımlar.'
+    ],
     questions: [
-      { id: 1, subscale: 'Kaçıngan', text: 'İnsanlar beni gerçekten tanırlarsa benden hoşlanmazlar ve uzaklaşırlar', options: [{ label: '0: Hiç inanmıyorum', value: 0 }, { label: '1: Çok az', value: 1 }, { label: '2: Orta', value: 2 }, { label: '3: Çok inanıyorum', value: 3 }, { label: '4: Tamamen inanıyorum', value: 4 }] },
-      { id: 2, subscale: 'Bağımlı', text: 'Kararlarımı verebilmek ve hayatımı sürdürmek için mutlaka güçlü birine ihtiyacım var', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }] },
-      { id: 3, subscale: 'Obsesif', text: 'En ufak bir hata felakettir; her şey tam bir düzen ve kontrol altında olmalıdır', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }] },
-      { id: 4, subscale: 'Paranoid', text: 'İnsanların gizli amaçları vardır; fırsat bulurlarsa beni arkamdan vururlar', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }] },
-      { id: 5, subscale: 'Narsisistik', text: 'Ben sıradan insanlardan çok daha özel ve üstünüm, ayrıcalıklı muameleyi hak ediyorum', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }] },
-      { id: 6, subscale: 'Borderline', text: 'Eninde sonunda en sevdiklerim beni terk edecek ve yapayalnız kalacağım', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }, { label: '4', value: 4 }] }
+      { id: 1, text: '65 Maddelik 10 Alt Ölçek: Kaçıngan, Bağımlı, Pasif-Agresif, Obsesif-Kompulsif, Antisosyal, Narsisistik, Histriyonik, Şizoid, Paranoid ve Borderline inançlar', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 6, severity: 'Uyumlu Kişilik İnançları', actionAdvice: 'Rijit kişilik inançları saptanmadı.' },
-      { minScore: 7, maxScore: 14, severity: 'Orta Düzeyde Şematik İnançlar', actionAdvice: 'Belirli boyutlarda (bağımlılık/kaçınganlık) yükselme. Bilişsel Davranışçı Terapi.' },
-      { minScore: 15, maxScore: 24, severity: 'Yüksek Rijit Kişilik İnançları (Eksen II Yatkınlığı)', actionAdvice: 'Kişilik bozukluğu örüntüsü. Uzun süreli Şema Terapi veya Diyalektik Davranış Terapisi (DBT).' }
+      { minScore: 0, maxScore: 260, severity: 'Orijinal 65 Maddelik PBQ-SF Referansı (Toplam Skor Yerine Alt Ölçek Profilleri)', actionAdvice: 'Resmi 65 maddelik formda her kişilik örüntüsünün alt ölçek ortalaması/puanı ayrı değerlendirilir.' }
     ],
-    reference: 'Beck AT, Butler AC, Brown GK, et al. Dysfunctional beliefs discriminating personality disorders: PBQ-SF. Behav Res Ther. 2007; Taymur İ, et al. Türkçe geçerlik: 2014.'
+    reference: 'Butler AC, Beck AT, Cohen LH. The Personality Belief Questionnaire-Short Form: development and preliminary findings. Cognit Ther Res. 2007;31(3):357-370.',
+    references: [
+      'Butler AC, Beck AT, Cohen LH. Cognit Ther Res. 2007;31(3):357-370.'
+    ]
   }
 ];

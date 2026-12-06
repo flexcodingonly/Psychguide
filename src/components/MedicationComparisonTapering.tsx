@@ -1,18 +1,14 @@
 import React, { useState } from 'react';
-import { 
-  Pill, 
-  Scale, 
-  ArrowRight, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Sparkles, 
-  Info, 
-  TrendingDown, 
+import {
+  Scale,
+  Info,
+  TrendingDown,
   Activity,
   Heart,
   Moon,
-  Zap,
-  Weight
+  Weight,
+  ShieldAlert,
+  Sparkles
 } from 'lucide-react';
 
 interface DrugProfile {
@@ -21,78 +17,78 @@ interface DrugProfile {
   class: string;
   weightEffect: { level: 'Kilo Kaybı' | 'Nötr' | 'Hafif Artış' | 'Yüksek Artış'; note: string };
   sedationEffect: { level: 'Uykusuzluk / Uyarıcı' | 'Nötr' | 'Hafif Sedasyon' | 'Ağır Sedasyon'; note: string };
-  sexualDysfunction: { level: 'Çok Düşük (<%10)' | 'Düşük-Orta' | 'Yüksek (%40-70)'; note: string };
-  qtcRisk: { level: 'Çok Düşük' | 'Orta (Doza Bağlı)' | 'Yüksek'; note: string };
-  withdrawalRisk: { level: 'Düşük (Kendi Kendine Taper)' | 'Orta' | 'Çok Yüksek (Şiddetli FINISH)'; note: string };
-  taperingAdvice: string;
+  sexualDysfunction: { level: 'Çok Düşük' | 'Düşük-Orta' | 'Yüksek (Sık)'; note: string };
+  qtcRisk: { level: 'Düşük' | 'Orta (Doza Bağlı)' | 'Yüksek'; note: string };
+  withdrawalRisk: { level: 'Düşük (Uzun Yarı Ömür)' | 'Orta' | 'Yüksek (Kısa Yarı Ömür)'; note: string };
+  taperingNote: string;
 }
 
 const COMPARISON_DRUGS: DrugProfile[] = [
   {
     id: 'escitalopram',
-    name: 'Essitalopram (Cipralex, Citoles)',
+    name: 'Essitalopram',
     class: 'SSRI',
-    weightEffect: { level: 'Nötr', note: 'İştah üzerinde belirgin etkisi genellikle yoktur; uzun dönemde hafif kilo alımı olabilir.' },
-    sedationEffect: { level: 'Nötr', note: 'Genellikle gündüz alınır, bazı hastalarda ilk hafta hafif uyku hali yapabilir.' },
-    sexualDysfunction: { level: 'Yüksek (%40-70)', note: 'Libido azalması ve orgazm gecikmesi sık görülen sınıf etkisidir.' },
-    qtcRisk: { level: 'Orta (Doza Bağlı)', note: '>20 mg/gün dozlarda QTc uzaması riski nedeniyle 20 mg üst sınır önerilir.' },
-    withdrawalRisk: { level: 'Orta', note: 'Ani kesilirse 2-3 günde baş dönmesi ve anksiyete görülebilir; 2-4 haftada azaltılmalıdır.' },
-    taperingAdvice: '20 mg -> 15 mg (2 hafta) -> 10 mg (2 hafta) -> 5 mg (2 hafta) -> Gün aşırı 5 mg -> Kesilme.'
+    weightEffect: { level: 'Nötr', note: 'Kısa dönemde genellikle nötrdür; uzun süreli tedavide bireysel kilo artışı gözlenebilir.' },
+    sedationEffect: { level: 'Nötr', note: 'Çoğunlukla iyi tolere edilir; bazı hastalarda ilk haftalarda hafif uyku hali veya uyarılma yapabilir.' },
+    sexualDysfunction: { level: 'Yüksek (Sık)', note: 'Libido azalması, erektil güçlük ve anorgazmi sık bildirilen sınıf etkileridir.' },
+    qtcRisk: { level: 'Orta (Doza Bağlı)', note: 'Doza bağımlı QTc uzaması riski nedeniyle ruhsatlı üst doz (genellikle 20 mg/gün; yaşlı/CYP2C19 yavaş metabolize edicide 10 mg) aşılmamalıdır.' },
+    withdrawalRisk: { level: 'Orta', note: 'Uzun süreli kullanımda hızlı kesilirse baş dönmesi ve parestezi görülebilir; kademeli azaltım önerilir.' },
+    taperingNote: 'Örn. her 2–4 haftada mevcut dozun %10–25 oranında azaltılması; özellikle son miligramlarda (5 mg altı) daha küçük/hiperbolik adımlar gerekebilir.'
   },
   {
     id: 'sertraline',
-    name: 'Sertralin (Lustral, Selectra)',
+    name: 'Sertralin',
     class: 'SSRI',
-    weightEffect: { level: 'Nötr', note: 'Kilo açısından oldukça nötrdür; kardiyovasküler güvenlik profili en yüksek antidepresandır.' },
-    sedationEffect: { level: 'Nötr', note: 'Hafif dopamin geri alım etkisi nedeniyle hafif aktive edici olabilir; sabah alınması önerilir.' },
-    sexualDysfunction: { level: 'Yüksek (%40-70)', note: 'Ejakülasyon gecikmesi sıktır.' },
-    qtcRisk: { level: 'Çok Düşük', note: 'Kardiyak açıdan miyokard enfarktüsü sonrası altın standart güvenli ajandır (SADHART çalışması).' },
-    withdrawalRisk: { level: 'Orta', note: 'Kademeli haftalık azaltma ile kesilme sendromu yönetilebilir.' },
-    taperingAdvice: '100 mg -> 75 mg (2 hafta) -> 50 mg (2 hafta) -> 25 mg (2 hafta) -> Kesilme.'
+    weightEffect: { level: 'Nötr', note: 'Genellikle kilo nötr profil gösterir.' },
+    sedationEffect: { level: 'Nötr', note: 'Bazı hastalarda hafif aktive edici veya GİS yan etkili, bazılarında hafif sedatif olabilir.' },
+    sexualDysfunction: { level: 'Yüksek (Sık)', note: 'Ejakülasyon gecikmesi ve libido azalması sıktır.' },
+    qtcRisk: { level: 'Düşük', note: 'Yakın tarihli MI sonrası güvenlik verileri bulunan (SADHART) iyi çalışılmış seçeneklerden biridir; ancak bireysel kardiyak değerlendirme gerektirir.' },
+    withdrawalRisk: { level: 'Orta', note: 'Klinik toleransa ve kullanım süresine bağlı kademeli azaltım gerekir.' },
+    taperingNote: 'Uzun süreli kullanımda haftalar-aylar içinde basamaklı azaltım; kesilme belirtisi olursa bir önceki basamakta stabilizasyon.'
   },
   {
     id: 'bupropion',
-    name: 'Bupropion XL (Wellbutrin)',
-    class: 'NDRI (Noradrenalin-Dopamin)',
-    weightEffect: { level: 'Kilo Kaybı', note: 'İştahı azaltır; kilo aldırmayan, aksine kilo kaybı sağlayan ender antidepresanlardandır.' },
-    sedationEffect: { level: 'Uykusuzluk / Uyarıcı', note: 'Uyarıcı etki gösterir, enerji verir. Akşam alınırsa uykusuzluk yapar; sabah alınmalıdır.' },
-    sexualDysfunction: { level: 'Çok Düşük (<%10)', note: 'Cinsel işlev bozukluğu yapmaz, aksine libido ve orgazmı artırabilir (SSRI yan etkisi tedavisinde eklenir).' },
-    qtcRisk: { level: 'Çok Düşük', note: 'QTc üzerinde klinik etkisi yoktur; ancak konvülsiyon eşiğini düşürebilir.' },
-    withdrawalRisk: { level: 'Düşük (Kendi Kendine Taper)', note: 'Serotonerjik kesilme sendromu yapmaz; çekilme semptomları hafiftir.' },
-    taperingAdvice: '300 mg -> 150 mg (2-3 hafta) -> Kesilme.'
+    name: 'Bupropion XL',
+    class: 'NDRI',
+    weightEffect: { level: 'Kilo Kaybı', note: 'İştah azaltıcı etki sık görülür; kilo artışına eğilimli hastalarda avantaj sağlayabilir.' },
+    sedationEffect: { level: 'Uykusuzluk / Uyarıcı', note: 'Aktive edici özelliktedir, akşam dozlarında uykusuzluk yapabilir; yeme bozukluğu ve nöbet öyküsünde kontrendikedir.' },
+    sexualDysfunction: { level: 'Çok Düşük', note: 'Serotonerjik cinsel yan etki riski düşüktür.' },
+    qtcRisk: { level: 'Düşük', note: 'Klasik QTc uzaması beklentisi düşüktür; ancak doza bağlı nöbet ve kan basıncı artışı riski vardır.' },
+    withdrawalRisk: { level: 'Düşük (Uzun Yarı Ömür)', note: 'SSRI kesilme sendromu görülmez; yine de hekim kontrolünde azaltılması uygundur.' },
+    taperingNote: 'Klinik duruma göre 300 mg -> 150 mg basamağı üzerinden hekim izlemiyle sonlandırma değerlendirilir.'
   },
   {
     id: 'mirtazapine',
-    name: 'Mirtazapin (Remeron, Redepra)',
-    class: 'NaSSA (Noradrenerjik & Spesifik Serotonerjik)',
-    weightEffect: { level: 'Yüksek Artış', note: 'Güçlü H1 histamin blokajı ve 5-HT2C etkisiyle karbonhidrat aşermesi ve belirgin kilo alımı yapar.' },
-    sedationEffect: { level: 'Ağır Sedasyon', note: 'Çok güçlü uyku yapıcıdır. Düşük dozlarda (7.5-15 mg) antihistaminik etkisiyle sedasyon daha belirgindir.' },
-    sexualDysfunction: { level: 'Çok Düşük (<%10)', note: '5-HT2 blokajı sayesinde cinsel yan etki oranı son derece düşüktür.' },
-    qtcRisk: { level: 'Çok Düşük', note: 'Kardiyak açıdan güvenli kabul edilir.' },
-    withdrawalRisk: { level: 'Orta', note: 'Rebound uykusuzluk ve anksiyete yapabilir; yavaş azaltılmalıdır.' },
-    taperingAdvice: '30 mg -> 15 mg (2 hafta) -> 7.5 mg (2 hafta) -> Kesilme.'
+    name: 'Mirtazapin',
+    class: 'NaSSA',
+    weightEffect: { level: 'Yüksek Artış', note: 'H1 ve 5-HT2C antagonizması ile iştah artışı ve kilo alımı sık görülür.' },
+    sedationEffect: { level: 'Ağır Sedasyon', note: 'Güçlü H1 antihistaminik etkisiyle belirgin sedasyon yapabilir. Düşük dozlarda sedasyonun her zaman daha fazla olduğu yönündeki farmakolojik hipotez tüm klinik çalışmalarda evrensel olarak doğrulanmamıştır.' },
+    sexualDysfunction: { level: 'Çok Düşük', note: '5-HT2 antagonizması sayesinde cinsel yan etki oranı SSRI\'lara kıyasla düşüktür.' },
+    qtcRisk: { level: 'Düşük', note: 'Yüksek dozlarda ve riskli kombinasyonlarda EKG takibi gerekebilir.' },
+    withdrawalRisk: { level: 'Orta', note: 'Hızlı kesilmede rebound uykusuzluk, iştahsızlık, anksiyete ve bulantı görülebilir.' },
+    taperingNote: 'Özellikle düşük dozlarda rebound uykusuzluk nedeniyle kademeli azaltım (gerektiğinde küçük bölmelerle) önerilir.'
   },
   {
     id: 'venlafaxine',
-    name: 'Venlafaksin XR (Efexor)',
-    class: 'SNRI (Serotonin-Noradrenalin)',
+    name: 'Venlafaksin XR',
+    class: 'SNRI',
     weightEffect: { level: 'Nötr', note: 'Genellikle kilo açısından nötrdür.' },
-    sedationEffect: { level: 'Uykusuzluk / Uyarıcı', note: 'Noradrenerjik uyarılma ile enerji artışı ve tansiyon yüksekliği yapabilir.' },
-    sexualDysfunction: { level: 'Yüksek (%40-70)', note: 'Hem serotonin hem noradrenalin etkisiyle cinsel disfonksiyon sıktır.' },
-    qtcRisk: { level: 'Çok Düşük', note: 'Yüksek dozlarda kan basıncı takibi gerektirir.' },
-    withdrawalRisk: { level: 'Çok Yüksek (Şiddetli FINISH)', note: 'Yarılanma ömrü çok kısadır! Bir doz bile unutulsa baş dönmesi, elektrik çarpması (brain zaps) ve bulantı başlar.' },
-    taperingAdvice: 'Hiperbolik taper şarttır: 150 mg -> 75 mg (3 hafta) -> 37.5 mg (3 hafta) -> Kapsül granülleri sayılarak azaltılmalıdır.'
+    sedationEffect: { level: 'Uykusuzluk / Uyarıcı', note: 'Özellikle yüksek dozlarda noradrenerjik aktivasyon ve kan basıncı yükselmesi görülebilir.' },
+    sexualDysfunction: { level: 'Yüksek (Sık)', note: 'Cinsel işlev bozukluğu sık görülür.' },
+    qtcRisk: { level: 'Düşük', note: 'Doza bağımlı hipertansiyon izlemi gerektirir; aşırı dozda kardiyotoksiktir.' },
+    withdrawalRisk: { level: 'Yüksek (Kısa Yarı Ömür)', note: 'Kısa yarı ömür nedeniyle tek doz atlamada bile baş dönmesi, parestezi ("brain zaps"), bulantı ve anksiyete başlayabilir.' },
+    taperingNote: 'Uzun süreli kullanımda çok yavaş ve küçük (gerektiğinde hiperbolik) adımlar gerekebilir; kapsül içeriğinin hekim dışı bölünmesi yalnızca formülasyon uygunluğu doğrulanırsa hekim rehberliğinde yapılmalıdır.'
   },
   {
     id: 'vortioxetine',
-    name: 'Vortioksetin (Brintellix)',
-    class: 'Multimodal Serotonerjik',
-    weightEffect: { level: 'Nötr', note: 'Kilo üzerinde minimal veya sıfır etki.' },
-    sedationEffect: { level: 'Nötr', note: 'Bilişsel işlevleri (dikkat, işlem hızı) güçlendirici pro-kognitif etkisi vardır; uyku yapmaz.' },
-    sexualDysfunction: { level: 'Düşük-Orta', note: 'Plaseboya yakın cinsel tolerabiliteye sahiptir (%15-20 dolayında).' },
-    qtcRisk: { level: 'Çok Düşük', note: 'Kardiyak repolarizasyonu etkilemez.' },
-    withdrawalRisk: { level: 'Düşük (Kendi Kendine Taper)', note: '66 saatlik uzun yarı ömrü sayesinde kesilme sendromu riski düşüktür.' },
-    taperingAdvice: '20 mg -> 10 mg (2 hafta) -> 5 mg (2 hafta) -> Kesilme.'
+    name: 'Vortioksetin',
+    class: 'Multimodal',
+    weightEffect: { level: 'Nötr', note: 'Kilo üzerine etkisi genellikle minimaldir; başlangıçta bulantı sıktır.' },
+    sedationEffect: { level: 'Nötr', note: 'Genellikle belirgin sedasyon yapmaz.' },
+    sexualDysfunction: { level: 'Düşük-Orta', note: 'Çalışmalarda yüksek dozlarda (20 mg) plaseboya göre daha sık cinsel yan etki bildirilmiştir; yine de birçok SSRI\'ya göre daha iyi tolere edilebilir.' },
+    qtcRisk: { level: 'Düşük', note: 'Terapötik dozlarda anlamlı QTc uzaması beklenmez.' },
+    withdrawalRisk: { level: 'Düşük (Uzun Yarı Ömür)', note: '~66 saatlik uzun yarı ömrü nedeniyle kesilme belirtileri daha hafiftir; yine de hekim izlemi önerilir.' },
+    taperingNote: 'Kısa süreli veya düşük doz tedavilerde dahi semptom takibiyle basamaklı sonlandırma tercih edilir.'
   }
 ];
 
@@ -101,12 +97,12 @@ export const MedicationComparisonTapering: React.FC = () => {
   const [drugBId, setDrugBId] = useState<string>('bupropion');
   const [drugCId, setDrugCId] = useState<string>('mirtazapine');
 
-  const drugA = COMPARISON_DRUGS.find(d => d.id === drugAId) || COMPARISON_DRUGS[0];
-  const drugB = COMPARISON_DRUGS.find(d => d.id === drugBId) || COMPARISON_DRUGS[2];
-  const drugC = COMPARISON_DRUGS.find(d => d.id === drugCId) || COMPARISON_DRUGS[3];
+  const drugA = COMPARISON_DRUGS.find((d) => d.id === drugAId) || COMPARISON_DRUGS[0];
+  const drugB = COMPARISON_DRUGS.find((d) => d.id === drugBId) || COMPARISON_DRUGS[2];
+  const drugC = COMPARISON_DRUGS.find((d) => d.id === drugCId) || COMPARISON_DRUGS[3];
 
   const getBadgeStyle = (level: string) => {
-    if (level.includes('Kayıp') || level.includes('Çok Düşük')) {
+    if (level.includes('Kayıp') || level.includes('Çok Düşük') || level === 'Düşük') {
       return 'bg-[#E9EEF3] text-[#0F1C2E] border-[#AAB7C4] font-bold';
     }
     if (level.includes('Nötr') || level.includes('Düşük')) {
@@ -125,68 +121,57 @@ export const MedicationComparisonTapering: React.FC = () => {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-neutral-800 border border-neutral-600 text-[10px] font-mono font-bold uppercase rounded text-neutral-300">
             <Sparkles className="w-3 h-3 text-amber-400" />
-            <span>Klinisyen & Hasta Ortak Karar Aracı</span>
+            <span>Klinisyen &amp; Ortak Karar Referansı</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black font-display tracking-tight text-white">
-            İlaç Yan Etki Karşılaştırıcı & Güvenli Bırakma (Tapering) Pusulası
+            İlaç Yan Etki Profili &amp; Kademeli Bırakma (Tapering) İlkeleri
           </h2>
           <p className="text-xs text-neutral-300 max-w-3xl">
-            Kilo artışı, uyku/sedasyon, cinsel yan etkiler ve kesilme sendromu risklerini 3 ilacı yan yana koyarak karşılaştırın. 
-            Lancet Psychiatry (Horowitz & Taylor) hiperbolik doz azaltma rehberiyle güvenli bırakma protokolünü öğrenin.
+            Kilo, sedasyon, cinsel yan etki, QTc ve kesilme riski profillerini yan yana inceleyin. Kesilme riskini azaltmak için NICE NG222 ve hiperbolik azaltım literatürüne dayalı genel ilkeler sunulmuştur.
           </p>
         </div>
       </div>
 
-      {/* Selectors for 3 Drugs */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="p-3 bg-white border border-neutral-200 rounded-xl space-y-1 shadow-xs">
-          <label className="text-[11px] font-mono uppercase font-bold text-neutral-500 block">1. İlaç</label>
-          <select
-            value={drugAId}
-            onChange={(e) => setDrugAId(e.target.value)}
-            className="w-full p-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg text-neutral-900 font-bold"
-          >
-            {COMPARISON_DRUGS.map(d => (
-              <option key={d.id} value={d.id}>{d.name} [{d.class}]</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="p-3 bg-white border border-neutral-200 rounded-xl space-y-1 shadow-xs">
-          <label className="text-[11px] font-mono uppercase font-bold text-neutral-500 block">2. İlaç</label>
-          <select
-            value={drugBId}
-            onChange={(e) => setDrugBId(e.target.value)}
-            className="w-full p-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg text-neutral-900 font-bold"
-          >
-            {COMPARISON_DRUGS.map(d => (
-              <option key={d.id} value={d.id}>{d.name} [{d.class}]</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="p-3 bg-white border border-neutral-200 rounded-xl space-y-1 shadow-xs">
-          <label className="text-[11px] font-mono uppercase font-bold text-neutral-500 block">3. İlaç</label>
-          <select
-            value={drugCId}
-            onChange={(e) => setDrugCId(e.target.value)}
-            className="w-full p-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg text-neutral-900 font-bold"
-          >
-            {COMPARISON_DRUGS.map(d => (
-              <option key={d.id} value={d.id}>{d.name} [{d.class}]</option>
-            ))}
-          </select>
-        </div>
+      {/* Section 18 Switching Disclaimer */}
+      <div className="p-3.5 bg-[#f6ecd6] border border-[#e6d5ad] rounded-xl flex items-start gap-2.5 text-xs text-[#724e10]">
+        <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#724e10]" />
+        <p className="leading-relaxed">
+          İlaç geçişleri ve doz azaltımı bireyselleştirilmiş hekim gözetimi gerektirir. Bu içerik kendi kendine ilaç değiştirmek veya kesmek için kullanılmamalıdır.
+        </p>
       </div>
 
-      {/* Side-by-side Comparison Matrix Table */}
+      {/* Selectors for 3 Drugs */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {[
+          { label: '1. İlaç', val: drugAId, set: setDrugAId },
+          { label: '2. İlaç', val: drugBId, set: setDrugBId },
+          { label: '3. İlaç', val: drugCId, set: setDrugCId }
+        ].map((item, idx) => (
+          <div key={idx} className="p-3 bg-white border border-neutral-200 rounded-xl space-y-1 shadow-xs">
+            <label className="text-[11px] font-mono uppercase font-bold text-neutral-500 block">{item.label}</label>
+            <select
+              value={item.val}
+              onChange={(e) => item.set(e.target.value)}
+              className="w-full p-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg text-neutral-900 font-bold"
+            >
+              {COMPARISON_DRUGS.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name} [{d.class}]
+                </option>
+              ))}
+            </select>
+          </div>
+        ))}
+      </div>
+
+      {/* Comparison Matrix Table */}
       <div className="border border-neutral-200 bg-white rounded-xl overflow-hidden shadow-xs">
         <div className="p-3.5 bg-neutral-50 border-b border-neutral-200 flex items-center justify-between">
           <h3 className="text-xs font-bold font-mono uppercase text-neutral-900 flex items-center gap-2">
             <Scale className="w-4 h-4 text-neutral-800" />
-            <span>Klinik Yan Etki & Risk Karşılaştırma Matrisi</span>
+            <span>Klinik Yan Etki &amp; Güvenlik Profili Karşılaştırması</span>
           </h3>
-          <span className="text-[11px] text-neutral-500 font-mono">Biyopsikososyal Profil</span>
+          <span className="text-[11px] text-neutral-500 font-mono">Bireysel Yanıt Değişkendir</span>
         </div>
 
         <div className="overflow-x-auto">
@@ -200,156 +185,104 @@ export const MedicationComparisonTapering: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-200">
-              {/* Weight */}
               <tr>
                 <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
                   <Weight className="w-4 h-4 text-neutral-700" />
-                  <span>Kilo Değişimi & İştah</span>
+                  <span>Kilo Değişimi</span>
                 </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugA.weightEffect.level)}`}>
-                    {drugA.weightEffect.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugA.weightEffect.note}</p>
-                </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugB.weightEffect.level)}`}>
-                    {drugB.weightEffect.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugB.weightEffect.note}</p>
-                </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugC.weightEffect.level)}`}>
-                    {drugC.weightEffect.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugC.weightEffect.note}</p>
-                </td>
+                {[drugA, drugB, drugC].map((d, i) => (
+                  <td key={i} className="p-3.5 border-l border-neutral-200">
+                    <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(d.weightEffect.level)}`}>
+                      {d.weightEffect.level}
+                    </span>
+                    <p className="text-[11px] text-neutral-600 leading-tight">{d.weightEffect.note}</p>
+                  </td>
+                ))}
               </tr>
 
-              {/* Sedation */}
               <tr>
                 <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
                   <Moon className="w-4 h-4 text-neutral-700" />
-                  <span>Sedasyon / Uyku Etkisi</span>
+                  <span>Sedasyon / Aktivasyon</span>
                 </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugA.sedationEffect.level)}`}>
-                    {drugA.sedationEffect.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugA.sedationEffect.note}</p>
-                </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugB.sedationEffect.level)}`}>
-                    {drugB.sedationEffect.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugB.sedationEffect.note}</p>
-                </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugC.sedationEffect.level)}`}>
-                    {drugC.sedationEffect.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugC.sedationEffect.note}</p>
-                </td>
+                {[drugA, drugB, drugC].map((d, i) => (
+                  <td key={i} className="p-3.5 border-l border-neutral-200">
+                    <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(d.sedationEffect.level)}`}>
+                      {d.sedationEffect.level}
+                    </span>
+                    <p className="text-[11px] text-neutral-600 leading-tight">{d.sedationEffect.note}</p>
+                  </td>
+                ))}
               </tr>
 
-              {/* Sexual dysfunction */}
               <tr>
                 <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
                   <Heart className="w-4 h-4 text-neutral-700" />
-                  <span>Cinsel Yan Etki Oranı</span>
+                  <span>Cinsel Yan Etki</span>
                 </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugA.sexualDysfunction.level)}`}>
-                    {drugA.sexualDysfunction.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugA.sexualDysfunction.note}</p>
-                </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugB.sexualDysfunction.level)}`}>
-                    {drugB.sexualDysfunction.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugB.sexualDysfunction.note}</p>
-                </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugC.sexualDysfunction.level)}`}>
-                    {drugC.sexualDysfunction.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugC.sexualDysfunction.note}</p>
-                </td>
+                {[drugA, drugB, drugC].map((d, i) => (
+                  <td key={i} className="p-3.5 border-l border-neutral-200">
+                    <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(d.sexualDysfunction.level)}`}>
+                      {d.sexualDysfunction.level}
+                    </span>
+                    <p className="text-[11px] text-neutral-600 leading-tight">{d.sexualDysfunction.note}</p>
+                  </td>
+                ))}
               </tr>
 
-              {/* Withdrawal / Discontinuation */}
               <tr>
                 <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
                   <TrendingDown className="w-4 h-4 text-neutral-700" />
                   <span>Kesilme (FINISH) Riski</span>
                 </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugA.withdrawalRisk.level)}`}>
-                    {drugA.withdrawalRisk.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugA.withdrawalRisk.note}</p>
-                </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugB.withdrawalRisk.level)}`}>
-                    {drugB.withdrawalRisk.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugB.withdrawalRisk.note}</p>
-                </td>
-                <td className="p-3.5 border-l border-neutral-200">
-                  <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(drugC.withdrawalRisk.level)}`}>
-                    {drugC.withdrawalRisk.level}
-                  </span>
-                  <p className="text-[11px] text-neutral-600 leading-tight">{drugC.withdrawalRisk.note}</p>
-                </td>
+                {[drugA, drugB, drugC].map((d, i) => (
+                  <td key={i} className="p-3.5 border-l border-neutral-200">
+                    <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(d.withdrawalRisk.level)}`}>
+                      {d.withdrawalRisk.level}
+                    </span>
+                    <p className="text-[11px] text-neutral-600 leading-tight">{d.withdrawalRisk.note}</p>
+                  </td>
+                ))}
               </tr>
 
-              {/* Tapering schedule advice */}
               <tr>
                 <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
                   <Activity className="w-4 h-4 text-neutral-700" />
-                  <span>Güvenli Doz Azaltma (Taper)</span>
+                  <span>Azaltım (Taper) Yaklaşımı</span>
                 </td>
-                <td className="p-3.5 border-l border-neutral-200 font-mono text-[11px] text-neutral-800 bg-neutral-50/30">
-                  {drugA.taperingAdvice}
-                </td>
-                <td className="p-3.5 border-l border-neutral-200 font-mono text-[11px] text-neutral-800 bg-neutral-50/30">
-                  {drugB.taperingAdvice}
-                </td>
-                <td className="p-3.5 border-l border-neutral-200 font-mono text-[11px] text-neutral-800 bg-neutral-50/30">
-                  {drugC.taperingAdvice}
-                </td>
+                {[drugA, drugB, drugC].map((d, i) => (
+                  <td key={i} className="p-3.5 border-l border-neutral-200 text-[11px] text-neutral-800 bg-neutral-50/30 leading-relaxed">
+                    {d.taperingNote}
+                  </td>
+                ))}
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      {/* Hiperbolik Tapering & Lancet Psychiatry Rehberi */}
+      {/* Hyperbolic Tapering Principles */}
       <div className="p-5 bg-white border border-neutral-200 rounded-xl space-y-3 shadow-xs">
         <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase text-neutral-900">
           <Info className="w-4 h-4 text-neutral-800" />
-          <span>Altın Standart: Horowitz & Taylor Hiperbolik Doz Düşürme İlkesi (Lancet Psychiatry 2019)</span>
+          <span>Hiperbolik Doz Azaltma Kavramı (Horowitz &amp; Taylor, Lancet Psychiatry 2019 · NICE NG222)</span>
         </div>
         <p className="text-xs text-neutral-700 leading-relaxed">
-          Beyindeki serotonin taşıyıcısı (SERT) doluluk eğrisi lineer değil hiperboliktir. 
-          Örneğin 20 mg Essitalopram'dan 10 mg'a inildiğinde reseptör doluluğu yalnızca %80'den %70'e düşerken; 
-          5 mg'dan 0 mg'a inildiğinde reseptör doluluğu aniden %60'tan %0'a çakılır! 
-          Bu nedenle hastaların "ilaç bırakırken en çok son miligramlarda sarsılması" farmakolojik bir gerçektir.
+          PET görüntüleme çalışmaları, SSRI&apos;larda serotonin taşıyıcısı (SERT) doluluk eğrisinin doğrusal değil hiperbolik olduğunu göstermiştir: düşük dozlarda küçük miligram değişiklikleri doluluk oranında daha büyük düşüşlere yol açabilir. Bu nedenle tek tip sabit haftalık takvim yerine, hastanın kullanım süresi ve kesilme belirtilerine göre oransal ve aşamalı azaltım yaklaşımları önerilmektedir.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
           <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg">
-            <strong className="text-neutral-900 block mb-1">1. %10 Kuralı:</strong>
-            Her doz düşüşü, ilacın başlangıç dozunun değil; o anki mevcut dozun %10-25'i kadar olmalıdır.
+            <strong className="text-neutral-900 block mb-1">1. Oransal Adımlar:</strong>
+            Azaltım miktarı genellikle başlangıç dozunun değil, o anki mevcut dozun belirli bir oranı (%10–25 vb.) üzerinden bireyselleştirilir.
           </div>
           <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg">
-            <strong className="text-neutral-900 block mb-1">2. 2-4 Hafta Bekleme:</strong>
-            Her doz azaltımından sonra beynin yeni reseptör dengesine uyum sağlaması için en az 2 ila 4 hafta beklenmelidir.
+            <strong className="text-neutral-900 block mb-1">2. Klinik İzlem Aralığı:</strong>
+            Her basamakta uyum ve belirtiler gözlenmeli; kesilme bulgusu belirginse adım aralığı uzatılmalı veya doz geçici olarak sabitlenmelidir.
           </div>
           <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg">
-            <strong className="text-neutral-900 block mb-1">3. FINISH Sendromu:</strong>
-            Grip benzeri his, elektrik çarpması (brain zaps), bulantı veya ağlama krizleri nüks değil kesilme sendromudur; doz geçici olarak bir önceki basamağa yükseltilmelidir.
+            <strong className="text-neutral-900 block mb-1">3. Kesilme vs Nüks Ayrımı:</strong>
+            Kesilme belirtileri sıklıkla doz düşüşünden sonraki günlerde hızlı başlar (baş dönmesi, elektrik çarpması hissi, uyku bozukluğu); hızlı tanı ve hekim değerlendirmesi gerektirir.
           </div>
         </div>
       </div>

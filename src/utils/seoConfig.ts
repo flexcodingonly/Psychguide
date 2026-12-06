@@ -479,8 +479,8 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
 
     if (route.targetId === 'belirtiler' || route.targetId === 'yaygin-sikayetler') {
       return {
-        title: 'Yaygın Şikayetler & Durumlar (Mani, Psikoz, Halüsinasyon Nedir?) | PSİKİYATRİ',
-        description: 'Ailelerin sık aradığı psikiyatri kavramları: Mani nedir, psikoz nedir, halüsinasyon, hezeyan, panik atak, hipomani, anhedoni ve deliryum.',
+        title: `Belirtiler & Psikiyatri A–Z (${COMMON_SYMPTOMS_DATA.length} Kavram) | PSİKİYATRİ`,
+        description: 'Mani nedir, psikoz nedir, halüsinasyon, hezeyan, katatoni, dissosiyasyon ve sık aranan tüm psikiyatri kavramları için kanıta dayalı Türkçe ansiklopedi.',
         canonicalUrl,
         ogType: 'article'
       };
@@ -649,7 +649,17 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (draftDisorderTitles[key]) {
       return {
         title: `${draftDisorderTitles[key]} | Hepimiz İçin Psikiyatri | PSİKİYATRİ`,
-        description: `${draftDisorderTitles[key]} rehberi henüz düzenleniyor.`,
+        description: `${draftDisorderTitles[key]} hasta ve aile bilgilendirme rehberi.`,
+        canonicalUrl,
+        ogType: 'article'
+      };
+    }
+
+    const clinicalMatch = DISORDERS_DATA.find(d => d.id.toLowerCase() === key);
+    if (clinicalMatch) {
+      return {
+        title: `${clinicalMatch.name} Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ`,
+        description: `${clinicalMatch.summary.slice(0, 155)}...`,
         canonicalUrl,
         ogType: 'article'
       };
@@ -751,7 +761,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     return {
       title: 'Psikiyatrik Tanılar & DSM-5-TR / ICD-11 Hastalık Rehberleri | PSİKİYATRİ',
-      description: '22 majör psikiyatrik bozukluğun tanı kriterleri, ayırıcı tanı tabloları ve kanıta dayalı birinci basamak tedavi algoritmaları.',
+      description: `${DISORDERS_DATA.length} psikiyatrik bozukluk ve klinik tablonun tanı kriterleri, ayırıcı tanı tabloları ve kanıta dayalı tedavi algoritmaları.`,
       canonicalUrl,
       ogType: 'website'
     };
@@ -772,7 +782,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     return {
       title: 'Tedaviler, Psikotrop İlaç Monografları & Algoritmalar | PSİKİYATRİ',
-      description: 'Psikotrop ilaç monografları, antidepresan ve antipsikotik rehberleri, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetim algoritmaları.',
+      description: `${MEDICATIONS_DATA.length} psikotrop ilaç monografı, psikoterapiler, nöromodülasyon (EKT/rTMS) ve yan etki yönetim algoritmaları.`,
       canonicalUrl,
       ogType: 'website'
     };

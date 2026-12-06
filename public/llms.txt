@@ -11,7 +11,7 @@
 
 ## Ana Bölümler
 - [Ana Sayfa](https://psikiyatri.io/): Hastalıklar, ilaç profilleri, hızlı arama ve portallara giriş.
-- [Yaygın Şikayetler & Durumlar](https://psikiyatri.io/bireysel/belirtiler): Mani nedir, psikoz nedir, halüsinasyon, hezeyan, hipomani, anhedoni, deliryum, katatoni, panik atak ve sık aranan kavramlar.
+- [Belirtiler & Psikiyatri A–Z (172 Kavram)](https://psikiyatri.io/bireysel/belirtiler): Mani nedir, psikoz nedir, halüsinasyon, hezeyan, katatoni, dissosiyasyon, Capgras/Cotard sendromları ve 14 kategoride sık aranan terimler.
 - [Hepimiz İçin Psikiyatri (Hasta & Aile Rehberi)](https://psikiyatri.io/bireysel): Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve aile yaklaşımı rehberleri.
 - [Sık Görülen Hastalıklar](https://psikiyatri.io/bireysel/hastaliklar): Anlaşılır belirti ve tedavi özetleri.
 - [50 Ruh Sağlığı Gerçeği](https://psikiyatri.io/bireysel/yaklasimlar-ve-bilgiler): Psikiyatri ve ilaçlar hakkında doğru bilinen yanlışlar.
@@ -22,8 +22,8 @@
 - [Hızlı Klinik Hesaplayıcılar](https://psikiyatri.io/klinik/tablolar): QTc (Bazett/Fridericia), Cockcroft-Gault CrCl, CYP450 etkileşimleri, eşdeğerlik tabloları.
 - [Klinik Değerlendirme & MSE Atlası](https://psikiyatri.io/klinik/degerlendirme): Ruhsal durum muayenesi ve SAFE-T intihar risk protokolü.
 - [41 Klinik Psikiyatri Ölçeği](https://psikiyatri.io/klinik/olcekler): PHQ-9, GAD-7, YMRS, HAM-D, PANSS, ASRS, Y-BOCS, BDI, SMMT ve otomatik puanlama.
-- [Psikiyatrik Tanılar (25 Hastalık)](https://psikiyatri.io/klinik/tanilar): DSM-5-TR tanı kriterleri, ayırıcı tanı ve tedavi algoritmaları.
-- [Psikotrop İlaç Monografları](https://psikiyatri.io/klinik/tedaviler): Antidepresanlar, antipsikotikler, duygudurum dengeleyiciler ve stimülanlar.
+- [Psikiyatrik Tanılar (76 Başlık)](https://psikiyatri.io/klinik/tanilar): 73 DSM-5-TR/ICD-11 tanısı ile postpartum psikoz, katatoni ve perinatal depresyon sendromları; ayırıcı tanı ve tedavi algoritmaları.
+- [Psikotrop İlaç Monografları (99 İlaç)](https://psikiyatri.io/klinik/tedaviler): Antidepresanlar, antipsikotikler (LAI depo formları dahil), benzodiazepinler, duygudurum dengeleyiciler, DEHB, demans, bağımlılık ve yan etki yönetimi.
 - [Acil Psikiyatri Protokolleri](https://psikiyatri.io/klinik/acil): Akut ajitasyon, katatoni, deliryum, NMS, serotonin sendromu, yoksunluk.
 - [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik): Ego savunmaları, aktarım, nesne ilişkileri ve psikanalitik okumalar.
 - [Deneysel 3D Psikiyatri Laboratuvarı](https://psikiyatri.io/deneysel): 10 adet etkileşimli 3D nörobiyoloji, farmakokinetik, beyin devreleri, uyku ve ilaç etkileşim simülasyonu.

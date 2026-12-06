@@ -56,7 +56,7 @@ export const PSYCHIATRIC_INTERVIEW_GUIDELINES: InterviewGuideline[] = [
       '"Ailenizde veya akrabalarınızda ruhsal tedavi gören veya canına kıyan oldu mu?"'
     ],
     clinicalPearls: [
-      'Unipolar depresyon tanısıyla gelen her hastada mutlaka geçmişte hipomani (aşırı konuşkanlık, artmış libido, hedefe yönelik aşırı aktivite) taranmalıdır; aksi halde başlanacak antidepresan manik kaymaya veya hızlı döngülülüğe yol açar.'
+      'Unipolar depresyon tanısıyla gelen her hastada mutlaka geçmişte hipomani (aşırı konuşkanlık, artmış libido, hedefe yönelik aşırı aktivite) taranmalıdır; aksi halde özellikle Bipolar I bozuklukta başlanacak antidepresan monoterapisi manik kayma veya hızlı döngülülük riskini artırabilir.'
     ]
   },
   {
@@ -115,7 +115,7 @@ export const ORGANIC_WORKUP_DATA: WorkupPanel[] = [
       { test: 'HIV Serolojisi (Anti-HIV)', rationale: 'HIV ilişkili nörokognitif bozukluk ve CNS oportunistik enfeksiyonları' }
     ],
     neuroimagingAndEeg: [
-      { modality: 'Kraniyal MRG (Kontrastsız & Kontrastlı)', indicationRule: 'İlk psikotik atakta KANITLANMIŞ STANDART: İntrakraniyal kitle, demiyelinizan plaklar veya temporal lob patolojilerini dışlamak için en az bir kez çekilmelidir.' },
+      { modality: 'Kraniyal MRG (Kontrastsız & Kontrastlı)', indicationRule: 'İlk psikotik atakta uluslararası kılavuz yaklaşımları farklılaşabilir: atipik/geç başlangıç, fokal nörolojik bulgu, kafa travması veya sekonder organik şüphe varlığında kitle, demiyelinizan plak veya temporal lob patolojisini dışlamak için güçlü biçimde önerilir; tipik genç olgularda rutin tarama kararı klinik değerlendirmeye göre verilir.' },
       { modality: 'Rutin ve Uyku Yoksunluklu EEG', indicationRule: 'Bilinçte dalgalanma, koku/tat varsanıları (uncinate fits) veya konfüzyon varsa epileptik aktiviteyi dışlamak için istenir.' }
     ]
   },
@@ -142,7 +142,7 @@ export const ORGANIC_WORKUP_DATA: WorkupPanel[] = [
     panelName: 'İlk Manik Atak (İlk Kez Ortaya Çıkan Bipolar Spektrum)',
     indication: 'Hayatında ilk kez aşırı enerjiklik, grandiyözite, uykusuzluk ve psikomotor hızlanma gösteren hasta (özellikle >40 yaş).',
     mandatoryTests: [
-      { test: 'İdrar Madde Paneli (Stimülanlar)', rationale: 'Metamfetamin, kokain, reçeteli amfetamin (Adderall/Ritalin kötüye kullanımı)' },
+      { test: 'İdrar Madde Paneli (Stimülanlar)', rationale: 'Metamfetamin, kokain, metilfenidat veya amfetamin türevi stimülanların yüksek doz/reçete dışı kullanımı' },
       { test: 'Tiroid Paneli (sT3, sT4, TSH)', rationale: 'Tirotoksikozun manik tabloyu taklit etmesi' },
       { test: 'İlaç Düzeyi Taraması', rationale: 'Kortikosteroid, INH (İzoniyazid) veya dopaminerjik ilaç kullanımı sorgulanması' }
     ],
@@ -150,7 +150,7 @@ export const ORGANIC_WORKUP_DATA: WorkupPanel[] = [
       { test: 'Otoimmün ve Vaskülit Taraması', rationale: 'Merkezi sinir sistemi vaskülitleri geç başlangıçlı mani ile prezente olabilir' }
     ],
     neuroimagingAndEeg: [
-      { modality: 'Kraniyal MRG', indicationRule: '40 yaş üzeri ilk manik atakta sağ hemisfer, frontal veya bazal ganglion lezyonlarını (sekonder mani) dışlamak için ZORUNLUDUR.' }
+      { modality: 'Kraniyal MRG', indicationRule: '40 yaş üzeri ilk manik atakta sağ hemisfer, frontal veya bazal ganglion lezyonlarını (sekonder mani) dışlamak için klinik olarak güçlü biçimde önerilir.' }
     ]
   }
 ];
@@ -171,7 +171,7 @@ export const SUICIDE_RISK_MATRIX: SuicideRiskAssessmentMatrix[] = [
       'Belirgin koruyucu faktörler var (çocuklar, inanç, geleceğe dair umut)',
       'İyi sosyal destek ağı ve işbirliği kurabilen hasta'
     ],
-    recommendedAction: 'Ayaktan yakın takip randevusu (3-7 gün içinde). Güvenlik planı (Stanley-Brown) oluşturulması. Kriz telefon numaralarının (112, 182) verilmesi. Sınırlı kutuyla ilaç reçetesi.',
+    recommendedAction: 'Ayaktan yakın takip randevusu (3-7 gün içinde). Güvenlik planı (Stanley-Brown) oluşturulması. Acil kriz hatlarının (112 Acil Yardım, hastane psikiyatri acil birimi) paylaşılması. Güvenlik dikkate alınarak sınırlı kutuyla ilaç reçetesi.',
     disposition: 'Ayaktan Poliklinik Takibi'
   },
   {
@@ -194,7 +194,7 @@ export const SUICIDE_RISK_MATRIX: SuicideRiskAssessmentMatrix[] = [
       'Psikotik belirtiler (özellikle kendine zarar vermesini emreden işitsel varsanılar)',
       'Sosyal desteğin tamamen yokluğu veya hastanın iletişimi reddetmesi'
     ],
-    recommendedAction: 'HASTA ASLA YALNIZ BIRAKILMAZ (tuvalete bile refakatsiz gidemez). Kesici delici aletler uzaklaştırılır. Psikiyatri kliniğine ACİL YATIŞ. Hasta reddederse TMK 432 gereği zorunlu yatış ve adli bildirim.',
+    recommendedAction: 'HASTA ASLA YALNIZ BIRAKILMAZ (tuvalete bile refakatsiz gidemez). Kesici delici aletler uzaklaştırılır. Psikiyatri kliniğine ACİL YATIŞ değerlendirmesi. Hasta reddederse acil güvenlik tedbirleri ile birlikte TMK 432 kapsamında ilgili yargı/vesayet makamına (Sulh Hukuk Mahkemesi) tıbbi bildirim süreci işletilir.',
     disposition: 'Acil Kapalı Psikiyatri Kliniğine Yatış'
   }
 ];

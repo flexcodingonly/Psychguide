@@ -43,8 +43,8 @@ export const PSYCHOTHERAPY_DATA: PsychotherapyItem[] = [
     ],
     durationAndStructure: 'Genellikle 12 - 20 seans (haftada 1 seans, 50 dakika). Yapılandırılmış, ev ödevi odaklı ve "şimdi ve burada" ilkesine dayalıdır.',
     clinicalPearls: [
-      'Hafif-orta şiddette depresyonda tek başına BDT, farmakoterapi kadar etkilidir ve nüks oranları ilaç kesilmesine kıyasla daha düşüktür.',
-      'Ağır psikotik veya melankolik depresyonda hasta biyolojik olarak bilişsel yeniden yapılandırmaya odaklanamaz; önce farmakoterapi ile nöroplastisite sağlanmalıdır.'
+      'Hafif-orta şiddette depresyonda yapılandırılmış BDT kanıta dayalı birinci basamak seçenekler arasındadır ve relaps önleyici etki gösterebilir.',
+      'Ağır psikotik veya melankolik depresyonda hasta bilişsel yeniden yapılandırmaya odaklanmakta güçlük çekebilir; öncelikle farmakoterapötik stabilizasyon sağlandıktan sonra psikoterapi entegre edilir.'
     ]
   },
   {
@@ -76,7 +76,7 @@ export const PSYCHOTHERAPY_DATA: PsychotherapyItem[] = [
     ],
     durationAndStructure: 'Kapsamlı DBT: Bireysel terapi (haftada 1) + DBT Beceri Eğitimi Grubu (haftada 2 saat) + Telefonla kriz koçluğu. En az 1 yıl sürer.',
     clinicalPearls: [
-      'Sınırda kişilikte intihar girişimlerini ve acil servis başvurularını %50\'den fazla azalttığı randomize kontrollü çalışmalarla kanıtlanmış tek altın standart psikoterapidir.'
+      'Sınırda kişilik bozukluğunda intihar girişimlerini ve acil başvuruları azalttığı randomize kontrollü çalışmalarla gösterilmiş güçlü kanıta dayalı terapilerden biridir (MBT ve TFP ile birlikte önde gelen yaklaşımlardandır).'
     ]
   },
   {
@@ -132,8 +132,8 @@ export const NEUROMODULATION_DATA: NeuromodulationProcedure[] = [
     ],
     mechanismOfAction: 'Genel anestezi altında kraniyuma uygulanan elektrik akımıyla jeneralize epileptik nöbet oluşturulması. BDNF ve nöroplastisite patlaması, nörotransmitter duyarlılığının sıfırlanması ve limbik devrelerin senkronizasyonu.',
     protocolAndDosing: 'Anestezi: Propofol/Etomidat + Kas gevşetici: Süksinilkolin (0.5-1 mg/kg). Elektrot yerleşimi: Unilateral (daha az hafıza yan etkisi) veya Bilateral (daha hızlı yanıt). Hedef nöbet süresi: Motor nöbet ≥20-25 sn, EEG nöbeti ≥30 sn. Haftada 2-3 seans, toplam 6-12 seans.',
-    efficacyRate: '%70 - 85 yanıt oranı (Psikiyatrideki en yüksek etkinlik oranına sahip tedavidir).',
-    adverseEffectsAndManagement: 'Post-iktal konfüzyon (saatler içinde geriler), anterograd ve retrograd amnezi (haftalar/aylar içinde büyük oranda toparlar), baş ağrısı ve kas ağrıları (parasetamol verilir).',
+    efficacyRate: 'Çalışma ve endikasyon alt grubuna göre değişmekle birlikte ağır depresyon/katatoni olgularında yüksek yanıt oranları (çoğu seride ~%60-80+) bildirilen güçlü bir girişimsel tedavidir.',
+    adverseEffectsAndManagement: 'Post-iktal konfüzyon (saatler içinde geriler), anterograd ve retrograd amnezi (haftalar/aylar içinde büyük oranda toparlamakla birlikte nadiren kalıcı otobiyografik bellek boşlukları görülebilir), baş ağrısı ve kas ağrıları (parasetamol verilir).',
     contraindications: [
       'Mutlak kontrendikasyon YOKTUR.',
       'Rölatif yüksek riskler: İntrakraniyal kitle ve artmış KİBAS (fıtıklaşma riski), yakın zamanda geçirilmiş MI (<3 ay), serebral anevrizma, kontrolsüz feokromositoma.'
@@ -149,7 +149,7 @@ export const NEUROMODULATION_DATA: NeuromodulationProcedure[] = [
     ],
     mechanismOfAction: 'Zamanla değişen güçlü manyetik alan darbeleri (1.5 - 3 Tesla) ile kortekste elektriksel akım indüklenmesi. Sol DLPFC (Dorsolateral Prefrontal Korteks) 10-20 Hz ile uyarılır (hipoaktiviteyi düzeltir); Sağ DLPFC 1 Hz ile inhibe edilir.',
     protocolAndDosing: 'Anestezi GEREKMEZ, hasta uyanıktır. Seans süresi: Klasik protokolde 20-37 dakika; modern iTBS (intermittent theta-burst) protokolünde sadece 3 dakika! Haftada 5 gün, 4-6 hafta boyunca (toplam 20-30 seans).',
-    efficacyRate: '%50 - 60 klinik yanıt, %30 - 35 tam remisyon.',
+    efficacyRate: 'Çalışmalara göre değişmekle birlikte TRD olgularında yaklaşık %40-55 klinik yanıt ve %25-35 remisyon oranları bildirilmektedir.',
     adverseEffectsAndManagement: 'Kafa derisinde uygulama yerinde geçici batma/ağrı (%20-30), hafif gerilim tipi baş ağrısı. Nöbet tetikleme riski son derece nadirdir (<1/10.000).',
     contraindications: [
       'Baş/boyun bölgesinde ferromanyetik metal implantlar (koklear implant, anevrizma klipleri, mermi çekirdeği vb.). Dental dolgular engel değildir.',
@@ -161,11 +161,11 @@ export const NEUROMODULATION_DATA: NeuromodulationProcedure[] = [
     modality: 'Ketamin & Esketamin',
     keyIndications: [
       'Tedaviye Dirençli Depresyon (TRD)',
-      'Akut İntihar Düşüncesi veya Davranışı Olan Depresyon Hastaları (Acil antisuimodal etki)'
+      'Akut İntihar Düşüncesi veya Davranışı Olan Depresyon Hastaları (Hızlı klinik yanıt — endikasyon, ruhsat ve TİTCK/SGK geri ödeme durumu ülkeye göre değişiklik gösterir)'
     ],
-    mechanismOfAction: 'Non-kompetitif NMDA reseptör antagonizması. GABAerjik internöronların disinhibisyonu sonucu ani glutamat dalgası ve AMPA reseptör aktivasyonu; dakikalar/saatler içinde mTOR yolağını tetikleyerek yeni sinaptik bağlantılar oluşturur.',
-    protocolAndDosing: 'Spravato (Esketamin): 28 mg\'lık nazal cihazlar (56 mg veya 84 mg doz). Uygulama sonrası hasta klinikte EN AZ 2 SAAT tansiyon ve disosiasyon takibinde tutulmalıdır. İlk 4 hafta: Haftada 2 gün; 5-8. haftalar: Haftada 1 gün; ardından 2 haftada bir idame.',
-    efficacyRate: 'Uygulamadan 4 ila 24 saat sonra hızla başlayan antidepresan yanıt (%60-70).',
+    mechanismOfAction: 'Non-kompetitif NMDA reseptör antagonizması. GABAerjik internöronların disinhibisyonu sonucu glutamat dalgası ve AMPA reseptör aktivasyonu; mTOR ilişkili sinaptik plastisite yolaklarını uyarır.',
+    protocolAndDosing: 'Spravato (Esketamin): 28 mg\'lık nazal cihazlar (56 mg veya 84 mg doz). Uygulama sonrası hasta klinikte EN AZ 2 SAAT tansiyon ve disosiasyon takibinde tutulmalıdır. İlk 4 hafta: Haftada 2 gün; 5-8. haftalar: Haftada 1 gün; ardından 2 haftada bir idame. Türkiye\'de güncel TİTCK ruhsat ve erişim durumu kontrol edilmelidir.',
+    efficacyRate: 'Uygulamadan saatler-gün içinde başlayabilen hızlı antidepresan etki bildirilmektedir (yanıt oranları hasta grubu ve eşlik eden tedaviye göre değişkendir).',
     adverseEffectsAndManagement: 'Geçici disosiasyon (kendini bedeninden ayrılmış hissetme - 60-90 dk içinde geçer), kan basıncında geçici yükselme (ortalama +15-20 mmHg), bulantı, baş dönmesi.',
     contraindications: [
       'Anevrizmal vasküler hastalık (torasik/abdominal aort anevrizması, intrakraniyal anevrizma)',
@@ -210,7 +210,7 @@ export const SIDE_EFFECT_MANAGEMENT_DATA: SideEffectManagement[] = [
     culpritDrugs: ['Yıllarca süren tipik ve atipik antipsikotik kullanımı (özellikle yaşlı kadın hastalar)'],
     clinicalPresentation: 'Ağız, dil ve dudaklarda istemsiz çiğneme, dudak şapırdatma, dil çıkarma (fly-catcher tongue), parmaklarda piyano çalma hareketleri. Uykuda kaybolur, stresle artar.',
     firstLineAction: 'Antipsikotik dozu KLOZAPİNe veya ketiapine çevrilmelidir. DİKKAT: Antikolinerjikler (Biperiden) tardif diskineziyi DAHA DA KÖTÜLEŞTİRİR!',
-    pharmacologicalAntidote: 'VMAT-2 İnhibitörleri: DEUTETRABENAZİN veya VALBENAZİN (FDA onaylı altın standart). Ulaşılamıyorsa Yüksek doz E Vitamini veya Ginkgo Biloba.'
+    pharmacologicalAntidote: 'VMAT-2 İnhibitörleri: DEUTETRABENAZİN veya VALBENAZİN (uluslararası kılavuzlarda kanıta dayalı ilk seçenekler; Türkiye\'de TİTCK ruhsat ve erişim durumu güncel olarak doğrulanmalıdır). E Vitamini veya Ginkgo Biloba gibi ek seçenekler için kanıt düzeyi sınırlıdır; öncelik neden olan ajanın revizyonudur.'
   },
   {
     syndrome: 'Hiperprolaktinemi & Galaktore / Amenore',

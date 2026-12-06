@@ -23,6 +23,7 @@ import {
   MSE_CASE_EXAMPLES_DATA, 
   MSE_RED_FLAGS_DATA
 } from '../data/mseData';
+import { copyToClipboard } from '../utils/clipboard';
 
 type MSETutorialTab = 'generator' | 'tension_points' | 'red_flags' | 'medicolegal' | 'case_examples' | 'glossary';
 
@@ -34,19 +35,8 @@ export const MSETool: React.FC = () => {
   const [glossarySearch, setGlossarySearch] = useState('');
   const [tensionSearch, setTensionSearch] = useState('');
 
-  // Store selected terms per category: { [groupId: string]: string[] }
-  const [selections, setSelections] = useState<Record<string, string[]>>({
-    consciousness_attention: ['Alert / Tam Uyanık / Çevresel farkındalık tam (Puan 0)'],
-    appearance: ['Görünür yaş kronolojik yaşla uyumlu / Genel beden durumu iyi (Puan 0)', 'Göz teması doğal ve sürdürülebilir (Puan 0)'],
-    psychomotor_catatonia: ['Psikomotor aktivite olağan / Doğal devinim (Puan 0)'],
-    speech_language: ['Doğal hız, miktar, ses tonu ve akıcılıkta (Puan 0)'],
-    mood_affect: ['Duygudurum Ötimik (Dengeli / Olağan) (Puan 0)', 'Duygulanım: Tam Aralık ve Reaktif (Puan 0)'],
-    thought_process: ['Lineer ve Hedefe Yönelik (Goal-directed) (Puan 0)'],
-    thought_content_delusions: ['Sanrısal içerik saptanmadı / Gerçeklik testi tam (Puan 0)'],
-    perception: ['Algısal bozukluk tariflemiyor / İllüzyon-Varsanı yok (Puan 0)'],
-    cognition_neuropsychiatry: ['Yönelim 4 alanda tam (Kişi, Yer, Zaman, Durum) (Puan 0)', 'Anlık Kayıt Tam (3/3 Kelime) (Puan 0)'],
-    insight_judgment_legal: ['İçgörü Tam (Bilişsel ve Duygusal Kabul - Derece 6) (Puan 0)', 'Yargılama Sağlam (Gerçek Yaşam ve Hipotetik) (Puan 0)']
-  });
+  // Store selected terms per category: empty by default so unexamined domains are never falsely recorded as normal
+  const [selections, setSelections] = useState<Record<string, string[]>>({});
 
   const [customNote, setCustomNote] = useState<string>('');
   const [isCustomEdited, setIsCustomEdited] = useState<boolean>(false);
@@ -138,18 +128,15 @@ export const MSETool: React.FC = () => {
     const lines: string[] = [
       'RUHSAL DURUM MUAYENESİ (MENTAL STATUS EXAMINATION - MSE)',
       'Düzenlenme Tarihi: ' + new Date().toLocaleDateString('tr-TR') + ' ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
-      'Klinik Standart: Türk Psikiyatri Derneği, Sağlık Bakanlığı Demans Protokolü, DSM-5-TR, ICD-11',
+      'Referans Çerçevesi: DSM-5-TR, ICD-11, deskriptif psikopatoloji ve TPD/Sağlık Bakanlığı kavramsal özeti',
       'Derecelendirme Çıpası: 0 (Normal/Korunmuş), 1 (Hafif sapma), 2 (Belirgin sapma), 3 (Ağır/Acil sapma)',
       '--------------------------------------------------------------------------------'
     ];
 
-    let hasAnySelection = false;
-
     MSE_DATA.forEach(group => {
       const selected = selections[group.id] || [];
+      lines.push(`[${group.title.toUpperCase()}]`);
       if (selected.length > 0) {
-        hasAnySelection = true;
-        lines.push(`[${group.title.toUpperCase()}]`);
         selected.forEach(term => {
           const opt = group.options.find(o => o.term === term);
           lines.push(` • ${term}`);
@@ -157,30 +144,28 @@ export const MSETool: React.FC = () => {
             lines.push(`   Epikriz Cümlesi: "${opt.sampleSentence}"`);
           }
         });
-        lines.push('');
+      } else {
+        lines.push(' • Değerlendirilmedi / Kaydedilmedi');
       }
+      lines.push('');
     });
-
-    if (!hasAnySelection) {
-      lines.push('Herhangi bir kategori işaretlenmedi. Lütfen sol panelden klinik bulguları seçin.');
-    }
 
     lines.push('--------------------------------------------------------------------------------');
     lines.push('MEDİKOLEGAL & DİNAMİK FORMÜLASYON NOTU:');
-    lines.push('Klinik izlenim, risk boyutu, karar verme yeterliği ve TMK/TCK ilgili maddeleri bağlamında değerlendirilmiştir.');
-    lines.push('Kaynak: PSİKİYATRİ Klinik Başvuru Rehberi');
+    lines.push('Klinik izlenim, risk boyutu, karar verme yeterliği ve ilgili yasal düzenlemeler hekim değerlendirmesi çerçevesinde ele alınır; hukuki karar yetkisi ilgili yargı/idari mercilere aittir.');
+    lines.push('NOT: Taslak eğitim/dokümantasyon çıktısıdır; muayene bulgularının doğruluğu ve klinik/hukuki imza sorumluluğu değerlendirmeyi yapan hekime aittir.');
 
     return lines.join('\n');
   };
 
-  const handleCopyNote = () => {
-    navigator.clipboard.writeText(generateFormattedNote());
+  const handleCopyNote = async () => {
+    await copyToClipboard(generateFormattedNote());
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleCopyCase = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
+  const handleCopyCase = async (id: string, text: string) => {
+    await copyToClipboard(text);
     setCopiedCaseId(id);
     setTimeout(() => setCopiedCaseId(null), 2000);
   };
@@ -219,6 +204,9 @@ export const MSETool: React.FC = () => {
           </h1>
           <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 max-w-3xl leading-relaxed">
             Bilinç, görünüm, psikomotor, duygulanım, düşünce süreci/içeriği, algı, kognisyon, içgörü ve medikolegal yargılama parametreleri.
+          </p>
+          <p className="text-[11px] text-[#566A77] mt-1.5 max-w-3xl leading-relaxed">
+            Eğitim ve dokümantasyon taslağı aracıdır; işaretlenmeyen alanlar varsayılan olarak normal kabul edilmez, muayene bulgularının klinik ve hukuki sorumluluğu hekime aittir.
           </p>
         </div>
 
@@ -456,9 +444,9 @@ export const MSETool: React.FC = () => {
                   )}
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       const textToCopy = isCustomEdited ? customNote : generateFormattedNote();
-                      navigator.clipboard.writeText(textToCopy);
+                      await copyToClipboard(textToCopy);
                       setCopied(true);
                       setTimeout(() => setCopied(false), 2000);
                     }}

@@ -46,7 +46,7 @@ const MODALITY_META: Record<
     freqHz: 60,
     intensityPct: 100,
     targetName: 'Yaygın Kortikal–Limbik Senkronizasyon',
-    note: 'Dirençli ağır depresyon, katatoni ve akut intihar riskinde en hızlı ve en yüksek yanıt oranına sahip nöromodülasyon yöntemidir.'
+    note: 'Seçilmiş dirençli ağır depresyon, katatoni ve akut intihar riskinde en hızlı ve en yüksek yanıt oranları bildirilen nöromodülasyon yöntemlerindendir.'
   }
 };
 
@@ -77,7 +77,7 @@ const NARRATION_STEPS: NarrationStep[] = [
     title: '4. EKT: Küresel Nörotrofik Reset (BDNF)',
     subtitle: 'Katatoni ve Ağır Melankolide Hayat Kurtarıcı',
     body: 'Kısa genel anestezi altında uygulanan kontrollü elektriksel uyarı yaygın BDNF artışı ve nörokimyasal yeniden dengeleme başlatır.',
-    clinicalNote: 'Modern anestezi ve kas gevşetici sayesinde güvenlidir; gebelikte dahi ilk tercih acil seçeneklerdendir.'
+    clinicalNote: 'Modern anestezi ve kas gevşetici altında uygulanır; gebelikte ağır/hayatı tehdit eden klinik durumlarda psikiyatri, anestezi ve kadın-doğum (obstetri) multidisipliner eşgüdümüyle değerlendirilebilen önemli bir seçenektir.'
   }
 ];
 

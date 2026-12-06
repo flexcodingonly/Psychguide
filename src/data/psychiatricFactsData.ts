@@ -51,7 +51,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD Depresyon Sağaltım Kılavuzu',
     category: 'Depresyon',
-    implication: 'İyileşir iyileşmez ilacı kesmek nüks riskini 4 kat artırır. Koruyucu tedavi, beynin sinaptik dengesini kalıcılaştırır.'
+    implication: 'İyileşir iyileşmez ilacı kesmek nüks (tekrarlama) riskini belirgin şekilde artırır. Koruyucu tedavi, beynin sinaptik dengesini kalıcılaştırır.'
   },
   {
     id: 5,
@@ -127,23 +127,23 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   },
   {
     id: 12,
-    title: 'Lityum: İntiharı Bağımsız Azaltan Kanıtlanmış Ajan',
-    fact: 'Lityum, yalnızca maniyi ve depresyonu dengelemekle kalmaz; psikiyatride intihar riskini ve mortaliteyi bağımsız olarak azalttığı kanıtlanmış (Level 1A kanıt) yegane moleküllerden biridir.',
+    title: 'Lityum: İntiharı Bağımsız Azaltan Temel Ajan',
+    fact: 'Lityum, yalnızca maniyi ve depresyonu dengelemekle kalmaz; psikiyatride intihar davranışını ve mortaliteyi bağımsız olarak azaltmada en güçlü kanıt düzeyine sahip moleküllerden biridir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Practice Guideline for the Treatment of Patients With Bipolar Disorder',
     category: 'Bipolar',
-    implication: 'Lityum, bipolar bozukluğun uzun vadeli koruyucu tedavisinde uluslararası altın standarttır.'
+    implication: 'Lityum, bipolar bozukluğun uzun vadeli koruyucu tedavisinde uluslararası temel standartlardandır.'
   },
   {
     id: 13,
-    title: 'Bipolar Depresyonda Antidepresan Monoterapi Tehlikesi',
-    fact: 'TPD ve APA uzlaşı kararlarına göre, bipolar depresyonda tek başına antidepresan kullanılması mani atağını tetikleyebilir (manik kayma) ve hızlı döngülülüğe yol açabilir.',
+    title: 'Bipolar Depresyonda Antidepresan Monoterapi Riski',
+    fact: 'TPD ve APA uzlaşı kararlarına göre, özellikle Bipolar I depresyonunda tek başına antidepresan kullanılması mani atağını tetikleyebilir (manik kayma) ve hızlı döngülülük riskini artırabilir (Bipolar II\'de kılavuz yaklaşımları farklılaşabilse de dikkatli değerlendirme şarttır).',
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD İki Uçlu Bozukluk Kılavuzu',
     category: 'Bipolar',
-    implication: 'Bipolar hastalarında duygudurum dengeleyici (Lityum, Lamotrijin veya Ketiapin) tedavinin omurgasını oluşturur.'
+    implication: 'Bipolar bozuklukta duygudurum dengeleyici veya kanıtlı ikinci kuşak antipsikotikler tedavinin omurgasını oluşturur.'
   },
   {
     id: 14,
@@ -179,13 +179,13 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   // 17-24: ANKSİYETE, PANİK & OKB
   {
     id: 17,
-    title: 'Panik Atak Kalbi Durdurmaz, Felç Yapmaz',
-    fact: 'Panik atak anındaki çarpıntı ve hava açlığı, sempatik sinir sisteminin "savaş ya da kaç" mekanizmasının yanlış alarmıdır. APA klinik verilerine göre doğrudan kalp durmasına veya ölüme yol açmaz.',
+    title: 'Tanılı Panik Atak Kalbi Durdurmaz, Felç Yapmaz',
+    fact: 'Tanısı konulmuş panik atak anındaki çarpıntı ve hava açlığı, sempatik sinir sisteminin "savaş ya da kaç" mekanizmasının yanlış alarmıdır ve doğrudan kalp durmasına yol açmaz. İlk kez gelişen, göğüs ağrısı veya bayılmanın eşlik ettiği durumlarda organik/kardiyak dışlama şarttır.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Patient Guidance on Panic Disorder & Agoraphobia',
     category: 'Anksiyete & Panik',
-    implication: 'Atak anında bedeniniz tehlikede değildir; biyolojik alarm birkaç dakika içinde tepe noktasına ulaşıp kendiliğinden yatışır.'
+    implication: 'Tıbbi olarak değerlendirilmiş panik atakta biyolojik alarm dakikalar içinde tepe noktasına ulaşıp kendiliğinden yatışır.'
   },
   {
     id: 18,
@@ -245,7 +245,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Clinical Manual of Anxiety Disorders',
     category: 'Anksiyete & Panik',
-    implication: 'Panik anında derin nefes almaya çalışmak yerine nefes verme süresini uzatmak (örn. 4 saniye al, 7 saniye ver) bedeni sakinleştirir.'
+    implication: 'Panik anında derin veya zorlayıcı nefes çekmek yerine nefes verme süresini rahatça uzatmak (örn. 4 saniyede rahatça al, 6 saniyede yavaşça ver) bedeni sakinleştirmeye yardımcı olur.'
   },
   {
     id: 24,
@@ -292,22 +292,22 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 28,
     title: 'Dirençli Şizofrenide Altın Standart: Klozapin',
-    fact: 'İki farklı antipsikotik ilaca yanıt vermeyen dirençli tablolarda Klozapin, semptomları yatıştırmada, intiharı önlemede ve hastaneye yatışları düşürmede uluslararası kılavuzların tek kanıtlanmış ilacıdır.',
+    fact: 'İki farklı antipsikotik ilaca yeterli yanıt vermeyen dirençli tablolarda Klozapin, semptomları yatıştırmada, intiharı önlemede ve hastaneye yatışları düşürmede uluslararası kılavuzlarda en güçlü kanıt düzeyine sahip seçenektir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Clinical Guidelines & Cochrane Systematic Review on Clozapine',
     category: 'Psikoz & Şizofreni',
-    implication: 'Dirençli psikozda düzenli kan sayımı takibiyle uygulanan Klozapin hayat kurtarıcı bir seçenektir.'
+    implication: 'Dirençli psikozda düzenli hematolojik/ANC kan sayımı takibiyle uygulanan Klozapin hayat kurtarıcı bir seçenektir.'
   },
   {
     id: 29,
-    title: 'Uzun Etkili Depo Enjeksiyonlar Nüksü %60 Azaltır',
-    fact: 'Ayda bir veya 3 ayda bir yapılan uzun etkili antipsikotik enjeksiyonlar (LAI), her gün hap içme stresini ortadan kaldırır ve nüks/hastaneye yatış oranlarını %60\'a varan düzeyde düşürür.',
+    title: 'Uzun Etkili Depo Enjeksiyonlar Nüks Riskini Azaltır',
+    fact: 'Ayda bir veya daha uzun aralıklarla yapılan uzun etkili antipsikotik enjeksiyonlar (LAI), günlük hap alma güçlüğünü ortadan kaldırır; tedavi sürekliliğini güçlendirerek nüks ve hastaneye yatış riskini anlamlı ölçüde düşürür.',
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD Şizofreni Tedavi Kılavuzu',
     category: 'Psikoz & Şizofreni',
-    implication: 'Depo enjeksiyonlar ceza değildir; hastanın bağımsızlığını ve iyilik halini koruyan modern bir tedavi konforudur.'
+    implication: 'Depo enjeksiyonlar hastanın bağımsızlığını ve iyilik halini korumaya destek olan modern bir tedavi seçeneğidir.'
   },
   {
     id: 30,
@@ -368,7 +368,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 35,
     title: 'EKT (Elektrokonvülsif Terapi) Güvenli Tıbbi Bir İşlemdir',
-    fact: 'Sinema filmlerinin yarattığı korku mitlerinin aksine EKT; anestezi ve kas gevşetici altında, saniyeler süren kontrollü bir beyin stimülasyonudur ve ağır/tedaviye dirençli depresyonda %70-85 yanıt oranıyla en etkili biyolojik yöntemlerden biridir.',
+    fact: 'Sinema filmlerinin yarattığı korku mitlerinin aksine EKT; genel anestezi ve kas gevşetici altında uygulanan kontrollü bir tıbbi işlemdir ve ağır/tedaviye dirençli depresyon ile katatonide yüksek yanıt oranlarıyla en etkili biyolojik yöntemlerden biridir. Kısa süreli geçici bellek etkileri görülebilse de işlem yakından izlenir.',
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD Elektrokonvülsif Tedavi (EKT) Uygulama Rehberi',
@@ -430,11 +430,11 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   },
   {
     id: 41,
-    title: 'Benzodiazepin Bağımlılığı ve Ashton Yavaş Azaltma Kuralı',
-    fact: 'Yeşil reçeteli sakinleştiriciler uzun süre yüksek dozda kullanıldığında aniden kesilirse hayati tehlike arz eden yoksunluk nöbetleri gelişebilir; haftalık %10-25 kademeli azaltılmalıdır.',
+    title: 'Benzodiazepin Azaltma İlkeleri (ASAM 2025)',
+    fact: 'Yeşil reçeteli sakinleştiriciler uzun süre kullanıldığında aniden kesilirse hayati tehlike arz eden yoksunluk nöbetleri gelişebilir; 2025 ASAM Joint Clinical Practice Guideline uyarınca hız hastanın toleransına göre bireyselleştirilmeli, sıklıkla 2-4 haftada bir %5-10 gibi yavaş basamaklarla azaltılmalıdır.',
     org: 'APA',
-    orgName: 'American Psychiatric Association',
-    sourceDoc: 'APA Benzodiazepine Task Force Report & Withdrawal Protocols',
+    orgName: 'American Psychiatric Association & ASAM',
+    sourceDoc: 'APA Task Force & 2025 ASAM Joint Benzodiazepine Tapering Guideline',
     category: 'Bağımlılık',
     implication: 'Sakinleştirici ilaçlar asla aniden kesilmemeli, hekimle planlanarak basamak basamak azaltılmalıdır.'
   },
@@ -505,7 +505,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 48,
     title: 'Uyku Beynin Toksik Atıkları Temizlediği Süreçtir',
-    fact: 'Derin uyku sırasında beynin "Glimfatik Sistemi" aktive olur ve gün boyu biriken metabolik atıkları (beta-amiloid vb.) omurilik sıvısıyla dışarı yıkar. Kronik uykusuzluk psikiyatrik bozukluk riskini 3 kat artırır.',
+    fact: 'Derin uyku sırasında beynin "Glimfatik Sistemi" aktive olur ve metabolik atıkların temizlenmesine katılır. Kronik uykusuzluk, depresyon ve bipolar atak başta olmak üzere ruhsal bozukluk ve nüks riskini anlamlı ölçüde artırır.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Sleep Disorders Guidance & Neuroscience Updates',

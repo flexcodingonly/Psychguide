@@ -434,6 +434,10 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
           </div>
         )}
       </div>
+      {/* Section 18 Clinical Tables Safety Disclaimer */}
+      <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-4 text-xs text-[#4E616E] leading-relaxed">
+        <strong className="text-[#1B2A41] font-semibold">Klinik Kullanım &amp; Kısıtlılık Notu:</strong> Bu sayfadaki eşdeğerlik oranları, QTc kategorileri, CYP450 etkileşim matrisi ve renal/hepatik doz kuralları genel klinik referanstır. Benzodiazepin ve antipsikotik dönüşüm oranları literatür yöntemlerine göre değişebilir ve çapraz tolerans tam değildir. Reçeteleme ve doz değişikliği öncesinde güncel TİTCK KÜB/KT metinleri ve hasta özelinde laboratuvar/EKG bulguları hekim tarafından doğrulanmalıdır.
+      </div>
     </div>
   );
 };

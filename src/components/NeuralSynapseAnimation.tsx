@@ -81,7 +81,7 @@ export const NeuralSynapseAnimation: React.FC = () => {
             Nöral Bağlantı: Sinaps & İlaç Etki Mekanizması
           </h3>
           <p className="text-xs text-neutral-600 mt-0.5">
-            Beyindeki nöronlar birbirine fiziksel olarak dokunmaz. İletişim, sinaptik aralığa salınan biyokimyasal habercilerle gerçekleşir.
+            Eğitim amaçlı basitleştirilmiş kavramsal modeldir: depresyon yalnızca nörotransmitter düzeyine indirgenemez ve biyolojik yanıtlar bireyseldir.
           </p>
         </div>
 
@@ -264,15 +264,15 @@ export const NeuralSynapseAnimation: React.FC = () => {
             <div className="text-[9px] font-mono text-center text-neutral-500">
               {simState === 'treatment' ? (
                 <span className="text-[#C9D4E0] font-bold">
-                  ✓ İlaç molekülleri geri alımı durdurdu; sinaptik aralıkta bollaşan haberciler reseptörleri canlandırıyor.
+                  ✓ Simüle model: Geri alım blokajı sinaptik yoğunluğu artırır; klinik iyileşme ise haftalar içinde reseptör adaptasyonu ile gelişir.
                 </span>
               ) : simState === 'depression' ? (
                 <span className="text-amber-400">
-                  ⚠️ Kronik stres nedeniyle haberciler erkenden kayboluyor, alıcı hücreye yeterli sinyal ulaşamıyor.
+                  ⚠️ Basitleştirilmiş model: Stres ve nörobiyolojik faktörler sinaptik sinyal iletimini ve plastisiteyi etkileyebilir.
                 </span>
               ) : (
                 <span className="text-neutral-400">
-                  ○ Haberciler karşı nöron reseptörlerine bağlanarak elektriksel sinyali pürüzsüz iletiyor.
+                  ○ Fizyolojik denge modeli: Haberciler reseptörlerle etkileşip kontrollü biçimde geri alınır.
                 </span>
               )}
             </div>
@@ -339,10 +339,10 @@ export const NeuralSynapseAnimation: React.FC = () => {
         {/* Why medications take 2-4 weeks callout */}
         <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg text-neutral-700 space-y-1">
           <span className="font-mono text-[10px] font-bold text-neutral-900 uppercase tracking-wider block">
-            💡 "Neden İlaçlar İlk Günden İyi Etmez, 2-4 Hafta Sürer?" (Nöroplastisite Gerçeği):
+            💡 "Neden Antidepresan Etkisi Genellikle 2–6 Haftada Belirginleşir?" (Kavramsal Nöroplastisite Modeli):
           </span>
           <p className="text-[11px] text-neutral-600 leading-relaxed font-sans">
-            Antidepresanlar sinapstaki geri alım pompalarını ilk günden itibaren bloke etse de, klinik iyileşme için post-sinaptik reseptörlerin yeniden duyarlılaşması (down-regulation) ve beyinde yeni nöronal bağlantıların filizlenmesini sağlayan <strong>BDNF (Beyin Türevli Nörotrofik Faktör)</strong> genlerinin uyarılması gerekir. Bu biyolojik onarım süreci ortalama 2 ila 4 hafta alır.
+            Antidepresanlar geri alım pompalarını erken dönemde etkilese de klinik yanıtın belirginleşmesi; post-sinaptik reseptör duyarlılık adaptasyonları, gen ekspresyonu ve <strong>BDNF</strong> aracılı nöroplastisite süreçlerinin zamana yayılmasına bağlıdır. Yanıt süresi ve düzeyi hastaya göre değişir.
           </p>
         </div>
       </div>

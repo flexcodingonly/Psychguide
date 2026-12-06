@@ -5,46 +5,76 @@ export const PERSONALITY_SCALES: ClinicalScale[] = [
     id: 'borderline_best',
     code: 'BEST',
     name: 'Borderline Şiddet Değerlendirme Ölçeği (BEST)',
+    officialName: 'Borderline Evaluation of Severity Over Time (BEST)',
+    officialVersion: '15 Maddelik Öz-Bildirim Ölçeği (Alt Ölçek A: 8 madde 1–5, B: 4 madde 1–5, C: 3 madde 5–1; 12–72 Puan)',
+    officialItemCount: 15,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Borderline kişilik bozukluğu tanılı veya değerlendirilen erişkinler',
+    ageRange: '18+ yaş',
     category: 'Kişilik Ölçekleri',
-    targetCondition: 'Sınırda (Borderline) Kişilik Bozukluğu Belirti Şiddeti ve Takibi',
-    description: 'Duygusal dengesizlik, terk edilme korkusu, kendine zarar verme dürtüleri, öfke patlamaları ve boşluk hissini derecelendiren 15 maddelik haftalık izlem ve tanı ölçeği.',
-    timeframe: 'Son 7 gün boyunca',
+    targetCondition: 'Sınırda Kişilik Belirtilerinin Zaman İçindeki Değişimi',
+    description:
+      'Orijinal BEST 15 maddeden (3 alt ölçek: A Düşünce/Duygular, B Olumsuz Davranışlar, C Olumlu Davranışlar ters) ve 12–72 puan aralığından oluşur. Arayüzde yalnızca 6 özet madde yer aldığı ve 15 maddelik orijinal puanlama yapısı korunmadığı için puanlama devre dışıdır.',
+    timeframe: 'Son 7 gün (veya son 30 gün)',
+    turkishFormStatus: 'Kısmi/özet madde örneği (tam form değil)',
+    turkishValidationRef: 'BEST ölçeği Türkçe geçerlik-güvenirlik çalışması birincil hakemli makaleden doğrulanmalıdır.',
+    licenseNote: 'Pfohl B, Blum N, St. John D et al. (2009); tam 15 maddelik resmi form bulunmadığından puanlama kapalıdır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal BEST 15 maddelik 3 alt ölçekten (12–72 puan) oluşur; 6 madde üzerinden skor hesaplanması geçersizdir.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik madde (6/15) nedeniyle puanlama kapalıdır.',
+    safetyAlertMessage:
+      'Kendine zarar verme veya intihar düşüncesi varsa ölçek puanına bakılmaksızın derhal 112 Acil veya en yakın acil psikiyatri değerlendirmesi sağlanmalıdır.',
+    limitations: [
+      'BEST tanı koymaz; tanı konmuş olgularda psikoterapi sürecindeki haftalık şiddet değişimini izlemek için geliştirilmiştir.'
+    ],
     questions: [
-      { id: 1, text: 'Duygudurumunuz gün içinde veya günler arasında bir uçtan diğer uca şiddetle dalgalandı mı?', options: [{ label: '1: Hiç (0)', value: 0 }, { label: '2: Çok az (1)', value: 1 }, { label: '3: Orta derecede (2)', value: 2 }, { label: '4: Oldukça fazla (3)', value: 3 }, { label: '5: Aşırı derecede (4)', value: 4 }] },
-      { id: 2, text: 'Önem verdiğiniz birinin sizi terk edeceği veya bırakacağı korkusunu yoğun şekilde yaşadınız mı?', options: [{ label: '1: Hiç (0)', value: 0 }, { label: '2: Çok az (1)', value: 1 }, { label: '3: Orta (2)', value: 2 }, { label: '4: Oldukça fazla (3)', value: 3 }, { label: '5: Aşırı (4)', value: 4 }] },
-      { id: 3, text: 'İçinizde durdurulamaz bir öfke veya şiddetli öfke patlamaları hissettiniz mi?', options: [{ label: '1: Hiç (0)', value: 0 }, { label: '2: Çok az (1)', value: 1 }, { label: '3: Orta (2)', value: 2 }, { label: '4: Oldukça fazla (3)', value: 3 }, { label: '5: Aşırı (4)', value: 4 }] },
-      { id: 4, text: 'Kendinize zarar verme (kesme, yakma, aşırı doz alma) veya intihar düşünceleriniz oldu mu?', options: [{ label: '1: Hiç (0)', value: 0 }, { label: '2: Çok az (1)', value: 1 }, { label: '3: Orta (2)', value: 2 }, { label: '4: Oldukça fazla (3)', value: 3 }, { label: '5: Aşırı (4)', value: 4 }] },
-      { id: 5, text: 'İçinizde derin, acı veren bir boşluk ve anlamsızlık hissi oldu mu?', options: [{ label: '1: Hiç (0)', value: 0 }, { label: '2: Çok az (1)', value: 1 }, { label: '3: Orta (2)', value: 2 }, { label: '4: Oldukça fazla (3)', value: 3 }, { label: '5: Aşırı (4)', value: 4 }] },
-      { id: 6, text: 'İnsanları aniden göklere çıkarıp ardından en küçük hayal kırıklığında tamamen yerin dibine soktunuz mu (Yarma - Splitting)?', options: [{ label: '1: Hiç (0)', value: 0 }, { label: '2: Çok az (1)', value: 1 }, { label: '3: Orta (2)', value: 2 }, { label: '4: Oldukça fazla (3)', value: 3 }, { label: '5: Aşırı (4)', value: 4 }] }
+      { id: 1, text: '15 Maddelik Yapı: Alt Ölçek A (8 duygu/düşünce maddesi), Alt Ölçek B (4 olumsuz davranış maddesi), Alt Ölçek C (3 olumlu baş etme maddesi)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 5, severity: 'Normal / Minimal Borderline Özellik', actionAdvice: 'Klinik eşiğin altında duygusal dalgalanma.' },
-      { minScore: 6, maxScore: 12, severity: 'Hafif-Orta Düzey Duygusal Düzensizlik', actionAdvice: 'Duygu regülasyonunda zorluklar. Duygu odaklı farkındalık ve BDT teknikleri.' },
-      { minScore: 13, maxScore: 18, severity: 'Belirgin Sınırda Kişilik Tablosu', actionAdvice: 'Klinik Borderline Kişilik Bozukluğu. Diyalektik Davranış Terapisi (DBT) beceri eğitimi ve kriz planı oluşturulmalıdır.' },
-      { minScore: 19, maxScore: 24, severity: 'Ağır Akut Sınırda Kriz / Kendine Zarar Riski', actionAdvice: 'YÜKSEK ACİL RİSK: Kendine zarar verme ve özkıyım kriz protokolü devreye sokulmalı; duygudurum düzenleyici/antipsikotik desteği ve yakın izlem sağlanmalıdır.' }
+      { minScore: 12, maxScore: 72, severity: 'Orijinal 15 Maddelik BEST Referansı (Puan = 15 + A + B - C)', actionAdvice: 'Resmi 15 maddelik formda tedaviye yanıt ve değişim takibi uzman klinisyen tarafından değerlendirilir.' }
     ],
-    reference: 'Pfohl B, et al. Borderline Evaluation of Severity Over Time (BEST). 2009; Alkan S, et al. BEST Türkçe geçerlik: 2015.'
+    reference: 'Pfohl B, Blum N, St. John D, McCormick B, Allen J, Black DW. Reliability and validity of the Borderline Evaluation of Severity Over Time (BEST). J Pers Disord. 2009;23(3):281-293.',
+    references: [
+      'Pfohl B, et al. J Pers Disord. 2009;23(3):281-293. DOI: 10.1521/pedi.2009.23.3.281'
+    ]
   },
   {
     id: 'pid5',
     code: 'PID-5',
-    name: 'DSM-5 için Kişilik Envanteri (PID-5) — Boyutsal Model',
+    name: 'DSM-5 İçin Kişilik Envanteri (PID-5)',
+    officialName: 'The Personality Inventory for DSM-5 (PID-5)',
+    officialVersion: '220 Maddelik Tam Form / 100 Maddelik Kısa Form (PID-5-SF) / 25 Maddelik Kısa Tarama (PID-5-BF)',
+    officialItemCount: 220,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'DSM-5 Alternatif Model (AMPD) değerlendirilen erişkinler (11–17 yaş için ayrı form)',
+    ageRange: '18+ yaş',
     category: 'Kişilik Ölçekleri',
-    targetCondition: 'DSM-5 Boyutsal Kişilik Özellikleri (Olumsuz Duygulanım, Kopukluk, Antagonizma, Disinhibisyon, Psikotizm)',
-    description: 'DSM-5 Alternatif Kişilik Modeli Kriter B için geliştirilen, 5 üst alanda boyutsal kişilik patolojisini ve maladaptif kişilik örüntülerini ölçen uluslararası altın standart.',
-    timeframe: 'Genel yaşam özellikleri ve süreğen kişilik yapısı',
+    targetCondition: '5 Boyut ve 25 Maladaptif Kişilik Özelliği Faseti',
+    description:
+      'Orijinal PID-5 tam formu 220 madde (PID-5-BF kısa tarama ise 25 madde) içerir ve American Psychiatric Association (APA) telif haklarına tabidir. Arayüzde yalnızca 5 örnek madde yer aldığı için puanlama devre dışıdır.',
+    timeframe: 'Genel kişilik özellikleri',
+    turkishFormStatus: 'Telif/izin kısıtlı veya tam Türkçe form doğrulanmadı',
+    turkishValidationRef: 'PID-5 Türkçe geçerlik çalışmasının (Akın S ve ark. / Alkan ve ark.) birincil dergi yayını doğrulanmalıdır.',
+    licenseNote: 'American Psychiatric Association (APA) DSM-5 ölçek telif ve kullanım haklarına tabidir; 5 maddeden puanlama yapılamaz.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal PID-5 220 (kısa tarama formu 25) maddeden oluşur ve APA telif koruması altındadır; 5 örnek maddeden boyut puanı üretilemez.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Telif ve eksik madde (5/220) nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'PID-5 yalnızca DSM-5 Kriter B kişilik özelliklerini değerlendirir; kişilik bozukluğu tanısı için Kriter A (kişilik işlevsellik düzeyi) klinik görüşmesi şarttır.'
+    ],
     questions: [
-      { id: 1, subscale: 'Olumsuz Duygulanım', text: 'Sürekli bir şeylerden endişelenirim ve kendimi kötü hissetmeye yatkınım', options: [{ label: '0: Çok yanlış / Sık sık yanlış', value: 0 }, { label: '1: Bazen ya da biraz yanlış', value: 1 }, { label: '2: Bazen ya da biraz doğru', value: 2 }, { label: '3: Çok doğru / Sık sık doğru', value: 3 }] },
-      { id: 2, subscale: 'Kopukluk (Detachment)', text: 'İnsanlardan uzak durmayı ve yapayalnız kalmayı tercih ederim, sıcak bağ kurmaktan kaçınırım', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }] },
-      { id: 3, subscale: 'Antagonizma (Düşmanlık)', text: 'İstediğimi elde etmek için insanları manipüle etmekten veya yalan söylemekten çekinmem', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }] },
-      { id: 4, subscale: 'Disinhibisyon (Dürtüsellik)', text: 'Sonuçlarını hiç düşünmeden anlık heveslerimle hareket ederim ve kolayca sıkılırım', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }] },
-      { id: 5, subscale: 'Psikotizm (Sıra Dışılık)', text: 'İnsanların tuhaf ve mantıksız bulduğu düşüncelerim ve olağanüstü algısal yaşantılarım olur', options: [{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }] }
+      { id: 1, text: '5 Üst Boyut ve 25 Faset: Olumsuz Duygulanım, Kopukluk (Detachment), Antagonizma, Disinhibisyon, Psikotizm', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 3, severity: 'Normal / Düşük Kişilik Özelliği Patolojisi', actionAdvice: 'Kişilik boyutları dengelidir.' },
-      { minScore: 4, maxScore: 8, severity: 'Orta Düzey Boyutsal Kişilik Yatkınlığı', actionAdvice: 'Yükselen alana özgü (örn: Olumsuz Duygulanım veya Dürtüsellik) hedefe yönelik psikolojik müdahale.' },
-      { minScore: 9, maxScore: 15, severity: 'Yüksek Derecede Patolojik Kişilik Boyutları', actionAdvice: 'DSM-5 Alternatif Model Kişilik Bozukluğu tanısı için kuvvetli kriter B pozitifliği. Uzun soluklu yapılandırılmış kişilik terapisi endikedir.' }
+      { minScore: 0, maxScore: 3, severity: 'Orijinal PID-5 Referansı (Faset ve Boyut Ortalama Puanları 0.00–3.00)', actionAdvice: 'Resmi 220/100/25 maddelik APA formlarında boyutlar ortalama skorlarla değerlendirilir.' }
     ],
-    reference: 'Krueger RF, Derringer J, Markon KE, et al. Initial construction of a maladaptive personality trait model and inventory for DSM-5. J Pers Assess. 2012; Akın S, et al. PID-5 Türkçe geçerlik: 2017.'
+    reference: 'Krueger RF, Derringer J, Markon KE, Watson D, Skodol AE. Psychol Med. 2012;42(9):1879-1890.',
+    references: [
+      'Krueger RF, Derringer J, Markon KE, Watson D, Skodol AE. Psychol Med. 2012;42(9):1879-1890.'
+    ]
   }
 ];

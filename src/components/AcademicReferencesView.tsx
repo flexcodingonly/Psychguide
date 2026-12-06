@@ -10,6 +10,7 @@ import {
 import { ACADEMIC_REFERENCES_DATA } from '../data/referencesData';
 import { AcademicReference } from '../types';
 import { OfficialGuidelinesMatrix } from './OfficialGuidelinesMatrix';
+import { copyToClipboard } from '../utils/clipboard';
 
 export const AcademicReferencesView: React.FC = () => {
   const [viewMode, setViewMode] = useState<'guidelines_matrix' | 'textbooks'>('guidelines_matrix');
@@ -29,9 +30,9 @@ export const AcademicReferencesView: React.FC = () => {
     return matchesCategory && matchesSearch;
   });
 
-  const handleCopyCitation = (ref: AcademicReference) => {
-    const citation = `${ref.authors} (${ref.year}). ${ref.title}. ${ref.journalOrPublisher}. ${ref.doiOrLink || ''}`;
-    navigator.clipboard.writeText(citation);
+  const handleCopyCitation = async (ref: AcademicReference) => {
+    const citation = `${ref.authors} (${ref.year}). ${ref.title}. ${ref.journalOrPublisher}. ${ref.doiOrLink || ''}\nNot: Birincil yayın ve güncel revizyonlar resmi yayıncı/DOI bağlantısından doğrulanmalıdır.`;
+    await copyToClipboard(citation);
     setCopiedId(ref.id);
     setTimeout(() => setCopiedId(null), 2000);
   };
@@ -85,6 +86,10 @@ export const AcademicReferencesView: React.FC = () => {
       {/* View 2: Clean Academic Bibliography */}
       {viewMode === 'textbooks' && (
         <div className="space-y-6">
+          <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-4 py-3 text-xs text-[#3B4E5C] leading-relaxed">
+            <strong className="text-[#0F1C2E]">Akademik Kaynak Doğrulama Notu:</strong> Listelenen ders kitapları, kılavuzlar ve dönüm noktası çalışmalar birincil literatür özetleridir. Klinik uygulamada en güncel sürüm ve ulusal ruhsat/KÜB koşulları hekim tarafından ayrıca kontrol edilmelidir.
+          </div>
+
           {/* Filter and Search Bar */}
           <div className="bg-white p-4 border border-[#D5DEE7] flex flex-col sm:flex-row gap-3 items-center justify-between rounded-2xl">
             <div className="relative w-full sm:w-80">

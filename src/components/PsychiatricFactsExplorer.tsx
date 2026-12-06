@@ -14,6 +14,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { PSYCHIATRIC_FACTS_50, PsychiatricFact } from '../data/psychiatricFactsData';
+import { copyToClipboard } from '../utils/clipboard';
 
 export const PsychiatricFactsExplorer: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -64,9 +65,9 @@ export const PsychiatricFactsExplorer: React.FC = () => {
     setCurrentIndex((prev) => (prev - 1 + filteredFacts.length) % filteredFacts.length);
   };
 
-  const handleCopyFact = (fact: PsychiatricFact) => {
-    const text = `"${fact.title}"\n${fact.fact}\n\nKlinik Anlamı: ${fact.implication}\nKaynak: ${fact.sourceDoc} (${fact.org})\n[PSİKİYATRİ Kanıta Dayalı Klinik Portalı]`;
-    navigator.clipboard.writeText(text);
+  const handleCopyFact = async (fact: PsychiatricFact) => {
+    const text = `"${fact.title}"\n${fact.fact}\n\nKlinik Anlamı: ${fact.implication}\nKaynak: ${fact.sourceDoc} (${fact.org})\nNot: Eğitim ve bilgilendirme özetidir; tanı ve tedavi yerine geçmez.`;
+    await copyToClipboard(text);
     setCopiedId(fact.id);
     setTimeout(() => setCopiedId(null), 2500);
   };
@@ -342,7 +343,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
         <div className="space-y-3">
           <div className="flex items-center justify-between px-1 text-xs text-[#566A77]">
             <span>Listelenen Bilgi: {filteredFacts.length} / 50</span>
-            <span className="font-mono">Tüm kayıtlar WHO, TPD ve APA kılavuzlarından doğrulanmıştır.</span>
+            <span className="font-mono">WHO, TPD ve APA kılavuzlarından eğitim amaçlı özetlenmiştir.</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">

@@ -88,13 +88,16 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
 
     const text =
       `PSİKİYATRİ İlaç Monografı: ${med.genericName} (${med.drugClass})\n` +
-      `TR Ticari İsimler: ${med.brandNamesTR.join(', ')}\n` +
+      `TR Ticari İsimler (KÜB Teyitli Kullanılmalıdır): ${med.brandNamesTR.join(', ')}\n` +
       `Başlangıç Dozu: ${med.startingDose}\n` +
       `Hedef Terapötik Doz: ${med.targetDose}\n` +
       `Maksimum Doz: ${med.maxDose}\n` +
       `Yarılanma Ömrü: ${med.halfLife}\n` +
       `Laboratuvar / İzlem: ${med.monitoringLabs.join(' | ')}\n` +
-      `Kaynak: PSİKİYATRİ`;
+      (med.regulatoryNotes ? `Ruhsat/KÜB Notu: ${med.regulatoryNotes}\n` : '') +
+      (med.offLabelNotes && med.offLabelNotes.length > 0 ? `Endikasyon Dışı (Off-label) Notu: ${med.offLabelNotes.join(' ')}\n` : '') +
+      `Kaynaklar: ${med.references && med.references.length > 0 ? med.references.join('; ') : 'PSİKİYATRİ Klinik Referans'}\n` +
+      `Kısıtlılık & Uyarı: Dozlar genel referans aralığıdır; hasta bazında KÜB/KT doğrulaması ve hekim onayı gereklidir.`;
 
     await copyToClipboard(text);
     setCopiedId(med.id);
@@ -459,6 +462,55 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                   </div>
                 ))}
               </div>
+            </div>
+
+            {/* Regulatory, Formulations, Off-label & References */}
+            {(activeMed.formulationsTR || activeMed.regulatoryNotes || (activeMed.offLabelNotes && activeMed.offLabelNotes.length > 0) || (activeMed.references && activeMed.references.length > 0)) && (
+              <div className="space-y-3 pt-2 border-t border-[#D5DEE7]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {activeMed.formulationsTR && (
+                    <div className="p-4 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6] text-xs sm:text-[13px]">
+                      <span className="font-semibold text-[#1B2A41] block mb-1">Türkiye Formülasyon &amp; KÜB Doğrulama Notu</span>
+                      <span className="text-[#3B4E5C] leading-relaxed">{activeMed.formulationsTR}</span>
+                    </div>
+                  )}
+                  {activeMed.regulatoryNotes && (
+                    <div className="p-4 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6] text-xs sm:text-[13px]">
+                      <span className="font-semibold text-[#1B2A41] block mb-1">Ruhsat / Düzenleyici Kurum Farkları (TİTCK / EMA / FDA)</span>
+                      <span className="text-[#3B4E5C] leading-relaxed">{activeMed.regulatoryNotes}</span>
+                    </div>
+                  )}
+                </div>
+
+                {activeMed.offLabelNotes && activeMed.offLabelNotes.length > 0 && (
+                  <div className="p-4 rounded-xl border border-[#e2cf9e] bg-[#f6ecd6] text-xs sm:text-[13px] text-[#724e10]">
+                    <span className="font-bold block mb-1 uppercase font-mono text-[11px] tracking-wider">Endikasyon Dışı (Off-Label) Kullanım Notu</span>
+                    <ul className="list-disc list-inside space-y-1">
+                      {activeMed.offLabelNotes.map((note, idx) => (
+                        <li key={idx} className="leading-relaxed text-[#0F1C2E]">{note}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {activeMed.references && activeMed.references.length > 0 && (
+                  <div className="p-4 rounded-xl border border-[#D5DEE7] bg-white text-xs">
+                    <span className="font-bold text-[#1B2A41] uppercase font-mono text-[11px] tracking-wider block mb-1.5">Birincil Kaynaklar</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeMed.references.map((ref, idx) => (
+                        <span key={idx} className="px-2.5 py-1 rounded bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C]">
+                          {ref}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Section 18 Medication & Off-Label Safety Disclaimer */}
+            <div className="p-4 rounded-xl bg-[#E9EEF3]/70 border border-[#D5DEE7] text-xs text-[#3B4E5C] leading-relaxed">
+              <strong className="text-[#1B2A41] font-semibold">Klinik İlaç Güvenliği Uyarısı:</strong> Bu monografta yer alan dozlar genel referans aralığıdır; böbrek ve karaciğer fonksiyonları, yaş, gebelik-laktasyon ve eşzamanlı ilaç etkileşimlerine göre değişebilir. Reçeteleme öncesinde güncel TİTCK KÜB/KT metinleri ve hasta özelinde kontrendikasyonlar doğrulanmalıdır. Etiket dışı (off-label) başlıklar bilgilendirme amaçlıdır.
             </div>
           </div>
             </>

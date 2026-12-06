@@ -3,51 +3,85 @@ import { ClinicalScale } from '../../types';
 export const ADHD_MANIA_SCALES: ClinicalScale[] = [
   {
     id: 'asrs',
-    code: 'ASRS-v1.1',
-    name: 'Erişkin DEHB Öz-Bildirim Ölçeği (ASRS)',
+    code: 'ASRS-v1.1 (A)',
+    name: 'Erişkin DEHB Öz-Bildirim Ölçeği (ASRS-v1.1 — Bölüm A Tarama)',
+    officialName: 'WHO Adult ADHD Self-Report Scale (ASRS-v1.1) 6-Item Screener (Part A)',
+    officialVersion: 'DSÖ 6 Maddelik Bölüm A Tarama Formu (Tam 18 Maddelik ASRS\'nin Tarama Bölümü)',
+    officialItemCount: 6,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Erişkinlerde DEHB taraması',
+    ageRange: '18+ yaş',
     category: 'DEHB Ölçekleri',
-    targetCondition: 'Yetişkin Dikkat Eksikliği ve Hiperaktivite Bozukluğu Taraması',
-    description: 'Dünya Sağlık Örgütü (DSÖ) işbirliğiyle geliştirilen, yetişkinlerde dikkat dağınıklığı, erteleme ve motor huzursuzluğu tarayan standart ölçek.',
-    timeframe: 'Son 6 ay boyunca',
+    targetCondition: 'Erişkin DEHB Ön Taraması (Bölüm A)',
+    description:
+      'Dünya Sağlık Örgütü (DSÖ) işbirliğiyle geliştirilen ASRS-v1.1 ölçeğinin 6 maddelik resmi Bölüm A tarama formudur. Resmi puanlama toplam ham skorla DEĞİL, maddelere özgü gölgeli kutu eşik kuralıyla yapılır (Madde 1–3 için >=2 "Bazen", Madde 4–6 için >=3 "Sık sık"; en az 4 maddede eşik üstü yanıt pozitif taramadır).',
+    timeframe: 'Son 6 ay',
+    turkishFormStatus: 'Tam ve geçerli açık form',
+    turkishValidationRef: 'Doğan S, Öncü B, Varol Saraçoğlu G, Küçükgöncü S. Erişkin Dikkat Eksikliği Hiperaktivite Bozukluğu Kendi Bildirim Ölçeği (ASRS-v1.1): Türkçe formunun geçerlilik ve güvenilirliği. Anadolu Psikiyatri Dergisi. 2009;10(2):77-87.',
+    licenseNote: 'WHO / Kessler RC et al. (2005); kamuya açık resmi DSÖ tarama ölçeği olarak atıf yapılarak kullanılabilir. Not: 12 maddelik Bölüm B bu arayüze dahil değildir; yalnızca 6 maddelik Bölüm A tarama algoritması çalıştırılır.',
+    scoringEnabled: true,
+    validationStatus: 'active',
+    scoringMode: 'asrs_part_a',
+    missingItemRule: 'Resmi DSÖ Bölüm A gölgeli kutu kuralı için 6 maddenin tamamı yanıtlanmalıdır.',
+    limitations: [
+      'ASRS Bölüm A yalnızca ön tarama aracıdır; kesin DEHB tanısı koymaz.',
+      'Tanı için 12 yaş öncesi çocukluk çağı başlangıcının doğrulanması, birden fazla yaşam alanında işlev bozulması ve anksiyete, depresyon, bipolar bozukluk, uyku apnesi veya madde kullanımının dışlanması gerekir.',
+      '12 maddelik ASRS Bölüm B (ek belirti profili) bu ekranda yer almamaktadır.'
+    ],
     questions: [
-      { id: 1, text: 'Bir işin en zor kısımlarını bitirdikten sonra detayları tamamlamakta ne sıklıkla zorlanırsınız?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3)', value: 3 }, { label: 'Çok sık (4)', value: 4 }] },
-      { id: 2, text: 'Düzen gerektiren bir iş yaparken işleri sıraya koymakta ne sıklıkla zorlanırsınız?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3)', value: 3 }, { label: 'Çok sık (4)', value: 4 }] },
-      { id: 3, text: 'Randevularınızı veya yapmanız gereken şeyleri ne sıklıkla unutursunuz?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3)', value: 3 }, { label: 'Çok sık (4)', value: 4 }] },
-      { id: 4, text: 'Çok fazla düşünmeyi gerektiren bir işe başlamaktan ne sıklıkla kaçınır veya ertelersiniz?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3)', value: 3 }, { label: 'Çok sık (4)', value: 4 }] },
-      { id: 5, text: 'Uzun süre oturmanız gerektiğinde ellerinizi, ayaklarınızı kıpırdatmadan durmakta ne sıklıkla zorlanırsınız?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3)', value: 3 }, { label: 'Çok sık (4)', value: 4 }] },
-      { id: 6, text: 'Kendinizi bir motor tarafından sürülüyormuş gibi aşırı aktif ve bir şeyler yapmak zorunda ne sıklıkla hissedersiniz?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3)', value: 3 }, { label: 'Çok sık (4)', value: 4 }] }
+      { id: 1, subscale: 'Gölgeli Eşik: >= 2 (Bazen)', text: 'Üzerinde çalıştığınız bir projenin veya işin zor kısımlarını hallettikten sonra son ayrıntılarını tamamlamakta ne sıklıkla zorlanırsınız?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2) [Eşik]', value: 2 }, { label: 'Sık sık (3) [Eşik]', value: 3 }, { label: 'Çok sık (4) [Eşik]', value: 4 }] },
+      { id: 2, subscale: 'Gölgeli Eşik: >= 2 (Bazen)', text: 'Düzen gerektiren bir işi yaparken işleri sıraya koymakta ne sıklıkla zorlanırsınız?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2) [Eşik]', value: 2 }, { label: 'Sık sık (3) [Eşik]', value: 3 }, { label: 'Çok sık (4) [Eşik]', value: 4 }] },
+      { id: 3, subscale: 'Gölgeli Eşik: >= 2 (Bazen)', text: 'Randevularınızı veya yapmanız gereken yükümlülükleri ne sıklıkla hatırlamakta zorlanırsınız / unutursunuz?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2) [Eşik]', value: 2 }, { label: 'Sık sık (3) [Eşik]', value: 3 }, { label: 'Çok sık (4) [Eşik]', value: 4 }] },
+      { id: 4, subscale: 'Gölgeli Eşik: >= 3 (Sık sık)', text: 'Çok fazla düşünmeyi gerektiren bir işe başlamaktan ne sıklıkla kaçınır veya başlamayı ertelersiniz?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3) [Eşik]', value: 3 }, { label: 'Çok sık (4) [Eşik]', value: 4 }] },
+      { id: 5, subscale: 'Gölgeli Eşik: >= 3 (Sık sık)', text: 'Uzun süre oturmanız gerektiğinde ellerinizi veya ayaklarınızı kıpırdatmadan durmakta ne sıklıkla zorlanırsınız?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3) [Eşik]', value: 3 }, { label: 'Çok sık (4) [Eşik]', value: 4 }] },
+      { id: 6, subscale: 'Gölgeli Eşik: >= 3 (Sık sık)', text: 'Kendinizi bir motor tarafından sürülüyormuş gibi aşırı aktif ve sürekli bir şeyler yapmak zorunda ne sıklıkla hissedersiniz?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Nadiren (1)', value: 1 }, { label: 'Bazen (2)', value: 2 }, { label: 'Sık sık (3) [Eşik]', value: 3 }, { label: 'Çok sık (4) [Eşik]', value: 4 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 8, severity: 'Negatif Tarama / DEHB Olasılığı Düşük', actionAdvice: 'Yetişkin DEHB semptom eşiğinin altında.' },
-      { minScore: 9, maxScore: 13, severity: 'Sınırda Düzey', actionAdvice: 'Sınırda dikkat veya erteleme şikayetleri. Çocukluk çağı karneleri ve gelişim öyküsü taranmalıdır.' },
-      { minScore: 14, maxScore: 24, severity: 'Pozitif Tarama (Yüksek DEHB Tutarlılığı)', actionAdvice: 'Erişkin DEHB için güçlü klinik şüphe. DIVA-5 yapılandırılmış tanısal görüşmesi ve psikostimülan (Metilfenidat vb.) / Atomoksetin değerlendirmesi.' }
+      { minScore: 0, maxScore: 3, severity: 'Negatif Tarama (DSÖ Bölüm A: <4/6 Gölgeli Kutu)', actionAdvice: 'Resmi DSÖ ASRS-v1.1 Bölüm A tarama eşiğinin (<4 işaretli kutu) altındadır. Klinik şüphe sürüyorsa kapsamlı gelişim öyküsü hekimce alınmalıdır.' },
+      { minScore: 4, maxScore: 6, severity: 'Pozitif Tarama (DSÖ Bölüm A: >=4/6 Gölgeli Kutu — Erişkin DEHB İle Tutarlı Belirti Kümesi)', actionAdvice: 'Resmi DSÖ Bölüm A eşiği (>=4/6) pozitiftir. Tanısal doğrulama için 12 yaş öncesi başlangıç, işlevsellik ve ayırıcı tanıların (depresyon, anksiyete, uyku bozuklukları, bipolarite) değerlendirildiği uzman psikiyatrik görüşme (örn. DIVA-5) gerekir.' }
     ],
-    reference: 'Kessler RC, Adler L, Ames M, et al. The World Health Organization Adult ADHD Self-Report Scale (ASRS). Psychol Med. 2005; Doğan S, et al. Türkçe geçerlik: 2009.'
+    reference: 'Kessler RC, Adler L, Ames M, et al. Psychol Med. 2005;35(2):245-256; Doğan S, et al. Anadolu Psikiyatri Derg. 2009.',
+    references: [
+      'Kessler RC, Adler L, Ames M, et al. Psychol Med. 2005;35(2):245-256.',
+      'Doğan S, Öncü B, Varol Saraçoğlu G, Küçükgöncü S. Anadolu Psikiyatri Dergisi. 2009;10(2):77-87.'
+    ]
   },
   {
     id: 'ymrs',
     code: 'YMRS',
     name: 'Young Mani Derecelendirme Ölçeği (YMRS)',
+    officialName: 'Young Mania Rating Scale (YMRS)',
+    officialVersion: '11 Maddelik Klinisyen Ölçeği (0–60 Puan; Madde 5, 6, 8, 9 Çift Ağırlıklı 0–8)',
+    officialItemCount: 11,
+    administrationType: 'Klinisyen Derecelendirmeli',
+    targetPopulation: 'Mani / hipomani değerlendirilen hastalar',
+    ageRange: '18+ yaş',
     category: 'Mani Ölçekleri',
-    targetCondition: 'Bipolar Bozuklukta Manik / Hipomanik Epizot Şiddeti',
-    description: 'Yükselmiş duygudurum, artmış motor enerji, cinsel ilgi artışı, uyku gereksiniminde azalma, fikir uçuşması ve hezeyanları 11 maddede ölçen uluslararası altın standart.',
-    timeframe: 'Son 48 saatlik klinik durum ve görüşme anı',
+    targetCondition: 'Manik / Hipomanik Belirti Şiddeti',
+    description:
+      'Orijinal YMRS 11 maddeden oluşur ve 0–60 arası puanlanır (Madde 5 İrritabilite, 6 Konuşma, 8 Düşünce İçeriği, 9 Yıkıcı-Saldırgan Davranış 0–8 puanlıdır). Arayüzde yalnızca 8 madde yer aldığı ve 6. madde ağırlığı eksik olduğu için puanlama kapalıdır.',
+    timeframe: 'Son 48 saat ve görüşme anı',
+    turkishFormStatus: 'Kısmi/özet madde örneği (tam form değil)',
+    turkishValidationRef: 'Karadağ F, Oral T, Yalçın FA, Erten E. Young Mani Derecelendirme Ölçeğinin Türkiye\'de geçerlik ve güvenilirliği. Türk Psikiyatri Dergisi. 2002;13(2):107-114.',
+    licenseNote: 'Young RC et al. (1978); burada 8/11 madde ve hatalı ağırlıklandırma bulunduğundan skorlama devre dışıdır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal YMRS 11 maddeden (0–60 puan; 4 çift ağırlıklı madde) oluşur; burada 3 madde (Yıkıcı-Saldırgan Davranış, Dış Görünüm, İçgörü) eksiktir ve 6. madde 0–8 yerine 0–4 verilmiştir.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik madde (8/11) ve hatalı madde ağırlığı nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'Manik krizde güvenlik ve yatış kararı ölçek puanına göre değil klinik risk ve fonksiyon kaybına göre hekim tarafından verilir.'
+    ],
     questions: [
-      { id: 1, text: 'Yükselmiş Duygudurum: Neşeli, iyimser, uygunsuz kahkaha, öfori', options: [{ label: '0: Yok', value: 0 }, { label: '1: Hafif veya sorulduğunda iyimser', value: 1 }, { label: '2: Belirgin neşeli, şakacı, ortamla uyumsuz', value: 2 }, { label: '3: Aşırı yükselmiş, uygunsuz espriler', value: 3 }, { label: '4: Tam öforik mani hali', value: 4 }] },
-      { id: 2, text: 'Artmış Motor Enerji ve Aktivite: Aşırı canlılık, yerinde duramama, hedefe yönelik aşırı planlar', options: [{ label: '0: Normal aktivite', value: 0 }, { label: '1: Canlı, hareketli', value: 1 }, { label: '2: Aşırı enerjik, günde 18 saat durmaksızın koşturma', value: 2 }, { label: '3: Ajite, sakinleştirilemeyen motor huzursuzluk', value: 3 }, { label: '4: Tam motor eksitasyon, durdurulamaz', value: 4 }] },
-      { id: 3, text: 'Cinsel İlgi: Cinsel istekte, fantezilerde veya flörtöz davranışlarda artış', options: [{ label: '0: Normal', value: 0 }, { label: '1: Hafif artış', value: 1 }, { label: '2: Belirgin artış, cinsel konularda serbest konuşma', value: 2 }, { label: '3: Spontan cinsel teklifler veya cinsel taşkınlık', value: 3 }, { label: '4: Ağır hiperseksüalite, uygunsuz cinsel eylemler', value: 4 }] },
-      { id: 4, text: 'Uyku Gereksiniminde Azalma: Az uyumasına rağmen kendini dinç ve aşırı enerjik hissetme', options: [{ label: '0: Uyku gereksinimi normal', value: 0 }, { label: '1: Normalden 1 saat az uyuyor', value: 1 }, { label: '2: Normalden 2 saat az uyuyor', value: 2 }, { label: '3: Gecede 2-4 saat uyuyor ve hiç yorgun hissetmiyor', value: 3 }, { label: '4: Günlerdir hiç uyumuyor ve yorgunluk hissetmiyor', value: 4 }] },
-      { id: 5, text: 'İrritabilite / Sinirlilik (Çift Puanlı)', options: [{ label: '0: Yok', value: 0 }, { label: '2: Sorulduğunda gergin olduğunu söylüyor', value: 2 }, { label: '4: Görüşme sırasında belirgin terslenme, öfke parlamaları', value: 4 }, { label: '6: Sürekli kavgacı, personele ve hekime düşmanca tutum', value: 6 }, { label: '8: Şiddet eğilimi, eşyaları fırlatma, zapt edilememe', value: 8 }] },
-      { id: 6, text: 'Konuşma Miktarı ve Hızı: Basınçlı konuşma, söz kesilememe', options: [{ label: '0: Normal hız ve miktar', value: 0 }, { label: '1: Biraz konuşkan', value: 1 }, { label: '2: Sürekli ve yüksek sesle konuşuyor, araya girilebiliyor', value: 2 }, { label: '3: Basınçlı ve durdurulamaz konuşma (logorrhea)', value: 3 }, { label: '4: Kesintisiz bağırma, konuşmaktan boğazı tahriş olmuş', value: 4 }] },
-      { id: 7, text: 'Düşünce Bozukluğu / Fikir Uçuşması: Çağrışımlarda hızlanma, konudan konuya atlama', options: [{ label: '0: Normal düşünce akışı', value: 0 }, { label: '1: Çağrışımlar hızlı', value: 1 }, { label: '2: Konudan konuya atlıyor ama takip edilebiliyor', value: 2 }, { label: '3: Fikir uçuşması, kafiye yapma (klang çağrışım)', value: 3 }, { label: '4: Tam enkoherans, anlaşılamaz düşünce salatası', value: 4 }] },
-      { id: 8, text: 'Büyüklük (Grandiyözite) Fikirleri (Çift Puanlı)', options: [{ label: '0: Yok', value: 0 }, { label: '2: Kendine aşırı güven, olağanüstü projeler', value: 2 }, { label: '4: Gerçekçi olmayan zenginlik/güç iddiaları', value: 4 }, { label: '6: Paranoid/grandiyöz hezeyanlar (Peygamberlik, gizli ajanlık)', value: 6 }, { label: '8: Tam megalomanik psikoz', value: 8 }] }
+      { id: 1, text: '11 Madde Yapısı: Yükselmiş duygudurum, Motor enerji, Cinsel ilgi, Uyku, İrritabilite (0–8), Konuşma hız/miktar (0–8), Dil/düşünce bozukluğu, Düşünce içeriği (0–8), Yıkıcı/saldırgan davranış (0–8), Dış görünüm, İçgörü (0–60)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 12, severity: 'Ötimik / Hipomani Eşiği Altı', actionAdvice: 'Mani bulgusu yok veya tedaviyle ötimiye ulaşılmış.' },
-      { minScore: 13, maxScore: 19, severity: 'Hipomani / Hafif Manik Epizot', actionAdvice: 'Klinik hipomani. Duygudurum düzenleyici (Lityum/Valproat) dozu kontrol edilmeli; uyku acilen regüle edilmelidir.' },
-      { minScore: 20, maxScore: 29, severity: 'Orta Düzeyde Mani', actionAdvice: 'Akut manik dönem. Atipik antipsikotik (Olanzapin/Ketiapin/Aripiprazol) başlanması veya doz artırımı.' },
-      { minScore: 30, maxScore: 40, severity: 'Ağır / Psikotik Özellikli Mani', actionAdvice: 'KIRMIZI ALARM: Acil kapalı servis yatışı. Sedatif antipsikotik + IM destek; hasta ve çevresi için güvenlik tedbirleri şarttır.' }
+      { minScore: 0, maxScore: 60, severity: 'Orijinal 11 Maddelik YMRS Referansı (0–60 Puan)', actionAdvice: 'Tam 11 maddelik formda <=12 ötimi/remisyon eşiği ve >=20 klinik mani şiddeti referans olarak kullanılır.' }
     ],
-    reference: 'Young RC, Biggs JT, Ziegler VE, Meyer DA. A rating scale for mania: Reliability, validity and sensitivity. Br J Psychiatry. 1978; Karadağ F, et al. Türkçe geçerlik: 2002.'
+    reference: 'Young RC, Biggs JT, Ziegler VE, Meyer DA. Br J Psychiatry. 1978;133:429-435; Karadağ F, et al. Türk Psikiyatri Derg. 2002.',
+    references: [
+      'Young RC, Biggs JT, Ziegler VE, Meyer DA. Br J Psychiatry. 1978;133:429-435.',
+      'Karadağ F, Oral T, Yalçın FA, Erten E. Türk Psikiyatri Dergisi. 2002;13(2):107-114.'
+    ]
   }
 ];

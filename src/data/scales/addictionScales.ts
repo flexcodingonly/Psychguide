@@ -5,99 +5,161 @@ export const ADDICTION_SCALES: ClinicalScale[] = [
     id: 'audit',
     code: 'AUDIT',
     name: 'Alkol Kullanım Bozuklukları Tanıma Testi (AUDIT)',
+    officialName: 'Alcohol Use Disorders Identification Test (AUDIT)',
+    officialVersion: '10 Maddelik DSÖ Tarama Ölçeği (0–40 Puan; 1–8. Madde 0–4, 9–10. Madde 0/2/4)',
+    officialItemCount: 10,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Erişkin bireylerde tehlikeli ve zararlı alkol kullanım taraması',
+    ageRange: '18+ yaş',
     category: 'Bağımlılık Ölçekleri',
-    targetCondition: 'Tehlikeli ve Zararlı Alkol Kullanımı ile Bağımlılık Taraması',
-    description: 'Dünya Sağlık Örgütü (DSÖ) tarafından geliştirilen, alkol tüketim miktarı, bağımlılık belirtileri ve alkole bağlı sorunları ölçen 10 maddelik uluslararası standart anket.',
-    timeframe: 'Son 1 yıl boyunca',
+    targetCondition: 'Tehlikeli/Zararlı Alkol Kullanımı Taraması',
+    description:
+      'Orijinal DSÖ AUDIT ölçeği 10 maddeden (0–40 puan) oluşur. Arayüzde son 3 madde (hafıza kaybı/blackout, yaralanma ve çevre endişesi) yer almadığı için puanlama devre dışıdır.',
+    timeframe: 'Son 1 yıl',
+    turkishFormStatus: 'Kısmi/özet madde örneği (tam form değil)',
+    turkishValidationRef: 'Saatçioğlu Ö, Evren C, Çakmak D. Alkol Kullanım Bozuklukları Tanıma Testi (AUDIT)\'nin Türkçe geçerlik ve güvenirliği. Türkiye\'de Psikiyatri. 2002;4(2):107-113 (birincil yayın detayları doğrulanmalıdır).',
+    licenseNote: 'DSÖ açık erişimli aracıdır; ancak 7/10 eksik madde seti üzerinden kesme puanı hesaplamak geçersiz olduğundan puanlama kapalıdır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal AUDIT 10 maddeden (0–40 puan) oluşur; burada 7 madde yer aldığı için puanlama ve risk sınıflandırması devre dışıdır.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik madde (7/10) nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'Standart içki tanımı ülkelere göre gram alkol açısından farklılık gösterebilir (DSÖ genel referansı 10 g saf alkol; ABD NIAAA 14 g).',
+      'AUDIT tarama aracıdır; alkol yoksunluğu şiddetini ölçmez ve yoksunlukta tıbbi değerlendirme gerektirir.'
+    ],
     questions: [
-      { id: 1, text: 'Ne sıklıkla alkol içeren bir içki içersiniz?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Ayda 1 veya daha az (1)', value: 1 }, { label: 'Ayda 2-4 kez (2)', value: 2 }, { label: 'Haftada 2-3 kez (3)', value: 3 }, { label: 'Haftada 4 veya daha fazla (4)', value: 4 }] },
-      { id: 2, text: 'İçki içtiğiniz bir günde tipik olarak kaç kadeh/standart birim alkol alırsınız?', options: [{ label: '1 veya 2 (0)', value: 0 }, { label: '3 veya 4 (1)', value: 1 }, { label: '5 veya 6 (2)', value: 2 }, { label: '7-9 (3)', value: 3 }, { label: '10 veya daha fazla (4)', value: 4 }] },
-      { id: 3, text: 'Bir oturuşta 6 veya daha fazla standart içkiyi ne sıklıkla içersiniz (Binge drinking)?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Ayda birden az (1)', value: 1 }, { label: 'Her ay (2)', value: 2 }, { label: 'Her hafta (3)', value: 3 }, { label: 'Neredeyse her gün (4)', value: 4 }] },
-      { id: 4, text: 'İçmeye başladıktan sonra duramadığınızı ne sıklıkla fark ettiniz?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Ayda birden az (1)', value: 1 }, { label: 'Her ay (2)', value: 2 }, { label: 'Her hafta (3)', value: 3 }, { label: 'Neredeyse her gün (4)', value: 4 }] },
-      { id: 5, text: 'İçki yüzünden normalde yapmanız beklenen bir işi yapamadığınız oldu mu?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Ayda birden az (1)', value: 1 }, { label: 'Her ay (2)', value: 2 }, { label: 'Her hafta (3)', value: 3 }, { label: 'Neredeyse her gün (4)', value: 4 }] },
-      { id: 6, text: 'Ağır bir içki gecesinin ertesi sabahı kendinize gelebilmek için ilk iş içki içtiğiniz oldu mu?', options: [{ label: 'Hiçbir zaman (0)', value: 0 }, { label: 'Ayda birden az (1)', value: 1 }, { label: 'Her ay (2)', value: 2 }, { label: 'Her hafta (3)', value: 3 }, { label: 'Neredeyse her gün (4)', value: 4 }] },
-      { id: 7, text: 'İçkiniz yüzünden sizin veya bir başkasının yaralandığı oldu mu?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet, ama son 1 yılda değil (2)', value: 2 }, { label: 'Evet, son 1 yıl içinde (4)', value: 4 }] }
+      { id: 1, text: '10 Madde Yapısı: Tüketim (1–3. madde: sıklık, miktar, 6+ içki), Bağımlılık belirtileri (4–6. madde), Zarar/sorunlar (7–10. madde)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 7, severity: 'Düşük Riskli Alkol Tüketimi', actionAdvice: 'Güvenli sınırlar içinde tüketim veya abstinans.' },
-      { minScore: 8, maxScore: 15, severity: 'Tehlikeli ve Zararlı Düzeyde Alkol Kullanımı', actionAdvice: 'Kısa müdahale (Brief Intervention), alkolün zararları psiko-eğitimi ve motivasyonel görüşme.' },
-      { minScore: 16, maxScore: 19, severity: 'Zararlı Alkol Kullanımı / Yüksek Bağımlılık Riski', actionAdvice: 'AMATEM / Bağımlılık polikliniği sevki, karaciğer enzimleri (GGT, AST/ALT) takibi ve motivasyonel terapi.' },
-      { minScore: 20, maxScore: 28, severity: 'Ağır Alkol Bağımlılığı', actionAdvice: 'Tıbbi detoksifikasyon endikasyonu (yoksunluk nöbeti/delirium tremens riski). Akamprosat/Naltrekson idamesi.' }
+      { minScore: 0, maxScore: 40, severity: 'Orijinal 10 Maddelik AUDIT Referansı (0–40 Puan)', actionAdvice: 'Tam 10 maddelik DSÖ ölçeğinde 0–7 düşük risk, 8–15 tehlikeli kullanım, 16–19 zararlı kullanım, >=20 olası bağımlılık / ileri değerlendirme eşiği olarak kullanılır.' }
     ],
-    reference: 'Babor TF, et al. AUDIT: The Alcohol Use Disorders Identification Test: Guidelines for use in primary care. WHO; Saatcioğlu Ö, et al. Türkçe geçerlik: 2002.'
+    reference: 'Babor TF, Higgins-Biddle JC, Saunders JB, Monteiro MG. AUDIT: The Alcohol Use Disorders Identification Test. 2nd ed. WHO; 2001.',
+    references: [
+      'Babor TF, et al. WHO AUDIT Guidelines for Use in Primary Care. 2nd ed. World Health Organization; 2001.'
+    ]
   },
   {
     id: 'ciwa',
     code: 'CIWA-Ar',
     name: 'CIWA-Ar Alkol Yoksunluğu Değerlendirme Ölçeği',
+    officialName: 'Clinical Institute Withdrawal Assessment for Alcohol, Revised (CIWA-Ar)',
+    officialVersion: '10 Maddelik Klinisyen Gözlem + Hasta Bildirimi Ölçeği (0–67 Puan)',
+    officialItemCount: 10,
+    administrationType: 'Klinisyen Derecelendirmeli',
+    targetPopulation: 'Alkol yoksunluğu şüphesi olan hastalar',
+    ageRange: '18+ yaş',
     category: 'Bağımlılık Ölçekleri',
-    targetCondition: 'Akut Alkol Yoksunluk Şiddeti ve Semptom Tetiklemeli Benzodiazepin Tedavisi',
-    description: 'Bulantı, titreme, terleme, anksiyete, ajitasyon, dokunsal/işitsel/görsel halüsinasyonlar ve oryantasyonu derecelendiren acil servis protokolü.',
-    timeframe: 'Muayene anı (saatlik / 2 saatlik protokol)',
+    targetCondition: 'Akut Alkol Yoksunluk Şiddeti İzlemi',
+    description:
+      'Orijinal CIWA-Ar 10 maddeden (0–67 puan; ilk 9 madde 0–7 arası tüm tam sayılar, oryantasyon 0–4) oluşur. Arayüzde yalnızca 7 özet madde yer aldığı ve ara puanlar eksik olduğu için puanlama devre dışıdır.',
+    timeframe: 'Muayene anı (seri takip)',
+    turkishFormStatus: 'Kısmi/özet madde örneği (tam form değil)',
+    turkishValidationRef: 'CIWA-Ar Türkçe standardizasyonu/yayın referansı birincil kaynak üzerinden doğrulanmalıdır.',
+    licenseNote: 'Klinik pratikte yaygın kullanılan açık ölçektir; ancak 7/10 eksik madde ve eksik ara puanlarla semptom tetiklemeli benzodiazepin dozu hesaplamak klinik güvenlik riski taşıdığından puanlama kapatılmıştır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal CIWA-Ar 10 maddeden (0–67 puan) oluşur (işitsel/görsel halüsinasyon ve baş ağrısı eksik, ara puanlar eksik); otomatik benzodiazepin önerisi güvenlik riski nedeniyle kapatılmıştır.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik madde (7/10) ve klinik güvenlik kısıtı nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'CIWA-Ar hastanın sözel katılımına ve öz-bildirimine dayanır; deliryum, koma, ağır ajitasyon, dil bariyeri veya komorbid tıbbi akut hastalık durumunda güvenilir değildir ve kullanılmamalıdır (ASAM Alcohol Withdrawal Management Guideline).',
+      'ASAM kılavuzuna göre tam 10 maddelik CIWA-Ar\'da <=9 hafif/yok, 10–18 orta, >=19 şiddetli alkol yoksunluğu olarak sınıflandırılır.'
+    ],
     questions: [
-      { id: 1, text: 'Bulantı ve Kusma', options: [{ label: '0: Yok', value: 0 }, { label: '1: Hafif bulantı, kusma yok', value: 1 }, { label: '4: Aralıklı bulantı ve öğürme', value: 4 }, { label: '7: Sürekli şiddetli bulantı ve sık kusma', value: 7 }] },
-      { id: 2, text: 'Tremor (Kollar uzatıldığında el titremesi)', options: [{ label: '0: Yok', value: 0 }, { label: '1: Hissedilmeyen, parmak uçlarında hafif', value: 1 }, { label: '4: Kollar uzatıldığında orta şiddette', value: 4 }, { label: '7: Kollar bükülüyken bile şiddetli kaba tremor', value: 7 }] },
-      { id: 3, text: 'Paroksismal Terleme', options: [{ label: '0: Terleme yok', value: 0 }, { label: '1: Avuç içlerinde hafif nemlilik', value: 1 }, { label: '4: Alında belirgin boncuk boncuk ter', value: 4 }, { label: '7: Sırılsıklam terleme', value: 7 }] },
-      { id: 4, text: 'Anksiyete', options: [{ label: '0: Sakin', value: 0 }, { label: '1: Hafif kaygılı', value: 1 }, { label: '4: Belirgin kaygılı, tetikte', value: 4 }, { label: '7: Akut panik ve dehşet hali', value: 7 }] },
-      { id: 5, text: 'Ajitasyon / Motor Huzursuzluk', options: [{ label: '0: Normal aktivite', value: 0 }, { label: '1: Hafif huzursuz', value: 1 }, { label: '4: Yerinde duramıyor, sürekli kıpırdanıyor', value: 4 }, { label: '7: Sürekli gezinme, tutulamayan şiddetli eksitasyon', value: 7 }] },
-      { id: 6, text: 'Dokunsal Algı Bozuklukları (Kaşınma, batma, deride böcek yürümesi hissi)', options: [{ label: '0: Yok', value: 0 }, { label: '1: Çok hafif batma/yanma', value: 1 }, { label: '4: Ciltte böcek geziniyor hissi', value: 4 }, { label: '7: Sürekli dayanılmaz dokunsal halüsinasyonlar', value: 7 }] },
-      { id: 7, text: 'Oryantasyon ve Zihin Bulanıklığı', options: [{ label: '0: Tam oryante', value: 0 }, { label: '1: Tarihten emin değil', value: 1 }, { label: '2: Tarihi 2 günden fazla şaşırıyor', value: 2 }, { label: '3: Nerede olduğunu bilmiyor', value: 3 }, { label: '4: Kişi ve mekan oryantasyonu tamamen kayıp', value: 4 }] }
+      { id: 1, text: '10 Madde: Bulantı/kusma, tremor, paroksismal terleme, anksiyete, ajitasyon, dokunsal/işitsel/görsel algı bozuklukları, baş ağrısı/dolgunluk, oryantasyon (0–67 puan)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 9, severity: 'Hafif Yoksunluk', actionAdvice: 'Medikal sedasyon gerekmeyebilir. Destekleyici hidrasyon, Tiamin (B1 vitamini 100-250mg) ve yakın vital takibi.' },
-      { minScore: 10, maxScore: 15, severity: 'Orta Düzey Alkol Yoksunluğu', actionAdvice: 'Semptom Tetiklemeli Benzodiazepin (Örn: Diazepam 10-20 mg oral) verilmelidir. 1-2 saat sonra tekrar puanlayınız.' },
-      { minScore: 16, maxScore: 25, severity: 'Şiddetli Alkol Yoksunluğu', actionAdvice: 'Hastaneye yatış endikasyonu. Yüksek doz Diazepam protokolü; IV Tiamin, elektrolit ve aspirasyon önlemleri.' },
-      { minScore: 26, maxScore: 46, severity: 'İleri Derecede Kritik Yoksunluk (Delirium Tremens Riski)', actionAdvice: 'ACİL TIBBİ ALARM: Delirium Tremens ve yoksunluk nöbeti riski çok yüksek. Yoğun bakım takibi ve agresif IV benzodiazepin titrasyonu.' }
+      { minScore: 0, maxScore: 67, severity: 'Orijinal 10 Maddelik CIWA-Ar Referansı (0–67 Puan)', actionAdvice: 'ASAM kılavuzu uyarınca >=19 şiddetli yoksunluk, 10–18 orta yoksunluktur; tedavi kararı vitaller, nöbet/DT öyküsü ve yüz yüze acil/yataklı birim değerlendirmesi ile verilir.' }
     ],
-    reference: 'Sullivan JT, Sykora K, Schneiderman J, et al. Assessment of alcohol withdrawal: The revised CIWA-Ar. Br J Addict. 1989.'
+    reference: 'Sullivan JT, Sykora K, Schneiderman J, Naranjo CA, Sellers EM. Br J Addict. 1989;84(11):1353-1357; ASAM Clinical Practice Guideline on Alcohol Withdrawal Management.',
+    references: [
+      'Sullivan JT, et al. Br J Addict. 1989;84(11):1353-1357.',
+      'The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. J Addict Med. 2020;14(3S Suppl 1):1-72.'
+    ]
   },
   {
     id: 'dast10',
     code: 'DAST-10',
     name: 'Madde Kötüye Kullanımı Tarama Testi (DAST-10)',
+    officialName: 'Drug Abuse Screening Test (DAST-10)',
+    officialVersion: '10 Maddelik Evet/Hayır Öz-Bildirim Ölçeği (0–10 Puan)',
+    officialItemCount: 10,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Alkol dışı reçetesiz veya reçeteli ilaç/madde kötüye kullanımı taraması yapılan erişkinler',
+    ageRange: '18+ yaş',
     category: 'Bağımlılık Ölçekleri',
-    targetCondition: 'Yasadışı ve Reçeteli Madde Kullanım Bozukluğu Taranması (Alkol Hariç)',
-    description: 'Esrar, kokain, amfetamin, opioid veya reçeteli sedatiflerin kötüye kullanımına bağlı sonuçları ölçen 10 maddelik standart tarama ölçeği.',
-    timeframe: 'Son 12 ay boyunca',
+    targetCondition: 'Madde Kullanım Problemi Taraması',
+    description:
+      'Orijinal DAST-10 10 maddeden (0–10 puan) oluşur ve 3. madde ters puanlanır. Arayüzde yalnızca 8 madde yer aldığı ve 3. madde yönergesi/puanlaması orijinalle uyumsuz olduğu için puanlama devre dışıdır.',
+    timeframe: 'Son 12 ay',
+    turkishFormStatus: 'Kısmi/özet madde örneği (tam form değil)',
+    turkishValidationRef: 'Evren C, Ögel K, Demirci AC, Evren B, Yavuz BG, Bozkurt M. Psychometric properties of the Turkish version of the Drug Abuse Screening Test (DAST-10) in probationers / madde kullanıcıları (birincil yayın detayları doğrulanmalıdır).',
+    licenseNote: 'Skinner HA / CAMH telif ve kullanım koşullarına tabidir; 8/10 eksik madde nedeniyle puanlama kapatılmıştır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal DAST-10 10 maddeden oluşur (3. madde ters puanlıdır); burada 8 madde yer aldığı için puanlama kapalıdır.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik madde (8/10) nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'DAST-10 alkol ve tütünü kapsamaz; yalnızca diğer psikoaktif maddeleri ve reçeteli ilaçların kötüye kullanımını tarar.'
+    ],
     questions: [
-      { id: 1, text: 'Tıbbi nedenler dışında herhangi bir uyuşturucu/uyarıcı madde veya reçeteli ilaç kullandınız mı?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 2, text: 'Aynı anda birden fazla maddeyi kötüye kullandığınız oldu mu?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 3, text: 'Madde kullanmayı istediğiniz zaman durdurmakta her zaman zorlanır mısınız?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 4, text: 'Madde kullanımı nedeniyle hafıza kaybı veya kendinden geçme (blackout) yaşadınız mı?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 5, text: 'Madde kullanımınız yüzünden hiç suçluluk veya pişmanlık hissettiniz mi?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 6, text: 'Aileniz veya eşiniz madde kullanımınızdan şikayet etti mi?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 7, text: 'Madde elde etmek için yasadışı eylemlerde bulundunuz mu?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 8, text: 'Maddeyi kestiğinizde titreme, terleme, huzursuzluk gibi yoksunluk belirtileri yaşadınız mı?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] }
+      { id: 1, text: '10 Evet/Hayır Maddesi (Alkol dışı madde kullanımı, çoklu madde, bırakabilme [ters madde], blackout, suçluluk, aile şikayeti, ihmal/yasa dışı davranış, yoksunluk, tıbbi sorun)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 0, severity: 'Madde Kullanım Problemi Yok', actionAdvice: 'Madde kullanımı bildirilmedi.' },
-      { minScore: 1, maxScore: 2, severity: 'Düşük Düzey Madde Riski', actionAdvice: 'Kısa bilgilendirme ve riskli davranışlar psiko-eğitimi.' },
-      { minScore: 3, maxScore: 5, severity: 'Orta Düzey Madde Kötüye Kullanımı', actionAdvice: 'Klinik değerlendirme, toksikoloji idrar taraması ve motivasyonel görüşme.' },
-      { minScore: 6, maxScore: 8, severity: 'Ağır Madde Bağımlılığı', actionAdvice: 'Yoğun AMATEM yatarak veya ayaktan bağımlılık tedavi programı; ikame tedavi (Buprenorfin vb.) değerlendirilmesi.' }
+      { minScore: 0, maxScore: 10, severity: 'Orijinal 10 Maddelik DAST-10 Referansı (0–10 Puan)', actionAdvice: 'Tam 10 maddelik formda 0 bildirim yok, 1–2 düşük, 3–5 orta (ek değerlendirme), 6–8 ciddi, 9–10 ağır düzey olarak sınıflandırılır.' }
     ],
-    reference: 'Skinner HA. The Drug Abuse Screening Test. Addict Behav. 1982; Evren C, et al. DAST-10 Türkçe geçerlik: 2013.'
+    reference: 'Skinner HA. The Drug Abuse Screening Test. Addict Behav. 1982;7(4):363-371.',
+    references: [
+      'Skinner HA. Addict Behav. 1982;7(4):363-371.'
+    ]
   },
   {
     id: 'fnbt',
     code: 'FNBT',
     name: 'Fagerström Nikotin Bağımlılık Testi (FNBT)',
+    officialName: 'Fagerström Test for Nicotine Dependence (FTND / Fagerström Test for Cigarette Dependence)',
+    officialVersion: '6 Maddelik Tam Öz-Bildirim Ölçeği (0–10 Puan)',
+    officialItemCount: 6,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Sigara kullanan erişkin bireyler',
+    ageRange: '18+ yaş (tütün kullanımı olan bireyler)',
     category: 'Bağımlılık Ölçekleri',
-    targetCondition: 'Fiziksel Tütün / Nikotin Bağımlılık Şiddeti',
-    description: 'Sabah ilk sigarayı yakma süresi ve günlük sigara adedi üzerinden biyolojik nikotin bağımlılığını derecelendiren 6 maddelik standart ölçek.',
-    timeframe: 'Mevcut günlük sigara içme alışkanlığı',
+    targetCondition: 'Fiziksel Nikotin / Sigara Bağımlılığı Düzeyi',
+    description:
+      'Günün ilk sigarasını yakma süresi ve günlük sigara miktarı ağırlıklı olmak üzere sigaraya bağlı fiziksel bağımlılık düzeyini 6 maddede (0–10 puan) ölçen tam ve geçerli açık ölçek formudur.',
+    timeframe: 'Mevcut günlük sigara kullanım alışkanlığı',
+    turkishFormStatus: 'Tam ve geçerli açık form',
+    turkishValidationRef: 'Uysal MA, Kadakal F, Karşıdağ C, Bayram NG, Uysal O, Yılmaz V. Fagerstrom test for nicotine dependence: reliability in a Turkish sample and factor analysis. Tuberk Toraks. 2004;52(2):115-121.',
+    licenseNote: 'Heatherton et al. (1991) / Fagerström KO; klinik ve akademik değerlendirmede açık atıfla serbestçe kullanılabilir.',
+    scoringEnabled: true,
+    validationStatus: 'active',
+    scoringMode: 'sum',
+    missingItemRule: 'Toplam puan ve bağımlılık düzeyi için 6 maddenin tamamı yanıtlanmalıdır.',
+    limitations: [
+      'Sadece konvansiyonel sigara kullanımına göre geliştirilmiştir; elektronik sigara/ısıtılmış tütün veya nargile için doğrudan doğrulanmamıştır.',
+      'Farmakolojik sigara bırakma tedavisi (nikotin replasmanı, vareniklin, bupropion) kontrendikasyonlar ve tıbbi öykü değerlendirilerek hekim tarafından düzenlenir.'
+    ],
     questions: [
-      { id: 1, text: 'Günün ilk sigarasını uyandıktan ne kadar sonra içersiniz (En kritik belirleyici!)?', options: [{ label: '60 dakikadan sonra (0)', value: 0 }, { label: '31-60 dakika içinde (1)', value: 1 }, { label: '6-30 dakika içinde (2)', value: 2 }, { label: 'İlk 5 dakika içinde (3)', value: 3 }] },
-      { id: 2, text: 'Sigara içmenin yasak olduğu yerlerde (hastane, sinema, uçak vb.) zorlanır mısınız?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 3, text: 'Vazgeçmekte en çok zorlandığınız sigara hangisidir?', options: [{ label: 'Diğer herhangi biri (0)', value: 0 }, { label: 'Sabah ilk sigaram (1)', value: 1 }] },
-      { id: 4, text: 'Günde kaç adet sigara içiyorsunuz?', options: [{ label: '10 veya daha az (0)', value: 0 }, { label: '11-20 adet (1 paket) (1)', value: 1 }, { label: '21-30 adet (2)', value: 2 }, { label: '31 veya daha fazla (3)', value: 3 }] },
-      { id: 5, text: 'Sabahları günün diğer saatlerine göre daha sık mı içersiniz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 6, text: 'Yatakta kalacak kadar hasta olduğunuzda bile sigara içer misiniz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] }
+      { id: 1, text: 'Günün ilk sigarasını uyandıktan ne kadar sonra içersiniz?', options: [{ label: '60 dakikadan sonra (0)', value: 0 }, { label: '31–60 dakika içinde (1)', value: 1 }, { label: '6–30 dakika içinde (2)', value: 2 }, { label: 'İlk 5 dakika içinde (3)', value: 3 }] },
+      { id: 2, text: 'Sigara içmenin yasak olduğu yerlerde (kütüphane, hastane, sinema vb.) içmemek için zorlanır mısınız?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
+      { id: 3, text: 'Vazgeçmekte en çok zorlandığınız sigara hangisidir?', options: [{ label: 'Diğer herhangi biri (0)', value: 0 }, { label: 'Sabah ilk sigara (1)', value: 1 }] },
+      { id: 4, text: 'Günde kaç adet sigara içiyorsunuz?', options: [{ label: '10 veya daha az (0)', value: 0 }, { label: '11–20 adet (1)', value: 1 }, { label: '21–30 adet (2)', value: 2 }, { label: '31 veya daha fazla (3)', value: 3 }] },
+      { id: 5, text: 'Sabahları günün diğer saatlerine göre daha sık mı sigara içersiniz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
+      { id: 6, text: 'Günün çoğunu yatakta geçirecek kadar hasta olduğunuzda bile sigara içer misiniz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 3, severity: 'Düşük Derecede Nikotin Bağımlılığı', actionAdvice: 'Davranışsal telkin ve motivasyonla bırakma başarısı yüksektir. Nikotin replasmanı genellikle gerekmez.' },
-      { minScore: 4, maxScore: 6, severity: 'Orta Derecede Nikotin Bağımlılığı', actionAdvice: 'Nikotin bandı/sakızı veya Bupropion/Vareniklin farmakoterapisi ile bırakma desteği önerilir.' },
-      { minScore: 7, maxScore: 10, severity: 'Yüksek Derecede Fiziksel Nikotin Bağımlılığı', actionAdvice: 'Kuvvetli biyolojik bağımlılık. Kombine Nikotin Replasman Tedavisi (Bant + Sakız) veya Vareniklin tedavisi şarttır.' }
+      { minScore: 0, maxScore: 2, severity: 'Çok Düşük Fiziksel Bağımlılık', actionAdvice: 'Fiziksel nikotin bağımlılığı çok düşüktür. Davranışsal danışmanlık ve bırakma planı desteği önceliklidir.' },
+      { minScore: 3, maxScore: 4, severity: 'Düşük Fiziksel Bağımlılık', actionAdvice: 'Düşük düzeyde fiziksel bağımlılık. Davranışsal destek ile birlikte gerekirse sigara bırakma polikliniği değerlendirmesi uygundur.' },
+      { minScore: 5, maxScore: 5, severity: 'Orta Düzey Fiziksel Bağımlılık', actionAdvice: 'Orta düzey bağımlılık. Davranışsal danışmanlık ve hekim değerlendirmesiyle uygun bırakma tedavisi seçenekleri ele alınmalıdır.' },
+      { minScore: 6, maxScore: 7, severity: 'Yüksek Fiziksel Bağımlılık', actionAdvice: 'Yüksek fiziksel bağımlılık. Yapılandırılmış tütün bırakma desteği ve kontrendikasyon yoksa hekim gözetiminde farmakoterapi değerlendirilir.' },
+      { minScore: 8, maxScore: 10, severity: 'Çok Yüksek Fiziksel Bağımlılık', actionAdvice: 'Çok yüksek biyolojik nikotin bağımlılığı. Sigara bırakma polikliniğinde yoğun davranışsal takip ve hekim kontrolünde farmakoterapi planlanması önerilir.' }
     ],
-    reference: 'Heatherton TF, Kozlowski LT, Frecker RC, Fagerström KO. The Fagerström Test for Nicotine Dependence. Br J Addict. 1991; Uysal MA, et al. Türkçe standardizasyonu: 2004.'
+    reference: 'Heatherton TF, Kozlowski LT, Frecker RC, Fagerström KO. Br J Addict. 1991;86(9):1119-1127; Uysal MA, et al. Tuberk Toraks. 2004.',
+    references: [
+      'Heatherton TF, Kozlowski LT, Frecker RC, Fagerström KO. Br J Addict. 1991;86(9):1119-1127.',
+      'Uysal MA, et al. Tuberk Toraks. 2004;52(2):115-121.'
+    ]
   }
 ];

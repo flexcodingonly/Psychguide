@@ -67,7 +67,7 @@ const CLINICAL_CASES: ClinicalCase[] = [
       options: [
         {
           id: 'opt-1a',
-          text: 'Panik Bozukluk (DSM-5)',
+          text: 'Panik Bozukluk (DSM-5-TR)',
           isCorrect: true,
           explanation: 'Doğru! Beklenmedik tekrarlayıcı panik ataklar, ataklar sonrası en az 1 ay süren "yeniden atak geçirme" beklenti anksiyetesi ve organik tetkiklerin temiz olması Panik Bozukluk tanısını doğrular.'
         },
@@ -180,9 +180,9 @@ const CLINICAL_CASES: ClinicalCase[] = [
         },
         {
           id: 'opt-2b2',
-          text: 'Antidepresan kademeli azaltılarak kesilmeli; Lityum veya Lamotrijin / Ketiapin başlanmalıdır.',
+          text: 'Antidepresan monoterapisi hekim kontrolünde azaltılarak kesilmeli; Bipolar II depresyonda birinci basamak Ketiapin veya uygun duygudurum dengeleyici (Lityum / Lamotrijin) başlanmalıdır.',
           isCorrect: true,
-          explanation: 'Doğru! CANMAT Bipolar Kılavuzu: Bipolar depresyonda birinci basamak ajanlar Ketiapin, Lityum veya Lamotrijindir. Antidepresan monoterapisi derhal sonlandırılmalıdır.'
+          explanation: 'Doğru! CANMAT/ISBD 2018 Bipolar Kılavuzu\'na göre Bipolar II depresyonda Ketiapin birinci basamak seçenekler arasındadır; Lityum ve Lamotrijin de kılavuzda yer alan temel alternatiflerdir. Antidepresan monoterapisi kaçınılması gereken bir yaklaşımdır.'
         },
         {
           id: 'opt-2b3',
@@ -312,8 +312,8 @@ export const ClinicalCaseSimulator: React.FC = () => {
           Klinik Vaka Mücadeleleri &amp; Ayırıcı Tanı Laboratuvarı
         </h2>
         <p className="text-xs sm:text-sm text-[#3B4E5C] max-w-3xl leading-relaxed">
-          Tıp öğrencileri, asistan hekimler ve ruh sağlığı profesyonelleri için gerçekçi hasta senaryoları. 
-          Tetkikleri tıklayarak açın, ayırıcı tanıyı yapın ve kılavuzlara dayalı anında geri bildirim alın.
+          Tıp öğrencileri, asistan hekimler ve ruh sağlığı profesyonelleri için eğitim amacıyla kurgulanmış simüle klinik senaryolardır.
+          Tetkikleri inceleyip ayırıcı tanı alıştırması yapabilirsiniz; gerçek hasta yönetiminde hastabaşı klinik yargı esastır.
         </p>
 
         {/* Case Switcher Tabs */}

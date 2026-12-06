@@ -4,205 +4,204 @@ export const DEPRESSION_SCALES: ClinicalScale[] = [
   {
     id: 'bss',
     code: 'BSS',
-    name: 'Beck İntihar Düşüncesi Ölçeği (BSS)',
+    name: 'Beck İntihar Düşüncesi Ölçeği (BSS / BSSI)',
+    officialName: 'Beck Scale for Suicide Ideation (BSSI)',
+    officialVersion: '21 Maddelik Tam Ölçek (İlk 5 Tarama + 14 Şiddet + 2 Geçmiş Girişim)',
+    officialItemCount: 21,
+    administrationType: 'Klinisyen Derecelendirmeli',
+    targetPopulation: 'İntihar düşüncesi şüphesi olan ergen/erişkin hastalar',
+    ageRange: '17+ yaş',
     category: 'Depresyon Ölçekleri',
-    targetCondition: 'İntihar Düşüncesi, Niyeti ve Eyleme Geçme Riski',
-    description: 'İntihar düşüncelerinin sıklığı, süresi, kontrol edilebilirliği, veda mektubu, hazırlık ve ölüm isteğini değerlendiren kritik güvenlik ölçeği.',
-    timeframe: 'Son 1 hafta ve şu an',
+    targetCondition: 'İntihar Düşüncesi ve Niyetinin Değerlendirilmesi',
+    description:
+      'Orijinal BSSI 21 maddeden oluşur ve ilk 5 tarama maddesine göre dallanmalı puanlama kullanır. Telif hakkı (Pearson) ve arayüzde yalnızca 10 özet madde yer alması nedeniyle otomatik puanlama devre dışıdır.',
+    timeframe: 'Son 1 hafta (Madde 20–21 yaşam boyu girişim öyküsü)',
+    turkishFormStatus: 'Telif/izin kısıtlı veya tam Türkçe form doğrulanmadı',
+    turkishValidationRef: 'Dilbaz N, Holat H, Bayam G, Tüzer T, Şenol S. İntihar Düşüncesi Ölçeğinin geçerlik ve güvenirliği. XXXI. Ulusal Psikiyatri Kongresi; 1995 (tam birincil dergi makalesi doğrulanmalıdır).',
+    licenseNote: 'Beck Scale for Suicide Ideation (BSSI) telif hakkı Pearson Assessments / Beck Institute\'e aittir.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal BSSI 21 maddeden (ve 5 maddelik ön tarama geçiş kuralından) oluşur ve Pearson telif koruması altındadır; 10 maddelik özet üzerinden skor üretilemez.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Telif ve eksik madde nedeniyle puanlama kapalıdır.',
+    safetyAlertMessage:
+      'KRİTİK GÜVENLİK UYARISI: Hiçbir ölçek puanı tek başına intihar riskini dışlayamaz veya yatış/taburculuk kararına tek başına dayanak yapılamaz. Kendine zarar verme düşüncesi, planı veya acil kriz varlığında hemen 112 Acil veya en yakın acil servise başvurulmalıdır.',
+    limitations: [
+      'Hiçbir intihar tarama/şiddet ölçeği intihar davranışını kesin olarak öngörmez (NICE NG225).',
+      'Kapsamlı yüz yüze psikososyal risk değerlendirmesi ve güvenlik planlaması ölçek puanından bağımsız olarak yapılmalıdır.'
+    ],
     questions: [
-      {
-        id: 1,
-        text: 'Yaşama Arzusu',
-        options: [
-          { label: '0: Orta dereceden güçlüye kadar', value: 0 },
-          { label: '1: Zayıf', value: 1 },
-          { label: '2: Hiç yok', value: 2 }
-        ]
-      },
-      {
-        id: 2,
-        text: 'Ölme Arzusu',
-        options: [
-          { label: '0: Hiç yok', value: 0 },
-          { label: '1: Zayıf', value: 1 },
-          { label: '2: Orta dereceden güçlüye kadar', value: 2 }
-        ]
-      },
-      {
-        id: 3,
-        text: 'Yaşam / Ölüm Nedenleri Dengesi',
-        options: [
-          { label: '0: Yaşamak için nedenler ölmek için olanlardan daha ağır basıyor', value: 0 },
-          { label: '1: Her ikisi de birbirine eşit', value: 1 },
-          { label: '2: Ölmek için nedenler yaşamak için olanlardan daha ağır basıyor', value: 2 }
-        ]
-      },
-      {
-        id: 4,
-        text: 'Aktif İntihar Düşüncesi veya Girişimi İsteği',
-        options: [
-          { label: '0: Hiç yok', value: 0 },
-          { label: '1: Zayıf', value: 1 },
-          { label: '2: Orta dereceden güçlüye kadar', value: 2 }
-        ]
-      },
-      {
-        id: 5,
-        text: 'Pasif İntihar Eğilimi (Örn: Kazara ölme, uyanmama arzusu, hayat kurtarıcı tedaviyi reddetme)',
-        options: [
-          { label: '0: Hayatımı kurtarmak için gereken önlemleri alırım', value: 0 },
-          { label: '1: Yaşamı ya da ölümü şansa bırakırım', value: 1 },
-          { label: '2: Hayatımı kurtaracak adımlardan kaçınırım (pasif ölüm arzusu)', value: 2 }
-        ]
-      },
-      {
-        id: 6,
-        text: 'İntihar Düşüncelerinin Süresi ve Sıklığı',
-        options: [
-          { label: '0: Kısa, geçici dönemler', value: 0 },
-          { label: '1: Uzun süren dönemler', value: 1 },
-          { label: '2: Sürekli (neredeyse aralıksız)', value: 2 }
-        ]
-      },
-      {
-        id: 7,
-        text: 'Düşüncelerin Kontrol Edilebilirliği',
-        options: [
-          { label: '0: Düşünceleri kolayca kontrol edebilirim', value: 0 },
-          { label: '1: Kontrol etmekte biraz zorlanıyorum', value: 1 },
-          { label: '2: Hiç kontrol edemiyorum, zihnime hücum ediyor', value: 2 }
-        ]
-      },
-      {
-        id: 8,
-        text: 'Girişim İçin Planlama veya Yöntem Belirleme',
-        options: [
-          { label: '0: Hiçbir planım veya yöntemim yok', value: 0 },
-          { label: '1: Bir yöntem düşündüm ancak detaylandırmadım', value: 1 },
-          { label: '2: Belirli bir yöntem ve ayrıntılı bir planım var', value: 2 }
-        ]
-      },
-      {
-        id: 9,
-        text: 'Yönteme Ulaşılabilirlik ve Girişim Cesareti',
-        options: [
-          { label: '0: Yöntem elimde yok veya cesaretim yok', value: 0 },
-          { label: '1: Yönteme ulaşmak zaman alır / cesaretimden emin değilim', value: 1 },
-          { label: '2: Yöntem/araç elimde hazır ve kendimi bunu yapmaya hazır hissediyorum', value: 2 }
-        ]
-      },
-      {
-        id: 10,
-        text: 'Son Hazırlıklar (Veda mektubu, eşyaları dağıtma, vasiyet vb.)',
-        options: [
-          { label: '0: Hiçbiri yok', value: 0 },
-          { label: '1: Aklımdan geçirdim veya kısmen planladım', value: 1 },
-          { label: '2: Veda notu yazdım veya somut hazırlıkları tamamladım', value: 2 }
-        ]
-      }
+      { id: 1, text: 'Yaşam/ölüm dengesi, aktif/pasif istek, süre, kontrol, caydırıcı etkenler, plan ve hazırlık boyutları (21 maddelik tam form özeti)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 2, severity: 'Düşük İntihar Riski', actionAdvice: 'Rutin klinik takip. Hastanın koruyucu faktörlerini (aile, inanç, gelecek hedefleri) güçlendiriniz.' },
-      { minScore: 3, maxScore: 6, severity: 'Orta Düzey İntihar Riski', actionAdvice: 'Aktif güvenlik planı (Stanley-Brown Safety Plan) oluşturulmalıdır. İlaç miktarları kısıtlanmalı, yakın aile desteği sağlanmalıdır.' },
-      { minScore: 7, maxScore: 12, severity: 'Yüksek İntihar Riski', actionAdvice: 'Acil psikiyatri uzman değerlendirmesi, gerekirse acil servis gözlemi veya yatış endikasyonu. Yalnız bırakılmamalıdır.' },
-      { minScore: 13, maxScore: 20, severity: 'İleri Derecede Kritik Acil Risk (İntihar Krizi)', actionAdvice: 'KIRMIZI ALARM: Derhal 112 / kapalı psikiyatri servisi yatışı. Kesici/delici alet ve ilaç erişimi ivedilikle engellenmeli, 1\'e 1 sürekli refakat sağlanmalıdır.' }
+      { minScore: 0, maxScore: 38, severity: 'Orijinal 21 Maddelik BSSI Referansı (0–38 Puan, Madde 1–19 Toplamı)', actionAdvice: 'Ölçek puanı tek başına triyaj, taburculuk veya istemsiz yatış belirleyicisi değildir; klinik güvenlik değerlendirmesi esastır.' }
     ],
-    reference: 'Beck AT, Kovacs M, Weissman A. Assessment of suicidal intention: the Scale for Suicide Ideation. J Consult Clin Psychol. 1979; Dilbaz N, et al. BSS Türkçe geçerlik: 1995.'
+    reference: 'Beck AT, Kovacs M, Weissman A. Assessment of suicidal intention: The Scale for Suicide Ideation. J Consult Clin Psychol. 1979;47(2):343-352.',
+    references: [
+      'Beck AT, Kovacs M, Weissman A. J Consult Clin Psychol. 1979;47(2):343-352.',
+      'NICE Guideline NG225: Self-harm: assessment, management and preventing recurrence. 2022.'
+    ]
   },
   {
     id: 'edsdo',
-    code: 'EDSDÖ',
+    code: 'EDSDÖ / EPDS',
     name: 'Edinburgh Doğum Sonrası Depresyon Ölçeği (EDSDÖ / EPDS)',
+    officialName: 'Edinburgh Postnatal Depression Scale (EPDS)',
+    officialVersion: '10 Maddelik Tam Öz-Bildirim Ölçeği (0–30 Puan)',
+    officialItemCount: 10,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Gebeler ve doğum sonrası (postpartum) dönemdeki anneler',
+    ageRange: 'Doğurganlık çağındaki erişkinler',
     category: 'Depresyon Ölçekleri',
-    targetCondition: 'Postpartum Depresyon ve Perinatal Duygudurum Bozukluğu',
-    description: 'Doğum sonrası annelerde depresyon riskini belirlemek için geliştirilmiş 10 maddelik öz-bildirim ölçeği. Anne-bebek güvenliği için hayati önemdedir.',
-    timeframe: 'Son 7 gün boyunca',
+    targetCondition: 'Perinatal / Postpartum Depresyon Taraması',
+    description:
+      'Gebelik ve doğum sonrası dönemde depresif belirtileri somatik yakınmalardan (yorgunluk, uyku/iştah değişimi) bağımsız olarak taramak için geliştirilmiş 10 maddelik standart tarama ölçeğidir. Tarama sonucudur; tek başına tanı koydurmaz.',
+    timeframe: 'Son 7 gün',
+    turkishFormStatus: 'Tam ve geçerli açık form',
+    turkishValidationRef: 'Aydın N, İnandı T, Yiğit A, Hodoglugil NN. Validation of the Turkish version of the Edinburgh Postnatal Depression Scale among women within their first postpartum year. Soc Psychiatry Psychiatr Epidemiol. 2004;39(6):483-486; Engindeniz AN, et al. 1996.',
+    licenseNote: 'Cox JL, Holden JM, Sagovsky R (1987); özgün yazar ve yayın atfıyla ticari olmayan klinik ve akademik taramada ücretsiz kullanım izni mevcuttur (değişiklik yapılmaksızın).',
+    scoringEnabled: true,
+    validationStatus: 'active',
+    scoringMode: 'sum',
+    missingItemRule: 'Toplam puan ve kesme değerlendirmesi için 10 maddenin tamamının yanıtlanması gerekir; ancak 10. madde > 0 işaretlendiğinde ölçek bitmeden anında perinatal güvenlik uyarısı gösterilir.',
+    safetyAlertQuestionIds: [10],
+    safetyAlertMessage:
+      'ACİL PERİNATAL GÜVENLİK UYARISI (10. Madde): Kendine veya bebeğe zarar verme düşüncesi bildirildiğinde toplam puan beklenmeden aynı gün acil psikiyatrik değerlendirme, anne-bebek güvenliği ve gerekirse 112 / acil servis başvurusu sağlanmalıdır.',
+    limitations: [
+      'EPDS bir tarama ölçeğidir; kesin majör depresyon veya postpartum psikoz tanısı klinik görüşme ile konur.',
+      'Doğum sonrası ilk 2 haftadaki geçici "annelik hüznü" (maternity blues) ile postpartum depresyon ayrımı klinik izlemle yapılmalıdır.',
+      'Madde 3, 5, 6, 7, 8, 9, 10 ters (3→0) puanlıdır; sistem seçenek değerleri buna göre kodlanmıştır.'
+    ],
     questions: [
-      { id: 1, text: 'Gülebiliyor ve olayların komik tarafını görebiliyorum', options: [{ label: 'Her zaman olduğu kadar', value: 0 }, { label: 'Şimdi pek o kadar değil', value: 1 }, { label: 'Kesinlikle şimdi o kadar değil', value: 2 }, { label: 'Artık hiç değil', value: 3 }] },
-      { id: 2, text: 'Geleceğe heves ve zevkle bakabiliyorum', options: [{ label: 'Her zaman olduğu kadar', value: 0 }, { label: 'Eskisinden biraz daha az', value: 1 }, { label: 'Eskisinden kesinlikle daha az', value: 2 }, { label: 'Neredeyse hiç', value: 3 }] },
-      { id: 3, text: 'Bir şeyler ters gittiğinde kendimi gereksiz yere suçluyorum', options: [{ label: 'Evet, çoğu zaman', value: 3 }, { label: 'Evet, bazen', value: 2 }, { label: 'Pek sık değil', value: 1 }, { label: 'Hayır, hiçbir zaman', value: 0 }] },
-      { id: 4, text: 'Nedensiz yere kendimi endişeli veya kaygılı hissediyorum', options: [{ label: 'Hayır, hiç', value: 0 }, { label: 'Pek az', value: 1 }, { label: 'Evet, bazen', value: 2 }, { label: 'Evet, çok sık', value: 3 }] },
-      { id: 5, text: 'İyi bir neden yokken içimi bir korku veya panik kaplıyor', options: [{ label: 'Evet, oldukça fazla', value: 3 }, { label: 'Evet, bazen', value: 2 }, { label: 'Pek sık değil', value: 1 }, { label: 'Hayır, hiç', value: 0 }] },
-      { id: 6, text: 'Her şey üstüme üstüme geliyor, işlerin altından kalkamıyorum', options: [{ label: 'Evet, çoğu zaman baş edemiyorum', value: 3 }, { label: 'Bazen eskisi kadar iyi baş edemiyorum', value: 2 }, { label: 'Hayır, çoğu zaman baş edebiliyorum', value: 1 }, { label: 'Hayır, her zamanki gibi başa çıkıyorum', value: 0 }] },
-      { id: 7, text: 'O kadar mutsuzum ki uyumakta zorlanıyorum', options: [{ label: 'Evet, çoğu zaman', value: 3 }, { label: 'Evet, bazen', value: 2 }, { label: 'Pek sık değil', value: 1 }, { label: 'Hayır, hiç', value: 0 }] },
-      { id: 8, text: 'Kendimi üzüntülü veya perişan hissediyorum', options: [{ label: 'Evet, çoğu zaman', value: 3 }, { label: 'Evet, oldukça sık', value: 2 }, { label: 'Pek sık değil', value: 1 }, { label: 'Hayır, hiç', value: 0 }] },
-      { id: 9, text: 'O kadar mutsuzum ki ağlıyorum', options: [{ label: 'Evet, çoğu zaman', value: 3 }, { label: 'Evet, oldukça sık', value: 2 }, { label: 'Yalnızca ara sıra', value: 1 }, { label: 'Hayır, asla', value: 0 }] },
-      { id: 10, text: 'Kendime zarar verme düşüncesi aklıma geldi (Kritik 10. Soru!)', options: [{ label: 'Evet, oldukça sık', value: 3 }, { label: 'Bazen', value: 2 }, { label: 'Pek seyrek', value: 1 }, { label: 'Asla', value: 0 }] }
+      { id: 1, text: 'Gülebiliyor ve olayların komik tarafını görebiliyorum', options: [{ label: 'Her zaman olduğu kadar (0)', value: 0 }, { label: 'Şimdi pek o kadar değil (1)', value: 1 }, { label: 'Kesinlikle şimdi o kadar değil (2)', value: 2 }, { label: 'Artık hiç değil (3)', value: 3 }] },
+      { id: 2, text: 'Geleceğe hevesle bakabiliyorum', options: [{ label: 'Her zaman olduğu kadar (0)', value: 0 }, { label: 'Eskisinden biraz daha az (1)', value: 1 }, { label: 'Eskisinden kesinlikle daha az (2)', value: 2 }, { label: 'Neredeyse hiç (3)', value: 3 }] },
+      { id: 3, text: 'Bir şeyler ters gittiğinde kendimi gereksiz yere suçluyorum', options: [{ label: 'Evet, çoğu zaman (3)', value: 3 }, { label: 'Evet, bazen (2)', value: 2 }, { label: 'Pek sık değil (1)', value: 1 }, { label: 'Hayır, hiçbir zaman (0)', value: 0 }] },
+      { id: 4, text: 'Nedensiz yere kendimi endişeli veya kaygılı hissediyorum', options: [{ label: 'Hayır, hiç (0)', value: 0 }, { label: 'Pek az (1)', value: 1 }, { label: 'Evet, bazen (2)', value: 2 }, { label: 'Evet, çok sık (3)', value: 3 }] },
+      { id: 5, text: 'İyi bir neden yokken içimi bir korku veya panik kaplıyor', options: [{ label: 'Evet, oldukça fazla (3)', value: 3 }, { label: 'Evet, bazen (2)', value: 2 }, { label: 'Pek sık değil (1)', value: 1 }, { label: 'Hayır, hiç (0)', value: 0 }] },
+      { id: 6, text: 'Her şey üstüme üstüme geliyor, işlerin altından kalkamıyorum', options: [{ label: 'Evet, çoğu zaman baş edemiyorum (3)', value: 3 }, { label: 'Bazen eskisi kadar iyi baş edemiyorum (2)', value: 2 }, { label: 'Hayır, çoğu zaman baş edebiliyorum (1)', value: 1 }, { label: 'Hayır, her zamanki gibi başa çıkıyorum (0)', value: 0 }] },
+      { id: 7, text: 'O kadar mutsuzum ki uyumakta zorlanıyorum', options: [{ label: 'Evet, çoğu zaman (3)', value: 3 }, { label: 'Evet, bazen (2)', value: 2 }, { label: 'Pek sık değil (1)', value: 1 }, { label: 'Hayır, hiç (0)', value: 0 }] },
+      { id: 8, text: 'Kendimi üzüntülü veya perişan hissediyorum', options: [{ label: 'Evet, çoğu zaman (3)', value: 3 }, { label: 'Evet, oldukça sık (2)', value: 2 }, { label: 'Pek sık değil (1)', value: 1 }, { label: 'Hayır, hiç (0)', value: 0 }] },
+      { id: 9, text: 'O kadar mutsuzum ki ağlıyorum', options: [{ label: 'Evet, çoğu zaman (3)', value: 3 }, { label: 'Evet, oldukça sık (2)', value: 2 }, { label: 'Yalnızca ara sıra (1)', value: 1 }, { label: 'Hayır, asla (0)', value: 0 }] },
+      { id: 10, text: 'Kendime zarar verme düşüncesi aklıma geldi', options: [{ label: 'Evet, oldukça sık (3)', value: 3 }, { label: 'Bazen (2)', value: 2 }, { label: 'Pek seyrek (1)', value: 1 }, { label: 'Asla (0)', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 9, severity: 'Normal Perinatal Duygudurum', actionAdvice: 'Postpartum depresyon riski düşük. Rutin lohusalık ve pediatri takipleri yeterlidir.' },
-      { minScore: 10, maxScore: 12, severity: 'Sınırda Postpartum Depresyon Riski', actionAdvice: 'Riskli grup. 2 hafta sonra ölçek tekrarlanmalı; anneye sosyal destek ve uyku düzeni sağlanmalıdır.' },
-      { minScore: 13, maxScore: 30, severity: 'Klinik Postpartum Depresyon (Eşik Üstü)', actionAdvice: 'Türkiye kesme puanı (12/13) üzeri: Psikiyatrik değerlendirme endikedir. Emzirme uyumlu farmakoterapi (Sertralin vb.) ve BDT başlanmalıdır. 10. madde pozitifse acil güvenlik planı uygulanmalıdır.' }
+      { minScore: 0, maxScore: 9, severity: 'Tarama Eşiği Altı', actionAdvice: 'Klinik perinatal depresyon tarama eşiğinin altındadır. Yakınma sürerse 2 hafta içinde yeniden değerlendirme ve rutin doğum sonrası takip önerilir.' },
+      { minScore: 10, maxScore: 12, severity: 'Sınırda / Olası Perinatal Depresyon Riski', actionAdvice: 'Uluslararası 9/10 duyarlılık eşiği üzerindedir; psikososyal destek, uyku yükü değerlendirmesi ve 2 hafta içinde tekrar tarama ile hekim görüşmesi önerilir.' },
+      { minScore: 13, maxScore: 30, severity: 'Pozitif Tarama (Olası Klinik Perinatal Depresyon)', actionAdvice: 'Türkiye validasyon kesme puanı (>=13) üzerindedir. Kesin tanı, emzirme güvenliği ve bireyselleştirilmiş tedavi planı için psikiyatri uzmanı değerlendirmesi gerekir.' }
     ],
-    reference: 'Cox JL, Holden JM, Sagovsky R. Detection of postnatal depression: Development of the 10-item EPDS. Br J Psychiatry. 1987; Aydın N, et al. EPDS Türkçe geçerlik: 2004.'
+    reference: 'Cox JL, Holden JM, Sagovsky R. Detection of postnatal depression. Br J Psychiatry. 1987;150:782-786; Aydın N, et al. Soc Psychiatry Psychiatr Epidemiol. 2004.',
+    references: [
+      'Cox JL, Holden JM, Sagovsky R. Br J Psychiatry. 1987;150:782-786.',
+      'Aydın N, İnandı T, Yiğit A, Hodoglugil NN. Soc Psychiatry Psychiatr Epidemiol. 2004;39(6):483-486.'
+    ]
   },
   {
     id: 'gds30',
-    code: 'GDS-30',
+    code: 'GDS-30 / GDS-15',
     name: 'Geriatrik Depresyon Ölçeği (GDS-30)',
+    officialName: 'Geriatric Depression Scale (GDS-30)',
+    officialVersion: '30 Maddelik Uzun Form (Ertan 1997) / 15 Maddelik Kısa Form (Durmaz 2018)',
+    officialItemCount: 30,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: '65 yaş ve üzeri geriatrik bireyler',
+    ageRange: '65+ yaş',
     category: 'Depresyon Ölçekleri',
-    targetCondition: 'Yaşlılarda (65+ Yaş) Depresyon Taraması',
-    description: 'Somatik semptomların yaşlanma veya tıbbi hastalıklardan kaynaklanan kafa karışıklığını önlemek için sadece psikolojik belirtilere odaklanan Evet/Hayır formatlı geriatrik ölçek.',
-    timeframe: 'Son 1 hafta boyunca',
+    targetCondition: 'İleri Yaş Depresyon Taraması',
+    description:
+      'Orijinal GDS-30 30 maddeden oluşurken burada 15 madde yer almakta ve kesme aralıkları 30 maddelik uzun form ile 15 maddelik kısa form arasında uyumsuzluk göstermektedir; bu nedenle otomatik puanlama kapalıdır.',
+    timeframe: 'Son 1 hafta',
+    turkishFormStatus: 'Kısmi/özet madde örneği (tam form değil)',
+    turkishValidationRef: 'Ertan T, Eker E, Şar V. Geriatrik Depresyon Ölçeğinin Türk yaşlı nüfusunda geçerlilik ve güvenilirliği. Nöropsikiyatri Arşivi. 1997;34(2):62-71 (30 maddelik form).',
+    licenseNote: 'Yesavage JA et al. (1982) kamu malı araştırma ölçeğidir; ancak madde sayısı ile başlık/kesme puanı tutarsızlığı giderilene dek puanlama kapalıdır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Ölçek GDS-30 (30 madde) adıyla listelenmesine rağmen 15 madde içermekte ve kesme puanı aralığı GDS-15 ile GDS-30 arasında uyumsuz olduğundan devre dışıdır.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Form sürümü ve madde uyumsuzluğu nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'İleri derecede demansı olan hastalarda GDS öz-bildirim güvenilirliği düşer.',
+      'Tam 30 maddelik GDS-30 kesme noktaları (0–10 normal, 11–13 olası, >=14 kesin) ile GDS-15 (>=5/6) kesme noktaları birbirine karıştırılmamalıdır.'
+    ],
     questions: [
-      { id: 1, text: 'Hayatınızdan temelde memnun musunuz?', options: [{ label: 'Evet (0)', value: 0 }, { label: 'Hayır (1)', value: 1 }] },
-      { id: 2, text: 'Birçok faaliyet ve ilginizi bıraktınız mı?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 3, text: 'Hayatınızın boş olduğunu hissediyor musunuz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 4, text: 'Sık sık canınız sıkılır mı?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 5, text: 'Gelecekten umutlu musunuz?', options: [{ label: 'Evet (0)', value: 0 }, { label: 'Hayır (1)', value: 1 }] },
-      { id: 6, text: 'Kafanızdan atamadığınız düşüncelerden rahatsız mısınız?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 7, text: 'Çoğu zaman neşeniz yerinde midir?', options: [{ label: 'Evet (0)', value: 0 }, { label: 'Hayır (1)', value: 1 }] },
-      { id: 8, text: 'Başınıza kötü bir şey geleceğinden korkuyor musunuz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 9, text: 'Çoğu zaman kendinizi mutlu hisseder misiniz?', options: [{ label: 'Evet (0)', value: 0 }, { label: 'Hayır (1)', value: 1 }] },
-      { id: 10, text: 'Sık sık kendinizi çaresiz hisseder misiniz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 11, text: 'Dışarı çıkıp yeni şeyler yapmak yerine evde oturmayı mı tercih edersiniz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 12, text: 'Hafızanızın yaşıtlarınıza göre daha kötü olduğunu düşünüyor musunuz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 13, text: 'Şu anda hayatta olmanın harika olduğunu düşünüyor musunuz?', options: [{ label: 'Evet (0)', value: 0 }, { label: 'Hayır (1)', value: 1 }] },
-      { id: 14, text: 'Kendinizi değersiz hissediyor musunuz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] },
-      { id: 15, text: 'Enerjinizin tükendiğini hissediyor musunuz?', options: [{ label: 'Hayır (0)', value: 0 }, { label: 'Evet (1)', value: 1 }] }
+      { id: 1, text: 'Hayat memnuniyeti, ilgi kaybı, umutsuzluk, hafıza kaygısı ve enerjiyi değerlendiren 30 Evet/Hayır maddesi (özet)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 5, severity: 'Normal (Depresyon Yok)', actionAdvice: 'Geriatrik depresyon bulgusu saptanmadı. Yılda bir rutin tarama önerilir.' },
-      { minScore: 6, maxScore: 9, severity: 'Hafif / Olası Depresyon', actionAdvice: 'Klinik değerlendirme gereklidir. Sosyal izolasyon, polifarmasi ve vitamin eksiklikleri (B12, Folat, D vit) araştırılmalıdır.' },
-      { minScore: 10, maxScore: 15, severity: 'Kesin / Belirgin Depresyon (Psödo-demans riski)', actionAdvice: 'Klinik geriatrik depresyon. Bilişsel yalancı demans (psödodemans) tablosunu dışlamak için MMSE ile birlikte değerlendirilmeli, yaşlıya uygun antidepresan (Sertralin, Essitalopram) başlanmalıdır.' }
+      { minScore: 0, maxScore: 30, severity: 'Orijinal 30 Maddelik GDS-30 Referansı (0–30 Puan)', actionAdvice: 'Ertan ve ark. (1997) GDS-30 uyarlamasında >=14 kesin, 11–13 olası depresyon; GDS-15 (Durmaz ve ark. 2018) için ayrı kısa form normları kullanılmalıdır.' }
     ],
-    reference: 'Yesavage JA, Brink TL, Rose TL, et al. Development and validation of a geriatric depression screening scale. J Psychiatr Res. 1982; Ertan T, et al. GDS-30 Türkçe standardizasyonu: 1997.'
+    reference: 'Yesavage JA, et al. J Psychiatr Res. 1982;17(1):37-49; Ertan T, Eker E, Şar V. Nöropsikiyatri Arşivi. 1997.',
+    references: [
+      'Yesavage JA, Brink TL, Rose TL, et al. J Psychiatr Res. 1982;17(1):37-49.',
+      'Ertan T, Eker E, Şar V. Nöropsikiyatri Arşivi. 1997;34(2):62-71.'
+    ]
   },
   {
     id: 'hamd',
-    code: 'HAM-D',
+    code: 'HAM-D-17',
     name: 'Hamilton Depresyon Derecelendirme Ölçeği (HAM-D-17)',
+    officialName: 'Hamilton Depression Rating Scale (HDRS / HAM-D 17-Item)',
+    officialVersion: '17 Maddelik Yapılandırılmış Klinisyen Formu (0–52 Puan)',
+    officialItemCount: 17,
+    administrationType: 'Klinisyen Derecelendirmeli',
+    targetPopulation: 'Tanı konmuş majör depresif epizotlu erişkin hastalar',
+    ageRange: '18+ yaş',
     category: 'Depresyon Ölçekleri',
-    targetCondition: 'Klinisyen Tarafından Depresyon Şiddeti ve İlaç Yanıtının Ölçülmesi',
-    description: 'Psikofarmakoloji araştırmalarında ve klinik pratikte antidepresan etkinliğini ve remisyonu objektifleştiren 17 maddelik altın standart klinisyen ölçeği.',
-    timeframe: 'Son 1 hafta boyunca',
+    targetCondition: 'Depresyon Şiddeti Derecelendirmesi',
+    description:
+      'Orijinal HAM-D-17 17 maddeden oluşur (maksimum puan 52; bazı maddeler 0–2, bazıları 0–4). Arayüzde yalnızca 8 madde yer aldığı için puanlama ve kesme eşiği hesaplaması devre dışıdır.',
+    timeframe: 'Son 1 hafta',
+    turkishFormStatus: 'Kısmi/özet madde örneği (tam form değil)',
+    turkishValidationRef: 'Akdemir A, Örsel S, Dağ İ, Türkçapar H, İşcan N, Özbay H. Hamilton Depresyon Derecelendirme Ölçeği (HDDÖ)\'nin geçerliliği, güvenilirliği ve klinikte kullanımı. Psikiyatri Psikoloji Psikofarmakoloji (3P) Dergisi. 1996;4(4):251-259.',
+    licenseNote: 'Hamilton M. (1960) klasik klinisyen ölçeğidir; tam 17 maddelik yapılandırılmış görüşme kılavuzu olmadan kısmi form skorlanamaz.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal HAM-D-17 17 maddeden oluşur (maks 52 puan); burada 8 madde bulunduğu için kesme puanı ve yanıt/remisyon hesabı bilimsel olarak geçersizdir.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik madde (8/17) nedeniyle puanlama kapalıdır.',
+    limitations: [
+      'HAM-D-17 bir tanı koyma değil şiddet derecelendirme ölçeğidir.',
+      'Tam formda remisyon <=7, tedavi yanıtı >= %50 azalma olarak tanımlanır; yanıt ve remisyon kavramları aynı değildir.'
+    ],
     questions: [
-      { id: 1, text: 'Depresif Duygudurum (Keder, çaresizlik, değersizlik hissi)', options: [{ label: '0: Yok', value: 0 }, { label: '1: Yalnızca sorulduğunda belirtiyor', value: 1 }, { label: '2: Kendiliğinden sözel olarak ifade ediyor', value: 2 }, { label: '3: Sözel olmayan ipuçları (yüz ifadesi, ses tonu, ağlama)', value: 3 }, { label: '4: Sadece bu duyguları yaşıyor, başka duygu gösteremiyor', value: 4 }] },
-      { id: 2, text: 'Suçluluk Duyguları', options: [{ label: '0: Yok', value: 0 }, { label: '1: Kendini kınama, başkalarını hayal kırıklığına uğrattığını düşünme', value: 1 }, { label: '2: Hatalar veya geçmiş günahlar üzerine aşırı kafa yorma', value: 2 }, { label: '3: Şimdiki hastalığı bir ceza olarak görme, hezeyanlı suçluluk', value: 3 }, { label: '4: Suçlayıcı veya lanetleyici işitsel halüsinasyonlar', value: 4 }] },
-      { id: 3, text: 'İntihar Eğilimi', options: [{ label: '0: Yok', value: 0 }, { label: '1: Hayatın yaşamaya değmediğini hissetme', value: 1 }, { label: '2: Ölmüş olmayı dileme ya da pasif ölüm düşünceleri', value: 2 }, { label: '3: İntihar düşünceleri veya tasarıları', value: 3 }, { label: '4: İntihar girişimleri', value: 4 }] },
-      { id: 4, text: 'Erken İnsomni (Uykuya Dalma Güçlüğü)', options: [{ label: '0: Güçlük yok', value: 0 }, { label: '1: Ara sıra yarım saatten fazla sürede dalabilme', value: 1 }, { label: '2: Her gece uykuya dalmakta belirgin zorluk (>1 saat)', value: 2 }] },
-      { id: 5, text: 'Orta İnsomni (Gece Uyanmaları)', options: [{ label: '0: Güçlük yok', value: 0 }, { label: '1: Gece huzursuz uyanmalar, kalkıp dolaşma', value: 1 }, { label: '2: Gece boyunca sık sık uyanma ve tekrar dalmakta zorlanma', value: 2 }] },
-      { id: 6, text: 'Geç İnsomni (Erken Sabah Uyanması - Terminal İnsomni)', options: [{ label: '0: Yok', value: 0 }, { label: '1: Sabah olağandan erken uyanıp tekrar dalabilme', value: 1 }, { label: '2: Sabah çok erken saatte uyanıp bir daha hiç uyuyamama', value: 2 }] },
-      { id: 7, text: 'İş ve Uğraşlar (İlgi ve enerji kaybı, işlevsellik)', options: [{ label: '0: Güçlük yok', value: 0 }, { label: '1: Yetersizlik hissi, işe başlamakta isteksizlik', value: 1 }, { label: '2: Hobilere ve işe karşı doğrudan ilgi kaybı', value: 2 }, { label: '3: Üretkenlikte belirgin azalma, işe gidememe', value: 3 }, { label: '4: Günlük öz-bakım aktivitelerini dahi yapamama', value: 4 }] },
-      { id: 8, text: 'Psikomotor Yavaşlama (Düşünce, konuşma ve hareketlerde yavaşlama)', options: [{ label: '0: Normal konuşma ve hareket', value: 0 }, { label: '1: Görüşmede hafif yavaşlama', value: 1 }, { label: '2: Belirgin yavaş konuşma, monoton ses tonu', value: 2 }, { label: '3: Muayenenin çok güç ilerlemesi, uzun suskunluklar', value: 3 }, { label: '4: Tam stupor', value: 4 }] }
+      { id: 1, text: 'Depresif duygudurum, suçluluk, intihar, insomni (erken/orta/geç), iş-ilgi, retardasyon, ajitasyon, psişik/somatik anksiyete, GI/genel somatik, genital belirtiler, hipokondriyazis, kilo kaybı ve içgörü (17 madde özeti)', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 7, severity: 'Normal / Klinik Remisyon (İyileşme)', actionAdvice: 'Depresif sendrom yok veya tedavi ile tam remisyona ulaşılmıştır (HAM-D ≤7).' },
-      { minScore: 8, maxScore: 13, severity: 'Hafif Depresyon', actionAdvice: 'Hafif klinik depresyon. Destekleyici psikoterapi veya yaşam tarzı müdahaleleri.' },
-      { minScore: 14, maxScore: 18, severity: 'Orta Derecede Depresyon', actionAdvice: 'Antidepresan tedavi veya BDT endikasyonu. Yanıt oranı (>%50 skor düşüşü) 4-6. haftalarda izlenmelidir.' },
-      { minScore: 19, maxScore: 22, severity: 'Ağır Depresyon', actionAdvice: 'Aktif farmakoterapi ve psikoterapi kombinasyonu. İntihar ve psikotik belirtiler sorgulanmalıdır.' },
-      { minScore: 23, maxScore: 30, severity: 'Çok Ağır Depresyon', actionAdvice: 'Yatış endikasyonu, psikotik özellik varsa antipsikotik eklenmesi, tedaviye dirençli vakalarda EKT planlanmalıdır.' }
+      { minScore: 0, maxScore: 52, severity: 'Orijinal 17 Maddelik HAM-D Referansı (0–52 Puan)', actionAdvice: 'Tam 17 maddelik uygulamada 0–7 remisyon/normal, 8–16 hafif, 17–23 orta, >=24 ağır şiddet kategorileri (APA/Zimmerman) literatürde bildirilmektedir.' }
     ],
-    reference: 'Hamilton M. A rating scale for depression. J Neurol Neurosurg Psychiatry. 1960; Akdemir A, et al. HAM-D Türkçe geçerlik ve güvenirlik: 1996.'
+    reference: 'Hamilton M. A rating scale for depression. J Neurol Neurosurg Psychiatry. 1960;23(1):56-62; Akdemir A, et al. 3P Dergisi. 1996.',
+    references: [
+      'Hamilton M. J Neurol Neurosurg Psychiatry. 1960;23(1):56-62.',
+      'Akdemir A, Örsel S, Dağ İ, Türkçapar H, İşcan N, Özbay H. 3P Dergisi. 1996;4(4):251-259.'
+    ]
   },
   {
     id: 'phq9',
     code: 'PHQ-9',
     name: 'Hasta Sağlığı Anketi-9 (PHQ-9)',
+    officialName: 'Patient Health Questionnaire-9 (PHQ-9)',
+    officialVersion: '9 Maddelik Tam Öz-Bildirim Ölçeği (0–27 Puan)',
+    officialItemCount: 9,
+    administrationType: 'Öz-bildirim',
+    targetPopulation: 'Birinci basamak ve psikiyatri erişkin hastaları (ergen uyarlaması PHQ-A ayrıdır)',
+    ageRange: '18+ yaş',
     category: 'Depresyon Ölçekleri',
-    targetCondition: 'Major Depresif Bozukluk Şiddeti ve Tarama',
-    description: 'DSM-5 majör depresyon tanı kriterlerini birebir karşılayan 9 maddelik uluslararası standart öz-bildirim ölçeği.',
-    timeframe: 'Son 2 hafta boyunca',
+    targetCondition: 'Depresif Belirti Taraması ve Şiddet İzlemi',
+    description:
+      'DSM majör depresyon tanı ölçütlerinin 9 belirtisini son 2 hafta sıklığına göre (0–3) tarayan tam 9 maddelik ücretsiz ve açık erişimli öz-bildirim ölçeğidir. Klinik tanı yerine geçmez; tarama ve izlem aracıdır.',
+    timeframe: 'Son 2 hafta',
+    turkishFormStatus: 'Tam ve geçerli açık form',
+    turkishValidationRef: 'Sarı YE, Kökoğlu B, Balcıoğlu H, Bilge U, Çolak E, Ünlüoğlu İ. Turkish reliability of the Patient Health Questionnaire-9. Biomed Res. 2016; Güleç MY, et al. (Türkçe güvenirlik/geçerlik bildirimi).',
+    licenseNote: 'Pfizer Inc. (Kroenke, Spitzer & Williams, 2001) tarafından geliştirilmiş olup değişiklik yapılmaksızın klinik ve akademik kullanım için ücretsizdir.',
+    scoringEnabled: true,
+    validationStatus: 'active',
+    scoringMode: 'sum',
+    missingItemRule: 'Toplam puan ve şiddet yorumu 9 maddenin tamamı yanıtlandıktan sonra gösterilir; ancak 9. madde > 0 seçildiğinde ölçek tamamlanmadan önce anında güvenlik uyarısı tetiklenir.',
+    safetyAlertQuestionIds: [9],
+    safetyAlertMessage:
+      'ÖZKIYIM DÜŞÜNCESİ GÜVENLİK UYARISI (9. Madde): Bu maddeye 1–3 arası puan verilmesi, kapsamlı intihar riski görüşmesi ve güvenlik planı yapılmasını gerektirir. Acil risk varsa 112 / acil psikiyatri değerlendirmesi geciktirilmemelidir.',
+    limitations: [
+      'PHQ-9 puanı >=10 tarama duyarlılığı sağlar ancak tek başına Majör Depresif Bozukluk tanısı koydurmaz; bipolar depresyon, yas, tıbbi nedenler ve madde kullanımı dışlanmalıdır.',
+      'Tedavi kararı mutlaka yüz yüze psikiyatrik muayene ile verilir.'
+    ],
     questions: [
       { id: 1, text: 'İş yapmaya karşı ilgi veya zevk duyamama', options: [{ label: 'Hiç (0)', value: 0 }, { label: 'Birkaç gün (1)', value: 1 }, { label: 'Günlerin yarısından fazla (2)', value: 2 }, { label: 'Neredeyse her gün (3)', value: 3 }] },
       { id: 2, text: 'Kendini moralsiz, kederli veya umutsuz hissetme', options: [{ label: 'Hiç (0)', value: 0 }, { label: 'Birkaç gün (1)', value: 1 }, { label: 'Günlerin yarısından fazla (2)', value: 2 }, { label: 'Neredeyse her gün (3)', value: 3 }] },
@@ -212,43 +211,58 @@ export const DEPRESSION_SCALES: ClinicalScale[] = [
       { id: 6, text: 'Kendini kötü hissetme ya da kendisini bir başarısızlık olarak görme veya ailesini hayal kırıklığına uğrattığını hissetme', options: [{ label: 'Hiç (0)', value: 0 }, { label: 'Birkaç gün (1)', value: 1 }, { label: 'Günlerin yarısından fazla (2)', value: 2 }, { label: 'Neredeyse her gün (3)', value: 3 }] },
       { id: 7, text: 'Gazete okumak veya televizyon izlemek gibi şeylere odaklanmakta zorlanma', options: [{ label: 'Hiç (0)', value: 0 }, { label: 'Birkaç gün (1)', value: 1 }, { label: 'Günlerin yarısından fazla (2)', value: 2 }, { label: 'Neredeyse her gün (3)', value: 3 }] },
       { id: 8, text: 'Başkalarının fark edebileceği kadar yavaş hareket etme veya konuşma ya da tam tersine huzursuzca fazla kıpırdanıp gezinme', options: [{ label: 'Hiç (0)', value: 0 }, { label: 'Birkaç gün (1)', value: 1 }, { label: 'Günlerin yarısından fazla (2)', value: 2 }, { label: 'Neredeyse her gün (3)', value: 3 }] },
-      { id: 9, text: 'Ölmüş olmanın daha iyi olacağını düşünme ya da kendine bir şekilde zarar vermeyi düşünme (Acil Değerlendirme!)', options: [{ label: 'Hiç (0)', value: 0 }, { label: 'Birkaç gün (1)', value: 1 }, { label: 'Günlerin yarısından fazla (2)', value: 2 }, { label: 'Neredeyse her gün (3)', value: 3 }] }
+      { id: 9, text: 'Ölmüş olmanın daha iyi olacağını düşünme ya da kendine bir şekilde zarar vermeyi düşünme', options: [{ label: 'Hiç (0)', value: 0 }, { label: 'Birkaç gün (1)', value: 1 }, { label: 'Günlerin yarısından fazla (2)', value: 2 }, { label: 'Neredeyse her gün (3)', value: 3 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 4, severity: 'Minimal / Depresyon Yok', actionAdvice: 'Klinik müdahale gerektirmez. Rutin takip önerilir.' },
-      { minScore: 5, maxScore: 9, severity: 'Hafif Depresyon', actionAdvice: 'Klinik izlem; psikoeğitim ve destekleyici yaklaşımlar uygundur.' },
-      { minScore: 10, maxScore: 14, severity: 'Orta Düzey Depresyon', actionAdvice: 'Psikoterapi (BDT) veya antidepresan tedavisi başlanması düşünülmelidir.' },
-      { minScore: 15, maxScore: 19, severity: 'Orta-Ağır Depresyon', actionAdvice: 'Aktif antidepresan tedavisi ve/veya psikoterapi kombinasyonu endikedir.' },
-      { minScore: 20, maxScore: 27, severity: 'Ağır Depresyon', actionAdvice: 'Acil psikiyatrik müdahale, farmakoterapi, güvenlik planlaması ve gerekirse yatış değerlendirmesi.' }
+      { minScore: 0, maxScore: 4, severity: 'Minimal / Belirti Yok Düzeyi', actionAdvice: 'Tarama puanı düşüktür; klinik şüphe yoksa rutin izlem yeterlidir. 9. madde pozitifse ayrıca güvenlik görüşmesi gerekir.' },
+      { minScore: 5, maxScore: 9, severity: 'Hafif Düzey Belirti Yükü', actionAdvice: 'Hafif depresif yakınmalarla uyumludur. Psikoeğitim, aktif izlem ve işlevsellik değerlendirmesi önerilir.' },
+      { minScore: 10, maxScore: 14, severity: 'Orta Düzey Belirti Yükü', actionAdvice: 'Klinik tarama eşiği (>=10) üzerindedir. Yapılandırılmış psikiyatrik değerlendirme ve psikoterapi/farmakoterapi seçeneklerinin hekimce ele alınması gerekir.' },
+      { minScore: 15, maxScore: 19, severity: 'Orta-Ağır Düzey Belirti Yükü', actionAdvice: 'Belirgin depresif semptom yükü ile uyumludur. Hekim değerlendirmesi, ayırıcı tanı (bipolarite, tıbbi nedenler) ve kanıta dayalı tedavi planı gerektirir.' },
+      { minScore: 20, maxScore: 27, severity: 'Ağır Düzey Belirti Yükü', actionAdvice: 'Yüksek semptom şiddeti; yüz yüze psikiyatrik muayene, ayrıntılı güvenlik/intihar değerlendirmesi ve yakın klinik izlem gerektirir.' }
     ],
-    reference: 'Kroenke K, Spitzer RL, Williams JB. The PHQ-9. J Gen Intern Med. 2001.'
+    reference: 'Kroenke K, Spitzer RL, Williams JB. The PHQ-9: validity of a brief depression severity measure. J Gen Intern Med. 2001;16(9):606-613.',
+    references: [
+      'Kroenke K, Spitzer RL, Williams JB. J Gen Intern Med. 2001;16(9):606-613. DOI: 10.1046/j.1525-1497.2001.016009606.x',
+      'Sarı YE, et al. Biomed Res. 2016;27(4).'
+    ]
   },
   {
     id: 'madrs',
     code: 'MADRS',
     name: 'Montgomery-Åsberg Depresyon Değerlendirme Ölçeği (MADRS)',
+    officialName: 'Montgomery-Åsberg Depression Rating Scale (MADRS)',
+    officialVersion: '10 Maddelik Klinisyen Ölçeği (Her madde 0–6 arası tek ve çift tüm tam sayılar)',
+    officialItemCount: 10,
+    administrationType: 'Klinisyen Derecelendirmeli',
+    targetPopulation: 'Depresyon tanılı erişkin hastalar',
+    ageRange: '18+ yaş',
     category: 'Depresyon Ölçekleri',
-    targetCondition: 'Tedavi Yanıtına Duyarlı Depresyon Şiddeti Ölçümü',
-    description: 'Somatik semptomlardan arındırılmış, antidepresan tedavideki haftalık düzelmelere en duyarlı 10 maddelik klinisyen derecelendirme ölçeği.',
-    timeframe: 'Son 1 hafta boyunca',
+    targetCondition: 'Depresyon Şiddeti ve Tedavi Değişimine Duyarlılık',
+    description:
+      'Orijinal MADRS 10 maddeden oluşur ve klinisyenin ara değerleri (1, 3, 5) de kullanabildiği 0–6 arası puanlama içerir. Mevcut dijital formda ara puanlar eksik ve telifli resmi Türkçe uygulama yönergesi yer almadığı için puanlama devre dışıdır.',
+    timeframe: 'Son 1 hafta',
+    turkishFormStatus: 'Telif/izin kısıtlı veya tam Türkçe form doğrulanmadı',
+    turkishValidationRef: 'Kara Özer S, Demir B, Tuğal Ö, Kabakçı E, Yazıcı MK. Montgomery-Åsberg Depresyon Değerlendirme Ölçeği Türkçe geçerlilik ve güvenilirliği. Türk Psikiyatri Dergisi. 2001;12(3):185-194.',
+    licenseNote: 'Mapi Research Trust / SIGMA yapılandırılmış görüşme lisansına tabi olup resmi Türkçe tam uygulama yönergesi olmadan otomatik puanlama kapalıdır.',
+    scoringEnabled: false,
+    validationStatus: 'informational_only',
+    disabledReason: 'Orijinal MADRS maddeleri 0–6 arası ara basamakları (1, 3, 5) gerektirir ve mevcut içerik resmi yapılandırılmış görüşme/lisans doğrulamasına sahip değildir.',
+    scoringMode: 'disabled',
+    missingItemRule: 'Eksik ara basamak puanlaması ve lisans doğrulaması nedeniyle kapalıdır.',
+    limitations: [
+      '0, 2, 4, 6 seçenekleriyle sınırlandırmak orijinal MADRS klinisyen puanlama hassasiyetini bozar.',
+      'Kapsamlı klinik değerlendirme olmadan kesme puanı üzerinden remisyon veya tedavi değişikliği kararı verilmemelidir.'
+    ],
     questions: [
-      { id: 1, text: 'Gözlenen Keder: Klinisyenin muayene sırasındaki yüz ifadesi, duruş ve konuşmadan edindiği keder izlenimi', options: [{ label: '0: Normal', value: 0 }, { label: '2: Kederli görünüyor ama uyarılınca canlanıyor', value: 2 }, { label: '4: Belirgin hüzünlü ve kederli', value: 4 }, { label: '6: Sürekli derin elem, donukluk veya çaresizlik ifadesi', value: 6 }] },
-      { id: 2, text: 'Bildirilen Keder: Hastanın kendi ifadesiyle hissettiği keder ve içsel acı', options: [{ label: '0: Normal duygudurum', value: 0 }, { label: '2: Üzüntülü ama teselli edilebiliyor', value: 2 }, { label: '4: Yoğun keder ve ümitsizlik', value: 4 }, { label: '6: Katlanılamaz, sürekli içsel ızdırap ve acı', value: 6 }] },
-      { id: 3, text: 'İçsel Gerilim: Huzursuzluk, kaygı ve içsel panik hissi', options: [{ label: '0: Sakin ve dingin', value: 0 }, { label: '2: Zaman zaman hafif gerginlik', value: 2 }, { label: '4: Sürekli huzursuzluk ve endişe hali', value: 4 }, { label: '6: Panik düzeyinde dayanılmaz gerilim ve dehşet', value: 6 }] },
-      { id: 4, text: 'Uykunun Azalması: Toplam uyku süresinde olağana göre azalma', options: [{ label: '0: Olağan uyku süresi', value: 0 }, { label: '2: Uykuda hafif azalma (<1-2 saat)', value: 2 }, { label: '4: Belirgin uykusuzluk (>2 saat kayıp)', value: 4 }, { label: '6: Gece 2-3 saatten az uyuma veya tam uykusuzluk', value: 6 }] },
-      { id: 5, text: 'İştah Azalması: Yemek yeme isteğinde ve tat almada azalma', options: [{ label: '0: Normal iştah', value: 0 }, { label: '2: Hafif iştahsızlık', value: 2 }, { label: '4: Yemek yemek için kendini zorlama', value: 4 }, { label: '6: Tam iştah kaybı, beslenmeyi reddetme', value: 6 }] },
-      { id: 6, text: 'Konsantrasyon Güçlüğü: Düşünceleri toplama ve odaklanma zorluğu', options: [{ label: '0: Normal konsantrasyon', value: 0 }, { label: '2: Zaman zaman dikkat dağınıklığı', value: 2 }, { label: '4: Okumakta veya sohbette belirgin odaklanma güçlüğü', value: 4 }, { label: '6: Hiçbir şeye odaklanamama, zihinsel felç hali', value: 6 }] },
-      { id: 7, text: 'Halsizlik ve İsteksizlik (Avolition): İşe başlama ve sürdürmede yavaşlık', options: [{ label: '0: Normal enerji düzeyi', value: 0 }, { label: '2: Günlük işlere başlarken hafif isteksizlik', value: 2 }, { label: '4: En basit işleri bile başlatmak için büyük çaba sarf etme', value: 4 }, { label: '6: Tam eylemsizlik, yatağa bağımlılık', value: 6 }] },
-      { id: 8, text: 'Hissetme Yetisinin Kaybı (Anhedoni): Yakınlarına ve çevreye sevgi veya ilgi duyamama', options: [{ label: '0: Normal duygusal bağ kurabilme', value: 0 }, { label: '2: Sevdiklerine karşı ilgide hafif azalma', value: 2 }, { label: '4: Duygusal donukluk, hiçbir şey hissedememe hissi', value: 4 }, { label: '6: Tam duygusal paralizi, yakınlarına dahi sevgi duyamama ızdırabı', value: 6 }] },
-      { id: 9, text: 'Karamsar Düşünceler: Başarısızlık, yetersizlik ve suçluluk düşünceleri', options: [{ label: '0: Karamsarlık yok', value: 0 }, { label: '2: Zaman zaman yetersizlik hissi', value: 2 }, { label: '4: Sürekli kendini suçlama ve geleceğe karamsar bakış', value: 4 }, { label: '6: Yıkım, iflas veya hak edilmiş ceza hezeyanları', value: 6 }] },
-      { id: 10, text: 'İntihar Düşünceleri: Yaşamı sonlandırma düşüncesi ve hazırlığı', options: [{ label: '0: Yaşama isteği tam', value: 0 }, { label: '2: Hayatın yorucu olduğunu hissetme, pasif ölüm arzusu', value: 2 }, { label: '4: İntihar düşünceleri ama kesin plan yok', value: 4 }, { label: '6: Aktif intihar planı veya yakın zamanda girişim', value: 6 }] }
+      { id: 1, text: '10 Madde: Gözlenen keder, bildirilen keder, içsel gerilim, uykunun azalması, iştah azalması, konsantrasyon güçlüğü, halsizlik, hissedememe, karamsar düşünceler, intihar düşünceleri', options: [{ label: 'Bilgilendirme Modu', value: 0 }] }
     ],
     interpretation: [
-      { minScore: 0, maxScore: 6, severity: 'Normal / Klinik Remisyon', actionAdvice: 'Remisyon eşiği (MADRS ≤10 tam klinik iyileşme kabul edilir). İdame tedaviye devam edilir.' },
-      { minScore: 7, maxScore: 19, severity: 'Hafif Depresyon', actionAdvice: 'Hafif depresif epizot. Psikoterapi veya antidepresan monoterapisi düşünülmelidir.' },
-      { minScore: 20, maxScore: 34, severity: 'Orta Derecede Depresyon', actionAdvice: 'Klinik depresyon. Hedef doza titrasyon; 4 haftada %50 yanıt alınamazsa tedavi modifikasyonu gerekir.' },
-      { minScore: 35, maxScore: 60, severity: 'Ağır Depresyon', actionAdvice: 'Şiddetli depresyon. Yakın intihar kontrolü, kombine tedavi veya EKT endikasyonu acilen değerlendirilmelidir.' }
+      { minScore: 0, maxScore: 60, severity: 'Orijinal 10 Maddelik MADRS Referansı (0–60 Puan)', actionAdvice: 'Resmi 0–6 aralıklı uygulamada genellikle 0–6 normal/remisyon sınırları (veya <=10 remisyon), 7–19 hafif, 20–34 orta, >=35 ağır aralıkları literatürde yer alır.' }
     ],
-    reference: 'Montgomery SA, Åsberg M. A new depression scale designed to be sensitive to change. Br J Psychiatry. 1979.'
+    reference: 'Montgomery SA, Åsberg M. A new depression scale designed to be sensitive to change. Br J Psychiatry. 1979;134:382-389; Kara Özer S, et al. Türk Psikiyatri Derg. 2001.',
+    references: [
+      'Montgomery SA, Åsberg M. Br J Psychiatry. 1979;134:382-389.',
+      'Kara Özer S, Demir B, Tuğal Ö, Kabakçı E, Yazıcı MK. Türk Psikiyatri Dergisi. 2001;12(3):185-194.'
+    ]
   }
 ];

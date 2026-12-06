@@ -35,18 +35,18 @@ export interface ScaleCategoryMeta {
 }
 
 export const SCALE_CATEGORIES: ScaleCategoryMeta[] = [
-  { id: 'all', name: 'Tüm Ölçekler', shortLabel: 'Tümü', description: 'Klinik pratikte en sık kullanılan valide psikiyatrik derecelendirme ve tarama ölçekleri' },
-  { id: 'Çoklu Durum Ölçekleri', name: 'Çoklu Durum Ölçekleri', shortLabel: 'Çoklu Durum', description: 'BFCRS Katatoni, CGI, Deliryum DRS-R-98, HADS, SCL-90-R, SMMT/MMSE' },
-  { id: 'Depresyon Ölçekleri', name: 'Depresyon Ölçekleri', shortLabel: 'Depresyon', description: 'PHQ-9, HAM-D-17, MADRS, Beck İntihar (BSS), Edinburgh Doğum Sonrası (EDSDÖ), Geriatrik (GDS-30)' },
-  { id: 'Anksiyete Ölçekleri', name: 'Anksiyete Ölçekleri', shortLabel: 'Anksiyete', description: 'GAD-7, Beck Anksiyete (BAI), HAM-A, Panik Şiddet (PDSS), Somatizasyon (PHQ-15), Çocuk Sosyal Anksiyete (SASC-R)' },
-  { id: 'Psikoz Ölçekleri', name: 'Psikoz Ölçekleri', shortLabel: 'Psikoz', description: 'İçgörü Değerlendirme (SAI), BPRS, Pozitif ve Negatif Sendrom Ölçeği (PANSS)' },
-  { id: 'Obsesif Kompulsif Bozukluk (OKB) Ölçekleri', name: 'Obsesif Kompulsif Bozukluk (OKB)', shortLabel: 'OKB', description: 'Yale-Brown Obsesif Kompulsif Ölçeği (Y-BOCS) ve Çocuklar İçin (Ç-YBOCS)' },
-  { id: 'Travma Ölçekleri', name: 'Travma Ölçekleri', shortLabel: 'Travma & Dissosiyasyon', description: 'CAPS-5 (TSSB), CTQ-28 Çocukluk Travması, DBGÇ Dissosiyasyon, Komplike Yas (ICG), LEC-5' },
-  { id: 'Bağımlılık Ölçekleri', name: 'Bağımlılık Ölçekleri', shortLabel: 'Bağımlılık', description: 'AUDIT Alkol Taraması, CIWA-Ar Alkol Yoksunluğu, DAST-10 Madde Taraması, Fagerström (FNBT) Nikotin' },
-  { id: 'Şema Ölçekleri', name: 'Şema Ölçekleri', shortLabel: 'Şema Terapisi', description: 'Young Şema Ölçeği (YSÖ-KF3), Bilişsel Çarpıtmalar (BCSL), Kişilik İnançları (PBQ-KF)' },
-  { id: 'Bilişsel Değerlendirme Ölçekleri', name: 'Bilişsel Değerlendirme Ölçekleri', shortLabel: 'Bilişsel Değerlendirme', description: 'Düşünce Özellikleri Ölçeği (DÖÖ - TAF ve Ruminasyon)' },
-  { id: 'DEHB Ölçekleri', name: 'DEHB Ölçekleri', shortLabel: 'DEHB', description: 'Erişkin DEHB Öz-Bildirim Ölçeği (ASRS-v1.1)' },
-  { id: 'Mani Ölçekleri', name: 'Mani Ölçekleri', shortLabel: 'Mani / Bipolar', description: 'Young Mani Derecelendirme Ölçeği (YMRS-11)' },
-  { id: 'Cinsel İşlev Ölçekleri', name: 'Cinsel İşlev Ölçekleri', shortLabel: 'Cinsel İşlev', description: 'Arizona Cinsel Yaşantılar Ölçeği (ACYÖ / ASEX - Antidepresan Yan Etkileri)' },
-  { id: 'Kişilik Ölçekleri', name: 'Kişilik Ölçekleri', shortLabel: 'Kişilik Bozuklukları', description: 'Borderline Şiddet Değerlendirme (BEST), DSM-5 Kişilik Envanteri (PID-5)' }
+  { id: 'all', name: 'Tüm Ölçekler', shortLabel: 'Tümü', description: 'Klinik değerlendirmede kullanılan ölçekler (tam açık formlarda puanlama aktif; eksik veya telifli formlarda yalnızca bilgilendirme modu)' },
+  { id: 'Çoklu Durum Ölçekleri', name: 'Çoklu Durum Ölçekleri', shortLabel: 'Çoklu Durum', description: 'CGI (aktif), BFCRS, DRS-R-98, HADS, SCL-90-R, SMMT/MMSE (bilgilendirme)' },
+  { id: 'Depresyon Ölçekleri', name: 'Depresyon Ölçekleri', shortLabel: 'Depresyon', description: 'PHQ-9 ve EDSDÖ (aktif), BSS, HAM-D-17, MADRS, GDS-30 (bilgilendirme)' },
+  { id: 'Anksiyete Ölçekleri', name: 'Anksiyete Ölçekleri', shortLabel: 'Anksiyete', description: 'GAD-7 (aktif), BAI, HAM-A, PDSS, PHQ-15, SASC-R (bilgilendirme)' },
+  { id: 'Psikoz Ölçekleri', name: 'Psikoz Ölçekleri', shortLabel: 'Psikoz', description: 'İçgörü (SAI/SUMD), BPRS, PANSS (bilgilendirme)' },
+  { id: 'Obsesif Kompulsif Bozukluk (OKB) Ölçekleri', name: 'Obsesif Kompulsif Bozukluk (OKB)', shortLabel: 'OKB', description: 'Y-BOCS ve Ç-YBOCS (bilgilendirme)' },
+  { id: 'Travma Ölçekleri', name: 'Travma Ölçekleri', shortLabel: 'Travma & Dissosiyasyon', description: 'CAPS-5, CTQ-28, DBGÇ/DDIS, ICG, LEC-5 (bilgilendirme)' },
+  { id: 'Bağımlılık Ölçekleri', name: 'Bağımlılık Ölçekleri', shortLabel: 'Bağımlılık', description: 'FNBT (aktif), AUDIT, CIWA-Ar, DAST-10 (bilgilendirme)' },
+  { id: 'Şema Ölçekleri', name: 'Şema Ölçekleri', shortLabel: 'Şema Terapisi', description: 'YSÖ-KF3, BCSL, PBQ-KF (bilgilendirme)' },
+  { id: 'Bilişsel Değerlendirme Ölçekleri', name: 'Bilişsel Değerlendirme Ölçekleri', shortLabel: 'Bilişsel Değerlendirme', description: 'TAF / Düşünce Özellikleri Özeti (bilgilendirme)' },
+  { id: 'DEHB Ölçekleri', name: 'DEHB Ölçekleri', shortLabel: 'DEHB', description: 'WHO ASRS-v1.1 Bölüm A Tarama (aktif gölgeli kutu kuralı)' },
+  { id: 'Mani Ölçekleri', name: 'Mani Ölçekleri', shortLabel: 'Mani / Bipolar', description: 'Young Mani Derecelendirme Ölçeği YMRS-11 (bilgilendirme)' },
+  { id: 'Cinsel İşlev Ölçekleri', name: 'Cinsel İşlev Ölçekleri', shortLabel: 'Cinsel İşlev', description: 'Arizona Cinsel Yaşantılar Ölçeği ACYÖ/ASEX (aktif 3 ölçütlü algoritma)' },
+  { id: 'Kişilik Ölçekleri', name: 'Kişilik Ölçekleri', shortLabel: 'Kişilik Bozuklukları', description: 'BEST ve PID-5 (bilgilendirme)' }
 ];

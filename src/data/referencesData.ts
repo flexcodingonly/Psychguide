@@ -80,14 +80,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
   },
   {
     id: 'canmat_mdd',
-    title: 'Canadian Network for Mood and Anxiety Treatments (CANMAT) Clinical Guidelines for MDD Management',
-    authors: 'Lam RW, Kennedy SH, Parikh SV, et al.',
-    journalOrPublisher: 'The Canadian Journal of Psychiatry',
-    year: 2016,
+    title: 'Canadian Network for Mood and Anxiety Treatments (CANMAT) 2023 Update on Clinical Guidelines for Management of Major Depressive Disorder in Adults',
+    authors: 'Lam RW, Kennedy SH, Adams C, et al.',
+    journalOrPublisher: 'The Canadian Journal of Psychiatry (2024; 2016 kılavuzunun güncellemesi)',
+    year: 2024,
     category: 'Kılavuz',
-    summary: 'Major depresif bozukluğun akut, idame ve dirençli evrelerinde farmakoterapi, psikoterapi ve nörostimülasyon (EKT, rTMS) tedavi hiyerarşisi kanıt düzeyleriyle sunulur.',
-    doiOrLink: 'https://doi.org/10.1177/0706743716659418',
-    relevance: 'Depresyonda birinci basamak ajanlar ve kombinasyon stratejileri.'
+    summary: 'Major depresif bozukluğun akut, sürdürüm ve tedaviye dirençli evrelerinde psikoterapi, farmakoterapi (SSRI/SNRI/Vortioksetin/Bupropion), augmentasyon (Aripiprazol, Brekspiprazol, Ketiapin, Lityum) ve nörostimülasyon (rTMS, EKT) basamaklarını günceller.',
+    doiOrLink: 'https://www.canmat.org/guidelines/',
+    relevance: 'Depresyonda güncel 1. ve 2. basamak farmakoterapi, güçlendirme ve direnç algoritmaları (not: 2016 önceki basım DOI: 10.1177/0706743716659418).'
   },
   {
     id: 'canmat_isbd_bipolar',
@@ -101,15 +101,103 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     relevance: 'Bipolar bozuklukta Lityum, Valproat, Ketiapin ve atipik antipsikotik basamakları.'
   },
   {
+    id: 'nice_ng222',
+    title: 'NICE Guideline NG222: Depression in Adults: Treatment and Management',
+    authors: 'National Institute for Health and Care Excellence (NICE)',
+    journalOrPublisher: 'NICE, London',
+    year: 2022,
+    category: 'Kılavuz',
+    summary: 'Yalnızca erişkinler (≥18 yaş) için depresyon tanı ve tedavisini kapsar; daha hafif depresyonda ilaç dışı yaklaşımları önceler, antidepresanların kademeli kesilmesi ve nüks önleme ilkelerini tanımlar (gençler için ayrı NG134 uygulanır).',
+    doiOrLink: 'https://www.nice.org.uk/guidance/ng222',
+    relevance: 'Erişkin depresyonunda basamaklı bakım ve antidepresan kesim güvenliği.'
+  },
+  {
+    id: 'nice_ng225',
+    title: 'NICE Guideline NG225: Self-harm: Assessment, Management and Preventing Recurrence',
+    authors: 'National Institute for Health and Care Excellence (NICE)',
+    journalOrPublisher: 'NICE, London',
+    year: 2022,
+    category: 'Kılavuz',
+    summary: 'Kendine zarar verme ve özkıyım krizi değerlendirmesinde risk tahmin araçlarının veya sayısal skorların tek başına yatış/taburculuk veya özkıyımı öngörme kararında KULLANILMAMASINI, bunun yerine bireysel psikososyal değerlendirme ve güvenlik planlaması yapılmasını şart koşar.',
+    doiOrLink: 'https://www.nice.org.uk/guidance/ng225',
+    relevance: 'İntihar/kendine zarar krizinde güvenli triyaj ve skor-tabanlı kararların sınırlandırılması.'
+  },
+  {
+    id: 'extrip_lithium',
+    title: 'Extracorporeal Treatment for Lithium Poisoning: Systematic Review and Recommendations (EXTRIP Workgroup)',
+    authors: 'Decker BS, Goldfarb DS, Dargan PI, et al.',
+    journalOrPublisher: 'Clinical Journal of the American Society of Nephrology (EXTRIP Consensus)',
+    year: 2015,
+    category: 'Kılavuz',
+    summary: 'Lityum toksisitesinde hemodiyaliz/ekstrakorporeal tedavi endikasyonlarını netleştirir: böbrek yetmezliği ile birlikte >4.0 mEq/L veya düzeyden bağımsız olarak bilinç azalması/nöbet/hayatı tehdit eden aritmi varlığında diyaliz önerilir; >5.0 mEq/L, belirgin konfüzyon veya >36 saatte <1.0 mEq/L bekleniyorsa öneri olarak sunulur.',
+    doiOrLink: 'https://www.extrip-workgroup.org/lithium',
+    relevance: 'Acil lityum zehirlenmesi ve ekstrakorporeal tedavi karar eşikleri.'
+  },
+  {
+    id: 'asam_bzd_tapering',
+    title: 'Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Benzodiazepine Risks Outweigh Benefits',
+    authors: 'American Society of Addiction Medicine (ASAM) & Multi-Society Workgroup',
+    journalOrPublisher: 'ASAM Clinical Practice Guidelines',
+    year: 2025,
+    category: 'Kılavuz',
+    summary: 'Uzun süreli benzodiazepin kullanımında yarar-risk dengesi bozulduğunda ani kesmeden kaçınmayı, hasta işbirliği ile çok haftalı-aylı kademeli doz azaltımını (genellikle her 2-4 haftada %5-%10) ve yoksunluk/bipolar/gebelik risk yönetimini tanımlar.',
+    doiOrLink: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
+    relevance: 'Benzodiazepin bağımlılığı ve güvenli kademeli azaltım protokolleri.'
+  },
+  {
+    id: 'fda_clozapine_2025',
+    title: 'FDA Drug Safety Information on Clozapine (Removal of Central Clozapine REMS Program)',
+    authors: 'U.S. Food and Drug Administration (FDA)',
+    journalOrPublisher: 'FDA Center for Drug Evaluation and Research (June 13, 2025 Update)',
+    year: 2025,
+    category: 'Kılavuz',
+    summary: 'FDA 13 Haziran 2025 itibarıyla merkezi Klozapin REMS programını ve eczane/reçete doğrulama kilidini kaldırmış; ancak ciddi nötropeni/agranülositoz riski nedeniyle reçete öncesi ve tedavi süresince düzenli ANC (Mutlak Nötrofil Sayısı) takibinin klinik gerekliliğini sürdürmüştür.',
+    doiOrLink: 'https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-clozapine',
+    relevance: 'Klozapin hematolojik izlem rejimi, kesinti sonrası re-titrasyon ve düzenleyici farklılıklar.'
+  },
+  {
+    id: 'bap_catatonia_2023',
+    title: 'Evidence-based Consensus Guidelines for the Management of Catatonia (BAP)',
+    authors: 'Rogers JP, Oldham MA, Fricchione G, et al.',
+    journalOrPublisher: 'Journal of Psychopharmacology (British Association for Psychopharmacology)',
+    year: 2023,
+    category: 'Kılavuz',
+    summary: 'Katatoni tanı ve yönetiminde lorazepam testinin destekleyici olduğunu (yanıtsızlığın katatoniyi veya altta yatan otoimmün/nörolojik nedenleri dışlamadığını), malign katatoni/NMS ve anti-NMDAR ensefaliti ayırımını ve EKT zamanlamasını ortaya koyar.',
+    doiOrLink: 'https://www.bap.org.uk/guidelines',
+    relevance: 'Acil katatoni, malign katatoni ve otoimmün ensefalit ayırıcı tanısı.'
+  },
+  {
+    id: 'acog_perinatal_2023',
+    title: 'ACOG Clinical Practice Guideline No. 5: Treatment and Management of Mental Health Conditions During Pregnancy and Postpartum',
+    authors: 'American College of Obstetricians and Gynecologists (ACOG)',
+    journalOrPublisher: 'Obstetrics & Gynecology',
+    year: 2023,
+    category: 'Kılavuz',
+    summary: 'Gebelik ve postpartum dönemde depresyon, anksiyete, bipolar bozukluk ve psikozun tarama, psikoterapi ve psikofarmakoloji yönetimini kanıta dayalı olarak sunar; eski FDA harf kategorileri yerine bireysel yarar-risk değerlendirmesi esas alınır.',
+    doiOrLink: 'https://www.acog.org/clinical',
+    relevance: 'Perinatal psikofarmakoloji, gebelik ve postpartum psikiyatrik aciller.'
+  },
+  {
+    id: 'nih_lactmed',
+    title: 'Drugs and Lactation Database (LactMed®)',
+    authors: 'National Institute of Child Health and Human Development / National Library of Medicine (NIH)',
+    journalOrPublisher: 'NCBI Bookshelf, Bethesda, MD',
+    year: 2024,
+    category: 'Kılavuz',
+    summary: 'Emzirme döneminde psikotrop ilaçların anne sütüne geçiş oranları (RID), bebek serum düzeyleri ve klinik izlem önerileri için sürekli güncellenen ücretsiz referans veritabanıdır.',
+    doiOrLink: 'https://www.ncbi.nlm.nih.gov/books/NBK501922/',
+    relevance: 'Laktasyonda ilaç seçimi (ör. Sertralin, Lityum, Lamotrijin, Klozapin izlemi).'
+  },
+  {
     id: 'stard_trial',
     title: 'Sequenced Treatment Alternatives to Relieve Depression (STAR*D) Study',
     authors: 'Rush AJ, Trivedi MH, Wisniewski SR, et al.',
     journalOrPublisher: 'American Journal of Psychiatry & NEJM',
     year: 2006,
     category: 'Dönüm Noktası Klinik Çalışma (RCT)',
-    summary: 'Tedaviye dirençli depresyonda ardışık tedavi adımlarını inceleyen tarihteki en büyük bağımsız klinik çalışma (4000+ hasta). 1. basamak SSRI ile remisyon oranı ~%33, 4 basamak sonunda kümülatif remisyon ~%67 bulunmuştur.',
+    summary: 'Majör depresyonda ardışık tedavi adımlarını inceleyen büyük ölçekli pratik klinik çalışma. 2-4. basamaklarda sertralin, bupropion, venlafaksin, buspiron, lityum, T3, mirtazapin ve tranilsipromin karşılaştırılmıştır (not: aripiprazol STAR*D kollarında yer almamıştır).',
     doiOrLink: 'https://doi.org/10.1176/ajp.2006.163.11.1905',
-    relevance: 'Antidepresan tedavi basamakları, güçlendirme ve değiştirme zamanlaması.'
+    relevance: 'Antidepresan tedavi basamakları ve ardışık strateji verileri.'
   },
   {
     id: 'catie_trial',
@@ -131,6 +219,6 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Dönüm Noktası Klinik Çalışma (RCT)',
     summary: 'Bipolar I bozukluk idame tedavisinde Lityum monoterapisinin Valproat monoterapisinden relapsı önlemede üstün olduğunu ve kombinasyon tedavisinin daha da etkili olduğunu gösteren dönüm noktası RKÇ.',
     doiOrLink: 'https://doi.org/10.1016/S0140-6736(09)61828-6',
-    relevance: 'Bipolar idame tedavisinde Lityumun altın standart yeri.'
+    relevance: 'Bipolar idame tedavisinde Lityumun yeri.'
   }
 ];

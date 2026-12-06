@@ -66,7 +66,7 @@ const NARRATION_STEPS: NarrationStep[] = [
     title: '3. Kronik Stres & Geri Bildirim Kırılması',
     subtitle: 'Allostatik Yük & Hipokampal Baskılanma',
     body: 'Haftalarca süren kortizol dalgası hipokampus dendritlerini zayıflatır ve yükselmiş kortizolü durdurması gereken fren kemerini tıkar.',
-    clinicalNote: 'Majör depresyon hastalarının yaklaşık yarısında deksametazon baskılama bozukluğu (HPA aşırı aktivitesi) görülür.'
+    clinicalNote: 'Majör depresyon olgularının önemli bir alt grubunda (özellikle ağır veya melankolik özellikli tablolarda) HPA aksı düzensizliği ve kortizol geri bildirim zayıflaması gözlenebilir (tanısal test değildir).'
   },
   {
     id: 'recovery',
@@ -379,7 +379,7 @@ export const HpaStress3DScene: React.FC = () => {
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `Stres Yükü: %${stressLoad} · Geri Bildirim Freni: %${feedbackSensitivity}`,
+          eyebrow: `Simüle Kavramsal Model · Stres Yükü: %${stressLoad} · Geri Bildirim: %${feedbackSensitivity}`,
           title: HPA_SCENARIOS[scenario].label,
           description: HPA_SCENARIOS[scenario].note,
           highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote

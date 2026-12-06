@@ -78,10 +78,10 @@ const SCENARIO_META: Record<
 const NARRATION_STEPS: NarrationStep[] = [
   {
     id: 'basal',
-    title: 'Bazal Sinaptik İletim',
-    subtitle: 'Vezikül Salınımı & Geri Alım Dengesi',
-    body: 'Presinaptik terminaldeki veziküller aksiyon potansiyeliyle aralığa nörotransmitter boşaltır; SERT pompaları fazlayı geri alır.',
-    clinicalNote: 'Fizyolojik durumda salınım ve geri alım hızı dinamik bir homeostaz içindedir.'
+    title: 'Bazal Sinaptik İletim (Kavramsal Model)',
+    subtitle: 'Vezikül Salınımı & Geri Alım Dengesi · Eğitim Simülasyonu',
+    body: 'Presinaptik terminaldeki veziküller aksiyon potansiyeliyle aralığa nörotransmitter boşaltır; SERT taşıyıcıları fazlayı geri alır.',
+    clinicalNote: 'Eğitim amaçlı kavramsal modeldir; gerçek klinik yanıt reseptör adaptasyonları ve çoklu nörobiyolojik sistemlerle haftalar içinde şekillenir.'
   },
   {
     id: 'ssri',
@@ -634,7 +634,7 @@ export const Synapse3DScene: React.FC = () => {
         selectedInspection={
           recInfo
             ? {
-                eyebrow: `Seçili Reseptör · ${scenInfo.label}`,
+                eyebrow: `Kavramsal Model · Seçili Reseptör · ${scenInfo.label}`,
                 title: recInfo.name,
                 description: recInfo.role,
                 highlightNote: recInfo.clinicalEffect,

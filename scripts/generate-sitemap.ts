@@ -151,3 +151,77 @@ const secondary = buildSitemapXml(SECONDARY_DOMAIN);
 const secondaryPath = path.resolve(__dirname, '../public/sitemap-trpsikiyatri.xml');
 fs.writeFileSync(secondaryPath, secondary.xml.trim(), 'utf-8');
 console.log(`Generated sitemap with ${secondary.count} URLs at ${secondaryPath} (${SECONDARY_DOMAIN})`);
+
+// Build static JSON SEO lookup map consumed by server.ts at runtime (no .ts imports in server.ts)
+const seoRoutes = {
+  generatedAt: today,
+  counts: {
+    disorders: DISORDERS_DATA.length,
+    medications: MEDICATIONS_DATA.length,
+    symptoms: COMMON_SYMPTOMS_DATA.length,
+    scales: SCALES_DATA.length,
+    emergencies: EMERGENCY_TOPICS_DATA.length,
+    specialAreas: SPECIAL_AREAS_DATA.length
+  },
+  disorders: Object.fromEntries(
+    DISORDERS_DATA.map(d => [
+      d.id.toLowerCase(),
+      {
+        title: `${d.name} (DSM-5-TR / ICD-11) Tanı & Tedavi | PSİKİYATRİ`,
+        patientTitle: `${d.name} Nedir, Belirtileri ve Tedavisi | PSİKİYATRİ`,
+        desc: d.summary.slice(0, 158)
+      }
+    ])
+  ),
+  medications: Object.fromEntries(
+    MEDICATIONS_DATA.map(m => [
+      m.id.toLowerCase(),
+      {
+        title: `${m.genericName} (${m.drugClass}) Dozaj, CYP & Monograf | PSİKİYATRİ`,
+        desc: `${m.genericName} (${m.brandNamesTR.slice(0, 3).join(', ')}): Başlangıç ${m.startingDose}, hedef ${m.targetDose}, yarı ömür ${m.halfLife}.`
+      }
+    ])
+  ),
+  symptoms: Object.fromEntries(
+    COMMON_SYMPTOMS_DATA.map(s => [
+      s.slug.toLowerCase(),
+      {
+        title: s.seoTitle,
+        desc: s.seoDescription
+      }
+    ])
+  ),
+  scales: Object.fromEntries(
+    SCALES_DATA.map(s => [
+      s.id.toLowerCase(),
+      {
+        title: `${s.code} - ${s.name} Skorlama & Yorumlama | PSİKİYATRİ`,
+        desc: s.description.slice(0, 158)
+      }
+    ])
+  ),
+  emergencies: Object.fromEntries(
+    EMERGENCY_TOPICS_DATA.map(e => [
+      e.id.toLowerCase(),
+      {
+        title: `${e.title} Acil Psikiyatri Protokolü | PSİKİYATRİ`,
+        desc: e.quickSummary.slice(0, 158)
+      }
+    ])
+  ),
+  specialAreas: Object.fromEntries(
+    SPECIAL_AREAS_DATA.map(s => [
+      s.id.toLowerCase(),
+      {
+        title: `${s.title} Rehberi | PSİKİYATRİ`,
+        desc: s.summary.slice(0, 158)
+      }
+    ])
+  )
+};
+
+const seoRoutesPath = path.resolve(__dirname, '../public/seo-routes.json');
+fs.writeFileSync(seoRoutesPath, JSON.stringify(seoRoutes, null, 2), 'utf-8');
+console.log(
+  `Generated seo-routes.json (${DISORDERS_DATA.length} disorders, ${MEDICATIONS_DATA.length} meds, ${COMMON_SYMPTOMS_DATA.length} A-Z terms) at ${seoRoutesPath}`
+);

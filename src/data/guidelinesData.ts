@@ -6,9 +6,9 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     title: 'Majör Depresif Bozukluk Tedavi Kılavuzu',
     shortTitle: 'MDD Kılavuzu',
     category: 'Duygudurum Bozuklukları',
-    sourceReference: 'CANMAT / APA / Maudsley & TPD Kılavuz Konsensüsü',
-    lastUpdated: '2024 (Güncel Kılavuz Konsensüsü)',
-    executiveSummary: 'Majör depresyon tedavisinde ilk basamak antidepresan monoterapisi (SSRI/SNRI/Vortioksetin) ve eşzamanlı kanıta dayalı psikoterapidir (BDT). 4-6 haftalık yeterli doz denemesinde yanıt alınamazsa augmentasyon (atipik antipsikotik veya lityum) veya antidepresan sınıf değişimi uygulanır.',
+    sourceReference: 'CANMAT 2023 Update (2024) / APA / NICE NG222 & TPD Konsensüsü',
+    lastUpdated: '2024 (CANMAT 2023 Güncellemesi)',
+    executiveSummary: 'Majör depresyon tedavisinde orta-ağır olgularda birinci basamak kanıta dayalı psikoterapi (BDT/KİT) ve/veya ikinci kuşak antidepresan monoterapisidir (SSRI/SNRI/Vortioksetin/Bupropion). Hafif depresyonda NICE psikoeğitim, aktif izlem ve düşük yoğunluklu psikoterapiyi ilaçtan önce değerlendirir. 4-6 haftalık yeterli dozda yetersiz yanıtta doz optimizasyonu, güçlendirme (atipik antipsikotik veya lityum) ya da antidepresan değişimi uygulanır.',
     diagnosticWorkup: [
       'Tam Kan Sayımı (CBC) ve Sedimentasyon / CRP',
       'Tiroid Fonksiyon Testleri (TSH, Serbest T4) - Gizli hipotiroidi ekarte edilmeli',
@@ -17,10 +17,10 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
       'Gerekirse EKG (Özellikle QTc takibi, 50 yaş üstü veya kardiyovasküler risk taşıyan hastalar)'
     ],
     corePrinciples: [
-      'Antidepresan etkinliğini değerlendirmek için en az 4-6 hafta terapötik hedef dozda beklenmelidir; erken kesilmemelidir.',
-      'İlk 2 haftada klinik semptomlarda en az %20-25 gerileme olması 6-8. haftadaki nihai remisyonun en güçlü yordayıcısıdır.',
-      'İlk epizodda remisyon sağlandıktan sonra nüksü önlemek için tedavi en az 6-9 ay aynı terapötik dozda sürdürülmelidir.',
-      'Üç veya daha fazla epizod öyküsü olan, kronik depresyonlu veya yüksek özkıyım riskli hastalarda uzun dönem (yıllarca) idame farmakoterapisi önerilir.'
+      'Antidepresan etkinliğini değerlendirmek için genellikle en az 4-6 hafta terapötik hedef dozda beklenmelidir; ilaç uyumu doğrulanmadan erken kesilmemelidir.',
+      'İlk 2-4 haftada klinik belirtilerde erken iyileşme görülmesi daha olumlu yanıt olasılığıyla ilişkilidir; hiç kıpırdama olmaması doz optimizasyonu veya tedavi planının yeniden gözden geçirilmesini gerektirir.',
+      'İlk epizodda remisyon sağlandıktan sonra nüksü önlemek için tedavi genellikle en az 6-9 ay aynı terapötik dozda sürdürülmelidir.',
+      'Üç veya daha fazla epizod öyküsü olan, kronik depresyonlu veya yüksek özkıyım riskli hastalarda uzun dönem idame farmakoterapisi değerlendirilir.'
     ],
     algorithmSteps: [
       {
@@ -34,90 +34,90 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Essitalopram / Sertralin',
             classType: 'SSRI',
             dosageGuide: 'Essitalopram: 10-20 mg/gün; Sertralin: 50-200 mg/gün',
-            clinicalNote: 'En yüksek tolerabilite ve kanıtlanmış etki dengesi. Sertralin kardiyovasküler riski olan ve gebelikte ilk seçenektir.'
+            clinicalNote: 'Etkinlik-tolerabilite dengesi nedeniyle sık tercih edilen ilk basamak seçenekleridir. Emzirme döneminde düşük anne sütü geçişi nedeniyle Sertralin sık seçilir; gebelikte bireysel yarar-risk ve önceki yanıt birlikte değerlendirilir.'
           },
           {
             name: 'Venlafaksin / Duloksetin',
             classType: 'SNRI',
             dosageGuide: 'Venlafaksin XR: 75-225 mg/gün; Duloksetin: 30-60 mg/gün',
-            clinicalNote: 'Ağrılı somatik yakınmaları, diyabetik nöropatisi veya fibromiyaljisi olan depresif hastalarda üstün etkinlik.'
+            clinicalNote: 'Ağrılı somatik yakınmaları, diyabetik nöropatisi veya fibromiyaljisi olan depresif hastalarda avantaj sağlayabilir; kan basıncı izlenmelidir.'
           },
           {
             name: 'Vortioksetin',
             classType: 'Multimodal Antidepresan',
             dosageGuide: '10-20 mg/gün',
-            clinicalNote: 'Bilişsel işlev bozukluğu (konsantrasyon ve bellek kaybı) ön planda olan ve cinsel yan etkiden kaçınılan hastalar.'
+            clinicalNote: 'Bilişsel yakınmaların eşlik ettiği veya cinsel yan etkiden kaçınılmak istenen erişkinlerde bir seçenektir.'
           },
           {
             name: 'Bupropion XL',
             classType: 'NDRI',
             dosageGuide: '150-300 mg/gün',
-            clinicalNote: 'Hipoaktif, hipersomnik, apati ve kilo alımı olanlarda idealdir. Cinsel disfonksiyon yapmaz. Epilepsi ve yeme bozukluğunda KONTRENDİKE.'
+            clinicalNote: 'Enerji azlığı, hipersomni ve cinsel yan etki hassasiyetinde avantajlıdır. Nöbet öyküsü ve bulimia/anoreksiya nervozada KONTRENDİKEDİR.'
           }
         ],
         durationBeforeSwitch: '4 - 6 Hafta (Terapötik hedef dozda)',
         decisionPoints: [
-          'Tam Yanıt (HAM-D veya PHQ-9 azalması ≥ %50): İdame fazına geç, aynı dozda en az 6-9 ay devam et.',
-          'Kısmi Yanıt (%25 - %49 azalma): Dozu tolere edilebilen maksimum sınıra yükselt veya Güçlendirme (Step 2) ekle.',
-          'Yanıtsızlık (< %25 azalma): İlaç uyumunu doğrula; tanı ve bipolar spektrumu yeniden sorgula; sınıf dışı bir antidepresana geç.'
+          'Tam Yanıt: İdame fazına geç, aynı dozda genellikle en az 6-9 ay devam et.',
+          'Kısmi Yanıt: Dozu tolere edilebilen hedef sınıra optimize et veya Güçlendirme (Adım 2) düşün.',
+          'Yanıtsızlık: İlaç uyumunu doğrula; bipolar spektrum/organik komorbiditeyi yeniden değerlendir; farklı sınıftan ajana geçiş yap.'
         ]
       },
       {
         stepNumber: 2,
         stepTitle: 'İkinci Basamak: Doz Artırımı veya Güçlendirme (Augmentasyon)',
         indication: 'Terapötik dozda 4-6 hafta denenmesine rağmen kısmi yanıt veren olgular',
-        recommendation: 'Atipik antipsikotik (Aripiprazol, Ketiapin) veya Lityum ile güçlendirme yapılması.',
+        recommendation: 'Atipik antipsikotik (Aripiprazol, Ketiapin, Brekspiprazol) veya Lityum ile güçlendirme yapılması.',
         evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
         options: [
           {
             name: 'Aripiprazol Augmentasyonu',
             classType: 'D2 Parsiyel Agonist',
-            dosageGuide: '2 - 5 mg/gün (Maks 10 mg/gün)',
-            clinicalNote: 'STAR*D verilerine göre en hızlı ve etkili augmentasyon stratejilerinden biridir. Akatizi açısından izlenmelidir.'
+            dosageGuide: '2 - 5 mg/gün (Maks 10-15 mg/gün; depresyon ek tedavisinde düşük doz)',
+            clinicalNote: 'CANMAT 2023 ve çoklu RKÇ meta-analizlerinde Düzey 1 kanıta sahip güçlü bir güçlendirme seçeneğidir (not: Aripiprazol STAR*D çalışmasında yer almamıştır; STAR*D basamaklarında bupropion, buspiron, lityum ve T3 değerlendirilmiştir). Akatizi izlenmelidir.'
           },
           {
             name: 'Lityum Karbonat Augmentasyonu',
             classType: 'Duygudurum Dengeleyici',
-            dosageGuide: '600-900 mg/gün (Hedef serum düzeyi: 0.6 - 0.8 mEq/L)',
-            clinicalNote: 'Özkıyım riskini istatistiksel olarak azaltan kanıtlanmış tek güçlendirme ajanıdır. Renal ve tiroid takibi gereklidir.'
+            dosageGuide: 'Hedef serum düzeyi genellikle 0.6 - 0.8 mEq/L (600-900 mg/gün tipik aralık)',
+            clinicalNote: 'Geleneksel güçlendirme ajanıdır (STAR*D basamağında da yer almıştır). Duygudurum bozukluklarında özkıyım riski azalması ile en güçlü gözlemsel kanıtlara sahiptir; ancak akut güvenlik planının yerini tutmaz. Renal ve tiroid izlemi şarttır.'
           },
           {
             name: 'Ketiapin XR Augmentasyonu',
             classType: 'Atipik Antipsikotik',
             dosageGuide: '150 - 300 mg/gün (Gece tek doz)',
-            clinicalNote: 'Şiddetli uykusuzluk, anksiyete ve somatik gerginliği olan hastalarda tercih edilir. Metabolik izlem gerekir.'
+            clinicalNote: 'Şiddetli uykusuzluk ve anksiyetenin eşlik ettiği seçilmiş olgularda etkilidir. Metabolik ve sedasyon riski izlenmelidir.'
           }
         ],
-        durationBeforeSwitch: '2 - 4 Hafta (Güçlendirme ajanının etkisi genellikle 1-2 haftada başlar)',
+        durationBeforeSwitch: '2 - 4 Hafta (Güçlendirme yanıtı değerlendirmesi)',
         decisionPoints: [
-          'Güçlendirme ile remisyon sağlandıysa mevcut kombinasyon en az 6-12 ay sürdürülür.',
+          'Güçlendirme ile remisyon sağlandıysa mevcut rejim klinik izlem altında sürdürülür ve periyodik yarar-risk değerlendirilir.',
           'Yanıtsızlık devam ediyorsa Tedaviye Dirençli Depresyon (TRD) protokolüne geçilir.'
         ]
       },
       {
         stepNumber: 3,
         stepTitle: 'Üçüncü Basamak: Tedaviye Dirençli Depresyon (TRD) Protokolü',
-        indication: 'En az iki farklı sınıftan antidepresanın yeterli doz ve sürede denenmesine rağmen remisyon sağlanamaması',
+        indication: 'En az iki farklı antidepresanın yeterli doz, süre ve uyumda denenmesine rağmen remisyon/yanıt sağlanamaması',
         recommendation: 'Esketamin nazal sprey, EKT (Elektrokonvülsif Terapi) veya rTMS değerlendirmesi.',
-        evidenceGrade: 'Düzey 1 (EKT en yüksek remisyon oranına sahiptir: %70-80)',
+        evidenceGrade: 'Düzey 1 (Yüksek Klinik Etkinlik)',
         options: [
           {
             name: 'Elektrokonvülsif Terapi (EKT)',
             classType: 'Nörostimülasyon',
-            dosageGuide: 'Haftada 2-3 seans, toplam 6-12 seans (Bilateral veya Unilateral)',
-            clinicalNote: 'Yüksek intihar riski, psikotik depresyon, katatoni, yemeyi-içmeyi reddeden ve TRD olgularında altın standarttır.'
+            dosageGuide: 'Genellikle haftada 2-3 seans, toplam 6-12 seans (klinik yanıta göre)',
+            clinicalNote: 'Yüksek intihar riski, psikotik depresyon, beslenme/sıvı reddi ile giden katatoni ve ağır TRD olgularında hızlı ve yüksek remisyon olasılığı sunan temel somatik tedavidir.'
           },
           {
-            name: 'Esketamin (Spravato) Nazal Sprey',
+            name: 'Esketamin Nazal Sprey',
             classType: 'NMDA Reseptör Antagonisti',
-            dosageGuide: '56 mg veya 84 mg haftada 2 kez, oral antidepresan eşliğinde klinikte gözetim altında',
-            clinicalNote: 'Hızlı başlangıçlı (saatler içinde) antidepresan etki. Uygulama sonrası 2 saat kan basıncı ve disosiasyon izlemi şarttır.'
+            dosageGuide: '56 mg veya 84 mg haftada 2 kez (indüksiyon), oral antidepresan eşliğinde klinikte gözetim altında',
+            clinicalNote: 'Hızlı etki başlangıcı sunabilir; ruhsat ve klinik erişim koşulları ülkeye göre değişir. Uygulama sonrası en az 2 saat kan basıncı, sedasyon ve dissosiyasyon izlemi şarttır.'
           },
           {
             name: 'MAO İnhibitörleri (Moklobemid veya Tranilsipromin)',
             classType: 'Monoamin Oksidaz İnhibitörü',
-            dosageGuide: 'Moklobemid: 300 - 600 mg/gün',
-            clinicalNote: 'Atipik özellikli depresyonda (aşırı uyku, aşırı iştah, kurşun felci) oldukça etkilidir. Tiramin kısıtlaması ve ilaç etkileşimlerine dikkat.'
+            dosageGuide: 'Moklobemid: 300 - 600 mg/gün (geri dönüşümlü RIMA); Tranilsipromin erişime göre uzman takibinde',
+            clinicalNote: 'Atipik/dirençli depresyonda seçenektir. İrreversibl MAOI\'lerde sıkı tiramin diyeti ve tüm MAOI\'lerde serotonerjik/sempatomimetik ilaçlarla yıkama süresi şarttır.'
           }
         ],
         durationBeforeSwitch: 'Klinik yanıta göre 4-6 hafta',
@@ -127,31 +127,31 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
       }
     ],
     treatmentResistance: {
-      definition: 'Uygun doz ve sürede (en az 6 hafta) uygulanmış iki farklı farmakolojik sınıftan antidepresan tedavisine klinik yanıt alınamaması hali (STAR*D kriterleri).',
+      definition: 'Uygun doz, yeterli süre (en az 4-6 hafta) ve doğrulanmış uyumla uygulanmış en az iki farklı antidepresan denemesine klinik yanıt alınamaması (TRD).',
       nextSteps: [
-        'Organik faktörleri yeniden dışla (Gizli Cushing, Hashimoto, SLE, B12 eksikliği, OSA).',
-        'Hasta uyumunu doğrula (Kandaki ilaç düzeyleri veya yakınından doğrulama).',
-        'Bipolar spektrum olasılığını sorgula (Hipomani öyküsü, ailede bipolarite varlığı).',
-        'EKT veya Esketamin gibi ileri biyolojik tedavileri planla.'
+        'Organik faktörleri yeniden dışla (tiroid hastalığı, anemi/B12 eksikliği, OSA, madde/ilaç etkisi).',
+        'Hasta uyumunu doğrula.',
+        'Bipolar spektrum olasılığını sorgula (hipomani öyküsü, ailede bipolarite varlığı).',
+        'EKT, rTMS veya uzman merkezde esketamin gibi ileri tedavileri planla.'
       ]
     },
     specialPopulations: [
       {
-        population: 'Gebelikte Depresyon',
-        recommendation: 'İlk tercih Sertralindir (fetüse en düşük geçiş ve en geniş güvenlik verisi). Paroksetinden (kardiyak defekt riski) kaçınılmalıdır.'
+        population: 'Gebelik ve Emzirme Döneminde Depresyon',
+        recommendation: 'Karar bireysel yarar-risk dengesiyle verilir: Sertralin özellikle emzirme döneminde anne sütüne düşük geçişi ve geniş güvenlik verisi nedeniyle sık tercih edilir; gebe kalmadan önce başka bir SSRI\'ya iyi yanıt varsa ani değişim nüks riskini artırabilir. Paroksetinde erken gebelik kardiyovasküler malformasyon sinyali nedeniyle ek özen gösterilir.'
       },
       {
         population: 'Geriatrik Depresyon',
-        recommendation: 'Hipoosmolalite/hiponatremi riski nedeniyle Na takibi yapılmalıdır. Antikolinerjik yükü düşük olan Essitalopram veya Sertralin tercih edilmelidir.'
+        recommendation: 'SIADH/hiponatremi riski nedeniyle Na takibi yapılmalıdır. Antikolinerjik yükü düşük olan Essitalopram veya Sertralin tercih edilir; sitalopram/essitalopramda yaşlı üst doz ve QTc sınırları gözetilmelidir.'
       },
       {
         population: 'Koroner Arter Hastalığı Olanlar',
-        recommendation: 'Sertralin (SADHART çalışması kanıtlı) güvenle verilebilir. QTc uzatan veya kardiyotoksik olan TSA’lardan kesinlikle kaçınılmalıdır.'
+        recommendation: 'Sertralin (SADHART çalışması verisiyle) sık tercih edilen seçeneklerdendir. QTc uzatan veya antikolinerjik/kardiyotoksik olan TSA’lardan kaçınılmalıdır.'
       }
     ],
     clinicalPearls: [
-      'Plasebo etkisi psikiyatride yüksektir; ancak 2. haftada hiç kıpırdama olmaması tedavinin başarısız olacağını %80 doğrulukla öngörür.',
-      'Antidepresan dozu artırıldığında ilk düzelen enerji ve psikomotor hızdır; duygudurum ise 2-4 hafta sonra düzelir. Bu ara dönemde intihar enerjisi artabileceğinden yakın güvenlik izlemi şarttır.'
+      'İlk 2 haftada hiç erken iyileşme görülmemesi 6-8 haftalık yanıt olasılığının daha düşük olduğuna işaret edebilir; ancak uyum ve ek stresörler gözden geçirilmeden erken değişiklik yapılmamalıdır.',
+      'Tedavinin ilk haftalarında enerji artışı duygudurum düzelmesinden önce gelebilir; özellikle gençlerde ve yüksek riskli hastalarda yakın klinik izlem önemlidir.'
     ]
   },
   {
@@ -192,13 +192,13 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Sodyum Valproat / Divalproeks',
             classType: 'Antikonvülsan Duygudurum Dengeleyici',
             dosageGuide: '20 mg/kg/gün yükleme dozu; Hedef serum düzeyi: 50 - 100 mcg/mL',
-            clinicalNote: 'Mikst epizodlarda, disforik manide, hızlı döngülü olgularda ve kafa travması/komorbid madde öyküsünde lityumdan daha etkilidir. Doğurganlık çağındaki kadınlarda teratojenite nedeniyle KONTRENDİKE.'
+            clinicalNote: 'Mikst epizodlarda, disforik manide, hızlı döngülü olgularda ve kafa travması/komorbid madde öyküsünde tercih edilen seçenektir. Doğurganlık çağındaki kadınlarda yüksek teratojenite ve nörogelişimsel risk nedeniyle Gebelik Önleme Programı (PPP) olmadan KONTRENDİKEDİR; erkek hastalarda da güncel güvenlik uyarıları gözetilmelidir.'
           },
           {
             name: 'Olanzapin / Risperidon / Ketiapin',
             classType: 'Atipik Antipsikotik',
             dosageGuide: 'Olanzapin: 10-20 mg/gün; Risperidon: 2-6 mg/gün; Ketiapin: 400-800 mg/gün',
-            clinicalNote: 'Ajitasyon ve psikotik semptomları hızla baskılar (saatler-günler içinde etki).'
+            clinicalNote: 'Ajitasyon ve psikotik semptomları hızla baskılayabilir.'
           }
         ],
         durationBeforeSwitch: '1 - 2 Hafta (Akut semptom kontrolü)',
@@ -211,69 +211,69 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepNumber: 2,
         stepTitle: 'Bipolar Depresyon Tedavisi',
         indication: 'Bipolar I veya Bipolar II bozukluk zemininde majör depresif epizod',
-        recommendation: 'Ketiapin monoterapi, Lurasidon, Kariprazin veya Lityum; dirençli olgularda Lamotrijin eklenmesi.',
+        recommendation: 'Ketiapin monoterapi, Lurasidon, Kariprazin veya Lityum; idamede/nüks önlemede Lamotrijin eklenmesi.',
         evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
         options: [
           {
             name: 'Ketiapin (Seroquel / XR)',
             classType: 'Atipik Antipsikotik',
             dosageGuide: '300 mg/gün (Akut bipolar depresyon hedef dozu)',
-            clinicalNote: 'Bipolar I ve II depresyonunda tek ajan olarak en yüksek kanıta sahip onaylı ilaçtır.'
+            clinicalNote: 'Bipolar I ve II depresyonunda tek ajan olarak en yüksek kanıta sahip seçeneklerden biridir.'
           },
           {
-            name: 'Lurasidon (Latuda)',
+            name: 'Lurasidon',
             classType: 'Atipik Antipsikotik',
-            dosageGuide: '20 - 80 mg/gün (En az 350 kalorilik yemekle birlikte alınmalıdır)',
-            clinicalNote: 'Metabolik nötr profil (kilo aldırmaz, sedasyon düşüktür). Gebelikte Kategori B (güvenli profil).'
+            dosageGuide: '20 - 80 mg/gün (En az ~350 kalorilik yemekle birlikte alınmalıdır)',
+            clinicalNote: 'Kilo ve metabolik açıdan görece nötr profili nedeniyle öne çıkar; gebelik kararı eski harf kategorileri yerine güncel insan/hayvan verisi ve bireysel yarar-risk değerlendirmesiyle verilir.'
           },
           {
             name: 'Lamotrijin (Lamictal)',
             classType: 'Antikonvülsan',
-            dosageGuide: 'Başlangıç 25 mg/gün, 2 haftada bir yavaş titrasyon; Hedef: 100-200 mg/gün',
-            clinicalNote: 'Stevens-Johnson sendromunu (SJS) önlemek için çok yavaş artırılmalıdır. Akut manide etkisizdir, ancak bipolar depresyonun önlenmesinde mükemmeldir.'
+            dosageGuide: 'Başlangıç 25 mg/gün, 2 haftada bir yavaş titrasyon; Hedef: 100-200 mg/gün (valproatla yarı doz)',
+            clinicalNote: 'Stevens-Johnson sendromunu (SJS) önlemek için yavaş artırılmalı, ≥5 yarı ömür ara verilirse baştan titre edilmelidir. Akut manide etkisizdir, bipolar depresyon nüksünü önlemede etkilidir.'
           }
         ],
         durationBeforeSwitch: '4 - 6 Hafta',
         decisionPoints: [
-          'SSRI monoterapi ASLA verilmemelidir. Antidepresan gerekiyorsa MUTLAKA bir duygudurum dengeleyici (Lityum) eşliğinde verilmelidir.'
+          'Bipolar I depresyonda antidepresan monoterapisi verilmemelidir. Antidepresan düşünülüyorsa duygudurum dengeleyici/antipsikotik şemsiyesi altında değerlendirilmelidir.'
         ]
       },
       {
         stepNumber: 3,
         stepTitle: 'Uzun Dönem İdame Fazı',
         indication: 'Epizod sonrası profilaksi ve nükslerin önlenmesi',
-        recommendation: 'Lityum monoterapisi (Hedef serum: 0.6 - 0.8 mEq/L) veya tolere edilen başarılı akut rejimin devamı.',
-        evidenceGrade: 'Düzey 1 (Altın Standart)',
+        recommendation: 'Lityum monoterapisi (Hedef serum: genellikle 0.6 - 0.8 mEq/L) veya tolere edilen başarılı akut rejimin devamı.',
+        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
         options: [
           {
             name: 'Lityum Karbonat',
             classType: 'Duygudurum Dengeleyici',
-            dosageGuide: 'Serum düzeyi: 0.6 - 0.8 mEq/L (Her 3-6 ayda bir kontrol)',
-            clinicalNote: 'Mani ve depresyon nükslerini önler; intihar oranlarını %60-70 azaltır.'
+            dosageGuide: 'Serum düzeyi: genellikle 0.6 - 0.8 mEq/L (Her 3-6 ayda bir kontrol)',
+            clinicalNote: 'Mani ve depresyon nükslerini azaltır; gözlemsel çalışmalarda intihar riskinde anlamlı azalma ile ilişkilidir.'
           }
         ],
-        durationBeforeSwitch: 'Yıllarca veya ömür boyu',
+        durationBeforeSwitch: 'Uzun dönem / Hekim değerlendirmesiyle sürekli idame',
         decisionPoints: [
-          'İlacın aniden kesilmesi manik "rebound" atağını tetikler. Kesilecekse aylar içinde kademeli azaltılmalıdır.'
+          'İlacın aniden kesilmesi manik "rebound" atağını tetikler. Kesilecekse haftalar-aylar içinde kademeli azaltılmalıdır.'
         ]
       }
     ],
     treatmentResistance: {
       definition: 'Lityum ve Valproat terapötik düzeylerinde denenmesine ve atipik antipsikotik kombinasyonuna rağmen atakların tekrarlaması.',
       nextSteps: [
-        'Tiroid otoantikorlarını (Anti-TPO) ve TSH düzeyini kontrol et (Hafif hipotiroidi bile döngüyü hızlandırır).',
-        'Klozapin eklenmesini değerlendir (Dirençli bipolar olgularda güçlü antimanik etki).',
-        'İdame EKT protokolünü düşünün.'
+        'Tiroid fonksiyonlarını (TSH) ve ilaç düzeylerini kontrol et.',
+        'Klozapin eklenmesini değerlendir (dirençli bipolar olgularda seçenek).',
+        'EKT protokolünü değerlendir.'
       ]
     },
     specialPopulations: [
       {
-        population: 'Doğurganlık Çağındaki Kadınlar',
-        recommendation: 'Valproat KESİNLİKLE reçete edilmemelidir (Spina bifida riski %1-2, polikistik over ve teratojenite). Lurasidon veya Lamotrijin tercih edilmelidir.'
+        population: 'Üreme Çağındaki Kadın ve Erkek Hastalar',
+        recommendation: 'Valproat doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmaksızın kontrendikedir; güncel EMA/MHRA/TİTCK uyarıları erkek hastalarda da çocuk sahibi olmadan önceki 3 ayda önlem gerektirir. Gebelikte Lityum/Lamotrijin veya seçilmiş antipsikotikler bireysel yarar-risk ile değerlendirilir.'
       },
       {
         population: 'Böbrek Yetmezliği Olan Hastalar',
-        recommendation: 'Lityum glomerüler filtrasyonla atıldığı için renal yetmezlikte kontrendikedir; Valproat veya Atipik Antipsikotikler tercih edilmelidir.'
+        recommendation: 'Lityum renal klirensle atıldığı için ağır böbrek yetmezliğinde kontrendikedir; Valproat veya uygun dozlanmış atipik antipsikotikler tercih edilir.'
       }
     ],
     clinicalPearls: [
@@ -347,37 +347,37 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Paliperidon Palmitat (Xeplion / Trevicta)',
             classType: 'Uzun Etkili Enjekte Edilebilir (LAI)',
             dosageGuide: '1. Gün 150 mg deltoid, 8. Gün 100 mg deltoid yüklemesi; ardından ayda bir 75-100 mg idame',
-            clinicalNote: 'Oral ilaç alma zorunluluğunu ortadan kaldırır; nüks ve hastaneye yatış oranlarını %70 azaltır.'
+            clinicalNote: 'Oral uyum sorununu azaltır; nüks ve hastaneye yatış riskini anlamlı ölçüde düşürmeye yardımcı olur.'
           },
           {
             name: 'Aripiprazol Monohidrat (Abilify Maintena)',
             classType: 'Aylık Depo Antipsikotik',
             dosageGuide: 'Ayda bir 400 mg gluteal/deltoid IM (İlk 14 gün oral aripiprazol ile örtüşme gerektirir)',
-            clinicalNote: 'Metabolik güvenliği yüksek depo alternatifi.'
+            clinicalNote: 'Metabolik güvenliği görece olumlu depo alternatifi.'
           }
         ],
         durationBeforeSwitch: '6 Hafta',
         decisionPoints: [
-          'Hasta iki farklı antipsikotiği (en az 6 hafta, yeterli terapötik dozda) kullanmasına rağmen hezeyan ve halüsinasyonlar devam ediyorsa tanı: Tedaviye Dirençli Şizofreni (TRS) dir.'
+          'Hasta iki farklı antipsikotiği (genellikle en az 6 hafta, yeterli terapötik dozda ve doğrulanmış uyumla) kullanmasına rağmen belirtiler devam ediyorsa tanı: Tedaviye Dirençli Şizofreni (TRS) olur.'
         ]
       },
       {
         stepNumber: 3,
         stepTitle: 'Üçüncü Basamak: Tedaviye Dirençli Şizofrenide Klozapin',
-        indication: 'En az 2 farklı antipsikotiğe dirençli şizofreni, inatçı intihar riski veya şiddet davranışı',
-        recommendation: 'Zaman kaybetmeden KLOZAPİN başlanması (Altın Standart).',
-        evidenceGrade: 'Düzey 1A (Dirençli şizofrenide üstünlüğü kanıtlanmış tek ilaç)',
+        indication: 'En az 2 farklı antipsikotiğe dirençli şizofreni, inatçı intihar riski',
+        recommendation: 'Zaman kaybetmeden KLOZAPİN başlanması.',
+        evidenceGrade: 'Düzey 1A (TRS\'de en güçlü kanıta sahip ajan)',
         options: [
           {
             name: 'Klozapin (Leponex)',
             classType: 'Atipik Antipsikotik',
-            dosageGuide: '12.5 mg başla; yavaş titre ederek 300 - 450 mg/gün (Hedef kan düzeyi: ≥ 350 ng/mL)',
-            clinicalNote: 'Agranülositoz riski nedeniyle zorunlu ANC (Mutlak Nötrofil Sayısı) takibi gerektirir. EPS veya tardif diskinezi yapmaz.'
+            dosageGuide: '12.5 mg başla; yavaş titre ederek 300 - 450 mg/gün (Hedef vadi düzeyi genellikle ≥ 350 ng/mL)',
+            clinicalNote: 'Agranülositoz riski nedeniyle zorunlu ANC (Mutlak Nötrofil Sayısı) takibi gerektirir (ABD FDA 13 Haziran 2025\'te merkezi REMS programını kaldırmış olsa da düzenli ANC izlemi, ≥48 saat kesintide 12.5 mg\'dan yeniden titrasyon ve Türkiye KÜB izlemi geçerlidir).'
           }
         ],
         durationBeforeSwitch: 'En az 3 - 6 Ay (Klozapin yanıtı 6 aya kadar gecikebilir)',
         decisionPoints: [
-          'Klozapin ANC < 1500/mm³ düşerse sarı zon; ANC < 1000/mm³ düşerse derhal kesilir (Kırmızı zon).'
+          'Standart izlemde ANC <1500/mm³ orta düzey uyarısı / yakın kontrol, ANC <1000/mm³ ise ilacı derhal kesme eşiğidir (Benign Etnik Nötropeni / Duffy-null için farklı eşikler kılavuzlarda tanımlanmıştır).'
         ]
       }
     ],
@@ -489,8 +489,8 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
       }
     ],
     clinicalPearls: [
-      'Panik atak sırasında hastanın kanındaki serbest kalsiyum miktarı hiperventilasyon ve solunumsal alkaloz nedeniyle düşer; parestezi ve tetani bu yüzdendir. Hastaya kese kağıdına soluma veya yavaş diyafram nefesi öğretilmelidir.',
-      'Antidepresanı ilk gün 20 mg Escitalopram veya 100 mg Sertralin gibi tam doz başlayan hekimler hastayı acil servise "panik alevlenmesi" ile gönderir. Daima yarım dozla başlayın!'
+      'Panik atak sırasında hiperventilasyon ve solunumsal alkaloz nedeniyle geçici parestezi/sersemlik hissi oluşabilir. Güncel kılavuzlar hipoksi ve kardiyak/pulmoner yanlış tanı riski nedeniyle KESE KAĞIDINA SOLUMAYI ÖNERMEZ; bunun yerine yavaş tempolu diyafram nefesi (zorlamalı nefes tutma olmadan) ve ilk atakta tıbbi dışlama esastır.',
+      'Antidepresanı ilk gün tam depresyon dozuyla başlamak ilk hafta anksiyete artışına yol açabileceğinden başlangıçta düşük dozla başlayıp kademeli artırmak uyumu belirgin iyileştirir.'
     ]
   },
   {
@@ -524,7 +524,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Sözel İkna & Ortam Değişimi',
             classType: 'Davranışsal Müdahale',
             dosageGuide: 'Uygulama: 10 Temel Kural (2 kol boyu mesafe, çıkış kapısını kapatmama, göz temasını abartmama)',
-            clinicalNote: 'Hastaya yiyecek, su veya sessiz bir oda teklif edilmesi ajitasyonu %50 olguda yatıştırır.'
+            clinicalNote: 'Hastaya su, dinlenme veya sessiz bir oda teklif edilmesi sözel de-eskalasyonu destekleyerek farmakolojik müdahale gereksinimini azaltabilir.'
           }
         ],
         durationBeforeSwitch: '15 - 30 Dakika',
@@ -620,62 +620,62 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Bağımlılık & Toksikoloji',
     sourceReference: 'ASAM (American Society of Addiction Medicine) & WHO / TPD Kılavuzları',
     lastUpdated: '2024 Güncellemesi',
-    executiveSummary: 'Alkol yoksunluğu potansiyel olarak ölümcül (mortalite %5-15) bir tıbbi acildir. Tedavinin temel taşı CIWA-Ar skoru bazlı semptom-tetiklemeli benzodiazepin protokolü ve Wernicke ensefalopatisini önlemek için glukozdan ÖNCE parenteral yüksek doz Tiamin (B1) verilmesidir.',
+    executiveSummary: 'Alkol yoksunluğu potansiyel olarak ölümcül bir tıbbi acildir. Tedavinin temel taşı uygun hastada CIWA-Ar eşliğinde semptom-tetiklemeli benzodiazepin protokolü (ASAM şiddetli eşik ≥19) ve Wernicke ensefalopatisini önlemek için parenteral Tiamin (B1) desteğidir; ancak hayatı tehdit eden hipoglisemi saptanırsa dekstroz infüzyonu tiamin beklenerek GECİKTİRİLMEZ.',
     diagnosticWorkup: [
-      'CIWA-Ar (Clinical Institute Withdrawal Assessment for Alcohol) Skorlaması',
-      'Kan Alkol Düzeyi (KAD) ve Karaciğer Enzimleri (AST, ALT, GGT)',
-      'Elektrolit Paneli: Magnezyum, Potasyum, Fosfat, Kalsiyum (Hipomagnezemi nöbet eşiğini düşürür!)',
+      'CIWA-Ar (Clinical Institute Withdrawal Assessment for Alcohol) Skorlaması (işbirliği kurabilen hastalarda)',
+      'Kan Alkol Düzeyi (KAD), Parmak Ucu Glukozu ve Karaciğer Enzimleri (AST, ALT, GGT)',
+      'Elektrolit Paneli: Magnezyum, Potasyum, Fosfat, Kalsiyum (Hipomagnezemi nöbet eşiğini düşürür)',
       'Tam Kan Sayımı ve Koagülasyon Paneli (INR/PT - Siroz ve kanama diyatezi kontrolü)'
     ],
     corePrinciples: [
-      '⚠️ KURAL 1: Hastaya herhangi bir dekstrozlu/glukozlu sıvı takılmadan ÖNCE mutlaka parenteral Tiamin (100-500 mg IV/IM) yapılmalıdır! Aksi takdirde glukoz metabolizması son tiamin depolarını tüketerek akut Wernicke-Korsakoff Ensefalopatisine yol açar.',
-      'Semptom-tetiklemeli protokol (CIWA-Ar ≥ 10 olduğunda ilaç vermek), sabit doz protokolüne göre daha az kümülatif ilaç kullanımına ve daha kısa yatış süresine olanak tanır.',
-      'Karaciğer yetmezliği veya sirozu olan hastalarda "LOT" kuralı geçerlidir: Yalnızca Lorazepam veya Oksazepam kullanılmalıdır (karaciğerde faz-1 oksidasyona uğramazlar).'
+      '⚠️ KURAL 1 (TİAMİN & HİPOGLİSEMİ DENGESİ): Alkol kullanım bozukluğu olan hastaya glukozlu mayi başlanırken parenteral Tiamin (100-500 mg IV/IM) gecikmeden uygulanmalıdır; ANCAK ciddi hipoglisemide hayatı koruma önceliği nedeniyle glukoz tedavisi tiamin beklenerek ASLA ertelenmez (eşzamanlı veya hemen birlikte verilir).',
+      'ASAM 2020 kılavuzuna göre CIWA-Ar 10-18 orta, ≥19 ağır yoksunluktur; bilinç bulanıklığı/deliryum nedeniyle öz-bildirim veremeyen hastalarda CIWA-Ar güvenilir değildir ve nesnel vital/ajitasyon skorları (ör. mMINDS/RASS) kullanılmalıdır.',
+      'Karaciğer yetmezliği veya sirozu olan hastalarda "LOT" kuralı geçerlidir: Yalnızca Lorazepam veya Oksazepam tercih edilir.'
     ],
     algorithmSteps: [
       {
         stepNumber: 1,
         stepTitle: 'İlk Basamak: Tiamin Desteği ve Değerlendirme',
-        indication: 'Son kadeh üzerinden 6-24 saat geçmiş, titreme, terleme, taşikardi başlayan hasta',
-        recommendation: 'Tiamin 200-500 mg IV/IM başla + CIWA-Ar skorlaması yap.',
+        indication: 'Son alım üzerinden 6-24 saat geçmiş, titreme, terleme, taşikardi başlayan hasta',
+        recommendation: 'Tiamin IV/IM başla (profilaksi 100-200 mg/gün; şüpheli Wernicke 500 mg IV 3x1) + uygun hastada CIWA-Ar skorlaması yap.',
         evidenceGrade: 'Düzey 1 (Hayati Önemde)',
         options: [
           {
             name: 'Tiamin (B1 Vitamini)',
             classType: 'Esansiyel Vitamin',
-            dosageGuide: '100 - 500 mg IV/IM günde 1-3 kez (İlk doz glukozdan ÖNCE verilmeli)',
-            clinicalNote: 'Okülomotor felç, ataksi ve konfüzyondan oluşan Wernicke triadı olguların sadece üçte birinde tam görülür; şüphe anında derhal verilmelidir.'
+            dosageGuide: 'Profilaksi: 100-200 mg IV/IM; Şüpheli Wernicke: 500 mg IV (3x1, 3-5 gün)',
+            clinicalNote: 'Okülomotor bulgular, ataksi ve konfüzyon triadı olguların yalnızca azınlığında tam görülür; şüphede hemen başlanmalı, akut hipoglisemi varsa glukozla eşzamanlı uygulanmalıdır.'
           }
         ],
         durationBeforeSwitch: 'Hemen başlanmalıdır',
         decisionPoints: [
-          'CIWA-Ar < 10 ise hafif yoksunluk: Destekleyici tedavi ve yakın takip.',
-          'CIWA-Ar ≥ 10 ise orta-ağır yoksunluk: Benzodiazepin protokolünü başlat.'
+          'CIWA-Ar < 10 ise hafif yoksunluk: Destekleyici takip ve vital izlem.',
+          'CIWA-Ar 10-18 orta; ≥ 19 ise ağır yoksunluk (ASAM): Yatarak yakın izlem ve benzodiazepin protokolünü başlat.'
         ]
       },
       {
         stepNumber: 2,
         stepTitle: 'İkinci Basamak: Semptom-Tetiklemeli Benzodiazepin Tedavisi',
-        indication: 'CIWA-Ar skoru ≥ 10 veya yoksunluk nöbeti öyküsü olan hasta',
+        indication: 'CIWA-Ar skoru ≥ 10 (≥ 19 ağır), deliryum tremens veya yoksunluk nöbeti riski',
         recommendation: 'Diazepam veya Klordiazepoksit; Karaciğer yetmezliğinde Lorazepam verilmesi.',
-        evidenceGrade: 'Düzey 1 (Altın Standart)',
+        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
         options: [
           {
             name: 'Diazepam (Diazem)',
             classType: 'Uzun Etkili Benzodiazepin',
-            dosageGuide: '10 - 20 mg oral veya 5-10 mg yavaş IV (CIWA-Ar ≥ 10 oldukça 1-2 saatte bir tekrarlanır)',
-            clinicalNote: 'Uzun yarı ömrü ve aktif metabolitleri sayesinde "kendi kendine kademeli kesilme" (self-tapering) etkisi sağlar; rebound nöbetleri önler.'
+            dosageGuide: '10 - 20 mg oral veya 5-10 mg yavaş IV (solunum ve vital izlemle tekrarlanır)',
+            clinicalNote: 'Uzun yarı ömrü ve aktif metabolitleri sayesinde "oto-azaltım" etkisi sağlar; ancak ileri yaş ve karaciğer yetmezliğinde birikim riski vardır.'
           },
           {
             name: 'Lorazepam (Ativan)',
             classType: 'Orta Etkili Benzodiazepin (LOT Grubu)',
-            dosageGuide: '1 - 4 mg oral/IM/IV (Her 1-2 saatte bir CIWA-Ar ≥ 10 ise)',
-            clinicalNote: 'Karaciğer fonksiyon testleri bozuk, sirotik veya yaşlı hastalarda birikme ve hepatik koma yapmaz; en güvenli tercihtir.'
+            dosageGuide: '1 - 4 mg oral/IM/IV (klinik yanıta göre)',
+            clinicalNote: 'Karaciğer fonksiyon testleri bozuk, sirotik veya yaşlı hastalarda glukuronidasyon ile atıldığından en güvenli tercihtir.'
           }
         ],
         durationBeforeSwitch: 'Yoksunluk semptomları yatışana kadar (genellikle 3-5 gün)',
         decisionPoints: [
-          'Hasta kontrolsüz halüsinasyonlar, şiddetli ajitasyon ve otonomik instabiliteye girerse: Delirium Tremens protokolü uygulanır.'
+          'Hasta halüsinasyonlar, şiddetli ajitasyon ve otonomik instabiliteye girerse (Delirium Tremens): Yoğun bakım / yüksek düzey monitörizasyon ve dirençli yoksunluk protokolü uygulanır.'
         ]
       }
     ],

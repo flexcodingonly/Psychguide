@@ -31,22 +31,22 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
   // 1. DEPRESYON KILAVUZLARI
   // ==========================================
   {
-    id: 'dep-canmat-2016',
+    id: 'dep-canmat-2023',
     category: 'Depresyon',
     subCategory: 'Majör Depresif Bozukluk (Erişkin)',
-    guidelineName: 'Canadian Network for Mood and Anxiety Treatments (CANMAT) Clinical Guidelines for the Management of Adults with Major Depressive Disorder',
+    guidelineName: 'Canadian Network for Mood and Anxiety Treatments (CANMAT) 2023 Update on Clinical Guidelines for Management of Major Depressive Disorder in Adults',
     organizationAcronym: 'CANMAT',
     location: 'Canada',
     locationFlag: '🇨🇦',
-    year: '2016',
+    year: '2023 Update (Yayın: 2024)',
     hasPdf: true,
-    pdfLabel: 'Resmi CANMAT MDD PDF',
+    pdfLabel: 'Resmi CANMAT MDD Portal',
     pdfUrl: 'https://www.canmat.org/guidelines/',
     websiteUrl: 'https://www.canmat.org/guidelines/',
     websiteLabel: 'CANMAT Official Portal',
-    firstLineTherapy: '1. Basamak: SSRI (Essitalopram, Sertralin, Sitalopram), SNRI (Venlafaksin XR, Duloksetin), Vortioksetin, Bupropion XL, Mirtazapin. Eş zamanlı BDT.',
-    scopeAndRecommendations: 'Farmakoterapi, psikoterapi ve nörostimülasyon (rTMS, EKT) basamaklarını Düzey 1 kanıtla tanımlar. 4-6 haftalık hedef dozda yanıt alınamazsa augmentasyon (Aripiprazol, Ketiyapin, Lityum) veya antidepresan değişimi önerilir.',
-    keyNotes: 'STAR*D verileriyle uyumlu ardışık basamaklar. Bilişsel belirtilerde Vortioksetin, melankolik özelliklerde SNRI/TCA, uykusuzlukta Mirtazapin önceliklidir.'
+    firstLineTherapy: 'Orta-ağır MDB\'de 1. basamak: İkinci kuşak antidepresan (SSRI, SNRI, Vortioksetin, Bupropion, Mirtazapin) ve/veya kanıta dayalı psikoterapi (BDT, KİT, Davranışsal Aktivasyon).',
+    scopeAndRecommendations: '2016 kılavuzunun 2023 güncellemesi (2024 yayını): Farmakoterapi, psikoterapi, dijital müdahaleler, yaşam tarzı, nörostimülasyon (rTMS/EKT) ve TRD basamaklarını Düzey 1-4 kanıtlarla günceller.',
+    keyNotes: '4-6 haftada yanıtsızlıkta doz optimizasyonu, güçlendirme (Aripiprazol, Brekspiprazol, Ketiapin, Lityum) veya değişim; psikoterapide erişim ve ölçüm-temelli bakım (MBC) vurgulanır.'
   },
   {
     id: 'dep-apa-2010',
@@ -67,22 +67,22 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     keyNotes: 'İntihar riski değerlendirmesi ve güvenlik planı zorunludur. Elektrokonvülsif Terapi (EKT) ağır psikotik depresyonda ve acil intihar riskinde en hızlı 1. basamak yanıttır.'
   },
   {
-    id: 'dep-nice-2019',
+    id: 'dep-nice-2022',
     category: 'Depresyon',
-    subCategory: 'Majör Depresif Bozukluk (Erişkin & Genç)',
+    subCategory: 'Majör Depresif Bozukluk (Yalnızca Erişkinler)',
     guidelineName: 'National Institute for Health and Care Excellence (NICE) Depression in Adults: Treatment and Management (NG222)',
     organizationAcronym: 'NICE',
     location: 'UK',
     locationFlag: '🇬🇧',
-    year: '2019 (Updated 2022)',
+    year: '2022 (NG222; CG90 yerine)',
     hasPdf: true,
-    pdfLabel: 'NICE Guideline PDF (Adults & Youth)',
+    pdfLabel: 'NICE NG222 Official Guidance (Adults Only)',
     pdfUrl: 'https://www.nice.org.uk/guidance/ng222',
     websiteUrl: 'https://www.nice.org.uk/guidance/ng222',
-    websiteLabel: 'NICE Official Guidance Link',
-    firstLineTherapy: 'Hafif depresyonda: Aktif izlem, yapılandırılmış grup egzersizi, düşük yoğunluklu BDT. Orta-ağır depresyonda: BDT + SSRI kombine tedavisi.',
-    scopeAndRecommendations: 'Basamaklı Bakım Modeli (Stepped-Care). Hafif depresyonda ilk seçenek olarak antidepresan başlanmasından kaçınılması; orta-ağırda ise jenerik SSRI ile başlanması vurgulanır.',
-    keyNotes: 'İlaç kesilme semptomlarına (antidepressant withdrawal) karşı kademeli hiperbolik doz azaltımı ilk kez kılavuza girmiştir.'
+    websiteLabel: 'NICE Official NG222 Link',
+    firstLineTherapy: 'Daha hafif depresyonda: rehberli öz-yardım, grup BDT, davranışsal aktivasyon veya egzersiz; rutin olarak ilk basamakta antidepresan önerilmez. Daha ağır depresyonda: BDT + SSRI veya hasta tercihine göre her biri.',
+    scopeAndRecommendations: 'NG222 yalnızca erişkinleri (≥18 yaş) kapsar (çocuk ve ergenler için ayrı NICE NG134 kılavuzu geçerlidir). Seçim temelli ve nüks önleyici basamaklı bakım yaklaşımı sunar.',
+    keyNotes: 'Antidepresanların güvenli şekilde azaltılıp kesilmesi (withdrawal semptomları için kademeli/orantılı azaltım) ve psikoterapi önceliği vurgulanır.'
   },
   {
     id: 'dep-ranzcp-2020',
@@ -208,15 +208,15 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'NICE',
     location: 'UK',
     locationFlag: '🇬🇧',
-    year: '2014 (Updated)',
+    year: '2014 (Güncelleme: 2020/2023/2025)',
     hasPdf: true,
     pdfLabel: 'NICE CG185 PDF',
     pdfUrl: 'https://www.nice.org.uk/guidance/cg185',
     websiteUrl: 'https://www.nice.org.uk/guidance/cg185',
     websiteLabel: 'NICE Official CG185 Link',
-    firstLineTherapy: 'Akut manide Haloperidol, Olanzapin, Risperidon veya Ketiyapin; idame için Lityum (Lityum tolere edilemezse Valproat veya Olanzapin).',
-    scopeAndRecommendations: 'Birinci basamak tanı ölçütleri, riskli davranışların kısıtlanması, çocuk doğurma çağındaki kadınlarda Valproatın teratojenite kısıtlamaları.',
-    keyNotes: 'Valproat teratojenik risk (nöral tüp defektleri, kognitif gerilik) nedeniyle doğurganlık çağındaki kadınlarda gebelik önleme programı olmadan KONTRENDİKEDİR.'
+    firstLineTherapy: 'Akut manide Haloperidol, Olanzapin, Risperidon veya Ketiyapin; idame için Lityum (Lityum tolere edilemezse veya yetersizse Olanzapin, Ketiyapin ya da Valproat kısıtlamalara tabi olarak).',
+    scopeAndRecommendations: 'Birinci ve ikinci basamak değerlendirme, riskli davranış yönetimi ve üreme çağındaki bireylerde Valproat kısıtlamaları.',
+    keyNotes: 'Valproat teratojenik/nörogelişimsel risk nedeniyle doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmadan kullanılmaz; güncel MHRA/EMA/NICE güncellemeleri 55 yaş altı kadın ve erkek hastalarda iki uzman imzalı risk onayı / erkek preconception uyarılarını eklemiştir.'
   },
   {
     id: 'bip-bap-2016',
@@ -613,22 +613,22 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     keyNotes: 'Tedavi süresi en az 12 ay olmalı; kronik TSSB olgularında tedavi sonlandırma çok yavaş yapılmalıdır.'
   },
   {
-    id: 'ptsd-va-dod-2017',
+    id: 'ptsd-va-dod-2023',
     category: 'Travma & Stres (PTSD)',
-    subCategory: 'Gazi & Askeri Popülasyonda TSSB',
-    guidelineName: 'VA/DoD Clinical Practice Guideline for the Management of Posttraumatic Stress Disorder and Acute Stress Disorder',
+    subCategory: 'Erişkin Popülasyonda TSSB & Akut Stres',
+    guidelineName: 'VA/DoD Clinical Practice Guideline for the Management of Posttraumatic Stress Disorder and Acute Stress Disorder (2023 Update)',
     organizationAcronym: 'VA / DoD',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2017',
+    year: '2023 Update',
     hasPdf: true,
-    pdfLabel: 'VA/DoD PTSD Guideline PDF',
+    pdfLabel: 'VA/DoD 2023 PTSD Guideline',
     pdfUrl: 'https://www.healthquality.va.gov/guidelines/MH/ptsd/',
     websiteUrl: 'https://www.healthquality.va.gov/guidelines/MH/ptsd/',
     websiteLabel: 'Veterans Affairs Health Quality Portal',
-    firstLineTherapy: 'Bireysel travma odaklı psikoterapiler (Uzatılmış Maruz Bırakma - PE, Bilişsel İşleme Terapisi - CPT, Göz Hareketleriyle Duyarsızlaştırma - EMDR).',
-    scopeAndRecommendations: 'Dünyanın en geniş travma kohortuna sahip ABD Gazi İşleri Bakanlığı ve Savunma Bakanlığı kılavuzudur.',
-    keyNotes: 'Psikoterapinin farmakoterapiye üstünlüğü kuvvetle vurgulanır. Benzodiazepin kullanımı "zararlı ve etkisiz" olarak sınıflandırılmıştır.'
+    firstLineTherapy: 'Bireysel travma odaklı psikoterapiler (CPT, PE, EMDR) farmakoterapiye göre güçlü biçimde önceliklidir. İlaç gereğinde Paroksetin, Sertralin veya Venlafaksin.',
+    scopeAndRecommendations: '2017 kılavuzunun 2023 güncellemesi: travma psikoterapilerinin üstünlüğünü korur; Prazosin önerisi büyük negatif/karışık çalışmalarla birlikte kabuslar için zayıf/koşullu düzeye çekilmiştir.',
+    keyNotes: 'Benzodiazepinler ve esrar/kannabinoidler TSSB tedavisi için önerilmez (zarar ve etkisizlik nedeniyle karşı öneri).'
   },
 
   // ==========================================
@@ -760,9 +760,9 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     pdfUrl: 'https://doi.org/10.1111/j.1468-1331.2010.03153.x',
     websiteUrl: 'https://www.ean.org',
     websiteLabel: 'European Academy of Neurology',
-    firstLineTherapy: 'Yüksek Doz Parenteral Tiamin (Vitamin B1): Günde 3 kez 200-500 mg IV infüzyon (en az 3-5 gün).',
-    scopeAndRecommendations: 'Klasik triad (oftalmopleji/nistagmus, ataksi, konfüzyon) vakaların yalnızca üçte birinde görülür; şüphe anında bile derhal tedaviye başlanmalıdır.',
-    keyNotes: 'HAYATİ KURAL: Tiamin verilmeden önce asla glukoz içeren IV serum takılmamalıdır; glukoz mevcut tiamin depolarını tüketerek akut beyin hasarını ve ölümü hızlandırır!'
+    firstLineTherapy: 'Yüksek Doz Parenteral Tiamin (Vitamin B1): Şüpheli Wernicke\'de günde 3 kez 200-500 mg IV infüzyon (3-5 gün); profilakside 100-200 mg/gün IV/IM.',
+    scopeAndRecommendations: 'Klasik triad (oftalmopleji/nistagmus, ataksi, konfüzyon) vakaların azınlığında tam görülür; şüphe anında derhal tedaviye başlanmalıdır.',
+    keyNotes: 'KRİTİK UYARI: Alkol/malnütrisyonlu hastada glukoz içeren sıvılarla birlikte parenteral tiamin mutlaka verilmelidir; ANCAK ciddi hipoglisemide hayatı koruma önceliği nedeniyle glukoz uygulaması tiamin beklenerek GECİKTİRİLMEZ (tiamin eşzamanlı veya hemen ardından verilir).'
   },
   {
     id: 'oud-bccsu-asam-2020',

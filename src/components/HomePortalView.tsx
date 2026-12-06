@@ -199,7 +199,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onClick={() => onNavigatePortal('patient', undefined, 'belirtiler')}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#3B4E5C] hover:text-[#0F1C2E] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
-              <span>Yaygın Şikayetler &amp; Durumlar</span>
+              <span>Belirtiler &amp; Psikiyatri A–Z</span>
               <ChevronRight className="w-4 h-4 text-[#AAB7C4]" />
             </button>
             <button
@@ -437,7 +437,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               Doğru Bilinen Yanlışlar
             </div>
             <p className="text-xs text-[#4E616E] leading-relaxed">
-              Toplumda yaygın 12 yanılgının bilimsel yanıtları ve 50 doğrulanmış bilgi.
+              Toplumda yaygın 12 yanılgının kılavuz temelli yanıtları ve WHO/TPD/APA özet bilgileri.
             </p>
           </div>
           <ChevronRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 mt-1 transition-colors" />
@@ -510,6 +510,10 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           </span>
         </div>
       </section>
+
+      <p className="text-[11px] text-[#566A77] leading-relaxed px-1">
+        Buradaki içerikler ve klinik hesaplayıcılar yalnızca eğitim ve bilgilendirme amaçlıdır; tıbbi tanı, reçeteleme veya acil müdahale yerine geçmez. Klinik kararlar mutlaka güncel kılavuzlar ve yetkili hekim değerlendirmesi ile verilmelidir.
+      </p>
     </div>
   );
 };
