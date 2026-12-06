@@ -12,6 +12,7 @@ import {
   NarrationStep,
   SharedSceneSettings
 } from './ExperimentalHud';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type PkDrugKey = 'sertraline' | 'fluoxetine' | 'venlafaxine' | 'lithium';
 
@@ -120,6 +121,96 @@ const NARRATION_STEPS: NarrationStep[] = [
   }
 ];
 
+const EN_PK_DRUGS: Record<PkDrugKey, PkDrugProfile> = {
+  sertraline: {
+    label: 'Sertraline (t½ 26h)',
+    halfLifeHours: 26,
+    defaultDoseMg: 100,
+    minDose: 25,
+    maxDose: 200,
+    stepDose: 25,
+    unit: 'mg',
+    therapeuticLow: 0.35,
+    therapeuticHigh: 0.78,
+    toxicThreshold: 0.92,
+    cypPath: 'CYP2B6 / CYP2C19',
+    note: 'With a 26-hour half-life, once-daily dosing reaches steady-state plasma levels in approximately 5–7 days.'
+  },
+  fluoxetine: {
+    label: 'Fluoxetine (t½ 96h+)',
+    halfLifeHours: 96,
+    defaultDoseMg: 20,
+    minDose: 10,
+    maxDose: 80,
+    stepDose: 10,
+    unit: 'mg',
+    therapeuticLow: 0.35,
+    therapeuticHigh: 0.78,
+    toxicThreshold: 0.92,
+    cypPath: 'CYP2D6 (Potent Inhibitor)',
+    note: 'While the parent compound half-life is 1–4 days, its active metabolite norfluoxetine has a 4–16 day half-life; discontinuation symptoms are minimal, but drug interactions persist for weeks.'
+  },
+  venlafaxine: {
+    label: 'Venlafaxine (t½ 5–11h)',
+    halfLifeHours: 9,
+    defaultDoseMg: 150,
+    minDose: 37.5,
+    maxDose: 300,
+    stepDose: 37.5,
+    unit: 'mg',
+    therapeuticLow: 0.35,
+    therapeuticHigh: 0.78,
+    toxicThreshold: 0.90,
+    cypPath: 'CYP2D6 → O-Desmethylvenlafaxine',
+    note: 'Because of its short half-life, plasma levels drop rapidly even after a single missed dose, which can trigger dizziness or electric-shock sensations.'
+  },
+  lithium: {
+    label: 'Lithium (Narrow Index)',
+    halfLifeHours: 24,
+    defaultDoseMg: 900,
+    minDose: 300,
+    maxDose: 1500,
+    stepDose: 150,
+    unit: 'mg',
+    therapeuticLow: 0.42,
+    therapeuticHigh: 0.68,
+    toxicThreshold: 0.76,
+    cypPath: 'Renal Elimination (100% Kidney)',
+    note: 'Has a very narrow therapeutic window (0.6–1.2 mEq/L). NSAIDs or dehydration reduce clearance and quickly push levels toward toxicity.'
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'absorption',
+    title: '1. First Dose & Absorption Phase',
+    subtitle: 'GI Tract → Portal Circulation → Plasma',
+    body: 'After the first tablet is swallowed, the drug enters plasma but remains below the therapeutic window. A single dose does not initiate sustained clinical effect.',
+    clinicalNote: 'Accumulation time is the first pharmacokinetic reason antidepressants do not relieve symptoms in the first few days.'
+  },
+  {
+    id: 'accumulation',
+    title: '2. Half-Life (t½) & Accumulation',
+    subtitle: 'Dosing Faster Than Elimination = Stepwise Rise',
+    body: 'When the next dose arrives before the previous dose is fully cleared, plasma concentration rises in stepwise increments.',
+    clinicalNote: 'Short half-life agents like venlafaxine show larger peak–trough swings, whereas fluoxetine accumulates very gradually.'
+  },
+  {
+    id: 'steadystate',
+    title: '3. Steady State (4–5 × t½)',
+    subtitle: 'Intake Equals Elimination Balance',
+    body: 'After 4 to 5 half-lives, the plasma curve settles inside the green therapeutic window and daily levels stabilize.',
+    clinicalNote: 'Serum lithium or clozapine trough levels should be drawn just before the morning dose once steady state is reached.'
+  },
+  {
+    id: 'toxicity',
+    title: '4. CYP Inhibition & Toxicity Risk',
+    subtitle: 'Plasma Overflow When Metabolism Slows',
+    body: 'If hepatic CYP enzymes are inhibited by another drug—or renal lithium clearance falls—the exact same dose exceeds the toxic threshold.',
+    clinicalNote: 'Lower the "CYP / Clearance" slider to 50% in the controls to watch the 3D curve climb into the red toxic band.'
+  }
+];
+
 const _camGoal = new THREE.Vector3(1.5, 4.8, 13.5);
 const _targetGoal = new THREE.Vector3(0, 1.2, 0);
 const _mat4 = new THREE.Matrix4();
@@ -128,6 +219,10 @@ const _quat = new THREE.Quaternion();
 const _scale = new THREE.Vector3(1, 1, 1);
 
 export const Pharmacokinetics3DScene: React.FC = () => {
+  const { isEn } = useLanguage();
+  const pkDrugs = isEn ? EN_PK_DRUGS : PK_DRUGS;
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
 
@@ -144,7 +239,7 @@ export const Pharmacokinetics3DScene: React.FC = () => {
     isPaused: false
   });
 
-  const drug = PK_DRUGS[drugKey];
+  const drug = pkDrugs[drugKey];
 
   // Compute steady-state metric for live readout
   const pkSummary = useMemo(() => {
@@ -154,12 +249,18 @@ export const Pharmacokinetics3DScene: React.FC = () => {
     const steadyDays = ((drug.halfLifeHours * 5) / 24).toFixed(1);
     const status =
       normalizedCss >= drug.toxicThreshold
-        ? 'Toksik Risk (Üst Eşik Aşıldı)'
+        ? isEn
+          ? 'Toxic Risk (Upper Threshold Exceeded)'
+          : 'Toksik Risk (Üst Eşik Aşıldı)'
         : normalizedCss >= drug.therapeuticLow
-          ? 'Terapötik Pencere İçinde'
-          : 'Subterapötik (Düşük Düzey)';
+          ? isEn
+            ? 'Within Therapeutic Window'
+            : 'Terapötik Pencere İçinde'
+          : isEn
+            ? 'Subtherapeutic (Low Level)'
+            : 'Subterapötik (Düşük Düzey)';
     return { normalizedCss, steadyDays, status };
-  }, [doseMg, clearancePct, drug]);
+  }, [doseMg, clearancePct, drug, isEn]);
 
   const stateRef = useRef({
     drugKey,
@@ -302,9 +403,24 @@ export const Pharmacokinetics3DScene: React.FC = () => {
     // 3. Organ Flow Capsules along front Z=+2.4 (Emilim -> CYP Karaciğer -> Beyin BBB)
     const labels: THREE.Sprite[] = [];
     const compDefs: { x: number; label: string; sub: string; color: number }[] = [
-      { x: -3.8, label: 'Oral Emilim', sub: 'Doz Girişi', color: 0x2c4a6b },
-      { x: 0, label: 'CYP450 / Klirens', sub: 'Metabolizma', color: 0x1b2a41 },
-      { x: 3.8, label: 'Beyin BBB', sub: 'Hedef Reseptör', color: 0x385878 }
+      {
+        x: -3.8,
+        label: isEn ? 'Oral Absorption' : 'Oral Emilim',
+        sub: isEn ? 'Dose Entry' : 'Doz Girişi',
+        color: 0x2c4a6b
+      },
+      {
+        x: 0,
+        label: isEn ? 'CYP450 / Clearance' : 'CYP450 / Klirens',
+        sub: isEn ? 'Metabolism' : 'Metabolizma',
+        color: 0x1b2a41
+      },
+      {
+        x: 3.8,
+        label: isEn ? 'Brain BBB' : 'Beyin BBB',
+        sub: isEn ? 'Target Receptor' : 'Hedef Reseptör',
+        color: 0x385878
+      }
     ];
     compDefs.forEach((c) => {
       const grp = new THREE.Group();
@@ -343,9 +459,9 @@ export const Pharmacokinetics3DScene: React.FC = () => {
       new THREE.Vector3(4.1, 0.6, 2.35)
     ]);
 
-    const t0Lbl = createNodeLabelSprite('1. Gün (İlk Doz)', undefined, renderer, { scale: 0.0105 });
+    const t0Lbl = createNodeLabelSprite(isEn ? 'Day 1 (First Dose)' : '1. Gün (İlk Doz)', undefined, renderer, { scale: 0.0105 });
     t0Lbl.position.set(-4.6, 0.4, -1.4);
-    const tEndLbl = createNodeLabelSprite('Kararlı Durum (5 × t½)', undefined, renderer, { scale: 0.0105 });
+    const tEndLbl = createNodeLabelSprite(isEn ? 'Steady State (5 × t½)' : 'Kararlı Durum (5 × t½)', undefined, renderer, { scale: 0.0105 });
     tEndLbl.position.set(3.8, 0.4, -1.4);
     labels.push(t0Lbl, tEndLbl);
     scene.add(t0Lbl, tEndLbl);
@@ -482,28 +598,38 @@ export const Pharmacokinetics3DScene: React.FC = () => {
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       dispose();
     };
-  }, []);
+  }, [isEn]);
 
   return webglError ? (
     <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
       <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-      <p className="text-sm text-[#4E616E]">3D Farmakokinetik Laboratuvarı başlatılamadı (WebGL desteği gerekiyor).</p>
+      <p className="text-sm text-[#4E616E]">
+        {isEn
+          ? '3D Pharmacokinetics Laboratory could not be initialized (WebGL support required).'
+          : '3D Farmakokinetik Laboratuvarı başlatılamadı (WebGL desteği gerekiyor).'}
+      </p>
     </div>
   ) : (
     <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `${drug.label} · ${drug.cypPath} · Kavramsal 1-Kompartman Modeli`,
-          title: `${doseMg} ${drug.unit}/gün · ${pkSummary.status}`,
-          description: `${drug.note} (Eğitim illüstrasyonudur; gerçek hasta kan düzeyi, renal/hepatik doz veya toksisite hesabı yerine geçmez. ~${pkSummary.steadyDays} gün kararlı durum · Simüle Klirens: %${clearancePct})`,
-          highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote
+          eyebrow: isEn
+            ? `${drug.label} · ${drug.cypPath} · Conceptual 1-Compartment Model`
+            : `${drug.label} · ${drug.cypPath} · Kavramsal 1-Kompartman Modeli`,
+          title: isEn
+            ? `${doseMg} ${drug.unit}/day · ${pkSummary.status}`
+            : `${doseMg} ${drug.unit}/gün · ${pkSummary.status}`,
+          description: isEn
+            ? `${drug.note} (Educational illustration; does not replace real patient serum assays, renal/hepatic dosing, or toxicity assessment. ~${pkSummary.steadyDays} days to steady state · Simulated Clearance: ${clearancePct}%)`
+            : `${drug.note} (Eğitim illüstrasyonudur; gerçek hasta kan düzeyi, renal/hepatik doz veya toksisite hesabı yerine geçmez. ~${pkSummary.steadyDays} gün kararlı durum · Simüle Klirens: %${clearancePct})`,
+          highlightNote: narrationSteps[activeStepIndex].clinicalNote
         }}
         settings={settings}
         onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
@@ -517,13 +643,13 @@ export const Pharmacokinetics3DScene: React.FC = () => {
         parameterControls={
           <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
-              {(Object.keys(PK_DRUGS) as PkDrugKey[]).map((key) => (
+              {(Object.keys(pkDrugs) as PkDrugKey[]).map((key) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => {
                     setDrugKey(key);
-                    setDoseMg(PK_DRUGS[key].defaultDoseMg);
+                    setDoseMg(pkDrugs[key].defaultDoseMg);
                   }}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                     drugKey === key
@@ -531,7 +657,7 @@ export const Pharmacokinetics3DScene: React.FC = () => {
                       : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
                 >
-                  {PK_DRUGS[key].label}
+                  {pkDrugs[key].label}
                 </button>
               ))}
             </div>
@@ -539,7 +665,7 @@ export const Pharmacokinetics3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Doz ({doseMg} {drug.unit})
+                  {isEn ? `Dose (${doseMg} ${drug.unit})` : `Doz (${doseMg} ${drug.unit})`}
                 </span>
                 <input
                   type="range"
@@ -554,7 +680,7 @@ export const Pharmacokinetics3DScene: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  CYP / Klirens (%{clearancePct})
+                  {isEn ? `CYP / Clearance (${clearancePct}%)` : `CYP / Klirens (%${clearancePct})`}
                 </span>
                 <input
                   type="range"
@@ -579,7 +705,9 @@ export const Pharmacokinetics3DScene: React.FC = () => {
                 : 'bg-[#F7F8F6] text-[#4E616E] border-[#D5DEE7]'
             }`}
           >
-            Terapötik Bantlar: {showWindowPlanes ? 'Açık' : 'Kapalı'}
+            {isEn
+              ? `Therapeutic Bands: ${showWindowPlanes ? 'On' : 'Off'}`
+              : `Terapötik Bantlar: ${showWindowPlanes ? 'Açık' : 'Kapalı'}`}
           </button>
         }
       />

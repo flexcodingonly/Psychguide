@@ -55,17 +55,17 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'İkinci Kuşak Antidepresanlar (SSRI: Sertralin, Essitalopram; SNRI: Venlafaksin, Duloksetin). Yan etki profili ve komorbiditeye göre seçilir.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Bilişsel Davranışçı Terapi (BDT) veya Kişilerarası İlişkiler Terapisi (KİT) hafif-orta şiddette monoterapi, ağır olgularda kombine.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Biyolojik / Diğer',
         recommendation: 'Elektrokonvülsif Terapi (EKT): Şiddetli intihar riski, psikotik depresyon, beslenme/sıvı reddi ile seyreden katatoni veya farmakoterapiye dirençli ağır olgularda hızlı yanıt için en güçlü endikasyonlu somatik tedavilerden biridir.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -125,17 +125,17 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'Akut Mani: Lityum, Valproat, veya 2. Kuşak Antipsikotik (Ketiapin, Olanzapin, Risperidon, Aripiprazol). Şiddetli ajitasyonda kombinasyon.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'Bipolar I Akut Depresyon: Ketiapin, Lurasidon, Kariprazin veya Olanzapin-Fluoksetin kombinasyonu (FDA onaylıdır; Türkiye ruhsat ve geri ödeme durumu ayrı doğrulanmalıdır). Bipolar I depresyonda antidepresan monoterapisinden KAÇINILMALIDIR.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Sosyal Ritim Terapisi (IPSRT), Aile Odaklı Terapi (FFT) ve psikoeğitim: Uyku-uyanıklık ritminin korunması ve erken nüks sinyallerinin tanınması.',
-        levelOfEvidence: 'Kanıt Düzeyi II'
+        levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi'
       }
     ],
     clinicalPearls: [
@@ -193,17 +193,17 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'İkinci Kuşak (Atipik) Antipsikotikler: Aripiprazol, Risperidon, Olanzapin, Paliperidon. Tolerabilite ve metabolik risk profiline göre bireyselleştirilir.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'Tedaviye Dirençli Şizofreni (TRS): Uygun doz, yeterli süre (genellikle ≥6 hafta) ve doğrulanmış ilaç uyumu ile en az iki farklı antipsikotiğe yetersiz yanıtta en güçlü kanıta sahip ajan KLOZAPİN\'dir.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Psikoeğitim, aile müdahaleleri, psikoz için BDT (CBTp) ve bilişsel/mesleki rehabilitasyon.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -252,12 +252,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'SSRI (Essitalopram, Paroksetin, Sertralin) veya SNRI (Venlafaksin, Duloksetin). Alternatif: Pregabalin.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Bilişsel Davranışçı Terapi (Belirsizliğe tahammülsüzlük ve bilişsel yeniden yapılandırma).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -309,12 +309,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'SSRI\'lar (Sertralin, Paroksetin, Sitalopram, Essitalopram) veya SNRI (Venlafaksin). Doz aşamalı artırılmalıdır.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Panik Odaklı BDT (İç algısal maruz bırakma / interoceptive exposure ve felaketleştirici yorumların düzeltilmesi).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -355,12 +355,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'SSRI\'lar (onaylı üst tedavi dozlarına çıkılarak: örn. Fluoksetin 60 mg, Sertralin 200 mg, Paroksetin 60 mg, Fluvoksamin 300 mg; ruhsat üstü supraterapötik dozlar yalnızca uzman değerlendirmesi, KÜB dışı onay ve yakın EKG/QTc/yan etki takibiyle düşünülür). Dirençte Klomipramin veya düşük doz antipsikotik güçlendirmesi (Aripiprazol, Risperidon).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Maruz Bırakma ve Tepki Önleme (ERP - Exposure and Response Prevention): Kanıt düzeyi en yüksek temel psikoterapi müdahalesidir.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -403,12 +403,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Psikoterapi',
         recommendation: 'Travma Odaklı BDT (TF-CBT / CPT / PE) veya EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme): VA/DoD 2023 ve NICE kılavuzlarında farmakoterapiye göre öncelikli 1. basamaktır.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'SSRI\'lar (Sertralin, Paroksetin) veya SNRI (Venlafaksin). Travma ilişkili kabuslarda Prazosin değerlendirilebilir; ancak büyük çok merkezli çalışmalardaki tutarsız sonuçlar nedeniyle VA/DoD 2023 güncellemesinde kanıt düzeyi koşullu/sınırlı olarak güncellenmiştir.',
-        levelOfEvidence: 'Kanıt Düzeyi I / Koşullu (Prazosin)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi / Koşullu (Prazosin)'
       }
     ],
     clinicalPearls: [
@@ -459,12 +459,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'Psikostimulanlar: Metilfenidat (kısa, orta veya uzun etkili OROS formları) veya Deksamfetamin/Lisdeksamfetamin. Yanıtsızlık veya bağımlılık riskinde Atomoksetin (SNRI).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Erişkin DEHB Odaklı Bilişsel Davranışçı Terapi (Zaman yönetimi, organizasyon, erteleme ile başa çıkma stratejileri).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -508,7 +508,7 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Psikoterapi',
         recommendation: 'Yapılandırılmış Psikoterapiler birincil ve temel tedavidir: Diyalektik Davranış Terapisi (DDT / DBT), Mentalizasyon Temelli Terapi (MBT), Şema Odaklı Terapi (SFT) veya Aktarım Odaklı Psikoterapi (TFP).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
@@ -560,17 +560,17 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Biyolojik / Diğer',
         recommendation: 'Etiyolojinin Tespiti ve Düzeltilmesi (Enfeksiyon, elektrolit, hipoksi, idrar retansiyonu, antikolinerjik ilaçların kesilmesi).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Biyolojik / Diğer',
         recommendation: 'Çevresel ve Destekleyici Müdahaleler (Re-oryantasyon, gün ışığı, saat/takvim, gözlük/işitme cihazının takılması, uyku hijyeni).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'Antipsikotikler deliryumun rutin tedavisi DEĞİLDİR (klinik seyri veya mortaliteyi iyileştirmez). Yalnızca altta yatan neden ve çevresel önlemlerle kontrol edilemeyen ciddi tehlike/distres varsa en düşük etkin dozda çok kısa süreli düşünülür; Parkinson/Lewy Cisimcikli Demansta tipik ve çoğu yüksek potensli antipsikotikten KAÇINILMALIDIR. Benzodiazepinler (alkol/sedatif yoksunluğu hariç) deliryumu kötüleştirir.',
-        levelOfEvidence: 'Kanıt Düzeyi I-II (Kısıtlı/Semptomatik)'
+        levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi (Kısıtlı/Semptomatik)'
       }
     ],
     clinicalPearls: [
@@ -625,12 +625,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'Bipolar II Akut Depresyon: Ketiapin 1. sıra; Lityum, Lamotrijin veya seçilmiş saf Bipolar II depresyon olgularında (kılavuzlar arası görüş ayrılığı bulunmakla birlikte CANMAT) yakın hipomani takibiyle sertralin/bupropion değerlendirilebilir; hızlı döngü/karma özellikte antidepresandan kaçınılmalıdır.',
-        levelOfEvidence: 'Kanıt Düzeyi I-II'
+        levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'İdame Tedavi: Ketiapin, Lityum ve Lamotrijin (özellikle depresif nükslerin önlenmesinde). Bipolar I\'den farklı olarak Bipolar II\'de antidepresan monoterapisi konusunda kılavuzlar arasında tartışma olmakla birlikte, pek çok uzman güvenlik için duygudurum dengeleyici şemsiyesi altında veya tercihen duygudurum dengeleyici monoterapisi ile başlamayı önerir.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -676,12 +676,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'Bipolar Tip: Paliperidon (FDA onaylı tek monoterapi) veya diğer ikinci kuşak antipsikotikler + Duygudurum dengeleyici (Lityum / Valproat).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'Depresif Tip: Atipik Antipsikotik + Antidepresan kombinasyonu.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -730,7 +730,7 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'İkinci Kuşak Antipsikotikler (Aripiprazol, Risperidon, Paliperidon). Tedaviye uyum en büyük zorluktur; terapötik ittifak sanrıyı doğrudan sorgulamadan kurulmalıdır.',
-        levelOfEvidence: 'Kanıt Düzeyi II'
+        levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi'
       }
     ],
     clinicalPearls: [
@@ -773,12 +773,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'SSRI veya SNRI antidepresanlar. Yanıt oranı epizodik MDB\'ye göre daha yavaş gelişebilir; en az 8-12 hafta beklenmelidir.',
-        levelOfEvidence: 'Kanıt Düzeyi I'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Kişilerarası İlişkiler Terapisi (KİT) ve CBASP (Kognitif Davranışçı Kişilerarası Sistem Terapisi - kronik depresyon için özel geliştirilmiştir).',
-        levelOfEvidence: 'Kanıt Düzeyi I'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi'
       }
     ],
     clinicalPearls: [
@@ -823,12 +823,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'Yaygın tip: SSRI (Sertralin, Paroksetin, Essitalopram) veya SNRI (Venlafaksin). Yalnızca performans tipi: Durumsal Beta-bloker (Propranolol 10-40 mg, olaydan 1 saat önce).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Sosyal Anksiyete için Bilişsel Davranışçı Terapi (Maruz bırakma / Exposure, video geribildirim, dikkat odaklama eğitimi).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Altın Standart)'
+        levelOfEvidence: 'NICE CG159 Birinci Sıra Öneri'
       }
     ],
     clinicalPearls: [
@@ -867,12 +867,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Psikoterapi',
         recommendation: 'İn vivo (Canlı) Aşamalı Maruz Bırakma Terapisi (Exposure).',
-        levelOfEvidence: 'Kanıt Düzeyi I (En Etkili)'
+        levelOfEvidence: 'NICE CG113 / APA Birinci Sıra Öneri'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'SSRI (Sertralin, Essitalopram) veya SNRI.',
-        levelOfEvidence: 'Kanıt Düzeyi I'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi'
       }
     ],
     clinicalPearls: [
@@ -915,12 +915,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Psikoterapi',
         recommendation: 'Yapılandırılmış BDT veya Şema Terapi (Grup terapisinde kurallar net olmalı, suistimal ve manipülasyon sınırlandırılmalıdır).',
-        levelOfEvidence: 'Kanıt Düzeyi II'
+        levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'ASPD için onaylı ilaç yoktur; eşlik eden agresyon ve dürtüsellik için Duygudurum Dengeleyiciler (Valproat, Lityum) veya Düşük Doz Atipik Antipsikotikler.',
-        levelOfEvidence: 'Kanıt Düzeyi II / Semptomatik'
+        levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi / Semptomatik'
       }
     ],
     clinicalPearls: [
@@ -940,7 +940,7 @@ export const DISORDERS_DATA: Disorder[] = [
     summary: 'Gereksinimlere göre enerji alımını kısıtlama, belirgin düşük vücut ağırlığı, kilo almaktan aşırı korkma ve beden imgesinde ciddi bozukluk.',
     durationRequired: 'En az 3 ay süresince kısıtlayıcı veya tıkınırcasına yeme/çıkarma davranışları.',
     coreCriteria: [
-      'Yaş, cinsiyet, gelişimsel basamak ve fiziksel sağlık bağlamında belirgin düşük vücut ağırlığına yol açacak biçimde enerji alımının kısıtlanması (BKİ < 18.5 kg/m²).',
+      'Yaş, cinsiyet, gelişimsel basamak ve fiziksel sağlık bağlamında belirgin düşük vücut ağırlığına yol açacak biçimde enerji alımının kısıtlanması (erişkinlerde sıklıkla BKİ < 18.5 kg/m² referans alınır; ancak tek başına sabit eşik yerine bireysel gelişim eğrisi ve fiziksel sağlık esas alınır).',
       'Belirgin düşük vücut ağırlığına rağmen kilo almaktan veya şişmanlamaktan aşırı korkma ya da kilo almayı engelleyici sürekli davranışlar.',
       'Bireyin vücut ağırlığını veya biçimini algılama şeklinde bozukluk, ağırlığın öz-değerlendirme üzerinde orantısız etkisi veya düşük kilonun ciddiyetini inkar etme.'
     ],
@@ -966,17 +966,17 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Biyolojik / Diğer',
         recommendation: 'Tıbbi Stabilizasyon ve Beslenme Rehabilitasyonu (Yeniden Besleme / Refeeding Sendromu - hipofosfatemi riskine dikkat!). Hedef haftalık 0.5-1 kg artış.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Hayati)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Hayati)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Ergenlerde Aile Temelli Tedavi (FBT / Maudsley Modeli); Erişkinlerde BDT-E (Yeme Bozuklukları için Geliştirilmiş BDT).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Altın Standart)'
+        levelOfEvidence: 'NICE NG69 / APA Birinci Sıra Öneri'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'Tek başına farmakoterapi kilo restorasyonu sağlamaz ve düşük kiloda antidepresanların etkinliği sınırlıdır. Seçilmiş dirençli erişkin olgularda düşük doz Olanzapin (2.5-10 mg/gün) kilo artışında mütevazı destek sağlayabilir (ruhsat dışı / off-label kullanım, somatik ve QT izlemi gerektirir).',
-        levelOfEvidence: 'Kanıt Düzeyi II (Yardımcı/Mütevazı Etki)'
+        levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi (Yardımcı/Mütevazı Etki)'
       }
     ],
     clinicalPearls: [
@@ -1024,12 +1024,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Psikoterapi',
         recommendation: 'Yeme Bozuklukları İçin Bilişsel Davranışçı Terapi (CBT-ED / BDT-E) erişkinlerde en güçlü ilk sıra tedavidir; ergenlerde Aile Temelli Tedavi (FBT).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'Fluoksetin (60 mg/gün hedef doz): Bulimiya Nervoza\'da tıkınma ve telafi davranışlarını azaltmada FDA onaylı antidepresandır (psikoterapiye ek veya erişilemediğinde); yanıt bireyseldir.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       }
     ],
     clinicalPearls: [
@@ -1076,17 +1076,17 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Biyolojik / Diğer',
         recommendation: 'Tek Bir Birincil Hekimle Düzenli Randevular (Semptoma göre değil takvime bağlı örn. ayda 1 kontrol; gereksiz invaziv tetkik ve ameliyatların önlenmesi).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Temel Klinik İlke)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Temel Klinik İlke)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Somatik Belirtiler için BDT (Belirtilere odaklanmayı azaltma, aktivite çizelgeleme, bedensel duyumların felaketleştirilmesini yeniden yapılandırma).',
-        levelOfEvidence: 'Kanıt Düzeyi I'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'Eşlik eden anksiyete/depresyon veya santral ağrı sensitizasyonu için SNRI (Duloksetin, Milnasipran) veya Pregabalin.',
-        levelOfEvidence: 'Kanıt Düzeyi II'
+        levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi'
       }
     ],
     clinicalPearls: [
@@ -1126,17 +1126,17 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Farmakoterapi',
         recommendation: 'Nüks Önleme / Aşerme Azaltma: Naltrekson (50 mg/gün - opioid almayanlarda), Akamprosat (karaciğer yetmezliğinde güvenli), Disülfiram (kararlı ve motivasyonu yüksek hastalarda caydırıcı).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Biyolojik / Diğer',
         recommendation: 'Akut Detoksifikasyon & Yoksunluk: Diazepam veya Klordiazepoksit (karaciğer yetersizliğinde Lorazepam/Oksazepam; CIWA-Ar takibine uygun protokol). Wernicke ensefalopatisinden şüphelenildiğinde veya riskli hastada parenteral yüksek doz Tiamin (B1) derhal başlanır; ancak hayatı tehdit eden hipoglisemi varsa glukoz tedavisi tiamin beklenerek GECİKTİRİLMEZ (tiamin glukozla eşzamanlı veya hemen ardından uygulanır).',
-        levelOfEvidence: 'Kanıt Düzeyi I (Hayati)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Hayati)'
       },
       {
         category: 'Psikoterapi',
         recommendation: 'Motivasyonel Görüşme (Motivational Interviewing), BDT ve yapılandırılmış nüks önleme programları.',
-        levelOfEvidence: 'Kanıt Düzeyi I'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi'
       }
     ],
     clinicalPearls: [
@@ -1182,12 +1182,12 @@ export const DISORDERS_DATA: Disorder[] = [
       {
         category: 'Psikoterapi',
         recommendation: 'İnsomni için Bilişsel Davranışçı Terapi (CBT-I): Uyku kısıtlaması, uyaran kontrolü, uyku hijyeni ve bilişsel yeniden yapılandırma tüm kılavuzlarda 1. sıradır. Uyku kısıtlama bileşeni bipolar bozuklukta (mani tetiklenmesi), epilepside, tedavi edilmemiş uyku apnesinde ve yüksek düşme riskinde modifiye edilmeli/kaçınılmalıdır.',
-        levelOfEvidence: 'Kanıt Düzeyi I (Güçlü)'
+        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Güçlü)'
       },
       {
         category: 'Farmakoterapi',
         recommendation: 'Kısa süreli değerlendirilebilecek seçenekler: Düşük doz Doksepin (uyku sürdürme), melatonin agonistleri veya dual oreksin reseptör antagonistleri (ülke ruhsat/erişim durumuna göre), kısa süreli Z-ilaçları (Zopiklon/Zolpidem ≤2-4 hafta; bağımlılık ve kompleks uyku davranışı riski). Trazodon primer insomni için ruhsat dışı (off-label) olup uzun dönem etkinliği zayıftır.',
-        levelOfEvidence: 'Kanıt Düzeyi II'
+        levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi'
       }
     ],
     clinicalPearls: [

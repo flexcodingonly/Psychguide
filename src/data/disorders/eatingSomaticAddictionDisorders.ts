@@ -21,8 +21,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Normatif Aşırı Yeme / Obezite', distinguishingFeatures: 'Yeme sırasında belirgin kontrol kaybı hissi ve yoğun ruhsal sıkıntı TYB’yi sıradan porsiyon fazlalığından ayırır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Yeme bozukluklarına uyarlanmış BDT (CBT-E), Kişilerarası Terapi (IPT) ve Diyalektik Davranışçı Terapi (DBT) duygusal tetikleyicileri ve atak sıklığını azaltmada 1. sıradır.', levelOfEvidence: 'Kanıt Düzeyi I (APA / NICE NG69)' },
-      { category: 'Farmakoterapi', recommendation: 'Erişkin orta-şiddetli TYB’de lisdeksamfetamin (FDA onaylı; Türkiye ruhsat/erişim durumu ayrıca doğrulanmalıdır, kötüye kullanım ve kardiyovasküler tarama şart!) veya SSRI (fluoksetin, sertralin — off-label) ve seçilmiş olgularda topiramat (off-label) değerlendirilebilir.', levelOfEvidence: 'Kanıt Düzeyi I–II (APA Eating Disorders 2023)' }
+      { category: 'Psikoterapi', recommendation: 'Yeme bozukluklarına uyarlanmış BDT (CBT-E), Kişilerarası Terapi (IPT) ve Diyalektik Davranışçı Terapi (DBT) duygusal tetikleyicileri ve atak sıklığını azaltmada 1. sıradır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (APA / NICE NG69)' },
+      { category: 'Farmakoterapi', recommendation: 'Erişkin orta-şiddetli TYB’de lisdeksamfetamin (FDA onaylı; Türkiye ruhsat/erişim durumu ayrıca doğrulanmalıdır, kötüye kullanım ve kardiyovasküler tarama şart!) veya SSRI (fluoksetin, sertralin — off-label) ve seçilmiş olgularda topiramat (off-label) değerlendirilebilir.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi (APA Eating Disorders 2023)' }
     ],
     clinicalPearls: [
       'Aşırı kısıtlayıcı diyetler tıkınırcasına yeme döngüsünü biyolojik ve psikolojik olarak tetikler; tedavide kilo kaybından önce düzenli öğün örüntüsünün kurulması hedeflenir.'
@@ -49,8 +49,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Otizm Spektrum Bozukluğu', distinguishingFeatures: 'OSB hastalarında duyusal aşırı seçicilik sıktır; tıbbi besin eksikliği düzeyindeyse ek ARFID tanısı da konulabilir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'ARFID’e uyarlanmış Bilişsel Davranışçı Terapi (CBT-AR) ve çocuk/ergenlerde Aile Temelli Tedavi (FBT-ARFID) ile kademeli duyusal maruziyet.', levelOfEvidence: 'Kanıt Düzeyi II (Thomas & Eddy CBT-AR)' },
-      { category: 'Farmakoterapi', recommendation: 'Özgün onaylı ilaç yoktur; şiddetli yeme kaygısında/iştahsızlıkta kısa süreli siproheptadin (pediatride), düşük doz mirtazapin veya olanzapin sınırlı olgu bazlı (off-label) bildirilmiştir; multivitamin/tıbbi beslenme desteği esastır.', levelOfEvidence: 'Kanıt Düzeyi III (Off-label)' }
+      { category: 'Psikoterapi', recommendation: 'ARFID’e uyarlanmış Bilişsel Davranışçı Terapi (CBT-AR) ve çocuk/ergenlerde Aile Temelli Tedavi (FBT-ARFID) ile kademeli duyusal maruziyet.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi (Thomas & Eddy CBT-AR)' },
+      { category: 'Farmakoterapi', recommendation: 'Özgün onaylı ilaç yoktur; şiddetli yeme kaygısında/iştahsızlıkta kısa süreli siproheptadin (pediatride), düşük doz mirtazapin veya olanzapin sınırlı olgu bazlı (off-label) bildirilmiştir; multivitamin/tıbbi beslenme desteği esastır.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi (Off-label)' }
     ],
     clinicalPearls: [
       'Üç temel fenotip sıklıkla iç içe geçer: (1) Duyusal kaçınma (doku/renk/koku), (2) Yemeğe/açlığa ilgi azlığı, (3) Olumsuz sonuç korkusu (boğulma, kusma fobisi).'
@@ -78,8 +78,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Anoreksiya Nervoza (Açlık Bastırma)', distinguishingFeatures: 'Açlığı bastırmak amacıyla peçete/buz yeme primer kilo korkusuna ikincildir.' }
     ],
     firstLineTreatments: [
-      { category: 'Biyolojik / Diğer', recommendation: 'Öncelikle tam kan sayımı, ferritin, demir, çinko, kurşun düzeyi, parazitoloji ve gastrointestinal obstrüksiyon/bezoar değerlendirmesi yapılır; eksik eser elementler yerine konur.', levelOfEvidence: 'Kanıt Düzeyi I–II' },
-      { category: 'Psikoterapi', recommendation: 'Uygulamalı Davranış Analizi (ABA), uyaran kontrolü, güvenli çevresel düzenleme ve diferansiyel pekiştirme.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Biyolojik / Diğer', recommendation: 'Öncelikle tam kan sayımı, ferritin, demir, çinko, kurşun düzeyi, parazitoloji ve gastrointestinal obstrüksiyon/bezoar değerlendirmesi yapılır; eksik eser elementler yerine konur.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' },
+      { category: 'Psikoterapi', recommendation: 'Uygulamalı Davranış Analizi (ABA), uyaran kontrolü, güvenli çevresel düzenleme ve diferansiyel pekiştirme.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Gebelikte (özellikle demir eksikliğiyle ilişkili toprak/kil yeme) ağır kurşun toksisitesi ve parazit riskine dikkat edilmelidir.'
@@ -107,8 +107,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Bulimiya Nervoza', distinguishingFeatures: 'İstemli parmak atma veya kilo verme amacıyla çıkarma vardır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Diyafragmatik nefes yeniden eğitimi (postprandiyal diyafram nefesiyle abdominal basınç refleksini kırma — ters alışkanlık) 1. basamak kanıta dayalı tedavidir.', levelOfEvidence: 'Kanıt Düzeyi I (Mayo Clinic / ACG Behavioral Protocol)' },
-      { category: 'Farmakoterapi', recommendation: 'Dirençli olgularda gastroenteroloji konsültasyonu ile baklofen (alt özofagus sfinkter gevşemelerini azaltmak için — off-label) araştırılmıştır.', levelOfEvidence: 'Kanıt Düzeyi II–III' }
+      { category: 'Psikoterapi', recommendation: 'Diyafragmatik nefes yeniden eğitimi (postprandiyal diyafram nefesiyle abdominal basınç refleksini kırma — ters alışkanlık) 1. basamak kanıta dayalı tedavidir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Mayo Clinic / ACG Behavioral Protocol)' },
+      { category: 'Farmakoterapi', recommendation: 'Dirençli olgularda gastroenteroloji konsültasyonu ile baklofen (alt özofagus sfinkter gevşemelerini azaltmak için — off-label) araştırılmıştır.', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' }
     ],
     clinicalPearls: [
       'Hastalar çoğunlukla "yemekten hemen sonra reflü/kusma" şikayetiyle yıllarca yanlış PPI tedavisi alırlar; oysa öğürme olmaması ve yemek bitiminden hemen sonra başlaması ayırıcıdır.'
@@ -138,8 +138,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'OKB / YAB', distinguishingFeatures: 'YAB’da endişe birçok alanı (finans, aile, iş) kapsar; Hastalık Kaygısında odak neredeyse tamamen bedensel hastalıktır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Sağlık kaygısına özgü BDT (yanlış bedensel yorumlama, güvence/tahlil arama ve siberkondri döngüsünün kırılması, tepki önleme) en yüksek kanıt düzeyine sahiptir.', levelOfEvidence: 'Kanıt Düzeyi I (Tyrer et al. Lancet RCT)' },
-      { category: 'Farmakoterapi', recommendation: 'Orta-şiddetli olgularda SSRI’lar (fluoksetin, paroksetin, sertralin — off-label/anksiyete yelpazesi) belirgin fayda sağlar; ancak aşırı yan etki taraması nedeniyle düşük doz başlanır.', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Psikoterapi', recommendation: 'Sağlık kaygısına özgü BDT (yanlış bedensel yorumlama, güvence/tahlil arama ve siberkondri döngüsünün kırılması, tepki önleme) en yüksek kanıt düzeyine sahiptir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Tyrer et al. Lancet RCT)' },
+      { category: 'Farmakoterapi', recommendation: 'Orta-şiddetli olgularda SSRI’lar (fluoksetin, paroksetin, sertralin — off-label/anksiyete yelpazesi) belirgin fayda sağlar; ancak aşırı yan etki taraması nedeniyle düşük doz başlanır.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'Aşırı tetkik tekrarları ("bir kez daha MR çekelim rahatlasın") hastayı yalnızca saatler/günler rahatlatır, uzun vadede sağlık anksiyetesini pekiştirir; bunun yerine tek bir düzenli primer hekim randevusu planlanmalıdır.'
@@ -164,12 +164,12 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
     exclusions: ['Myastenia gravis, MS, epilepsi, Guillain-Barré, vasküler inme mutlaka nörolojik olarak dışlanmalıdır', 'Yapay bozukluk ve temaruz'],
     subtypesOrSpecifiers: ['Güçsüzlük/felç', 'Anormal hareket', 'Yutma belirtisi', 'Konuşma belirtisi (afoni)', 'Nöbetler/epileptik olmayan ataklar (PNES)', 'Duyu kaybı'],
     differentialDiagnosis: [
-      { condition: 'Gerçek Epilepsi vs PNES', distinguishingFeatures: 'PNES’te asenkron ekstremite hareketi, pelvik itme, gözlerin sıkıca kapalı olması, uzun süren dalgalı seyir ve postiktal laktat/prolaktin normalliği saptanabilir; altın standart video-EEG’dir.' },
+      { condition: 'Gerçek Epilepsi vs PNES', distinguishingFeatures: 'PNES’te asenkron ekstremite hareketi, pelvik itme, gözlerin sıkıca kapalı olması, uzun süren dalgalı seyir ve postiktal laktat/prolaktin normalliği saptanabilir; ayırt edici temel referans test video-EEG’dir.' },
       { condition: 'Organik Hemiparezi', distinguishingFeatures: 'Pozitif Hoover bulgusu (karşı sağlam bacağı kaldırırken paretik bacağın ekstansör gücü normale döner) fonksiyonel güçsüzlüğü gösterir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Tanının empatik ve damgalamadan açıkça paylaşılması ("sinir sistemi yazılımında geçici devre aksaması"), özelleşmiş fizik tedavi (motor FND için 1. sıra!) ve BDT (özellikle PNES için CODES çalışması temelli psikoeğitim + BDT).', levelOfEvidence: 'Kanıt Düzeyi I (CODES Trial / Espay et al. JAMA Neurology)' },
-      { category: 'Farmakoterapi', recommendation: 'Doğrudan FND’ye yönelik ilaç yoktur; antiepileptikler sadece eşlik eden gerçek epilepsi yoksa kesilir; eşlik eden depresyon/anksiyete için SSRI/SNRI kullanılır.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Psikoterapi', recommendation: 'Tanının empatik ve damgalamadan açıkça paylaşılması ("sinir sistemi yazılımında geçici devre aksaması"), özelleşmiş fizik tedavi (motor FND için 1. sıra!) ve BDT (özellikle PNES için CODES çalışması temelli psikoeğitim + BDT).', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (CODES Trial / Espay et al. JAMA Neurology)' },
+      { category: 'Farmakoterapi', recommendation: 'Doğrudan FND’ye yönelik ilaç yoktur; antiepileptikler sadece eşlik eden gerçek epilepsi yoksa kesilir; eşlik eden depresyon/anksiyete için SSRI/SNRI kullanılır.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'DSM-5/DSM-5-TR ile "öncesinde psikolojik stresör bulunması zorunluluğu" kaldırılmıştır; her FND hastasında görünür akut stresör saptanmayabilir.',
@@ -198,8 +198,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Somatik Belirti / FND', distinguishingFeatures: 'FND ve SSD’de belirtiler istemsiz ve bilinçdışı olarak yaşanır; oysa yapay bozuklukta belirti üretimi (insülin enjekte etme, idrara kan damlatma) bilinçlidir (dürtü bilinçdışı olsa bile).' }
     ],
     firstLineTreatments: [
-      { category: 'Biyolojik / Diğer', recommendation: 'Öncelik hastanın (ve özellikle başkasına yönelik/Munchausen by proxy olgularında mağdur çocuğun!) hayati güvenliğinin sağlanması ve gereksiz cerrahi/invaziv iyatrojenik girişimlerin durdurulmasıdır.', levelOfEvidence: 'Kanıt Düzeyi II–III' },
-      { category: 'Psikoterapi', recommendation: 'Suçlayıcı/mahkemeci yüzleştirme yerine ekip koordinasyonu, destekleyici terapötik ilişki ve altta yatan kişilik/bağlanma travmasının uzunlamasına çalışılması.', levelOfEvidence: 'Kanıt Düzeyi III' }
+      { category: 'Biyolojik / Diğer', recommendation: 'Öncelik hastanın (ve özellikle başkasına yönelik/Munchausen by proxy olgularında mağdur çocuğun!) hayati güvenliğinin sağlanması ve gereksiz cerrahi/invaziv iyatrojenik girişimlerin durdurulmasıdır.', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' },
+      { category: 'Psikoterapi', recommendation: 'Suçlayıcı/mahkemeci yüzleştirme yerine ekip koordinasyonu, destekleyici terapötik ilişki ve altta yatan kişilik/bağlanma travmasının uzunlamasına çalışılması.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' }
     ],
     clinicalPearls: [
       'Başkasına yönelik Yapay Bozukluk (eski Munchausen by Proxy), özellikle çocuk hastada adli bildirim ve koruma gerektiren ciddi bir çocuk istismarı biçimidir.'
@@ -225,8 +225,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Kronik Ağrı Tedavisi (Fiziksel Bağımlılık)', distinguishingFeatures: 'Kontrol kaybı, aşerme ve zararlı kullanım davranışları yoksa yalnızca fizyolojik adaptasyon söz konusudur.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Opioid Agonist Tedavisi (OAT) altın standarttır ve mortaliteyi dramatik azaltır: Buprenorfin/Nalokson (Suboxone — Türkiye AMATEM’lerde ruhsatlı ve yaygın) veya Metadon (ülke erişim protokolüne tabi), nüks önlemede uzun etkili naltrekson (detoks tamamlandıktan sonra). Doz aşımında acil Nalokson!', levelOfEvidence: 'Kanıt Düzeyi I (WHO / SAMHSA / APA / ASAM)' },
-      { category: 'Psikoterapi', recommendation: 'Psikososyal destek, motivasyonel görüşme ve nüks önleme BDT ile ilaç tedavisi birlikte yürütülür; sadece detoks (ilaçsız bırakma) yüksek erken relaps ve ölümcül doz aşımı riski taşır.', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Farmakoterapi', recommendation: 'Opioid Agonist Tedavisi (OAT) birinci basamak kanıta dayalı yaklaşımdır ve mortaliteyi anlamlı azaltır: Buprenorfin/Nalokson (Suboxone — Türkiye AMATEM’lerde ruhsatlı ve yaygın) veya Metadon (ülke erişim protokolüne tabi), nüks önlemede uzun etkili naltrekson (detoks tamamlandıktan sonra). Doz aşımında acil Nalokson!', levelOfEvidence: 'WHO / SAMHSA / APA / ASAM Birinci Sıra Öneri' },
+      { category: 'Psikoterapi', recommendation: 'Psikososyal destek, motivasyonel görüşme ve nüks önleme BDT ile ilaç tedavisi birlikte yürütülür; sadece detoks (ilaçsız bırakma) yüksek erken relaps ve ölümcül doz aşımı riski taşır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Buprenorfin parsiyel mu-agonisttir ve yüksek afinitelidir; tam agonist (eroin/metadon) vücuttan kısmen çekilip objektif yoksunluk (COWS ≥8–12) başlamadan verilirse "presipite yoksunluk" tetikler!'
@@ -252,12 +252,12 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Birincil Depresyon / Psikoz', distinguishingFeatures: 'Yoğun kannabis kullanımı apati, anhedoni ("amotivasyonel sendrom") ve psikotik atakları taklit veya tetikleyebilir; en az 4 haftalık temiz dönem gözlemi tanıyı netleştirir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Motivasyonel Artırma Terapisi (MET), BDT ve Olumsallık Yönetimi (Contingency Management) birinci sıra kanıta dayalı tedavilerdir.', levelOfEvidence: 'Kanıt Düzeyi I' },
-      { category: 'Farmakoterapi', recommendation: 'FDA/EMA tarafından onaylanmış spesifik bir farmakoterapi yoktur; yoksunluk uykusuzluğu/ajitasyonu veya eşlik eden komorbidite hekim gözetiminde yönetilir.', levelOfEvidence: 'Kanıt Düzeyi II–III' }
+      { category: 'Psikoterapi', recommendation: 'Motivasyonel Artırma Terapisi (MET), BDT ve Olumsallık Yönetimi (Contingency Management) birinci sıra kanıta dayalı tedavilerdir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'FDA/EMA tarafından onaylanmış spesifik bir farmakoterapi yoktur; yoksunluk uykusuzluğu/ajitasyonu veya eşlik eden komorbidite hekim gözetiminde yönetilir.', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' }
     ],
     clinicalPearls: [
       'Ergenlik döneminde düzenli ve yüksek THC’li kannabis kullanımı genetik yatkınlığı olan bireylerde ilk epizod psikoz riskini belirgin artırır.',
-      'Kannabinoid Hiperemezis Sendromu (CHS): kronik yoğun kullanıcılarda sıcak duşla geçici rahatlayan dirençli kusma ataklarıyla seyreder; kesin tedavisi kannabisi bırakmaktır.'
+      'Kannabinoid Hiperemezis Sendromu (CHS): kronik yoğun kullanıcılarda sıcak duşla geçici rahatlayan dirençli kusma ataklarıyla seyreder; temel ve en etkili yönetimi kannabis kullanımının sonlandırılmasıdır.'
     ],
     dsm5TrNotes: 'Kannabis yoksunluk sendromu DSM-5 itibarıyla klinik tanı olarak tanınmaktadır.',
     icd11Notes: 'ICD-11 sentetik kannabinoidleri (6C42) doğal kannabisten (6C41) ayrı kodlar!',
@@ -280,8 +280,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Bipolar I Mani / Şizofreni', distinguishingFeatures: 'Metamfetamin kullanımı manik grandiyöziteyi ve paranoid/taktil halüsinasyonları (formikasyon) birebir taklit edebilir; idrar toksikolojisi ve akut zehirlenme süresinin geçmesi ayırıcıdır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Olumsallık Yönetimi (Contingency Management — en yüksek etki!), BDT ve Matrix Modeli (yoğun ayaktan yapılandırılmış bağımlılık programı) 1. basamaktır.', levelOfEvidence: 'Kanıt Düzeyi I (ASAM / NIDA)' },
-      { category: 'Farmakoterapi', recommendation: 'Genel onaylı standart bir agonist/antagonist yoktur; seçilmiş kokain/metamfetamin kullanım bozukluğu araştırmalarında bupropion + uzun etkili naltrekson, topiramat veya mirtazapin off-label incelenmiştir. Akut ajitasyonda benzodiazepinler 1. sıradır.', levelOfEvidence: 'Kanıt Düzeyi II (Off-label)' }
+      { category: 'Psikoterapi', recommendation: 'Olumsallık Yönetimi (Contingency Management — en yüksek etki!), BDT ve Matrix Modeli (yoğun ayaktan yapılandırılmış bağımlılık programı) 1. basamaktır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (ASAM / NIDA)' },
+      { category: 'Farmakoterapi', recommendation: 'Genel onaylı standart bir agonist/antagonist yoktur; seçilmiş kokain/metamfetamin kullanım bozukluğu araştırmalarında bupropion + uzun etkili naltrekson, topiramat veya mirtazapin off-label incelenmiştir. Akut ajitasyonda benzodiazepinler 1. sıradır.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi (Off-label)' }
     ],
     clinicalPearls: [
       'Stimülan yoksunluğu fizyolojik olarak alkol veya BZD yoksunluğu gibi konvülzif/ölümcül olmasa da ağır anhedoni ve akut İNTİHAR RİSKİ taşır — özellikle ilk 72 saatte ("crash") yakın takip gerekir!'
@@ -308,8 +308,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Altta Yatan Anksiyete Nüksü', distinguishingFeatures: 'Yeni otonomik bulgular, algısal bozulma, kulak çınlaması, kas seğirmesi ve nöbetler yoksunluğu destekler.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'ANİ KESME KONTRENDİKEDİR (nöbet ve deliryum riski)! Uzun yarı ömürlü eşdeğer benzodiazepine (genellikle diazepam; hepatik yetmezlikte lorazepam/oksazepam) geçiş yapılarak haftalar–aylar süren kademeli azaltma (tapering) uygulanır.', levelOfEvidence: 'Kanıt Düzeyi I (Ashton Protocol / Maudsley / NICE)' },
-      { category: 'Psikoterapi', recommendation: 'Azaltma sürecine paralel BDT (özellikle panik/insomni için CBT-I) nüks ve başarısızlık oranını belirgin düşürür.', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Farmakoterapi', recommendation: 'ANİ KESME KONTRENDİKEDİR (nöbet ve deliryum riski)! Uzun yarı ömürlü eşdeğer benzodiazepine (genellikle diazepam; hepatik yetmezlikte lorazepam/oksazepam) geçiş yapılarak haftalar–aylar süren kademeli azaltma (tapering) uygulanır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Ashton Protocol / Maudsley / NICE)' },
+      { category: 'Psikoterapi', recommendation: 'Azaltma sürecine paralel BDT (özellikle panik/insomni için CBT-I) nüks ve başarısızlık oranını belirgin düşürür.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Kısa yarı ömürlü yüksek potensli ajanlarda (alprazolam, lorazepam) dozlar arası yoksunluk (interdose withdrawal) sıktır ve hastalar ilacı her 4–6 saatte bir almak zorunda kalır.'
@@ -336,8 +336,8 @@ export const EATING_SOMATIC_ADDICTION_DISORDERS: Disorder[] = [
       { condition: 'Dopamin Agonisti İlişkili Dürtü Kontrol Bozukluğu', distinguishingFeatures: 'Parkinson/HBS hastalarında pramipeksol veya aripiprazol (parsiyel D2/D3 agonisti) ile yeni başlangıçlı kumar öyküsü mutlaka sorgulanmalıdır!' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'BDT (bilişsel çarpıtmaların — "kontrol yanılsaması", "gambler’s fallacy" — düzeltilmesi, finansal bariyerler), Motivasyonel Görüşme ve aile destek programları (Türkiye’de YEDAM 115 ücretsiz hizmet verir) 1. basamaktır.', levelOfEvidence: 'Kanıt Düzeyi I' },
-      { category: 'Farmakoterapi', recommendation: 'Kesin onaylı spesifik ilaç yoktur; güçlü aşerme (craving) baskınlığında naltrekson veya nalmefen (opioid antagonisti — off-label) üzerine pozitif RCT kanıtları vardır.', levelOfEvidence: 'Kanıt Düzeyi I–II (Off-label)' }
+      { category: 'Psikoterapi', recommendation: 'BDT (bilişsel çarpıtmaların — "kontrol yanılsaması", "gambler’s fallacy" — düzeltilmesi, finansal bariyerler), Motivasyonel Görüşme ve aile destek programları (Türkiye’de YEDAM 115 ücretsiz hizmet verir) 1. basamaktır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Kesin onaylı spesifik ilaç yoktur; güçlü aşerme (craving) baskınlığında naltrekson veya nalmefen (opioid antagonisti — off-label) üzerine pozitif RCT kanıtları vardır.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi (Off-label)' }
     ],
     clinicalPearls: [
       'İntihar düşüncesi ve girişimi oranı davranışsal bozukluklar içinde en yüksek gruplardan biridir — özellikle ağır borç krizinin açığa çıktığı günlerde mutlaka taranmalıdır.',

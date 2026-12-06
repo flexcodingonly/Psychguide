@@ -9,8 +9,21 @@ import {
   Clock
 } from 'lucide-react';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { ENGLISH_EMERGENCY_META } from '../i18n/enContentMap';
+
+const EN_EMERGENCY_CATEGORIES: Record<string, string> = {
+  Hepsi: 'All',
+  'Ajitasyon & Şiddet': 'Agitation & Violence',
+  Katatoni: 'Catatonia',
+  Delirium: 'Delirium',
+  'İntihar Krizi': 'Suicide Crisis',
+  'Yoksunluk Sendromları': 'Withdrawal Syndromes',
+  'Toksisiteler & Sendromlar': 'Toxicities & Syndromes'
+};
 
 export const EmergencyPsychiatryView: React.FC = () => {
+  const { isEn } = useLanguage();
   const [selectedTopicId, setSelectedTopicId] = useState<string>(EMERGENCY_TOPICS_DATA[0].id);
   const [activeCategory, setActiveCategory] = useState<string>('Hepsi');
 
@@ -21,6 +34,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
     : EMERGENCY_TOPICS_DATA.filter(t => t.category === activeCategory);
 
   const currentTopic = EMERGENCY_TOPICS_DATA.find(t => t.id === selectedTopicId) || EMERGENCY_TOPICS_DATA[0];
+  const currentEnMeta = ENGLISH_EMERGENCY_META[currentTopic.id];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
@@ -43,7 +57,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
                 : 'bg-transparent text-[#3B4E5C] hover:text-[#1B2A41] border-transparent hover:bg-white/75'
             }`}
           >
-            {cat}
+            {isEn ? (EN_EMERGENCY_CATEGORIES[cat] || cat) : cat}
           </button>
         ))}
       </div>
@@ -54,6 +68,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
         <div className="lg:col-span-4 space-y-2.5">
           {filteredTopics.map((topic) => {
             const isSelected = selectedTopicId === topic.id;
+            const enTopicMeta = ENGLISH_EMERGENCY_META[topic.id];
             return (
               <button
                 key={topic.id}
@@ -69,7 +84,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
                   <span className={`text-[10px] font-mono font-semibold uppercase tracking-wider ${
                     isSelected ? 'text-white/80' : 'text-[#566A77]'
                   }`}>
-                    {topic.category}
+                    {isEn ? (EN_EMERGENCY_CATEGORIES[topic.category] || topic.category) : topic.category}
                   </span>
                   <span className={`px-2 py-0.5 text-[10px] font-mono font-bold border rounded ${
                     isSelected 
@@ -82,12 +97,12 @@ export const EmergencyPsychiatryView: React.FC = () => {
                 <h4 className={`font-serif font-bold text-sm sm:text-base mt-1.5 ${
                   isSelected ? 'text-white' : 'text-[#1B2A41]'
                 }`}>
-                  {topic.title}
+                  {isEn && enTopicMeta ? enTopicMeta.title : topic.title}
                 </h4>
                 <p className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
                   isSelected ? 'text-white/80' : 'text-[#3B4E5C]'
                 }`}>
-                  {topic.quickSummary}
+                  {isEn && enTopicMeta ? enTopicMeta.desc : topic.quickSummary}
                 </p>
               </button>
             );
@@ -99,14 +114,18 @@ export const EmergencyPsychiatryView: React.FC = () => {
           {/* Header */}
           <div className="border-b border-[#D5DEE7] pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-mono font-semibold text-[#566A77] uppercase tracking-wider">{currentTopic.category}</span>
+              <span className="text-xs font-mono font-semibold text-[#566A77] uppercase tracking-wider">
+                {isEn ? (EN_EMERGENCY_CATEGORIES[currentTopic.category] || currentTopic.category) : currentTopic.category}
+              </span>
               <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] rounded-md">
-                Triyaj: {currentTopic.urgencyLevel}
+                {isEn ? 'Triage:' : 'Triyaj:'} {currentTopic.urgencyLevel}
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-1.5 font-serif">{currentTopic.title}</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-1.5 font-serif">
+              {isEn && currentEnMeta ? currentEnMeta.title : currentTopic.title}
+            </h2>
             <p className="text-xs sm:text-sm text-[#0F1C2E] mt-3 leading-relaxed bg-[#E9EEF3] p-4 border border-[#D5DEE7] rounded-xl">
-              {currentTopic.quickSummary}
+              {isEn && currentEnMeta ? `${currentEnMeta.desc} ` : ''}{currentTopic.quickSummary}
             </p>
           </div>
 
@@ -114,7 +133,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
           <div className="space-y-2.5">
             <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
               <FileCheck className="w-4 h-4 text-[#1B2A41]" />
-              <span>İlk 5 Dakika Kilit Güvenlik & Triyaj Kontrol Listesi</span>
+              <span>{isEn ? 'First 5-Minute Safety & Triage Checklist' : 'İlk 5 Dakika Kilit Güvenlik & Triyaj Kontrol Listesi'}</span>
             </h4>
             <div className="grid grid-cols-1 gap-2">
               {currentTopic.coreChecklist.map((item, idx) => (
@@ -130,7 +149,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
           <div className="space-y-2.5">
             <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
               <Activity className="w-4 h-4 text-[#1B2A41]" />
-              <span>Tanısal Eşikler & Skorlama Kriterleri</span>
+              <span>{isEn ? 'Diagnostic Thresholds & Scoring Criteria' : 'Tanısal Eşikler & Skorlama Kriterleri'}</span>
             </h4>
             <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C] bg-[#F7F8F6] p-4 border border-[#D5DEE7] list-disc list-inside rounded-xl">
               {currentTopic.diagnosticCriteria.map((crit, idx) => (
@@ -143,7 +162,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
           <div className="space-y-3">
             <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
               <Zap className="w-4 h-4 text-[#1B2A41]" />
-              <span>Birinci Basamak Müdahale Adımları</span>
+              <span>{isEn ? 'First-Line Clinical Management Steps' : 'Birinci Basamak Müdahale Adımları'}</span>
             </h4>
             <div className="space-y-2.5">
               {currentTopic.firstLineManagement.map((step, idx) => (
@@ -153,7 +172,9 @@ export const EmergencyPsychiatryView: React.FC = () => {
                   {step.cautionNote && (
                     <div className="p-3 bg-[#fdf3f2] border border-[#ebcbc8] text-xs text-[#6b221e] mt-2 rounded-lg flex items-start gap-2">
                       <AlertTriangle className="w-4 h-4 text-[#8c2d29] shrink-0 mt-0.5" />
-                      <span className="leading-relaxed"><strong className="font-semibold text-[#8c2d29]">Klinik Uyarı:</strong> {step.cautionNote}</span>
+                      <span className="leading-relaxed">
+                        <strong className="font-semibold text-[#8c2d29]">{isEn ? 'Clinical Caution:' : 'Klinik Uyarı:'}</strong> {step.cautionNote}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -165,17 +186,17 @@ export const EmergencyPsychiatryView: React.FC = () => {
           <div className="space-y-2.5">
             <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] flex items-center gap-2 tracking-wider">
               <Syringe className="w-4 h-4 text-[#1B2A41]" />
-              <span>Acil Farmakoterapi İlaç Doz Tablosu</span>
+              <span>{isEn ? 'Emergency Pharmacotherapy Dosing Table' : 'Acil Farmakoterapi İlaç Doz Tablosu'}</span>
             </h4>
             <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
               <table className="min-w-full text-xs text-left divide-y divide-[#D5DEE7]">
                 <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono text-[11px] uppercase tracking-wider">
                   <tr>
-                    <th className="px-3.5 py-3">İlaç</th>
-                    <th className="px-3.5 py-3">Yol</th>
-                    <th className="px-3.5 py-3">Doz</th>
-                    <th className="px-3.5 py-3">Sıklık</th>
-                    <th className="px-3.5 py-3">Klinik Not & Uygulama İlkesi</th>
+                    <th className="px-3.5 py-3">{isEn ? 'Drug' : 'İlaç'}</th>
+                    <th className="px-3.5 py-3">{isEn ? 'Route' : 'Yol'}</th>
+                    <th className="px-3.5 py-3">{isEn ? 'Dose' : 'Doz'}</th>
+                    <th className="px-3.5 py-3">{isEn ? 'Frequency' : 'Sıklık'}</th>
+                    <th className="px-3.5 py-3">{isEn ? 'Clinical Note & Practice Principle' : 'Klinik Not & Uygulama İlkesi'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C] bg-white">
@@ -198,7 +219,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
             <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] space-y-2 rounded-xl">
               <h5 className="text-[11px] font-mono font-semibold text-[#8c2d29] uppercase tracking-wider flex items-center gap-1.5">
                 <AlertOctagon className="w-3.5 h-3.5 text-[#8c2d29]" />
-                <span>Kritik Tuzaklar & Kontrendikasyonlar</span>
+                <span>{isEn ? 'Critical Traps & Contraindications' : 'Kritik Tuzaklar & Kontrendikasyonlar'}</span>
               </h5>
               <ul className="space-y-1.5 text-xs text-[#6b221e] list-disc list-inside">
                 {currentTopic.contraindicationsAndTraps.map((trap, idx) => (
@@ -210,7 +231,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
             <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2 rounded-xl">
               <h5 className="text-[11px] font-mono font-semibold text-[#0F1C2E] uppercase tracking-wider flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
-                <span>Takip & Vital Monitorizasyon</span>
+                <span>{isEn ? 'Monitoring & Vital Signs' : 'Takip & Vital Monitorizasyon'}</span>
               </h5>
               <ul className="space-y-1.5 text-xs text-[#3B4E5C] list-disc list-inside">
                 {currentTopic.monitoringParameters.map((mon, idx) => (
@@ -222,7 +243,15 @@ export const EmergencyPsychiatryView: React.FC = () => {
 
           {/* Section 18 Emergency Safety Disclaimer */}
           <div className="p-4 rounded-xl bg-[#fdf3f2] border border-[#ebcbc8] text-xs text-[#6b221e] leading-relaxed">
-            <strong className="font-semibold text-[#8c2d29]">Acil Klinik Güvenlik Uyarısı:</strong> Bu bölümdeki acil psikiyatri ve toksikoloji protokolleri yalnızca hastane/acil servis koşullarında hekim değerlendirmesi içindir; evde uygulama amacı taşımaz. Hayati tehlike, intihar krizi veya zehirlenme şüphesinde Türkiye&apos;de derhal <strong className="text-[#8c2d29]">112 Acil Çağrı Merkezi</strong>&apos;ne (zehirlenmelerde sağlık personeli/acil başvurusu üzerinden <strong className="text-[#8c2d29]">114 UZEM</strong>) veya en yakın hastane acil servisine başvurulmalıdır.
+            {isEn ? (
+              <>
+                <strong className="font-semibold text-[#8c2d29]">Emergency Clinical Safety Notice:</strong> These emergency psychiatry and toxicology protocols are strictly for hospital/ED physician reference—never for home self-administration. In acute life threat, suicide crisis, or suspected poisoning, immediately contact <strong className="text-[#8c2d29]">988 / 911 (US), 112 (EU/Turkey, Poison Control 114 UZEM), or 999 (UK)</strong> or proceed to the nearest Emergency Department.
+              </>
+            ) : (
+              <>
+                <strong className="font-semibold text-[#8c2d29]">Acil Klinik Güvenlik Uyarısı:</strong> Bu bölümdeki acil psikiyatri ve toksikoloji protokolleri yalnızca hastane/acil servis koşullarında hekim değerlendirmesi içindir; evde uygulama amacı taşımaz. Hayati tehlike, intihar krizi veya zehirlenme şüphesinde Türkiye&apos;de derhal <strong className="text-[#8c2d29]">112 Acil Çağrı Merkezi</strong>&apos;ne (zehirlenmelerde sağlık personeli/acil başvurusu üzerinden <strong className="text-[#8c2d29]">114 UZEM</strong>) veya en yakın hastane acil servisine başvurulmalıdır.
+              </>
+            )}
           </div>
         </div>
       </div>

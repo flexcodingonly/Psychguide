@@ -1,22 +1,35 @@
 import React, { useState, useMemo } from 'react';
-import { 
-  Sparkles, 
-  Shuffle, 
-  ChevronLeft, 
-  ChevronRight, 
-  Quote, 
-  BookOpen, 
-  Search, 
-  Copy, 
-  Check, 
-  Layers, 
+import {
+  Sparkles,
+  Shuffle,
+  ChevronLeft,
+  ChevronRight,
+  Quote,
+  BookOpen,
+  Search,
+  Copy,
+  Check,
+  Layers,
   Info,
   ExternalLink
 } from 'lucide-react';
 import { PSYCHIATRIC_FACTS_50, PsychiatricFact } from '../data/psychiatricFactsData';
 import { copyToClipboard } from '../utils/clipboard';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const EN_FACT_CATEGORIES: Record<PsychiatricFact['category'], string> = {
+  Depresyon: 'Depression',
+  Bipolar: 'Bipolar',
+  'Anksiyete & Panik': 'Anxiety & Panic',
+  'Psikoz & Şizofreni': 'Psychosis & Schizophrenia',
+  'İlaçlar & Tedavi': 'Medications & Care',
+  Bağımlılık: 'Addiction',
+  'Kriz & İntihar Önleme': 'Crisis & Suicide Prevention',
+  'Nörobiyoloji & Uyku': 'Neurobiology & Sleep'
+};
 
 export const PsychiatricFactsExplorer: React.FC = () => {
+  const { isEn } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOrg, setSelectedOrg] = useState<'ALL' | 'WHO' | 'TPD' | 'APA'>('ALL');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -34,7 +47,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
         const matchTitle = item.title.toLowerCase().includes(q);
         const matchFact = item.fact.toLowerCase().includes(q);
         const matchDoc = item.sourceDoc.toLowerCase().includes(q);
-        const matchCategory = item.category.toLowerCase().includes(q);
+        const matchCategory = item.category.toLowerCase().includes(q) || EN_FACT_CATEGORIES[item.category].toLowerCase().includes(q);
         if (!matchTitle && !matchFact && !matchDoc && !matchCategory) return false;
       }
       return true;
@@ -66,7 +79,9 @@ export const PsychiatricFactsExplorer: React.FC = () => {
   };
 
   const handleCopyFact = async (fact: PsychiatricFact) => {
-    const text = `"${fact.title}"\n${fact.fact}\n\nKlinik Anlamı: ${fact.implication}\nKaynak: ${fact.sourceDoc} (${fact.org})\nNot: Eğitim ve bilgilendirme özetidir; tanı ve tedavi yerine geçmez.`;
+    const text = isEn
+      ? `"${fact.title}"\n${fact.fact}\n\nClinical Takeaway: ${fact.implication}\nSource: ${fact.sourceDoc} (${fact.org})\nNote: Educational summary only; not a medical diagnosis or prescription.`
+      : `"${fact.title}"\n${fact.fact}\n\nKlinik Anlamı: ${fact.implication}\nKaynak: ${fact.sourceDoc} (${fact.org})\nNot: Eğitim ve bilgilendirme özetidir; tanı ve tedavi yerine geçmez.`;
     await copyToClipboard(text);
     setCopiedId(fact.id);
     setTimeout(() => setCopiedId(null), 2500);
@@ -83,13 +98,13 @@ export const PsychiatricFactsExplorer: React.FC = () => {
       case 'WHO':
         return {
           label: 'WHO',
-          full: 'Dünya Sağlık Örgütü',
+          full: isEn ? 'World Health Organization' : 'Dünya Sağlık Örgütü',
           badgeClass: 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]'
         };
       case 'TPD':
         return {
           label: 'TPD',
-          full: 'Türkiye Psikiyatri Derneği',
+          full: isEn ? 'Turkish Psychiatric Association' : 'Türkiye Psikiyatri Derneği',
           badgeClass: 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]'
         };
       case 'APA':
@@ -109,18 +124,21 @@ export const PsychiatricFactsExplorer: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono">
               <span className="px-2 py-0.5 bg-[#1B2A41] text-white font-bold uppercase rounded">
-                Kanıta Dayalı 50 Bilgi
+                {isEn ? '50 Evidence-Based Facts' : 'Kanıta Dayalı 50 Bilgi'}
               </span>
               <span className="font-semibold text-[#566A77] uppercase tracking-wider">
                 WHO · TPD · APA
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] mt-1.5 font-serif">
-              Ruh Sağlığında 50 Kritik Bilgi & Bilimsel Gerçek
+              {isEn
+                ? '50 Key Mental Health Facts & Clinical Consensus'
+                : 'Ruh Sağlığında 50 Kritik Bilgi & Bilimsel Gerçek'}
             </h2>
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 leading-relaxed max-w-3xl">
-              Dünya Sağlık Örgütü (WHO), Türkiye Psikiyatri Derneği (TPD) ve Amerikan Psikiyatri Birliği (APA) 
-              resmi kılavuzlarından derlenmiş 50 temel psikiyatri gerçeğini inceleyin.
+              {isEn
+                ? 'Explore 50 foundational psychiatric summaries compiled from official WHO, Turkish Psychiatric Association (TPD), and APA clinical consensus documents.'
+                : 'Dünya Sağlık Örgütü (WHO), Türkiye Psikiyatri Derneği (TPD) ve Amerikan Psikiyatri Birliği (APA) resmi kılavuzlarından derlenmiş 50 temel psikiyatri gerçeğini inceleyin.'}
             </p>
           </div>
 
@@ -130,10 +148,10 @@ export const PsychiatricFactsExplorer: React.FC = () => {
               type="button"
               onClick={handleShuffle}
               className="flex items-center gap-1.5 px-3.5 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-semibold text-xs rounded-xl transition-colors cursor-pointer select-none"
-              title="Rastgele Farklı Bir Bilgi Getir"
+              title={isEn ? 'Show Random Fact' : 'Rastgele Farklı Bir Bilgi Getir'}
             >
               <Shuffle className="w-3.5 h-3.5 text-white" />
-              <span>Rastgele Bilgi</span>
+              <span>{isEn ? 'Random Fact' : 'Rastgele Bilgi'}</span>
             </button>
 
             <button
@@ -142,7 +160,15 @@ export const PsychiatricFactsExplorer: React.FC = () => {
               className="flex items-center gap-1.5 px-3.5 py-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] font-semibold text-xs rounded-xl transition-colors cursor-pointer select-none"
             >
               <Layers className="w-3.5 h-3.5 text-[#1B2A41]" />
-              <span>{showAllList ? 'Tekli Karta Dön' : 'Tüm 50\'yi Gör'}</span>
+              <span>
+                {showAllList
+                  ? isEn
+                    ? 'Single Card View'
+                    : 'Tekli Karta Dön'
+                  : isEn
+                    ? 'View All 50'
+                    : "Tüm 50'yi Gör"}
+              </span>
             </button>
           </div>
         </div>
@@ -152,11 +178,14 @@ export const PsychiatricFactsExplorer: React.FC = () => {
           {/* Org Filter Buttons */}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-mono font-bold text-[#566A77] uppercase mr-1">
-              Kaynak:
+              {isEn ? 'Source:' : 'Kaynak:'}
             </span>
             {[
-              { id: 'ALL', label: `Tüm Kaynaklar (50)` },
-              { id: 'WHO', label: `DSÖ / WHO (${PSYCHIATRIC_FACTS_50.filter(f => f.org === 'WHO').length})` },
+              { id: 'ALL', label: isEn ? 'All Sources (50)' : 'Tüm Kaynaklar (50)' },
+              {
+                id: 'WHO',
+                label: `${isEn ? 'WHO' : 'DSÖ / WHO'} (${PSYCHIATRIC_FACTS_50.filter(f => f.org === 'WHO').length})`
+              },
               { id: 'TPD', label: `TPD (${PSYCHIATRIC_FACTS_50.filter(f => f.org === 'TPD').length})` },
               { id: 'APA', label: `APA (${PSYCHIATRIC_FACTS_50.filter(f => f.org === 'APA').length})` }
             ].map((orgItem) => (
@@ -195,7 +224,13 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                       : 'bg-[#F7F8F6] hover:bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]'
                   }`}
                 >
-                  {cat === 'ALL' ? 'Tüm Konular' : cat}
+                  {cat === 'ALL'
+                    ? isEn
+                      ? 'All Topics'
+                      : 'Tüm Konular'
+                    : isEn
+                      ? EN_FACT_CATEGORIES[cat as PsychiatricFact['category']] || cat
+                      : cat}
                 </button>
               ))}
             </div>
@@ -210,7 +245,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                   setSearchQuery(e.target.value);
                   setCurrentIndex(0);
                 }}
-                placeholder="50 bilgi içinde ara..."
+                placeholder={isEn ? 'Search 50 facts...' : '50 bilgi içinde ara...'}
                 className="w-full pl-8 pr-3 py-1.5 bg-[#F7F8F6] border border-[#d6dedb] text-[#0F1C2E] placeholder-[#5E6E7E] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41]"
               />
             </div>
@@ -225,13 +260,14 @@ export const PsychiatricFactsExplorer: React.FC = () => {
           <div className="px-5 py-3.5 bg-[#E9EEF3] border-b border-[#D5DEE7] flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono tabular-nums text-xs font-bold text-[#1B2A41]">
-                Bilgi #{currentFact.id} <span className="text-[#566A77] font-normal">/ 50</span>
+                {isEn ? `Fact #${currentFact.id}` : `Bilgi #${currentFact.id}`}{' '}
+                <span className="text-[#566A77] font-normal">/ 50</span>
               </span>
               <span className={`px-2 py-0.5 text-[11px] font-mono font-bold rounded border ${getOrgBadge(currentFact.org).badgeClass}`}>
                 {getOrgBadge(currentFact.org).full}
               </span>
               <span className="px-2 py-0.5 text-[11px] font-semibold bg-white text-[#3B4E5C] border border-[#D5DEE7] rounded">
-                {currentFact.category}
+                {isEn ? EN_FACT_CATEGORIES[currentFact.category] || currentFact.category : currentFact.category}
               </span>
             </div>
 
@@ -241,7 +277,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                 type="button"
                 onClick={handlePrev}
                 className="p-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg transition-colors cursor-pointer text-[#1B2A41]"
-                title="Önceki Bilgi"
+                title={isEn ? 'Previous Fact' : 'Önceki Bilgi'}
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -252,7 +288,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                 type="button"
                 onClick={handleNext}
                 className="p-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg transition-colors cursor-pointer text-[#1B2A41]"
-                title="Sonraki Bilgi"
+                title={isEn ? 'Next Fact' : 'Sonraki Bilgi'}
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -275,7 +311,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
             <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#1B2A41] font-mono uppercase">
                 <Sparkles className="w-3.5 h-3.5 text-[#1B2A41]" />
-                <span>Klinik & Yaşamsal Anlamı:</span>
+                <span>{isEn ? 'Clinical & Practical Significance:' : 'Klinik & Yaşamsal Anlamı:'}</span>
               </div>
               <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed">
                 {currentFact.implication}
@@ -286,16 +322,19 @@ export const PsychiatricFactsExplorer: React.FC = () => {
             <div className="pt-3 border-t border-[#D5DEE7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#566A77]">
               <div className="flex items-center gap-2 font-mono text-[11px] text-[#3B4E5C]">
                 <BookOpen className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
-                <span><strong className="text-[#1B2A41]">Resmi Belge:</strong> {currentFact.sourceDoc}</span>
+                <span>
+                  <strong className="text-[#1B2A41]">{isEn ? 'Reference:' : 'Resmi Belge:'}</strong>{' '}
+                  {currentFact.sourceDoc}
+                </span>
                 {currentFact.sourceUrl && (
                   <a
                     href={currentFact.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-0.5 text-[#1B2A41] underline ml-1"
-                    title="Resmi belgeyi yeni sekmede aç"
+                    title={isEn ? 'Open official guideline' : 'Resmi belgeyi yeni sekmede aç'}
                   >
-                    <span>Belgeye Git</span>
+                    <span>{isEn ? 'Open Source' : 'Belgeye Git'}</span>
                     <ExternalLink className="w-2.5 h-2.5" />
                   </a>
                 )}
@@ -308,7 +347,15 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] text-xs font-semibold rounded-lg transition-colors cursor-pointer border border-[#D5DEE7]"
                 >
                   {copiedId === currentFact.id ? <Check className="w-3.5 h-3.5 text-[#1B2A41]" /> : <Copy className="w-3.5 h-3.5 text-[#566A77]" />}
-                  <span>{copiedId === currentFact.id ? 'Kopyalandı!' : 'Bilgiyi Kopyala'}</span>
+                  <span>
+                    {copiedId === currentFact.id
+                      ? isEn
+                        ? 'Copied!'
+                        : 'Kopyalandı!'
+                      : isEn
+                        ? 'Copy Fact'
+                        : 'Bilgiyi Kopyala'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -320,9 +367,13 @@ export const PsychiatricFactsExplorer: React.FC = () => {
       {filteredFacts.length === 0 && (
         <div className="bg-white border border-dashed border-[#D5DEE7] p-8 rounded-2xl text-center space-y-2">
           <Info className="w-8 h-8 text-[#5E6E7E] mx-auto" />
-          <div className="text-sm font-bold text-[#0F1C2E] font-serif">Eşleşen bilgi bulunamadı</div>
+          <div className="text-sm font-bold text-[#0F1C2E] font-serif">
+            {isEn ? 'No matching facts found' : 'Eşleşen bilgi bulunamadı'}
+          </div>
           <p className="text-xs text-[#566A77]">
-            Arama terimini veya filtre seçimlerini temizleyerek tekrar deneyin.
+            {isEn
+              ? 'Clear your search query or reset filters to explore all entries.'
+              : 'Arama terimini veya filtre seçimlerini temizleyerek tekrar deneyin.'}
           </p>
           <button
             type="button"
@@ -333,7 +384,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
             }}
             className="px-3.5 py-1.5 bg-[#1B2A41] text-white text-xs font-semibold rounded-xl mt-2 cursor-pointer"
           >
-            Filtreleri Sıfırla
+            {isEn ? 'Reset Filters' : 'Filtreleri Sıfırla'}
           </button>
         </div>
       )}
@@ -342,8 +393,14 @@ export const PsychiatricFactsExplorer: React.FC = () => {
       {showAllList && (
         <div className="space-y-3">
           <div className="flex items-center justify-between px-1 text-xs text-[#566A77]">
-            <span>Listelenen Bilgi: {filteredFacts.length} / 50</span>
-            <span className="font-mono">WHO, TPD ve APA kılavuzlarından eğitim amaçlı özetlenmiştir.</span>
+            <span>
+              {isEn ? 'Displayed Facts:' : 'Listelenen Bilgi:'} {filteredFacts.length} / 50
+            </span>
+            <span className="font-mono">
+              {isEn
+                ? 'Educational summaries grounded in WHO, TPD & APA guidelines.'
+                : 'WHO, TPD ve APA kılavuzlarından eğitim amaçlı özetlenmiştir.'}
+            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -363,7 +420,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                         </span>
                       </div>
                       <span className="text-[11px] text-[#3B4E5C] bg-[#F7F8F6] px-2 py-0.5 rounded border border-[#D5DEE7]">
-                        {fact.category}
+                        {isEn ? EN_FACT_CATEGORIES[fact.category] || fact.category : fact.category}
                       </span>
                     </div>
 
@@ -376,7 +433,9 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                     </p>
 
                     <div className="p-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-[11px] text-[#0F1C2E] leading-relaxed">
-                      <strong className="text-[#1B2A41] font-mono text-[10px] uppercase block mb-0.5">Klinik Önemi:</strong>
+                      <strong className="text-[#1B2A41] font-mono text-[10px] uppercase block mb-0.5">
+                        {isEn ? 'Clinical Significance:' : 'Klinik Önemi:'}
+                      </strong>
                       {fact.implication}
                     </div>
                   </div>
@@ -390,7 +449,7 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-[#1B2A41] hover:underline shrink-0"
-                          title="Resmi belge bağlantısı"
+                          title={isEn ? 'Official reference link' : 'Resmi belge bağlantısı'}
                         >
                           <ExternalLink className="w-2.5 h-2.5 inline" />
                         </a>
@@ -401,7 +460,13 @@ export const PsychiatricFactsExplorer: React.FC = () => {
                       onClick={() => handleCopyFact(fact)}
                       className="text-[#1B2A41] hover:underline cursor-pointer font-bold shrink-0 ml-1"
                     >
-                      {copiedId === fact.id ? '✓ Kopyalandı' : 'Kopyala'}
+                      {copiedId === fact.id
+                        ? isEn
+                          ? '✓ Copied'
+                          : '✓ Kopyalandı'
+                        : isEn
+                          ? 'Copy'
+                          : 'Kopyala'}
                     </button>
                   </div>
                 </div>

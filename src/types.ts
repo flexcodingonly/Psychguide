@@ -10,6 +10,8 @@ export type NavSection =
 
 export type UserPortalMode = 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental' | 'about' | 'contact';
 
+export type AppLanguage = 'tr' | 'en';
+
 export interface GuidelineAlgorithmStep {
   stepNumber: number;
   stepTitle: string;

@@ -67,13 +67,13 @@ export const FamilyGuidanceHub: React.FC = () => {
       badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
       description: 'Yakınınız "Artık kimseye yük olmayacağım", "Gidiyorum, hakkınızı helal edin" gibi veda sözleri söylüyorsa ya da eşyalarını dağıtıyorsa:',
       actions: [
-        'Asla Yalnız Bırakmayın: Odayı, balkonu veya çevredeki kesici/ilaç gibi riskli nesneleri sessizce güvene alın.',
+        'Yalnız Bırakmayın: Odayı, balkonu veya çevredeki kesici/ilaç gibi riskli nesneleri sessizce güvene alın.',
         'Soru Sormaktan Korkmayın: "Kendine zarar vermeyi mi düşünüyorsun?" diye sormak intiharı tetiklemez; aksine hastanın zihnindeki devasa yalnızlık yükünü hafifletir.',
         'Derhal 112\'yi Arayın: Hayati risk taşıyan durumlarda gecikmeden 112 Acil Ambulans servisini arayarak en yakın psikiyatri acil servisine nakil sağlayın.'
       ]
     },
     {
-      title: '2. Yakınım Tedaviye Gitmeyi Kesinlikle Reddediyor',
+      title: '2. Yakınım Tedaviye Gitmeyi Reddediyor',
       badge: 'Hayati İkna',
       badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
       description: 'Hastalığı kabul etmeyen, "Ben deli değilim" diyerek randevuyu reddeden bir yakına nasıl yaklaşılır?',
@@ -100,7 +100,7 @@ export const FamilyGuidanceHub: React.FC = () => {
       badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
       description: 'Aylardır bir yakınınızın hastalığıyla ilgilenirken kendinizi bitkin, çaresiz ve öfkeli mi hissediyorsunuz?',
       actions: [
-        'Uçaktaki Oksijen Maskesi Kuralı: Siz tükenirseniz hastanıza yardımcı olamazsınız. Kendi uykunuzu, beslenmenizi ve sosyal molalarınızı asla ertelemeyin.',
+        'Uçaktaki Oksijen Maskesi Kuralı: Siz tükenirseniz hastanıza yardımcı olamazsınız. Kendi uykunuzu, beslenmenizi ve sosyal molalarınızı ertelemeyin.',
         'Sorumluluğu Tek Başınıza Taşımayın: Ailenin diğer fertleri veya profesyonel destekle bakım yükünü bölüşün.',
         'Öfkenizden Dolayı Suçluluk Duymayın: Bazen öfke hissetmek insanidir; öfkeniz yakınınızın şahsına değil, hastalığın getirdiği zorlayıcı yüke yöneliktir.'
       ]
@@ -135,7 +135,7 @@ export const FamilyGuidanceHub: React.FC = () => {
     const textToCopy = `PSİKİYATRİ AİLE VE HASTA YAKINI BİLGİLENDİRME ÖZETİ
 1. Kural: Ruhsal rahatsızlıklar bir karakter zaafı değil, tıbbi olarak ele alınabilen sağlık durumlarıdır.
 2. İletişim: Yakınınıza "Kafana takma / iradenle yen" demeyin. "Yalnız değilsin, bu tıbbi bir durum ve destek alabiliriz" deyin.
-3. İlaçlar: Hekim kontrolündeki psikiyatri ilaçları bağımlılık yapmaz; hekim onayı olmadan aniden kesilmemelidir.
+3. İlaçlar: Hekim kontrolündeki çoğu psikiyatri ilacı tipik bağımlılık örüntüsü oluşturmaz (sedatif/uyarıcı ilaçlar hariç); fizyolojik uyum ve kesilme belirtileri nedeniyle hekim onayı olmadan aniden kesilmemelidir.
 4. Destek Hatları: Hayati acilde 112 (7/24), hastane randevusu için 182 MHRS, bağımlılık danışmanlığı için 115 YEDAM.
 Not: Bu özet genel eğitim amaçlıdır; tanı, tedavi ve hukuki kararlar yerine geçmez.`;
 

@@ -8,7 +8,7 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     journalOrPublisher: 'Wiley-Blackwell, Oxford',
     year: 2021,
     category: 'Kılavuz',
-    summary: 'Dünya çapında psikiyatristlerin klinik pratikte ilaç seçimi, eşdeğer dozlar, yan etki yönetimi, laboratuvar izlemi ve ilaç etkileşimlerinde başvurduğu altın standart kanıta dayalı reçeteleme rehberidir.',
+    summary: 'Dünya çapında psikiyatristlerin klinik pratikte ilaç seçimi, eşdeğer dozlar, yan etki yönetimi, laboratuvar izlemi ve ilaç etkileşimlerinde başvurduğu önde gelen kanıta dayalı reçeteleme rehberidir.',
     doiOrLink: 'https://www.wiley.com/en-us/The+Maudsley+Prescribing+Guidelines+in+Psychiatry',
     relevance: 'Klozapin ANC protokolü, Lityum yönetimi, QTc aralıkları, antipsikotik eşdeğerlikleri ve ilaç değişim algoritmaları.'
   },

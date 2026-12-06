@@ -13,6 +13,7 @@ import {
   NarrationStep,
   SharedSceneSettings
 } from './ExperimentalHud';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type CircuitState = 'healthy' | 'depression' | 'anxiety' | 'ocd';
 
@@ -101,10 +102,87 @@ const STATE_CONFIG: Record<
   ocd: { label: 'OKB (CSTC Kilidi)', pfcScale: 1.05, amygScale: 1.15, pulseSpeed: 1.75, pathColor: 0xb45309 }
 };
 
+const EN_REGIONS: Record<string, BrainRegionMeta> = {
+  pfc: {
+    id: 'pfc',
+    name: 'Prefrontal Cortex (DLPFC / vmPFC)',
+    role: 'Executive functions, impulse control, and top-down inhibition of limbic threat signals.',
+    clinicalNote: 'PFC metabolic activity decreases in depression and severe anxiety; rTMS and CBT strengthen this top-down control.',
+    focusCam: [0, 3.8, 10.5],
+    focusTarget: [0, 1.4, 2.3]
+  },
+  amygdala: {
+    id: 'amygdala',
+    name: 'Amygdala (Bilateral Threat Hub)',
+    role: 'Emotional salience, fear conditioning, and trigger of acute autonomic alarm responses.',
+    clinicalNote: 'In panic disorder and PTSD, a hyperactive amygdala overrides PFC inhibition and generates persistent false alarms.',
+    focusCam: [5.5, 2.5, 7.5],
+    focusTarget: [0, 0.3, 0.1]
+  },
+  hippocampus: {
+    id: 'hippocampus',
+    name: 'Hippocampus (Contextual Memory)',
+    role: 'Anchoring memories in time-space context and terminating the HPA stress axis via negative feedback.',
+    clinicalNote: 'Chronic cortisol suppresses neurogenesis; antidepressants support hippocampal plasticity through increased BDNF.',
+    focusCam: [-6.4, 2.8, 7.2],
+    focusTarget: [0, 0.1, -0.7]
+  },
+  cstc: {
+    id: 'cstc',
+    name: 'Striatum & Thalamus (CSTC Loop)',
+    role: 'Habit formation, motor planning, and cognitive gating (cortico-striato-thalamo-cortical filter).',
+    clinicalNote: 'In OCD, the orbitofrontal–striatal loop locks into a reverberating cycle that repeatedly drives intrusive doubt.',
+    focusCam: [0, 6.2, 8.8],
+    focusTarget: [0, 0.8, -0.1]
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'healthy',
+    title: 'Top-Down Limbic Regulation (Conceptual Model)',
+    subtitle: 'Healthy Prefrontal–Amygdala Balance · Educational Simulation',
+    body: 'The prefrontal cortex evaluates and dampens raw threat signals from the amygdala, while the hippocampus supplies safe contextual memory.',
+    clinicalNote: 'Conceptual educational network model; psychiatric disorders cannot be reduced to a single region and this does not substitute for diagnostic neuroimaging.'
+  },
+  {
+    id: 'depression',
+    title: 'Network Asymmetry in Depression',
+    subtitle: 'DLPFC Hypoactivity & Limbic Load',
+    body: 'In major depression, left DLPFC activation decreases while subgenual cingulate and amygdala activity sustain prolonged rumination.',
+    clinicalNote: 'Antidepressants and psychotherapy gradually recalibrate prefrontal regulatory pathways.'
+  },
+  {
+    id: 'anxiety',
+    title: 'Panic & Anxiety Loop',
+    subtitle: 'Amygdala Hyperreactivity',
+    body: 'When bilateral amygdala thresholds drop, even ambiguous stimuli trigger high-frequency threat signaling toward the brainstem.',
+    clinicalNote: 'Red high-velocity impulse beads illustrate how sympathetic alarm overrides prefrontal braking.'
+  },
+  {
+    id: 'ocd',
+    title: 'OCD & CSTC Feedback Lock',
+    subtitle: 'Cortico–Striato–Thalamo–Cortical Loop',
+    body: 'When error signals across the orbitofrontal cortex, striatum, and thalamus fail to extinguish, the mind remains trapped in compulsive doubt.',
+    clinicalNote: 'High-dose SSRIs and Exposure and Response Prevention (ERP) help extinguish this hyperactive loop.'
+  }
+];
+
+const EN_STATE_LABELS: Record<CircuitState, string> = {
+  healthy: 'Healthy Balance',
+  depression: 'Depression Model',
+  anxiety: 'Anxiety / Panic',
+  ocd: 'OCD (CSTC Lock)'
+};
+
 const _camGoal = new THREE.Vector3(0, 4.2, 13.5);
 const _targetGoal = new THREE.Vector3(0, 0.8, 0);
 
 export const BrainCircuits3DScene: React.FC = () => {
+  const { isEn } = useLanguage();
+  const regions = isEn ? EN_REGIONS : REGIONS;
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
 
@@ -275,7 +353,12 @@ export const BrainCircuits3DScene: React.FC = () => {
     pfcNode.hitProxy.userData = { regionId: 'pfc' };
     brainRoot.add(pfcNode.group);
     hitProxies.push(pfcNode.hitProxy);
-    const pfcLabel = createNodeLabelSprite('Prefrontal Korteks', 'Yürütücü Fren', renderer, { scale: 0.012 });
+    const pfcLabel = createNodeLabelSprite(
+      isEn ? 'Prefrontal Cortex' : 'Prefrontal Korteks',
+      isEn ? 'Executive Brake' : 'Yürütücü Fren',
+      renderer,
+      { scale: 0.012 }
+    );
     pfcLabel.position.set(0, 0.95, 0);
     pfcNode.group.add(pfcLabel);
     labels.push(pfcLabel);
@@ -299,7 +382,12 @@ export const BrainCircuits3DScene: React.FC = () => {
     amygRight.hitProxy.userData = { regionId: 'amygdala' };
     brainRoot.add(amygRight.group);
     hitProxies.push(amygRight.hitProxy);
-    const amygLabel = createNodeLabelSprite('Amigdala', 'Tehdit Alarmı', renderer, { scale: 0.0115 });
+    const amygLabel = createNodeLabelSprite(
+      isEn ? 'Amygdala' : 'Amigdala',
+      isEn ? 'Threat Alarm' : 'Tehdit Alarmı',
+      renderer,
+      { scale: 0.0115 }
+    );
     amygLabel.position.set(0, 0.75, 0);
     amygRight.group.add(amygLabel);
     labels.push(amygLabel);
@@ -314,7 +402,12 @@ export const BrainCircuits3DScene: React.FC = () => {
     cstcNode.hitProxy.userData = { regionId: 'cstc' };
     brainRoot.add(cstcNode.group);
     hitProxies.push(cstcNode.hitProxy);
-    const cstcLabel = createNodeLabelSprite('Striatum / Talamus', 'CSTC Kapısı', renderer, { scale: 0.0115 });
+    const cstcLabel = createNodeLabelSprite(
+      isEn ? 'Striatum / Thalamus' : 'Striatum / Talamus',
+      isEn ? 'CSTC Gate' : 'CSTC Kapısı',
+      renderer,
+      { scale: 0.0115 }
+    );
     cstcLabel.position.set(0, 0.85, 0);
     cstcNode.group.add(cstcLabel);
     labels.push(cstcLabel);
@@ -344,7 +437,12 @@ export const BrainCircuits3DScene: React.FC = () => {
     hippoProxy.userData = { regionId: 'hippocampus' };
     hippoGroup.add(hippoProxy);
     hitProxies.push(hippoProxy);
-    const hippoLabel = createNodeLabelSprite('Hipokampus', 'Bağlam & Fren', renderer, { scale: 0.0115 });
+    const hippoLabel = createNodeLabelSprite(
+      isEn ? 'Hippocampus' : 'Hipokampus',
+      isEn ? 'Context & Brake' : 'Bağlam & Fren',
+      renderer,
+      { scale: 0.0115 }
+    );
     hippoLabel.position.set(-1.35, 0.25, -1.3);
     hippoGroup.add(hippoLabel);
     labels.push(hippoLabel);
@@ -554,25 +652,29 @@ export const BrainCircuits3DScene: React.FC = () => {
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       dispose();
     };
-  }, []);
+  }, [isEn]);
 
   if (webglError) {
     return (
       <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
         <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-        <p className="text-sm text-[#4E616E]">3D Beyin Devreleri sahnesi başlatılamadı (WebGL desteği gerekiyor).</p>
+        <p className="text-sm text-[#4E616E]">
+          {isEn
+            ? '3D Brain Circuits scene could not be initialized (WebGL support required).'
+            : '3D Beyin Devreleri sahnesi başlatılamadı (WebGL desteği gerekiyor).'}
+        </p>
       </div>
     );
   }
 
-  const selInfo = selectedRegion ? REGIONS[selectedRegion] : null;
+  const selInfo = selectedRegion ? regions[selectedRegion] : null;
 
   return (
     <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
@@ -580,7 +682,7 @@ export const BrainCircuits3DScene: React.FC = () => {
         selectedInspection={
           selInfo
             ? {
-                eyebrow: 'Kavramsal Beyin Devresi Modeli',
+                eyebrow: isEn ? 'Conceptual Brain Circuit Model' : 'Kavramsal Beyin Devresi Modeli',
                 title: selInfo.name,
                 description: selInfo.role,
                 highlightNote: selInfo.clinicalNote,
@@ -607,7 +709,7 @@ export const BrainCircuits3DScene: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setCircuitState(key);
-                    const stepIdx = NARRATION_STEPS.findIndex((s) => s.id === key);
+                    const stepIdx = narrationSteps.findIndex((s) => s.id === key);
                     if (stepIdx >= 0) setActiveStepIndex(stepIdx);
                   }}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
@@ -616,7 +718,7 @@ export const BrainCircuits3DScene: React.FC = () => {
                       : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
                 >
-                  {STATE_CONFIG[key].label}
+                  {isEn ? EN_STATE_LABELS[key] : STATE_CONFIG[key].label}
                 </button>
               ))}
             </div>
@@ -624,7 +726,7 @@ export const BrainCircuits3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Hemisfer Ayrışımı ({explodeSpread}%)
+                  {isEn ? `Hemisphere Separation (${explodeSpread}%)` : `Hemisfer Ayrışımı (${explodeSpread}%)`}
                 </span>
                 <input
                   type="range"
@@ -637,7 +739,7 @@ export const BrainCircuits3DScene: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Korteks X-Ray ({cortexOpacity}%)
+                  {isEn ? `Cortex X-Ray (${cortexOpacity}%)` : `Korteks X-Ray (${cortexOpacity}%)`}
                 </span>
                 <input
                   type="range"

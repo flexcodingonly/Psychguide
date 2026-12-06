@@ -24,10 +24,12 @@ import {
   MSE_RED_FLAGS_DATA
 } from '../data/mseData';
 import { copyToClipboard } from '../utils/clipboard';
+import { useLanguage } from '../i18n/LanguageContext';
 
 type MSETutorialTab = 'generator' | 'tension_points' | 'red_flags' | 'medicolegal' | 'case_examples' | 'glossary';
 
 export const MSETool: React.FC = () => {
+  const { isEn } = useLanguage();
   const [activeTab, setActiveTab] = useState<MSETutorialTab>('generator');
   const [mseScopeMode, setMseScopeMode] = useState<'quick' | 'detailed'>('detailed');
   const [copied, setCopied] = useState(false);
@@ -125,13 +127,22 @@ export const MSETool: React.FC = () => {
   };
 
   const generateFormattedNote = () => {
-    const lines: string[] = [
-      'RUHSAL DURUM MUAYENESİ (MENTAL STATUS EXAMINATION - MSE)',
-      'Düzenlenme Tarihi: ' + new Date().toLocaleDateString('tr-TR') + ' ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
-      'Referans Çerçevesi: DSM-5-TR, ICD-11, deskriptif psikopatoloji ve TPD/Sağlık Bakanlığı kavramsal özeti',
-      'Derecelendirme Çıpası: 0 (Normal/Korunmuş), 1 (Hafif sapma), 2 (Belirgin sapma), 3 (Ağır/Acil sapma)',
-      '--------------------------------------------------------------------------------'
-    ];
+    const locale = isEn ? 'en-US' : 'tr-TR';
+    const lines: string[] = isEn
+      ? [
+          'MENTAL STATUS EXAMINATION (MSE)',
+          'Date: ' + new Date().toLocaleDateString(locale) + ' ' + new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
+          'Framework: DSM-5-TR, ICD-11, descriptive psychopathology, and conceptual synthesis',
+          'Severity Anchor: 0 (Normal/Intact), 1 (Mild deviation), 2 (Marked deviation), 3 (Severe/Urgent deviation)',
+          '--------------------------------------------------------------------------------'
+        ]
+      : [
+          'RUHSAL DURUM MUAYENESİ (MENTAL STATUS EXAMINATION - MSE)',
+          'Düzenlenme Tarihi: ' + new Date().toLocaleDateString(locale) + ' ' + new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
+          'Referans Çerçevesi: DSM-5-TR, ICD-11, deskriptif psikopatoloji ve TPD/Sağlık Bakanlığı kavramsal özeti',
+          'Derecelendirme Çıpası: 0 (Normal/Korunmuş), 1 (Hafif sapma), 2 (Belirgin sapma), 3 (Ağır/Acil sapma)',
+          '--------------------------------------------------------------------------------'
+        ];
 
     MSE_DATA.forEach(group => {
       const selected = selections[group.id] || [];
@@ -141,19 +152,25 @@ export const MSETool: React.FC = () => {
           const opt = group.options.find(o => o.term === term);
           lines.push(` • ${term}`);
           if (opt?.sampleSentence) {
-            lines.push(`   Epikriz Cümlesi: "${opt.sampleSentence}"`);
+            lines.push(`   ${isEn ? 'Clinical Note Sentence:' : 'Epikriz Cümlesi:'} "${opt.sampleSentence}"`);
           }
         });
       } else {
-        lines.push(' • Değerlendirilmedi / Kaydedilmedi');
+        lines.push(isEn ? ' • Not assessed / Not recorded' : ' • Değerlendirilmedi / Kaydedilmedi');
       }
       lines.push('');
     });
 
     lines.push('--------------------------------------------------------------------------------');
-    lines.push('MEDİKOLEGAL & DİNAMİK FORMÜLASYON NOTU:');
-    lines.push('Klinik izlenim, risk boyutu, karar verme yeterliği ve ilgili yasal düzenlemeler hekim değerlendirmesi çerçevesinde ele alınır; hukuki karar yetkisi ilgili yargı/idari mercilere aittir.');
-    lines.push('NOT: Taslak eğitim/dokümantasyon çıktısıdır; muayene bulgularının doğruluğu ve klinik/hukuki imza sorumluluğu değerlendirmeyi yapan hekime aittir.');
+    if (isEn) {
+      lines.push('MEDICOLEGAL & DYNAMIC FORMULATION NOTE:');
+      lines.push('Clinical impression, risk stratification, decision-making capacity, and statutory considerations are determined within physician evaluation; legal determinations rest with relevant judicial/administrative authorities.');
+      lines.push('NOTE: Draft educational/documentation output; accuracy and clinical/legal signature responsibility rests with the evaluating physician.');
+    } else {
+      lines.push('MEDİKOLEGAL & DİNAMİK FORMÜLASYON NOTU:');
+      lines.push('Klinik izlenim, risk boyutu, karar verme yeterliği ve ilgili yasal düzenlemeler hekim değerlendirmesi çerçevesinde ele alınır; hukuki karar yetkisi ilgili yargı/idari mercilere aittir.');
+      lines.push('NOT: Taslak eğitim/dokümantasyon çıktısıdır; muayene bulgularının doğruluğu ve klinik/hukuki imza sorumluluğu değerlendirmeyi yapan hekime aittir.');
+    }
 
     return lines.join('\n');
   };
@@ -195,32 +212,36 @@ export const MSETool: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 text-[#1B2A41] font-semibold text-xs font-mono uppercase tracking-wider">
             <ClipboardCheck className="w-4 h-4 text-[#1B2A41]" />
-            <span>Deskriptif Psikopatoloji & MSE Atlası</span>
+            <span>{isEn ? 'Descriptive Psychopathology & MSE Atlas' : 'Deskriptif Psikopatoloji & MSE Atlası'}</span>
             <span className="text-[#566A77]">·</span>
-            <span className="text-[#566A77]">Fish & Jaspers Standartları</span>
+            <span className="text-[#566A77]">{isEn ? 'Fish & Jaspers Standards' : 'Fish & Jaspers Standartları'}</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] mt-1.5 tracking-tight font-serif">
-            Ruhsal Durum Muayenesi (MSE) & Dinamik Epikriz Atlası
+            {isEn ? 'Mental Status Examination (MSE) & Dynamic Clinical Note Atlas' : 'Ruhsal Durum Muayenesi (MSE) & Dinamik Epikriz Atlası'}
           </h1>
           <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 max-w-3xl leading-relaxed">
-            Bilinç, görünüm, psikomotor, duygulanım, düşünce süreci/içeriği, algı, kognisyon, içgörü ve medikolegal yargılama parametreleri.
+            {isEn
+              ? 'Consciousness, appearance, psychomotor behavior, mood/affect, thought process and content, perception, cognition, insight, and medicolegal judgment parameters.'
+              : 'Bilinç, görünüm, psikomotor, duygulanım, düşünce süreci/içeriği, algı, kognisyon, içgörü ve medikolegal yargılama parametreleri.'}
           </p>
           <p className="text-[11px] text-[#566A77] mt-1.5 max-w-3xl leading-relaxed">
-            Eğitim ve dokümantasyon taslağı aracıdır; işaretlenmeyen alanlar varsayılan olarak normal kabul edilmez, muayene bulgularının klinik ve hukuki sorumluluğu hekime aittir.
+            {isEn
+              ? 'Educational and documentation drafting tool; unselected domains are never assumed normal, and clinical/legal responsibility rests with the evaluating physician.'
+              : 'Eğitim ve dokümantasyon taslağı aracıdır; işaretlenmeyen alanlar varsayılan olarak normal kabul edilmez, muayene bulgularının klinik ve hukuki sorumluluğu hekime aittir.'}
           </p>
         </div>
 
         {/* 4-Step Anchor Badge */}
         <div className="bg-white border border-[#D5DEE7] p-3 rounded-xl flex items-center gap-3 shrink-0">
           <div className="text-right border-r border-[#D5DEE7] pr-3 font-mono text-[11px]">
-            <span className="text-[#566A77] block text-[10px]">Derecelendirme</span>
-            <span className="text-[#1B2A41] font-bold">Klinik Skala</span>
+            <span className="text-[#566A77] block text-[10px]">{isEn ? 'Severity Anchor' : 'Derecelendirme'}</span>
+            <span className="text-[#1B2A41] font-bold">{isEn ? 'Clinical Scale' : 'Klinik Skala'}</span>
           </div>
           <div className="flex items-center gap-1.5 font-mono text-xs tabular-nums">
-            <span className="px-2 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C] font-semibold rounded text-[11px]" title="0: Olağan / Korunmuş">0</span>
-            <span className="px-2 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-semibold rounded text-[11px]" title="1: Hafif sapma">1</span>
-            <span className="px-2 py-0.5 bg-[#f6ecd6] border border-[#e6d5ad] text-[#724e10] font-semibold rounded text-[11px]" title="2: Belirgin bozulma">2</span>
-            <span className="px-2 py-0.5 bg-[#1B2A41] text-white font-bold rounded text-[11px]" title="3: Ağır / Acil durum">3</span>
+            <span className="px-2 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C] font-semibold rounded text-[11px]" title={isEn ? '0: Normal / Intact' : '0: Olağan / Korunmuş'}>0</span>
+            <span className="px-2 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-semibold rounded text-[11px]" title={isEn ? '1: Mild deviation' : '1: Hafif sapma'}>1</span>
+            <span className="px-2 py-0.5 bg-[#f6ecd6] border border-[#e6d5ad] text-[#724e10] font-semibold rounded text-[11px]" title={isEn ? '2: Marked impairment' : '2: Belirgin bozulma'}>2</span>
+            <span className="px-2 py-0.5 bg-[#1B2A41] text-white font-bold rounded text-[11px]" title={isEn ? '3: Severe / Urgent' : '3: Ağır / Acil durum'}>3</span>
           </div>
         </div>
       </div>
@@ -228,12 +249,12 @@ export const MSETool: React.FC = () => {
       {/* Navigation Sub-Tabs */}
       <div className="flex flex-wrap gap-1.5 bg-[#F7F8F6] border border-[#D5DEE7] p-1.5 rounded-xl">
         {[
-          { id: 'generator', label: 'İnteraktif Not Oluşturucu', icon: <FileText className="w-3.5 h-3.5" /> },
-          { id: 'tension_points', label: 'İnce Ayırıcılar (Diagnostic Tension)', icon: <GitCompare className="w-3.5 h-3.5" /> },
-          { id: 'red_flags', label: 'Kritik Bayraklar & Acil Akışlar', icon: <AlertTriangle className="w-3.5 h-3.5" /> },
-          { id: 'medicolegal', label: 'Türk Hukuku (TMK & TCK)', icon: <Scale className="w-3.5 h-3.5" /> },
-          { id: 'case_examples', label: 'Örnek Olgular (Tam Formlar)', icon: <Layers className="w-3.5 h-3.5" /> },
-          { id: 'glossary', label: 'Semiyoloji Atlası & Sözlük', icon: <BookOpen className="w-3.5 h-3.5" /> }
+          { id: 'generator', label: isEn ? 'Interactive Note Builder' : 'İnteraktif Not Oluşturucu', icon: <FileText className="w-3.5 h-3.5" /> },
+          { id: 'tension_points', label: isEn ? 'Diagnostic Tension Points' : 'İnce Ayırıcılar (Diagnostic Tension)', icon: <GitCompare className="w-3.5 h-3.5" /> },
+          { id: 'red_flags', label: isEn ? 'Red Flags & Urgent Workflows' : 'Kritik Bayraklar & Acil Akışlar', icon: <AlertTriangle className="w-3.5 h-3.5" /> },
+          { id: 'medicolegal', label: isEn ? 'Turkish Law (TMK & TCK)' : 'Türk Hukuku (TMK & TCK)', icon: <Scale className="w-3.5 h-3.5" /> },
+          { id: 'case_examples', label: isEn ? 'Sample Cases (Full Forms)' : 'Örnek Olgular (Tam Formlar)', icon: <Layers className="w-3.5 h-3.5" /> },
+          { id: 'glossary', label: isEn ? 'Semiology Atlas & Glossary' : 'Semiyoloji Atlası & Sözlük', icon: <BookOpen className="w-3.5 h-3.5" /> }
         ].map((tab) => (
           <button
             key={tab.id}
@@ -269,7 +290,7 @@ export const MSETool: React.FC = () => {
                         : 'text-[#3B4E5C] hover:text-[#1B2A41]'
                     }`}
                   >
-                    Hızlı MSE (5 Çekirdek Alan)
+                    {isEn ? 'Quick MSE (5 Core Domains)' : 'Hızlı MSE (5 Çekirdek Alan)'}
                   </button>
                   <button
                     type="button"
@@ -280,7 +301,7 @@ export const MSETool: React.FC = () => {
                         : 'text-[#3B4E5C] hover:text-[#1B2A41]'
                     }`}
                   >
-                    Ayrıntılı MSE (10 Alan)
+                    {isEn ? 'Detailed MSE (10 Domains)' : 'Ayrıntılı MSE (10 Alan)'}
                   </button>
                 </div>
 
@@ -290,13 +311,13 @@ export const MSETool: React.FC = () => {
                   className="flex items-center gap-1 text-xs font-mono text-[#566A77] hover:text-[#1B2A41] transition-colors cursor-pointer self-start sm:self-auto"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Tümünü Sıfırla</span>
+                  <span>{isEn ? 'Reset All' : 'Tümünü Sıfırla'}</span>
                 </button>
               </div>
 
               <div>
                 <span className="text-[11px] font-mono uppercase text-[#566A77] font-bold block mb-2">
-                  Hazır Klinik Profiller (Tek Tıkla Uygula):
+                  {isEn ? 'Preset Clinical Profiles (One-Click Apply):' : 'Hazır Klinik Profiller (Tek Tıkla Uygula):'}
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <button
@@ -304,14 +325,14 @@ export const MSETool: React.FC = () => {
                     onClick={handleSetNormalBaseline}
                     className="px-3 py-2 text-xs font-semibold text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors cursor-pointer text-center rounded-xl"
                   >
-                    Ötimik / Normal
+                    {isEn ? 'Euthymic / Normal' : 'Ötimik / Normal'}
                   </button>
                   <button
                     type="button"
                     onClick={handleSetManiaProfile}
                     className="px-3 py-2 text-xs font-semibold text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors cursor-pointer text-center rounded-xl"
                   >
-                    Akut Mani
+                    {isEn ? 'Acute Mania' : 'Akut Mani'}
                   </button>
                   <button
                     type="button"
@@ -325,7 +346,7 @@ export const MSETool: React.FC = () => {
                     onClick={handleSetCatatoniaProfile}
                     className="px-3 py-2 text-xs font-semibold text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#D5DEE7] transition-colors cursor-pointer text-center rounded-xl"
                   >
-                    Katatoni
+                    {isEn ? 'Catatonia' : 'Katatoni'}
                   </button>
                 </div>
               </div>
@@ -358,7 +379,7 @@ export const MSETool: React.FC = () => {
                         <p className="text-xs text-[#566A77] mt-0.5 leading-relaxed">{group.description}</p>
                       </div>
                       <span className="font-mono tabular-nums text-[11px] text-[#1B2A41] bg-[#E9EEF3] border border-[#D5DEE7] px-2.5 py-0.5 shrink-0 rounded-md font-semibold">
-                        {groupSelected.length} seçildi
+                        {groupSelected.length} {isEn ? 'selected' : 'seçildi'}
                       </span>
                     </div>
 
@@ -394,7 +415,7 @@ export const MSETool: React.FC = () => {
                                     option.anchorScore === 1 ? 'bg-[#f6ecd6] text-[#724e10] border-[#e6d5ad]' :
                                     'bg-[#F7F8F6] text-[#566A77] border-[#D5DEE7]'
                                   }`}>
-                                    Çıpa: {option.anchorScore}
+                                    {isEn ? 'Anchor:' : 'Çıpa:'} {option.anchorScore}
                                   </span>
                                 )}
                               </div>
@@ -424,7 +445,7 @@ export const MSETool: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <FileText className="w-4 h-4 text-[#1B2A41]" />
                   <h3 className="font-bold text-xs text-[#0F1C2E] font-mono uppercase tracking-wider">
-                    Canlı Epikriz Metni
+                    {isEn ? 'Live Clinical Note' : 'Canlı Epikriz Metni'}
                   </h3>
                 </div>
 
@@ -437,9 +458,9 @@ export const MSETool: React.FC = () => {
                         setCustomNote(generateFormattedNote());
                       }}
                       className="text-[11px] font-mono text-[#566A77] hover:text-[#1B2A41] px-2 py-1 rounded cursor-pointer"
-                      title="Seçilen şablon kutucuklarına geri dön"
+                      title={isEn ? 'Revert to checkbox template output' : 'Seçilen şablon kutucuklarına geri dön'}
                     >
-                      Şablondan Yenile
+                      {isEn ? 'Reset to Template' : 'Şablondan Yenile'}
                     </button>
                   )}
                   <button
@@ -453,7 +474,7 @@ export const MSETool: React.FC = () => {
                     className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#1B2A41] hover:bg-[#0F1C2E] transition-colors cursor-pointer rounded-xl"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5 text-white" />}
-                    <span>{copied ? 'Kopyalandı!' : 'Metni Kopyala'}</span>
+                    <span>{copied ? (isEn ? 'Copied!' : 'Kopyalandı!') : (isEn ? 'Copy Note' : 'Metni Kopyala')}</span>
                   </button>
                 </div>
               </div>
@@ -468,21 +489,27 @@ export const MSETool: React.FC = () => {
                   }}
                   rows={20}
                   className="w-full bg-[#F7F8F6] border border-[#d6dedb] p-3.5 font-mono text-[11px] text-[#0F1C2E] leading-relaxed focus:bg-white focus:outline-none focus:border-[#1B2A41] resize-y rounded-xl"
-                  placeholder="MSE klinik notunu düzenleyin..."
+                  placeholder={isEn ? 'Edit your MSE clinical note...' : 'MSE klinik notunu düzenleyin...'}
                 />
 
                 <div className="flex items-center justify-between text-[10px] font-mono text-[#566A77] px-1">
                   <span>
-                    {(isCustomEdited ? customNote : generateFormattedNote()).trim().split(/\s+/).filter(Boolean).length} kelime · {(isCustomEdited ? customNote : generateFormattedNote()).length} karakter
+                    {(isCustomEdited ? customNote : generateFormattedNote()).trim().split(/\s+/).filter(Boolean).length} {isEn ? 'words' : 'kelime'} · {(isCustomEdited ? customNote : generateFormattedNote()).length} {isEn ? 'chars' : 'karakter'}
                   </span>
-                  <span>{isCustomEdited ? 'Düzenlendi (Özel Metin)' : 'Hazır Şablon'}</span>
+                  <span>
+                    {isCustomEdited ? (isEn ? 'Edited (Custom Text)' : 'Düzenlendi (Özel Metin)') : (isEn ? 'Live Template' : 'Hazır Şablon')}
+                  </span>
                 </div>
               </div>
 
               <div className="p-3.5 bg-[#F7F8F6] border border-[#D5DEE7] text-xs text-[#3B4E5C] space-y-1 rounded-xl">
-                <span className="font-bold text-[#1B2A41] block">Klinik Not Yazım İlkesi:</span>
+                <span className="font-bold text-[#1B2A41] block">
+                  {isEn ? 'Clinical Documentation Principle:' : 'Klinik Not Yazım İlkesi:'}
+                </span>
                 <p className="leading-relaxed">
-                  İyi bir MSE notunda fenomenler operasyonelleştirilir: "Affekt uygunsuz" yerine neye göre uygunsuz olduğu; "içgörü yok" yerine hangi boyutta farkındalığın bozulduğu somut gözlemle yazılır.
+                  {isEn
+                    ? 'A strong MSE operationalizes phenomena: instead of writing "inappropriate affect," record how it was incongruent; instead of "lacks insight," document which specific dimension of illness awareness is impaired.'
+                    : 'İyi bir MSE notunda fenomenler operasyonelleştirilir: "Affekt uygunsuz" yerine neye göre uygunsuz olduğu; "içgörü yok" yerine hangi boyutta farkındalığın bozulduğu somut gözlemle yazılır.'}
                 </p>
               </div>
             </div>
@@ -497,20 +524,24 @@ export const MSETool: React.FC = () => {
             <div className="flex items-center gap-2 text-[#1B2A41]">
               <ShieldAlert className="w-5 h-5 text-[#1B2A41]" />
               <h3 className="font-bold text-lg text-[#0F1C2E] font-serif">
-                Sık Yapılan Belgeleme Hataları vs. Klinik Referans Yazımı
+                {isEn
+                  ? 'Common Documentation Errors vs. Reference Clinical Phrasing'
+                  : 'Sık Yapılan Belgeleme Hataları vs. Klinik Referans Yazımı'}
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed">
-              Türk klinik ve adli pratiğinde en sık karşılaşılan belgeleme yetersizlikleri ve bunları standart, savunulabilir hale getiren doğru yazım kalıpları.
+              {isEn
+                ? 'Frequently encountered documentation deficiencies in clinical and forensic practice and standardized phrasing patterns that make records objective and defensible.'
+                : 'Türk klinik ve adli pratiğinde en sık karşılaşılan belgeleme yetersizlikleri ve bunları standart, savunulabilir hale getiren doğru yazım kalıpları.'}
             </p>
 
             <div className="overflow-x-auto border border-[#D5DEE7] mt-3 rounded-xl">
               <table className="min-w-full text-xs text-left divide-y divide-[#D5DEE7] font-sans">
                 <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono font-bold uppercase text-[11px]">
                   <tr>
-                    <th className="px-4 py-3 w-1/4">Sık Hata (Yetersiz)</th>
-                    <th className="px-4 py-3 w-1/3">Neden Sorun?</th>
-                    <th className="px-4 py-3">Doğru Klinik Yazım (Örnek)</th>
+                    <th className="px-4 py-3 w-1/4">{isEn ? 'Common Error (Vague)' : 'Sık Hata (Yetersiz)'}</th>
+                    <th className="px-4 py-3 w-1/3">{isEn ? 'Why Problematic?' : 'Neden Sorun?'}</th>
+                    <th className="px-4 py-3">{isEn ? 'Better Clinical Documentation' : 'Doğru Klinik Yazım (Örnek)'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C] bg-white">
@@ -534,14 +565,14 @@ export const MSETool: React.FC = () => {
               <div className="flex items-center gap-2 text-[#1B2A41]">
                 <GitCompare className="w-5 h-5 text-[#1B2A41]" />
                 <h3 className="font-bold text-lg text-[#0F1C2E] font-serif">
-                  Tanısal Gerilim Noktaları (Diagnostic Tension Points)
+                  {isEn ? 'Diagnostic Tension Points' : 'Tanısal Gerilim Noktaları (Diagnostic Tension Points)'}
                 </h3>
               </div>
               <div className="relative w-full sm:w-72">
                 <Search className="w-3.5 h-3.5 text-[#566A77] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  placeholder="Gerilim konusu ara..."
+                  placeholder={isEn ? 'Search tension topic...' : 'Gerilim konusu ara...'}
                   value={tensionSearch}
                   onChange={(e) => setTensionSearch(e.target.value)}
                   className="w-full pl-9 pr-3 py-2 text-xs bg-[#F7F8F6] border border-[#d6dedb] text-[#0F1C2E] placeholder-[#5E6E7E] focus:outline-none focus:border-[#1B2A41] rounded-xl"
@@ -553,10 +584,10 @@ export const MSETool: React.FC = () => {
               <table className="min-w-full text-xs text-left divide-y divide-[#D5DEE7]">
                 <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono font-bold uppercase text-[11px]">
                   <tr>
-                    <th className="px-4 py-3">Klinik İkilem</th>
-                    <th className="px-4 py-3">Örüntü A</th>
-                    <th className="px-4 py-3">Örüntü B</th>
-                    <th className="px-4 py-3">MSE'de Yüksek Getirili Ayrım</th>
+                    <th className="px-4 py-3">{isEn ? 'Clinical Dilemma' : 'Klinik İkilem'}</th>
+                    <th className="px-4 py-3">{isEn ? 'Pattern A' : 'Örüntü A'}</th>
+                    <th className="px-4 py-3">{isEn ? 'Pattern B' : 'Örüntü B'}</th>
+                    <th className="px-4 py-3">{isEn ? 'High-Yield MSE Distinction' : "MSE'de Yüksek Getirili Ayrım"}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C] bg-white">
@@ -581,9 +612,13 @@ export const MSETool: React.FC = () => {
           <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc8] text-xs sm:text-sm text-[#6b221e] rounded-2xl flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-[#8c2d29] shrink-0 mt-0.5" />
             <div>
-              <h4 className="font-bold text-[#8c2d29] font-serif text-base">Acil Kırmızı Bayraklar ve Eylemler</h4>
+              <h4 className="font-bold text-[#8c2d29] font-serif text-base">
+                {isEn ? 'Urgent Red Flags & Immediate Clinical Actions' : 'Acil Kırmızı Bayraklar ve Eylemler'}
+              </h4>
               <p className="text-xs sm:text-sm text-[#6b221e] mt-1 leading-relaxed">
-                Ruhsal durum muayenesinde aşağıdaki bulgular saptandığında rutin poliklinik akışı durdurulmalı; acil organik dışlama veya güvenlik protokolü devreye sokulmalıdır.
+                {isEn
+                  ? 'When the following findings emerge during a mental status examination, routine outpatient flow must be paused to initiate urgent medical exclusion or safety protocols.'
+                  : 'Ruhsal durum muayenesinde aşağıdaki bulgular saptandığında rutin poliklinik akışı durdurulmalı; acil organik dışlama veya güvenlik protokolü devreye sokulmalıdır.'}
               </p>
             </div>
           </div>
@@ -596,16 +631,20 @@ export const MSETool: React.FC = () => {
                     {rf.title}
                   </span>
                   <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 bg-[#fdf3f2] text-[#8c2d29] border border-[#ebcbc8] rounded">
-                    Acil
+                    {isEn ? 'Urgent' : 'Acil'}
                   </span>
                 </div>
                 <div className="text-xs space-y-2.5">
                   <div>
-                    <strong className="text-[#566A77] block mb-0.5 font-mono text-[10px] uppercase">Şüphelenilecek Durum / Risk:</strong>
+                    <strong className="text-[#566A77] block mb-0.5 font-mono text-[10px] uppercase">
+                      {isEn ? 'Suspected Syndrome / Risk:' : 'Şüphelenilecek Durum / Risk:'}
+                    </strong>
                     <p className="text-[#0F1C2E] font-bold">{rf.suspectedSyndrome}</p>
                   </div>
                   <div>
-                    <strong className="text-[#1B2A41] block mb-1 font-mono text-[10px] uppercase">Acil Müdahale Adımı:</strong>
+                    <strong className="text-[#1B2A41] block mb-1 font-mono text-[10px] uppercase">
+                      {isEn ? 'Immediate Action Step:' : 'Acil Müdahale Adımı:'}
+                    </strong>
                     <p className="text-[#0F1C2E] font-medium bg-[#F7F8F6] p-3 border border-[#D5DEE7] rounded-xl leading-relaxed">
                       {rf.immediateAction}
                     </p>
@@ -621,9 +660,15 @@ export const MSETool: React.FC = () => {
       {activeTab === 'medicolegal' && (
         <div className="space-y-6">
           <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
-            <h4 className="font-bold text-[#0F1C2E] font-serif text-lg">Türk Medeni Kanunu (TMK) ve Türk Ceza Kanunu (TCK) Bağlamında MSE</h4>
+            <h4 className="font-bold text-[#0F1C2E] font-serif text-lg">
+              {isEn
+                ? 'MSE in the Context of Turkish Civil Code (TMK) & Penal Code (TCK)'
+                : 'Türk Medeni Kanunu (TMK) ve Türk Ceza Kanunu (TCK) Bağlamında MSE'}
+            </h4>
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 leading-relaxed">
-              Mahkemeler ve adli merciler önünde hekimin düzenlediği MSE notu, vesayet, kısıtlama, hukuki ehliyet ve cezai sorumluluk değerlendirmesinde temel delildir.
+              {isEn
+                ? 'The clinician’s MSE record serves as primary evidence before courts and forensic authorities for guardianship, legal capacity, involuntary hospitalization, and criminal responsibility assessments.'
+                : 'Mahkemeler ve adli merciler önünde hekimin düzenlediği MSE notu, vesayet, kısıtlama, hukuki ehliyet ve cezai sorumluluk değerlendirmesinde temel delildir.'}
             </p>
           </div>
 
@@ -634,19 +679,21 @@ export const MSETool: React.FC = () => {
                   <span className="font-mono font-bold text-sm text-[#1B2A41] bg-[#E9EEF3] px-3 py-1 border border-[#D5DEE7] rounded-lg">
                     {ml.norm}
                   </span>
-                  <span className="text-xs text-[#566A77]">Yasal Norm & Kapsam</span>
+                  <span className="text-xs text-[#566A77]">{isEn ? 'Legal Norm & Scope' : 'Yasal Norm & Kapsam'}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed">{ml.situation}</p>
                 <div className="bg-[#F7F8F6] p-3.5 border border-[#D5DEE7] space-y-1 rounded-xl">
                   <span className="font-mono font-bold text-[10px] text-[#1B2A41] uppercase block">
-                    Kritik Belgeleme Kuralı:
+                    {isEn ? 'Critical Documentation Rule:' : 'Kritik Belgeleme Kuralı:'}
                   </span>
                   <p className="text-[#0F1C2E] font-mono text-[11px] leading-relaxed">
                     {ml.mseDocumentation}
                   </p>
                 </div>
                 <div className="bg-[#F7F8F6] p-3.5 border border-[#D5DEE7] rounded-xl">
-                  <span className="font-mono font-bold text-[10px] text-[#1B2A41] uppercase block mb-0.5">Önerilen Rapor Dili:</span>
+                  <span className="font-mono font-bold text-[10px] text-[#1B2A41] uppercase block mb-0.5">
+                    {isEn ? 'Recommended Report Language:' : 'Önerilen Rapor Dili:'}
+                  </span>
                   <p className="text-xs text-[#0F1C2E] italic leading-relaxed">{ml.recommendedReportLanguage}</p>
                 </div>
               </div>
@@ -673,7 +720,11 @@ export const MSETool: React.FC = () => {
                     className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-[#1B2A41] hover:bg-[#0F1C2E] transition-colors cursor-pointer rounded-xl self-start sm:self-auto shrink-0"
                   >
                     {copiedCaseId === c.id ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5 text-white" />}
-                    <span>{copiedCaseId === c.id ? 'Kopyalandı' : 'Örnek Notu Kopyala'}</span>
+                    <span>
+                      {copiedCaseId === c.id
+                        ? isEn ? 'Copied' : 'Kopyalandı'
+                        : isEn ? 'Copy Sample Note' : 'Örnek Notu Kopyala'}
+                    </span>
                   </button>
                 </div>
 
@@ -683,7 +734,7 @@ export const MSETool: React.FC = () => {
 
                 <div className="bg-[#E9EEF3] p-3.5 border border-[#D5DEE7] rounded-xl">
                   <span className="font-mono font-bold text-[10px] text-[#1B2A41] uppercase block mb-1">
-                    Akut Klinik Eylem & Yönetim:
+                    {isEn ? 'Acute Clinical Action & Management:' : 'Akut Klinik Eylem & Yönetim:'}
                   </span>
                   <p className="text-[#0F1C2E] text-xs leading-relaxed">{c.acuteAction}</p>
                 </div>
@@ -698,14 +749,18 @@ export const MSETool: React.FC = () => {
         <div className="space-y-4">
           <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl">
             <div>
-              <h4 className="font-bold text-base text-[#0F1C2E] font-serif">Deskriptif Psikopatoloji Sözlüğü</h4>
-              <p className="text-xs text-[#3B4E5C]">Tüm MSE terimleri ve klinik karşılıkları</p>
+              <h4 className="font-bold text-base text-[#0F1C2E] font-serif">
+                {isEn ? 'Descriptive Psychopathology Glossary' : 'Deskriptif Psikopatoloji Sözlüğü'}
+              </h4>
+              <p className="text-xs text-[#3B4E5C]">
+                {isEn ? 'All MSE terms and clinical definitions' : 'Tüm MSE terimleri ve klinik karşılıkları'}
+              </p>
             </div>
             <div className="relative w-full sm:w-80">
               <Search className="w-3.5 h-3.5 text-[#566A77] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Terim veya tanım ara..."
+                placeholder={isEn ? 'Search term or definition...' : 'Terim veya tanım ara...'}
                 value={glossarySearch}
                 onChange={(e) => setGlossarySearch(e.target.value)}
                 className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#d6dedb] text-[#0F1C2E] placeholder-[#5E6E7E] focus:outline-none focus:border-[#1B2A41] rounded-xl"
@@ -726,18 +781,18 @@ export const MSETool: React.FC = () => {
                       item.anchorScore === 2 ? 'bg-[#1B2A41] text-white border-[#1B2A41]' :
                       'bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]'
                     }`}>
-                      Çıpa: {item.anchorScore}
+                      {isEn ? 'Anchor:' : 'Çıpa:'} {item.anchorScore}
                     </span>
                   )}
                 </div>
                 <p className="text-xs text-[#3B4E5C] leading-relaxed">{item.definition}</p>
                 {item.sampleSentence && (
                   <div className="bg-[#F7F8F6] p-2.5 border border-[#D5DEE7] text-[11px] font-mono text-[#0F1C2E] rounded-lg">
-                    "{item.sampleSentence}"
+                    &quot;{item.sampleSentence}&quot;
                   </div>
                 )}
                 <div className="pt-1 text-[10px] font-mono text-[#566A77]">
-                  Kategori: {item.categoryTitle}
+                  {isEn ? 'Category:' : 'Kategori:'} {item.categoryTitle}
                 </div>
               </div>
             ))}

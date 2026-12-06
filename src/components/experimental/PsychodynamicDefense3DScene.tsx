@@ -12,6 +12,7 @@ import {
   NarrationStep,
   SharedSceneSettings
 } from './ExperimentalHud';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type DefenseTier = 'primitive' | 'neurotic' | 'mature' | 'integrated';
 
@@ -143,10 +144,135 @@ const NARRATION_STEPS: NarrationStep[] = [
   }
 ];
 
+const EN_DEFENSE_SHIELDS: DefenseShieldInfo[] = [
+  {
+    id: 'splitting',
+    label: 'Splitting',
+    tier: 'primitive',
+    role: 'Polarizing self and others into extremes of either idealized all-good or devalued all-bad.',
+    clinicalNote: 'A rapid primitive shield against vulnerability and abandonment anxiety that creates sharp relational ruptures.'
+  },
+  {
+    id: 'projection',
+    label: 'Projection & Projective Id.',
+    tier: 'primitive',
+    role: 'Attributing intolerable internal anger, shame, or envy outward as though it belongs to the other person.',
+    clinicalNote: 'Rather than confronting internal aggression, the individual perceives an accusing external object.'
+  },
+  {
+    id: 'denial',
+    label: 'Denial & Manic Defense',
+    tier: 'primitive',
+    role: 'Disavowing painful reality or loss as if it never happened, or masking it with forced euphoria.',
+    clinicalNote: 'Protects from acute shock in the short term, yet freezes mourning and realistic problem-solving.'
+  },
+  {
+    id: 'repression',
+    label: 'Repression',
+    tier: 'neurotic',
+    role: 'Pushing anxiety-provoking impulses and memories out of conscious awareness.',
+    clinicalNote: 'Repressed affect does not vanish; it returns through dreams, slips, or unexplained somatic tension.'
+  },
+  {
+    id: 'intellectualization',
+    label: 'Intellectualization',
+    tier: 'neurotic',
+    role: 'Burying intense emotional pain under detached logic, theory, and abstract analysis.',
+    clinicalNote: 'Often emerges in therapy as talking about feelings instead of experiencing them.'
+  },
+  {
+    id: 'sublimation',
+    label: 'Sublimation',
+    tier: 'mature',
+    role: 'Channeling raw instinctual energy and pain into art, science, craftsmanship, and creation.',
+    clinicalNote: 'One of the healthiest ego mechanisms, redirecting inner tension into personally and socially constructive form.'
+  },
+  {
+    id: 'humor',
+    label: 'Humor & Self-Observation',
+    tier: 'mature',
+    role: 'Smiling with compassionate distance at one’s flaws and life’s contradictions without collapsing.',
+    clinicalNote: 'Unlike denial, it faces painful truth while creating tolerable breathing room.'
+  },
+  {
+    id: 'altruism',
+    label: 'Altruism & Mentalization',
+    tier: 'mature',
+    role: 'Understanding another’s mind without denying personal vulnerability and offering reparative care.',
+    clinicalNote: 'Psychodynamic therapy does not aim to strip away all shields, but to shift from rigid primitive defenses to mature flexibility.'
+  }
+];
+
+const EN_TIER_META: Record<
+  DefenseTier,
+  { label: string; conflictDefault: number; superegoDefault: number; note: string }
+> = {
+  primitive: {
+    label: 'Primitive Defenses',
+    conflictDefault: 85,
+    superegoDefault: 82,
+    note: 'Rigid shields deflect internal anxiety outward without processing; as conflict grows, panels flare outward.'
+  },
+  neurotic: {
+    label: 'Neurotic Defenses',
+    conflictDefault: 60,
+    superegoDefault: 74,
+    note: 'Repression and intellectualization trap energy inside while a harsh superego ring constricts the ego.'
+  },
+  mature: {
+    label: 'Mature Defenses',
+    conflictDefault: 40,
+    superegoDefault: 38,
+    note: 'Flexible panels filter emotional energy into creative and reparative expression (sublimation/humor).'
+  },
+  integrated: {
+    label: 'Integrated Spectrum',
+    conflictDefault: 52,
+    superegoDefault: 50,
+    note: 'All defense layers coexist within one ego architecture; click any panel to inspect an individual mechanism.'
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'integrated',
+    title: '1. Ego Architecture: Theoretical Metaphor',
+    subtitle: 'Classical Freudian / Kernbergian Psychodynamic Model',
+    body: 'This schematic symbolizes ego organization rather than brain anatomy: the core represents raw affective drives and the outer ring internalized Superego pressure.',
+    clinicalNote: 'Educational conceptual metaphor; in psychodynamic formulation, the ego negotiates flexible balance between internal conflict and external reality.'
+  },
+  {
+    id: 'primitive',
+    title: '2. Primitive Defenses: Splitting & Projection',
+    subtitle: 'External Deflection Under High Conflict',
+    body: 'When anxiety exceeds threshold, primitive defenses cannot contain pain internally; affect is projected outward or split into black-and-white extremes.',
+    clinicalNote: 'Raise the "Internal Anxiety" slider below to watch the primitive panels flare outward.'
+  },
+  {
+    id: 'neurotic',
+    title: '3. Neurotic Defenses: Repression & Intellectualization',
+    subtitle: 'Internal Constriction Under a Harsh Superego',
+    body: 'As the superego ring tightens, the ego represses forbidden feelings or hides behind hyper-rational analysis.',
+    clinicalNote: 'Though preserving outward adaptation, these defenses accumulate chronic exhaustion and psychosomatic strain.'
+  },
+  {
+    id: 'mature',
+    title: '4. Therapeutic Maturation: Sublimation & Flexibility',
+    subtitle: 'From Rigid Armor to Flexible Filter',
+    body: 'As psychodynamic work softens superego severity, energy shifts from collision into constructive relationships, humor, and creative work.',
+    clinicalNote: 'Every defense originally formed to protect the psyche; the goal is transformation, not judgment.'
+  }
+];
+
 const _camGoal = new THREE.Vector3(0, 5.2, 13.5);
 const _targetGoal = new THREE.Vector3(0, 1.0, 0);
 
 export const PsychodynamicDefense3DScene: React.FC = () => {
+  const { isEn } = useLanguage();
+  const defenseShields = isEn ? EN_DEFENSE_SHIELDS : DEFENSE_SHIELDS;
+  const tierMeta = isEn ? EN_TIER_META : TIER_META;
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
 
@@ -263,7 +389,12 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
     idCore.castShadow = true;
     coreGroup.add(idCore);
 
-    const coreLbl = createNodeLabelSprite('Duygulanım Çekirdeği', 'Bilinçdışı Dürtü & Kaygı', renderer, { scale: 0.011 });
+    const coreLbl = createNodeLabelSprite(
+      isEn ? 'Affect Core' : 'Duygulanım Çekirdeği',
+      isEn ? 'Unconscious Drive & Anxiety' : 'Bilinçdışı Dürtü & Kaygı',
+      renderer,
+      { scale: 0.011 }
+    );
     coreLbl.position.set(0, 1.55, 0);
     coreGroup.add(coreLbl);
     labels.push(coreLbl);
@@ -277,7 +408,12 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
     superegoRing.position.set(0, 1.0, 0);
     scene.add(superegoRing);
 
-    const supLbl = createNodeLabelSprite('Süperego Halkası', 'İçsel Yargı & Baskı', renderer, { scale: 0.0105 });
+    const supLbl = createNodeLabelSprite(
+      isEn ? 'Superego Ring' : 'Süperego Halkası',
+      isEn ? 'Internal Judgment & Pressure' : 'İçsel Yargı & Baskı',
+      renderer,
+      { scale: 0.0105 }
+    );
     supLbl.position.set(0, 2.35, -2.0);
     labels.push(supLbl);
     scene.add(supLbl);
@@ -294,7 +430,7 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
     const shieldGeo = new THREE.BoxGeometry(1.35, 1.85, 0.18);
     const trimGeo = new THREE.BoxGeometry(1.42, 0.14, 0.22);
 
-    DEFENSE_SHIELDS.forEach((def, idx) => {
+    defenseShields.forEach((def, idx) => {
       const angle = (idx / DEFENSE_SHIELDS.length) * Math.PI * 2;
       const pivot = new THREE.Group();
       pivot.position.set(0, 1.0, 0);
@@ -482,23 +618,27 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       dispose();
     };
-  }, []);
+  }, [defenseShields, isEn]);
 
   const selShieldObj = selectedShield
-    ? DEFENSE_SHIELDS.find((d) => d.id === selectedShield) || null
+    ? defenseShields.find((d) => d.id === selectedShield) || null
     : null;
 
   return webglError ? (
     <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
       <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-      <p className="text-sm text-[#4E616E]">3D Savunma Mekanizmaları sahnesi başlatılamadı (WebGL desteği gerekiyor).</p>
+      <p className="text-sm text-[#4E616E]">
+        {isEn
+          ? '3D Defense Mechanisms scene could not be initialized (WebGL support required).'
+          : '3D Savunma Mekanizmaları sahnesi başlatılamadı (WebGL desteği gerekiyor).'}
+      </p>
     </div>
   ) : (
     <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
@@ -506,7 +646,9 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
         selectedInspection={
           selShieldObj
             ? {
-                eyebrow: `Klasik Psikodinamik Metafor · ${TIER_META[selShieldObj.tier].label}`,
+                eyebrow: isEn
+                  ? `Classical Psychodynamic Metaphor · ${tierMeta[selShieldObj.tier].label}`
+                  : `Klasik Psikodinamik Metafor · ${tierMeta[selShieldObj.tier].label}`,
                 title: selShieldObj.label,
                 description: selShieldObj.role,
                 highlightNote: selShieldObj.clinicalNote,
@@ -529,14 +671,14 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
         parameterControls={
           <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
-              {(Object.keys(TIER_META) as DefenseTier[]).map((key) => (
+              {(Object.keys(tierMeta) as DefenseTier[]).map((key) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => {
                     setTier(key);
-                    setConflictIntensity(TIER_META[key].conflictDefault);
-                    setSuperegoPressure(TIER_META[key].superegoDefault);
+                    setConflictIntensity(tierMeta[key].conflictDefault);
+                    setSuperegoPressure(tierMeta[key].superegoDefault);
                   }}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                     tier === key
@@ -544,7 +686,7 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
                       : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
                 >
-                  {TIER_META[key].label}
+                  {tierMeta[key].label}
                 </button>
               ))}
             </div>
@@ -552,7 +694,7 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  İçsel Kaygı (%{conflictIntensity})
+                  {isEn ? `Internal Anxiety (${conflictIntensity}%)` : `İçsel Kaygı (%${conflictIntensity})`}
                 </span>
                 <input
                   type="range"
@@ -565,7 +707,7 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Süperego Baskısı (%{superegoPressure})
+                  {isEn ? `Superego Pressure (${superegoPressure}%)` : `Süperego Baskısı (%${superegoPressure})`}
                 </span>
                 <input
                   type="range"
@@ -582,7 +724,7 @@ export const PsychodynamicDefense3DScene: React.FC = () => {
         extraVisualControls={
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-              Kalkan Ayrışımı ({layerExplode}%)
+              {isEn ? `Shield Separation (${layerExplode}%)` : `Kalkan Ayrışımı (%${layerExplode})`}
             </span>
             <input
               type="range"

@@ -21,8 +21,23 @@ import { OFFICIAL_GUIDELINES_REGISTRY, OfficialDiseaseGuideline } from '../data/
 import { GuidelineComparisonMap } from './GuidelineComparisonMap';
 import { GitCompare } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const EN_MATRIX_CATEGORIES: Record<string, string> = {
+  Hepsi: 'All',
+  'Duygudurum Bozuklukları': 'Mood Disorders',
+  'Psikotik Bozukluklar': 'Psychotic Disorders',
+  'Anksiyete Bozuklukları': 'Anxiety Disorders',
+  'Obsesif Kompulsif Bozukluklar': 'OCD Spectrum',
+  'Travma ve İlişkili': 'Trauma & Stressor',
+  'Yeme Bozuklukları': 'Eating Disorders',
+  'Madde Kullanım Bozuklukları': 'Substance Use Disorders',
+  'Nörogelişimsel & Uyku': 'Neurodevelopmental & Sleep',
+  'Nörobilişsel Bozukluklar': 'Neurocognitive Disorders'
+};
 
 export const OfficialGuidelinesMatrix: React.FC = () => {
+  const { isEn } = useLanguage();
   const [activeSubTab, setActiveSubTab] = useState<'comparison_map' | 'full_list'>('comparison_map');
   const [selectedCategory, setSelectedCategory] = useState<string>('Hepsi');
   const [selectedLocation, setSelectedLocation] = useState<string>('Hepsi');
@@ -76,7 +91,7 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
           }`}
         >
           <GitCompare className="w-4 h-4 shrink-0" />
-          <span>Kılavuz Karşılaştırma Haritası</span>
+          <span>{isEn ? 'Guideline Comparison Map' : 'Kılavuz Karşılaştırma Haritası'}</span>
           <span className={`text-[11px] font-mono hidden sm:inline ${
             activeSubTab === 'comparison_map' ? 'text-white/80' : 'text-[#566A77]'
           }`}>
@@ -94,7 +109,11 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
           }`}
         >
           <Compass className="w-4 h-4 shrink-0" />
-          <span>Resmi Kılavuzlar Dizini &amp; İlaç Basamakları ({OFFICIAL_GUIDELINES_REGISTRY.length})</span>
+          <span>
+            {isEn
+              ? `Official Guidelines Registry (${OFFICIAL_GUIDELINES_REGISTRY.length})`
+              : `Resmi Kılavuzlar Dizini & İlaç Basamakları (${OFFICIAL_GUIDELINES_REGISTRY.length})`}
+          </span>
         </button>
       </div>
 
@@ -102,7 +121,12 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
       <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-[#3B4E5C] leading-relaxed">
         <Compass className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
         <p>
-          <strong className="text-[#0F1C2E]">Kılavuz Sınırlılık &amp; Güncellik Notu:</strong> Buradaki özetler ilgili uluslararası kuruluşların yayınlarından derlenmiş eğitim amaçlı özetlerdir. Ruhsat durumu, doz sınırları ve güncel güvenlik güncellemeleri için birincil resmi bağlantılar ile Türkiye İlaç ve Tıbbi Cihaz Kurumu (TİTCK) KÜB metinleri esas alınmalıdır.
+          <strong className="text-[#0F1C2E]">
+            {isEn ? 'Guideline Scope & Currency Notice:' : 'Kılavuz Sınırlılık & Güncellik Notu:'}
+          </strong>{' '}
+          {isEn
+            ? 'These entries are educational summaries compiled from international psychiatric associations. Always consult primary guideline texts and local regulatory labeling (FDA/EMA/TITCK) for licensing status, dose limits, and safety alerts.'
+            : 'Buradaki özetler ilgili uluslararası kuruluşların yayınlarından derlenmiş eğitim amaçlı özetlerdir. Ruhsat durumu, doz sınırları ve güncel güvenlik güncellemeleri için birincil resmi bağlantılar ile Türkiye İlaç ve Tıbbi Cihaz Kurumu (TİTCK) KÜB metinleri esas alınmalıdır.'}
         </p>
       </div>
 
@@ -121,14 +145,14 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Hastalık, kılavuz adı (CANMAT, NICE, APA) veya ilaç ara..."
+                  placeholder={isEn ? 'Search condition, guideline (CANMAT, NICE, APA), or drug...' : 'Hastalık, kılavuz adı (CANMAT, NICE, APA) veya ilaç ara...'}
                   className="w-full min-h-[40px] pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#687887] rounded-lg focus:outline-none focus:bg-white focus:border-[#1B2A41] transition-colors"
                 />
               </div>
 
               <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none pb-0.5">
                 <span className="text-[11px] font-medium text-[#566A77] shrink-0 mr-1 flex items-center gap-1">
-                  <Globe className="w-3.5 h-3.5" /> Ülke:
+                  <Globe className="w-3.5 h-3.5" /> {isEn ? 'Region:' : 'Ülke:'}
                 </span>
                 {locations.map((loc) => (
                   <button
@@ -141,7 +165,7 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                         : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium border-[#D5DEE7] hover:bg-[#E9EEF3]'
                     }`}
                   >
-                    {loc === 'Hepsi' ? 'Tümü' : loc}
+                    {loc === 'Hepsi' ? (isEn ? 'All' : 'Tümü') : loc}
                   </button>
                 ))}
               </div>
@@ -159,7 +183,7 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                       : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium border-[#D5DEE7] hover:bg-[#E9EEF3]'
                   }`}
                 >
-                  {cat}
+                  {isEn ? (EN_MATRIX_CATEGORIES[cat] || cat) : cat}
                 </button>
               ))}
             </div>
@@ -205,7 +229,7 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                   {/* First-Line Therapy Highlight */}
                   <div className="p-3.5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-1">
                     <div className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41]">
-                      Kılavuz 1. Basamak Tedavi Protokolü
+                      {isEn ? 'Guideline First-Line Protocol' : 'Kılavuz 1. Basamak Tedavi Protokolü'}
                     </div>
                     <p className="text-xs sm:text-[13px] text-[#0F1C2E] leading-relaxed">
                       {item.firstLineTherapy}
@@ -215,11 +239,11 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                   {/* Scope & Key Notes */}
                   <div className="space-y-2 text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed">
                     <p>
-                      <strong className="font-medium text-[#0F1C2E]">Kapsam: </strong>
+                      <strong className="font-medium text-[#0F1C2E]">{isEn ? 'Scope: ' : 'Kapsam: '}</strong>
                       {item.scopeAndRecommendations}
                     </p>
                     <p className="text-xs text-[#4E616E] border-t border-[#D5DEE7]/70 pt-2">
-                      <strong className="font-medium text-[#0F1C2E]">Klinik Not: </strong>
+                      <strong className="font-medium text-[#0F1C2E]">{isEn ? 'Clinical Note: ' : 'Klinik Not: '}</strong>
                       {item.keyNotes}
                     </p>
                   </div>
@@ -247,17 +271,19 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                     type="button"
                     onClick={() => handleCopyCitation(item)}
                     className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] text-[11.5px] font-medium rounded-lg transition-colors cursor-pointer"
-                    title="Kılavuz Atfını Kopyala"
+                    title={isEn ? 'Copy Guideline Citation' : 'Kılavuz Atfını Kopyala'}
                   >
                     {copiedId === item.id ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
-                        <span className="text-[#1B2A41] font-semibold">Kopyalandı</span>
+                        <span className="text-[#1B2A41] font-semibold">
+                          {isEn ? 'Copied' : 'Kopyalandı'}
+                        </span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5 text-[#566A77]" />
-                        <span>Atfı Kopyala</span>
+                        <span>{isEn ? 'Copy Citation' : 'Atfı Kopyala'}</span>
                       </>
                     )}
                   </button>

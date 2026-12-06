@@ -9,11 +9,12 @@ import {
 } from 'lucide-react';
 import { MedicationsView } from './MedicationsView';
 import { GuidelinesView } from './GuidelinesView';
-import { 
-  PSYCHOTHERAPY_DATA, 
-  NEUROMODULATION_DATA, 
-  SIDE_EFFECT_MANAGEMENT_DATA 
+import {
+  PSYCHOTHERAPY_DATA,
+  NEUROMODULATION_DATA,
+  SIDE_EFFECT_MANAGEMENT_DATA
 } from '../data/treatmentsData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface TreatmentsViewProps {
   selectedMedicationId?: string;
@@ -28,6 +29,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
   bookmarkedIds = [],
   onToggleBookmark = () => {}
 }) => {
+  const { isEn } = useLanguage();
   const [activeTab, setActiveTab] = useState<'medications' | 'algorithms' | 'psychotherapy' | 'neuromodulation' | 'side_effects'>('medications');
 
   return (
@@ -35,11 +37,11 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
       {/* Sub-Navigation Tabs - Clean Editorial Strip */}
       <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-1.5 flex flex-wrap items-center gap-1.5">
         {[
-          { id: 'medications', label: 'İlaç Monografları', icon: <Pill className="w-3.5 h-3.5" /> },
-          { id: 'algorithms', label: 'Kılavuz Algoritmaları', icon: <GitBranch className="w-3.5 h-3.5" /> },
-          { id: 'psychotherapy', label: 'Psikoterapiler', icon: <HeartHandshake className="w-3.5 h-3.5" /> },
-          { id: 'neuromodulation', label: 'Nöromodülasyon (EKT/TMS)', icon: <Zap className="w-3.5 h-3.5" /> },
-          { id: 'side_effects', label: 'Yan Etki Yönetimi', icon: <AlertTriangle className="w-3.5 h-3.5" /> }
+          { id: 'medications', label: isEn ? 'Medication Monographs' : 'İlaç Monografları', icon: <Pill className="w-3.5 h-3.5" /> },
+          { id: 'algorithms', label: isEn ? 'Guideline Algorithms' : 'Kılavuz Algoritmaları', icon: <GitBranch className="w-3.5 h-3.5" /> },
+          { id: 'psychotherapy', label: isEn ? 'Psychotherapies' : 'Psikoterapiler', icon: <HeartHandshake className="w-3.5 h-3.5" /> },
+          { id: 'neuromodulation', label: isEn ? 'Neuromodulation (ECT/TMS)' : 'Nöromodülasyon (EKT/TMS)', icon: <Zap className="w-3.5 h-3.5" /> },
+          { id: 'side_effects', label: isEn ? 'Side-Effect Management' : 'Yan Etki Yönetimi', icon: <AlertTriangle className="w-3.5 h-3.5" /> }
         ].map((tab) => (
           <button
             key={tab.id}
@@ -84,10 +86,14 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
         <div className="space-y-6">
           <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
             <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-              Kanıta Dayalı Psikoterapiler &amp; Klinik Uygulama İlkeleri
+              {isEn
+                ? 'Evidence-Based Psychotherapies & Clinical Practice Principles'
+                : 'Kanıta Dayalı Psikoterapiler & Klinik Uygulama İlkeleri'}
             </h4>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
-              Bilişsel Davranışçı Terapi (BDT), Diyalektik Davranış Terapisi (DBT) ve Kabul ve Kararlılık Terapisi (ACT) çekirdek mekanizmaları ve klinik vaka uygulama teknikleri. Endikasyon ve seans planlaması uzman klinisyen değerlendirmesine göre bireyselleştirilir.
+              {isEn
+                ? 'Core mechanisms and clinical case techniques across CBT, DBT, and ACT. Indication and session planning are individualized by a specialist clinician.'
+                : 'Bilişsel Davranışçı Terapi (BDT), Diyalektik Davranış Terapisi (DBT) ve Kabul ve Kararlılık Terapisi (ACT) çekirdek mekanizmaları ve klinik vaka uygulama teknikleri. Endikasyon ve seans planlaması uzman klinisyen değerlendirmesine göre bireyselleştirilir.'}
             </p>
           </div>
 
@@ -105,7 +111,9 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
                 </div>
 
                 <div>
-                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2">Temel Endikasyonlar</h4>
+                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2">
+                    {isEn ? 'Primary Indications' : 'Temel Endikasyonlar'}
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {pt.primaryIndications.map((ind, i) => (
                       <span key={i} className="px-3 py-1 bg-[#F7F8F6] border border-[#D5DEE7] text-xs text-[#0F1C2E] rounded-lg">
@@ -116,7 +124,9 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
                 </div>
 
                 <div>
-                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2.5">Çekirdek Klinik Teknikler</h4>
+                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2.5">
+                    {isEn ? 'Core Clinical Techniques' : 'Çekirdek Klinik Teknikler'}
+                  </h4>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {pt.coreTechniques.map((tech, i) => (
                       <div key={i} className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2 rounded-xl">
@@ -132,7 +142,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
 
                 <div className="p-4 bg-[#E9EEF3]/70 border border-[#D5DEE7] text-xs sm:text-[13px] text-[#3B4E5C] space-y-2 rounded-xl">
                   <span className="font-semibold text-[#1B2A41] block font-mono text-[11px] uppercase tracking-wider">
-                    Klinik Uygulama &amp; Süpervizyon Notları
+                    {isEn ? 'Clinical Practice & Supervision Notes' : 'Klinik Uygulama & Süpervizyon Notları'}
                   </span>
                   <ul className="space-y-1.5 list-disc pl-4">
                     {pt.clinicalPearls.map((pearl, i) => (
@@ -151,10 +161,14 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
         <div className="space-y-6">
           <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
             <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-              Girişimsel Psikiyatri &amp; Nöromodülasyon Protokolleri
+              {isEn
+                ? 'Interventional Psychiatry & Neuromodulation Protocols'
+                : 'Girişimsel Psikiyatri & Nöromodülasyon Protokolleri'}
             </h4>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
-              İlaca dirençli depresyon, ağır katatoni ve akut intihar krizlerinde EKT, tekrarlayan TMS (rTMS) ve ketamin/esketamin protokolleri. Türkiye&apos;de ruhsat (TİTCK), geri ödeme ve uygulama merkezi protokolleri güncel olarak doğrulanmalıdır.
+              {isEn
+                ? 'ECT, repetitive TMS (rTMS), and ketamine/esketamine protocols for treatment-resistant depression, severe catatonia, and acute suicidal crisis. Verify local regulatory approvals and center protocols.'
+                : "İlaca dirençli depresyon, ağır katatoni ve akut intihar krizlerinde EKT, tekrarlayan TMS (rTMS) ve ketamin/esketamin protokolleri. Türkiye'de ruhsat (TİTCK), geri ödeme ve uygulama merkezi protokolleri güncel olarak doğrulanmalıdır."}
             </p>
           </div>
 
@@ -167,12 +181,14 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
                     <h3 className="text-xl font-serif font-semibold text-[#0F1C2E]">{nm.name}</h3>
                   </div>
                   <span className="text-xs font-mono font-semibold text-[#1B2A41] bg-[#E9EEF3] px-3 py-1.5 border border-[#D5DEE7] rounded-lg self-start sm:self-auto">
-                    Etkinlik: {nm.efficacyRate}
+                    {isEn ? 'Efficacy:' : 'Etkinlik:'} {nm.efficacyRate}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2">Öncelikli Endikasyonlar</h4>
+                  <h4 className="text-[11px] font-mono text-[#566A77] uppercase font-semibold mb-2">
+                    {isEn ? 'Priority Indications' : 'Öncelikli Endikasyonlar'}
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {nm.keyIndications.map((ind, i) => (
                       <span key={i} className="px-3 py-1 bg-[#F7F8F6] border border-[#D5DEE7] text-xs text-[#0F1C2E] rounded-lg">
@@ -184,21 +200,27 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-[13px]">
                   <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5 rounded-xl">
-                    <h5 className="font-semibold text-[#0F1C2E] font-mono text-[11px] uppercase">Etki Mekanizması</h5>
+                    <h5 className="font-semibold text-[#0F1C2E] font-mono text-[11px] uppercase">
+                      {isEn ? 'Mechanism of Action' : 'Etki Mekanizması'}
+                    </h5>
                     <p className="text-[#3B4E5C] leading-relaxed">{nm.mechanismOfAction}</p>
                   </div>
 
                   <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5 rounded-xl">
-                    <h5 className="font-semibold text-[#0F1C2E] font-mono text-[11px] uppercase">Uygulama &amp; Doz Protokolü</h5>
+                    <h5 className="font-semibold text-[#0F1C2E] font-mono text-[11px] uppercase">
+                      {isEn ? 'Protocol & Dosing' : 'Uygulama & Doz Protokolü'}
+                    </h5>
                     <p className="text-[#3B4E5C] leading-relaxed">{nm.protocolAndDosing}</p>
                   </div>
                 </div>
 
                 <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] text-xs sm:text-[13px] space-y-1.5 rounded-xl">
-                  <h5 className="font-semibold text-[#8c2d29] font-mono text-[11px] uppercase">Yan Etkiler ve Kontrendikasyonlar</h5>
+                  <h5 className="font-semibold text-[#8c2d29] font-mono text-[11px] uppercase">
+                    {isEn ? 'Adverse Effects & Contraindications' : 'Yan Etkiler ve Kontrendikasyonlar'}
+                  </h5>
                   <p className="text-[#0F1C2E] leading-relaxed">{nm.adverseEffectsAndManagement}</p>
                   <p className="text-[#8c2d29] text-xs pt-1 leading-relaxed">
-                    <strong>Kontrendikasyonlar:</strong> {nm.contraindications.join(' ')}
+                    <strong>{isEn ? 'Contraindications:' : 'Kontrendikasyonlar:'}</strong> {nm.contraindications.join(' ')}
                   </p>
                 </div>
               </div>
@@ -212,10 +234,14 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
         <div className="space-y-5">
           <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl">
             <h4 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-              Psikofarmakolojide Kritik Yan Etkilerin Yönetimi
+              {isEn
+                ? 'Management of High-Impact Psychopharmacologic Adverse Effects'
+                : 'Psikofarmakolojide Kritik Yan Etkilerin Yönetimi'}
             </h4>
             <p className="text-sm text-[#4E616E] mt-1 leading-relaxed">
-              Ekstrapiramidal semptomlar (akatizi, akut distoni, tardif diskinezi), hiperprolaktinemi ve antipsikotik kaynaklı metabolik kilo alımına yönelik genel klinik yaklaşım özeti. Kesin doz ve ilaç değişimi hekim sorumluluğunda yapılır; yerel TİTCK ruhsat durumu kontrol edilmelidir.
+              {isEn
+                ? 'Overview of extrapyramidal symptoms (akathisia, acute dystonia, tardive dyskinesia), hyperprolactinemia, and antipsychotic-associated weight gain. Prescribing changes require physician oversight and local regulatory verification.'
+                : 'Ekstrapiramidal semptomlar (akatizi, akut distoni, tardif diskinezi), hiperprolaktinemi ve antipsikotik kaynaklı metabolik kilo alımına yönelik genel klinik yaklaşım özeti. Kesin doz ve ilaç değişimi hekim sorumluluğunda yapılır; yerel TİTCK ruhsat durumu kontrol edilmelidir.'}
             </p>
           </div>
 
@@ -235,18 +261,24 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-[13px]">
                   <div>
-                    <span className="font-mono text-[11px] text-[#566A77] uppercase font-semibold block mb-1">Klinik Tablo &amp; Ayırıcı Özellik</span>
+                    <span className="font-mono text-[11px] text-[#566A77] uppercase font-semibold block mb-1">
+                      {isEn ? 'Clinical Picture & Differential' : 'Klinik Tablo & Ayırıcı Özellik'}
+                    </span>
                     <p className="text-[#3B4E5C] leading-relaxed">{se.clinicalPresentation}</p>
                   </div>
 
                   <div>
-                    <span className="font-mono text-[11px] text-[#1B2A41] uppercase font-semibold block mb-1">İlk Basamak Eylem</span>
+                    <span className="font-mono text-[11px] text-[#1B2A41] uppercase font-semibold block mb-1">
+                      {isEn ? 'First-Line Action' : 'İlk Basamak Eylem'}
+                    </span>
                     <p className="text-[#0F1C2E] font-medium leading-relaxed">{se.firstLineAction}</p>
                   </div>
                 </div>
 
                 <div className="p-4 bg-[#E9EEF3]/70 border border-[#D5DEE7] text-xs sm:text-[13px] rounded-xl">
-                  <span className="text-[#1B2A41] font-mono font-semibold block mb-1">Farmakolojik Antidot &amp; Spesifik Tedavi</span>
+                  <span className="text-[#1B2A41] font-mono font-semibold block mb-1">
+                    {isEn ? 'Pharmacologic Antidote & Specific Therapy' : 'Farmakolojik Antidot & Spesifik Tedavi'}
+                  </span>
                   <p className="text-[#3B4E5C] leading-relaxed">{se.pharmacologicalAntidote}</p>
                 </div>
               </div>

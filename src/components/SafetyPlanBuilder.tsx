@@ -175,7 +175,7 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
               Kişisel Acil Güvenlik & Baş Etme Planı Oluşturucu
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 max-w-3xl leading-relaxed">
-              Dünya Sağlık Örgütü ve APA tarafından altın standart kabul edilen Stanley-Brown Kriz Müdahale Planı. 
+              Dünya Sağlık Örgütü ve APA tarafından uluslararası kriz müdahale standardı kabul edilen Stanley-Brown Güvenlik Planı. 
               Zorlandığınız anlarda ne yapacağınızı önceden adım adım belirleyin; cihazınıza kaydedin, yazdırın veya cebinizde taşıyın.
             </p>
           </div>

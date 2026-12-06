@@ -21,6 +21,7 @@ import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
 import { ClinicalGuideline } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface GuidelinesViewProps {
   selectedGuidelineId?: string;
@@ -33,6 +34,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
   bookmarkedIds = [],
   onToggleBookmark = (_id: string, _type?: string) => {}
 }) => {
+  const { isEn } = useLanguage();
   const [activeGuidelineId, setActiveGuidelineId] = useState<string>(
     selectedGuidelineId || CLINICAL_GUIDELINES_DATA[0].id
   );
@@ -40,6 +42,19 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'algorithm' | 'workup' | 'resistance' | 'populations' | 'pearls'>('algorithm');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const getCategoryLabel = (cat: string) => {
+    if (!isEn) return cat;
+    const map: Record<string, string> = {
+      Hepsi: 'All',
+      'Duygudurum Bozuklukları': 'Mood Disorders',
+      'Psikotik Bozukluklar': 'Psychotic Disorders',
+      'Anksiyete & OKB': 'Anxiety & OCD',
+      'Anksiyete Bozuklukları': 'Anxiety Disorders',
+      'Acil & Özel Durumlar': 'Emergency & Special Care'
+    };
+    return map[cat] || cat;
+  };
 
   React.useEffect(() => {
     if (selectedGuidelineId) {
@@ -65,20 +80,35 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
   const activeGuideline = CLINICAL_GUIDELINES_DATA.find(g => g.id === activeGuidelineId) || filteredGuidelines[0] || CLINICAL_GUIDELINES_DATA[0];
 
   const handleCopyGuideline = async (guideline: ClinicalGuideline) => {
-    const text = `=== ${guideline.title} ===\n` +
-      `Kaynak: ${guideline.sourceReference} (${guideline.lastUpdated})\n\n` +
-      `Özet: ${guideline.executiveSummary}\n\n` +
-      `TEMEL İLKELER:\n${guideline.corePrinciples.map(p => `• ${p}`).join('\n')}\n\n` +
-      `ALGORİTMA ADIMLARI:\n` +
-      guideline.algorithmSteps.map(s => 
-        `[Adım ${s.stepNumber}: ${s.stepTitle}]\n` +
-        `Öneri: ${s.recommendation} (${s.evidenceGrade})\n` +
-        `Seçenekler: ${s.options.map(o => `${o.name} - ${o.dosageGuide}`).join('; ')}\n` +
-        `Değişim Öncesi Süre: ${s.durationBeforeSwitch}\n`
-      ).join('\n') +
-      `\nKlinik İnciler:\n${guideline.clinicalPearls.map(p => `• ${p}`).join('\n')}\n\n` +
-      `Kaynak: PSİKİYATRİ (${guideline.sourceReference})\n` +
-      `Sınırlılık & Uyarı: Klinik özet eğitim/referans amaçlıdır; hasta bazlı doz, gebelik/emzirme, böbrek/karaciğer işlevi ve Türkiye KÜB/SUT uyumu hekim tarafından bireysel olarak doğrulanmalıdır.`;
+    const text = isEn
+      ? `=== ${guideline.title} ===\n` +
+        `Source: ${guideline.sourceReference} (${guideline.lastUpdated})\n\n` +
+        `Summary: ${guideline.executiveSummary}\n\n` +
+        `CORE PRINCIPLES:\n${guideline.corePrinciples.map(p => `• ${p}`).join('\n')}\n\n` +
+        `ALGORITHM STEPS:\n` +
+        guideline.algorithmSteps.map(s =>
+          `[Step ${s.stepNumber}: ${s.stepTitle}]\n` +
+          `Recommendation: ${s.recommendation} (${s.evidenceGrade})\n` +
+          `Options: ${s.options.map(o => `${o.name} - ${o.dosageGuide}`).join('; ')}\n` +
+          `Duration Before Switch: ${s.durationBeforeSwitch}\n`
+        ).join('\n') +
+        `\nClinical Pearls:\n${guideline.clinicalPearls.map(p => `• ${p}`).join('\n')}\n\n` +
+        `Reference: PSYCHIATRY (${guideline.sourceReference})\n` +
+        `Scope & Warning: Clinical summaries are educational references; dosing, pregnancy/lactation, renal/hepatic status, and local regulatory compliance must be verified individually by a physician.`
+      : `=== ${guideline.title} ===\n` +
+        `Kaynak: ${guideline.sourceReference} (${guideline.lastUpdated})\n\n` +
+        `Özet: ${guideline.executiveSummary}\n\n` +
+        `TEMEL İLKELER:\n${guideline.corePrinciples.map(p => `• ${p}`).join('\n')}\n\n` +
+        `ALGORİTMA ADIMLARI:\n` +
+        guideline.algorithmSteps.map(s => 
+          `[Adım ${s.stepNumber}: ${s.stepTitle}]\n` +
+          `Öneri: ${s.recommendation} (${s.evidenceGrade})\n` +
+          `Seçenekler: ${s.options.map(o => `${o.name} - ${o.dosageGuide}`).join('; ')}\n` +
+          `Değişim Öncesi Süre: ${s.durationBeforeSwitch}\n`
+        ).join('\n') +
+        `\nKlinik İnciler:\n${guideline.clinicalPearls.map(p => `• ${p}`).join('\n')}\n\n` +
+        `Kaynak: PSİKİYATRİ (${guideline.sourceReference})\n` +
+        `Sınırlılık & Uyarı: Klinik özet eğitim/referans amaçlıdır; hasta bazlı doz, gebelik/emzirme, böbrek/karaciğer işlevi ve Türkiye KÜB/SUT uyumu hekim tarafından bireysel olarak doğrulanmalıdır.`;
 
     await copyToClipboard(text);
     setCopiedId(guideline.id);
@@ -93,7 +123,11 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
       <div className="border border-[#D5DEE7] bg-white px-4 py-3 text-[#0F1C2E] rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2.5 text-[#0F1C2E] font-serif font-semibold text-base">
           <Compass className="w-4 h-4 text-[#1B2A41] shrink-0" />
-          <span>Klinik Uygulama ve Tedavi Rehberleri (Maudsley, APA, CANMAT &amp; TPD)</span>
+          <span>
+            {isEn
+              ? 'Clinical Practice & Treatment Guidelines (Maudsley, APA, CANMAT & TPD)'
+              : 'Klinik Uygulama ve Tedavi Rehberleri (Maudsley, APA, CANMAT & TPD)'}
+          </span>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
@@ -105,12 +139,12 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             {copiedId === activeGuideline.id ? (
               <>
                 <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
-                <span className="font-bold">Kılavuz Kopyalandı</span>
+                <span className="font-bold">{isEn ? 'Guideline Copied' : 'Kılavuz Kopyalandı'}</span>
               </>
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5 text-[#566A77]" />
-                <span>Kılavuzu Kopyala</span>
+                <span>{isEn ? 'Copy Guideline' : 'Kılavuzu Kopyala'}</span>
               </>
             )}
           </button>
@@ -127,12 +161,12 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             {isBookmarked ? (
               <>
                 <BookmarkCheck className="w-3.5 h-3.5" />
-                <span>Listemde</span>
+                <span>{isEn ? 'Saved' : 'Listemde'}</span>
               </>
             ) : (
               <>
                 <Bookmark className="w-3.5 h-3.5 text-[#566A77]" />
-                <span>Rehberi Sabitle</span>
+                <span>{isEn ? 'Pin Guideline' : 'Rehberi Sabitle'}</span>
               </>
             )}
           </button>
@@ -143,7 +177,12 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
       <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-[#3B4E5C] leading-relaxed">
         <ShieldAlert className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
         <p>
-          <strong className="text-[#0F1C2E]">Kılavuz Özeti &amp; Uygulama Notu:</strong> Bu sayfadaki tedavi basamakları uluslararası/ulusal kılavuzların eğitim özetidir. Reçetelendirme kararları Türkiye KÜB/ruhsat durumu, komorbiditeler, ilaç etkileşimleri ve yüz yüze uzman hekim değerlendirmesine göre bireyselleştirilmelidir.
+          <strong className="text-[#0F1C2E]">
+            {isEn ? 'Guideline Summary & Practice Notice:' : 'Kılavuz Özeti & Uygulama Notu:'}
+          </strong>{' '}
+          {isEn
+            ? 'Treatment steps on this page summarize international and national guidelines for educational reference. Prescribing decisions must be individualized based on local regulatory labeling, comorbidities, drug interactions, and in-person specialist assessment.'
+            : 'Bu sayfadaki tedavi basamakları uluslararası/ulusal kılavuzların eğitim özetidir. Reçetelendirme kararları Türkiye KÜB/ruhsat durumu, komorbiditeler, ilaç etkileşimleri ve yüz yüze uzman hekim değerlendirmesine göre bireyselleştirilmelidir.'}
         </p>
       </div>
 
@@ -156,7 +195,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             <Search className="w-4 h-4 text-[#566A77] absolute left-3 top-3" />
             <input
               type="text"
-              placeholder="Kılavuz veya ilaç ara (örn. Lityum, Mani)..."
+              placeholder={isEn ? 'Search guideline or drug (e.g. Lithium, Mania)...' : 'Kılavuz veya ilaç ara (örn. Lityum, Mani)...'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-white border border-[#D5DEE7] pl-9 pr-3 py-2 text-xs sm:text-sm text-[#0F1C2E] placeholder-[#566A77] focus:outline-none focus:border-[#1B2A41] transition-colors rounded-lg"
@@ -177,7 +216,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                       : 'bg-white text-[#3B4E5C] hover:text-[#1B2A41] hover:bg-[#E9EEF3] border-[#D5DEE7]'
                   }`}
                 >
-                  {cat}
+                  {getCategoryLabel(cat)}
                 </button>
               );
             })}
@@ -187,7 +226,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
           <div className="space-y-2 max-h-[640px] overflow-y-auto pr-1 scrollbar-thin">
             {filteredGuidelines.length === 0 ? (
               <div className="p-6 text-center text-xs text-[#566A77] bg-white rounded-xl border border-[#D5DEE7]">
-                Aramanızla eşleşen klinik rehber bulunamadı.
+                {isEn ? 'No clinical guidelines matched your search.' : 'Aramanızla eşleşen klinik rehber bulunamadı.'}
               </div>
             ) : (
               filteredGuidelines.map((guideline) => {
@@ -212,7 +251,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                           <span className={`text-[10px] uppercase font-semibold tracking-wider px-1.5 py-0.5 border font-mono rounded ${
                             isSelected ? 'bg-white/10 text-white border-white/20' : 'bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]'
                           }`}>
-                            {guideline.category}
+                            {getCategoryLabel(guideline.category)}
                           </span>
                           {bookmarked && (
                             <BookmarkCheck className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`} />
@@ -244,7 +283,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
           <div className="border-b border-[#D5DEE7] pb-5">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="px-2.5 py-0.5 text-xs font-semibold bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono rounded-lg">
-                {activeGuideline.category}
+                {getCategoryLabel(activeGuideline.category)}
               </span>
               <span className="px-2.5 py-0.5 text-xs font-mono font-medium bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] rounded-lg">
                 {activeGuideline.sourceReference}
@@ -259,7 +298,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             </h2>
 
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-3 leading-relaxed bg-[#E9EEF3]/60 p-4 border border-[#D5DEE7] rounded-xl">
-              <strong className="text-[#1B2A41]">Yönetici Özeti: </strong>
+              <strong className="text-[#1B2A41]">{isEn ? 'Executive Summary: ' : 'Yönetici Özeti: '}</strong>
               {activeGuideline.executiveSummary}
             </p>
           </div>
@@ -277,7 +316,11 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             >
               <div className="flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" />
-                <span>Tedavi Algoritması ({activeGuideline.algorithmSteps.length} Adım)</span>
+                <span>
+                  {isEn
+                    ? `Treatment Algorithm (${activeGuideline.algorithmSteps.length} Steps)`
+                    : `Tedavi Algoritması (${activeGuideline.algorithmSteps.length} Adım)`}
+                </span>
               </div>
             </button>
 
@@ -292,7 +335,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             >
               <div className="flex items-center gap-1.5">
                 <Stethoscope className="w-3.5 h-3.5" />
-                <span>Tanısal Tetkikler &amp; İlkeler</span>
+                <span>{isEn ? 'Diagnostic Workup & Principles' : 'Tanısal Tetkikler & İlkeler'}</span>
               </div>
             </button>
 
@@ -307,7 +350,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             >
               <div className="flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5" />
-                <span>Direnç Yönetimi</span>
+                <span>{isEn ? 'Treatment Resistance' : 'Direnç Yönetimi'}</span>
               </div>
             </button>
 
@@ -322,7 +365,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             >
               <div className="flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Özel Popülasyonlar</span>
+                <span>{isEn ? 'Special Populations' : 'Özel Popülasyonlar'}</span>
               </div>
             </button>
 
@@ -337,7 +380,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             >
               <div className="flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Klinik İnciler</span>
+                <span>{isEn ? 'Clinical Pearls' : 'Klinik İnciler'}</span>
               </div>
             </button>
           </div>
@@ -365,19 +408,23 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                   </div>
 
                   <div className="text-xs sm:text-[13px] text-[#3B4E5C]">
-                    <span className="text-[#1B2A41] font-semibold">Endikasyon: </span>
+                    <span className="text-[#1B2A41] font-semibold">
+                      {isEn ? 'Indication: ' : 'Endikasyon: '}
+                    </span>
                     {step.indication}
                   </div>
 
                   <div className="p-3.5 bg-[#E9EEF3] border border-[#D5DEE7] text-xs sm:text-[13px] text-[#0F1C2E] leading-relaxed rounded-xl">
-                    <strong className="text-[#1B2A41]">Rehber Önerisi: </strong>
+                    <strong className="text-[#1B2A41]">
+                      {isEn ? 'Guideline Recommendation: ' : 'Rehber Önerisi: '}
+                    </strong>
                     {step.recommendation}
                   </div>
 
                   {/* Options Cards */}
                   <div className="space-y-2.5">
                     <span className="text-[11px] font-semibold text-[#566A77] uppercase tracking-wider block font-mono">
-                      Önerilen Ajanlar ve Doz Şeması
+                      {isEn ? 'Recommended Agents & Dosing Guide' : 'Önerilen Ajanlar ve Doz Şeması'}
                     </span>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {step.options.map((opt, idx) => (
@@ -406,13 +453,18 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                   <div className="pt-3 border-t border-[#D5DEE7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-1.5 text-[#4E616E]">
                       <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
-                      <span>Değişim Öncesi Değerlendirme Süresi: <strong className="text-[#1B2A41]">{step.durationBeforeSwitch}</strong></span>
+                      <span>
+                        {isEn ? 'Evaluation Duration Before Switch: ' : 'Değişim Öncesi Değerlendirme Süresi: '}
+                        <strong className="text-[#1B2A41]">{step.durationBeforeSwitch}</strong>
+                      </span>
                     </div>
                   </div>
 
                   {step.decisionPoints.length > 0 && (
                     <div className="bg-[#F7F8F6] p-3.5 border border-[#D5DEE7] text-xs space-y-1.5 rounded-xl">
-                      <span className="font-semibold text-[#1B2A41] block font-mono text-[11px] uppercase">Karar Noktaları &amp; Sonraki Adım</span>
+                      <span className="font-semibold text-[#1B2A41] block font-mono text-[11px] uppercase">
+                        {isEn ? 'Decision Points & Next Step' : 'Karar Noktaları & Sonraki Adım'}
+                      </span>
                       {step.decisionPoints.map((dp, dpIdx) => (
                         <div key={dpIdx} className="flex items-start gap-2 text-[#3B4E5C]">
                           <ArrowRight className="w-3.5 h-3.5 text-[#1B2A41] shrink-0 mt-0.5" />
@@ -432,7 +484,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
               <div>
                 <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] mb-3 flex items-center gap-2">
                   <Stethoscope className="w-4 h-4 text-[#1B2A41]" />
-                  <span>Başlangıçta İstenmesi Gereken Rutin Tetkikler</span>
+                  <span>{isEn ? 'Baseline Routine Diagnostic Workup' : 'Başlangıçta İstenmesi Gereken Rutin Tetkikler'}</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {activeGuideline.diagnosticWorkup.map((item, idx) => (
@@ -450,7 +502,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
               <div className="border-t border-[#D5DEE7] pt-5">
                 <h3 className="font-serif font-semibold text-lg text-[#0F1C2E] mb-3 flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-[#1B2A41]" />
-                  <span>Temel Klinik Tedavi İlkeleri</span>
+                  <span>{isEn ? 'Core Clinical Treatment Principles' : 'Temel Klinik Tedavi İlkeleri'}</span>
                 </h3>
                 <div className="space-y-2.5">
                   {activeGuideline.corePrinciples.map((principle, idx) => (
@@ -475,7 +527,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
               <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2 rounded-xl">
                 <div className="flex items-center gap-2 text-[#1B2A41] font-bold text-xs uppercase tracking-wider font-mono">
                   <ShieldAlert className="w-4 h-4" />
-                  <span>Tedaviye Direnç Tanımı</span>
+                  <span>{isEn ? 'Definition of Treatment Resistance' : 'Tedaviye Direnç Tanımı'}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
                   {activeGuideline.treatmentResistance.definition}
@@ -484,7 +536,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
 
               <div>
                 <h4 className="text-xs font-bold text-[#566A77] uppercase tracking-wider mb-3 font-mono">
-                  Direnç Saptandığında İzlenecek Adımlar
+                  {isEn ? 'Next Steps When Resistance Is Confirmed' : 'Direnç Saptandığında İzlenecek Adımlar'}
                 </h4>
                 <div className="space-y-2.5">
                   {activeGuideline.treatmentResistance.nextSteps.map((step, idx) => (

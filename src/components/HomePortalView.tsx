@@ -3,11 +3,14 @@ import {
   ArrowRight,
   ChevronRight,
   AlertCircle,
-  Search
+  Search,
+  Globe
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import heroWarmStudy from '../assets/images/hero_warm_study_1794669477320.jpg';
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUiStrings } from '../i18n/uiStrings';
 
 interface HomePortalViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -15,7 +18,7 @@ interface HomePortalViewProps {
   onSearchWithQuery?: (query: string) => void;
 }
 
-const FEATURED_DISORDERS: {
+const FEATURED_DISORDERS_TR: {
   id: string;
   title: string;
   category: string;
@@ -59,7 +62,51 @@ const FEATURED_DISORDERS: {
   }
 ];
 
-const OTHER_DISORDERS: { id: string; title: string; isDraft?: boolean }[] = [
+const FEATURED_DISORDERS_EN: {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+}[] = [
+  {
+    id: 'depression',
+    title: 'Depression',
+    category: 'Mood Disorders',
+    summary: 'Persistent low mood, loss of pleasure (anhedonia), depleted energy, and sleep or appetite shifts.'
+  },
+  {
+    id: 'anxiety',
+    title: 'Generalized Anxiety (GAD)',
+    category: 'Anxiety Disorders',
+    summary: 'Hard-to-control worry loops, muscle tension, heart palpitations, and poor concentration.'
+  },
+  {
+    id: 'panic',
+    title: 'Panic Attacks & Panic Disorder',
+    category: 'Anxiety Disorders',
+    summary: 'Sudden waves of intense fear, breathlessness, chest pressure, and anticipatory worry.'
+  },
+  {
+    id: 'bipolar',
+    title: 'Bipolar Disorder',
+    category: 'Mood Disorders',
+    summary: 'Cycles alternating between depressive slowing and elevated manic or hypomanic energy.'
+  },
+  {
+    id: 'ocd',
+    title: 'Obsessive-Compulsive Disorder (OCD)',
+    category: 'Obsessions & Compulsions',
+    summary: 'Intrusive, distressing thoughts (obsessions) paired with repetitive anxiety-relieving rituals.'
+  },
+  {
+    id: 'adhd',
+    title: 'Adult ADHD',
+    category: 'Neurodevelopmental',
+    summary: 'Chronic difficulty sustaining focus, time blindness, disorganization, and restlessness.'
+  }
+];
+
+const OTHER_DISORDERS_TR: { id: string; title: string; isDraft?: boolean }[] = [
   { id: 'tssb', title: 'TSSB (Travma Sonrası Stres)' },
   { id: 'sosyal-kaygi', title: 'Sosyal Kaygı Bozukluğu' },
   { id: 'uykusuzluk', title: 'Uykusuzluk (İnsomni)' },
@@ -81,13 +128,41 @@ const OTHER_DISORDERS: { id: string; title: string; isDraft?: boolean }[] = [
   { id: 'otizm', title: 'Otizm Spektrum Bozukluğu', isDraft: true }
 ];
 
+const OTHER_DISORDERS_EN: { id: string; title: string; isDraft?: boolean }[] = [
+  { id: 'ptsd', title: 'PTSD (Post-Traumatic Stress)' },
+  { id: 'social_anxiety', title: 'Social Anxiety Disorder' },
+  { id: 'insomnia', title: 'Chronic Insomnia' },
+  { id: 'somatization', title: 'Somatization & Health Anxiety' },
+  { id: 'schizophrenia', title: 'Schizophrenia & Psychotic Disorders' },
+  { id: 'eating_disorders', title: 'Eating Disorders' },
+  { id: 'burnout', title: 'Burnout Syndrome' },
+  { id: 'addiction', title: 'Alcohol & Substance Use Disorders' },
+  { id: 'grief', title: 'Prolonged Grief & Adjustment' },
+  { id: 'borderline', title: 'Borderline Personality Disorder', isDraft: true },
+  { id: 'specific_phobia', title: 'Specific Phobias', isDraft: true },
+  { id: 'agoraphobia', title: 'Agoraphobia', isDraft: true },
+  { id: 'postpartum', title: 'Postpartum Depression', isDraft: true },
+  { id: 'pmdd', title: 'Premenstrual Dysphoric Disorder (PMDD)', isDraft: true },
+  { id: 'dissociative', title: 'Dissociative Disorders', isDraft: true },
+  { id: 'bdd', title: 'Body Dysmorphic Disorder (BDD)', isDraft: true },
+  { id: 'trichotillomania', title: 'Hair-Pulling & Skin-Picking Disorders', isDraft: true },
+  { id: 'dementia', title: 'Dementia & Neurocognitive Disorders', isDraft: true },
+  { id: 'autism', title: 'Autism Spectrum Disorder', isDraft: true }
+];
+
 export const HomePortalView: React.FC<HomePortalViewProps> = ({
   onNavigatePortal,
   onOpenClinicalTool,
   onSearchWithQuery
 }) => {
+  const { lang, isEn, setLanguage } = useLanguage();
+  const ui = getUiStrings(lang);
+
   const [heroQuery, setHeroQuery] = useState('');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+
+  const featuredDisorders = isEn ? FEATURED_DISORDERS_EN : FEATURED_DISORDERS_TR;
+  const otherDisorders = isEn ? OTHER_DISORDERS_EN : OTHER_DISORDERS_TR;
 
   const handleQuickTool = (toolId: string) => {
     if (onOpenClinicalTool) {
@@ -108,7 +183,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
 
   return (
     <div className="space-y-10 sm:space-y-12 pb-8">
-      {/* 1. HERO BANNER */}
+      {/* 1. HERO BANNER + ONE-CLICK LANGUAGE SWITCHER */}
       <section className="relative overflow-hidden rounded-2xl border border-[#D5DEE7] bg-[#E9EEF3]">
         {!heroImgFailed && (
           <div
@@ -117,7 +192,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           >
             <img
               src={heroWarmStudy}
-              alt="Doğal gün ışığı alan sakin psikiyatri çalışma alanı"
+              alt={ui.home.heroAlt}
               referrerPolicy="no-referrer"
               onError={() => setHeroImgFailed(true)}
               className="w-full h-full object-cover object-center opacity-90"
@@ -127,8 +202,55 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
         )}
 
         <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-9 sm:py-12 lg:py-14 max-w-2xl space-y-6">
+          {/* One-Click Bilingual Edition Bar */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="group"
+              aria-label={isEn ? 'Select site language' : 'Site dili seçimi'}
+              className="inline-flex items-center bg-white/95 border border-[#D5DEE7] rounded-xl p-1 shadow-xs"
+            >
+              <span className="inline-flex items-center gap-1.5 pl-2.5 pr-2 text-[11px] font-medium text-[#566A77]">
+                <Globe className="w-3.5 h-3.5 text-[#1B2A41]" />
+                <span>{isEn ? 'Language' : 'Dil'}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setLanguage('tr')}
+                aria-pressed={lang === 'tr'}
+                className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  lang === 'tr'
+                    ? 'bg-[#1B2A41] text-white'
+                    : 'text-[#3B4E5C] hover:bg-[#E9EEF3]'
+                }`}
+              >
+                Türkçe
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                aria-pressed={lang === 'en'}
+                className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#1B2A41] text-white'
+                    : 'text-[#3B4E5C] hover:bg-[#E9EEF3]'
+                }`}
+              >
+                English
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setLanguage(isEn ? 'tr' : 'en')}
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#1B2A41] text-[#1B2A41] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+            >
+              <span>{isEn ? 'Türkçe Sürüme Geç' : 'Switch to English (/en)'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
           <h1 className="font-serif font-semibold text-[28px] sm:text-4xl lg:text-[44px] leading-[1.14] tracking-tight text-[#0F1C2E] [text-wrap:balance]">
-            Psikiyatriye dair güvenilir, güncel ve anlaşılır bilgiler
+            {ui.home.heroTitle}
           </h1>
 
           {/* Inline Search Trigger */}
@@ -141,15 +263,15 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               type="text"
               value={heroQuery}
               onChange={(e) => setHeroQuery(e.target.value)}
-              placeholder="Hastalık, belirti, ilaç veya araç ara (örn. depresyon, kaygı)..."
-              aria-label="Platformda ara"
+              placeholder={ui.home.searchPlaceholder}
+              aria-label={isEn ? 'Search platform' : 'Platformda ara'}
               className="w-full min-h-[40px] px-3 py-1.5 bg-transparent text-sm text-[#0F1C2E] placeholder-[#687887] focus:outline-none"
             />
             <button
               type="submit"
               className="min-h-[40px] px-5 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Ara
+              {ui.home.searchBtn}
             </button>
           </form>
 
@@ -159,7 +281,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onClick={() => onNavigatePortal('patient', undefined, 'hastaliklar')}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Herkes İçin Psikiyatri</span>
+              <span>{ui.home.ctaEveryone}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -168,28 +290,28 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onClick={() => onNavigatePortal('professional', undefined)}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Hekimler için Araçlar</span>
+              <span>{ui.home.ctaClinical}</span>
               <ArrowRight className="w-4 h-4 text-[#1B2A41]" />
             </button>
           </div>
         </div>
       </section>
 
-      {/* 2. MAIN PROMINENT SECTION: HASTALIKLAR & BELİRTİLER */}
+      {/* 2. MAIN PROMINENT SECTION: CONDITIONS & SYMPTOMS */}
       <section aria-labelledby="home-disorders-heading" className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D5DEE7] pb-4">
           <div className="space-y-1">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              HASTALIKLAR &amp; BELİRTİLER
+              {ui.home.sectionKicker}
             </span>
             <h2
               id="home-disorders-heading"
               className="font-serif font-semibold text-2xl sm:text-[28px] text-[#0F1C2E] leading-snug"
             >
-              Sık Görülen Ruhsal Durumlar
+              {ui.home.sectionTitle}
             </h2>
             <p className="text-sm text-[#4E616E]">
-              Belirtiler, nedenler, tedavi yolları ve hasta yakınları için anlaşılır başvuru rehberleri.
+              {ui.home.sectionDesc}
             </p>
           </div>
 
@@ -199,7 +321,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onClick={() => onNavigatePortal('patient', undefined, 'belirtiler')}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#3B4E5C] hover:text-[#0F1C2E] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
-              <span>Belirtiler &amp; Psikiyatri A–Z</span>
+              <span>{ui.home.symptomsBtn}</span>
               <ChevronRight className="w-4 h-4 text-[#AAB7C4]" />
             </button>
             <button
@@ -207,7 +329,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onClick={() => onNavigatePortal('patient', undefined, 'hastaliklar')}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
-              <span>Tüm hastalıkları incele</span>
+              <span>{ui.home.allDisordersBtn}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -215,7 +337,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
 
         {/* 6 Featured Core Conditions */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {FEATURED_DISORDERS.map((item) => (
+          {featuredDisorders.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -240,24 +362,24 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               </div>
 
               <div className="pt-3 border-t border-[#D5DEE7]/80 flex items-center justify-between text-xs font-medium text-[#1B2A41]">
-                <span>Belirtiler ve tedavi rehberi</span>
+                <span>{ui.home.guideLinkLabel}</span>
                 <ChevronRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] transition-colors" />
               </div>
             </button>
           ))}
         </div>
 
-        {/* Remaining 9 Conditions Quick Directory */}
+        {/* Remaining Conditions Quick Directory */}
         <div className="bg-white border border-[#D5DEE7] rounded-2xl px-5 py-4 sm:px-6 sm:py-5 space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs border-b border-[#D5DEE7] pb-2.5">
             <span className="font-medium text-[#0F1C2E] uppercase tracking-wider">
-              Diğer Ruh Sağlığı Başlıkları
+              {ui.home.otherHeading}
             </span>
-            <span className="text-[#566A77] tabular-nums">19 konu</span>
+            <span className="text-[#566A77] tabular-nums">{ui.home.otherCount}</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1">
-            {OTHER_DISORDERS.map((item) => (
+            {otherDisorders.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -272,7 +394,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
                 </span>
                 <span className="inline-flex items-center gap-1.5 shrink-0">
                   {item.isDraft && (
-                    <span className="text-[11px] text-[#566A77]">Düzenleniyor</span>
+                    <span className="text-[11px] text-[#566A77]">{ui.home.draftBadge}</span>
                   )}
                   <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 transition-colors" />
                 </span>
@@ -284,23 +406,24 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
 
       {/* 3. TWO-COLUMN TREATMENT & THERAPY CARDS */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Card Left: İlaç Bilgileri */}
         <article className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-3">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              İLAÇ BİLGİLERİ
+              {ui.home.medsKicker}
             </span>
             <h3 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
-              Psikiyatri İlaçları: Sıkça Sorulan Sorular
+              {ui.home.medsTitle}
             </h3>
             <p className="text-sm text-[#3B4E5C] leading-relaxed">
-              Antidepresanlar, duygudurum düzenleyiciler, antipsikotikler ve diğer psikiyatri ilaçlarına dair en çok merak edilen sorular ve yanıtları.
+              {ui.home.medsDesc}
             </p>
 
             <ul className="divide-y divide-[#D5DEE7] pt-2 text-sm text-[#0F1C2E] border-t border-[#D5DEE7]">
-              <li className="py-2.5">İlaçların etkisi ne zaman başlar?</li>
-              <li className="py-2.5">İlaç kesilirken nelere dikkat edilmeli?</li>
-              <li className="pt-2.5">Cinsel yan etkilerle nasıl başa çıkılır?</li>
+              {ui.home.medsList.map((line) => (
+                <li key={line} className="py-2.5 first:pt-2.5 last:pb-0">
+                  {line}
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -310,29 +433,30 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onClick={() => onNavigatePortal('patient', undefined, 'ilaclar-sss')}
               className="min-h-[40px] inline-flex items-center gap-2 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
-              <span>Tüm soruları incele</span>
+              <span>{ui.home.medsBtn}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </article>
 
-        {/* Card Right: Psikoterapi Rehberi */}
         <article className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-3">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              PSİKOTERAPİ REHBERİ
+              {ui.home.therapyKicker}
             </span>
             <h3 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
-              Psikoterapi Yaklaşımları
+              {ui.home.therapyTitle}
             </h3>
             <p className="text-sm text-[#3B4E5C] leading-relaxed">
-              Bilimsel kanıtlar ışığında, yaygın olarak kullanılan psikoterapi ekollerinin temel özellikleri, kullanım alanları ve kimler için uygun olabileceği.
+              {ui.home.therapyDesc}
             </p>
 
             <ul className="divide-y divide-[#D5DEE7] pt-2 text-sm text-[#0F1C2E] border-t border-[#D5DEE7]">
-              <li className="py-2.5">Bilişsel Davranışçı Terapi (BDT)</li>
-              <li className="py-2.5">EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme)</li>
-              <li className="pt-2.5">Mindfulness Temelli Bilişsel Terapi (MBCT)</li>
+              {ui.home.therapyList.map((line) => (
+                <li key={line} className="py-2.5 first:pt-2.5 last:pb-0">
+                  {line}
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -342,22 +466,22 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onClick={() => onNavigatePortal('patient', undefined, 'terapiler')}
               className="min-h-[40px] inline-flex items-center gap-2 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
-              <span>Tüm terapi yaklaşımlarını gör</span>
+              <span>{ui.home.therapyBtn}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </article>
       </section>
 
-      {/* 4. KLİNİK ARAÇLAR QUICK STRIP */}
+      {/* 4. CLINICAL TOOLS QUICK STRIP */}
       <section>
         <div className="bg-white border border-[#D5DEE7] rounded-2xl px-5 sm:px-6 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="lg:max-w-[230px] shrink-0 lg:border-r lg:border-[#D5DEE7] lg:pr-6 space-y-1">
             <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-              Klinik Araçlar
+              {ui.home.toolsTitle}
             </h2>
             <p className="text-xs sm:text-[13px] text-[#4E616E] leading-relaxed">
-              Güncel kılavuzlara dayalı pratik hesaplayıcılar ve klinik destek araçları.
+              {ui.home.toolsDesc}
             </p>
           </div>
 
@@ -369,10 +493,10 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             >
               <div>
                 <div className="text-sm font-medium text-[#0F1C2E] group-hover:text-[#1B2A41]">
-                  QTc Hesaplayıcı
+                  {ui.home.qtcTitle}
                 </div>
                 <div className="text-xs text-[#566A77] mt-0.5">
-                  İlaç güvenliği ve risk değerlendirmesi
+                  {ui.home.qtcDesc}
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 transition-colors" />
@@ -385,10 +509,10 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             >
               <div>
                 <div className="text-sm font-medium text-[#0F1C2E] group-hover:text-[#1B2A41]">
-                  CYP Etkileşimleri
+                  {ui.home.cypTitle}
                 </div>
                 <div className="text-xs text-[#566A77] mt-0.5">
-                  İlaç-ilaç etkileşimi kontrolü
+                  {ui.home.cypDesc}
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 transition-colors" />
@@ -401,10 +525,10 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             >
               <div>
                 <div className="text-sm font-medium text-[#0F1C2E] group-hover:text-[#1B2A41]">
-                  Kreatinin Klerensi (CrCl)
+                  {ui.home.crclTitle}
                 </div>
                 <div className="text-xs text-[#566A77] mt-0.5">
-                  Böbrek fonksiyonu ve doz ayarı
+                  {ui.home.crclDesc}
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 transition-colors" />
@@ -416,13 +540,13 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             onClick={() => onNavigatePortal('professional', 'tables')}
             className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#E9EEF3] hover:bg-[#D5DEE7]/60 border border-[#D5DEE7] text-[#1B2A41] text-xs sm:text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>Tüm Klinik Araçlar</span>
+            <span>{ui.home.toolsAllBtn}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </section>
 
-      {/* 5. DISCOVERY & BRIDGE CARDS (Pure typography & hairline dividers, reduced icons) */}
+      {/* 5. DISCOVERY & BRIDGE CARDS */}
       <section className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#D5DEE7] bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
         <button
           type="button"
@@ -431,13 +555,13 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
         >
           <div className="space-y-1.5">
             <div className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41]">
-              Toplumsal Bilgi
+              {ui.home.card1Kicker}
             </div>
             <div className="font-serif text-lg font-semibold text-[#0F1C2E] group-hover:text-[#1B2A41] transition-colors">
-              Doğru Bilinen Yanlışlar
+              {ui.home.card1Title}
             </div>
             <p className="text-xs text-[#4E616E] leading-relaxed">
-              Toplumda yaygın 12 yanılgının kılavuz temelli yanıtları ve WHO/TPD/APA özet bilgileri.
+              {ui.home.card1Desc}
             </p>
           </div>
           <ChevronRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 mt-1 transition-colors" />
@@ -450,13 +574,13 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
         >
           <div className="space-y-1.5">
             <div className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41]">
-              Okuma Dizisi
+              {ui.home.card2Kicker}
             </div>
             <div className="font-serif text-lg font-semibold text-[#0F1C2E] group-hover:text-[#1B2A41] transition-colors">
-              Psikodinamik İçgörüler
+              {ui.home.card2Title}
             </div>
             <p className="text-xs text-[#4E616E] leading-relaxed">
-              Ego savunmaları, aktarım ve içsel ilişkiler üzerine sadeleştirilmiş 20 okuma.
+              {ui.home.card2Desc}
             </p>
           </div>
           <ChevronRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 mt-1 transition-colors" />
@@ -469,13 +593,13 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
         >
           <div className="space-y-1.5">
             <div className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41]">
-              Değerlendirme
+              {ui.home.card3Kicker}
             </div>
             <div className="font-serif text-lg font-semibold text-[#0F1C2E] group-hover:text-[#1B2A41] transition-colors">
-              Klinik Ölçekler &amp; Skorlama
+              {ui.home.card3Title}
             </div>
             <p className="text-xs text-[#4E616E] leading-relaxed">
-              PHQ-9 depresyon, GAD-7 kaygı, Y-BOCS ve diğer valide değerlendirme ölçekleri.
+              {ui.home.card3Desc}
             </p>
           </div>
           <ChevronRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 mt-1 transition-colors" />
@@ -498,21 +622,22 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
         >
           <div className="flex items-center gap-2.5 text-[#8c2d29] font-serif font-semibold text-base sm:text-lg shrink-0 md:border-r md:border-[#ebcbc7] md:pr-6">
             <AlertCircle className="w-5 h-5 text-[#8c2d29] shrink-0" />
-            <span>Acil yardım gerektiren durumlar</span>
+            <span>{ui.home.emergencyTitle}</span>
           </div>
           <p className="text-xs sm:text-sm text-[#4a2b2a] leading-relaxed flex-1">
-            Kendinize zarar verme düşüncesi, intihar planı veya ciddi bir kriz durumunda, vakit kaybetmeden{' '}
-            <strong className="font-semibold text-[#8c2d29]">112 Acil Çağrı Merkezi’ni</strong> arayın veya en yakın sağlık kuruluşuna başvurun.
+            {ui.home.emergencyLinePrefix}{' '}
+            <strong className="font-semibold text-[#8c2d29]">{ui.home.emergencyLineStrong}</strong>{' '}
+            {ui.home.emergencyLineSuffix}
           </p>
           <span className="text-xs font-medium text-[#8c2d29] inline-flex items-center gap-1 shrink-0">
-            <span>Destek Hatları</span>
+            <span>{ui.home.emergencyBtn}</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </span>
         </div>
       </section>
 
       <p className="text-[11px] text-[#566A77] leading-relaxed px-1">
-        Buradaki içerikler ve klinik hesaplayıcılar yalnızca eğitim ve bilgilendirme amaçlıdır; tıbbi tanı, reçeteleme veya acil müdahale yerine geçmez. Klinik kararlar mutlaka güncel kılavuzlar ve yetkili hekim değerlendirmesi ile verilmelidir.
+        {ui.home.disclaimer}
       </p>
     </div>
   );

@@ -11,11 +11,26 @@ import {
   Scale
 } from 'lucide-react';
 import { SPECIAL_AREAS_DATA } from '../data/specialAreasData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { ENGLISH_SPECIAL_AREA_META } from '../i18n/enContentMap';
+
+const EN_SPECIAL_CATEGORIES: Record<string, { full: string; short: string }> = {
+  'Konsültasyon-Liyezon (CLP)': { full: 'Consultation-Liaison (CLP)', short: 'CLP Medicine' },
+  'Bağımlılık Psikiyatrisi': { full: 'Addiction Psychiatry', short: 'Addiction' },
+  'Çocuk ve Ergen': { full: 'Child & Adolescent', short: 'Child & Youth' },
+  'Geriatrik Psikiyatri': { full: 'Geriatric Psychiatry', short: 'Geriatric' },
+  'Gebelik ve Emzirme': { full: 'Perinatal & Lactation', short: 'Perinatal' },
+  'Uyku Bozuklukları': { full: 'Sleep Medicine', short: 'Sleep Disorders' },
+  Nöropsikiyatri: { full: 'Neuropsychiatry', short: 'Neuropsychiatry' },
+  'Adli Psikiyatri & Hukuk': { full: 'Forensic Psychiatry', short: 'Forensic & Law' }
+};
 
 export const SpecialAreasView: React.FC = () => {
+  const { isEn } = useLanguage();
   const [selectedAreaId, setSelectedAreaId] = useState<string>(SPECIAL_AREAS_DATA[0].id);
 
   const currentArea = SPECIAL_AREAS_DATA.find(a => a.id === selectedAreaId) || SPECIAL_AREAS_DATA[0];
+  const currentEnMeta = ENGLISH_SPECIAL_AREA_META[currentArea.id];
 
   const getAreaIcon = (category: string, isSelected = false) => {
     const cls = `w-4 h-4 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`;
@@ -38,6 +53,7 @@ export const SpecialAreasView: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
         {SPECIAL_AREAS_DATA.map((area) => {
           const isSelected = selectedAreaId === area.id;
+          const catEn = EN_SPECIAL_CATEGORIES[area.category];
           return (
             <button
               key={area.id}
@@ -53,7 +69,7 @@ export const SpecialAreasView: React.FC = () => {
                 {getAreaIcon(area.category, isSelected)}
               </div>
               <span className={`text-[11px] leading-tight line-clamp-2 ${isSelected ? 'text-white font-bold' : 'text-[#0F1C2E]'}`}>
-                {area.category.replace(' (CLP)', '').replace(' & Hukuk', '')}
+                {isEn && catEn ? catEn.short : area.category.replace(' (CLP)', '').replace(' & Hukuk', '')}
               </span>
             </button>
           );
@@ -67,22 +83,24 @@ export const SpecialAreasView: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-mono font-bold text-[#1B2A41] uppercase flex items-center gap-1.5">
               {getAreaIcon(currentArea.category)}
-              <span>{currentArea.category}</span>
+              <span>{isEn && EN_SPECIAL_CATEGORIES[currentArea.category] ? EN_SPECIAL_CATEGORIES[currentArea.category].full : currentArea.category}</span>
             </span>
             <span className="text-[11px] font-mono text-[#3B4E5C] bg-[#F7F8F6] px-2.5 py-1 border border-[#D5DEE7] rounded-md">
-              Kılavuz Referansı: {currentArea.legalOrProtocolReference}
+              {isEn ? 'Guideline Reference:' : 'Kılavuz Referansı:'} {currentArea.legalOrProtocolReference}
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-2 font-serif">{currentArea.title}</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1C2E] mt-2 font-serif">
+            {isEn && currentEnMeta ? currentEnMeta.title : currentArea.title}
+          </h2>
           <p className="text-xs sm:text-sm text-[#0F1C2E] mt-3 leading-relaxed bg-[#E9EEF3] p-4 border border-[#D5DEE7] rounded-xl">
-            {currentArea.summary}
+            {isEn && currentEnMeta ? `${currentEnMeta.desc} ` : ''}{currentArea.summary}
           </p>
         </div>
 
         {/* Core Principles */}
         <div className="space-y-2.5">
           <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
-            Temel Klinik İlkeler & Yaklaşım
+            {isEn ? 'Core Clinical Principles & Approach' : 'Temel Klinik İlkeler & Yaklaşım'}
           </h4>
           <div className="grid grid-cols-1 gap-2">
             {currentArea.corePrinciples.map((cp, idx) => (
@@ -97,7 +115,7 @@ export const SpecialAreasView: React.FC = () => {
         {/* Clinical Matrix / Specific Sub-Entities */}
         <div className="space-y-3">
           <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
-            Klinik Durum Matrisi & Kanıta Dayalı Öneriler
+            {isEn ? 'Clinical Condition Matrix & Evidence-Based Recommendations' : 'Klinik Durum Matrisi & Kanıta Dayalı Öneriler'}
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             {currentArea.clinicalMatrix.map((item, idx) => (
@@ -107,7 +125,9 @@ export const SpecialAreasView: React.FC = () => {
                   <p className="text-xs text-[#3B4E5C] mt-1.5 leading-relaxed">{item.description}</p>
                 </div>
                 <div className="p-3 bg-[#E9EEF3] border border-[#D5DEE7] text-xs text-[#0F1C2E] rounded-lg">
-                  <strong className="text-[#1B2A41] block font-mono text-[10px] uppercase tracking-wider mb-0.5">Öneri & Protokol:</strong>
+                  <strong className="text-[#1B2A41] block font-mono text-[10px] uppercase tracking-wider mb-0.5">
+                    {isEn ? 'Recommendation & Protocol:' : 'Öneri & Protokol:'}
+                  </strong>
                   <span className="leading-relaxed">{item.recommendation}</span>
                 </div>
               </div>
@@ -118,7 +138,7 @@ export const SpecialAreasView: React.FC = () => {
         {/* High Yield Pearls */}
         <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] space-y-2.5 rounded-xl">
           <h4 className="text-xs font-mono uppercase font-semibold text-[#0F1C2E] tracking-wider">
-            Klinik Pratikte Yüksek Değerli İpuçları & Konsültasyon Notları
+            {isEn ? 'High-Yield Clinical Pearls & Consultation Notes' : 'Klinik Pratikte Yüksek Değerli İpuçları & Konsültasyon Notları'}
           </h4>
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C] list-disc list-inside">
             {currentArea.highYieldPearls.map((pearl, idx) => (
@@ -129,7 +149,15 @@ export const SpecialAreasView: React.FC = () => {
 
         {/* Section 18 Clinical, Regulatory & Judicial Limitation Notice */}
         <div className="p-3.5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl text-[11px] sm:text-xs text-[#3B4E5C] leading-relaxed">
-          <strong className="text-[#0F1C2E]">Klinik, Ruhsatlandırma ve Mevzuat Notu:</strong> Bu özetler eğitim ve klinik karar destek hazırlığı amaçlıdır. Yurtdışı kaynaklı ajanların (örn. pimavanserin, brekspiprazol) Türkiye ruhsat, endikasyon ve geri ödeme durumları reçeteleme öncesi güncel TİTCK KÜB/KT üzerinden doğrulanmalıdır. Adli psikiyatri maddeleri hukuki danışmanlık yerine geçmez; kısıtlama ve TMK 432 yerleştirme kararları yetkili mahkemeye aittir.
+          {isEn ? (
+            <>
+              <strong className="text-[#0F1C2E]">Clinical, Regulatory &amp; Legal Notice:</strong> These summaries are designed for education and clinical decision preparation. Verify local regulatory labeling, indications, and reimbursement rules (FDA / EMA / TITCK) before prescribing. Forensic items do not constitute legal counsel; involuntary care and capacity determinations rest with competent judicial authorities.
+            </>
+          ) : (
+            <>
+              <strong className="text-[#0F1C2E]">Klinik, Ruhsatlandırma ve Mevzuat Notu:</strong> Bu özetler eğitim ve klinik karar destek hazırlığı amaçlıdır. Yurtdışı kaynaklı ajanların (örn. pimavanserin, brekspiprazol) Türkiye ruhsat, endikasyon ve geri ödeme durumları reçeteleme öncesi güncel TİTCK KÜB/KT üzerinden doğrulanmalıdır. Adli psikiyatri maddeleri hukuki danışmanlık yerine geçmez; kısıtlama ve TMK 432 yerleştirme kararları yetkili mahkemeye aittir.
+            </>
+          )}
         </div>
       </div>
     </div>

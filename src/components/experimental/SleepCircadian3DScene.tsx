@@ -12,6 +12,7 @@ import {
   NarrationStep,
   SharedSceneSettings
 } from './ExperimentalHud';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type SleepProfile = 'healthy' | 'depression' | 'insomnia' | 'blueLight';
 
@@ -72,7 +73,68 @@ const NARRATION_STEPS: NarrationStep[] = [
     title: '4. Patolojide Uyku Mimarisi',
     subtitle: 'Erken REM ve Parçalanmış Döngüler',
     body: 'Depresyonda uyku derinleşemeden erken REM başlar; insomnide ise kortikal uyarılmışlık uykuyu böler.',
-    clinicalNote: 'İnsomnide altın standart uzun dönem tedavi İlaçtan önce İnsomni İçin BDT (BDT-İ) ve uyku kısıtlama protokolüdür.'
+    clinicalNote: 'İnsomnide birinci basamak uzun dönem tedavi İnsomni İçin BDT (BDT-İ) ve klinik duruma (bipolar/nöbet/apne riski) uyarlanan uyku kısıtlama protokolüdür.'
+  }
+];
+
+const EN_PROFILE_META: Record<
+  SleepProfile,
+  { label: string; remLatency: string; deepSleepRatio: string; note: string }
+> = {
+  healthy: {
+    label: 'Healthy Sleep (90-min Cycle)',
+    remLatency: '85–95 min',
+    deepSleepRatio: '20–25% N3',
+    note: 'Deep slow-wave N3 sleep dominates the first half of the night, while REM duration lengthens toward morning.'
+  },
+  depression: {
+    label: 'Depression (Early REM)',
+    remLatency: '35–50 min (Shortened)',
+    deepSleepRatio: '8–12% N3 (Reduced)',
+    note: 'In major depression, deep N3 sleep decreases while REM onset shifts earlier and becomes more dense.'
+  },
+  insomnia: {
+    label: 'Insomnia (Hyperarousal)',
+    remLatency: '115+ min',
+    deepSleepRatio: '6–10% N3',
+    note: 'Elevated cortisol and beta activity increase N1-to-wake transitions and fragment overall sleep continuity.'
+  },
+  blueLight: {
+    label: 'Blue Light / Melatonin Suppression',
+    remLatency: '110 min (Delayed Phase)',
+    deepSleepRatio: '14% N3',
+    note: 'Evening screen exposure delays the melatonin peak by 2–3 hours via the SCN, shifting circadian phase.'
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'scn',
+    title: '1. Circadian Clock (SCN) & Melatonin',
+    subtitle: '21:30 – 23:00 Darkness Onset',
+    body: 'As retinal light input drops, the Suprachiasmatic Nucleus (SCN) initiates pineal melatonin secretion.',
+    clinicalNote: 'Evening blue-light exposure or late caffeine blunts this melatonin arch and delays sleep onset.'
+  },
+  {
+    id: 'n3',
+    title: '2. N3 Deep Slow-Wave Sleep',
+    subtitle: '00:00 – 03:00 Physical Repair & Glymphatic Clearance',
+    body: 'Dominated by high-amplitude slow Delta (0.5–4 Hz) waves, metabolic waste is cleared and growth hormone surges.',
+    clinicalNote: 'Although benzodiazepines increase total sleep time, they can suppress restorative N3 slow-wave sleep.'
+  },
+  {
+    id: 'rem',
+    title: '3. REM Sleep & Emotional Processing',
+    subtitle: '04:00 – 07:00 Dreaming & Memory Consolidation',
+    body: 'While norepinephrine reaches its nadir, amygdala–hippocampal dialogue processes daily emotional load.',
+    clinicalNote: 'Most antidepressants shorten REM duration, balancing the excessive REM pressure seen in depression.'
+  },
+  {
+    id: 'disruption',
+    title: '4. Disrupted Sleep Architecture',
+    subtitle: 'Early REM & Fragmented Cycles',
+    body: 'Depression brings premature REM before deep sleep settles; insomnia fragments sleep with cortical hyperarousal.',
+    clinicalNote: 'First-line long-term care for chronic insomnia is CBT for Insomnia (CBT-I), with sleep restriction adapted to clinical risk (bipolarity/seizure/apnea).'
   }
 ];
 
@@ -80,6 +142,10 @@ const _camGoal = new THREE.Vector3(0, 5.2, 13.5);
 const _targetGoal = new THREE.Vector3(0, 1.4, 0);
 
 export const SleepCircadian3DScene: React.FC = () => {
+  const { isEn } = useLanguage();
+  const profileMeta = isEn ? EN_PROFILE_META : PROFILE_META;
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
 
@@ -199,7 +265,12 @@ export const SleepCircadian3DScene: React.FC = () => {
     );
     scnGroup.add(sunMoonOrb);
 
-    const scnLbl = createNodeLabelSprite('SCN Sirkadiyen Saat', 'Melatonin Ekseni', renderer, { scale: 0.0115 });
+    const scnLbl = createNodeLabelSprite(
+      isEn ? 'SCN Circadian Clock' : 'SCN Sirkadiyen Saat',
+      isEn ? 'Melatonin Axis' : 'Melatonin Ekseni',
+      renderer,
+      { scale: 0.0115 }
+    );
     scnLbl.position.set(0, 1.45, 0);
     scnGroup.add(scnLbl);
     labels.push(scnLbl);
@@ -239,14 +310,19 @@ export const SleepCircadian3DScene: React.FC = () => {
       scene.add(rMesh);
       waveRings.push(rMesh);
     }
-    const eegLbl = createNodeLabelSprite('Canlı EEG Salınımı', 'Delta / Teta / Beta', renderer, { scale: 0.011 });
+    const eegLbl = createNodeLabelSprite(
+      isEn ? 'Live EEG Oscillation' : 'Canlı EEG Salınımı',
+      isEn ? 'Delta / Theta / Beta' : 'Delta / Teta / Beta',
+      renderer,
+      { scale: 0.011 }
+    );
     eegLbl.position.set(0, 1.15, 2.5);
     labels.push(eegLbl);
     scene.add(eegLbl);
 
-    const startLbl = createNodeLabelSprite('22:00 Yatış', undefined, renderer, { scale: 0.0105 });
+    const startLbl = createNodeLabelSprite(isEn ? '22:00 Bedtime' : '22:00 Yatış', undefined, renderer, { scale: 0.0105 });
     startLbl.position.set(-4.8, 0.3, 1.1);
-    const endLbl = createNodeLabelSprite('06:00 Uyanış', undefined, renderer, { scale: 0.0105 });
+    const endLbl = createNodeLabelSprite(isEn ? '06:00 Wake' : '06:00 Uyanış', undefined, renderer, { scale: 0.0105 });
     endLbl.position.set(4.8, 0.3, 1.1);
     labels.push(startLbl, endLbl);
     scene.add(startLbl, endLbl);
@@ -390,9 +466,9 @@ export const SleepCircadian3DScene: React.FC = () => {
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       dispose();
     };
-  }, []);
+  }, [isEn]);
 
-  const profInfo = PROFILE_META[profile];
+  const profInfo = profileMeta[profile];
   const displayHour = Math.floor((22 + nightHour) % 24);
   const displayMin = Math.round((nightHour % 1) * 60)
     .toString()
@@ -401,23 +477,31 @@ export const SleepCircadian3DScene: React.FC = () => {
   return webglError ? (
     <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
       <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-      <p className="text-sm text-[#4E616E]">3D Uyku Mimarisi sahnesi başlatılamadı (WebGL desteği gerekiyor).</p>
+      <p className="text-sm text-[#4E616E]">
+        {isEn
+          ? '3D Sleep Architecture scene could not be initialized (WebGL support required).'
+          : '3D Uyku Mimarisi sahnesi başlatılamadı (WebGL desteği gerekiyor).'}
+      </p>
     </div>
   ) : (
     <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `Saat ${displayHour.toString().padStart(2, '0')}:${displayMin} · Kavramsal REM Latansı: ${profInfo.remLatency}`,
+          eyebrow: isEn
+            ? `Time ${displayHour.toString().padStart(2, '0')}:${displayMin} · Conceptual REM Latency: ${profInfo.remLatency}`
+            : `Saat ${displayHour.toString().padStart(2, '0')}:${displayMin} · Kavramsal REM Latansı: ${profInfo.remLatency}`,
           title: profInfo.label,
-          description: `${profInfo.note} (Örnek grup ortalaması: ${profInfo.deepSleepRatio}; tanısal PSG eşiği değildir.)`,
-          highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote
+          description: isEn
+            ? `${profInfo.note} (Sample group mean: ${profInfo.deepSleepRatio}; not a diagnostic PSG threshold.)`
+            : `${profInfo.note} (Örnek grup ortalaması: ${profInfo.deepSleepRatio}; tanısal PSG eşiği değildir.)`,
+          highlightNote: narrationSteps[activeStepIndex].clinicalNote
         }}
         settings={settings}
         onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
@@ -431,7 +515,7 @@ export const SleepCircadian3DScene: React.FC = () => {
         parameterControls={
           <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
-              {(Object.keys(PROFILE_META) as SleepProfile[]).map((key) => (
+              {(Object.keys(profileMeta) as SleepProfile[]).map((key) => (
                 <button
                   key={key}
                   type="button"
@@ -442,7 +526,7 @@ export const SleepCircadian3DScene: React.FC = () => {
                       : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
                 >
-                  {PROFILE_META[key].label}
+                  {profileMeta[key].label}
                 </button>
               ))}
             </div>
@@ -450,7 +534,9 @@ export const SleepCircadian3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Gece Saati ({displayHour.toString().padStart(2, '0')}:{displayMin})
+                  {isEn
+                    ? `Night Time (${displayHour.toString().padStart(2, '0')}:${displayMin})`
+                    : `Gece Saati (${displayHour.toString().padStart(2, '0')}:${displayMin})`}
                 </span>
                 <input
                   type="range"
@@ -465,7 +551,9 @@ export const SleepCircadian3DScene: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Ekran / Kafein Yükü (%{lightLoad})
+                  {isEn
+                    ? `Screen / Caffeine Load (${lightLoad}%)`
+                    : `Ekran / Kafein Yükü (%${lightLoad})`}
                 </span>
                 <input
                   type="range"

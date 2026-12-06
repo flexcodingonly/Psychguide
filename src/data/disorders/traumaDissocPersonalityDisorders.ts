@@ -20,8 +20,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Uyum Bozukluğu', distinguishingFeatures: 'Stresör A-kriteri düzeyinde yaşamsal travma olmak zorunda değildir (boşanma, iş kaybı vb.).' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Travma odaklı kısa Bilişsel Davranışçı Terapi (TF-CBT, genellikle 4–6 seans) TSSB gelişimini önlemede en güçlü kanıta sahiptir; erken dönemde zorunlu grup debriefing (olay anlattırma) önerilmez.', levelOfEvidence: 'Kanıt Düzeyi I (ISTSS / NICE / APA)' },
-      { category: 'Farmakoterapi', recommendation: 'Rutin ilk sıra farmakoterapi veya profilaktik benzodiazepin önerilmez (BZD erken korku sönmesini engelleyebilir); şiddetli uykusuzluk/ajitasyonda kısa destek dikkatle değerlendirilir.', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Psikoterapi', recommendation: 'Travma odaklı kısa Bilişsel Davranışçı Terapi (TF-CBT, genellikle 4–6 seans) TSSB gelişimini önlemede en güçlü kanıta sahiptir; erken dönemde zorunlu grup debriefing (olay anlattırma) önerilmez.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (ISTSS / NICE / APA)' },
+      { category: 'Farmakoterapi', recommendation: 'Rutin ilk sıra farmakoterapi veya profilaktik benzodiazepin önerilmez (BZD erken korku sönmesini engelleyebilir); şiddetli uykusuzluk/ajitasyonda kısa destek dikkatle değerlendirilir.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'İlk 48–72 saatteki yoğun ağlama, şaşkınlık veya titreme "akut stres tepkisi" olabilir; hemen patolojik hastalık etiketi verilmeden Psikolojik İlk Yardım (PİY) uygulanır.',
@@ -50,8 +50,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Klasik TSSB (ICD-11 6B40)', distinguishingFeatures: 'DSO (duygu regülasyonu, benlik algısı, ilişki örüntüsü) çekirdek bozulması olmaksızın temel TSSB üçlüsü vardır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Faz temelli yaklaşım ve travma odaklı tedaviler (STAIR + Uzamış Maruziyet, BDT, EMDR, DBT becerileri ile duygu düzenleme desteği). Güvenlik ve stabilizasyon ile travma işlemesi esnek biçimde entegre edilir.', levelOfEvidence: 'Kanıt Düzeyi I–II (ISTSS / UKPTS)' },
-      { category: 'Farmakoterapi', recommendation: 'SSRI/SNRI’lar eşlik eden depresyon, kaygı ve TSSB aşırı uyarılmışlığında yardımcı olabilir; kabuslar için prazosin klinik deneylerde değerlendirilmiştir (yanıt değişken).', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Psikoterapi', recommendation: 'Faz temelli yaklaşım ve travma odaklı tedaviler (STAIR + Uzamış Maruziyet, BDT, EMDR, DBT becerileri ile duygu düzenleme desteği). Güvenlik ve stabilizasyon ile travma işlemesi esnek biçimde entegre edilir.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi (ISTSS / UKPTS)' },
+      { category: 'Farmakoterapi', recommendation: 'SSRI/SNRI’lar eşlik eden depresyon, kaygı ve TSSB aşırı uyarılmışlığında yardımcı olabilir; kabuslar için prazosin klinik deneylerde değerlendirilmiştir (yanıt değişken).', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'DSM-5-TR K-TSSB’yi ayrı bir tanı olarak almamış, TSSB ölçütlerini genişletmiştir; buna karşın ICD-11 (6B41) resmi ve bağımsız bir tanı olarak tanımlamıştır.',
@@ -84,8 +84,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Normal Stres Tepkisi', distinguishingFeatures: 'İşlevsellikte anlamlı düşüş veya klinik eşiği aşan belirgin sıkıntı yaratmaz.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Kısa süreli BDT, problem çözme terapisi, destekleyici psikoterapi ve stres yönetimi 1. sıradır.', levelOfEvidence: 'Kanıt Düzeyi I–II' },
-      { category: 'Farmakoterapi', recommendation: 'Rutin ilk tercih ilaç değildir; geçici yoğun uykusuzluk veya eşlik eden şiddetli kaygı varsa kısa süreli semptomatik destek dikkatle değerlendirilir. İntihar riski eşlik edebilir — mutlaka taranmalıdır!', levelOfEvidence: 'Kanıt Düzeyi II–III' }
+      { category: 'Psikoterapi', recommendation: 'Kısa süreli BDT, problem çözme terapisi, destekleyici psikoterapi ve stres yönetimi 1. sıradır.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Rutin ilk tercih ilaç değildir; geçici yoğun uykusuzluk veya eşlik eden şiddetli kaygı varsa kısa süreli semptomatik destek dikkatle değerlendirilir. İntihar riski eşlik edebilir — mutlaka taranmalıdır!', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' }
     ],
     clinicalPearls: [
       '"Hafif" bir tanı gibi görünse de uyum bozukluğu acil servislerde ve konsültasyon-liyezon psikiyatrisinde intihar girişimleriyle en sık ilişkili tanılardan biridir.',
@@ -114,8 +114,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Normal Yas', distinguishingFeatures: 'Zamanla dalgalar halinde hafifler ve yaşamın diğer alanlarıyla bağ kurulabilir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Uzamış Yas Terapisi (Prolonged Grief Therapy — Shear protokolü) veya yas odaklı BDT birincil kanıta dayalı tedavidir.', levelOfEvidence: 'Kanıt Düzeyi I (JAMA Psychiatry RCTs)' },
-      { category: 'Farmakoterapi', recommendation: 'Yalnızca komorbid Majör Depresyon varsa antidepresanlar (SSRI) depresif semptomları azaltır; tek başına özlem çekirdeğini hedeflemede psikoterapi kadar etkili değildir.', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Psikoterapi', recommendation: 'Uzamış Yas Terapisi (Prolonged Grief Therapy — Shear protokolü) veya yas odaklı BDT birincil kanıta dayalı tedavidir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (JAMA Psychiatry RCTs)' },
+      { category: 'Farmakoterapi', recommendation: 'Yalnızca komorbid Majör Depresyon varsa antidepresanlar (SSRI) depresif semptomları azaltır; tek başına özlem çekirdeğini hedeflemede psikoterapi kadar etkili değildir.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'DSM-5-TR (2022) ile önceki "Araştırma Kriteri" olmaktan çıkarılarak resmi ana tanı haline getirilmiştir.',
@@ -144,8 +144,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Şizofreni', distinguishingFeatures: 'İç sesler çoğu kez "içeriden/kendi başının içinden" konuşan ayrı kişilik parçaları olarak yaşanır ve primer sanrısal sistem veya düşünce bozukluğu görülmez.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'ISSTD üç fazlı travma odaklı psikoterapi: (1) Güvenlik, stabilizasyon ve semptom azaltma, (2) Travmatik anıların tolere edilebilir işlenmesi, (3) Kimlik bütünleşmesi ve rehabilitasyon.', levelOfEvidence: 'Kanıt Düzeyi II (ISSTD Guidelines)' },
-      { category: 'Farmakoterapi', recommendation: 'Dissosiyasyonun çekirdek tedavisi için onaylı bir ilaç yoktur; eşlik eden depresyon, TSSB veya uyku sorunları için SSRI, antidepresan veya prazosin gibi ajanlar yardımcı kullanılır.', levelOfEvidence: 'Kanıt Düzeyi III' }
+      { category: 'Psikoterapi', recommendation: 'ISSTD üç fazlı travma odaklı psikoterapi: (1) Güvenlik, stabilizasyon ve semptom azaltma, (2) Travmatik anıların tolere edilebilir işlenmesi, (3) Kimlik bütünleşmesi ve rehabilitasyon.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi (ISSTD Guidelines)' },
+      { category: 'Farmakoterapi', recommendation: 'Dissosiyasyonun çekirdek tedavisi için onaylı bir ilaç yoktur; eşlik eden depresyon, TSSB veya uyku sorunları için SSRI, antidepresan veya prazosin gibi ajanlar yardımcı kullanılır.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' }
     ],
     clinicalPearls: [
       'DKB olgularının %85–90’ından fazlasında çocukluk çağı ağır ve tekrarlayıcı ihmal/istismar öyküsü saptanır.',
@@ -175,8 +175,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Demans / Organik Amnezi', distinguishingFeatures: 'Görsel-mekansal, yürütücü veya yeni öğrenme bozulur; otobiyografik travma seçiciliği yoktur.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Güvenli ortamda stresin yatıştırılması, destekleyici psikoterapi, bilişsel terapi ve travma odaklı yaklaşımlar (spontan geri dönüş sıktır).', levelOfEvidence: 'Kanıt Düzeyi II–III' },
-      { category: 'Farmakoterapi', recommendation: 'Spesifik farmakolojik tedavi yoktur; komorbid anksiyete ve uyku bozukluğu hedeflenir.', levelOfEvidence: 'Kanıt Düzeyi III' }
+      { category: 'Psikoterapi', recommendation: 'Güvenli ortamda stresin yatıştırılması, destekleyici psikoterapi, bilişsel terapi ve travma odaklı yaklaşımlar (spontan geri dönüş sıktır).', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' },
+      { category: 'Farmakoterapi', recommendation: 'Spesifik farmakolojik tedavi yoktur; komorbid anksiyete ve uyku bozukluğu hedeflenir.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' }
     ],
     clinicalPearls: [
       'Yeni başlayan jeneralize amnezide nörolojik dışlama (difüzyon MRG, EEG, tiamin/toksikoloji) zorunludur.',
@@ -205,8 +205,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Panik Atak', distinguishingFeatures: 'DPDR hissi yalnızca akut panik atak dakikaları içinde ortaya çıkıyorsa ayrı tanı konmaz.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Depersonalizasyona uyarlanmış BDT (bedensel belirtileri felaketleştirmeyi kırma, dikkati dış dünyaya/duyulara odaklama ve topraklama egzersizleri).', levelOfEvidence: 'Kanıt Düzeyi II' },
-      { category: 'Farmakoterapi', recommendation: 'Kanıtlanmış standart monoterapi yoktur; SSRI’lar komorbid anksiyete/depresyona yardımcı olabilir, lamotrijin + SSRI veya naltrekson üzerine küçük ölçekli çalışmalar (off-label) mevcuttur.', levelOfEvidence: 'Kanıt Düzeyi II–III' }
+      { category: 'Psikoterapi', recommendation: 'Depersonalizasyona uyarlanmış BDT (bedensel belirtileri felaketleştirmeyi kırma, dikkati dış dünyaya/duyulara odaklama ve topraklama egzersizleri).', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Kanıtlanmış standart monoterapi yoktur; SSRI’lar komorbid anksiyete/depresyona yardımcı olabilir, lamotrijin + SSRI veya naltrekson üzerine küçük ölçekli çalışmalar (off-label) mevcuttur.', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' }
     ],
     clinicalPearls: [
       'Başlangıç sıklıkla akut stres, ağır uykusuzluk veya tek seferlik bir kannabis kullanımıyla tetiklenen panik atağın ardından kalıcılaşabilir.',
@@ -234,8 +234,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Antisosyal Kişilik Bozukluğu', distinguishingFeatures: 'Antisosyalde çocukluk davranım bozukluğu, dürtüsel suçluluk ve hayranlık yerine çıkar/zarar ekseni öndedir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Aktarım Odaklı Psikoterapi (TFP), Şema Terapi veya Mentalizasyon Temelli Terapi (MBT) uzunlamasına ana tedavidir; narsisistik kırılganlık, utanç ve empati gelişimini hedefler.', levelOfEvidence: 'Kanıt Düzeyi II–III' },
-      { category: 'Farmakoterapi', recommendation: 'Doğrudan NKB için ilaç yoktur; yalnızca eşlik eden majör depresyon ("narsisistik çöküş"), ağır kaygı veya dürtüsellik hedeflenir.', levelOfEvidence: 'Kanıt Düzeyi III' }
+      { category: 'Psikoterapi', recommendation: 'Aktarım Odaklı Psikoterapi (TFP), Şema Terapi veya Mentalizasyon Temelli Terapi (MBT) uzunlamasına ana tedavidir; narsisistik kırılganlık, utanç ve empati gelişimini hedefler.', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' },
+      { category: 'Farmakoterapi', recommendation: 'Doğrudan NKB için ilaç yoktur; yalnızca eşlik eden majör depresyon ("narsisistik çöküş"), ağır kaygı veya dürtüsellik hedeflenir.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' }
     ],
     clinicalPearls: [
       'Klinikte gösterişçi (overt) NKB kadar, dışarıdan utangaç/çekingen görünüp içten yüksek hak görme ve incinmiş öfke taşıyan "kırılgan (covert) narsisizm" de sıktır.',
@@ -265,8 +265,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'TSSB', distinguishingFeatures: 'Güvensizlik ve hipervijilans travmatik olay sonrası gelişmiştir ve travma hatırlatıcılarıyla ilişkilidir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Bilişsel Davranışçı Terapi veya destekleyici psikoterapi; tedavide aşırı sıcak/yakın veya tartışmacı olmayan, net, şeffaf ve saygılı profesyonel sınırlar güven inşası için esastır.', levelOfEvidence: 'Kanıt Düzeyi III' },
-      { category: 'Farmakoterapi', recommendation: 'Birincil ilaç tedavisi yoktur; yoğun kaygı veya stres altında geçici mikro-psikotik şüphelenmeler gelişirse kısa süreli düşük doz SSRI veya atipik antipsikotik düşünülebilir.', levelOfEvidence: 'Kanıt Düzeyi III' }
+      { category: 'Psikoterapi', recommendation: 'Bilişsel Davranışçı Terapi veya destekleyici psikoterapi; tedavide aşırı sıcak/yakın veya tartışmacı olmayan, net, şeffaf ve saygılı profesyonel sınırlar güven inşası için esastır.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' },
+      { category: 'Farmakoterapi', recommendation: 'Birincil ilaç tedavisi yoktur; yoğun kaygı veya stres altında geçici mikro-psikotik şüphelenmeler gelişirse kısa süreli düşük doz SSRI veya atipik antipsikotik düşünülebilir.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' }
     ],
     clinicalPearls: [
       'Şüpheleri doğrudan "bu doğru değil" diyerek çürütmeye çalışmak yerine "bu durumun sizde güvensizlik ve gerginlik yarattığını görüyorum" biçiminde duyguyu onaylamak ittifakı korur.',
@@ -296,8 +296,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Otizm Spektrum Bozukluğu', distinguishingFeatures: 'Çocukluk başlangıçlı sosyal-iletişimsel ipucu eksikliği ve sınırlı/yoğun ilgi alanları vardır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Hastalar genellikle kendi istekleriyle tedavi aramaz; destekleyici terapi ve sosyal uyum becerileri (aşırı yakınlık baskısı kurmadan) tercih edilir.', levelOfEvidence: 'Kanıt Düzeyi III' },
-      { category: 'Farmakoterapi', recommendation: 'Önerilen bir ilaç yoktur; yalnızca komorbid majör depresyon varsa antidepresan düşünülür.', levelOfEvidence: 'Kanıt Düzeyi III' }
+      { category: 'Psikoterapi', recommendation: 'Hastalar genellikle kendi istekleriyle tedavi aramaz; destekleyici terapi ve sosyal uyum becerileri (aşırı yakınlık baskısı kurmadan) tercih edilir.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' },
+      { category: 'Farmakoterapi', recommendation: 'Önerilen bir ilaç yoktur; yalnızca komorbid majör depresyon varsa antidepresan düşünülür.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' }
     ],
     clinicalPearls: [
       'Hastalar yalnız yaşamlarından rahatsız olmayabilir; klinik başvuru çoğunlukla iş yeri değişimi, depresyon veya yakınların ısrarıyla gerçekleşir.'
@@ -325,8 +325,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Şizoid Kişilik Bozukluğu', distinguishingFeatures: 'Şizoidde büyüsel düşünce ve algısal çarpıtma yoktur.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Destekleyici BDT ve sosyal beceri eğitimi; yapılandırılmış ve somut hedefli görüşmeler.', levelOfEvidence: 'Kanıt Düzeyi II–III' },
-      { category: 'Farmakoterapi', recommendation: 'Stres altında belirgin referans düşünceleri ve algısal bozulmalar artıyorsa düşük doz atipik antipsikotikler (risperidon, olanzapin, aripiprazol — off-label) yarar sağlayabilir.', levelOfEvidence: 'Kanıt Düzeyi II (RCTs exist for low-dose risperidone)' }
+      { category: 'Psikoterapi', recommendation: 'Destekleyici BDT ve sosyal beceri eğitimi; yapılandırılmış ve somut hedefli görüşmeler.', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' },
+      { category: 'Farmakoterapi', recommendation: 'Stres altında belirgin referans düşünceleri ve algısal bozulmalar artıyorsa düşük doz atipik antipsikotikler (risperidon, olanzapin, aripiprazol — off-label) yarar sağlayabilir.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi (RCTs exist for low-dose risperidone)' }
     ],
     clinicalPearls: [
       'ICD-11 şizotipal bozukluğu Kişilik Bozuklukları arasından çıkarıp Şizofreni ve Primer Psikotik Bozukluklar (6A22) içine yerleştirmiştir.',
@@ -355,8 +355,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Borderline Kişilik Bozukluğu', distinguishingFeatures: 'BKB’de kendine zarar verme, kronik boşluk ve yıkıcı öfke patlamaları belirgindir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Psikodinamik psikoterapi veya BDT: duygusal yüzeysellikten gerçek içsel duyguların tanınmasına, onay arayışının düzenlenmesine odaklanır.', levelOfEvidence: 'Kanıt Düzeyi III' },
-      { category: 'Farmakoterapi', recommendation: 'Özel farmakoterapisi yoktur; eşlik eden depresyon veya kaygıya yönelik semptomatik tedavi verilir.', levelOfEvidence: 'Kanıt Düzeyi III' }
+      { category: 'Psikoterapi', recommendation: 'Psikodinamik psikoterapi veya BDT: duygusal yüzeysellikten gerçek içsel duyguların tanınmasına, onay arayışının düzenlenmesine odaklanır.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' },
+      { category: 'Farmakoterapi', recommendation: 'Özel farmakoterapisi yoktur; eşlik eden depresyon veya kaygıya yönelik semptomatik tedavi verilir.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' }
     ],
     clinicalPearls: [
       'Terapötik ilişkide sınırların net, tutarlı ve profesyonel korunması esastır.',
@@ -385,8 +385,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Şizoid Kişilik Bozukluğu', distinguishingFeatures: 'Şizoidde yalnızlık arzu edilir; kaçınganda yalnızlıktan derin acı ve aidiyet özlemi duyulur.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'BDT (kademeli sosyal maruziyet, çekirdek utanç şemalarının yeniden yapılandırılması) ve Şema Terapi.', levelOfEvidence: 'Kanıt Düzeyi I–II' },
-      { category: 'Farmakoterapi', recommendation: 'Komorbid yaygın sosyal anksiyete ve depresyon için SSRI (sertralin, essitalopram, paroksetin) veya SNRI (venlafaksin) yararlı olabilir.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Psikoterapi', recommendation: 'BDT (kademeli sosyal maruziyet, çekirdek utanç şemalarının yeniden yapılandırılması) ve Şema Terapi.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Komorbid yaygın sosyal anksiyete ve depresyon için SSRI (sertralin, essitalopram, paroksetin) veya SNRI (venlafaksin) yararlı olabilir.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Kişilik bozuklukları arasında tedavi ittifakı en iyi kurulan ama ilk görüşmelerde eleştiri korkusuyla terk etmeye en yatkın gruplardandır.'
@@ -415,8 +415,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Ayrılma Anksiyetesi', distinguishingFeatures: 'Özgül bağlanma figürünün güvenliği üzerine akut kaygı baskındır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'BDT (atılganlık eğitimi, özerk karar alma pratikleri) veya psikodinamik psikoterapi (regresyonu ve terapiste aşırı bağımlılığı dikkatle yöneterek).', levelOfEvidence: 'Kanıt Düzeyi II–III' },
-      { category: 'Farmakoterapi', recommendation: 'Birincil ilaç tedavisi yoktur; eşlik eden anksiyete veya depresif bozukluklarda SSRI değerlendirilir.', levelOfEvidence: 'Kanıt Düzeyi III' }
+      { category: 'Psikoterapi', recommendation: 'BDT (atılganlık eğitimi, özerk karar alma pratikleri) veya psikodinamik psikoterapi (regresyonu ve terapiste aşırı bağımlılığı dikkatle yöneterek).', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' },
+      { category: 'Farmakoterapi', recommendation: 'Birincil ilaç tedavisi yoktur; eşlik eden anksiyete veya depresif bozukluklarda SSRI değerlendirilir.', levelOfEvidence: 'Uzman Konsensüsü / Olgu Deneyimi' }
     ],
     clinicalPearls: [
       'Klinik ilişkide "benim yerime ne yapmam gerektiğine karar verin" talebi güçlüdür; terapist kararı hasta adına almak yerine özerkliği desteklemelidir.'
@@ -445,8 +445,8 @@ export const TRAUMA_DISSOC_PERSONALITY_DISORDERS: Disorder[] = [
       { condition: 'Narsisistik Kişilik Bozukluğu', distinguishingFeatures: 'Narsisist kendini kuralların üstünde görebilir; OKKB kendi sert kurallarına da bizzat uyar.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Şema Terapi, BDT (katı kuralları esnetme, belirsizliğe ve hataya tahammül) ve Radikal Açık DBT (RO-DBT — aşırı kontrol bozukluklarında yüksek kanıt).', levelOfEvidence: 'Kanıt Düzeyi I–II' },
-      { category: 'Farmakoterapi', recommendation: 'Özgün ilacı yoktur; eşlik eden depresyon, tükenmişlik veya kaygı/OKB komorbiditesinde SSRI değerlendirilir.', levelOfEvidence: 'Kanıt Düzeyi II–III' }
+      { category: 'Psikoterapi', recommendation: 'Şema Terapi, BDT (katı kuralları esnetme, belirsizliğe ve hataya tahammül) ve Radikal Açık DBT (RO-DBT — aşırı kontrol bozukluklarında yüksek kanıt).', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Özgün ilacı yoktur; eşlik eden depresyon, tükenmişlik veya kaygı/OKB komorbiditesinde SSRI değerlendirilir.', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' }
     ],
     clinicalPearls: [
       'OKKB en sık görülen kişilik bozukluklarındandır ve sıklıkla işkoliklik veya yöneticilik rolleriyle maskelenir; ancak tükenmişlik, uyku bozukluğu ve ilişkisel çatışmalar hastayı kliniğe getirir.'

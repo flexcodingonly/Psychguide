@@ -13,6 +13,7 @@ import {
   NarrationStep,
   SharedSceneSettings
 } from './ExperimentalHud';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type AutonomicMode = 'balanced' | 'panic' | 'breathing46' | 'vagalCold';
 
@@ -85,10 +86,83 @@ const NARRATION_STEPS: NarrationStep[] = [
   }
 ];
 
+const EN_AUTONOMIC_MODES: Record<
+  AutonomicMode,
+  { label: string; symp: number; vagal: number; breathHz: number; bpm: number; note: string }
+> = {
+  balanced: {
+    label: 'Balanced Autonomic Tone',
+    symp: 35,
+    vagal: 65,
+    breathHz: 0.22,
+    bpm: 72,
+    note: 'The vagus nerve maintains its parasympathetic brake on the heart; Heart Rate Variability (HRV) remains flexible.'
+  },
+  panic: {
+    label: 'Panic Attack Cascade',
+    symp: 95,
+    vagal: 18,
+    breathHz: 0.55,
+    bpm: 132,
+    note: 'The sympathetic T1–L2 chain discharges norepinephrine; rapid shallow breathing lowers CO₂ and causes dizziness.'
+  },
+  breathing46: {
+    label: '4–6 Breathing Exercise',
+    symp: 22,
+    vagal: 90,
+    breathHz: 0.1,
+    bpm: 62,
+    note: 'Inhaling for 4 seconds and exhaling slowly for 6 seconds reactivates the vagal brake on each exhalation.'
+  },
+  vagalCold: {
+    label: 'Dive Reflex (Cold Water)',
+    symp: 18,
+    vagal: 96,
+    breathHz: 0.14,
+    bpm: 56,
+    note: 'The trigeminal–vagal reflex can slow heart rate parasympathetically; avoid in patients with cardiac arrhythmias or bradycardia without physician approval.'
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'balanced',
+    title: '1. Dual-Control Heart: Sympathetic & Vagal Balance',
+    subtitle: 'Accelerator (Sympathetic) vs. Brake (Vagus CN X)',
+    body: 'At rest, Cranial Nerve X (the vagus) slows intrinsic cardiac pacemaker rhythm, while the sympathetic chain accelerates it under threat.',
+    clinicalNote: 'High vagal tone (HRV) reflects physiological resilience to recover rapidly after stress.'
+  },
+  {
+    id: 'panic',
+    title: '2. Sympathetic Storm in Panic',
+    subtitle: 'False Fire Alarm & Tachycardia',
+    body: 'When the locus coeruleus fires, the red sympathetic chain drives heart rate above 130 bpm and breathing becomes rapid and shallow.',
+    clinicalNote: 'First-time chest pain, syncope, severe dyspnea, or cardiac risk warrants urgent emergency medical evaluation to rule out cardiac causes; typical panic surges settle within 10–20 minutes.'
+  },
+  {
+    id: 'breathing46',
+    title: '3. Diaphragm & Prolonged Exhalation Brake',
+    subtitle: '4-Second Inhale · 6-Second Slow Exhale',
+    body: 'Intrathoracic pressure shifts during slow exhalation stimulate baroreceptors and vagal efferents to lower heart rate.',
+    clinicalNote: 'Adjust the "Simulated Sympathetic" and "Simulated Vagal Brake" sliders below to observe synchronized slowing.'
+  },
+  {
+    id: 'vagalCold',
+    title: '4. Polyvagal Framing & Somatic Anchors (Conceptual Model)',
+    subtitle: 'Clinically Used Model with Debated Neuroanatomy',
+    body: 'As perceived threat subsides, parasympathetic regulation accompanies deeper breathing, muscle relaxation, and cognitive flexibility (polyvagal terms presented as clinical metaphor).',
+    clinicalNote: 'Slow paced breathing or medically cleared cold-water facial immersion can support vagal regulation; avoid dive reflex in arrhythmia or bradycardia.'
+  }
+];
+
 const _camGoal = new THREE.Vector3(0, 3.8, 13.0);
 const _targetGoal = new THREE.Vector3(0, 0.8, 0);
 
 export const AutonomicVagal3DScene: React.FC = () => {
+  const { isEn } = useLanguage();
+  const autonomicModes = isEn ? EN_AUTONOMIC_MODES : AUTONOMIC_MODES;
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
 
@@ -196,7 +270,12 @@ export const AutonomicVagal3DScene: React.FC = () => {
     });
     brainstem.group.position.set(0, 3.7, 0);
     scene.add(brainstem.group);
-    const bsLbl = createNodeLabelSprite('Beyin Sapı & Lokus Seruleus', 'Otonom Merkez', renderer, { scale: 0.0115 });
+    const bsLbl = createNodeLabelSprite(
+      isEn ? 'Brainstem & Locus Coeruleus' : 'Beyin Sapı & Lokus Seruleus',
+      isEn ? 'Autonomic Center' : 'Otonom Merkez',
+      renderer,
+      { scale: 0.0115 }
+    );
     bsLbl.position.set(0, 0.95, 0);
     brainstem.group.add(bsLbl);
     labels.push(bsLbl);
@@ -224,7 +303,12 @@ export const AutonomicVagal3DScene: React.FC = () => {
     hrvHalo.rotation.x = Math.PI / 2;
     heartGroup.add(heartCore, aortaRing, hrvHalo);
 
-    const heartLbl = createNodeLabelSprite('Kalp & HRV Halkası', 'Nabız Yanıtı', renderer, { scale: 0.0115 });
+    const heartLbl = createNodeLabelSprite(
+      isEn ? 'Heart & HRV Ring' : 'Kalp & HRV Halkası',
+      isEn ? 'Pulse Response' : 'Nabız Yanıtı',
+      renderer,
+      { scale: 0.0115 }
+    );
     heartLbl.position.set(1.65, 0.2, 0);
     heartGroup.add(heartLbl);
     labels.push(heartLbl);
@@ -252,7 +336,12 @@ export const AutonomicVagal3DScene: React.FC = () => {
     diaphRim.rotation.x = Math.PI / 2;
     diaphGroup.add(diaphDome, diaphRim);
 
-    const diaphLbl = createNodeLabelSprite('Diyafram Solunumu', 'Baroreseptör Pompası', renderer, { scale: 0.0115 });
+    const diaphLbl = createNodeLabelSprite(
+      isEn ? 'Diaphragm Breathing' : 'Diyafram Solunumu',
+      isEn ? 'Baroreceptor Pump' : 'Baroreseptör Pompası',
+      renderer,
+      { scale: 0.0115 }
+    );
     diaphLbl.position.set(0, 0.55, 1.9);
     diaphGroup.add(diaphLbl);
     labels.push(diaphLbl);
@@ -276,13 +365,23 @@ export const AutonomicVagal3DScene: React.FC = () => {
     scene.add(new THREE.Mesh(new THREE.TubeGeometry(sympCurve, 32, 0.075, 10, false), sympMat));
     scene.add(new THREE.Mesh(new THREE.TubeGeometry(vagalCurve, 32, 0.075, 10, false), vagalMat));
 
-    const sympLbl = createNodeLabelSprite('Sempatik Zincir', 'Noradrenalin · Gaz', renderer, {
-      scale: 0.011,
-      border: '#C53030',
-      textColor: '#822727'
-    });
+    const sympLbl = createNodeLabelSprite(
+      isEn ? 'Sympathetic Chain' : 'Sempatik Zincir',
+      isEn ? 'Norepinephrine · Gas' : 'Noradrenalin · Gaz',
+      renderer,
+      {
+        scale: 0.011,
+        border: '#C53030',
+        textColor: '#822727'
+      }
+    );
     sympLbl.position.set(-3.7, 2.2, 0.3);
-    const vagLbl = createNodeLabelSprite('Vagus Siniri (X)', 'Asetilkolin · Fren', renderer, { scale: 0.011 });
+    const vagLbl = createNodeLabelSprite(
+      isEn ? 'Vagus Nerve (CN X)' : 'Vagus Siniri (X)',
+      isEn ? 'Acetylcholine · Brake' : 'Asetilkolin · Fren',
+      renderer,
+      { scale: 0.011 }
+    );
     vagLbl.position.set(3.7, 2.2, 0.3);
     labels.push(sympLbl, vagLbl);
     scene.add(sympLbl, vagLbl);
@@ -401,28 +500,34 @@ export const AutonomicVagal3DScene: React.FC = () => {
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       dispose();
     };
-  }, []);
+  }, [isEn]);
 
   return webglError ? (
     <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
       <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-      <p className="text-sm text-[#4E616E]">3D Otonom Sinir Sistemi sahnesi başlatılamadı (WebGL desteği gerekiyor).</p>
+      <p className="text-sm text-[#4E616E]">
+        {isEn
+          ? '3D Autonomic Nervous System scene could not be initialized (WebGL support required).'
+          : '3D Otonom Sinir Sistemi sahnesi başlatılamadı (WebGL desteği gerekiyor).'}
+      </p>
     </div>
   ) : (
     <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `Simüle Nabız: ~${liveBpm} atım/dk · Sempatik %${sympDrive} / Vagal %${vagalBrake} (Kavramsal)`,
-          title: AUTONOMIC_MODES[mode].label,
-          description: AUTONOMIC_MODES[mode].note,
-          highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote
+          eyebrow: isEn
+            ? `Simulated HR: ~${liveBpm} bpm · Sympathetic ${sympDrive}% / Vagal ${vagalBrake}% (Conceptual)`
+            : `Simüle Nabız: ~${liveBpm} atım/dk · Sempatik %${sympDrive} / Vagal %${vagalBrake} (Kavramsal)`,
+          title: autonomicModes[mode].label,
+          description: autonomicModes[mode].note,
+          highlightNote: narrationSteps[activeStepIndex].clinicalNote
         }}
         settings={settings}
         onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
@@ -437,14 +542,14 @@ export const AutonomicVagal3DScene: React.FC = () => {
         parameterControls={
           <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
-              {(Object.keys(AUTONOMIC_MODES) as AutonomicMode[]).map((key) => (
+              {(Object.keys(autonomicModes) as AutonomicMode[]).map((key) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => {
                     setMode(key);
-                    setSympDrive(AUTONOMIC_MODES[key].symp);
-                    setVagalBrake(AUTONOMIC_MODES[key].vagal);
+                    setSympDrive(autonomicModes[key].symp);
+                    setVagalBrake(autonomicModes[key].vagal);
                   }}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                     mode === key
@@ -452,7 +557,7 @@ export const AutonomicVagal3DScene: React.FC = () => {
                       : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
                 >
-                  {AUTONOMIC_MODES[key].label}
+                  {autonomicModes[key].label}
                 </button>
               ))}
             </div>
@@ -460,7 +565,7 @@ export const AutonomicVagal3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Simüle Sempatik (%{sympDrive})
+                  {isEn ? `Simulated Sympathetic (${sympDrive}%)` : `Simüle Sempatik (%${sympDrive})`}
                 </span>
                 <input
                   type="range"
@@ -473,7 +578,7 @@ export const AutonomicVagal3DScene: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Simüle Vagal Fren (%{vagalBrake})
+                  {isEn ? `Simulated Vagal Brake (${vagalBrake}%)` : `Simüle Vagal Fren (%${vagalBrake})`}
                 </span>
                 <input
                   type="range"

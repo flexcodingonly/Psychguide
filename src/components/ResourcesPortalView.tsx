@@ -8,6 +8,7 @@ import {
   Layers
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
+import { useLanguage } from '../i18n/LanguageContext';
 import heroWarmStudy from '../assets/images/hero_warm_study_1794669477320.jpg';
 import cardOpenBook from '../assets/images/card_open_book_1794669478620.jpg';
 
@@ -20,6 +21,7 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
   onNavigatePortal,
   onSearchWithQuery
 }) => {
+  const { isEn } = useLanguage();
   const [searchInput, setSearchInput] = useState('');
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -37,7 +39,7 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
         >
           <img
             src={heroWarmStudy}
-            alt="Klinik kaynaklar kitaplık arka planı"
+            alt={isEn ? 'Clinical resources study backdrop' : 'Klinik kaynaklar kitaplık arka planı'}
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center opacity-90"
           />
@@ -47,13 +49,15 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
         <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-10 sm:py-12 max-w-2xl space-y-5">
           <div className="space-y-2.5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              PROFESYONEL KAYNAK MERKEZİ
+              {isEn ? 'PROFESSIONAL RESOURCE CENTER' : 'PROFESYONEL KAYNAK MERKEZİ'}
             </span>
             <h1 className="font-serif font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.15] text-[#0F1C2E]">
-              Klinik Kaynaklar
+              {isEn ? 'Clinical Resources' : 'Klinik Kaynaklar'}
             </h1>
             <p className="text-sm sm:text-base text-[#3B4E5C] leading-relaxed">
-              Güncel, güvenilir ve pratik kaynaklarla psikiyatri pratiğinizi destekleyen seçilmiş içerikler.
+              {isEn
+                ? 'Curated, current, and practical clinical tools supporting psychiatric evaluation and evidence-based care.'
+                : 'Güncel, güvenilir ve pratik kaynaklarla psikiyatri pratiğinizi destekleyen seçilmiş içerikler.'}
             </p>
           </div>
 
@@ -66,28 +70,34 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Kaynaklarda ara (örn. BDT, sertralin, depresyon kılavuzu)..."
+              placeholder={
+                isEn
+                  ? 'Search resources (e.g. CBT, sertraline, depression guideline)...'
+                  : 'Kaynaklarda ara (örn. BDT, sertralin, depresyon kılavuzu)...'
+              }
               className="flex-1 min-h-[40px] bg-transparent px-3 py-1.5 text-sm text-[#0F1C2E] placeholder-[#687887] focus:outline-none min-w-0"
             />
             <button
               type="submit"
               className="min-h-[40px] px-5 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-sm font-medium rounded-lg transition-colors cursor-pointer shrink-0"
             >
-              Ara
+              {isEn ? 'Search' : 'Ara'}
             </button>
           </form>
         </div>
       </section>
 
-      {/* 2. HIZLI ERİŞİM STRIP */}
+      {/* 2. QUICK ACCESS STRIP */}
       <section>
         <div className="bg-white border border-[#D5DEE7] rounded-2xl px-5 sm:px-7 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="lg:max-w-[210px] shrink-0 lg:border-r lg:border-[#D5DEE7] lg:pr-6 space-y-1">
             <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-              Hızlı Erişim
+              {isEn ? 'Quick Access' : 'Hızlı Erişim'}
             </h2>
             <p className="text-xs text-[#4E616E] leading-relaxed">
-              Klinik pratikte en çok ihtiyaç duyulan kaynaklara hızlıca ulaşın.
+              {isEn
+                ? 'Jump directly to the most frequently consulted point-of-care references.'
+                : 'Klinik pratikte en çok ihtiyaç duyulan kaynaklara hızlıca ulaşın.'}
             </p>
           </div>
 
@@ -98,7 +108,9 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
               className="min-h-[44px] px-3 py-2.5 rounded-xl hover:bg-[#E9EEF3] text-left flex items-center gap-2.5 transition-colors cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4 text-[#1B2A41] shrink-0" />
-              <span className="text-sm font-medium text-[#0F1C2E]">Tanı Ölçekleri</span>
+              <span className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'Diagnostic Scales' : 'Tanı Ölçekleri'}
+              </span>
             </button>
 
             <button
@@ -107,7 +119,9 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
               className="min-h-[44px] px-3 py-2.5 rounded-xl hover:bg-[#E9EEF3] text-left flex items-center gap-2.5 transition-colors cursor-pointer"
             >
               <Pill className="w-4 h-4 text-[#1B2A41] shrink-0" />
-              <span className="text-sm font-medium text-[#0F1C2E]">İlaç Bilgileri</span>
+              <span className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'Medication Guides' : 'İlaç Bilgileri'}
+              </span>
             </button>
 
             <button
@@ -116,7 +130,9 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
               className="min-h-[44px] px-3 py-2.5 rounded-xl hover:bg-[#E9EEF3] text-left flex items-center gap-2.5 transition-colors cursor-pointer"
             >
               <BookOpen className="w-4 h-4 text-[#1B2A41] shrink-0" />
-              <span className="text-sm font-medium text-[#0F1C2E]">Klinik Kılavuzlar</span>
+              <span className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'Clinical Guidelines' : 'Klinik Kılavuzlar'}
+              </span>
             </button>
 
             <button
@@ -125,7 +141,9 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
               className="min-h-[44px] px-3 py-2.5 rounded-xl hover:bg-[#E9EEF3] text-left flex items-center gap-2.5 transition-colors cursor-pointer"
             >
               <Layers className="w-4 h-4 text-[#1B2A41] shrink-0" />
-              <span className="text-sm font-medium text-[#0F1C2E]">Terapötik Yaklaşımlar</span>
+              <span className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'Therapy Modalities' : 'Terapötik Yaklaşımlar'}
+              </span>
             </button>
           </div>
         </div>
@@ -134,17 +152,19 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
       {/* 3. TWO-COLUMN DIRECTORY CARDS */}
       <section>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Left: TANI VE DEĞERLENDİRME */}
+          {/* Left: DIAGNOSIS & ASSESSMENT */}
           <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-5">
             <div className="space-y-2">
               <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-                TANI VE DEĞERLENDİRME
+                {isEn ? 'DIAGNOSIS & ASSESSMENT' : 'TANI VE DEĞERLENDİRME'}
               </span>
               <h3 className="font-serif font-semibold text-2xl text-[#0F1C2E]">
-                Tanı ve Değerlendirme
+                {isEn ? 'Diagnosis & Assessment' : 'Tanı ve Değerlendirme'}
               </h3>
               <p className="text-sm text-[#3B4E5C] leading-relaxed">
-                Tanı koyma, belirti şiddetini ölçme ve klinik izlemi destekleyen geçerli araçlar.
+                {isEn
+                  ? 'Validated tools supporting diagnostic framing, symptom severity scoring, and longitudinal monitoring.'
+                  : 'Tanı koyma, belirti şiddetini ölçme ve klinik izlemi destekleyen geçerli araçlar.'}
               </p>
             </div>
 
@@ -154,7 +174,11 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
                 onClick={() => onNavigatePortal('professional', 'scales')}
                 className="w-full min-h-[44px] py-3.5 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
               >
-                <span>Tanı Ölçekleri ve Klinik Değerlendirme Araçları</span>
+                <span>
+                  {isEn
+                    ? 'Diagnostic Scales & Clinical Assessment Instruments'
+                    : 'Tanı Ölçekleri ve Klinik Değerlendirme Araçları'}
+                </span>
                 <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
               </button>
 
@@ -163,7 +187,11 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
                 onClick={() => onNavigatePortal('professional', 'assessment')}
                 className="w-full min-h-[44px] py-3.5 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
               >
-                <span>Bilişsel ve Nöropsikolojik Testler (MSE &amp; Tarama)</span>
+                <span>
+                  {isEn
+                    ? 'Cognitive & Neuropsychiatric Screening (MSE & Workup)'
+                    : 'Bilişsel ve Nöropsikolojik Testler (MSE & Tarama)'}
+                </span>
                 <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
               </button>
 
@@ -172,23 +200,29 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
                 onClick={() => onNavigatePortal('professional', 'emergency')}
                 className="w-full min-h-[44px] py-3.5 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
               >
-                <span>Risk Değerlendirme ve Acil Kriz Araçları</span>
+                <span>
+                  {isEn
+                    ? 'Risk Assessment & Emergency Crisis Protocols'
+                    : 'Risk Değerlendirme ve Acil Kriz Araçları'}
+                </span>
                 <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
               </button>
             </div>
           </div>
 
-          {/* Right: İLAÇLAR VE GÜVENLİLİK */}
+          {/* Right: MEDICATIONS & SAFETY */}
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-5">
             <div className="space-y-2">
               <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-                İLAÇLAR VE GÜVENLİLİK
+                {isEn ? 'MEDICATIONS & SAFETY' : 'İLAÇLAR VE GÜVENLİLİK'}
               </span>
               <h3 className="font-serif font-semibold text-2xl text-[#0F1C2E]">
-                İlaçlar ve Güvenlilik
+                {isEn ? 'Medications & Safety' : 'İlaçlar ve Güvenlilik'}
               </h3>
               <p className="text-sm text-[#3B4E5C] leading-relaxed">
-                Psikotrop ilaçlara ilişkin güncel, güvenilir ve pratik klinik bilgiler.
+                {isEn
+                  ? 'Current, reliable, and actionable pharmacology references for psychotropic medications.'
+                  : 'Psikotrop ilaçlara ilişkin güncel, güvenilir ve pratik klinik bilgiler.'}
               </p>
             </div>
 
@@ -198,7 +232,11 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
                 onClick={() => onNavigatePortal('professional', 'treatments')}
                 className="w-full min-h-[44px] py-3.5 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
               >
-                <span>Psikiyatri İlaçları Bilgi Rehberi &amp; Monograflar</span>
+                <span>
+                  {isEn
+                    ? 'Psychotropic Medication Reference & Monographs'
+                    : 'Psikiyatri İlaçları Bilgi Rehberi & Monograflar'}
+                </span>
                 <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
               </button>
 
@@ -207,7 +245,11 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
                 onClick={() => onNavigatePortal('professional', 'tables')}
                 className="w-full min-h-[44px] py-3.5 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
               >
-                <span>İlaç Etkileşimleri, CYP450 ve Kontrendikasyonlar</span>
+                <span>
+                  {isEn
+                    ? 'Drug Interactions, CYP450 & Contraindications'
+                    : 'İlaç Etkileşimleri, CYP450 ve Kontrendikasyonlar'}
+                </span>
                 <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
               </button>
 
@@ -217,9 +259,11 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
                 className="w-full min-h-[44px] py-3.5 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
               >
                 <div>
-                  <div>Özel Durumlarda İlaç Kullanımı</div>
+                  <div>{isEn ? 'Prescribing in Special Populations' : 'Özel Durumlarda İlaç Kullanımı'}</div>
                   <div className="text-xs font-normal text-[#566A77] mt-0.5">
-                    (gebelik, emzirme, ileri yaş, böbrek/karaciğer komorbidite)
+                    {isEn
+                      ? '(pregnancy, lactation, older adults, renal/hepatic comorbidity)'
+                      : '(gebelik, emzirme, ileri yaş, böbrek/karaciğer komorbidite)'}
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
@@ -229,15 +273,17 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
         </div>
       </section>
 
-      {/* 4. BOTTOM KILAVUZLAR BANNER */}
+      {/* 4. BOTTOM GUIDELINES BANNER */}
       <section>
         <div className="relative overflow-hidden bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center gap-6">
           <div className="lg:w-[240px] shrink-0 space-y-2 lg:border-r lg:border-[#D5DEE7] lg:pr-6">
             <h3 className="font-serif font-semibold text-2xl text-[#0F1C2E]">
-              Kılavuzlar
+              {isEn ? 'Guidelines' : 'Kılavuzlar'}
             </h3>
             <p className="text-xs sm:text-sm text-[#4E616E] leading-relaxed">
-              Tanı, tedavi ve izlem süreçlerinde klinisyenlere yol gösteren güncel kılavuzlar.
+              {isEn
+                ? 'Current evidence-based clinical practice guidelines informing diagnosis, treatment, and follow-up.'
+                : 'Tanı, tedavi ve izlem süreçlerinde klinisyenlere yol gösteren güncel kılavuzlar.'}
             </p>
           </div>
 
@@ -247,7 +293,11 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
               onClick={() => onNavigatePortal('professional', 'references')}
               className="w-full min-h-[44px] py-3 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
             >
-              <span>Ulusal Psikiyatri Uygulama Kılavuzları (TPD)</span>
+              <span>
+                {isEn
+                  ? 'National Psychiatric Practice Guidelines (TPD)'
+                  : 'Ulusal Psikiyatri Uygulama Kılavuzları (TPD)'}
+              </span>
               <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
             </button>
 
@@ -257,7 +307,7 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
               className="w-full min-h-[44px] py-3 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
             >
               <span>
-                Uluslararası Klinik Kılavuzlar{' '}
+                {isEn ? 'International Clinical Guidelines ' : 'Uluslararası Klinik Kılavuzlar '}
                 <span className="font-normal text-[#566A77]">(APA, NICE, CANMAT, Maudsley)</span>
               </span>
               <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
@@ -268,7 +318,11 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
               onClick={() => onNavigatePortal('professional', 'disorders')}
               className="w-full min-h-[44px] py-3 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#0F1C2E] hover:text-[#1B2A41] transition-colors cursor-pointer"
             >
-              <span>Tanı Kriterleri ve Klinik Ana Mesajlar</span>
+              <span>
+                {isEn
+                  ? 'Diagnostic Criteria & Core Clinical Takeaways'
+                  : 'Tanı Kriterleri ve Klinik Ana Mesajlar'}
+              </span>
               <ChevronRight className="w-4 h-4 text-[#AAB7C4] shrink-0" />
             </button>
           </div>
@@ -279,7 +333,7 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
           >
             <img
               src={cardOpenBook}
-              alt="Klinik referans kitabı"
+              alt={isEn ? 'Clinical reference textbook' : 'Klinik referans kitabı'}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center opacity-90"
             />

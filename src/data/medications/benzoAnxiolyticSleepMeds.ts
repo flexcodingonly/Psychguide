@@ -190,7 +190,7 @@ export const BENZO_ANXIOLYTIC_SLEEP_MEDS: Medication[] = [
     pregnancyLactation: 'Gebelikte insan verisi sınırlı (tercih edilen ilk sıra genellikle sertralin/BDT’dir); laktasyonda veri yetersizdir.',
     clinicalPearls: [
       'LÜZUM HALİNDE (PRN) ÇALIŞMAZ ve PANİK ATAKTA ETKİLİ DEĞİLDİR! Etkisi SSRI’lar gibi 2–4 hafta düzenli kullanımda başlar.',
-      'Benzodiazepinlerden farklı olarak bağımlılık yapmaz, kas gevşetici/antikonvülzan değildir ve BZD yoksunluğunu önlemez.'
+      'Benzodiazepinlerden farklı olarak tipik madde bağımlılığı örüntüsü oluşturmaz, kas gevşetici/antikonvülzan değildir ve BZD yoksunluğunu önlemez.'
     ],
     formulationsTR: 'Türkiye ruhsat/aktif ticari tedarik durumu dönemsel değişebildiğinden TİTCK üzerinden kontrol edilmelidir.',
     regulatoryNotes: 'FDA onaylı non-BZD anksiyolitik; SSRI/SNRI toleransı olmayan veya bağımlılık öyküsü bulunan YAB hastalarında yararlı seçenektir.',
@@ -236,7 +236,7 @@ export const BENZO_ANXIOLYTIC_SLEEP_MEDS: Medication[] = [
     halfLife: '14–25 saat (ana metaboliti setirizindir)',
     metabolismEnzymes: ['Karaciğer alkol dehidrogenaz / CYP3A4–2D6 katkısı'],
     receptorProfile: [
-      { target: 'Histamin H1 Antagonisti', affinity: 'Son Derece Yüksek', clinicalEffect: 'Güçlü sedasyon ve hızlı anksiyoliz (bağımlılık yapmaz)' },
+      { target: 'Histamin H1 Antagonisti', affinity: 'Son Derece Yüksek', clinicalEffect: 'Güçlü sedasyon ve hızlı anksiyoliz (tipik bağımlılık potansiyeli taşımaz; antikolinerjik etki izlenir)' },
       { target: 'Muskarinik M1 & hERG K+ Kanalı', affinity: 'Orta', clinicalEffect: 'Antikolinerjik ağız kuruluğu ve yüksek dozda QTc uzaması!' }
     ],
     commonSideEffects: ['Gündüz sersemliği ve sedasyon', 'Ağız kuruluğu', 'QTc uzaması (doza bağlı!)', 'Yaşlılarda deliryum ve idrar retansiyonu (Beers kriteri)'],

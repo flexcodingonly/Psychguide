@@ -26,6 +26,7 @@ import { NeuropsychCalculators } from './NeuropsychCalculators';
 import { DrugInteractionChecker } from './DrugInteractionChecker';
 import { PsychotropicSwitchSimulator } from './PsychotropicSwitchSimulator';
 import { ClinicalCaseSimulator } from './ClinicalCaseSimulator';
+import { useLanguage } from '../i18n/LanguageContext';
 
 type ToolCluster =
   | 'calculators'
@@ -51,6 +52,7 @@ interface ClinicalTablesViewProps {
 }
 
 export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requestedTool }) => {
+  const { isEn } = useLanguage();
   const [activeCluster, setActiveCluster] = useState<ToolCluster>('calculators');
   const [activeTool, setActiveTool] = useState<ToolId>('calculators');
   const [requestedCalc, setRequestedCalc] = useState<string | undefined>(undefined);
@@ -85,52 +87,112 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
   }[] = [
     {
       id: 'calculators',
-      name: 'Hesaplayıcılar & EKG',
-      description: 'QTc, CrCl, Lityum ve metabolik indeks hesaplama araçları',
+      name: isEn ? 'Calculators & ECG' : 'Hesaplayıcılar & EKG',
+      description: isEn
+        ? 'QTc, CrCl, Lithium level, and metabolic index clinical calculators'
+        : 'QTc, CrCl, Lityum ve metabolik indeks hesaplama araçları',
       icon: <Calculator className="w-4 h-4" />,
       tools: [
-        { id: 'calculators', name: 'Klinik Hesaplayıcılar', desc: 'QTc, CrCl, Lityum düzeyi, VKİ ve alkol riski', icon: <Calculator className="w-3.5 h-3.5" /> },
-        { id: 'qtc', name: 'EKG QTc Risk Tablosu', desc: 'Psikotrop ilaçların QTc uzatma risk dereceleri', icon: <Heart className="w-3.5 h-3.5 text-[#a63a35]" /> }
+        {
+          id: 'calculators',
+          name: isEn ? 'Clinical Calculators' : 'Klinik Hesaplayıcılar',
+          desc: isEn ? 'QTc, CrCl, Lithium level, BMI & alcohol risk' : 'QTc, CrCl, Lityum düzeyi, VKİ ve alkol riski',
+          icon: <Calculator className="w-3.5 h-3.5" />
+        },
+        {
+          id: 'qtc',
+          name: isEn ? 'ECG QTc Risk Table' : 'EKG QTc Risk Tablosu',
+          desc: isEn ? 'QTc prolongation risk tiers across psychotropics' : 'Psikotrop ilaçların QTc uzatma risk dereceleri',
+          icon: <Heart className="w-3.5 h-3.5 text-[#a63a35]" />
+        }
       ]
     },
     {
       id: 'interactions',
-      name: 'İlaç Etkileşimi & CYP',
-      description: 'İlaç-ilaç, besin etkileşim radarı ve CYP450 enzim matrisi',
+      name: isEn ? 'Drug Interactions & CYP' : 'İlaç Etkileşimi & CYP',
+      description: isEn
+        ? 'Drug-drug, food interaction radar and CYP450 enzyme matrix'
+        : 'İlaç-ilaç, besin etkileşim radarı ve CYP450 enzim matrisi',
       icon: <Zap className="w-4 h-4" />,
       tools: [
-        { id: 'interactions', name: 'İlaç Etkileşim Radarı', desc: 'İlaç-ilaç ve besin etkileşim riskleri', icon: <Zap className="w-3.5 h-3.5" /> },
-        { id: 'cyp', name: 'CYP450 Enzim Matrisi', desc: 'İnhibitör, indükleyici ve substrat haritası', icon: <Dna className="w-3.5 h-3.5" /> }
+        {
+          id: 'interactions',
+          name: isEn ? 'Drug Interaction Radar' : 'İlaç Etkileşim Radarı',
+          desc: isEn ? 'Drug-drug and food interaction risks' : 'İlaç-ilaç ve besin etkileşim riskleri',
+          icon: <Zap className="w-3.5 h-3.5" />
+        },
+        {
+          id: 'cyp',
+          name: isEn ? 'CYP450 Enzyme Matrix' : 'CYP450 Enzim Matrisi',
+          desc: isEn ? 'Inhibitor, inducer, and substrate map' : 'İnhibitör, indükleyici ve substrat haritası',
+          icon: <Dna className="w-3.5 h-3.5" />
+        }
       ]
     },
     {
       id: 'treatments',
-      name: 'Tedavi & Değiştirme',
-      description: 'Antipsikotik geçiş (CPZ eşdeğerliği) ve benzodiazepin kesimi',
+      name: isEn ? 'Switching & Tapering' : 'Tedavi & Değiştirme',
+      description: isEn
+        ? 'Antipsychotic switching (CPZ equivalence) and benzodiazepine tapering'
+        : 'Antipsikotik geçiş (CPZ eşdeğerliği) ve benzodiazepin kesimi',
       icon: <Repeat className="w-4 h-4" />,
       tools: [
-        { id: 'switching', name: 'İlaç Değiştirme & CPZ', desc: 'Antipsikotik eşdeğer doz ve çapraz titrasyon', icon: <Repeat className="w-3.5 h-3.5" /> },
-        { id: 'benzo', name: 'Benzodiazepin Eşdeğerlik', desc: 'Diazepam eşdeğerliği ve Ashton kademeli kesim', icon: <Clock className="w-3.5 h-3.5" /> }
+        {
+          id: 'switching',
+          name: isEn ? 'Medication Switching & CPZ' : 'İlaç Değiştirme & CPZ',
+          desc: isEn ? 'Antipsychotic dose equivalents and cross-titration' : 'Antipsikotik eşdeğer doz ve çapraz titrasyon',
+          icon: <Repeat className="w-3.5 h-3.5" />
+        },
+        {
+          id: 'benzo',
+          name: isEn ? 'Benzodiazepine Equivalence' : 'Benzodiazepin Eşdeğerlik',
+          desc: isEn ? 'Diazepam equivalents and Ashton tapering principles' : 'Diazepam eşdeğerliği ve Ashton kademeli kesim',
+          icon: <Clock className="w-3.5 h-3.5" />
+        }
       ]
     },
     {
       id: 'assessment',
-      name: 'Klinik Değerlendirme',
-      description: 'İnteraktif klinik vaka simülatörü ve kognitif testler',
+      name: isEn ? 'Clinical Evaluation' : 'Klinik Değerlendirme',
+      description: isEn
+        ? 'Interactive clinical case simulator and cognitive neuropsych tools'
+        : 'İnteraktif klinik vaka simülatörü ve kognitif testler',
       icon: <Award className="w-4 h-4" />,
       tools: [
-        { id: 'cases', name: 'Klinik Vaka Simülatörü', desc: 'Gerçekçi senaryolar ve interaktif kararlar', icon: <Award className="w-3.5 h-3.5" /> },
-        { id: 'neuropsych', name: 'Nöropsikiyatri & Kognitif', desc: 'ACB bilişsel yük, MMSE/MoCA pratik araçları', icon: <Brain className="w-3.5 h-3.5" /> }
+        {
+          id: 'cases',
+          name: isEn ? 'Clinical Case Simulator' : 'Klinik Vaka Simülatörü',
+          desc: isEn ? 'Realistic clinical vignettes and decision prompts' : 'Gerçekçi senaryolar ve interaktif kararlar',
+          icon: <Award className="w-3.5 h-3.5" />
+        },
+        {
+          id: 'neuropsych',
+          name: isEn ? 'Neuropsychiatry & Cognitive' : 'Nöropsikiyatri & Kognitif',
+          desc: isEn ? 'Clozapine ANC, ACB load, Hunter/NMS, AIMS & MoCA' : 'ACB bilişsel yük, MMSE/MoCA pratik araçları',
+          icon: <Brain className="w-3.5 h-3.5" />
+        }
       ]
     },
     {
       id: 'monitoring',
-      name: 'İzlem & Özel Durumlar',
-      description: 'Renal/hepatik dozaj ayarlamaları ve metabolik takip protokolü',
+      name: isEn ? 'Monitoring & Organ Dosing' : 'İzlem & Özel Durumlar',
+      description: isEn
+        ? 'Renal/hepatic dosing adjustments and metabolic monitoring schedule'
+        : 'Renal/hepatik dozaj ayarlamaları ve metabolik takip protokolü',
       icon: <Activity className="w-4 h-4" />,
       tools: [
-        { id: 'renal_hepatic', name: 'Renal & Hepatik Doz', desc: 'Böbrek ve karaciğer yetmezliğinde dozaj kuralları', icon: <Droplets className="w-3.5 h-3.5" /> },
-        { id: 'monitoring', name: 'Metabolik İzlem Protokolü', desc: 'Açlık şekeri, lipitler, kilo ve EKG kontrol takvimi', icon: <Activity className="w-3.5 h-3.5" /> }
+        {
+          id: 'renal_hepatic',
+          name: isEn ? 'Renal & Hepatic Dosing' : 'Renal & Hepatik Doz',
+          desc: isEn ? 'Dosing rules in kidney and liver impairment' : 'Böbrek ve karaciğer yetmezliğinde dozaj kuralları',
+          icon: <Droplets className="w-3.5 h-3.5" />
+        },
+        {
+          id: 'monitoring',
+          name: isEn ? 'Metabolic Monitoring' : 'Metabolik İzlem Protokolü',
+          desc: isEn ? 'Fasting glucose, lipids, weight, and ECG schedule' : 'Açlık şekeri, lipitler, kilo ve EKG kontrol takvimi',
+          icon: <Activity className="w-3.5 h-3.5" />
+        }
       ]
     }
   ];
@@ -228,10 +290,14 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
               <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                Psikotrop İlaçlarda QTc Uzaması ve Torsades de Pointes (TdP) Risk Tablosu
+                {isEn
+                  ? 'Psychotropic QTc Prolongation & Torsades de Pointes (TdP) Risk Table'
+                  : 'Psikotrop İlaçlarda QTc Uzaması ve Torsades de Pointes (TdP) Risk Tablosu'}
               </h3>
               <p className="text-sm text-[#4E616E] mt-1">
-                CredibleMeds ve uluslararası kardiyotoksisite konsensüs verilerine göre sınıflandırılmış psikotrop risk haritası.
+                {isEn
+                  ? 'Psychotropic cardiac risk stratification aligned with CredibleMeds and international cardiotoxicity consensus data.'
+                  : 'CredibleMeds ve uluslararası kardiyotoksisite konsensüs verilerine göre sınıflandırılmış psikotrop risk haritası.'}
               </p>
             </div>
 
@@ -239,10 +305,10 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
               <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
                 <thead>
                   <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono uppercase text-[#1B2A41]">
-                    <th className="py-3 px-4">İlaç &amp; Sınıf</th>
-                    <th className="py-3 px-4">CredibleMeds Kategorisi</th>
-                    <th className="py-3 px-4">Ortalama QTc Artışı</th>
-                    <th className="py-3 px-4">Klinik Yönetim / Öneri</th>
+                    <th className="py-3 px-4">{isEn ? 'Medication & Class' : 'İlaç & Sınıf'}</th>
+                    <th className="py-3 px-4">{isEn ? 'CredibleMeds Tier' : 'CredibleMeds Kategorisi'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Mean QTc Increase' : 'Ortalama QTc Artışı'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Clinical Management' : 'Klinik Yönetim / Öneri'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7]">
@@ -276,10 +342,14 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
               <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                Sitokrom P450 (CYP450) İlaç Etkileşim Matrisi
+                {isEn
+                  ? 'Cytochrome P450 (CYP450) Drug Interaction Matrix'
+                  : 'Sitokrom P450 (CYP450) İlaç Etkileşim Matrisi'}
               </h3>
               <p className="text-sm text-[#4E616E] mt-1">
-                CYP1A2, CYP2D6, CYP3A4 ve CYP2C19 enzimlerinin inhibitör, indükleyici ve substrat haritası.
+                {isEn
+                  ? 'Reference map of strong inhibitors, inducers, and major substrates across CYP1A2, CYP2D6, CYP3A4, and CYP2C19.'
+                  : 'CYP1A2, CYP2D6, CYP3A4 ve CYP2C19 enzimlerinin inhibitör, indükleyici ve substrat haritası.'}
               </p>
             </div>
 
@@ -288,20 +358,28 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
                 <div key={idx} className="p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-3">
                   <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2.5">
                     <span className="font-mono font-bold text-base text-[#1B2A41]">{cyp.enzyme}</span>
-                    <span className="text-[11px] text-[#566A77] font-mono">Enzim Profili</span>
+                    <span className="text-[11px] text-[#566A77] font-mono">
+                      {isEn ? 'Enzyme Profile' : 'Enzim Profili'}
+                    </span>
                   </div>
 
                   <div className="space-y-2 text-xs sm:text-[13px] leading-relaxed">
                     <div>
-                      <strong className="text-[#8c2d29] text-[11px] font-mono uppercase">Güçlü İnhibitörler: </strong>
+                      <strong className="text-[#8c2d29] text-[11px] font-mono uppercase">
+                        {isEn ? 'Strong Inhibitors: ' : 'Güçlü İnhibitörler: '}
+                      </strong>
                       <span className="text-[#0F1C2E]">{cyp.strongInhibitors.join(', ')}</span>
                     </div>
                     <div>
-                      <strong className="text-[#724e10] text-[11px] font-mono uppercase">İndükleyiciler: </strong>
+                      <strong className="text-[#724e10] text-[11px] font-mono uppercase">
+                        {isEn ? 'Inducers: ' : 'İndükleyiciler: '}
+                      </strong>
                       <span className="text-[#0F1C2E]">{cyp.strongInducers.join(', ')}</span>
                     </div>
                     <div>
-                      <strong className="text-[#1B2A41] text-[11px] font-mono uppercase">Önemli Substratlar: </strong>
+                      <strong className="text-[#1B2A41] text-[11px] font-mono uppercase">
+                        {isEn ? 'Major Substrates: ' : 'Önemli Substratlar: '}
+                      </strong>
                       <span className="text-[#0F1C2E]">{cyp.majorSubstrates.join(', ')}</span>
                     </div>
                     <div className="pt-2 border-t border-[#D5DEE7] text-xs text-[#4E616E]">
@@ -319,10 +397,14 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
               <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                Böbrek ve Karaciğer Yetmezliğinde Psikotrop Doz Ayarlamaları
+                {isEn
+                  ? 'Psychotropic Dosing Adjustments in Renal & Hepatic Impairment'
+                  : 'Böbrek ve Karaciğer Yetmezliğinde Psikotrop Doz Ayarlamaları'}
               </h3>
               <p className="text-sm text-[#4E616E] mt-1">
-                GFR / CrCl eşiklerine göre doz azaltımı, hemodiyaliz geçirgenliği ve Child-Pugh hepatik kuralları.
+                {isEn
+                  ? 'GFR / CrCl-based dose reductions, hemodialysis dialyzability, and Child-Pugh hepatic rules.'
+                  : 'GFR / CrCl eşiklerine göre doz azaltımı, hemodiyaliz geçirgenliği ve Child-Pugh hepatik kuralları.'}
               </p>
             </div>
 
@@ -330,10 +412,10 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
               <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
                 <thead>
                   <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono uppercase text-[#1B2A41]">
-                    <th className="py-3 px-4">İlaç &amp; Sınıf</th>
-                    <th className="py-3 px-4">Renal Doz Ayarı</th>
-                    <th className="py-3 px-4">Hepatik Doz Ayarı</th>
-                    <th className="py-3 px-4">Kritik Klinik Kural</th>
+                    <th className="py-3 px-4">{isEn ? 'Medication & Class' : 'İlaç & Sınıf'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Renal Adjustment' : 'Renal Doz Ayarı'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Hepatic Adjustment' : 'Hepatik Doz Ayarı'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Key Clinical Rule' : 'Kritik Klinik Kural'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7]">
@@ -359,10 +441,14 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
               <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                Benzodiazepin Eşdeğerlikleri ve Ashton Protokolü
+                {isEn
+                  ? 'Benzodiazepine Equivalents & Ashton Tapering Reference'
+                  : 'Benzodiazepin Eşdeğerlikleri ve Ashton Protokolü'}
               </h3>
               <p className="text-sm text-[#4E616E] mt-1">
-                Diazepam 10 mg eşdeğeri, etki süreleri ve güvenli kademeli kesim ilkeleri.
+                {isEn
+                  ? 'Approximate diazepam 10 mg oral equivalents, elimination half-lives, and gradual tapering principles.'
+                  : 'Diazepam 10 mg eşdeğeri, etki süreleri ve güvenli kademeli kesim ilkeleri.'}
               </p>
             </div>
 
@@ -370,11 +456,11 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
               <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
                 <thead>
                   <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono uppercase text-[#1B2A41]">
-                    <th className="py-3 px-4">Molekül &amp; İsim</th>
-                    <th className="py-3 px-4">Eşdeğer Doz (Diazepam 10 mg)</th>
-                    <th className="py-3 px-4">Yarı Ömür (t1/2)</th>
-                    <th className="py-3 px-4">Başlangıç Hızı</th>
-                    <th className="py-3 px-4">Klinik Kullanım &amp; Profil</th>
+                    <th className="py-3 px-4">{isEn ? 'Molecule' : 'Molekül & İsim'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Equivalent Dose (Diazepam 10 mg)' : 'Eşdeğer Doz (Diazepam 10 mg)'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Half-Life (t1/2)' : 'Yarı Ömür (t1/2)'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Onset' : 'Başlangıç Hızı'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Clinical Use & Profile' : 'Klinik Kullanım & Profil'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7]">
@@ -398,10 +484,14 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="border-b border-[#D5DEE7] pb-4">
               <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                {METABOLIC_MONITORING_PROTOCOL.title}
+                {isEn
+                  ? 'Second-Generation Antipsychotic Metabolic Monitoring Schedule'
+                  : METABOLIC_MONITORING_PROTOCOL.title}
               </h3>
               <p className="text-sm text-[#4E616E] mt-1">
-                {METABOLIC_MONITORING_PROTOCOL.description}
+                {isEn
+                  ? 'Baseline, week 4, week 8, week 12, and annual monitoring intervals for cardiometabolic safety.'
+                  : METABOLIC_MONITORING_PROTOCOL.description}
               </p>
             </div>
 
@@ -409,12 +499,12 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
               <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
                 <thead>
                   <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono uppercase text-[#1B2A41]">
-                    <th className="py-3 px-4">Parametre</th>
-                    <th className="py-3 px-4">Başlangıçta</th>
-                    <th className="py-3 px-4">4. Hafta</th>
-                    <th className="py-3 px-4">8. Hafta</th>
-                    <th className="py-3 px-4">12. Hafta</th>
-                    <th className="py-3 px-4">Yıllık İzlem</th>
+                    <th className="py-3 px-4">{isEn ? 'Parameter' : 'Parametre'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Baseline' : 'Başlangıçta'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Week 4' : '4. Hafta'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Week 8' : '8. Hafta'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Week 12' : '12. Hafta'}</th>
+                    <th className="py-3 px-4">{isEn ? 'Annual' : 'Yıllık İzlem'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D5DEE7]">
@@ -436,7 +526,12 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
       </div>
       {/* Section 18 Clinical Tables Safety Disclaimer */}
       <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-4 text-xs text-[#4E616E] leading-relaxed">
-        <strong className="text-[#1B2A41] font-semibold">Klinik Kullanım &amp; Kısıtlılık Notu:</strong> Bu sayfadaki eşdeğerlik oranları, QTc kategorileri, CYP450 etkileşim matrisi ve renal/hepatik doz kuralları genel klinik referanstır. Benzodiazepin ve antipsikotik dönüşüm oranları literatür yöntemlerine göre değişebilir ve çapraz tolerans tam değildir. Reçeteleme ve doz değişikliği öncesinde güncel TİTCK KÜB/KT metinleri ve hasta özelinde laboratuvar/EKG bulguları hekim tarafından doğrulanmalıdır.
+        <strong className="text-[#1B2A41] font-semibold">
+          {isEn ? 'Clinical Use & Limitation Notice:' : 'Klinik Kullanım & Kısıtlılık Notu:'}
+        </strong>{' '}
+        {isEn
+          ? 'Equivalency ratios, QTc tiers, CYP450 matrices, and renal/hepatic dosing rules on this page are educational reference guides. Benzodiazepine and antipsychotic conversion ratios vary by method and cross-tolerance is incomplete. Always verify current prescribing information (SmPC/FDA/TITCK) and patient-specific labs/ECG prior to prescribing or modifying therapy.'
+          : 'Bu sayfadaki eşdeğerlik oranları, QTc kategorileri, CYP450 etkileşim matrisi ve renal/hepatik doz kuralları genel klinik referanstır. Benzodiazepin ve antipsikotik dönüşüm oranları literatür yöntemlerine göre değişebilir ve çapraz tolerans tam değildir. Reçeteleme ve doz değişikliği öncesinde güncel TİTCK KÜB/KT metinleri ve hasta özelinde laboratuvar/EKG bulguları hekim tarafından doğrulanmalıdır.'}
       </div>
     </div>
   );

@@ -19,6 +19,8 @@ import { Medication } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { GeometricDiamondCornerOrnament, MedicalDiamondCluster } from './MedicalThemeDecorations';
 import { MedicationClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
+import { useLanguage } from '../i18n/LanguageContext';
+import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContentMap';
 
 interface MedicationsViewProps {
   selectedMedicationId?: string;
@@ -31,12 +33,22 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
   bookmarkedIds = [],
   onToggleBookmark = (_id: string, _type?: string) => {}
 }) => {
+  const { isEn } = useLanguage();
   const [activeMedId, setActiveMedId] = useState<string>(
     selectedMedicationId || MEDICATIONS_DATA[0]?.id || ''
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedClass, setSelectedClass] = useState<string>('Tümü');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const getMedName = (m: Medication) =>
+    isEn ? (ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName) : m.genericName;
+
+  const getDrugClassLabel = (cls: string) => {
+    if (!isEn) return cls;
+    if (cls === 'Tümü') return 'All';
+    return ENGLISH_DRUG_CLASS[cls] || cls;
+  };
 
   React.useEffect(() => {
     if (selectedMedicationId) {
@@ -53,10 +65,14 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
     return MEDICATIONS_DATA.filter((med) => {
       const matchesClass = selectedClass === 'Tümü' || med.drugClass === selectedClass;
       const q = searchQuery.toLowerCase().trim();
+      const enName = (ENGLISH_GENERIC_MED_NAMES[med.id] || '').toLowerCase();
+      const enClass = (ENGLISH_DRUG_CLASS[med.drugClass] || '').toLowerCase();
       const matchesSearch =
         !q ||
         med.genericName.toLowerCase().includes(q) ||
+        enName.includes(q) ||
         med.drugClass.toLowerCase().includes(q) ||
+        enClass.includes(q) ||
         med.brandNamesTR.some((b) => b.toLowerCase().includes(q)) ||
         med.indications.some((ind) => ind.toLowerCase().includes(q));
       return matchesClass && matchesSearch;
@@ -74,30 +90,48 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
   const isBookmarked = (bookmarkedIds || []).includes(activeMed.id);
 
   const handleCopyMed = async (med: Medication) => {
+    const displayName = getMedName(med);
+    const displayClass = getDrugClassLabel(med.drugClass);
+
     if (med.isDraft) {
-      const text =
-        `PSİKİYATRİ İlaç Monografı: ${med.genericName} (${med.drugClass})\n` +
-        `TR Ticari İsimler: ${med.brandNamesTR.join(', ')}\n` +
-        `Durum: Henüz düzenleniyor\n` +
-        `Kaynak: PSİKİYATRİ`;
+      const text = isEn
+        ? `PSYCHIATRY Medication Monograph: ${displayName} (${displayClass})\n` +
+          `Brand Names (TR Reference): ${med.brandNamesTR.join(', ')}\n` +
+          `Status: Currently in editorial review\n` +
+          `Source: PSYCHIATRY`
+        : `PSİKİYATRİ İlaç Monografı: ${med.genericName} (${med.drugClass})\n` +
+          `TR Ticari İsimler: ${med.brandNamesTR.join(', ')}\n` +
+          `Durum: Henüz düzenleniyor\n` +
+          `Kaynak: PSİKİYATRİ`;
       await copyToClipboard(text);
       setCopiedId(med.id);
       setTimeout(() => setCopiedId(null), 2000);
       return;
     }
 
-    const text =
-      `PSİKİYATRİ İlaç Monografı: ${med.genericName} (${med.drugClass})\n` +
-      `TR Ticari İsimler (KÜB Teyitli Kullanılmalıdır): ${med.brandNamesTR.join(', ')}\n` +
-      `Başlangıç Dozu: ${med.startingDose}\n` +
-      `Hedef Terapötik Doz: ${med.targetDose}\n` +
-      `Maksimum Doz: ${med.maxDose}\n` +
-      `Yarılanma Ömrü: ${med.halfLife}\n` +
-      `Laboratuvar / İzlem: ${med.monitoringLabs.join(' | ')}\n` +
-      (med.regulatoryNotes ? `Ruhsat/KÜB Notu: ${med.regulatoryNotes}\n` : '') +
-      (med.offLabelNotes && med.offLabelNotes.length > 0 ? `Endikasyon Dışı (Off-label) Notu: ${med.offLabelNotes.join(' ')}\n` : '') +
-      `Kaynaklar: ${med.references && med.references.length > 0 ? med.references.join('; ') : 'PSİKİYATRİ Klinik Referans'}\n` +
-      `Kısıtlılık & Uyarı: Dozlar genel referans aralığıdır; hasta bazında KÜB/KT doğrulaması ve hekim onayı gereklidir.`;
+    const text = isEn
+      ? `PSYCHIATRY Medication Monograph: ${displayName} (${displayClass})\n` +
+        `Brand Names (TR Reference — verify local SmPC): ${med.brandNamesTR.join(', ')}\n` +
+        `Starting Dose: ${med.startingDose}\n` +
+        `Target Therapeutic Dose: ${med.targetDose}\n` +
+        `Maximum Dose: ${med.maxDose}\n` +
+        `Half-Life: ${med.halfLife}\n` +
+        `Monitoring / Labs: ${med.monitoringLabs.join(' | ')}\n` +
+        (med.regulatoryNotes ? `Regulatory / SmPC Note: ${med.regulatoryNotes}\n` : '') +
+        (med.offLabelNotes && med.offLabelNotes.length > 0 ? `Off-Label Notes: ${med.offLabelNotes.join(' ')}\n` : '') +
+        `References: ${med.references && med.references.length > 0 ? med.references.join('; ') : 'PSYCHIATRY Clinical Reference'}\n` +
+        `Scope & Warning: Doses reflect general reference ranges; individual prescribing requires local SmPC verification and physician judgment.`
+      : `PSİKİYATRİ İlaç Monografı: ${med.genericName} (${med.drugClass})\n` +
+        `TR Ticari İsimler (KÜB Teyitli Kullanılmalıdır): ${med.brandNamesTR.join(', ')}\n` +
+        `Başlangıç Dozu: ${med.startingDose}\n` +
+        `Hedef Terapötik Doz: ${med.targetDose}\n` +
+        `Maksimum Doz: ${med.maxDose}\n` +
+        `Yarılanma Ömrü: ${med.halfLife}\n` +
+        `Laboratuvar / İzlem: ${med.monitoringLabs.join(' | ')}\n` +
+        (med.regulatoryNotes ? `Ruhsat/KÜB Notu: ${med.regulatoryNotes}\n` : '') +
+        (med.offLabelNotes && med.offLabelNotes.length > 0 ? `Endikasyon Dışı (Off-label) Notu: ${med.offLabelNotes.join(' ')}\n` : '') +
+        `Kaynaklar: ${med.references && med.references.length > 0 ? med.references.join('; ') : 'PSİKİYATRİ Klinik Referans'}\n` +
+        `Kısıtlılık & Uyarı: Dozlar genel referans aralığıdır; hasta bazında KÜB/KT doğrulaması ve hekim onayı gereklidir.`;
 
     await copyToClipboard(text);
     setCopiedId(med.id);
@@ -114,7 +148,11 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Jenerik veya ticari isim (örn: Lustral, Leponex)..."
+            placeholder={
+              isEn
+                ? 'Generic or brand name (e.g. Sertraline, Clozapine)...'
+                : 'Jenerik veya ticari isim (örn: Lustral, Leponex)...'
+            }
             className="w-full pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-white border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-lg focus:outline-none focus:border-[#1B2A41]"
           />
         </div>
@@ -131,7 +169,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                   : 'bg-white text-[#3B4E5C] border-[#D5DEE7] hover:text-[#1B2A41] hover:bg-[#E9EEF3]'
               }`}
             >
-              {cls}
+              {getDrugClassLabel(cls)}
             </button>
           ))}
         </div>
@@ -143,7 +181,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
         <div className="lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1">
           {filteredMeds.length === 0 ? (
             <div className="p-6 text-center text-[#566A77] bg-white rounded-xl border border-[#D5DEE7] text-xs">
-              Aramanızla eşleşen psikotrop ilaç bulunamadı.
+              {isEn ? 'No psychotropic medications matched your search.' : 'Aramanızla eşleşen psikotrop ilaç bulunamadı.'}
             </div>
           ) : (
             filteredMeds.map((med) => {
@@ -169,14 +207,16 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                     <span className={`text-[10px] font-semibold uppercase tracking-wider font-mono ${
                       isSelected ? 'text-[#C9D4E0]' : 'text-[#566A77]'
                     }`}>
-                      {med.drugClass}
+                      {getDrugClassLabel(med.drugClass)}
                     </span>
                     <div className="flex items-center gap-1.5">
                       {hasBookmark && <BookmarkCheck className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`} />}
                       <span className={`text-[10px] font-medium font-mono ${
                         isSelected ? 'text-[#DCE4ED]' : 'text-[#4E616E]'
                       }`}>
-                        {med.isDraft ? 'Henüz düzenleniyor' : `Hedef: ${med.targetDose.split(' ')[0]} mg`}
+                        {med.isDraft
+                          ? (isEn ? 'In editorial review' : 'Henüz düzenleniyor')
+                          : `${isEn ? 'Target:' : 'Hedef:'} ${med.targetDose.split(' ')[0]} mg`}
                       </span>
                     </div>
                   </div>
@@ -185,7 +225,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                     <h3 className={`font-serif font-semibold text-base ${
                       isSelected ? 'text-white' : 'text-[#1B2A41]'
                     }`}>
-                      {med.genericName}
+                      {getMedName(med)}
                     </h3>
                   </div>
                   <div className="flex flex-wrap gap-1 mt-1.5">
@@ -212,17 +252,17 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#1B2A41] font-mono">
-                  {activeMed.drugClass}
+                  {getDrugClassLabel(activeMed.drugClass)}
                 </span>
                 {activeMed.isDraft ? (
                   <span className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#566A77] flex items-center gap-1.5 font-mono">
                     <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
-                    Henüz düzenleniyor
+                    {isEn ? 'In editorial review' : 'Henüz düzenleniyor'}
                   </span>
                 ) : (
                   <span className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#3B4E5C] flex items-center gap-1.5 font-mono">
                     <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
-                    Yarılanma Ömrü (t½): {activeMed.halfLife}
+                    {isEn ? 'Half-Life (t½):' : 'Yarılanma Ömrü (t½):'} {activeMed.halfLife}
                   </span>
                 )}
               </div>
@@ -236,7 +276,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                       ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
                       : 'bg-white text-[#4E616E] border-[#D5DEE7] hover:text-[#1B2A41]'
                   }`}
-                  title={isBookmarked ? 'Vizit Listesinden Çıkar' : 'Vizit Listesine Ekle'}
+                  title={isBookmarked ? (isEn ? 'Remove from Rounds List' : 'Vizit Listesinden Çıkar') : (isEn ? 'Save to Rounds List' : 'Vizit Listesine Ekle')}
                 >
                   <Bookmark className="w-4 h-4" />
                 </button>
@@ -249,12 +289,12 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                   {copiedId === activeMed.id ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
-                      <span className="font-semibold">Kopyalandı</span>
+                      <span className="font-semibold">{isEn ? 'Copied' : 'Kopyalandı'}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5 text-[#566A77]" />
-                      <span>İlaç Özetini Kopyala</span>
+                      <span>{isEn ? 'Copy Monograph Summary' : 'İlaç Özetini Kopyala'}</span>
                     </>
                   )}
                 </button>
@@ -266,13 +306,15 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                 <MedicationClinicalGlyph drugClass={activeMed.drugClass} size="md" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
-                {activeMed.genericName}
+                {getMedName(activeMed)}
               </h2>
             </div>
 
             {/* Turkish Brand Names */}
             <div className="mt-3 flex items-center gap-2 flex-wrap">
-              <span className="text-xs text-[#4E616E] font-medium">Türkiye Ticari İsimleri:</span>
+              <span className="text-xs text-[#4E616E] font-medium">
+                {isEn ? 'TR Brand References:' : 'Türkiye Ticari İsimleri:'}
+              </span>
               {activeMed.brandNamesTR.map((brand, idx) => (
                 <span key={idx} className="text-xs font-semibold px-2 py-0.5 rounded bg-white border border-[#D5DEE7] text-[#1B2A41] font-mono">
                   {brand}
@@ -283,7 +325,9 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             {/* Indications */}
             {!activeMed.isDraft && activeMed.indications.length > 0 && (
               <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
-                <span className="text-xs text-[#4E616E] font-medium">Temel Endikasyonlar:</span>
+                <span className="text-xs text-[#4E616E] font-medium">
+                  {isEn ? 'Key Indications:' : 'Temel Endikasyonlar:'}
+                </span>
                 {activeMed.indications.map((ind, idx) => (
                   <span key={idx} className="text-[11px] px-2.5 py-0.5 rounded bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C]">
                     {ind}
@@ -297,8 +341,8 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             <div className="p-6 sm:p-8">
               <DraftEditorialPlaceholder
                 kind="medication"
-                title={activeMed.genericName}
-                subtitle={activeMed.drugClass}
+                title={getMedName(activeMed)}
+                subtitle={getDrugClassLabel(activeMed.drugClass)}
               />
             </div>
           ) : (
@@ -307,25 +351,37 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
           <div className="p-6 sm:p-7 border-b border-[#D5DEE7] bg-white">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#566A77] mb-3.5 flex items-center gap-1.5 font-mono">
               <Activity className="w-4 h-4 text-[#1B2A41]" />
-              <span>Dozaj ve Titrasyon Kılavuzu</span>
+              <span>{isEn ? 'Dosing & Titration Guide' : 'Dozaj ve Titrasyon Kılavuzu'}</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               <div className="p-4 rounded-xl bg-[#F7F8F6] border border-[#D5DEE7]">
-                <span className="text-[11px] font-semibold text-[#566A77] uppercase tracking-wider font-mono">Başlangıç Dozu</span>
+                <span className="text-[11px] font-semibold text-[#566A77] uppercase tracking-wider font-mono">
+                  {isEn ? 'Starting Dose' : 'Başlangıç Dozu'}
+                </span>
                 <p className="text-base font-bold text-[#1B2A41] mt-1 font-mono">{activeMed.startingDose}</p>
-                <p className="text-[11px] text-[#566A77] mt-0.5">Tolerabiliteye göre ilk gün / hafta</p>
+                <p className="text-[11px] text-[#566A77] mt-0.5">
+                  {isEn ? 'Initial day / week based on tolerability' : 'Tolerabiliteye göre ilk gün / hafta'}
+                </p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#E9EEF3] border border-[#D5DEE7]">
-                <span className="text-[11px] font-bold text-[#1B2A41] uppercase tracking-wider font-mono">Hedef Terapötik Doz</span>
+                <span className="text-[11px] font-bold text-[#1B2A41] uppercase tracking-wider font-mono">
+                  {isEn ? 'Target Therapeutic Dose' : 'Hedef Terapötik Doz'}
+                </span>
                 <p className="text-base font-bold text-[#1B2A41] mt-1 font-mono">{activeMed.targetDose}</p>
-                <p className="text-[11px] text-[#3B4E5C] mt-0.5">Klinik etkinliğin sağlandığı aralık</p>
+                <p className="text-[11px] text-[#3B4E5C] mt-0.5">
+                  {isEn ? 'Range where clinical efficacy is established' : 'Klinik etkinliğin sağlandığı aralık'}
+                </p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#F7F8F6] border border-[#D5DEE7]">
-                <span className="text-[11px] font-semibold text-[#566A77] uppercase tracking-wider font-mono">Maksimum Güvenli Doz</span>
+                <span className="text-[11px] font-semibold text-[#566A77] uppercase tracking-wider font-mono">
+                  {isEn ? 'Maximum Safe Dose' : 'Maksimum Güvenli Doz'}
+                </span>
                 <p className="text-base font-bold text-[#1B2A41] mt-1 font-mono">{activeMed.maxDose}</p>
-                <p className="text-[11px] text-[#566A77] mt-0.5">Toksisite ve yan etki sınırı</p>
+                <p className="text-[11px] text-[#566A77] mt-0.5">
+                  {isEn ? 'Toxicity and side-effect ceiling' : 'Toksisite ve yan etki sınırı'}
+                </p>
               </div>
             </div>
           </div>
@@ -336,15 +392,15 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-3 flex items-center gap-1.5 font-mono">
                 <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
-                <span>Reseptör Bağlanma Profili &amp; Klinik Yansıması</span>
+                <span>{isEn ? 'Receptor Binding Profile & Clinical Correlates' : 'Reseptör Bağlanma Profili & Klinik Yansıması'}</span>
               </h3>
               <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
                 <table className="min-w-full text-xs sm:text-[13px] text-left">
                   <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-semibold border-b border-[#D5DEE7] font-mono uppercase text-[11px] tracking-wider">
                     <tr>
-                      <th className="px-4 py-3">Hedef Reseptör / Taşıyıcı</th>
-                      <th className="px-4 py-3">Bağlanma Afinitesi</th>
-                      <th className="px-4 py-3">Klinik Etki / Yan Etki Açıklaması</th>
+                      <th className="px-4 py-3">{isEn ? 'Target Receptor / Transporter' : 'Hedef Reseptör / Taşıyıcı'}</th>
+                      <th className="px-4 py-3">{isEn ? 'Binding Affinity' : 'Bağlanma Afinitesi'}</th>
+                      <th className="px-4 py-3">{isEn ? 'Clinical Effect / Adverse Effect Profile' : 'Klinik Etki / Yan Etki Açıklaması'}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#D5DEE7] bg-white">
@@ -357,7 +413,17 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                             rec.affinity === 'Yüksek' ? 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]' :
                             rec.affinity === 'Orta' ? 'bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]' : 'bg-white text-[#566A77] border-[#D5DEE7]'
                           }`}>
-                            {rec.affinity}
+                            {isEn
+                              ? (rec.affinity === 'Çok Yüksek'
+                                  ? 'Very High'
+                                  : rec.affinity === 'Yüksek'
+                                  ? 'High'
+                                  : rec.affinity === 'Orta'
+                                  ? 'Moderate'
+                                  : rec.affinity === 'Düşük'
+                                  ? 'Low'
+                                  : rec.affinity)
+                              : rec.affinity}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-[#3B4E5C] leading-relaxed">{rec.clinicalEffect}</td>
@@ -373,7 +439,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
               <div className="p-4 sm:p-5 rounded-xl bg-[#fdf3f2] border border-[#ebcbc8] text-xs sm:text-[13px] text-[#8c2d29]">
                 <div className="flex items-center gap-2 font-bold mb-2 font-mono uppercase tracking-wider">
                   <ShieldAlert className="w-4 h-4 shrink-0" />
-                  <span>Önemli Güvenlilik Uyarısı (FDA / EMA)</span>
+                  <span>{isEn ? 'Boxed / Major Safety Warning (FDA / EMA)' : 'Önemli Güvenlilik Uyarısı (FDA / EMA)'}</span>
                 </div>
                 <ul className="space-y-1 list-disc list-inside">
                   {activeMed.blackBoxWarnings.map((warn, idx) => (
@@ -389,7 +455,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
               <div className="p-4 sm:p-5 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6]">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-2.5 flex items-center gap-1.5 font-mono">
                   <Activity className="w-4 h-4 text-[#1B2A41]" />
-                  <span>Laboratuvar &amp; Klinik İzlem</span>
+                  <span>{isEn ? 'Laboratory & Clinical Monitoring' : 'Laboratuvar & Klinik İzlem'}</span>
                 </h4>
                 <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#3B4E5C]">
                   {activeMed.monitoringLabs.map((lab, idx) => (
@@ -405,7 +471,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
               <div className="p-4 sm:p-5 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6]">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#0F1C2E] mb-2.5 flex items-center gap-1.5 font-mono">
                   <AlertTriangle className="w-4 h-4 text-[#724e10]" />
-                  <span>Sık Görülen Yan Etkiler</span>
+                  <span>{isEn ? 'Common Adverse Effects' : 'Sık Görülen Yan Etkiler'}</span>
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {activeMed.commonSideEffects.map((eff, idx) => (
@@ -422,7 +488,9 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
               <div className="p-4 rounded-xl border border-[#D5DEE7] bg-white flex items-start gap-2.5">
                 <Baby className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
                 <div className="text-xs sm:text-[13px]">
-                  <span className="font-semibold text-[#1B2A41] block mb-0.5">Gebelik ve Emzirme</span>
+                  <span className="font-semibold text-[#1B2A41] block mb-0.5">
+                    {isEn ? 'Pregnancy & Lactation' : 'Gebelik ve Emzirme'}
+                  </span>
                   <span className="text-[#3B4E5C] leading-relaxed">{activeMed.pregnancyLactation}</span>
                 </div>
               </div>
@@ -430,7 +498,9 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
               <div className="p-4 rounded-xl border border-[#D5DEE7] bg-white flex items-start gap-2.5">
                 <FlaskConical className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
                 <div className="text-xs sm:text-[13px]">
-                  <span className="font-semibold text-[#1B2A41] block mb-1">Metabolizma Enzimleri</span>
+                  <span className="font-semibold text-[#1B2A41] block mb-1">
+                    {isEn ? 'Metabolizing Enzymes (CYP / UGT)' : 'Metabolizma Enzimleri'}
+                  </span>
                   <div className="flex flex-wrap gap-1.5">
                     {activeMed.metabolismEnzymes.map((enz, idx) => (
                       <span key={idx} className="px-2 py-0.5 rounded bg-[#E9EEF3] text-[#1B2A41] font-mono text-[11px] font-semibold border border-[#D5DEE7]">
@@ -446,10 +516,12 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             <div className="space-y-3">
               <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
                 <h4 className="font-serif font-semibold text-base text-[#0F1C2E]">
-                  Reçeteleme İncelikleri &amp; Klinik Güvenlik İpuçları
+                  {isEn ? 'Prescribing Pearls & Clinical Safety Tips' : 'Reçeteleme İncelikleri & Klinik Güvenlik İpuçları'}
                 </h4>
                 <p className="text-xs text-[#4E616E] mt-0.5 leading-relaxed">
-                  İlaç başlama, doz artırımı ve tedavi sonlandırma aşamalarında dikkat edilmesi gereken pratik hekim notları:
+                  {isEn
+                    ? 'Practical physician notes during initiation, titration, and discontinuation phases:'
+                    : 'İlaç başlama, doz artırımı ve tedavi sonlandırma aşamalarında dikkat edilmesi gereken pratik hekim notları:'}
                 </p>
               </div>
               <div className="space-y-2.5">
@@ -470,13 +542,17 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {activeMed.formulationsTR && (
                     <div className="p-4 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6] text-xs sm:text-[13px]">
-                      <span className="font-semibold text-[#1B2A41] block mb-1">Türkiye Formülasyon &amp; KÜB Doğrulama Notu</span>
+                      <span className="font-semibold text-[#1B2A41] block mb-1">
+                        {isEn ? 'TR Formulations & Local SmPC Verification' : 'Türkiye Formülasyon & KÜB Doğrulama Notu'}
+                      </span>
                       <span className="text-[#3B4E5C] leading-relaxed">{activeMed.formulationsTR}</span>
                     </div>
                   )}
                   {activeMed.regulatoryNotes && (
                     <div className="p-4 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6] text-xs sm:text-[13px]">
-                      <span className="font-semibold text-[#1B2A41] block mb-1">Ruhsat / Düzenleyici Kurum Farkları (TİTCK / EMA / FDA)</span>
+                      <span className="font-semibold text-[#1B2A41] block mb-1">
+                        {isEn ? 'Regulatory Differences (TİTCK / EMA / FDA)' : 'Ruhsat / Düzenleyici Kurum Farkları (TİTCK / EMA / FDA)'}
+                      </span>
                       <span className="text-[#3B4E5C] leading-relaxed">{activeMed.regulatoryNotes}</span>
                     </div>
                   )}
@@ -484,7 +560,9 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
 
                 {activeMed.offLabelNotes && activeMed.offLabelNotes.length > 0 && (
                   <div className="p-4 rounded-xl border border-[#e2cf9e] bg-[#f6ecd6] text-xs sm:text-[13px] text-[#724e10]">
-                    <span className="font-bold block mb-1 uppercase font-mono text-[11px] tracking-wider">Endikasyon Dışı (Off-Label) Kullanım Notu</span>
+                    <span className="font-bold block mb-1 uppercase font-mono text-[11px] tracking-wider">
+                      {isEn ? 'Off-Label Use Notice' : 'Endikasyon Dışı (Off-Label) Kullanım Notu'}
+                    </span>
                     <ul className="list-disc list-inside space-y-1">
                       {activeMed.offLabelNotes.map((note, idx) => (
                         <li key={idx} className="leading-relaxed text-[#0F1C2E]">{note}</li>
@@ -495,7 +573,9 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
 
                 {activeMed.references && activeMed.references.length > 0 && (
                   <div className="p-4 rounded-xl border border-[#D5DEE7] bg-white text-xs">
-                    <span className="font-bold text-[#1B2A41] uppercase font-mono text-[11px] tracking-wider block mb-1.5">Birincil Kaynaklar</span>
+                    <span className="font-bold text-[#1B2A41] uppercase font-mono text-[11px] tracking-wider block mb-1.5">
+                      {isEn ? 'Primary References' : 'Birincil Kaynaklar'}
+                    </span>
                     <div className="flex flex-wrap gap-1.5">
                       {activeMed.references.map((ref, idx) => (
                         <span key={idx} className="px-2.5 py-1 rounded bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C]">
@@ -510,7 +590,12 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
 
             {/* Section 18 Medication & Off-Label Safety Disclaimer */}
             <div className="p-4 rounded-xl bg-[#E9EEF3]/70 border border-[#D5DEE7] text-xs text-[#3B4E5C] leading-relaxed">
-              <strong className="text-[#1B2A41] font-semibold">Klinik İlaç Güvenliği Uyarısı:</strong> Bu monografta yer alan dozlar genel referans aralığıdır; böbrek ve karaciğer fonksiyonları, yaş, gebelik-laktasyon ve eşzamanlı ilaç etkileşimlerine göre değişebilir. Reçeteleme öncesinde güncel TİTCK KÜB/KT metinleri ve hasta özelinde kontrendikasyonlar doğrulanmalıdır. Etiket dışı (off-label) başlıklar bilgilendirme amaçlıdır.
+              <strong className="text-[#1B2A41] font-semibold">
+                {isEn ? 'Clinical Medication Safety Warning:' : 'Klinik İlaç Güvenliği Uyarısı:'}
+              </strong>{' '}
+              {isEn
+                ? 'Doses listed in this monograph represent general reference ranges and vary by renal/hepatic function, age, pregnancy/lactation, and drug interactions. Verify current official SmPC/prescribing information and patient-specific contraindications prior to prescribing. Off-label notes are informational only.'
+                : 'Bu monografta yer alan dozlar genel referans aralığıdır; böbrek ve karaciğer fonksiyonları, yaş, gebelik-laktasyon ve eşzamanlı ilaç etkileşimlerine göre değişebilir. Reçeteleme öncesinde güncel TİTCK KÜB/KT metinleri ve hasta özelinde kontrendikasyonlar doğrulanmalıdır. Etiket dışı (off-label) başlıklar bilgilendirme amaçlıdır.'}
             </div>
           </div>
             </>

@@ -627,12 +627,12 @@ export const MOTOR_SLEEP_COG_INTERPERSONAL_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['hatırlamadığı boşluğu hiç olmamış hikayeyle doldurma', 'yalan sanılan hafıza hatası'],
     seoTitle: 'Konfabulasyon (Masallama) Nedir? Yalan Söylemekten Farkı | PSİKİYATRİ',
     seoDescription: 'Konfabulasyon nedir? Kişinin yalan söyleme kastı olmaksızın bellek boşluklarını gerçek dışı anılarla otomatik doldurması.',
-    shortAnswer: 'Konfabulasyon; kişinin kesinlikle yalan söyleme veya kandırma niyeti olmaksızın, zihnindeki ciddi bellek boşluklarını hiç yaşanmamış ya da yer-zamanı karışmış hikayelerle otomatik olarak doldurması ve bunların gerçek olduğuna kendisinin de inanmasıdır.',
+    shortAnswer: 'Konfabulasyon; kişinin aldatma veya kandırma niyeti olmaksızın, zihnindeki ciddi bellek boşluklarını hiç yaşanmamış ya da yer-zamanı karışmış hikayelerle otomatik olarak doldurması ve bunların gerçek olduğuna kendisinin de inanmasıdır.',
     keySigns: ['Dün hastaneden hiç çıkmadığı halde "dün akşam pazara gidip arkadaşla kahve içtim" diye net anlatması', 'Kişinin söylediğine kendisinin de tamamen inanması'],
     dailyLifeExamples: ['Uzun süreli alkol kullanımı ve beslenme bozukluğu sonrası gelişen Korsakoff tablosunda hastanın odadaki doktoru yıllardır tanıdığı eski komşusu sanıp detaylar anlatması'],
     clinicalFeatures: ['Klasik olarak B1 (Tiamin) eksikliğine bağlı Wernicke-Korsakoff sendromunun alametifarikasıdır; travmatik beyin hasarı ve ileri demansta da görülür'],
     associatedConditions: {
-      psychiatric: ['Organik nöropsikiyatrik tablolar (primer yalan söylemeden kesinlikle ayrılmalıdır)'],
+      psychiatric: ['Organik nöropsikiyatrik tablolar (primer yalan söyleme ve temaruzdan ayrılmalıdır)'],
       medicalNeuroDrug: ['Wernicke-Korsakoff Sendromu (ACİL parenteral Tiamin tedavisi gerektirir!), anterior komünikan arter anevrizması, Alzheimer, ağır kafa travması']
     },
     comparisonWithSimilar: 'Yalanda kişi gerçeği bilir ve çıkar için gizler; sanrıda içerik genellikle sabit bir inanç sistemidir; konfabulasyonda ise hikayeler bellek açığını kapatmak için her seferinde değişebilir.',

@@ -16,6 +16,25 @@ import {
 } from 'lucide-react';
 import { SCALES_DATA, SCALE_CATEGORIES } from '../data/scalesData';
 import { copyToClipboard } from '../utils/clipboard';
+import { useLanguage } from '../i18n/LanguageContext';
+import { ENGLISH_SCALE_TITLES } from '../i18n/enContentMap';
+
+const EN_SCALE_CAT_LABELS: Record<string, string> = {
+  all: 'All',
+  'Çoklu Durum Ölçekleri': 'Multi-Domain',
+  'Depresyon Ölçekleri': 'Depression',
+  'Anksiyete Ölçekleri': 'Anxiety',
+  'Psikoz Ölçekleri': 'Psychosis',
+  'Obsesif Kompulsif Bozukluk (OKB) Ölçekleri': 'OCD',
+  'Travma Ölçekleri': 'Trauma & Dissociation',
+  'Bağımlılık Ölçekleri': 'Addiction',
+  'Şema Ölçekleri': 'Schema Therapy',
+  'Bilişsel Değerlendirme Ölçekleri': 'Cognitive / Thought',
+  'DEHB Ölçekleri': 'ADHD',
+  'Mani Ölçekleri': 'Mania / Bipolar',
+  'Cinsel İşlev Ölçekleri': 'Sexual Function',
+  'Kişilik Ölçekleri': 'Personality Disorders'
+};
 
 interface ScalesViewProps {
   selectedScaleId?: string;
@@ -42,6 +61,7 @@ const CGI_I_LABELS: Record<number, string> = {
 };
 
 export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
+  const { isEn } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeScaleId, setActiveScaleId] = useState<string>(
@@ -73,9 +93,11 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
 
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase().trim();
+      const enTitle = ENGLISH_SCALE_TITLES[scale.id] || '';
       return (
         scale.code.toLowerCase().includes(q) ||
         scale.name.toLowerCase().includes(q) ||
+        enTitle.toLowerCase().includes(q) ||
         scale.officialName.toLowerCase().includes(q) ||
         scale.targetCondition.toLowerCase().includes(q) ||
         scale.description.toLowerCase().includes(q)
@@ -88,6 +110,9 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
     if (found) return found;
     return filteredScales[0] || SCALES_DATA[0];
   }, [activeScaleId, filteredScales]);
+
+  const getScaleTitle = (s: typeof activeScale) =>
+    isEn ? (ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name) : s.name;
 
   const scaleAnswers = answers[activeScale.id] || {};
   const isScoringEnabled = activeScale.scoringEnabled && activeScale.scoringMode !== 'disabled';
@@ -140,7 +165,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
         r => total >= r.minScore && total <= r.maxScore
       );
       return {
-        primaryLabel: 'Toplam Puan',
+        primaryLabel: isEn ? 'Total Score' : 'Toplam Puan',
         primaryDisplay: `${total}`,
         numericForRange: total,
         detailLine: undefined as string | undefined,
@@ -164,13 +189,17 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
         r => shadedCount >= r.minScore && shadedCount <= r.maxScore
       );
       return {
-        primaryLabel: 'DSÖ Gölgeli Kutu Sayısı',
+        primaryLabel: isEn ? 'WHO Shaded Boxes' : 'DSÖ Gölgeli Kutu Sayısı',
         primaryDisplay: `${shadedCount} / 6`,
         numericForRange: shadedCount,
         detailLine:
           shadedItems.length > 0
-            ? `Eşik üstü maddeler: #${shadedItems.join(', #')} (M1–3 >=2; M4–6 >=3)`
-            : 'Hiçbir maddede gölgeli eşik aşılmadı (M1–3 >=2; M4–6 >=3)',
+            ? isEn
+              ? `Items meeting threshold: #${shadedItems.join(', #')} (Q1–3 >=2; Q4–6 >=3)`
+              : `Eşik üstü maddeler: #${shadedItems.join(', #')} (M1–3 >=2; M4–6 >=3)`
+            : isEn
+              ? 'No items met shaded threshold (Q1–3 >=2; Q4–6 >=3)'
+              : 'Hiçbir maddede gölgeli eşik aşılmadı (M1–3 >=2; M4–6 >=3)',
         matchedRange: matched
       };
     }
@@ -187,12 +216,14 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
         r => flagValue >= r.minScore && flagValue <= r.maxScore
       );
       return {
-        primaryLabel: 'ACYÖ / ASEX Toplam (5–30)',
+        primaryLabel: isEn ? 'ASEX Total (5–30)' : 'ACYÖ / ASEX Toplam (5–30)',
         primaryDisplay: `${total}`,
         numericForRange: flagValue,
-        detailLine: `En yüksek madde: ${maxItem}/6 | >=4 puan madde sayısı: ${gte4Count}/5 | Ölçüt: ${
-          isPositive ? 'POZİTİF' : 'NEGATİF'
-        }`,
+        detailLine: isEn
+          ? `Highest item: ${maxItem}/6 | Items >=4: ${gte4Count}/5 | Screen: ${isPositive ? 'POSITIVE' : 'NEGATIVE'}`
+          : `En yüksek madde: ${maxItem}/6 | >=4 puan madde sayısı: ${gte4Count}/5 | Ölçüt: ${
+              isPositive ? 'POZİTİF' : 'NEGATİF'
+            }`,
         matchedRange: matched
       };
     }
@@ -208,19 +239,24 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
         r => refScore >= r.minScore && refScore <= r.maxScore
       );
       return {
-        primaryLabel: 'Ayrı Alt Ölçek Puanları (Toplanmaz)',
+        primaryLabel: isEn ? 'Separate Subscale Scores (Not Summed)' : 'Ayrı Alt Ölçek Puanları (Toplanmaz)',
         primaryDisplay: parts.join(' | '),
         numericForRange: refScore,
-        detailLine: [
-          cgiS !== undefined ? `Şiddet (CGI-S ${cgiS}): ${CGI_S_LABELS[cgiS]}` : 'CGI-S işaretlenmedi',
-          cgiI !== undefined ? `İyileşme (CGI-I ${cgiI}): ${CGI_I_LABELS[cgiI]}` : 'CGI-I (bazale göre izlem) işaretlenmedi'
-        ].join(' • '),
+        detailLine: isEn
+          ? [
+              cgiS !== undefined ? `Severity (CGI-S ${cgiS}/7)` : 'CGI-S not scored',
+              cgiI !== undefined ? `Improvement (CGI-I ${cgiI}/7)` : 'CGI-I not scored'
+            ].join(' • ')
+          : [
+              cgiS !== undefined ? `Şiddet (CGI-S ${cgiS}): ${CGI_S_LABELS[cgiS]}` : 'CGI-S işaretlenmedi',
+              cgiI !== undefined ? `İyileşme (CGI-I ${cgiI}): ${CGI_I_LABELS[cgiI]}` : 'CGI-I (bazale göre izlem) işaretlenmedi'
+            ].join(' • '),
         matchedRange: matched
       };
     }
 
     return null;
-  }, [activeScale, isComplete, isScoringEnabled, scaleAnswers]);
+  }, [activeScale, isComplete, isScoringEnabled, scaleAnswers, isEn]);
 
   // Immediate early safety alerts (triggered even before all items are completed)
   const triggeredSafetyAlerts = useMemo(() => {
@@ -250,28 +286,42 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
     let criticalAlerts = '';
     if (triggeredSafetyAlerts.length > 0) {
       criticalAlerts =
-        '\n⚠️ GÜVENLİK UYARISI:\n' +
+        (isEn ? '\n⚠️ SAFETY ALERT:\n' : '\n⚠️ GÜVENLİK UYARISI:\n') +
         triggeredSafetyAlerts
-          .map(a => `• Madde #${a.questionId} Puanı: ${a.value} — ${a.message}`)
+          .map(a => `• #${a.questionId} (${a.value}): ${a.message}`)
           .join('\n') +
         '\n';
     }
 
-    const text =
-      `=== PSİKİYATRİK TARAMA / ÖLÇEK DEĞERLENDİRME NOTU ===\n` +
-      `Ölçek: [${activeScale.code}] ${activeScale.officialName}\n` +
-      `Sürüm / Form: ${activeScale.officialVersion}\n` +
-      `Uygulama Türü: ${activeScale.administrationType} | Zaman Penceresi: ${activeScale.timeframe}\n` +
-      `Cevaplanan Madde: ${answeredCount} / ${activeScale.questions.length}\n` +
-      `Sonuç (${computedResult.primaryLabel}): ${computedResult.primaryDisplay}\n` +
-      (computedResult.detailLine ? `Ölçüt Detayı: ${computedResult.detailLine}\n` : '') +
-      `Özet Yorum: ${computedResult.matchedRange?.severity || 'Değerlendirme'}\n` +
-      `Klinik Not: ${computedResult.matchedRange?.actionAdvice || ''}\n` +
-      criticalAlerts +
-      `Kısıtlılıklar: ${activeScale.limitations.join(' ')}\n` +
-      `Kaynak: ${activeScale.reference}\n` +
-      `Tarih / Saat: ${new Date().toLocaleString('tr-TR')}\n` +
-      `Zorunlu Uyarı: Bu çıktı yalnızca bilgilendirme ve tarama destek amaçlıdır; tek başına tanı koydurmaz, tedavi önermez. Klinik doğrulama hekim sorumluluğundadır.`;
+    const text = isEn
+      ? `=== PSYCHIATRIC SCREENING / SCALE SUMMARY ===\n` +
+        `Scale: [${activeScale.code}] ${activeScale.officialName}\n` +
+        `Version: ${activeScale.officialVersion}\n` +
+        `Administration: ${activeScale.administrationType} | Timeframe: ${activeScale.timeframe}\n` +
+        `Items Answered: ${answeredCount} / ${activeScale.questions.length}\n` +
+        `Result (${computedResult.primaryLabel}): ${computedResult.primaryDisplay}\n` +
+        (computedResult.detailLine ? `Criteria Detail: ${computedResult.detailLine}\n` : '') +
+        `Severity Tier: ${computedResult.matchedRange?.severity || 'Screening'}\n` +
+        `Clinical Note: ${computedResult.matchedRange?.actionAdvice || ''}\n` +
+        criticalAlerts +
+        `Limitations: ${activeScale.limitations.join(' ')}\n` +
+        `Reference: ${activeScale.reference}\n` +
+        `Timestamp: ${new Date().toLocaleString('en-US')}\n` +
+        `Mandatory Notice: Informational screening aid only; does not establish a diagnosis or prescribe treatment. Physician clinical verification is required.`
+      : `=== PSİKİYATRİK TARAMA / ÖLÇEK DEĞERLENDİRME NOTU ===\n` +
+        `Ölçek: [${activeScale.code}] ${activeScale.officialName}\n` +
+        `Sürüm / Form: ${activeScale.officialVersion}\n` +
+        `Uygulama Türü: ${activeScale.administrationType} | Zaman Penceresi: ${activeScale.timeframe}\n` +
+        `Cevaplanan Madde: ${answeredCount} / ${activeScale.questions.length}\n` +
+        `Sonuç (${computedResult.primaryLabel}): ${computedResult.primaryDisplay}\n` +
+        (computedResult.detailLine ? `Ölçüt Detayı: ${computedResult.detailLine}\n` : '') +
+        `Özet Yorum: ${computedResult.matchedRange?.severity || 'Değerlendirme'}\n` +
+        `Klinik Not: ${computedResult.matchedRange?.actionAdvice || ''}\n` +
+        criticalAlerts +
+        `Kısıtlılıklar: ${activeScale.limitations.join(' ')}\n` +
+        `Kaynak: ${activeScale.reference}\n` +
+        `Tarih / Saat: ${new Date().toLocaleString('tr-TR')}\n` +
+        `Zorunlu Uyarı: Bu çıktı yalnızca bilgilendirme ve tarama destek amaçlıdır; tek başına tanı koydurmaz, tedavi önermez. Klinik doğrulama hekim sorumluluğundadır.`;
 
     await copyToClipboard(text);
     setCopied(true);
@@ -285,10 +335,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
         <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#724e10]" />
         <div className="space-y-1 leading-relaxed">
           <p className="font-bold text-[#0F1C2E]">
-            Ölçek ve Psikometrik Değerlendirme Uyarısı
+            {isEn ? 'Psychometric & Clinical Screening Notice' : 'Ölçek ve Psikometrik Değerlendirme Uyarısı'}
           </p>
           <p>
-            Buradaki ölçekler bilgilendirme ve ön değerlendirme desteği sunar; tek başına tanı koymaz. Tam ve açık erişimli formlar (PHQ-9, GAD-7, EDSDÖ/EPDS, FNBT, WHO ASRS Bölüm A, ACYÖ/ASEX, CGI) yalnızca tüm gerekli maddeler tamamlandığında puanlanır; eksik maddeli, özetlenmiş veya telif hakkı korumalı ölçeklerde puan üretimi, kesme önerisi ve epikriz aktarımı klinik güvenlik nedeniyle kapalıdır.
+            {isEn
+              ? 'These instruments support structured screening and do not establish a clinical diagnosis alone. Open-access complete forms (PHQ-9, GAD-7, EPDS, FTND, WHO ASRS Part A, ASEX, CGI) are scored only when required items are completed; copyrighted or abbreviated reference instruments remain in informational mode with scoring disabled.'
+              : 'Buradaki ölçekler bilgilendirme ve ön değerlendirme desteği sunar; tek başına tanı koymaz. Tam ve açık erişimli formlar (PHQ-9, GAD-7, EDSDÖ/EPDS, FNBT, WHO ASRS Bölüm A, ACYÖ/ASEX, CGI) yalnızca tüm gerekli maddeler tamamlandığında puanlanır; eksik maddeli, özetlenmiş veya telif hakkı korumalı ölçeklerde puan üretimi, kesme önerisi ve epikriz aktarımı klinik güvenlik nedeniyle kapalıdır.'}
           </p>
         </div>
       </div>
@@ -301,7 +353,11 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Ölçek adı, kod (örn: PHQ-9, GAD-7, ASRS, ASEX, CGI, BFCRS, PANSS), hastalık veya anahtar kelime ara..."
+            placeholder={
+              isEn
+                ? 'Search scale name or code (e.g., PHQ-9, GAD-7, ASRS, ASEX, CGI, BFCRS, PANSS)...'
+                : 'Ölçek adı, kod (örn: PHQ-9, GAD-7, ASRS, ASEX, CGI, BFCRS, PANSS), hastalık veya anahtar kelime ara...'
+            }
             className="w-full pl-9 pr-4 py-2.5 bg-[#F7F8F6] border border-[#d6dedb] text-xs sm:text-sm text-[#0F1C2E] placeholder-[#5E6E7E] rounded-xl focus:outline-none focus:border-[#1B2A41] transition-colors"
           />
         </div>
@@ -311,7 +367,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
             onClick={() => setSearchQuery('')}
             className="px-3.5 py-2.5 text-xs font-medium text-[#3B4E5C] hover:text-[#1B2A41] bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl cursor-pointer transition-colors"
           >
-            Temizle
+            {isEn ? 'Clear' : 'Temizle'}
           </button>
         )}
       </div>
@@ -320,7 +376,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
       <div className="space-y-2">
         <div className="flex items-center gap-1.5 text-xs font-mono text-[#566A77] uppercase tracking-wider px-1">
           <Filter className="w-3.5 h-3.5 text-[#1B2A41]" />
-          <span>Kategorik Filtreler</span>
+          <span>{isEn ? 'Domain Filters' : 'Kategorik Filtreler'}</span>
         </div>
 
         <div className="flex space-x-1.5 overflow-x-auto bg-[#F7F8F6] p-1.5 border border-[#D5DEE7] scrollbar-none rounded-xl touch-pan-x">
@@ -338,7 +394,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                     : 'bg-transparent border-transparent text-[#3B4E5C] hover:text-[#1B2A41] hover:bg-white/80'
                 }`}
               >
-                <span>{cat.shortLabel}</span>
+                <span>{isEn ? (EN_SCALE_CAT_LABELS[cat.id] || cat.shortLabel) : cat.shortLabel}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded font-mono tabular-nums ${
                     isSelected ? 'bg-white/15 text-white' : 'bg-[#D5DEE7] text-[#0F1C2E]'
@@ -357,10 +413,16 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
         <div className="flex items-center justify-between text-xs text-[#566A77] px-1 font-mono">
           <span className="flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 text-[#1B2A41]" />
-            <span>Listelenen Ölçekler ({filteredScales.length})</span>
+            <span>
+              {isEn
+                ? `Available Scales (${filteredScales.length})`
+                : `Listelenen Ölçekler (${filteredScales.length})`}
+            </span>
           </span>
           {searchQuery && (
-            <span className="text-[#1B2A41] font-semibold text-[11px]">"{searchQuery}" için sonuçlar</span>
+            <span className="text-[#1B2A41] font-semibold text-[11px]">
+              {isEn ? `Results for "${searchQuery}"` : `"${searchQuery}" için sonuçlar`}
+            </span>
           )}
         </div>
 
@@ -389,12 +451,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                 )}
                 <span className="font-mono">{scale.code}</span>
                 <span className={`hidden md:inline font-normal ${isActive ? 'text-white/75' : 'text-[#566A77]'}`}>
-                  ({scale.targetCondition.slice(0, 24)}...)
+                  ({(isEn ? getScaleTitle(scale) : scale.targetCondition).slice(0, 24)}...)
                 </span>
                 {hasAnswers && (
                   <span
                     className={`text-[10px] font-mono ${isActive ? 'text-[#cde2da]' : 'text-[#1B2A41]'}`}
-                    title="Cevaplandı"
+                    title={isEn ? 'Answered' : 'Cevaplandı'}
                   >
                     ✓
                   </span>
@@ -412,7 +474,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between border-b border-[#D5DEE7] pb-5 gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] font-serif">{activeScale.name}</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-[#0F1C2E] font-serif">{getScaleTitle(activeScale)}</h2>
                 <span className="text-xs font-mono font-bold px-2.5 py-0.5 bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] rounded-md">
                   {activeScale.code}
                 </span>
@@ -423,7 +485,9 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                       : 'bg-[#f6ecd6] text-[#724e10] border-[#e6d5ad]'
                   }`}
                 >
-                  {isScoringEnabled ? 'Aktif Tarama Formu' : 'Bilgilendirme Modu (Puanlama Kapalı)'}
+                  {isScoringEnabled
+                    ? isEn ? 'Active Screening Form' : 'Aktif Tarama Formu'
+                    : isEn ? 'Informational Mode (Scoring Disabled)' : 'Bilgilendirme Modu (Puanlama Kapalı)'}
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-[#3B4E5C] mt-2 leading-relaxed">{activeScale.description}</p>
@@ -431,14 +495,14 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
               <div className="flex flex-wrap items-center gap-4 mt-3 text-xs font-medium text-[#566A77]">
                 <div className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
-                  <span>Pencere: <strong className="text-[#0F1C2E]">{activeScale.timeframe}</strong></span>
+                  <span>{isEn ? 'Timeframe:' : 'Pencere:'} <strong className="text-[#0F1C2E]">{activeScale.timeframe}</strong></span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <BarChart3 className="w-3.5 h-3.5 text-[#1B2A41]" />
-                  <span>Resmi Madde Sayısı: <strong className="text-[#0F1C2E]">{activeScale.officialItemCount}</strong></span>
+                  <span>{isEn ? 'Official Items:' : 'Resmi Madde Sayısı:'} <strong className="text-[#0F1C2E]">{activeScale.officialItemCount}</strong></span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span>Uygulama: <strong className="text-[#0F1C2E]">{activeScale.administrationType}</strong></span>
+                  <span>{isEn ? 'Administration:' : 'Uygulama:'} <strong className="text-[#0F1C2E]">{activeScale.administrationType}</strong></span>
                 </div>
               </div>
             </div>
@@ -451,7 +515,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                   className="flex items-center gap-1.5 text-xs font-medium text-[#3B4E5C] hover:text-[#1B2A41] bg-[#F7F8F6] border border-[#D5DEE7] px-3 py-2 rounded-xl transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Sıfırla</span>
+                  <span>{isEn ? 'Reset' : 'Sıfırla'}</span>
                 </button>
               </div>
             )}
@@ -460,18 +524,20 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           {/* Psychometric Metadata Box (Always Shown) */}
           <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl space-y-2 text-xs text-[#3B4E5C]">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div><strong className="text-[#0F1C2E]">Orijinal Ölçek:</strong> {activeScale.officialName}</div>
-              <div><strong className="text-[#0F1C2E]">Resmi Sürüm:</strong> {activeScale.officialVersion}</div>
-              <div><strong className="text-[#0F1C2E]">Hedef Popülasyon:</strong> {activeScale.targetPopulation}</div>
-              <div><strong className="text-[#0F1C2E]">Yaş Aralığı:</strong> {activeScale.ageRange}</div>
-              <div><strong className="text-[#0F1C2E]">Türkçe Form Durumu:</strong> {activeScale.turkishFormStatus}</div>
-              <div><strong className="text-[#0F1C2E]">Eksik Madde Kuralı:</strong> {activeScale.missingItemRule}</div>
+              <div><strong className="text-[#0F1C2E]">{isEn ? 'Original Instrument:' : 'Orijinal Ölçek:'}</strong> {activeScale.officialName}</div>
+              <div><strong className="text-[#0F1C2E]">{isEn ? 'Official Version:' : 'Resmi Sürüm:'}</strong> {activeScale.officialVersion}</div>
+              <div><strong className="text-[#0F1C2E]">{isEn ? 'Target Population:' : 'Hedef Popülasyon:'}</strong> {activeScale.targetPopulation}</div>
+              <div><strong className="text-[#0F1C2E]">{isEn ? 'Age Range:' : 'Yaş Aralığı:'}</strong> {activeScale.ageRange}</div>
+              <div><strong className="text-[#0F1C2E]">{isEn ? 'TR Form Status:' : 'Türkçe Form Durumu:'}</strong> {activeScale.turkishFormStatus}</div>
+              <div><strong className="text-[#0F1C2E]">{isEn ? 'Missing-Item Rule:' : 'Eksik Madde Kuralı:'}</strong> {activeScale.missingItemRule}</div>
             </div>
-            <div><strong className="text-[#0F1C2E]">Türkçe Geçerlik / Güvenirlik:</strong> {activeScale.turkishValidationRef}</div>
-            <div><strong className="text-[#0F1C2E]">Telif / Kullanım İzni Notu:</strong> {activeScale.licenseNote}</div>
+            <div><strong className="text-[#0F1C2E]">{isEn ? 'Validation Reference:' : 'Türkçe Geçerlik / Güvenirlik:'}</strong> {activeScale.turkishValidationRef}</div>
+            <div><strong className="text-[#0F1C2E]">{isEn ? 'Copyright / License Note:' : 'Telif / Kullanım İzni Notu:'}</strong> {activeScale.licenseNote}</div>
             {activeScale.limitations.length > 0 && (
               <div className="pt-1 border-t border-[#D5DEE7]">
-                <strong className="text-[#0F1C2E] block mb-1">Klinik & Psikometrik Sınırlılıklar:</strong>
+                <strong className="text-[#0F1C2E] block mb-1">
+                  {isEn ? 'Clinical & Psychometric Limitations:' : 'Klinik & Psikometrik Sınırlılıklar:'}
+                </strong>
                 <ul className="list-disc pl-4 space-y-0.5">
                   {activeScale.limitations.map((lim, i) => (
                     <li key={i}>{lim}</li>
@@ -486,7 +552,11 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
             <div key={alert.questionId} className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] space-y-1.5 rounded-2xl">
               <div className="flex items-center gap-1.5 font-bold text-xs text-[#8c2d29]">
                 <ShieldAlert className="w-4 h-4 text-[#8c2d29] shrink-0" />
-                <span>ACİL GÜVENLİK ALARMI (Madde #{alert.questionId} — Puan: {alert.value})</span>
+                <span>
+                  {isEn
+                    ? `URGENT SAFETY ALERT (Item #${alert.questionId} — Score: ${alert.value})`
+                    : `ACİL GÜVENLİK ALARMI (Madde #${alert.questionId} — Puan: ${alert.value})`}
+                </span>
               </div>
               <p className="text-xs leading-relaxed text-[#6b221e]">{alert.message}</p>
             </div>
@@ -497,7 +567,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
             <div className="p-4 bg-[#fdf3f2] border border-[#ebcbc8] text-[#8c2d29] space-y-1.5 rounded-2xl">
               <div className="flex items-center gap-1.5 font-bold text-xs text-[#8c2d29]">
                 <ShieldAlert className="w-4 h-4 text-[#8c2d29] shrink-0" />
-                <span>KLİNİK GÜVENLİK UYARISI</span>
+                <span>{isEn ? 'CLINICAL SAFETY NOTICE' : 'KLİNİK GÜVENLİK UYARISI'}</span>
               </div>
               <p className="text-xs leading-relaxed text-[#6b221e]">{activeScale.safetyAlertMessage}</p>
             </div>
@@ -510,14 +580,18 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                 <div className="flex items-center justify-between text-xs font-mono tabular-nums">
                   <span className="font-bold text-[#0F1C2E] flex items-center gap-1.5">
                     <CheckCircle2 className={`w-4 h-4 ${isComplete ? 'text-[#1B2A41]' : 'text-[#566A77]'}`} />
-                    <span>Tamamlanma Durumu: {answeredCount} / {totalQuestionsCount} Madde (%{completionPercentage})</span>
+                    <span>
+                      {isEn
+                        ? `Completion: ${answeredCount} / ${totalQuestionsCount} Items (${completionPercentage}%)`
+                        : `Tamamlanma Durumu: ${answeredCount} / ${totalQuestionsCount} Madde (%${completionPercentage})`}
+                    </span>
                   </span>
                   <span className={`text-[11px] font-bold ${isComplete ? 'text-[#1B2A41]' : 'text-[#724e10]'}`}>
                     {isComplete
                       ? activeScale.scoringMode === 'cgi_dual'
-                        ? 'Alt Ölçek Değerlendirildi'
-                        : 'Tüm Maddeler Yanıtlandı'
-                      : `${totalQuestionsCount - answeredCount} Madde Eksik`}
+                        ? isEn ? 'Subscale Scored' : 'Alt Ölçek Değerlendirildi'
+                        : isEn ? 'All Items Answered' : 'Tüm Maddeler Yanıtlandı'
+                      : isEn ? `${totalQuestionsCount - answeredCount} Items Remaining` : `${totalQuestionsCount - answeredCount} Madde Eksik`}
                   </span>
                 </div>
 
@@ -530,7 +604,9 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
 
                 {unansweredIndices.length > 0 && activeScale.scoringMode !== 'cgi_dual' && (
                   <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[#566A77]">
-                    <span className="font-mono font-bold text-[#3B4E5C]">Puanlama için kalan maddeler:</span>
+                    <span className="font-mono font-bold text-[#3B4E5C]">
+                      {isEn ? 'Remaining items for scoring:' : 'Puanlama için kalan maddeler:'}
+                    </span>
                     {unansweredIndices.map(num => (
                       <span key={num} className="px-1.5 py-0.5 bg-[#f6ecd6] text-[#724e10] border border-[#e6d5ad] rounded font-mono font-bold">
                         #{num}
@@ -587,7 +663,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                                   isSelected ? 'text-white/80 font-semibold' : 'text-[#566A77]'
                                 }`}
                               >
-                                ({opt.value} puan)
+                                ({opt.value} {isEn ? 'pts' : 'puan'})
                               </span>
                             </button>
                           );
@@ -604,19 +680,27 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
               <div className="p-5 bg-[#f6ecd6] border border-[#e6d5ad] rounded-2xl space-y-2 text-xs text-[#724e10]">
                 <div className="flex items-center gap-2 font-bold text-[#0F1C2E] text-sm">
                   <Lock className="w-4 h-4 text-[#724e10] shrink-0" />
-                  <span>Bu Ölçek İçin İnteraktif Puanlama Geçici Olarak Devre Dışıdır</span>
+                  <span>
+                    {isEn
+                      ? 'Interactive Scoring Temporarily Disabled for This Scale'
+                      : 'Bu Ölçek İçin İnteraktif Puanlama Geçici Olarak Devre Dışıdır'}
+                  </span>
                 </div>
                 <p className="leading-relaxed text-[#3B4E5C]">
                   {activeScale.disabledReason}
                 </p>
                 <p className="leading-relaxed font-medium text-[#724e10]">
-                  Eksik maddeli, telifli veya doğrulanmamış formlardan kesme puanı, otomatik klinik karar veya epikriz notu üretilmez. Resmi değerlendirme için onaylı Türkçe tam form ve kullanım izni gereklidir.
+                  {isEn
+                    ? 'Cutoff scores, automated clinical prompts, and copyable summary notes are not generated for abbreviated, unvalidated, or copyrighted forms. Official full forms and licensing clearance are required.'
+                    : 'Eksik maddeli, telifli veya doğrulanmamış formlardan kesme puanı, otomatik klinik karar veya epikriz notu üretilmez. Resmi değerlendirme için onaylı Türkçe tam form ve kullanım izni gereklidir.'}
                 </p>
               </div>
 
               <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl space-y-3">
                 <h3 className="text-xs font-mono font-bold uppercase text-[#1B2A41]">
-                  Ölçek Yapısı & Alan Özeti (Puanlanmaz Bilgilendirme)
+                  {isEn
+                    ? 'Scale Structure & Domain Overview (Non-Scored Reference)'
+                    : 'Ölçek Yapısı & Alan Özeti (Puanlanmaz Bilgilendirme)'}
                 </h3>
                 <div className="space-y-2">
                   {activeScale.questions.map((q) => (
@@ -633,7 +717,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           <div className="pt-4 text-xs text-[#566A77] border-t border-[#D5DEE7] space-y-1 font-mono">
             <div className="flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
-              <span>Birincil Kaynak: {activeScale.reference}</span>
+              <span>{isEn ? 'Primary Reference:' : 'Birincil Kaynak:'} {activeScale.reference}</span>
             </div>
             {activeScale.references.length > 0 && (
               <ul className="pl-5 list-disc text-[11px] font-sans text-[#566A77]">
@@ -650,10 +734,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           <div className="bg-white border border-[#D5DEE7] p-5 sm:p-6 space-y-5 rounded-2xl">
             <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-[#1B2A41] font-mono">
-                {isScoringEnabled ? 'Puanlama & Klinik Özet' : 'Psikometrik Durum'}
+                {isScoringEnabled
+                  ? isEn ? 'Scoring & Summary' : 'Puanlama & Klinik Özet'
+                  : isEn ? 'Psychometric Status' : 'Psikometrik Durum'}
               </span>
               <span className="text-xs font-mono tabular-nums px-2 py-0.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] rounded-md">
-                {isScoringEnabled ? `${answeredCount}/${totalQuestionsCount} Madde` : 'Salt Bilgi'}
+                {isScoringEnabled ? `${answeredCount}/${totalQuestionsCount} ${isEn ? 'Items' : 'Madde'}` : isEn ? 'Info Only' : 'Salt Bilgi'}
               </span>
             </div>
 
@@ -661,7 +747,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
               <>
                 <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] text-center space-y-1.5 rounded-2xl">
                   <span className="text-xs font-mono font-bold text-[#3B4E5C] uppercase tracking-wider">
-                    {computedResult ? computedResult.primaryLabel : 'Tamamlanma Bekleniyor'}
+                    {computedResult ? computedResult.primaryLabel : (isEn ? 'Awaiting Completion' : 'Tamamlanma Bekleniyor')}
                   </span>
                   <div className="text-3xl sm:text-4xl font-extrabold text-[#1B2A41] font-mono tabular-nums tracking-tight">
                     {computedResult ? computedResult.primaryDisplay : '—'}
@@ -670,8 +756,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                     {computedResult
                       ? computedResult.matchedRange?.severity
                       : activeScale.scoringMode === 'cgi_dual'
-                      ? 'CGI-S ve/veya CGI-I seçiniz (toplanmaz)'
-                      : `Sonuç için kalan ${totalQuestionsCount - answeredCount} maddeyi yanıtlayınız`}
+                      ? isEn ? 'Select CGI-S and/or CGI-I (not summed)' : 'CGI-S ve/veya CGI-I seçiniz (toplanmaz)'
+                      : isEn ? `Complete ${totalQuestionsCount - answeredCount} remaining items for score` : `Sonuç için kalan ${totalQuestionsCount - answeredCount} maddeyi yanıtlayınız`}
                   </p>
                   {computedResult?.detailLine && (
                     <p className="text-[11px] text-[#3B4E5C] pt-1 leading-relaxed">
@@ -683,14 +769,18 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                 {computedResult?.matchedRange && (
                   <div className="space-y-3 text-xs">
                     <div>
-                      <span className="font-bold text-[#566A77] block mb-1 font-mono text-[10px] uppercase">Tarama Düzeyi:</span>
+                      <span className="font-bold text-[#566A77] block mb-1 font-mono text-[10px] uppercase">
+                        {isEn ? 'Screening Tier:' : 'Tarama Düzeyi:'}
+                      </span>
                       <p className="text-[#0F1C2E] leading-relaxed bg-[#F7F8F6] p-3 border border-[#D5DEE7] rounded-xl">
                         {computedResult.matchedRange.severity}
                       </p>
                     </div>
 
                     <div>
-                      <span className="font-bold text-[#1B2A41] block mb-1 font-mono text-[10px] uppercase">Klinik Not (Tanı Yerine Geçmez):</span>
+                      <span className="font-bold text-[#1B2A41] block mb-1 font-mono text-[10px] uppercase">
+                        {isEn ? 'Clinical Note (Not a Diagnosis):' : 'Klinik Not (Tanı Yerine Geçmez):'}
+                      </span>
                       <p className="text-[#0F1C2E] leading-relaxed bg-[#E9EEF3] p-3.5 border border-[#D5DEE7] font-medium rounded-xl">
                         {computedResult.matchedRange.actionAdvice}
                       </p>
@@ -701,12 +791,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                 <div className="border-t border-[#D5DEE7] pt-3.5">
                   <span className="text-[11px] font-bold text-[#566A77] uppercase tracking-wider block mb-2 font-mono">
                     {activeScale.scoringMode === 'asrs_part_a'
-                      ? 'DSÖ Gölgeli Kutu Eşiği:'
+                      ? isEn ? 'WHO Shaded-Box Threshold:' : 'DSÖ Gölgeli Kutu Eşiği:'
                       : activeScale.scoringMode === 'asex_criteria'
-                      ? 'McGahuey (2000) Ölçütleri:'
+                      ? isEn ? 'McGahuey (2000) Criteria:' : 'McGahuey (2000) Ölçütleri:'
                       : activeScale.scoringMode === 'cgi_dual'
-                      ? 'CGI Alt Ölçek Rehberi:'
-                      : 'Kesme Puanları & Aralıklar:'}
+                      ? isEn ? 'CGI Subscale Guide:' : 'CGI Alt Ölçek Rehberi:'
+                      : isEn ? 'Cutoff Scores & Ranges:' : 'Kesme Puanları & Aralıklar:'}
                   </span>
                   <div className="space-y-1 max-h-48 overflow-y-auto pr-1">
                     {activeScale.interpretation.map((range, idx) => {
@@ -726,8 +816,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                           <span className="font-mono tabular-nums shrink-0">
                             {activeScale.scoringMode === 'asex_criteria'
                               ? range.minScore === 1
-                                ? 'Pozitif:'
-                                : 'Negatif:'
+                                ? isEn ? 'Positive:' : 'Pozitif:'
+                                : isEn ? 'Negative:' : 'Negatif:'
                               : `${range.minScore}–${range.maxScore}:`}
                           </span>
                           <span className="font-medium truncate" title={range.severity}>
@@ -752,12 +842,16 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                   {copied ? (
                     <>
                       <Check className="w-4 h-4 text-white" />
-                      <span>Tarama Notu Kopyalandı</span>
+                      <span>{isEn ? 'Screening Summary Copied' : 'Tarama Notu Kopyalandı'}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-4 h-4" />
-                      <span>{computedResult ? 'Doğrulanmış Özeti Kopyala' : 'Önce Tüm Maddeleri Tamamlayın'}</span>
+                      <span>
+                        {computedResult
+                          ? isEn ? 'Copy Validated Summary' : 'Doğrulanmış Özeti Kopyala'
+                          : isEn ? 'Complete All Items First' : 'Önce Tüm Maddeleri Tamamlayın'}
+                      </span>
                     </>
                   )}
                 </button>
@@ -768,10 +862,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                 <div className="p-5 bg-[#F7F8F6] border border-[#D5DEE7] text-center space-y-2 rounded-2xl">
                   <Lock className="w-6 h-6 text-[#724e10] mx-auto" />
                   <p className="text-sm font-bold text-[#0F1C2E]">
-                    Puanlama Devre Dışı
+                    {isEn ? 'Scoring Disabled' : 'Puanlama Devre Dışı'}
                   </p>
                   <p className="text-xs text-[#3B4E5C] leading-relaxed">
-                    Bu ölçek yalnızca kaynak/meta bilgi amacıyla listelenmektedir. Eksik madde veya telif kısıtı nedeniyle skor hesaplanmaz.
+                    {isEn
+                      ? 'This scale is listed for bibliographic and structural reference only. Automated scoring is disabled due to missing items or copyright restrictions.'
+                      : 'Bu ölçek yalnızca kaynak/meta bilgi amacıyla listelenmektedir. Eksik madde veya telif kısıtı nedeniyle skor hesaplanmaz.'}
                   </p>
                 </div>
 
@@ -788,7 +884,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-[#E9EEF3] text-[#566A77] cursor-not-allowed rounded-xl"
                 >
                   <Lock className="w-4 h-4" />
-                  <span>Bilgilendirme Modunda Kopyalama Kapalı</span>
+                  <span>{isEn ? 'Copy Disabled in Info Mode' : 'Bilgilendirme Modunda Kopyalama Kapalı'}</span>
                 </button>
               </div>
             )}
@@ -802,7 +898,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           {isScoringEnabled ? (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[#566A77]">Sonuç:</span>
+                <span className="text-xs font-mono font-bold text-[#566A77]">{isEn ? 'Score:' : 'Sonuç:'}</span>
                 <span className="text-lg font-mono tabular-nums font-black text-[#0F1C2E]">
                   {computedResult ? computedResult.primaryDisplay : '—'}
                 </span>
@@ -811,16 +907,16 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                 </span>
               </div>
               <p className="text-[11px] font-semibold text-[#0F1C2E] truncate">
-                {computedResult ? computedResult.matchedRange?.severity : 'Tüm maddeler bekleniyor...'}
+                {computedResult ? computedResult.matchedRange?.severity : (isEn ? 'Awaiting remaining items...' : 'Tüm maddeler bekleniyor...')}
               </p>
             </>
           ) : (
             <>
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F1C2E]">
                 <Lock className="w-3.5 h-3.5 text-[#724e10]" />
-                <span>Bilgilendirme Modu</span>
+                <span>{isEn ? 'Informational Mode' : 'Bilgilendirme Modu'}</span>
               </div>
-              <p className="text-[11px] text-[#566A77] truncate">Puanlama devre dışı</p>
+              <p className="text-[11px] text-[#566A77] truncate">{isEn ? 'Scoring disabled' : 'Puanlama devre dışı'}</p>
             </>
           )}
         </div>
@@ -836,7 +932,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           }`}
         >
           {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-          <span>{copied ? 'Kopyalandı' : isScoringEnabled ? 'Kopyala' : 'Kapalı'}</span>
+          <span>{copied ? (isEn ? 'Copied' : 'Kopyalandı') : isScoringEnabled ? (isEn ? 'Copy' : 'Kopyala') : (isEn ? 'Locked' : 'Kapalı')}</span>
         </button>
       </div>
 
@@ -850,10 +946,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
 
             <div className="space-y-1.5">
               <h3 className="text-base font-bold text-[#0F1C2E] font-serif">
-                Ölçeği Sıfırlamak İstiyor Musunuz?
+                {isEn ? 'Reset Scale Responses?' : 'Ölçeği Sıfırlamak İstiyor Musunuz?'}
               </h3>
               <p className="text-xs text-[#3B4E5C] leading-relaxed">
-                Bu ölçek için işaretlediğiniz tüm yanıtlar temizlenecek ve baştan doldurulacaktır.
+                {isEn
+                  ? 'All answers selected for this scale will be cleared so you can start over.'
+                  : 'Bu ölçek için işaretlediğiniz tüm yanıtlar temizlenecek ve baştan doldurulacaktır.'}
               </p>
             </div>
 
@@ -863,7 +961,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                 onClick={() => setShowResetModal(false)}
                 className="px-3.5 py-2 text-xs font-semibold text-[#566A77] hover:text-[#0F1C2E] cursor-pointer"
               >
-                Vazgeç
+                {isEn ? 'Cancel' : 'Vazgeç'}
               </button>
               <button
                 type="button"
@@ -873,7 +971,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
                 }}
                 className="px-4 py-2 text-xs font-bold bg-[#1B2A41] hover:bg-[#0F1C2E] text-white rounded-xl cursor-pointer transition-colors"
               >
-                Evet, Sıfırla
+                {isEn ? 'Yes, Reset' : 'Evet, Sıfırla'}
               </button>
             </div>
           </div>

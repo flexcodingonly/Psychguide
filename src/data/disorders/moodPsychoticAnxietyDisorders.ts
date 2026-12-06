@@ -26,8 +26,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Borderline Kişilik Bozukluğu', distinguishingFeatures: 'Duygudurum oynamaları genellikle kişilerarası reddedilme/terk edilme tetikleyicilerine saniyeler-saatler içinde tepki verir.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Şiddetli işlevsellik kaybında lityum, valproat (doğurganlık çağındaki kadınlarda kısıtlılıkları gözeterek) veya lamotrijin/ketiapin gibi duygudurum düzenleyiciler düşünülebilir; antidepresan monoterapisi hızlı döngüyü ve hipomani kaymasını artırabileceğinden kaçınılır.', levelOfEvidence: 'Kanıt Düzeyi II / Uzman Konsensüsü (CANMAT/ISBD)' },
-      { category: 'Psikoterapi', recommendation: 'Psikoeğitim, Kişilerarası ve Sosyal Ritim Terapisi (IPSRT) ve Bilişsel Davranışçı Terapi uyku-uyanıklık düzenini stabilize etmede temel yaklaşımdır.', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Farmakoterapi', recommendation: 'Şiddetli işlevsellik kaybında lityum, valproat (doğurganlık çağındaki kadınlarda kısıtlılıkları gözeterek) veya lamotrijin/ketiapin gibi duygudurum düzenleyiciler düşünülebilir; antidepresan monoterapisi hızlı döngüyü ve hipomani kaymasını artırabileceğinden kaçınılır.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi / Uzman Konsensüsü (CANMAT/ISBD)' },
+      { category: 'Psikoterapi', recommendation: 'Psikoeğitim, Kişilerarası ve Sosyal Ritim Terapisi (IPSRT) ve Bilişsel Davranışçı Terapi uyku-uyanıklık düzenini stabilize etmede temel yaklaşımdır.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'Siklotimi hastalarının yaklaşık %15–50’sinde izlemde tam Bipolar I veya Bipolar II epizodları gelişebilir; bu nedenle uzunlamasına izlem şarttır.',
@@ -60,12 +60,12 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Premenstrüel Alevlenen Depresyon (PME)', distinguishingFeatures: 'Semptomlar foliküler fazda sıfırlanmaz; tüm ay boyunca sürer.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'SSRI grubu (fluoksetin, sertralin, paroksetin, essitalopram) hem sürekli hem de yalnızca luteal faz (siklusun 14. gününden adet başlangıcına) dozlamada 1. sıradır; psikomotor/serotonerjik yanıt klasik depresyona kıyasla günler içinde başlayabilir. Kombine oral kontraseptifler (drospirenon/etinilestradiol) de kanıta dayalı seçenektir.', levelOfEvidence: 'Kanıt Düzeyi I (FDA / NICE / RCOG)' },
-      { category: 'Psikoterapi', recommendation: 'BDT, semptom günlüğü ve stres düzenleme yaklaşımları eşlik eden sıkıntıyı azaltır.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Farmakoterapi', recommendation: 'SSRI grubu (fluoksetin, sertralin, paroksetin, essitalopram) hem sürekli hem de yalnızca luteal faz (siklusun 14. gününden adet başlangıcına) dozlamada 1. sıradır; psikomotor/serotonerjik yanıt klasik depresyona kıyasla günler içinde başlayabilir. Kombine oral kontraseptifler (drospirenon/etinilestradiol) de kanıta dayalı seçenektir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (FDA / NICE / RCOG)' },
+      { category: 'Psikoterapi', recommendation: 'BDT, semptom günlüğü ve stres düzenleme yaklaşımları eşlik eden sıkıntıyı azaltır.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'PMDB hormon düzeylerindeki mutlak bir eksiklikten değil, östrojen ve progesteron dalgalanmalarına (özellikle allopregnanolon-GABA-A duyarlılığına) santral sinir sisteminin aşırı yanıtından kaynaklanır.',
-      'Sadece retrospektif hatırlamaya dayalı tanı yüksek yanlış pozitiflik taşır; iki aylık günlük takibi altın standarttır.'
+      'Sadece retrospektif hatırlamaya dayalı tanı yüksek yanlış pozitiflik taşır; iki aylık prospektif günlük takibi tanısal standart yöntemdir.'
     ],
     dsm5TrNotes: 'DSM-5-TR’de Depresif Bozukluklar ana başlığı altında yer alır.',
     icd11Notes: 'ICD-11 üreme sistemi hastalıkları (GA34.41) ve depresif belirtilerle çapraz referanslıdır.',
@@ -95,8 +95,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Deliryum / Ensefalit', distinguishingFeatures: 'Dikkat ve bilinç düzeyinde dalgalanma, otonomik dengesizlik ve nörolojik bulgular eşlik eder.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Düşük-orta doz atipik antipsikotikler (risperidon, olanzapin, aripiprazol, ketiapin) ve akut ajitasyon varsa kısa süreli benzodiazepin desteği; organik dışlama (tam kan, metabolik panel, idrar toksikolojisi, gerekirse beyin görüntüleme) zorunludur.', levelOfEvidence: 'Kanıt Düzeyi II / APA / Maudsley' },
-      { category: 'Psikoterapi', recommendation: 'Kriz sonrası psikoeğitim, aile bilgilendirmesi ve nüks erken uyarı planı.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Farmakoterapi', recommendation: 'Düşük-orta doz atipik antipsikotikler (risperidon, olanzapin, aripiprazol, ketiapin) ve akut ajitasyon varsa kısa süreli benzodiazepin desteği; organik dışlama (tam kan, metabolik panel, idrar toksikolojisi, gerekirse beyin görüntüleme) zorunludur.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi / APA / Maudsley' },
+      { category: 'Psikoterapi', recommendation: 'Kriz sonrası psikoeğitim, aile bilgilendirmesi ve nüks erken uyarı planı.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Başlangıç ani ("thunderclap" gibi) olduğunda ve yoğun stresör eşlik ettiğinde kısa dönem prognoz görece iyidir, ancak hastalar intihar riski açısından yakından izlenmelidir.',
@@ -129,8 +129,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Şizofreni', distinguishingFeatures: 'Toplam bozukluk süresi ≥6 ay ve en az 1 aylık aktif evre gerektirir.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'İlk epizod psikoz protokolü: Düşük başlangıç dozu ve yavaş titrasyonla 2. kuşak antipsikotikler (aripiprazol, risperidon, olanzapin, paliperidon, ketiapin). İlk atakta hastalar yan etkilere (EPS, akatizi, kilo artışı) daha duyarlıdır.', levelOfEvidence: 'Kanıt Düzeyi I (APA / NICE / Port)' },
-      { category: 'Psikoterapi', recommendation: 'Erken Psikoz Müdahale Ekipleri (EPİ): BDT-p, aile psikoeğitimi ve mesleki/eğitim rehabilitasyonu.', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Farmakoterapi', recommendation: 'İlk epizod psikoz protokolü: Düşük başlangıç dozu ve yavaş titrasyonla 2. kuşak antipsikotikler (aripiprazol, risperidon, olanzapin, paliperidon, ketiapin). İlk atakta hastalar yan etkilere (EPS, akatizi, kilo artışı) daha duyarlıdır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (APA / NICE / Port)' },
+      { category: 'Psikoterapi', recommendation: 'Erken Psikoz Müdahale Ekipleri (EPİ): BDT-p, aile psikoeğitimi ve mesleki/eğitim rehabilitasyonu.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Tanı 6. ay dolmadan konulduğunda "geçici (provisional)" ibaresiyle kaydedilir; hastaların önemli bir bölümü uzun izlemde şizofreni veya şizoaffektif bozukluğa evrilebilir.',
@@ -162,8 +162,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Antikolinerjik / Serotonerjik Deliryum', distinguishingFeatures: 'Yönelim bozukluğu, midriyazis, taşikardi ve ateş/bilinç dalgalanması eşlik eder.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Güvenli ortam sağlama, toksikoloji ve vital stabilizasyon; ajitasyon/psikozda kısa süreli benzodiazepin (lorazepam/diazepam) ve/veya atipik antipsikotikler (olanzapin, risperidon).', levelOfEvidence: 'Kanıt Düzeyi I–II (Maudsley / APA)' },
-      { category: 'Psikoterapi', recommendation: 'Psikoz yatıştıktan sonra motivasyonel görüşme ve nüks önleme (madde kullanım bozukluğu tedavisi).', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Farmakoterapi', recommendation: 'Güvenli ortam sağlama, toksikoloji ve vital stabilizasyon; ajitasyon/psikozda kısa süreli benzodiazepin (lorazepam/diazepam) ve/veya atipik antipsikotikler (olanzapin, risperidon).', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi (Maudsley / APA)' },
+      { category: 'Psikoterapi', recommendation: 'Psikoz yatıştıktan sonra motivasyonel görüşme ve nüks önleme (madde kullanım bozukluğu tedavisi).', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Yüksek THC içerikli kannabis ve sentetik kannabinoid ("bonzai"), ayrıca metamfetamin kaynaklı psikotik epizodların önemli bir kısmı sonraki yıllarda şizofreni spektrumuna dönüşebilir.',
@@ -196,8 +196,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Panik Bozukluk', distinguishingFeatures: 'Beklenmedik yineleyici panik ataklar ve atak geçirme korkusu ön plandadır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Maruz Bırakma Terapisi (In vivo Exposure / Sistematik Duyarsızlaştırma / VR maruziyet) tüm kılavuzlarda altın standart 1. sıra tedavidir.', levelOfEvidence: 'Kanıt Düzeyi I (APA / NICE / TPD)' },
-      { category: 'Farmakoterapi', recommendation: 'İlaçlar birinci basamak değildir; yalnızca nadiren karşılaşılan (örn. uçuş) durumlarda kısa süreli seçilmiş vakalarda değerlendirilebilir, ancak uzun süreli BZD kullanımı maruziyet öğrenmesini bozar.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Psikoterapi', recommendation: 'Maruz Bırakma Terapisi (In vivo Exposure / Sistematik Duyarsızlaştırma / VR maruziyet) kılavuzlarda önerilen birinci sıra tedavidir.', levelOfEvidence: 'APA / NICE / TPD Birinci Sıra Öneri' },
+      { category: 'Farmakoterapi', recommendation: 'İlaçlar birinci basamak değildir; yalnızca nadiren karşılaşılan (örn. uçuş) durumlarda kısa süreli seçilmiş vakalarda değerlendirilebilir, ancak uzun süreli BZD kullanımı maruziyet öğrenmesini bozar.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Kan-iğne-yaralanma fobisi diğer tüm fobilerden farklı olarak sempatik artışın hemen ardından parasempatik vazovagal bradikardi/hipotansiyon ve bayılma (senkop) gösterebilir.',
@@ -229,8 +229,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Bağımlı Kişilik Bozukluğu', distinguishingFeatures: 'Karar alma ve bakım konusunda yaygın bağımlılık mevcuttur; ayrılma figürüne yönelik akut felaket anksiyetesi ana tablo değildir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Ebeveyn/aile katılımlı Bilişsel Davranışçı Terapi (kademeli ayrılma maruziyeti, güvenlik davranışlarının azaltılması).', levelOfEvidence: 'Kanıt Düzeyi I (AACAP / NICE)' },
-      { category: 'Farmakoterapi', recommendation: 'Orta-şiddetli veya terapiye yetersiz yanıtlı olgularda SSRI’lar (sertralin, fluoksetin) eklenebilir.', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Psikoterapi', recommendation: 'Ebeveyn/aile katılımlı Bilişsel Davranışçı Terapi (kademeli ayrılma maruziyeti, güvenlik davranışlarının azaltılması).', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AACAP / NICE)' },
+      { category: 'Farmakoterapi', recommendation: 'Orta-şiddetli veya terapiye yetersiz yanıtlı olgularda SSRI’lar (sertralin, fluoksetin) eklenebilir.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'DSM-5 ve DSM-5-TR ile 18 yaş öncesi başlangıç şartı kaldırılmıştır; erişkinlikte yeni başlangıçlı olgular artık tanınmaktadır.',
@@ -262,8 +262,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Sosyal Anksiyete Bozukluğu', distinguishingFeatures: 'Selektif mutizm olgularının çok büyük kısmına sosyal kaygı eşlik eder; konuşmama davranışı yüksek kaygıya bağlı donma yanıtıdır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Okul-aile işbirliğiyle davranışsal müdahaleler: stimulus fading (uyaran silikleştirme), şekillendirme (shaping) ve kaygı odaklı BDT.', levelOfEvidence: 'Kanıt Düzeyi I–II' },
-      { category: 'Farmakoterapi', recommendation: 'Davranışsal terapiye yanıt vermeyen şiddetli ve dirençli olgularda SSRI (özellikle fluoksetin/sertralin; pediatrik yaş grubunda yakın monitorizasyonla) yararlı olabilir.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Psikoterapi', recommendation: 'Okul-aile işbirliğiyle davranışsal müdahaleler: stimulus fading (uyaran silikleştirme), şekillendirme (shaping) ve kaygı odaklı BDT.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Davranışsal terapiye yanıt vermeyen şiddetli ve dirençli olgularda SSRI (özellikle fluoksetin/sertralin; pediatrik yaş grubunda yakın monitorizasyonla) yararlı olabilir.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Çocuğu konuşmaya zorlamak veya cezalandırmak kaygıyı katlayarak konuşmazlığı pekiştirir.',
@@ -296,8 +296,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Alopesi Areata', distinguishingFeatures: 'Keskin sınırlı ünlem işareti kılları ve yama tarzı dökülme görülür; aktif koparma/yutma (trikobezoar riski!) öyküsü yoktur.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Alışkanlığı Tersine Çevirme Eğitimi (Habit Reversal Training — HRT) ve Kapsamlı Davranışsal Model (ComB) tüm kılavuzlarda 1. sıradır.', levelOfEvidence: 'Kanıt Düzeyi I' },
-      { category: 'Farmakoterapi', recommendation: 'Kesin onaylı monoterapi bulunmamakla birlikte, N-asetilsistein (NAC, 1200–2400 mg/gün; yetişkin çalışmalarında etkinlik sinyali) veya eşlik eden depresyon/anksiyete varsa SSRI/olanzapin/klomipramin (off-label) değerlendirilebilir.', levelOfEvidence: 'Kanıt Düzeyi II (Off-label)' }
+      { category: 'Psikoterapi', recommendation: 'Alışkanlığı Tersine Çevirme Eğitimi (Habit Reversal Training — HRT) ve Kapsamlı Davranışsal Model (ComB) tüm kılavuzlarda 1. sıradır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Kesin onaylı monoterapi bulunmamakla birlikte, N-asetilsistein (NAC, 1200–2400 mg/gün; yetişkin çalışmalarında etkinlik sinyali) veya eşlik eden depresyon/anksiyete varsa SSRI/olanzapin/klomipramin (off-label) değerlendirilebilir.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi (Off-label)' }
     ],
     clinicalPearls: [
       'Yolunan saçların ağızda çiğnenmesi veya yutulması (trikofaji), mide-bağırsak tıkanıklığına yol açabilen hayati "trikobezoar" (Rapunzel sendromu) açısından mutlaka sorgulanmalıdır!',
@@ -330,8 +330,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'İntihar Dışı Kendine Zarar Verme', distinguishingFeatures: 'Ağrı arama veya affektif cezalandırma niyeti taşır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Alışkanlığı Tersine Çevirme Eğitimi (HRT), uyaran kontrolü (tırnak bakımı, eldiven/bariyer, tetikleyici ayna kısıtlaması) ve ACT destekli BDT.', levelOfEvidence: 'Kanıt Düzeyi I' },
-      { category: 'Farmakoterapi', recommendation: 'Onaylı spesifik ilaç yoktur; N-asetilsistein (NAC; randomize kontrollü kanıt) ve komorbid OKB/depresyonda SSRI (fluoksetin, sertralin) off-label değerlendirilebilir.', levelOfEvidence: 'Kanıt Düzeyi II (Off-label)' }
+      { category: 'Psikoterapi', recommendation: 'Alışkanlığı Tersine Çevirme Eğitimi (HRT), uyaran kontrolü (tırnak bakımı, eldiven/bariyer, tetikleyici ayna kısıtlaması) ve ACT destekli BDT.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Onaylı spesifik ilaç yoktur; N-asetilsistein (NAC; randomize kontrollü kanıt) ve komorbid OKB/depresyonda SSRI (fluoksetin, sertralin) off-label değerlendirilebilir.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi (Off-label)' }
     ],
     clinicalPearls: [
       'Dermatoloji polikliniklerine "iyileşmeyen akne veya kaşıntı" yakınmasıyla başvuran hastaların önemli bir kısmında tanı gecikmektedir.',
@@ -365,8 +365,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'OKB (Klasik)', distinguishingFeatures: 'OKB’de biriktirme istenmeyen intrusive bir korkuyla bağlantılıdır; Biriktirme Bozukluğunda ise eşyaya duygusal bağ/ihtiyaç algısı ego-sentonik olabilir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Biriktirme Bozukluğuna özgü BDT (karar verme ve kategorizasyon eğitimi, elden çıkarmaya maruz bırakma, bilişsel esneklik ve motivasyonel görüşme). Zorla/habersiz ev temizliği travmatiktir ve hızlı nüksle sonuçlanır.', levelOfEvidence: 'Kanıt Düzeyi I' },
-      { category: 'Farmakoterapi', recommendation: 'Özel FDA onaylı ilaç yoktur; eşlik eden anksiyete/depresyon veya OKB belirtilerinde venlafaksin XR veya SSRI’lar (off-label) değerlendirilebilir.', levelOfEvidence: 'Kanıt Düzeyi II–III' }
+      { category: 'Psikoterapi', recommendation: 'Biriktirme Bozukluğuna özgü BDT (karar verme ve kategorizasyon eğitimi, elden çıkarmaya maruz bırakma, bilişsel esneklik ve motivasyonel görüşme). Zorla/habersiz ev temizliği travmatiktir ve hızlı nüksle sonuçlanır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' },
+      { category: 'Farmakoterapi', recommendation: 'Özel FDA onaylı ilaç yoktur; eşlik eden anksiyete/depresyon veya OKB belirtilerinde venlafaksin XR veya SSRI’lar (off-label) değerlendirilebilir.', levelOfEvidence: 'Kısıtlı Çalışma / Uzman Konsensüsü' }
     ],
     clinicalPearls: [
       'İleri yaşta yeni başlayan akut çöp biriktirme ("Diogenes sendromu") mutlaka frontotemporal demans veya nörobilişsel gerileme yönünden taranmalıdır.',
@@ -400,8 +400,8 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Yeme Bozuklukları', distinguishingFeatures: 'Temel odak vücut ağırlığı, kalori ve yağ oranıdır.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Yüksek doz ve uzun süreli (en az 12 hafta) SSRI tedavisi (fluoksetin, essitalopram, sertralin, fluvoksamin) — sanrısal içgörüsüz olgularda dahi tek başına antipsikotik yerine yüksek doz SSRI 1. sıradır.', levelOfEvidence: 'Kanıt Düzeyi I (NICE CG31 / BAP)' },
-      { category: 'Psikoterapi', recommendation: 'BDB’ye özgü BDT (algısal yeniden eğitim, ayna/kontrol ritüellerinin önlenmesi ve sosyal maruziyet). Kozmetik/plastik cerrahi girişimler BDB’yi düzeltmez ve sıklıkla memnuniyetsizliği artırır.', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Farmakoterapi', recommendation: 'Yüksek doz ve uzun süreli (en az 12 hafta) SSRI tedavisi (fluoksetin, essitalopram, sertralin, fluvoksamin) — sanrısal içgörüsüz olgularda dahi tek başına antipsikotik yerine yüksek doz SSRI 1. sıradır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (NICE CG31 / BAP)' },
+      { category: 'Psikoterapi', recommendation: 'BDB’ye özgü BDT (algısal yeniden eğitim, ayna/kontrol ritüellerinin önlenmesi ve sosyal maruziyet). Kozmetik/plastik cerrahi girişimler BDB’yi düzeltmez ve sıklıkla memnuniyetsizliği artırır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'BDB hastaları yüksek intihar düşüncesi ve girişimi oranına sahiptir; aktif intihar riski her vizitte sorgulanmalıdır.',

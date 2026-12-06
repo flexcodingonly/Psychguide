@@ -24,7 +24,9 @@ import { HpaStress3DScene } from './experimental/HpaStress3DScene';
 import { AutonomicVagal3DScene } from './experimental/AutonomicVagal3DScene';
 import { Neuromodulation3DScene } from './experimental/Neuromodulation3DScene';
 import { PsychodynamicDefense3DScene } from './experimental/PsychodynamicDefense3DScene';
-import { updateRouteUrl } from '../utils/navigation';
+import { updateRouteUrl, syncSeoMetadata } from '../utils/navigation';
+import { useLanguage } from '../i18n/LanguageContext';
+import { EN_EXP_BY_KEY } from '../i18n/enContentMap';
 
 export type ExperimentalSceneKey =
   | 'interactions'
@@ -183,6 +185,7 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
   onNavigatePortal,
   onOpenClassicInteractions
 }) => {
+  const { lang, isEn } = useLanguage();
   const [activeScene, setActiveScene] = useState<ExperimentalSceneKey>(() =>
     resolveInitialScene(initialScene)
   );
@@ -196,15 +199,31 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
 
   const handleSelectScene = (scene: ExperimentalSceneKey) => {
     setActiveScene(scene);
-    updateRouteUrl({ portal: 'experimental', targetId: sceneToSlug(scene) });
+    const route = { portal: 'experimental' as const, targetId: sceneToSlug(scene), lang };
+    updateRouteUrl(route);
+    syncSeoMetadata(route);
   };
 
-  const visibleTabs = useMemo(() => {
-    if (categoryFilter === 'all') return LAB_TABS;
-    return LAB_TABS.filter((t) => t.category === categoryFilter);
-  }, [categoryFilter]);
+  const localizedTabs = useMemo(() => {
+    return LAB_TABS.map((tab) => {
+      if (!isEn) return tab;
+      const enMeta = EN_EXP_BY_KEY[tab.id];
+      if (!enMeta) return tab;
+      return {
+        ...tab,
+        label: enMeta.label,
+        badge: enMeta.badge,
+        caption: enMeta.caption
+      };
+    });
+  }, [isEn]);
 
-  const currentTab = LAB_TABS.find((t) => t.id === activeScene) || LAB_TABS[0];
+  const visibleTabs = useMemo(() => {
+    if (categoryFilter === 'all') return localizedTabs;
+    return localizedTabs.filter((t) => t.category === categoryFilter);
+  }, [categoryFilter, localizedTabs]);
+
+  const currentTab = localizedTabs.find((t) => t.id === activeScene) || localizedTabs[0];
 
   return (
     <div className="space-y-5 pb-10">
@@ -214,9 +233,11 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>DENEYSEL (EXPERIMENTAL)</span>
+              <span>{isEn ? 'EXPERIMENTAL (3D LAB)' : 'DENEYSEL (EXPERIMENTAL)'}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#566A77]">10 İNTERAKTİF 3D LABORATUVAR</span>
+              <span className="text-[#566A77]">
+                {isEn ? '10 INTERACTIVE 3D LABORATORIES' : '10 İNTERAKTİF 3D LABORATUVAR'}
+              </span>
             </div>
             <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] leading-tight [text-wrap:balance]">
               {currentTab.label}
@@ -225,7 +246,9 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
               {currentTab.caption}
             </p>
             <p className="text-xs text-[#566A77] bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg px-3 py-1.5 max-w-2xl">
-              Bu bölümdeki 3 boyutlu sahneler eğitim amaçlı kavramsal modellerdir; bireysel biyolojik ölçümü, farmakokinetik düzeyi veya klinik yanıtı temsil etmez.
+              {isEn
+                ? 'The 3D scenes in this section are conceptual educational models; they do not represent individual biological measurements, serum levels, or clinical responses.'
+                : 'Bu bölümdeki 3 boyutlu sahneler eğitim amaçlı kavramsal modellerdir; bireysel biyolojik ölçümü, farmakokinetik düzeyi veya klinik yanıtı temsil etmez.'}
             </p>
           </div>
 
@@ -235,7 +258,7 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
             className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start md:self-end"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Ana Sayfaya Dön</span>
+            <span>{isEn ? 'Back to Home' : 'Ana Sayfaya Dön'}</span>
           </button>
         </div>
 
@@ -245,10 +268,10 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
             <div className="inline-flex flex-wrap p-1 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl gap-1">
               {(
                 [
-                  { id: 'all', label: 'Tümü (10)' },
-                  { id: 'pharma', label: 'Farmakoloji & Lab (3)' },
-                  { id: 'neuro', label: 'Beyin & Fizyoloji (5)' },
-                  { id: 'psyche', label: 'Zihin & Psikodinamik (2)' }
+                  { id: 'all', label: isEn ? 'All (10)' : 'Tümü (10)' },
+                  { id: 'pharma', label: isEn ? 'Pharmacology & Lab (3)' : 'Farmakoloji & Lab (3)' },
+                  { id: 'neuro', label: isEn ? 'Brain & Physiology (5)' : 'Beyin & Fizyoloji (5)' },
+                  { id: 'psyche', label: isEn ? 'Mind & Psychodynamics (2)' : 'Zihin & Psikodinamik (2)' }
                 ] as const
               ).map((cat) => (
                 <button
@@ -267,7 +290,9 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
             </div>
 
             <div className="text-xs text-[#566A77] hidden lg:block">
-              Sol kart: 3D Anlatım adımları · Alt panel: Klinik Parametreler ve Sahne Ayarları
+              {isEn
+                ? 'Left card: 3D Guided Steps · Bottom panel: Clinical Parameters & Scene Controls'
+                : 'Sol kart: 3D Anlatım adımları · Alt panel: Klinik Parametreler ve Sahne Ayarları'}
             </div>
           </div>
 

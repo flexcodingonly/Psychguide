@@ -12,6 +12,7 @@ import {
   NarrationStep,
   SharedSceneSettings
 } from './ExperimentalHud';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type SynapseScenario = 'basal' | 'ssri' | 'antipsychotic' | 'benzodiazepine';
 
@@ -105,7 +106,89 @@ const NARRATION_STEPS: NarrationStep[] = [
     clinicalNote: 'Hücre içi negatif yük artışı (hiperpolarizasyon) hızlı anksiyolitik ve antikonvülzan etki oluşturur.'
   }
 ];
+const EN_RECEPTOR_INFOS: Record<string, ReceptorInfo> = {
+  sert: {
+    id: 'sert',
+    name: 'SERT (Serotonin Transporter)',
+    role: 'Reuptakes serotonin from the synaptic cleft back into the presynaptic neuron.',
+    clinicalEffect: 'SSRI molecules block the SERT pump, increasing 5-HT concentration in the synaptic cleft.'
+  },
+  '5ht2a': {
+    id: '5ht2a',
+    name: '5-HT2A Postsynaptic Receptor',
+    role: 'Transduces serotonin signaling into postsynaptic excitation.',
+    clinicalEffect: '5-HT2A antagonism by atypical antipsychotics balances dopamine transmission and lowers EPS risk.'
+  },
+  d2: {
+    id: 'd2',
+    name: 'D2 Dopamine Receptor',
+    role: 'Regulates mesolimbic and mesocortical dopamine neurotransmission.',
+    clinicalEffect: '60–75% mesolimbic D2 occupancy helps control positive psychotic symptoms.'
+  },
+  gabaa: {
+    id: 'gabaa',
+    name: 'GABA-A Pentameric Chloride Channel',
+    role: 'Five-subunit ionotropic channel controlling inhibitory Cl⁻ ion influx.',
+    clinicalEffect: 'Benzodiazepines bind allosterically to increase channel opening frequency and produce anxiolysis.'
+  }
+};
 
+const EN_SCENARIO_META: Record<
+  SynapseScenario,
+  { label: string; summary: string; cleftDensity: number }
+> = {
+  basal: {
+    label: 'Basal Synapse',
+    summary: 'Physiological vesicle release and SERT reuptake are in balance.',
+    cleftDensity: 0.45
+  },
+  ssri: {
+    label: 'SSRI (SERT Blockade)',
+    summary: 'SERT transporters are blocked; 5-HT molecules accumulate in the synaptic cleft.',
+    cleftDensity: 1.0
+  },
+  antipsychotic: {
+    label: 'Atypical Antipsychotic',
+    summary: 'Balanced antagonism at D2 and 5-HT2A receptors is demonstrated.',
+    cleftDensity: 0.55
+  },
+  benzodiazepine: {
+    label: 'Benzodiazepine (GABA-A)',
+    summary: 'The GABA-A chloride channel is allosterically modulated, accelerating inhibitory flow.',
+    cleftDensity: 0.65
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'basal',
+    title: 'Basal Synaptic Transmission (Conceptual Model)',
+    subtitle: 'Vesicle Release & Reuptake Balance · Educational Simulation',
+    body: 'Vesicles in the presynaptic terminal release neurotransmitters into the cleft upon an action potential; SERT transporters clear the excess.',
+    clinicalNote: 'Conceptual educational model; true clinical response develops over weeks via receptor adaptations and multisystem neurobiology.'
+  },
+  {
+    id: 'ssri',
+    title: 'SERT Blockade with SSRI',
+    subtitle: 'Serotonin Transporter Inhibition',
+    body: 'An SSRI molecule binds the SERT channel to block serotonin reuptake and raise 5-HT density in the synaptic cleft.',
+    clinicalNote: 'Sustained synaptic 5-HT elevation modulates postsynaptic receptor sensitivity and BDNF plasticity over weeks.'
+  },
+  {
+    id: 'antipsychotic',
+    title: 'Atypical Antipsychotic Balance',
+    subtitle: 'Simultaneous D2 & 5-HT2A Modulation',
+    body: 'Atypical agents block mesolimbic D2 receptors while preserving nigrostriatal dopamine flow through 5-HT2A antagonism.',
+    clinicalNote: 'This dual receptor profile controls psychotic symptoms while reducing extrapyramidal side-effect risk.'
+  },
+  {
+    id: 'benzodiazepine',
+    title: 'Benzodiazepine & GABA-A Channel',
+    subtitle: 'Allosteric Chloride Ion Modulation',
+    body: 'Benzodiazepines bind the alpha-gamma interface of the pentameric GABA-A receptor, increasing Cl⁻ pore opening frequency.',
+    clinicalNote: 'Increased intracellular negative charge (hyperpolarization) produces rapid anxiolytic and anticonvulsant effects.'
+  }
+];
 const _mat4 = new THREE.Matrix4();
 const _pos = new THREE.Vector3();
 const _quat = new THREE.Quaternion();
@@ -114,6 +197,11 @@ const _camGoal = new THREE.Vector3(0, 3.6, 13.5);
 const _targetGoal = new THREE.Vector3(0, 0.3, 0);
 
 export const Synapse3DScene: React.FC = () => {
+  const { isEn } = useLanguage();
+  const receptorInfos = isEn ? EN_RECEPTOR_INFOS : RECEPTOR_INFOS;
+  const scenarioMeta = isEn ? EN_SCENARIO_META : SCENARIO_META;
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
   const [scenario, setScenario] = useState<SynapseScenario>('ssri');
@@ -268,7 +356,7 @@ export const Synapse3DScene: React.FC = () => {
 
     const labelSprites: THREE.Sprite[] = [];
 
-    const preLabel = createNodeLabelSprite('Presinaptik Terminal', undefined, renderer, {
+    const preLabel = createNodeLabelSprite(isEn ? 'Presynaptic Terminal' : 'Presinaptik Terminal', undefined, renderer, {
       bg: 'rgba(233, 238, 243, 0.92)',
       border: '#C9D4E0',
       textColor: '#1B2A41',
@@ -607,16 +695,20 @@ export const Synapse3DScene: React.FC = () => {
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       dispose();
     };
-  }, []);
+  }, [isEn]);
 
-  const recInfo = selectedReceptor ? RECEPTOR_INFOS[selectedReceptor] : null;
-  const scenInfo = SCENARIO_META[scenario];
+  const recInfo = selectedReceptor ? receptorInfos[selectedReceptor] : null;
+  const scenInfo = scenarioMeta[scenario];
 
   if (webglError) {
     return (
       <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
         <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-        <p className="text-sm text-[#4E616E]">3D Sinaps Laboratuvarı başlatılamadı (WebGL desteği gerekiyor).</p>
+        <p className="text-sm text-[#4E616E]">
+          {isEn
+            ? '3D Synapse Laboratory could not be initialized (WebGL support required).'
+            : '3D Sinaps Laboratuvarı başlatılamadı (WebGL desteği gerekiyor).'}
+        </p>
       </div>
     );
   }
@@ -626,7 +718,7 @@ export const Synapse3DScene: React.FC = () => {
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
@@ -634,7 +726,9 @@ export const Synapse3DScene: React.FC = () => {
         selectedInspection={
           recInfo
             ? {
-                eyebrow: `Kavramsal Model · Seçili Reseptör · ${scenInfo.label}`,
+                eyebrow: isEn
+                  ? `Conceptual Model · Selected Receptor · ${scenInfo.label}`
+                  : `Kavramsal Model · Seçili Reseptör · ${scenInfo.label}`,
                 title: recInfo.name,
                 description: recInfo.role,
                 highlightNote: recInfo.clinicalEffect,
@@ -655,13 +749,13 @@ export const Synapse3DScene: React.FC = () => {
         parameterControls={
           <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
-              {(Object.keys(SCENARIO_META) as SynapseScenario[]).map((key) => (
+              {(Object.keys(scenarioMeta) as SynapseScenario[]).map((key) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => {
                     setScenario(key);
-                    const idx = NARRATION_STEPS.findIndex((s) => s.id === key);
+                    const idx = narrationSteps.findIndex((s) => s.id === key);
                     if (idx >= 0) setActiveStepIndex(idx);
                     if (key === 'ssri') setSelectedReceptor('sert');
                     if (key === 'antipsychotic') setSelectedReceptor('d2');
@@ -672,7 +766,7 @@ export const Synapse3DScene: React.FC = () => {
                     scenario === key ? 'bg-[#1B2A41] text-white' : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
                 >
-                  {SCENARIO_META[key].label}
+                  {scenarioMeta[key].label}
                 </button>
               ))}
             </div>
@@ -680,15 +774,15 @@ export const Synapse3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Reseptör:
+                  {isEn ? 'Receptor:' : 'Reseptör:'}
                 </span>
                 <select
                   value={selectedReceptor || ''}
                   onChange={(e) => setSelectedReceptor(e.target.value || null)}
                   className="text-xs font-medium text-[#0F1C2E] bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg px-2 py-1 focus:outline-none focus:border-[#1B2A41]"
                 >
-                  <option value="">Tümü (Anlatım)</option>
-                  {Object.values(RECEPTOR_INFOS).map((r) => (
+                  <option value="">{isEn ? 'All (Narration)' : 'Tümü (Anlatım)'}</option>
+                  {Object.values(receptorInfos).map((r) => (
                     <option key={r.id} value={r.id}>
                       {r.name}
                     </option>
@@ -698,7 +792,9 @@ export const Synapse3DScene: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Nörotransmitter Yoğunluğu ({densityMultiplier}%)
+                  {isEn
+                    ? `Neurotransmitter Density (${densityMultiplier}%)`
+                    : `Nörotransmitter Yoğunluğu (${densityMultiplier}%)`}
                 </span>
                 <input
                   type="range"
@@ -716,7 +812,7 @@ export const Synapse3DScene: React.FC = () => {
         extraVisualControls={
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-              Aralık Kesiti ({explodeAmount}%)
+              {isEn ? `Cleft Separation (${explodeAmount}%)` : `Aralık Kesiti (${explodeAmount}%)`}
             </span>
             <input
               type="range"

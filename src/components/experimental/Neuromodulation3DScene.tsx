@@ -13,6 +13,7 @@ import {
   NarrationStep,
   SharedSceneSettings
 } from './ExperimentalHud';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type NeuroModality = 'rtms_left' | 'rtms_right' | 'tdcs' | 'ect';
 
@@ -81,10 +82,79 @@ const NARRATION_STEPS: NarrationStep[] = [
   }
 ];
 
+const EN_MODALITY_META: Record<
+  NeuroModality,
+  { label: string; freqHz: number; intensityPct: number; targetName: string; note: string }
+> = {
+  rtms_left: {
+    label: 'rTMS (Left DLPFC · 10 Hz)',
+    freqHz: 10,
+    intensityPct: 80,
+    targetName: 'Left Dorsolateral Prefrontal Cortex',
+    note: 'High-frequency (10 Hz) or iTBS magnetic pulses stimulate hypoactive left DLPFC and dampen subgenual ACC hyperactivity.'
+  },
+  rtms_right: {
+    label: 'rTMS (Right DLPFC · 1 Hz)',
+    freqHz: 1,
+    intensityPct: 70,
+    targetName: 'Right DLPFC & Anxiety Networks',
+    note: 'Low-frequency (1 Hz) continuous pulses exert an inhibitory effect to calm hyperactive right prefrontal and amygdala circuits.'
+  },
+  tdcs: {
+    label: 'tDCS (2 mA Anodal)',
+    freqHz: 0,
+    intensityPct: 45,
+    targetName: 'Anode (F3) → Cathode (F4) Current',
+    note: 'Low-intensity direct current (1–2 mA) does not directly trigger action potentials but lowers neuronal threshold to facilitate neuroplasticity.'
+  },
+  ect: {
+    label: 'ECT (RUL / Bitemporal)',
+    freqHz: 60,
+    intensityPct: 100,
+    targetName: 'Widespread Cortical–Limbic Synchronization',
+    note: 'Among the fastest and highest-response neuromodulation treatments for selected treatment-resistant depression, catatonia, and acute suicide risk.'
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'rtms_left',
+    title: '1. Figure-8 Coil Magnetic Focusing',
+    subtitle: 'Left DLPFC Targeting (5 cm / Beam F3)',
+    body: 'Placed against the scalp, the figure-8 coil delivers painless magnetic pulses 2–3 cm deep to depolarize underlying cortical neurons.',
+    clinicalNote: 'The patient remains awake throughout the session without anesthesia and can return to daily routines immediately.'
+  },
+  {
+    id: 'cascade',
+    title: '2. Deep Connectivity to Subgenual ACC',
+    subtitle: 'Propagating from Surface Cortex to Deep Limbic Network',
+    body: 'Although the magnetic field does not reach deep structures directly, it indirectly normalizes functionally connected subgenual cingulate cortex (sgACC).',
+    clinicalNote: 'Increase "Skull Transparency" below to inspect axonal activation cascading down to the deep sgACC node.'
+  },
+  {
+    id: 'tdcs',
+    title: '3. tDCS: Membrane Threshold Modulation',
+    subtitle: 'Anodal Excitation & Cathodal Inhibition',
+    body: 'A positive (anodal) sponge electrode over the left frontal lobe facilitates synaptic LTP, especially when paired with cognitive training or CBT.',
+    clinicalNote: 'A 20–30 minute session at 1–2 mA typically causes only mild scalp tingling.'
+  },
+  {
+    id: 'ect',
+    title: '4. ECT: Global Neurotrophic Reset (BDNF)',
+    subtitle: 'Life-Saving in Catatonia & Severe Melancholia',
+    body: 'Controlled electrical stimulation under brief general anesthesia triggers widespread BDNF elevation and neurochemical recalibration.',
+    clinicalNote: 'Delivered with modern anesthesia and muscle relaxation; in severe or life-threatening perinatal illness, it is an important option coordinated across psychiatry, anesthesia, and obstetrics.'
+  }
+];
+
 const _camGoal = new THREE.Vector3(-4.2, 4.6, 11.8);
 const _targetGoal = new THREE.Vector3(0, 1.0, 0);
 
 export const Neuromodulation3DScene: React.FC = () => {
+  const { isEn } = useLanguage();
+  const modalityMeta = isEn ? EN_MODALITY_META : MODALITY_META;
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
 
@@ -212,7 +282,12 @@ export const Neuromodulation3DScene: React.FC = () => {
     const leftDlpfc = createCompositeNodeGroup({ colorHex: 0x1b2a41, ringColorHex: 0x8ea2b8, radius: 0.42, isHub: true });
     leftDlpfc.group.position.set(-1.35, 1.25, 1.45);
     headRoot.add(leftDlpfc.group);
-    const lLbl = createNodeLabelSprite('Sol DLPFC', 'F3 Hedef', renderer, { scale: 0.011 });
+    const lLbl = createNodeLabelSprite(
+      isEn ? 'Left DLPFC' : 'Sol DLPFC',
+      isEn ? 'F3 Target' : 'F3 Hedef',
+      renderer,
+      { scale: 0.011 }
+    );
     lLbl.position.set(-0.6, 0.78, 0.4);
     leftDlpfc.group.add(lLbl);
     labels.push(lLbl);
@@ -220,7 +295,12 @@ export const Neuromodulation3DScene: React.FC = () => {
     const rightDlpfc = createCompositeNodeGroup({ colorHex: 0x3b5b84, ringColorHex: 0xaab7c4, radius: 0.38 });
     rightDlpfc.group.position.set(1.35, 1.25, 1.45);
     headRoot.add(rightDlpfc.group);
-    const rLbl = createNodeLabelSprite('Sağ DLPFC', 'F4 Bölgesi', renderer, { scale: 0.011 });
+    const rLbl = createNodeLabelSprite(
+      isEn ? 'Right DLPFC' : 'Sağ DLPFC',
+      isEn ? 'F4 Region' : 'F4 Bölgesi',
+      renderer,
+      { scale: 0.011 }
+    );
     rLbl.position.set(0.6, 0.78, 0.4);
     rightDlpfc.group.add(rLbl);
     labels.push(rLbl);
@@ -228,7 +308,12 @@ export const Neuromodulation3DScene: React.FC = () => {
     const sgAcc = createCompositeNodeGroup({ colorHex: 0x8c2d29, ringColorHex: 0xd99b9b, radius: 0.46, isHub: true });
     sgAcc.group.position.set(0, -0.15, 0.45);
     headRoot.add(sgAcc.group);
-    const sgLbl = createNodeLabelSprite('Subgenual ACC', 'Derin Limbik Ağ', renderer, { scale: 0.011 });
+    const sgLbl = createNodeLabelSprite(
+      'Subgenual ACC',
+      isEn ? 'Deep Limbic Network' : 'Derin Limbik Ağ',
+      renderer,
+      { scale: 0.011 }
+    );
     sgLbl.position.set(0, -0.85, 0);
     sgAcc.group.add(sgLbl);
     labels.push(sgLbl);
@@ -414,30 +499,34 @@ export const Neuromodulation3DScene: React.FC = () => {
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       dispose();
     };
-  }, []);
+  }, [isEn]);
 
-  const modInfo = MODALITY_META[modality];
+  const modInfo = modalityMeta[modality];
 
   return webglError ? (
     <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
       <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-      <p className="text-sm text-[#4E616E]">3D Nöromodülasyon Laboratuvarı başlatılamadı (WebGL desteği gerekiyor).</p>
+      <p className="text-sm text-[#4E616E]">
+        {isEn
+          ? '3D Neuromodulation Laboratory could not be initialized (WebGL support required).'
+          : '3D Nöromodülasyon Laboratuvarı başlatılamadı (WebGL desteği gerekiyor).'}
+      </p>
     </div>
   ) : (
     <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `${modInfo.targetName} · Şiddet: %${intensity}`,
+          eyebrow: isEn ? `${modInfo.targetName} · Intensity: ${intensity}%` : `${modInfo.targetName} · Şiddet: %${intensity}`,
           title: modInfo.label,
           description: modInfo.note,
-          highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote
+          highlightNote: narrationSteps[activeStepIndex].clinicalNote
         }}
         settings={settings}
         onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
@@ -452,13 +541,13 @@ export const Neuromodulation3DScene: React.FC = () => {
         parameterControls={
           <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
-              {(Object.keys(MODALITY_META) as NeuroModality[]).map((key) => (
+              {(Object.keys(modalityMeta) as NeuroModality[]).map((key) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => {
                     setModality(key);
-                    setIntensity(MODALITY_META[key].intensityPct);
+                    setIntensity(modalityMeta[key].intensityPct);
                   }}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                     modality === key
@@ -466,7 +555,7 @@ export const Neuromodulation3DScene: React.FC = () => {
                       : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
                 >
-                  {MODALITY_META[key].label}
+                  {modalityMeta[key].label}
                 </button>
               ))}
             </div>
@@ -474,7 +563,7 @@ export const Neuromodulation3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Uyarı Şiddeti (%{intensity})
+                  {isEn ? `Stimulation Intensity (${intensity}%)` : `Uyarı Şiddeti (%${intensity})`}
                 </span>
                 <input
                   type="range"
@@ -487,7 +576,7 @@ export const Neuromodulation3DScene: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Kafatası Şeffaflığı (%{skullTransparency})
+                  {isEn ? `Skull Transparency (${skullTransparency}%)` : `Kafatası Şeffaflığı (%${skullTransparency})`}
                 </span>
                 <input
                   type="range"
@@ -511,7 +600,9 @@ export const Neuromodulation3DScene: React.FC = () => {
                 : 'bg-[#F7F8F6] text-[#4E616E] border-[#D5DEE7]'
             }`}
           >
-            Alan Halkaları: {showFieldRings ? 'Açık' : 'Kapalı'}
+            {isEn
+              ? `Field Rings: ${showFieldRings ? 'On' : 'Off'}`
+              : `Alan Halkaları: ${showFieldRings ? 'Açık' : 'Kapalı'}`}
           </button>
         }
       />

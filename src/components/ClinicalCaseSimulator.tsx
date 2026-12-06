@@ -8,6 +8,7 @@ import {
   Activity,
   Brain
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface CaseOption {
   id: string;
@@ -104,7 +105,7 @@ const CLINICAL_CASES: ClinicalCase[] = [
           id: 'opt-2b',
           text: 'SSRI (Örn: Sertralin 25-50 mg) + Bilişsel Davranışçı Terapi (BDT) + Kafein kısıtlaması',
           isCorrect: true,
-          explanation: 'Doğru! SSRI\'lar panik bozuklukta birinci basamak altın standarttır (başlangıçta paradoksal anksiyeteyi önlemek için düşük doz başlanıp titre edilir). BDT ile felaketleştirici bedensel algılar onarılır.'
+          explanation: 'Doğru! SSRI\'lar panik bozuklukta kılavuzlarda önerilen birinci basamak kanıta dayalı tedavilerdendir (başlangıçta paradoksal anksiyeteyi önlemek için düşük doz başlanıp titre edilir). BDT ile felaketleştirici bedensel algılar yeniden yapılandırılır.'
         },
         {
           id: 'opt-2c',
@@ -265,6 +266,7 @@ const CLINICAL_CASES: ClinicalCase[] = [
 ];
 
 export const ClinicalCaseSimulator: React.FC = () => {
+  const { isEn } = useLanguage();
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
   const [revealedInvestigations, setRevealedInvestigations] = useState<string[]>([]);
   const [selectedAnswerQ1, setSelectedAnswerQ1] = useState<string | null>(null);
@@ -306,14 +308,19 @@ export const ClinicalCaseSimulator: React.FC = () => {
       <div className="bg-[#E9EEF3] border border-[#D5DEE7] p-5 rounded-2xl space-y-3">
         <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#1B2A41]">
           <Award className="w-4 h-4 text-[#1B2A41]" />
-          <span>Klinik Eğitim · İnteraktif Vaka &amp; Tanı Karar Modülü</span>
+          <span>
+            {isEn
+              ? 'Clinical Training · Interactive Case & Diagnostic Decision Module'
+              : 'Klinik Eğitim · İnteraktif Vaka & Tanı Karar Modülü'}
+          </span>
         </div>
         <h2 className="text-xl sm:text-2xl font-semibold text-[#0F1C2E] font-serif mt-1">
-          Klinik Vaka Mücadeleleri &amp; Ayırıcı Tanı Laboratuvarı
+          {isEn ? 'Clinical Case Challenges & Differential Diagnosis Lab' : 'Klinik Vaka Mücadeleleri & Ayırıcı Tanı Laboratuvarı'}
         </h2>
         <p className="text-xs sm:text-sm text-[#3B4E5C] max-w-3xl leading-relaxed">
-          Tıp öğrencileri, asistan hekimler ve ruh sağlığı profesyonelleri için eğitim amacıyla kurgulanmış simüle klinik senaryolardır.
-          Tetkikleri inceleyip ayırıcı tanı alıştırması yapabilirsiniz; gerçek hasta yönetiminde hastabaşı klinik yargı esastır.
+          {isEn
+            ? 'Simulated educational clinical scenarios designed for medical students, psychiatry residents, and clinicians. Review investigations and practice differential diagnosis; bedside clinical judgment always governs real patient care.'
+            : 'Tıp öğrencileri, asistan hekimler ve ruh sağlığı profesyonelleri için eğitim amacıyla kurgulanmış simüle klinik senaryolardır. Tetkikleri inceleyip ayırıcı tanı alıştırması yapabilirsiniz; gerçek hasta yönetiminde hastabaşı klinik yargı esastır.'}
         </p>
 
         {/* Case Switcher Tabs */}
@@ -329,7 +336,10 @@ export const ClinicalCaseSimulator: React.FC = () => {
                   : 'bg-white hover:bg-[#F7F8F6] text-[#3B4E5C] hover:text-[#1B2A41] border-[#D5DEE7]'
               }`}
             >
-              <span>Vaka {idx + 1}: {c.title.split(':')[1]?.trim() || c.title}</span>
+              <span>
+                {isEn ? `Case ${idx + 1}: ` : `Vaka ${idx + 1}: `}
+                {c.title.split(':')[1]?.trim() || c.title}
+              </span>
             </button>
           ))}
         </div>
@@ -343,7 +353,7 @@ export const ClinicalCaseSimulator: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-3">
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase text-[#1B2A41] block">
-                  HASTA PROFİLİ
+                  {isEn ? 'PATIENT PROFILE' : 'HASTA PROFİLİ'}
                 </span>
                 <h3 className="text-base font-semibold font-serif text-[#0F1C2E]">
                   {currentCase.patientProfile}
@@ -355,14 +365,14 @@ export const ClinicalCaseSimulator: React.FC = () => {
                 className="flex items-center gap-1 text-[11px] font-semibold text-[#566A77] hover:text-[#1B2A41] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Sıfırla</span>
+                <span>{isEn ? 'Reset' : 'Sıfırla'}</span>
               </button>
             </div>
 
             {/* Chief Complaint */}
             <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1">
               <span className="text-[10px] font-bold uppercase font-mono text-[#566A77]">
-                Başvuru Şikayeti (Anamnez):
+                {isEn ? 'Chief Complaint:' : 'Başvuru Şikayeti (Anamnez):'}
               </span>
               <p className="text-xs font-semibold text-[#0F1C2E] italic">
                 {currentCase.chiefComplaint}
@@ -372,7 +382,7 @@ export const ClinicalCaseSimulator: React.FC = () => {
             {/* HPI */}
             <div className="space-y-1 text-xs">
               <span className="text-[11px] font-bold text-[#1B2A41] uppercase font-mono">
-                Öykü &amp; Klinik Gelişim:
+                {isEn ? 'History of Present Illness:' : 'Öykü & Klinik Gelişim:'}
               </span>
               <p className="text-[#3B4E5C] leading-relaxed">
                 {currentCase.historyOfPresentIllness}
@@ -383,7 +393,7 @@ export const ClinicalCaseSimulator: React.FC = () => {
             <div className="space-y-2 pt-2 border-t border-[#D5DEE7] text-xs">
               <span className="text-[11px] font-bold text-[#1B2A41] uppercase font-mono flex items-center gap-1.5">
                 <Brain className="w-3.5 h-3.5 text-[#1B2A41]" />
-                <span>Ruhsal Durum Muayenesi (MSE) Bulguları:</span>
+                <span>{isEn ? 'Mental Status Exam (MSE) Findings:' : 'Ruhsal Durum Muayenesi (MSE) Bulguları:'}</span>
               </span>
               <ul className="space-y-1.5">
                 {currentCase.mseFindings.map((finding, i) => (
@@ -400,10 +410,14 @@ export const ClinicalCaseSimulator: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#1B2A41] font-mono uppercase flex items-center gap-1.5">
                 <Activity className="w-4 h-4 text-[#1B2A41]" />
-                <span>İstenen Tetkikler &amp; Laboratuvar (Sonuçları Görmek İçin Tıklayın):</span>
+                <span>
+                  {isEn
+                    ? 'Investigations & Labs (Click to Reveal Results):'
+                    : 'İstenen Tetkikler & Laboratuvar (Sonuçları Görmek İçin Tıklayın):'}
+                </span>
               </span>
               <span className="text-[10px] font-mono tabular-nums text-[#566A77]">
-                {revealedInvestigations.length} / {currentCase.investigations.length} İncelendi
+                {revealedInvestigations.length} / {currentCase.investigations.length} {isEn ? 'Reviewed' : 'İncelendi'}
               </span>
             </div>
 
@@ -427,7 +441,7 @@ export const ClinicalCaseSimulator: React.FC = () => {
                           ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
                           : 'bg-white text-[#566A77] border-[#D5DEE7]'
                       }`}>
-                        {isRevealed ? 'Sonuç Açıldı' : 'Sonucu Gör +'}
+                        {isRevealed ? (isEn ? 'Result Revealed' : 'Sonuç Açıldı') : (isEn ? 'Reveal Result +' : 'Sonucu Gör +')}
                       </span>
                     </div>
 
@@ -449,10 +463,10 @@ export const ClinicalCaseSimulator: React.FC = () => {
           <div className="bg-white border border-[#D5DEE7] p-5 rounded-2xl space-y-3">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 bg-[#1B2A41] text-white text-[10px] font-mono font-bold rounded">
-                SORU 1
+                {isEn ? 'QUESTION 1' : 'SORU 1'}
               </span>
               <span className="text-xs font-bold text-[#566A77] uppercase font-mono">
-                Ayırıcı Tanı Aşaması
+                {isEn ? 'Differential Diagnosis Step' : 'Ayırıcı Tanı Aşaması'}
               </span>
             </div>
             <h4 className="text-xs sm:text-sm font-semibold text-[#0F1C2E] font-serif leading-snug">
@@ -502,10 +516,10 @@ export const ClinicalCaseSimulator: React.FC = () => {
           <div className="bg-white border border-[#D5DEE7] p-5 rounded-2xl space-y-3">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 bg-[#1B2A41] text-white text-[10px] font-mono font-bold rounded">
-                SORU 2
+                {isEn ? 'QUESTION 2' : 'SORU 2'}
               </span>
               <span className="text-xs font-bold text-[#566A77] uppercase font-mono">
-                Tedavi &amp; Yönetim Kararı
+                {isEn ? 'Treatment & Management Decision' : 'Tedavi & Yönetim Kararı'}
               </span>
             </div>
             <h4 className="text-xs sm:text-sm font-semibold text-[#0F1C2E] font-serif leading-snug">
@@ -556,13 +570,13 @@ export const ClinicalCaseSimulator: React.FC = () => {
             <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] rounded-2xl space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#1B2A41] font-mono uppercase">
                 <Sparkles className="w-4 h-4 text-[#1B2A41]" />
-                <span>Uzman Klinik Özeti &amp; Temel İlke:</span>
+                <span>{isEn ? 'Expert Clinical Takeaway & Core Principle:' : 'Uzman Klinik Özeti & Temel İlke:'}</span>
               </div>
               <p className="text-xs text-[#0F1C2E] leading-relaxed">
                 {currentCase.clinicalTakeaway}
               </p>
               <div className="pt-2 border-t border-[#D5DEE7] text-[10px] text-[#566A77] font-mono">
-                Kılavuz Dayanağı: {currentCase.guidelineReference}
+                {isEn ? 'Guideline Reference:' : 'Kılavuz Dayanağı:'} {currentCase.guidelineReference}
               </div>
             </div>
           )}

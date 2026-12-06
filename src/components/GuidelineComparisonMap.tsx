@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { 
-  GitCompare, 
-  CheckCircle2, 
+import {
+  GitCompare,
+  CheckCircle2,
   AlertCircle
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
 
 interface GuidelineComparisonData {
   disorderId: string;
@@ -290,9 +292,15 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
 ];
 
 export const GuidelineComparisonMap: React.FC = () => {
+  const { isEn } = useLanguage();
   const [selectedDisorderId, setSelectedDisorderId] = useState<string>('mdd');
 
   const activeData = COMPARISON_MAP_DATA.find(d => d.disorderId === selectedDisorderId) || COMPARISON_MAP_DATA[0];
+  const getTabTitle = (d: GuidelineComparisonData) => {
+    if (!isEn) return d.disorderName;
+    const mappedId = d.disorderId === 'scz' ? 'schizophrenia' : d.disorderId === 'aud' ? 'alcohol_use' : d.disorderId;
+    return ENGLISH_DISORDER_NAMES[mappedId]?.name || d.disorderName;
+  };
 
   return (
     <div className="space-y-5">
@@ -306,24 +314,28 @@ export const GuidelineComparisonMap: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-[#566A77]">
                 <span className="uppercase tracking-wider font-bold text-[#1B2A41]">
-                  Hızlı Karşılaştırma Haritası
+                  {isEn ? 'Quick Comparison Matrix' : 'Hızlı Karşılaştırma Haritası'}
                 </span>
                 <span className="hidden sm:inline">·</span>
                 <span className="hidden sm:inline">CANMAT · APA · NICE · RANZCP</span>
               </div>
               <h2 className="text-lg sm:text-xl font-bold text-[#0F1C2E] font-serif mt-0.5">
-                Kılavuzlar Arası Karşılaştırma & Konsensüs Haritası
+                {isEn
+                  ? 'Cross-Guideline Comparison & Consensus Map'
+                  : 'Kılavuzlar Arası Karşılaştırma & Konsensüs Haritası'}
               </h2>
             </div>
           </div>
 
           <span className="text-xs font-mono px-3 py-1 bg-white border border-[#D5DEE7] rounded-lg text-[#1B2A41] font-semibold self-start sm:self-auto">
-            7 Ana Hastalık Alanı
+            {isEn ? '7 Major Clinical Domains' : '7 Ana Hastalık Alanı'}
           </span>
         </div>
 
         <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed max-w-3xl">
-          Farklı ülkelerin (Kanada, ABD, Birleşik Krallık, Avustralya) önde gelen psikiyatri kılavuzlarının 1. basamak ilaç, psikoterapi, güçlendirme ve kritik nüanslarını tek ekranda karşılaştırın.
+          {isEn
+            ? 'Compare first-line pharmacotherapy, psychotherapy, augmentation strategies, and subtle regional nuances across major psychiatric guidelines (Canada, USA, UK, Australia/NZ).'
+            : 'Farklı ülkelerin (Kanada, ABD, Birleşik Krallık, Avustralya) önde gelen psikiyatri kılavuzlarının 1. basamak ilaç, psikoterapi, güçlendirme ve kritik nüanslarını tek ekranda karşılaştırın.'}
         </p>
       </div>
 
@@ -340,7 +352,7 @@ export const GuidelineComparisonMap: React.FC = () => {
                 : 'bg-transparent text-[#3B4E5C] border-transparent hover:bg-white/80 hover:text-[#1B2A41]'
             }`}
           >
-            {d.disorderName}
+            {getTabTitle(d)}
           </button>
         ))}
       </div>
@@ -350,7 +362,7 @@ export const GuidelineComparisonMap: React.FC = () => {
         <div className="p-4 bg-[#E9EEF3] border border-[#c6ded0] rounded-2xl space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-bold text-[#1B2A41] font-mono uppercase tracking-wider">
             <CheckCircle2 className="w-4 h-4 text-[#1B2A41] shrink-0" />
-            <span>Kılavuzlar Arası Küresel Uzlaşı (Konsensüs)</span>
+            <span>{isEn ? 'Global Guideline Consensus' : 'Kılavuzlar Arası Küresel Uzlaşı (Konsensüs)'}</span>
           </div>
           <p className="text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
             {activeData.consensusSummary}
@@ -360,7 +372,7 @@ export const GuidelineComparisonMap: React.FC = () => {
         <div className="p-4 bg-[#f6ecd6] border border-[#e6d5ad] rounded-2xl space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-bold text-[#724e10] font-mono uppercase tracking-wider">
             <AlertCircle className="w-4 h-4 text-[#724e10] shrink-0" />
-            <span>Önemli Ayrışmalar & Nüanslar</span>
+            <span>{isEn ? 'Key Divergences & Nuances' : 'Önemli Ayrışmalar & Nüanslar'}</span>
           </div>
           <p className="text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
             {activeData.keyDifferences}
@@ -371,10 +383,10 @@ export const GuidelineComparisonMap: React.FC = () => {
       {/* 4-Pillar Comparison Grid (CANMAT vs APA vs NICE vs RANZCP) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { code: 'CANMAT', country: 'Kanada', data: activeData.canmat },
-          { code: 'APA', country: 'ABD', data: activeData.apa },
-          { code: 'NICE', country: 'Birleşik Krallık', data: activeData.nice },
-          { code: 'RANZCP', country: 'Avustralya & YZ', data: activeData.ranzcp }
+          { code: 'CANMAT', country: isEn ? 'Canada' : 'Kanada', data: activeData.canmat },
+          { code: 'APA', country: isEn ? 'USA' : 'ABD', data: activeData.apa },
+          { code: 'NICE', country: isEn ? 'UK' : 'Birleşik Krallık', data: activeData.nice },
+          { code: 'RANZCP', country: isEn ? 'Australia & NZ' : 'Avustralya & YZ', data: activeData.ranzcp }
         ].map((item) => (
           <div key={item.code} className="p-5 bg-white border border-[#D5DEE7] rounded-2xl space-y-3.5 flex flex-col justify-between">
             <div className="space-y-3">
@@ -388,21 +400,21 @@ export const GuidelineComparisonMap: React.FC = () => {
               <div className="space-y-2.5 text-xs">
                 <div className="p-3 bg-[#E9EEF3] rounded-xl border border-[#D5DEE7]">
                   <span className="font-bold text-[#1B2A41] block font-mono text-[10px] uppercase mb-0.5">
-                    1. Basamak İlaç:
+                    {isEn ? '1st-Line Medication:' : '1. Basamak İlaç:'}
                   </span>
                   <span className="text-[#0F1C2E] leading-relaxed">{item.data.firstLine}</span>
                 </div>
 
                 <div className="p-3 bg-[#F7F8F6] rounded-xl border border-[#D5DEE7]">
                   <span className="font-bold text-[#1B2A41] block font-mono text-[10px] uppercase mb-0.5">
-                    Psikoterapi:
+                    {isEn ? 'Psychotherapy:' : 'Psikoterapi:'}
                   </span>
                   <span className="text-[#3B4E5C] leading-relaxed">{item.data.psychotherapy}</span>
                 </div>
 
                 <div className="p-3 bg-[#F7F8F6] rounded-xl border border-[#D5DEE7]">
                   <span className="font-bold text-[#1B2A41] block font-mono text-[10px] uppercase mb-0.5">
-                    Augmentasyon:
+                    {isEn ? 'Augmentation:' : 'Augmentasyon:'}
                   </span>
                   <span className="text-[#3B4E5C] leading-relaxed">{item.data.augmentation}</span>
                 </div>
@@ -410,7 +422,9 @@ export const GuidelineComparisonMap: React.FC = () => {
             </div>
 
             <div className="pt-2.5 border-t border-[#D5DEE7] text-xs text-[#3B4E5C] leading-relaxed">
-              <strong className="text-[#1B2A41] font-mono text-[10px] uppercase">Öne Çıkan: </strong>
+              <strong className="text-[#1B2A41] font-mono text-[10px] uppercase">
+                {isEn ? 'Key Highlight: ' : 'Öne Çıkan: '}
+              </strong>
               {item.data.specialHighlight}
             </div>
           </div>

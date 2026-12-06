@@ -23,12 +23,18 @@ import {
 } from 'lucide-react';
 import { isFavorite, toggleFavorite } from '../utils/userPreferences';
 import { updateRouteUrl, syncSeoMetadata } from '../utils/navigation';
+import { useLanguage } from '../i18n/LanguageContext';
+import {
+  ENGLISH_PSYCHODYNAMIC_ARTICLES,
+  ENGLISH_PSYCHODYNAMIC_CATEGORIES
+} from '../i18n/enContentMap';
 
 interface PsychInsight {
   id: number;
   title: string;
   concept: string;
   category: 'Savunma Mekanizmaları' | 'İlişkiler & Aktarım' | 'İç Dünya & Ego' | 'Gelişim & Ebeveynlik';
+  categoryLabel?: string;
   summary: string;
   realLifeExample: string;
   practicalInsight: string;
@@ -43,6 +49,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
   initialArticleId,
   onNavigateHome
 }) => {
+  const { lang, isEn } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [readerArticleId, setReaderArticleId] = useState<number | null>(() => {
@@ -58,14 +65,14 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
 
   const openReader = (id: number) => {
     setReaderArticleId(id);
-    updateRouteUrl({ portal: 'psychodynamic', targetId: String(id) });
-    syncSeoMetadata({ portal: 'psychodynamic', targetId: String(id) });
+    updateRouteUrl({ portal: 'psychodynamic', targetId: String(id), lang });
+    syncSeoMetadata({ portal: 'psychodynamic', targetId: String(id), lang });
   };
 
   const closeReader = () => {
     setReaderArticleId(null);
-    updateRouteUrl({ portal: 'psychodynamic' });
-    syncSeoMetadata({ portal: 'psychodynamic' });
+    updateRouteUrl({ portal: 'psychodynamic', lang });
+    syncSeoMetadata({ portal: 'psychodynamic', lang });
   };
 
   useEffect(() => {
@@ -257,7 +264,27 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
     }
   ];
 
-  const filteredInsights = publicInsights.filter((item) => {
+  const localizedInsights: (PsychInsight & { categoryLabel: string })[] = publicInsights.map((item) => {
+    if (isEn && ENGLISH_PSYCHODYNAMIC_ARTICLES[item.id]) {
+      const enItem = ENGLISH_PSYCHODYNAMIC_ARTICLES[item.id];
+      return {
+        ...item,
+        title: enItem.title,
+        concept: enItem.concept,
+        category: enItem.category,
+        categoryLabel: enItem.categoryLabel,
+        summary: enItem.summary,
+        realLifeExample: enItem.realLifeExample,
+        practicalInsight: enItem.practicalInsight
+      };
+    }
+    return {
+      ...item,
+      categoryLabel: item.category
+    };
+  });
+
+  const filteredInsights = localizedInsights.filter((item) => {
     const matchesSearch =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.concept.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -270,30 +297,36 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
   return (
     <div className="space-y-6 pb-8">
       {/* Breadcrumb */}
-      <nav aria-label="Sayfa Yolu" className="flex items-center gap-1.5 text-xs text-[#4E616E]">
+      <nav aria-label={isEn ? 'Breadcrumb' : 'Sayfa Yolu'} className="flex items-center gap-1.5 text-xs text-[#4E616E]">
         <button
           type="button"
           onClick={() => onNavigateHome?.()}
           className="hover:text-[#1B2A41] transition-colors cursor-pointer"
         >
-          Ana Sayfa
+          {isEn ? 'Home' : 'Ana Sayfa'}
         </button>
         <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
-        <span>Herkes İçin Psikiyatri</span>
+        <span>{isEn ? 'Psychiatry for Everyone' : 'Herkes İçin Psikiyatri'}</span>
         <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
-        <span className="font-semibold text-[#0F1C2E]">Psikodinamik İçgörüler</span>
+        <span className="font-semibold text-[#0F1C2E]">
+          {isEn ? 'Psychodynamic Insights' : 'Psikodinamik İçgörüler'}
+        </span>
       </nav>
 
       {/* Editorial Hero Header */}
       <header className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-3">
         <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-          PSİKODİNAMİK YAKLAŞIM &amp; İÇGÖRÜLER
+          {isEn ? 'PSYCHODYNAMIC PERSPECTIVE & INSIGHTS' : 'PSİKODİNAMİK YAKLAŞIM & İÇGÖRÜLER'}
         </span>
         <h1 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-4xl text-[#0F1C2E] leading-tight">
-          Bilinçdışı, Ego Savunmaları ve İnsan Doğası
+          {isEn
+            ? 'The Unconscious, Ego Defenses, and Human Relationships'
+            : 'Bilinçdışı, Ego Savunmaları ve İnsan Doğası'}
         </h1>
         <p className="text-sm sm:text-base text-[#3B4E5C] max-w-2xl leading-relaxed">
-          Freud, Melanie Klein, Donald Winnicott ve Carl Gustav Jung kuramlarından hareketle sunulan bu okumalar, ampirik nörobiyolojiden ziyade klasik psikodinamik kavramsal modeller çerçevesinde içgörü kazandırmayı amaçlar.
+          {isEn
+            ? 'Drawing from Freud, Melanie Klein, Donald Winnicott, and Carl Gustav Jung, these accessible essays offer reflective insight through classical psychodynamic conceptual frameworks rather than empirical neurobiological models.'
+            : 'Freud, Melanie Klein, Donald Winnicott ve Carl Gustav Jung kuramlarından hareketle sunulan bu okumalar, ampirik nörobiyolojiden ziyade klasik psikodinamik kavramsal modeller çerçevesinde içgörü kazandırmayı amaçlar.'}
         </p>
       </header>
 
@@ -303,7 +336,11 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#AAB7C4]" />
           <input
             type="text"
-            placeholder="Kavram veya konu ara (örn. yansıtma, yas, gölge, ebeveyn)..."
+            placeholder={
+              isEn
+                ? 'Search concept or topic (e.g. projection, mourning, shadow)...'
+                : 'Kavram veya konu ara (örn. yansıtma, yas, gölge, ebeveyn)...'
+            }
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full min-h-[42px] bg-[#F7F8F6] border border-[#D5DEE7] pl-10 pr-3 py-2 text-sm text-[#0F1C2E] placeholder-[#687887] rounded-xl focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
@@ -328,7 +365,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                   : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium border-[#D5DEE7] hover:bg-[#E9EEF3] hover:text-[#0F1C2E]'
               }`}
             >
-              {cat.label}
+              {isEn ? ENGLISH_PSYCHODYNAMIC_CATEGORIES[cat.id] || cat.label : cat.label}
             </button>
           ))}
         </div>
@@ -358,13 +395,13 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                       {String(insight.id).padStart(2, '0')}
                     </span>
                     <span className="h-3.5 w-px bg-[#D5DEE7]" />
-                    <span className="font-medium text-[#1B2A41]">{insight.category}</span>
+                    <span className="font-medium text-[#1B2A41]">{insight.categoryLabel}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-[#566A77] flex items-center gap-1 tabular-nums">
                       <Clock className="w-3.5 h-3.5 text-[#AAB7C4]" />
-                      <span>{readingMinutes} dk</span>
+                      <span>{readingMinutes} {isEn ? 'min' : 'dk'}</span>
                     </span>
 
                     <button
@@ -375,7 +412,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                           id: `psych_${insight.id}`,
                           title: insight.title,
                           subtitle: insight.concept,
-                          category: insight.category,
+                          category: insight.categoryLabel,
                           portal: 'psychodynamic',
                           targetId: String(insight.id)
                         });
@@ -385,8 +422,8 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                           ? 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]'
                           : 'text-[#566A77] hover:text-[#1B2A41] border-transparent'
                       }`}
-                      title={isFav ? 'Sabitlerden Kaldır' : 'Sabitle'}
-                      aria-label={isFav ? 'Sabitlerden Kaldır' : 'Sabitle'}
+                      title={isFav ? (isEn ? 'Remove bookmark' : 'Sabitlerden Kaldır') : (isEn ? 'Bookmark' : 'Sabitle')}
+                      aria-label={isFav ? (isEn ? 'Remove bookmark' : 'Sabitlerden Kaldır') : (isEn ? 'Bookmark' : 'Sabitle')}
                     >
                       {isFav ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
                     </button>
@@ -405,7 +442,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
               <div className="pt-3 border-t border-[#D5DEE7] flex items-center justify-between gap-3">
                 <span className="text-xs font-normal text-[#566A77]">{insight.concept}</span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1B2A41] shrink-0">
-                  <span>Yazıyı Oku</span>
+                  <span>{isEn ? 'Read Essay' : 'Yazıyı Oku'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -417,7 +454,9 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
       {filteredInsights.length === 0 && (
         <div className="bg-white border border-[#D5DEE7] rounded-2xl p-10 text-center space-y-3">
           <p className="text-sm font-medium text-[#0F1C2E]">
-            Aramanızla eşleşen psikodinamik başlık bulunamadı.
+            {isEn
+              ? 'No psychodynamic readings matched your search.'
+              : 'Aramanızla eşleşen psikodinamik başlık bulunamadı.'}
           </p>
           <button
             type="button"
@@ -427,7 +466,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
             }}
             className="px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-medium rounded-xl cursor-pointer transition-colors"
           >
-            Filtreleri Temizle
+            {isEn ? 'Clear Filters' : 'Filtreleri Temizle'}
           </button>
         </div>
       )}
@@ -436,7 +475,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
           DISTRACTION-FREE EDITORIAL READER MODAL
           ======================================================== */}
       {readerArticleId !== null && (() => {
-        const article = publicInsights.find(p => p.id === readerArticleId);
+        const article = localizedInsights.find(p => p.id === readerArticleId);
         if (!article) return null;
         const isFav = isFavorite(`psych_${article.id}`);
         const readingMinutes = Math.max(
@@ -445,9 +484,9 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
             (article.summary.length + article.realLifeExample.length + article.practicalInsight.length) / 450
           )
         );
-        const currentIndex = publicInsights.findIndex(p => p.id === readerArticleId);
-        const prevArticle = currentIndex > 0 ? publicInsights[currentIndex - 1] : null;
-        const nextArticle = currentIndex < publicInsights.length - 1 ? publicInsights[currentIndex + 1] : null;
+        const currentIndex = localizedInsights.findIndex(p => p.id === readerArticleId);
+        const prevArticle = currentIndex > 0 ? localizedInsights[currentIndex - 1] : null;
+        const nextArticle = currentIndex < localizedInsights.length - 1 ? localizedInsights[currentIndex + 1] : null;
 
         return (
           <div
@@ -467,7 +506,9 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                     #{article.id} · {article.concept}
                   </span>
                   <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
-                  <span className="tabular-nums">~{readingMinutes} dk okuma</span>
+                  <span className="tabular-nums">
+                    ~{readingMinutes} {isEn ? 'min read' : 'dk okuma'}
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
@@ -478,7 +519,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                         id: `psych_${article.id}`,
                         title: article.title,
                         subtitle: article.concept,
-                        category: article.category,
+                        category: article.categoryLabel,
                         portal: 'psychodynamic',
                         targetId: String(article.id)
                       });
@@ -488,8 +529,8 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                         ? 'bg-[#E9EEF3] text-[#1B2A41] border-[#D5DEE7]'
                         : 'text-[#566A77] hover:text-[#1B2A41] border-[#D5DEE7]'
                     }`}
-                    title={isFav ? 'Sabitlerden Kaldır' : 'Sabitle'}
-                    aria-label={isFav ? 'Sabitlerden Kaldır' : 'Sabitle'}
+                    title={isFav ? (isEn ? 'Remove bookmark' : 'Sabitlerden Kaldır') : (isEn ? 'Bookmark' : 'Sabitle')}
+                    aria-label={isFav ? (isEn ? 'Remove bookmark' : 'Sabitlerden Kaldır') : (isEn ? 'Bookmark' : 'Sabitle')}
                   >
                     {isFav ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
                   </button>
@@ -498,7 +539,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                     type="button"
                     onClick={closeReader}
                     className="min-w-[38px] min-h-[38px] p-2 text-[#4E616E] hover:text-[#0F1C2E] hover:bg-[#F7F8F6] rounded-lg cursor-pointer transition-colors"
-                    aria-label="Kapat"
+                    aria-label={isEn ? 'Close' : 'Kapat'}
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -509,7 +550,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
               <div className="space-y-5">
                 <div className="space-y-2">
                   <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
-                    {article.category}
+                    {article.categoryLabel}
                   </span>
                   <h2 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
                     {article.title}
@@ -522,7 +563,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
 
                 <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1.5">
                   <span className="text-xs font-medium uppercase tracking-wider text-[#566A77] block">
-                    Gündelik Yaşamdan Bir Kesit
+                    {isEn ? 'Everyday Life Vignette' : 'Gündelik Yaşamdan Bir Kesit'}
                   </span>
                   <p className="text-sm text-[#0F1C2E] leading-relaxed italic">
                     &ldquo;{article.realLifeExample}&rdquo;
@@ -531,7 +572,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
 
                 <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-1.5">
                   <span className="text-xs font-medium uppercase tracking-wider text-[#1B2A41] block">
-                    Bunu Fark Ettiğinizde Ne Yapabilirsiniz?
+                    {isEn ? 'What You Can Do When You Notice This' : 'Bunu Fark Ettiğinizde Ne Yapabilirsiniz?'}
                   </span>
                   <p className="text-sm text-[#0F1C2E] leading-relaxed">
                     {article.practicalInsight}
@@ -548,7 +589,9 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                     className="min-h-[40px] flex items-center gap-1.5 px-3.5 py-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] rounded-lg cursor-pointer transition-colors font-medium"
                   >
                     <ChevronLeft className="w-4 h-4" />
-                    <span className="truncate max-w-[160px]">Önceki: #{prevArticle.id}</span>
+                    <span className="truncate max-w-[160px]">
+                      {isEn ? `Previous: #${prevArticle.id}` : `Önceki: #${prevArticle.id}`}
+                    </span>
                   </button>
                 ) : (
                   <div />
@@ -560,7 +603,9 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                     onClick={() => openReader(nextArticle.id)}
                     className="min-h-[40px] flex items-center gap-1.5 px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white rounded-lg cursor-pointer transition-colors font-medium"
                   >
-                    <span className="truncate max-w-[160px]">Sonraki: #{nextArticle.id}</span>
+                    <span className="truncate max-w-[160px]">
+                      {isEn ? `Next: #${nextArticle.id}` : `Sonraki: #${nextArticle.id}`}
+                    </span>
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 )}

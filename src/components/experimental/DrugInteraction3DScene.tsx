@@ -15,6 +15,7 @@ import {
 } from './ExperimentalHud';
 import { DRUG_INTERACTIONS_DATA } from '../../data/interactionsData';
 import { InteractionSeverity } from '../../types';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface DrugNodeDef {
   id: string;
@@ -199,12 +200,121 @@ function getSeverityColorHex(sev: InteractionSeverity): number {
   return 0x2d4a6e;
 }
 
-function getSeverityLabel(sev: InteractionSeverity): string {
-  if (sev === 'contraindicated') return 'Kontrendike';
-  if (sev === 'major') return 'Majör Risk';
-  if (sev === 'moderate') return 'Orta Risk';
-  return 'Minör';
+function getSeverityLabel(sev: InteractionSeverity, isEn = false): string {
+  if (sev === 'contraindicated') return isEn ? 'Contraindicated' : 'Kontrendike';
+  if (sev === 'major') return isEn ? 'Major Risk' : 'Majör Risk';
+  if (sev === 'moderate') return isEn ? 'Moderate Risk' : 'Orta Risk';
+  return isEn ? 'Minor' : 'Minör';
 }
+
+const EN_DRUG_NODE_LABELS: Record<string, { label: string; groupLabel: string }> = {
+  lityum: { label: 'Lithium', groupLabel: 'Mood Stabilizer · Renal' },
+  nsaii: { label: 'NSAIDs', groupLabel: 'Ibuprofen / Naproxen' },
+  tiyazid: { label: 'Thiazide Diuretic', groupLabel: 'Hydrochlorothiazide' },
+  ace_arb: { label: 'ACE / ARB', groupLabel: 'Ramipril / Losartan' },
+  klozapin: { label: 'Clozapine', groupLabel: 'Atypical Antipsychotic · CYP1A2' },
+  fluvoksamin: { label: 'Fluvoxamine', groupLabel: 'SSRI · Potent CYP1A2 Inh.' },
+  karbamazepin: { label: 'Carbamazepine', groupLabel: 'Anticonvulsant · CYP3A4 Ind.' },
+  oks: { label: 'Oral Contraceptive', groupLabel: 'Estrogen / Progestin' },
+  ssri_snri: { label: 'SSRI / SNRI', groupLabel: 'Fluoxetine / Sertraline / Venlafaxine' },
+  maoi: { label: 'MAOI (Moclobemide)', groupLabel: 'Serotonin Breakdown Inhibition' },
+  tamoksifen: { label: 'Tamoxifen', groupLabel: 'CYP2D6 Prodrug' },
+  valproat: { label: 'Valproate', groupLabel: 'Mood Stabilizer · UGT Inh.' },
+  lamotrijin: { label: 'Lamotrigine', groupLabel: 'Bipolar Depression · SJS Risk' },
+  haloperidol: { label: 'Haloperidol / Citalopram', groupLabel: 'QTc Prolongation & TdP Risk' },
+  bzd: { label: 'Benzodiazepines', groupLabel: 'GABA-A Agonist' },
+  opioid: { label: 'Opioid Analgesics', groupLabel: 'Respiratory Depression Synergy' }
+};
+
+const EN_INTERACTION_TRANSLATIONS: Record<
+  string,
+  { title: string; mechanism: string; clinicalRisk: string; management: string }
+> = {
+  'Ölümcül Serotonin Sendromu Riski (Resmi Kontrendikasyon)': {
+    title: 'Fatal Serotonin Syndrome Risk (Official Contraindication)',
+    mechanism: 'Synergy between irreversible MAO-A/B inhibition and SERT blockade leads to excessive synaptic serotonin accumulation.',
+    clinicalRisk: 'Hyperthermia, spontaneous/ocular clonus, agitation, autonomic instability, rhabdomyolysis, and cardiovascular collapse.',
+    management: 'Co-administration is OFFICIALLY CONTRAINDICATED. Strict washout required: >=5–6 weeks after fluoxetine; >=14 days after other SSRIs/SNRIs or irreversible MAOIs.'
+  },
+  'Yüksek Serotonin Toksisitesi Riski (RIMA & MAO İnhibitör Özellikli Ajanlar)': {
+    title: 'High Serotonin Toxicity Risk (RIMA & MAOI-Like Agents)',
+    mechanism: 'Moclobemide (reversible MAO-A inhibitor), linezolid, and IV methylene blue combine with SSRIs/SNRIs to create synergistic serotonergic load.',
+    clinicalRisk: 'Agitation, hyperreflexia, clonus, diaphoresis, and severe serotonin syndrome.',
+    management: 'Avoid routine combination. Wait 24–48h when switching from moclobemide to SSRI, or 4–7 days (>=5 weeks for fluoxetine) in reverse.'
+  },
+  'Lityum Klerensinde Değişken Azalma ve Toksisite Riski': {
+    title: 'Variable Reduction in Lithium Clearance & Toxicity Risk',
+    mechanism: 'Renal prostaglandin inhibition lowers GFR and renal lithium clearance, increasing proximal tubular reabsorption.',
+    clinicalRisk: 'Elevated serum lithium, tremor, ataxia, dysarthria, confusion, and acute kidney injury.',
+    management: 'Prefer non-NSAID analgesics first. If an NSAID is required, monitor serum lithium, creatinine, and hydration closely and individualize dosing.'
+  },
+  'Gecikmiş Lityum Düzeyi Artışı (1–4 Haftada Gelişebilir)': {
+    title: 'Delayed Rise in Lithium Levels (Over 1–4 Weeks)',
+    mechanism: 'Altered renal perfusion and sodium balance increase tubular lithium reabsorption, especially with dehydration or cardiorenal disease.',
+    clinicalRisk: 'Gradual serum lithium elevation over 1–4 weeks and chronic lithium intoxication.',
+    management: 'Check serum lithium, creatinine, and electrolytes within 5–7 days and over subsequent weeks after starting or titrating.'
+  },
+  'Belirgin Lityum Retansiyonu — Yüksek Toksisite Riski (Yakın İzlemle Yönetilir)': {
+    title: 'Marked Lithium Retention — High Toxicity Risk',
+    mechanism: 'Distal sodium wasting and volume contraction markedly increase compensatory proximal tubular lithium reabsorption.',
+    clinicalRisk: 'Rapid serum lithium rise and clinical toxicity; routinely avoided high-risk combination.',
+    management: 'Prefer non-thiazide antihypertensives. If unavoidable, reduce lithium dose individually with frequent serum lithium and electrolyte monitoring.'
+  },
+  'Güçlü CYP1A2 İnhibisyonu — Klozapin Düzeyinde Belirgin Artış': {
+    title: 'Potent CYP1A2 Inhibition — Marked Clozapine Elevation',
+    mechanism: 'Fluvoxamine potently inhibits CYP1A2 (and CYP2C19), sharply decreasing clozapine clearance and multiplying plasma exposure.',
+    clinicalRisk: 'Severe sedation, seizures, orthostatic hypotension, paralytic ileus, arrhythmia, and myocarditis/toxicity.',
+    management: 'Avoid routine co-administration. Per DailyMed labeling, if combined with a strong CYP1A2 inhibitor, typically reduce clozapine dose to ~1/3 with close TDM.'
+  },
+  'Aditif Kemik İliği Baskılanması & Agranülositoz + Enzim İndüksiyonu': {
+    title: 'Additive Bone Marrow Suppression & Enzyme Induction',
+    mechanism: 'Both agents carry neutropenia/agranulocytosis risk, while carbamazepine induces CYP3A4/CYP1A2 and lowers clozapine levels.',
+    clinicalRisk: 'Severe agranulocytosis, neutropenic sepsis, and unpredictable loss of clozapine exposure.',
+    management: 'Co-administration is CONTRAINDICATED. Select an alternative mood stabilizer with appropriate monitoring.'
+  },
+  'UGT1A4 İnhibisyonu ve Ciddi Deri Reaksiyonu (SJS/TEN) Riski': {
+    title: 'UGT1A4 Inhibition & Serious Cutaneous Reaction (SJS/TEN) Risk',
+    mechanism: 'Valproate inhibits hepatic glucuronidation of lamotrigine, roughly doubling its half-life and plasma exposure.',
+    clinicalRisk: 'Life-threatening Stevens-Johnson syndrome (SJS), toxic epidermal necrolysis (TEN), and DRESS.',
+    management: 'Strictly follow the official valproate-specific lamotrigine starting and slow titration schedule (e.g., 25 mg every other day in weeks 1–2).'
+  },
+  'CYP2D6 İnhibisyonu: Endoksifen Düzeyinde Azalma (Değişken Klinik Nüks Kanıtları)': {
+    title: 'CYP2D6 Inhibition: Reduced Endoxifen Levels',
+    mechanism: 'Strong CYP2D6 inhibitors (paroxetine, fluoxetine, bupropion) impair conversion of tamoxifen into its active metabolite endoxifen.',
+    clinicalRisk: 'Substantially lower plasma endoxifen exposure (observational recurrence data remain heterogeneous).',
+    management: 'Prefer weak CYP2D6-inhibiting antidepressants (venlafaxine, escitalopram, citalopram, or sertraline) coordinated with oncology.'
+  },
+  'Kontraseptif Başarısızlık Riski (Güçlü CYP3A4 İndüksiyonu)': {
+    title: 'Contraceptive Failure Risk (Potent CYP3A4 Induction)',
+    mechanism: 'Carbamazepine strongly induces CYP3A4, accelerating estrogen and progestin clearance and lowering serum contraceptive levels.',
+    clinicalRisk: 'Unintended pregnancy and teratogenic exposure.',
+    management: 'Combined hormonal contraceptives alone are unreliable; recommend copper or levonorgestrel IUDs or alternative reliable contraception.'
+  },
+  'Solunum Depresyonu & Aşırı Doz Riski (FDA Boxed Warning & OUD İstisnası)': {
+    title: 'Respiratory Depression & Overdose Risk (FDA Boxed Warning)',
+    mechanism: 'Synergistic suppression of central respiratory drive via GABA-A and mu-opioid receptors.',
+    clinicalRisk: 'Profound sedation, hypoxia, hypercapnic coma, and fatal respiratory arrest.',
+    management: 'Avoid routine concurrent prescribing for pain. Note FDA OUD exception: do not automatically withhold methadone/buprenorphine for OUD; coordinate care and naloxone access.'
+  },
+  'Aditif QTc Uzaması ve Torsades de Pointes (TdP) Riski': {
+    title: 'Additive QTc Prolongation & Torsades de Pointes (TdP) Risk',
+    mechanism: 'Concurrent blockade of myocardial hERG (IKr) potassium channels delays ventricular repolarization.',
+    clinicalRisk: 'QTc > 500 ms or ΔQTc >= 60 ms, Torsades de Pointes, and arrhythmic syncope.',
+    management: 'Avoid high-risk Class IA/III combinations; obtain baseline/serial ECG and maintain K+ (>4.0 mEq/L) and Mg2+ (>2.0 mg/dL).'
+  },
+  'Üst GİS ve Sistemik Kanama Riskinde Artış': {
+    title: 'Increased Upper GI & Systemic Bleeding Risk',
+    mechanism: 'Platelet SERT inhibition depletes intraplatelet serotonin, compounding NSAID/anticoagulant hemostatic disruption.',
+    clinicalRisk: 'Upper GI hemorrhage and systemic bleeding, especially with age >65, ulcer history, or steroids/anticoagulants.',
+    management: 'Prefer non-NSAID analgesics in at-risk patients; add gastroprotection (PPI such as pantoprazole) and monitor for bleeding if combined.'
+  },
+  'Serotonin Toksisitesi ve Nöbet Eşiği Düşüşü (+ CYP2D6 Etkileşimi)': {
+    title: 'Serotonin Toxicity & Lowered Seizure Threshold (+ CYP2D6)',
+    mechanism: 'Tramadol adds serotonergic load and lowers seizure threshold; fluoxetine/paroxetine also block CYP2D6 activation of tramadol to M1.',
+    clinicalRisk: 'Serotonin syndrome (clonus, agitation, hyperthermia), seizures, and loss of analgesic efficacy.',
+    management: 'Avoid co-administration and consider non-serotonergic analgesic alternatives.'
+  }
+};
 
 const _tmpVecA = new THREE.Vector3();
 const _tmpVecB = new THREE.Vector3();
@@ -242,6 +352,37 @@ const NARRATION_STEPS: NarrationStep[] = [
   }
 ];
 
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'lityum',
+    title: 'Lithium & Narrow Renal Window',
+    subtitle: 'NSAID, Thiazide & ACE/ARB Interactions',
+    body: 'Lithium is cleared almost exclusively by the kidneys; NSAIDs or thiazide diuretics increase proximal tubular reabsorption and rapidly raise serum levels.',
+    clinicalNote: 'Starting a thiazide can reduce lithium clearance by 25–40%, requiring close serum lithium monitoring and dose adjustment.'
+  },
+  {
+    id: 'klozapin',
+    title: 'Clozapine & CYP1A2 Inhibition',
+    subtitle: 'Fluvoxamine Inhibition & Carbamazepine',
+    body: 'Fluvoxamine, a potent CYP1A2 inhibitor, can markedly raise plasma clozapine (up to 5–10x), increasing seizure and myocarditis risk.',
+    clinicalNote: 'Carbamazepine is contraindicated with clozapine due to additive bone marrow suppression (agranulocytosis) and CYP3A4 induction.'
+  },
+  {
+    id: 'ssri_snri',
+    title: 'Serotonergic Synergy & CYP2D6',
+    subtitle: 'MAOI Contraindication & Tamoxifen',
+    body: 'Combining SSRIs/SNRIs with MAOIs can trigger serotonin syndrome presenting with hyperthermia, clonus, and autonomic instability.',
+    clinicalNote: 'Fluoxetine and paroxetine strongly inhibit CYP2D6, lowering formation of tamoxifen’s active metabolite endoxifen.'
+  },
+  {
+    id: 'valproat',
+    title: 'Valproate–Lamotrigine & QTc Axis',
+    subtitle: 'UGT Inhibition & Arrhythmia Risk',
+    body: 'Valproate inhibits lamotrigine glucuronidation (UGT1A4), doubling its half-life and increasing Stevens-Johnson syndrome risk.',
+    clinicalNote: 'When adding lamotrigine to valproate, always start at half the standard dose with slow titration.'
+  }
+];
+
 interface DrugInteraction3DSceneProps {
   onOpenClassicInteractions?: () => void;
 }
@@ -249,6 +390,18 @@ interface DrugInteraction3DSceneProps {
 export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
   onOpenClassicInteractions
 }) => {
+  const { isEn } = useLanguage();
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+  const localizedNodes = useMemo(
+    () =>
+      DRUG_NODES.map((n) =>
+        isEn && EN_DRUG_NODE_LABELS[n.id]
+          ? { ...n, label: EN_DRUG_NODE_LABELS[n.id].label, groupLabel: EN_DRUG_NODE_LABELS[n.id].groupLabel }
+          : n
+      ),
+    [isEn]
+  );
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string>('lityum');
@@ -278,15 +431,16 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
         const pairKey = [nA.id, nB.id].sort().join('--');
         if (!pairKeys.has(pairKey)) {
           pairKeys.add(pairKey);
+          const enText = isEn ? EN_INTERACTION_TRANSLATIONS[item.title] : undefined;
           built.push({
             id: `edge-${idx}`,
             from: nA.id,
             to: nB.id,
             severity: item.severity,
-            title: item.title,
-            mechanism: item.mechanism,
-            clinicalRisk: item.clinicalRisk,
-            management: item.management,
+            title: enText?.title ?? item.title,
+            mechanism: enText?.mechanism ?? item.mechanism,
+            clinicalRisk: enText?.clinicalRisk ?? item.clinicalRisk,
+            management: enText?.management ?? item.management,
             evidenceSource: item.evidenceSource
           });
         }
@@ -300,16 +454,24 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
         from: 'haloperidol',
         to: 'ssri_snri',
         severity: 'major',
-        title: 'QTc Uzaması ve Aritmi Riski (Sitalopram + Antipsikotik)',
-        mechanism: 'Miyokardiyal hERG potasyum kanalları üzerinden ventriküler repolarizasyonun aditif uzaması.',
-        clinicalRisk: 'QTc > 500 ms ve Torsades de Pointes ventriküler taşikardi riski.',
-        management: 'Bazal ve kontrol EKG takibi yapın; sertralin gibi QTc riski daha düşük SSRI seçeneklerini değerlendirin.',
+        title: isEn
+          ? 'QTc Prolongation & Arrhythmia Risk (Citalopram + Antipsychotic)'
+          : 'QTc Uzaması ve Aritmi Riski (Sitalopram + Antipsikotik)',
+        mechanism: isEn
+          ? 'Additive prolongation of ventricular repolarization via myocardial hERG potassium channels.'
+          : 'Miyokardiyal hERG potasyum kanalları üzerinden ventriküler repolarizasyonun aditif uzaması.',
+        clinicalRisk: isEn
+          ? 'QTc > 500 ms and Torsades de Pointes ventricular tachycardia risk.'
+          : 'QTc > 500 ms ve Torsades de Pointes ventriküler taşikardi riski.',
+        management: isEn
+          ? 'Obtain baseline and follow-up ECG; consider SSRIs with lower QTc liability such as sertraline.'
+          : 'Bazal ve kontrol EKG takibi yapın; sertralin gibi QTc riski daha düşük SSRI seçeneklerini değerlendirin.',
         evidenceSource: 'CredibleMeds & Maudsley Guidelines'
       });
     }
 
     return built;
-  }, []);
+  }, [isEn]);
 
   // Mutable refs for Three.js loop to read latest React state without remounting
   const stateRef = useRef({
@@ -405,10 +567,10 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
 
     // Subtle cluster axis plaques on the floor
     const clusterMarkers: { label: string; pos: [number, number, number] }[] = [
-      { label: 'Renal & Lityum Aksı', pos: [-6.6, 0.25, 3.2] },
-      { label: 'CYP1A2 / CYP3A4 Ekseni', pos: [0.8, 0.25, -5.2] },
-      { label: 'Serotonerjik / CYP2D6', pos: [6.8, 0.25, 2.4] },
-      { label: 'Duygudurum & QTc / GABA', pos: [1.5, 0.25, 2.8] }
+      { label: isEn ? 'Renal & Lithium Axis' : 'Renal & Lityum Aksı', pos: [-6.6, 0.25, 3.2] },
+      { label: isEn ? 'CYP1A2 / CYP3A4 Axis' : 'CYP1A2 / CYP3A4 Ekseni', pos: [0.8, 0.25, -5.2] },
+      { label: isEn ? 'Serotonergic / CYP2D6' : 'Serotonerjik / CYP2D6', pos: [6.8, 0.25, 2.4] },
+      { label: isEn ? 'Mood & QTc / GABA' : 'Duygudurum & QTc / GABA', pos: [1.5, 0.25, 2.8] }
     ];
     const clusterSprites: THREE.Sprite[] = [];
     clusterMarkers.forEach((cm) => {
@@ -438,7 +600,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
     >();
     const hitProxies: THREE.Mesh[] = [];
 
-    DRUG_NODES.forEach((def) => {
+    localizedNodes.forEach((def) => {
       const comp = createCompositeNodeGroup({
         colorHex: def.color,
         ringColorHex: 0xaab7c4,
@@ -720,9 +882,9 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       dispose();
     };
-  }, [edgesData]);
+  }, [edgesData, localizedNodes]);
 
-  const activeNode = DRUG_NODES.find((n) => n.id === selectedNodeId) || DRUG_NODES[0];
+  const activeNode = localizedNodes.find((n) => n.id === selectedNodeId) || localizedNodes[0];
   const activeConnections = useMemo(() => {
     return edgesData.filter((e) => {
       const sevOk = severityFilter === 'all' || e.severity === severityFilter;
@@ -742,10 +904,12 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
       <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-3">
         <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
         <h3 className="font-serif font-semibold text-lg text-[#0F1C2E]">
-          3D WebGL Görünümü Başlatılamadı
+          {isEn ? '3D WebGL View Could Not Be Initialized' : '3D WebGL Görünümü Başlatılamadı'}
         </h3>
         <p className="text-sm text-[#4E616E] max-w-md mx-auto">
-          Tarayıcınızda WebGL donanım desteği devre dışı olabilir. Klasik ilaç etkileşim tablolarına geçebilirsiniz.
+          {isEn
+            ? 'WebGL hardware acceleration may be disabled in your browser. You can switch to the classic drug interaction tables.'
+            : 'Tarayıcınızda WebGL donanım desteği devre dışı olabilir. Klasik ilaç etkileşim tablolarına geçebilirsiniz.'}
         </p>
         {onOpenClassicInteractions && (
           <button
@@ -753,7 +917,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
             onClick={onOpenClassicInteractions}
             className="px-4 py-2 bg-[#1B2A41] text-white text-xs font-medium rounded-lg cursor-pointer"
           >
-            Klasik Etkileşim Aracını Aç
+            {isEn ? 'Open Classic Interaction Tool' : 'Klasik Etkileşim Aracını Aç'}
           </button>
         )}
       </div>
@@ -765,7 +929,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
@@ -773,13 +937,19 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
         selectedInspection={
           inspectMode === 'node'
             ? {
-                eyebrow: `${activeNode.groupLabel} · ${activeConnections.length} Seçili Bağlantı (Özet)`,
+                eyebrow: isEn
+                  ? `${activeNode.groupLabel} · ${activeConnections.length} Selected Link(s) (Summary)`
+                  : `${activeNode.groupLabel} · ${activeConnections.length} Seçili Bağlantı (Özet)`,
                 title: activeNode.label,
                 description: focusedEdge
                   ? `${focusedEdge.title}: ${focusedEdge.mechanism}`
-                  : 'Seçili şiddet filtresinde bu molekül için doğrudan kritik bağlantı yok.',
+                  : isEn
+                    ? 'No direct critical link for this molecule under the selected severity filter.'
+                    : 'Seçili şiddet filtresinde bu molekül için doğrudan kritik bağlantı yok.',
                 highlightNote: focusedEdge
-                  ? `${focusedEdge.management} (Not: Özet eğitim ağıdır; reçete kararı güncel KÜB/etkileşim veritabanı ile doğrulanmalıdır.)`
+                  ? isEn
+                    ? `${focusedEdge.management} (Note: Summary educational network; verify prescribing decisions against official product labeling/interaction databases.)`
+                    : `${focusedEdge.management} (Not: Özet eğitim ağıdır; reçete kararı güncel KÜB/etkileşim veritabanı ile doğrulanmalıdır.)`
                   : undefined,
                 onClear: () => setInspectMode('tour')
               }
@@ -801,7 +971,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
               <div className="flex flex-wrap gap-1">
                 {activeConnections.map((conn) => {
                   const peerId = conn.from === activeNode.id ? conn.to : conn.from;
-                  const peer = DRUG_NODES.find((n) => n.id === peerId);
+                  const peer = localizedNodes.find((n) => n.id === peerId);
                   const isSelected = focusedEdge?.id === conn.id;
                   const isContra = conn.severity === 'contraindicated';
                   return (
@@ -820,7 +990,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
                           : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7] hover:border-[#AAB7C4]'
                       }`}
                     >
-                      {peer?.label} · {getSeverityLabel(conn.severity)}
+                      {peer?.label} · {getSeverityLabel(conn.severity, isEn)}
                     </button>
                   );
                 })}
@@ -832,7 +1002,9 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
                 onClick={onOpenClassicInteractions}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
               >
-                <span>Klasik Etkileşim Tablosuna Geç</span>
+                <span>
+                  {isEn ? 'Switch to Classic Interaction Table' : 'Klasik Etkileşim Tablosuna Geç'}
+                </span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -842,7 +1014,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
           <>
             <div className="flex items-center gap-2">
               <label htmlFor="drug-3d-select" className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                Molekül:
+                {isEn ? 'Molecule:' : 'Molekül:'}
               </label>
               <select
                 id="drug-3d-select"
@@ -854,7 +1026,7 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
                 }}
                 className="text-xs font-medium text-[#0F1C2E] bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#1B2A41]"
               >
-                {DRUG_NODES.map((n) => (
+                {localizedNodes.map((n) => (
                   <option key={n.id} value={n.id}>
                     {n.label}
                   </option>
@@ -865,10 +1037,10 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
               {(
                 [
-                  { id: 'all', label: 'Tümü' },
-                  { id: 'contraindicated', label: 'Kontrendike' },
-                  { id: 'major', label: 'Majör' },
-                  { id: 'moderate', label: 'Orta' }
+                  { id: 'all', label: isEn ? 'All' : 'Tümü' },
+                  { id: 'contraindicated', label: isEn ? 'Contraindicated' : 'Kontrendike' },
+                  { id: 'major', label: isEn ? 'Major' : 'Majör' },
+                  { id: 'moderate', label: isEn ? 'Moderate' : 'Orta' }
                 ] as const
               ).map((item) => (
                 <button
@@ -897,7 +1069,9 @@ export const DrugInteraction3DScene: React.FC<DrugInteraction3DSceneProps> = ({
                 : 'bg-[#F7F8F6] text-[#4E616E] border-[#D5DEE7]'
             }`}
           >
-            Zemin Küme Yazıları: {showFloorMarkers ? 'Açık' : 'Kapalı'}
+            {isEn
+              ? `Floor Cluster Labels: ${showFloorMarkers ? 'On' : 'Off'}`
+              : `Zemin Küme Yazıları: ${showFloorMarkers ? 'Açık' : 'Kapalı'}`}
           </button>
         }
       />

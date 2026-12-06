@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  BookmarkCheck, 
-  Trash2, 
+import {
+  X,
+  BookmarkCheck,
+  Trash2,
   ArrowRight,
   Clock,
   Heart,
@@ -13,13 +13,15 @@ import {
 import { DISORDERS_DATA } from '../data/disordersData';
 import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
 import { NavSection } from '../types';
-import { 
-  getFavorites, 
-  getRecentlyViewed, 
-  removeFavorite, 
-  clearAllFavorites, 
-  UserSavedItem 
+import {
+  getFavorites,
+  getRecentlyViewed,
+  removeFavorite,
+  clearAllFavorites,
+  UserSavedItem
 } from '../utils/userPreferences';
+import { useLanguage } from '../i18n/LanguageContext';
+import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
 
 interface BookmarksDrawerProps {
   isOpen: boolean;
@@ -40,6 +42,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
   onNavigatePortal,
   onClearAll
 }) => {
+  const { isEn } = useLanguage();
   const [activeTab, setActiveTab] = useState<'favorites' | 'recent'>('favorites');
   const [favoritesList, setFavoritesList] = useState<UserSavedItem[]>([]);
   const [recentList, setRecentList] = useState<UserSavedItem[]>([]);
@@ -108,7 +111,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-[#0F1C2E]/30 backdrop-blur-xs flex justify-end">
-      <div 
+      <div
         className="w-full max-w-md bg-[#F7F8F6] h-full flex flex-col border-l border-[#D5DEE7] text-[#0F1C2E]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -120,10 +123,12 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
             </div>
             <div>
               <h3 className="font-bold text-sm font-serif text-[#0F1C2E]">
-                Sabitler & Hızlı Erişim
+                {isEn ? 'Saved & Quick Access' : 'Sabitler & Hızlı Erişim'}
               </h3>
               <p className="text-[11px] text-[#566A77]">
-                Vizit, nöbet ve çalışma esnasında başvuru listeniz
+                {isEn
+                  ? 'Your quick reference list during rounds, call shifts, or study'
+                  : 'Vizit, nöbet ve çalışma esnasında başvuru listeniz'}
               </p>
             </div>
           </div>
@@ -134,7 +139,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                 type="button"
                 onClick={() => setShowClearConfirm(true)}
                 className="text-xs text-[#566A77] hover:text-[#8c2d29] p-2 rounded-lg cursor-pointer transition-colors"
-                title="Tüm Sabitleri Temizle"
+                title={isEn ? 'Clear All Saved' : 'Tüm Sabitleri Temizle'}
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -143,7 +148,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
               type="button"
               onClick={onClose}
               className="p-2 text-[#566A77] hover:text-[#1B2A41] hover:bg-[#E9EEF3] rounded-xl cursor-pointer transition-colors"
-              aria-label="Kapat"
+              aria-label={isEn ? 'Close' : 'Kapat'}
             >
               <X className="w-5 h-5" />
             </button>
@@ -161,7 +166,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                 : 'bg-white/70 text-[#3B4E5C] border-[#D5DEE7] hover:text-[#1B2A41] hover:bg-white'
             }`}
           >
-            Sabitler & Favoriler ({favoritesList.length || (legacyDisorders.length + legacyGuidelines.length)})
+            {isEn ? 'Saved & Favorites' : 'Sabitler & Favoriler'} ({favoritesList.length || (legacyDisorders.length + legacyGuidelines.length)})
           </button>
           <button
             type="button"
@@ -172,7 +177,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                 : 'bg-white/70 text-[#3B4E5C] border-[#D5DEE7] hover:text-[#1B2A41] hover:bg-white'
             }`}
           >
-            Son Görüntülenenler ({recentList.length})
+            {isEn ? 'Recently Viewed' : 'Son Görüntülenenler'} ({recentList.length})
           </button>
         </div>
 
@@ -185,10 +190,12 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                 <div className="p-8 text-center border border-dashed border-[#D5DEE7] bg-[#F7F8F6]/60 rounded-2xl space-y-2">
                   <BookmarkCheck className="w-8 h-8 text-[#5E6E7E] mx-auto" />
                   <p className="text-xs font-semibold text-[#0F1C2E]">
-                    Henüz sabitlenmiş bir içerik bulunmuyor.
+                    {isEn ? 'No saved items yet.' : 'Henüz sabitlenmiş bir içerik bulunmuyor.'}
                   </p>
                   <p className="text-[11px] text-[#566A77] max-w-xs mx-auto leading-relaxed">
-                    Tanı kriterleri, kılavuzlar veya psikodinamik içgörülerdeki yer imi simgesine tıklayarak buraya ekleyebilirsiniz.
+                    {isEn
+                      ? 'Click the bookmark icon on diagnostic guides, guidelines, or psychodynamic readings to save them here.'
+                      : 'Tanı kriterleri, kılavuzlar veya psikodinamik içgörülerdeki yer imi simgesine tıklayarak buraya ekleyebilirsiniz.'}
                   </p>
                 </div>
               ) : (
@@ -223,7 +230,7 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                         type="button"
                         onClick={(e) => handleRemove(item.id, e)}
                         className="text-[#566A77] hover:text-[#8c2d29] p-1.5 cursor-pointer rounded-lg transition-colors"
-                        title="Sabitlerden Kaldır"
+                        title={isEn ? 'Remove from Saved' : 'Sabitlerden Kaldır'}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -231,35 +238,38 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                   ))}
 
                   {/* Legacy Bookmarks fallback if any */}
-                  {favoritesList.length === 0 && legacyDisorders.map((disorder) => (
-                    <div
-                      key={disorder.id}
-                      onClick={() => {
-                        onNavigate('disorders', disorder.id);
-                        onClose();
-                      }}
-                      className="p-3.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]/50 rounded-xl transition-colors cursor-pointer flex items-center justify-between group"
-                    >
-                      <div className="min-w-0 flex-1 pr-2">
-                        <span className="text-xs font-bold text-[#0F1C2E] font-serif block truncate">
-                          {disorder.name}
-                        </span>
-                        <span className="text-[10px] text-[#566A77] font-mono">
-                          {disorder.category}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (onRemoveBookmark) onRemoveBookmark(disorder.id);
+                  {favoritesList.length === 0 && legacyDisorders.map((disorder) => {
+                    const enDis = ENGLISH_DISORDER_NAMES[disorder.id];
+                    return (
+                      <div
+                        key={disorder.id}
+                        onClick={() => {
+                          onNavigate('disorders', disorder.id);
+                          onClose();
                         }}
-                        className="text-[#566A77] hover:text-[#8c2d29] p-1.5"
+                        className="p-3.5 bg-white border border-[#D5DEE7] hover:border-[#1B2A41]/40 hover:bg-[#E9EEF3]/50 rounded-xl transition-colors cursor-pointer flex items-center justify-between group"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  ))}
+                        <div className="min-w-0 flex-1 pr-2">
+                          <span className="text-xs font-bold text-[#0F1C2E] font-serif block truncate">
+                            {isEn && enDis ? enDis.name : disorder.name}
+                          </span>
+                          <span className="text-[10px] text-[#566A77] font-mono">
+                            {isEn && enDis ? enDis.category : disorder.category}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (onRemoveBookmark) onRemoveBookmark(disorder.id);
+                          }}
+                          className="text-[#566A77] hover:text-[#8c2d29] p-1.5"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    );
+                  })}
                 </>
               )}
             </div>
@@ -272,10 +282,12 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                 <div className="p-8 text-center border border-dashed border-[#D5DEE7] bg-[#F7F8F6]/60 rounded-2xl space-y-2">
                   <Clock className="w-8 h-8 text-[#5E6E7E] mx-auto" />
                   <p className="text-xs font-semibold text-[#0F1C2E]">
-                    Henüz son gezilen bir sayfa bulunmuyor.
+                    {isEn ? 'No recently viewed items yet.' : 'Henüz son gezilen bir sayfa bulunmuyor.'}
                   </p>
                   <p className="text-[11px] text-[#566A77]">
-                    Sitede dolaştıkça son incelediğiniz kılavuz ve hesaplayıcılar burada listelenir.
+                    {isEn
+                      ? 'Guides, scales, and clinical tools you open will appear here automatically.'
+                      : 'Sitede dolaştıkça son incelediğiniz kılavuz ve hesaplayıcılar burada listelenir.'}
                   </p>
                 </div>
               ) : (
@@ -306,8 +318,10 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
 
         {/* Drawer Footer */}
         <div className="p-4 border-t border-[#D5DEE7] bg-[#F7F8F6] text-[11px] text-[#566A77] flex items-center justify-between">
-          <span>Yerel Cihaz Hafızası (Gizlilik Dostu)</span>
-          <span className="font-mono text-[10px] font-semibold text-[#1B2A41]">PSİKİYATRİ</span>
+          <span>{isEn ? 'Local Browser Storage (Privacy-First)' : 'Yerel Cihaz Hafızası (Gizlilik Dostu)'}</span>
+          <span className="font-mono text-[10px] font-semibold text-[#1B2A41]">
+            {isEn ? 'PSYCHIATRY' : 'PSİKİYATRİ'}
+          </span>
         </div>
 
         {/* Clear All Confirmation Modal */}
@@ -316,10 +330,12 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
             <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 space-y-3 max-w-xs w-full">
               <div className="flex items-center gap-2 text-[#8c2d29] font-bold text-sm font-serif">
                 <AlertTriangle className="w-4 h-4" />
-                <span>Tüm Sabitleri Temizle</span>
+                <span>{isEn ? 'Clear All Saved Items' : 'Tüm Sabitleri Temizle'}</span>
               </div>
               <p className="text-xs text-[#3B4E5C] leading-relaxed">
-                Kaydettiğiniz tüm favori ve sabit başlıklar yerel hafızadan silinecektir. Devam edilsin mi?
+                {isEn
+                  ? 'All saved bookmarks will be removed from local browser storage. Continue?'
+                  : 'Kaydettiğiniz tüm favori ve sabit başlıklar yerel hafızadan silinecektir. Devam edilsin mi?'}
               </p>
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
@@ -327,14 +343,14 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                   onClick={() => setShowClearConfirm(false)}
                   className="px-3 py-1.5 text-xs text-[#566A77] hover:text-[#0F1C2E] cursor-pointer"
                 >
-                  İptal
+                  {isEn ? 'Cancel' : 'İptal'}
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmClear}
                   className="px-3.5 py-1.5 text-xs font-bold bg-[#8c2d29] hover:bg-[#6b221e] text-white rounded-lg cursor-pointer transition-colors"
                 >
-                  Evet, Temizle
+                  {isEn ? 'Yes, Clear All' : 'Evet, Temizle'}
                 </button>
               </div>
             </div>

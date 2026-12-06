@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 /**
  * MedicalNetworkBackground:
@@ -20,6 +21,7 @@ export const MedicalBrandLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; showText?: 
   size = 'md',
   showText = true
 }) => {
+  const { isEn } = useLanguage();
   const textSize =
     size === 'sm' ? 'text-lg sm:text-[19px]' : size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl';
 
@@ -27,7 +29,7 @@ export const MedicalBrandLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; showText?: 
     <div className="flex items-center gap-2 select-none cursor-pointer">
       {showText && (
         <span className={`font-serif font-semibold tracking-tight text-[#0F1C2E] ${textSize} whitespace-nowrap`}>
-          PSİKİYATRİ
+          {isEn ? 'PSYCHIATRY' : 'PSİKİYATRİ'}
         </span>
       )}
     </div>

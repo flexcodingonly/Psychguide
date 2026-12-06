@@ -179,8 +179,8 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteUrl: 'https://www.canmat.org/guidelines/',
     websiteLabel: 'CANMAT Guidelines Link',
     firstLineTherapy: 'Akut Mani: Lityum, Divalproex, Ketiyapin, Aripiprazol, Risperidon monoterapisi veya kombinasyon. Bipolar Depresyon: Ketiyapin, Lurasidon, Lityum, Lamotrijin.',
-    scopeAndRecommendations: 'Dünya çapında kabul gören altın standart bipolar kılavuzudur. Akut mani, bipolar depresyon ve idame evrelerini ayrıntılı derecelendirir.',
-    keyNotes: 'İdame fazında Lityum 1. basamak ve intiharı önleyen tek ajandır. Bipolar I depresyonda tek başına antidepresan monoterapisi (manik kayma ve siklus hızlandırma riskiyle) KESİNLİKLE önerilmez.'
+    scopeAndRecommendations: 'Dünya çapında kabul gören önde gelen kanıta dayalı bipolar kılavuzudur. Akut mani, bipolar depresyon ve idame evrelerini ayrıntılı derecelendirir.',
+    keyNotes: 'İdame fazında Lityum 1. basamaktır ve gözlemsel verilerde intihar riskini azaltmayla güçlü ilişki gösterir (RKÇ/meta-analizlerde kanıt heterojenliği bulunsa da temel profilaktik ajanlardandır). Bipolar I depresyonda tek başına antidepresan monoterapisi manik kayma ve siklus hızlandırma riskiyle önerilmez; Bipolar II\'de kılavuzlar arası yaklaşım farkları nedeniyle yakın klinik değerlendirme gerekir.'
   },
   {
     id: 'bip-apa-2002',
@@ -780,6 +780,6 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American Society of Addiction Medicine',
     firstLineTherapy: 'Opioid Agonist Tedavisi (OAT): Buprenorfin/Nalokson (Suboxone) ilk tercih, Metadon ve Yavaş Salınımlı Oral Morfin (SROM).',
     scopeAndRecommendations: 'Zarar azaltma (harm reduction), aşırı doz (overdose) önleme için toplumsal Nalokson kitleri temini, Fentanil dönemi güvenli indüksiyon protokolleri.',
-    keyNotes: 'Opioid bağımlılığında tek başına "kuru detoks" nüks ve ölümcül aşırı doz riskini katbekat artırır; uzun dönem OAT idamesi altın standarttır.'
+    keyNotes: 'Opioid bağımlılığında tek başına "kuru detoks" nüks ve ölümcül aşırı doz riskini belirgin artırır; uzun dönem OAT idamesi birinci basamak kanıta dayalı yaklaşımdır.'
   }
 ];

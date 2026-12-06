@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 type GlyphSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -338,6 +339,7 @@ export const DraftEditorialPlaceholder: React.FC<{
   title: string;
   subtitle?: string;
 }> = ({ kind, title, subtitle }) => {
+  const { isEn } = useLanguage();
   return (
     <div className="p-6 sm:p-8 bg-[#E9EEF3]/55 border border-[#D5DEE7] rounded-2xl flex flex-col sm:flex-row sm:items-center gap-6 max-w-2xl">
       {/* Subtle Clinical Blueprint Vector Placeholder */}
@@ -374,14 +376,23 @@ export const DraftEditorialPlaceholder: React.FC<{
 
       <div className="space-y-2 min-w-0">
         <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.09em] text-[#1B2A41] block">
-          {kind === 'medication' ? 'MONOGRAF DURUMU' : 'İÇERİK DURUMU'}
+          {kind === 'medication'
+            ? isEn
+              ? 'MONOGRAPH STATUS'
+              : 'MONOGRAF DURUMU'
+            : isEn
+              ? 'CONTENT STATUS'
+              : 'İÇERİK DURUMU'}
         </span>
         <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-          Henüz düzenleniyor
+          {isEn ? 'Currently under editorial review' : 'Henüz düzenleniyor'}
         </h3>
         <p className="text-sm text-[#3B4E5C] leading-relaxed">
           <strong className="font-semibold text-[#0F1C2E]">{title}</strong>
-          {subtitle ? ` (${subtitle})` : ''} başlığına ait klinik detaylar henüz düzenleniyor.
+          {subtitle ? ` (${subtitle})` : ''}{' '}
+          {isEn
+            ? 'clinical details are currently being prepared for publication.'
+            : 'başlığına ait klinik detaylar henüz düzenleniyor.'}
         </p>
       </div>
     </div>

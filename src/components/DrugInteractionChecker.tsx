@@ -14,6 +14,7 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import { ClinicalInteractionCategory } from '../types';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export interface SubstanceItem {
   id: string;
@@ -639,7 +640,379 @@ export const INTERACTION_RULES: InteractionRule[] = [
   }
 ];
 
+const EN_SUBSTANCE_FIELDS: Record<
+  string,
+  { name: string; genericName: string; categoryLabel: string; cypRole?: string; description: string }
+> = {
+  sertraline: {
+    name: 'Sertraline',
+    genericName: 'Sertraline',
+    categoryLabel: 'SSRI Antidepressant',
+    cypRole: 'CYP2B6 / CYP2C19 substrate; weak–moderate CYP2D6 inh. at high doses',
+    description: 'Broad-spectrum SSRI.'
+  },
+  escitalopram: {
+    name: 'Escitalopram',
+    genericName: 'Escitalopram',
+    categoryLabel: 'SSRI Antidepressant',
+    cypRole: 'CYP2C19 & CYP3A4 substrate',
+    description: 'Selective SSRI; dose-dependent QTc prolongation requires attention.'
+  },
+  fluoxetine: {
+    name: 'Fluoxetine',
+    genericName: 'Fluoxetine',
+    categoryLabel: 'SSRI Antidepressant',
+    cypRole: 'Strong CYP2D6 & moderate CYP2C19 inhibitor',
+    description: 'Long half-life SSRI; enzyme inhibition persists for weeks after discontinuation.'
+  },
+  paroxetine: {
+    name: 'Paroxetine',
+    genericName: 'Paroxetine',
+    categoryLabel: 'SSRI Antidepressant',
+    cypRole: 'Strong CYP2D6 inhibitor',
+    description: 'SSRI with high anticholinergic burden and discontinuation symptom risk.'
+  },
+  fluvoxamine: {
+    name: 'Fluvoxamine',
+    genericName: 'Fluvoxamine',
+    categoryLabel: 'SSRI Antidepressant',
+    cypRole: 'Very strong CYP1A2 & CYP2C19 inhibitor',
+    description: 'Markedly increases CYP1A2 substrates, notably clozapine and olanzapine.'
+  },
+  venlafaxine: {
+    name: 'Venlafaxine XR',
+    genericName: 'Venlafaxine',
+    categoryLabel: 'SNRI Antidepressant',
+    cypRole: 'CYP2D6 substrate',
+    description: 'Short half-life SNRI; high discontinuation symptom risk.'
+  },
+  duloxetine: {
+    name: 'Duloxetine',
+    genericName: 'Duloxetine',
+    categoryLabel: 'SNRI Antidepressant',
+    cypRole: 'CYP1A2 & CYP2D6 substrate; moderate CYP2D6 inhibitor',
+    description: 'SNRI antidepressant.'
+  },
+  quetiapine: {
+    name: 'Quetiapine',
+    genericName: 'Quetiapine',
+    categoryLabel: 'Atypical Antipsychotic',
+    cypRole: 'Major CYP3A4 substrate',
+    description: 'Atypical antipsychotic with sedative, anticholinergic, and metabolic effects.'
+  },
+  olanzapine: {
+    name: 'Olanzapine',
+    genericName: 'Olanzapine',
+    categoryLabel: 'Atypical Antipsychotic',
+    cypRole: 'CYP1A2 substrate',
+    description: 'Atypical antipsychotic with high metabolic and moderate–high anticholinergic burden.'
+  },
+  aripiprazole: {
+    name: 'Aripiprazole',
+    genericName: 'Aripiprazole',
+    categoryLabel: 'Atypical Antipsychotic',
+    cypRole: 'CYP2D6 & CYP3A4 substrate',
+    description: 'D2 partial agonist.'
+  },
+  clozapine: {
+    name: 'Clozapine',
+    genericName: 'Clozapine',
+    categoryLabel: 'Atypical Antipsychotic (Treatment-Resistant)',
+    cypRole: 'Major CYP1A2 substrate',
+    description: 'Requires strict monitoring for agranulocytosis, myocarditis, GI hypomotility, and seizures.'
+  },
+  haloperidol: {
+    name: 'Haloperidol',
+    genericName: 'Haloperidol',
+    categoryLabel: 'Typical Antipsychotic',
+    cypRole: 'CYP3A4 & CYP2D6',
+    description: 'High risk of EPS and QTc prolongation.'
+  },
+  lithium: {
+    name: 'Lithium',
+    genericName: 'Lithium Carbonate',
+    categoryLabel: 'Mood Stabilizer',
+    cypRole: 'NO CYP metabolism (Renal excretion)',
+    description: 'Narrow therapeutic index; sensitive to hydration and renal clearance changes.'
+  },
+  valproate: {
+    name: 'Valproate',
+    genericName: 'Sodium Valproate',
+    categoryLabel: 'Mood Stabilizer',
+    cypRole: 'UGT1A4 & CYP2C9 inhibitor',
+    description: 'Prolongs lamotrigine half-life; subject to strict reproductive safety regulations due to teratogenicity.'
+  },
+  lamotrigine: {
+    name: 'Lamotrigine',
+    genericName: 'Lamotrigine',
+    categoryLabel: 'Mood Stabilizer',
+    cypRole: 'UGT1A4 glucuronidation',
+    description: 'Requires separate official titration schedules depending on valproate or enzyme inducer co-use.'
+  },
+  carbamazepine: {
+    name: 'Carbamazepine',
+    genericName: 'Carbamazepine',
+    categoryLabel: 'Mood Stabilizer',
+    cypRole: 'Strong CYP3A4 / CYP1A2 / UGT inducer',
+    description: 'Risk of auto-induction and lowering plasma levels of numerous co-medications.'
+  },
+  diazepam: {
+    name: 'Diazepam',
+    genericName: 'Diazepam',
+    categoryLabel: 'Benzodiazepine',
+    cypRole: 'CYP2C19 & CYP3A4 substrate',
+    description: 'Long-acting benzodiazepine; central nervous system depressant.'
+  },
+  alprazolam: {
+    name: 'Alprazolam',
+    genericName: 'Alprazolam',
+    categoryLabel: 'Benzodiazepine',
+    cypRole: 'CYP3A4 substrate',
+    description: 'Short-acting benzodiazepine.'
+  },
+  clonazepam: {
+    name: 'Clonazepam',
+    genericName: 'Clonazepam',
+    categoryLabel: 'Benzodiazepine',
+    cypRole: 'CYP3A4 substrate',
+    description: 'Intermediate-to-long-acting benzodiazepine.'
+  },
+  nsaid: {
+    name: 'NSAID (Ibuprofen / Naproxen / Diclofenac)',
+    genericName: 'NSAID',
+    categoryLabel: 'Analgesic / Anti-inflammatory',
+    cypRole: 'Renal prostaglandin inhibition',
+    description: 'May reduce lithium clearance and increase GI bleeding risk with SSRIs.'
+  },
+  tramadol: {
+    name: 'Tramadol',
+    genericName: 'Tramadol',
+    categoryLabel: 'Opioid + Serotonergic Analgesic',
+    cypRole: 'CYP2D6 prodrug activation',
+    description: 'Serotonergic activity, lowered seizure threshold, and respiratory depression risk.'
+  },
+  opioid: {
+    name: 'Opioids / OUD Medications (Morphine, Methadone, Buprenorphine)',
+    genericName: 'Opioid Agents',
+    categoryLabel: 'Opioid Analgesic / OUD Treatment',
+    cypRole: 'CYP3A4 / CYP2B6 (Varies by agent)',
+    description: 'Respiratory depression risk; methadone may also prolong QTc.'
+  },
+  tamoxifen: {
+    name: 'Tamoxifen',
+    genericName: 'Tamoxifen',
+    categoryLabel: 'Hormonal Oncology Agent (Prodrug)',
+    cypRole: 'Converted to Endoxifen via CYP2D6',
+    description: 'Strong CYP2D6 inhibitors reduce formation of the active metabolite endoxifen.'
+  },
+  omeprazole: {
+    name: 'Omeprazole',
+    genericName: 'Omeprazole',
+    categoryLabel: 'Proton Pump Inhibitor (PPI)',
+    cypRole: 'CYP2C19 inhibitor',
+    description: 'May increase escitalopram and citalopram exposure.'
+  },
+  grapefruit: {
+    name: 'Grapefruit / Grapefruit Juice',
+    genericName: 'Grapefruit Furanocoumarins',
+    categoryLabel: 'Food Interaction',
+    cypRole: 'Irreversible Intestinal CYP3A4 Inhibitor',
+    description: 'Suppresses first-pass intestinal CYP3A4 metabolism.'
+  },
+  alcohol: {
+    name: 'Alcohol (Ethanol)',
+    genericName: 'Alcohol',
+    categoryLabel: 'CNS Depressant',
+    cypRole: 'Additive CNS depression',
+    description: 'Increases risk of respiratory depression and orthostatic falls.'
+  },
+  caffeine: {
+    name: 'Caffeine (Coffee / Energy Drinks)',
+    genericName: 'Caffeine',
+    categoryLabel: 'CYP1A2 Substrate & Stimulant',
+    cypRole: 'CYP1A2 substrate',
+    description: 'Competes with clozapine; large intake shifts can alter lithium levels.'
+  },
+  smoking: {
+    name: 'Tobacco / Cigarette Smoke',
+    genericName: 'Tobacco Smoke (PAHs)',
+    categoryLabel: 'Strong CYP1A2 Inducer',
+    cypRole: 'CYP1A2 induction (smoke hydrocarbons, not nicotine)',
+    description: 'Clozapine and olanzapine levels shift rapidly upon smoking cessation or initiation.'
+  },
+  st_johns_wort: {
+    name: "St. John's Wort",
+    genericName: 'Hypericum perforatum',
+    categoryLabel: 'Herbal Product',
+    cypRole: 'Strong CYP3A4 / P-gp Inducer + Serotonergic',
+    description: 'Risk of serotonin toxicity and hepatic/intestinal enzyme induction.'
+  }
+};
+
+const EN_INTERACTION_FIELDS: Record<
+  string,
+  { title: string; mechanism: string; clinicalImpact: string; recommendation: string }
+> = {
+  'lithium|nsaid': {
+    title: 'Variable Reduction in Lithium Clearance & Toxicity Risk',
+    mechanism: 'NSAIDs inhibit renal prostaglandin synthesis, which can reduce renal perfusion and lithium excretion.',
+    clinicalImpact: 'Effect varies by agent, hydration, and age; serum lithium may rise, causing tremor, ataxia, confusion, and renal injury.',
+    recommendation: 'Do not apply a fixed automatic dose cut. Acetaminophen/paracetamol is preferred when appropriate for pain; if an NSAID is used, adjust dose under physician guidance with frequent serum lithium (TDM) and renal monitoring.'
+  },
+  'lithium|caffeine': {
+    title: 'Lithium Level Fluctuation With Marked Caffeine Intake Changes',
+    mechanism: 'High caffeine intake can increase lithium excretion via diuretic action; abruptly stopping high regular intake can raise serum lithium.',
+    clinicalImpact: 'Usually clinically insignificant during stable intake; level shifts may occur with abrupt cessation or sharp increases.',
+    recommendation: 'Avoid abrupt changes in daily caffeine habits; check serum lithium if major intake changes occur.'
+  },
+  'clozapine|fluvoxamine': {
+    title: 'Clozapine + Fluvoxamine: Very Strong CYP1A2 Inhibition',
+    mechanism: 'Fluvoxamine potently inhibits CYP1A2, the primary metabolic pathway for clozapine, multiplying plasma exposure.',
+    clinicalImpact: 'Risk of severe sedation, seizures, orthostatic hypotension, ileus, and cardiotoxicity.',
+    recommendation: 'Avoid routine co-administration; if clinically mandatory under specialist supervision, DailyMed advises typically reducing clozapine to ~1/3 of its dose with frequent TDM and clinical monitoring.'
+  },
+  'clozapine|carbamazepine': {
+    title: 'Clozapine + Carbamazepine: Additive Bone Marrow Suppression',
+    mechanism: 'Both agents carry agranulocytosis/neutropenia risk; carbamazepine also lowers clozapine plasma levels.',
+    clinicalImpact: 'Increased risk of agranulocytosis and neutropenic sepsis.',
+    recommendation: 'Co-administration is CONTRAINDICATED. Select an alternative mood stabilizer (lithium or valproate) after evaluating its own monitoring risks.'
+  },
+  'clozapine|smoking': {
+    title: 'Tobacco Smoke CYP1A2 Induction — Toxicity Risk on Smoking Cessation',
+    mechanism: 'Polycyclic aromatic hydrocarbons in smoke (not nicotine) induce CYP1A2; induction wears off within days after stopping smoking.',
+    clinicalImpact: 'Clozapine levels can rise sharply after smoking cessation, risking seizures, sedation, and toxicity.',
+    recommendation: 'Measure serum clozapine early and adjust dose upon smoking cessation, initiation, or hospital admission (nicotine replacement does not induce CYP1A2).'
+  },
+  'olanzapine|smoking': {
+    title: 'Olanzapine Level Variability With Changes in Smoking Status',
+    mechanism: 'CYP1A2 induction increases olanzapine clearance; stopping smoking can raise plasma exposure.',
+    clinicalImpact: 'Increased sedation and orthostatic side effects in patients who stop smoking.',
+    recommendation: 'Monitor clinically and review dose when smoking status changes.'
+  },
+  'quetiapine|grapefruit': {
+    title: 'Increased Quetiapine Exposure With Grapefruit (Intestinal CYP3A4 Inhibition)',
+    mechanism: 'Grapefruit furanocoumarins inhibit intestinal CYP3A4, increasing quetiapine oral bioavailability.',
+    clinicalImpact: 'Excessive sedation, orthostatic hypotension, and QTc prolongation risk.',
+    recommendation: 'Avoid grapefruit and grapefruit juice while taking quetiapine.'
+  },
+  'alprazolam|grapefruit': {
+    title: 'Increased Alprazolam Exposure (CYP3A4 Inhibition)',
+    mechanism: 'Intestinal CYP3A4 inhibition can prolong alprazolam elimination half-life.',
+    clinicalImpact: 'Next-day sedation, psychomotor slowing, and fall risk.',
+    recommendation: 'Avoidance of grapefruit products is recommended.'
+  },
+  'sertraline|tramadol': {
+    title: 'Serotonin Toxicity & Lowered Seizure Threshold',
+    mechanism: 'Combined serotonergic reuptake inhibition from tramadol and the SSRI.',
+    clinicalImpact: 'Increased risk of serotonin syndrome and seizures.',
+    recommendation: 'Prefer non-serotonergic analgesic alternatives whenever possible.'
+  },
+  'escitalopram|tramadol': {
+    title: 'Serotonin Syndrome & Seizure Risk',
+    mechanism: 'Dual serotonergic loading plus tramadol-associated reduction in seizure threshold.',
+    clinicalImpact: 'Clonus, agitation, and autonomic instability.',
+    recommendation: 'Avoidance of this combination is recommended.'
+  },
+  'fluoxetine|tramadol': {
+    title: 'Serotonin Toxicity + Loss of Analgesia via CYP2D6 Inhibition',
+    mechanism: 'Fluoxetine increases serotonergic burden while blocking CYP2D6 conversion of tramadol to its active metabolite M1.',
+    clinicalImpact: 'Inadequate pain control combined with serotonin syndrome and seizure risk.',
+    recommendation: 'Avoid concurrent use.'
+  },
+  'fluoxetine|tamoxifen': {
+    title: 'CYP2D6 Inhibition: Reduced Endoxifen (Heterogeneous Clinical Recurrence Data)',
+    mechanism: 'Fluoxetine strongly inhibits CYP2D6, impairing conversion of tamoxifen to its active metabolite endoxifen.',
+    clinicalImpact: 'Plasma endoxifen falls significantly; however, clinical cancer recurrence outcomes vary across studies.',
+    recommendation: 'As a precaution, prefer antidepressants with weak CYP2D6 inhibition instead of fluoxetine/paroxetine in patients taking tamoxifen.'
+  },
+  'paroxetine|tamoxifen': {
+    title: 'CYP2D6 Inhibition: Reduced Endoxifen (Heterogeneous Clinical Recurrence Data)',
+    mechanism: 'Paroxetine reduces endoxifen formation via potent CYP2D6 blockade.',
+    clinicalImpact: 'Biochemical endoxifen reduction is established; clinical recurrence/mortality findings vary across cohorts.',
+    recommendation: 'Avoid paroxetine in patients on tamoxifen and select an alternative in coordination with oncology.'
+  },
+  'sertraline|st_johns_wort': {
+    title: "St. John's Wort + SSRI: Serotonin Syndrome Risk",
+    mechanism: "St. John's Wort (Hypericum) inhibits serotonin reuptake and creates toxic serotonergic excess when combined with an SSRI.",
+    clinicalImpact: 'Serotonin syndrome with hyperthermia, clonus, and autonomic instability.',
+    recommendation: "Strictly avoid St. John's Wort products during antidepressant therapy."
+  },
+  'sertraline|nsaid': {
+    title: 'Increased Upper GI Bleeding Risk (Dependent on Individual Risk Factors)',
+    mechanism: 'SSRI-induced platelet serotonin depletion combined with NSAID mucosal injury.',
+    clinicalImpact: 'Risk rises especially in older adults (>65), ulcer history, or concurrent anticoagulant/steroid use.',
+    recommendation: 'When risk factors are present, consider short-term use, an alternative analgesic, or PPI gastroprotection.'
+  },
+  'escitalopram|nsaid': {
+    title: 'Variable Increase in GI Bleeding Risk',
+    mechanism: 'Platelet SERT inhibition + NSAID COX inhibition.',
+    clinicalImpact: 'GI bleeding risk varies with age and concurrent ulcer or anticoagulant risk factors.',
+    recommendation: 'Consider PPI gastroprotection or an alternative analgesic in higher-risk patients.'
+  },
+  'diazepam|opioid': {
+    title: 'Fatal Respiratory Depression Risk (With OUD Medication Exception)',
+    mechanism: 'Synergistic suppression of central respiratory drive via GABA-A and mu-opioid receptors.',
+    clinicalImpact: 'Hypoxia, coma, and fatal respiratory arrest.',
+    recommendation: 'Avoid routine concurrent prescribing. FDA note: Opioid use disorder (OUD) medications such as methadone/buprenorphine should NOT be automatically withheld or discontinued solely due to benzodiazepine use; apply close monitoring and naloxone education.'
+  },
+  'alprazolam|opioid': {
+    title: 'Synergistic Respiratory Depression (Do Not Automatically Withhold OUD Care)',
+    mechanism: 'Dual inhibition of central respiratory drive.',
+    clinicalImpact: 'Risk of profound sedation and respiratory depression.',
+    recommendation: 'Avoid co-use with analgesic opioids; manage benefit–risk individually in OUD treatment (methadone/buprenorphine).'
+  },
+  'diazepam|alcohol': {
+    title: 'Severe CNS & Respiratory Depression (Alcohol + Benzodiazepine)',
+    mechanism: 'Additive/synergistic GABA-A receptor inhibition by ethanol and benzodiazepines.',
+    clinicalImpact: 'Loss of consciousness, aspiration, and respiratory arrest.',
+    recommendation: 'Do not consume alcohol while taking benzodiazepines.'
+  },
+  'alprazolam|alcohol': {
+    title: 'Severe CNS Depression & Respiratory Risk',
+    mechanism: 'Potentiation of GABAergic depression.',
+    clinicalImpact: 'Coma and respiratory failure.',
+    recommendation: 'Strictly avoid concurrent use.'
+  },
+  'quetiapine|alcohol': {
+    title: 'Profound Sedation & Orthostatic Hypotension',
+    mechanism: 'CNS depression combined with alpha-1 adrenergic blockade.',
+    clinicalImpact: 'Syncope, falls, and injury risk.',
+    recommendation: 'Avoid alcohol during treatment.'
+  },
+  'valproate|lamotrigine': {
+    title: 'Elevated Lamotrigine Exposure & SJS/TEN Risk — Mandatory Official Titration',
+    mechanism: 'Valproate inhibits UGT1A4, markedly reducing lamotrigine clearance.',
+    clinicalImpact: 'Rapid or standard-dose initiation raises the risk of serious cutaneous reactions (SJS/TEN).',
+    recommendation: 'Strictly follow the official low-dose lamotrigine+valproate titration schedule for the indication and co-medications (typically starting at 25 mg every other day for weeks 1–2).'
+  },
+  'fluoxetine|aripiprazole': {
+    title: 'CYP2D6 Inhibition: Increased Aripiprazole Exposure',
+    mechanism: 'Fluoxetine reduces aripiprazole clearance via CYP2D6 inhibition.',
+    clinicalImpact: 'Increased akathisia, restlessness, and sedation.',
+    recommendation: 'Per aripiprazole labeling, typically reduce aripiprazole dose by half when a strong CYP2D6 inhibitor is added.'
+  },
+  'paroxetine|aripiprazole': {
+    title: 'Elevated Aripiprazole Levels & Akathisia Risk',
+    mechanism: 'Paroxetine is a strong CYP2D6 inhibitor.',
+    clinicalImpact: 'Increased akathisia and extrapyramidal side effects.',
+    recommendation: 'Aripiprazole dose reduction is required per prescribing information.'
+  },
+  'carbamazepine|quetiapine': {
+    title: 'Markedly Reduced Quetiapine Levels (CYP3A4 Induction)',
+    mechanism: 'Carbamazepine substantially accelerates quetiapine metabolism.',
+    clinicalImpact: 'Loss of antipsychotic or mood-stabilizing efficacy and relapse.',
+    recommendation: 'Avoid combination or conduct close clinical evaluation and select an alternative agent.'
+  },
+  'escitalopram|omeprazole': {
+    title: 'CYP2C19 Inhibition: Increased Escitalopram Exposure & QTc Monitoring',
+    mechanism: 'Omeprazole reduces escitalopram clearance via CYP2C19 inhibition.',
+    clinicalImpact: 'Elevated plasma concentrations and dose-dependent QTc prolongation risk.',
+    recommendation: 'Review maximum escitalopram dose (e.g., 10 mg/day depending on age/risk) or choose a PPI with minimal CYP2C19 inhibition such as pantoprazole.'
+  }
+};
+
 export const DrugInteractionChecker: React.FC = () => {
+  const { isEn } = useLanguage();
   const [checkerMode, setCheckerMode] = useState<'simple' | 'multi'>('simple');
   const [simpleDrug1, setSimpleDrug1] = useState<string>('sertraline');
   const [simpleDrug2, setSimpleDrug2] = useState<string>('nsaid');
@@ -648,6 +1021,14 @@ export const DrugInteractionChecker: React.FC = () => {
   const [selectedIds, setSelectedIds] = useState<string[]>(['sertraline', 'nsaid']);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterSeverity, setFilterSeverity] = useState<'all' | 'contraindicated' | 'high' | 'moderate'>('all');
+
+  const localizedSubstances = useMemo(() => {
+    if (!isEn) return SUBSTANCE_DATABASE;
+    return SUBSTANCE_DATABASE.map((s) => {
+      const en = EN_SUBSTANCE_FIELDS[s.id];
+      return en ? { ...s, ...en } : s;
+    });
+  }, [isEn]);
 
   const handleToggleSubstance = (id: string) => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -682,16 +1063,25 @@ export const DrugInteractionChecker: React.FC = () => {
             (rule.substance1 === id1 && rule.substance2 === id2) ||
             (rule.substance1 === id2 && rule.substance2 === id1)
         );
-        if (match) list.push(match);
+        if (match) {
+          if (isEn) {
+            const key1 = `${match.substance1}|${match.substance2}`;
+            const key2 = `${match.substance2}|${match.substance1}`;
+            const enRule = EN_INTERACTION_FIELDS[key1] || EN_INTERACTION_FIELDS[key2];
+            list.push(enRule ? { ...match, ...enRule } : match);
+          } else {
+            list.push(match);
+          }
+        }
       }
     }
     return list;
-  }, [activeAnalyzedIds]);
+  }, [activeAnalyzedIds, isEn]);
 
   // Cumulative polypharmacy burden evaluation
   const cumulativeLoad = useMemo(() => {
     const items = activeAnalyzedIds
-      .map((id) => SUBSTANCE_DATABASE.find((s) => s.id === id))
+      .map((id) => localizedSubstances.find((s) => s.id === id))
       .filter((x): x is SubstanceItem => Boolean(x));
 
     const serotonergic = items.filter((i) => i.burdens.serotonergic).map((i) => i.genericName);
@@ -703,41 +1093,51 @@ export const DrugInteractionChecker: React.FC = () => {
     const warnings: { label: string; drugs: string[]; note: string }[] = [];
     if (serotonergic.length >= 2) {
       warnings.push({
-        label: 'Kümülatif Serotonerjik Yük',
+        label: isEn ? 'Cumulative Serotonergic Burden' : 'Kümülatif Serotonerjik Yük',
         drugs: serotonergic,
-        note: 'Birden fazla serotonerjik ajan birlikte kullanılmaktadır; klonus, terleme, hipertermi ve ajitasyon açısından izlenmelidir.'
+        note: isEn
+          ? 'Multiple serotonergic agents are co-administered; monitor for clonus, diaphoresis, hyperthermia, and agitation.'
+          : 'Birden fazla serotonerjik ajan birlikte kullanılmaktadır; klonus, terleme, hipertermi ve ajitasyon açısından izlenmelidir.'
       });
     }
     if (anticholinergic.length >= 2) {
       warnings.push({
-        label: 'Kümülatif Antikolinerjik Yük',
+        label: isEn ? 'Cumulative Anticholinergic Burden' : 'Kümülatif Antikolinerjik Yük',
         drugs: anticholinergic,
-        note: 'Konfüzyon, deliryum (özellikle yaşlılarda), kabızlık/ileus, idrar retansiyonu ve ağız kuruluğu riski artar.'
+        note: isEn
+          ? 'Increases risk of confusion, delirium (especially in older adults), constipation/ileus, urinary retention, and dry mouth.'
+          : 'Konfüzyon, deliryum (özellikle yaşlılarda), kabızlık/ileus, idrar retansiyonu ve ağız kuruluğu riski artar.'
       });
     }
     if (cnsSedation.length >= 2) {
       warnings.push({
-        label: 'Kümülatif SSS Sedasyonu & Solunum Depresyonu Riski',
+        label: isEn ? 'Cumulative CNS Sedation & Respiratory Depression Risk' : 'Kümülatif SSS Sedasyonu & Solunum Depresyonu Riski',
         drugs: cnsSedation,
-        note: 'Aditif sedasyon, düşme, kognitif baskılanma ve solunum depresyonu açısından dikkat gerektirir.'
+        note: isEn
+          ? 'Requires caution for additive sedation, falls, cognitive impairment, and respiratory depression.'
+          : 'Aditif sedasyon, düşme, kognitif baskılanma ve solunum depresyonu açısından dikkat gerektirir.'
       });
     }
     if (qtc.length >= 2) {
       warnings.push({
-        label: 'Kümülatif QTc Uzaması Riski',
+        label: isEn ? 'Cumulative QTc Prolongation Risk' : 'Kümülatif QTc Uzaması Riski',
         drugs: qtc,
-        note: 'Birden fazla repolarizasyon etkileyen ajan; bazal/seri EKG ve elektrolit (K+, Mg2+) takibi önerilir.'
+        note: isEn
+          ? 'Multiple agents affecting cardiac repolarization; baseline/serial ECG and electrolyte (K+, Mg2+) monitoring are advised.'
+          : 'Birden fazla repolarizasyon etkileyen ajan; bazal/seri EKG ve elektrolit (K+, Mg2+) takibi önerilir.'
       });
     }
     if (seizure.length >= 2) {
       warnings.push({
-        label: 'Kümülatif Nöbet Eşiği Düşüşü',
+        label: isEn ? 'Cumulative Seizure Threshold Reduction' : 'Kümülatif Nöbet Eşiği Düşüşü',
         drugs: seizure,
-        note: 'Birden fazla nöbet eşiğini etkileyen ajan bir arada; özellikle yüksek dozlarda dikkat gerektirir.'
+        note: isEn
+          ? 'Multiple agents that lower the seizure threshold are combined; caution is especially required at higher doses.'
+          : 'Birden fazla nöbet eşiğini etkileyen ajan bir arada; özellikle yüksek dozlarda dikkat gerektirir.'
       });
     }
     return warnings;
-  }, [activeAnalyzedIds]);
+  }, [activeAnalyzedIds, localizedSubstances, isEn]);
 
   const filteredInteractions = useMemo(() => {
     if (filterSeverity === 'all') return matchedInteractions;
@@ -746,15 +1146,20 @@ export const DrugInteractionChecker: React.FC = () => {
 
   const filteredSubstances = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    if (!q) return SUBSTANCE_DATABASE;
-    return SUBSTANCE_DATABASE.filter(
-      (s) =>
+    if (!q) return localizedSubstances;
+    return localizedSubstances.filter((s) => {
+      const tr = SUBSTANCE_DATABASE.find((orig) => orig.id === s.id);
+      const en = EN_SUBSTANCE_FIELDS[s.id];
+      return (
         s.name.toLowerCase().includes(q) ||
         s.genericName.toLowerCase().includes(q) ||
         s.categoryLabel.toLowerCase().includes(q) ||
-        (s.cypRole && s.cypRole.toLowerCase().includes(q))
-    );
-  }, [searchQuery]);
+        (s.cypRole && s.cypRole.toLowerCase().includes(q)) ||
+        (tr && (tr.name.toLowerCase().includes(q) || tr.categoryLabel.toLowerCase().includes(q))) ||
+        (en && (en.name.toLowerCase().includes(q) || en.categoryLabel.toLowerCase().includes(q)))
+      );
+    });
+  }, [searchQuery, localizedSubstances]);
 
   const getCategoryBadge = (cat: ClinicalInteractionCategory) => {
     switch (cat) {
@@ -762,56 +1167,68 @@ export const DrugInteractionChecker: React.FC = () => {
         return {
           bg: 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29]',
           dot: 'bg-[#8c2d29]',
-          label: 'RESMİ KONTRENDİKASYON',
-          desc: 'Ürün bilgisinde birlikte kullanımı yasaklanan / kontrendike kombinasyon.'
+          label: isEn ? 'OFFICIAL CONTRAINDICATION' : 'RESMİ KONTRENDİKASYON',
+          desc: isEn
+            ? 'Combination prohibited or contraindicated in official prescribing information.'
+            : 'Ürün bilgisinde birlikte kullanımı yasaklanan / kontrendike kombinasyon.'
         };
       case 'avoid_recommended':
         return {
           bg: 'bg-[#fdf3f2] border-[#ebcbc8] text-[#8c2d29]',
           dot: 'bg-[#8c2d29]',
-          label: 'BİRLİKTE KULLANIMDAN KAÇINILMASI ÖNERİLEN',
-          desc: 'Yüksek toksisite veya organ/solunum riski nedeniyle rutin birlikte kullanımdan kaçınılmalıdır.'
+          label: isEn ? 'AVOID COMBINATION RECOMMENDED' : 'BİRLİKTE KULLANIMDAN KAÇINILMASI ÖNERİLEN',
+          desc: isEn
+            ? 'Routine co-administration should be avoided due to high toxicity or organ/respiratory risk.'
+            : 'Yüksek toksisite veya organ/solunum riski nedeniyle rutin birlikte kullanımdan kaçınılmalıdır.'
         };
       case 'dose_adjust_monitor':
         return {
           bg: 'bg-[#f6ecd6] border-[#e6d5ad] text-[#724e10]',
           dot: 'bg-[#724e10]',
-          label: 'DOZ DÜZENLEMESİ VE YAKIN İZLEM GEREKTİREN',
-          desc: 'Klinik gereklilikte TDM, EKG, laboratuvar veya bireyselleştirilmiş doz ayarı ile izlenir.'
+          label: isEn ? 'DOSE ADJUSTMENT & CLOSE MONITORING' : 'DOZ DÜZENLEMESİ VE YAKIN İZLEM GEREKTİREN',
+          desc: isEn
+            ? 'If clinically required, manage with TDM, ECG, lab work, or individualized dose adjustment.'
+            : 'Klinik gereklilikte TDM, EKG, laboratuvar veya bireyselleştirilmiş doz ayarı ile izlenir.'
         };
       case 'variable_clinical_significance':
         return {
           bg: 'bg-[#E9EEF3] border-[#D5DEE7] text-[#1B2A41]',
           dot: 'bg-[#1B2A41]',
-          label: 'KLİNİK ÖNEMİ DEĞİŞKEN ETKİLEŞİM',
-          desc: 'Biyokimyasal etkileşim veya gözlemsel risk hastadan hastaya değişebilir.'
+          label: isEn ? 'VARIABLE CLINICAL SIGNIFICANCE' : 'KLİNİK ÖNEMİ DEĞİŞKEN ETKİLEŞİM',
+          desc: isEn
+            ? 'Biochemical interaction or observational risk may vary across individual patients.'
+            : 'Biyokimyasal etkileşim veya gözlemsel risk hastadan hastaya değişebilir.'
         };
       case 'theoretical_limited':
         return {
           bg: 'bg-[#F7F8F6] border-[#D5DEE7] text-[#3B4E5C]',
           dot: 'bg-[#566A77]',
-          label: 'TEORİK / SINIRLI KANITLI ETKİLEŞİM',
-          desc: 'Mekanistik olasılık mevcut ancak kesin klinik kanıt sınırlıdır.'
+          label: isEn ? 'THEORETICAL / LIMITED EVIDENCE' : 'TEORİK / SINIRLI KANITLI ETKİLEŞİM',
+          desc: isEn
+            ? 'Mechanistic plausibility exists, though definitive clinical evidence is limited.'
+            : 'Mekanistik olasılık mevcut ancak kesin klinik kanıt sınırlıdır.'
         };
       default:
         return {
           bg: 'bg-[#f6ecd6] border-[#e6d5ad] text-[#724e10]',
           dot: 'bg-[#724e10]',
-          label: 'VERİ BULUNMAMASI',
-          desc: 'Bu veri tabanında kayıt bulunmaması güvenli olduğu anlamına gelmez.'
+          label: isEn ? 'NO RECORD IN DATABASE' : 'VERİ BULUNMAMASI',
+          desc: isEn
+            ? 'Absence of a record in this database does not imply safety.'
+            : 'Bu veri tabanında kayıt bulunmaması güvenli olduğu anlamına gelmez.'
         };
     }
   };
 
   const PRESETS = [
-    { label: 'Lityum + NSAİİ (İzlem)', ids: ['lithium', 'nsaid'], severity: 'high' },
-    { label: 'Klozapin + Fluvoksamin (CYP1A2)', ids: ['clozapine', 'fluvoxamine'], severity: 'high' },
-    { label: 'Klozapin + Sigara Bırakma', ids: ['clozapine', 'smoking'], severity: 'high' },
-    { label: 'Valproat + Lamotrijin (SJS)', ids: ['valproate', 'lamotrigine'], severity: 'high' },
-    { label: 'Benzodiazepin + Opioid (FDA)', ids: ['diazepam', 'opioid'], severity: 'high' },
-    { label: 'Fluoksetin + Tamoksifen', ids: ['fluoxetine', 'tamoxifen'], severity: 'high' },
-    { label: 'Ketiapin + Greyfurt', ids: ['quetiapine', 'grapefruit'], severity: 'high' },
-    { label: 'SSRI + Sarı Kantaron', ids: ['sertraline', 'st_johns_wort'], severity: 'contraindicated' }
+    { label: isEn ? 'Lithium + NSAID (Monitor)' : 'Lityum + NSAİİ (İzlem)', ids: ['lithium', 'nsaid'], severity: 'high' },
+    { label: isEn ? 'Clozapine + Fluvoxamine (CYP1A2)' : 'Klozapin + Fluvoksamin (CYP1A2)', ids: ['clozapine', 'fluvoxamine'], severity: 'high' },
+    { label: isEn ? 'Clozapine + Smoking Cessation' : 'Klozapin + Sigara Bırakma', ids: ['clozapine', 'smoking'], severity: 'high' },
+    { label: isEn ? 'Valproate + Lamotrigine (SJS)' : 'Valproat + Lamotrijin (SJS)', ids: ['valproate', 'lamotrigine'], severity: 'high' },
+    { label: isEn ? 'Benzodiazepine + Opioid (FDA)' : 'Benzodiazepin + Opioid (FDA)', ids: ['diazepam', 'opioid'], severity: 'high' },
+    { label: isEn ? 'Fluoxetine + Tamoxifen' : 'Fluoksetin + Tamoksifen', ids: ['fluoxetine', 'tamoxifen'], severity: 'high' },
+    { label: isEn ? 'Quetiapine + Grapefruit' : 'Ketiapin + Greyfurt', ids: ['quetiapine', 'grapefruit'], severity: 'high' },
+    { label: isEn ? "SSRI + St. John's Wort" : 'SSRI + Sarı Kantaron', ids: ['sertraline', 'st_johns_wort'], severity: 'contraindicated' }
   ];
 
   return (
@@ -821,13 +1238,15 @@ export const DrugInteractionChecker: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#1B2A41]">
               <Zap className="w-4 h-4 text-[#1B2A41]" />
-              <span>Klinik Araç · Etkileşim &amp; Kümülatif Yük Analizi</span>
+              <span>{isEn ? 'Clinical Tool · Interaction & Cumulative Burden Analysis' : 'Klinik Araç · Etkileşim & Kümülatif Yük Analizi'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-semibold text-[#0F1C2E] mt-1 font-serif">
-              Psikotrop İlaç &amp; Madde Etkileşim Radarı
+              {isEn ? 'Psychotropic Drug & Substance Interaction Radar' : 'Psikotrop İlaç & Madde Etkileşim Radarı'}
             </h2>
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-1 max-w-3xl leading-relaxed">
-              Resmi kontrendikasyonları, kaçınılması gereken kombinasyonları, doz/TDM izlemi gerektiren çiftleri ve kümülatif polifarmasi yüklerini inceler.
+              {isEn
+                ? 'Evaluates official contraindications, combinations to avoid, pairs requiring dose/TDM monitoring, and cumulative polypharmacy burdens.'
+                : 'Resmi kontrendikasyonları, kaçınılması gereken kombinasyonları, doz/TDM izlemi gerektiren çiftleri ve kümülatif polifarmasi yüklerini inceler.'}
             </p>
           </div>
 
@@ -839,7 +1258,7 @@ export const DrugInteractionChecker: React.FC = () => {
                 checkerMode === 'simple' ? 'bg-[#1B2A41] text-white' : 'text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
-              İkili Karşılaştırma
+              {isEn ? 'Pairwise Comparison' : 'İkili Karşılaştırma'}
             </button>
             <button
               type="button"
@@ -848,7 +1267,7 @@ export const DrugInteractionChecker: React.FC = () => {
                 checkerMode === 'multi' ? 'bg-[#1B2A41] text-white' : 'text-[#566A77] hover:text-[#1B2A41]'
               }`}
             >
-              Çoklu Matris
+              {isEn ? 'Multi-Drug Matrix' : 'Çoklu Matris'}
             </button>
           </div>
         </div>
@@ -861,8 +1280,10 @@ export const DrugInteractionChecker: React.FC = () => {
               className="text-xs font-semibold text-[#1B2A41] hover:text-[#0F1C2E] flex items-center gap-1.5 cursor-pointer py-1"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#1B2A41]" />
-              <span>Örnek Klinik Senaryolar ({PRESETS.length})</span>
-              <span className="text-[10px] font-mono text-[#566A77] ml-1">{showPresets ? '[Gizle]' : '[Genişlet]'}</span>
+              <span>{isEn ? `Example Clinical Scenarios (${PRESETS.length})` : `Örnek Klinik Senaryolar (${PRESETS.length})`}</span>
+              <span className="text-[10px] font-mono text-[#566A77] ml-1">
+                {showPresets ? (isEn ? '[Hide]' : '[Gizle]') : isEn ? '[Expand]' : '[Genişlet]'}
+              </span>
             </button>
 
             {checkerMode === 'multi' && selectedIds.length > 0 && (
@@ -872,7 +1293,7 @@ export const DrugInteractionChecker: React.FC = () => {
                 className="flex items-center gap-1 text-[11px] font-medium text-[#566A77] hover:text-[#1B2A41] cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3" />
-                <span>Seçimleri Sıfırla ({selectedIds.length})</span>
+                <span>{isEn ? `Reset Selections (${selectedIds.length})` : `Seçimleri Sıfırla (${selectedIds.length})`}</span>
               </button>
             )}
           </div>
@@ -898,7 +1319,9 @@ export const DrugInteractionChecker: React.FC = () => {
       <div className="p-3.5 bg-[#f6ecd6] border border-[#e6d5ad] rounded-xl flex items-start gap-2.5 text-xs text-[#724e10]">
         <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#724e10]" />
         <p className="leading-relaxed">
-          Veri tabanında bir etkileşim kaydı bulunmaması, etkileşim olmadığı veya kombinasyonun güvenli olduğu anlamına gelmez. Tüm çoklu ilaç rejimleri kapsamlı ürün bilgisi (KÜB/DailyMed) ve klinik veri tabanlarıyla doğrulanmalıdır.
+          {isEn
+            ? 'The absence of an interaction record in this database does not mean no interaction exists or that a combination is safe. All polypharmacy regimens must be verified against full prescribing information (SmPC/DailyMed) and comprehensive clinical interaction databases.'
+            : 'Veri tabanında bir etkileşim kaydı bulunmaması, etkileşim olmadığı veya kombinasyonun güvenli olduğu anlamına gelmez. Tüm çoklu ilaç rejimleri kapsamlı ürün bilgisi (KÜB/DailyMed) ve klinik veri tabanlarıyla doğrulanmalıdır.'}
         </p>
       </div>
 
@@ -908,14 +1331,14 @@ export const DrugInteractionChecker: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
             <div className="lg:col-span-2 space-y-1">
               <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77]">
-                1. Madde / İlaç
+                {isEn ? '1st Substance / Medication' : '1. Madde / İlaç'}
               </label>
               <select
                 value={simpleDrug1}
                 onChange={(e) => setSimpleDrug1(e.target.value)}
                 className="w-full px-3 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs font-semibold text-[#0F1C2E]"
               >
-                {SUBSTANCE_DATABASE.map((s) => (
+                {localizedSubstances.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name} ({s.categoryLabel})
                   </option>
@@ -927,14 +1350,14 @@ export const DrugInteractionChecker: React.FC = () => {
             </div>
             <div className="lg:col-span-2 space-y-1">
               <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#566A77]">
-                2. Madde / İlaç / Besin
+                {isEn ? '2nd Substance / Medication / Food' : '2. Madde / İlaç / Besin'}
               </label>
               <select
                 value={simpleDrug2}
                 onChange={(e) => setSimpleDrug2(e.target.value)}
                 className="w-full px-3 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs font-semibold text-[#0F1C2E]"
               >
-                {SUBSTANCE_DATABASE.map((s) => (
+                {localizedSubstances.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name} ({s.categoryLabel})
                   </option>
@@ -946,7 +1369,7 @@ export const DrugInteractionChecker: React.FC = () => {
           {simpleDrug1 === simpleDrug2 && (
             <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C] rounded-xl text-xs flex items-center gap-2">
               <Info className="w-4 h-4 text-[#1B2A41]" />
-              <span>Karşılaştırmak için iki farklı madde seçiniz.</span>
+              <span>{isEn ? 'Select two different substances to compare.' : 'Karşılaştırmak için iki farklı madde seçiniz.'}</span>
             </div>
           )}
         </div>
@@ -958,9 +1381,9 @@ export const DrugInteractionChecker: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#D5DEE7] pb-3">
             <h3 className="text-sm font-semibold text-[#0F1C2E] flex items-center gap-1.5 font-serif">
               <Pill className="w-4 h-4 text-[#1B2A41]" />
-              <span>Çoklu Madde Havuzu ({selectedIds.length} seçildi)</span>
+              <span>{isEn ? `Multi-Substance Pool (${selectedIds.length} selected)` : `Çoklu Madde Havuzu (${selectedIds.length} seçildi)`}</span>
             </h3>
-            <span className="text-[11px] font-mono text-[#566A77]">Min. 2 seçim gereklidir</span>
+            <span className="text-[11px] font-mono text-[#566A77]">{isEn ? 'Min. 2 selections required' : 'Min. 2 seçim gereklidir'}</span>
           </div>
 
           <div className="relative">
@@ -969,7 +1392,7 @@ export const DrugInteractionChecker: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="İlaç veya etken madde ara..."
+              placeholder={isEn ? 'Search medication or active substance...' : 'İlaç veya etken madde ara...'}
               className="w-full pl-9 pr-3 py-2 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs text-[#0F1C2E]"
             />
           </div>
@@ -1007,7 +1430,7 @@ export const DrugInteractionChecker: React.FC = () => {
       {cumulativeLoad.length > 0 && (
         <div className="bg-white border border-[#D5DEE7] p-4 rounded-2xl space-y-2.5">
           <div className="text-xs font-bold font-mono uppercase text-[#1B2A41]">
-            Kümülatif Farmakodinamik Yük Değerlendirmesi
+            {isEn ? 'Cumulative Pharmacodynamic Burden Assessment' : 'Kümülatif Farmakodinamik Yük Değerlendirmesi'}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
             {cumulativeLoad.map((w, idx) => (
@@ -1026,10 +1449,16 @@ export const DrugInteractionChecker: React.FC = () => {
           <div>
             <h3 className="text-sm font-semibold text-[#0F1C2E] flex items-center gap-2 font-serif">
               <AlertTriangle className="w-4 h-4 text-[#724e10]" />
-              <span>Etkileşim Analizi ({matchedInteractions.length} Kayıtlı Çift Etkileşimi)</span>
+              <span>
+                {isEn
+                  ? `Interaction Analysis (${matchedInteractions.length} Recorded Pair Interactions)`
+                  : `Etkileşim Analizi (${matchedInteractions.length} Kayıtlı Çift Etkileşimi)`}
+              </span>
             </h3>
             <p className="text-xs text-[#566A77] mt-0.5">
-              İncelenen {activeAnalyzedIds.length} ajan için özet veri tabanı kontrolü
+              {isEn
+                ? `Summary database check for ${activeAnalyzedIds.length} selected agents`
+                : `İncelenen ${activeAnalyzedIds.length} ajan için özet veri tabanı kontrolü`}
             </p>
           </div>
 
@@ -1044,7 +1473,21 @@ export const DrugInteractionChecker: React.FC = () => {
                     filterSeverity === f ? 'bg-[#1B2A41] text-white font-bold' : 'text-[#566A77] hover:text-[#1B2A41]'
                   }`}
                 >
-                  {f === 'all' ? 'Tümü' : f === 'contraindicated' ? 'Kontrendike' : f === 'high' ? 'Yüksek' : 'Orta'}
+                  {isEn
+                    ? f === 'all'
+                      ? 'All'
+                      : f === 'contraindicated'
+                      ? 'Contraindicated'
+                      : f === 'high'
+                      ? 'High'
+                      : 'Moderate'
+                    : f === 'all'
+                    ? 'Tümü'
+                    : f === 'contraindicated'
+                    ? 'Kontrendike'
+                    : f === 'high'
+                    ? 'Yüksek'
+                    : 'Orta'}
                 </button>
               ))}
             </div>
@@ -1056,11 +1499,16 @@ export const DrugInteractionChecker: React.FC = () => {
           <div className="bg-[#f6ecd6] border border-[#e6d5ad] p-6 rounded-2xl space-y-2 text-[#724e10]">
             <div className="flex items-center gap-2 font-semibold text-sm font-serif">
               <Info className="w-5 h-5 shrink-0" />
-              <span>Veri Bulunmaması — Bu Seçim İçin Kayıtlı Eşleşme Yok</span>
+              <span>
+                {isEn
+                  ? 'No Data Found — No Recorded Match for This Selection'
+                  : 'Veri Bulunmaması — Bu Seçim İçin Kayıtlı Eşleşme Yok'}
+              </span>
             </div>
             <p className="text-xs leading-relaxed">
-              Veri tabanında bir etkileşim kaydı bulunmaması, etkileşim olmadığı veya kombinasyonun güvenli olduğu anlamına gelmez.
-              Seçili maddeler arasındaki olası CYP, P-gp, QTc, renal veya farmakodinamik etkileşimler kapsamlı dış veri tabanları (Medscape, DailyMed, CredibleMeds, TİTCK KÜB) üzerinden doğrulanmalıdır.
+              {isEn
+                ? 'The absence of an interaction record in this database does not mean no interaction exists or that the combination is safe. Potential CYP, P-gp, QTc, renal, or pharmacodynamic interactions among the selected agents must be verified through comprehensive external databases (Medscape, DailyMed, CredibleMeds, TİTCK SmPC).'
+                : 'Veri tabanında bir etkileşim kaydı bulunmaması, etkileşim olmadığı veya kombinasyonun güvenli olduğu anlamına gelmez. Seçili maddeler arasındaki olası CYP, P-gp, QTc, renal veya farmakodinamik etkileşimler kapsamlı dış veri tabanları (Medscape, DailyMed, CredibleMeds, TİTCK KÜB) üzerinden doğrulanmalıdır.'}
             </p>
           </div>
         )}
@@ -1068,8 +1516,8 @@ export const DrugInteractionChecker: React.FC = () => {
         <div className="space-y-4">
           {filteredInteractions.map((item, idx) => {
             const badge = getCategoryBadge(item.clinicalCategory);
-            const sub1 = SUBSTANCE_DATABASE.find((s) => s.id === item.substance1);
-            const sub2 = SUBSTANCE_DATABASE.find((s) => s.id === item.substance2);
+            const sub1 = localizedSubstances.find((s) => s.id === item.substance1);
+            const sub2 = localizedSubstances.find((s) => s.id === item.substance2);
 
             return (
               <div key={idx} className="bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
@@ -1098,7 +1546,7 @@ export const DrugInteractionChecker: React.FC = () => {
                   <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#1B2A41] font-mono uppercase">
                       <Dna className="w-3.5 h-3.5" />
-                      <span>Mekanizma:</span>
+                      <span>{isEn ? 'Mechanism:' : 'Mekanizma:'}</span>
                     </div>
                     <p className="text-[#0F1C2E] leading-relaxed">{item.mechanism}</p>
                   </div>
@@ -1106,7 +1554,7 @@ export const DrugInteractionChecker: React.FC = () => {
                   <div className="p-3 bg-[#f6ecd6] border border-[#e6d5ad] rounded-xl space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#724e10] font-mono uppercase">
                       <AlertTriangle className="w-3.5 h-3.5" />
-                      <span>Klinik Risk:</span>
+                      <span>{isEn ? 'Clinical Risk:' : 'Klinik Risk:'}</span>
                     </div>
                     <p className="text-[#724e10] leading-relaxed">{item.clinicalImpact}</p>
                   </div>
@@ -1114,14 +1562,14 @@ export const DrugInteractionChecker: React.FC = () => {
                   <div className="p-3.5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#1B2A41] font-mono uppercase">
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Klinik Yönetim:</span>
+                      <span>{isEn ? 'Clinical Management:' : 'Klinik Yönetim:'}</span>
                     </div>
                     <p className="text-[#0F1C2E] leading-relaxed">{item.recommendation}</p>
                   </div>
 
                   <div className="pt-2 border-t border-[#D5DEE7] flex items-center gap-1.5 text-[11px] text-[#566A77] font-mono">
                     <BookOpen className="w-3.5 h-3.5 text-[#1B2A41]" />
-                    <span>Kaynak: {item.evidenceSource}</span>
+                    <span>{isEn ? `Source: ${item.evidenceSource}` : `Kaynak: ${item.evidenceSource}`}</span>
                   </div>
                 </div>
               </div>

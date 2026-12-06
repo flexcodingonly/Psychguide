@@ -1,7 +1,7 @@
 # Akademik Kaynak ve Kılavuz Doğrulama Raporu (`REFERENCE_VERIFICATION.md`)
 
-- **Denetim Tarihi:** 5 Aralık 2026
-- **Kapsam:** `src/data/referencesData.ts` (`ACADEMIC_REFERENCES_DATA` — 20 birincil kaynak), `src/data/officialGuidelinesRegistry.ts` (40 kılavuz kaydı), aktif ölçek validasyonları, klinik hesaplayıcı formülleri ve önceki yanlış atıf düzeltmeleri.
+- **Denetim Tarihi:** 6 Aralık 2026
+- **Kapsam:** `src/data/referencesData.ts` (`ACADEMIC_REFERENCES_DATA` — 20 birincil kaynak), `src/data/officialGuidelinesRegistry.ts` (40 kılavuz kaydı), genişletilmiş **99 ilaç monografı**, **76 tanı/özel sendrom** (yapay `Kanıt Düzeyi I–III` birleşik sınıflaması temizlenmiş), **172 Psikiyatri A–Z kavramı**, aktif ölçek validasyonları, klinik hesaplayıcı formülleri ve önceki yanlış atıf düzeltmeleri.
 
 ---
 

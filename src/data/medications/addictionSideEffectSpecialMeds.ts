@@ -67,7 +67,7 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
       { target: 'Asetaldehit Dehidrogenaz İnhibitörü (+ Dopamin Beta-Hidroksilaz inhibisyonu)', affinity: 'Son Derece Yüksek', clinicalEffect: 'Alkol alındığında kanda toksik asetaldehit birikerek şiddetli caydırıcı reaksiyon yapar' }
     ],
     commonSideEffects: ['DISÜLFİRAM-ALKOL REAKSİYONU: kızarma, zonklayıcı baş ağrısı, bulantı-kusma, taşikardi, HİPOTANSİYON/ŞOK, göğüs ağrısı!', 'İdiyosinkratik fulminan hepatit (nadir ama ölümcül)', 'Periferik nöropati, optik nörit', 'Psikoz/deliryum tetiklenmesi (DBH inhibisyonuna bağlı — şizofrenide kontrendike!)'],
-    monitoringLabs: ['Başlangıç ve ilk 3–6 ayda düzenli ALT/AST/bilirubin (hepatotoksisite!), kalp hastalığı dışlaması (koroner arter hastalarında kesinlikle kaçınılır!).'],
+    monitoringLabs: ['Başlangıç ve ilk 3–6 ayda düzenli ALT/AST/bilirubin (hepatotoksisite!), kalp hastalığı dışlaması (koroner arter hastalarında reaksiyon riski nedeniyle kaçınılır!).'],
     pregnancyLactation: 'Gebelikte teratojenite kuşkusu ve disülfiram-alkol reaksiyonunun fetüse riski nedeniyle KONTRENDİKEDİR.',
     clinicalPearls: [
       'Asetaldehit birikimi çok tehlikeli olabileceğinden kolonya, ağız gargarası, sirke bazlı soslar, alkol içeren öksürük şurupları dahi reaksiyon yapabilir; hasta mutlaka bilgilendirilmiş onam vermelidir.',
@@ -100,7 +100,7 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
       'Dil altı tablet/film YUTULMAZ ve ezilmez; dil altında tamamen erimesi beklenir (yutulursa ilk geçişte etkisizleşir).'
     ],
     formulationsTR: 'Türkiye’de Suboxone dil altı formları yetkili bağımlılık tedavi merkezleri (AMATEM) ve özel mevzuat protokolüyle kırmızı reçeteli olarak uygulanır.',
-    regulatoryNotes: 'WHO Temel İlaç Listesinde yer alır; opioid mortalitesini %50+ düşürür.',
+    regulatoryNotes: 'WHO Temel İlaç Listesinde yer alır; çoklu kohort çalışmalarında aşırı doz mortalitesini anlamlı ölçüde azaltan temel idame tedavilerindendir.',
     references: ['FDA DailyMed: Suboxone', 'ASAM Opioid Use Disorder Guideline (2020)', 'TR KÜB: Suboxone']
   },
   {
@@ -108,7 +108,7 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
     genericName: 'Metadon',
     brandNamesTR: ['Dolophine / Methadose (DİKKAT: Türkiye’de opioid bağımlılığı idamesinde ruhsatlı/erişilebilir standart preparat DEĞİLDİR!)'],
     drugClass: 'Bağımlılık Tedavisi / Antidot',
-    indications: ['Opioid Kullanım Bozukluğu İdame Tedavisi (uluslararası altın standart — özel lisanslı kliniklerde)', 'Şiddetli kronik kanser/nöropatik ağrı'],
+    indications: ['Opioid Kullanım Bozukluğu İdame Tedavisi (uluslararası kılavuzlarda temel idame seçeneklerindendir — özel lisanslı kliniklerde)', 'Şiddetli kronik kanser/nöropatik ağrı'],
     startingDose: 'Opioid idamesinde 10–30 mg/gün (ilk 1–2 haftada ASLA hızlı artırılmaz — birikim ölümcül solunum depresyonu yapar!)',
     targetDose: '60–120 mg/gün (özel klinik gözetim)',
     maxDose: 'Klinik tolerans ve QTc limitine göre bireyselleştirilir',

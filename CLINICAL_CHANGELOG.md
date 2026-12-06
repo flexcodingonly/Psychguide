@@ -1,29 +1,30 @@
 # Klinik Güvenlik, Psikometrik Doğrulama ve Akademik Güncelleme Değişiklik Günlüğü (`CLINICAL_CHANGELOG.md`)
 
-- **Güncelleme Tarihi:** 5 Aralık 2026
-- **Hedef:** PsychGuide web uygulamasının tüm klinik veri modüllerini, ölçek algoritmalarını, ilaç/etkileşim hesaplayıcılarını, acil/hukuki içeriklerini ve eğitsel simülasyonlarını güncel kanıta dayalı psikiyatri standartları ve Türkiye mevzuatıyla uyumlu hale getirmek; görsel tasarım, tema, yönlendirme ve mevcut SEO (`psikiyatri.io` + `trpsikiyatri.com` ve `Yaygın Şikayetler & Durumlar`) mimarisini eksiksiz korumak.
+- **Güncelleme Tarihi:** 6 Aralık 2026
+- **Hedef:** PsychGuide / Herkes İçin Psikiyatri (`TRPsych Labs`) web uygulamasının tüm klinik veri modüllerini, ölçek algoritmalarını, ilaç/etkileşim hesaplayıcılarını, acil/hukuki içeriklerini ve eğitsel simülasyonlarını güncel kanıta dayalı psikiyatri standartları ve Türkiye mevzuatıyla uyumlu hale getirmek; görsel tasarım, tema, yönlendirme ve çift dilli (`TR`/`EN`) SEO (`psikiyatri.io` + `trpsikiyatri.com`) mimarisini eksiksiz korumak/genişletmek.
 
 ---
 
 ## 1. Hesaplanmış Kapsam ve Denetim Metrikleri
 
-*(Aşağıdaki tüm sayılar doğrudan kod tabanı ve denetim raporları üzerinden hesaplanmıştır; tahmini değer içermez.)*
+*(Aşağıdaki tüm sayılar doğrudan mevcut kod tabanı ve canlı TS veri modülleri üzerinden hesaplanmıştır; tahmini değer içermez.)*
 
 | Kapsam Kalemi | Hesaplanan Değer |
 |---|---|
-| İncelenen Veri Dosyası (`src/data/*.ts`, alt klasörler dahil) | **28 / 28 (%100)** (16 üst düzey + 12 `src/data/scales/`) |
-| İncelenen Bileşen Dosyası (`src/components/*.tsx`, 3B modüller dahil) | **58** (12 `src/components/experimental/` dahil) |
-| İlaç Monografisi (`MEDICATIONS_DATA`) | **46 / 46** |
-| Tanı ve Sendrom Kaydı (`DISORDERS_DATA`) | **22 / 22** |
+| İncelenen Veri Dosyası (`src/data/*.ts`, alt klasörler dahil) | **40 / 40 (%100)** (`16` kök modül + `4` `disorders/` + `4` `medications/` + `4` `psychiatryAZ/` + `12` `scales/`) |
+| İncelenen Bileşen Dosyası (`src/components/*.tsx`, 3B modüller dahil) | **59 / 59** (`12` `src/components/experimental/` dahil) |
+| İlaç Monografisi (`MEDICATIONS_DATA`) | **99 / 99** |
+| Tanı ve Sendrom Kaydı (`DISORDERS_DATA`) | **76 / 76** (`73` tanı + `3` özel klinik sendrom: postpartum psikoz, katatoni, perinatal depresyon) |
+| Psikiyatri A–Z & Yaygın Şikayetler (`COMMON_SYMPTOMS_DATA`) | **172 / 172** (`24` temel + `148` genişletilmiş kavram/sendrom/tedavi terimi) |
 | Klinik Ölçek (`SCALES_DATA`) | **41 / 41** (**7** `active`, **34** `informational_only` / `disabled`) |
 | Acil Psikiyatri Protokolü (`EMERGENCY_TOPICS_DATA`) | **6 / 6** |
-| İlaç Etkileşim Kaydı (`DRUG_INTERACTIONS_DATA`) | **18 / 18** |
+| İlaç Etkileşim Kaydı (`DRUG_INTERACTIONS_DATA`) | **18 / 18** (`4` CYP enzim profili ile birlikte) |
 | Resmi Kılavuz Matrisi (`OFFICIAL_GUIDELINES_REGISTRY`) | **40 / 40** |
 | Birincil Akademik Kaynak (`ACADEMIC_REFERENCES_DATA`) | **20 / 20** |
-| Diğer Klinik Kayıtlar | `24` yaygın şikayet, `6` ana tedavi kılavuzu, `45` klinik tablo satırı + `3` izlem protokolü, `11` tedavi yöntemi, `21` psikodinamik konu, `10` değerlendirme maddesi, `8` özel alan, `50` psikiyatri bilgisi, `10` MSE alanı / `10` medikolegal madde / `7` kırmızı bayrak |
-| Denetim Raporu Kayıtları (`CLINICAL_AUDIT_REPORT.md`) | **27** bulgu (**12** `P0` kritik, **9** `P1` yüksek, **6** `P2` terminoloji/etiketleme) |
-| Kapatılan Riskli Ölçek / Algoritma Sayısı | **34** eksik/telifli ölçeğin otomatik puanlaması kapatıldı + tüm tehlikeli tekil hesaplama varsayımlarına güvenlik kilidi eklendi |
-| Çözülmemiş / Hekim-Kurum Onayı Bekleyen Kalem (`UNRESOLVED_CLINICAL_ISSUES.md`) | **12** kalem |
+| Diğer Klinik Kayıtlar | `6` ana tedavi kılavuzu, `45+` klinik tablo satırı + `3` izlem protokolü, `11` tedavi yöntemi, `17` savunma mekanizması + `4` psikodinamik ekol (`21`), `10` değerlendirme/tarama başlığı, `8` özel alan, `50` psikiyatri gerçeği, `10` MSE alanı / `10` medikolegal madde / `7` kırmızı bayrak / `26` ayırıcı tanı gerilim noktası |
+| Denetim Raporu Kayıtları (`CLINICAL_AUDIT_REPORT.md`) | **38** bulgu (**13** `P0` kritik, **17** `P1` yüksek, **8** `P2` terminoloji/etiketleme) |
+| Kapatılan Riskli Ölçek / Algoritma Sayısı | **34** eksik/telifli ölçeğin otomatik puanlaması kapatıldı + tüm tehlikeli tekil hesaplama/otomatik cross-taper varsayımlarına güvenlik kilidi eklendi |
+| Çözülmemiş / Hekim-Kurum Onayı Bekleyen Kalem (`UNRESOLVED_CLINICAL_ISSUES.md`) | **13** kalem |
 
 ---
 
@@ -57,15 +58,22 @@
 
 ### D. Hasta/Aile Rehberleri, Panik ve İnteraktif / 3B Eğitim Laboratuvarı
 - `src/components/PanicRescueView.tsx`, `GroundingTechniques.tsx`, `PatientGuideView.tsx`, `FamilyGuidanceHub.tsx`, `ClinicalCaseSimulator.tsx`:
-  - Mutlak `"kalp krizi oluşmaz"` ve `"kese kağıdı"` ifadeleri kaldırıldı; akut göğüs ağrısı/kardiyak dışlama uyarısı ve nefes tutmadan **4-6 diyafram nefesi** benimsendi.
+  - Mutlak `"kalp krizi oluşmaz"` / `"kalbi durdurmaz"` ve `"kese kağıdı"` ifadeleri kaldırıldı; akut göğüs ağrısı/senkop tıbbi dışlama uyarısı, stimülan kontrollü ilaç/kardiyovasküler izlem uyarısı ve nefes tutmadan **4-6 diyafram nefesi** benimsendi.
 - `src/components/PsychologyInteractiveLab.tsx`, `NeuralSynapseAnimation.tsx`, `ExperimentalLabView.tsx`, `src/components/experimental/*3DScene.tsx` (10 sahne):
-  - Uydurma yüzde telemetrileri (`+%25 BDNF`, `Nöronal Ağ Gücü: %`, `Vagus Uyarımı: %`), `"onarma fabrikası"`, `"Navy SEAL anında"` söylemleri kaldırıldı; soğuk suya aritmi uyarısı, Polivagal Teori tartışma şerhi, fluoksetin/norfluoksetin ayrımı ve `Glifatik -> Glimfatik` yazım düzeltmesi uygulandı.
+  - Uydurma yüzde telemetrileri (`+%25 BDNF`, `Nöronal Ağ Gücü: %`, `Vagus Uyarımı: %`), `"onarma fabrikası"`, `"Navy SEAL anında"` söylemleri kaldırıldı; soğuk suya aritmi uyarısı, `SleepCircadian3DScene`'de BDT-İ uyku kısıtlaması için bipolar/nöbet/apne uyarısı, Polivagal Teori tartışma şerhi, fluoksetin/norfluoksetin ayrımı ve `Glifatik -> Glimfatik` yazım düzeltmesi uygulandı.
+
+### E. Genişletilmiş Modüllerde İkinci Faz Klinik Güvenlik ve Dil Temizliği (6 Aralık 2026)
+- **Kapsam Genişlemesi (99 İlaç · 76 Tanı/Sendrom · 172 Psikiyatri A–Z):** Modüler `src/data/disorders/`, `src/data/medications/`, `src/data/psychiatryAZ/` ve ana kılavuz/özel alan/bilgi dosyalarındaki kalan tüm süperlatifler (`"altın standart"`, `"tek kanıtlanmış"`, `"tek koruyucu"`, `"kesin tedavisi"`, bağlam dışı `"%80+"`/`"%75"`/`">90%"`, `"kalbi durdurmaz"`, mutlak `"bağımlılık yapmaz"`) bilimsel nüanslarla revize edildi (`CLEAN_SWEEP_OK`).
+- **Bipolar I vs II ve Lityum Kanıt Nüansı:** `guidelinesData.ts`, `officialGuidelinesRegistry.ts` ve `referencesData.ts` üzerinde Bipolar I (antidepresan monoterapisi kontrendike) ile seçilmiş Bipolar II yaklaşımı ve lityum intihar kanıtındaki çalışma heterojenliği ayrıldı.
+- **Yapay Kanıt Derecesi Temizliği:** `disordersData.ts` ve 4 alt tanı dosyasında yer alan **151 adet** yapay birleşik `Kanıt Düzeyi I–III` etiketi temizlenerek kaynak/kılavuz temelli açık etiketlere çevrildi; Anoreksiya Nervozada sabit `BMI <18.5` genellemesi düzeltildi.
+- **Perinatal & Uyku & CLP (`specialAreasData.ts`):** Gebelik risk-yarar bireyselleştirmesi, RID'in tek başına güvenlik ölçütü olmadığı, RLS demir preparatı/uygulama yolu ve >40 yaş psikozda kapsamlı sekonder tıbbi tarama güncellendi.
 
 ---
 
-## 3. Üretilen Denetim Belgeleri
+## 3. Üretilen / Güncellenen Denetim Belgeleri
 - `/CLINICAL_AUDIT_REPORT.md`
 - `/REFERENCE_VERIFICATION.md`
 - `/SCALE_VALIDATION_REPORT.md`
 - `/UNRESOLVED_CLINICAL_ISSUES.md`
 - `/CLINICAL_CHANGELOG.md`
+

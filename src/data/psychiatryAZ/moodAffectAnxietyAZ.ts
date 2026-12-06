@@ -92,7 +92,7 @@ export const MOOD_AFFECT_ANXIETY_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['Hiçbir şeye başlayamıyorum', 'yerimden kalkamıyorum', 'özbakımı bırakma', 'istek ve enerji felci'],
     seoTitle: 'Avolisyon Nedir? Tembellikten Farkı ve Nedenleri | PSİKİYATRİ',
     seoDescription: 'Avolisyon nedir? Amaçlı eylemleri başlatma ve sürdürme güçlüğü nasıl anlaşılır, tembellikten farkı nedir?',
-    shortAnswer: 'Avolisyon, kişinin banyo yapma, yemek hazırlama veya işe gitme gibi amaçlı eylemleri zihninde istese bile başlatıp sürdürememesidir. Kesinlikle tembellik ya da sorumsuzluk değildir; beynin motivasyon-ödül yürütücü devrelerindeki biyolojik bir tıkanmadır.',
+    shortAnswer: 'Avolisyon, kişinin banyo yapma, yemek hazırlama veya işe gitme gibi amaçlı eylemleri zihninde istese bile başlatıp sürdürememesidir. Bu durum tembellik ya da sorumsuzluk değildir; beynin motivasyon-ödül yürütücü devrelerindeki nörobiyolojik bir işlev bozukluğu belirtisidir.',
     keySigns: ['Günlük kişisel bakımın (duş, diş fırçalama, giysi değiştirme) aksaması', 'Başlanması gereken işin saatlerce ertelenip kımıldayamama', 'Dışarıdan yönlendirme olmadan eyleme geçememe'],
     dailyLifeExamples: [
       'Saatlerce kanepede oturup su içmeye ya da duşa girmeye karar verip bir türlü ayağa kalkamamak',
@@ -479,7 +479,7 @@ export const MOOD_AFFECT_ANXIETY_AZ: CommonSymptomTerm[] = [
     },
     comparisonWithSimilar: 'Kumar/madde arayışı anlık haz ve heyecan için yapılır (dürtüsel); OKB kompulsiyonları haz vermez, yalnızca dayanılmaz kaygıyı susturmak için yapılır.',
     evaluationProcess: 'Hem görünen davranışlar hem gizli zihinsel ritüeller ve güvence arama soruları tespit edilir.',
-    whenToSeekHelp: 'Günlük yaşamı, cildi, zamanı veya ev halkını zorlantı kurallarına uymaya zorluyorsa ERP terapisi altın standarttır.',
+    whenToSeekHelp: 'Günlük yaşamı, cildi, zamanı veya ev halkını zorlantı kurallarına uymaya zorluyorsa ERP terapisi uluslararası kılavuzlarda birinci basamak önerilen yaklaşımdır.',
     relatedSlugs: ['obsesyon-nedir', 'erp-terapisi', 'guvence-arama', 'kompulsivite-nedir'],
     targetDisorderKey: 'ocd',
     targetLabel: 'OKB & ERP Rehberi',

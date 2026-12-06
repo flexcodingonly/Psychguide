@@ -14,6 +14,7 @@ import {
   SharedSceneSettings
 } from './ExperimentalHud';
 import { UserPortalMode, NavSection } from '../../types';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type MindLayer = 'phenomenology' | 'mechanism' | 'intervention';
 type MindAxis = 'all' | 'mood' | 'anxiety' | 'psychodynamic' | 'treatment';
@@ -247,11 +248,132 @@ const NARRATION_STEPS: NarrationStep[] = [
   }
 ];
 
+const EN_MIND_NODE_TEXT: Record<string, { label: string; sublabel: string; summary: string }> = {
+  depresyon: {
+    label: 'Depression',
+    sublabel: 'Mood · DSM-5-TR',
+    summary: 'Clinical syndrome marked by depressed mood, anhedonia, sleep–appetite shifts, and psychomotor/cognitive slowing.'
+  },
+  bipolar: {
+    label: 'Bipolar Disorder',
+    sublabel: 'Bipolar Spectrum',
+    summary: 'Depressive episodes alternating with mania or hypomania featuring reduced need for sleep, surging energy, and elevated drive.'
+  },
+  anksiyete: {
+    label: 'Generalized Anxiety',
+    sublabel: 'Anxiety Spectrum',
+    summary: 'Difficult-to-control anticipatory worry, autonomic hyperarousal, muscle tension, and impaired concentration.'
+  },
+  okb: {
+    label: 'OCD',
+    sublabel: 'Obsession & Compulsion',
+    summary: 'Intrusive distressing thoughts (obsessions) paired with repetitive rituals aimed at reducing anxiety.'
+  },
+  tssb: {
+    label: 'PTSD & Trauma',
+    sublabel: 'Stress-Related',
+    summary: 'Re-experiencing traumatic memories, avoidance, negative mood shifts, and persistent hyperarousal.'
+  },
+  borderline: {
+    label: 'Borderline Dynamics',
+    sublabel: 'Personality & Attachment',
+    summary: 'Abandonment sensitivity, affective instability, identity diffusion, and intense relational oscillations.'
+  },
+  monoamin_hpa: {
+    label: 'Serotonin & HPA Axis',
+    sublabel: 'Neuroendocrine Mechanism',
+    summary: 'Reduced synaptic 5-HT/NE signaling, HPA cortisol axis overactivation, and decreased hippocampal BDNF.'
+  },
+  amigdala_cstc: {
+    label: 'Amygdala & CSTC Loop',
+    sublabel: 'Cortico-Striato-Thalamic',
+    summary: 'Hypersensitive threat appraisal (amygdala) and prefrontal–striatal circuitry sustaining compulsive cycles.'
+  },
+  bolme_yansitma: {
+    label: 'Splitting & Projection',
+    sublabel: 'Ego Defense Layer',
+    summary: 'Polarizing unbearable internal conflicts into "all-good / all-bad" extremes and externalizing them.'
+  },
+  tekrarlama: {
+    label: 'Repetition Compulsion',
+    sublabel: 'Unconscious Relational Template',
+    summary: 'Re-enacting unresolved early attachment templates within adult interpersonal relationships.'
+  },
+  ssri_tedavi: {
+    label: 'SSRI / SNRI Pharmacotherapy',
+    sublabel: 'Synaptic Plasticity',
+    summary: 'SERT/NET inhibition driving receptor adaptation and neurotrophic recovery over 2–6 weeks.'
+  },
+  lityum_stab: {
+    label: 'Lithium & Stabilizers',
+    sublabel: 'Intracellular Signaling Regulation',
+    summary: 'Dampens mood oscillations via intracellular signaling (GSK-3β and inositol pathways); reduces suicide risk in selected bipolar patients.'
+  },
+  bdt_erp: {
+    label: 'CBT & Exposure (ERP)',
+    sublabel: 'Cognitive Restructuring',
+    summary: 'Testing catastrophic appraisals and breaking avoidance cycles to promote amygdala fear extinction.'
+  },
+  psikodinamik_terapi: {
+    label: 'Psychodynamic & Transference-Focused',
+    sublabel: 'Insight & Integration',
+    summary: 'Recognizing defenses within transference to cultivate an integrated sense of self.'
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'all',
+    title: '3-Layer Integrative Psychiatry Network (Conceptual Map)',
+    subtitle: 'Phenomenology → Mechanism → Intervention · Educational Model',
+    body: 'The upper plane represents clinical syndromes, the middle plane neurobiological and psychodynamic mechanisms, and the lower plane evidence-based treatments.',
+    clinicalNote: 'Educational conceptual map; click any node to explore its connected clinical axis.'
+  },
+  {
+    id: 'mood',
+    title: 'Mood Spectrum Axis',
+    subtitle: 'Depression, Bipolar & HPA / Monoamine Interaction',
+    body: 'Depressive and manic poles link with serotonin/norepinephrine balance, HPA cortisol load, and intracellular GSK-3β pathways.',
+    clinicalNote: 'Agents such as SSRIs and lithium target underlying synaptic plasticity, not merely surface symptoms.'
+  },
+  {
+    id: 'anxiety',
+    title: 'Anxiety, OCD & Threat Circuit',
+    subtitle: 'Amygdala & CSTC Feedback Networks',
+    body: 'Generalized anxiety, OCD, and trauma involve hyperreactive threat detection (amygdala) and cortico-striatal obsessive loops.',
+    clinicalNote: 'CBT and Exposure and Response Prevention (ERP) facilitate amygdala extinction alongside pharmacotherapy.'
+  },
+  {
+    id: 'psychodynamic',
+    title: 'Psychodynamic Core & Defenses',
+    subtitle: 'Splitting, Projection & Repetition Compulsion',
+    body: 'Personality organization and early attachment ruptures shape unconscious repetition templates and transference.',
+    clinicalNote: 'Transference-focused and psychodynamic therapy work through implicit patterns toward ego integration.'
+  }
+];
+
 interface MindMap3DSceneProps {
   onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
 }
 
 export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal }) => {
+  const { isEn } = useLanguage();
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+  const localizedNodes = useMemo(
+    () =>
+      MIND_NODES.map((n) =>
+        isEn && EN_MIND_NODE_TEXT[n.id]
+          ? {
+              ...n,
+              label: EN_MIND_NODE_TEXT[n.id].label,
+              sublabel: EN_MIND_NODE_TEXT[n.id].sublabel,
+              summary: EN_MIND_NODE_TEXT[n.id].summary
+            }
+          : n
+      ),
+    [isEn]
+  );
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
   const [selectedId, setSelectedId] = useState<string>('depresyon');
@@ -383,9 +505,21 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
 
     // 3 translucent architectural elevation planes for the 3 clinical layers
     const planeConfigs: { layer: MindLayer; title: string; y: number }[] = [
-      { layer: 'phenomenology', title: 'Katman 1 · Klinik Fenomenoloji', y: 3.0 },
-      { layer: 'mechanism', title: 'Katman 2 · Nörobiyoloji & Savunmalar', y: 0.0 },
-      { layer: 'intervention', title: 'Katman 3 · Terapötik Müdahale', y: -3.0 }
+      {
+        layer: 'phenomenology',
+        title: isEn ? 'Layer 1 · Clinical Phenomenology' : 'Katman 1 · Klinik Fenomenoloji',
+        y: 3.0
+      },
+      {
+        layer: 'mechanism',
+        title: isEn ? 'Layer 2 · Neurobiology & Defenses' : 'Katman 2 · Nörobiyoloji & Savunmalar',
+        y: 0.0
+      },
+      {
+        layer: 'intervention',
+        title: isEn ? 'Layer 3 · Therapeutic Interventions' : 'Katman 3 · Terapötik Müdahale',
+        y: -3.0
+      }
     ];
 
     const layerRings = planeConfigs.map((cfg) => {
@@ -430,14 +564,14 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
       }
     >();
 
-    MIND_NODES.forEach((def) => {
+    localizedNodes.forEach((def) => {
       const comp = createCompositeNodeGroup({
         colorHex: def.color,
         ringColorHex: 0xaab7c4,
         radius: 0.48,
         isHub: def.layer === 'mechanism'
       });
-      comp.group.position.set(...def.basePos);
+      comp.group.position.set(def.basePos[0], def.basePos[1], def.basePos[2]);
       comp.hitProxy.userData = { nodeId: def.id };
       hitProxies.push(comp.hitProxy);
       scene.add(comp.group);
@@ -644,22 +778,26 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       dispose();
     };
-  }, []);
+  }, [localizedNodes]);
 
-  const activeNode = MIND_NODES.find((n) => n.id === selectedId) || MIND_NODES[0];
+  const activeNode = localizedNodes.find((n) => n.id === selectedId) || localizedNodes[0];
   const activeLinks = useMemo(() => {
     return MIND_LINKS.filter((l) => l.from === selectedId || l.to === selectedId).map((l) => {
       const peerId = l.from === selectedId ? l.to : l.from;
-      const peer = MIND_NODES.find((n) => n.id === peerId);
+      const peer = localizedNodes.find((n) => n.id === peerId);
       return { peer, relation: l.relation };
     });
-  }, [selectedId]);
+  }, [selectedId, localizedNodes]);
 
   if (webglError) {
     return (
       <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
         <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-        <p className="text-sm text-[#4E616E]">3D Zihin Haritası başlatılamadı (WebGL desteği gerekiyor).</p>
+        <p className="text-sm text-[#4E616E]">
+          {isEn
+            ? '3D Mind Map could not be initialized (WebGL support required).'
+            : '3D Zihin Haritası başlatılamadı (WebGL desteği gerekiyor).'}
+        </p>
       </div>
     );
   }
@@ -669,7 +807,7 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={applyTourStep}
         autoTour={autoTour}
@@ -677,7 +815,9 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
         selectedInspection={
           tourMode === 'node'
             ? {
-                eyebrow: `Kavramsal Harita · ${activeNode.sublabel}`,
+                eyebrow: isEn
+                  ? `Conceptual Map · ${activeNode.sublabel}`
+                  : `Kavramsal Harita · ${activeNode.sublabel}`,
                 title: activeNode.label,
                 description: activeNode.summary,
                 onClear: () => setTourMode('tour')
@@ -697,7 +837,7 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
         footerAction={
           <div className="border-t border-[#D5DEE7] pt-2 space-y-2">
             <div className="text-[11px] font-medium text-[#566A77]">
-              {activeNode.label} — İlişkili Düğümler
+              {isEn ? `${activeNode.label} — Connected Nodes` : `${activeNode.label} — İlişkili Düğümler`}
             </div>
             <div className="flex flex-wrap gap-1">
               {activeLinks.map(
@@ -730,7 +870,7 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
                 }
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
               >
-                <span>{activeNode.label} rehberini aç</span>
+                <span>{isEn ? `Open ${activeNode.label} guide` : `${activeNode.label} rehberini aç`}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -741,11 +881,11 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
               {(
                 [
-                  { id: 'all', label: 'Tümü' },
-                  { id: 'mood', label: 'Duygudurum' },
-                  { id: 'anxiety', label: 'Kaygı & OKB' },
-                  { id: 'psychodynamic', label: 'Psikodinamik' },
-                  { id: 'treatment', label: 'Tedaviler' }
+                  { id: 'all', label: isEn ? 'All' : 'Tümü' },
+                  { id: 'mood', label: isEn ? 'Mood' : 'Duygudurum' },
+                  { id: 'anxiety', label: isEn ? 'Anxiety & OCD' : 'Kaygı & OKB' },
+                  { id: 'psychodynamic', label: isEn ? 'Psychodynamic' : 'Psikodinamik' },
+                  { id: 'treatment', label: isEn ? 'Treatments' : 'Tedaviler' }
                 ] as const
               ).map((ax) => (
                 <button
@@ -753,7 +893,7 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
                   type="button"
                   onClick={() => {
                     setAxisFilter(ax.id);
-                    const idx = NARRATION_STEPS.findIndex((s) => s.id === ax.id);
+                    const idx = narrationSteps.findIndex((s) => s.id === ax.id);
                     if (idx >= 0) setActiveStepIndex(idx);
                   }}
                   className={`px-2 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
@@ -768,7 +908,7 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
             <div className="flex items-center gap-2">
               <Layers className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
               <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                Katman Ayrışımı ({layerSpread}%)
+                {isEn ? `Layer Separation (${layerSpread}%)` : `Katman Ayrışımı (${layerSpread}%)`}
               </span>
               <input
                 type="range"
@@ -785,9 +925,9 @@ export const MindMap3DScene: React.FC<MindMap3DSceneProps> = ({ onNavigatePortal
           <div className="flex items-center gap-1">
             {(
               [
-                { id: 'overview', label: '3D Perspektif' },
-                { id: 'top', label: 'Üstten Ağ' },
-                { id: 'profile', label: 'Katman Profili' }
+                { id: 'overview', label: isEn ? '3D Perspective' : '3D Perspektif' },
+                { id: 'top', label: isEn ? 'Top Network' : 'Üstten Ağ' },
+                { id: 'profile', label: isEn ? 'Layer Profile' : 'Katman Profili' }
               ] as const
             ).map((cam) => (
               <button

@@ -20,8 +20,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Geriatrik Depresyon (Psödodemans)', distinguishingFeatures: 'Başlangıç daha alt-akuttur, hasta unutkanlığından aşırı yakınır ("Bilmiyorum" yanıtları sıktır), Alzheimer’da ise confabulation veya inkar daha sık görülür.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Hafif-orta evrede Kolinesteraz İnhibitörleri (donepezil, rivastigmin, galantamin); orta-ağır evrede Memantin (NMDA antagonisti) eklenmesi veya monoterapisi. Davranışsal semptomlarda (BPSD) ilk adım ilaç dışı müdahalelerdir; şiddetli psikoz/saldırganlıkta düşük doz antipsikotik ancak demanslı yaşlıda mortalite/inme uyarısı ve kısa süre gözetilerek düşünülür.', levelOfEvidence: 'Kanıt Düzeyi I (EAN / APA / NICE NG97)' },
-      { category: 'Psikoterapi', recommendation: 'Bakımveren psikoeğitimi ve desteği, yapılandırılmış günlük rutin, bilişsel uyarım ve güvenli ev düzenlemesi.', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Farmakoterapi', recommendation: 'Hafif-orta evrede Kolinesteraz İnhibitörleri (donepezil, rivastigmin, galantamin); orta-ağır evrede Memantin (NMDA antagonisti) eklenmesi veya monoterapisi. Davranışsal semptomlarda (BPSD) ilk adım ilaç dışı müdahalelerdir; şiddetli psikoz/saldırganlıkta düşük doz antipsikotik ancak demanslı yaşlıda mortalite/inme uyarısı ve kısa süre gözetilerek düşünülür.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (EAN / APA / NICE NG97)' },
+      { category: 'Psikoterapi', recommendation: 'Bakımveren psikoeğitimi ve desteği, yapılandırılmış günlük rutin, bilişsel uyarım ve güvenli ev düzenlemesi.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Her yeni bilişsel yıkımda geri döndürülebilir nedenler (TSH, B12, folat, VDRL, kalsiyum, kraniyal MRG, polifarmasi/antikolinerjik yük) mutlaka taranmalıdır.',
@@ -48,8 +48,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Alzheimer Hastalığı', distinguishingFeatures: 'Alzheimer sinsi ve düzgün ilerlerken klasik multi-infarkt vasküler demansta basamaklı düşüş, yürüyüş bozukluğu ve erken idrar inkontinansı daha sıktır.' }
     ],
     firstLineTreatments: [
-      { category: 'Biyolojik / Diğer', recommendation: 'Agresif vasküler risk kontrolü (hipertansiyon, diyabet, hiperlipidemi, atriyal fibrilasyon antikoagülasyonu, antiagregan tedavi, sigara bırakma) sekonder önlemede esastır.', levelOfEvidence: 'Kanıt Düzeyi I (AHA/ASA)' },
-      { category: 'Farmakoterapi', recommendation: 'Saf vasküler demans için kolinesteraz inhibitörleri/memantin resmi onayı sınırlıdır (off-label/mikst demans varlığında düşünülebilir); vasküler depresyonda SSRI (sertralin/essitalopram) tercih edilir, TSA’dan kaçınılır.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Biyolojik / Diğer', recommendation: 'Agresif vasküler risk kontrolü (hipertansiyon, diyabet, hiperlipidemi, atriyal fibrilasyon antikoagülasyonu, antiagregan tedavi, sigara bırakma) sekonder önlemede esastır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AHA/ASA)' },
+      { category: 'Farmakoterapi', recommendation: 'Saf vasküler demans için kolinesteraz inhibitörleri/memantin resmi onayı sınırlıdır (off-label/mikst demans varlığında düşünülebilir); vasküler depresyonda SSRI (sertralin/essitalopram) tercih edilir, TSA’dan kaçınılır.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Geç başlangıçlı depresyonda ("Vasküler Depresyon Hipotezi") subkortikal beyaz cevher hiperintensiteleri, apati, yürütücü işlev bozukluğu ve antidepresan direnci sık birliktelik gösterir.'
@@ -76,8 +76,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Alzheimer Hastalığı', distinguishingFeatures: 'DLB’de çok erken ve canlı görsel halüsinasyonlar (hayvanlar/küçük insanlar), uyku-uyanıklık dalgalanması ve nöroleptik hipersensitivitesi belirgindir.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Rivastigmin veya donepezil bilişsel dalgalanmaları ve görsel halüsinasyonları azaltmada ilk tercihtir. KRİTİK GÜVENLİK: Haloperidol ve 1. kuşak antipsikotiklerden KESİNLİKLE KAÇININ (ölümcül rijidite/NMS benzeri reaksiyon riski!). Kaçınılmaz şiddetli psikozda yalnızca pimavanserin (erişim ülkeye bağlı) veya çok düşük doz ketiapin/klozapin (yüksek dikkatle). RBD için melatonin veya düşük doz klonazepam.', levelOfEvidence: 'Kanıt Düzeyi I (DLB Consortium / NICE NG97)' },
-      { category: 'Biyolojik / Diğer', recommendation: 'Ortostatik hipotansiyon önlemleri, düşme önleme ve bakımveren eğitimi.', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Farmakoterapi', recommendation: 'Rivastigmin veya donepezil bilişsel dalgalanmaları ve görsel halüsinasyonları azaltmada ilk tercihtir. KRİTİK GÜVENLİK: Haloperidol ve 1. kuşak antipsikotiklerden KESİNLİKLE KAÇININ (ölümcül rijidite/NMS benzeri reaksiyon riski!). Kaçınılmaz şiddetli psikozda yalnızca pimavanserin (erişim ülkeye bağlı) veya çok düşük doz ketiapin/klozapin (yüksek dikkatle). RBD için melatonin veya düşük doz klonazepam.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (DLB Consortium / NICE NG97)' },
+      { category: 'Biyolojik / Diğer', recommendation: 'Ortostatik hipotansiyon önlemleri, düşme önleme ve bakımveren eğitimi.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'DLB tanılı bir hastaya acil serviste ajitasyon veya halüsinasyon nedeniyle parenteral haloperidol yapmak ağır irreversible parkinsonizm, katatoni ve mortaliteye yol açabilir!'
@@ -105,8 +105,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Geç Başlangıçlı Primer Psikiyatrik Bozukluk (Mani/Depresyon)', distinguishingFeatures: '50 yaş üstünde ilk kez ortaya çıkan sosyal uygunsuzluk, empati yitimi, stereotipik yeme/harçama davranışı mutlaka FTD (MRG/FDG-PET) açısından taranmalıdır.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'KOLİNESTERAZ İNHİBİTÖRLERİ (Donepezil/Rivastigmin) FTD’DE ETKİLİ DEĞİLDİR VE AJİTASYONU ARTIRABİLİR! Davranışsal disinhibisyon, obsesif/stereotipik yeme ve irritabilitede SSRI’lar (sertralin, paroksetin, sitalopram) veya trazodon (semptomatik off-label) tercih edilir.', levelOfEvidence: 'Kanıt Düzeyi I–II (AAN / Maudsley)' },
-      { category: 'Psikoterapi', recommendation: 'Aileye yoğun psikoeğitim (hastanın kasıtlı kabalık değil frontal lob kaybı yaşadığı), çevresel yapılandırma, finansal/sürüş güvenliği planı ve dil/konuşma terapisi.', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Farmakoterapi', recommendation: 'KOLİNESTERAZ İNHİBİTÖRLERİ (Donepezil/Rivastigmin) FTD’DE ETKİLİ DEĞİLDİR VE AJİTASYONU ARTIRABİLİR! Davranışsal disinhibisyon, obsesif/stereotipik yeme ve irritabilitede SSRI’lar (sertralin, paroksetin, sitalopram) veya trazodon (semptomatik off-label) tercih edilir.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi (AAN / Maudsley)' },
+      { category: 'Psikoterapi', recommendation: 'Aileye yoğun psikoeğitim (hastanın kasıtlı kabalık değil frontal lob kaybı yaşadığı), çevresel yapılandırma, finansal/sürüş güvenliği planı ve dil/konuşma terapisi.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'FTD vakalarının %30–40’ında genetik aile öyküsü (C9orf72, MAPT, GRN mutasyonları; ALS ile ortak spektrum) bulunur.'
@@ -133,8 +133,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Majör Nörobilişsel Bozukluk (Demans)', distinguishingFeatures: 'Temel ayrım günlük işlevlerde bağımsızlık kaybıdır.' }
     ],
     firstLineTreatments: [
-      { category: 'Biyolojik / Diğer', recommendation: 'Geri döndürülebilir metabolik/ilaç nedenlerinin düzeltilmesi, işitme/görme düzeltimi, vasküler kontrol (tansiyon/diyabet), düzenli aerobik egzersiz (FINGER modeli), Akdeniz diyeti ve bilişsel/sosyal aktivite. Rutin kolinesteraz inhibitörleri saf MCI’da genellikle önerilmez.', levelOfEvidence: 'Kanıt Düzeyi I (AAN MCI Guideline / FINGER RCT)' },
-      { category: 'Psikoterapi', recommendation: 'Telafi edici bellek stratejileri (takvim, alarm, ilaç kutusu) ve eşlik eden kaygı/depresyonun tedavisi.', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Biyolojik / Diğer', recommendation: 'Geri döndürülebilir metabolik/ilaç nedenlerinin düzeltilmesi, işitme/görme düzeltimi, vasküler kontrol (tansiyon/diyabet), düzenli aerobik egzersiz (FINGER modeli), Akdeniz diyeti ve bilişsel/sosyal aktivite. Rutin kolinesteraz inhibitörleri saf MCI’da genellikle önerilmez.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AAN MCI Guideline / FINGER RCT)' },
+      { category: 'Psikoterapi', recommendation: 'Telafi edici bellek stratejileri (takvim, alarm, ilaç kutusu) ve eşlik eden kaygı/depresyonun tedavisi.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'Amnestik MCI olgularının önemli bir bölümü yıllar içinde Alzheimer demansına progrese olsa da bir kısmı stabil kalır veya metabolik/uyku/duygudurum düzeltilmesiyle iyileşir.'
@@ -163,8 +163,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'DEHB / OKB / Şizoid Kişilik', distinguishingFeatures: 'Erişkinlikte "maskeleme (camouflaging)" yapan yüksek işlevli OSB bireyleri sıklıkla yanlışlıkla sosyal fobi, OKB veya borderline olarak değerlendirilir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Çekirdek belirtiler için tek ilaç yoktur; erken yoğun gelişimsel ve davranışsal müdahaleler (ESDM, yapılandırılmış sosyal iletişim terapileri, konuşma ve duyu bütünleme/ergoterapi) esastır. Erişkinlerde nöroçeşitlilik uyumlu BDT komorbid anksiyete/depresyona yardımcı olur.', levelOfEvidence: 'Kanıt Düzeyi I (AAP / NICE CG170 / CG142)' },
-      { category: 'Farmakoterapi', recommendation: 'Çekirdek sosyal belirtileri düzelten ilaç yoktur! Ancak ağır irritabilite/saldırganlık/kendine zarar verme için Risperidon ve Aripiprazol (pediatrik onaylı; metabolik/kilo izlemiyle), eşlik eden DEHB için metilfenidat/atomoksetin düşük titre edilerek kullanılır.', levelOfEvidence: 'Kanıt Düzeyi I (Hedef Semptom Odaklı)' }
+      { category: 'Psikoterapi', recommendation: 'Çekirdek belirtiler için tek ilaç yoktur; erken yoğun gelişimsel ve davranışsal müdahaleler (ESDM, yapılandırılmış sosyal iletişim terapileri, konuşma ve duyu bütünleme/ergoterapi) esastır. Erişkinlerde nöroçeşitlilik uyumlu BDT komorbid anksiyete/depresyona yardımcı olur.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AAP / NICE CG170 / CG142)' },
+      { category: 'Farmakoterapi', recommendation: 'Çekirdek sosyal belirtileri düzelten ilaç yoktur! Ancak ağır irritabilite/saldırganlık/kendine zarar verme için Risperidon ve Aripiprazol (pediatrik onaylı; metabolik/kilo izlemiyle), eşlik eden DEHB için metilfenidat/atomoksetin düşük titre edilerek kullanılır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (Hedef Semptom Odaklı)' }
     ],
     clinicalPearls: [
       'OSB’de komorbid DEHB (%30–60), anksiyete ve uyku bozukluğu çok sıktır; psikotrop başlanırken paradoksal yanıt ve yan etki hassasiyeti nedeniyle düşük doz başlanıp yavaş çıkılır.'
@@ -193,8 +193,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Çocukluk Depresyonu / Anksiyetesi / Travma', distinguishingFeatures: 'Süregen üzüntü veya hipervijilans çocukta konsantrasyon kaybı ve motor huzursuzluk yaratıp DEHB’yi taklit edebilir.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Okul öncesi (4–5 yaş): Ebeveyn davranış yönetimi eğitimi (parent training) 1. sıradır. 6 yaş ve üstü: Ebeveyn/okul davranışsal düzenlemeleri + farmakoterapi kombinasyonu.', levelOfEvidence: 'Kanıt Düzeyi I (AAP ADHD Guideline 2019 / NICE NG87)' },
-      { category: 'Farmakoterapi', recommendation: '6 yaş+ birinci basamak stimülanlar (metilfenidat; hızlı/uzun salımlı formlar) ve lisdeksamfetamin; ikinci sıra veya tik/anksiyete/uyku eşliğinde non-stimülanlar (atomoksetin, guanfasin XR, klonidin XR). Boy/kilo eğrisi ve nabız/TA düzenli izlenir.', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Psikoterapi', recommendation: 'Okul öncesi (4–5 yaş): Ebeveyn davranış yönetimi eğitimi (parent training) 1. sıradır. 6 yaş ve üstü: Ebeveyn/okul davranışsal düzenlemeleri + farmakoterapi kombinasyonu.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AAP ADHD Guideline 2019 / NICE NG87)' },
+      { category: 'Farmakoterapi', recommendation: '6 yaş+ birinci basamak stimülanlar (metilfenidat; hızlı/uzun salımlı formlar) ve lisdeksamfetamin; ikinci sıra veya tik/anksiyete/uyku eşliğinde non-stimülanlar (atomoksetin, guanfasin XR, klonidin XR). Boy/kilo eğrisi ve nabız/TA düzenli izlenir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Kız çocuklarında "Dikkatsizliğin Önde Geldiği" alt tip sessiz hayal kurma ve içe dönük mükemmeliyetçilikle seyrettiği için sıklıkla ergenlik/erişkinliğe kadar tanı almaz!',
@@ -223,8 +223,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Fonksiyonel Tik Benzeri Davranışlar', distinguishingFeatures: 'Ergenlikte ani/patlayıcı başlangıç, kompleks cümleler ve sosyal medya maruziyeti ile ilişkili olabilir; uyarıcı dürtü klasik Tourette’ten farklıdır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Tikler İçin Kapsamlı Davranışsal Müdahale (CBIT — Alışkanlığı Tersine Çevirme Eğitimi + gevşeme) AAN tarafından 1. basamak tedavi olarak önerilir.', levelOfEvidence: 'Kanıt Düzeyi I (AAN Tourette Guideline)' },
-      { category: 'Farmakoterapi', recommendation: 'Hafif tiklerde eğitim yeterlidir. İşlevselliği bozan orta-şiddetli tiklerde ilk sıra alfa-2 agonistler (klonidin, guanfasin — özellikle DEHB eşliğinde!); dirençli/ağır tiklerde düşük doz antipsikotikler (aripiprazol, risperidon, haloperidol, pimozid).', levelOfEvidence: 'Kanıt Düzeyi I (AAN 2019)' }
+      { category: 'Psikoterapi', recommendation: 'Tikler İçin Kapsamlı Davranışsal Müdahale (CBIT — Alışkanlığı Tersine Çevirme Eğitimi + gevşeme) AAN tarafından 1. basamak tedavi olarak önerilir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AAN Tourette Guideline)' },
+      { category: 'Farmakoterapi', recommendation: 'Hafif tiklerde eğitim yeterlidir. İşlevselliği bozan orta-şiddetli tiklerde ilk sıra alfa-2 agonistler (klonidin, guanfasin — özellikle DEHB eşliğinde!); dirençli/ağır tiklerde düşük doz antipsikotikler (aripiprazol, risperidon, haloperidol, pimozid).', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AAN 2019)' }
     ],
     clinicalPearls: [
       'Koprolali (istemsiz küfür) Tourette’te yalnızca yaklaşık %10–15 olguda görülür; tanı şartı değildir!',
@@ -252,8 +252,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Narkolepsi', distinguishingFeatures: 'MSLTest’te ≤8 dk uyku latansı yanında ≥2 uykuya başlangıçlı REM (SOREMP) veya hipokretin düşüklüğü/katapleksi bulunur.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'PSG + MSLT ile uyku apnesi ve narkolepsi dışlandıktan sonra uyanıklığı artırıcı ajanlar: Modafinil / Armodafinil (1. sıra; Türkiye’de narkolepsi/uyku apnesi vs. idiyopatik hipersomni SGK/endikasyon kuralları teyit edilmelidir) veya metilfenidat/pitolisant/solriamfetol.', levelOfEvidence: 'Kanıt Düzeyi I–II (AASM Central Hypersomnolence 2021)' },
-      { category: 'Psikoterapi', recommendation: 'Davranışsal uyku planlaması, sabit uyuma-uyanma penceresi ve uyarıcı olmayan stratejiler.', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Farmakoterapi', recommendation: 'PSG + MSLT ile uyku apnesi ve narkolepsi dışlandıktan sonra uyanıklığı artırıcı ajanlar: Modafinil / Armodafinil (1. sıra; Türkiye’de narkolepsi/uyku apnesi vs. idiyopatik hipersomni SGK/endikasyon kuralları teyit edilmelidir) veya metilfenidat/pitolisant/solriamfetol.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi (AASM Central Hypersomnolence 2021)' },
+      { category: 'Psikoterapi', recommendation: 'Davranışsal uyku planlaması, sabit uyuma-uyanma penceresi ve uyarıcı olmayan stratejiler.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Psikiyatri kliniğinde "çok uyuyor" şikayeti atipik depresyondan önce mutlaka OSAS ve ilaç sedasyonu açısından değerlendirilmelidir.'
@@ -280,8 +280,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Şizofreni', distinguishingFeatures: 'Hipnagojik/hipnopompik halüsinasyonlar yalnızca uyku-uyanıklık geçişinde görülür ve uyanıkken içgörü korunur.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Gündüz uykululuğu için Modafinil, Pitolisant, Solriamfetol veya Sodyum Oksibat (hem uykululuğu hem katapleksiyi tedavi eder). Katapleksi için Venlafaksin, Fluoksetin, Klomipramin (REM baskılayıcılar — katapleksiyi azaltır; Türkiye’deki erişim durumuna göre seçilir).', levelOfEvidence: 'Kanıt Düzeyi I (AASM 2021 / EAN Narcolepsy Guideline)' },
-      { category: 'Biyolojik / Diğer', recommendation: 'Planlı 15–20 dakikalık kısa gündüz şekerlemeleri ve güvenli sürüş kısıtlamaları.', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Farmakoterapi', recommendation: 'Gündüz uykululuğu için Modafinil, Pitolisant, Solriamfetol veya Sodyum Oksibat (hem uykululuğu hem katapleksiyi tedavi eder). Katapleksi için Venlafaksin, Fluoksetin, Klomipramin (REM baskılayıcılar — katapleksiyi azaltır; Türkiye’deki erişim durumuna göre seçilir).', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AASM 2021 / EAN Narcolepsy Guideline)' },
+      { category: 'Biyolojik / Diğer', recommendation: 'Planlı 15–20 dakikalık kısa gündüz şekerlemeleri ve güvenli sürüş kısıtlamaları.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       'Genç bir hastada uyku paralizisi ve uykuya dalarken canlı görsel halüsinasyonlar varsa narkolepsi dışlanmadan hemen şizofreni tanısı konulmamalıdır!'
@@ -307,8 +307,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'NREM Uyku Terörü vs Kabus Bozukluğu', distinguishingFeatures: 'Uyku terörü gecenin ilk yarısında görülür, kişi zor uyanır ve sabah hiçbir rüya hatırlamaz. Kabus ise REM’de sabaha karşı görülür, kişi kolay uyanır ve rüyayı ayrıntılı anlatır.' }
     ],
     firstLineTreatments: [
-      { category: 'Biyolojik / Diğer', recommendation: 'Yatak odası güvenliği (keskin eşya, pencere kilidi, alçak yatak); SSRI/venlafaksin/mirtazapin kaynaklı sekonder RBD şüphesinde ilaç gözden geçirilmesi. İdiyopatik RBD’de düşük doz Melatonin veya Klonazepam.', levelOfEvidence: 'Kanıt Düzeyi I–II (AASM RBD Guideline 2023)' },
-      { category: 'Psikoterapi', recommendation: 'NREM parasomnilerde uyku hijyeni, uyku yoksunluğundan kaçınma ve sık ataklarda planlı uyandırma (scheduled awakenings).', levelOfEvidence: 'Kanıt Düzeyi II' }
+      { category: 'Biyolojik / Diğer', recommendation: 'Yatak odası güvenliği (keskin eşya, pencere kilidi, alçak yatak); SSRI/venlafaksin/mirtazapin kaynaklı sekonder RBD şüphesinde ilaç gözden geçirilmesi. İdiyopatik RBD’de düşük doz Melatonin veya Klonazepam.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi (AASM RBD Guideline 2023)' },
+      { category: 'Psikoterapi', recommendation: 'NREM parasomnilerde uyku hijyeni, uyku yoksunluğundan kaçınma ve sık ataklarda planlı uyandırma (scheduled awakenings).', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
       '50 yaş üstü erkeklerde idiyopatik REM Uyku Davranış Bozukluğu (RBD), yıllar sonra gelişebilecek alfa-sinükleinopatilerin (Parkinson hastalığı, Lewy cisimcikli demans, MSA) en güçlü prodromal belirtecidir!'
@@ -335,8 +335,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Periferik Nöropati', distinguishingFeatures: 'Hareket etmekle tamamen geçmez ve duyu muayenesi/EMG anormalliği gösterir.' }
     ],
     firstLineTreatments: [
-      { category: 'Biyolojik / Diğer', recommendation: 'İlk adım FERRİTİN ve transferrin satürasyonu kontrolüdür! Ferritin ≤75 ng/mL (bazı kılavuzlarda <100 ng/mL) ise oral veya IV demir replasmanı temel tedavidir. Kafein, alkol ve TETİKLEYİCİ İLAÇLAR (antihistaminikler, mirtazapin, antidepresanlar, dopamin blokörleri) gözden geçirilir.', levelOfEvidence: 'Kanıt Düzeyi I (AASM RLS Guideline Update 2024)' },
-      { category: 'Farmakoterapi', recommendation: 'Güncel AASM 2024 kılavuzu "augmentation" (belirti tersine şiddetlenmesi) riski nedeniyle artık alfa-2-delta ligandlarını (gabapentin, pregabalin — gabapentin enakarbil) dopamin agonistlerine (pramipeksol, ropinirol) tercih edilen 1. basamak ilaç olarak önermektedir.', levelOfEvidence: 'Kanıt Düzeyi I (AASM 2024)' }
+      { category: 'Biyolojik / Diğer', recommendation: 'İlk adım FERRİTİN ve transferrin satürasyonu kontrolüdür! Ferritin ≤75 ng/mL (bazı kılavuzlarda <100 ng/mL) ise oral veya IV demir replasmanı temel tedavidir. Kafein, alkol ve TETİKLEYİCİ İLAÇLAR (antihistaminikler, mirtazapin, antidepresanlar, dopamin blokörleri) gözden geçirilir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AASM RLS Guideline Update 2024)' },
+      { category: 'Farmakoterapi', recommendation: 'Güncel AASM 2024 kılavuzu "augmentation" (belirti tersine şiddetlenmesi) riski nedeniyle artık alfa-2-delta ligandlarını (gabapentin, pregabalin — gabapentin enakarbil) dopamin agonistlerine (pramipeksol, ropinirol) tercih edilen 1. basamak ilaç olarak önermektedir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AASM 2024)' }
     ],
     clinicalPearls: [
       'Mirtazapin ve SSRI’lar (özellikle mirtazapin çok güçlü biçimde!) huzursuz bacak sendromunu sıkça tetikler veya alevlendirir; uykusuzluk şikayeti olan hastada mirtazapin sonrası bacak huzursuzluğu başlarsa bu yan etki akla gelmelidir.'
@@ -366,8 +366,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Postpartum Organik Deliryum', distinguishingFeatures: 'Ateş, enfeksiyon, kanama, serebral venöz tromboz veya preeklampsi dışlanmalıdır.' }
     ],
     firstLineTreatments: [
-      { category: 'Biyolojik / Diğer', recommendation: 'PSİKİYATRİK ACİLDİR: Genellikle yatış (mümkünse anne-bebek ünitesi veya bebeğin güvenli refakat gözetimi), organik tetkik (TSH, hemogram, elektrolit, gerekirse kraniyal MRG) ve yüksek riskte/ilaç yanıtı yetersizse EKT son derece hızlı ve etkilidir.', levelOfEvidence: 'Kanıt Düzeyi I (CANMAT / NICE CG192 / Maudsley)' },
-      { category: 'Farmakoterapi', recommendation: 'Antipsikotikler (olanzapin, risperidon, ketiapin, haloperidol) ve duygudurum stabilizasyonu (lityum — emzirme kararı lityum düzeyi/pediatri konsültasyonu ile bireysel değerlendirilir; çoğu kılavuzda lityum sırasında emzirme yakın izlem veya mama alternatifi tartışılır).', levelOfEvidence: 'Kanıt Düzeyi I–II' }
+      { category: 'Biyolojik / Diğer', recommendation: 'PSİKİYATRİK ACİLDİR: Genellikle yatış (mümkünse anne-bebek ünitesi veya bebeğin güvenli refakat gözetimi), organik tetkik (TSH, hemogram, elektrolit, gerekirse kraniyal MRG) ve yüksek riskte/ilaç yanıtı yetersizse EKT son derece hızlı ve etkilidir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (CANMAT / NICE CG192 / Maudsley)' },
+      { category: 'Farmakoterapi', recommendation: 'Antipsikotikler (olanzapin, risperidon, ketiapin, haloperidol) ve duygudurum stabilizasyonu (lityum — emzirme kararı lityum düzeyi/pediatri konsültasyonu ile bireysel değerlendirilir; çoğu kılavuzda lityum sırasında emzirme yakın izlem veya mama alternatifi tartışılır).', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
     ],
     clinicalPearls: [
       'Bipolar I bozukluğu olan kadınlarda postpartum psikoz ve nüks riski son derece yüksektir; doğum öncesi gebelikte koruyucu profilaksi planlaması hayat kurtarıcıdır.',
@@ -396,8 +396,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Anti-NMDA Reseptör Ensefaliti', distinguishingFeatures: 'Genç hastalarda yeni başlayan psikoz + katatoni + diskinezi/otonomik dengesizlikte otoimmün ensefalit mutlaka dışlanmalıdır.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'LORAZEPAM TESTİ VE TEDAVİSİ: IV/IM/PO lorazepam (1–2 mg test dozu; yanıt varsa günde bölünmüş 6–12 mg ve üstü titre edilebilir) vakaların büyük çoğunluğunda dramatiktir! Antipsikotikler (özellikle güçlü D2 blokörleri) katatoni çözülmeden başlanırsa tabloyu MALİGN KATATONİ/NMS’e çevirebilir!', levelOfEvidence: 'Kanıt Düzeyi I (BAP Catatonia Guidelines 2023 / Maudsley)' },
-      { category: 'Biyolojik / Diğer', recommendation: 'ELEKTROKONVÜLZİF TERAPİ (EKT): Benzodiazepine yanıtsız tüm katatonilerde ve MALİGN KATATONİDE hayat kurtarıcı birinci basamak kesin tedavidir; DVT/pulmoner emboli profilaksisi ve sıvı-beslenme desteği eşzamanlı yürütülür.', levelOfEvidence: 'Kanıt Düzeyi I' }
+      { category: 'Farmakoterapi', recommendation: 'LORAZEPAM TESTİ VE TEDAVİSİ: IV/IM/PO lorazepam (1–2 mg test dozu; yanıt varsa günde bölünmüş 6–12 mg ve üstü titre edilebilir) vakaların büyük çoğunluğunda dramatiktir! Antipsikotikler (özellikle güçlü D2 blokörleri) katatoni çözülmeden başlanırsa tabloyu MALİGN KATATONİ/NMS’e çevirebilir!', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (BAP Catatonia Guidelines 2023 / Maudsley)' },
+      { category: 'Biyolojik / Diğer', recommendation: 'ELEKTROKONVÜLZİF TERAPİ (EKT): Benzodiazepine yanıtsız tüm katatonilerde ve MALİGN KATATONİDE yüksek etkinlikli temel birinci sıra tedavidir; DVT/pulmoner emboli profilaksisi ve sıvı-beslenme desteği eşzamanlı yürütülür.', levelOfEvidence: 'BAP Catatonia Guidelines 2023' }
     ],
     clinicalPearls: [
       'Katatoninin en sık nedeni şizofreni DEĞİL, duygudurum bozukluklarıdır (özellikle ağır depresyon ve bipolar mani/karma dönem)!',
@@ -427,8 +427,8 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Postpartum OKB (İntruzif Zarar Verme Düşünceleri) vs Postpartum Psikoz', distinguishingFeatures: 'Postpartum OKB’de anne bebeğe zarar verme düşüncesinden dehşete kapılır ve kaçınır (ego-distonik, içgörü sağlam); psikozda ise sanrısal gereklilik/içgörü kaybı vardır.' }
     ],
     firstLineTreatments: [
-      { category: 'Psikoterapi', recommendation: 'Hafif-orta olgularda BDT ve Kişilerarası İlişkiler Terapisi (IPT) 1. basamaktır.', levelOfEvidence: 'Kanıt Düzeyi I (NICE CG192 / ACOG 2023)' },
-      { category: 'Farmakoterapi', recommendation: 'Orta-şiddetli veya psikoterapiye yanıtsız perinatal depresyonda risk-yarar tartışmasıyla SSRI (sertralin, laktasyonda en düşük süt geçiş verilerinden biri olarak sıklıkla tercih edilir; essitalopram/sitalopram da değerlendirilir; paroksetin gebelikte görece daha kaçınılır). Bireysel emzirme ve tedavisiz depresyonun fetüs/bebek riskleri birlikte tartılır.', levelOfEvidence: 'Kanıt Düzeyi I (ACOG Clinical Practice Guideline No. 5, 2023 / LactMed)' }
+      { category: 'Psikoterapi', recommendation: 'Hafif-orta olgularda BDT ve Kişilerarası İlişkiler Terapisi (IPT) 1. basamaktır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (NICE CG192 / ACOG 2023)' },
+      { category: 'Farmakoterapi', recommendation: 'Orta-şiddetli veya psikoterapiye yanıtsız perinatal depresyonda risk-yarar tartışmasıyla SSRI (sertralin, laktasyonda en düşük süt geçiş verilerinden biri olarak sıklıkla tercih edilir; essitalopram/sitalopram da değerlendirilir; paroksetin gebelikte görece daha kaçınılır). Bireysel emzirme ve tedavisiz depresyonun fetüs/bebek riskleri birlikte tartılır.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (ACOG Clinical Practice Guideline No. 5, 2023 / LactMed)' }
     ],
     clinicalPearls: [
       'Edinburgh Doğum Sonrası Depresyon Ölçeği (EPDS) hem gebelikte hem doğum sonrasında tarama için valide edilmiştir (Türkçe versiyonu mevcuttur).',

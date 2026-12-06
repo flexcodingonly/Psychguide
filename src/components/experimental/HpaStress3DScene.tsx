@@ -13,6 +13,7 @@ import {
   NarrationStep,
   SharedSceneSettings
 } from './ExperimentalHud';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type HpaScenario = 'acute' | 'chronic' | 'ptsd' | 'recovery';
 
@@ -77,10 +78,75 @@ const NARRATION_STEPS: NarrationStep[] = [
   }
 ];
 
+const EN_HPA_SCENARIOS: Record<
+  HpaScenario,
+  { label: string; defaultStress: number; defaultFeedback: number; note: string }
+> = {
+  acute: {
+    label: 'Acute Stress Response',
+    defaultStress: 72,
+    defaultFeedback: 88,
+    note: 'Under brief threat, CRH → ACTH → Cortisol surges rapidly, after which healthy hippocampal negative feedback shuts down the cascade.'
+  },
+  chronic: {
+    label: 'Chronic Stress & Depression',
+    defaultStress: 88,
+    defaultFeedback: 32,
+    note: 'Sustained cortisol exposure desensitizes glucocorticoid receptors (GR), impairing the negative feedback brake.'
+  },
+  ptsd: {
+    label: 'PTSD (Hypersensitive Brake)',
+    defaultStress: 60,
+    defaultFeedback: 100,
+    note: 'In PTSD, pituitary GR receptors are hypersensitive; despite high CRH drive, basal cortisol can remain low.'
+  },
+  recovery: {
+    label: 'Treatment & Recovery',
+    defaultStress: 28,
+    defaultFeedback: 92,
+    note: 'With SSRIs and stress regulation, hippocampal BDNF increases and the negative feedback arch restores equilibrium.'
+  }
+};
+
+const EN_NARRATION_STEPS: NarrationStep[] = [
+  {
+    id: 'acute',
+    title: '1. Hypothalamic Alarm: CRH Release',
+    subtitle: 'PVN Nucleus → Anterior Pituitary Signaling',
+    body: 'When the amygdala sends a threat signal, the hypothalamic paraventricular nucleus secretes CRH to initiate the cascade.',
+    clinicalNote: 'Acutely, this energy mobilization is adaptive for survival.'
+  },
+  {
+    id: 'pituitary',
+    title: '2. Pituitary → Adrenal Cortex (ACTH → Cortisol)',
+    subtitle: 'Systemic Stress Hormone Surge',
+    body: 'ACTH entering the bloodstream stimulates the adrenal cortex to synthesize and release cortisol.',
+    clinicalNote: 'Short-term cortisol sharpens attention, whereas chronic elevation drives metabolic and cognitive strain.'
+  },
+  {
+    id: 'chronic',
+    title: '3. Chronic Stress & Feedback Breakdown',
+    subtitle: 'Allostatic Load & Hippocampal Suppression',
+    body: 'Weeks of elevated cortisol remodel hippocampal dendrites and weaken the feedback loop meant to halt excess secretion.',
+    clinicalNote: 'A substantial subgroup of major depression cases (especially severe or melancholic) show HPA dysregulation and blunted feedback (not a diagnostic test).'
+  },
+  {
+    id: 'recovery',
+    title: '4. Restoring Negative Feedback',
+    subtitle: 'BDNF, Psychotherapy & Neuroendocrine Balance',
+    body: 'As stress load falls and GR sensitivity recovers, the return arch reopens to stabilize CRH signaling.',
+    clinicalNote: 'Use the "Stress Load" and "Feedback" sliders below to test the axis balance live.'
+  }
+];
+
 const _camGoal = new THREE.Vector3(0, 4.4, 13.5);
 const _targetGoal = new THREE.Vector3(0, 1.4, 0);
 
 export const HpaStress3DScene: React.FC = () => {
+  const { isEn } = useLanguage();
+  const hpaScenarios = isEn ? EN_HPA_SCENARIOS : HPA_SCENARIOS;
+  const narrationSteps = isEn ? EN_NARRATION_STEPS : NARRATION_STEPS;
+
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
 
@@ -191,7 +257,12 @@ export const HpaStress3DScene: React.FC = () => {
     const hypo = createCompositeNodeGroup({ colorHex: 0x1b2a41, ringColorHex: 0x8ea2b8, radius: 0.65, isHub: true });
     hypo.group.position.set(0, 3.8, 0);
     scene.add(hypo.group);
-    const hypoLbl = createNodeLabelSprite('Hipotalamus', 'CRH Salgısı', renderer, { scale: 0.012 });
+    const hypoLbl = createNodeLabelSprite(
+      isEn ? 'Hypothalamus' : 'Hipotalamus',
+      isEn ? 'CRH Release' : 'CRH Salgısı',
+      renderer,
+      { scale: 0.012 }
+    );
     hypoLbl.position.set(1.4, 0.3, 0);
     hypo.group.add(hypoLbl);
     labels.push(hypoLbl);
@@ -199,7 +270,12 @@ export const HpaStress3DScene: React.FC = () => {
     const pit = createCompositeNodeGroup({ colorHex: 0x2c4a6b, ringColorHex: 0xaab7c4, radius: 0.54 });
     pit.group.position.set(0, 1.6, 0);
     scene.add(pit.group);
-    const pitLbl = createNodeLabelSprite('Ön Hipofiz', 'ACTH Sinyali', renderer, { scale: 0.012 });
+    const pitLbl = createNodeLabelSprite(
+      isEn ? 'Anterior Pituitary' : 'Ön Hipofiz',
+      isEn ? 'ACTH Signal' : 'ACTH Sinyali',
+      renderer,
+      { scale: 0.012 }
+    );
     pitLbl.position.set(1.4, 0.25, 0);
     pit.group.add(pitLbl);
     labels.push(pitLbl);
@@ -207,7 +283,12 @@ export const HpaStress3DScene: React.FC = () => {
     const adrenal = createCompositeNodeGroup({ colorHex: 0x8c2d29, ringColorHex: 0xd99b9b, radius: 0.68, isHub: true });
     adrenal.group.position.set(0, -0.7, 0);
     scene.add(adrenal.group);
-    const adrLbl = createNodeLabelSprite('Adrenal Korteks', 'Kortizol Üretimi', renderer, { scale: 0.012 });
+    const adrLbl = createNodeLabelSprite(
+      isEn ? 'Adrenal Cortex' : 'Adrenal Korteks',
+      isEn ? 'Cortisol Output' : 'Kortizol Üretimi',
+      renderer,
+      { scale: 0.012 }
+    );
     adrLbl.position.set(1.5, 0.25, 0);
     adrenal.group.add(adrLbl);
     labels.push(adrLbl);
@@ -237,7 +318,12 @@ export const HpaStress3DScene: React.FC = () => {
     const feedbackTube = new THREE.Mesh(new THREE.TubeGeometry(feedbackCurve, 36, 0.085, 10, false), feedbackMat);
     scene.add(feedbackTube);
 
-    const fbLbl = createNodeLabelSprite('Negatif Geri Bildirim', 'Hipokampal Fren', renderer, { scale: 0.0115 });
+    const fbLbl = createNodeLabelSprite(
+      isEn ? 'Negative Feedback' : 'Negatif Geri Bildirim',
+      isEn ? 'Hippocampal Brake' : 'Hipokampal Fren',
+      renderer,
+      { scale: 0.0115 }
+    );
     fbLbl.position.set(-3.9, 1.75, 0.2);
     labels.push(fbLbl);
     scene.add(fbLbl);
@@ -361,28 +447,34 @@ export const HpaStress3DScene: React.FC = () => {
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       dispose();
     };
-  }, []);
+  }, [isEn]);
 
   return webglError ? (
     <div className="p-8 bg-white border border-[#D5DEE7] rounded-2xl text-center space-y-2">
       <ShieldAlert className="w-8 h-8 text-[#1B2A41] mx-auto" />
-      <p className="text-sm text-[#4E616E]">3D HPA Stres Ekseni sahnesi başlatılamadı (WebGL desteği gerekiyor).</p>
+      <p className="text-sm text-[#4E616E]">
+        {isEn
+          ? '3D HPA Stress Axis scene could not be initialized (WebGL support required).'
+          : '3D HPA Stres Ekseni sahnesi başlatılamadı (WebGL desteği gerekiyor).'}
+      </p>
     </div>
   ) : (
     <div className="relative w-full h-[600px] sm:h-[660px] rounded-2xl border border-[#D5DEE7] bg-[#F0F3F7] overflow-hidden select-none">
       <div ref={mountRef} className="w-full h-full" />
 
       <ExperimentalHud
-        steps={NARRATION_STEPS}
+        steps={narrationSteps}
         activeStepIndex={activeStepIndex}
         onSelectStep={handleSelectStep}
         autoTour={autoTour}
         onToggleAutoTour={() => setAutoTour((v) => !v)}
         selectedInspection={{
-          eyebrow: `Simüle Kavramsal Model · Stres Yükü: %${stressLoad} · Geri Bildirim: %${feedbackSensitivity}`,
-          title: HPA_SCENARIOS[scenario].label,
-          description: HPA_SCENARIOS[scenario].note,
-          highlightNote: NARRATION_STEPS[activeStepIndex].clinicalNote
+          eyebrow: isEn
+            ? `Simulated Conceptual Model · Stress Load: ${stressLoad}% · Feedback: ${feedbackSensitivity}%`
+            : `Simüle Kavramsal Model · Stres Yükü: %${stressLoad} · Geri Bildirim: %${feedbackSensitivity}`,
+          title: hpaScenarios[scenario].label,
+          description: hpaScenarios[scenario].note,
+          highlightNote: narrationSteps[activeStepIndex].clinicalNote
         }}
         settings={settings}
         onUpdateSettings={(patch) => setSettings((s) => ({ ...s, ...patch }))}
@@ -398,14 +490,14 @@ export const HpaStress3DScene: React.FC = () => {
         parameterControls={
           <>
             <div className="flex items-center gap-1 bg-[#F7F8F6] p-1 rounded-lg border border-[#D5DEE7] overflow-x-auto max-w-full">
-              {(Object.keys(HPA_SCENARIOS) as HpaScenario[]).map((key) => (
+              {(Object.keys(hpaScenarios) as HpaScenario[]).map((key) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => {
                     setScenario(key);
-                    setStressLoad(HPA_SCENARIOS[key].defaultStress);
-                    setFeedbackSensitivity(HPA_SCENARIOS[key].defaultFeedback);
+                    setStressLoad(hpaScenarios[key].defaultStress);
+                    setFeedbackSensitivity(hpaScenarios[key].defaultFeedback);
                   }}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                     scenario === key
@@ -413,7 +505,7 @@ export const HpaStress3DScene: React.FC = () => {
                       : 'text-[#4E616E] hover:text-[#0F1C2E]'
                   }`}
                 >
-                  {HPA_SCENARIOS[key].label}
+                  {hpaScenarios[key].label}
                 </button>
               ))}
             </div>
@@ -421,7 +513,7 @@ export const HpaStress3DScene: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Stres Yükü (%{stressLoad})
+                  {isEn ? `Stress Load (${stressLoad}%)` : `Stres Yükü (%${stressLoad})`}
                 </span>
                 <input
                   type="range"
@@ -434,7 +526,7 @@ export const HpaStress3DScene: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                  Geri Bildirim (%{feedbackSensitivity})
+                  {isEn ? `Feedback (${feedbackSensitivity}%)` : `Geri Bildirim (%${feedbackSensitivity})`}
                 </span>
                 <input
                   type="range"
@@ -451,7 +543,7 @@ export const HpaStress3DScene: React.FC = () => {
         extraVisualControls={
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-              Katman Ayrışımı ({tierSpread}%)
+              {isEn ? `Tier Separation (${tierSpread}%)` : `Katman Ayrışımı (${tierSpread}%)`}
             </span>
             <input
               type="range"

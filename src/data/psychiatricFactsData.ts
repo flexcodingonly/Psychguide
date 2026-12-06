@@ -35,13 +35,13 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   },
   {
     id: 3,
-    title: 'Tedavi Başarısı ve Remisyon Oranı: %80+',
-    fact: 'American Psychiatric Association (APA) verilerine göre, kılavuzlara uygun kanıta dayalı medikal ve psikoterapötik tedavi alan majör depresyon hastalarının %80 ila %90\'ı tedaviye belirgin yanıt verir.',
+    title: 'Klinik Yanıt ve Tam İyileşme (Remisyon) Hedefi',
+    fact: 'American Psychiatric Association (APA) ve güncel kılavuz verilerine göre, uygun farmakoterapi ve kanıta dayalı psikoterapi alan majör depresyon hastalarının büyük çoğunluğunda klinik belirtilerde belirgin azalma (yanıt) sağlanır; tam belirti düzelmesi (remisyon) ise basamaklı tedavi takibiyle hedeflenir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Guideline for the Treatment of Patients With Major Depressive Disorder',
     category: 'Depresyon',
-    implication: 'Umutsuzluk hissi hastalığın bir semptomudur; doğru tedaviyle tam iyileşme (remisyon) oranı tıbbın en yüksek alanlarındandır.'
+    implication: 'Umutsuzluk hissi hastalığın bir semptomudur; ilk adımda yeterli yanıt alınamadığında doz optimizasyonu veya farklı seçeneklerle iyileşme şansı sürer.'
   },
   {
     id: 4,
@@ -127,13 +127,13 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   },
   {
     id: 12,
-    title: 'Lityum: İntiharı Bağımsız Azaltan Temel Ajan',
-    fact: 'Lityum, yalnızca maniyi ve depresyonu dengelemekle kalmaz; psikiyatride intihar davranışını ve mortaliteyi bağımsız olarak azaltmada en güçlü kanıt düzeyine sahip moleküllerden biridir.',
+    title: 'Lityum ve İntihar Riskinin Azaltılması Üzerine Kanıtlar',
+    fact: 'Lityum, yalnızca mani ve depresyon döngülerini dengelemekle kalmaz; çok sayıda gözlemsel çalışma ve bazı meta-analizlerde duygudurum bozukluklarında intihar davranışı ve mortalite riskinde azalma ile ilişkilendirilmiştir. Bununla birlikte son yıllardaki randomize kontrollü çalışmalar ve güncel meta-analizler etki büyüklüğü ile kanıt kesinliği konusunda değişkenlik bildirmektedir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Practice Guideline for the Treatment of Patients With Bipolar Disorder',
     category: 'Bipolar',
-    implication: 'Lityum, bipolar bozukluğun uzun vadeli koruyucu tedavisinde uluslararası temel standartlardandır.'
+    implication: 'Lityum, bipolar bozukluğun uzun vadeli koruyucu tedavisinde önemli seçeneklerden biridir; ancak akut intihar krizinde tek başına güvenlik planı ve yakın klinik izlemin yerini almaz.'
   },
   {
     id: 13,
@@ -158,7 +158,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 15,
     title: 'Bipolar Bireyler Tam Üretken Yaşam Sürdürebilir',
-    fact: 'Düzenli koruyucu tedavi alan bipolar bireylerin %75\'inden fazlası mesleki, akademik ve ailevi yaşamlarını tam işlevsellikle sürdürmektedir.',
+    fact: 'Düzenli koruyucu tedaviye uyum sağlayan ve kapsamlı psikososyal destek alan bipolar bireylerin önemli bir çoğunluğu (seçilmiş izlem kohortlarında %75 dolayında veya üzerinde) mesleki, akademik ve ailevi yaşamlarını yüksek işlevsellikle sürdürebilmektedir.',
     org: 'WHO',
     orgName: 'Dünya Sağlık Örgütü',
     sourceDoc: 'WHO mhGAP Intervention Guide',
@@ -179,13 +179,13 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   // 17-24: ANKSİYETE, PANİK & OKB
   {
     id: 17,
-    title: 'Tanılı Panik Atak Kalbi Durdurmaz, Felç Yapmaz',
-    fact: 'Tanısı konulmuş panik atak anındaki çarpıntı ve hava açlığı, sempatik sinir sisteminin "savaş ya da kaç" mekanizmasının yanlış alarmıdır ve doğrudan kalp durmasına yol açmaz. İlk kez gelişen, göğüs ağrısı veya bayılmanın eşlik ettiği durumlarda organik/kardiyak dışlama şarttır.',
+    title: 'Panik Atak Sempatik Alarm Yanıtıdır; Yeni Belirtilerde Tıbbi Dışlama Şarttır',
+    fact: 'Tanısı hekimce konulmuş panik atak anındaki çarpıntı ve hava açlığı, sempatik sinir sisteminin "savaş ya da kaç" mekanizmasının yanlış alarmıdır ve doğrudan kalp durmasına yol açmaz. İlk kez gelişen, göğüs ağrısı, nefes darlığı veya bayılmanın eşlik ettiği durumlarda kardiyak ve organik nedenlerin dışlanması için acil tıbbi değerlendirme şarttır.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Patient Guidance on Panic Disorder & Agoraphobia',
     category: 'Anksiyete & Panik',
-    implication: 'Tıbbi olarak değerlendirilmiş panik atakta biyolojik alarm dakikalar içinde tepe noktasına ulaşıp kendiliğinden yatışır.'
+    implication: 'Tıbbi nedenler dışlanmış panik atakta sempatik alarm yanıtı genellikle dakikalar içinde tepe noktasına ulaşıp yatışır.'
   },
   {
     id: 18,
@@ -262,7 +262,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 25,
     title: 'Şizofreni "Çift Kişilik" Demek Değildir',
-    fact: 'Şizofreni toplumdaki en yaygın yanlış inancın aksine kesinlikle "çift kişilik" veya "bölünmüş kişilik" değildir. Düşünce, algı ve gerçekliği test etme yetisinin etkilendiği biyolojik bir beyin hastalığıdır.',
+    fact: 'Şizofreni toplumdaki yaygın yanlış inancın aksine "çift kişilik" veya "bölünmüş kişilik" değildir. Düşünce, algı ve gerçekliği test etme yetisinin etkilendiği çok faktörlü bir nörogelişimsel ve biyopsikososyal bozukluktur.',
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD Şizofreni Bilgilendirme ve Ayrımcılıkla Mücadele Dosyası',
@@ -291,7 +291,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   },
   {
     id: 28,
-    title: 'Dirençli Şizofrenide Altın Standart: Klozapin',
+    title: 'Dirençli Şizofrenide Birinci Sıra Kanıta Dayalı Seçenek: Klozapin',
     fact: 'İki farklı antipsikotik ilaca yeterli yanıt vermeyen dirençli tablolarda Klozapin, semptomları yatıştırmada, intiharı önlemede ve hastaneye yatışları düşürmede uluslararası kılavuzlarda en güçlü kanıt düzeyine sahip seçenektir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
@@ -323,8 +323,8 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   // 31-38: İLAÇLAR & TEDAVİ GERÇEKLERİ
   {
     id: 31,
-    title: 'Antidepresanlar Bağımlılık Yapıcı Değildir',
-    fact: 'Türkiye Psikiyatri Derneği ve uluslararası kılavuzlara göre: Hekim kontrolünde kullanılan antidepresanlar madde arama davranışı, haz verici etki veya kimyasal tolerans yaratmaz. Aniden kesildiğinde görülen geçici rahatsızlıklar bağımlılık değil, reseptör düzeyindeki "kesilme (discontinuation) sendromu"dur.',
+    title: 'Antidepresanlar Tipik Bağımlılık Örüntüsü Oluşturmaz',
+    fact: 'Türkiye Psikiyatri Derneği ve uluslararası kılavuzlara göre: Hekim kontrolünde kullanılan antidepresanlar madde arama davranışı, öfori veya doz artırma zorlantısıyla seyreden tipik bağımlılık örüntüsü oluşturmaz. Aniden kesildiğinde görülebilen geçici rahatsızlıklar fizyolojik adaptasyona bağlı "kesilme (discontinuation) sendromu"dur.',
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD Psikiyatri İlaçları Hakkında Bilgilendirme Metni',
@@ -334,14 +334,14 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   },
   {
     id: 32,
-    title: 'İlaçlar Kişiliği Değiştirmez, Hastalığı Onarır',
-    fact: 'Psikiyatrik ilaçlar bireyin benliğini, karakterini veya yaratıcılığını yok etmez; hastalığın yarattığı biyokimyasal baskıyı kaldırarak kişinin kendi öz potansiyeline dönmesini sağlar.',
+    title: 'Psikiyatrik Tedaviler Semptomları ve İşlevselliği İyileştirmeyi Amaçlar',
+    fact: 'Psikiyatrik ilaçlar kişinin karakterini silmeyi hedeflemez; belirtileri hafifletip günlük işlevselliğe dönüşü destekler. Bununla birlikte tedavi sürecinde duygusal tepkilerde (küntleşme gibi) veya bilişsel deneyimlerde geçici değişimler yaşanabilir ve bunlar hekimle doz/ajan uyarlaması yapılarak yönetilir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Healthy Minds Consumer Insights',
     sourceUrl: 'https://www.psychiatry.org/patients-families',
     category: 'İlaçlar & Tedavi',
-    implication: 'Tedavi sizi başkası yapmaz; hastalığın elinizden aldığı neşenizi ve üretkenliğinizi size geri kazandırır.'
+    implication: 'Tedavi sürecinde yaşadığınız her duygusal veya bedensel değişimi hekiminizle paylaşmanız en uygun dengeyi kurmayı sağlar.'
   },
   {
     id: 33,
@@ -374,17 +374,17 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
     sourceDoc: 'TPD Elektrokonvülsif Tedavi (EKT) Uygulama Rehberi',
     sourceUrl: 'https://psikiyatri.org.tr',
     category: 'İlaçlar & Tedavi',
-    implication: 'Özellikle ağır intihar riski, katatoni ve gebelikte bebeğe ilaç geçişini önlemede hayat kurtarıcı bir altın standarttır.'
+    implication: 'Özellikle ağır intihar riski, katatoni ve seçilmiş gebelik olgularında hızlı yanıt sağlayan hayat kurtarıcı bir tedavi seçeneğidir.'
   },
   {
     id: 36,
-    title: 'Psikoterapi Beyin Yapısını Fiziksel Olarak Değiştirir',
-    fact: 'Fonksiyonel beyin MR çalışmaları, başarılı bir psikoterapi sürecinin (BDT) prefrontal korteks ve amigdala arasındaki nöral bağlantıları tıpkı farmakoterapi gibi fiziksel olarak değiştirdiğini kanıtlamıştır.',
+    title: 'Psikoterapi Nöral Devre İşleyişindeki Değişimlerle İlişkilidir',
+    fact: 'Fonksiyonel beyin görüntüleme çalışmalarında, başarılı bir BDT psikoterapi sürecinin prefrontal korteks ve amigdala arasındaki işlevsel bağlantısallık değişimleriyle ilişkili olduğu gözlenmiştir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'American Journal of Psychiatry - Neurobiology of Psychotherapy',
     category: 'İlaçlar & Tedavi',
-    implication: 'Terapi sadece "konuşmak" değildir; beynin nöroplastisitesini aktive eden bilimsel bir tedavidir.'
+    implication: 'Kanıta dayalı psikoterapi yalnızca sohbet değil; bilişsel ve duygusal düzenlemeyi güçlendiren yapılandırılmış bir klinik müdahaledir.'
   },
   {
     id: 37,
@@ -421,12 +421,12 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 40,
     title: 'Alkol Yoksunluğu Ölümcül Olabilen Tıbbi Acildir',
-    fact: 'Kronik alkol kullanımının aniden kesilmesi, Delirium Tremens ve yoksunluk nöbetlerine yol açarak yoğun bakım ihtiyacı doğurabilir. TPD kılavuzlarına göre alkol bırakma işlemi mutlaka hekim kontrolünde yapılmalıdır.',
+    fact: 'Kronik alkol kullanımının aniden kesilmesi, Delirium Tremens ve yoksunluk nöbetlerine yol açarak yoğun bakım ihtiyacı doğurabilir. TPD kılavuzlarına göre alkol bırakma işlemi tıbbi riskler nedeniyle hekim gözetiminde planlanmalıdır.',
     org: 'TPD',
     orgName: 'Türkiye Psikiyatri Derneği',
     sourceDoc: 'TPD Alkol Kullanım Bozuklukları Tedavi Kılavuzu',
     category: 'Bağımlılık',
-    implication: 'Ağır alkol kullanıcıları "kendi kendime bugün bıraktım" dememeli; tıbbi detoks protokolü almalıdır.'
+    implication: 'Ağır alkol kullanıcıları kendi başına aniden bırakmak yerine tıbbi detoks değerlendirmesi almalıdır.'
   },
   {
     id: 41,
@@ -436,7 +436,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
     orgName: 'American Psychiatric Association & ASAM',
     sourceDoc: 'APA Task Force & 2025 ASAM Joint Benzodiazepine Tapering Guideline',
     category: 'Bağımlılık',
-    implication: 'Sakinleştirici ilaçlar asla aniden kesilmemeli, hekimle planlanarak basamak basamak azaltılmalıdır.'
+    implication: 'Sakinleştirici ilaçlar aniden kesilmemeli, hekimle planlanarak basamak basamak azaltılmalıdır.'
   },
   {
     id: 42,
@@ -492,8 +492,8 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   },
   {
     id: 47,
-    title: 'İntihar Girişiminde Bulunanların %90\'ı Sonradan Yaşamı Seçer',
-    fact: 'Uzun dönemli takip çalışmaları, bir intihar krizinden sağ kurtulan bireylerin %90\'ından fazlasının daha sonra hayatını intihar nedeniyle kaybetmediğini ve iyileştiğini göstermektedir.',
+    title: 'İntihar Krizinden Sağ Kurtulanların Büyük Çoğunluğu Sonradan Yaşamı Seçer',
+    fact: 'Uzun dönemli izlem kohortlarında (ör. Owens ve ark. uzun süreli takip verileri), ciddi bir intihar krizinden sağ kurtularak destek alan bireylerin büyük çoğunluğunun uzun dönemde intihar nedeniyle hayatını kaybetmediği ve iyileşebildiği bildirilmiştir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'American Journal of Psychiatry Longitudinal Suicide Studies',

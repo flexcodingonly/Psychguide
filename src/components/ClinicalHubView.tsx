@@ -15,6 +15,8 @@ import {
   Compass
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getClinicalSectionMeta } from '../i18n/uiStrings';
 import heroClinicalBooks from '../assets/images/hero_clinical_books_1794669479336.jpg';
 
 interface ClinicalHubViewProps {
@@ -26,6 +28,8 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
   onNavigatePortal,
   onOpenClinicalTool
 }) => {
+  const { lang, isEn } = useLanguage();
+
   const openTool = (toolId: string) => {
     if (onOpenClinicalTool) {
       onOpenClinicalTool(toolId);
@@ -35,14 +39,26 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
   };
 
   const modules: { id: NavSection; title: string; icon: React.ReactNode }[] = [
-    { id: 'tables', title: '1. Klinik Araçlar & Hesaplayıcılar', icon: <Calculator className="w-4 h-4" /> },
-    { id: 'assessment', title: '2. Değerlendirme & MSE', icon: <ClipboardCheck className="w-4 h-4" /> },
-    { id: 'scales', title: '3. Klinik Ölçekler', icon: <Activity className="w-4 h-4" /> },
-    { id: 'disorders', title: '4. Tanılar (DSM-5-TR / ICD-11)', icon: <BookOpen className="w-4 h-4" /> },
-    { id: 'treatments', title: '5. Tedaviler & İlaçlar', icon: <Pill className="w-4 h-4" /> },
-    { id: 'emergency', title: '6. Acil Psikiyatri', icon: <Flame className="w-4 h-4" /> },
-    { id: 'special_areas', title: '7. Özel Alanlar & CLP', icon: <Layers className="w-4 h-4" /> },
-    { id: 'references', title: '8. Uluslararası Kılavuzlar', icon: <Compass className="w-4 h-4" /> }
+    { id: 'tables', title: `1. ${getClinicalSectionMeta(lang, 'tables').short}`, icon: <Calculator className="w-4 h-4" /> },
+    { id: 'assessment', title: `2. ${getClinicalSectionMeta(lang, 'assessment').short}`, icon: <ClipboardCheck className="w-4 h-4" /> },
+    { id: 'scales', title: `3. ${getClinicalSectionMeta(lang, 'scales').short}`, icon: <Activity className="w-4 h-4" /> },
+    {
+      id: 'disorders',
+      title: isEn ? '4. Disorders (DSM-5-TR / ICD-11)' : '4. Tanılar (DSM-5-TR / ICD-11)',
+      icon: <BookOpen className="w-4 h-4" />
+    },
+    { id: 'treatments', title: `5. ${getClinicalSectionMeta(lang, 'treatments').short}`, icon: <Pill className="w-4 h-4" /> },
+    { id: 'emergency', title: `6. ${getClinicalSectionMeta(lang, 'emergency').short}`, icon: <Flame className="w-4 h-4" /> },
+    {
+      id: 'special_areas',
+      title: isEn ? '7. Special Areas & CLP' : '7. Özel Alanlar & CLP',
+      icon: <Layers className="w-4 h-4" />
+    },
+    {
+      id: 'references',
+      title: isEn ? '8. International Guidelines' : '8. Uluslararası Kılavuzlar',
+      icon: <Compass className="w-4 h-4" />
+    }
   ];
 
   return (
@@ -55,7 +71,11 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
         >
           <img
             src={heroClinicalBooks}
-            alt="Psikiyatri ve psikofarmakoloji başvuru kitapları"
+            alt={
+              isEn
+                ? 'Psychiatry and psychopharmacology clinical reference library'
+                : 'Psikiyatri ve psikofarmakoloji başvuru kitapları'
+            }
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center opacity-90"
           />
@@ -66,16 +86,20 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           <div className="flex items-center gap-2.5">
             <span className="w-5 h-px bg-[#1B2A41]" />
             <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#1B2A41]">
-              PROFESYONELLER İÇİN
+              {isEn ? 'FOR CLINICIANS' : 'PROFESYONELLER İÇİN'}
             </span>
           </div>
 
           <h1 className="font-serif font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.15] text-[#0F1C2E]">
-            Psikiyatri pratiğiniz için güncel, güvenilir ve uygulanabilir klinik destek
+            {isEn
+              ? 'Current, reliable, and actionable clinical support for psychiatric practice'
+              : 'Psikiyatri pratiğiniz için güncel, güvenilir ve uygulanabilir klinik destek'}
           </h1>
 
           <p className="text-sm sm:text-base text-[#3B4E5C] leading-relaxed max-w-xl">
-            Klinik karar süreçlerinizi destekleyen hesaplayıcılar, tedavi rehberleri, ilaç güvenliği araçları ve temel kaynaklar tek bir çatı altında.
+            {isEn
+              ? 'Evidence-based calculators, treatment guides, medication safety matrices, and core diagnostic references integrated into one workspace.'
+              : 'Klinik karar süreçlerinizi destekleyen hesaplayıcılar, tedavi rehberleri, ilaç güvenliği araçları ve temel kaynaklar tek bir çatı altında.'}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -84,7 +108,7 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               onClick={() => onNavigatePortal('professional', 'tables')}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-sm font-medium rounded-xl transition-colors cursor-pointer"
             >
-              <span>Klinik Araçlara Git</span>
+              <span>{isEn ? 'Go to Clinical Tools' : 'Klinik Araçlara Git'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -93,26 +117,28 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               onClick={() => onNavigatePortal('professional', 'references')}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-sm font-medium rounded-xl transition-colors cursor-pointer"
             >
-              <span>Rehberleri İncele</span>
+              <span>{isEn ? 'Browse Guidelines' : 'Rehberleri İncele'}</span>
               <ArrowRight className="w-4 h-4 text-[#1B2A41]" />
             </button>
           </div>
         </div>
       </section>
 
-      {/* 2. THREE PILLAR CARDS (Editorial numbering, clean white/cool surface, zero icon boxes) */}
+      {/* 2. THREE PILLAR CARDS */}
       <section className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#D5DEE7] bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
-        {/* Pillar 1: Klinik Hesaplayıcılar */}
+        {/* Pillar 1: Clinical Calculators */}
         <article className="p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div className="space-y-2.5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              01 · Hesaplama
+              {isEn ? '01 · Calculation' : '01 · Hesaplama'}
             </span>
             <h2 className="font-serif font-semibold text-xl sm:text-[22px] text-[#0F1C2E]">
-              Klinik Hesaplayıcılar
+              {isEn ? 'Clinical Calculators' : 'Klinik Hesaplayıcılar'}
             </h2>
             <p className="text-sm text-[#3B4E5C] leading-relaxed">
-              Güncel kılavuzlara dayalı, psikiyatri pratiğinde sık kullanılan klinik hesaplamalar. Doz ayarı, risk değerlendirmesi ve izlem süreçlerinde pratik destek.
+              {isEn
+                ? 'Guideline-aligned point-of-care calculators supporting dosing adjustments, cardiac/renal risk checks, and follow-up.'
+                : 'Güncel kılavuzlara dayalı, psikiyatri pratiğinde sık kullanılan klinik hesaplamalar. Doz ayarı, risk değerlendirmesi ve izlem süreçlerinde pratik destek.'}
             </p>
           </div>
           <div className="pt-2 border-t border-[#D5DEE7]/80">
@@ -121,23 +147,25 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               onClick={() => onNavigatePortal('professional', 'tables')}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
-              <span>Hesaplayıcıları İncele</span>
+              <span>{isEn ? 'Open Calculators' : 'Hesaplayıcıları İncele'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </article>
 
-        {/* Pillar 2: Tedavi Rehberleri */}
+        {/* Pillar 2: Treatment Guidelines */}
         <article className="bg-[#E9EEF3]/50 p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div className="space-y-2.5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              02 · Kılavuzlar
+              {isEn ? '02 · Guidelines' : '02 · Kılavuzlar'}
             </span>
             <h2 className="font-serif font-semibold text-xl sm:text-[22px] text-[#0F1C2E]">
-              Tedavi Rehberleri
+              {isEn ? 'Treatment Guidelines' : 'Tedavi Rehberleri'}
             </h2>
             <p className="text-sm text-[#3B4E5C] leading-relaxed">
-              Sık görülen ruhsal bozukluklarda kanıta dayalı güncel tedavi yaklaşımları, ilaç seçimleri, psikoterapiler ve izlem önerileri.
+              {isEn
+                ? 'Evidence-based pharmacotherapy choices, structured psychotherapies, and monitoring pathways across major mental disorders.'
+                : 'Sık görülen ruhsal bozukluklarda kanıta dayalı güncel tedavi yaklaşımları, ilaç seçimleri, psikoterapiler ve izlem önerileri.'}
             </p>
           </div>
           <div className="pt-2 border-t border-[#D5DEE7]">
@@ -146,23 +174,25 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               onClick={() => onNavigatePortal('professional', 'treatments')}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
-              <span>Tedavi Rehberlerine Git</span>
+              <span>{isEn ? 'Open Treatment Guides' : 'Tedavi Rehberlerine Git'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </article>
 
-        {/* Pillar 3: İlaç Güvenliği */}
+        {/* Pillar 3: Medication Safety */}
         <article className="p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div className="space-y-2.5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              03 · Güvenlilik
+              {isEn ? '03 · Safety' : '03 · Güvenlilik'}
             </span>
             <h2 className="font-serif font-semibold text-xl sm:text-[22px] text-[#0F1C2E]">
-              İlaç Güvenliği
+              {isEn ? 'Medication Safety' : 'İlaç Güvenliği'}
             </h2>
             <p className="text-sm text-[#3B4E5C] leading-relaxed">
-              Psikotrop ilaçlarda etkileşimler, kardiyak QTc riskleri, böbrek/karaciğer işlevine göre doz ayarları ve güvenlik protokolleri.
+              {isEn
+                ? 'CYP450 drug-drug interactions, cardiac QTc prolongation profiles, hepatic/renal adjustments, and safety monitoring.'
+                : 'Psikotrop ilaçlarda etkileşimler, kardiyak QTc riskleri, böbrek/karaciğer işlevine göre doz ayarları ve güvenlik protokolleri.'}
             </p>
           </div>
           <div className="pt-2 border-t border-[#D5DEE7]/80">
@@ -171,7 +201,7 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               onClick={() => openTool('interactions')}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
-              <span>İlaç Güvenliği Araçlarını Aç</span>
+              <span>{isEn ? 'Open Safety Tools' : 'İlaç Güvenliği Araçlarını Aç'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -182,14 +212,14 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-4 border-b border-[#D5DEE7] pb-3">
           <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
-            ÖNE ÇIKAN KLİNİK ARAÇLAR
+            {isEn ? 'FEATURED CLINICAL TOOLS' : 'ÖNE ÇIKAN KLİNİK ARAÇLAR'}
           </span>
           <button
             type="button"
             onClick={() => onNavigatePortal('professional', 'tables')}
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
           >
-            <span>Tüm Araçları Gör</span>
+            <span>{isEn ? 'View All Tools' : 'Tüm Araçları Gör'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -202,8 +232,12 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           >
             <HeartPulse className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
             <div>
-              <div className="text-sm font-medium text-[#0F1C2E]">QTc Hesaplayıcı</div>
-              <div className="text-xs text-[#566A77] mt-0.5">İlaç güvenliği ve risk değerlendirmesi</div>
+              <div className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'QTc Calculator' : 'QTc Hesaplayıcı'}
+              </div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn ? 'Cardiac medication risk check' : 'İlaç güvenliği ve risk değerlendirmesi'}
+              </div>
             </div>
           </button>
 
@@ -214,8 +248,12 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           >
             <Dna className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
             <div>
-              <div className="text-sm font-medium text-[#0F1C2E]">CYP Etkileşimleri</div>
-              <div className="text-xs text-[#566A77] mt-0.5">İlaç-ilaç etkileşimleri kontrolü</div>
+              <div className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'CYP Interactions' : 'CYP Etkileşimleri'}
+              </div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn ? 'Drug-drug interaction matrix' : 'İlaç-ilaç etkileşimleri kontrolü'}
+              </div>
             </div>
           </button>
 
@@ -226,8 +264,12 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           >
             <Droplets className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
             <div>
-              <div className="text-sm font-medium text-[#0F1C2E]">CrCl (Kreatinin Klerensi)</div>
-              <div className="text-xs text-[#566A77] mt-0.5">Böbrek fonksiyonu ve doz ayarı</div>
+              <div className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'CrCl (Creatinine Clearance)' : 'CrCl (Kreatinin Klerensi)'}
+              </div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn ? 'Renal function & dosing' : 'Böbrek fonksiyonu ve doz ayarı'}
+              </div>
             </div>
           </button>
 
@@ -238,8 +280,12 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           >
             <Brain className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
             <div>
-              <div className="text-sm font-medium text-[#0F1C2E]">Psikoterapi</div>
-              <div className="text-xs text-[#566A77] mt-0.5">Etkili psikoterapi yaklaşımları ve alanları</div>
+              <div className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'Psychotherapy' : 'Psikoterapi'}
+              </div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn ? 'Evidence-based therapy approaches' : 'Etkili psikoterapi yaklaşımları ve alanları'}
+              </div>
             </div>
           </button>
 
@@ -251,7 +297,9 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
             <Layers className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
             <div>
               <div className="text-sm font-medium text-[#0F1C2E]">DSM-5-TR / ICD-11</div>
-              <div className="text-xs text-[#566A77] mt-0.5">Tanı ölçütleri, kodlar ve klinik notlar</div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn ? 'Diagnostic criteria, codes & clinical notes' : 'Tanı ölçütleri, kodlar ve klinik notlar'}
+              </div>
             </div>
           </button>
         </div>
@@ -261,9 +309,11 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
       <section className="space-y-4">
         <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2.5">
           <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-            Klinik Bölümler Dizini
+            {isEn ? 'Clinical Modules Directory' : 'Klinik Bölümler Dizini'}
           </h2>
-          <span className="text-xs text-[#566A77] tabular-nums">8 Ana Modül</span>
+          <span className="text-xs text-[#566A77] tabular-nums">
+            {isEn ? '8 Core Modules' : '8 Ana Modül'}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -288,9 +338,13 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
 
       {/* 5. CLINICAL ADVISORY NOTE */}
       <section className="bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl px-5 sm:px-6 py-3.5 text-xs sm:text-sm text-[#4a2b2a] flex items-center gap-3">
-        <span className="font-semibold text-[#8c2d29] shrink-0">Klinik Uyarı:</span>
+        <span className="font-semibold text-[#8c2d29] shrink-0">
+          {isEn ? 'Clinical Advisory:' : 'Klinik Uyarı:'}
+        </span>
         <span>
-          Bu sayfadaki araçlar ve bilgiler klinik değerlendirmeye destek amacı taşır; hekim muayenesi ve bireysel tedavi kararının yerini tutmaz.
+          {isEn
+            ? 'Tools and references on this portal support clinical assessment; they do not substitute for direct physician examination and individualized prescribing decisions.'
+            : 'Bu sayfadaki araçlar ve bilgiler klinik değerlendirmeye destek amacı taşır; hekim muayenesi ve bireysel tedavi kararının yerini tutmaz.'}
         </span>
       </section>
     </div>

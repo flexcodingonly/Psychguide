@@ -1,31 +1,44 @@
 // src/utils/navigation.ts
-import { NavSection, UserPortalMode } from '../types';
-import { 
-  RouteState, 
-  getRoutePath, 
-  resolveRouteFromPath, 
+import { AppLanguage } from '../types';
+import {
+  RouteState,
+  getRoutePath,
+  resolveRouteFromPath,
   getSeoMetadataForRoute,
-  PRODUCTION_DOMAIN 
+  PRODUCTION_DOMAIN
 } from './seoConfig';
 
 export type { RouteState };
 export { getRoutePath, resolveRouteFromPath, getSeoMetadataForRoute, PRODUCTION_DOMAIN };
 
+function upsertMetaTag(attrName: 'name' | 'property', attrValue: string, content: string): void {
+  let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function upsertLinkTag(rel: string, href: string, hreflang?: string): void {
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]:not([hreflang])`;
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    if (hreflang) {
+      el.setAttribute('hreflang', hreflang);
+    }
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 /**
  * Parse route state from window.location.pathname or hash
- * Examples:
- *   /bireysel
- *   /bireysel/hastaliklar
- *   /bireysel/yaklasimlar-ve-bilgiler
- *   /klinik/tanilar/mdd
- *   /klinik/olcekler/phq9
- *   /klinik/tedaviler/sertraline
- *   /klinik/tablolar
- *   /psikodinamik/makale/1
- *
- * Backward-compatible hash examples:
- *   #/bireysel
- *   #/klinik/disorders/mdd
  */
 export function parseRouteFromUrl(): RouteState | null {
   try {
@@ -37,13 +50,17 @@ export function parseRouteFromUrl(): RouteState | null {
     // 1. Check if an old hash exists (backward compatibility)
     if (hash && hash.length > 1) {
       const parsedFromHash = resolveRouteFromPath(hash);
-      // Cleanly migrate user's URL from hash to clean path without reload
-      const cleanPath = getRoutePath(parsedFromHash.portal, parsedFromHash.section, parsedFromHash.targetId);
+      const cleanPath = getRoutePath(
+        parsedFromHash.portal,
+        parsedFromHash.section,
+        parsedFromHash.targetId,
+        parsedFromHash.lang || 'tr'
+      );
       window.history.replaceState(null, '', cleanPath);
       return parsedFromHash;
     }
 
-    // 2. Parse clean HTML5 pathname
+    // 2. Parse clean HTML5 pathname (including /en and /en/...)
     if (pathname && pathname !== '/') {
       return resolveRouteFromPath(pathname);
     }
@@ -61,7 +78,12 @@ export function updateRouteUrl(route: RouteState, replace: boolean = false): voi
   try {
     if (typeof window === 'undefined') return;
 
-    const newPath = getRoutePath(route.portal, route.section, route.targetId);
+    const newPath = getRoutePath(
+      route.portal,
+      route.section,
+      route.targetId,
+      route.lang || 'tr'
+    );
     const currentPath = window.location.pathname;
 
     if (currentPath !== newPath) {
@@ -79,17 +101,17 @@ export function updateRouteUrl(route: RouteState, replace: boolean = false): voi
 /**
  * Update document title dynamically based on active state
  */
-export function syncDocumentTitle(title: string): void {
+export function syncDocumentTitle(title: string, lang: AppLanguage = 'tr'): void {
   try {
     if (typeof document === 'undefined') return;
-    document.title = `${title} | PSİKİYATRİ`;
+    document.title = `${title} | ${lang === 'en' ? 'PSYCHIATRY' : 'PSİKİYATRİ'}`;
   } catch {
     // ignore
   }
 }
 
 /**
- * Update complete SEO metadata (title, description, canonical link, OpenGraph, Twitter)
+ * Update complete SEO metadata (html[lang], title, description, robots, canonical, hreflang alternates, OpenGraph, Twitter)
  */
 export function syncSeoMetadata(route: RouteState, customTitle?: string, customDesc?: string): void {
   try {
@@ -99,52 +121,43 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     const title = customTitle || seo.title;
     const description = customDesc || seo.description;
     const canonicalUrl = seo.canonicalUrl;
+    const origin = window.location.origin.replace(/\/+$/, '');
+    const ogImageUrl = `${origin}/og-cover.jpg`;
+
+    // 0. Document lang attribute
+    document.documentElement.lang = seo.lang;
 
     // 1. Document Title
     document.title = title;
 
-    // 2. Meta Description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute('content', description);
+    // 2. Meta Description & Robots
+    upsertMetaTag('name', 'description', description);
+    upsertMetaTag(
+      'name',
+      'robots',
+      seo.is404 ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+    );
 
-    // 3. Canonical URL
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', canonicalUrl);
+    // 3. Canonical URL & Bilingual hreflang Alternates
+    upsertLinkTag('canonical', canonicalUrl);
+    upsertLinkTag('alternate', seo.alternateUrls.tr, 'tr');
+    upsertLinkTag('alternate', seo.alternateUrls.en, 'en');
+    upsertLinkTag('alternate', seo.alternateUrls.xDefault, 'x-default');
 
     // 4. OpenGraph Tags
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', description);
-
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-
-    const origin = window.location.origin.replace(/\/+$/, '');
-    const ogImageUrl = `${origin}/og-cover.jpg`;
-    const ogImage = document.querySelector('meta[property="og:image"]');
-    if (ogImage) ogImage.setAttribute('content', ogImageUrl);
+    upsertMetaTag('property', 'og:type', seo.ogType);
+    upsertMetaTag('property', 'og:site_name', seo.siteName);
+    upsertMetaTag('property', 'og:locale', seo.ogLocale);
+    upsertMetaTag('property', 'og:locale:alternate', seo.lang === 'en' ? 'tr_TR' : 'en_US');
+    upsertMetaTag('property', 'og:title', title);
+    upsertMetaTag('property', 'og:description', description);
+    upsertMetaTag('property', 'og:url', canonicalUrl);
+    upsertMetaTag('property', 'og:image', ogImageUrl);
 
     // 5. Twitter Card Tags
-    const twTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twTitle) twTitle.setAttribute('content', title);
-
-    const twDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twDesc) twDesc.setAttribute('content', description);
-
-    const twImage = document.querySelector('meta[name="twitter:image"]');
-    if (twImage) twImage.setAttribute('content', ogImageUrl);
+    upsertMetaTag('name', 'twitter:title', title);
+    upsertMetaTag('name', 'twitter:description', description);
+    upsertMetaTag('name', 'twitter:image', ogImageUrl);
   } catch {
     // ignore
   }

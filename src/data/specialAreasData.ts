@@ -152,7 +152,7 @@ export const SPECIAL_AREAS_DATA: SpecialAreaSubtopic[] = [
     category: 'Gebelik ve Emzirme',
     summary: 'Gebelikte psikotrop kullanımı, organogenez dönemi riskleri, teratojenite, neonatal adaptasyon sendromu, emzirme güvenliği ve postpartum psikoz acili.',
     corePrinciples: [
-      'Tedavi edilmemiş maternal psikiyatrik hastalık (depresyon, mani, psikoz) fetal gelişim ve anne sağlığı üzerinde ilaç tedavisinden daha büyük risk taşır.',
+      'Risk-fayda dengesi altta yatan hastalığın şiddetine, ilacın farmakolojik profiline ve gebelik dönemine göre bireysel olarak değerlendirilir; tedavi edilmemiş hastalığın her durumda ilaç tedavisinden daha riskli olduğu genellenmemelidir.',
       'Monoterapi ve en düşük etkili doz esastır; çoklu ilaç kombinasyonlarından kaçınılmalıdır.',
       'Valproat gebelikte KESİNLİKLE KONTRENDİKEDİR (nöral tüp defekti ve IQ kaybı).'
     ],
@@ -170,7 +170,7 @@ export const SPECIAL_AREAS_DATA: SpecialAreaSubtopic[] = [
       {
         label: 'Emzirme Dönemi Güvenliği',
         description: 'Anne sütüne geçen rölatif bebek dozu (RID - Relative Infant Dose) ve ilaç-özgü NIH LactMed güvenliği.',
-        recommendation: 'RID < %10 genel bir referans eşiği olmakla birlikte her ilaç tekil değerlendirilir (ör. lamotrijinde RID >%10 çıkabildiği için bebek yakından izlenmelidir). SERTRALİN emzirmede en çok veri birikimi olan tercihlerdendir. KLOZAPİN agranülositoz riski nedeniyle emzirmede kontrendikedir; LİTYUM bebekte renal/tiroid riskleri nedeniyle genel olarak önerilmez veya yalnızca çok sıkı pediatrik ve serum düzey takibiyle uzman eşliğinde değerlendirilir.'
+        recommendation: 'RID < %10 genel bir referans eşiği olmakla birlikte RID tek başına emzirme güvenliğini belirlemez; bebek kliniği, farmakokinetik ve NIH LactMed verileri birlikte değerlendirilir (ör. lamotrijinde RID >%10 çıkabildiği için bebek yakından izlenmelidir). SERTRALİN emzirmede en çok veri birikimi olan tercihlerdendir. KLOZAPİN agranülositoz riski nedeniyle emzirmede kontrendikedir; LİTYUM bebekte renal/tiroid riskleri nedeniyle genel olarak önerilmez veya yalnızca çok sıkı pediatrik ve serum düzey takibiyle uzman eşliğinde değerlendirilir.'
       },
       {
         label: 'Postpartum Psikoz (Tıbbi Acil)',
@@ -190,7 +190,7 @@ export const SPECIAL_AREAS_DATA: SpecialAreaSubtopic[] = [
     category: 'Uyku Bozuklukları',
     summary: 'Kronik insomni tanı ve tedavisi, BDT-I (İnsomni Bilişsel Davranışçı Terapisi), hipnotik ilaçların rasyonel kullanımı ve huzursuz bacaklar sendromu.',
     corePrinciples: [
-      'Kronik insomnide birinci basamak ALTIN STANDART tedavi BDT-I\'dir (CBT-I); ilaçlar yalnızca kısa süreli tamamlayıcı destek olmalıdır.',
+      'Kronik insomnide birinci basamak kanıta dayalı standart tedavi BDT-I\'dir (CBT-I); ilaçlar yalnızca kısa süreli tamamlayıcı destek olmalıdır.',
       'Uyku hijyeni tek başına yeterli bir tedavi değildir; uyku kısıtlaması (bipolar bozukluk, nöbet öyküsü, tedavi edilmemiş uyku apnesi veya düşme riskinde modifiye edilerek) ve stimulus kontrolü gereklidir.',
       'Sedatif benzodiazepinler ve Z-ilaçlar tolerans, rebound insomni, düşme ve bilişsel risk taşır.'
     ],
@@ -203,7 +203,7 @@ export const SPECIAL_AREAS_DATA: SpecialAreaSubtopic[] = [
       {
         label: 'Huzursuz Bacaklar Sendromu (RLS / Willis-Ekbom)',
         description: 'İstirahatle artan, hareketle azalan bacaklarda karşı konulmaz hareket ettirme isteği.',
-        recommendation: 'Serum Ferritin ve Transferrin Satürasyonu kontrolü (Ferritin ≤75-100 mcg/L veya TSAT <%20 ise demir replasmanı temeldir). Güncel AASM/IRLSSG kılavuzuna göre farmakoterapide birinci basamak: Alfa-2-delta ligandları (Gabapentin veya Pregabalin). Dopamin agonistleri augmentasyon (semptomların şiddetlenmesi ve erkene kayması) riski nedeniyle artık standart ilk basamakta önerilmemektedir.'
+        recommendation: 'Serum Ferritin ve Transferrin Satürasyonu kontrolü (Ferritin ≤75-100 mcg/L veya TSAT <%20 ise uygun demir preparatı [oral vs IV] ve uygulama yolu seçilerek demir replasmanı temeldir). Güncel AASM/IRLSSG kılavuzuna göre farmakoterapide birinci basamak: Alfa-2-delta ligandları (Gabapentin veya Pregabalin). Dopamin agonistleri augmentasyon (semptomların şiddetlenmesi ve erkene kayması) riski nedeniyle artık standart ilk basamakta önerilmemektedir.'
       },
       {
         label: 'REM Uykusu Davranış Bozukluğu (RBD)',
@@ -223,7 +223,7 @@ export const SPECIAL_AREAS_DATA: SpecialAreaSubtopic[] = [
     category: 'Nöropsikiyatri',
     summary: 'Frontal lob sendromları, İnme Sonrası Depresyon (PSD), Parkinson Hastalığı Psikozu, Temporal Lob Epilepsisi ve Normal Basınçlı Hidrosefali.',
     corePrinciples: [
-      'Geç yaşta (>40 yaş) ilk kez ortaya çıkan psikoz veya kişilik değişikliği aksi kanıtlanana kadar nörolojik/organik kökenlidir.',
+      'Geç yaşta (>40 yaş) ilk kez ortaya çıkan psikoz veya kişilik değişikliğinde sekonder tıbbi, nörolojik, metabolik, otoimmün ve ilaca bağlı nedenler kapsamlı biçimde araştırılmalıdır.',
       'Fokal nörolojik defisit, istemsiz hareketler ve kognitif disfonksiyon detaylı taranmalıdır.',
       'Nörodejeneratif hastalıklarda standart antipsikotik dozları tolere edilemez; minimal dozlar kullanılmalıdır.'
     ],

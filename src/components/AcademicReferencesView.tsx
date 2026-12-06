@@ -11,8 +11,19 @@ import { ACADEMIC_REFERENCES_DATA } from '../data/referencesData';
 import { AcademicReference } from '../types';
 import { OfficialGuidelinesMatrix } from './OfficialGuidelinesMatrix';
 import { copyToClipboard } from '../utils/clipboard';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const EN_REF_CATEGORIES: Record<string, string> = {
+  Hepsi: 'All',
+  'Klinik Psikofarmakoloji': 'Clinical Psychopharmacology',
+  'Kılavuz & Kanıta Dayalı Tedavi': 'Guidelines & Evidence-Based Care',
+  'Dönüm Noktası Klinik Çalışma': 'Landmark Clinical Trial',
+  'Tanısal Sınıflandırma': 'Diagnostic Classification',
+  'Psikodinamik & Psikoterapi': 'Psychodynamics & Psychotherapy'
+};
 
 export const AcademicReferencesView: React.FC = () => {
+  const { isEn } = useLanguage();
   const [viewMode, setViewMode] = useState<'guidelines_matrix' | 'textbooks'>('guidelines_matrix');
   const [categoryFilter, setCategoryFilter] = useState<string>('Hepsi');
   const [searchQuery, setSearchQuery] = useState('');
@@ -51,7 +62,7 @@ export const AcademicReferencesView: React.FC = () => {
           }`}
         >
           <Compass className="w-4 h-4 shrink-0" />
-          <span>1. Hangi Hastalık Hangi Kılavuz?</span>
+          <span>{isEn ? '1. Which Disorder, Which Guideline?' : '1. Hangi Hastalık Hangi Kılavuz?'}</span>
           <span className={`text-[11px] font-mono hidden sm:inline ${
             viewMode === 'guidelines_matrix' ? 'text-white/80' : 'text-[#566A77]'
           }`}>
@@ -69,7 +80,7 @@ export const AcademicReferencesView: React.FC = () => {
           }`}
         >
           <BookOpen className="w-4 h-4 shrink-0" />
-          <span>2. Temel Kaynakça &amp; Dönüm Noktası Çalışmalar</span>
+          <span>{isEn ? '2. Core Textbooks & Landmark Trials' : '2. Temel Kaynakça & Dönüm Noktası Çalışmalar'}</span>
           <span className={`text-[11px] font-mono hidden sm:inline ${
             viewMode === 'textbooks' ? 'text-white/80' : 'text-[#566A77]'
           }`}>
@@ -87,7 +98,12 @@ export const AcademicReferencesView: React.FC = () => {
       {viewMode === 'textbooks' && (
         <div className="space-y-6">
           <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-4 py-3 text-xs text-[#3B4E5C] leading-relaxed">
-            <strong className="text-[#0F1C2E]">Akademik Kaynak Doğrulama Notu:</strong> Listelenen ders kitapları, kılavuzlar ve dönüm noktası çalışmalar birincil literatür özetleridir. Klinik uygulamada en güncel sürüm ve ulusal ruhsat/KÜB koşulları hekim tarafından ayrıca kontrol edilmelidir.
+            <strong className="text-[#0F1C2E]">
+              {isEn ? 'Academic Source Verification Notice:' : 'Akademik Kaynak Doğrulama Notu:'}
+            </strong>{' '}
+            {isEn
+              ? 'Listed textbooks, guidelines, and landmark trials summarize primary psychiatric literature. In clinical care, always verify current editions and national prescribing regulations independently.'
+              : 'Listelenen ders kitapları, kılavuzlar ve dönüm noktası çalışmalar birincil literatür özetleridir. Klinik uygulamada en güncel sürüm ve ulusal ruhsat/KÜB koşulları hekim tarafından ayrıca kontrol edilmelidir.'}
           </div>
 
           {/* Filter and Search Bar */}
@@ -98,7 +114,7 @@ export const AcademicReferencesView: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Yazar, başlık veya çalışma ara (STAR*D, Maudsley)..."
+                placeholder={isEn ? 'Search author, title, or trial (STAR*D, Maudsley)...' : 'Yazar, başlık veya çalışma ara (STAR*D, Maudsley)...'}
                 className="w-full min-h-[40px] pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#687887] focus:outline-none focus:bg-white focus:border-[#1B2A41] transition-colors rounded-lg"
               />
             </div>
@@ -115,7 +131,7 @@ export const AcademicReferencesView: React.FC = () => {
                       : 'bg-[#F7F8F6] text-[#3B4E5C] font-medium hover:text-[#0F1C2E] hover:bg-[#E9EEF3] border-[#D5DEE7]'
                   }`}
                 >
-                  {cat}
+                  {isEn ? (EN_REF_CATEGORIES[cat] || cat) : cat}
                 </button>
               ))}
             </div>
@@ -134,7 +150,9 @@ export const AcademicReferencesView: React.FC = () => {
                       [{String(idx + 1).padStart(2, '0')}]
                     </span>
                     <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
-                    <span className="text-[#1B2A41] uppercase tracking-wider text-[11px]">{ref.category}</span>
+                    <span className="text-[#1B2A41] uppercase tracking-wider text-[11px]">
+                      {isEn ? (EN_REF_CATEGORIES[ref.category] || ref.category) : ref.category}
+                    </span>
                     <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
                     <span className="font-mono tabular-nums">{ref.year}</span>
                   </div>
@@ -155,7 +173,9 @@ export const AcademicReferencesView: React.FC = () => {
                 </p>
 
                 <div className="pt-2 text-xs sm:text-[13px] text-[#0F1C2E] leading-relaxed max-w-[68ch] border-l-2 border-[#D5DEE7] pl-3.5">
-                  <span className="font-medium text-[#1B2A41]">Klinik Uygulamadaki Yeri: </span>
+                  <span className="font-medium text-[#1B2A41]">
+                    {isEn ? 'Clinical Relevance: ' : 'Klinik Uygulamadaki Yeri: '}
+                  </span>
                   <span className="text-[#3B4E5C]">{ref.relevance}</span>
                 </div>
 
@@ -168,27 +188,31 @@ export const AcademicReferencesView: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Akademik Kaynağa Git</span>
+                      <span>{isEn ? 'Open Academic Source' : 'Akademik Kaynağa Git'}</span>
                     </a>
                   ) : (
-                    <span className="text-[#566A77] text-[11.5px]">Resmi Klinik Yayın</span>
+                    <span className="text-[#566A77] text-[11.5px]">
+                      {isEn ? 'Official Clinical Publication' : 'Resmi Klinik Yayın'}
+                    </span>
                   )}
 
                   <button
                     type="button"
                     onClick={() => handleCopyCitation(ref)}
                     className="min-h-[36px] flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] text-[11.5px] font-medium rounded-lg transition-colors cursor-pointer"
-                    title="Alıntıyı Kopyala"
+                    title={isEn ? 'Copy Citation' : 'Alıntıyı Kopyala'}
                   >
                     {copiedId === ref.id ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
-                        <span className="text-[#1B2A41] font-semibold">Kopyalandı</span>
+                        <span className="text-[#1B2A41] font-semibold">
+                          {isEn ? 'Copied' : 'Kopyalandı'}
+                        </span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5 text-[#566A77]" />
-                        <span>Atfı Kopyala</span>
+                        <span>{isEn ? 'Copy Citation' : 'Atfı Kopyala'}</span>
                       </>
                     )}
                   </button>

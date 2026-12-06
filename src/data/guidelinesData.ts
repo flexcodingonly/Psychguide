@@ -161,7 +161,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Duygudurum Bozuklukları',
     sourceReference: 'CANMAT / ISBD Guidelines & Maudsley / APA Kılavuzu',
     lastUpdated: '2024 Güncellemesi',
-    executiveSummary: 'Bipolar bozuklukta monoterapi antidepresan kullanımı kesinlikle kontrendikedir (hızlı döngülülük ve manik kayma riski). Akut manide birinci basamak Lityum, Divalproeks veya Atipik Antipsikotiklerdir. Uzun dönem idame tedavisinde Lityum intihar önleyici ve nöroprotektif etkisiyle altın standarttır.',
+    executiveSummary: 'Bipolar I bozuklukta antidepresan monoterapisi manik kayma ve hızlı döngülülük riski nedeniyle kontrendikedir / önerilmez; Bipolar II depresyonunda ise kılavuz yaklaşımları farklılaşabilmekle birlikte yakın klinik izlem ve dikkat gerekir. Akut manide birinci basamak Lityum, Valproat veya Atipik Antipsikotiklerdir. Uzun dönem idamede Lityum temel standart seçeneklerden biridir; intihar riskini azaltmaya yönelik kanıtlar gözlemsel çalışmalarda güçlü olmakla birlikte RKÇ ve meta-analizlerde değişkenlik göstermektedir.',
     diagnosticWorkup: [
       'Serum Lityum Düzeyi (Lityum başlanacaksa başlangıç Kreatinin, GFR, TSH, Kalsiyum, EKG ve Gebelik Testi)',
       'Valproat başlanacaksa: Karaciğer Enzimleri (AST, ALT), Tam Kan Sayımı (Trombosit sayımı) ve Gebelik Testi',
@@ -186,7 +186,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Lityum Karbonat',
             classType: 'Klasik Duygudurum Dengeleyici',
             dosageGuide: 'Başlangıç 600-900 mg/gün; Akut manide hedef serum düzeyi: 0.8 - 1.2 mEq/L',
-            clinicalNote: 'Öforik klasik manide, ailede lityum yanıtı olanlarda ve intihar riskinde en üstün seçenektir.'
+            clinicalNote: 'Öforik klasik manide, ailede lityum yanıtı olanlarda ve uzun dönem profilakside en güçlü kanıt birikimine sahip seçeneklerden biridir.'
           },
           {
             name: 'Sodyum Valproat / Divalproeks',
@@ -301,7 +301,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
       'Tedavi edilmemiş psikoz süresi (DUP - Duration of Untreated Psychosis) ne kadar kısa olursa prognoz ve beyin gri cevher kaybı o kadar az olur.',
       'İlk atakta hastalar antipsikotiklerin hem tedavi edici etkilerine hem de ekstrapiramidal yan etkilerine (akut distoni, akatizi) çok daha hassastır; bu nedenle düşük doz başlanmalıdır.',
       'Antipsikotik polifarmasisinden (aynı anda iki antipsikotik verme) kaçınılmalı, monoterapi hedeflenmelidir (Klozapin direnci veya LAI çapraz geçiş durumları hariç).',
-      'Tedaviye direnç geliştiğinde (2 farklı antipsikotiğin 6 haftalık başarısızlığı) tek kanıtlanmış çözüm KLOZAPİN’dir.'
+      'Tedaviye direnç geliştiğinde (2 farklı antipsikotiğin uygun doz ve sürede başarısızlığı) en güçlü kanıta sahip birinci sıra direnç tedavisi KLOZAPİN’dir.'
     ],
     algorithmSteps: [
       {
@@ -485,7 +485,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     specialPopulations: [
       {
         population: 'Yaşlı Hastalar',
-        recommendation: 'Benzodiazepinler deliryum, sedasyon ve kalça kırığı riskini 3 kat artırır! Kesinlikle kaçınılmalı veya çok düşük doz kısa etkili (Lorazepam) tercih edilmelidir.'
+        recommendation: 'Benzodiazepinler deliryum, sedasyon ve düşme/kalça kırığı riskini belirgin artırır! Yaşlılarda rutin kullanımdan kaçınılmalı; çok nadir zorunlu akut endikasyonda yalnızca düşük doz kısa etkili seçenekler uzman gözetiminde değerlendirilmelidir.'
       }
     ],
     clinicalPearls: [
@@ -518,7 +518,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'Birinci Aşama: Sözel De-Eskalasyon ve Güvenlik',
         indication: 'Hafif-orta düzeyde huzursuzluk, ajitasyon başlangıcı',
         recommendation: 'Sakin tonlama, kişisel alan bırakma, tehditkar olmayan beden dili ve hastanın öfkesini doğrulama.',
-        evidenceGrade: 'Düzey 1 (Project BETA Altın Kuralı)',
+        evidenceGrade: 'Düzey 1 (Project BETA Birinci Basamak İlkesi)',
         options: [
           {
             name: 'Sözel İkna & Ortam Değişimi',
@@ -573,7 +573,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         options: [
           {
             name: 'Haloperidol 5 mg IM + Lorazepam 2 mg IM',
-            classType: 'Altın Standart Parenteral Protokol',
+            classType: 'Kanıta Dayalı Parenteral Protokol',
             dosageGuide: 'Ayrı enjektörlerde IM uygulanır (Gerekirse 30-60 dk sonra tekrarlanabilir, 24 saatte maks 20 mg Halo)',
             clinicalNote: 'Dünyada en yaygın test edilmiş acil kombinasyonudur. Akut distoni gelişirse Biperiden (Akineton) 5 mg IM hazır bulundurulmalıdır.'
           },
@@ -609,7 +609,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
       }
     ],
     clinicalPearls: [
-      'Ajite bir hastaya yaklaşırken asla odada kapı ile hasta arasına girmeyin; çıkış yolunu açık bırakın.',
+      'Ajite bir hastaya yaklaşırken odada kapı ile hasta arasına girmeyin; güvenli mesafeyi ve çıkış yolunu açık bırakın.',
       'Haloperidol IM sonrası gelişen boyunda kasılma, gözlerin yukarı kayması (okülojirik kriz) akut distonidir; hasta numara yapmıyordur. Tedavisi acil 1 ampul Biperiden (Akineton) IM veya IV yavaş enjeksiyondur.'
     ]
   },
@@ -693,7 +693,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
       }
     ],
     clinicalPearls: [
-      'Alkol yoksunluk nöbetleri genellikle son kadehten sonraki 12-48 saat içinde ortaya çıkar ve jeneralize tonik-kloniktir. Antiepileptik ilaçlar (Fenitoin vb.) bu nöbetleri önlemede etkisizdir; tek koruyucu Benzodiazepinlerdir!',
+      'Alkol yoksunluk nöbetleri genellikle son kadehten sonraki 12-48 saat içinde ortaya çıkar ve jeneralize tonik-kloniktir. Antiepileptik ilaçlar (Fenitoin vb.) bu nöbetleri önlemede etkisizdir; birincil koruyucu ajanlar Benzodiazepinlerdir.',
       'Delirium Tremens (DT) ise tipik olarak 48-96 saat sonra başlar; mikropsuz görsel halüsinasyonlar (böcekler, küçük hayvanlar - lilliputian halüsinasyonlar) ve ağır taşikardi/hipertermi ile seyreder.'
     ]
   }

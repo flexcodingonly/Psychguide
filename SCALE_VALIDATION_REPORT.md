@@ -1,6 +1,6 @@
 # Klinik Ölçek Doğrulama ve Lisans Denetim Raporu (`SCALE_VALIDATION_REPORT.md`)
 
-- **Denetim Tarihi:** 5 Aralık 2026
+- **Denetim Tarihi:** 6 Aralık 2026
 - **Kapsam:** `src/data/scalesData.ts` ve `src/data/scales/*.ts` altında tanımlı tüm **41 klinik ölçek**.
 - **Özet Dağılım:**
   - **Aktif Puanlamalı Ölçek (`active`):** **7 / 41** (`PHQ-9`, `GAD-7`, `EDSDÖ/EPDS`, `FNBT`, `ASRS-v1.1 Bölüm A`, `ACYÖ/ASEX`, `CGI`)

@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 
 import { PsychiatricFactsExplorer } from './PsychiatricFactsExplorer';
-import { updateRouteUrl, syncSeoMetadata, RouteState } from '../utils/navigation';
+import { updateRouteUrl, syncSeoMetadata, getRoutePath, RouteState } from '../utils/navigation';
 import { DisorderClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
 import {
   COMMON_SYMPTOMS_DATA,
@@ -37,6 +37,19 @@ import {
 } from '../data/commonSymptomsData';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { copyToClipboard } from '../utils/clipboard';
+import { useLanguage } from '../i18n/LanguageContext';
+import {
+  ENGLISH_AZ_CATEGORIES,
+  ENGLISH_ENTRY_TYPE_LABELS,
+  ENGLISH_DISORDER_GUIDES,
+  ENGLISH_THERAPY_CATEGORIES,
+  ENGLISH_THERAPIES_DATA,
+  ENGLISH_MYTH_CATEGORIES,
+  ENGLISH_MYTHS_DATA,
+  ENGLISH_MEDICATION_FAQS,
+  ENGLISH_DISORDER_NAMES,
+  getEnglishSymptomView
+} from '../i18n/enContentMap';
 
 interface PatientGuideViewProps {
   onSwitchToProfessional: () => void;
@@ -86,6 +99,15 @@ const AZ_LETTER_GROUPS: { id: string; label: string; chars: string[] }[] = [
   { id: 'V', label: 'V', chars: ['v'] },
   { id: 'Y', label: 'Y', chars: ['y'] },
   { id: 'Z', label: 'Z', chars: ['z'] }
+];
+
+const EN_LETTER_GROUPS: { id: string; label: string; chars: string[] }[] = [
+  { id: 'ALL', label: 'All', chars: [] },
+  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(ch => ({
+    id: ch,
+    label: ch,
+    chars: [ch.toLowerCase()]
+  }))
 ];
 
 function normalizeTrSearch(str: string): string {
@@ -198,7 +220,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     ],
     treatments: {
       therapy: 'Kanıta Dayalı Psikoterapiler: Bilişsel Davranışçı Terapi (BDT), Kişilerarası İlişkiler Terapisi (KİPT) ve Kabul ve Kararlılık Terapisi (ACT). Otomatik olumsuz düşünce kalıplarını, ruminasyonu ve sosyal geri çekilmeyi aşarak kalıcı baş etme becerileri kazandırır.',
-      meds: 'Antidepresan ve Biyolojik Tedaviler: Beyindeki sinaptik plastisiteyi (BDNF salınımı) ve nöral devre dengesini destekler. Bağımlılık yapmaz ve kişiliği değiştirmez. Hafif tablolarda terapi tek başına yeterli olabilirken; orta ve ağır depresyonda ilaç-terapi kombinasyonu, dirençli tablolarda ise güçlendirme (lityum vb.) veya nöromodülasyon (rTMS) uygulanır.',
+      meds: 'Antidepresan ve Biyolojik Tedaviler: Beyindeki sinaptik plastisiteyi (BDNF salınımı) ve nöral devre dengesini destekler. Tipik madde bağımlılığı örüntüsü oluşturmaz ve kişiliği değiştirmez; fizyolojik uyum nedeniyle hekim eşliğinde azaltılarak kesilir. Hafif tablolarda terapi tek başına yeterli olabilirken; orta ve ağır depresyonda ilaç-terapi kombinasyonu, dirençli tablolarda ise güçlendirme (lityum vb.) veya nöromodülasyon (rTMS) uygulanır.',
       lifestyle: 'Sirkadiyen uyku ritminin korunması, sabah doğal gün ışığı, haftalık düzenli aerobik yürüyüşler ve sosyal bağların sürdürülmesi iyileşmeyi hızlandırır.'
     },
     differentialDiagnosis: 'Bipolar Bozukluk Ayırıcı Tanısı: Geçmişinizde uyku ihtiyacınızın belirgin azalmasına rağmen kendinizi olağanüstü enerjik hissettiğiniz, aşırı neşeli veya öfkeli olduğunuz, normalden çok hızlı konuştuğunuz veya riskli kararlar aldığınız dönemler olduysa hekiminize mutlaka bildirin. Bipolar depresyonda tek başına antidepresan kullanımı mani atağını tetikleyebilir; bu durumlarda duygudurum dengeleyiciler tedavinin temel omurgasını oluşturur.',
@@ -225,7 +247,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       },
       {
         q: 'Antidepresanlar bağımlılık yapar mı?',
-        a: 'Hayır. Antidepresanlar kimyasal bağımlılık yapmaz ve tolerans geliştirmez. İlaç kesilirken hekim kontrolünde kademeli azaltım yapılması, vücudun uyum sağlaması açısından yeterlidir.'
+        a: 'Hayır. Antidepresanlar aşerme ve doz tırmandırma ile giden tipik madde bağımlılığı örüntüsü oluşturmaz. Ancak ilaç kesilirken fizyolojik adaptasyona bağlı kesilme belirtilerini önlemek için hekim kontrolünde kademeli azaltım yapılır.'
       },
       {
         q: 'İlaç tedavisi ne kadar sürer?',
@@ -266,7 +288,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     ],
     treatments: {
       therapy: 'Bilişsel Davranışçı Terapi: Zihnin ürettiği felaket senaryolarını rasyonel delillerle sınamayı, belirsizliğe tahammülü geliştirmeyi ve bedensel gerginliği yatıştıran teknikleri öğretir.',
-      meds: 'SSRI ve SNRI grubu ilaçlar: Sinir sisteminin aşırı uyarılmışlığını yatıştırır ve alarm eşiğini dengeler. Bağımlılık yapmaz.',
+      meds: 'SSRI ve SNRI grubu ilaçlar: Sinir sisteminin aşırı uyarılmışlığını yatıştırır ve alarm eşiğini dengeler. Tipik bağımlılık örüntüsü oluşturmaz; hekim kontrolünde azaltılarak kesilir.',
       lifestyle: 'Kafein tüketimini sınırlandırmak, diyafram nefesi egzersizleri ve düzenli fiziksel aktivite otonom sinir sistemini dengelemeye yardımcı olur.'
     },
     familyGuide: {
@@ -284,7 +306,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     faqs: [
       {
         q: 'Anksiyete kalp krizine ya da felce yol açar mı?',
-        a: 'Hayır. Anksiyete çarpıntı ve göğüs baskısı hissi oluştursa da kalbi durdurmaz ya da damar tıkanıklığı yapmaz.'
+        a: 'Daha önce tıbbi nedenleri dışlanmış anksiyete çarpıntısı sempatik alarm yanıtıdır; doğrudan kalp krizine ya da damar tıkanıklığına yol açmaz. Yeni veya atipik göğüs ağrısı, senkop ve nefes darlığında ise acil tıbbi değerlendirme gerekir.'
       },
       {
         q: 'Kaygıyla yaşamak bir kader midir?',
@@ -298,7 +320,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Panik Atak & Panik Bozukluk',
     shortTag: 'Panik Atak Nedir?',
     seoHeading: 'Panik Atak Nedir? Belirtileri ve Kalp Krizinden Farkı',
-    warmIntro: 'Panik atak anında beden dakikalar içinde en üst alarm seviyesine çıkar. Çarpıntı, göğüs baskısı ve nefes darlığı o kadar yoğundur ki kişi kalp krizi geçirdiğini ya da ölmek üzere olduğunu düşünebilir. Yaşanan deneyim son derece sarsıcıdır; ancak panik atak kalbi durdurmaz, felç yapmaz ve aklı kaybettirmez.',
+    warmIntro: 'Panik atak anında beden dakikalar içinde en üst alarm seviyesine çıkar. Çarpıntı, göğüs baskısı ve nefes darlığı o kadar yoğundur ki kişi kalp krizi geçirdiğini ya da ölmek üzere olduğunu düşünebilir. Yaşanan deneyim son derece sarsıcıdır; öncelikle kalp ve acil tıbbi nedenler dışlandığında, tanılı panik atak sempatik alarm yanıtıdır ve doğrudan kalp durması ya da felç oluşturmaz.',
     whatIs: 'Aniden başlayan ve genellikle 10 ila 20 dakika içinde doruğa ulaşıp yatışan yoğun bir korku nöbetidir. Acil servise başvurulduğunda yapılan EKG, kan tahlilleri ve tansiyon ölçümleri tamamen normal çıkar. Çünkü sorun kalbin yapısında değil, sinir sisteminin verdiği yanlış alarmdadır.',
     whatIsNot: 'Panik atak bir kalp krizi ya da delirme belirtisi değildir. Yangın olmadığı halde devreye giren hassas bir duman dedektörüne benzer.',
     symptomsEmotions: [
@@ -346,7 +368,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       },
       {
         q: 'Panik ataktan ölen kimse var mıdır?',
-        a: 'Daha önce tıbbi olarak değerlendirilmiş izole bir panik atak doğrudan kalbi durdurmaz; ancak ilk kez yaşanıyorsa ya da göğüs ağrısı, kola/çeneye yayılım, nefes darlığı veya bayılma eşlik ediyorsa kalp ve diğer acil tıbbi nedenleri dışlamak için mutlaka 112 veya acil servise başvurulmalıdır.'
+        a: 'Daha önce tıbbi olarak değerlendirilmiş izole bir panik atak doğrudan kalp durmasına yol açmaz; ancak ilk kez yaşanıyorsa ya da göğüs ağrısı, kola/çeneye yayılım, nefes darlığı veya bayılma eşlik ediyorsa kalp ve diğer acil tıbbi nedenleri dışlamak için 112 veya acil servise başvurulmalıdır.'
       }
     ]
   },
@@ -379,7 +401,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     treatments: {
       therapy: 'Psikoeğitim ve Sosyal Ritim Terapisi: Hastaya ve ailesine erken atak işaretlerini tanımayı ve düzenli uyku ritmini korumayı öğretir.',
       meds: 'Duygudurum Dengeleyiciler (Lityum vb.) ve yeni kuşak tedaviler: Atakları önlemenin ve dengede kalmanın temel dayanağıdır.',
-      lifestyle: 'En kritik kural: Her gün aynı saatte yatıp aynı saatte kalkmak; uyku düzenini kesinlikle bozmamak.'
+      lifestyle: 'En önemli adımlardan biri: Her gün benzer saatte yatıp uyanmaya çalışmak ve uyku düzenini korumak.'
     },
     familyGuide: {
       whatToSay: [
@@ -494,7 +516,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     faqs: [
       {
         q: 'DEHB ilaçları bağımlılık yapar mı?',
-        a: 'Uzman psikiyatrist takibinde uygun dozda kullanıldığında bağımlılık yapmaz; aksine tedavi edilmeyen DEHB\'nin yol açabileceği bağımlılık risklerini azaltır.'
+        a: 'Uyarıcı (stimülan) ilaçlar kontrollü reçeteli statüdedir ve hekim dışı yüksek doz/uygunsuz kullanımda kötüye kullanım ve bağımlılık potansiyeli taşır. Bununla birlikte hekim gözetiminde ve terapötik oral dozlarda düzenli kullanıldığında kötüye kullanım riski düşüktür; uzun vadeli çalışmalarda tedavi edilen DEHB\'de madde kullanım riskinin artmadığı gösterilmiştir.'
       }
     ]
   },
@@ -647,7 +669,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     faqs: [
       {
         q: 'Uyku ilaçları bağımlılık yapar mı?',
-        a: 'Kırmızı ve yeşil reçeteli bazı sedatifler kontrolsüz kullanıldığında bağımlılık riski taşır; ancak psikiyatri hekimlerinin uzun vadeli tedavilerde tercih ettiği düzenleyiciler bağımlılık yapmaz.'
+        a: 'Kırmızı ve yeşil reçeteli bazı sedatifler kontrolsüz kullanıldığında bağımlılık riski taşır; uzun vadeli düzenleyici seçenekler (ör. uygun endikasyonda melatonin/non-BZD ajanlar) ise tipik madde bağımlılığı örüntüsü oluşturmaz ve hekim planıyla yönetilir.'
       }
     ]
   },
@@ -1213,9 +1235,9 @@ export const THERAPIES_DATA: TherapyEntry[] = [
     name: 'Maruz Bırakma ve Tepki Önleme Terapisi',
     category: 'cbt',
     categoryLabel: 'Bilişsel & Davranışçı',
-    summary: 'Obsesif Kompulsif Bozuklukta (OKB) birinci basamak altın standart davranışçı yaklaşımdır. Kişi terapistle birlikte derecelendirilmiş bir korku hiyerarşisi oluşturur; takıntılı düşünceyle kontrollü yüzleşirken kompulsif ritüelleri (el yıkama, kontrol vb.) erteleyerek beynin anksiyeteye doğal alışmasını (habituasyon) sağlar.',
+    summary: 'Obsesif Kompulsif Bozuklukta (OKB) uluslararası kılavuzlarda birinci basamak önerilen kanıta dayalı davranışçı yaklaşımdır. Kişi terapistle birlikte derecelendirilmiş bir korku hiyerarşisi oluşturur; takıntılı düşünceyle kontrollü yüzleşirken kompulsif ritüelleri (el yıkama, kontrol vb.) erteleyerek engelleyici öğrenme ve anksiyetenin doğal düşüşünü (habituasyon) deneyimler.',
     bestFor: ['Obsesif Kompulsif Bozukluk (OKB)', 'Spesifik Fobiler', 'Hastalık Kaygısı'],
-    sessionInfo: '12 - 20 Seans • OKB\'de Kılavuz Onaylı Altın Standart'
+    sessionInfo: '12 - 20 Seans • OKB\'de Kılavuzlarda Birinci Sıra Öneri'
   },
   {
     id: 'ipt',
@@ -1233,7 +1255,7 @@ export const THERAPIES_DATA: TherapyEntry[] = [
     name: 'Çift ve Aile Terapisi',
     category: 'relational',
     categoryLabel: 'İlişki & Aile',
-    summary: 'Sorunları tek bir kişinin kusuru olarak değil, aile veya çift sistemi içindeki iletişim döngülerinin tıkanması olarak ele alır; karşılıklı anlayış ve duygusal bağı onarır.',
+    summary: 'Sorunları tek bir kişinin kusuru olarak değil, aile veya çift sistemi içindeki iletişim döngülerinin tıkanması olarak ele alır; karşılıklı anlayışı ve duygusal bağı güçlendirir.',
     bestFor: ['İletişim Kopuklukları', 'Güven ve Sadakatsizlik Krizleri', 'Boşanma Süreçleri', 'Aile Çatışmaları'],
     sessionInfo: '10 - 25 Seans • Çift veya Aile Katılımlı'
   },
@@ -1253,7 +1275,7 @@ export const THERAPIES_DATA: TherapyEntry[] = [
     name: 'Travma Odaklı Bilişsel Davranışçı Terapi',
     category: 'trauma',
     categoryLabel: 'Travma & Beden',
-    summary: 'Özellikle çocuk, ergen ve yetişkinlerde travmatik deneyimlerin (doğal afet, kaza, şiddet, kayıp) ardından gelişen TSSB ve travma belirtilerini hedefleyen; psiko-eğitim, duygu düzenleme, kademeli anlatı (trauma narrative) ve bilişsel işlemleme içeren kanıta dayalı altın standart protokoldür.',
+    summary: 'Özellikle çocuk, ergen ve yetişkinlerde travmatik deneyimlerin (doğal afet, kaza, şiddet, kayıp) ardından gelişen TSSB ve travma belirtilerini hedefleyen; psiko-eğitim, duygu düzenleme, kademeli anlatı (trauma narrative) ve bilişsel işlemleme içeren kanıta dayalı birinci sıra protokoldür.',
     bestFor: ['Çocuk ve Ergen Travmaları', 'Afet ve Kaza Sonrası TSSB', 'Komplike Yas ve Kayıp'],
     sessionInfo: '12 - 16 Seans • Yapılandırılmış Kılavuz Protokolü'
   },
@@ -1345,6 +1367,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   onNavigateHome,
   initialTarget
 }) => {
+  const { lang, isEn } = useLanguage();
+
   // 6 Main Tabs:
   // 1. disorders -> "Hastalıklar & Belirtiler"
   // 2. symptoms -> "Belirtiler & Psikiyatri A–Z"
@@ -1353,18 +1377,30 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   // 5. approaches_info -> "Doğru Bilinen Yanlışlar"
   // 6. emergencies -> "Acil Durumlar (112)"
   const getInitialTab = (target?: string): 'disorders' | 'symptoms' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies' => {
-    if (!target || target === 'hastaliklar' || target === 'disorders') return 'disorders';
-    if (target === 'belirtiler' || target === 'yaygin-sikayetler' || target.startsWith('belirtiler/')) return 'symptoms';
-    if (target === 'yaklasimlar-ve-bilgiler' || target === 'yaklasimlar_bilgiler' || target === 'dogrular-yanlislar') return 'approaches_info';
+    if (!target || target === 'hastaliklar' || target === 'disorders' || target === 'conditions') return 'disorders';
+    if (
+      target === 'belirtiler' ||
+      target === 'yaygin-sikayetler' ||
+      target === 'symptoms' ||
+      target.startsWith('belirtiler/') ||
+      target.startsWith('symptoms/')
+    ) return 'symptoms';
+    if (
+      target === 'yaklasimlar-ve-bilgiler' ||
+      target === 'yaklasimlar_bilgiler' ||
+      target === 'dogrular-yanlislar' ||
+      target === 'facts-myths'
+    ) return 'approaches_info';
     if (target === 'terapiler' || target === 'therapies') return 'therapies';
-    if (target === 'ilaclar-sss' || target === 'ilaclar_sss') return 'meds_faq';
-    if (target === 'acil-durumlar' || target === 'acil_durumlar') return 'emergencies';
+    if (target === 'ilaclar-sss' || target === 'ilaclar_sss' || target === 'medications-faq') return 'meds_faq';
+    if (target === 'acil-durumlar' || target === 'acil_durumlar' || target === 'emergency') return 'emergencies';
     return 'disorders';
   };
 
   const getInitialSymptomSlug = (target?: string): string => {
-    if (target && target.startsWith('belirtiler/')) {
-      const slug = target.slice('belirtiler/'.length).toLowerCase();
+    if (target && (target.startsWith('belirtiler/') || target.startsWith('symptoms/'))) {
+      const prefix = target.startsWith('belirtiler/') ? 'belirtiler/' : 'symptoms/';
+      const slug = target.slice(prefix.length).toLowerCase();
       if (COMMON_SYMPTOMS_DATA.some(s => s.slug === slug)) return slug;
     }
     return COMMON_SYMPTOMS_DATA[0].slug;
@@ -1427,9 +1463,20 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
   useEffect(() => {
     setActiveTab(getInitialTab(initialTarget));
-    if (initialTarget && (initialTarget === 'belirtiler' || initialTarget.startsWith('belirtiler/'))) {
+    if (
+      initialTarget &&
+      (initialTarget === 'belirtiler' ||
+        initialTarget === 'symptoms' ||
+        initialTarget.startsWith('belirtiler/') ||
+        initialTarget.startsWith('symptoms/'))
+    ) {
       setSelectedSymptomSlug(getInitialSymptomSlug(initialTarget));
-    } else if (initialTarget && initialTarget !== 'hastaliklar' && initialTarget !== 'disorders') {
+    } else if (
+      initialTarget &&
+      initialTarget !== 'hastaliklar' &&
+      initialTarget !== 'disorders' &&
+      initialTarget !== 'conditions'
+    ) {
       setSelectedDisorder(getInitialDisorderKey(initialTarget));
     }
   }, [initialTarget]);
@@ -1438,13 +1485,13 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     setActiveTab(tab);
     let target = 'hastaliklar';
     if (tab === 'disorders') target = selectedDisorder;
-    else if (tab === 'symptoms') target = `belirtiler/${selectedSymptomSlug}`;
-    else if (tab === 'approaches_info') target = 'yaklasimlar-ve-bilgiler';
-    else if (tab === 'therapies') target = 'terapiler';
-    else if (tab === 'meds_faq') target = 'ilaclar-sss';
-    else if (tab === 'emergencies') target = 'acil-durumlar';
+    else if (tab === 'symptoms') target = `${isEn ? 'symptoms' : 'belirtiler'}/${selectedSymptomSlug}`;
+    else if (tab === 'approaches_info') target = isEn ? 'facts-myths' : 'yaklasimlar-ve-bilgiler';
+    else if (tab === 'therapies') target = isEn ? 'therapies' : 'terapiler';
+    else if (tab === 'meds_faq') target = isEn ? 'medications-faq' : 'ilaclar-sss';
+    else if (tab === 'emergencies') target = isEn ? 'emergency' : 'acil-durumlar';
 
-    const route: RouteState = { portal: 'patient', targetId: target };
+    const route: RouteState = { portal: 'patient', targetId: target, lang };
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1452,7 +1499,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
   const handleSelectDisorder = (key: DisorderKey) => {
     setSelectedDisorder(key);
-    const route: RouteState = { portal: 'patient', targetId: key };
+    const route: RouteState = { portal: 'patient', targetId: key, lang };
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
   };
@@ -1460,7 +1507,11 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const handleSelectSymptom = (term: CommonSymptomTerm) => {
     setSelectedSymptomSlug(term.slug);
     setExpandedAzFaqIndex(0);
-    const route: RouteState = { portal: 'patient', targetId: `belirtiler/${term.slug}` };
+    const route: RouteState = {
+      portal: 'patient',
+      targetId: `${isEn ? 'symptoms' : 'belirtiler'}/${term.slug}`,
+      lang
+    };
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
   };
@@ -1470,17 +1521,25 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     [selectedSymptomSlug]
   );
 
+  const activeSymptomEn = useMemo(() => getEnglishSymptomView(activeSymptom), [activeSymptom]);
+
+  const activeLetterGroups = isEn ? EN_LETTER_GROUPS : AZ_LETTER_GROUPS;
+
   const filteredSymptoms = useMemo(() => {
     const q = normalizeTrSearch(symptomSearchQuery);
-    const letterObj = AZ_LETTER_GROUPS.find(l => l.id === symptomLetterFilter);
+    const letterObj = activeLetterGroups.find(l => l.id === symptomLetterFilter);
     return COMMON_SYMPTOMS_DATA.filter(item => {
+      const symEn = getEnglishSymptomView(item);
       if (symptomCategoryFilter !== 'ALL' && item.category !== symptomCategoryFilter) return false;
       if (symptomTypeFilter === 'symptom' && item.entryType !== 'symptom') return false;
       if (symptomTypeFilter === 'terminology' && item.entryType !== 'phenomenon' && item.entryType !== 'syndrome') return false;
       if (symptomTypeFilter === 'treatment' && item.entryType !== 'treatment') return false;
       if (letterObj && letterObj.id !== 'ALL') {
-        const firstChar = item.label.trim().charAt(0).toLocaleLowerCase('tr-TR');
-        if (!letterObj.chars.some(ch => ch.toLocaleLowerCase('tr-TR') === firstChar)) return false;
+        const displayForLetter = isEn
+          ? symEn.label.replace(/^what is (an? )?/i, '').trim()
+          : item.label.trim();
+        const firstChar = displayForLetter.charAt(0).toLocaleLowerCase(isEn ? 'en-US' : 'tr-TR');
+        if (!letterObj.chars.some(ch => ch.toLocaleLowerCase(isEn ? 'en-US' : 'tr-TR') === firstChar)) return false;
       }
       if (q) {
         const haystack = [
@@ -1489,6 +1548,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           item.englishTerm,
           item.category,
           item.shortAnswer,
+          symEn.label,
+          symEn.categoryEn,
+          symEn.shortAnswer,
           ...item.laySynonyms
         ]
           .map(normalizeTrSearch)
@@ -1497,9 +1559,22 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       }
       return true;
     });
-  }, [symptomSearchQuery, symptomCategoryFilter, symptomTypeFilter, symptomLetterFilter]);
+  }, [symptomSearchQuery, symptomCategoryFilter, symptomTypeFilter, symptomLetterFilter, isEn, activeLetterGroups]);
 
-  const currentDisorder = DISORDERS_PATIENT_DATA[selectedDisorder];
+  const currentDisorder = useMemo(() => {
+    const base = DISORDERS_PATIENT_DATA[selectedDisorder];
+    if (!isEn) return base;
+    const enGuide = ENGLISH_DISORDER_GUIDES[selectedDisorder];
+    if (!enGuide) return base;
+    return {
+      ...base,
+      ...enGuide,
+      key: base.key,
+      slug: base.slug,
+      isDraft: base.isDraft
+    };
+  }, [selectedDisorder, isEn]);
+
   const requestedClinicalDisorder = useMemo(() => {
     if (!initialTarget) return undefined;
     return DISORDERS_DATA.find(d => d.id.toLowerCase() === initialTarget.toLowerCase());
@@ -1535,7 +1610,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       id: 4,
       category: 'Hastalıklar & Tanı',
       myth: '“Panik atak sırasında kalp krizi geçirebilirim, nefesim yetmeyip ölebilirim ya da aklımı kaçırabilirim.”',
-      truth: 'Bilinen ve tıbbi olarak değerlendirilmiş panik atak son derece korkutucu hissettirse de sempatik alarm yanıtıdır; doğrudan kalbi durdurmaz, felç yapmaz ve delirtmez. Beden genellikle 10-20 dakika içinde alarmı yatıştırır. Ancak ilk kez yaşanıyorsa veya göğüs ağrısı/bayılma eşlik ediyorsa acil tıbbi dışlama şarttır.',
+      truth: 'Bilinen ve tıbbi olarak değerlendirilmiş panik atak son derece korkutucu hissettirse de sempatik alarm yanıtıdır; doğrudan kalp durmasına, felce veya delirmeye yol açmaz. Beden genellikle 10-20 dakika içinde alarmı yatıştırır. Ancak ilk kez yaşanıyorsa veya göğüs ağrısı/bayılma eşlik ediyorsa acil tıbbi dışlama şarttır.',
       doctorNote: 'Atak anında zorlamadan rahat ve yavaş nefes alıp verin; baş dönmesi olursa hemen güvenli bir yere oturun veya uzanın.',
       source: 'American Psychiatric Association (APA) Practice Guideline for Panic Disorder'
     },
@@ -1605,8 +1680,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     }
   ];
 
+  const activeMythsData = useMemo(() => {
+    return isEn ? ENGLISH_MYTHS_DATA : mythsData;
+  }, [isEn]);
+
   const filteredMyths = useMemo(() => {
-    return mythsData.filter(m => {
+    return activeMythsData.filter(m => {
       if (mythCategory !== 'ALL' && m.category !== mythCategory) return false;
       if (mythSearchQuery.trim()) {
         const q = mythSearchQuery.toLowerCase().trim();
@@ -1618,10 +1697,28 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       }
       return true;
     });
-  }, [mythCategory, mythSearchQuery]);
+  }, [activeMythsData, mythCategory, mythSearchQuery]);
+
+  const activeTherapiesList = useMemo(() => {
+    return THERAPIES_DATA.map((t) => {
+      if (!isEn) return t;
+      const enT = ENGLISH_THERAPIES_DATA[t.id];
+      return enT
+        ? {
+            ...t,
+            code: enT.code,
+            name: enT.name,
+            categoryLabel: enT.categoryLabel,
+            summary: enT.summary,
+            bestFor: enT.bestFor,
+            sessionInfo: enT.sessionInfo
+          }
+        : t;
+    });
+  }, [isEn]);
 
   const filteredTherapies = useMemo(() => {
-    return THERAPIES_DATA.filter((t) => {
+    return activeTherapiesList.filter((t) => {
       if (therapyCategory !== 'ALL' && t.category !== therapyCategory) return false;
       if (therapySearchQuery.trim()) {
         const q = therapySearchQuery.toLowerCase().trim();
@@ -1633,10 +1730,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       }
       return true;
     });
-  }, [therapyCategory, therapySearchQuery]);
+  }, [activeTherapiesList, therapyCategory, therapySearchQuery]);
 
   const handleCopyMyth = async (m: (typeof mythsData)[0]) => {
-    const text = `Yanlış: ${m.myth}\n\nİşin Doğrusu: ${m.truth}\n\nHekim Notu: ${m.doctorNote}\nKaynak: ${m.source}\nNot: Eğitim ve bilgilendirme özetidir; tıbbi tanı veya reçete yerine geçmez.`;
+    const text = isEn
+      ? `Myth: ${m.myth}\n\nScientific Fact: ${m.truth}\n\nClinician Note: ${m.doctorNote}\nSource: ${m.source}\nNote: Educational summary only; not a personal medical diagnosis or prescription.`
+      : `Yanlış: ${m.myth}\n\nİşin Doğrusu: ${m.truth}\n\nHekim Notu: ${m.doctorNote}\nKaynak: ${m.source}\nNot: Eğitim ve bilgilendirme özetidir; tıbbi tanı veya reçete yerine geçmez.`;
     await copyToClipboard(text);
     setCopiedMythId(m.id);
     setTimeout(() => setCopiedMythId(null), 2500);
@@ -1647,7 +1746,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const medicationFaqs = [
     {
       q: 'Antidepresanlar bağımlılık yapar mı?',
-      a: 'Hayır. Antidepresanlar, antipsikotikler ve duygudurum dengeleyiciler kimyasal bağımlılık, madde arama dürtüsü veya tolerans yaratmaz. İlaç aniden kesildiğinde görülebilen baş dönmesi, elektrik çarpması hissi veya huzursuzluk bağımlılık değil, sinir sisteminin uyum tepkisidir (kesilme sendromu). Hekim kontrolünde haftalara yayılarak kademeli azaltıldığında bu risk ve şiddet en aza indirilir.'
+      a: 'Hayır. Antidepresanlar, antipsikotikler ve duygudurum dengeleyiciler aşerme veya öfori arama ile giden tipik madde bağımlılığı örüntüsü oluşturmaz. İlaç aniden kesildiğinde görülebilen baş dönmesi, elektrik çarpması hissi veya huzursuzluk fizyolojik uyum tepkisidir (kesilme sendromu). Hekim kontrolünde haftalara yayılarak kademeli azaltıldığında bu belirtiler belirgin biçimde hafifletilir.'
     },
     {
       q: 'Psikiyatri ilaçları ne kadar sürede etki göstermeye başlar?',
@@ -1659,7 +1758,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     },
     {
       q: 'Bir doz ilacımı almayı unutursam ne yapmalıyım?',
-      a: 'Unuttuğunuz dozu hatırlar hatırlamaz alınız. Ancak bir sonraki olağan dozunuzun saati yaklaşmışsa (örneğin günün yarısından fazlası geçmişse) unuttuğunuz dozu atlayınız ve normal takviminize devam ediniz. Kesinlikle unutulan dozu telafi etmek için çift doz almayınız.'
+      a: 'Unuttuğunuz dozu hatırlar hatırlamaz alınız. Ancak bir sonraki olağan dozunuzun saati yaklaşmışsa (örneğin günün yarısından fazlası geçmişse) unuttuğunuz dozu atlayınız ve normal takviminize devam ediniz. Unutulan dozu telafi etmek için çift doz almayınız.'
     },
     {
       q: 'Cinsel isteksizlik veya orgazm güçlüğü yaşarsam ne yapmalıyım?',
@@ -1671,7 +1770,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     },
     {
       q: 'İlaç güvenli şekilde nasıl bırakılır?',
-      a: 'İlaçlar asla "kendimi iyi hissediyorum" diyerek aniden kesilmemelidir. Güvenli kesilme, sizi takip eden hekimin belirleyeceği takvimle haftalara veya aylara yayılarak dozun miligram miligram azaltılması (tapering) ile yapılır. Bu yöntem beynin reseptör dengesini korur, kesilme semptomlarını önler ve hastalığın alevlenmesini engeller.'
+      a: 'İlaçlar hekim değerlendirmesi olmadan "kendimi iyi hissediyorum" diyerek aniden kesilmemelidir. Güvenli kesilme, sizi takip eden hekimin belirleyeceği takvimle haftalara veya aylara yayılarak dozun kademeli azaltılması (tapering) ile yapılır. Bu yöntem kesilme belirtilerini azaltır ve nüks riskini izlemeyi kolaylaştırır.'
     },
     {
       q: 'Psikiyatri ilaçları kilo aldırır mı?',
@@ -1686,20 +1785,40 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       a: 'Hafif ve orta düzey depresyon ile anksiyete bozukluklarında kanıta dayalı BDT tek başına ilaç kadar etkilidir ve nüksleri önlemede uzun vadeli koruma sağlar. Ancak şiddetli tablolarda, bipolar bozuklukta ve psikotik durumlarda farmakoterapi vazgeçilmez temel basamaktır. Klinik kılavuzlar iki yaklaşımın birbirini tamamladığını belirtir.'
     }
   ];
+  const activeMedicationFaqs = isEn ? ENGLISH_MEDICATION_FAQS : medicationFaqs;
+
+  const requestedClinicalMeta = useMemo(() => {
+    if (!requestedClinicalDisorder) return null;
+    if (!isEn) {
+      return {
+        category: requestedClinicalDisorder.category,
+        name: requestedClinicalDisorder.name,
+        summary: requestedClinicalDisorder.summary
+      };
+    }
+    const enDis = ENGLISH_DISORDER_NAMES[requestedClinicalDisorder.id];
+    return {
+      category: enDis ? enDis.category : requestedClinicalDisorder.category,
+      name: enDis ? enDis.name : requestedClinicalDisorder.name,
+      summary: ENGLISH_DISORDER_GUIDES[selectedDisorder]?.warmIntro || requestedClinicalDisorder.summary
+    };
+  }, [requestedClinicalDisorder, isEn, selectedDisorder]);
 
   return (
     <div className="w-full space-y-6 pb-8">
       {/* Breadcrumb */}
-      <nav aria-label="Sayfa Yolu" className="flex items-center gap-1.5 text-xs text-[#4E616E]">
+      <nav aria-label={isEn ? 'Breadcrumb' : 'Sayfa Yolu'} className="flex items-center gap-1.5 text-xs text-[#4E616E]">
         <button
           type="button"
           onClick={() => onNavigateHome?.()}
           className="hover:text-[#1B2A41] transition-colors cursor-pointer"
         >
-          Ana Sayfa
+          {isEn ? 'Home' : 'Ana Sayfa'}
         </button>
         <span className="text-[#AAB7C4]">›</span>
-        <span className="font-medium text-[#0F1C2E]">Herkes İçin Psikiyatri</span>
+        <span className="font-medium text-[#0F1C2E]">
+          {isEn ? 'Psychiatry for Everyone' : 'Herkes İçin Psikiyatri'}
+        </span>
       </nav>
 
       {/* Editorial Header + Primary Navigation Tabs */}
@@ -1707,10 +1826,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1.5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              HASTA &amp; AİLE BİLGİLENDİRME MERKEZİ
+              {isEn ? 'PATIENT & FAMILY EDUCATION CENTER' : 'HASTA & AİLE BİLGİLENDİRME MERKEZİ'}
             </span>
             <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] leading-tight">
-              Ruh Sağlığı Bilgilendirme Portalı
+              {isEn ? 'Mental Health Information Portal' : 'Ruh Sağlığı Bilgilendirme Portalı'}
             </h1>
           </div>
 
@@ -1720,23 +1839,53 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-xs font-medium rounded-xl transition-colors shrink-0 self-start sm:self-auto cursor-pointer"
           >
             <Stethoscope className="w-4 h-4 text-[#1B2A41]" />
-            <span>Hekimler İçin Portal</span>
+            <span>{isEn ? 'Portal for Clinicians' : 'Hekimler İçin Portal'}</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
           </button>
         </div>
 
-        {/* Primary 5 Navigation Tabs */}
+        {/* Primary Navigation Tabs */}
         <nav
-          aria-label="Bireysel Rehber Bölümleri"
+          aria-label={isEn ? 'Patient Guide Sections' : 'Bireysel Rehber Bölümleri'}
           className="pt-3.5 border-t border-[#D5DEE7] flex items-center gap-2 overflow-x-auto scrollbar-none"
         >
           {[
-            { id: 'disorders', href: '/bireysel/hastaliklar', label: 'Hastalıklar & Belirtiler', icon: <BookOpen className="w-3.5 h-3.5" /> },
-            { id: 'symptoms', href: '/bireysel/belirtiler', label: 'Belirtiler & Psikiyatri A–Z', icon: <Activity className="w-3.5 h-3.5" /> },
-            { id: 'therapies', href: '/bireysel/terapiler', label: 'Terapiler Hakkında', icon: <Brain className="w-3.5 h-3.5" /> },
-            { id: 'meds_faq', href: '/bireysel/ilaclar-sss', label: 'İlaçlar Sıkça Sorulanlar', icon: <HelpCircle className="w-3.5 h-3.5" /> },
-            { id: 'approaches_info', href: '/bireysel/yaklasimlar-ve-bilgiler', label: 'Doğru Bilinen Yanlışlar', icon: <Sparkles className="w-3.5 h-3.5" /> },
-            { id: 'emergencies', href: '/bireysel/acil-durumlar', label: 'Acil Kriz Destek (112)', icon: <AlertTriangle className="w-3.5 h-3.5" /> }
+            {
+              id: 'disorders',
+              href: getRoutePath('patient', undefined, isEn ? 'conditions' : 'hastaliklar', lang),
+              label: isEn ? 'Conditions & Symptoms' : 'Hastalıklar & Belirtiler',
+              icon: <BookOpen className="w-3.5 h-3.5" />
+            },
+            {
+              id: 'symptoms',
+              href: getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang),
+              label: isEn ? 'Symptoms & Psychiatry A–Z' : 'Belirtiler & Psikiyatri A–Z',
+              icon: <Activity className="w-3.5 h-3.5" />
+            },
+            {
+              id: 'therapies',
+              href: getRoutePath('patient', undefined, isEn ? 'therapies' : 'terapiler', lang),
+              label: isEn ? 'Psychotherapy Approaches' : 'Terapiler Hakkında',
+              icon: <Brain className="w-3.5 h-3.5" />
+            },
+            {
+              id: 'meds_faq',
+              href: getRoutePath('patient', undefined, isEn ? 'medications-faq' : 'ilaclar-sss', lang),
+              label: isEn ? 'Medication FAQs' : 'İlaçlar Sıkça Sorulanlar',
+              icon: <HelpCircle className="w-3.5 h-3.5" />
+            },
+            {
+              id: 'approaches_info',
+              href: getRoutePath('patient', undefined, isEn ? 'facts-myths' : 'yaklasimlar-ve-bilgiler', lang),
+              label: isEn ? 'Myths & Core Facts' : 'Doğru Bilinen Yanlışlar',
+              icon: <Sparkles className="w-3.5 h-3.5" />
+            },
+            {
+              id: 'emergencies',
+              href: getRoutePath('patient', undefined, isEn ? 'emergency' : 'acil-durumlar', lang),
+              label: isEn ? 'Crisis Helplines (988 / 112)' : 'Acil Kriz Destek (112)',
+              icon: <AlertTriangle className="w-3.5 h-3.5" />
+            }
           ].map((tab) => {
             const isTabActive = activeTab === tab.id;
             const isEmergencyTab = tab.id === 'emergencies';
@@ -1771,17 +1920,17 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           ======================================================== */}
       {activeTab === 'disorders' && (
         <main className="space-y-6">
-          {requestedClinicalDisorder && requestedClinicalDisorder.id.toLowerCase() !== currentDisorder.key && (
+          {requestedClinicalDisorder && requestedClinicalMeta && requestedClinicalDisorder.id.toLowerCase() !== currentDisorder.key && (
             <section className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <span className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41] block">
-                  {requestedClinicalDisorder.category} · {requestedClinicalDisorder.dsmCode}
+                  {requestedClinicalMeta.category} · {requestedClinicalDisorder.dsmCode}
                 </span>
                 <h2 className="font-serif font-semibold text-lg text-[#0F1C2E]">
-                  {requestedClinicalDisorder.name}
+                  {requestedClinicalMeta.name}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] max-w-[70ch]">
-                  {requestedClinicalDisorder.summary}
+                  {requestedClinicalMeta.summary}
                 </p>
               </div>
               {onOpenClinicalDisorder && (
@@ -1790,20 +1939,20 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   onClick={() => onOpenClinicalDisorder(requestedClinicalDisorder.id)}
                   className="min-h-[40px] px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-medium rounded-xl inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
                 >
-                  <span>Ayrıntılı Klinik Rehberi Aç</span>
+                  <span>{isEn ? 'Open Detailed Clinical Reference' : 'Ayrıntılı Klinik Rehberi Aç'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               )}
             </section>
           )}
           {/* Friendly Disease Selector Tabs */}
-          <section aria-label="Hastalık Seçimi" className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-3">
+          <section aria-label={isEn ? 'Condition Selector' : 'Hastalık Seçimi'} className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
-                Bilgi Almak İstediğiniz Konuyu Seçin
+                {isEn ? 'Choose a Condition or Topic' : 'Bilgi Almak İstediğiniz Konuyu Seçin'}
               </span>
               <span className="text-xs text-[#4E616E]">
-                25 Konu Başlığı
+                {isEn ? '25 Topics' : '25 Konu Başlığı'}
               </span>
             </div>
 
@@ -1834,32 +1983,37 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 { key: 'trichotillomania', label: 'Trikotillomani', isDraft: true },
                 { key: 'dementia', label: 'Demans & Bilişsel', isDraft: true },
                 { key: 'autism', label: 'Otizm Spektrumu', isDraft: true }
-              ].map((d) => (
-                <a
-                  key={d.key}
-                  href={`/bireysel/hastalik/${d.key}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSelectDisorder(d.key as DisorderKey);
-                  }}
-                  className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer select-none inline-flex items-center gap-1.5 border ${
-                    selectedDisorder === d.key
-                      ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                      : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] hover:text-[#0F1C2E] border-[#D5DEE7]'
-                  }`}
-                >
-                  <span>{d.label}</span>
-                  {d.isDraft && (
-                    <span
-                      className={`text-[10px] font-normal ${
-                        selectedDisorder === d.key ? 'text-white/80' : 'text-[#566A77]'
-                      }`}
-                    >
-                      · Düzenleniyor
-                    </span>
-                  )}
-                </a>
-              ))}
+              ].map((d) => {
+                const chipLabel = isEn
+                  ? ENGLISH_DISORDER_GUIDES[d.key as DisorderKey]?.shortTag || d.label
+                  : d.label;
+                return (
+                  <a
+                    key={d.key}
+                    href={getRoutePath('patient', undefined, d.key, lang)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelectDisorder(d.key as DisorderKey);
+                    }}
+                    className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer select-none inline-flex items-center gap-1.5 border ${
+                      selectedDisorder === d.key
+                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                        : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] hover:text-[#0F1C2E] border-[#D5DEE7]'
+                    }`}
+                  >
+                    <span>{chipLabel}</span>
+                    {d.isDraft && (
+                      <span
+                        className={`text-[10px] font-normal ${
+                          selectedDisorder === d.key ? 'text-white/80' : 'text-[#566A77]'
+                        }`}
+                      >
+                        · {isEn ? 'In Progress' : 'Düzenleniyor'}
+                      </span>
+                    )}
+                  </a>
+                );
+              })}
             </div>
           </section>
 
@@ -1868,10 +2022,16 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             <header className="space-y-4 border-b border-[#D5DEE7] pb-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
-                  HASTA &amp; AİLE KILAVUZU
+                  {isEn ? 'PATIENT & FAMILY GUIDE' : 'HASTA & AİLE KILAVUZU'}
                 </span>
                 <span className="text-xs text-[#566A77]">
-                  {currentDisorder.isDraft ? 'Henüz düzenleniyor' : 'Kanıta dayalı sadeleştirilmiş rehber'}
+                  {currentDisorder.isDraft
+                    ? isEn
+                      ? 'Currently under editorial review'
+                      : 'Henüz düzenleniyor'
+                    : isEn
+                      ? 'Evidence-based plain-language guide'
+                      : 'Kanıta dayalı sadeleştirilmiş rehber'}
                 </span>
               </div>
 
@@ -1893,12 +2053,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               {/* Quick Section Jump Bar */}
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-1">
                 {[
-                  { id: 'sec-nedir', label: 'Genel Bilgi' },
-                  { id: 'sec-belirtiler', label: 'Belirtiler' },
-                  { id: 'sec-nedenler', label: 'Nedenler' },
-                  { id: 'sec-tedavi', label: 'Tedavi' },
-                  { id: 'sec-aile', label: 'Aile Rehberi' },
-                  { id: 'sec-sss', label: 'SSS' }
+                  { id: 'sec-nedir', label: isEn ? 'Overview' : 'Genel Bilgi' },
+                  { id: 'sec-belirtiler', label: isEn ? 'Symptoms' : 'Belirtiler' },
+                  { id: 'sec-nedenler', label: isEn ? 'Causes' : 'Nedenler' },
+                  { id: 'sec-tedavi', label: isEn ? 'Treatment' : 'Tedavi' },
+                  { id: 'sec-aile', label: isEn ? 'Family Guide' : 'Aile Rehberi' },
+                  { id: 'sec-sss', label: isEn ? 'FAQs' : 'SSS' }
                 ].map((jump) => (
                   <button
                     key={jump.id}
@@ -1920,22 +2080,22 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <DraftEditorialPlaceholder kind="disorder" title={currentDisorder.name} />
             ) : (
               <>
-            {/* Editorial Table of Contents ("Bu Sayfada" - exact title-case) */}
+            {/* Editorial Table of Contents */}
             <nav
-              aria-label="Makale İçindekiler"
+              aria-label={isEn ? 'Article Contents' : 'Makale İçindekiler'}
               className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-xl space-y-2"
             >
               <div className="text-sm font-semibold text-[#0F1C2E]">
-                Bu Sayfada
+                {isEn ? 'On This Page' : 'Bu Sayfada'}
               </div>
               <div className="divide-y divide-[#D5DEE7]">
                 {[
-                  { id: 'sec-nedir', label: `1. ${currentDisorder.name} Nedir?` },
-                  { id: 'sec-belirtiler', label: '2. Başlıca Belirtileri Nelerdir?' },
-                  { id: 'sec-nedenler', label: '3. Neden Olur?' },
-                  { id: 'sec-tedavi', label: '4. Tedavi Seçenekleri' },
-                  { id: 'sec-aile', label: '5. Aile ve Yakınlar İçin Öneriler' },
-                  { id: 'sec-sss', label: '6. Sıkça Sorulan Sorular' }
+                  { id: 'sec-nedir', label: isEn ? `1. What Is ${currentDisorder.name}?` : `1. ${currentDisorder.name} Nedir?` },
+                  { id: 'sec-belirtiler', label: isEn ? '2. Common Symptoms' : '2. Başlıca Belirtileri Nelerdir?' },
+                  { id: 'sec-nedenler', label: isEn ? '3. Underlying Causes' : '3. Neden Olur?' },
+                  { id: 'sec-tedavi', label: isEn ? '4. Treatment & Recovery Options' : '4. Tedavi Seçenekleri' },
+                  { id: 'sec-aile', label: isEn ? '5. Guide for Families & Loved Ones' : '5. Aile ve Yakınlar İçin Öneriler' },
+                  { id: 'sec-sss', label: isEn ? '6. Frequently Asked Questions' : '6. Sıkça Sorulan Sorular' }
                 ].map((toc) => (
                   <button
                     key={toc.id}
@@ -1955,7 +2115,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Section 1: What is it & What is it not */}
             <section id="sec-nedir" className="space-y-4 scroll-mt-24 max-w-[68ch]">
               <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                1. {currentDisorder.name} Nedir?
+                {isEn ? `1. What Is ${currentDisorder.name}?` : `1. ${currentDisorder.name} Nedir?`}
               </h3>
               <p className="text-[15px] sm:text-base text-[#2D3E4A] leading-[1.75]">
                 {currentDisorder.whatIs}
@@ -1963,7 +2123,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] leading-relaxed flex items-start gap-3">
                 <Info className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-semibold text-[#0F1C2E] block mb-0.5">Kısa Bilgi · Yaygın Bir Yanılgı</span>
+                  <span className="font-semibold text-[#0F1C2E] block mb-0.5">
+                    {isEn ? 'Key Fact · Common Misconception' : 'Kısa Bilgi · Yaygın Bir Yanılgı'}
+                  </span>
                   <span>{currentDisorder.whatIsNot}</span>
                 </div>
               </div>
@@ -1973,10 +2135,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             <section id="sec-belirtiler" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
               <div className="space-y-1 max-w-[68ch]">
                 <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                  2. En Yaygın Belirtileri Nelerdir?
+                  {isEn ? '2. Most Common Symptoms' : '2. En Yaygın Belirtileri Nelerdir?'}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4E616E]">
-                  Aşağıdaki belirtilerin birden fazlası en az iki haftadır sürüyorsa ve günlük yaşamınızı zorlaştırıyorsa klinik değerlendirme önerilir.
+                  {isEn
+                    ? 'If several of the symptoms below persist for two weeks or longer and interfere with daily life, a clinical evaluation is recommended.'
+                    : 'Aşağıdaki belirtilerin birden fazlası en az iki haftadır sürüyorsa ve günlük yaşamınızı zorlaştırıyorsa klinik değerlendirme önerilir.'}
                 </p>
               </div>
 
@@ -1984,7 +2148,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 {/* Emotional */}
                 <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl overflow-hidden">
                   <div className="px-4 py-2.5 bg-[#E9EEF3] border-b border-[#D5DEE7] text-xs font-medium text-[#0F1C2E]">
-                    Duygusal Belirtiler
+                    {isEn ? 'Emotional Symptoms' : 'Duygusal Belirtiler'}
                   </div>
                   <ul className="p-4 space-y-2.5 text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                     {currentDisorder.symptomsEmotions.map((s, idx) => (
@@ -1999,7 +2163,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 {/* Body */}
                 <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl overflow-hidden">
                   <div className="px-4 py-2.5 bg-[#E9EEF3] border-b border-[#D5DEE7] text-xs font-medium text-[#0F1C2E]">
-                    Bedensel &amp; Fiziksel Belirtiler
+                    {isEn ? 'Physical & Somatic Signs' : 'Bedensel & Fiziksel Belirtiler'}
                   </div>
                   <ul className="p-4 space-y-2.5 text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                     {currentDisorder.symptomsBody.map((s, idx) => (
@@ -2014,7 +2178,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 {/* Mind */}
                 <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl overflow-hidden">
                   <div className="px-4 py-2.5 bg-[#E9EEF3] border-b border-[#D5DEE7] text-xs font-medium text-[#0F1C2E]">
-                    Zihinsel &amp; Bilişsel Belirtiler
+                    {isEn ? 'Cognitive & Thought Signs' : 'Zihinsel & Bilişsel Belirtiler'}
                   </div>
                   <ul className="p-4 space-y-2.5 text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                     {currentDisorder.symptomsMind.map((s, idx) => (
@@ -2031,7 +2195,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Section 3: Causes */}
             <section id="sec-nedenler" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
               <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                3. Neden Olur? (Biyolojik ve Çevresel Etkenler)
+                {isEn ? '3. Underlying Causes (Biological & Environmental Factors)' : '3. Neden Olur? (Biyolojik ve Çevresel Etkenler)'}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {currentDisorder.causes.map((c, idx) => (
@@ -2051,12 +2215,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Section 4: How it's treated */}
             <section id="sec-tedavi" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
               <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                4. Tedavi Seçenekleri ve İyileşme Süreci
+                {isEn ? '4. Evidence-Based Treatments & Recovery' : '4. Tedavi Seçenekleri ve İyileşme Süreci'}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-1.5">
                   <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
-                    Psikoterapi
+                    {isEn ? 'Psychotherapy' : 'Psikoterapi'}
                   </span>
                   <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                     {currentDisorder.treatments.therapy}
@@ -2065,7 +2229,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
                 <div className="p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl space-y-1.5">
                   <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
-                    İlaç Tedavisi (Hekim Kontrolünde)
+                    {isEn ? 'Pharmacotherapy (Physician-Guided)' : 'İlaç Tedavisi (Hekim Kontrolünde)'}
                   </span>
                   <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                     {currentDisorder.treatments.meds}
@@ -2074,7 +2238,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
                 <div className="p-5 bg-white border border-[#D5DEE7] rounded-2xl space-y-1.5">
                   <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
-                    Günlük Yaşam Desteği
+                    {isEn ? 'Daily Lifestyle Support' : 'Günlük Yaşam Desteği'}
                   </span>
                   <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                     {currentDisorder.treatments.lifestyle}
@@ -2088,10 +2252,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="space-y-1 max-w-[68ch]">
                 <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
                   <Users className="w-5 h-5 text-[#1B2A41] shrink-0" />
-                  <span>5. Aile ve Yakınlar İçin Rehber</span>
+                  <span>{isEn ? '5. Guide for Families & Loved Ones' : '5. Aile ve Yakınlar İçin Rehber'}</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4E616E]">
-                  Bir yakınınız bu süreci yaşarken seçtiğiniz sözler destekleyici de olabilir, farkında olmadan yük de bindirebilir.
+                  {isEn
+                    ? 'When someone close to you is struggling, supportive language reduces shame—while dismissive phrases unintentionally add weight.'
+                    : 'Bir yakınınız bu süreci yaşarken seçtiğiniz sözler destekleyici de olabilir, farkında olmadan yük de bindirebilir.'}
                 </p>
               </div>
 
@@ -2100,7 +2266,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-3">
                   <div className="flex items-center gap-2 text-[#1B2A41] font-medium text-sm">
                     <Check className="w-4 h-4 text-[#1B2A41] shrink-0" />
-                    <span>Destekleyici Yaklaşım (Ne Söylenmeli?)</span>
+                    <span>{isEn ? 'Supportive Phrases (What to Say)' : 'Destekleyici Yaklaşım (Ne Söylenmeli?)'}</span>
                   </div>
                   <ul className="space-y-2 text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
                     {currentDisorder.familyGuide.whatToSay.map((item, idx) => (
@@ -2116,7 +2282,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl space-y-3">
                   <div className="flex items-center gap-2 text-[#8c2d29] font-medium text-sm">
                     <X className="w-4 h-4 text-[#8c2d29] shrink-0" />
-                    <span>Kaçınılması Gereken Sözler (Ne Söylenmemeli?)</span>
+                    <span>{isEn ? 'Phrases to Avoid (What Not to Say)' : 'Kaçınılması Gereken Sözler (Ne Söylenmemeli?)'}</span>
                   </div>
                   <ul className="space-y-2 text-xs sm:text-sm text-[#5c201d] leading-relaxed">
                     {currentDisorder.familyGuide.whatNotToSay.map((item, idx) => (
@@ -2135,7 +2301,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <section className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] border-l-2 border-l-[#1B2A41] rounded-2xl space-y-1.5 max-w-[68ch]">
                 <div className="flex items-center gap-2 text-[#0F1C2E] font-medium text-xs sm:text-sm">
                   <AlertTriangle className="w-4 h-4 text-[#1B2A41] shrink-0" />
-                  <span>Kritik Ayırıcı Tanı Bilgisi</span>
+                  <span>{isEn ? 'Critical Differential Diagnosis Note' : 'Kritik Ayırıcı Tanı Bilgisi'}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed pl-6">
                   {currentDisorder.differentialDiagnosis}
@@ -2148,7 +2314,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <section className="p-4 sm:p-5 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl space-y-1.5 max-w-[68ch]">
                 <div className="flex items-center gap-2 text-[#8c2d29] font-medium text-xs sm:text-sm">
                   <PhoneCall className="w-4 h-4 text-[#8c2d29] shrink-0" />
-                  <span>Kriz Durumunda ve İntihar Riski Uyarıları</span>
+                  <span>{isEn ? 'Crisis & Suicide Risk Warning' : 'Kriz Durumunda ve İntihar Riski Uyarıları'}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#5c201d] leading-relaxed pl-6">
                   {currentDisorder.suicideRiskNotice}
@@ -2161,7 +2327,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <Clock className="w-5 h-5 text-[#1B2A41] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <span className="text-sm font-semibold text-[#0F1C2E] block">
-                  Ne Zaman Bir Psikiyatri Hekimine Başvurmalısınız?
+                  {isEn ? 'When Should You Consult a Psychiatrist?' : 'Ne Zaman Bir Psikiyatri Hekimine Başvurmalısınız?'}
                 </span>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                   {currentDisorder.whenToDoctor}
@@ -2173,7 +2339,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             <section id="sec-sss" className="space-y-3 border-t border-[#D5DEE7] pt-7 scroll-mt-24 max-w-[68ch]">
               <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
                 <HelpCircle className="w-5 h-5 text-[#1B2A41] shrink-0" />
-                <span>6. Sıkça Sorulan Sorular (SSS)</span>
+                <span>{isEn ? '6. Frequently Asked Questions (FAQ)' : '6. Sıkça Sorulan Sorular (SSS)'}</span>
               </h3>
 
               <div className="space-y-2.5 pt-1">
@@ -2223,11 +2389,11 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               {/* Category Filter Pills */}
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 sm:pb-0">
                 {[
-                  { id: 'ALL', label: 'Tümü (12)' },
-                  { id: 'İlaçlar', label: 'İlaçlar' },
-                  { id: 'Hastalıklar & Tanı', label: 'Hastalıklar' },
-                  { id: 'Terapi & Destek', label: 'Terapi & Destek' },
-                  { id: 'Toplum & Ön Yargı', label: 'Toplum & Ön Yargı' }
+                  { id: 'ALL', label: isEn ? ENGLISH_MYTH_CATEGORIES.ALL : 'Tümü (12)' },
+                  { id: 'İlaçlar', label: isEn ? ENGLISH_MYTH_CATEGORIES['İlaçlar'] : 'İlaçlar' },
+                  { id: 'Hastalıklar & Tanı', label: isEn ? ENGLISH_MYTH_CATEGORIES['Hastalıklar & Tanı'] : 'Hastalıklar' },
+                  { id: 'Terapi & Destek', label: isEn ? ENGLISH_MYTH_CATEGORIES['Terapi & Destek'] : 'Terapi & Destek' },
+                  { id: 'Toplum & Ön Yargı', label: isEn ? ENGLISH_MYTH_CATEGORIES['Toplum & Ön Yargı'] : 'Toplum & Ön Yargı' }
                 ].map((cat) => (
                   <button
                     key={cat.id}
@@ -2257,7 +2423,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     setMythSearchQuery(e.target.value);
                     setExpandedMythIndex(0);
                   }}
-                  placeholder="Doğru/yanlış ara (örn. robot, bağımlılık)..."
+                  placeholder={isEn ? 'Search myths & facts (e.g. addiction)...' : 'Doğru/yanlış ara (örn. robot, bağımlılık)...'}
                   className="w-full min-h-[40px] pl-8 pr-2.5 py-2 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
                 />
               </div>
@@ -2284,12 +2450,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                           #{m.id}
                         </span>
                         <span className="text-[11px] font-medium text-[#4E616E]">
-                          {m.category}
+                          {isEn ? ENGLISH_MYTH_CATEGORIES[m.category] || m.category : m.category}
                         </span>
                       </div>
                       <div className="flex items-start gap-2 pt-0.5">
                         <span className="text-[#8c2d29] font-semibold text-xs uppercase shrink-0 mt-0.5">
-                          YANLIŞ:
+                          {isEn ? 'MYTH:' : 'YANLIŞ:'}
                         </span>
                         <h3 className="text-xs sm:text-sm font-medium text-[#0F1C2E] leading-snug">
                           {m.myth}
@@ -2309,7 +2475,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                       <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-1 max-w-[68ch]">
                         <div className="flex items-center gap-1.5 text-[#1B2A41] font-medium text-xs">
                           <CheckCircle2 className="w-4 h-4 text-[#1B2A41] shrink-0" />
-                          <span>BİLİMSEL GERÇEK (İŞİN DOĞRUSU)</span>
+                          <span>{isEn ? 'SCIENTIFIC FACT (EVIDENCE)' : 'BİLİMSEL GERÇEK (İŞİN DOĞRUSU)'}</span>
                         </div>
                         <p className="text-[#0F1C2E] text-xs sm:text-sm leading-relaxed pt-0.5">
                           {m.truth}
@@ -2319,7 +2485,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                       <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1 max-w-[68ch]">
                         <div className="flex items-center gap-1.5 text-[#0F1C2E] font-medium text-xs">
                           <Heart className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
-                          <span>Hekim Tavsiyesi &amp; Pratik Not</span>
+                          <span>{isEn ? 'Clinician Note & Practical Advice' : 'Hekim Tavsiyesi & Pratik Not'}</span>
                         </div>
                         <p className="text-[#2D3E4A] text-xs leading-relaxed">
                           {m.doctorNote}
@@ -2329,7 +2495,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                       <div className="pt-2 border-t border-[#D5DEE7] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#4E616E]">
                         <div className="flex items-center gap-1.5 text-xs text-[#4E616E]">
                           <BookOpen className="w-3.5 h-3.5 text-[#AAB7C4] shrink-0" />
-                          <span><span className="font-medium text-[#0F1C2E]">Tıbbi Dayanak:</span> {m.source}</span>
+                          <span>
+                            <span className="font-medium text-[#0F1C2E]">
+                              {isEn ? 'Medical Reference:' : 'Tıbbi Dayanak:'}
+                            </span>{' '}
+                            {m.source}
+                          </span>
                         </div>
 
                         <button
@@ -2340,12 +2511,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                           {copiedMythId === m.id ? (
                             <>
                               <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
-                              <span>Kopyalandı</span>
+                              <span>{isEn ? 'Copied' : 'Kopyalandı'}</span>
                             </>
                           ) : (
                             <>
                               <Copy className="w-3.5 h-3.5 text-[#AAB7C4]" />
-                              <span>Kopyala</span>
+                              <span>{isEn ? 'Copy' : 'Kopyala'}</span>
                             </>
                           )}
                         </button>
@@ -2360,7 +2531,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="p-8 text-center bg-white border border-dashed border-[#D5DEE7] rounded-2xl space-y-2">
                 <Info className="w-6 h-6 text-[#AAB7C4] mx-auto" />
                 <div className="text-xs sm:text-sm font-medium text-[#0F1C2E]">
-                  Aramanızla eşleşen yanılgı bulunamadı
+                  {isEn ? 'No myths matched your search' : 'Aramanızla eşleşen yanılgı bulunamadı'}
                 </div>
                 <button
                   type="button"
@@ -2370,7 +2541,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   }}
                   className="min-h-[38px] px-3.5 py-1.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-medium rounded-xl cursor-pointer mt-1 transition-colors"
                 >
-                  Filtreyi Temizle
+                  {isEn ? 'Clear Filter' : 'Filtreyi Temizle'}
                 </button>
               </div>
             )}
@@ -2379,9 +2550,11 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           <section className="pt-4 border-t border-[#D5DEE7] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
-                Dünya Sağlık Örgütü, TPD &amp; APA Özeti (50 Kayıt)
+                {isEn ? 'WHO, TPD & APA Consensus Summaries (50 Entries)' : 'Dünya Sağlık Örgütü, TPD & APA Özeti (50 Kayıt)'}
               </span>
-              <span className="text-xs text-[#566A77]">Eğitim Özeti · Kılavuz Referanslı</span>
+              <span className="text-xs text-[#566A77]">
+                {isEn ? 'Educational Summary · Guideline Referenced' : 'Eğitim Özeti · Kılavuz Referanslı'}
+              </span>
             </div>
             <PsychiatricFactsExplorer />
           </section>
@@ -2395,13 +2568,17 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         <main className="space-y-6">
           <section className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-5 sm:p-7 space-y-2">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              PSİKOTERAPİ REHBERİ · 16 TEMEL EKOL
+              {isEn
+                ? `PSYCHOTHERAPY GUIDE · ${THERAPIES_DATA.length} EVIDENCE-BASED APPROACHES`
+                : `PSİKOTERAPİ REHBERİ · ${THERAPIES_DATA.length} TEMEL EKOL`}
             </span>
             <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
-              Hangi Terapi Ne İşe Yarar?
+              {isEn ? 'Which Psychotherapy Works Best for What?' : 'Hangi Terapi Ne İşe Yarar?'}
             </h2>
             <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed max-w-[68ch]">
-              Psikoterapi sıradan bir dertleşme ya da tavsiye dinleme süreci değildir; düşünce, duygu ve davranış kalıplarını yeniden yapılandıran bilimsel bir iyileşme yolculuğudur. Aşağıda tıp ve klinik psikolojide kabul gören 16 temel terapi ekolünün sadeleştirilmiş özeti yer almaktadır.
+              {isEn
+                ? `Psychotherapy is not casual advice-giving—it is a structured, scientifically grounded healing process reshaping thoughts, emotion regulation, and interpersonal patterns. Below are ${THERAPIES_DATA.length} established psychotherapy approaches.`
+                : `Psikoterapi sıradan bir dertleşme ya da tavsiye dinleme süreci değildir; düşünce, duygu ve davranış kalıplarını yeniden yapılandıran bilimsel bir iyileşme yolculuğudur. Aşağıda tıp ve klinik psikolojide kabul gören ${THERAPIES_DATA.length} temel terapi ekolünün sadeleştirilmiş özeti yer almaktadır.`}
             </p>
           </section>
 
@@ -2409,12 +2586,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 sm:pb-0">
                 {[
-                  { id: 'ALL', label: 'Tümü (16)' },
-                  { id: 'cbt', label: 'Bilişsel & Davranışçı' },
-                  { id: 'insight', label: 'Derinlik & İçgörü' },
-                  { id: 'trauma', label: 'Travma & Beden' },
-                  { id: 'relational', label: 'İlişki & Aile' },
-                  { id: 'supportive', label: 'Destekleyici & Diğer' }
+                  { id: 'ALL', label: isEn ? ENGLISH_THERAPY_CATEGORIES.ALL : `Tümü (${THERAPIES_DATA.length})` },
+                  { id: 'cbt', label: isEn ? ENGLISH_THERAPY_CATEGORIES.cbt : 'Bilişsel & Davranışçı' },
+                  { id: 'insight', label: isEn ? ENGLISH_THERAPY_CATEGORIES.insight : 'Derinlik & İçgörü' },
+                  { id: 'trauma', label: isEn ? ENGLISH_THERAPY_CATEGORIES.trauma : 'Travma & Beden' },
+                  { id: 'relational', label: isEn ? ENGLISH_THERAPY_CATEGORIES.relational : 'İlişki & Aile' },
+                  { id: 'supportive', label: isEn ? ENGLISH_THERAPY_CATEGORIES.supportive : 'Destekleyici & Diğer' }
                 ].map((cat) => (
                   <button
                     key={cat.id}
@@ -2437,20 +2614,22 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   type="text"
                   value={therapySearchQuery}
                   onChange={(e) => setTherapySearchQuery(e.target.value)}
-                  placeholder="Terapi adı ya da belirti ara..."
+                  placeholder={isEn ? 'Search therapy or symptom...' : 'Terapi adı ya da belirti ara...'}
                   className="w-full min-h-[40px] pl-8 pr-2.5 py-2 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
                 />
               </div>
             </div>
           </div>
 
-          {/* 16 Therapies Grid */}
+          {/* Therapies Grid */}
           <section className="space-y-4">
             <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-2.5">
               <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#0F1C2E]">
-                Terapi Ekolleri ({filteredTherapies.length})
+                {isEn ? 'Therapy Modalities' : 'Terapi Ekolleri'} ({filteredTherapies.length})
               </span>
-              <span className="text-xs text-[#566A77]">Bilimsel Yaklaşımlar</span>
+              <span className="text-xs text-[#566A77]">
+                {isEn ? 'Evidence-Based Approaches' : 'Bilimsel Yaklaşımlar'}
+              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -2481,7 +2660,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     {/* Best for areas (unboxed typographic list) */}
                     <div className="pt-2 border-t border-[#D5DEE7] space-y-1">
                       <span className="text-[11px] font-medium text-[#4E616E] block">
-                        Başlıca Uygulama Alanları
+                        {isEn ? 'Primary Clinical Indications' : 'Başlıca Uygulama Alanları'}
                       </span>
                       <p className="text-xs text-[#0F1C2E] leading-relaxed">
                         {therapy.bestFor.join(' · ')}
@@ -2492,7 +2671,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   {/* Footer note */}
                   <div className="pt-2.5 border-t border-[#D5DEE7] text-[11px] text-[#566A77] flex items-center justify-between">
                     <span>{therapy.sessionInfo.split('•')[0].trim()}</span>
-                    <span className="font-medium text-[#1B2A41]">Kanıta Dayalı</span>
+                    <span className="font-medium text-[#1B2A41]">{isEn ? 'Evidence-Based' : 'Kanıta Dayalı'}</span>
                   </div>
                 </article>
               ))}
@@ -2502,7 +2681,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="p-8 text-center bg-white border border-dashed border-[#D5DEE7] rounded-2xl space-y-2">
                 <Info className="w-6 h-6 text-[#AAB7C4] mx-auto" />
                 <div className="text-xs sm:text-sm font-medium text-[#0F1C2E]">
-                  Aramanızla eşleşen terapi ekolü bulunamadı
+                  {isEn ? 'No therapy approaches matched your query' : 'Aramanızla eşleşen terapi ekolü bulunamadı'}
                 </div>
                 <button
                   type="button"
@@ -2512,49 +2691,57 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   }}
                   className="min-h-[38px] px-3.5 py-1.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-medium rounded-xl cursor-pointer mt-1 transition-colors"
                 >
-                  Filtreyi Temizle
+                  {isEn ? 'Clear Filter' : 'Filtreyi Temizle'}
                 </button>
               </div>
             )}
           </section>
 
-          {/* Guide 2: How to choose the right therapist & Warning against quacks */}
+          {/* Guide 2: How to choose the right therapist */}
           <section className="bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-4">
             <div className="space-y-1 max-w-[68ch]">
               <h3 className="font-serif font-semibold text-lg sm:text-xl text-[#0F1C2E] flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#1B2A41] shrink-0" />
-                <span>Doğru Uzman Nasıl Seçilir?</span>
+                <span>{isEn ? 'How to Choose a Qualified Clinician' : 'Doğru Uzman Nasıl Seçilir?'}</span>
               </h3>
               <p className="text-xs sm:text-sm text-[#4E616E] leading-relaxed">
-                Destek aldığınız kişinin yasal mesleki yetkinliğini bilmek en temel hakkınızdır.
+                {isEn
+                  ? 'Knowing the legal medical and clinical credentials of the person treating you is a fundamental patient right.'
+                  : 'Destek aldığınız kişinin yasal mesleki yetkinliğini bilmek en temel hakkınızdır.'}
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-1.5">
                 <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
-                  1. Psikiyatri Hekimi
+                  {isEn ? '1. Psychiatrist (MD / DO)' : '1. Psikiyatri Hekimi'}
                 </span>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                  Tıp fakültesi mezunu ve psikiyatri uzmanlığı olan hekimdir. Tıbbi tanı koyma, tahlil isteme, ilaç tedavisi uygulama ve psikoterapi yürütme yetkisine sahiptir.
+                  {isEn
+                    ? 'A medical doctor who completed psychiatric residency training, licensed to perform medical differential diagnosis, order labs/imaging, prescribe medications, and provide psychotherapy.'
+                    : 'Tıp fakültesi mezunu ve psikiyatri uzmanlığı olan hekimdir. Tıbbi tanı koyma, tahlil isteme, ilaç tedavisi uygulama ve psikoterapi yürütme yetkisine sahiptir.'}
                 </p>
               </div>
 
               <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl space-y-1.5">
                 <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
-                  2. Klinik Psikolog
+                  {isEn ? '2. Licensed Clinical Psychologist' : '2. Klinik Psikolog'}
                 </span>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                  Psikoloji lisansı üzerine klinik psikoloji yüksek lisansı yapmış uzmandır. Kanıta dayalı psikoterapileri uygular; tıp hekimi olmadığı için ilaç reçete etmez.
+                  {isEn
+                    ? 'Holds a master’s or doctoral clinical psychology degree following undergraduate psychology training; delivers evidence-based psychotherapy and psychological testing without prescribing medication.'
+                    : 'Psikoloji lisansı üzerine klinik psikoloji yüksek lisansı yapmış uzmandır. Kanıta dayalı psikoterapileri uygular; tıp hekimi olmadığı için ilaç reçete etmez.'}
                 </p>
               </div>
 
               <div className="p-4 sm:p-5 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl space-y-1.5">
                 <span className="text-sm font-semibold text-[#8c2d29] font-serif block">
-                  3. Dikkat Edilmesi Gerekenler
+                  {isEn ? '3. Red Flags to Watch Out For' : '3. Dikkat Edilmesi Gerekenler'}
                 </span>
                 <p className="text-xs sm:text-sm text-[#5c201d] leading-relaxed">
-                  Kısa süreli sertifikalarla &quot;Bilinçaltı Temizliği&quot;, &quot;Yaşam Koçu&quot; veya &quot;Enerji Terapisti&quot; unvanı kullanan kişilerden kaçının; mesleki yetkinliği sorgulamaktan çekinmeyin.
+                  {isEn
+                    ? 'Be cautious of unaccredited weekend-certificate titles such as "Subconscious Cleaner," "Life Coach," or "Energy Healer"; always ask about formal clinical licensure.'
+                    : 'Kısa süreli sertifikalarla "Bilinçaltı Temizliği", "Yaşam Koçu" veya "Enerji Terapisti" unvanı kullanan kişilerden kaçının; mesleki yetkinliği sorgulamaktan çekinmeyin.'}
                 </p>
               </div>
             </div>
@@ -2562,12 +2749,24 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Ethical Rules (TPD & APA) */}
             <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] space-y-2 max-w-[68ch]">
               <span className="font-semibold text-[#0F1C2E] font-serif block">
-                Terapide Temel Mesleki ve Etik İlkeler (TPD &amp; APA Standartları)
+                {isEn
+                  ? 'Core Professional & Ethical Principles in Therapy (APA & TPD Standards)'
+                  : 'Terapide Temel Mesleki ve Etik İlkeler (TPD & APA Standartları)'}
               </span>
               <div className="leading-relaxed space-y-1.5">
-                <div><span className="font-medium text-[#0F1C2E]">1. Özerklik ve Rehberlik:</span> Terapist danışanın yerine hayat kararları (boşanma, istifa vb.) almaz; danışanın kendi değerleriyle bilinçli kararlar alabilmesi için içgörü ve baş etme becerileri kazandırır.</div>
-                <div><span className="font-medium text-[#0F1C2E]">2. Çıkar Çatışması ve Sınırlar:</span> Terapist danışanla ikili ilişki (sosyal arkadaşlık, romantik bağ, ticari ortaklık) kuramaz. Tarafsızlığı zedeleyecek maddi hediyeler kabul edilmez; sembolik ve kültürel teşekkürler klinik bağlamda ele alınır.</div>
-                <div><span className="font-medium text-[#0F1C2E]">3. Gizlilik ve İstisnaları:</span> Seanslardaki tüm paylaşımlar meslek etiği uyarınca gizlidir. Gizlilik yalnızca somut ve yakın hayati tehlike (aktif intihar veya başkasına ağır zarar verme riski) ile yasal bildirim zorunluluğu durumlarında istisnai olarak sınırlandırılır.</div>
+                {isEn ? (
+                  <>
+                    <div><span className="font-medium text-[#0F1C2E]">1. Autonomy & Guidance:</span> Clinicians do not make major life decisions on a client’s behalf; therapy builds insight and coping tools aligned with your values.</div>
+                    <div><span className="font-medium text-[#0F1C2E]">2. Boundaries & Conflicts of Interest:</span> Dual relationships (romantic, social, or business partnerships) violate clinical ethics and never occur in legitimate care.</div>
+                    <div><span className="font-medium text-[#0F1C2E]">3. Confidentiality & Legal Exceptions:</span> Sessions remain strictly confidential unless imminent life-safety risk or mandatory statutory reporting applies.</div>
+                  </>
+                ) : (
+                  <>
+                    <div><span className="font-medium text-[#0F1C2E]">1. Özerklik ve Rehberlik:</span> Terapist danışanın yerine hayat kararları (boşanma, istifa vb.) almaz; danışanın kendi değerleriyle bilinçli kararlar alabilmesi için içgörü ve baş etme becerileri kazandırır.</div>
+                    <div><span className="font-medium text-[#0F1C2E]">2. Çıkar Çatışması ve Sınırlar:</span> Terapist danışanla ikili ilişki (sosyal arkadaşlık, romantik bağ, ticari ortaklık) kuramaz. Tarafsızlığı zedeleyecek maddi hediyeler kabul edilmez; sembolik ve kültürel teşekkürler klinik bağlamda ele alınır.</div>
+                    <div><span className="font-medium text-[#0F1C2E]">3. Gizlilik ve İstisnaları:</span> Seanslardaki tüm paylaşımlar meslek etiği uyarınca gizlidir. Gizlilik yalnızca somut ve yakın hayati tehlike (aktif intihar veya başkasına ağır zarar verme riski) ile yasal bildirim zorunluluğu durumlarında istisnai olarak sınırlandırılır.</div>
+                  </>
+                )}
               </div>
             </div>
           </section>
@@ -2576,10 +2775,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           <section className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-2">
             <h3 className="font-serif font-semibold text-base sm:text-lg text-[#0F1C2E] flex items-center gap-2">
               <Heart className="w-4 h-4 text-[#1B2A41] shrink-0" />
-              <span>İlaç Tedavisi mi, Terapi mi? Hangisi Ne Zaman?</span>
+              <span>{isEn ? 'Medication or Psychotherapy? When Each Is Needed' : 'İlaç Tedavisi mi, Terapi mi? Hangisi Ne Zaman?'}</span>
             </h3>
             <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed max-w-[68ch]">
-              İlaç ve terapi birbirinin rakibi değil; iyileşmenin iki tamamlayıcı kanadıdır. Hafif ve orta düzey durumlarda kanıta dayalı psikoterapi tek başına yeterli olabilir. Ancak şiddetli depresyon, bipolar bozukluk ya da akut panik tablolarında biyolojik denge sağlanmadan terapiye odaklanmak zordur. Bu tablolarda ilaç dinginlik zeminini hazırlar, terapi ise kalıcı yaşam becerilerini inşa eder.
+              {isEn
+                ? 'Medication and psychotherapy are complementary wings of recovery, not rivals. In mild-to-moderate illness, structured therapy alone can suffice; in severe depression, bipolar disorder, or acute psychosis, medication stabilizes brain biology so therapy can take hold.'
+                : 'İlaç ve terapi birbirinin rakibi değil; iyileşmenin iki tamamlayıcı kanadıdır. Hafif ve orta düzey durumlarda kanıta dayalı psikoterapi tek başına yeterli olabilir. Ancak şiddetli depresyon, bipolar bozukluk ya da akut panik tablolarında biyolojik denge sağlanmadan terapiye odaklanmak zordur. Bu tablolarda ilaç dinginlik zeminini hazırlar, terapi ise kalıcı yaşam becerilerini inşa eder.'}
             </p>
           </section>
 
@@ -2587,28 +2788,48 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           <section className="bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-4">
             <h3 className="font-serif font-semibold text-lg sm:text-xl text-[#0F1C2E] flex items-center gap-2">
               <HelpCircle className="w-5 h-5 text-[#1B2A41] shrink-0" />
-              <span>Terapiler Hakkında Sıkça Sorulan Sorular</span>
+              <span>{isEn ? 'Frequently Asked Questions About Psychotherapy' : 'Terapiler Hakkında Sıkça Sorulan Sorular'}</span>
             </h3>
 
             <div className="space-y-2.5 max-w-[68ch]">
-              {[
-                {
-                  q: 'İlk seansa giderken hazırlık yapmalı mıyım?',
-                  a: 'Özel bir hazırlık yapmanıza gerek yoktur. İlk seans tanışma ve değerlendirme seansıdır. Terapistiniz geliş nedeninizi ve geçmişinizi anlamaya çalışır. Sadece kendiniz olmanız ve rahat hissettiğiniz kadarını paylaşmanız yeterlidir.'
-                },
-                {
-                  q: 'Kaç seans sonra faydasını görmeye başlarım?',
-                  a: 'BDT ve EMDR gibi yapılandırılmış terapilerde genellikle 4 ila 6 seanstan sonra belirtilerde belirgin bir rahatlama hissedilmeye başlar. Derinlemesine dinamik veya şema terapilerinde ise köklü değişim birkaç ay içinde kendini gösterir.'
-                },
-                {
-                  q: 'Terapistimle uyum yakalayamazsam ne yapmalıyım?',
-                  a: 'Terapideki en önemli unsur terapist ile danışan arasındaki güvendir. 2-3 seans geçmesine rağmen kendinizi rahat hissetmiyorsanız bunu terapistinize açıkça söyleyebilir ya da başka bir uzmana geçebilirsiniz; bu son derece doğal bir danışan hakkıdır.'
-                },
-                {
-                  q: 'Online terapi yüz yüze terapi kadar etkili midir?',
-                  a: 'Birçok klinik çalışmada hafif-orta depresyon, kaygı ve travma odaklı terapilerde çevrim içi uygulamaların yüz yüze terapiyle benzer düzeyde yarar sağlayabildiği bildirilmiştir; ancak aktif intihar riski, psikoz veya ağır kriz durumlarında yüz yüze tıbbi değerlendirme esastır.'
-                }
-              ].map((faq, idx) => {
+              {(isEn
+                ? [
+                    {
+                      q: 'Should I prepare anything before my first therapy session?',
+                      a: 'No special preparation is needed. The first session is an intake and assessment conversation where your clinician helps clarify your concerns and history.'
+                    },
+                    {
+                      q: 'How many sessions does it take to notice improvement?',
+                      a: 'In structured protocols like CBT and EMDR, initial symptom relief often begins around sessions 4 to 6, while deeper schema or psychodynamic shifts unfold over months.'
+                    },
+                    {
+                      q: 'What if I do not feel a good fit with my therapist?',
+                      a: 'Therapeutic trust is paramount. If after 2–3 sessions you still feel misaligned, it is completely appropriate to voice this openly or seek another qualified clinician.'
+                    },
+                    {
+                      q: 'Is teletherapy as effective as in-person sessions?',
+                      a: 'Clinical trials demonstrate comparable outcomes for mild-to-moderate depression, anxiety, and trauma care; however, acute suicide risk, psychosis, or severe crises require in-person medical evaluation.'
+                    }
+                  ]
+                : [
+                    {
+                      q: 'İlk seansa giderken hazırlık yapmalı mıyım?',
+                      a: 'Özel bir hazırlık yapmanıza gerek yoktur. İlk seans tanışma ve değerlendirme seansıdır. Terapistiniz geliş nedeninizi ve geçmişinizi anlamaya çalışır. Sadece kendiniz olmanız ve rahat hissettiğiniz kadarını paylaşmanız yeterlidir.'
+                    },
+                    {
+                      q: 'Kaç seans sonra faydasını görmeye başlarım?',
+                      a: 'BDT ve EMDR gibi yapılandırılmış terapilerde genellikle 4 ila 6 seanstan sonra belirtilerde belirgin bir rahatlama hissedilmeye başlar. Derinlemesine dinamik veya şema terapilerinde ise köklü değişim birkaç ay içinde kendini gösterir.'
+                    },
+                    {
+                      q: 'Terapistimle uyum yakalayamazsam ne yapmalıyım?',
+                      a: 'Terapideki en önemli unsur terapist ile danışan arasındaki güvendir. 2-3 seans geçmesine rağmen kendinizi rahat hissetmiyorsanız bunu terapistinize açıkça söyleyebilir ya da başka bir uzmana geçebilirsiniz; bu son derece doğal bir danışan hakkıdır.'
+                    },
+                    {
+                      q: 'Online terapi yüz yüze terapi kadar etkili midir?',
+                      a: 'Birçok klinik çalışmada hafif-orta depresyon, kaygı ve travma odaklı terapilerde çevrim içi uygulamaların yüz yüze terapiyle benzer düzeyde yarar sağlayabildiği bildirilmiştir; ancak aktif intihar riski, psikoz veya ağır kriz durumlarında yüz yüze tıbbi değerlendirme esastır.'
+                    }
+                  ]
+              ).map((faq, idx) => {
                 const isOpen = expandedTherapyFaqIndex === idx;
                 return (
                   <div key={idx} className="border border-[#D5DEE7] rounded-2xl overflow-hidden">
@@ -2644,21 +2865,27 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         <main className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-9 space-y-6">
           <div className="space-y-2 border-b border-[#D5DEE7] pb-5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              İLAÇ BİLGİLERİ
+              {isEn ? 'MEDICATION GUIDE' : 'İLAÇ BİLGİLERİ'}
             </span>
             <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
-              Psikiyatri İlaçları Hakkında Sıkça Sorulan Sorular
+              {isEn
+                ? 'Psychiatric Medications: Frequently Asked Questions'
+                : 'Psikiyatri İlaçları Hakkında Sıkça Sorulan Sorular'}
             </h2>
             <p className="text-xs sm:text-sm text-[#4E616E] max-w-[68ch]">
-              İlaç tedavisine başlarken aklınıza takılan sorular ve bilimsel, tarafsız hekim açıklamaları.
+              {isEn
+                ? 'Evidence-based, balanced physician answers to the most frequent questions when starting or adjusting psychiatric medication.'
+                : 'İlaç tedavisine başlarken aklınıza takılan sorular ve bilimsel, tarafsız hekim açıklamaları.'}
             </p>
           </div>
 
           <div className="divide-y divide-[#D5DEE7] max-w-[68ch]">
-            {medicationFaqs.map((faq, idx) => (
+            {activeMedicationFaqs.map((faq, idx) => (
               <div key={idx} className="py-5 first:pt-1 space-y-2">
                 <h3 className="text-sm sm:text-base font-medium text-[#0F1C2E] flex items-start gap-2.5">
-                  <span className="text-[#1B2A41] font-mono text-xs pt-0.5 shrink-0">S{idx + 1}.</span>
+                  <span className="text-[#1B2A41] font-mono text-xs pt-0.5 shrink-0">
+                    {isEn ? `Q${idx + 1}.` : `S${idx + 1}.`}
+                  </span>
                   <span>{faq.q}</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed pl-6">
@@ -2669,7 +2896,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           </div>
 
           <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] max-w-[68ch]">
-            <span className="font-semibold text-[#0F1C2E]">Önemli Hatırlatma:</span> Buradaki bilgiler genel bilgilendirme amaçlıdır. Her bireyin bünyesi ve hastalığı kendine özeldir; ilaç dozu veya başlama/bırakma kararları mutlaka sizi takip eden psikiyatri hekiminizle verilmelidir.
+            <span className="font-semibold text-[#0F1C2E]">
+              {isEn ? 'Important Reminder:' : 'Önemli Hatırlatma:'}
+            </span>{' '}
+            {isEn
+              ? 'This information is for general education only. Every individual’s physiology and clinical picture differ; starting, adjusting, or tapering medication should always be guided by your prescribing physician.'
+              : 'Buradaki bilgiler genel bilgilendirme amaçlıdır. Her bireyin bünyesi ve hastalığı kendine özeldir; ilaç dozu veya başlama/bırakma kararları mutlaka sizi takip eden psikiyatri hekiminizle verilmelidir.'}
           </div>
         </main>
       )}
@@ -2682,117 +2914,187 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           <section className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-6">
             <div className="space-y-2 border-b border-[#D5DEE7] pb-5">
               <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#8c2d29] block">
-                7/24 ÜCRETSİZ KRİZ VE DANIŞMA HATLARI
+                {isEn ? '24/7 FREE CRISIS & HELPLINE DIRECTORY' : '7/24 ÜCRETSİZ KRİZ VE DANIŞMA HATLARI'}
               </span>
               <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
-                Acil Durumlar &amp; Kriz Destek Hatları
+                {isEn ? 'Emergency & Crisis Support Helplines' : 'Acil Durumlar & Kriz Destek Hatları'}
               </h2>
               <p className="text-xs sm:text-sm text-[#4E616E] max-w-[68ch] leading-relaxed">
-                Kendiniz ya da bir yakınınız akut bir kriz, kendine zarar verme riski veya aşırı ilaç alımı durumundaysa vakit kaybetmeden aşağıdaki hatlara ulaşınız.
+                {isEn
+                  ? 'If you or someone close to you is experiencing an acute psychiatric crisis, self-harm thoughts, or medication overdose, contact emergency services immediately.'
+                  : 'Kendiniz ya da bir yakınınız akut bir kriz, kendine zarar verme riski veya aşırı ilaç alımı durumundaysa vakit kaybetmeden aşağıdaki hatlara ulaşınız.'}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* 112 */}
-              <div className="p-5 sm:p-6 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium uppercase tracking-wider text-[#8c2d29]">
-                      Acil Müdahale
-                    </span>
-                    <span className="text-[#8c2d29] font-medium">7/24 Ücretsiz</span>
+            {isEn ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-5 sm:p-6 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium uppercase tracking-wider text-[#8c2d29]">US / Canada</span>
+                      <span className="text-[#8c2d29] font-medium">24/7 Free & Confidential</span>
+                    </div>
+                    <h3 className="font-serif font-semibold text-xl text-[#8c2d29]">988 Suicide &amp; Crisis Lifeline</h3>
+                    <p className="text-xs sm:text-sm text-[#4a2b2a] leading-relaxed">
+                      Immediate, confidential support for emotional distress, suicidal thoughts, or substance crises across the United States and Canada (call or text 988).
+                    </p>
                   </div>
-                  <h3 className="font-serif font-semibold text-xl text-[#8c2d29]">
-                    112 Acil Çağrı Merkezi
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#4a2b2a] leading-relaxed">
-                    Hayati tehlike, akut kendine veya başkasına zarar verme riski veya aşırı ilaç alımında ambulans ve acil tıbbi müdahale.
-                  </p>
+                  <a
+                    href="tel:988"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#8c2d29] hover:bg-[#73221f] text-white font-medium text-sm rounded-xl transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>Call or Text 988</span>
+                  </a>
                 </div>
-                <a
-                  href="tel:112"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#8c2d29] hover:bg-[#73221f] text-white font-medium text-sm rounded-xl transition-colors"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>112&apos;yi Hemen Ara</span>
-                </a>
-              </div>
 
-              {/* 182 */}
-              <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium uppercase tracking-wider text-[#1B2A41]">
-                      Poliklinik Randevu
-                    </span>
-                    <span className="text-[#4E616E] font-medium">MHRS</span>
+                <div className="p-5 sm:p-6 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium uppercase tracking-wider text-[#8c2d29]">Europe &amp; Turkey</span>
+                      <span className="text-[#8c2d29] font-medium">24/7 Emergency Medical</span>
+                    </div>
+                    <h3 className="font-serif font-semibold text-xl text-[#8c2d29]">112 Emergency Medical Services</h3>
+                    <p className="text-xs sm:text-sm text-[#4a2b2a] leading-relaxed">
+                      Immediate ambulance dispatch and emergency psychiatric stabilization for life-threatening crises, acute self-harm risk, or overdose across Europe and Turkey.
+                    </p>
                   </div>
-                  <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                    182 MHRS Hastane Randevu
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    Devlet, eğitim-araştırma ve üniversite hastanelerinden psikiyatri poliklinik randevusu oluşturmak için.
-                  </p>
+                  <a
+                    href="tel:112"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#8c2d29] hover:bg-[#73221f] text-white font-medium text-sm rounded-xl transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>Call 112 Immediately</span>
+                  </a>
                 </div>
-                <a
-                  href="tel:182"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-sm rounded-xl transition-colors"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>182&apos;yi Ara</span>
-                </a>
-              </div>
 
-              {/* 115 YEDAM */}
-              <div className="p-5 sm:p-6 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium uppercase tracking-wider text-[#1B2A41]">
-                      Bağımlılık Destek
-                    </span>
-                    <span className="text-[#4E616E] font-medium">Ücretsiz &amp; Gizli · Bağımlılık Danışma</span>
+                <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium uppercase tracking-wider text-[#1B2A41]">United Kingdom</span>
+                      <span className="text-[#4E616E] font-medium">24/7 Urgent &amp; Mental Health</span>
+                    </div>
+                    <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">999 / NHS 111 (Option 2)</h3>
+                    <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                      Call 999 for immediate life-threatening emergencies, or dial 111 (Option 2) for 24/7 NHS urgent mental health crisis triage in the UK.
+                    </p>
                   </div>
-                  <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                    115 YEDAM (Yeşilay Danışmanlık)
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    Alkol, tütün, madde, kumar ve internet bağımlılığı yaşayan kişiler ve aileleri için psikososyal danışmanlık hattı (güncel çalışma saatleri kurumsal olarak teyit edilmelidir; hayati acilde 112 aranmalıdır).
-                  </p>
+                  <a
+                    href="tel:999"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-sm rounded-xl transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>Call 999 (or 111)</span>
+                  </a>
                 </div>
-                <a
-                  href="tel:115"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-sm rounded-xl transition-colors"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>115 YEDAM&apos;ı Ara</span>
-                </a>
-              </div>
 
-              {/* 183 */}
-              <div className="p-5 sm:p-6 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium uppercase tracking-wider text-[#4E616E]">
-                      Psikososyal Destek
-                    </span>
-                    <span className="text-[#4E616E] font-medium">Bakanlık Hattı</span>
+                <div className="p-5 sm:p-6 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium uppercase tracking-wider text-[#1B2A41]">Turkey Support Lines</span>
+                      <span className="text-[#4E616E] font-medium">115 YEDAM · 182 MHRS</span>
+                    </div>
+                    <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">115 YEDAM &amp; 182 Outpatient Line</h3>
+                    <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                      In Turkey, dial 115 (YEDAM) for confidential addiction counseling or 182 (MHRS) to schedule public hospital psychiatry appointments.
+                    </p>
                   </div>
-                  <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-                    ALO 183 Sosyal Destek Hattı
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    Aile, kadın, çocuk, engelli ve yaşlı bireylere yönelik psikososyal rehberlik ve koruma yönlendirmesi.
-                  </p>
+                  <a
+                    href="tel:115"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-sm rounded-xl transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>Call 115 YEDAM</span>
+                  </a>
                 </div>
-                <a
-                  href="tel:183"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#0F1C2E] hover:bg-[#0f1c26] text-white font-medium text-sm rounded-xl transition-colors"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>183&apos;ü Ara</span>
-                </a>
               </div>
-            </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* 112 */}
+                <div className="p-5 sm:p-6 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium uppercase tracking-wider text-[#8c2d29]">Acil Müdahale</span>
+                      <span className="text-[#8c2d29] font-medium">7/24 Ücretsiz</span>
+                    </div>
+                    <h3 className="font-serif font-semibold text-xl text-[#8c2d29]">112 Acil Çağrı Merkezi</h3>
+                    <p className="text-xs sm:text-sm text-[#4a2b2a] leading-relaxed">
+                      Hayati tehlike, akut kendine veya başkasına zarar verme riski veya aşırı ilaç alımında ambulans ve acil tıbbi müdahale.
+                    </p>
+                  </div>
+                  <a
+                    href="tel:112"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#8c2d29] hover:bg-[#73221f] text-white font-medium text-sm rounded-xl transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>112&apos;yi Hemen Ara</span>
+                  </a>
+                </div>
+
+                {/* 182 */}
+                <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium uppercase tracking-wider text-[#1B2A41]">Poliklinik Randevu</span>
+                      <span className="text-[#4E616E] font-medium">MHRS</span>
+                    </div>
+                    <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">182 MHRS Hastane Randevu</h3>
+                    <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                      Devlet, eğitim-araştırma ve üniversite hastanelerinden psikiyatri poliklinik randevusu oluşturmak için.
+                    </p>
+                  </div>
+                  <a
+                    href="tel:182"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-sm rounded-xl transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>182&apos;yi Ara</span>
+                  </a>
+                </div>
+
+                {/* 115 YEDAM */}
+                <div className="p-5 sm:p-6 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium uppercase tracking-wider text-[#1B2A41]">Bağımlılık Destek</span>
+                      <span className="text-[#4E616E] font-medium">Ücretsiz &amp; Gizli · Bağımlılık Danışma</span>
+                    </div>
+                    <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">115 YEDAM (Yeşilay Danışmanlık)</h3>
+                    <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                      Alkol, tütün, madde, kumar ve internet bağımlılığı yaşayan kişiler ve aileleri için psikososyal danışmanlık hattı (güncel çalışma saatleri kurumsal olarak teyit edilmelidir; hayati acilde 112 aranmalıdır).
+                    </p>
+                  </div>
+                  <a
+                    href="tel:115"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-sm rounded-xl transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>115 YEDAM&apos;ı Ara</span>
+                  </a>
+                </div>
+
+                {/* 183 */}
+                <div className="p-5 sm:p-6 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium uppercase tracking-wider text-[#4E616E]">Psikososyal Destek</span>
+                      <span className="text-[#4E616E] font-medium">Bakanlık Hattı</span>
+                    </div>
+                    <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">ALO 183 Sosyal Destek Hattı</h3>
+                    <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                      Aile, kadın, çocuk, engelli ve yaşlı bireylere yönelik psikososyal rehberlik ve koruma yönlendirmesi.
+                    </p>
+                  </div>
+                  <a
+                    href="tel:183"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full py-3 bg-[#0F1C2E] hover:bg-[#0f1c26] text-white font-medium text-sm rounded-xl transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>183&apos;ü Ara</span>
+                  </a>
+                </div>
+              </div>
+            )}
           </section>
         </main>
       )}
@@ -2807,13 +3109,17 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
               <div className="space-y-1.5 max-w-2xl">
                 <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-                  TÜRKÇE PSİKİYATRİ ANSİKLOPEDİSİ · {COMMON_SYMPTOMS_DATA.length} KAVRAM · 14 KATEGORİ
+                  {isEn
+                    ? `PSYCHIATRY ENCYCLOPEDIA · ${COMMON_SYMPTOMS_DATA.length} CONCEPTS · 14 CATEGORIES`
+                    : `TÜRKÇE PSİKİYATRİ ANSİKLOPEDİSİ · ${COMMON_SYMPTOMS_DATA.length} KAVRAM · 14 KATEGORİ`}
                 </span>
                 <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
-                  Belirtiler &amp; Psikiyatri A–Z
+                  {isEn ? 'Symptoms & Psychiatry A–Z' : 'Belirtiler & Psikiyatri A–Z'}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#4E616E] leading-relaxed">
-                  Günlük hayatta yaşanan belirtilerden psikiyatrik terimlere, özel sendromlardan tedavi kavramlarına kadar halk diliyle aranabilir ve bilimsel kaynaklı başvuru dizini.
+                  {isEn
+                    ? 'A searchable, evidence-grounded reference spanning everyday symptoms, psychopathologic phenomena, clinical syndromes, and psychiatric treatments.'
+                    : 'Günlük hayatta yaşanan belirtilerden psikiyatrik terimlere, özel sendromlardan tedavi kavramlarına kadar halk diliyle aranabilir ve bilimsel kaynaklı başvuru dizini.'}
                 </p>
               </div>
 
@@ -2823,15 +3129,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   type="text"
                   value={symptomSearchQuery}
                   onChange={(e) => setSymptomSearchQuery(e.target.value)}
-                  placeholder="Kavram veya şikayet ara (örn. mani, içgörü, capgras)..."
-                  aria-label="Belirti veya psikiyatrik kavram ara"
+                  placeholder={isEn ? 'Search concept or symptom (e.g. mania, psychosis)...' : 'Kavram veya şikayet ara (örn. mani, içgörü, capgras)...'}
+                  aria-label={isEn ? 'Search symptom or psychiatric concept' : 'Belirti veya psikiyatrik kavram ara'}
                   className="w-full min-h-[40px] pl-8 pr-8 py-2 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
                 />
                 {symptomSearchQuery && (
                   <button
                     type="button"
                     onClick={() => setSymptomSearchQuery('')}
-                    aria-label="Aramayı temizle"
+                    aria-label={isEn ? 'Clear search' : 'Aramayı temizle'}
                     className="absolute right-2.5 top-2.5 text-[#566A77] hover:text-[#1B2A41] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
@@ -2847,8 +3153,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 onClick={() => handleSelectTab('disorders')}
                 className="text-left p-3 rounded-2xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] transition-colors cursor-pointer"
               >
-                <div className="text-xs font-semibold text-[#0F1C2E]">1. Psikiyatrik Hastalıklar</div>
-                <div className="text-[11px] text-[#4E616E] mt-0.5">Depresyon, bipolar, OKB rehberleri →</div>
+                <div className="text-xs font-semibold text-[#0F1C2E]">
+                  {isEn ? '1. Psychiatric Disorders' : '1. Psikiyatrik Hastalıklar'}
+                </div>
+                <div className="text-[11px] text-[#4E616E] mt-0.5">
+                  {isEn ? 'Depression, bipolar, OCD guides →' : 'Depresyon, bipolar, OKB rehberleri →'}
+                </div>
               </button>
               <button
                 type="button"
@@ -2859,9 +3169,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
                 }`}
               >
-                <div className="text-xs font-semibold">2. Belirtiler</div>
+                <div className="text-xs font-semibold">{isEn ? '2. Symptoms' : '2. Belirtiler'}</div>
                 <div className={`text-[11px] mt-0.5 ${symptomTypeFilter === 'symptom' ? 'text-white/80' : 'text-[#4E616E]'}`}>
-                  Keyif alamama, uykusuzluk, çarpıntı
+                  {isEn ? 'Anhedonia, insomnia, palpitations' : 'Keyif alamama, uykusuzluk, çarpıntı'}
                 </div>
               </button>
               <button
@@ -2873,9 +3183,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
                 }`}
               >
-                <div className="text-xs font-semibold">3. Terimler &amp; Sendromlar</div>
+                <div className="text-xs font-semibold">{isEn ? '3. Terms & Syndromes' : '3. Terimler & Sendromlar'}</div>
                 <div className={`text-[11px] mt-0.5 ${symptomTypeFilter === 'terminology' ? 'text-white/80' : 'text-[#4E616E]'}`}>
-                  Mani, psikoz, dissosiyasyon, Capgras
+                  {isEn ? 'Mania, psychosis, dissociation, Capgras' : 'Mani, psikoz, dissosiyasyon, Capgras'}
                 </div>
               </button>
               <button
@@ -2887,9 +3197,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
                 }`}
               >
-                <div className="text-xs font-semibold">4. Tedavi &amp; Klinik Terimler</div>
+                <div className="text-xs font-semibold">{isEn ? '4. Treatments & Terms' : '4. Tedavi & Klinik Terimler'}</div>
                 <div className={`text-[11px] mt-0.5 ${symptomTypeFilter === 'treatment' ? 'text-white/80' : 'text-[#4E616E]'}`}>
-                  SSRI, lityum, EMDR, EKT, rTMS
+                  {isEn ? 'SSRIs, lithium, EMDR, ECT, rTMS' : 'SSRI, lityum, EMDR, EKT, rTMS'}
                 </div>
               </button>
             </div>
@@ -2905,7 +3215,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]'
                 }`}
               >
-                Tüm Kategoriler ({COMMON_SYMPTOMS_DATA.length})
+                {isEn ? `All Categories (${COMMON_SYMPTOMS_DATA.length})` : `Tüm Kategoriler (${COMMON_SYMPTOMS_DATA.length})`}
               </button>
               {PSYCHIATRY_AZ_CATEGORIES.map((cat) => {
                 const count = COMMON_SYMPTOMS_DATA.filter(i => i.category === cat).length;
@@ -2921,7 +3231,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                         : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]'
                     }`}
                   >
-                    {cat} ({count})
+                    {isEn ? ENGLISH_AZ_CATEGORIES[cat] : cat} ({count})
                   </button>
                 );
               })}
@@ -2930,7 +3240,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* A-Z Alphabet Strip */}
             <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pt-1 border-t border-[#E9EEF3]">
               <span className="text-[11px] font-medium text-[#566A77] mr-1 shrink-0">A–Z:</span>
-              {AZ_LETTER_GROUPS.map((ltr) => {
+              {activeLetterGroups.map((ltr) => {
                 const isAct = symptomLetterFilter === ltr.id;
                 return (
                   <button
@@ -2952,7 +3262,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Results Counter + Reset */}
             <div className="flex items-center justify-between text-xs text-[#566A77]">
               <span>
-                Gösterilen kavram: <strong className="text-[#0F1C2E]">{filteredSymptoms.length}</strong> / {COMMON_SYMPTOMS_DATA.length}
+                {isEn ? 'Displayed concepts:' : 'Gösterilen kavram:'}{' '}
+                <strong className="text-[#0F1C2E]">{filteredSymptoms.length}</strong> / {COMMON_SYMPTOMS_DATA.length}
               </span>
               {(symptomSearchQuery || symptomCategoryFilter !== 'ALL' || symptomTypeFilter !== 'ALL' || symptomLetterFilter !== 'ALL') && (
                 <button
@@ -2965,7 +3276,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   }}
                   className="text-xs font-medium text-[#1B2A41] hover:underline cursor-pointer"
                 >
-                  Tüm Filtreleri Sıfırla
+                  {isEn ? 'Reset All Filters' : 'Tüm Filtreleri Sıfırla'}
                 </button>
               )}
             </div>
@@ -2975,10 +3286,11 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="max-h-[300px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                 {filteredSymptoms.map((item) => {
                   const isSelected = activeSymptom.slug === item.slug;
+                  const symEn = getEnglishSymptomView(item);
                   return (
                     <a
                       key={item.slug}
-                      href={`/bireysel/belirtiler/${item.slug}`}
+                      href={getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${item.slug}`, lang)}
                       onClick={(e) => {
                         e.preventDefault();
                         handleSelectSymptom(item);
@@ -2989,7 +3301,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                           : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
                       }`}
                     >
-                      <span className="truncate">{item.label}</span>
+                      <span className="truncate">{isEn ? symEn.label : item.label}</span>
                       <ChevronRight
                         className={`w-3.5 h-3.5 shrink-0 ${
                           isSelected ? 'text-white/80' : 'text-[#AAB7C4]'
@@ -3001,7 +3313,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             ) : (
               <div className="p-6 text-center bg-[#F7F8F6] border border-dashed border-[#D5DEE7] rounded-2xl text-xs text-[#4E616E]">
-                Seçili filtre ve arama terimiyle eşleşen kavram bulunamadı. Filtreleri sıfırlayarak tüm dizini görüntüleyebilirsiniz.
+                {isEn
+                  ? 'No concepts matched your filter and search query. Reset filters to view the full directory.'
+                  : 'Seçili filtre ve arama terimiyle eşleşen kavram bulunamadı. Filtreleri sıfırlayarak tüm dizini görüntüleyebilirsiniz.'}
               </div>
             )}
           </section>
@@ -3012,10 +3326,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-lg bg-[#E9EEF3] text-[#1B2A41] font-medium border border-[#D5DEE7]">
-                    {activeSymptom.category}
+                    {isEn ? activeSymptomEn.categoryEn : activeSymptom.category}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-lg bg-[#F7F8F6] text-[#4E616E] border border-[#D5DEE7]">
-                    {ENTRY_TYPE_LABELS[activeSymptom.entryType]}
+                    {isEn ? activeSymptomEn.entryTypeEn : ENTRY_TYPE_LABELS[activeSymptom.entryType]}
                   </span>
                 </div>
 
@@ -3039,7 +3353,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     }}
                     className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#E9EEF3] hover:bg-[#1B2A41] text-[#1B2A41] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] text-xs font-medium rounded-xl transition-colors cursor-pointer"
                   >
-                    <span>{activeSymptom.targetLabel}</span>
+                    <span>
+                      {isEn
+                        ? activeSymptom.targetDisorderKey === 'acil-durumlar'
+                          ? 'Open Crisis Helplines'
+                          : ENGLISH_DISORDER_NAMES[activeSymptom.targetDisorderKey]?.name ||
+                            ENGLISH_DISORDER_GUIDES[activeSymptom.targetDisorderKey as DisorderKey]?.name ||
+                            'Explore Related Condition Guide'
+                        : activeSymptom.targetLabel}
+                    </span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -3047,18 +3369,24 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
               <div className="space-y-1">
                 <h3 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
-                  {activeSymptom.label}
+                  {isEn ? activeSymptomEn.label : activeSymptom.label}
                 </h3>
                 <div className="text-xs sm:text-sm text-[#4E616E] flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-medium text-[#1B2A41]">{activeSymptom.medicalTerm}</span>
+                  <span className="font-medium text-[#1B2A41]">
+                    {isEn ? activeSymptom.englishTerm : activeSymptom.medicalTerm}
+                  </span>
                   <span className="text-[#AAB7C4]">·</span>
-                  <span className="italic">{activeSymptom.englishTerm}</span>
+                  <span className="italic">
+                    {isEn ? activeSymptom.medicalTerm : activeSymptom.englishTerm}
+                  </span>
                 </div>
               </div>
 
               {activeSymptom.laySynonyms.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[11px] text-[#566A77] mr-1">Halk dilinde / İfadeler:</span>
+                  <span className="text-[11px] text-[#566A77] mr-1">
+                    {isEn ? 'Related terms & expressions:' : 'Halk dilinde / İfadeler:'}
+                  </span>
                   {activeSymptom.laySynonyms.map((syn, idx) => (
                     <span
                       key={idx}
@@ -3077,7 +3405,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8c2d29]">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
-                    <span>Acil Uyarı İşaretleri</span>
+                    <span>{isEn ? activeSymptomEn.emergencyTitle : 'Acil Uyarı İşaretleri'}</span>
                   </div>
                   <ul className="space-y-1 text-xs sm:text-sm text-[#4a2b2a]">
                     {activeSymptom.emergencySigns.map((em, idx) => (
@@ -3086,11 +3414,11 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   </ul>
                 </div>
                 <a
-                  href="tel:112"
+                  href={isEn ? 'tel:988' : 'tel:112'}
                   className="min-h-[40px] px-4 py-2 bg-[#8c2d29] hover:bg-[#73221f] text-white text-xs font-medium rounded-xl inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
                 >
                   <PhoneCall className="w-3.5 h-3.5" />
-                  <span>112 Acil Ara</span>
+                  <span>{isEn ? 'Call 988 / 112' : '112 Acil Ara'}</span>
                 </a>
               </div>
             )}
@@ -3098,7 +3426,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Plain-language core answer */}
             <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-[74ch]">
               <p className="text-[15px] sm:text-base text-[#0F1C2E] leading-relaxed">
-                {activeSymptom.shortAnswer}
+                {isEn ? activeSymptomEn.shortAnswer : activeSymptom.shortAnswer}
               </p>
             </div>
 
@@ -3107,7 +3435,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-4">
                 <div className="space-y-2">
                   <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
-                    Başlıca İşaretler
+                    {isEn ? activeSymptomEn.keySignsTitle : 'Başlıca İşaretler'}
                   </div>
                   <ul className="space-y-1.5 text-xs sm:text-sm text-[#2D3E4A]">
                     {activeSymptom.keySigns.map((sign, i) => (
@@ -3122,7 +3450,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 {activeSymptom.dailyLifeExamples.length > 0 && (
                   <div className="pt-3 border-t border-[#D5DEE7] space-y-2">
                     <div className="text-xs font-semibold uppercase tracking-wider text-[#4E616E]">
-                      Günlük Yaşamdan Örnekler
+                      {isEn ? 'Everyday Clinical Examples' : 'Günlük Yaşamdan Örnekler'}
                     </div>
                     <ul className="space-y-1.5 text-xs sm:text-sm text-[#3B4E5C]">
                       {activeSymptom.dailyLifeExamples.map((ex, i) => (
@@ -3139,7 +3467,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-4">
                 <div className="space-y-2">
                   <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
-                    Klinik Özellikler
+                    {isEn ? 'Psychopathologic Features' : 'Klinik Özellikler'}
                   </div>
                   <ul className="space-y-1.5 text-xs sm:text-sm text-[#2D3E4A]">
                     {activeSymptom.clinicalFeatures.map((feat, i) => (
@@ -3153,7 +3481,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
                 <div className="pt-3 border-t border-[#D5DEE7] space-y-1.5">
                   <div className="text-xs font-semibold uppercase tracking-wider text-[#4E616E]">
-                    Benzer Kavramlarla Farkı
+                    {isEn ? activeSymptomEn.comparisonTitle : 'Benzer Kavramlarla Farkı'}
                   </div>
                   <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                     {activeSymptom.comparisonWithSimilar}
@@ -3162,14 +3490,16 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             </div>
 
-            {/* Associated Conditions Split Cleanly: Psychiatric vs Medical/Neuro/Drug vs Non-pathological */}
+            {/* Associated Conditions Split Cleanly */}
             <section className="space-y-3 border-t border-[#D5DEE7] pt-5">
               <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
-                Olası Nedenler &amp; Klinik Çerçeve
+                {isEn ? 'Differential Causes & Clinical Context' : 'Olası Nedenler & Klinik Çerçeve'}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="p-4 rounded-2xl bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5">
-                  <div className="text-xs font-semibold text-[#0F1C2E]">Psikiyatrik Durumlar</div>
+                  <div className="text-xs font-semibold text-[#0F1C2E]">
+                    {isEn ? 'Psychiatric Conditions' : 'Psikiyatrik Durumlar'}
+                  </div>
                   <ul className="space-y-1 text-xs text-[#2D3E4A]">
                     {activeSymptom.associatedConditions.psychiatric.map((c, i) => (
                       <li key={i}>• {c}</li>
@@ -3178,7 +3508,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 </div>
 
                 <div className="p-4 rounded-2xl bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5">
-                  <div className="text-xs font-semibold text-[#0F1C2E]">Tıbbi, Nörolojik &amp; İlaç Etkileri</div>
+                  <div className="text-xs font-semibold text-[#0F1C2E]">
+                    {isEn ? 'Medical, Neurologic & Medication Effects' : 'Tıbbi, Nörolojik & İlaç Etkileri'}
+                  </div>
                   <ul className="space-y-1 text-xs text-[#2D3E4A]">
                     {activeSymptom.associatedConditions.medicalNeuroDrug.map((c, i) => (
                       <li key={i}>• {c}</li>
@@ -3189,7 +3521,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 {activeSymptom.associatedConditions.nonPathological &&
                   activeSymptom.associatedConditions.nonPathological.length > 0 && (
                   <div className="p-4 rounded-2xl bg-[#E9EEF3]/70 border border-[#D5DEE7] space-y-1.5">
-                    <div className="text-xs font-semibold text-[#0F1C2E]">Hastalık Dışı / Olağan Tepkiler</div>
+                    <div className="text-xs font-semibold text-[#0F1C2E]">
+                      {isEn ? 'Non-Pathologic / Situational Responses' : 'Hastalık Dışı / Olağan Tepkiler'}
+                    </div>
                     <ul className="space-y-1 text-xs text-[#2D3E4A]">
                       {activeSymptom.associatedConditions.nonPathological.map((c, i) => (
                         <li key={i}>• {c}</li>
@@ -3205,7 +3539,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="p-4 rounded-2xl bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5">
                 <div className="text-xs font-semibold text-[#0F1C2E] flex items-center gap-1.5">
                   <Stethoscope className="w-3.5 h-3.5 text-[#1B2A41]" />
-                  <span>Hekim Değerlendirmesi Nasıl Yapılır?</span>
+                  <span>{isEn ? activeSymptomEn.evaluationTitle : 'Hekim Değerlendirmesi Nasıl Yapılır?'}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                   {activeSymptom.evaluationProcess}
@@ -3215,7 +3549,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <div className="p-4 rounded-2xl bg-[#E9EEF3] border border-[#D5DEE7] space-y-1.5">
                 <div className="text-xs font-semibold text-[#0F1C2E] flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
-                  <span>Ne Zaman Başvurulmalı?</span>
+                  <span>{isEn ? activeSymptomEn.seekHelpTitle : 'Ne Zaman Başvurulmalı?'}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
                   {activeSymptom.whenToSeekHelp}
@@ -3227,7 +3561,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {activeSymptom.faqs && activeSymptom.faqs.length > 0 && (
               <div className="space-y-2.5 border-t border-[#D5DEE7] pt-5 max-w-[74ch]">
                 <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
-                  Sıkça Sorulan Sorular
+                  {isEn ? 'Frequently Asked Questions' : 'Sıkça Sorulan Sorular'}
                 </div>
                 {activeSymptom.faqs.map((f, idx) => {
                   const isOpen = expandedAzFaqIndex === idx;
@@ -3260,16 +3594,17 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {activeSymptom.relatedSlugs && activeSymptom.relatedSlugs.length > 0 && (
               <div className="border-t border-[#D5DEE7] pt-4 space-y-2">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-[#566A77]">
-                  İlişkili Psikiyatri A–Z Kavramları
+                  {isEn ? 'Related Psychiatry A–Z Concepts' : 'İlişkili Psikiyatri A–Z Kavramları'}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {activeSymptom.relatedSlugs.map((relSlug) => {
                     const relItem = COMMON_SYMPTOMS_DATA.find(s => s.slug === relSlug);
                     if (!relItem) return null;
+                    const relEn = getEnglishSymptomView(relItem);
                     return (
                       <a
                         key={relSlug}
-                        href={`/bireysel/belirtiler/${relItem.slug}`}
+                        href={getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${relItem.slug}`, lang)}
                         onClick={(e) => {
                           e.preventDefault();
                           handleSelectSymptom(relItem);
@@ -3277,7 +3612,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                         }}
                         className="px-3 py-1.5 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] transition-colors inline-flex items-center gap-1"
                       >
-                        <span>{relItem.label}</span>
+                        <span>{isEn ? relEn.label : relItem.label}</span>
                         <ChevronRight className="w-3 h-3 text-[#AAB7C4]" />
                       </a>
                     );
@@ -3289,9 +3624,13 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Primary References */}
             <div className="border-t border-[#D5DEE7] pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#566A77]">
               <span>
-                <strong className="text-[#0F1C2E]">Kaynaklar:</strong> {activeSymptom.references.join(' · ')}
+                <strong className="text-[#0F1C2E]">{isEn ? 'References:' : 'Kaynaklar:'}</strong> {activeSymptom.references.join(' · ')}
               </span>
-              <span>Bilgilendirme amaçlıdır · Klinik tanı hekim muayenesi ile konur.</span>
+              <span>
+                {isEn
+                  ? 'Educational reference only · Formal clinical diagnosis requires physician evaluation.'
+                  : 'Bilgilendirme amaçlıdır · Klinik tanı hekim muayenesi ile konur.'}
+              </span>
             </div>
           </article>
         </main>
@@ -3299,7 +3638,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
       {/* Section 18 Patient Education & Crisis Limitation Banner */}
       <footer className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 text-xs text-[#4E616E] leading-relaxed">
-        <strong className="text-[#0F1C2E]">Bilgilendirme ve Acil Durum Notu:</strong> Bu portalda sunulan hastalık rehberleri, belirti tanımları ve tedavi özetleri genel bilgilendirme amaçlıdır; kişisel tıbbi tanı, tedavi veya acil müdahale yerine geçmez. Kendinize zarar verme düşüncesi, akut psikoz veya şiddetli bedensel belirtiler yaşıyorsanız vakit kaybetmeden <strong>112 Acil Çağrı Merkezi</strong>&apos;ni arayınız veya en yakın acil servise başvurunuz.
+        {isEn ? (
+          <>
+            <strong className="text-[#0F1C2E]">Medical Education &amp; Emergency Notice:</strong> All guides, symptom summaries, and medication FAQs in this portal are strictly educational; they do not substitute for personal medical diagnosis, treatment, or emergency care. If you experience thoughts of self-harm, acute psychosis, or severe physical symptoms, please call <strong>988 (US/CA), 112 (EU/TR), or 999 (UK)</strong> or visit the nearest emergency department immediately.
+          </>
+        ) : (
+          <>
+            <strong className="text-[#0F1C2E]">Bilgilendirme ve Acil Durum Notu:</strong> Bu portalda sunulan hastalık rehberleri, belirti tanımları ve tedavi özetleri genel bilgilendirme amaçlıdır; kişisel tıbbi tanı, tedavi veya acil müdahale yerine geçmez. Kendinize zarar verme düşüncesi, akut psikoz veya şiddetli bedensel belirtiler yaşıyorsanız vakit kaybetmeden <strong>112 Acil Çağrı Merkezi</strong>&apos;ni arayınız veya en yakın acil servise başvurunuz.
+          </>
+        )}
       </footer>
     </div>
   );

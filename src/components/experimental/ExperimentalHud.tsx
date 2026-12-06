@@ -13,6 +13,7 @@ import {
   Minimize2,
   Maximize2
 } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 export interface NarrationStep {
   id: string;
@@ -70,6 +71,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
   extraVisualControls,
   footerAction
 }) => {
+  const { isEn } = useLanguage();
   const [isDockOpen, setIsDockOpen] = useState(true);
   const [dockTab, setDockTab] = useState<'params' | 'settings'>('params');
   const [isNarrativeMinimized, setIsNarrativeMinimized] = useState(false);
@@ -84,7 +86,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
           <div className="px-3.5 py-2 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#566A77]">
-                Anlatım {activeStepIndex + 1}/{steps.length}
+                {isEn ? `Guide ${activeStepIndex + 1}/${steps.length}` : `Anlatım ${activeStepIndex + 1}/${steps.length}`}
               </div>
               <div className="text-xs font-serif font-semibold text-[#0F1C2E] truncate">
                 {selectedInspection ? selectedInspection.title : activeStep?.title}
@@ -94,7 +96,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
               type="button"
               onClick={() => setIsNarrativeMinimized(false)}
               className="p-1.5 text-[#1B2A41] hover:bg-[#E9EEF3] rounded-lg transition-colors cursor-pointer shrink-0"
-              title="Anlatımı Genişlet"
+              title={isEn ? 'Expand guide' : 'Anlatımı Genişlet'}
             >
               <Maximize2 className="w-3.5 h-3.5" />
             </button>
@@ -106,6 +108,8 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                 <div className="text-[11px] font-medium text-[#566A77]">
                   {selectedInspection
                     ? selectedInspection.eyebrow
+                    : isEn
+                    ? `3D Guide · Step ${activeStepIndex + 1} / ${steps.length}`
                     : `3D Anlatım · Adım ${activeStepIndex + 1} / ${steps.length}`}
                 </div>
                 <h3 className="font-serif font-semibold text-base sm:text-[17px] text-[#0F1C2E] leading-snug">
@@ -120,14 +124,14 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                     onClick={selectedInspection.onClear}
                     className="px-2 py-1 text-[10px] font-medium text-[#1B2A41] bg-[#E9EEF3] hover:bg-[#D5DEE7] rounded-md cursor-pointer transition-colors"
                   >
-                    Anlatıma Dön
+                    {isEn ? 'Back to Guide' : 'Anlatıma Dön'}
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => setIsNarrativeMinimized(true)}
                   className="p-1 text-[#566A77] hover:text-[#0F1C2E] hover:bg-[#E9EEF3] rounded-md cursor-pointer transition-colors"
-                  title="Kartı Küçült"
+                  title={isEn ? 'Minimize card' : 'Kartı Küçült'}
                 >
                   <Minimize2 className="w-3.5 h-3.5" />
                 </button>
@@ -171,7 +175,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                       onSelectStep((activeStepIndex - 1 + steps.length) % steps.length)
                     }
                     className="p-1 text-[#1B2A41] hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-md cursor-pointer transition-colors"
-                    title="Önceki Adım"
+                    title={isEn ? 'Previous step' : 'Önceki Adım'}
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
@@ -196,7 +200,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                     type="button"
                     onClick={() => onSelectStep((activeStepIndex + 1) % steps.length)}
                     className="p-1 text-[#1B2A41] hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-md cursor-pointer transition-colors"
-                    title="Sonraki Adım"
+                    title={isEn ? 'Next step' : 'Sonraki Adım'}
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -212,7 +216,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                   }`}
                 >
                   <BookOpen className="w-3 h-3" />
-                  <span>{autoTour ? 'Tur Açık' : 'Otomatik Tur'}</span>
+                  <span>{autoTour ? (isEn ? 'Tour On' : 'Tur Açık') : (isEn ? 'Auto Tour' : 'Otomatik Tur')}</span>
                 </button>
               </div>
             )}
@@ -234,7 +238,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
           ) : (
             <ChevronUp className="w-3.5 h-3.5" />
           )}
-          <span>{isDockOpen ? 'Ayarları Gizle' : 'Ayarlar & Kontroller'}</span>
+          <span>{isDockOpen ? (isEn ? 'Hide Controls' : 'Ayarları Gizle') : (isEn ? 'Settings & Controls' : 'Ayarlar & Kontroller')}</span>
         </button>
 
         {isDockOpen && (
@@ -252,7 +256,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
-                  <span>Klinik Parametreler</span>
+                  <span>{isEn ? 'Clinical Parameters' : 'Klinik Parametreler'}</span>
                 </button>
                 <button
                   type="button"
@@ -264,7 +268,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                   }`}
                 >
                   <Eye className="w-3.5 h-3.5" />
-                  <span>Sahne & Görünüm Ayarları</span>
+                  <span>{isEn ? 'Scene & View Settings' : 'Sahne & Görünüm Ayarları'}</span>
                 </button>
               </div>
 
@@ -279,16 +283,16 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                   ) : (
                     <Pause className="w-3.5 h-3.5" />
                   )}
-                  <span>{settings.isPaused ? 'Oynat' : 'Duraklat'}</span>
+                  <span>{settings.isPaused ? (isEn ? 'Play' : 'Oynat') : (isEn ? 'Pause' : 'Duraklat')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={onResetCamera}
                   className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-[#0F1C2E] bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-lg cursor-pointer transition-colors"
-                  title="Kamerayı ve Ayarları Sıfırla"
+                  title={isEn ? 'Reset camera and settings' : 'Kamerayı ve Ayarları Sıfırla'}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Sıfırla</span>
+                  <span className="hidden sm:inline">{isEn ? 'Reset' : 'Sıfırla'}</span>
                 </button>
               </div>
             </div>
@@ -312,7 +316,7 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                         : 'bg-[#F7F8F6] text-[#4E616E] border-[#D5DEE7]'
                     }`}
                   >
-                    3D Etiketler: {settings.showLabels ? 'Açık' : 'Kapalı'}
+                    {isEn ? '3D Labels:' : '3D Etiketler:'} {settings.showLabels ? (isEn ? 'On' : 'Açık') : (isEn ? 'Off' : 'Kapalı')}
                   </button>
                   <button
                     type="button"
@@ -325,14 +329,14 @@ export const ExperimentalHud: React.FC<ExperimentalHudProps> = ({
                         : 'bg-[#F7F8F6] text-[#4E616E] border-[#D5DEE7]'
                     }`}
                   >
-                    Otomatik Dönüş: {settings.autoRotate ? 'Açık' : 'Kapalı'}
+                    {isEn ? 'Auto Rotate:' : 'Otomatik Dönüş:'} {settings.autoRotate ? (isEn ? 'On' : 'Açık') : (isEn ? 'Off' : 'Kapalı')}
                   </button>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-medium text-[#4E616E] whitespace-nowrap">
-                      Simülasyon Hızı ({settings.simSpeed.toFixed(1)}x)
+                      {isEn ? 'Sim Speed' : 'Simülasyon Hızı'} ({settings.simSpeed.toFixed(1)}x)
                     </span>
                     <input
                       type="range"
