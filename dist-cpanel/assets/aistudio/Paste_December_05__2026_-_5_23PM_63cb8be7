@@ -1,0 +1,1102 @@
+PsychGuide — Clinical Safety & Academic Integrity Update
+
+Bu revizyonda tasarıma, renklere, navigasyona, animasyonlara ve sitenin genel yapısına dokunmuyoruz. Yalnızca bilimsel içerik, klinik doğruluk, kaynaklandırma, ölçeklerin geçerliliği ve tıbbi güvenlik üzerine çalışıyoruz.
+
+Gönderdiğin ZIP dosyasını yeniden açıp incelediğimde, önceki analizdeki hatalara ek olarak özellikle ölçekler, ilaç etkileşimleri, özel popülasyonlar ve psikiyatrik bilgilendirme yazılarında daha kapsamlı bir revizyon gerektiğini gördüm.
+
+Amacımız yalnızca birkaç yanlış cümleyi düzeltmek değil; sitede doğrulanmamış hiçbir klinik iddianın, geçersiz ölçeğin veya hatalı tedavi algoritmasının güvenilir bilgi gibi sunulmamasını sağlamak.
+
+1. Yeni tespit ettiğim kritik içerik hataları
+
+1.1. Psikiyatrik ölçeklerde ciddi validasyon sorunu
+
+Önceki incelemede ölçeklerin puanlanması üzerinde durmuştum. Ancak kaynak dosyalarını tekrar inceleyince daha ciddi bir sorun ortaya çıktı: Çok sayıda standart klinik ölçek, orijinal maddelerin yalnızca bir kısmıyla oluşturulmuş ve buna rağmen geçerli bir ölçekmiş gibi klinik yorum üretiyor.
+
+Aşağıdaki sayılar doğrudan src/data/scales/ klasöründeki madde tanımlarından elde edildi.
+
+Sitede bulunan madde sayısıStandart form
+
+PANSS
+
+7/30
+
+CAPS-5
+
+7/30
+
+CTQ-28
+
+5/28
+
+SCL-90-R
+
+10/90
+
+HAM-D-17
+
+8/17
+
+HAM-A
+
+7/14
+
+YMRS
+
+8/11
+
+BFCRS
+
+9/23
+
+BAI
+
+10/21
+
+HADS
+
+10/14
+
+AUDIT
+
+7/10
+
+CIWA-Ar
+
+7/10
+
+GDS-30
+
+15/30
+
+Y-BOCS
+
+7/10
+
+DAST-10
+
+8/10
+
+ICG
+
+5/19
+
+CAPS-5’in 30 görüşme maddesi içerisinde 20 semptom şiddeti maddesi bulunur. Y-BOCS için 10 temel şiddet maddesi esas alınmıştır.
+
+Örneğin CAPS-5’in yedi maddelik mevcut versiyonu, elde edilen skora göre TSSB tanısı koyuyor ve farmakoterapi öneriyor. Oysa orijinal CAPS-5, 30 maddelik yapılandırılmış klinisyen görüşmesidir. PTSD: National Center for PTSD
+
+CTQ-28 ise beş soruya düşürülmüş; buna rağmen ağır travma, kompleks TSSB ve borderline kişilik örüntüsü riski hakkında klinik yorum üretiyor.
+
+Bu formlar valide edilmiş kısa ölçekler değildir.
+
+Sadece puanlama aralıklarını değiştirmek yeterli olmayacak. Her ölçek orijinal formu, Türkçe geçerlik-güvenirlik çalışması, kullanım izni ve gerçek puanlama algoritması üzerinden yeniden yapılandırılmalı. İzin veya kaynak bulunamıyorsa skorlama geçici olarak kapatılmalı.
+
+1.2. Aşırı iddialı bilimsel ifadeler
+
+Özellikle psychiatricFactsData.ts, medicationsData.ts, interactionsData.ts, disordersData.ts ve specialAreasData.ts dosyalarında sonuçları kesinleştiren ifadeler bulunuyor.
+
+Mevcut ifade veya iddia	Revizyonda kullanılacak yaklaşım
+Lityumun bağımsız antisuicidal etkisi kesin olarak kanıtlanmıştır.	İntihar riskini azaltabileceğine ilişkin kanıtlar vardır; çalışmaların sonuçları ve kanıt kesinliği farklılık göstermektedir.
+Depresyonda remisyon oranı %80+	Belirli bir çalışma, popülasyon ve takip süresi olmadan bu oran verilmemeli.
+Depo antipsikotikler nüksü %60 azaltır.	Etki büyüklüğü araştırma tasarımına, ajana, hasta grubuna ve karşılaştırıcıya göre değişir.
+Psikiyatrik ilaçlar kişiliği değiştirmez, hastalığı onarır.	Tedaviler semptomları ve işlevselliği iyileştirmeyi amaçlar; bilişsel ve duygusal deneyimlerde değişiklikler görülebilir.
+Depresyon nörotransmitter dengesizliğinden kaynaklanır.	Depresyon biyolojik, psikolojik ve çevresel etmenlerin etkileşimiyle ortaya çıkan heterojen bir bozukluktur.
+Düşük doz mirtazapin her zaman daha sedatiftir.	Böyle bir farmakolojik hipotez bulunmaktadır; ancak doz-sedasyon ilişkisi kesin ve evrensel değildir.
+40 yaşından sonra başlayan psikoz aksi kanıtlanana kadar organiktir.	Geç başlangıçlı psikozda sekonder tıbbi ve nörolojik nedenler özellikle araştırılmalıdır.
+Antidepresanlar bağımlılık yapmaz.	Tipik bağımlılık örüntüsü oluşturmazlar; ancak kesilme belirtileri ve fizyolojik adaptasyon gelişebilir.
+Panik atak kalbi durdurmaz, felç yapmaz.	Panik belirtileri sıklıkla hayatı tehdit etmeyen bir durumla ilişkilidir; yeni veya atipik göğüs ağrısı, senkop ve nörolojik belirtiler tıbben değerlendirilmelidir.
+Tamoksifen ve fluoksetin kombinasyonu kesin olarak kanser nüksüne yol açar.	CYP2D6 inhibisyonu endoksifen düzeylerini azaltabilir; klinik sonuçlara ilişkin kanıtlar heterojendir. Uygun alternatifler değerlendirilmelidir.
+
+Özellikle lityumun intihar üzerine etkisinde randomize araştırmaların ve meta-analizlerin sonuçları arasında farklılık bulunmaktadır. Tek bir araştırma sonucunun kesinleşmiş bilimsel gerçek gibi sunulmasını önlemeliyiz. PubMed +2
+
+1.3. İlaç etkileşimlerindeki yeni bulgular
+
+interactionsData.ts dosyasında etkileşim mekanizmaları genel olarak iyi açıklanmış; ancak klinik sonuçlar ve yönetim önerileri yer yer fazla kesin.
+
+Etkileşim	Düzeltilmesi gereken içerik
+Lityum + NSAİİ	Her hastada lityumu %30–50 azaltma önerisi kaldırılmalı.
+Lityum + ACEİ/ARB	Lityum dozunu otomatik olarak yarıya düşürme önerisi kaldırılmalı.
+Lityum + tiyazid	Mutlak kontrendikasyon ile yakın izlem gerektiren yüksek riskli kombinasyon ayrılmalı.
+Klozapin + fluvoksamin	Evrensel mutlak kontrendikasyon olarak gösterilmemeli. Çok önemli CYP1A2 etkileşimi ve uzman gözetiminde doz yönetimi açıklanmalı.
+Klozapin + karbamazepin	Valproatın otomatik güvenli alternatif olarak önerilmesi kaldırılmalı; hematolojik ve miyokardit riskleri değerlendirilmeli.
+Valproat + lamotrijin	Endikasyona, eşlik eden diğer ilaçlara ve ürün bilgisine özgü titrasyon kullanılmalı.
+Benzodiazepin + opioid	Yüksek solunum depresyonu riski açıklanmalı; mutlak kontrendikasyon ile güçlü kaçınma uyarısı ayrılmalı. Opioid kullanım bozukluğu tedavisi otomatik olarak engellenmemeli.
+SSRI/SNRI + MAOI	Reversibl ve irreversibl MAOI’ler, linezolid ve metilen mavisi ayrı değerlendirilmeli.
+SSRI/SNRI + NSAİİ	Kanama riskinin yaşa, öyküye, eşlik eden ilaçlara ve diğer faktörlere göre değiştiği açıklanmalı.
+
+Örneğin güncel ABD klozapin ürün bilgisinde güçlü CYP1A2 inhibitörleriyle birlikte kullanım için spesifik doz düzenleme talimatı bulunuyor. Dolayısıyla tüm bu kombinasyonları aynı mutlak kontrendikasyon kategorisinde toplamak doğru değil. dailymed.nlm.nih.gov
+
+1.4. Özel popülasyonlarda hatalar
+
+specialAreasData.ts içerisinde özellikle perinatal psikiyatri ve uyku bozukluklarında yeniden düzenleme gerekli.
+
+Mevcut içerik	Gerekli revizyon
+Gebelikte tedavi edilmeyen hastalık ilaçtan daha risklidir.	Risk-fayda dengesi hastalık, ilaç ve gebelik dönemine özgüdür.
+16–18. haftalar birinci trimester olarak gösteriliyor.	İkinci trimester olarak düzeltilmeli.
+Doğum sırasında lityum mutlaka azaltılmalı veya kesilmeli.	Kaynaklar arasındaki farklılıklar ve bireyselleştirilmiş peripartum yönetim açıklanmalı.
+RID %10 altındaysa ilaç güvenlidir.	RID tek başına emzirme güvenliğini belirlemez.
+Postpartum psikozda bebekten mutlaka ayrılma	Anne-bebek güvenliği sağlanmalı; güvenli anne-bebek yatış birimleri ve gözetimli temas seçenekleri belirtilmeli.
+Trazodon ve mirtazapin kronik insomnide standart ikinci basamak	Güncel insomni kılavuzlarına göre yeniden değerlendirilmeli; off-label kullanım belirtilmeli.
+Ferritin 75 ng/mL altında mutlaka demir replasmanı	Transferrin satürasyonu, klinik durum, demir preparatı ve uygulama yolu da değerlendirilmeli.
+SSRI’lar inme sonrası nöroplastisiteyi destekler.	Rutin işlevsel iyileşme amacıyla SSRI başlanması ile depresyon tedavisi birbirinden ayrılmalı.
+
+Perinatal psikiyatri bölümü için ACOG Clinical Practice Guideline No. 5 temel kaynaklardan biri olmalı. PubMed
+
+1.5. Birden fazla ilaç geçiş motoru bulunuyor
+
+Önceki analizdeki PsychotropicSwitchSimulator.tsx dışında, CrossTitrationEngine.tsx içerisinde de ayrı bir ilaç geçiş algoritması var.
+
+Burada fluoksetinin kesilmesinin ardından 2–4. günlerde başka ilaç başlanıyor, paroksetin ve venlafaksin için sabit 12 günlük azaltım kullanılıyor ve tanımlanmayan ilaç çiftleri için dokuz günlük genel cross-taper oluşturuluyor.
+
+Dolayısıyla yalnızca ilk hesaplayıcıyı düzeltmek yeterli değil. Aynı klinik kuralın geçtiği bütün bileşenler, tablolar, açıklamalar, vaka simülasyonları ve kopyalanabilir klinik çıktılar birlikte düzeltilmeli.
+
+2. AI Studio için MASTER PROMPT
+
+Aşağıdaki promptu tek parça halinde AI Studio’ya ver. Özellikle sadece öneri sunmasını değil, mevcut dosyaları düzenlemesini, bütün içerikleri taramasını ve yaptığı her değişikliği kaynaklarıyla raporlamasını zorunlu tuttum.
+
+PSYCHGUIDE — COMPREHENSIVE CLINICAL SAFETY & ACADEMIC INTEGRITY UPDATE
+
+Bu projeyi kıdemli bir akademik psikiyatri profesörü, klinik psikofarmakoloji uzmanı, konsültasyon-liyezon psikiyatristi, kanıta dayalı tıp araştırmacısı, klinik psikometri uzmanı ve tıbbi yazılım güvenliği uzmanı perspektifiyle revize et.
+
+1. GÖREV VE DEĞİŞMEZ KURALLAR
+
+PsychGuide içerisindeki bütün tıbbi, psikiyatrik, psikolojik, farmakolojik ve akademik içerikleri eksiksiz şekilde denetle ve düzelt.
+
+Bu görev yalnızca içerik doğruluğu, klinik güvenlik, akademik kaynaklandırma ve içerikle ilişkili hesaplama mantığıyla ilgilidir.
+
+* Mevcut tasarımı, renkleri, tipografiyi, navigasyonu, animasyonları ve genel UI/UX yapısını değiştirme.
+* İlgisiz yeni özellikler ekleme.
+* Mevcut doğru ve yararlı içerikleri koru.
+* İçerikleri gereksiz yere kısaltma veya yüzeyselleştirme.
+* Yalnızca hata tespit eden bir rapor hazırlama; doğrulanabilen düzeltmeleri doğrudan kaynak dosyalarına uygula.
+* Sadece aşağıda belirtilen hataları düzeltmekle yetinme. Bunlar minimum zorunlu düzeltmelerdir.
+* Her dosyayı, her klinik veri nesnesini, her ilaç monografını, her ölçeği, her tanıyı ve her algoritmayı ayrı ayrı incele.
+* Aynı klinik bilgi farklı dosyalarda bulunuyorsa bütün versiyonlarını tutarlı şekilde güncelle.
+* Doğrulanmamış bir bilgiyi başka bir doğrulanmamış bilgiyle değiştirme.
+* Kaynaklarına erişemediğin iddiaları doğrulanmış olarak işaretleme.
+* Eksik tıbbi bilgiyi tahmin ederek tamamlama.
+* Klinik açıdan riskli ve doğrulanamayan içerikleri doğrulanıncaya kadar yayından kaldır veya ilgili klinik çıktıyı devre dışı bırak.
+
+Çalışmayı 5 Aralık 2026 itibarıyla erişilebilen güncel ve gerçek bilimsel kaynaklar üzerinden yürüt. Yayın yılı ile güncelleme yılını birbirinden ayır. Daha yeni bir kaynak bulunduğu için otomatik olarak daha güvenilir olduğunu varsayma.
+
+2. BİLİMSEL KAYNAK STANDARDI
+
+Aşağıdaki kaynakları içerik türüne ve ilgili klinik soruya göre kullan:
+
+Tanısal sınıflandırma:
+
+* American Psychiatric Association DSM-5-TR ve resmi güncellemeleri.
+* WHO ICD-11 Clinical Descriptions and Diagnostic Requirements (CDDR).
+* Türkiye’deki geçerli kodlama uygulamaları.
+
+Psikiyatri tedavi kılavuzları:
+
+* APA Clinical Practice Guidelines.
+* NICE Guidelines.
+* CANMAT.
+* CANMAT/ISBD.
+* VA/DoD Clinical Practice Guidelines.
+* WFSBP.
+* British Association for Psychopharmacology.
+* Türkiye Psikiyatri Derneğinin ilgili kılavuzları.
+
+Psikofarmakoloji:
+
+* TİTCK güncel Kısa Ürün Bilgileri (KÜB).
+* EMA SmPC.
+* FDA Prescribing Information ve DailyMed.
+* The Maudsley Prescribing Guidelines’ın erişilebilir güncel baskısı.
+* Stahl’s Essential Psychopharmacology ve Prescriber’s Guide.
+* AGNP Therapeutic Drug Monitoring Guidelines.
+* NHS Specialist Pharmacy Service.
+
+Özel alanlar:
+
+* ASAM.
+* EXTRIP Workgroup.
+* ACOG.
+* LactMed.
+* AASM.
+* AACAP.
+* WHO.
+* ILAE.
+* İlgili toksikoloji, nöroloji ve dahiliye uzmanlık kılavuzları.
+
+Araştırma kanıtları:
+
+* Cochrane sistematik derlemeleri.
+* PubMed/MEDLINE indeksli sistematik derlemeler ve meta-analizler.
+* Randomize kontrollü araştırmalar.
+* Klinik soruya uygun yüksek kaliteli gözlemsel çalışmalar.
+
+Blogları, ticari sağlık sitelerini, doğrulanmamış AI çıktılarını ve kaynağı belirsiz eğitim notlarını klinik kanıt olarak kullanma.
+
+Bir kaynağa gerçekten erişemiyorsan onu okumuş veya doğrulamış gibi davranma.
+
+3. ATIF VE KANIT BÜTÜNLÜĞÜ
+
+Her önemli klinik iddia, doz, tedavi önerisi, kontrendikasyon, epidemiyolojik oran, prognoz bilgisi ve laboratuvar eşiği ilgili gerçek kaynakla ilişkilendirilsin.
+
+Her referans için mümkün olduğunda şu bilgiler kaydedilsin:
+
+* Yazar veya kurum.
+* Tam kaynak başlığı.
+* Yayın yılı.
+* Kılavuz versiyonu.
+* DOI veya PMID.
+* Resmi URL.
+* İlgili bölüm, tablo veya öneri numarası.
+* Hedef popülasyon.
+* Ülke veya düzenleyici otorite.
+* Son kaynak kontrol tarihi.
+* Önerinin gücü ve kanıt kesinliği.
+* Klinik inceleme durumu.
+
+Öneri gücü ile kanıt kesinliğini birbirine karıştırma.
+
+GRADE, CANMAT, NICE ve diğer sistemlerin kanıt derecelendirmelerini tek bir yapay Düzey I–IV sistemi altında birleştirme. Orijinal kılavuzun sınıflandırmasını koru.
+
+Kanıt düzeyi açıkça belirtilmemiş bir öneriye kendi kendine kanıt düzeyi atama.
+
+Kılavuzlar arasında farklılık varsa bunları gizleme veya sahte konsensüs oluşturma. Farklılıkları kaynaklarına göre ayrı ayrı göster.
+
+Kaynaklandırılmamış kesin sayısal oranları kaldır. Oranları ancak popülasyon, sonuç ölçütü, karşılaştırıcı ve takip süresi açıklanabiliyorsa kullan.
+
+Referansın gerçekten ilgili iddiayı desteklediğini doğrula. Gerçek bir makaleye yanlış bir klinik öneri atfetmek de bilimsel hatadır.
+
+AI tarafından kaynak kontrolü yapılması, hekim tarafından klinik onay verildiği anlamına gelmez. Gerçek hekim onayı olmadan “uzman tarafından onaylanmıştır” veya benzeri ifade kullanma.
+
+4. BİLİMSEL DİL VE İDDİA KONTROLÜ
+
+Bütün içeriklerde aşağıdaki türden ifadeleri tespit et ve bilimsel olarak yeniden değerlendir:
+
+* Kesinlikle güvenlidir.
+* Hiçbir yan etkisi yoktur.
+* Her hastada etkilidir.
+* Kesin tedavi sağlar.
+* Tek etkili tedavidir.
+* İntiharı kesin olarak önler.
+* Beyni onarır.
+* Nörotransmitterleri normalleştirir.
+* Bağımlılık veya yoksunluk yapmaz.
+* Her zaman, asla, mutlaka, garantili.
+* Kanıtlanmış üstünlük.
+* Altın standart.
+
+Mutlak ifadeleri yalnızca gerçekten desteklenen tanısal gerekliliklerde, kontrendikasyonlarda ve kesin güvenlik kurallarında kullan.
+
+Nedensellik ve korelasyonu ayır. Preklinik, hayvan, in vitro, nörogörüntüleme ve klinik araştırma sonuçlarını birbirine karıştırma.
+
+Reseptör afinitesinden doğrudan klinik etki veya yan etki şiddeti sonucu çıkarma.
+
+Nörotransmitter eksikliği veya fazlalığını psikiyatrik hastalıkların kesin nedeni gibi gösterme.
+
+Düşük doz mirtazapinin her zaman daha sedatif olduğu iddiasını düzelt.
+
+Lityumun antisuicidal etkisini güncel araştırmalardaki belirsizlikleri yansıtacak şekilde sun.
+
+Klozapinin bütün antipsikotiklerden bütün klinik durumlarda üstün olduğu iddiasını kaldır. Tedaviye dirençli şizofreni gibi özgül endikasyonlara göre açıkla.
+
+Depresyonda %80 üzerinde remisyon, LAI ile %60 nüks azalması, kesin prevalans ve tedavi başarısı gibi bağlamdan koparılmış oranları doğrula veya kaldır.
+
+5. PSİKİYATRİK TANI KÜTÜPHANESİ
+
+disordersData.ts, commonSymptomsData.ts, assessmentData.ts, mseData.ts ve tanı içeriği barındıran diğer tüm dosyaları denetle.
+
+Mevcut bütün tanılarda şu alanları eksiksiz kontrol et:
+
+1. Tanım ve terminoloji.
+2. DSM-5-TR tanısal gereklilikleri.
+3. ICD-11 tanısal gereklilikleri.
+4. DSM ve ICD kodlarının ait olduğu sınıflandırma.
+5. Belirti sayısı.
+6. Minimum süre.
+7. İşlevsellik kaybı ve klinik açıdan anlamlı sıkıntı.
+8. Dışlama kriterleri.
+9. Specifier ve alt tipler.
+10. Ayırıcı tanılar.
+11. Eş tanılar.
+12. Epidemiyoloji.
+13. Risk faktörleri.
+14. Seyir ve prognoz.
+15. Klinik değerlendirme.
+16. Tedavi seçenekleri.
+17. Özel popülasyonlar.
+18. Acil değerlendirme gerektiren bulgular.
+19. Kaynaklar.
+
+DSM-5-TR ve ICD-11 kriterlerini tek karma kriter listesi olarak sunma. ICD-10-CM kodlarını ICD-11 kodlarıyla karıştırma.
+
+Tanı ölçütlerini telif kurallarına uygun, özgün bilimsel ifadelerle özetle. Lisans gerektiren kaynakları izinsiz tam metin olarak çoğaltma.
+
+Zorunlu hastalık bazlı düzeltmeler:
+
+* MDB: En az beş belirti, temel belirtilerden en az birinin bulunması, iki haftalık süre, işlevsellik ve dışlama koşullarını doğrula.
+* Bipolar I ve II: Mani, hipomani ve depresyon kriterlerini ayır. Psikotik özelliklerin hipomanide bulunamayacağını açıkla. Bipolar II depresyonunda psikoz görülebileceğini göz ardı etme.
+* Şizofreni: DSM ve ICD süre koşullarını ayır. Kronik kötüleşmeyi kaçınılmaz olarak gösterme.
+* Şizoaffektif bozukluk: DSM’deki duygudurum atağı olmaksızın psikoz ve toplam hastalık süresine ilişkin koşulları ICD-11’e genelleme.
+* Sanrılı bozukluk: Sanrı temasıyla ilişkili ve belirgin olmayan varsanıların bulunabileceğini dikkate al.
+* DEHB: Çocuk ve erişkin belirti eşiklerini, hiperaktivite-dürtüsellik kümesini, başlangıç yaşını ve birden çok ortamda görülme koşulunu doğrula.
+* Panik bozukluk: Panik atak ile panik bozukluğu birbirinden ayır.
+* Agorafobi: Bağımsız bir tanı olduğunu ve kriterlerini açıkla.
+* OKB: Obsesyon, kompulsiyon, içgörü belirteçleri ve ayırıcı tanıları düzelt.
+* TSSB: DSM-5-TR ile ICD-11 semptom kümelerini ayır; kompleks TSSB’nin sınıflandırmasını doğru belirt.
+* Borderline kişilik bozukluğu: DSM kategorik tanısı ile ICD-11 boyutsal kişilik bozukluğu yaklaşımını ayır.
+* Antisosyal kişilik bozukluğu: Yaş ve davranım bozukluğu öyküsü kriterlerini doğrula.
+* Anoreksiya ve bulimiya: Tanı için evrensel sabit kilo eşiği oluşturma; tıbbi instabiliteyi ve yeniden beslenme sendromu riskini ekle.
+* Somatik belirti bozukluğu: Tanının yalnızca tıbben açıklanamayan semptomlara dayanmadığını belirt.
+* Alkol kullanım bozukluğu: DSM şiddet derecelendirmesi ile ICD zararlı kullanım/bağımlılık sınıflandırmasını ayır.
+* İnsomni: Tanı süresi, sıklık, yeterli uyku fırsatı ve gündüz işlevselliği kriterlerini doğrula.
+* Deliryum: Akut dikkat ve farkındalık bozukluğu, dalgalı seyir ve sekonder nedenleri açıkla.
+
+Bu liste dışında projede bulunan hiçbir tanıyı atlama.
+
+6. TÜM İLAÇ MONOGRAFLARININ REVİZYONU
+
+medicationsData.ts içerisindeki 46 ilaç monografının tamamını ve diğer bileşenlerde tanımlanmış tüm ilaç bilgilerini incele.
+
+Her ilaç için mevcut içerikte aşağıdakileri doğrula ve klinik açıdan gerekli eksiklikleri tamamla:
+
+* Jenerik isim ve ilaç sınıfı.
+* Formülasyon ve uygulama yolu.
+* Etki mekanizması.
+* Reseptör farmakolojisi.
+* Farmakokinetik ve farmakodinamik.
+* Yarılanma ömrü ve aktif metabolitler.
+* Steady-state.
+* CYP substrat, inhibitör ve indükleyici özellikleri.
+* Ruhsatlı endikasyonlar.
+* Off-label endikasyonlar ve ilgili kanıtlar.
+* Endikasyona özgü başlangıç, hedef ve maksimum doz.
+* Titrasyon.
+* Tedavinin kesilmesi.
+* Kontrendikasyonlar.
+* Sık görülen yan etkiler.
+* Nadir ancak ciddi advers etkiler.
+* FDA boxed warnings ile diğer güvenlik uyarılarının ayrımı.
+* İlaç etkileşimleri.
+* Renal ve hepatik doz düzenlemeleri.
+* Gebelik ve emzirme.
+* Pediatrik ve geriatrik kullanım.
+* Laboratuvar ve metabolik izlem.
+* TDM ve örnek alma zamanı.
+* Toksisite.
+* Tedaviye ara verildiğinde yeniden başlama.
+* Clinical pearls.
+* Hasta bilgilendirme ve acil uyarılar.
+
+Türkiye KÜB, EMA ve FDA bilgilerindeki ruhsat ve doz farklılıklarını açıkça belirt. ABD’de onaylı bir endikasyonu Türkiye’de onaylıymış gibi gösterme.
+
+Doz aralıklarını tüm endikasyonlara genelleme.
+
+Kullanılabilirliği doğrulanmamış tablet kuvvetleri veya Türkiye’de mevcut olduğu doğrulanmamış preparatlar oluşturma.
+
+FDA’nın eski A/B/C/D/X gebelik kategorilerini güncel güvenlik sınıflandırması olarak kullanma.
+
+Özellikle aşağıdaki ilaç gruplarını ayrıntılı denetle:
+
+SSRI, SNRI, TSA, MAOI, diğer antidepresanlar, tipik ve atipik antipsikotikler, LAI preparatları, lityum, valproat, lamotrijin, karbamazepin, benzodiazepinler, Z-ilaçlar, stimülanlar, atomoksetin, bağımlılık tedavisi ilaçları ve bilişsel bozukluk tedavilerinde kullanılan ajanlar.
+
+İlaç bazlı zorunlu güvenlik konuları:
+
+* Klozapin: ANC, miyokardit, gastrointestinal hipomotilite, nöbet, ortostatik hipotansiyon, enfeksiyon, sigara bırakılması, CYP1A2 inhibitörleri ve yeniden titrasyon.
+* Lityum: 12 saatlik örnekleme, akut ve idame hedeflerinin ayrılması, renal-tiroid-kalsiyum izlemi, dehidratasyon, etkileşimler ve toksisite.
+* Valproat: Teratojenite, nörogelişimsel risk, hepatotoksisite, pankreatit, hiperamonyemi ve üreme güvenliği düzenlemeleri.
+* Lamotrijin: Valproat ve enzim indükleyicilerle ayrı titrasyon şemaları, ciddi deri reaksiyonları ve tedaviye ara verilmesi sonrası yeniden titrasyon.
+* Karbamazepin: Enzim indüksiyonu, otoindüksiyon, hiponatremi, hematolojik risk, kontraseptif etkileşimler ve ilgili farmakogenetik uyarılar.
+* Antipsikotikler: QTc, EPS, akatizi, tardif diskinezi, prolaktin, metabolik ve kardiyovasküler riskler.
+* Antidepresanlar: Manik kayma, serotonerjik toksisite, hiponatremi, kanama, cinsel disfonksiyon ve kesilme belirtileri.
+* Benzodiazepinler: Fiziksel bağımlılık, yoksunluk, nöbet, düşme, bilişsel etkiler ve solunum depresyonu.
+* Stimülanlar: Kardiyovasküler değerlendirme, psikoz/mani riski, kötüye kullanım ve yaşa özgü izlem.
+* Esketamin: Endikasyonlar, uygulama koşulları, izlem ve intiharı önlediğine dair kesin kanıt bulunmadığı bilgisi.
+* Ketamin: Rasemik ketamin ile esketamin ayrımı; off-label kullanım ve uzman gözetimi.
+
+Klozapin REMS programının ABD’de 13 Haziran 2025’te kaldırılmış olduğunu doğru yansıt. Bu değişikliği ANC izleminin kaldırılması olarak yorumlama.
+
+7. TEDAVİ KILAVUZLARI VE KLİNİK ALGORİTMALAR
+
+guidelinesData.ts, officialGuidelinesRegistry.ts, referencesData.ts, clinicalTablesData.ts ve ilgili kılavuz bileşenlerini tamamen denetle.
+
+Mevcut tüm tedavi algoritmalarında:
+
+* İlk basamak.
+* İkinci basamak.
+* Sonraki basamaklar.
+* Monoterapi.
+* Kombinasyon.
+* Augmentasyon.
+* Psikoterapi.
+* Nöromodülasyon.
+* Tedaviye direnç.
+* Akut faz.
+* Sürdürüm.
+* İdame.
+* Nüks ve yineleme önleme.
+
+başlıklarını ilgili kılavuzun gerçek önerileriyle eşleştir.
+
+Tedavi başarısızlığına karar vermeden önce yeterli doz, süre, uyum, tolerabilite, tanının yeniden değerlendirilmesi ve eş tanıları dikkate al.
+
+Yanıt ve remisyonu birbirinden ayır. %50 semptom azalmasını tam remisyon olarak adlandırma.
+
+Kılavuzda bulunmayan ilaç sıralaması oluşturma. Her tedavinin neden ilgili basamakta olduğunu kaynağıyla göster.
+
+CANMAT depresyon 2016 kılavuzunu, 2024 yılında yayımlanan CANMAT 2023 güncellemesi ve varsa doğrulanmış sonraki resmi güncellemeler açısından kontrol et.
+
+NICE NG222’nin yayın tarihini ve erişkin popülasyon kapsamını düzelt.
+
+STARD çalışmasına ait olmayan aripiprazol augmentasyon sonuçlarını STARD’ye atfetme.
+
+Tedaviye dirençli depresyon ile tedaviye dirençli şizofreninin tanımlarını birbirine genelleme.
+
+Bipolar I depresyonunda antidepresan monoterapisini önermeme ilkesi ile seçilmiş bipolar II hastalarındaki kılavuz önerilerini ayır.
+
+Borderline kişilik bozukluğunda farmakoterapiyi bozukluğun çekirdek özelliklerini tedavi eden standart yaklaşım olarak sunma.
+
+OKB’de SSRI yüksek doz kullanımını ruhsat sınırları ve off-label uygulamalar açısından ayır. Her hastanın maksimum doza çıkması gerektiğini iddia etme.
+
+Anoreksiya nervozada farmakoterapiyi beslenme rehabilitasyonu ve psikoterapinin yerine koyma.
+
+PTSD’de travma odaklı psikoterapiler ile farmakoterapinin kanıt düzeylerini kaynaklarına göre ayır.
+
+Kronik insomnide BDT-I’ın önceliğini koru; trazodon ve mirtazapini kaynaksız standart ikinci basamak olarak sunma.
+
+Tedavi algoritmaları bir reçete üreticisi gibi çalışmamalı; klinik değerlendirme ve bireyselleştirilmiş kararın gerekliliğini yansıtmalı.
+
+8. İLAÇ GEÇİŞİ VE KESME MOTORLARI — KRİTİK GÜVENLİK
+
+Aşağıdaki dosyaların tamamını kontrol et:
+
+* PsychotropicSwitchSimulator.tsx
+* CrossTitrationEngine.tsx
+* MedicationComparisonTapering.tsx
+* ClinicalCalculators.tsx
+* MedicationTimelineVisualizer.tsx
+* İlaç geçişi veya eşdeğerliği üreten diğer tüm bileşenler.
+
+Genel ve otomatik cross-taper protokollerini kaldır.
+
+Doğrulanmamış ilaç çiftleri için otomatik plan üretme.
+
+Her geçişi kaynak ilaç, hedef ilaç, formülasyon, mevcut doz, tedavi süresi, farmakokinetik, klinik durum ve risklere göre ayrı değerlendir.
+
+Fluoksetinden diğer antidepresanlara geçişte uzun yarılanma ömrünü ve aktif metabolitini dikkate al.
+
+NHS SPS’nin uygun SSRI/SNRI geçişlerinde önerdiği azaltma, kesme, 4–7 günlük washout ve düşük doz başlangıcı gibi ajana özgü kuralları doğru uygula.
+
+Fluoksetinden MAOI’ye geçiş için gereken daha uzun washout süresini ayrı değerlendir.
+
+Moklobemid ile irreversibl MAOI’leri aynı geçiş kuralına bağlama.
+
+Paroksetin ve venlafaksin için sabit 12–14 günlük kesme şemalarını evrensel öneri olarak sunma.
+
+Antipsikotik geçişlerinde klozapin, parsiyel agonistler, LAI preparatları, kolinerjik rebound, dopaminerjik rebound, QTc ve nüks risklerini dikkate al.
+
+Benzodiazepin eşdeğerlik tabloları arasındaki alprazolam, lorazepam ve diğer ajanlara ait çelişkileri gider.
+
+Eşdeğerlikleri kesin dönüşüm katsayısı olarak değil, kullanılan yönteme bağlı yaklaşık değerler olarak sun.
+
+ASAM 2025 benzodiazepin azaltma kılavuzunu uygula. Başlangıçta genellikle 2–4 haftada %5–10 azaltım ve çoğu durumda iki haftada %25’i aşmama ilkelerini, bireyselleştirme koşullarıyla birlikte açıkla.
+
+Fiziksel bağımlılık riski olan hastalarda ani kesme önerme.
+
+Belirsiz, yüksek riskli veya eksik girdili durumlarda otomatik doz planını engelle. “Kişiselleştirilmiş klinik değerlendirme gereklidir” çıktısı üret.
+
+9. İLAÇ ETKİLEŞİMLERİ
+
+interactionsData.ts, DrugInteractionChecker.tsx, InteractionChecker.tsx ve 3D etkileşim araçları dahil bütün etkileşim içeriklerini incele.
+
+Etkileşim sınıflandırmasında:
+
+* Resmi kontrendikasyon.
+* Birlikte kullanımdan kaçınılması önerilen kombinasyon.
+* Doz düzenlemesi ve yakın izlem gerektiren etkileşim.
+* Klinik önemi değişken etkileşim.
+* Teorik veya sınırlı kanıtlı etkileşim.
+* Veri bulunmaması.
+
+kategorilerini birbirinden ayır.
+
+Lityum + NSAİİ veya ACEİ/ARB kombinasyonları için otomatik sabit yüzdesel doz azaltımını kaldır.
+
+Klozapin + fluvoksamin etkileşimini güçlü CYP1A2 inhibisyonu, ilgili ürün bilgisi, TDM ve uzman gözetimi bağlamında düzelt.
+
+Klozapin + karbamazepin uyarılarını doğrula; valproat veya lityumu koşulsuz güvenli alternatif olarak gösterme.
+
+Valproat + lamotrijin yönetimini endikasyona özgü resmi titrasyon şemalarına bağla.
+
+Tamoksifen + güçlü CYP2D6 inhibitörlerinde endoksifen azalması ile kanser nüksüne ilişkin klinik kanıtları birbirinden ayır.
+
+Benzodiazepin + opioid kombinasyonunun ciddi riskini açıkla. Opioid kullanım bozukluğu tedavilerinin yalnızca benzodiazepin kullanımı nedeniyle otomatik olarak reddedilmemesi gerektiğini dikkate al.
+
+Kümülatif serotonerjik yük, antikolinerjik yük, sedasyon, solunum depresyonu, QTc riski, nöbet eşiği ve CYP etkileşimlerini ayrı değerlendir.
+
+Veri tabanında eşleşme bulunmadığında güvenli kombinasyon sonucu üretme.
+
+10. ACİL PSİKİYATRİ
+
+emergencyData.ts, EmergencyPsychiatryView.tsx, guidelinesData.ts, clinicalTablesData.ts ve acil durum içeren diğer tüm dosyaları denetle.
+
+Acil algoritmaların başlangıcında uygun olduğu ölçüde ABCDE, vital bulgular, glukoz, bilinç, tıbbi stabilite, intoksikasyon ve organik nedenlerin değerlendirilmesini belirt.
+
+Akut ajitasyon
+
+* Sözel de-eskalasyon ve en az kısıtlayıcı güvenli yaklaşımı önceliklendir.
+* Etiyolojiye özgü ilaç seçimini açıkla.
+* Oral, IM ve IV uygulamaları birbirinden ayır.
+* Tek doz, tekrar dozu, dozlar arası süre ve maksimum günlük dozu ilgili ürün bilgisine göre doğrula.
+* IM olanzapin için bölgeye ve ürün bilgisine özgü maksimum doz sınırlarını düzelt.
+* IM olanzapin ile parenteral benzodiazepin kombinasyonunda kardiyorespiratuvar güvenlik uyarılarını ekle.
+* Monitorizasyon ve resüsitasyon olanaklarını belirt.
+
+Katatoni
+
+* Malign katatoni, NMS ve diğer medikal nedenlerin ayırıcı tanısını ekle.
+* Lorazepam testini tek başına kesin tanı koydurucu veya dışlayıcı olarak sunma.
+* Benzodiazepin ve EKT kullanımını güncel BAP önerileriyle değerlendir.
+* Antipsikotik kullanımının katatoniyi kötüleştirebileceği durumları açıkla.
+
+Deliryum
+
+* Temel tedavinin altta yatan nedenin düzeltilmesi olduğunu vurgula.
+* Antipsikotikleri rutin deliryum tedavisi olarak gösterme.
+* Parkinson hastalığı ve Lewy cisimcikli demansta nöroleptik duyarlılığı belirt.
+* Benzodiazepinlerin belirli yoksunluk durumları dışında deliryumu kötüleştirebileceğini açıkla.
+
+İntihar krizi
+
+* İntihar düşüncesi, niyet, plan, hazırlık, geçmiş girişim, akut değişiklikler, erişilebilir destekler ve güvenlik gereksinimlerini ayrı değerlendir.
+* Ölçek puanından otomatik düşük/orta/yüksek gelecekteki intihar riski üretme.
+* Ölçek puanından otomatik yatış veya taburculuk kararı verme.
+* Lityum, klozapin, ketamin ve esketamini akut güvenlik önlemlerinin alternatifi olarak sunma.
+* NICE NG225 ilkelerine uygun psikososyal değerlendirme ve güvenlik planı yaklaşımı kullan.
+
+Alkol ve benzodiazepin yoksunluğu
+
+* ASAM alkol yoksunluğu önerilerini doğrula.
+* CIWA-Ar’ın doğru maddelerini, eşiklerini ve kullanım sınırlılıklarını kullan.
+* ASAM sınıflamasındaki ağır yoksunluk eşiği olan ≥19 değerini bağlamıyla göster.
+* Deliryumlu veya güvenilir özbildirim veremeyen hastalarda CIWA-Ar kullanımının sınırlılığını belirt.
+* Tiamin verilmesini sağla ancak acil hipoglisemi tedavisini tiamin uygulaması için geciktirme.
+* Tiamin profilaksisi ile şüpheli Wernicke ensefalopatisi tedavisini ayır.
+
+Opioid yoksunluğu ve intoksikasyonu
+
+* İntoksikasyon, solunum depresyonu ve yoksunluk tablolarını birbirinden ayır.
+* Nalokson ve acil destek gereksinimlerini doğrula.
+* Buprenorfin başlangıcında presipite yoksunluk riskini ve klinik değerlendirme koşullarını belirt.
+* Hastaların kendi başlarına evde ilaç indüksiyonu veya detoksifikasyon planı uygulamasını teşvik etme.
+
+Lityum toksisitesi
+
+Bütün lityum içeriklerini EXTRIP önerileriyle tutarlı hale getir.
+
+Ekstrakorporeal tedavinin önerildiği durumlar:
+
+* Böbrek fonksiyonu bozuk ve serum lityum >4 mEq/L.
+* Serum düzeyinden bağımsız bilinç düzeyinde azalma, nöbet veya hayatı tehdit eden disritmi.
+
+Ekstrakorporeal tedavinin düşünülmesinin önerildiği durumlar:
+
+* Serum lityum >5 mEq/L.
+* Belirgin konfüzyon.
+* Optimal tedaviyle serum lityumun 1 mEq/L altına inmesinin 36 saatten uzun sürmesinin beklenmesi.
+
+EXTRIP’in böbrek fonksiyon bozukluğu tanımını koru. Akut ve kronik intoksikasyonu ayır. Seri ölçümler, rebound, toksikoloji ve nefroloji değerlendirmesini belirt.
+
+Diğer toksisiteler
+
+Serotonin sendromu, NMS, TSA toksisitesi, valproat toksisitesi, ciddi hiponatremi, antikolinerjik toksisite ve diğer acil tabloların bütün tanı ve tedavi kriterlerini birincil kaynaklardan kontrol et.
+
+Bunları evde uygulanabilecek tedavi protokolleri olarak sunma.
+
+11. KLİNİK ÖLÇEKLERİN TAM PSİKOMETRİK REVİZYONU
+
+src/data/scales/ içerisindeki 12 dosyanın tamamını, scalesData.ts, ScalesView.tsx ve ölçek kullanan bütün bileşenleri kontrol et.
+
+Çok sayıda ölçek mevcut projede eksik veya modifiye edilmiş biçimde bulunuyor.
+
+Zorunlu inceleme kapsamı:
+
+PANSS, BPRS, SAI, CAPS-5, CTQ, DDIS, ICG, LEC-5, PHQ-9, PHQ-15, HAM-D, HAM-A, MADRS, BSS, EPDS, GDS, GAD-7, BAI, PDSS, ASRS, YMRS, Y-BOCS, CY-BOCS, AUDIT, CIWA-Ar, DAST, Fagerström, ASEX, BFCRS, CGI, HADS, SCL-90-R, MMSE, BEST, PID-5, şema ölçekleri ve projedeki diğer tüm ölçekler.
+
+Her ölçek için doğrula:
+
+* Tam adı ve versiyonu.
+* Gerçek madde sayısı.
+* Özbildirim veya klinisyen uygulaması.
+* Hedef popülasyon.
+* Yaş aralığı.
+* Değerlendirme zaman aralığı.
+* Geçerli Türkçe form.
+* Türkçe geçerlik-güvenirlik çalışması.
+* Kullanım ve çoğaltma izni.
+* Gerçek madde seçenekleri.
+* Ters puanlama.
+* Ağırlıklı puanlama.
+* Alt boyutlar.
+* Minimum ve maksimum skor.
+* Geçerli kesme puanları.
+* Eksik madde kuralları.
+* Tarama, tanı desteği ve şiddet ölçümü ayrımı.
+* Yorum sınırlılıkları.
+* Klinik güvenlik uyarıları.
+
+PANSS’ın 7, CAPS-5’in 7, CTQ-28’in 5, SCL-90-R’nin 10, HAM-D’nin 8, YMRS’nin 8, BFCRS’nin 9 ve CIWA-Ar’ın 7 maddelik mevcut formlarını valide orijinal ölçekler olarak sunmayı durdur.
+
+Eksik ölçeklere orijinal ölçeğin adını vererek yapay skor eşikleri oluşturma.
+
+Geçerli form ve kullanım izni bulunmuyorsa ilgili ölçeği bilgilendirme sayfası olarak koru ancak klinik puanlama işlevini kapat.
+
+Ölçekleri kendi kelimelerinle yeniden yazarak geçerlik-güvenirlik özelliklerinin korunduğunu varsayma.
+
+ASRS-v1.1 için kullanılan puanlama versiyonunu açıkça belirt.
+
+YMRS’nin toplam puan aralığını ve ağırlıklı maddelerini doğru uygula.
+
+PHQ-9 ve diğer ölçeklerde eksik cevaplardan nihai klinik yorum üretme.
+
+Kritik kendine zarar verme maddeleri için ölçek tamamlanmadan güvenlik uyarısı gösterilebilsin.
+
+LEC-5 gibi olay kontrol listelerine, resmi algoritma desteklemiyorsa yapay TSSB şiddet skoru atama.
+
+DDIS gibi yapılandırılmış tanı görüşmelerini birkaç soruluk basit toplam skor testine dönüştürme.
+
+Tek bir ölçek puanından otomatik hastalık tanısı, psikoterapi endikasyonu, ilaç reçetesi, zorunlu yatış veya taburculuk kararı üretme.
+
+12. KLİNİK HESAPLAYICILAR
+
+ClinicalCalculators.tsx, NeuropsychCalculators.tsx ve diğer hesaplama araçlarını denetle.
+
+Her hesaplayıcı için formül, birim, kullanılan kaynak, geçerli popülasyon, minimum-maksimum girdi, hata koşulları ve klinik sınırlılıkları doğrula.
+
+Lityum doz tahmini: Oransal hesaplamanın sınırlılıklarını belirt. Kararlı durum, örnekleme zamanı, renal fonksiyon, uyum ve etkileşimler bilinmiyorsa otomatik doz önerme. Toksisite şüphesinde doz hesaplamayı engelle.
+
+QTc: Bazett, Fridericia, Framingham ve Hodges formüllerini doğrula. Boş veya sıfır kalp hızını 75 bpm olarak kabul etme. Mutlak QTc ile bazale göre değişimi ayrı yorumla.
+
+Renal fonksiyon: Cockcroft–Gault ve eGFR kavramlarını ayır. Kreatinin sıfır veya boş olduğunda 1 mg/dL varsayma. Kullanılan kilo yöntemini ve renal fonksiyonun stabil olması gerekliliğini belirt.
+
+ANC: Lökosit birimleri, nötrofil yüzdesi ve band yüzdesi doğrulansın. Toplam yüzdeler 100’ü aşamasın. Duffy-null ilişkili nötrofil sayısı ile diğer nötropeni nedenlerini ayır.
+
+Hunter kriterleri: Serotonerjik ajan maruziyeti koşulunu ve gerçek kriterleri doğrula.
+
+NMS: Kriter setinin sınırlılıklarını ve ayırıcı tanıyı belirt. Negatif skor NMS’yi kesin dışlamasın.
+
+Hiponatremi: Glukoza göre sodyum düzeltmesi, kroniklik, semptom şiddeti, osmotik demiyelinizasyon riski ve düzeltme hızını uygun kaynaklara bağla. Otomatik sıvı veya hipertonik salin reçetesi üretme.
+
+AIMS: Yedi hareket maddesinden elde edilen skor ile tam AIMS değerlendirmesini ayır. Tek başına tardif diskinezi tanısı koyma.
+
+MoCA–MMSE: Basit doğrusal dönüşümle üretilen tahmini skoru gerçek uygulanmış MMSE skoru gibi gösterme.
+
+Antikolinerjik yük: Kullanılan ölçek ve versiyonu belirt. Farklı ACB yöntemlerini karıştırma. Skorun tek başına demans tanısı veya ilaç kesme endikasyonu oluşturmadığını açıkla.
+
+Geçersiz veya eksik klinik girdileri sessizce varsayılan sayılarla doldurma.
+
+13. ÖZEL PSİKİYATRİ ALANLARI
+
+specialAreasData.ts ve ilişkili içerikleri incele.
+
+Gebelik ve emzirme
+
+ACOG, LactMed, ilgili KÜB ve diğer güvenilir kaynaklara dayan.
+
+Tedavi edilmeyen hastalığın her durumda ilaçtan daha riskli olduğunu iddia etme.
+
+Mutlak risk, göreceli risk ve temel popülasyon riskini birbirinden ayır.
+
+RID %10 altındaysa ilaç kesin güvenlidir sonucunu kaldır.
+
+Lityum yönetimini gebelik dönemi, doğum ve postpartum dönem açısından bireyselleştir.
+
+16–18. haftayı birinci trimester olarak gösterme.
+
+Valproatın gebelik ve üreme güvenliğiyle ilgili endikasyona ve ülkeye özgü düzenlemelerini doğrula.
+
+Postpartum psikozda acil anne-bebek güvenliğini sağlama, yatış ve uygun gözetim koşullarını belirt.
+
+Çocuk ve ergen psikiyatrisi
+
+Erişkin dozlarını otomatik olarak çocuklara genelleme.
+
+Yaş, kilo, endikasyon, ruhsat, gelişimsel özellikler ve güvenlik izlemini dikkate al.
+
+Antidepresan kullanımı sırasında yaşa özgü intihar düşüncesi ve davranışı uyarılarını doğrula.
+
+Geriatrik psikiyatri
+
+Demans ilişkili psikozda antipsikotik mortalite ve serebrovasküler olay uyarılarını ekle.
+
+Antikolinerjik yük, düşme, ortostatik hipotansiyon, hiponatremi ve polifarmasi risklerini değerlendir.
+
+Konsültasyon-liyezon ve nöropsikiyatri
+
+Geç başlangıçlı psikozu otomatik olarak organik psikoz kabul etme.
+
+Nörolojik, metabolik, enfeksiyöz, otoimmün ve ilaç ilişkili nedenlerin araştırılmasına ilişkin red flag’leri ekle.
+
+Parkinson psikozu, Lewy cisimcikli demans, epilepsi ve inme sonrası depresyonda ilaç önerilerini doğrula.
+
+Pimavanserin ve diğer ajanların Türkiye ruhsat ve erişilebilirlik bilgilerini doğrulamadan kesin tercih olarak sunma.
+
+Uyku tıbbı
+
+Kronik insomni, RLS ve REM uyku davranış bozukluğu içeriklerini güncel kılavuzlarla karşılaştır.
+
+Demir replasmanı kararını yalnızca ferritine bağlama.
+
+Uyku kısıtlaması gibi uygulamalarda bipolar bozukluk, nöbet riski ve diğer özel durumları dikkate al.
+
+Adli psikiyatri
+
+TMK 405, 409, 432 ve TCK 32, 34, 57 ile ilgili içerikleri yürürlükteki resmi mevzuat ve geçerli hukuki kararlar üzerinden doğrula.
+
+Hekimin yetkileri, mahkemenin yetkileri, tıbbi değerlendirme ve hukuki karar süreçlerini birbirine karıştırma.
+
+Hekimin tek başına zorunlu yatış kararı verebileceğini bağlamdan bağımsız olarak iddia etme.
+
+Doğrulanmamış hukuki süreç ve süre bilgisi yayınlama.
+
+14. PSİKOTERAPİ, PSİKODİNAMİK VE NÖROMODÜLASYON
+
+treatmentsData.ts, psychodynamicsData.ts, PsychodynamicsView.tsx, TreatmentsView.tsx, PsychologyInteractiveLab.tsx ve diğer ilgili içerikleri denetle.
+
+BDT, DBT, ACT, EMDR, psikodinamik terapi, şema terapi, MBT, ERP ve diğer yaklaşımları endikasyona özgü kanıtlarla değerlendir.
+
+Bir psikoterapi ekolünün teorik açıklamalarını kanıtlanmış biyolojik mekanizmalar gibi sunma.
+
+Savunma mekanizmaları, bağlanma biçimleri, şemalar ve psikodinamik örüntüler üzerinden kesin psikiyatrik tanı koyma.
+
+Travma yaşantısının belirli bir ruhsal bozukluğa mutlaka neden olduğunu iddia etme.
+
+EKT, rTMS, ketamin ve esketamin için endikasyonlar, protokoller, riskler, kontrendikasyonlar ve monitorizasyonu ayır.
+
+EKT’yi hafıza yan etkisi olmayan veya tüm hastalarda kesin başarı sağlayan bir tedavi olarak sunma.
+
+Nöromodülasyon ve psikoterapi başarı oranlarını klinik popülasyon ve protokolden bağımsız verme.
+
+15. NÖROBİYOLOJİ VE İNTERAKTİF EĞİTİM
+
+ExperimentalLabView.tsx, PsychiatricFactsExplorer.tsx, NeuralSynapseAnimation.tsx, ClinicalVisuals.tsx ve components/experimental/ içerisindeki tüm bilimsel içerikleri incele.
+
+Özellikle:
+
+* Serotonin, dopamin, GABA ve glutamat.
+* Dopaminerjik yolaklar.
+* Sinaptik iletim.
+* HPA aksı.
+* Kortizol ve stres.
+* Otonom sinir sistemi.
+* Polivagal teori.
+* Beyin bölgeleri ve psikiyatrik semptomlar.
+* Nöroplastisite.
+* Uyku mimarisi.
+* Sirkadiyen ritim.
+* Reseptör afiniteleri.
+* Farmakokinetik simülasyonlar.
+* Psikodinamik savunma mekanizmaları.
+
+Konseptüel modelleri klinik olarak doğrulanmış mekanizmalardan ayır.
+
+Polivagal teori gibi tartışmalı açıklamaları yerleşik bilimsel gerçek olarak sunma.
+
+İlaçların reseptör bağlanmasından doğrudan yüzdesel semptom düzelmesi hesaplama.
+
+Simülasyon grafiklerini ölçülmüş hasta verisi olarak gösterme.
+
+Temsili modellerde “Eğitim amaçlı kavramsal modeldir; bireysel biyolojik ölçümü veya klinik yanıtı temsil etmez” açıklamasını ekle.
+
+16. HASTA PORTALI VE HALKA YÖNELİK İÇERİK
+
+PatientGuideView.tsx, FamilyGuidanceHub.tsx, PanicRescueView.tsx, GroundingTechniques.tsx, SafetyPlanBuilder.tsx, HomePortalView.tsx ve psychiatricFactsData.ts dahil tüm hasta içeriklerini incele.
+
+Hasta bilgilendirmelerinde:
+
+* Kendi kendine tanı koymayı teşvik etme.
+* Kendi kendine ilaç başlama, bırakma veya doz değiştirme talimatı verme.
+* Psikiyatrik belirtilerin medikal nedenleri olabileceğini belirt.
+* Tedavi başarısı garantisi verme.
+* Damgalayıcı, genelleyici ve deterministik ifadeleri kaldır.
+* Hastalığı kişinin kimliğiyle özdeşleştirme.
+* Psikoz, şiddet, kişilik bozuklukları ve bağımlılık hakkında stigmatize edici ifadeleri düzelt.
+* İlaç yan etkilerini küçümseme.
+* Kesilme belirtilerini yok sayma.
+* Panik atak olarak yorumlanan belirtilerin tıbbi acil durum olabileceğini açıkla.
+* Nefes egzersizlerini aşırı hiperventilasyon veya uzun nefes tutmayı teşvik edecek şekilde sunma.
+* Topraklanma tekniklerinin herkeste aynı etkiyi göstermediğini belirt.
+* Travma yaşayan kişileri zorlayıcı biçimde anılarını hatırlamaya yönlendirme.
+
+Kriz ve güvenlik planlarının gerçek acil yardımın alternatifi olmadığını belirt.
+
+Türkiye’deki acil sağlık hattı 112 ile danışmanlık hatlarını birbirinden ayır.
+
+YEDAM 115’in bağımlılık danışmanlığı kapsamını ve güncel çalışma saatlerini resmi kaynağından doğrula. Genel psikiyatrik kriz hattı veya kesintisiz acil yardım hattı gibi gösterme.
+
+17. KLİNİK VAKA, MSE VE EPİKRİZ ARAÇLARI
+
+ClinicalCaseSimulator.tsx, MSETool.tsx, AssessmentMSEView.tsx, SmartEpikrizGenerator.tsx ve ilgili veri dosyalarını kontrol et.
+
+Vaka simülasyonlarında birden fazla klinik yaklaşımın makul olabileceğini dikkate al.
+
+Sınırlı vaka bilgisiyle kesin tanı veya tek doğru tedavi kararı oluşturma.
+
+Epikriz aracında kullanıcı tarafından girilmemiş klinik bulguları otomatik olarak var veya yok kabul etme.
+
+Değerlendirilmemiş bir semptomu “yok” olarak raporlama.
+
+Otomatik normal MSE, normal nörolojik muayene, intihar düşüncesi yokluğu veya içgörü varlığı gibi bulgular üretme.
+
+Kopyalanan klinik çıktılarda bilgi kaynağı, değerlendirme sınırlılıkları ve hekim tarafından doğrulanması gerektiği belirtilsin.
+
+18. GÜVENLİK UYARILARININ YERLEŞTİRİLMESİ
+
+Mevcut tasarım bileşenlerini kullanarak bağlama özgü uyarılar ekle.
+
+Her sayfaya aynı uzun uyarı metnini kopyalama. Uyarı, ilgili riskin bulunduğu yerde görünmeli.
+
+Genel hasta bilgilendirme:
+
+“Bu içerik bilimsel ve eğitsel amaçlıdır. Kişisel tanı, tedavi veya hekim değerlendirmesinin yerine geçmez.”
+
+İlaç monografları:
+
+“Doz ve tedavi bilgileri endikasyon, formülasyon, eşlik eden hastalıklar ve ürün bilgisine göre değişebilir. Hekim değerlendirmesi olmadan ilaç başlanmamalı, kesilmemeli veya dozu değiştirilmemelidir.”
+
+Klinik hesaplayıcılar:
+
+“Bu sonuç, klinik karar desteği niteliğinde yaklaşık bir hesaplamadır. Eksik klinik veriler, ilaç etkileşimleri ve özel hasta grupları sonucu değiştirebilir. Tek başına tedavi kararı için kullanılamaz.”
+
+İlaç geçişleri:
+
+“İlaç geçişleri ve doz azaltımı bireyselleştirilmiş hekim gözetimi gerektirir. Bu içerik kendi kendine ilaç değiştirmek için kullanılmamalıdır.”
+
+Ölçekler:
+
+“Bu değerlendirme tek başına tanı koydurmaz veya bir ruhsal bozukluğu dışlamaz. Sonuçlar ölçeğin kullanım koşulları ve klinik görüşme ile birlikte değerlendirilmelidir.”
+
+Etkileşim veri tabanı:
+
+“Veri tabanında bir etkileşim kaydı bulunmaması, etkileşim olmadığı veya kombinasyonun güvenli olduğu anlamına gelmez.”
+
+Off-label tedavi:
+
+“Bu kullanım, belirtilen ülke veya ürün bilgisi açısından ruhsat dışı olabilir. Kanıt düzeyi, klinik gerekçe ve uygun güvenlik koşulları değerlendirilmelidir.”
+
+Acil durum:
+
+“Kendinize veya başkasına zarar verme açısından yakın tehlike, bilinç kaybı, nöbet, ciddi ilaç reaksiyonu veya başka bir acil durum varsa 112’yi arayın veya acil servise başvurun.”
+
+Doğrulanmamış içerik:
+
+“Bu bilgi henüz yeterli kaynak doğrulamasından geçmemiştir ve klinik karar vermek amacıyla kullanılamaz.”
+
+Güvenlik uyarısı eklemenin hatalı bir algoritmayı güvenli hale getirmediğini unutma. Riskli algoritmaları gerçekten düzelt veya çalışmasını engelle.
+
+19. İÇERİK ORGANİZASYONU VE BİLGİ TUTARLILIĞI
+
+Tasarımı değiştirmeden mevcut içeriklerin bilimsel organizasyonunu iyileştir.
+
+Her klinik içerikte tanım, tanı, ayırıcı tanı, değerlendirme, tedavi, izlem, özel durumlar, red flags, clinical pearls ve kaynakların mantıksal sırasını koru.
+
+Hekimlere yönelik ayrıntılı içerik ile hastalara yönelik sade bilgilendirmeyi birbirine karıştırma.
+
+DSM, ICD, KÜB, kılavuz, ölçek ve araştırma kaynaklarının aynı türde bilgi olmadığını açıkça belirt.
+
+Aynı doz, laboratuvar eşiği, ölçek puanı veya klinik öneri farklı bileşenlerde tekrar ediyorsa tek doğrulanmış bilgiye bağla.
+
+Türkçe terminoloji, ondalık ayırıcı, ölçüm birimleri ve ilaç isimlerini tutarlı hale getir.
+
+mg, mcg, mg/kg, mg/gün, mEq/L, mmol/L, ng/mL ve hücre/µL birimlerini dikkatle kontrol et.
+
+20. ZORUNLU SON KONTROL VE KABUL KRİTERLERİ
+
+Değişiklikler tamamlandıktan sonra ikinci bir bağımsız içerik denetimi gerçekleştir.
+
+Aşağıdaki kriterlerden herhangi biri sağlanmıyorsa ilgili alanı tamamlanmış olarak işaretleme:
+
+* Tüm klinik içerik dosyaları envantere alındı.
+* Tüm ilaç monografları ayrı ayrı değerlendirildi.
+* Tüm tanılar DSM ve ICD açısından kontrol edildi.
+* Tüm ölçekler gerçek versiyonları ve izinleri açısından değerlendirildi.
+* Tüm tedavi kılavuzları kaynaklarıyla eşleştirildi.
+* Bütün acil protokoller kontrol edildi.
+* Bütün ilaç geçiş algoritmaları denetlendi.
+* Bütün klinik hesaplayıcılar test edildi.
+* Bütün hasta bilgilendirmeleri gözden geçirildi.
+* Bütün simülasyonlardaki bilimsel iddialar değerlendirildi.
+* Çelişkili doz ve eşdeğerlik bilgileri giderildi.
+* Geçersiz girdilerden klinik sonuç üretilmesi önlendi.
+* Eksik ölçeklerden nihai klinik yorum üretilmesi önlendi.
+* Doğrulanmamış protokollerin çalışması engellendi.
+* Uydurma veya yanlış eşleştirilmiş referans bırakılmadı.
+* Kritik güvenlik uyarıları ilgili içeriklere eklendi.
+* Mevcut UI ve tasarım korundu.
+* Güncellenmiş kaynak kodunun build ve type-check işlemleri gerçekleştirildi.
+* Hesaplama ve skorlama mantığına ait sınır durumları test edildi.
+* Yeni build ile eski yayın dosyaları arasındaki içerik tutarlılığı sağlandı.
+
+21. ZORUNLU TESLİM RAPORU
+
+Yalnızca “tüm içerikler güncellendi” şeklinde genel bir sonuç verme.
+
+Aşağıdaki dosyaları oluştur:
+
+CLINICAL_AUDIT_REPORT.md
+
+Her tespit için:
+
+* Dosya adı ve ilgili veri kaydı.
+* Önceki hatalı veya eksik bilgi.
+* Yeni düzeltilmiş bilgi.
+* Düzeltmenin gerekçesi.
+* Klinik önem derecesi: P0, P1, P2.
+* Kaynak ve kaynak içindeki ilgili bölüm.
+* Doğrulama durumu.
+
+REFERENCE_VERIFICATION.md
+
+* İncelenen kaynaklar.
+* Gerçek DOI ve PMID bilgileri.
+* Kılavuz versiyonları.
+* Geçersiz veya yanlış atıflar.
+* Erişilemeyen kaynaklar.
+* Kaynaklar arasındaki önemli farklılıklar.
+
+SCALE_VALIDATION_REPORT.md
+
+Her ölçek için:
+
+* Eski madde sayısı.
+* Doğru madde sayısı.
+* Versiyon.
+* Geçerlik-güvenirlik kaynağı.
+* Kullanım izni.
+* Puanlama doğrulaması.
+* Aktif, bilgilendirme amaçlı veya geçici olarak devre dışı durumu.
+
+UNRESOLVED_CLINICAL_ISSUES.md
+
+Kaynaklarına erişilemeyen, uzman onayı gereken, telif izni eksik veya bilimsel belirsizlik taşıyan tüm konuları listele.
+
+CLINICAL_CHANGELOG.md
+
+Değiştirilen bütün dosyaları ve içerik kayıtlarını özetle.
+
+Sonuç raporunda toplam inceleme kapsamını sayısal olarak göster:
+
+* Toplam klinik veri dosyası.
+* İncelenen klinik veri dosyası.
+* Toplam ilaç ve incelenen ilaç.
+* Toplam tanı ve incelenen tanı.
+* Toplam ölçek ve incelenen ölçek.
+* Düzeltilen kritik hata sayısı.
+* Düzeltilen diğer hata sayısı.
+* Doğrulanan referans sayısı.
+* Devre dışı bırakılan riskli algoritma sayısı.
+* Çözümlenmemiş klinik sorun sayısı.
+
+Sayıları gerçek denetim kayıtlarından üret; tahmin ederek yazma.
+
+Bir içeriğin kontrol edilmiş olması ile bilimsel olarak doğrulanmış olması farklıdır. Bu durumları ayrı raporla.
+
+Sadece plan oluşturma. Mevcut projede doğrulanabilir bütün düzeltmeleri uygula. Kaynak yetersizliği bulunan veya klinik doğrulaması tamamlanamayan riskli içerikleri güvenli biçimde kısıtla.
+
+Bu revizyonun önceliği içerik miktarı değil; bilimsel doğruluk, klinik güvenlik, akademik şeffaflık ve izlenebilirliktir.
+
+3. Özellikle referans olarak kullanılacak kaynaklar
+
+AI Studio’nun kaynak uydurmasını önlemek için aşağıdaki doğrulanabilir başlangıç kaynaklarını da kullanabilirsin.
+
+Alan	Akademik kaynak
+ICD-11 tanı kriterleri	WHO ICD-11 CDDR, 2024
+Depresyon	CANMAT 2023 Update
+Depresyon	NICE NG222
+Bipolar bozukluk	NICE CG185
+Şizofreni	NICE CG178
+OKB	NICE CG31
+TSSB	NICE NG116
+DEHB	NICE NG87
+İntihar ve kendine zarar verme	NICE NG225
+Antidepresan geçişleri	NHS SPS Switching Guidance
+Benzodiazepin kesme	ASAM 2025 Benzodiazepine Tapering
+Alkol yoksunluğu	ASAM Alcohol Withdrawal Guideline
+Lityum toksisitesi	EXTRIP Lithium Recommendations
+Perinatal psikiyatri	ACOG Clinical Practice Guideline No. 5
+Emzirme ve ilaçlar	LactMed
+İlaç ürün bilgileri	DailyMed
+Klozapin REMS değişikliği	FDA resmi açıklaması
+CAPS-5	VA National Center for PTSD
+
+Bunlar başlangıç kaynaklarıdır; tüm alanlarda en son revizyonun ayrıca kontrol edilmesi gerekir.
+
+4. Revizyonun tamamlanıp tamamlanmadığını nasıl anlayacağız?
+
+Clinical Integrity Update
+
+%0
+
+0/12 tamamlandı
+
+Riskli ilaç geçiş algoritmaları düzeltildi.
+
+46 ilaç monografı ayrı ayrı denetlendi.
+
+Bütün ölçekler valide formlarla karşılaştırıldı.
+
+Acil psikiyatri protokolleri doğrulandı.
+
+Klinik hesaplayıcılar ve sınır durumları test edildi.
+
+DSM-5-TR ve ICD-11 kriterleri ayrıştırıldı.
+
+Tedavi basamakları güncel kılavuzlarla eşleştirildi.
+
+Kaynaklar iddia düzeyinde doğrulandı.
+
+Hasta portalı ve kriz uyarıları düzeltildi.
+
+Özel popülasyonlar yeniden değerlendirildi.
+
+Nörobiyolojik ve psikodinamik iddialar denetlendi.
+
+Değişiklik ve çözümlenmemiş sorun raporları oluşturuldu.
+
+AI Studio’nun raporlarını kontrol ederken kullanabileceğin ağırlıklandırılmış denetim listesi. Yüzde, klinik validasyon sonucu değildir.Kontrol listesini kopyala
+
+5. Hedeflediğimiz akademik kalite
+
+Bilgi mimarisi
+
+Mevcut
+
+7.1
+
+Hedef
+
+9.5
+
+Akademik kaynaklandırma
+
+Mevcut
+
+5.5
+
+Hedef
+
+9.5
+
+Klinik algoritma güvenliği
+
+Mevcut
+
+4.0
+
+Hedef
+
+9.5
+
+Önceki niteliksel değerlendirme ve revizyon hedefleri. Henüz elde edilmiş sonuçlar değildir.
+
+Bu çalışmada önceliğim özellikle ölçekler olacak. Çünkü eksik maddelerden oluşan bir formun klinik tanı ve tedavi önerisi üretmesi, basit bir bilgi hatasından çok daha önemli.
+
+Bu yanıtta ZIP dosyanı yeniden inceleyerek önceki bulguları genişlettim, yeni tespitleri ve gerekli revizyon kurallarını tek promptta birleştirdim. Ancak henüz kaynak kodunu değiştirmedim ve tüm monograflardaki her cümleyi birincil kaynaklarıyla doğrulamış değilim. AI Studio’nun da her kaynağa erişebilmesi garanti olmadığından, doğrulanamayan içeriği tahmin ederek tamamlamaması için özellikle yayın engeli ve çözümlenmemiş sorun raporu şartı koydum.
+
+PsychGuide’ın bilimsel açıdan en güçlü özelliği, ne kadar çok bilgi içerdiği değil, içerdiği her bilginin ne kadar güvenilir olduğunun izlenebilmesi olmalı.
