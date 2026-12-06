@@ -191,6 +191,14 @@ export function getRoutePath(portal: UserPortalMode, section?: NavSection, targe
     return targetId ? `/deneysel/${encodeURIComponent(targetId)}` : '/deneysel';
   }
 
+  if (portal === 'about') {
+    return '/hakkinda';
+  }
+
+  if (portal === 'contact') {
+    return '/iletisim';
+  }
+
   if (portal === 'patient') {
     if (!targetId || targetId === 'hastaliklar' || targetId === 'disorders') {
       return targetId ? `/bireysel/hastaliklar` : `/bireysel`;
@@ -266,6 +274,14 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
 
   if (first === 'deneysel' || first === 'experimental') {
     return { portal: 'experimental', targetId: segments[1] };
+  }
+
+  if (first === 'hakkinda' || first === 'hakkimizda' || first === 'about') {
+    return { portal: 'about' };
+  }
+
+  if (first === 'iletisim' || first === 'contact') {
+    return { portal: 'contact' };
   }
 
   // 1. Bireysel / Patient Portal
@@ -369,6 +385,24 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     };
   }
 
+  if (route.portal === 'about') {
+    return {
+      title: 'Hakkında · TRPsych Labs & Dr. Mehmet Doğuş Sönmez | PSİKİYATRİ',
+      description: 'TRPsych Labs çatısı altındaki psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org ve trpsikiyatri.online yayın ekosistemi ile Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez hakkında.',
+      canonicalUrl,
+      ogType: 'website'
+    };
+  }
+
+  if (route.portal === 'contact') {
+    return {
+      title: 'İletişim & Editöryal Geri Bildirim · TRPsych Labs | PSİKİYATRİ',
+      description: 'TRPsych Labs projeleri için editöryal geri bildirim, bilimsel kaynak önerileri ve Türkiye resmi acil ruh sağlığı destek hatları (112, 182 MHRS, 115 YEDAM).',
+      canonicalUrl,
+      ogType: 'website'
+    };
+  }
+
   if (route.portal === 'experimental') {
     const expTitles: Record<string, { title: string; desc: string }> = {
       'ilac-etkilesimi': {
@@ -425,7 +459,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'patient') {
     if (!route.targetId) {
       return {
-        title: 'Hepimiz İçin Psikiyatri — Ruh Sağlığı & Aile Rehberi | PSİKİYATRİ',
+        title: 'Herkes İçin Psikiyatri — Ruh Sağlığı & Aile Rehberi | PSİKİYATRİ',
         description: 'Herkes için anlaşılır, sıcak ve tıbbi olarak doğrulanmış psikiyatri rehberi. Depresyon, anksiyete, panik atak ve kriz destek hatları.',
         canonicalUrl,
         ogType: 'website'
@@ -648,7 +682,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
 
     if (draftDisorderTitles[key]) {
       return {
-        title: `${draftDisorderTitles[key]} | Hepimiz İçin Psikiyatri | PSİKİYATRİ`,
+        title: `${draftDisorderTitles[key]} | Herkes İçin Psikiyatri | PSİKİYATRİ`,
         description: `${draftDisorderTitles[key]} hasta ve aile bilgilendirme rehberi.`,
         canonicalUrl,
         ogType: 'article'

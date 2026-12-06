@@ -8,7 +8,7 @@ export type NavSection =
   | 'special_areas' // 7. Diğer / Özel Alanlar
   | 'references';   // 8. Kaynakça & Literatür
 
-export type UserPortalMode = 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental';
+export type UserPortalMode = 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental' | 'about' | 'contact';
 
 export interface GuidelineAlgorithmStep {
   stepNumber: number;

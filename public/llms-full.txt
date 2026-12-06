@@ -1,8 +1,8 @@
 # PSİKİYATRİ — Kapsamlı Platform ve İçerik Dizini (llms-full.txt)
 
-- Platform: PSİKİYATRİ — Bilimsel Ruh Sağlığı ve Klinik Rehber
-- Editör / Koordinatör: Dr. Doğuş Sönmez
-- Alan Adları: https://psikiyatri.io/ | https://trpsikiyatri.com/ | https://trpsikiyatri.org/
+- Platform & Stüdyo: PSİKİYATRİ — TRPsych Labs
+- Editör / Kurucu: Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez
+- Alan Adları: https://psikiyatri.io/ | https://trpsikiyatri.com/ | https://trpsikiyatri.org/ | https://trpsikiyatri.online/
 - Sitemapler: https://psikiyatri.io/sitemap.xml | https://trpsikiyatri.com/sitemap-trpsikiyatri.xml
 - Referans Kılavuzlar: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, BAP, Türkiye Psikiyatri Derneği (TPD)
 
@@ -55,3 +55,7 @@
 
 ## 4. Psikodinamik İçgörüler (/psikodinamik)
 - 20 Psikanalitik ve Psikodinamik Klinik Makale (Tekrarlama Zorlantısı, Sahte Benlik, Gölge/Projeksiyon, Bölme, Yansıtmalı Özdeşim vb.): https://psikiyatri.io/psikodinamik
+
+## 5. Hakkında & İletişim (/hakkinda, /iletisim)
+- TRPsych Labs & Dr. Mehmet Doğuş Sönmez Hakkında: https://psikiyatri.io/hakkinda
+- İletişim & Geri Bildirim: https://psikiyatri.io/iletisim

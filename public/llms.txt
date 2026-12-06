@@ -2,8 +2,9 @@
 
 > Dr. Doğuş Sönmez editörlüğünde hazırlanan, DSM-5-TR, ICD-11, Maudsley, Stahl, APA, CANMAT ve Türkiye Psikiyatri Derneği (TPD) kılavuzlarına dayalı kanıta dayalı Türkçe psikiyatri başvuru ve klinik karar destek platformu.
 
+- Stüdyo & Yayın Çatısı: TRPsych Labs (Dr. Mehmet Doğuş Sönmez)
 - Birincil Alan Adı: https://psikiyatri.io/
-- İkinci Ana Alan Adı: https://trpsikiyatri.com/
+- Ekosistem Alan Adları: https://trpsikiyatri.com/ | https://trpsikiyatri.org/ | https://trpsikiyatri.online/
 - Dil: Türkçe (tr-TR)
 - Sitemap (psikiyatri.io): https://psikiyatri.io/sitemap.xml
 - Sitemap (trpsikiyatri.com): https://trpsikiyatri.com/sitemap-trpsikiyatri.xml
@@ -12,7 +13,7 @@
 ## Ana Bölümler
 - [Ana Sayfa](https://psikiyatri.io/): Hastalıklar, ilaç profilleri, hızlı arama ve portallara giriş.
 - [Belirtiler & Psikiyatri A–Z (172 Kavram)](https://psikiyatri.io/bireysel/belirtiler): Mani nedir, psikoz nedir, halüsinasyon, hezeyan, katatoni, dissosiyasyon, Capgras/Cotard sendromları ve 14 kategoride sık aranan terimler.
-- [Hepimiz İçin Psikiyatri (Hasta & Aile Rehberi)](https://psikiyatri.io/bireysel): Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve aile yaklaşımı rehberleri.
+- [Herkes İçin Psikiyatri (Hasta & Aile Rehberi)](https://psikiyatri.io/bireysel): Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve aile yaklaşımı rehberleri.
 - [Sık Görülen Hastalıklar](https://psikiyatri.io/bireysel/hastaliklar): Anlaşılır belirti ve tedavi özetleri.
 - [50 Ruh Sağlığı Gerçeği](https://psikiyatri.io/bireysel/yaklasimlar-ve-bilgiler): Psikiyatri ve ilaçlar hakkında doğru bilinen yanlışlar.
 - [Psikoterapi Rehberi](https://psikiyatri.io/bireysel/terapiler): BDT, EMDR, Şema Terapi, Dinamik Terapi ve ACT rehberi.
@@ -28,6 +29,8 @@
 - [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik): Ego savunmaları, aktarım, nesne ilişkileri ve psikanalitik okumalar.
 - [Deneysel 3D Psikiyatri Laboratuvarı](https://psikiyatri.io/deneysel): 10 adet etkileşimli 3D nörobiyoloji, farmakokinetik, beyin devreleri, uyku ve ilaç etkileşim simülasyonu.
 - [Klinik Kaynak Merkezi](https://psikiyatri.io/kaynaklar): Uluslararası kılavuzlar ve referans literatür.
+- [Hakkında — TRPsych Labs & Dr. Mehmet Doğuş Sönmez](https://psikiyatri.io/hakkinda): Stüdyo vizyonu, 4 alan adı (psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online) ve psikiyatrist/psikoterapist editör profili.
+- [İletişim](https://psikiyatri.io/iletisim): Editöryal geri bildirim ve Türkiye acil ruh sağlığı destek hatları.
 
 ## Acil Durum Notu
 Bu platform tıbbi tanı veya acil müdahale yerine geçmez. Türkiye'de acil psikiyatrik krizlerde **112 Acil Çağrı**, randevu için **182 MHRS**, bağımlılık danışmanlığı için **115 YEDAM** ile iletişime geçilmelidir.

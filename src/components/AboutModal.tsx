@@ -85,7 +85,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
             </div>
 
             <div className="p-4 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
-              <span className="font-bold text-[#0F1C2E] font-serif text-sm block mb-1">Klinik Ölçekler &amp; Hepimiz İçin Psikiyatri</span>
+              <span className="font-bold text-[#0F1C2E] font-serif text-sm block mb-1">Klinik Ölçekler &amp; Herkes İçin Psikiyatri</span>
               <p className="text-[#3B4E5C] leading-relaxed">
                 PHQ-9, GAD-7, MDQ, Y-BOCS, PC-PTSD-5, CIWA-Ar, MMSE ölçekleri ile herkes için sadeleştirilmiş psikiyatri içerikleri.
               </p>
@@ -107,9 +107,9 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           {/* Author Credit */}
           <div className="pt-3 border-t border-[#D5DEE7] flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs text-[#3B4E5C]">
-              <span>Psikiyatri (</span>
-              <strong className="text-[#1B2A41] font-semibold">Dr. Mehmet Doğuş Sönmez’in</strong>
-              <span> katkılarıyla yapay zeka destekli)</span>
+              <strong className="text-[#1B2A41] font-semibold">TRPsych Labs</strong>
+              <span> (psikiyatri.io · trpsikiyatri.com · trpsikiyatri.org · trpsikiyatri.online) · </span>
+              <strong className="text-[#1B2A41] font-semibold">Psikiyatrist &amp; Psikoterapist Dr. Mehmet Doğuş Sönmez</strong>
             </div>
 
             <button

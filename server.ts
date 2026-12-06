@@ -284,7 +284,7 @@ const VALID_SECTION_SLUGS = new Set([
 ]);
 
 interface ServerRouteState {
-  portal: 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental';
+  portal: 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental' | 'about' | 'contact';
   section?: string;
   targetId?: string;
   isNotFound?: boolean;
@@ -320,6 +320,14 @@ function resolveServerRoute(rawPath: string): ServerRouteState {
 
   if (first === 'deneysel' || first === 'experimental') {
     return { portal: 'experimental', targetId: segments[1] };
+  }
+
+  if (first === 'hakkinda' || first === 'hakkimizda' || first === 'about') {
+    return { portal: 'about' };
+  }
+
+  if (first === 'iletisim' || first === 'contact') {
+    return { portal: 'contact' };
   }
 
   // 1. Bireysel / Patient Portal
@@ -419,6 +427,22 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestO
     };
   }
 
+  if (route.portal === 'about') {
+    return {
+      title: 'Hakkında · TRPsych Labs & Dr. Mehmet Doğuş Sönmez | PSİKİYATRİ',
+      description: 'TRPsych Labs çatısı altındaki psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org ve trpsikiyatri.online yayın ekosistemi ile Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez hakkında.',
+      canonicalUrl
+    };
+  }
+
+  if (route.portal === 'contact') {
+    return {
+      title: 'İletişim & Editöryal Geri Bildirim · TRPsych Labs | PSİKİYATRİ',
+      description: 'TRPsych Labs projeleri için editöryal geri bildirim, bilimsel kaynak önerileri ve Türkiye resmi acil ruh sağlığı destek hatları (112, 182 MHRS, 115 YEDAM).',
+      canonicalUrl
+    };
+  }
+
   if (route.portal === 'experimental') {
     const expMeta: Record<string, { title: string; desc: string }> = {
       'ilac-etkilesimi': {
@@ -474,7 +498,7 @@ function getServerSeoMetadata(route: ServerRouteState, rawPath: string, requestO
   if (route.portal === 'patient') {
     if (!route.targetId) {
       return {
-        title: 'Ruh Sağlığı & Aile Bilgilendirme Rehberi | PSİKİYATRİ',
+        title: 'Herkes İçin Psikiyatri — Ruh Sağlığı & Aile Rehberi | PSİKİYATRİ',
         description: 'Hasta ve aileler için anlaşılır, sıcak ve tıbbi olarak doğrulanmış psikiyatri rehberi. Depresyon, anksiyete, panik atak ve kriz destek hatları.',
         canonicalUrl
       };

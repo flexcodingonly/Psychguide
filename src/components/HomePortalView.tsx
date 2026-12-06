@@ -159,7 +159,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               onClick={() => onNavigatePortal('patient', undefined, 'hastaliklar')}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Hepimiz İçin Psikiyatri</span>
+              <span>Herkes İçin Psikiyatri</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 

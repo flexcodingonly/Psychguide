@@ -64,6 +64,8 @@ function buildSitemapXml(domain: string): { xml: string; count: number } {
   // 1. Root & Portals
   addUrl('/', '1.0', 'daily');
   addUrl('/kaynaklar', '0.85', 'weekly');
+  addUrl('/hakkinda', '0.85', 'monthly');
+  addUrl('/iletisim', '0.8', 'monthly');
   addUrl('/bireysel', '0.9', 'weekly');
   addUrl('/bireysel/hastaliklar', '0.85', 'weekly');
   addUrl('/bireysel/yaklasimlar-ve-bilgiler', '0.8', 'weekly');

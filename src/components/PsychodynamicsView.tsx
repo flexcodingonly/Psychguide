@@ -279,7 +279,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
           Ana Sayfa
         </button>
         <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
-        <span>Hepimiz İçin Psikiyatri</span>
+        <span>Herkes İçin Psikiyatri</span>
         <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
         <span className="font-semibold text-[#0F1C2E]">Psikodinamik İçgörüler</span>
       </nav>

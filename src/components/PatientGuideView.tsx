@@ -1699,7 +1699,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           Ana Sayfa
         </button>
         <span className="text-[#AAB7C4]">›</span>
-        <span className="font-medium text-[#0F1C2E]">Hepimiz İçin Psikiyatri</span>
+        <span className="font-medium text-[#0F1C2E]">Herkes İçin Psikiyatri</span>
       </nav>
 
       {/* Editorial Header + Primary Navigation Tabs */}

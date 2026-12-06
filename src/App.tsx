@@ -17,6 +17,8 @@ import { EmergencyPsychiatryView } from './components/EmergencyPsychiatryView';
 import { SpecialAreasView } from './components/SpecialAreasView';
 import { AcademicReferencesView } from './components/AcademicReferencesView';
 import { ExperimentalLabView } from './components/ExperimentalLabView';
+import { AboutStudioView } from './components/AboutStudioView';
+import { ContactView } from './components/ContactView';
 import { NavSection, UserPortalMode } from './types';
 import {
   parseRouteFromUrl,
@@ -264,13 +266,21 @@ export default function App() {
       const routeState: RouteState = { portal: 'experimental', targetId: experimentalTarget };
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
+    } else if (userMode === 'about') {
+      const routeState: RouteState = { portal: 'about' };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+    } else if (userMode === 'contact') {
+      const routeState: RouteState = { portal: 'contact' };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
     } else if (userMode === 'patient') {
       const routeState: RouteState = { portal: 'patient', targetId: patientTarget };
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
       addRecentlyViewed({
         id: 'patient-portal',
-        title: 'Hepimiz İçin Psikiyatri',
+        title: 'Herkes İçin Psikiyatri',
         subtitle: 'Hastalıklar, Terapiler, İlaçlar SSS & Mitler',
         category: 'portal',
         portal: 'patient'
@@ -376,6 +386,24 @@ export default function App() {
               initialScene={experimentalTarget}
               onNavigatePortal={handleNavigatePortal}
               onOpenClassicInteractions={() => handleOpenClinicalTool('interactions')}
+            />
+          </div>
+        )}
+
+        {userMode === 'about' && (
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+            <AboutStudioView
+              onNavigatePortal={handleNavigatePortal}
+              onNavigateHome={() => handleNavigatePortal('home')}
+            />
+          </div>
+        )}
+
+        {userMode === 'contact' && (
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+            <ContactView
+              onNavigatePortal={handleNavigatePortal}
+              onNavigateHome={() => handleNavigatePortal('home')}
             />
           </div>
         )}
@@ -497,7 +525,7 @@ export default function App() {
                 onClick={() => handleNavigatePortal('patient', undefined, 'hastaliklar')}
                 className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
               >
-                Hepimiz İçin Psikiyatri
+                Herkes İçin Psikiyatri
               </button>
               <button
                 type="button"
@@ -520,26 +548,49 @@ export default function App() {
               >
                 Deneysel (Experimental)
               </button>
+              <button
+                type="button"
+                onClick={() => handleNavigatePortal('about')}
+                className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+              >
+                Hakkında
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigatePortal('contact')}
+                className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+              >
+                İletişim
+              </button>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div className="space-y-1 text-center sm:text-left">
               <p className="text-[#4E616E] leading-relaxed">
-                © 2026 PSİKİYATRİ. Bilgilendirme ve klinik karar destek başvuru kaynağıdır. Acil durumlarda 112&apos;yi arayınız.
+                © 2026 TRPsych Labs (psikiyatri.io · trpsikiyatri.com · trpsikiyatri.org · trpsikiyatri.online). Bilgilendirme ve klinik karar destek başvuru kaynağıdır. Acil durumlarda 112&apos;yi arayınız.
               </p>
               <p className="font-medium text-[#0F1C2E]">
-                Psikiyatri (Dr. Mehmet Doğuş Sönmez’in katkılarıyla yapay zeka destekli)
+                Psikiyatrist &amp; Psikoterapist Dr. Mehmet Doğuş Sönmez · TRPsych Labs
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setIsAboutOpen(true)}
-              className="min-h-[38px] px-4 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#1B2A41] font-medium text-xs transition-colors cursor-pointer shrink-0 rounded-lg"
-            >
-              Hakkında &amp; Kılavuzlar
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleNavigatePortal('about')}
+                className="min-h-[38px] px-4 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#1B2A41] font-medium text-xs transition-colors cursor-pointer rounded-lg"
+              >
+                TRPsych Labs Hakkında
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigatePortal('contact')}
+                className="min-h-[38px] px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-xs transition-colors cursor-pointer rounded-lg"
+              >
+                İletişim
+              </button>
+            </div>
           </div>
         </div>
       </footer>

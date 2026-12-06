@@ -208,8 +208,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             <MedicalBrandLogo size="sm" showText={true} />
           </a>
 
-          <span className="hidden xl:inline-block h-4 w-px bg-[#D5DEE7] shrink-0" />
-          <span className="hidden xl:inline-block text-[12.5px] text-[#4E616E] font-normal truncate">
+          <span className="hidden 2xl:inline-block h-4 w-px bg-[#D5DEE7] shrink-0" />
+          <span className="hidden 2xl:inline-block text-[12.5px] text-[#4E616E] font-normal truncate">
             Psikiyatri Bilgi ve Klinik Destek Platformu
           </span>
         </div>
@@ -217,7 +217,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         {/* Center/Right: Slim Desktop Primary Navigation */}
         <nav
           aria-label="Ana Menü"
-          className="hidden lg:flex items-center gap-1.5 xl:gap-3 shrink-0 h-full"
+          className="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0 h-full"
         >
           {/* 1. Ana Sayfa */}
           <a
@@ -227,7 +227,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               setOpenDropdown(null);
               onNavigatePortal('home');
             }}
-            className={`px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'home'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -235,30 +235,30 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           >
             <span>Ana Sayfa</span>
             {userMode === 'home' && (
-              <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#1B2A41]" />
+              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
 
-          {/* 2. Hepimiz İçin Psikiyatri Dropdown */}
+          {/* 2. Herkes İçin Psikiyatri Dropdown */}
           <div className="relative h-full flex items-center">
             <button
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'patient' ? null : 'patient')}
               aria-expanded={openDropdown === 'patient'}
-              className={`inline-flex items-center gap-1 px-2.5 h-full text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-2 xl:px-2.5 h-full text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 isPatientActive
                   ? 'text-[#0F1C2E] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
               }`}
             >
-              <span>Hepimiz İçin Psikiyatri</span>
+              <span>Herkes İçin Psikiyatri</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-[#AAB7C4] transition-transform duration-150 ${
                   openDropdown === 'patient' ? 'rotate-180 text-[#1B2A41]' : ''
                 }`}
               />
               {isPatientActive && (
-                <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#1B2A41]" />
+                <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
               )}
             </button>
 
@@ -266,7 +266,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               <div className="absolute left-0 top-full mt-1.5 w-80 bg-white border border-[#D5DEE7] rounded-xl shadow-sm p-1.5 z-50">
                 <div className="px-3 py-2 border-b border-[#E9EEF3] mb-1">
                   <span className="text-[11px] font-medium tracking-wider uppercase text-[#566A77]">
-                    Hepimiz İçin Psikiyatri Rehberi
+                    Herkes İçin Psikiyatri Rehberi
                   </span>
                 </div>
                 <div className="space-y-0.5">
@@ -418,7 +418,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               setOpenDropdown(null);
               onNavigatePortal('experimental');
             }}
-            className={`px-2.5 h-full inline-flex items-center gap-1.5 text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-2 xl:px-2.5 h-full inline-flex items-center gap-1.5 text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               isExperimentalActive
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -427,21 +427,49 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             <Boxes className="w-3.5 h-3.5 text-[#1B2A41]" />
             <span>Deneysel (Experimental)</span>
             {isExperimentalActive && (
-              <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#1B2A41]" />
+              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
 
-          {/* 5. Hakkında */}
-          <button
-            type="button"
-            onClick={() => {
+          {/* 6. Hakkında */}
+          <a
+            href="/hakkinda"
+            onClick={(e) => {
+              e.preventDefault();
               setOpenDropdown(null);
-              onOpenAbout();
+              onNavigatePortal('about');
             }}
-            className="px-2.5 h-full inline-flex items-center text-[13.5px] font-medium text-[#3B4E5C] hover:text-[#1B2A41] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+              userMode === 'about'
+                ? 'text-[#0F1C2E] font-semibold'
+                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
+            }`}
           >
-            Hakkında
-          </button>
+            <span>Hakkında</span>
+            {userMode === 'about' && (
+              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+            )}
+          </a>
+
+          {/* 7. İletişim */}
+          <a
+            href="/iletisim"
+            onClick={(e) => {
+              e.preventDefault();
+              setOpenDropdown(null);
+              onNavigatePortal('contact');
+            }}
+            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+              userMode === 'contact'
+                ? 'text-[#0F1C2E] font-semibold'
+                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
+            }`}
+          >
+            <span>İletişim</span>
+            {userMode === 'contact' && (
+              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+            )}
+          </a>
 
           {/* 6. Utility Icon Actions */}
           <div className="flex items-center gap-1.5 pl-2 border-l border-[#D5DEE7]">
@@ -555,10 +583,10 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </span>
           </button>
 
-          {/* Hepimiz İçin Psikiyatri */}
+          {/* Herkes İçin Psikiyatri */}
           <div className="space-y-1.5">
             <div className="text-[11px] font-medium uppercase tracking-wider text-[#566A77] px-1">
-              Hepimiz İçin Psikiyatri
+              Herkes İçin Psikiyatri
             </div>
             <div className="divide-y divide-[#E9EEF3] border border-[#D5DEE7] rounded-xl overflow-hidden">
               {patientLinks.map((item) => (
@@ -615,16 +643,37 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              onOpenAbout();
-            }}
-            className="w-full min-h-[44px] py-2.5 rounded-lg bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] text-sm font-medium border border-[#D5DEE7] transition-colors"
-          >
-            Platform Hakkında &amp; Bilimsel Kaynaklar
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onNavigatePortal('about');
+              }}
+              className={`min-h-[44px] py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
+                userMode === 'about'
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                  : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
+              }`}
+            >
+              Hakkında (TRPsych Labs)
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onNavigatePortal('contact');
+              }}
+              className={`min-h-[44px] py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
+                userMode === 'contact'
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                  : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
+              }`}
+            >
+              İletişim
+            </button>
+          </div>
         </div>
       )}
     </header>
