@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   AlertOctagon, 
   AlertTriangle,
@@ -21,11 +21,42 @@ const EN_EMERGENCY_CATEGORIES: Record<string, string> = {
   ...EMERGENCY_CATEGORY_EN
 };
 
-export const EmergencyPsychiatryView: React.FC = () => {
+interface EmergencyPsychiatryViewProps {
+  selectedTopicId?: string;
+  onSelectTopic?: (id: string) => void;
+}
+
+export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = ({
+  selectedTopicId: propSelectedTopicId,
+  onSelectTopic
+}) => {
   const { isEn } = useLanguage();
   const topics = isEn ? EMERGENCY_TOPICS_DATA_EN : EMERGENCY_TOPICS_DATA;
-  const [selectedTopicId, setSelectedTopicId] = useState<string>(EMERGENCY_TOPICS_DATA[0].id);
+  const [internalTopicId, setInternalTopicId] = useState<string>(
+    propSelectedTopicId || EMERGENCY_TOPICS_DATA[0].id
+  );
   const [activeCategory, setActiveCategory] = useState<string>('Hepsi');
+
+  const selectedTopicId =
+    propSelectedTopicId && topics.some(t => t.id === propSelectedTopicId)
+      ? propSelectedTopicId
+      : internalTopicId;
+
+  useEffect(() => {
+    if (!propSelectedTopicId) return;
+    const matched = topics.find(t => t.id === propSelectedTopicId);
+    if (matched) {
+      setInternalTopicId(matched.id);
+      setActiveCategory((prev) =>
+        prev === 'Hepsi' || prev === matched.category ? prev : 'Hepsi'
+      );
+    }
+  }, [propSelectedTopicId, topics]);
+
+  const handleSelectTopic = (id: string) => {
+    setInternalTopicId(id);
+    onSelectTopic?.(id);
+  };
 
   const categories = ['Hepsi', 'Ajitasyon & Şiddet', 'Katatoni', 'Delirium', 'İntihar Krizi', 'Yoksunluk Sendromları', 'Toksisiteler & Sendromlar'];
 
@@ -48,7 +79,7 @@ export const EmergencyPsychiatryView: React.FC = () => {
               const firstInCat = cat === 'Hepsi'
                 ? topics[0]
                 : topics.find(t => t.category === cat);
-              if (firstInCat) setSelectedTopicId(firstInCat.id);
+              if (firstInCat) handleSelectTopic(firstInCat.id);
             }}
             className={`inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer select-none whitespace-nowrap ${
               activeCategory === cat
@@ -66,12 +97,12 @@ export const EmergencyPsychiatryView: React.FC = () => {
         {/* Left Side: Topic List */}
         <div className="lg:col-span-4 space-y-2.5">
           {filteredTopics.map((topic) => {
-            const isSelected = selectedTopicId === topic.id;
+            const isSelected = currentTopic.id === topic.id;
             return (
               <button
                 key={topic.id}
                 type="button"
-                onClick={() => setSelectedTopicId(topic.id)}
+                onClick={() => handleSelectTopic(topic.id)}
                 className={`w-full text-left p-4 border transition-colors cursor-pointer rounded-xl ${
                   isSelected
                     ? 'bg-[#1B2A41] text-white border-[#1B2A41]'

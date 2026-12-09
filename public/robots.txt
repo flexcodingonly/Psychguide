@@ -4,6 +4,7 @@ Allow: /
 Disallow: /api/
 Disallow: /*?q=
 Disallow: /*?search=
+Content-Signal: search=yes, ai-input=yes
 
 # Major Search Engines & AI Search / Discovery Crawlers
 User-agent: Googlebot
@@ -25,6 +26,9 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot

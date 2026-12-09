@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   FolderGit2, 
   Stethoscope, 
@@ -18,6 +18,7 @@ const EN_SPECIAL_CATEGORIES: Record<string, { full: string; short: string }> = {
   'Konsültasyon-Liyezon (CLP)': { full: 'Consultation-Liaison (CLP)', short: 'CLP Medicine' },
   'Bağımlılık Psikiyatrisi': { full: 'Addiction Psychiatry', short: 'Addiction' },
   'Çocuk ve Ergen': { full: 'Child & Adolescent', short: 'Child & Youth' },
+  'Geriatrik Psikiyatrisi': { full: 'Geriatric Psychiatry', short: 'Geriatric' },
   'Geriatrik Psikiyatri': { full: 'Geriatric Psychiatry', short: 'Geriatric' },
   'Gebelik ve Emzirme': { full: 'Perinatal & Lactation', short: 'Perinatal' },
   'Uyku Bozuklukları': { full: 'Sleep Medicine', short: 'Sleep Disorders' },
@@ -25,10 +26,37 @@ const EN_SPECIAL_CATEGORIES: Record<string, { full: string; short: string }> = {
   'Adli Psikiyatri & Hukuk': { full: 'Forensic Psychiatry', short: 'Forensic & Law' }
 };
 
-export const SpecialAreasView: React.FC = () => {
+interface SpecialAreasViewProps {
+  selectedAreaId?: string;
+  onSelectArea?: (id: string) => void;
+}
+
+export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
+  selectedAreaId: propSelectedAreaId,
+  onSelectArea
+}) => {
   const { isEn } = useLanguage();
   const areas = isEn ? SPECIAL_AREAS_DATA_EN : SPECIAL_AREAS_DATA;
-  const [selectedAreaId, setSelectedAreaId] = useState<string>(SPECIAL_AREAS_DATA[0].id);
+  const [internalAreaId, setInternalAreaId] = useState<string>(
+    propSelectedAreaId || SPECIAL_AREAS_DATA[0].id
+  );
+
+  const selectedAreaId =
+    propSelectedAreaId && areas.some(a => a.id === propSelectedAreaId)
+      ? propSelectedAreaId
+      : internalAreaId;
+
+  useEffect(() => {
+    if (!propSelectedAreaId) return;
+    if (areas.some(a => a.id === propSelectedAreaId)) {
+      setInternalAreaId(propSelectedAreaId);
+    }
+  }, [propSelectedAreaId, areas]);
+
+  const handleSelectArea = (id: string) => {
+    setInternalAreaId(id);
+    onSelectArea?.(id);
+  };
 
   const currentArea = areas.find(a => a.id === selectedAreaId) || areas[0];
 
@@ -52,13 +80,13 @@ export const SpecialAreasView: React.FC = () => {
       {/* Horizontal Category Selector Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
         {areas.map((area) => {
-          const isSelected = selectedAreaId === area.id;
+          const isSelected = currentArea.id === area.id;
           const catEn = EN_SPECIAL_CATEGORIES[area.category];
           return (
             <button
               key={area.id}
               type="button"
-              onClick={() => setSelectedAreaId(area.id)}
+              onClick={() => handleSelectArea(area.id)}
               className={`flex flex-col items-center justify-center p-3.5 border text-center transition-colors cursor-pointer rounded-xl ${
                 isSelected
                   ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'

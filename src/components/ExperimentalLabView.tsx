@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import {
   Boxes,
   Network,
@@ -14,19 +14,41 @@ import {
   Shield
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
-import { DrugInteraction3DScene } from './experimental/DrugInteraction3DScene';
-import { MindMap3DScene } from './experimental/MindMap3DScene';
-import { Synapse3DScene } from './experimental/Synapse3DScene';
-import { BrainCircuits3DScene } from './experimental/BrainCircuits3DScene';
-import { Pharmacokinetics3DScene } from './experimental/Pharmacokinetics3DScene';
-import { SleepCircadian3DScene } from './experimental/SleepCircadian3DScene';
-import { HpaStress3DScene } from './experimental/HpaStress3DScene';
-import { AutonomicVagal3DScene } from './experimental/AutonomicVagal3DScene';
-import { Neuromodulation3DScene } from './experimental/Neuromodulation3DScene';
-import { PsychodynamicDefense3DScene } from './experimental/PsychodynamicDefense3DScene';
+import { ErrorBoundary } from './ErrorBoundary';
 import { updateRouteUrl, syncSeoMetadata } from '../utils/navigation';
 import { useLanguage } from '../i18n/LanguageContext';
 import { EN_EXP_BY_KEY } from '../i18n/enContentMap';
+
+const DrugInteraction3DScene = React.lazy(() =>
+  import('./experimental/DrugInteraction3DScene').then((m) => ({ default: m.DrugInteraction3DScene }))
+);
+const MindMap3DScene = React.lazy(() =>
+  import('./experimental/MindMap3DScene').then((m) => ({ default: m.MindMap3DScene }))
+);
+const Synapse3DScene = React.lazy(() =>
+  import('./experimental/Synapse3DScene').then((m) => ({ default: m.Synapse3DScene }))
+);
+const BrainCircuits3DScene = React.lazy(() =>
+  import('./experimental/BrainCircuits3DScene').then((m) => ({ default: m.BrainCircuits3DScene }))
+);
+const Pharmacokinetics3DScene = React.lazy(() =>
+  import('./experimental/Pharmacokinetics3DScene').then((m) => ({ default: m.Pharmacokinetics3DScene }))
+);
+const SleepCircadian3DScene = React.lazy(() =>
+  import('./experimental/SleepCircadian3DScene').then((m) => ({ default: m.SleepCircadian3DScene }))
+);
+const HpaStress3DScene = React.lazy(() =>
+  import('./experimental/HpaStress3DScene').then((m) => ({ default: m.HpaStress3DScene }))
+);
+const AutonomicVagal3DScene = React.lazy(() =>
+  import('./experimental/AutonomicVagal3DScene').then((m) => ({ default: m.AutonomicVagal3DScene }))
+);
+const Neuromodulation3DScene = React.lazy(() =>
+  import('./experimental/Neuromodulation3DScene').then((m) => ({ default: m.Neuromodulation3DScene }))
+);
+const PsychodynamicDefense3DScene = React.lazy(() =>
+  import('./experimental/PsychodynamicDefense3DScene').then((m) => ({ default: m.PsychodynamicDefense3DScene }))
+);
 
 export type ExperimentalSceneKey =
   | 'interactions'
@@ -331,20 +353,40 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
 
       {/* Active 3D Interactive Scene */}
       <section aria-label={currentTab.label}>
-        {activeScene === 'interactions' && (
-          <DrugInteraction3DScene onOpenClassicInteractions={onOpenClassicInteractions} />
-        )}
-        {activeScene === 'synapse' && <Synapse3DScene />}
-        {activeScene === 'pk' && <Pharmacokinetics3DScene />}
-        {activeScene === 'circuits' && <BrainCircuits3DScene />}
-        {activeScene === 'sleep' && <SleepCircadian3DScene />}
-        {activeScene === 'hpa' && <HpaStress3DScene />}
-        {activeScene === 'autonomic' && <AutonomicVagal3DScene />}
-        {activeScene === 'neuromodulation' && <Neuromodulation3DScene />}
-        {activeScene === 'mindmap' && (
-          <MindMap3DScene onNavigatePortal={onNavigatePortal} />
-        )}
-        {activeScene === 'defense' && <PsychodynamicDefense3DScene />}
+        <ErrorBoundary
+          resetKey={activeScene}
+          lang={lang}
+          compact
+          onReturnHome={() => onNavigatePortal('home')}
+        >
+          <Suspense
+            fallback={
+              <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#566A77]">
+                  {isEn ? '3D SIMULATION' : '3D SİMÜLASYON'}
+                </div>
+                <p className="text-sm font-medium text-[#0F1C2E]">
+                  {isEn ? 'Loading interactive 3D module...' : 'İnteraktif 3D sahne yükleniyor...'}
+                </p>
+              </div>
+            }
+          >
+            {activeScene === 'interactions' && (
+              <DrugInteraction3DScene onOpenClassicInteractions={onOpenClassicInteractions} />
+            )}
+            {activeScene === 'synapse' && <Synapse3DScene />}
+            {activeScene === 'pk' && <Pharmacokinetics3DScene />}
+            {activeScene === 'circuits' && <BrainCircuits3DScene />}
+            {activeScene === 'sleep' && <SleepCircadian3DScene />}
+            {activeScene === 'hpa' && <HpaStress3DScene />}
+            {activeScene === 'autonomic' && <AutonomicVagal3DScene />}
+            {activeScene === 'neuromodulation' && <Neuromodulation3DScene />}
+            {activeScene === 'mindmap' && (
+              <MindMap3DScene onNavigatePortal={onNavigatePortal} />
+            )}
+            {activeScene === 'defense' && <PsychodynamicDefense3DScene />}
+          </Suspense>
+        </ErrorBoundary>
       </section>
     </div>
   );

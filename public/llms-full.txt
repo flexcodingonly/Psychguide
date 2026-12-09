@@ -7,6 +7,7 @@
 - Brand: TRPsikiyatri (alternate names: TR Psikiyatri, psikiyatri.io, TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Languages: Turkish (default: /) and English (/en) with reciprocal hreflang
+- Official Domains: psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online
 - Evidence Frameworks: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish & English)
@@ -17,7 +18,7 @@
 - [Psikiyatrist ve psikolog farkı](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki) | [Psychiatrist vs. Psychologist](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
 - [Psikiyatri neye bakar?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar) | [What Does Psychiatry Treat?](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
 
-## Major Portals
+## Major Portals & Trust Pages
 - [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel) | [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
 - [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://psikiyatri.io/bireysel/belirtiler) | [Symptoms & Psychiatry A–Z (176 Concepts)](https://psikiyatri.io/en/everyone/symptoms)
 - [Klinik Portal (TR)](https://psikiyatri.io/klinik) | [Clinical Portal (EN)](https://psikiyatri.io/en/clinical)
@@ -26,11 +27,15 @@
 - [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar) | [Clinical Calculators (EN)](https://psikiyatri.io/en/clinical/calculators)
 - [Valide Klinik Ölçekler (7 İnteraktif)](https://psikiyatri.io/klinik/olcekler) | [Validated Clinical Scales (EN)](https://psikiyatri.io/en/clinical/scales)
 - [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil) | [Emergency Psychiatry Protocols (EN)](https://psikiyatri.io/en/clinical/emergency)
+- [Özel Klinik Alanlar (8)](https://psikiyatri.io/klinik/ozel-alanlar) | [Special Populations & CLP (EN)](https://psikiyatri.io/en/clinical/special-areas)
+- [Klinik Kaynaklar Merkezi](https://psikiyatri.io/kaynaklar) | [Clinical Resources Center (EN)](https://psikiyatri.io/en/resources)
 - [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel) | [Experimental 3D Lab (EN)](https://psikiyatri.io/en/experimental)
 - [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik) | [Psychodynamic Insights (EN)](https://psikiyatri.io/en/psychodynamic)
 - [Hakkında · TRPsych Labs](https://psikiyatri.io/hakkinda) | [About · TRPsych Labs (EN)](https://psikiyatri.io/en/about)
+- [İletişim & Editöryal Geri Bildirim](https://psikiyatri.io/iletisim) | [Contact & Editorial Feedback (EN)](https://psikiyatri.io/en/contact)
 
 ## Emergency & Crisis Notice
+- [Acil Durumlar & Kriz Hatları (TR)](https://psikiyatri.io/bireysel/acil-durumlar) | [Crisis Support Helplines (EN)](https://psikiyatri.io/en/everyone/emergency)
 - Turkey: 112 Emergency, 182 MHRS, 115 YEDAM
 - International: 988 (US/Canada), 112 (EU), 999 / NHS 111 (UK)
 
@@ -39,6 +44,9 @@
 - [Primary Bilingual Sitemap](https://psikiyatri.io/sitemap.xml)
 
 ---
+
+## Extended Machine-Readable Catalog (878 Indexable Routes: 439 TR + 439 EN)
+> Scope: Complete bilingual directory of published patient guides, clinical protocols, validated interactive rating scales, DSM-5-TR/ICD-11 disorders, psychotropic monographs, 3D simulations, psychodynamic essays, and Psychiatry A–Z terms.
 
 ## Active Patient & Family Condition Guides (15 Bilingual Pairs)
 - TR: https://psikiyatri.io/bireysel/hastalik/depresyon | EN: https://psikiyatri.io/en/everyone/condition/depression (Depression (Major Depressive Disorder))
@@ -57,6 +65,24 @@
 - TR: https://psikiyatri.io/bireysel/hastalik/bagimlilik | EN: https://psikiyatri.io/en/everyone/condition/addiction (Substance & Behavioral Addictions)
 - TR: https://psikiyatri.io/bireysel/hastalik/yas | EN: https://psikiyatri.io/en/everyone/condition/grief (Prolonged & Complicated Grief)
 
+## Emergency Psychiatry Protocols (6 Bilingual Pairs)
+- Akut Ajitasyon ve Şiddet Yönetimi / Acute Agitation & Behavioral Emergency Protocol: https://psikiyatri.io/klinik/acil/agitation-violence | https://psikiyatri.io/en/clinical/emergency/agitation-violence
+- Akut Katatoni ve Malign Katatoni / Catatonia & Malignant Catatonia Protocol: https://psikiyatri.io/klinik/acil/catatonia-emergency | https://psikiyatri.io/en/clinical/emergency/catatonia-emergency
+- Akut Deliryum (Konfüzyonel Durum) / Acute Delirium & Organic Workup Protocol: https://psikiyatri.io/klinik/acil/delirium-acute | https://psikiyatri.io/en/clinical/emergency/delirium-acute
+- Akut İntihar Krizi ve Güvenlik Değerlendirmesi / Suicide Risk Assessment & Crisis Intervention Protocol: https://psikiyatri.io/klinik/acil/suicide-crisis | https://psikiyatri.io/en/clinical/emergency/suicide-crisis
+- Akut Yoksunluk ve Aşırı Doz Yönetimi (Alkol, BZD, Opioid) / Alcohol & Sedative Withdrawal Emergency Protocol: https://psikiyatri.io/klinik/acil/withdrawal-syndromes | https://psikiyatri.io/en/clinical/emergency/withdrawal-syndromes
+- İlaç Toksisiteleri ve Sendromlar (Yalnızca Hastane/Acil Protokolleri) / NMS, Serotonin Syndrome & Lithium/TCA Toxicity: https://psikiyatri.io/klinik/acil/toxicities-poisoning | https://psikiyatri.io/en/clinical/emergency/toxicities-poisoning
+
+## Special Populations & CLP Guides (8 Bilingual Pairs)
+- Konsültasyon-Liyezon Psikiyatrisi (CLP) / Consultation-Liaison Psychiatry (CLP): https://psikiyatri.io/klinik/ozel-alanlar/clp-medicine | https://psikiyatri.io/en/clinical/special-areas/clp-medicine
+- Bağımlılık Psikiyatrisi & Toksikoloji / Addiction Psychiatry & Dual Diagnosis: https://psikiyatri.io/klinik/ozel-alanlar/addiction-psychiatry | https://psikiyatri.io/en/clinical/special-areas/addiction-psychiatry
+- Çocuk ve Ergen Psikiyatrisi / Child & Adolescent Psychiatry: https://psikiyatri.io/klinik/ozel-alanlar/child-adolescent | https://psikiyatri.io/en/clinical/special-areas/child-adolescent
+- Geriatrik Psikiyatri & Demans / Geriatric Psychiatry: https://psikiyatri.io/klinik/ozel-alanlar/geriatric-psychiatry | https://psikiyatri.io/en/clinical/special-areas/geriatric-psychiatry
+- Perinatal Psikiyatri (Gebelik ve Emzirme) / Perinatal & Lactation Psychiatry: https://psikiyatri.io/klinik/ozel-alanlar/perinatal-pregnancy | https://psikiyatri.io/en/clinical/special-areas/perinatal-pregnancy
+- Uyku Bozuklukları & İnsomni Algoritması / Sleep Medicine & Circadian Psychiatry: https://psikiyatri.io/klinik/ozel-alanlar/sleep-disorders | https://psikiyatri.io/en/clinical/special-areas/sleep-disorders
+- Nöropsikiyatri & Organik Sendromlar / Neuropsychiatry & Movement-Brain Interface: https://psikiyatri.io/klinik/ozel-alanlar/neuropsychiatry | https://psikiyatri.io/en/clinical/special-areas/neuropsychiatry
+- Adli Psikiyatri ve Türk Hukuk Mevzuatı / Forensic Psychiatry & Capacity Evaluation: https://psikiyatri.io/klinik/ozel-alanlar/forensic-psychiatry | https://psikiyatri.io/en/clinical/special-areas/forensic-psychiatry
+
 ## Validated Interactive Clinical Scales (7 Bilingual Pairs)
 - CGI: https://psikiyatri.io/klinik/olcekler/cgi | https://psikiyatri.io/en/clinical/scales/cgi (Clinical Global Impression (CGI))
 - EDSDÖ / EPDS: https://psikiyatri.io/klinik/olcekler/edsdo | https://psikiyatri.io/en/clinical/scales/edsdo (Edinburgh Postnatal Depression Scale (EPDS))
@@ -65,6 +91,18 @@
 - FNBT: https://psikiyatri.io/klinik/olcekler/fnbt | https://psikiyatri.io/en/clinical/scales/fnbt (Fagerström Test for Nicotine Dependence (FTND))
 - ASRS-v1.1 (A): https://psikiyatri.io/klinik/olcekler/asrs | https://psikiyatri.io/en/clinical/scales/asrs (Adult ADHD Self-Report Scale (ASRS-v1.1 Part A))
 - ACYÖ / ASEX: https://psikiyatri.io/klinik/olcekler/asex | https://psikiyatri.io/en/clinical/scales/asex (Arizona Sexual Experiences Scale (ASEX))
+
+## Experimental 3D Neurobiology & Psychopharmacology Labs (10 Bilingual Pairs)
+- 3D Drug Interactions: https://psikiyatri.io/deneysel/ilac-etkilesimi | https://psikiyatri.io/en/experimental/drug-interactions
+- 3D Synapse & Receptors: https://psikiyatri.io/deneysel/sinaps | https://psikiyatri.io/en/experimental/synapse
+- 3D Pharmacokinetics: https://psikiyatri.io/deneysel/farmakokinetik | https://psikiyatri.io/en/experimental/pharmacokinetics
+- 3D Brain Circuits: https://psikiyatri.io/deneysel/beyin-devreleri | https://psikiyatri.io/en/experimental/brain-circuits
+- 3D Sleep Architecture: https://psikiyatri.io/deneysel/uyku-mimarisi | https://psikiyatri.io/en/experimental/sleep-architecture
+- 3D HPA Axis & Stress: https://psikiyatri.io/deneysel/hpa-stres | https://psikiyatri.io/en/experimental/hpa-stress
+- 3D Autonomic & Vagus: https://psikiyatri.io/deneysel/otonom-vagus | https://psikiyatri.io/en/experimental/autonomic-vagus
+- 3D rTMS / tDCS / ECT: https://psikiyatri.io/deneysel/noromodulasyon | https://psikiyatri.io/en/experimental/neuromodulation
+- 3D Mind & Diagnostic Map: https://psikiyatri.io/deneysel/zihin-haritasi | https://psikiyatri.io/en/experimental/mind-map
+- 3D Ego Defenses: https://psikiyatri.io/deneysel/savunma-mekanizmalari | https://psikiyatri.io/en/experimental/defense-mechanisms
 
 ## Clinical Disorder Guides (76 Bilingual Pairs)
 - Major Depresif Bozukluk (MDB) (296.xx (F32/F33)): https://psikiyatri.io/klinik/tanilar/mdd | https://psikiyatri.io/en/clinical/disorders/mdd
@@ -244,6 +282,28 @@
 - Olanzapin Pamoat Uzun Etkili Depo (LAI) (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/olanzapine_lai | https://psikiyatri.io/en/clinical/medications/olanzapine_lai
 - Zuklopentiksol Dekanoat (Depo) vs Asetat (Acuphase) — Formülasyon Rehberi (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/zuclopenthixol_depo | https://psikiyatri.io/en/clinical/medications/zuclopenthixol_depo
 - Haloperidol Dekanoat (Uzun Etkili Depo — LAI) (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/haloperidol_depo | https://psikiyatri.io/en/clinical/medications/haloperidol_depo
+
+## Psychodynamic Insights (20 Bilingual Essays)
+- #1 Bilinçdışı ve Buzdağı: Bizi Yöneten Görünmez Akıntılar / The Unconscious & the Iceberg: Hidden Currents Guiding Our Choices: https://psikiyatri.io/psikodinamik/makale/1 | https://psikiyatri.io/en/psychodynamic/article/1
+- #2 Çocukluk Şablonları: Yetişkin İlişkilerinde Sahnelenen Eski Oyunlar / Childhood Templates: Old Scripts Replayed in Adult Relationships: https://psikiyatri.io/psikodinamik/makale/2 | https://psikiyatri.io/en/psychodynamic/article/2
+- #3 Bölme (Splitting): İnsanları Melek ya da Şeytan Yapmak / Splitting: Seeing People as All-Good Angels or All-Bad Villains: https://psikiyatri.io/psikodinamik/makale/3 | https://psikiyatri.io/en/psychodynamic/article/3
+- #4 Yansıtma (Projeksiyon): "Bende Yok, Sende Var" / Projection: "It Is Not in Me—It Is in You": https://psikiyatri.io/psikodinamik/makale/4 | https://psikiyatri.io/en/psychodynamic/article/4
+- #5 Yansıtmalı Özdeşim: Karşı Tarafa Duyguyu Yaşatma Sanatı / Projective Identification: Inducing Our Unspoken Feeling in Someone Else: https://psikiyatri.io/psikodinamik/makale/5 | https://psikiyatri.io/en/psychodynamic/article/5
+- #6 Yer Değiştirme (Displacement): Gücünün Yettiğine Çıkışmak / Displacement: Redirecting Anger Toward a Safer Target: https://psikiyatri.io/psikodinamik/makale/6 | https://psikiyatri.io/en/psychodynamic/article/6
+- #7 Yüceltme (Sublimation): Dürtüleri Sanata ve Başarıya Dönüştürmek / Sublimation: Channeling Raw Drives Into Art, Science, and Craft: https://psikiyatri.io/psikodinamik/makale/7 | https://psikiyatri.io/en/psychodynamic/article/7
+- #8 Bastırma vs. İnkar: Görmezden Gelmenin Ağır Bedeli / Repression vs. Denial: The Cost of Looking Away from Reality: https://psikiyatri.io/psikodinamik/makale/8 | https://psikiyatri.io/en/psychodynamic/article/8
+- #9 Gölge Arketipi: Kendimizden Gizlediğimiz Karanlık Güç / The Shadow Archetype: The Unacknowledged Strengths & Impulses Inside Us: https://psikiyatri.io/psikodinamik/makale/9 | https://psikiyatri.io/en/psychodynamic/article/9
+- #10 Günlük Hayatta Aktarım: Eski Hayaletleri Yeni İnsanlara Giydirmek / Everyday Transference: Dressing New People in Old Ghosts: https://psikiyatri.io/psikodinamik/makale/10 | https://psikiyatri.io/en/psychodynamic/article/10
+- #11 İçsel Eleştirmen: Kafamızın İçindeki Acımasız Yargıç / The Inner Critic: The Relentless Judge Inside Our Thoughts: https://psikiyatri.io/psikodinamik/makale/11 | https://psikiyatri.io/en/psychodynamic/article/11
+- #12 "Yeterince İyi Ebeveyn": Kusursuzluk İllüzyonunu Yıkmak / "Good Enough" Parenting: Letting Go of the Perfection Myth: https://psikiyatri.io/psikodinamik/makale/12 | https://psikiyatri.io/en/psychodynamic/article/12
+- #13 Geçiş Nesnesi: İç Dünya ile Dış Gerçeklik Arasındaki Güvenli Köprü / Transitional Objects: Safe Bridges Between Inner World and Reality: https://psikiyatri.io/psikodinamik/makale/13 | https://psikiyatri.io/en/psychodynamic/article/13
+- #14 Sahte Kendilik vs. Gerçek Kendilik: Başkalarını Memnun Etme Maskesi / False Self vs. True Self: The Exhausting Mask of Constant Pleasing: https://psikiyatri.io/psikodinamik/makale/14 | https://psikiyatri.io/en/psychodynamic/article/14
+- #15 Yas ve Melankoli: Kaybı Bırakabilmek ile Kendini Cezalandırmak / Mourning & Melancholia: Grieving a Loss vs. Turning Anger Inward: https://psikiyatri.io/psikodinamik/makale/15 | https://psikiyatri.io/en/psychodynamic/article/15
+- #16 Karşı-Bağımlılık (Counter-dependency): Yakınlıktan Kaçış Kalkanı / Counter-Dependency: Using Hyper-Independence as Armor: https://psikiyatri.io/psikodinamik/makale/16 | https://psikiyatri.io/en/psychodynamic/article/16
+- #17 Tekrarlama Zorlantısı: Eski Yarayı Yeniden Açma Takıntısı / Repetition Compulsion: Revisiting Unfinished Emotional Pain: https://psikiyatri.io/psikodinamik/makale/17 | https://psikiyatri.io/en/psychodynamic/article/17
+- #18 Haset vs. Kıskançlık: Başkasının İyiliğini Tahrip Etme Dürtüsü / Envy vs. Jealousy: Understanding Comparison Without Shame: https://psikiyatri.io/psikodinamik/makale/18 | https://psikiyatri.io/en/psychodynamic/article/18
+- #19 Somatizasyon: Söylenemeyen Sözlerin Beden Diline Dönüşmesi / Somatization: When Unspoken Distress Speaks Through the Body: https://psikiyatri.io/psikodinamik/makale/19 | https://psikiyatri.io/en/psychodynamic/article/19
+- #20 İçgörü ve İyileşme: Otomatik Pilotu Kapatıp Seçme Özgürlüğü / Insight & Recovery: Moving from Autopilot to Conscious Choice: https://psikiyatri.io/psikodinamik/makale/20 | https://psikiyatri.io/en/psychodynamic/article/20
 
 ## Psychiatry A–Z Concepts & Symptoms (176 Bilingual Pairs)
 - Mani nedir? / Mania / Manic Episode: https://psikiyatri.io/bireysel/belirtiler/mani-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-mania

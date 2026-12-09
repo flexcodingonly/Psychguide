@@ -958,7 +958,6 @@ function buildXmlSitemap(routes: SerializedSeoRoute[], domain: string): string {
       : '';
     return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${TODAY}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="${trAlt}" />
@@ -1011,62 +1010,82 @@ fs.writeFileSync(path.resolve(PUBLIC_DIR, 'seo-routes.json'), JSON.stringify(seo
 // 3. Emit Bilingual public/llms.txt & public/llms-full.txt
 const llmsTxt = `# TRPsikiyatri (psikiyatri.io) — Bilingual Scientific Psychiatry & Psychopharmacology Reference
 
-> TRPsikiyatri (primary canonical domain: https://psikiyatri.io) is an independent, physician-led bilingual (Turkish and English) scientific psychiatry, mental health, and psychopharmacology knowledge platform curated by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez and TRPsych Labs.
+> TRPsikiyatri (primary canonical domain: ${PRIMARY_DOMAIN}) is an independent, physician-led bilingual (Turkish and English) scientific psychiatry, mental health, and psychopharmacology knowledge platform curated by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez and TRPsych Labs.
 > Educational & clinical decision-support reference only: TRPsikiyatri does not diagnose individuals, prescribe medications, offer telehealth/appointments, or replace emergency medical evaluation. Not affiliated with any government or university authority.
 
 ## Core Identity & Ecosystem
 - Brand: TRPsikiyatri (alternate names: TR Psikiyatri, psikiyatri.io, TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Languages: Turkish (default: /) and English (/en) with reciprocal hreflang
+- Official Domains: psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online
 - Evidence Frameworks: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish & English)
-- [TRPsikiyatri Ana Sayfa (TR)](https://psikiyatri.io/)
-- [TRPsikiyatri Home (EN)](https://psikiyatri.io/en)
-- [Psikiyatri nedir?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir) | [What Is Psychiatry?](https://psikiyatri.io/en/everyone/symptoms/what-is-psychiatry)
-- [Psikiyatrist nedir?](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir) | [What Is a Psychiatrist?](https://psikiyatri.io/en/everyone/symptoms/what-is-a-psychiatrist)
-- [Psikiyatrist ve psikolog farkı](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki) | [Psychiatrist vs. Psychologist](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
-- [Psikiyatri neye bakar?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar) | [What Does Psychiatry Treat?](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
+- [TRPsikiyatri Ana Sayfa (TR)](${PRIMARY_DOMAIN}/)
+- [TRPsikiyatri Home (EN)](${PRIMARY_DOMAIN}/en)
+- [Psikiyatri nedir?](${PRIMARY_DOMAIN}/bireysel/belirtiler/psikiyatri-nedir) | [What Is Psychiatry?](${PRIMARY_DOMAIN}/en/everyone/symptoms/what-is-psychiatry)
+- [Psikiyatrist nedir?](${PRIMARY_DOMAIN}/bireysel/belirtiler/psikiyatrist-nedir) | [What Is a Psychiatrist?](${PRIMARY_DOMAIN}/en/everyone/symptoms/what-is-a-psychiatrist)
+- [Psikiyatrist ve psikolog farkı](${PRIMARY_DOMAIN}/bireysel/belirtiler/psikiyatrist-psikolog-farki) | [Psychiatrist vs. Psychologist](${PRIMARY_DOMAIN}/en/everyone/symptoms/psychiatrist-vs-psychologist)
+- [Psikiyatri neye bakar?](${PRIMARY_DOMAIN}/bireysel/belirtiler/psikiyatri-neye-bakar) | [What Does Psychiatry Treat?](${PRIMARY_DOMAIN}/en/everyone/symptoms/what-does-psychiatry-treat)
 
-## Major Portals
-- [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel) | [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
-- [Belirtiler & Psikiyatri A–Z (${COMMON_SYMPTOMS_DATA.length} Kavram)](https://psikiyatri.io/bireysel/belirtiler) | [Symptoms & Psychiatry A–Z (${COMMON_SYMPTOMS_DATA.length} Concepts)](https://psikiyatri.io/en/everyone/symptoms)
-- [Klinik Portal (TR)](https://psikiyatri.io/klinik) | [Clinical Portal (EN)](https://psikiyatri.io/en/clinical)
-- [76 Psikiyatrik Tanı Rehberi (DSM-5-TR / ICD-11)](https://psikiyatri.io/klinik/tanilar) | [76 Psychiatric Disorders (EN)](https://psikiyatri.io/en/clinical/disorders)
-- [99 Psikotrop İlaç Monografı](https://psikiyatri.io/klinik/tedaviler) | [99 Psychotropic Monographs (EN)](https://psikiyatri.io/en/clinical/medications)
-- [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar) | [Clinical Calculators (EN)](https://psikiyatri.io/en/clinical/calculators)
-- [Valide Klinik Ölçekler (${activeScales.length} İnteraktif)](https://psikiyatri.io/klinik/olcekler) | [Validated Clinical Scales (EN)](https://psikiyatri.io/en/clinical/scales)
-- [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil) | [Emergency Psychiatry Protocols (EN)](https://psikiyatri.io/en/clinical/emergency)
-- [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel) | [Experimental 3D Lab (EN)](https://psikiyatri.io/en/experimental)
-- [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik) | [Psychodynamic Insights (EN)](https://psikiyatri.io/en/psychodynamic)
-- [Hakkında · TRPsych Labs](https://psikiyatri.io/hakkinda) | [About · TRPsych Labs (EN)](https://psikiyatri.io/en/about)
+## Major Portals & Trust Pages
+- [Herkes İçin Psikiyatri (TR)](${PRIMARY_DOMAIN}/bireysel) | [Psychiatry for Everyone (EN)](${PRIMARY_DOMAIN}/en/everyone)
+- [Belirtiler & Psikiyatri A–Z (${COMMON_SYMPTOMS_DATA.length} Kavram)](${PRIMARY_DOMAIN}/bireysel/belirtiler) | [Symptoms & Psychiatry A–Z (${COMMON_SYMPTOMS_DATA.length} Concepts)](${PRIMARY_DOMAIN}/en/everyone/symptoms)
+- [Klinik Portal (TR)](${PRIMARY_DOMAIN}/klinik) | [Clinical Portal (EN)](${PRIMARY_DOMAIN}/en/clinical)
+- [${DISORDERS_DATA.length} Psikiyatrik Tanı Rehberi (DSM-5-TR / ICD-11)](${PRIMARY_DOMAIN}/klinik/tanilar) | [${DISORDERS_DATA.length} Psychiatric Disorders (EN)](${PRIMARY_DOMAIN}/en/clinical/disorders)
+- [${MEDICATIONS_DATA.length} Psikotrop İlaç Monografı](${PRIMARY_DOMAIN}/klinik/tedaviler) | [${MEDICATIONS_DATA.length} Psychotropic Monographs (EN)](${PRIMARY_DOMAIN}/en/clinical/medications)
+- [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](${PRIMARY_DOMAIN}/klinik/tablolar) | [Clinical Calculators (EN)](${PRIMARY_DOMAIN}/en/clinical/calculators)
+- [Valide Klinik Ölçekler (${activeScales.length} İnteraktif)](${PRIMARY_DOMAIN}/klinik/olcekler) | [Validated Clinical Scales (EN)](${PRIMARY_DOMAIN}/en/clinical/scales)
+- [Acil Psikiyatri Protokolleri (${EMERGENCY_TOPICS_DATA.length})](${PRIMARY_DOMAIN}/klinik/acil) | [Emergency Psychiatry Protocols (EN)](${PRIMARY_DOMAIN}/en/clinical/emergency)
+- [Özel Klinik Alanlar (${SPECIAL_AREAS_DATA.length})](${PRIMARY_DOMAIN}/klinik/ozel-alanlar) | [Special Populations & CLP (EN)](${PRIMARY_DOMAIN}/en/clinical/special-areas)
+- [Klinik Kaynaklar Merkezi](${PRIMARY_DOMAIN}/kaynaklar) | [Clinical Resources Center (EN)](${PRIMARY_DOMAIN}/en/resources)
+- [Deneysel 3D Nörobiyoloji Laboratuvarı (${ENGLISH_EXPERIMENTAL_META.length})](${PRIMARY_DOMAIN}/deneysel) | [Experimental 3D Lab (EN)](${PRIMARY_DOMAIN}/en/experimental)
+- [Psikodinamik İçgörüler (20 Makale)](${PRIMARY_DOMAIN}/psikodinamik) | [Psychodynamic Insights (EN)](${PRIMARY_DOMAIN}/en/psychodynamic)
+- [Hakkında · TRPsych Labs](${PRIMARY_DOMAIN}/hakkinda) | [About · TRPsych Labs (EN)](${PRIMARY_DOMAIN}/en/about)
+- [İletişim & Editöryal Geri Bildirim](${PRIMARY_DOMAIN}/iletisim) | [Contact & Editorial Feedback (EN)](${PRIMARY_DOMAIN}/en/contact)
 
 ## Emergency & Crisis Notice
+- [Acil Durumlar & Kriz Hatları (TR)](${PRIMARY_DOMAIN}/bireysel/acil-durumlar) | [Crisis Support Helplines (EN)](${PRIMARY_DOMAIN}/en/everyone/emergency)
 - Turkey: 112 Emergency, 182 MHRS, 115 YEDAM
 - International: 988 (US/Canada), 112 (EU), 999 / NHS 111 (UK)
 
 ## Full Structured Index
-- [llms-full.txt](https://psikiyatri.io/llms-full.txt)
-- [Primary Bilingual Sitemap](https://psikiyatri.io/sitemap.xml)
+- [llms-full.txt](${PRIMARY_DOMAIN}/llms-full.txt)
+- [Primary Bilingual Sitemap](${PRIMARY_DOMAIN}/sitemap.xml)
 `;
 
 const llmsFullTxt = `${llmsTxt}
 ---
 
+## Extended Machine-Readable Catalog (${allIndexableRoutes.length} Indexable Routes: ${trIndexableList.length} TR + ${enIndexableList.length} EN)
+> Scope: Complete bilingual directory of published patient guides, clinical protocols, validated interactive rating scales, DSM-5-TR/ICD-11 disorders, psychotropic monographs, 3D simulations, psychodynamic essays, and Psychiatry A–Z terms.
+
 ## Active Patient & Family Condition Guides (${ACTIVE_PATIENT_CONDITION_PAIRS.length} Bilingual Pairs)
-${ACTIVE_PATIENT_CONDITION_PAIRS.map(p => `- TR: https://psikiyatri.io/bireysel/hastalik/${p.tr} | EN: https://psikiyatri.io/en/everyone/condition/${p.en} (${ENGLISH_DISORDER_GUIDES[p.guideKey].name})`).join('\n')}
+${ACTIVE_PATIENT_CONDITION_PAIRS.map(p => `- TR: ${PRIMARY_DOMAIN}/bireysel/hastalik/${p.tr} | EN: ${PRIMARY_DOMAIN}/en/everyone/condition/${p.en} (${ENGLISH_DISORDER_GUIDES[p.guideKey].name})`).join('\n')}
+
+## Emergency Psychiatry Protocols (${EMERGENCY_TOPICS_DATA.length} Bilingual Pairs)
+${EMERGENCY_TOPICS_DATA.map(e => `- ${e.title} / ${ENGLISH_EMERGENCY_META[e.id]?.title || e.title}: ${PRIMARY_DOMAIN}/klinik/acil/${e.id} | ${PRIMARY_DOMAIN}/en/clinical/emergency/${e.id}`).join('\n')}
+
+## Special Populations & CLP Guides (${SPECIAL_AREAS_DATA.length} Bilingual Pairs)
+${SPECIAL_AREAS_DATA.map(sp => `- ${sp.title} / ${ENGLISH_SPECIAL_AREA_META[sp.id]?.title || sp.title}: ${PRIMARY_DOMAIN}/klinik/ozel-alanlar/${sp.id} | ${PRIMARY_DOMAIN}/en/clinical/special-areas/${sp.id}`).join('\n')}
 
 ## Validated Interactive Clinical Scales (${activeScales.length} Bilingual Pairs)
-${activeScales.map(s => `- ${s.code}: https://psikiyatri.io/klinik/olcekler/${s.id} | https://psikiyatri.io/en/clinical/scales/${s.id} (${ENGLISH_SCALE_TITLES[s.id] || s.name})`).join('\n')}
+${activeScales.map(s => `- ${s.code}: ${PRIMARY_DOMAIN}/klinik/olcekler/${s.id} | ${PRIMARY_DOMAIN}/en/clinical/scales/${s.id} (${ENGLISH_SCALE_TITLES[s.id] || s.name})`).join('\n')}
+
+## Experimental 3D Neurobiology & Psychopharmacology Labs (${ENGLISH_EXPERIMENTAL_META.length} Bilingual Pairs)
+${ENGLISH_EXPERIMENTAL_META.map(exp => `- ${exp.label}: ${PRIMARY_DOMAIN}/deneysel/${exp.trSlug} | ${PRIMARY_DOMAIN}/en/experimental/${exp.enSlug}`).join('\n')}
 
 ## Clinical Disorder Guides (${DISORDERS_DATA.length} Bilingual Pairs)
-${DISORDERS_DATA.map(d => `- ${d.name} (${d.dsmCode}): https://psikiyatri.io/klinik/tanilar/${d.id} | https://psikiyatri.io/en/clinical/disorders/${d.id}`).join('\n')}
+${DISORDERS_DATA.map(d => `- ${d.name} (${d.dsmCode}): ${PRIMARY_DOMAIN}/klinik/tanilar/${d.id} | ${PRIMARY_DOMAIN}/en/clinical/disorders/${d.id}`).join('\n')}
 
 ## Psychotropic Medication Monographs (${MEDICATIONS_DATA.length} Bilingual Pairs)
-${MEDICATIONS_DATA.map(m => `- ${m.genericName} (${m.drugClass}): https://psikiyatri.io/klinik/tedaviler/${m.id} | https://psikiyatri.io/en/clinical/medications/${m.id}`).join('\n')}
+${MEDICATIONS_DATA.map(m => `- ${m.genericName} (${m.drugClass}): ${PRIMARY_DOMAIN}/klinik/tedaviler/${m.id} | ${PRIMARY_DOMAIN}/en/clinical/medications/${m.id}`).join('\n')}
+
+## Psychodynamic Insights (20 Bilingual Essays)
+${Array.from({ length: 20 }, (_, idx) => idx + 1).map(id => `- #${id} ${PSYCHODYNAMIC_TITLES[id].title} / ${ENGLISH_PSYCHODYNAMIC_ARTICLES[id].title}: ${PRIMARY_DOMAIN}/psikodinamik/makale/${id} | ${PRIMARY_DOMAIN}/en/psychodynamic/article/${id}`).join('\n')}
 
 ## Psychiatry A–Z Concepts & Symptoms (${COMMON_SYMPTOMS_DATA.length} Bilingual Pairs)
-${COMMON_SYMPTOMS_DATA.map(s => `- ${s.label} / ${s.englishTerm}: https://psikiyatri.io/bireysel/belirtiler/${s.slug} | https://psikiyatri.io/en/everyone/symptoms/${getSymptomEnSlug(s)}`).join('\n')}
+${COMMON_SYMPTOMS_DATA.map(s => `- ${s.label} / ${s.englishTerm}: ${PRIMARY_DOMAIN}/bireysel/belirtiler/${s.slug} | ${PRIMARY_DOMAIN}/en/everyone/symptoms/${getSymptomEnSlug(s)}`).join('\n')}
 `;
 
 fs.writeFileSync(path.resolve(PUBLIC_DIR, 'llms.txt'), llmsTxt.trim() + '\n', 'utf-8');

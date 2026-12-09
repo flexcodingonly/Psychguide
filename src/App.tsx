@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { TopNavHeader } from './components/TopNavHeader';
 import { HomePortalView } from './components/HomePortalView';
 import { ResourcesPortalView } from './components/ResourcesPortalView';
@@ -16,10 +16,14 @@ import { TreatmentsView } from './components/TreatmentsView';
 import { EmergencyPsychiatryView } from './components/EmergencyPsychiatryView';
 import { SpecialAreasView } from './components/SpecialAreasView';
 import { AcademicReferencesView } from './components/AcademicReferencesView';
-import { ExperimentalLabView } from './components/ExperimentalLabView';
 import { AboutStudioView } from './components/AboutStudioView';
 import { ContactView } from './components/ContactView';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppLanguage, NavSection, UserPortalMode } from './types';
+
+const ExperimentalLabView = React.lazy(() =>
+  import('./components/ExperimentalLabView').then((m) => ({ default: m.ExperimentalLabView }))
+);
 import {
   parseRouteFromUrl,
   resolveRouteFromPath,
@@ -27,6 +31,7 @@ import {
   syncSeoMetadata,
   RouteState
 } from './utils/navigation';
+import { getRoutePath } from './utils/seoConfig';
 import { addRecentlyViewed } from './utils/userPreferences';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { getUiStrings } from './i18n/uiStrings';
@@ -65,6 +70,7 @@ export default function App() {
   const [initialRoute] = useState<RouteState | null>(() => parseRouteFromUrl());
   const isFirstSyncRef = React.useRef(true);
 
+  const [isNotFound, setIsNotFound] = useState<boolean>(() => Boolean(initialRoute?.isNotFound));
   const [lang, setLang] = useState<AppLanguage>(() => initialRoute?.lang ?? 'tr');
 
   const [userMode, setUserMode] = useState<UserPortalMode>(() => {
@@ -84,6 +90,12 @@ export default function App() {
   );
   const [selectedMedicationId, setSelectedMedicationId] = useState<string | undefined>(() =>
     initialRoute?.section === 'treatments' ? initialRoute.targetId : undefined
+  );
+  const [selectedEmergencyId, setSelectedEmergencyId] = useState<string | undefined>(() =>
+    initialRoute?.section === 'emergency' ? initialRoute.targetId : undefined
+  );
+  const [selectedSpecialAreaId, setSelectedSpecialAreaId] = useState<string | undefined>(() =>
+    initialRoute?.section === 'special_areas' ? initialRoute.targetId : undefined
   );
   const [patientTarget, setPatientTarget] = useState<string | undefined>(() =>
     initialRoute?.portal === 'patient' ? initialRoute.targetId : undefined
@@ -110,6 +122,11 @@ export default function App() {
 
   const handleSwitchLanguage = (nextLang: AppLanguage) => {
     if (nextLang === lang) return;
+    if (isNotFound) {
+      setLang(nextLang);
+      syncSeoMetadata({ portal: 'home', lang: nextLang, isNotFound: true });
+      return;
+    }
     try {
       const currentRoute = resolveRouteFromPath(window.location.pathname);
       if (currentRoute.portal === 'patient') {
@@ -123,6 +140,8 @@ export default function App() {
         if (currentRoute.section === 'disorders') setSelectedDisorderId(currentRoute.targetId);
         if (currentRoute.section === 'scales') setSelectedScaleId(currentRoute.targetId);
         if (currentRoute.section === 'treatments') setSelectedMedicationId(currentRoute.targetId);
+        if (currentRoute.section === 'emergency') setSelectedEmergencyId(currentRoute.targetId);
+        if (currentRoute.section === 'special_areas') setSelectedSpecialAreaId(currentRoute.targetId);
       }
     } catch {
       // ignore
@@ -135,12 +154,15 @@ export default function App() {
     const handlePopState = () => {
       const route = parseRouteFromUrl();
       if (route) {
+        setIsNotFound(Boolean(route.isNotFound));
         setLang(route.lang || 'tr');
         setUserMode(route.portal);
         setActiveSection(route.portal === 'professional' ? route.section : undefined);
-        if (route.section === 'disorders') setSelectedDisorderId(route.targetId);
-        if (route.section === 'scales') setSelectedScaleId(route.targetId);
-        if (route.section === 'treatments') setSelectedMedicationId(route.targetId);
+        setSelectedDisorderId(route.section === 'disorders' ? route.targetId : undefined);
+        setSelectedScaleId(route.section === 'scales' ? route.targetId : undefined);
+        setSelectedMedicationId(route.section === 'treatments' ? route.targetId : undefined);
+        setSelectedEmergencyId(route.section === 'emergency' ? route.targetId : undefined);
+        setSelectedSpecialAreaId(route.section === 'special_areas' ? route.targetId : undefined);
         if (route.portal === 'patient') setPatientTarget(route.targetId);
         if (route.portal === 'psychodynamic') {
           setSelectedPsychArticleId(route.targetId ? parseInt(route.targetId, 10) : undefined);
@@ -150,9 +172,15 @@ export default function App() {
         }
         syncSeoMetadata(route);
       } else {
+        setIsNotFound(false);
         setLang('tr');
         setUserMode('home');
         setActiveSection(undefined);
+        setSelectedDisorderId(undefined);
+        setSelectedScaleId(undefined);
+        setSelectedMedicationId(undefined);
+        setSelectedEmergencyId(undefined);
+        setSelectedSpecialAreaId(undefined);
         setPatientTarget(undefined);
         setSelectedPsychArticleId(undefined);
         setExperimentalTarget(undefined);
@@ -176,11 +204,14 @@ export default function App() {
   }, []);
 
   const handleNavigate = (section: NavSection, targetId?: string) => {
+    setIsNotFound(false);
     setUserMode('professional');
     setActiveSection(section);
     if (section === 'disorders') setSelectedDisorderId(targetId);
     if (section === 'scales') setSelectedScaleId(targetId);
     if (section === 'treatments') setSelectedMedicationId(targetId);
+    if (section === 'emergency') setSelectedEmergencyId(targetId);
+    if (section === 'special_areas') setSelectedSpecialAreaId(targetId);
     try {
       localStorage.setItem('psychds_user_mode', 'professional');
     } catch {
@@ -190,12 +221,15 @@ export default function App() {
   };
 
   const handleNavigatePortal = (portal: UserPortalMode, section?: NavSection, targetId?: string) => {
+    setIsNotFound(false);
     setUserMode(portal);
     if (portal === 'professional') {
       setActiveSection(section);
       if (section === 'disorders') setSelectedDisorderId(targetId);
       if (section === 'scales') setSelectedScaleId(targetId);
       if (section === 'treatments') setSelectedMedicationId(targetId);
+      if (section === 'emergency') setSelectedEmergencyId(targetId);
+      if (section === 'special_areas') setSelectedSpecialAreaId(targetId);
     } else {
       setActiveSection(undefined);
     }
@@ -269,6 +303,11 @@ export default function App() {
     const useReplace = isFirstSyncRef.current;
     isFirstSyncRef.current = false;
 
+    if (isNotFound) {
+      syncSeoMetadata({ portal: 'home', lang, isNotFound: true });
+      return;
+    }
+
     if (userMode === 'home') {
       const routeState: RouteState = { portal: 'home', lang };
       updateRouteUrl(routeState, useReplace);
@@ -329,6 +368,10 @@ export default function App() {
           ? selectedScaleId
           : activeSection === 'treatments'
           ? selectedMedicationId
+          : activeSection === 'emergency'
+          ? selectedEmergencyId
+          : activeSection === 'special_areas'
+          ? selectedSpecialAreaId
           : undefined;
       const routeState: RouteState = {
         portal: 'professional',
@@ -352,12 +395,15 @@ export default function App() {
       }
     }
   }, [
+    isNotFound,
     lang,
     userMode,
     activeSection,
     selectedDisorderId,
     selectedScaleId,
     selectedMedicationId,
+    selectedEmergencyId,
+    selectedSpecialAreaId,
     patientTarget,
     selectedPsychArticleId,
     experimentalTarget
@@ -394,34 +440,97 @@ export default function App() {
 
         {/* Main Content */}
         <main className="flex-1 relative z-10 w-full pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
-          {userMode === 'home' && (
-            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-              <HomePortalView
-                onNavigatePortal={handleNavigatePortal}
-                onOpenClinicalTool={handleOpenClinicalTool}
-                onSearchWithQuery={handleSearchWithQuery}
-              />
+          {isNotFound ? (
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+              <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-10 text-center space-y-5">
+                <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#8c2d29]">
+                  404 · {lang === 'en' ? 'PAGE NOT FOUND' : 'SAYFA BULUNAMADI'}
+                </div>
+                <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
+                  {lang === 'en' ? 'Page Not Found' : 'Aradığınız Sayfa Bulunamadı'}
+                </h1>
+                <p className="text-sm text-[#4E616E] leading-relaxed">
+                  {lang === 'en'
+                    ? 'The requested psychiatry guide, medication monograph, or clinical page does not exist or may have moved.'
+                    : 'Aradığınız psikiyatri rehberi, ilaç monografı veya klinik başvuru sayfası mevcut değil ya da adresi değişmiş olabilir.'}
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigatePortal('home')}
+                    className="min-h-[42px] px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                  >
+                    {lang === 'en' ? 'TRPsikiyatri Home' : 'Ana Sayfaya Dön'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigatePortal('patient')}
+                    className="min-h-[42px] px-4 py-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] text-xs font-medium rounded-xl transition-colors cursor-pointer"
+                  >
+                    {lang === 'en' ? 'Psychiatry for Everyone' : 'Herkes İçin Psikiyatri'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigatePortal('professional', undefined)}
+                    className="min-h-[42px] px-4 py-2 bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-[#0F1C2E] text-xs font-medium rounded-xl transition-colors cursor-pointer"
+                  >
+                    {lang === 'en' ? 'Clinical Portal' : 'Klinik Portal'}
+                  </button>
+                </div>
+              </div>
             </div>
-          )}
+          ) : (
+            <>
+              {userMode === 'home' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                  <HomePortalView
+                    onNavigatePortal={handleNavigatePortal}
+                    onOpenClinicalTool={handleOpenClinicalTool}
+                    onSearchWithQuery={handleSearchWithQuery}
+                  />
+                </div>
+              )}
 
-          {userMode === 'resources' && (
-            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-              <ResourcesPortalView
-                onNavigatePortal={handleNavigatePortal}
-                onSearchWithQuery={handleSearchWithQuery}
-              />
-            </div>
-          )}
+              {userMode === 'resources' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                  <ResourcesPortalView
+                    onNavigatePortal={handleNavigatePortal}
+                    onSearchWithQuery={handleSearchWithQuery}
+                  />
+                </div>
+              )}
 
-          {userMode === 'experimental' && (
-            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-              <ExperimentalLabView
-                initialScene={experimentalTarget}
-                onNavigatePortal={handleNavigatePortal}
-                onOpenClassicInteractions={() => handleOpenClinicalTool('interactions')}
-              />
-            </div>
-          )}
+              {userMode === 'experimental' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+                  <ErrorBoundary
+                    resetKey={`exp-${lang}-${experimentalTarget || ''}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#566A77]">
+                            {lang === 'en' ? '3D LABORATORY' : '3D LABORATUVAR'}
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en'
+                              ? 'Loading Experimental 3D Lab...'
+                              : 'Deneysel 3D Laboratuvar yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <ExperimentalLabView
+                        initialScene={experimentalTarget}
+                        onNavigatePortal={handleNavigatePortal}
+                        onOpenClassicInteractions={() => handleOpenClinicalTool('interactions')}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
+              )}
 
           {userMode === 'about' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
@@ -525,21 +634,40 @@ export default function App() {
               </div>
 
               {/* Active Clinical View */}
-              {activeSection === 'tables' && (
-                <ClinicalTablesView requestedTool={requestedClinicalTool} />
-              )}
-              {activeSection === 'assessment' && <AssessmentMSEView />}
-              {activeSection === 'scales' && <ScalesView selectedScaleId={selectedScaleId} />}
-              {activeSection === 'disorders' && (
-                <DisordersView selectedDisorderId={selectedDisorderId} />
-              )}
-              {activeSection === 'treatments' && (
-                <TreatmentsView selectedMedicationId={selectedMedicationId} />
-              )}
-              {activeSection === 'emergency' && <EmergencyPsychiatryView />}
-              {activeSection === 'special_areas' && <SpecialAreasView />}
-              {activeSection === 'references' && <AcademicReferencesView />}
+              <ErrorBoundary
+                resetKey={`clin-${lang}-${activeSection}-${selectedDisorderId || selectedScaleId || selectedMedicationId || selectedEmergencyId || selectedSpecialAreaId || ''}`}
+                lang={lang}
+                compact
+                onReturnHome={() => handleNavigatePortal('home')}
+              >
+                {activeSection === 'tables' && (
+                  <ClinicalTablesView requestedTool={requestedClinicalTool} />
+                )}
+                {activeSection === 'assessment' && <AssessmentMSEView />}
+                {activeSection === 'scales' && <ScalesView selectedScaleId={selectedScaleId} />}
+                {activeSection === 'disorders' && (
+                  <DisordersView selectedDisorderId={selectedDisorderId} />
+                )}
+                {activeSection === 'treatments' && (
+                  <TreatmentsView selectedMedicationId={selectedMedicationId} />
+                )}
+                {activeSection === 'emergency' && (
+                  <EmergencyPsychiatryView
+                    selectedTopicId={selectedEmergencyId}
+                    onSelectTopic={(id) => setSelectedEmergencyId(id)}
+                  />
+                )}
+                {activeSection === 'special_areas' && (
+                  <SpecialAreasView
+                    selectedAreaId={selectedSpecialAreaId}
+                    onSelectArea={(id) => setSelectedSpecialAreaId(id)}
+                  />
+                )}
+                {activeSection === 'references' && <AcademicReferencesView />}
+              </ErrorBoundary>
             </div>
+          )}
+            </>
           )}
         </main>
 
@@ -556,48 +684,66 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <button
-                  type="button"
-                  onClick={() => handleNavigatePortal('patient', undefined, 'hastaliklar')}
-                  className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+                <a
+                  href={getRoutePath('patient', undefined, 'hastaliklar', lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('patient', undefined, 'hastaliklar');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
                 >
                   {ui.footer.everyone}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavigatePortal('professional', undefined)}
-                  className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+                </a>
+                <a
+                  href={getRoutePath('professional', undefined, undefined, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('professional', undefined);
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
                 >
                   {ui.footer.clinical}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavigatePortal('resources')}
-                  className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+                </a>
+                <a
+                  href={getRoutePath('resources', undefined, undefined, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('resources');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
                 >
                   {ui.footer.resources}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavigatePortal('experimental')}
-                  className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+                </a>
+                <a
+                  href={getRoutePath('experimental', undefined, undefined, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('experimental');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
                 >
                   {ui.footer.experimental}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavigatePortal('about')}
-                  className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+                </a>
+                <a
+                  href={getRoutePath('about', undefined, undefined, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('about');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
                 >
                   {ui.footer.about}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavigatePortal('contact')}
-                  className="min-h-[38px] px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+                </a>
+                <a
+                  href={getRoutePath('contact', undefined, undefined, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('contact');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
                 >
                   {ui.footer.contact}
-                </button>
+                </a>
               </div>
             </div>
 
@@ -612,27 +758,36 @@ export default function App() {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleSwitchLanguage(lang === 'tr' ? 'en' : 'tr')}
-                  className="min-h-[38px] px-3 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#1B2A41] font-semibold text-xs transition-colors cursor-pointer rounded-lg"
+                <a
+                  href={getRoutePath('home', undefined, undefined, lang === 'tr' ? 'en' : 'tr')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSwitchLanguage(lang === 'tr' ? 'en' : 'tr');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-3 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#1B2A41] font-semibold text-xs transition-colors cursor-pointer rounded-lg"
                 >
                   {lang === 'tr' ? 'English (/en)' : 'Türkçe (/)'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavigatePortal('about')}
-                  className="min-h-[38px] px-4 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#1B2A41] font-medium text-xs transition-colors cursor-pointer rounded-lg"
+                </a>
+                <a
+                  href={getRoutePath('about', undefined, undefined, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('about');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-4 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#1B2A41] font-medium text-xs transition-colors cursor-pointer rounded-lg"
                 >
                   {ui.footer.aboutBtn}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavigatePortal('contact')}
-                  className="min-h-[38px] px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-xs transition-colors cursor-pointer rounded-lg"
+                </a>
+                <a
+                  href={getRoutePath('contact', undefined, undefined, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('contact');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-xs transition-colors cursor-pointer rounded-lg"
                 >
                   {ui.footer.contact}
-                </button>
+                </a>
               </div>
             </div>
           </div>

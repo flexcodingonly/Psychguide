@@ -249,6 +249,12 @@ if (distExists) {
     if (!html.includes(`<html lang="${r.lang}"`)) {
       langMismatchFiles++;
     }
+    if (
+      r.path !== '/' &&
+      html.includes('<h1>TRPsikiyatri — Psikiyatriye dair güvenilir, güncel ve bilimsel bilgiler</h1>')
+    ) {
+      missingPrerenderFiles++;
+    }
     const jsonLdMatch = html.match(/<script\s+id=["']static-seo-jsonld["']\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
     if (!jsonLdMatch) {
       invalidJsonLdFiles++;
@@ -368,7 +374,9 @@ const medsWithRefs = MEDICATIONS_DATA.filter(m => (m.references || []).length > 
 record(
   'CHK-13',
   'SEO Deliverables & Clinical Data Integrity',
-  missingDeliverables.length === 0 && disordersWithRefs === DISORDERS_DATA.length,
+  missingDeliverables.length === 0 &&
+    disordersWithRefs === DISORDERS_DATA.length &&
+    medsWithRefs === MEDICATIONS_DATA.length,
   `Deliverables missing=${missingDeliverables.length}; Disorders with refs=${disordersWithRefs}/${DISORDERS_DATA.length}; Medications with refs=${medsWithRefs}/${MEDICATIONS_DATA.length}; A-Z terms=${COMMON_SYMPTOMS_DATA.length}; Active scales=${activeScalesCount} (disabled=${disabledScalesCount})`
 );
 

@@ -603,9 +603,35 @@ export function getRoutePath(
   return `${base}/${slug}`;
 }
 
+const ACTIVE_PATIENT_CONDITION_KEYS = new Set<string>([
+  ...ACTIVE_PATIENT_CONDITION_PAIRS.flatMap(p => [p.tr, p.en, p.guideKey]),
+  'yab',
+  'panik',
+  'travma',
+  'sosyal_fobi'
+]);
+
+function isValidPatientConditionSlug(rawSlug: string): boolean {
+  const clean = rawSlug.toLowerCase();
+  if (ACTIVE_PATIENT_CONDITION_KEYS.has(clean)) return true;
+  if (DRAFT_PATIENT_CONDITION_KEYS.has(clean)) return true;
+  return DISORDERS_DATA.some(d => d.id.toLowerCase() === clean);
+}
+
+function isValidClinicalTarget(section: NavSection, targetId?: string): boolean {
+  if (!targetId) return true;
+  if (section === 'disorders') return DISORDERS_DATA.some(d => d.id === targetId);
+  if (section === 'treatments') return MEDICATIONS_DATA.some(m => m.id === targetId);
+  if (section === 'scales') return SCALES_DATA.some(s => s.id === targetId);
+  if (section === 'emergency') return EMERGENCY_TOPICS_DATA.some(e => e.id === targetId);
+  if (section === 'special_areas') return SPECIAL_AREAS_DATA.some(sp => sp.id === targetId);
+  // tables, assessment, references do not have item sub-routes
+  return false;
+}
+
 /**
  * Parse an incoming path string (e.g. /klinik/tanilar/mdd or /en/clinical/disorders/mdd) into RouteState.
- * Validates entity slugs so unknown paths accurately resolve as isNotFound (preventing Soft 404s).
+ * Validates entity slugs and exact segment counts so unknown paths resolve as isNotFound (preventing Soft 404s).
  */
 export function resolveRouteFromPath(rawPath: string): RouteState {
   let cleaned = rawPath.trim();
@@ -644,10 +670,14 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   const first = segments[0]?.toLowerCase();
 
   if (first === 'kaynaklar' || first === 'resources') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'resources', lang };
   }
 
   if (first === 'deneysel' || first === 'experimental') {
+    if (segments.length > 2) {
+      return { portal: 'experimental', lang, isNotFound: true };
+    }
     if (segments[1]) {
       const cleanExp = segments[1].toLowerCase();
       const matched = EN_EXP_BY_KEY[cleanExp] || EN_EXP_BY_TR_SLUG[cleanExp] || EN_EXP_BY_EN_SLUG[cleanExp];
@@ -660,26 +690,33 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   }
 
   if (first === 'hakkinda' || first === 'hakkimizda' || first === 'about') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'about', lang };
   }
 
   if (first === 'iletisim' || first === 'contact') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'contact', lang };
   }
 
   // 1. Bireysel / Everyone / Patient Portal
   if (first === 'bireysel' || first === 'patient' || first === 'everyone') {
-    const second = segments[1]?.toLowerCase();
-    if (!second) {
+    if (segments.length === 1) {
       return { portal: 'patient', lang };
     }
-    if ((second === 'hastalik' || second === 'condition') && segments[2]) {
+    const second = segments[1]?.toLowerCase();
+    if (second === 'hastalik' || second === 'condition') {
+      if (segments.length !== 3 || !segments[2] || !isValidPatientConditionSlug(segments[2])) {
+        return { portal: 'patient', targetId: segments[2], lang, isNotFound: true };
+      }
       return { portal: 'patient', targetId: segments[2], lang };
     }
     if (second === 'conditions' || second === 'hastaliklar' || second === 'disorders') {
+      if (segments.length !== 2) return { portal: 'patient', lang, isNotFound: true };
       return { portal: 'patient', targetId: 'hastaliklar', lang };
     }
     if (second === 'belirtiler' || second === 'yaygin-sikayetler' || second === 'symptoms') {
+      if (segments.length > 3) return { portal: 'patient', lang, isNotFound: true };
       if (segments[2]) {
         const sym = findSymptomByAnySlug(segments[2]);
         if (!sym) {
@@ -694,15 +731,19 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
       return { portal: 'patient', targetId: 'belirtiler', lang };
     }
     if (second === 'terapiler' || second === 'therapies') {
+      if (segments.length !== 2) return { portal: 'patient', lang, isNotFound: true };
       return { portal: 'patient', targetId: 'terapiler', lang };
     }
     if (second === 'ilaclar-sss' || second === 'ilaclar_sss' || second === 'medications-faq') {
+      if (segments.length !== 2) return { portal: 'patient', lang, isNotFound: true };
       return { portal: 'patient', targetId: 'ilaclar-sss', lang };
     }
     if (second === 'yaklasimlar-ve-bilgiler' || second === 'yaklasimlar_bilgiler' || second === 'facts-myths') {
+      if (segments.length !== 2) return { portal: 'patient', lang, isNotFound: true };
       return { portal: 'patient', targetId: 'yaklasimlar-ve-bilgiler', lang };
     }
     if (second === 'acil-durumlar' || second === 'acil_durumlar' || second === 'emergency') {
+      if (segments.length !== 2) return { portal: 'patient', lang, isNotFound: true };
       return { portal: 'patient', targetId: 'acil-durumlar', lang };
     }
     return { portal: 'patient', targetId: second, lang, isNotFound: true };
@@ -710,43 +751,42 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
 
   // 2. Psikodinamik / Psychodynamic Portal
   if (first === 'psikodinamik' || first === 'psychodynamic') {
-    const second = segments[1]?.toLowerCase();
-    const rawArticleId = (second === 'makale' || second === 'article') && segments[2] ? segments[2] : second;
-    if (rawArticleId) {
-      const numId = parseInt(rawArticleId, 10);
-      if (!Number.isInteger(numId) || !PSYCHODYNAMIC_TITLES[numId]) {
-        return { portal: 'psychodynamic', targetId: rawArticleId, lang, isNotFound: true };
-      }
-      return { portal: 'psychodynamic', targetId: String(numId), lang };
+    if (segments.length === 1) {
+      return { portal: 'psychodynamic', lang };
     }
-    return { portal: 'psychodynamic', lang };
+    const second = segments[1]?.toLowerCase();
+    const hasArticlePrefix = second === 'makale' || second === 'article';
+    if (hasArticlePrefix && (segments.length !== 3 || !segments[2])) {
+      return { portal: 'psychodynamic', lang, isNotFound: true };
+    }
+    if (!hasArticlePrefix && segments.length > 2) {
+      return { portal: 'psychodynamic', lang, isNotFound: true };
+    }
+    const rawArticleId = hasArticlePrefix ? segments[2] : segments[1];
+    if (!/^\d+$/.test(rawArticleId)) {
+      return { portal: 'psychodynamic', targetId: rawArticleId, lang, isNotFound: true };
+    }
+    const numId = Number(rawArticleId);
+    if (!Number.isInteger(numId) || !PSYCHODYNAMIC_TITLES[numId]) {
+      return { portal: 'psychodynamic', targetId: rawArticleId, lang, isNotFound: true };
+    }
+    return { portal: 'psychodynamic', targetId: String(numId), lang };
   }
 
   // 3. Klinik / Clinical / Professional Portal
   if (first === 'klinik' || first === 'professional' || first === 'clinical') {
-    const second = segments[1]?.toLowerCase();
-    if (!second) {
+    if (segments.length === 1) {
       return { portal: 'professional', lang };
     }
-    const section = SLUG_TO_SECTION[second];
+    if (segments.length > 3) {
+      return { portal: 'professional', lang, isNotFound: true };
+    }
+    const second = segments[1]?.toLowerCase();
+    const section = second ? SLUG_TO_SECTION[second] : undefined;
     if (section) {
       const targetId = segments[2];
-      if (targetId) {
-        if (section === 'disorders' && !DISORDERS_DATA.some(d => d.id === targetId)) {
-          return { portal: 'professional', section, targetId, lang, isNotFound: true };
-        }
-        if (section === 'treatments' && !MEDICATIONS_DATA.some(m => m.id === targetId)) {
-          return { portal: 'professional', section, targetId, lang, isNotFound: true };
-        }
-        if (section === 'scales' && !SCALES_DATA.some(s => s.id === targetId)) {
-          return { portal: 'professional', section, targetId, lang, isNotFound: true };
-        }
-        if (section === 'emergency' && !EMERGENCY_TOPICS_DATA.some(e => e.id === targetId)) {
-          return { portal: 'professional', section, targetId, lang, isNotFound: true };
-        }
-        if (section === 'special_areas' && !SPECIAL_AREAS_DATA.some(sp => sp.id === targetId)) {
-          return { portal: 'professional', section, targetId, lang, isNotFound: true };
-        }
+      if (targetId && !isValidClinicalTarget(section, targetId)) {
+        return { portal: 'professional', section, targetId, lang, isNotFound: true };
       }
       return {
         portal: 'professional',
@@ -760,10 +800,18 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
 
   // 4. Direct top-level shortcuts (e.g. /tanilar/mdd -> /klinik/tanilar/mdd)
   if (SLUG_TO_SECTION[first]) {
+    if (segments.length > 2) {
+      return { portal: 'professional', lang, isNotFound: true };
+    }
+    const section = SLUG_TO_SECTION[first];
+    const targetId = segments[1];
+    if (targetId && !isValidClinicalTarget(section, targetId)) {
+      return { portal: 'professional', section, targetId, lang, isNotFound: true };
+    }
     return {
       portal: 'professional',
-      section: SLUG_TO_SECTION[first],
-      targetId: segments[1],
+      section,
+      targetId,
       lang
     };
   }
@@ -813,24 +861,24 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       ? {
           title: 'Page Not Found (404) | TRPsikiyatri',
           description: 'The requested psychiatry guide or clinical reference page could not be found on TRPsikiyatri.',
-          canonicalUrl,
+          canonicalUrl: '',
           ogType: 'website',
           lang,
           ogLocale,
           siteName,
-          alternateUrls,
+          alternateUrls: { tr: '', en: '', xDefault: '' },
           is404: true,
           noIndex: true
         }
       : {
           title: 'Sayfa Bulunamadı (404) | TRPsikiyatri',
           description: 'Aradığınız psikiyatri rehberi veya klinik başvuru sayfası TRPsikiyatri üzerinde bulunamadı.',
-          canonicalUrl,
+          canonicalUrl: '',
           ogType: 'website',
           lang,
           ogLocale,
           siteName,
-          alternateUrls,
+          alternateUrls: { tr: '', en: '', xDefault: '' },
           is404: true,
           noIndex: true
         };

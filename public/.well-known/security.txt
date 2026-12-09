@@ -1,0 +1,5 @@
+Contact: https://psikiyatri.io/iletisim
+Contact: https://psikiyatri.io/en/contact
+Canonical: https://psikiyatri.io/.well-known/security.txt
+Preferred-Languages: tr, en
+Expires: 2027-12-09T00:00:00Z

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, ShieldAlert } from 'lucide-react';
 import { MedicalBrandLogo } from './MedicalThemeDecorations';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -10,11 +10,24 @@ interface AboutModalProps {
 
 export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
   const { isEn } = useLanguage();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F1C2E]/35 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="about-modal-title"
       onClick={onClose}
     >
       <div
@@ -27,7 +40,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
             <MedicalBrandLogo size="md" showText={false} />
             <div>
               <div className="flex items-center gap-2.5">
-                <h2 className="text-xl font-bold tracking-tight text-[#0F1C2E] font-serif">
+                <h2 id="about-modal-title" className="text-xl font-bold tracking-tight text-[#0F1C2E] font-serif">
                   {isEn ? 'PSYCHIATRY' : 'PSİKİYATRİ'}
                 </h2>
                 <span className="text-xs text-[#566A77]">·</span>

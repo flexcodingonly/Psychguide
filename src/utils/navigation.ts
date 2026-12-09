@@ -2,6 +2,7 @@
 import { AppLanguage } from '../types';
 import {
   RouteState,
+  SLUG_TO_SECTION,
   getRoutePath,
   resolveRouteFromPath,
   getSeoMetadataForRoute,
@@ -10,6 +11,37 @@ import {
 
 export type { RouteState };
 export { getRoutePath, resolveRouteFromPath, getSeoMetadataForRoute, PRODUCTION_DOMAIN };
+
+const LEGACY_HASH_ROUTE_PREFIXES = [
+  'klinik',
+  'bireysel',
+  'psikodinamik',
+  'deneysel',
+  'hakkinda',
+  'hakkimizda',
+  'iletisim',
+  'kaynaklar',
+  'en',
+  'patient',
+  'everyone',
+  'clinical',
+  'professional',
+  'psychodynamic',
+  'experimental',
+  'about',
+  'contact',
+  'resources'
+];
+
+export function isLegacyHashRoute(hash: string): boolean {
+  if (!hash || hash.length <= 1) return false;
+  if (hash.startsWith('#/')) return true;
+  const firstSegment = hash.slice(1).split(/[/?#]/)[0]?.toLowerCase() || '';
+  return (
+    LEGACY_HASH_ROUTE_PREFIXES.includes(firstSegment) ||
+    Boolean(SLUG_TO_SECTION[firstSegment])
+  );
+}
 
 function upsertMetaTag(attrName: 'name' | 'property', attrValue: string, content: string): void {
   let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
@@ -28,7 +60,7 @@ function upsertLinkTag(rel: string, href: string, hreflang?: string): void {
   let el = document.querySelector(selector);
   if (!el) {
     el = document.createElement('link');
-    el.setAttribute(rel, rel);
+    el.setAttribute('rel', rel);
     if (hreflang) {
       el.setAttribute('hreflang', hreflang);
     }
@@ -37,10 +69,19 @@ function upsertLinkTag(rel: string, href: string, hreflang?: string): void {
   el.setAttribute('href', href);
 }
 
+function removeLinkTag(rel: string, hreflang?: string): void {
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]:not([hreflang])`;
+  document.querySelectorAll(selector).forEach((el) => el.remove());
+}
+
 function upsertJsonLdScript(jsonLd: Record<string, unknown> | undefined): void {
+  const staticScript = document.getElementById('static-seo-jsonld');
   const existing = document.getElementById('dynamic-seo-jsonld');
   if (!jsonLd) {
     if (existing) existing.remove();
+    if (staticScript) staticScript.remove();
     return;
   }
   let script = existing as HTMLScriptElement | null;
@@ -51,10 +92,13 @@ function upsertJsonLdScript(jsonLd: Record<string, unknown> | undefined): void {
     document.head.appendChild(script);
   }
   script.textContent = JSON.stringify(jsonLd);
+  if (staticScript) {
+    staticScript.remove();
+  }
 }
 
 /**
- * Parse route state from window.location.pathname or hash
+ * Parse route state from window.location.pathname or legacy hash routes
  */
 export function parseRouteFromUrl(): RouteState | null {
   try {
@@ -63,9 +107,13 @@ export function parseRouteFromUrl(): RouteState | null {
     const pathname = window.location.pathname;
     const hash = window.location.hash;
 
-    // 1. Check if an old hash exists (backward compatibility)
-    if (hash && hash.length > 1) {
+    // 1. Only treat hash as a legacy SPA route if it starts with #/ or matches a known portal slug;
+    //    preserve normal in-page #anchor links untouched.
+    if (isLegacyHashRoute(hash)) {
       const parsedFromHash = resolveRouteFromPath(hash);
+      if (parsedFromHash.isNotFound) {
+        return parsedFromHash;
+      }
       const cleanPath = getRoutePath(
         parsedFromHash.portal,
         parsedFromHash.section,
@@ -93,6 +141,7 @@ export function parseRouteFromUrl(): RouteState | null {
 export function updateRouteUrl(route: RouteState, replace: boolean = false): void {
   try {
     if (typeof window === 'undefined') return;
+    if (route.isNotFound) return;
 
     const newPath = getRoutePath(
       route.portal,
@@ -137,7 +186,6 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     const seo = getSeoMetadataForRoute(route);
     const title = customTitle || seo.title;
     const description = customDesc || seo.description;
-    const canonicalUrl = seo.canonicalUrl;
     const ogImageUrl = `${PRODUCTION_DOMAIN}/og-cover.jpg`;
     const shouldNoIndex = Boolean(seo.is404 || seo.noIndex);
 
@@ -157,11 +205,18 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
         : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
     );
 
-    // 3. Canonical URL & Bilingual hreflang Alternates
-    upsertLinkTag('canonical', canonicalUrl);
-    upsertLinkTag('alternate', seo.alternateUrls.tr, 'tr');
-    upsertLinkTag('alternate', seo.alternateUrls.en, 'en');
-    upsertLinkTag('alternate', seo.alternateUrls.xDefault, 'x-default');
+    // 3. Canonical URL & Bilingual hreflang Alternates (omitted on 404 routes)
+    if (seo.is404) {
+      removeLinkTag('canonical');
+      removeLinkTag('alternate', 'tr');
+      removeLinkTag('alternate', 'en');
+      removeLinkTag('alternate', 'x-default');
+    } else {
+      upsertLinkTag('canonical', seo.canonicalUrl);
+      upsertLinkTag('alternate', seo.alternateUrls.tr, 'tr');
+      upsertLinkTag('alternate', seo.alternateUrls.en, 'en');
+      upsertLinkTag('alternate', seo.alternateUrls.xDefault, 'x-default');
+    }
 
     // 4. OpenGraph Tags
     upsertMetaTag('property', 'og:type', seo.ogType);
@@ -170,7 +225,11 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     upsertMetaTag('property', 'og:locale:alternate', seo.lang === 'en' ? 'tr_TR' : 'en_US');
     upsertMetaTag('property', 'og:title', title);
     upsertMetaTag('property', 'og:description', description);
-    upsertMetaTag('property', 'og:url', canonicalUrl);
+    upsertMetaTag(
+      'property',
+      'og:url',
+      seo.is404 ? window.location.href : seo.canonicalUrl
+    );
     upsertMetaTag('property', 'og:image', ogImageUrl);
 
     // 5. Twitter Card Tags
@@ -178,7 +237,7 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     upsertMetaTag('name', 'twitter:description', description);
     upsertMetaTag('name', 'twitter:image', ogImageUrl);
 
-    // 6. Dynamic Route-Level Schema.org JSON-LD
+    // 6. Dynamic Route-Level Schema.org JSON-LD (removes #static-seo-jsonld when runtime takes over)
     upsertJsonLdScript(seo.jsonLd);
   } catch {
     // ignore

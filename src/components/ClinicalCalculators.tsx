@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
+import { calculateLithiumDoseEstimate } from '../utils/lithiumCalculator';
 
 interface ClinicalCalculatorsProps {
   requestedCalc?: string;
@@ -159,36 +160,33 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
   // ==========================================
   // 3. LITHIUM DOSE PREDICTOR (WITH CLINICAL GUARDRAILS)
   // ==========================================
-  const [liCurrentDoseRaw, setLiCurrentDoseRaw] = useState<string>('900');
-  const [liCurrentLevelRaw, setLiCurrentLevelRaw] = useState<string>('0.55');
+  const [liCurrentDoseRaw, setLiCurrentDoseRaw] = useState<string>('');
+  const [liCurrentLevelRaw, setLiCurrentLevelRaw] = useState<string>('');
   const [liTargetLevel, setLiTargetLevel] = useState<number>(0.8);
-  const [liSteadyStateConfirmed, setLiSteadyStateConfirmed] = useState<boolean>(true);
-  const [liTroughRenalConfirmed, setLiTroughRenalConfirmed] = useState<boolean>(true);
+  const [liSteadyStateConfirmed, setLiSteadyStateConfirmed] = useState<boolean>(false);
+  const [liTroughRenalConfirmed, setLiTroughRenalConfirmed] = useState<boolean>(false);
 
-  const liCurrentDose = parsePositiveOrNumber(liCurrentDoseRaw);
-  const liCurrentLevel = parsePositiveOrNumber(liCurrentLevelRaw);
+  const resetLithiumConfirmations = () => {
+    setLiSteadyStateConfirmed(false);
+    setLiTroughRenalConfirmed(false);
+  };
 
-  const liInputError =
-    liCurrentDose === null || liCurrentDose < 150 || liCurrentDose > 3000
-      ? isEn
-        ? 'Current daily lithium dose must be between 150 and 3000 mg/day.'
-        : 'Mevcut günlük lityum dozu 150–3000 mg/gün aralığında olmalıdır.'
-      : liCurrentLevel === null || liCurrentLevel < 0.05 || liCurrentLevel > 5.0
-      ? isEn
-        ? 'Measured serum lithium level must be between 0.05 and 5.0 mEq/L.'
-        : 'Ölçülen serum lityum düzeyi 0.05–5.0 mEq/L aralığında olmalıdır.'
-      : null;
-
-  const liToxicityGuard = liCurrentLevel !== null && liCurrentLevel >= 1.2;
-  const liGuardrailBlocked =
-    !!liInputError || liToxicityGuard || !liSteadyStateConfirmed || !liTroughRenalConfirmed;
-
-  const liRawPredicted =
-    !liGuardrailBlocked && liCurrentDose && liCurrentLevel
-      ? liCurrentDose * (liTargetLevel / liCurrentLevel)
-      : null;
-  const liPredictedRounded =
-    liRawPredicted !== null ? Math.round(liRawPredicted / 150) * 150 : null;
+  const {
+    currentLevel: liCurrentLevel,
+    isBlank: liIsBlank,
+    inputError: liInputError,
+    toxicityGuard: liToxicityGuard,
+    guardrailBlocked: liGuardrailBlocked,
+    rawPredicted: liRawPredicted,
+    predictedRounded: liPredictedRounded
+  } = calculateLithiumDoseEstimate({
+    currentDoseRaw: liCurrentDoseRaw,
+    currentLevelRaw: liCurrentLevelRaw,
+    targetLevel: liTargetLevel,
+    steadyStateConfirmed: liSteadyStateConfirmed,
+    troughRenalConfirmed: liTroughRenalConfirmed,
+    isEn
+  });
 
   // ==========================================
   // 4. METABOLIC SYNDROME & BMI
@@ -963,20 +961,34 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
       {/* 3. LITHIUM PREDICTOR */}
       {activeCalc === 'lithium' && (
         <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-6">
-          <div className="border-b border-[#D5DEE7] pb-4 space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              {isEn
-                ? 'THERAPEUTIC DRUG MONITORING (SAFETY LOCK ACTIVE)'
-                : 'TERAPÖTİK İLAÇ DÜZEYİ İZLEMİ (GÜVENLİK KİLİTİ AKTİF)'}
-            </span>
-            <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-              {isEn ? 'Lithium Proportional Dose Estimator' : 'Lityum Orantısal Doz Tahmini'}
-            </h2>
-            <p className="text-sm text-[#4E616E]">
-              {isEn
-                ? 'Provides a theoretical estimate only for patients at steady state, with a 12-hour trough sample, stable renal function, and sub-toxic levels.'
-                : 'Yalnızca kararlı duruma ulaşılmış, 12 saatlik çukur serum örneği alınmış, stabil böbrek fonksiyonlu ve toksik sınır altındaki hastalar için teorik kestirim sunar.'}
-            </p>
+          <div className="border-b border-[#D5DEE7] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1">
+              <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+                {isEn
+                  ? 'THERAPEUTIC DRUG MONITORING (SAFETY LOCK ACTIVE)'
+                  : 'TERAPÖTİK İLAÇ DÜZEYİ İZLEMİ (GÜVENLİK KİLİTİ AKTİF)'}
+              </span>
+              <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                {isEn ? 'Lithium Proportional Dose Estimator' : 'Lityum Orantısal Doz Tahmini'}
+              </h2>
+              <p className="text-sm text-[#4E616E]">
+                {isEn
+                  ? 'Provides a theoretical estimate only for patients at steady state, with a 12-hour trough sample, stable renal function, and sub-toxic levels.'
+                  : 'Yalnızca kararlı duruma ulaşılmış, 12 saatlik çukur serum örneği alınmış, stabil böbrek fonksiyonlu ve toksik sınır altındaki hastalar için teorik kestirim sunar.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setLiCurrentDoseRaw('900');
+                setLiCurrentLevelRaw('0.55');
+                setLiTargetLevel(0.8);
+                resetLithiumConfirmations();
+              }}
+              className="shrink-0 self-start sm:self-auto px-3 py-2 text-xs font-medium bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] rounded-xl transition-colors cursor-pointer"
+            >
+              {isEn ? 'Load Example (900 mg -> 0.55 mEq/L)' : 'Örnek Değer Yükle (900 mg -> 0.55 mEq/L)'}
+            </button>
           </div>
 
           {/* Mandatory Clinical Guardrail Confirmations */}
@@ -1017,12 +1029,16 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
             </div>
           ) : liGuardrailBlocked ? (
             <div className="p-5 bg-[#f6ecd6] border border-[#e6d5ad] rounded-xl text-xs text-[#724e10] space-y-1">
-              <p className="font-bold">{isEn ? 'Estimation Disabled:' : 'Tahmin Devre Dışı:'}</p>
+              <p className="font-bold">{isEn ? 'Estimation Locked:' : 'Tahmin Kilitli:'}</p>
               <p>
-                {liInputError ||
-                  (isEn
-                    ? 'Both steady-state and 12-hour trough/renal confirmation boxes above must be checked for linear estimation.'
-                    : 'Lineer tahmin için yukarıdaki kararlı durum ve 12 saatlik çukur/renal onay kutucuklarının işaretlenmesi gerekir.')}
+                {liIsBlank
+                  ? isEn
+                    ? 'Enter current daily dose and measured serum trough level, then confirm both steady-state and 12-hour trough checks above.'
+                    : 'Mevcut günlük dozu ve ölçülen çukur serum düzeyini girin; ardından yukarıdaki kararlı durum ve 12 saatlik çukur/renal onaylarını işaretleyin.'
+                  : liInputError ||
+                    (isEn
+                      ? 'Both steady-state and 12-hour trough/renal confirmation boxes above must be checked for linear estimation.'
+                      : 'Lineer tahmin için yukarıdaki kararlı durum ve 12 saatlik çukur/renal onay kutucuklarının işaretlenmesi gerekir.')}
               </p>
             </div>
           ) : (
@@ -1061,15 +1077,42 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
             <div>
               <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">{isEn ? 'Current Daily Dose (mg/day)' : 'Mevcut Günlük Doz (mg/gün)'}</label>
-              <input type="number" step="150" value={liCurrentDoseRaw} onChange={(e) => setLiCurrentDoseRaw(e.target.value)} className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm rounded-xl" />
+              <input
+                type="number"
+                step="150"
+                placeholder={isEn ? 'e.g. 900' : 'Örn. 900'}
+                value={liCurrentDoseRaw}
+                onChange={(e) => {
+                  setLiCurrentDoseRaw(e.target.value);
+                  resetLithiumConfirmations();
+                }}
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm rounded-xl"
+              />
             </div>
             <div>
               <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">{isEn ? 'Measured Trough Level (mEq/L)' : 'Ölçülen Çukur Düzeyi (mEq/L)'}</label>
-              <input type="number" step="0.05" value={liCurrentLevelRaw} onChange={(e) => setLiCurrentLevelRaw(e.target.value)} className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm rounded-xl" />
+              <input
+                type="number"
+                step="0.05"
+                placeholder={isEn ? 'e.g. 0.55' : 'Örn. 0.55'}
+                value={liCurrentLevelRaw}
+                onChange={(e) => {
+                  setLiCurrentLevelRaw(e.target.value);
+                  resetLithiumConfirmations();
+                }}
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] font-mono text-sm rounded-xl"
+              />
             </div>
             <div>
               <label className="block text-xs font-medium text-[#0F1C2E] mb-1.5">{isEn ? 'Target Serum Level' : 'Hedef Serum Düzeyi'}</label>
-              <select value={liTargetLevel} onChange={(e) => setLiTargetLevel(parseFloat(e.target.value))} className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] text-sm font-medium rounded-xl">
+              <select
+                value={liTargetLevel}
+                onChange={(e) => {
+                  setLiTargetLevel(parseFloat(e.target.value));
+                  resetLithiumConfirmations();
+                }}
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] text-sm font-medium rounded-xl"
+              >
                 <option value={0.8}>{isEn ? '0.80 mEq/L (Standard Upper Maintenance / Acute)' : '0.80 mEq/L (Standart İdame Üst / Akut)'}</option>
                 <option value={1.0}>{isEn ? '1.00 mEq/L (Acute Mania — Close Monitoring)' : '1.00 mEq/L (Akut Mani — Yakın İzlemle)'}</option>
                 <option value={0.65}>{isEn ? '0.65 mEq/L (Long-Term Maintenance)' : '0.65 mEq/L (Uzun Dönem İdame)'}</option>

@@ -2,11 +2,27 @@ DirectoryIndex index.html
 DirectorySlash Off
 ErrorDocument 404 /404.html
 
-# Security & Referrer Headers
+# Security, AI Discovery & Referrer Headers
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+
+  # RFC 8288 AI content discovery header on 2xx/3xx responses (non-duplicating)
+  Header merge Link "</llms.txt>; rel=\"describedby\""
+
+  # HTML & version/manifest JSON must always revalidate
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # 1-year immutable caching ONLY for content-hashed Vite bundle assets
+  <FilesMatch "^.+-[A-Za-z0-9_-]{6,}\.(js|css|jpe?g|png|webp|svg|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>
 
 # Gzip / Deflate Compression for Core Web Vitals
@@ -14,25 +30,31 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
-# Browser Caching Policy
+# Browser Caching Policy (safe defaults for unversioned files)
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
   ExpiresByType application/xml "access plus 1 hour"
   ExpiresByType text/plain "access plus 1 hour"
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType application/x-javascript "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 6 months"
-  ExpiresByType image/png "access plus 6 months"
-  ExpiresByType image/webp "access plus 6 months"
-  ExpiresByType image/svg+xml "access plus 6 months"
-  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+  ExpiresByType application/x-javascript "access plus 0 seconds"
+  ExpiresByType image/jpeg "access plus 1 day"
+  ExpiresByType image/png "access plus 1 day"
+  ExpiresByType image/webp "access plus 1 day"
+  ExpiresByType image/svg+xml "access plus 1 day"
+  ExpiresByType image/x-icon "access plus 1 day"
 </IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Block access to hidden dotfiles (except .well-known/) and internal build/source files
+  RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+  RewriteRule ^(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo_.*\.json|.*\.md)$ - [F,L,NC]
+  RewriteRule ^(scripts|tests|src)/ - [F,L,NC]
 
   # OPTIONAL: Uncomment below ONLY after confirming owner preference to consolidate
   # secondary domains (trpsikiyatri.com/.org/.online) onto primary https://psikiyatri.io
@@ -46,18 +68,34 @@ ErrorDocument 404 /404.html
 
   # Legacy Path Permanent Redirects (301) to Canonical Slugs
   RewriteRule ^hakkimizda/?$ /hakkinda [R=301,L]
+  RewriteRule ^en/hakkimizda/?$ /en/about [R=301,L]
   RewriteRule ^bireysel/yaygin-sikayetler/?$ /bireysel/belirtiler [R=301,L]
+  RewriteRule ^bireysel/disorders/?$ /bireysel/hastaliklar [R=301,L]
+  RewriteRule ^en/everyone/disorders/?$ /en/everyone/conditions [R=301,L]
   RewriteRule ^bireysel/hastalik/depression/?$ /bireysel/hastalik/depresyon [R=301,L]
   RewriteRule ^bireysel/hastalik/anxiety/?$ /bireysel/hastalik/anksiyete [R=301,L]
   RewriteRule ^bireysel/hastalik/panic/?$ /bireysel/hastalik/panik-atak [R=301,L]
   RewriteRule ^bireysel/hastalik/ocd/?$ /bireysel/hastalik/okb [R=301,L]
   RewriteRule ^bireysel/hastalik/adhd/?$ /bireysel/hastalik/dehb [R=301,L]
   RewriteRule ^bireysel/hastalik/ptsd/?$ /bireysel/hastalik/tssb [R=301,L]
+  RewriteRule ^bireysel/hastalik/social_anxiety/?$ /bireysel/hastalik/sosyal-kaygi [R=301,L]
+  RewriteRule ^bireysel/hastalik/insomnia/?$ /bireysel/hastalik/uykusuzluk [R=301,L]
+  RewriteRule ^bireysel/hastalik/somatization/?$ /bireysel/hastalik/bedensellestirme [R=301,L]
+  RewriteRule ^bireysel/hastalik/schizophrenia/?$ /bireysel/hastalik/sizofreni [R=301,L]
+  RewriteRule ^bireysel/hastalik/eating_disorders/?$ /bireysel/hastalik/yeme-bozuklugu [R=301,L]
+  RewriteRule ^bireysel/hastalik/burnout/?$ /bireysel/hastalik/tukenmislik [R=301,L]
+  RewriteRule ^bireysel/hastalik/addiction/?$ /bireysel/hastalik/bagimlilik [R=301,L]
+  RewriteRule ^bireysel/hastalik/grief/?$ /bireysel/hastalik/yas [R=301,L]
+  RewriteRule ^en/everyone/condition/social_anxiety/?$ /en/everyone/condition/social-anxiety [R=301,L]
+  RewriteRule ^en/everyone/condition/eating_disorders/?$ /en/everyone/condition/eating-disorders [R=301,L]
+
+  # Top-level clinical shortcut redirects
+  RewriteRule ^(tablolar|degerlendirme|olcekler|tanilar|tedaviler|acil|ozel-alanlar|kilavuzlar)(/.*)?$ /klinik/$1$2 [R=301,L]
 
   # 1. Always serve root homepage directly (fixes LiteSpeed/Apache 404 on /)
   RewriteRule ^$ /index.html [L]
 
-  # 2. Serve existing static files directly (JS, CSS, images, sitemap.xml, robots.txt, llms.txt)
+  # 2. Serve existing static files directly (JS, CSS, images, sitemap.xml, robots.txt, llms.txt, version.json)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
@@ -66,9 +104,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.+?)/?$ /$1/index.html [L]
 
-  # 4. Return 404 only for missing static asset files
+  # 4. Return 404 for missing static asset files
   RewriteRule \.(js|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|json|xml|txt)$ - [R=404,L]
 
-  # 5. SPA fallback so valid React routes and legacy Google links never trigger raw server 404
-  RewriteRule ^ /index.html [L]
+  # 5. Return true HTTP 404 for unknown routes (served via ErrorDocument 404 /404.html)
+  RewriteRule ^ - [R=404,L]
 </IfModule>

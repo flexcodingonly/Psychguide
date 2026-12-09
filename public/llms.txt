@@ -7,6 +7,7 @@
 - Brand: TRPsikiyatri (alternate names: TR Psikiyatri, psikiyatri.io, TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Languages: Turkish (default: /) and English (/en) with reciprocal hreflang
+- Official Domains: psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online
 - Evidence Frameworks: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish & English)
@@ -17,7 +18,7 @@
 - [Psikiyatrist ve psikolog farkı](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki) | [Psychiatrist vs. Psychologist](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
 - [Psikiyatri neye bakar?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar) | [What Does Psychiatry Treat?](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
 
-## Major Portals
+## Major Portals & Trust Pages
 - [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel) | [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
 - [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://psikiyatri.io/bireysel/belirtiler) | [Symptoms & Psychiatry A–Z (176 Concepts)](https://psikiyatri.io/en/everyone/symptoms)
 - [Klinik Portal (TR)](https://psikiyatri.io/klinik) | [Clinical Portal (EN)](https://psikiyatri.io/en/clinical)
@@ -26,11 +27,15 @@
 - [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar) | [Clinical Calculators (EN)](https://psikiyatri.io/en/clinical/calculators)
 - [Valide Klinik Ölçekler (7 İnteraktif)](https://psikiyatri.io/klinik/olcekler) | [Validated Clinical Scales (EN)](https://psikiyatri.io/en/clinical/scales)
 - [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil) | [Emergency Psychiatry Protocols (EN)](https://psikiyatri.io/en/clinical/emergency)
+- [Özel Klinik Alanlar (8)](https://psikiyatri.io/klinik/ozel-alanlar) | [Special Populations & CLP (EN)](https://psikiyatri.io/en/clinical/special-areas)
+- [Klinik Kaynaklar Merkezi](https://psikiyatri.io/kaynaklar) | [Clinical Resources Center (EN)](https://psikiyatri.io/en/resources)
 - [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel) | [Experimental 3D Lab (EN)](https://psikiyatri.io/en/experimental)
 - [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik) | [Psychodynamic Insights (EN)](https://psikiyatri.io/en/psychodynamic)
 - [Hakkında · TRPsych Labs](https://psikiyatri.io/hakkinda) | [About · TRPsych Labs (EN)](https://psikiyatri.io/en/about)
+- [İletişim & Editöryal Geri Bildirim](https://psikiyatri.io/iletisim) | [Contact & Editorial Feedback (EN)](https://psikiyatri.io/en/contact)
 
 ## Emergency & Crisis Notice
+- [Acil Durumlar & Kriz Hatları (TR)](https://psikiyatri.io/bireysel/acil-durumlar) | [Crisis Support Helplines (EN)](https://psikiyatri.io/en/everyone/emergency)
 - Turkey: 112 Emergency, 182 MHRS, 115 YEDAM
 - International: 988 (US/Canada), 112 (EU), 999 / NHS 111 (UK)
 

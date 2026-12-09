@@ -1,23 +1,39 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  ShieldAlert, 
-  ShieldCheck, 
-  Heart, 
-  PhoneCall, 
-  Save, 
-  Printer, 
-  Copy, 
-  Check, 
-  Sparkles, 
-  AlertTriangle, 
-  Info, 
+import React, { useState } from 'react';
+import {
+  ShieldAlert,
+  ShieldCheck,
+  PhoneCall,
+  Printer,
+  Copy,
+  Check,
+  AlertTriangle,
   RefreshCw,
   UserCheck,
   Home,
   Brain,
-  FileCheck2
+  Trash2
 } from 'lucide-react';
 import { copyToClipboard } from '../utils/clipboard';
+
+const LEGACY_STORAGE_KEY = 'psychds_safety_plan';
+
+const cloneDefaultPlan = (): SafetyPlanData => structuredClone(DEFAULT_PLAN);
+
+function isValidSafetyPlanData(value: unknown): value is SafetyPlanData {
+  if (!value || typeof value !== 'object') return false;
+  const record = value as Record<string, unknown>;
+  const keys: (keyof SafetyPlanData)[] = [
+    'warningSigns',
+    'internalCoping',
+    'distractionPlacesPeople',
+    'supportPeople',
+    'professionalsAgencies',
+    'safeEnvironment'
+  ];
+  return keys.every(
+    key => Array.isArray(record[key]) && (record[key] as unknown[]).every(item => typeof item === 'string')
+  );
+}
 
 export interface SafetyPlanData {
   warningSigns: string[];
@@ -65,19 +81,20 @@ const DEFAULT_PLAN: SafetyPlanData = {
 };
 
 export const SafetyPlanBuilder: React.FC = () => {
-  const [plan, setPlan] = useState<SafetyPlanData>(() => {
+  const [plan, setPlan] = useState<SafetyPlanData>(() => cloneDefaultPlan());
+
+  const [hasLegacyStoredPlan, setHasLegacyStoredPlan] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem('psychds_safety_plan');
-      if (saved) return JSON.parse(saved);
+      return typeof window !== 'undefined' && window.localStorage.getItem(LEGACY_STORAGE_KEY) !== null;
     } catch {
-      // fallback
+      return false;
     }
-    return DEFAULT_PLAN;
   });
+  const [legacyStatusMessage, setLegacyStatusMessage] = useState<string | null>(null);
+  const [confirmingReset, setConfirmingReset] = useState<boolean>(false);
 
   const [activeStep, setActiveStep] = useState<number>(0);
   const [copiedPlan, setCopiedPlan] = useState(false);
-  const [saveSuccess, setSaveSuccess] = useState(false);
 
   // New item inputs
   const [newWarning, setNewWarning] = useState('');
@@ -87,13 +104,48 @@ export const SafetyPlanBuilder: React.FC = () => {
   const [newProfessional, setNewProfessional] = useState('');
   const [newSafeEnv, setNewSafeEnv] = useState('');
 
-  useEffect(() => {
+  const handleLoadLegacyPlan = () => {
     try {
-      localStorage.setItem('psychds_safety_plan', JSON.stringify(plan));
+      const raw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (!raw) {
+        setHasLegacyStoredPlan(false);
+        return;
+      }
+      const parsed: unknown = JSON.parse(raw);
+      if (isValidSafetyPlanData(parsed)) {
+        setPlan(parsed);
+        setLegacyStatusMessage('Önceki yerel kayıt geçici olarak belleğe yüklendi.');
+      } else {
+        setLegacyStatusMessage('Kayıtlı veri biçimi geçersiz; varsayılan şablon korundu.');
+      }
     } catch {
-      // fallback
+      setLegacyStatusMessage('Yerel kayıt okunamadı.');
     }
-  }, [plan]);
+  };
+
+  const handleExportLegacyPlan = async () => {
+    try {
+      const raw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (!raw) {
+        setHasLegacyStoredPlan(false);
+        return;
+      }
+      await copyToClipboard(raw);
+      setLegacyStatusMessage('Eski yerel kayıt JSON olarak panoya kopyalandı.');
+    } catch {
+      setLegacyStatusMessage('Eski yerel kayıt dışa aktarılamadı.');
+    }
+  };
+
+  const handleDeleteLegacyPlan = () => {
+    try {
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      setHasLegacyStoredPlan(false);
+      setLegacyStatusMessage('Önceki tarayıcı yerel kaydı kalıcı olarak silindi.');
+    } catch {
+      setLegacyStatusMessage('Yerel kayıt silinemedi.');
+    }
+  };
 
   const handleAddItem = (section: keyof SafetyPlanData, text: string, clearFn: (s: string) => void) => {
     if (!text.trim()) return;
@@ -102,8 +154,6 @@ export const SafetyPlanBuilder: React.FC = () => {
       [section]: [...prev[section], text.trim()]
     }));
     clearFn('');
-    setSaveSuccess(true);
-    setTimeout(() => setSaveSuccess(false), 2000);
   };
 
   const handleRemoveItem = (section: keyof SafetyPlanData, index: number) => {
@@ -113,10 +163,9 @@ export const SafetyPlanBuilder: React.FC = () => {
     }));
   };
 
-  const handleResetToDefault = () => {
-    if (window.confirm('Güvenlik planı şablonunu varsayılan Stanley-Brown önerilerine sıfırlamak istiyor musunuz?')) {
-      setPlan(DEFAULT_PLAN);
-    }
+  const handleConfirmResetToDefault = () => {
+    setPlan(cloneDefaultPlan());
+    setConfirmingReset(false);
   };
 
   const handleCopyFormattedPlan = async () => {
@@ -200,16 +249,75 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
               <span>Yazdır</span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleResetToDefault}
-              className="p-1.5 text-neutral-500 hover:text-neutral-900 rounded-md cursor-pointer"
-              title="Varsayılana Sıfırla"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-            </button>
+            {confirmingReset ? (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleConfirmResetToDefault}
+                  className="px-2.5 py-1.5 bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                >
+                  Sıfırla
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmingReset(false)}
+                  className="px-2 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-medium rounded-lg cursor-pointer"
+                >
+                  Vazgeç
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmingReset(true)}
+                className="p-1.5 text-neutral-500 hover:text-neutral-900 rounded-md cursor-pointer"
+                title="Varsayılana Sıfırla"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
+
+        {/* Shared-device privacy & legacy localStorage cleanup notice */}
+        {(hasLegacyStoredPlan || legacyStatusMessage) && (
+          <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-950 space-y-2">
+            {hasLegacyStoredPlan ? (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <p>
+                  Bu tarayıcıda daha önceki bir oturumdan kalma düz metin yerel güvenlik planı kaydı tespit edildi. Gizlilik nedeniyle otomatik yüklenmedi.
+                </p>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleLoadLegacyPlan}
+                    className="px-2.5 py-1 bg-white border border-amber-300 hover:bg-amber-100 rounded-md font-semibold cursor-pointer"
+                  >
+                    Yükle
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportLegacyPlan}
+                    className="px-2.5 py-1 bg-white border border-amber-300 hover:bg-amber-100 rounded-md font-semibold cursor-pointer"
+                  >
+                    Dışa Aktar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDeleteLegacyPlan}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-rose-700 hover:bg-rose-800 text-white rounded-md font-semibold cursor-pointer"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    <span>Kalıcı Sil</span>
+                  </button>
+                </div>
+              </div>
+            ) : null}
+            {legacyStatusMessage && (
+              <p className="font-medium text-amber-900">{legacyStatusMessage}</p>
+            )}
+          </div>
+        )}
 
         {/* 6 Step Navigation Tabs (Compact & Wrapped) */}
         <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-neutral-100">
@@ -524,7 +632,7 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
                 </span>
               </div>
               <span className="text-[10px] text-neutral-400 font-mono">
-                Gizli & Yerel Depolama
+                Yalnızca Geçici Oturum Belleği
               </span>
             </div>
 
@@ -585,7 +693,7 @@ ${plan.safeEnvironment.map((se, i) => `  ${i + 1}. ${se}`).join('\n')}
             </div>
 
             <div className="pt-3 border-t border-neutral-800 text-[10px] text-neutral-400 leading-tight">
-              Not: Bu plan tarayıcınızın yerel hafızasında şifrelenmeden saklanır; ortak cihazlarda kullanmayınız. Tıbbi müdahale yerine geçmez; acil riskte 112&apos;yi arayınız.
+              Not: Gizliliğiniz için bu araç girdilerinizi tarayıcı deposuna otomatik kaydetmez; ortak cihazlarda panoya kopyalama ve yazdırma işlemlerinde dikkatli olunuz. Tıbbi müdahale yerine geçmez; acil riskte 112&apos;yi arayınız.
             </div>
           </div>
         </div>

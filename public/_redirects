@@ -1,2 +1,9 @@
-# SPA Redirects for Netlify / Cloudflare Pages
-/*    /index.html   200
+# Legacy 301 Redirects
+/hakkimizda /hakkinda 301
+/en/hakkimizda /en/about 301
+/bireysel/yaygin-sikayetler /bireysel/belirtiler 301
+/bireysel/disorders /bireysel/hastaliklar 301
+/en/everyone/disorders /en/everyone/conditions 301
+
+# Unknown routes return genuine 404 instead of 200 soft-404
+/* /404.html 404

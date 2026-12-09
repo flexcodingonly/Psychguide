@@ -121,19 +121,31 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsContainerRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     if (isOpen) {
+      if (!wasOpenRef.current) {
+        previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      }
+      wasOpenRef.current = true;
       if (initialQuery) {
         setQuery(initialQuery);
       }
-      setTimeout(() => inputRef.current?.focus(), 50);
       setSelectedIndex(0);
-    } else {
-      setQuery('');
-      setSelectedCategory('all');
-      setSelectedIndex(0);
+      const timerId = window.setTimeout(() => inputRef.current?.focus(), 50);
+      return () => window.clearTimeout(timerId);
     }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      previousFocusRef.current?.focus?.();
+      previousFocusRef.current = null;
+    }
+    setQuery('');
+    setSelectedCategory('all');
+    setSelectedIndex(0);
   }, [isOpen, initialQuery]);
 
   const normQuery = useMemo(() => normalizeTurkish(query), [query]);
@@ -487,7 +499,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           badge: isEn ? '988 / 112' : '112 / Acil',
           icon: <Flame className="w-4 h-4 text-[#8c2d29]" />,
           action: () => {
-            onNavigate('emergency');
+            onNavigate('emergency', e.id);
             onClose();
           }
         });
@@ -560,16 +572,19 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     return allResults.filter(r => r.category === selectedCategory);
   }, [allResults, selectedCategory]);
 
+  // Clamp selectedIndex when filtered results shrink or become empty
+  useEffect(() => {
+    if (filteredResults.length === 0) {
+      setSelectedIndex(0);
+    } else if (selectedIndex >= filteredResults.length) {
+      setSelectedIndex(filteredResults.length - 1);
+    }
+  }, [filteredResults.length, selectedIndex]);
+
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return;
-
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        onClose();
-        return;
-      }
+      if (!isOpen || e.defaultPrevented) return;
 
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -577,12 +592,14 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         return;
       }
 
+      if (filteredResults.length === 0) return;
+
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         setSelectedIndex(prev => (prev < filteredResults.length - 1 ? prev + 1 : 0));
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        setSelectedIndex(prev => (prev > 0 ? prev - 1 : Math.max(0, filteredResults.length - 1)));
+        setSelectedIndex(prev => (prev > 0 ? prev - 1 : filteredResults.length - 1));
       } else if (e.key === 'Enter') {
         e.preventDefault();
         const active = filteredResults[selectedIndex];
