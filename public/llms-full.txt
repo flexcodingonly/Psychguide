@@ -1,484 +1,954 @@
-# TRPsikiyatri (psikiyatri.io) — Bilingual Scientific Psychiatry & Psychopharmacology Reference
+# TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> TRPsikiyatri (primary canonical domain: https://psikiyatri.io) is an independent, physician-led bilingual (Turkish and English) scientific psychiatry, mental health, and psychopharmacology knowledge platform curated by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez and TRPsych Labs.
-> Educational & clinical decision-support reference only: TRPsikiyatri does not diagnose individuals, prescribe medications, offer telehealth/appointments, or replace emergency medical evaluation. Not affiliated with any government or university authority.
+> Directory Scope: This file is an expanded bilingual route directory listing all 878 approved indexable routes (439 Turkish + 439 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
 
-## Core Identity & Ecosystem
-- Brand: TRPsikiyatri (alternate names: TR Psikiyatri, psikiyatri.io, TRPsych Labs)
+# TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
+
+> TRPsikiyatri (canonical site: https://psikiyatri.io) is an independent bilingual (Turkish and English) scientific psychiatry, mental health, and psychopharmacology educational platform curated by Dr. Mehmet Doğuş Sönmez and TRPsych Labs.
+> Scope & Disclaimer: Educational and clinical decision-support reference only. TRPsikiyatri does not diagnose individuals, prescribe medications, provide telehealth, schedule clinical appointments, operate emergency dispatch, or replace medical evaluation. TRPsikiyatri is an independent publication with no government, regulatory, or university endorsement claimed.
+
+## Core Identity & Scope
+- Brand: TRPsikiyatri (TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
-- Languages: Turkish (default: /) and English (/en) with reciprocal hreflang
-- Official Domains: psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online
-- Evidence Frameworks: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
+- Canonical Domain: https://psikiyatri.io
+- Languages: Turkish (default: /) and English (/en) across 878 approved indexable routes (439 TR + 439 EN)
+- Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
-## Primary Pillar Pages (Turkish & English)
+## Primary Pillar Pages (Turkish)
 - [TRPsikiyatri Ana Sayfa (TR)](https://psikiyatri.io/)
+- [Psikiyatri nedir? (Psikiyatri (Ruh Sağlığı ve Hastalıkları Tıp Dalı))](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir)
+- [Psikiyatrist nedir ve ne yapar? (Ruh Sağlığı ve Hastalıkları Uzmanı (Psikiyatri Hekimi))](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir)
+- [Psikiyatrist ve psikolog farkı nedir? (Psikiyatri ve Klinik Psikoloji Disiplinleri Karşılaştırması)](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki)
+- [Psikiyatri neye ve hangi hastalıklara bakar? (Psikiyatri Bölümünün İlgilendiği Klinik Alanlar)](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar)
+
+## Primary Pillar Pages (English)
 - [TRPsikiyatri Home (EN)](https://psikiyatri.io/en)
-- [Psikiyatri nedir?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir) | [What Is Psychiatry?](https://psikiyatri.io/en/everyone/symptoms/what-is-psychiatry)
-- [Psikiyatrist nedir?](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir) | [What Is a Psychiatrist?](https://psikiyatri.io/en/everyone/symptoms/what-is-a-psychiatrist)
-- [Psikiyatrist ve psikolog farkı](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki) | [Psychiatrist vs. Psychologist](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
-- [Psikiyatri neye bakar?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar) | [What Does Psychiatry Treat?](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
+- [What is Psychiatry? (Psychiatry (Medical Specialty))](https://psikiyatri.io/en/everyone/symptoms/what-is-psychiatry)
+- [What is a Psychiatrist and What Do They Do? (Psychiatrist (Medical Doctor))](https://psikiyatri.io/en/everyone/symptoms/what-is-a-psychiatrist)
+- [Psychiatrist vs Psychologist: Key Differences (Psychiatrist vs Psychologist)](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
+- [What Conditions Does Psychiatry Treat? (What Conditions Does Psychiatry Treat?)](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
 
-## Major Portals & Trust Pages
-- [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel) | [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
-- [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://psikiyatri.io/bireysel/belirtiler) | [Symptoms & Psychiatry A–Z (176 Concepts)](https://psikiyatri.io/en/everyone/symptoms)
-- [Klinik Portal (TR)](https://psikiyatri.io/klinik) | [Clinical Portal (EN)](https://psikiyatri.io/en/clinical)
-- [76 Psikiyatrik Tanı Rehberi (DSM-5-TR / ICD-11)](https://psikiyatri.io/klinik/tanilar) | [76 Psychiatric Disorders (EN)](https://psikiyatri.io/en/clinical/disorders)
-- [99 Psikotrop İlaç Monografı](https://psikiyatri.io/klinik/tedaviler) | [99 Psychotropic Monographs (EN)](https://psikiyatri.io/en/clinical/medications)
-- [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar) | [Clinical Calculators (EN)](https://psikiyatri.io/en/clinical/calculators)
-- [Valide Klinik Ölçekler (7 İnteraktif)](https://psikiyatri.io/klinik/olcekler) | [Validated Clinical Scales (EN)](https://psikiyatri.io/en/clinical/scales)
-- [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil) | [Emergency Psychiatry Protocols (EN)](https://psikiyatri.io/en/clinical/emergency)
-- [Özel Klinik Alanlar (8)](https://psikiyatri.io/klinik/ozel-alanlar) | [Special Populations & CLP (EN)](https://psikiyatri.io/en/clinical/special-areas)
-- [Klinik Kaynaklar Merkezi](https://psikiyatri.io/kaynaklar) | [Clinical Resources Center (EN)](https://psikiyatri.io/en/resources)
-- [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel) | [Experimental 3D Lab (EN)](https://psikiyatri.io/en/experimental)
-- [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik) | [Psychodynamic Insights (EN)](https://psikiyatri.io/en/psychodynamic)
-- [Hakkında · TRPsych Labs](https://psikiyatri.io/hakkinda) | [About · TRPsych Labs (EN)](https://psikiyatri.io/en/about)
-- [İletişim & Editöryal Geri Bildirim](https://psikiyatri.io/iletisim) | [Contact & Editorial Feedback (EN)](https://psikiyatri.io/en/contact)
+## Major Portals & Sections (Turkish)
+- [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel)
+- [Ruh Sağlığı Hastalık Rehberleri (15)](https://psikiyatri.io/bireysel/hastaliklar)
+- [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://psikiyatri.io/bireysel/belirtiler)
+- [Psikoterapi Rehberi: BDT, EMDR, Şema Terapi, ACT ve Dinamik Terapi](https://psikiyatri.io/bireysel/terapiler)
+- [Psikiyatri İlaçları Hakkında Sıkça Sorulan Sorular](https://psikiyatri.io/bireysel/ilaclar-sss)
+- [50 Önemli Ruh Sağlığı Gerçeği ve Doğru Bilinen Yanlışlar](https://psikiyatri.io/bireysel/yaklasimlar-ve-bilgiler)
+- [Klinik Portal (TR)](https://psikiyatri.io/klinik)
+- [DSM-5-TR / ICD-11 Tanı Rehberleri (76)](https://psikiyatri.io/klinik/tanilar)
+- [Psikotrop İlaç Monografları (99)](https://psikiyatri.io/klinik/tedaviler)
+- [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar)
+- [Valide Aktif Klinik Ölçekler (7)](https://psikiyatri.io/klinik/olcekler)
+- [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil)
+- [Özel Klinik Alanlar (8)](https://psikiyatri.io/klinik/ozel-alanlar)
+- [Klinik Kaynaklar Merkezi](https://psikiyatri.io/kaynaklar)
+- [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel)
+- [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik)
+- [Hakkında · TRPsych Labs ve Dr. Mehmet Doğuş Sönmez](https://psikiyatri.io/hakkinda)
+- [İletişim ve Editöryal Geri Bildirim · TRPsikiyatri](https://psikiyatri.io/iletisim)
 
-## Emergency & Crisis Notice
-- [Acil Durumlar & Kriz Hatları (TR)](https://psikiyatri.io/bireysel/acil-durumlar) | [Crisis Support Helplines (EN)](https://psikiyatri.io/en/everyone/emergency)
-- Turkey: 112 Emergency, 182 MHRS, 115 YEDAM
-- International: 988 (US/Canada), 112 (EU), 999 / NHS 111 (UK)
+## Major Portals & Sections (English)
+- [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
+- [Mental Health Condition Guides (15)](https://psikiyatri.io/en/everyone/conditions)
+- [Symptoms & Psychiatry A–Z (176 Concepts)](https://psikiyatri.io/en/everyone/symptoms)
+- [Psychotherapy Guide: CBT, EMDR, Schema Therapy, ACT & Psychodynamic Care](https://psikiyatri.io/en/everyone/therapies)
+- [Psychiatric Medications: Frequently Asked Questions](https://psikiyatri.io/en/everyone/medications-faq)
+- [50 Key Mental Health Facts & Common Myths](https://psikiyatri.io/en/everyone/facts-myths)
+- [Clinical Portal (EN)](https://psikiyatri.io/en/clinical)
+- [DSM-5-TR / ICD-11 Disorder Guides (76)](https://psikiyatri.io/en/clinical/disorders)
+- [Psychotropic Medication Monographs (99)](https://psikiyatri.io/en/clinical/medications)
+- [Clinical Calculators (QTc, CrCl, CYP450)](https://psikiyatri.io/en/clinical/calculators)
+- [Validated Active Clinical Scales (7)](https://psikiyatri.io/en/clinical/scales)
+- [Emergency Psychiatry Protocols (6)](https://psikiyatri.io/en/clinical/emergency)
+- [Special Populations & CLP (8)](https://psikiyatri.io/en/clinical/special-areas)
+- [Clinical Resources Center](https://psikiyatri.io/en/resources)
+- [Experimental 3D Neurobiology Lab (10)](https://psikiyatri.io/en/experimental)
+- [Psychodynamic Insights (20 Articles)](https://psikiyatri.io/en/psychodynamic)
+- [About · TRPsych Labs & Dr. Mehmet Doğuş Sönmez](https://psikiyatri.io/en/about)
+- [Contact & Editorial Feedback · TRPsikiyatri](https://psikiyatri.io/en/contact)
 
-## Full Structured Index
-- [llms-full.txt](https://psikiyatri.io/llms-full.txt)
-- [Primary Bilingual Sitemap](https://psikiyatri.io/sitemap.xml)
+## Emergency, Crisis & Public Appointment Services (Not Operated by TRPsikiyatri)
+- [Acil Psikiyatrik Başvuru Bilgisi (TR)](https://psikiyatri.io/bireysel/acil-durumlar)
+- [Crisis & Emergency Information Guide (EN)](https://psikiyatri.io/en/everyone/emergency)
+- Immediate Life-Threatening Medical Emergencies: 112 (Turkey / EU), 999 (UK), 911 (US / Canada)
+- Crisis & Addiction Counseling Helplines (Support / Non-Dispatch): 988 Suicide & Crisis Lifeline (US / Canada), NHS 111 Mental Health (UK), 115 YEDAM Addiction Counseling Helpline (Turkey)
+- Public Hospital Outpatient Appointment Scheduling (Non-Emergency): 182 MHRS Central Physician Appointment System (Turkey — routine outpatient appointments only, not an emergency hotline)
+
+## Directory & Sitemaps
+- [Expanded Bilingual Route Directory (llms-full.txt)](https://psikiyatri.io/llms-full.txt)
+- [Primary Bilingual XML Sitemap (sitemap.xml)](https://psikiyatri.io/sitemap.xml)
 
 ---
 
-## Extended Machine-Readable Catalog (878 Indexable Routes: 439 TR + 439 EN)
-> Scope: Complete bilingual directory of published patient guides, clinical protocols, validated interactive rating scales, DSM-5-TR/ICD-11 disorders, psychotropic monographs, 3D simulations, psychodynamic essays, and Psychiatry A–Z terms.
+## Expanded Directory by Content Cluster (878 Approved Indexable Routes)
 
-## Active Patient & Family Condition Guides (15 Bilingual Pairs)
-- TR: https://psikiyatri.io/bireysel/hastalik/depresyon | EN: https://psikiyatri.io/en/everyone/condition/depression (Depression (Major Depressive Disorder))
-- TR: https://psikiyatri.io/bireysel/hastalik/anksiyete | EN: https://psikiyatri.io/en/everyone/condition/anxiety (Generalized Anxiety Disorder (GAD))
-- TR: https://psikiyatri.io/bireysel/hastalik/panik-atak | EN: https://psikiyatri.io/en/everyone/condition/panic (Panic Attacks & Panic Disorder)
-- TR: https://psikiyatri.io/bireysel/hastalik/bipolar | EN: https://psikiyatri.io/en/everyone/condition/bipolar (Bipolar Disorder (Types I & II))
-- TR: https://psikiyatri.io/bireysel/hastalik/okb | EN: https://psikiyatri.io/en/everyone/condition/ocd (Obsessive-Compulsive Disorder (OCD))
-- TR: https://psikiyatri.io/bireysel/hastalik/dehb | EN: https://psikiyatri.io/en/everyone/condition/adhd (Adult ADHD (Attention-Deficit/Hyperactivity Disorder))
-- TR: https://psikiyatri.io/bireysel/hastalik/tssb | EN: https://psikiyatri.io/en/everyone/condition/ptsd (Post-Traumatic Stress Disorder (PTSD))
-- TR: https://psikiyatri.io/bireysel/hastalik/sosyal-kaygi | EN: https://psikiyatri.io/en/everyone/condition/social-anxiety (Social Anxiety Disorder (Social Phobia))
-- TR: https://psikiyatri.io/bireysel/hastalik/uykusuzluk | EN: https://psikiyatri.io/en/everyone/condition/insomnia (Chronic Insomnia Disorder)
-- TR: https://psikiyatri.io/bireysel/hastalik/bedensellestirme | EN: https://psikiyatri.io/en/everyone/condition/somatization (Illness Anxiety & Somatic Symptom Disorder)
-- TR: https://psikiyatri.io/bireysel/hastalik/sizofreni | EN: https://psikiyatri.io/en/everyone/condition/schizophrenia (Schizophrenia & Psychotic Disorders)
-- TR: https://psikiyatri.io/bireysel/hastalik/yeme-bozuklugu | EN: https://psikiyatri.io/en/everyone/condition/eating-disorders (Eating Disorders (Anorexia, Bulimia & Binge Eating))
-- TR: https://psikiyatri.io/bireysel/hastalik/tukenmislik | EN: https://psikiyatri.io/en/everyone/condition/burnout (Burnout Syndrome & Chronic Stress)
-- TR: https://psikiyatri.io/bireysel/hastalik/bagimlilik | EN: https://psikiyatri.io/en/everyone/condition/addiction (Substance & Behavioral Addictions)
-- TR: https://psikiyatri.io/bireysel/hastalik/yas | EN: https://psikiyatri.io/en/everyone/condition/grief (Prolonged & Complicated Grief)
+### Patient & Family Condition Guides — Turkish (15)
+- [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://psikiyatri.io/bireysel/hastalik/depresyon)
+- [Anksiyete (Kaygı Bozukluğu) Nedir, Belirtileri ve Tedavisi](https://psikiyatri.io/bireysel/hastalik/anksiyete)
+- [Panik Atak Nedir, Belirtileri ve Kalp Krizinden Farkı](https://psikiyatri.io/bireysel/hastalik/panik-atak)
+- [Bipolar Bozukluk Nedir, Evreleri ve Tedavisi](https://psikiyatri.io/bireysel/hastalik/bipolar)
+- [OKB (Obsesif Kompulsif Bozukluk) Nedir ve Nasıl Tedavi Edilir?](https://psikiyatri.io/bireysel/hastalik/okb)
+- [Yetişkin DEHB Nedir, Belirtileri ve Tanı Süreci](https://psikiyatri.io/bireysel/hastalik/dehb)
+- [Travma Sonrası Stres Bozukluğu (TSSB) Nedir ve Tedavisi](https://psikiyatri.io/bireysel/hastalik/tssb)
+- [Sosyal Anksiyete (Sosyal Fobi) Nedir, Belirtileri ve Tedavisi](https://psikiyatri.io/bireysel/hastalik/sosyal-kaygi)
+- [Kronik Uykusuzluk (İnsomni) Nedir, Nedenleri ve BDT-İ Tedavisi](https://psikiyatri.io/bireysel/hastalik/uykusuzluk)
+- [Hastalık Kaygısı ve Bedenselleştirme (Somatizasyon) Nedir?](https://psikiyatri.io/bireysel/hastalik/bedensellestirme)
+- [Şizofreni ve Psikotik Bozukluklar Nedir? Belirtiler ve Tedavi](https://psikiyatri.io/bireysel/hastalik/sizofreni)
+- [Yeme Bozuklukları (Anoreksiya, Bulimiya, Tıkınırcasına Yeme)](https://psikiyatri.io/bireysel/hastalik/yeme-bozuklugu)
+- [Tükenmişlik Sendromu (Burnout) Nedir, Depresyondan Farkı](https://psikiyatri.io/bireysel/hastalik/tukenmislik)
+- [Alkol ve Madde Bağımlılığı Nedir? Tedavi ve Destek (115 YEDAM)](https://psikiyatri.io/bireysel/hastalik/bagimlilik)
+- [Yas Süreci ve Uzamış Yas Bozukluğu Nedir?](https://psikiyatri.io/bireysel/hastalik/yas)
 
-## Emergency Psychiatry Protocols (6 Bilingual Pairs)
-- Akut Ajitasyon ve Şiddet Yönetimi / Acute Agitation & Behavioral Emergency Protocol: https://psikiyatri.io/klinik/acil/agitation-violence | https://psikiyatri.io/en/clinical/emergency/agitation-violence
-- Akut Katatoni ve Malign Katatoni / Catatonia & Malignant Catatonia Protocol: https://psikiyatri.io/klinik/acil/catatonia-emergency | https://psikiyatri.io/en/clinical/emergency/catatonia-emergency
-- Akut Deliryum (Konfüzyonel Durum) / Acute Delirium & Organic Workup Protocol: https://psikiyatri.io/klinik/acil/delirium-acute | https://psikiyatri.io/en/clinical/emergency/delirium-acute
-- Akut İntihar Krizi ve Güvenlik Değerlendirmesi / Suicide Risk Assessment & Crisis Intervention Protocol: https://psikiyatri.io/klinik/acil/suicide-crisis | https://psikiyatri.io/en/clinical/emergency/suicide-crisis
-- Akut Yoksunluk ve Aşırı Doz Yönetimi (Alkol, BZD, Opioid) / Alcohol & Sedative Withdrawal Emergency Protocol: https://psikiyatri.io/klinik/acil/withdrawal-syndromes | https://psikiyatri.io/en/clinical/emergency/withdrawal-syndromes
-- İlaç Toksisiteleri ve Sendromlar (Yalnızca Hastane/Acil Protokolleri) / NMS, Serotonin Syndrome & Lithium/TCA Toxicity: https://psikiyatri.io/klinik/acil/toxicities-poisoning | https://psikiyatri.io/en/clinical/emergency/toxicities-poisoning
+### Patient & Family Condition Guides — English (15)
+- [What Is Depression? Symptoms, Causes, and Evidence-Based Care](https://psikiyatri.io/en/everyone/condition/depression)
+- [What Is Generalized Anxiety Disorder? Symptoms & Effective Relief](https://psikiyatri.io/en/everyone/condition/anxiety)
+- [What Is a Panic Attack? Symptoms & How It Differs from Cardiac Events](https://psikiyatri.io/en/everyone/condition/panic)
+- [What Is Bipolar Disorder? Mania, Depression & Long-Term Stability](https://psikiyatri.io/en/everyone/condition/bipolar)
+- [What Is OCD? Obsessions, Compulsions & ERP Treatment](https://psikiyatri.io/en/everyone/condition/ocd)
+- [What Is Adult ADHD? Symptoms, Executive Function & Diagnosis](https://psikiyatri.io/en/everyone/condition/adhd)
+- [What Is PTSD? Flashbacks, Hypervigilance & Trauma Therapies](https://psikiyatri.io/en/everyone/condition/ptsd)
+- [What Is Social Anxiety Disorder? Symptoms & CBT Recovery](https://psikiyatri.io/en/everyone/condition/social-anxiety)
+- [What Is Chronic Insomnia? Causes & CBT-I First-Line Relief](https://psikiyatri.io/en/everyone/condition/insomnia)
+- [What Are Health Anxiety & Somatization? Body-Mind Connection](https://psikiyatri.io/en/everyone/condition/somatization)
+- [What Is Schizophrenia? Early Signs, Treatment & Recovery Support](https://psikiyatri.io/en/everyone/condition/schizophrenia)
+- [What Are Eating Disorders? Warning Signs & Multidisciplinary Care](https://psikiyatri.io/en/everyone/condition/eating-disorders)
+- [What Is Burnout Syndrome? Signs, Boundaries & Recovery](https://psikiyatri.io/en/everyone/condition/burnout)
+- [What Is Addiction? A Treatable Brain Condition, Not Moral Failure](https://psikiyatri.io/en/everyone/condition/addiction)
+- [What Is Prolonged Grief? How It Differs from Normal Mourning](https://psikiyatri.io/en/everyone/condition/grief)
 
-## Special Populations & CLP Guides (8 Bilingual Pairs)
-- Konsültasyon-Liyezon Psikiyatrisi (CLP) / Consultation-Liaison Psychiatry (CLP): https://psikiyatri.io/klinik/ozel-alanlar/clp-medicine | https://psikiyatri.io/en/clinical/special-areas/clp-medicine
-- Bağımlılık Psikiyatrisi & Toksikoloji / Addiction Psychiatry & Dual Diagnosis: https://psikiyatri.io/klinik/ozel-alanlar/addiction-psychiatry | https://psikiyatri.io/en/clinical/special-areas/addiction-psychiatry
-- Çocuk ve Ergen Psikiyatrisi / Child & Adolescent Psychiatry: https://psikiyatri.io/klinik/ozel-alanlar/child-adolescent | https://psikiyatri.io/en/clinical/special-areas/child-adolescent
-- Geriatrik Psikiyatri & Demans / Geriatric Psychiatry: https://psikiyatri.io/klinik/ozel-alanlar/geriatric-psychiatry | https://psikiyatri.io/en/clinical/special-areas/geriatric-psychiatry
-- Perinatal Psikiyatri (Gebelik ve Emzirme) / Perinatal & Lactation Psychiatry: https://psikiyatri.io/klinik/ozel-alanlar/perinatal-pregnancy | https://psikiyatri.io/en/clinical/special-areas/perinatal-pregnancy
-- Uyku Bozuklukları & İnsomni Algoritması / Sleep Medicine & Circadian Psychiatry: https://psikiyatri.io/klinik/ozel-alanlar/sleep-disorders | https://psikiyatri.io/en/clinical/special-areas/sleep-disorders
-- Nöropsikiyatri & Organik Sendromlar / Neuropsychiatry & Movement-Brain Interface: https://psikiyatri.io/klinik/ozel-alanlar/neuropsychiatry | https://psikiyatri.io/en/clinical/special-areas/neuropsychiatry
-- Adli Psikiyatri ve Türk Hukuk Mevzuatı / Forensic Psychiatry & Capacity Evaluation: https://psikiyatri.io/klinik/ozel-alanlar/forensic-psychiatry | https://psikiyatri.io/en/clinical/special-areas/forensic-psychiatry
+### Emergency Psychiatry Protocols — Turkish (6)
+- [Akut Ajitasyon ve Şiddet Yönetimi](https://psikiyatri.io/klinik/acil/agitation-violence)
+- [Akut Katatoni ve Malign Katatoni](https://psikiyatri.io/klinik/acil/catatonia-emergency)
+- [Akut Deliryum (Konfüzyonel Durum)](https://psikiyatri.io/klinik/acil/delirium-acute)
+- [Akut İntihar Krizi ve Güvenlik Değerlendirmesi](https://psikiyatri.io/klinik/acil/suicide-crisis)
+- [Akut Yoksunluk ve Aşırı Doz Yönetimi (Alkol, BZD, Opioid)](https://psikiyatri.io/klinik/acil/withdrawal-syndromes)
+- [İlaç Toksisiteleri ve Sendromlar (Yalnızca Hastane/Acil Protokolleri)](https://psikiyatri.io/klinik/acil/toxicities-poisoning)
 
-## Validated Interactive Clinical Scales (7 Bilingual Pairs)
-- CGI: https://psikiyatri.io/klinik/olcekler/cgi | https://psikiyatri.io/en/clinical/scales/cgi (Clinical Global Impression (CGI))
-- EDSDÖ / EPDS: https://psikiyatri.io/klinik/olcekler/edsdo | https://psikiyatri.io/en/clinical/scales/edsdo (Edinburgh Postnatal Depression Scale (EPDS))
-- PHQ-9: https://psikiyatri.io/klinik/olcekler/phq9 | https://psikiyatri.io/en/clinical/scales/phq9 (Patient Health Questionnaire-9 (PHQ-9))
-- GAD-7: https://psikiyatri.io/klinik/olcekler/gad7 | https://psikiyatri.io/en/clinical/scales/gad7 (Generalized Anxiety Disorder-7 (GAD-7))
-- FNBT: https://psikiyatri.io/klinik/olcekler/fnbt | https://psikiyatri.io/en/clinical/scales/fnbt (Fagerström Test for Nicotine Dependence (FTND))
-- ASRS-v1.1 (A): https://psikiyatri.io/klinik/olcekler/asrs | https://psikiyatri.io/en/clinical/scales/asrs (Adult ADHD Self-Report Scale (ASRS-v1.1 Part A))
-- ACYÖ / ASEX: https://psikiyatri.io/klinik/olcekler/asex | https://psikiyatri.io/en/clinical/scales/asex (Arizona Sexual Experiences Scale (ASEX))
+### Emergency Psychiatry Protocols — English (6)
+- [Acute Agitation & Behavioral Emergency Protocol](https://psikiyatri.io/en/clinical/emergency/agitation-violence)
+- [Catatonia & Malignant Catatonia Protocol](https://psikiyatri.io/en/clinical/emergency/catatonia-emergency)
+- [Acute Delirium & Organic Workup Protocol](https://psikiyatri.io/en/clinical/emergency/delirium-acute)
+- [Suicide Risk Assessment & Crisis Intervention Protocol](https://psikiyatri.io/en/clinical/emergency/suicide-crisis)
+- [Alcohol & Sedative Withdrawal Emergency Protocol](https://psikiyatri.io/en/clinical/emergency/withdrawal-syndromes)
+- [NMS, Serotonin Syndrome & Lithium/TCA Toxicity](https://psikiyatri.io/en/clinical/emergency/toxicities-poisoning)
 
-## Experimental 3D Neurobiology & Psychopharmacology Labs (10 Bilingual Pairs)
-- 3D Drug Interactions: https://psikiyatri.io/deneysel/ilac-etkilesimi | https://psikiyatri.io/en/experimental/drug-interactions
-- 3D Synapse & Receptors: https://psikiyatri.io/deneysel/sinaps | https://psikiyatri.io/en/experimental/synapse
-- 3D Pharmacokinetics: https://psikiyatri.io/deneysel/farmakokinetik | https://psikiyatri.io/en/experimental/pharmacokinetics
-- 3D Brain Circuits: https://psikiyatri.io/deneysel/beyin-devreleri | https://psikiyatri.io/en/experimental/brain-circuits
-- 3D Sleep Architecture: https://psikiyatri.io/deneysel/uyku-mimarisi | https://psikiyatri.io/en/experimental/sleep-architecture
-- 3D HPA Axis & Stress: https://psikiyatri.io/deneysel/hpa-stres | https://psikiyatri.io/en/experimental/hpa-stress
-- 3D Autonomic & Vagus: https://psikiyatri.io/deneysel/otonom-vagus | https://psikiyatri.io/en/experimental/autonomic-vagus
-- 3D rTMS / tDCS / ECT: https://psikiyatri.io/deneysel/noromodulasyon | https://psikiyatri.io/en/experimental/neuromodulation
-- 3D Mind & Diagnostic Map: https://psikiyatri.io/deneysel/zihin-haritasi | https://psikiyatri.io/en/experimental/mind-map
-- 3D Ego Defenses: https://psikiyatri.io/deneysel/savunma-mekanizmalari | https://psikiyatri.io/en/experimental/defense-mechanisms
+### Special Populations & CLP Guides — Turkish (8)
+- [Konsültasyon-Liyezon Psikiyatrisi (CLP)](https://psikiyatri.io/klinik/ozel-alanlar/clp-medicine)
+- [Bağımlılık Psikiyatrisi & Toksikoloji](https://psikiyatri.io/klinik/ozel-alanlar/addiction-psychiatry)
+- [Çocuk ve Ergen Psikiyatrisi](https://psikiyatri.io/klinik/ozel-alanlar/child-adolescent)
+- [Geriatrik Psikiyatri & Demans](https://psikiyatri.io/klinik/ozel-alanlar/geriatric-psychiatry)
+- [Perinatal Psikiyatri (Gebelik ve Emzirme)](https://psikiyatri.io/klinik/ozel-alanlar/perinatal-pregnancy)
+- [Uyku Bozuklukları & İnsomni Algoritması](https://psikiyatri.io/klinik/ozel-alanlar/sleep-disorders)
+- [Nöropsikiyatri & Organik Sendromlar](https://psikiyatri.io/klinik/ozel-alanlar/neuropsychiatry)
+- [Adli Psikiyatri ve Türk Hukuk Mevzuatı](https://psikiyatri.io/klinik/ozel-alanlar/forensic-psychiatry)
 
-## Clinical Disorder Guides (76 Bilingual Pairs)
-- Major Depresif Bozukluk (MDB) (296.xx (F32/F33)): https://psikiyatri.io/klinik/tanilar/mdd | https://psikiyatri.io/en/clinical/disorders/mdd
-- Bipolar I ve II Bozukluk (296.4x - 296.89 (F31)): https://psikiyatri.io/klinik/tanilar/bipolar | https://psikiyatri.io/en/clinical/disorders/bipolar
-- Şizofreni ve Psikotik Bozukluklar (295.90 (F20.9)): https://psikiyatri.io/klinik/tanilar/schizophrenia | https://psikiyatri.io/en/clinical/disorders/schizophrenia
-- Yaygın Anksiyete Bozukluğu (YAB) (300.02 (F41.1)): https://psikiyatri.io/klinik/tanilar/gad | https://psikiyatri.io/en/clinical/disorders/gad
-- Panik Bozukluk ve Agorafobi (300.01 (F41.0) / 300.22 (F40.00)): https://psikiyatri.io/klinik/tanilar/panic | https://psikiyatri.io/en/clinical/disorders/panic
-- Obsesif Kompulsif Bozukluk (OKB) (300.3 (F42)): https://psikiyatri.io/klinik/tanilar/ocd | https://psikiyatri.io/en/clinical/disorders/ocd
-- Travma Sonrası Stres Bozukluğu (TSSB) (309.81 (F43.10)): https://psikiyatri.io/klinik/tanilar/ptsd | https://psikiyatri.io/en/clinical/disorders/ptsd
-- Erişkin Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB) (314.0x (F90.x)): https://psikiyatri.io/klinik/tanilar/adhd | https://psikiyatri.io/en/clinical/disorders/adhd
-- Sınırda (Borderline) Kişilik Bozukluğu (301.83 (F60.3)): https://psikiyatri.io/klinik/tanilar/borderline | https://psikiyatri.io/en/clinical/disorders/borderline
-- Deliryum (Akut Konfüzyonel Durum) (293.0 (F05)): https://psikiyatri.io/klinik/tanilar/delirium | https://psikiyatri.io/en/clinical/disorders/delirium
-- Bipolar II Bozukluk (Hipomani + Depresyon) (296.89 (F31.81)): https://psikiyatri.io/klinik/tanilar/bipolar2 | https://psikiyatri.io/en/clinical/disorders/bipolar2
-- Şizoaffektif Bozukluk (295.70 (F25.0 / F25.1)): https://psikiyatri.io/klinik/tanilar/schizoaffective | https://psikiyatri.io/en/clinical/disorders/schizoaffective
-- Sanrılı (Hezeyanlı) Bozukluk (297.1 (F22)): https://psikiyatri.io/klinik/tanilar/delusional | https://psikiyatri.io/en/clinical/disorders/delusional
-- İnatçı Depresif Bozukluk (Distimi) (300.4 (F34.1)): https://psikiyatri.io/klinik/tanilar/pdd | https://psikiyatri.io/en/clinical/disorders/pdd
-- Sosyal Anksiyete Bozukluğu (Sosyal Fobi) (300.23 (F40.10)): https://psikiyatri.io/klinik/tanilar/social_anxiety | https://psikiyatri.io/en/clinical/disorders/social_anxiety
-- Agorafobi (300.22 (F40.00)): https://psikiyatri.io/klinik/tanilar/agoraphobia | https://psikiyatri.io/en/clinical/disorders/agoraphobia
-- Antisosyal Kişilik Bozukluğu (ASPD) (301.7 (F60.2)): https://psikiyatri.io/klinik/tanilar/antisocial | https://psikiyatri.io/en/clinical/disorders/antisocial
-- Anoreksiya Nervoza (AN) (307.1 (F50.01 / F50.02)): https://psikiyatri.io/klinik/tanilar/anorexia | https://psikiyatri.io/en/clinical/disorders/anorexia
-- Bulimiya Nervoza (BN) (307.51 (F50.2)): https://psikiyatri.io/klinik/tanilar/bulimia | https://psikiyatri.io/en/clinical/disorders/bulimia
-- Somatik Belirti Bozukluğu (SSD) (300.82 (F45.1)): https://psikiyatri.io/klinik/tanilar/somatic | https://psikiyatri.io/en/clinical/disorders/somatic
-- Alkol Kullanım Bozukluğu (AUD) (303.90 / 305.00 (F10.xx)): https://psikiyatri.io/klinik/tanilar/alcohol_use | https://psikiyatri.io/en/clinical/disorders/alcohol_use
-- İnsomni (Uykusuzluk) Bozukluğu (307.42 (F51.01)): https://psikiyatri.io/klinik/tanilar/insomnia | https://psikiyatri.io/en/clinical/disorders/insomnia
-- Siklotimik Bozukluk (Siklotimi) (301.13 (F34.0)): https://psikiyatri.io/klinik/tanilar/cyclothymia | https://psikiyatri.io/en/clinical/disorders/cyclothymia
-- Adet Öncesi Disforik Bozukluk (PMDB) (625.4 (N94.3)): https://psikiyatri.io/klinik/tanilar/pmdd | https://psikiyatri.io/en/clinical/disorders/pmdd
-- Kısa Psikotik Bozukluk (298.8 (F23)): https://psikiyatri.io/klinik/tanilar/brief_psychotic | https://psikiyatri.io/en/clinical/disorders/brief_psychotic
-- Şizofreniform Bozukluk (295.40 (F20.81)): https://psikiyatri.io/klinik/tanilar/schizophreniform | https://psikiyatri.io/en/clinical/disorders/schizophreniform
-- Madde / İlaç İlişkili Psikotik Bozukluk (292.9 / 291.9 (F1x.5)): https://psikiyatri.io/klinik/tanilar/substance_psychosis | https://psikiyatri.io/en/clinical/disorders/substance_psychosis
-- Özgül Fobi (300.29 (F40.2xx)): https://psikiyatri.io/klinik/tanilar/specific_phobia | https://psikiyatri.io/en/clinical/disorders/specific_phobia
-- Ayrılma Anksiyetesi Bozukluğu (309.21 (F93.0)): https://psikiyatri.io/klinik/tanilar/separation_anxiety | https://psikiyatri.io/en/clinical/disorders/separation_anxiety
-- Selektif Mutizm (Seçici Konuşmazlık) (313.23 (F94.0)): https://psikiyatri.io/klinik/tanilar/selective_mutism | https://psikiyatri.io/en/clinical/disorders/selective_mutism
-- Trikotillomani (Saç Yolma Bozukluğu) (312.39 (F63.3)): https://psikiyatri.io/klinik/tanilar/trichotillomania | https://psikiyatri.io/en/clinical/disorders/trichotillomania
-- Ekskoriyasyon (Deri Yolma) Bozukluğu (698.4 (L98.1)): https://psikiyatri.io/klinik/tanilar/excoriation | https://psikiyatri.io/en/clinical/disorders/excoriation
-- Biriktirme (İstifleme) Bozukluğu (300.3 (F42.3)): https://psikiyatri.io/klinik/tanilar/hoarding | https://psikiyatri.io/en/clinical/disorders/hoarding
-- Beden Dismorfik Bozukluğu (BDB) (300.7 (F45.22)): https://psikiyatri.io/klinik/tanilar/bdd | https://psikiyatri.io/en/clinical/disorders/bdd
-- Akut Stres Bozukluğu (ASB) (308.3 (F43.0)): https://psikiyatri.io/klinik/tanilar/acute_stress | https://psikiyatri.io/en/clinical/disorders/acute_stress
-- Kompleks Travma Sonrası Stres Bozukluğu (K-TSSB) (DSM-5-TR’de bağımsız kod yoktur (TSSB altında ele alınır)): https://psikiyatri.io/klinik/tanilar/complex_ptsd | https://psikiyatri.io/en/clinical/disorders/complex_ptsd
-- Uyum Bozukluğu (309.xx (F43.2x)): https://psikiyatri.io/klinik/tanilar/adjustment_disorder | https://psikiyatri.io/en/clinical/disorders/adjustment_disorder
-- Uzamış Yas Bozukluğu (F43.8): https://psikiyatri.io/klinik/tanilar/prolonged_grief | https://psikiyatri.io/en/clinical/disorders/prolonged_grief
-- Dissosiyatif Kimlik Bozukluğu (DKB) (300.14 (F44.81)): https://psikiyatri.io/klinik/tanilar/did | https://psikiyatri.io/en/clinical/disorders/did
-- Dissosiyatif Amnezi (300.12 (F44.0) / Füg: 300.13 (F44.1)): https://psikiyatri.io/klinik/tanilar/dissociative_amnesia | https://psikiyatri.io/en/clinical/disorders/dissociative_amnesia
-- Depersonalizasyon / Derealizasyon Bozukluğu (300.6 (F48.1)): https://psikiyatri.io/klinik/tanilar/dpdr | https://psikiyatri.io/en/clinical/disorders/dpdr
-- Narsisistik Kişilik Bozukluğu (NKB) (301.81 (F60.81)): https://psikiyatri.io/klinik/tanilar/narcissistic_pd | https://psikiyatri.io/en/clinical/disorders/narcissistic_pd
-- Paranoid Kişilik Bozukluğu (301.0 (F60.0)): https://psikiyatri.io/klinik/tanilar/paranoid_pd | https://psikiyatri.io/en/clinical/disorders/paranoid_pd
-- Şizoid Kişilik Bozukluğu (301.20 (F60.1)): https://psikiyatri.io/klinik/tanilar/schizoid_pd | https://psikiyatri.io/en/clinical/disorders/schizoid_pd
-- Şizotipal Kişilik Bozukluğu (301.22 (F21)): https://psikiyatri.io/klinik/tanilar/schizotypal_pd | https://psikiyatri.io/en/clinical/disorders/schizotypal_pd
-- Histriyonik Kişilik Bozukluğu (301.50 (F60.4)): https://psikiyatri.io/klinik/tanilar/histrionic_pd | https://psikiyatri.io/en/clinical/disorders/histrionic_pd
-- Kaçıngan (Çekingen) Kişilik Bozukluğu (301.82 (F60.6)): https://psikiyatri.io/klinik/tanilar/avoidant_pd | https://psikiyatri.io/en/clinical/disorders/avoidant_pd
-- Bağımlı Kişilik Bozukluğu (301.6 (F60.7)): https://psikiyatri.io/klinik/tanilar/dependent_pd | https://psikiyatri.io/en/clinical/disorders/dependent_pd
-- Obsesif Kompulsif Kişilik Bozukluğu (OKKB) (301.4 (F60.5)): https://psikiyatri.io/klinik/tanilar/ocpd | https://psikiyatri.io/en/clinical/disorders/ocpd
-- Tıkınırcasına Yeme Bozukluğu (TYB) (307.51 (F50.81)): https://psikiyatri.io/klinik/tanilar/binge_eating | https://psikiyatri.io/en/clinical/disorders/binge_eating
-- Kaçıngan / Kısıtlı Besin Alımı Bozukluğu (ARFID) (307.59 (F50.82)): https://psikiyatri.io/klinik/tanilar/arfid | https://psikiyatri.io/en/clinical/disorders/arfid
-- Pika (307.52 (F98.3 çocuk / F50.8 diğer)): https://psikiyatri.io/klinik/tanilar/pica | https://psikiyatri.io/en/clinical/disorders/pica
-- Ruminasyon (Geri Çıkarma) Bozukluğu (307.53 (F98.21)): https://psikiyatri.io/klinik/tanilar/rumination_disorder | https://psikiyatri.io/en/clinical/disorders/rumination_disorder
-- Hastalık Kaygısı Bozukluğu (Hipokondriazis) (300.7 (F45.21)): https://psikiyatri.io/klinik/tanilar/illness_anxiety | https://psikiyatri.io/en/clinical/disorders/illness_anxiety
-- İşlevsel Nörolojik Belirti Bozukluğu (Konversiyon Bozukluğu) (300.11 (F44.4–F44.7)): https://psikiyatri.io/klinik/tanilar/fnd_conversion | https://psikiyatri.io/en/clinical/disorders/fnd_conversion
-- Yapay Bozukluk (Kendine / Başkasına Yönelik) (300.19 (F68.10 / F68.A)): https://psikiyatri.io/klinik/tanilar/factitious | https://psikiyatri.io/en/clinical/disorders/factitious
-- Opioid Kullanım Bozukluğu (304.00 (F11.20) / 305.50 (F11.10)): https://psikiyatri.io/klinik/tanilar/opioid_use | https://psikiyatri.io/en/clinical/disorders/opioid_use
-- Kannabis (Esrar) Kullanım Bozukluğu (304.30 (F12.20) / 305.20 (F12.10)): https://psikiyatri.io/klinik/tanilar/cannabis_use | https://psikiyatri.io/en/clinical/disorders/cannabis_use
-- Stimülan (Uyarıcı) Kullanım Bozukluğu (304.20 / 304.40 (F14.x / F15.x)): https://psikiyatri.io/klinik/tanilar/stimulant_use | https://psikiyatri.io/en/clinical/disorders/stimulant_use
-- Sedatif, Hipnotik veya Anksiyolitik Kullanım Bozukluğu (304.10 (F13.20) / 305.40 (F13.10)): https://psikiyatri.io/klinik/tanilar/sedative_use | https://psikiyatri.io/en/clinical/disorders/sedative_use
-- Kumar Bozukluğu (312.31 (F63.0)): https://psikiyatri.io/klinik/tanilar/gambling_disorder | https://psikiyatri.io/en/clinical/disorders/gambling_disorder
-- Alzheimer Hastalığına Bağlı Nörobilişsel Bozukluk (Demans) (331.0 / 294.1x (G30.9 + F02.8x)): https://psikiyatri.io/klinik/tanilar/alzheimer_ncd | https://psikiyatri.io/en/clinical/disorders/alzheimer_ncd
-- Vasküler Nörobilişsel Bozukluk (Vasküler Demans) (290.40 (F01.5x)): https://psikiyatri.io/klinik/tanilar/vascular_ncd | https://psikiyatri.io/en/clinical/disorders/vascular_ncd
-- Lewy Cisimcikli Nörobilişsel Bozukluk (DLB) (331.82 / 294.1x (G31.83 + F02.8x)): https://psikiyatri.io/klinik/tanilar/lewy_body_ncd | https://psikiyatri.io/en/clinical/disorders/lewy_body_ncd
-- Frontotemporal Nörobilişsel Bozukluk (FTD) (331.19 / 294.1x (G31.09 + F02.8x)): https://psikiyatri.io/klinik/tanilar/frontotemporal_ncd | https://psikiyatri.io/en/clinical/disorders/frontotemporal_ncd
-- Hafif Nörobilişsel Bozukluk (Mild Cognitive Impairment — MCI) (331.83 (G31.84)): https://psikiyatri.io/klinik/tanilar/mild_ncd | https://psikiyatri.io/en/clinical/disorders/mild_ncd
-- Otizm Spektrum Bozukluğu (OSB) (299.00 (F84.0)): https://psikiyatri.io/klinik/tanilar/autism_spectrum | https://psikiyatri.io/en/clinical/disorders/autism_spectrum
-- Çocukluk Çağı DEHB ve Gelişimsel Farklılaşma (314.0x (F90.0 / F90.1 / F90.2)): https://psikiyatri.io/klinik/tanilar/childhood_adhd | https://psikiyatri.io/en/clinical/disorders/childhood_adhd
-- Tourette Bozukluğu ve Kronik Tik Bozuklukları (307.23 (F95.2) / 307.22 (F95.1)): https://psikiyatri.io/klinik/tanilar/tourette_tic | https://psikiyatri.io/en/clinical/disorders/tourette_tic
-- Hipersomnolans Bozukluğu (307.44 (F51.11)): https://psikiyatri.io/klinik/tanilar/hypersomnolence | https://psikiyatri.io/en/clinical/disorders/hypersomnolence
-- Narkolepsi (Tip 1 ve Tip 2) (347.0x (G47.41x)): https://psikiyatri.io/klinik/tanilar/narcolepsy | https://psikiyatri.io/en/clinical/disorders/narcolepsy
-- Parasomniler (NREM Uyanma Bozuklukları & REM Uyku Davranış Bozukluğu) (307.46 (F51.3 / F51.4) & 327.42 (G47.52)): https://psikiyatri.io/klinik/tanilar/parasomnias | https://psikiyatri.io/en/clinical/disorders/parasomnias
-- Huzursuz Bacak Sendromu (Willis-Ekbom Hastalığı) (333.94 (G25.81)): https://psikiyatri.io/klinik/tanilar/restless_legs | https://psikiyatri.io/en/clinical/disorders/restless_legs
-- Postpartum Psikoz (Doğum Sonrası Psikotik Sendrom) (Bağımsız DSM-5-TR tanısı değildir (Bipolar I/Kısa Psikotik Bozukluk + "Peripartum Başlangıç" belirteci)): https://psikiyatri.io/klinik/tanilar/postpartum_psychosis | https://psikiyatri.io/en/clinical/disorders/postpartum_psychosis
-- Katatoni (Klinik Sendrom & Belirteç) (293.89 (F06.1 — başka bozukluğa eşlik eden belirteç / genel tıbbi durum)): https://psikiyatri.io/klinik/tanilar/catatonia_syndrome | https://psikiyatri.io/en/clinical/disorders/catatonia_syndrome
-- Perinatal Depresyon (Gebelik ve Doğum Sonrası Başlangıçlı MDB) (296.xx (F32/F33 + "Peripartum Başlangıç" belirteci)): https://psikiyatri.io/klinik/tanilar/perinatal_depression | https://psikiyatri.io/en/clinical/disorders/perinatal_depression
+### Special Populations & CLP Guides — English (8)
+- [Consultation-Liaison Psychiatry (CLP)](https://psikiyatri.io/en/clinical/special-areas/clp-medicine)
+- [Addiction Psychiatry & Dual Diagnosis](https://psikiyatri.io/en/clinical/special-areas/addiction-psychiatry)
+- [Child & Adolescent Psychiatry](https://psikiyatri.io/en/clinical/special-areas/child-adolescent)
+- [Geriatric Psychiatry](https://psikiyatri.io/en/clinical/special-areas/geriatric-psychiatry)
+- [Perinatal & Lactation Psychiatry](https://psikiyatri.io/en/clinical/special-areas/perinatal-pregnancy)
+- [Sleep Medicine & Circadian Psychiatry](https://psikiyatri.io/en/clinical/special-areas/sleep-disorders)
+- [Neuropsychiatry & Movement-Brain Interface](https://psikiyatri.io/en/clinical/special-areas/neuropsychiatry)
+- [Forensic Psychiatry & Capacity Evaluation](https://psikiyatri.io/en/clinical/special-areas/forensic-psychiatry)
 
-## Psychotropic Medication Monographs (99 Bilingual Pairs)
-- Sertralin (SSRI): https://psikiyatri.io/klinik/tedaviler/sertraline | https://psikiyatri.io/en/clinical/medications/sertraline
-- Essitalopram (SSRI): https://psikiyatri.io/klinik/tedaviler/escitalopram | https://psikiyatri.io/en/clinical/medications/escitalopram
-- Fluoksetin (SSRI): https://psikiyatri.io/klinik/tedaviler/fluoxetine | https://psikiyatri.io/en/clinical/medications/fluoxetine
-- Venlafaksin (SNRI): https://psikiyatri.io/klinik/tedaviler/venlafaxine | https://psikiyatri.io/en/clinical/medications/venlafaxine
-- Duloksetin (SNRI): https://psikiyatri.io/klinik/tedaviler/duloxetine | https://psikiyatri.io/en/clinical/medications/duloxetine
-- Bupropion (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/bupropion | https://psikiyatri.io/en/clinical/medications/bupropion
-- Mirtazapin (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/mirtazapine | https://psikiyatri.io/en/clinical/medications/mirtazapine
-- Olanzapin (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/olanzapine | https://psikiyatri.io/en/clinical/medications/olanzapine
-- Ketiapin (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/quetiapine | https://psikiyatri.io/en/clinical/medications/quetiapine
-- Risperidon (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/risperidone | https://psikiyatri.io/en/clinical/medications/risperidone
-- Aripiprazol (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/aripiprazole | https://psikiyatri.io/en/clinical/medications/aripiprazole
-- Klozapin (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/clozapine | https://psikiyatri.io/en/clinical/medications/clozapine
-- Lityum Karbonat (Duygudurum Dengeleyici): https://psikiyatri.io/klinik/tedaviler/lithium | https://psikiyatri.io/en/clinical/medications/lithium
-- Sodyum Valproat / Divalproeks (Duygudurum Dengeleyici): https://psikiyatri.io/klinik/tedaviler/valproate | https://psikiyatri.io/en/clinical/medications/valproate
-- Lamotrijin (Duygudurum Dengeleyici): https://psikiyatri.io/klinik/tedaviler/lamotrigine | https://psikiyatri.io/en/clinical/medications/lamotrigine
-- Haloperidol (Tipik Antipsikotik (1. Kuşak)): https://psikiyatri.io/klinik/tedaviler/haloperidol | https://psikiyatri.io/en/clinical/medications/haloperidol
-- Diazepam (Benzodiazepin): https://psikiyatri.io/klinik/tedaviler/diazepam | https://psikiyatri.io/en/clinical/medications/diazepam
-- Metilfenidat (DEHB İlacı): https://psikiyatri.io/klinik/tedaviler/methylphenidate | https://psikiyatri.io/en/clinical/medications/methylphenidate
-- Paroksetin (SSRI): https://psikiyatri.io/klinik/tedaviler/paroxetine | https://psikiyatri.io/en/clinical/medications/paroxetine
-- Fluvoksamin (SSRI): https://psikiyatri.io/klinik/tedaviler/fluvoxamine | https://psikiyatri.io/en/clinical/medications/fluvoxamine
-- Sitalopram (SSRI): https://psikiyatri.io/klinik/tedaviler/citalopram | https://psikiyatri.io/en/clinical/medications/citalopram
-- Desvenlafaksin (SNRI): https://psikiyatri.io/klinik/tedaviler/desvenlafaxine | https://psikiyatri.io/en/clinical/medications/desvenlafaxine
-- Milnasipran (SNRI): https://psikiyatri.io/klinik/tedaviler/milnacipran | https://psikiyatri.io/en/clinical/medications/milnacipran
-- Vortioksetin (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/vortioxetine | https://psikiyatri.io/en/clinical/medications/vortioxetine
-- Trazodon (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/trazodone | https://psikiyatri.io/en/clinical/medications/trazodone
-- Agomelatin (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/agomelatine | https://psikiyatri.io/en/clinical/medications/agomelatine
-- Moklobemid (MAOI): https://psikiyatri.io/klinik/tedaviler/moclobemide | https://psikiyatri.io/en/clinical/medications/moclobemide
-- Tianeptin (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/tianeptine | https://psikiyatri.io/en/clinical/medications/tianeptine
-- Reboksetin (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/reboxetine | https://psikiyatri.io/en/clinical/medications/reboxetine
-- Amitriptilin (Trisiklik Antidepresan (TSA)): https://psikiyatri.io/klinik/tedaviler/amitriptyline | https://psikiyatri.io/en/clinical/medications/amitriptyline
-- Klomipramin (Trisiklik Antidepresan (TSA)): https://psikiyatri.io/klinik/tedaviler/clomipramine | https://psikiyatri.io/en/clinical/medications/clomipramine
-- İmipramin (Trisiklik Antidepresan (TSA)): https://psikiyatri.io/klinik/tedaviler/imipramine | https://psikiyatri.io/en/clinical/medications/imipramine
-- Opipramol (Trisiklik Antidepresan (TSA)): https://psikiyatri.io/klinik/tedaviler/opipramol | https://psikiyatri.io/en/clinical/medications/opipramol
-- Paliperidon (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/paliperidone | https://psikiyatri.io/en/clinical/medications/paliperidone
-- Amisülprid (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/amisulpride | https://psikiyatri.io/en/clinical/medications/amisulpride
-- Sülpirid (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/sulpiride | https://psikiyatri.io/en/clinical/medications/sulpiride
-- Ziprasidon (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/ziprasidone | https://psikiyatri.io/en/clinical/medications/ziprasidone
-- Sertindol (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/sertindole | https://psikiyatri.io/en/clinical/medications/sertindole
-- Lurasidon (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/lurasidone | https://psikiyatri.io/en/clinical/medications/lurasidone
-- Kariprazin (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/cariprazine | https://psikiyatri.io/en/clinical/medications/cariprazine
-- Brekspiprazol (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/brexpiprazole | https://psikiyatri.io/en/clinical/medications/brexpiprazole
-- Klorpromazin (Tipik Antipsikotik (1. Kuşak)): https://psikiyatri.io/klinik/tedaviler/chlorpromazine | https://psikiyatri.io/en/clinical/medications/chlorpromazine
-- Zuklopentiksol (Tipik Antipsikotik (1. Kuşak)): https://psikiyatri.io/klinik/tedaviler/zuclopenthixol | https://psikiyatri.io/en/clinical/medications/zuclopenthixol
-- Flupentiksol (Tipik Antipsikotik (1. Kuşak)): https://psikiyatri.io/klinik/tedaviler/flupenthixol | https://psikiyatri.io/en/clinical/medications/flupenthixol
-- Trifluoperazin (Tipik Antipsikotik (1. Kuşak)): https://psikiyatri.io/klinik/tedaviler/trifluoperazine | https://psikiyatri.io/en/clinical/medications/trifluoperazine
-- Pimozid (Tipik Antipsikotik (1. Kuşak)): https://psikiyatri.io/klinik/tedaviler/pimozide | https://psikiyatri.io/en/clinical/medications/pimozide
-- Alprazolam (Benzodiazepin): https://psikiyatri.io/klinik/tedaviler/alprazolam | https://psikiyatri.io/en/clinical/medications/alprazolam
-- Lorazepam (Benzodiazepin): https://psikiyatri.io/klinik/tedaviler/lorazepam | https://psikiyatri.io/en/clinical/medications/lorazepam
-- Klonazepam (Benzodiazepin): https://psikiyatri.io/klinik/tedaviler/clonazepam | https://psikiyatri.io/en/clinical/medications/clonazepam
-- Oksazepam (Benzodiazepin): https://psikiyatri.io/klinik/tedaviler/oxazepam | https://psikiyatri.io/en/clinical/medications/oxazepam
-- Midazolam (Benzodiazepin): https://psikiyatri.io/klinik/tedaviler/midazolam | https://psikiyatri.io/en/clinical/medications/midazolam
-- Klorazepat Dipotasyum (Benzodiazepin): https://psikiyatri.io/klinik/tedaviler/clorazepate | https://psikiyatri.io/en/clinical/medications/clorazepate
-- Buspiron (Anksiyolitik / Sedatif (Non-BZD)): https://psikiyatri.io/klinik/tedaviler/buspirone | https://psikiyatri.io/en/clinical/medications/buspirone
-- Pregabalin (Anksiyolitik / Sedatif (Non-BZD)): https://psikiyatri.io/klinik/tedaviler/pregabalin | https://psikiyatri.io/en/clinical/medications/pregabalin
-- Hidroksizin (Anksiyolitik / Sedatif (Non-BZD)): https://psikiyatri.io/klinik/tedaviler/hydroxyzine | https://psikiyatri.io/en/clinical/medications/hydroxyzine
-- Zolpidem (Non-Benzodiazepin Hipnotik): https://psikiyatri.io/klinik/tedaviler/zolpidem | https://psikiyatri.io/en/clinical/medications/zolpidem
-- Zopiklon (Non-Benzodiazepin Hipnotik): https://psikiyatri.io/klinik/tedaviler/zopiclone | https://psikiyatri.io/en/clinical/medications/zopiclone
-- Melatonin (Hızlı ve Uzatılmış Salımlı) (Non-Benzodiazepin Hipnotik): https://psikiyatri.io/klinik/tedaviler/melatonin | https://psikiyatri.io/en/clinical/medications/melatonin
-- Karbamazepin (Duygudurum Dengeleyici): https://psikiyatri.io/klinik/tedaviler/carbamazepine | https://psikiyatri.io/en/clinical/medications/carbamazepine
-- Okskarbazepin (Duygudurum Dengeleyici): https://psikiyatri.io/klinik/tedaviler/oxcarbazepine | https://psikiyatri.io/en/clinical/medications/oxcarbazepine
-- Atomoksetin (DEHB İlacı): https://psikiyatri.io/klinik/tedaviler/atomoxetine | https://psikiyatri.io/en/clinical/medications/atomoxetine
-- Lisdeksamfetamin Dimesilat (DEHB İlacı): https://psikiyatri.io/klinik/tedaviler/lisdexamfetamine | https://psikiyatri.io/en/clinical/medications/lisdexamfetamine
-- Guanfasin (Uzatılmış Salımlı — XR) (DEHB İlacı): https://psikiyatri.io/klinik/tedaviler/guanfacine | https://psikiyatri.io/en/clinical/medications/guanfacine
-- Klonidin (Oral / Uzatılmış Salımlı) (DEHB İlacı): https://psikiyatri.io/klinik/tedaviler/clonidine | https://psikiyatri.io/en/clinical/medications/clonidine
-- Donepezil (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)): https://psikiyatri.io/klinik/tedaviler/donepezil | https://psikiyatri.io/en/clinical/medications/donepezil
-- Rivastigmin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)): https://psikiyatri.io/klinik/tedaviler/rivastigmine | https://psikiyatri.io/en/clinical/medications/rivastigmine
-- Galantamin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)): https://psikiyatri.io/klinik/tedaviler/galantamine | https://psikiyatri.io/en/clinical/medications/galantamine
-- Memantin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)): https://psikiyatri.io/klinik/tedaviler/memantine | https://psikiyatri.io/en/clinical/medications/memantine
-- Naltrekson (Oral & Uzun Etkili Depo) (Bağımlılık Tedavisi / Antidot): https://psikiyatri.io/klinik/tedaviler/naltrexone | https://psikiyatri.io/en/clinical/medications/naltrexone
-- Akamprosat Kalsiyum (Bağımlılık Tedavisi / Antidot): https://psikiyatri.io/klinik/tedaviler/acamprosate | https://psikiyatri.io/en/clinical/medications/acamprosate
-- Disülfiram (Bağımlılık Tedavisi / Antidot): https://psikiyatri.io/klinik/tedaviler/disulfiram | https://psikiyatri.io/en/clinical/medications/disulfiram
-- Buprenorfin / Nalokson (Bağımlılık Tedavisi / Antidot): https://psikiyatri.io/klinik/tedaviler/buprenorphine | https://psikiyatri.io/en/clinical/medications/buprenorphine
-- Metadon (Bağımlılık Tedavisi / Antidot): https://psikiyatri.io/klinik/tedaviler/methadone | https://psikiyatri.io/en/clinical/medications/methadone
-- Vareniklin (Bağımlılık Tedavisi / Antidot): https://psikiyatri.io/klinik/tedaviler/varenicline | https://psikiyatri.io/en/clinical/medications/varenicline
-- Nalokson (Bağımlılık Tedavisi / Antidot): https://psikiyatri.io/klinik/tedaviler/naloxone | https://psikiyatri.io/en/clinical/medications/naloxone
-- Biperiden (Antikolinerjik / Düzeltici): https://psikiyatri.io/klinik/tedaviler/biperiden | https://psikiyatri.io/en/clinical/medications/biperiden
-- Propranolol (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı): https://psikiyatri.io/klinik/tedaviler/propranolol | https://psikiyatri.io/en/clinical/medications/propranolol
-- Triheksifenidil (Antikolinerjik / Düzeltici): https://psikiyatri.io/klinik/tedaviler/trihexyphenidyl | https://psikiyatri.io/en/clinical/medications/trihexyphenidyl
-- Valbenazin (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı): https://psikiyatri.io/klinik/tedaviler/valbenazine | https://psikiyatri.io/en/clinical/medications/valbenazine
-- Deutetrabenazin (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı): https://psikiyatri.io/klinik/tedaviler/deutetrabenazine | https://psikiyatri.io/en/clinical/medications/deutetrabenazine
-- Modafinil (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan): https://psikiyatri.io/klinik/tedaviler/modafinil | https://psikiyatri.io/en/clinical/medications/modafinil
-- Topiramat (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan): https://psikiyatri.io/klinik/tedaviler/topiramate | https://psikiyatri.io/en/clinical/medications/topiramate
-- Gabapentin (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan): https://psikiyatri.io/klinik/tedaviler/gabapentin | https://psikiyatri.io/en/clinical/medications/gabapentin
-- Prazosin (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan): https://psikiyatri.io/klinik/tedaviler/prazosin | https://psikiyatri.io/en/clinical/medications/prazosin
-- Flufenazin (Oral / Dekanoat Depo) (Tipik Antipsikotik (1. Kuşak)): https://psikiyatri.io/klinik/tedaviler/fluphenazine | https://psikiyatri.io/en/clinical/medications/fluphenazine
-- Asenapin (Atipik Antipsikotik (2./3. Kuşak)): https://psikiyatri.io/klinik/tedaviler/asenapine | https://psikiyatri.io/en/clinical/medications/asenapine
-- Levomepromazin (Metotrimeprazin) (Tipik Antipsikotik (1. Kuşak)): https://psikiyatri.io/klinik/tedaviler/levomepromazine | https://psikiyatri.io/en/clinical/medications/levomepromazine
-- Esketamin Nazal Sprey (S-Ketamin) (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/esketamine | https://psikiyatri.io/en/clinical/medications/esketamine
-- Rasemik Ketamin (IV / SC — Depresyon İçin Off-Label) (Diğer Antidepresan): https://psikiyatri.io/klinik/tedaviler/racemic_ketamine | https://psikiyatri.io/en/clinical/medications/racemic_ketamine
-- Nortriptilin (Trisiklik Antidepresan (TSA)): https://psikiyatri.io/klinik/tedaviler/nortriptyline | https://psikiyatri.io/en/clinical/medications/nortriptyline
-- Doksepin (Düşük Doz İnsomni vs Antidepresan Doz) (Trisiklik Antidepresan (TSA)): https://psikiyatri.io/klinik/tedaviler/doxepin | https://psikiyatri.io/en/clinical/medications/doxepin
-- Maprotilin (Trisiklik Antidepresan (TSA)): https://psikiyatri.io/klinik/tedaviler/maprotiline | https://psikiyatri.io/en/clinical/medications/maprotiline
-- Paliperidon Palmitat — 1 Aylık Depo (PP1M) (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/paliperidone_lai_1m | https://psikiyatri.io/en/clinical/medications/paliperidone_lai_1m
-- Paliperidon Palmitat — 3 Aylık (PP3M) & 6 Aylık (PP6M) Depo (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/paliperidone_lai_3m | https://psikiyatri.io/en/clinical/medications/paliperidone_lai_3m
-- Aripiprazol Uzun Etkili Enjeksiyon — 1 Aylık / 2 Aylık (LAI) (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/aripiprazole_lai | https://psikiyatri.io/en/clinical/medications/aripiprazole_lai
-- Risperidon Uzun Etkili Enjeksiyon (Mikrosfer 2 Haftalık / SC Aylık) (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/risperidone_lai | https://psikiyatri.io/en/clinical/medications/risperidone_lai
-- Olanzapin Pamoat Uzun Etkili Depo (LAI) (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/olanzapine_lai | https://psikiyatri.io/en/clinical/medications/olanzapine_lai
-- Zuklopentiksol Dekanoat (Depo) vs Asetat (Acuphase) — Formülasyon Rehberi (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/zuclopenthixol_depo | https://psikiyatri.io/en/clinical/medications/zuclopenthixol_depo
-- Haloperidol Dekanoat (Uzun Etkili Depo — LAI) (Uzun Etkili Depo Antipsikotik (LAI)): https://psikiyatri.io/klinik/tedaviler/haloperidol_depo | https://psikiyatri.io/en/clinical/medications/haloperidol_depo
+### Validated Interactive Clinical Scales — Turkish (7)
+- [CGI — Klinik Global İzlenim Ölçeği (CGI)](https://psikiyatri.io/klinik/olcekler/cgi)
+- [EDSDÖ / EPDS — Edinburgh Doğum Sonrası Depresyon Ölçeği (EDSDÖ / EPDS)](https://psikiyatri.io/klinik/olcekler/edsdo)
+- [PHQ-9 — Hasta Sağlığı Anketi-9 (PHQ-9)](https://psikiyatri.io/klinik/olcekler/phq9)
+- [GAD-7 — Yaygın Anksiyete Bozukluğu Ölçeği-7 (GAD-7)](https://psikiyatri.io/klinik/olcekler/gad7)
+- [FNBT — Fagerström Nikotin Bağımlılık Testi (FNBT)](https://psikiyatri.io/klinik/olcekler/fnbt)
+- [ASRS-v1.1 (A) — Erişkin DEHB Öz-Bildirim Ölçeği (ASRS-v1.1 — Bölüm A Tarama)](https://psikiyatri.io/klinik/olcekler/asrs)
+- [ACYÖ / ASEX — Arizona Cinsel Yaşantılar Ölçeği (ACYÖ / ASEX)](https://psikiyatri.io/klinik/olcekler/asex)
 
-## Psychodynamic Insights (20 Bilingual Essays)
-- #1 Bilinçdışı ve Buzdağı: Bizi Yöneten Görünmez Akıntılar / The Unconscious & the Iceberg: Hidden Currents Guiding Our Choices: https://psikiyatri.io/psikodinamik/makale/1 | https://psikiyatri.io/en/psychodynamic/article/1
-- #2 Çocukluk Şablonları: Yetişkin İlişkilerinde Sahnelenen Eski Oyunlar / Childhood Templates: Old Scripts Replayed in Adult Relationships: https://psikiyatri.io/psikodinamik/makale/2 | https://psikiyatri.io/en/psychodynamic/article/2
-- #3 Bölme (Splitting): İnsanları Melek ya da Şeytan Yapmak / Splitting: Seeing People as All-Good Angels or All-Bad Villains: https://psikiyatri.io/psikodinamik/makale/3 | https://psikiyatri.io/en/psychodynamic/article/3
-- #4 Yansıtma (Projeksiyon): "Bende Yok, Sende Var" / Projection: "It Is Not in Me—It Is in You": https://psikiyatri.io/psikodinamik/makale/4 | https://psikiyatri.io/en/psychodynamic/article/4
-- #5 Yansıtmalı Özdeşim: Karşı Tarafa Duyguyu Yaşatma Sanatı / Projective Identification: Inducing Our Unspoken Feeling in Someone Else: https://psikiyatri.io/psikodinamik/makale/5 | https://psikiyatri.io/en/psychodynamic/article/5
-- #6 Yer Değiştirme (Displacement): Gücünün Yettiğine Çıkışmak / Displacement: Redirecting Anger Toward a Safer Target: https://psikiyatri.io/psikodinamik/makale/6 | https://psikiyatri.io/en/psychodynamic/article/6
-- #7 Yüceltme (Sublimation): Dürtüleri Sanata ve Başarıya Dönüştürmek / Sublimation: Channeling Raw Drives Into Art, Science, and Craft: https://psikiyatri.io/psikodinamik/makale/7 | https://psikiyatri.io/en/psychodynamic/article/7
-- #8 Bastırma vs. İnkar: Görmezden Gelmenin Ağır Bedeli / Repression vs. Denial: The Cost of Looking Away from Reality: https://psikiyatri.io/psikodinamik/makale/8 | https://psikiyatri.io/en/psychodynamic/article/8
-- #9 Gölge Arketipi: Kendimizden Gizlediğimiz Karanlık Güç / The Shadow Archetype: The Unacknowledged Strengths & Impulses Inside Us: https://psikiyatri.io/psikodinamik/makale/9 | https://psikiyatri.io/en/psychodynamic/article/9
-- #10 Günlük Hayatta Aktarım: Eski Hayaletleri Yeni İnsanlara Giydirmek / Everyday Transference: Dressing New People in Old Ghosts: https://psikiyatri.io/psikodinamik/makale/10 | https://psikiyatri.io/en/psychodynamic/article/10
-- #11 İçsel Eleştirmen: Kafamızın İçindeki Acımasız Yargıç / The Inner Critic: The Relentless Judge Inside Our Thoughts: https://psikiyatri.io/psikodinamik/makale/11 | https://psikiyatri.io/en/psychodynamic/article/11
-- #12 "Yeterince İyi Ebeveyn": Kusursuzluk İllüzyonunu Yıkmak / "Good Enough" Parenting: Letting Go of the Perfection Myth: https://psikiyatri.io/psikodinamik/makale/12 | https://psikiyatri.io/en/psychodynamic/article/12
-- #13 Geçiş Nesnesi: İç Dünya ile Dış Gerçeklik Arasındaki Güvenli Köprü / Transitional Objects: Safe Bridges Between Inner World and Reality: https://psikiyatri.io/psikodinamik/makale/13 | https://psikiyatri.io/en/psychodynamic/article/13
-- #14 Sahte Kendilik vs. Gerçek Kendilik: Başkalarını Memnun Etme Maskesi / False Self vs. True Self: The Exhausting Mask of Constant Pleasing: https://psikiyatri.io/psikodinamik/makale/14 | https://psikiyatri.io/en/psychodynamic/article/14
-- #15 Yas ve Melankoli: Kaybı Bırakabilmek ile Kendini Cezalandırmak / Mourning & Melancholia: Grieving a Loss vs. Turning Anger Inward: https://psikiyatri.io/psikodinamik/makale/15 | https://psikiyatri.io/en/psychodynamic/article/15
-- #16 Karşı-Bağımlılık (Counter-dependency): Yakınlıktan Kaçış Kalkanı / Counter-Dependency: Using Hyper-Independence as Armor: https://psikiyatri.io/psikodinamik/makale/16 | https://psikiyatri.io/en/psychodynamic/article/16
-- #17 Tekrarlama Zorlantısı: Eski Yarayı Yeniden Açma Takıntısı / Repetition Compulsion: Revisiting Unfinished Emotional Pain: https://psikiyatri.io/psikodinamik/makale/17 | https://psikiyatri.io/en/psychodynamic/article/17
-- #18 Haset vs. Kıskançlık: Başkasının İyiliğini Tahrip Etme Dürtüsü / Envy vs. Jealousy: Understanding Comparison Without Shame: https://psikiyatri.io/psikodinamik/makale/18 | https://psikiyatri.io/en/psychodynamic/article/18
-- #19 Somatizasyon: Söylenemeyen Sözlerin Beden Diline Dönüşmesi / Somatization: When Unspoken Distress Speaks Through the Body: https://psikiyatri.io/psikodinamik/makale/19 | https://psikiyatri.io/en/psychodynamic/article/19
-- #20 İçgörü ve İyileşme: Otomatik Pilotu Kapatıp Seçme Özgürlüğü / Insight & Recovery: Moving from Autopilot to Conscious Choice: https://psikiyatri.io/psikodinamik/makale/20 | https://psikiyatri.io/en/psychodynamic/article/20
+### Validated Interactive Clinical Scales — English (7)
+- [CGI — Clinical Global Impression (CGI)](https://psikiyatri.io/en/clinical/scales/cgi)
+- [EDSDÖ / EPDS — Edinburgh Postnatal Depression Scale (EPDS)](https://psikiyatri.io/en/clinical/scales/edsdo)
+- [PHQ-9 — Patient Health Questionnaire-9 (PHQ-9)](https://psikiyatri.io/en/clinical/scales/phq9)
+- [GAD-7 — Generalized Anxiety Disorder-7 (GAD-7)](https://psikiyatri.io/en/clinical/scales/gad7)
+- [FNBT — Fagerström Test for Nicotine Dependence (FTND)](https://psikiyatri.io/en/clinical/scales/fnbt)
+- [ASRS-v1.1 (A) — Adult ADHD Self-Report Scale (ASRS-v1.1 Part A)](https://psikiyatri.io/en/clinical/scales/asrs)
+- [ACYÖ / ASEX — Arizona Sexual Experiences Scale (ASEX)](https://psikiyatri.io/en/clinical/scales/asex)
 
-## Psychiatry A–Z Concepts & Symptoms (176 Bilingual Pairs)
-- Mani nedir? / Mania / Manic Episode: https://psikiyatri.io/bireysel/belirtiler/mani-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-mania
-- Psikoz nedir? / Psychosis: https://psikiyatri.io/bireysel/belirtiler/psikoz-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-psychosis
-- Halüsinasyon (Varsanı) / Hallucination: https://psikiyatri.io/bireysel/belirtiler/halusinasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-hallucination
-- Hezeyan (Sanrı) / Delusion: https://psikiyatri.io/bireysel/belirtiler/hezeyan-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-delusion
-- Hipomani nedir? / Hypomania: https://psikiyatri.io/bireysel/belirtiler/hipomani-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-hypomania
-- Panik atak / Panic Attack: https://psikiyatri.io/bireysel/belirtiler/panik-atak | https://psikiyatri.io/en/everyone/symptoms/panic-attack
-- Depresyon nedir? / Major Depression: https://psikiyatri.io/bireysel/belirtiler/depresyon-nedir | https://psikiyatri.io/en/everyone/symptoms/major-depression
-- Anksiyete nedir? / Anxiety: https://psikiyatri.io/bireysel/belirtiler/anksiyete-nedir | https://psikiyatri.io/en/everyone/symptoms/anxiety
-- Uykusuzluk (İnsomni) / Insomnia: https://psikiyatri.io/bireysel/belirtiler/uykusuzluk | https://psikiyatri.io/en/everyone/symptoms/insomnia
-- Takıntı (OKB) / Obsessive-Compulsive Symptoms: https://psikiyatri.io/bireysel/belirtiler/takinti-okb | https://psikiyatri.io/en/everyone/symptoms/obsessive-compulsive-symptoms
-- Dikkat eksikliği / Inattention / ADHD Symptoms: https://psikiyatri.io/bireysel/belirtiler/dikkat-eksikligi | https://psikiyatri.io/en/everyone/symptoms/inattention
-- Sosyal fobi / Social Anxiety: https://psikiyatri.io/bireysel/belirtiler/sosyal-fobi | https://psikiyatri.io/en/everyone/symptoms/social-anxiety
-- Tükenmişlik / Burnout: https://psikiyatri.io/bireysel/belirtiler/tukenmislik | https://psikiyatri.io/en/everyone/symptoms/burnout
-- Travma (TSSB) / PTSD / Trauma Response: https://psikiyatri.io/bireysel/belirtiler/travma-tssb | https://psikiyatri.io/en/everyone/symptoms/ptsd
-- Anhedoni nedir? / Anhedonia: https://psikiyatri.io/bireysel/belirtiler/anhedoni-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-anhedonia
-- Deliryum nedir? / Delirium: https://psikiyatri.io/bireysel/belirtiler/deliryum-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-delirium
-- Katatoni nedir? / Catatonia: https://psikiyatri.io/bireysel/belirtiler/katatoni-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-catatonia
-- Dissosiyasyon / Dissociation: https://psikiyatri.io/bireysel/belirtiler/dissosiyasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-dissociation
-- Hastalık kaygısı / Illness Anxiety / Health Anxiety: https://psikiyatri.io/bireysel/belirtiler/hastalik-kaygisi | https://psikiyatri.io/en/everyone/symptoms/illness-anxiety
-- Yeme bozukluğu / Eating Disorder Symptoms: https://psikiyatri.io/bireysel/belirtiler/yeme-bozuklugu | https://psikiyatri.io/en/everyone/symptoms/eating-disorder-symptoms
-- Bağımlılık / Addiction / Substance Use Disorder: https://psikiyatri.io/bireysel/belirtiler/bagimlilik | https://psikiyatri.io/en/everyone/symptoms/addiction
-- Uzamış yas / Prolonged Grief Disorder: https://psikiyatri.io/bireysel/belirtiler/uzamis-yas | https://psikiyatri.io/en/everyone/symptoms/prolonged-grief-disorder
-- İntihar düşüncesi / Suicidal Ideation: https://psikiyatri.io/bireysel/belirtiler/intihar-dusuncesi | https://psikiyatri.io/en/everyone/symptoms/suicidal-ideation
-- Duygudurum dalgalanması / Mood Swings / Affective Instability: https://psikiyatri.io/bireysel/belirtiler/duygudurum-dalgalanmasi | https://psikiyatri.io/en/everyone/symptoms/mood-swings
-- Psikiyatri nedir? / Psychiatry (Medical Specialty): https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-psychiatry
-- Psikiyatrist nedir ve ne yapar? / Psychiatrist (Medical Doctor): https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-a-psychiatrist
-- Psikiyatrist ve psikolog farkı nedir? / Psychiatrist vs Psychologist: https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki | https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist
-- Psikiyatri neye ve hangi hastalıklara bakar? / What Conditions Does Psychiatry Treat?: https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar | https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat
-- Disfori nedir? / Dysphoria: https://psikiyatri.io/bireysel/belirtiler/disfori-nedir | https://psikiyatri.io/en/everyone/symptoms/dysphoria
-- Öfori nedir? / Euphoria: https://psikiyatri.io/bireysel/belirtiler/ofori-nedir | https://psikiyatri.io/en/everyone/symptoms/euphoria
-- Apati nedir? / Apathy: https://psikiyatri.io/bireysel/belirtiler/apati-nedir | https://psikiyatri.io/en/everyone/symptoms/apathy
-- Avolisyon nedir? / Avolition: https://psikiyatri.io/bireysel/belirtiler/avolisyon-nedir | https://psikiyatri.io/en/everyone/symptoms/avolition
-- İrritabilite nedir? / Irritability: https://psikiyatri.io/bireysel/belirtiler/irritabilite-nedir | https://psikiyatri.io/en/everyone/symptoms/irritability
-- Duygulanımda küntleşme / Blunted Affect: https://psikiyatri.io/bireysel/belirtiler/duygulanmada-kuntlesme | https://psikiyatri.io/en/everyone/symptoms/blunted-affect
-- Duygulanımda düzleşme / Flat Affect: https://psikiyatri.io/bireysel/belirtiler/duygulanmada-duzlesme | https://psikiyatri.io/en/everyone/symptoms/flat-affect
-- Duygulanımda daralma / Restricted / Constricted Affect: https://psikiyatri.io/bireysel/belirtiler/duygulanmada-daralma | https://psikiyatri.io/en/everyone/symptoms/restricted
-- Aleksitimi nedir? / Alexithymia: https://psikiyatri.io/bireysel/belirtiler/aleksitimi-nedir | https://psikiyatri.io/en/everyone/symptoms/alexithymia
-- Affektif labilite / Affective Lability: https://psikiyatri.io/bireysel/belirtiler/affektif-labilite | https://psikiyatri.io/en/everyone/symptoms/affective-lability
-- Uygunsuz duygulanım / Inappropriate / Incongruent Affect: https://psikiyatri.io/bireysel/belirtiler/uygunsuz-duygulanma | https://psikiyatri.io/en/everyone/symptoms/inappropriate
-- Ambivalans nedir? / Ambivalence: https://psikiyatri.io/bireysel/belirtiler/ambivalans-nedir | https://psikiyatri.io/en/everyone/symptoms/ambivalence
-- Emosyonel disregülasyon / Emotional Dysregulation: https://psikiyatri.io/bireysel/belirtiler/duygu-duzenleme-guclugu | https://psikiyatri.io/en/everyone/symptoms/emotional-dysregulation
-- Melankoli nedir? / Melancholia / Melancholic Features: https://psikiyatri.io/bireysel/belirtiler/melankoli-nedir | https://psikiyatri.io/en/everyone/symptoms/melancholia
-- Abuli nedir? / Abulia: https://psikiyatri.io/bireysel/belirtiler/abuli-nedir | https://psikiyatri.io/en/everyone/symptoms/abulia
-- Beklenti anksiyetesi / Anticipatory Anxiety: https://psikiyatri.io/bireysel/belirtiler/beklenti-anksiyetesi | https://psikiyatri.io/en/everyone/symptoms/anticipatory-anxiety
-- Obsesyon nedir? / Obsession: https://psikiyatri.io/bireysel/belirtiler/obsesyon-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-obsession
-- Kompulsiyon nedir? / Compulsion: https://psikiyatri.io/bireysel/belirtiler/kompulsiyon-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-compulsion
-- Ruminasyon nedir? / Rumination: https://psikiyatri.io/bireysel/belirtiler/ruminasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-rumination
-- İntruzif düşünceler / Intrusive Thoughts: https://psikiyatri.io/bireysel/belirtiler/intruzif-dusunce | https://psikiyatri.io/en/everyone/symptoms/intrusive-thoughts
-- Kaçınma davranışı / Avoidance Behavior: https://psikiyatri.io/bireysel/belirtiler/kacinma-davranisi | https://psikiyatri.io/en/everyone/symptoms/avoidance-behavior
-- Fobi nedir? / Phobia / Specific Phobia: https://psikiyatri.io/bireysel/belirtiler/fobi-nedir | https://psikiyatri.io/en/everyone/symptoms/phobia
-- Hipervijilans nedir? / Hypervigilance: https://psikiyatri.io/bireysel/belirtiler/hipervijilans-nedir | https://psikiyatri.io/en/everyone/symptoms/hypervigilance
-- Felaketleştirme / Catastrophizing: https://psikiyatri.io/bireysel/belirtiler/felaketlestirme | https://psikiyatri.io/en/everyone/symptoms/catastrophizing
-- Güvence arama davranışı / Reassurance Seeking: https://psikiyatri.io/bireysel/belirtiler/guvence-arama | https://psikiyatri.io/en/everyone/symptoms/reassurance-seeking
-- Ego-distonik düşünce / Ego-Dystonic vs Ego-Syntonic: https://psikiyatri.io/bireysel/belirtiler/ego-distonik-dusunce | https://psikiyatri.io/en/everyone/symptoms/ego-dystonic-vs-ego-syntonic
-- Agorafobi nedir? / Agoraphobia: https://psikiyatri.io/bireysel/belirtiler/agorafobi-nedir | https://psikiyatri.io/en/everyone/symptoms/agoraphobia
-- Ölüm korkusu / Fear of Dying / Panic-Related Death Anxiety: https://psikiyatri.io/bireysel/belirtiler/olum-korkusu-tanatofobi | https://psikiyatri.io/en/everyone/symptoms/fear-of-dying
-- İllüzyon (Yanılsama) / Illusion: https://psikiyatri.io/bireysel/belirtiler/illuzyon-nedir | https://psikiyatri.io/en/everyone/symptoms/illusion
-- Paranoya nedir? / Paranoia / Paranoid Ideation: https://psikiyatri.io/bireysel/belirtiler/paranoya-nedir | https://psikiyatri.io/en/everyone/symptoms/paranoia
-- Referans düşünceleri / Ideas / Delusions of Reference: https://psikiyatri.io/bireysel/belirtiler/referans-dusunceleri | https://psikiyatri.io/en/everyone/symptoms/ideas
-- Büyüklük sanrısı / Grandiose Delusion: https://psikiyatri.io/bireysel/belirtiler/buyukluk-sanrisi | https://psikiyatri.io/en/everyone/symptoms/grandiose-delusion
-- Perseküsyon sanrısı / Persecutory Delusion: https://psikiyatri.io/bireysel/belirtiler/persekusyon-sanrisi | https://psikiyatri.io/en/everyone/symptoms/persecutory-delusion
-- Düşünce okunması / Thought Reading (Passivity Phenomenon): https://psikiyatri.io/bireysel/belirtiler/dusunce-okunmasi | https://psikiyatri.io/en/everyone/symptoms/thought-reading
-- Düşünce sokulması / Thought Insertion: https://psikiyatri.io/bireysel/belirtiler/dusunce-sokulmasi | https://psikiyatri.io/en/everyone/symptoms/thought-insertion
-- Düşünce çekilmesi / Thought Withdrawal: https://psikiyatri.io/bireysel/belirtiler/dusunce-cekilmesi | https://psikiyatri.io/en/everyone/symptoms/thought-withdrawal
-- Düşünce yayınlanması / Thought Broadcasting: https://psikiyatri.io/bireysel/belirtiler/dusunce-yayinlanmasi | https://psikiyatri.io/en/everyone/symptoms/thought-broadcasting
-- Somatik sanrı / Somatic Delusion: https://psikiyatri.io/bireysel/belirtiler/somatik-sanri | https://psikiyatri.io/en/everyone/symptoms/somatic-delusion
-- Psödohalüsinasyon / Pseudohallucination: https://psikiyatri.io/bireysel/belirtiler/psedohalusinasyon | https://psikiyatri.io/en/everyone/symptoms/pseudohallucination
-- İçgörü kaybı / Lack of Insight / Impaired Insight: https://psikiyatri.io/bireysel/belirtiler/icgoru-kaybi | https://psikiyatri.io/en/everyone/symptoms/lack-of-insight
-- Depersonalizasyon / Depersonalization: https://psikiyatri.io/bireysel/belirtiler/depersonalizasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-depersonalization
-- Derealizasyon / Derealization: https://psikiyatri.io/bireysel/belirtiler/derealizasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-derealization
-- Dissosiyatif amnezi / Dissociative Amnesia: https://psikiyatri.io/bireysel/belirtiler/dissosiyatif-amnezi | https://psikiyatri.io/en/everyone/symptoms/dissociative-amnesia
-- Dissosiyatif füg / Dissociative Fugue: https://psikiyatri.io/bireysel/belirtiler/dissosiyatif-fug | https://psikiyatri.io/en/everyone/symptoms/dissociative-fugue
-- Kimlik karmaşası / Identity Confusion / Alteration: https://psikiyatri.io/bireysel/belirtiler/kimlik-karmasasi | https://psikiyatri.io/en/everyone/symptoms/identity-confusion
-- Flashback nedir? / Flashback: https://psikiyatri.io/bireysel/belirtiler/flashback-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-flashback
-- Emosyonel uyuşma / Emotional Numbing: https://psikiyatri.io/bireysel/belirtiler/emosyonel-uyusma | https://psikiyatri.io/en/everyone/symptoms/emotional-numbing
-- Otoskopik fenomenler / Autoscopy / Out-of-Body Experience: https://psikiyatri.io/bireysel/belirtiler/otoskopik-fenomen | https://psikiyatri.io/en/everyone/symptoms/autoscopy
-- Déjà vu / Déjà Vu: https://psikiyatri.io/bireysel/belirtiler/deja-vu-psikiyatri | https://psikiyatri.io/en/everyone/symptoms/d-j-vu
-- Jamais vu nedir? / Jamais Vu: https://psikiyatri.io/bireysel/belirtiler/jamais-vu-nedir | https://psikiyatri.io/en/everyone/symptoms/jamais-vu
-- Fikir uçuşması / Flight of Ideas: https://psikiyatri.io/bireysel/belirtiler/fikir-ucusmasi | https://psikiyatri.io/en/everyone/symptoms/flight-of-ideas
-- Çağrışım gevşekliği / Loosening of Associations / Derailment: https://psikiyatri.io/bireysel/belirtiler/cagrisim-gevsekligi | https://psikiyatri.io/en/everyone/symptoms/loosening-of-associations
-- Düşünce blokajı / Thought Blocking: https://psikiyatri.io/bireysel/belirtiler/dusunce-blokaji | https://psikiyatri.io/en/everyone/symptoms/thought-blocking
-- Perseverasyon nedir? / Perseveration: https://psikiyatri.io/bireysel/belirtiler/perseverasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/perseveration
-- Neolojizm nedir? / Neologism: https://psikiyatri.io/bireysel/belirtiler/neolojizm-nedir | https://psikiyatri.io/en/everyone/symptoms/neologism
-- Tangansiyalite / Tangentiality: https://psikiyatri.io/bireysel/belirtiler/tangansiyalite-nedir | https://psikiyatri.io/en/everyone/symptoms/tangentiality
-- Çevresellik (Ayrıntıcılık) / Circumstantiality: https://psikiyatri.io/bireysel/belirtiler/cevresellik-nedir | https://psikiyatri.io/en/everyone/symptoms/circumstantiality
-- Dezorganize konuşma / Disorganized Speech / Incoherence: https://psikiyatri.io/bireysel/belirtiler/dezorganize-konusma | https://psikiyatri.io/en/everyone/symptoms/disorganized-speech
-- Logore nedir? / Logorrhea / Verbosity: https://psikiyatri.io/bireysel/belirtiler/logore-nedir | https://psikiyatri.io/en/everyone/symptoms/logorrhea
-- Basınçlı konuşma / Pressured Speech: https://psikiyatri.io/bireysel/belirtiler/basincli-konusma | https://psikiyatri.io/en/everyone/symptoms/pressured-speech
-- Aloji nedir? / Alogia (Poverty of Speech): https://psikiyatri.io/bireysel/belirtiler/aloji-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-alogia
-- Mutizm nedir? / Mutism: https://psikiyatri.io/bireysel/belirtiler/mutizm-nedir | https://psikiyatri.io/en/everyone/symptoms/mutism
-- Ekolali nedir? / Echolalia: https://psikiyatri.io/bireysel/belirtiler/ekolali-nedir | https://psikiyatri.io/en/everyone/symptoms/echolalia
-- Bradipsişi / Bradyphrenia / Retardation of Thought: https://psikiyatri.io/bireysel/belirtiler/bradipsisi-nedir | https://psikiyatri.io/en/everyone/symptoms/bradyphrenia
-- Takipsişi / Racing Thoughts / Tachypsychia: https://psikiyatri.io/bireysel/belirtiler/takipsisi-nedir | https://psikiyatri.io/en/everyone/symptoms/racing-thoughts
-- Psikomotor ajitasyon / Psychomotor Agitation: https://psikiyatri.io/bireysel/belirtiler/ajitasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/psychomotor-agitation
-- Psikomotor retardasyon / Psychomotor Retardation: https://psikiyatri.io/bireysel/belirtiler/psikomotor-retardasyon | https://psikiyatri.io/en/everyone/symptoms/psychomotor-retardation
-- Stupor nedir? / Stupor (Psychomotor / Catatonic): https://psikiyatri.io/bireysel/belirtiler/stupor-nedir | https://psikiyatri.io/en/everyone/symptoms/stupor
-- Akatizi nedir? / Akathisia: https://psikiyatri.io/bireysel/belirtiler/akatizi-nedir | https://psikiyatri.io/en/everyone/symptoms/what-is-akathisia
-- Akut distoni / Acute Dystonia: https://psikiyatri.io/bireysel/belirtiler/akut-distoni | https://psikiyatri.io/en/everyone/symptoms/acute-dystonia
-- Diskinezi nedir? / Dyskinesia: https://psikiyatri.io/bireysel/belirtiler/diskinezi-nedir | https://psikiyatri.io/en/everyone/symptoms/dyskinesia
-- Tardif diskinezi / Tardive Dyskinesia (TD): https://psikiyatri.io/bireysel/belirtiler/tardif-diskinezi | https://psikiyatri.io/en/everyone/symptoms/tardive-dyskinesia
-- İlaç parkinsonizmi / Drug-Induced Parkinsonism: https://psikiyatri.io/bireysel/belirtiler/ilac-parkinsonizmi | https://psikiyatri.io/en/everyone/symptoms/drug-induced-parkinsonism
-- Tremor (Titreme) / Tremor (Anxiety / Drug-Induced): https://psikiyatri.io/bireysel/belirtiler/tremor-psikiyatri | https://psikiyatri.io/en/everyone/symptoms/tremor
-- Ekopraksi nedir? / Echopraxia: https://psikiyatri.io/bireysel/belirtiler/ekopraksi-nedir | https://psikiyatri.io/en/everyone/symptoms/echopraxia
-- Negativizm nedir? / Negativism (Catatonic): https://psikiyatri.io/bireysel/belirtiler/negativizm-nedir | https://psikiyatri.io/en/everyone/symptoms/negativism
-- Stereotipi nedir? / Stereotypy: https://psikiyatri.io/bireysel/belirtiler/stereotipi-nedir | https://psikiyatri.io/en/everyone/symptoms/stereotypy
-- Balmumu esnekliği / Waxy Flexibility: https://psikiyatri.io/bireysel/belirtiler/balmumu-esnekligi | https://psikiyatri.io/en/everyone/symptoms/waxy-flexibility
-- Katalepsi ve postür alma / Catalepsy / Posturing: https://psikiyatri.io/bireysel/belirtiler/katalepsi-posturing | https://psikiyatri.io/en/everyone/symptoms/catalepsy
-- Aşırı uyuma (Hipersomni) / Hypersomnia / Hypersomnolence: https://psikiyatri.io/bireysel/belirtiler/hipersomni-nedir | https://psikiyatri.io/en/everyone/symptoms/hypersomnia
-- Uyku ihtiyacında azalma / Decreased Need for Sleep: https://psikiyatri.io/bireysel/belirtiler/uyku-ihtiyacinda-azalma | https://psikiyatri.io/en/everyone/symptoms/decreased-need-for-sleep
-- Uyku paralizisi (Karabasan) / Sleep Paralysis: https://psikiyatri.io/bireysel/belirtiler/uyku-paralizisi | https://psikiyatri.io/en/everyone/symptoms/sleep-paralysis
-- Hipnagojik varsanılar / Hypnagogic & Hypnopompic Hallucinations: https://psikiyatri.io/bireysel/belirtiler/hipnagojik-varsani | https://psikiyatri.io/en/everyone/symptoms/hypnagogic-hypnopompic-hallucinations
-- Sirkadiyen ritim bozulması / Circadian Rhythm Disruption: https://psikiyatri.io/bireysel/belirtiler/sirkadiyen-ritim-bozuklugu | https://psikiyatri.io/en/everyone/symptoms/circadian-rhythm-disruption
-- Parasomniler (Uyurgezerlik vb.) / Parasomnias: https://psikiyatri.io/bireysel/belirtiler/parasomni-nedir | https://psikiyatri.io/en/everyone/symptoms/parasomnias
-- Zihinsel yorgunluk / Mental Fatigue / Exhaustion: https://psikiyatri.io/bireysel/belirtiler/mental-yorgunluk | https://psikiyatri.io/en/everyone/symptoms/mental-fatigue
-- Cinsel istekte azalma / Decreased Libido / Sexual Dysfunction: https://psikiyatri.io/bireysel/belirtiler/libido-azalmasi | https://psikiyatri.io/en/everyone/symptoms/decreased-libido
-- İştah ve kilo değişimleri / Appetite & Weight Changes in Psychiatry: https://psikiyatri.io/bireysel/belirtiler/istah-kilo-degisimi | https://psikiyatri.io/en/everyone/symptoms/appetite-weight-changes-in-psychiatry
-- Konfabulasyon (Masallama) / Confabulation: https://psikiyatri.io/bireysel/belirtiler/konfabulasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/confabulation
-- Beyin sisi (Brain fog) / Brain Fog: https://psikiyatri.io/bireysel/belirtiler/beyin-sisi | https://psikiyatri.io/en/everyone/symptoms/brain-fog
-- Yürütücü işlev bozukluğu / Executive Dysfunction: https://psikiyatri.io/bireysel/belirtiler/yurutucu-islev-bozuklugu | https://psikiyatri.io/en/everyone/symptoms/executive-dysfunction
-- Çalışma belleği eksikliği / Working Memory Deficit: https://psikiyatri.io/bireysel/belirtiler/calisma-bellegi-sorunu | https://psikiyatri.io/en/everyone/symptoms/working-memory-deficit
-- Amnezi türleri / Anterograde & Retrograde Amnesia: https://psikiyatri.io/bireysel/belirtiler/amnezi-turleri | https://psikiyatri.io/en/everyone/symptoms/anterograde-retrograde-amnesia
-- Apraksi ve agnozi / Apraxia & Agnosia: https://psikiyatri.io/bireysel/belirtiler/apraksi-ve-agnozi | https://psikiyatri.io/en/everyone/symptoms/apraxia-agnosia
-- Konsantrasyon bozukluğu / Impaired Concentration / Distractibility: https://psikiyatri.io/bireysel/belirtiler/dikkat-daginikligi | https://psikiyatri.io/en/everyone/symptoms/impaired-concentration
-- Bölme (Splitting) / Splitting (Black-and-White Thinking): https://psikiyatri.io/bireysel/belirtiler/bolme-splitting | https://psikiyatri.io/en/everyone/symptoms/splitting
-- İdealizasyon nedir? / Idealization: https://psikiyatri.io/bireysel/belirtiler/idealizasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/idealization
-- Değersizleştirme / Devaluation: https://psikiyatri.io/bireysel/belirtiler/degersizlestirme | https://psikiyatri.io/en/everyone/symptoms/devaluation
-- Gaslighting nedir? / Gaslighting: https://psikiyatri.io/bireysel/belirtiler/gaslighting-nedir | https://psikiyatri.io/en/everyone/symptoms/gaslighting
-- Reddedilme duyarlılığı / Rejection Sensitivity / Rejection Sensitive Dysphoria: https://psikiyatri.io/bireysel/belirtiler/reddedilme-duyarliligi | https://psikiyatri.io/en/everyone/symptoms/rejection-sensitivity
-- Terk edilme korkusu / Fear of Abandonment: https://psikiyatri.io/bireysel/belirtiler/terk-edilme-korkusu | https://psikiyatri.io/en/everyone/symptoms/fear-of-abandonment
-- Dürtüsellik nedir? / Impulsivity: https://psikiyatri.io/bireysel/belirtiler/durtusellik-nedir | https://psikiyatri.io/en/everyone/symptoms/impulsivity
-- Kompulsivite nedir? / Compulsivity: https://psikiyatri.io/bireysel/belirtiler/kompulsivite-nedir | https://psikiyatri.io/en/everyone/symptoms/compulsivity
-- Projeksiyon (Yansıtma) / Projection: https://psikiyatri.io/bireysel/belirtiler/projeksiyon-yansitma | https://psikiyatri.io/en/everyone/symptoms/projection
-- Yansıtmalı özdeşim / Projective Identification: https://psikiyatri.io/bireysel/belirtiler/projektif-identifikasyon | https://psikiyatri.io/en/everyone/symptoms/projective-identification
-- Aktarım (Transferans) / Transference: https://psikiyatri.io/bireysel/belirtiler/aktarim-transferans | https://psikiyatri.io/en/everyone/symptoms/transference
-- Karşı aktarım / Countertransference: https://psikiyatri.io/bireysel/belirtiler/karsi-aktarim | https://psikiyatri.io/en/everyone/symptoms/countertransference
-- Mentalizasyon / Mentalization: https://psikiyatri.io/bireysel/belirtiler/mentalizasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/mentalization
-- Bağlanma biçimleri / Attachment Styles: https://psikiyatri.io/bireysel/belirtiler/baglanma-bicimleri | https://psikiyatri.io/en/everyone/symptoms/attachment-styles
-- Savunma mekanizmaları / Defense Mechanisms: https://psikiyatri.io/bireysel/belirtiler/savunma-mekanizmalari | https://psikiyatri.io/en/everyone/symptoms/defense-mechanisms
-- Bilinçdışı çatışma / Unconscious Conflict / Repetition Compulsion: https://psikiyatri.io/bireysel/belirtiler/bilincdisi-catisma | https://psikiyatri.io/en/everyone/symptoms/unconscious-conflict
-- Anosognozi nedir? / Anosognosia: https://psikiyatri.io/bireysel/belirtiler/anosognozi-nedir | https://psikiyatri.io/en/everyone/symptoms/anosognosia
-- Apati ve depresyon farkı / Apathy vs Depression Differentiation: https://psikiyatri.io/bireysel/belirtiler/apati-vs-depresyon | https://psikiyatri.io/en/everyone/symptoms/apathy-vs-depression-differentiation
-- Tıbbi / ikincil psikiyatri / Secondary / Medical Psychiatric Syndromes: https://psikiyatri.io/bireysel/belirtiler/organik-beyin-sendromu | https://psikiyatri.io/en/everyone/symptoms/secondary
-- Otoimmün ensefalit psikozu / Autoimmune Encephalitis (e.g., Anti-NMDAR): https://psikiyatri.io/bireysel/belirtiler/otoimmun-ensefalit-psikoz | https://psikiyatri.io/en/everyone/symptoms/autoimmune-encephalitis
-- Demans BPSD (Davranışsal) / Behavioral and Psychological Symptoms of Dementia: https://psikiyatri.io/bireysel/belirtiler/demans-davranissal-belirti | https://psikiyatri.io/en/everyone/symptoms/behavioral-and-psychological-symptoms-of-dementia
-- Capgras sendromu / Capgras Delusion / Syndrome: https://psikiyatri.io/bireysel/belirtiler/capgras-sendromu | https://psikiyatri.io/en/everyone/symptoms/capgras-delusion
-- Fregoli sendromu / Fregoli Delusion: https://psikiyatri.io/bireysel/belirtiler/fregoli-sendromu | https://psikiyatri.io/en/everyone/symptoms/fregoli-delusion
-- Cotard sendromu / Cotard's Syndrome / Nihilistic Delusion: https://psikiyatri.io/bireysel/belirtiler/cotard-sendromu | https://psikiyatri.io/en/everyone/symptoms/cotards-syndrome
-- Othello sendromu / Othello Syndrome / Delusional Jealousy: https://psikiyatri.io/bireysel/belirtiler/othello-sendromu | https://psikiyatri.io/en/everyone/symptoms/othello-syndrome
-- Erotomani (de Clérambault) / Erotomania / de Clérambault Syndrome: https://psikiyatri.io/bireysel/belirtiler/erotomani-clerambault | https://psikiyatri.io/en/everyone/symptoms/erotomania
-- Folie à deux (Paylaşılmış sanrı) / Shared Delusional / Psychotic Disorder: https://psikiyatri.io/bireysel/belirtiler/folie-a-deux | https://psikiyatri.io/en/everyone/symptoms/shared-delusional
-- Ekbom sendromu (Parazitoz) / Delusional Parasitosis (Ekbom Syndrome): https://psikiyatri.io/bireysel/belirtiler/ekbom-sendromu | https://psikiyatri.io/en/everyone/symptoms/delusional-parasitosis
-- Ganser sendromu / Ganser Syndrome: https://psikiyatri.io/bireysel/belirtiler/ganser-sendromu | https://psikiyatri.io/en/everyone/symptoms/ganser-syndrome
-- Alice Harikalar Diyarında Sendromu / Alice in Wonderland Syndrome (AIWS): https://psikiyatri.io/bireysel/belirtiler/alice-harikalar-diyarinda-sendromu | https://psikiyatri.io/en/everyone/symptoms/alice-in-wonderland-syndrome
-- Prosopagnozi (Yüz körlüğü) / Prosopagnosia: https://psikiyatri.io/bireysel/belirtiler/prosopagnozi-nedir | https://psikiyatri.io/en/everyone/symptoms/prosopagnosia
-- Alien Hand Sendromu / Alien Hand Syndrome: https://psikiyatri.io/bireysel/belirtiler/alien-hand-sendromu | https://psikiyatri.io/en/everyone/symptoms/alien-hand-syndrome
-- Çifte muhasebe (Double bookkeeping) / Double Bookkeeping: https://psikiyatri.io/bireysel/belirtiler/double-bookkeeping | https://psikiyatri.io/en/everyone/symptoms/double-bookkeeping
-- SSRI nedir? / Selective Serotonin Reuptake Inhibitor: https://psikiyatri.io/bireysel/belirtiler/ssri-nedir | https://psikiyatri.io/en/everyone/symptoms/selective-serotonin-reuptake-inhibitor
-- SNRI nedir? / Serotonin-Norepinephrine Reuptake Inhibitor: https://psikiyatri.io/bireysel/belirtiler/snri-nedir | https://psikiyatri.io/en/everyone/symptoms/serotonin-norepinephrine-reuptake-inhibitor
-- Antipsikotik nedir? / Antipsychotic Medications: https://psikiyatri.io/bireysel/belirtiler/antipsikotik-nedir | https://psikiyatri.io/en/everyone/symptoms/antipsychotic-medications
-- Duygudurum düzenleyici / Mood Stabilizer: https://psikiyatri.io/bireysel/belirtiler/duygudurum-duzenleyici | https://psikiyatri.io/en/everyone/symptoms/mood-stabilizer
-- Augmentasyon (Güçlendirme) / Augmentation Therapy: https://psikiyatri.io/bireysel/belirtiler/augmentasyon-nedir | https://psikiyatri.io/en/everyone/symptoms/augmentation-therapy
-- Remisyon ve yanıt / Response, Remission & Recovery: https://psikiyatri.io/bireysel/belirtiler/remisyon-nedir | https://psikiyatri.io/en/everyone/symptoms/response-remission-recovery
-- Relaps ve rekürrens / Relapse vs Recurrence: https://psikiyatri.io/bireysel/belirtiler/relaps-vs-rekurrens | https://psikiyatri.io/en/everyone/symptoms/relapse-vs-recurrence
-- Tedavi direnci / Treatment-Resistant Depression / Schizophrenia: https://psikiyatri.io/bireysel/belirtiler/tedavi-direnci | https://psikiyatri.io/en/everyone/symptoms/treatment-resistant-depression
-- Tolerans vs bağımlılık / Tolerance, Physical Dependence vs Addiction: https://psikiyatri.io/bireysel/belirtiler/tolerans-vs-bagimlilik | https://psikiyatri.io/en/everyone/symptoms/tolerance-physical-dependence-vs-addiction
-- İlaç kesilme sendromu / Antidepressant Discontinuation Syndrome: https://psikiyatri.io/bireysel/belirtiler/kesilme-sendromu | https://psikiyatri.io/en/everyone/symptoms/antidepressant-discontinuation-syndrome
-- Serotonin sendromu (Acil) / Serotonin Syndrome / Toxicity: https://psikiyatri.io/bireysel/belirtiler/serotonin-sendromu | https://psikiyatri.io/en/everyone/symptoms/serotonin-syndrome
-- Nöroleptik Malign Sendrom / Neuroleptic Malignant Syndrome (NMS): https://psikiyatri.io/bireysel/belirtiler/noroleptik-malign-sendrom | https://psikiyatri.io/en/everyone/symptoms/neuroleptic-malignant-syndrome
-- QTc uzaması / Drug-Induced QTc Prolongation: https://psikiyatri.io/bireysel/belirtiler/qtc-uzamasi-psikiyatri | https://psikiyatri.io/en/everyone/symptoms/drug-induced-qtc-prolongation
-- BDT nedir? / Cognitive Behavioral Therapy (CBT): https://psikiyatri.io/bireysel/belirtiler/bdt-nedir | https://psikiyatri.io/en/everyone/symptoms/cognitive-behavioral-therapy
-- EMDR nedir? / Eye Movement Desensitization and Reprocessing: https://psikiyatri.io/bireysel/belirtiler/emdr-nedir | https://psikiyatri.io/en/everyone/symptoms/eye-movement-desensitization-and-reprocessing
-- ERP terapisi (OKB) / Exposure and Response Prevention (ERP): https://psikiyatri.io/bireysel/belirtiler/erp-terapisi | https://psikiyatri.io/en/everyone/symptoms/exposure-and-response-prevention
-- DBT (Diyalektik Terapi) / Dialectical Behavior Therapy (DBT): https://psikiyatri.io/bireysel/belirtiler/dbt-nedir | https://psikiyatri.io/en/everyone/symptoms/dialectical-behavior-therapy
-- Şema terapi / Schema Therapy: https://psikiyatri.io/bireysel/belirtiler/sema-terapi | https://psikiyatri.io/en/everyone/symptoms/schema-therapy
-- EKT (Elektrokonvülsif tedavi) / Electroconvulsive Therapy (ECT): https://psikiyatri.io/bireysel/belirtiler/ekt-nedir | https://psikiyatri.io/en/everyone/symptoms/electroconvulsive-therapy
-- TMS (Manyetik uyarım) / Transcranial Magnetic Stimulation (rTMS): https://psikiyatri.io/bireysel/belirtiler/tms-nedir | https://psikiyatri.io/en/everyone/symptoms/transcranial-magnetic-stimulation
+### Experimental 3D Neurobiology & Psychopharmacology Labs — Turkish (10)
+- [Deneysel 3D: 3D Drug Interactions](https://psikiyatri.io/deneysel/ilac-etkilesimi)
+- [Deneysel 3D: 3D Synapse & Receptors](https://psikiyatri.io/deneysel/sinaps)
+- [Deneysel 3D: 3D Pharmacokinetics](https://psikiyatri.io/deneysel/farmakokinetik)
+- [Deneysel 3D: 3D Brain Circuits](https://psikiyatri.io/deneysel/beyin-devreleri)
+- [Deneysel 3D: 3D Sleep Architecture](https://psikiyatri.io/deneysel/uyku-mimarisi)
+- [Deneysel 3D: 3D HPA Axis & Stress](https://psikiyatri.io/deneysel/hpa-stres)
+- [Deneysel 3D: 3D Autonomic & Vagus](https://psikiyatri.io/deneysel/otonom-vagus)
+- [Deneysel 3D: 3D rTMS / tDCS / ECT](https://psikiyatri.io/deneysel/noromodulasyon)
+- [Deneysel 3D: 3D Mind & Diagnostic Map](https://psikiyatri.io/deneysel/zihin-haritasi)
+- [Deneysel 3D: 3D Ego Defenses](https://psikiyatri.io/deneysel/savunma-mekanizmalari)
+
+### Experimental 3D Neurobiology & Psychopharmacology Labs — English (10)
+- [Experimental 3D: 3D Drug Interactions](https://psikiyatri.io/en/experimental/drug-interactions)
+- [Experimental 3D: 3D Synapse & Receptors](https://psikiyatri.io/en/experimental/synapse)
+- [Experimental 3D: 3D Pharmacokinetics](https://psikiyatri.io/en/experimental/pharmacokinetics)
+- [Experimental 3D: 3D Brain Circuits](https://psikiyatri.io/en/experimental/brain-circuits)
+- [Experimental 3D: 3D Sleep Architecture](https://psikiyatri.io/en/experimental/sleep-architecture)
+- [Experimental 3D: 3D HPA Axis & Stress](https://psikiyatri.io/en/experimental/hpa-stress)
+- [Experimental 3D: 3D Autonomic & Vagus](https://psikiyatri.io/en/experimental/autonomic-vagus)
+- [Experimental 3D: 3D rTMS / tDCS / ECT](https://psikiyatri.io/en/experimental/neuromodulation)
+- [Experimental 3D: 3D Mind & Diagnostic Map](https://psikiyatri.io/en/experimental/mind-map)
+- [Experimental 3D: 3D Ego Defenses](https://psikiyatri.io/en/experimental/defense-mechanisms)
+
+### Clinical Disorder Guides — Turkish (76)
+- [Major Depresif Bozukluk (MDB) (296.xx (F32/F33) / 6A70 / 6A71)](https://psikiyatri.io/klinik/tanilar/mdd)
+- [Bipolar I ve II Bozukluk (296.4x - 296.89 (F31) / 6A60 / 6A61)](https://psikiyatri.io/klinik/tanilar/bipolar)
+- [Şizofreni ve Psikotik Bozukluklar (295.90 (F20.9) / 6A20)](https://psikiyatri.io/klinik/tanilar/schizophrenia)
+- [Yaygın Anksiyete Bozukluğu (YAB) (300.02 (F41.1) / 6B00)](https://psikiyatri.io/klinik/tanilar/gad)
+- [Panik Bozukluk ve Agorafobi (300.01 (F41.0) / 300.22 (F40.00) / 6B01 / 6B02)](https://psikiyatri.io/klinik/tanilar/panic)
+- [Obsesif Kompulsif Bozukluk (OKB) (300.3 (F42) / 6B20)](https://psikiyatri.io/klinik/tanilar/ocd)
+- [Travma Sonrası Stres Bozukluğu (TSSB) (309.81 (F43.10) / 6B40)](https://psikiyatri.io/klinik/tanilar/ptsd)
+- [Erişkin Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB) (314.0x (F90.x) / 6A05)](https://psikiyatri.io/klinik/tanilar/adhd)
+- [Sınırda (Borderline) Kişilik Bozukluğu (301.83 (F60.3) / 6D10 / Kişilik Güçlüğü)](https://psikiyatri.io/klinik/tanilar/borderline)
+- [Deliryum (Akut Konfüzyonel Durum) (293.0 (F05) / 6D70)](https://psikiyatri.io/klinik/tanilar/delirium)
+- [Bipolar II Bozukluk (Hipomani + Depresyon) (296.89 (F31.81) / 6A61)](https://psikiyatri.io/klinik/tanilar/bipolar2)
+- [Şizoaffektif Bozukluk (295.70 (F25.0 / F25.1) / 6A21)](https://psikiyatri.io/klinik/tanilar/schizoaffective)
+- [Sanrılı (Hezeyanlı) Bozukluk (297.1 (F22) / 6A24)](https://psikiyatri.io/klinik/tanilar/delusional)
+- [İnatçı Depresif Bozukluk (Distimi) (300.4 (F34.1) / 6A72)](https://psikiyatri.io/klinik/tanilar/pdd)
+- [Sosyal Anksiyete Bozukluğu (Sosyal Fobi) (300.23 (F40.10) / 6B04)](https://psikiyatri.io/klinik/tanilar/social_anxiety)
+- [Agorafobi (300.22 (F40.00) / 6B02)](https://psikiyatri.io/klinik/tanilar/agoraphobia)
+- [Antisosyal Kişilik Bozukluğu (ASPD) (301.7 (F60.2) / 6D10 / 6D11)](https://psikiyatri.io/klinik/tanilar/antisocial)
+- [Anoreksiya Nervoza (AN) (307.1 (F50.01 / F50.02) / 6B80)](https://psikiyatri.io/klinik/tanilar/anorexia)
+- [Bulimiya Nervoza (BN) (307.51 (F50.2) / 6B81)](https://psikiyatri.io/klinik/tanilar/bulimia)
+- [Somatik Belirti Bozukluğu (SSD) (300.82 (F45.1) / 6C20)](https://psikiyatri.io/klinik/tanilar/somatic)
+- [Alkol Kullanım Bozukluğu (AUD) (303.90 / 305.00 (F10.xx) / 6C40)](https://psikiyatri.io/klinik/tanilar/alcohol_use)
+- [İnsomni (Uykusuzluk) Bozukluğu (307.42 (F51.01) / 7A00)](https://psikiyatri.io/klinik/tanilar/insomnia)
+- [Siklotimik Bozukluk (Siklotimi) (301.13 (F34.0) / 6A62)](https://psikiyatri.io/klinik/tanilar/cyclothymia)
+- [Adet Öncesi Disforik Bozukluk (PMDB) (625.4 (N94.3) / GA34.41)](https://psikiyatri.io/klinik/tanilar/pmdd)
+- [Kısa Psikotik Bozukluk (298.8 (F23) / 6A23 (Akut ve Geçici Psikotik Bozukluk))](https://psikiyatri.io/klinik/tanilar/brief_psychotic)
+- [Şizofreniform Bozukluk (295.40 (F20.81) / 6A20 (Şizofreni spektrumu içinde süreye göre ayrışır))](https://psikiyatri.io/klinik/tanilar/schizophreniform)
+- [Madde / İlaç İlişkili Psikotik Bozukluk (292.9 / 291.9 (F1x.5) / 6C4x.6)](https://psikiyatri.io/klinik/tanilar/substance_psychosis)
+- [Özgül Fobi (300.29 (F40.2xx) / 6B03)](https://psikiyatri.io/klinik/tanilar/specific_phobia)
+- [Ayrılma Anksiyetesi Bozukluğu (309.21 (F93.0) / 6B05)](https://psikiyatri.io/klinik/tanilar/separation_anxiety)
+- [Selektif Mutizm (Seçici Konuşmazlık) (313.23 (F94.0) / 6B06)](https://psikiyatri.io/klinik/tanilar/selective_mutism)
+- [Trikotillomani (Saç Yolma Bozukluğu) (312.39 (F63.3) / 6B25.0)](https://psikiyatri.io/klinik/tanilar/trichotillomania)
+- [Ekskoriyasyon (Deri Yolma) Bozukluğu (698.4 (L98.1) / 6B25.1)](https://psikiyatri.io/klinik/tanilar/excoriation)
+- [Biriktirme (İstifleme) Bozukluğu (300.3 (F42.3) / 6B24)](https://psikiyatri.io/klinik/tanilar/hoarding)
+- [Beden Dismorfik Bozukluğu (BDB) (300.7 (F45.22) / 6B21)](https://psikiyatri.io/klinik/tanilar/bdd)
+- [Akut Stres Bozukluğu (ASB) (308.3 (F43.0) / QE84 (Akut Stres Tepkisi — hastalık değil faktör olarak sınıflanır))](https://psikiyatri.io/klinik/tanilar/acute_stress)
+- [Kompleks Travma Sonrası Stres Bozukluğu (K-TSSB) (DSM-5-TR’de bağımsız kod yoktur (TSSB altında ele alınır) / 6B41)](https://psikiyatri.io/klinik/tanilar/complex_ptsd)
+- [Uyum Bozukluğu (309.xx (F43.2x) / 6B43)](https://psikiyatri.io/klinik/tanilar/adjustment_disorder)
+- [Uzamış Yas Bozukluğu (F43.8 / 6B42)](https://psikiyatri.io/klinik/tanilar/prolonged_grief)
+- [Dissosiyatif Kimlik Bozukluğu (DKB) (300.14 (F44.81) / 6B64)](https://psikiyatri.io/klinik/tanilar/did)
+- [Dissosiyatif Amnezi (300.12 (F44.0) / Füg: 300.13 (F44.1) / 6B61)](https://psikiyatri.io/klinik/tanilar/dissociative_amnesia)
+- [Depersonalizasyon / Derealizasyon Bozukluğu (300.6 (F48.1) / 6B66)](https://psikiyatri.io/klinik/tanilar/dpdr)
+- [Narsisistik Kişilik Bozukluğu (NKB) (301.81 (F60.81) / 6D10 (Kişilik Bozukluğu — dissocial/anankastic/narcissistic trait specifiers))](https://psikiyatri.io/klinik/tanilar/narcissistic_pd)
+- [Paranoid Kişilik Bozukluğu (301.0 (F60.0) / 6D10)](https://psikiyatri.io/klinik/tanilar/paranoid_pd)
+- [Şizoid Kişilik Bozukluğu (301.20 (F60.1) / 6D10 (Detachment trait))](https://psikiyatri.io/klinik/tanilar/schizoid_pd)
+- [Şizotipal Kişilik Bozukluğu (301.22 (F21) / 6A22 (ICD-11’de Şizofreni Spektrumu altında!))](https://psikiyatri.io/klinik/tanilar/schizotypal_pd)
+- [Histriyonik Kişilik Bozukluğu (301.50 (F60.4) / 6D10)](https://psikiyatri.io/klinik/tanilar/histrionic_pd)
+- [Kaçıngan (Çekingen) Kişilik Bozukluğu (301.82 (F60.6) / 6D10)](https://psikiyatri.io/klinik/tanilar/avoidant_pd)
+- [Bağımlı Kişilik Bozukluğu (301.6 (F60.7) / 6D10)](https://psikiyatri.io/klinik/tanilar/dependent_pd)
+- [Obsesif Kompulsif Kişilik Bozukluğu (OKKB) (301.4 (F60.5) / 6D10 + Anankastic trait (6D11.4))](https://psikiyatri.io/klinik/tanilar/ocpd)
+- [Tıkınırcasına Yeme Bozukluğu (TYB) (307.51 (F50.81) / 6B82)](https://psikiyatri.io/klinik/tanilar/binge_eating)
+- [Kaçıngan / Kısıtlı Besin Alımı Bozukluğu (ARFID) (307.59 (F50.82) / 6B83)](https://psikiyatri.io/klinik/tanilar/arfid)
+- [Pika (307.52 (F98.3 çocuk / F50.8 diğer) / 6B84)](https://psikiyatri.io/klinik/tanilar/pica)
+- [Ruminasyon (Geri Çıkarma) Bozukluğu (307.53 (F98.21) / 6B85)](https://psikiyatri.io/klinik/tanilar/rumination_disorder)
+- [Hastalık Kaygısı Bozukluğu (Hipokondriazis) (300.7 (F45.21) / 6B23 (ICD-11’de OKB ve İlişkili Bozukluklar altında!))](https://psikiyatri.io/klinik/tanilar/illness_anxiety)
+- [İşlevsel Nörolojik Belirti Bozukluğu (Konversiyon Bozukluğu) (300.11 (F44.4–F44.7) / 6B60 (Dissosiyatif Nörolojik Belirti Bozukluğu))](https://psikiyatri.io/klinik/tanilar/fnd_conversion)
+- [Yapay Bozukluk (Kendine / Başkasına Yönelik) (300.19 (F68.10 / F68.A) / 6D50 / 6D51)](https://psikiyatri.io/klinik/tanilar/factitious)
+- [Opioid Kullanım Bozukluğu (304.00 (F11.20) / 305.50 (F11.10) / 6C43.2)](https://psikiyatri.io/klinik/tanilar/opioid_use)
+- [Kannabis (Esrar) Kullanım Bozukluğu (304.30 (F12.20) / 305.20 (F12.10) / 6C41.2)](https://psikiyatri.io/klinik/tanilar/cannabis_use)
+- [Stimülan (Uyarıcı) Kullanım Bozukluğu (304.20 / 304.40 (F14.x / F15.x) / 6C45 (Kokain) / 6C46 (Amfetamin/Metamfetamin))](https://psikiyatri.io/klinik/tanilar/stimulant_use)
+- [Sedatif, Hipnotik veya Anksiyolitik Kullanım Bozukluğu (304.10 (F13.20) / 305.40 (F13.10) / 6C44)](https://psikiyatri.io/klinik/tanilar/sedative_use)
+- [Kumar Bozukluğu (312.31 (F63.0) / 6C50)](https://psikiyatri.io/klinik/tanilar/gambling_disorder)
+- [Alzheimer Hastalığına Bağlı Nörobilişsel Bozukluk (Demans) (331.0 / 294.1x (G30.9 + F02.8x) / 6D80)](https://psikiyatri.io/klinik/tanilar/alzheimer_ncd)
+- [Vasküler Nörobilişsel Bozukluk (Vasküler Demans) (290.40 (F01.5x) / 6D81)](https://psikiyatri.io/klinik/tanilar/vascular_ncd)
+- [Lewy Cisimcikli Nörobilişsel Bozukluk (DLB) (331.82 / 294.1x (G31.83 + F02.8x) / 6D82)](https://psikiyatri.io/klinik/tanilar/lewy_body_ncd)
+- [Frontotemporal Nörobilişsel Bozukluk (FTD) (331.19 / 294.1x (G31.09 + F02.8x) / 6D83)](https://psikiyatri.io/klinik/tanilar/frontotemporal_ncd)
+- [Hafif Nörobilişsel Bozukluk (Mild Cognitive Impairment — MCI) (331.83 (G31.84) / 6D71)](https://psikiyatri.io/klinik/tanilar/mild_ncd)
+- [Otizm Spektrum Bozukluğu (OSB) (299.00 (F84.0) / 6A02)](https://psikiyatri.io/klinik/tanilar/autism_spectrum)
+- [Çocukluk Çağı DEHB ve Gelişimsel Farklılaşma (314.0x (F90.0 / F90.1 / F90.2) / 6A05)](https://psikiyatri.io/klinik/tanilar/childhood_adhd)
+- [Tourette Bozukluğu ve Kronik Tik Bozuklukları (307.23 (F95.2) / 307.22 (F95.1) / 8A05.00 (ICD-11 Hareket Bozuklukları altında))](https://psikiyatri.io/klinik/tanilar/tourette_tic)
+- [Hipersomnolans Bozukluğu (307.44 (F51.11) / 7A21 (İdiyopatik Hipersomni))](https://psikiyatri.io/klinik/tanilar/hypersomnolence)
+- [Narkolepsi (Tip 1 ve Tip 2) (347.0x (G47.41x) / 7A20)](https://psikiyatri.io/klinik/tanilar/narcolepsy)
+- [Parasomniler (NREM Uyanma Bozuklukları & REM Uyku Davranış Bozukluğu) (307.46 (F51.3 / F51.4) & 327.42 (G47.52) / 7B00 / 7B01)](https://psikiyatri.io/klinik/tanilar/parasomnias)
+- [Huzursuz Bacak Sendromu (Willis-Ekbom Hastalığı) (333.94 (G25.81) / 7A80)](https://psikiyatri.io/klinik/tanilar/restless_legs)
+- [Postpartum Psikoz (Doğum Sonrası Psikotik Sendrom) (Bağımsız DSM-5-TR tanısı değildir (Bipolar I/Kısa Psikotik Bozukluk + "Peripartum Başlangıç" belirteci) / 6E21 (Gebelik, Doğum veya Lohusalıkla İlişkili Psikotik Özellikli Ruhsal Bozukluk))](https://psikiyatri.io/klinik/tanilar/postpartum_psychosis)
+- [Katatoni (Klinik Sendrom & Belirteç) (293.89 (F06.1 — başka bozukluğa eşlik eden belirteç / genel tıbbi durum) / 6A40 (Katatoni — ICD-11’de bağımsız sendrom grubu olarak yükselmiştir))](https://psikiyatri.io/klinik/tanilar/catatonia_syndrome)
+- [Perinatal Depresyon (Gebelik ve Doğum Sonrası Başlangıçlı MDB) (296.xx (F32/F33 + "Peripartum Başlangıç" belirteci) / 6E20 (Doğumla İlişkili Psikozsuz Ruhsal ve Davranışsal Bozukluklar))](https://psikiyatri.io/klinik/tanilar/perinatal_depression)
+
+### Clinical Disorder Guides — English (76)
+- [Major Depressive Disorder (MDD) (296.xx (F32/F33) / 6A70 / 6A71)](https://psikiyatri.io/en/clinical/disorders/mdd)
+- [Bipolar I & II Disorders (296.4x - 296.89 (F31) / 6A60 / 6A61)](https://psikiyatri.io/en/clinical/disorders/bipolar)
+- [Schizophrenia & Psychotic Disorders (295.90 (F20.9) / 6A20)](https://psikiyatri.io/en/clinical/disorders/schizophrenia)
+- [Generalized Anxiety Disorder (GAD) (300.02 (F41.1) / 6B00)](https://psikiyatri.io/en/clinical/disorders/gad)
+- [Panic Disorder & Agoraphobia (300.01 (F41.0) / 300.22 (F40.00) / 6B01 / 6B02)](https://psikiyatri.io/en/clinical/disorders/panic)
+- [Obsessive-Compulsive Disorder (OCD) (300.3 (F42) / 6B20)](https://psikiyatri.io/en/clinical/disorders/ocd)
+- [Post-Traumatic Stress Disorder (PTSD) (309.81 (F43.10) / 6B40)](https://psikiyatri.io/en/clinical/disorders/ptsd)
+- [Adult ADHD (314.0x (F90.x) / 6A05)](https://psikiyatri.io/en/clinical/disorders/adhd)
+- [Borderline Personality Disorder (BPD) (301.83 (F60.3) / 6D10 / Kişilik Güçlüğü)](https://psikiyatri.io/en/clinical/disorders/borderline)
+- [Delirium (Acute Confusional State) (293.0 (F05) / 6D70)](https://psikiyatri.io/en/clinical/disorders/delirium)
+- [Bipolar II Disorder (Hypomania + Depression) (296.89 (F31.81) / 6A61)](https://psikiyatri.io/en/clinical/disorders/bipolar2)
+- [Schizoaffective Disorder (295.70 (F25.0 / F25.1) / 6A21)](https://psikiyatri.io/en/clinical/disorders/schizoaffective)
+- [Delusional Disorder (297.1 (F22) / 6A24)](https://psikiyatri.io/en/clinical/disorders/delusional)
+- [Persistent Depressive Disorder (Dysthymia) (300.4 (F34.1) / 6A72)](https://psikiyatri.io/en/clinical/disorders/pdd)
+- [Social Anxiety Disorder (Social Phobia) (300.23 (F40.10) / 6B04)](https://psikiyatri.io/en/clinical/disorders/social_anxiety)
+- [Agoraphobia (300.22 (F40.00) / 6B02)](https://psikiyatri.io/en/clinical/disorders/agoraphobia)
+- [Antisocial Personality Disorder (ASPD) (301.7 (F60.2) / 6D10 / 6D11)](https://psikiyatri.io/en/clinical/disorders/antisocial)
+- [Anorexia Nervosa (307.1 (F50.01 / F50.02) / 6B80)](https://psikiyatri.io/en/clinical/disorders/anorexia)
+- [Bulimia Nervosa (307.51 (F50.2) / 6B81)](https://psikiyatri.io/en/clinical/disorders/bulimia)
+- [Somatic Symptom Disorder (SSD) (300.82 (F45.1) / 6C20)](https://psikiyatri.io/en/clinical/disorders/somatic)
+- [Alcohol Use Disorder (AUD) (303.90 / 305.00 (F10.xx) / 6C40)](https://psikiyatri.io/en/clinical/disorders/alcohol_use)
+- [Insomnia Disorder (307.42 (F51.01) / 7A00)](https://psikiyatri.io/en/clinical/disorders/insomnia)
+- [Cyclothymic Disorder (Cyclothymia) (301.13 (F34.0) / 6A62)](https://psikiyatri.io/en/clinical/disorders/cyclothymia)
+- [Premenstrual Dysphoric Disorder (PMDD) (625.4 (N94.3) / GA34.41)](https://psikiyatri.io/en/clinical/disorders/pmdd)
+- [Brief Psychotic Disorder (298.8 (F23) / 6A23 (Akut ve Geçici Psikotik Bozukluk))](https://psikiyatri.io/en/clinical/disorders/brief_psychotic)
+- [Schizophreniform Disorder (295.40 (F20.81) / 6A20 (Şizofreni spektrumu içinde süreye göre ayrışır))](https://psikiyatri.io/en/clinical/disorders/schizophreniform)
+- [Substance/Medication-Induced Psychotic Disorder (292.9 / 291.9 (F1x.5) / 6C4x.6)](https://psikiyatri.io/en/clinical/disorders/substance_psychosis)
+- [Specific Phobia (300.29 (F40.2xx) / 6B03)](https://psikiyatri.io/en/clinical/disorders/specific_phobia)
+- [Separation Anxiety Disorder (309.21 (F93.0) / 6B05)](https://psikiyatri.io/en/clinical/disorders/separation_anxiety)
+- [Selective Mutism (313.23 (F94.0) / 6B06)](https://psikiyatri.io/en/clinical/disorders/selective_mutism)
+- [Trichotillomania (Hair-Pulling Disorder) (312.39 (F63.3) / 6B25.0)](https://psikiyatri.io/en/clinical/disorders/trichotillomania)
+- [Excoriation (Skin-Picking) Disorder (698.4 (L98.1) / 6B25.1)](https://psikiyatri.io/en/clinical/disorders/excoriation)
+- [Hoarding Disorder (300.3 (F42.3) / 6B24)](https://psikiyatri.io/en/clinical/disorders/hoarding)
+- [Body Dysmorphic Disorder (BDD) (300.7 (F45.22) / 6B21)](https://psikiyatri.io/en/clinical/disorders/bdd)
+- [Acute Stress Disorder (ASD) (308.3 (F43.0) / QE84 (Akut Stres Tepkisi — hastalık değil faktör olarak sınıflanır))](https://psikiyatri.io/en/clinical/disorders/acute_stress)
+- [Complex PTSD (ICD-11) (DSM-5-TR’de bağımsız kod yoktur (TSSB altında ele alınır) / 6B41)](https://psikiyatri.io/en/clinical/disorders/complex_ptsd)
+- [Adjustment Disorder (309.xx (F43.2x) / 6B43)](https://psikiyatri.io/en/clinical/disorders/adjustment_disorder)
+- [Prolonged Grief Disorder (F43.8 / 6B42)](https://psikiyatri.io/en/clinical/disorders/prolonged_grief)
+- [Dissociative Identity Disorder (DID) (300.14 (F44.81) / 6B64)](https://psikiyatri.io/en/clinical/disorders/did)
+- [Dissociative Amnesia (300.12 (F44.0) / Füg: 300.13 (F44.1) / 6B61)](https://psikiyatri.io/en/clinical/disorders/dissociative_amnesia)
+- [Depersonalization/Derealization Disorder (300.6 (F48.1) / 6B66)](https://psikiyatri.io/en/clinical/disorders/dpdr)
+- [Narcissistic Personality Disorder (NPD) (301.81 (F60.81) / 6D10 (Kişilik Bozukluğu — dissocial/anankastic/narcissistic trait specifiers))](https://psikiyatri.io/en/clinical/disorders/narcissistic_pd)
+- [Paranoid Personality Disorder (301.0 (F60.0) / 6D10)](https://psikiyatri.io/en/clinical/disorders/paranoid_pd)
+- [Schizoid Personality Disorder (301.20 (F60.1) / 6D10 (Detachment trait))](https://psikiyatri.io/en/clinical/disorders/schizoid_pd)
+- [Schizotypal Personality Disorder (301.22 (F21) / 6A22 (ICD-11’de Şizofreni Spektrumu altında!))](https://psikiyatri.io/en/clinical/disorders/schizotypal_pd)
+- [Histrionic Personality Disorder (301.50 (F60.4) / 6D10)](https://psikiyatri.io/en/clinical/disorders/histrionic_pd)
+- [Avoidant Personality Disorder (301.82 (F60.6) / 6D10)](https://psikiyatri.io/en/clinical/disorders/avoidant_pd)
+- [Dependent Personality Disorder (301.6 (F60.7) / 6D10)](https://psikiyatri.io/en/clinical/disorders/dependent_pd)
+- [Obsessive-Compulsive Personality Disorder (OCPD) (301.4 (F60.5) / 6D10 + Anankastic trait (6D11.4))](https://psikiyatri.io/en/clinical/disorders/ocpd)
+- [Binge-Eating Disorder (BED) (307.51 (F50.81) / 6B82)](https://psikiyatri.io/en/clinical/disorders/binge_eating)
+- [Avoidant/Restrictive Food Intake Disorder (ARFID) (307.59 (F50.82) / 6B83)](https://psikiyatri.io/en/clinical/disorders/arfid)
+- [Pica (307.52 (F98.3 çocuk / F50.8 diğer) / 6B84)](https://psikiyatri.io/en/clinical/disorders/pica)
+- [Rumination Disorder (307.53 (F98.21) / 6B85)](https://psikiyatri.io/en/clinical/disorders/rumination_disorder)
+- [Illness Anxiety Disorder (300.7 (F45.21) / 6B23 (ICD-11’de OKB ve İlişkili Bozukluklar altında!))](https://psikiyatri.io/en/clinical/disorders/illness_anxiety)
+- [Functional Neurological Symptom Disorder (Conversion) (300.11 (F44.4–F44.7) / 6B60 (Dissosiyatif Nörolojik Belirti Bozukluğu))](https://psikiyatri.io/en/clinical/disorders/fnd_conversion)
+- [Factitious Disorder (300.19 (F68.10 / F68.A) / 6D50 / 6D51)](https://psikiyatri.io/en/clinical/disorders/factitious)
+- [Opioid Use Disorder (304.00 (F11.20) / 305.50 (F11.10) / 6C43.2)](https://psikiyatri.io/en/clinical/disorders/opioid_use)
+- [Cannabis Use Disorder (304.30 (F12.20) / 305.20 (F12.10) / 6C41.2)](https://psikiyatri.io/en/clinical/disorders/cannabis_use)
+- [Stimulant Use Disorder (304.20 / 304.40 (F14.x / F15.x) / 6C45 (Kokain) / 6C46 (Amfetamin/Metamfetamin))](https://psikiyatri.io/en/clinical/disorders/stimulant_use)
+- [Sedative, Hypnotic, or Anxiolytic Use Disorder (304.10 (F13.20) / 305.40 (F13.10) / 6C44)](https://psikiyatri.io/en/clinical/disorders/sedative_use)
+- [Gambling Disorder (312.31 (F63.0) / 6C50)](https://psikiyatri.io/en/clinical/disorders/gambling_disorder)
+- [Major Neurocognitive Disorder Due to Alzheimer’s Disease (331.0 / 294.1x (G30.9 + F02.8x) / 6D80)](https://psikiyatri.io/en/clinical/disorders/alzheimer_ncd)
+- [Vascular Neurocognitive Disorder (290.40 (F01.5x) / 6D81)](https://psikiyatri.io/en/clinical/disorders/vascular_ncd)
+- [Neurocognitive Disorder with Lewy Bodies (DLB) (331.82 / 294.1x (G31.83 + F02.8x) / 6D82)](https://psikiyatri.io/en/clinical/disorders/lewy_body_ncd)
+- [Frontotemporal Neurocognitive Disorder (FTD) (331.19 / 294.1x (G31.09 + F02.8x) / 6D83)](https://psikiyatri.io/en/clinical/disorders/frontotemporal_ncd)
+- [Mild Neurocognitive Disorder (MCI) (331.83 (G31.84) / 6D71)](https://psikiyatri.io/en/clinical/disorders/mild_ncd)
+- [Autism Spectrum Disorder (ASD) (299.00 (F84.0) / 6A02)](https://psikiyatri.io/en/clinical/disorders/autism_spectrum)
+- [Childhood ADHD & Developmental Trajectories (314.0x (F90.0 / F90.1 / F90.2) / 6A05)](https://psikiyatri.io/en/clinical/disorders/childhood_adhd)
+- [Tourette’s Disorder & Tic Disorders (307.23 (F95.2) / 307.22 (F95.1) / 8A05.00 (ICD-11 Hareket Bozuklukları altında))](https://psikiyatri.io/en/clinical/disorders/tourette_tic)
+- [Hypersomnolence Disorder (307.44 (F51.11) / 7A21 (İdiyopatik Hipersomni))](https://psikiyatri.io/en/clinical/disorders/hypersomnolence)
+- [Narcolepsy (Types 1 & 2) (347.0x (G47.41x) / 7A20)](https://psikiyatri.io/en/clinical/disorders/narcolepsy)
+- [Parasomnias (NREM Arousal & REM Sleep Behavior) (307.46 (F51.3 / F51.4) & 327.42 (G47.52) / 7B00 / 7B01)](https://psikiyatri.io/en/clinical/disorders/parasomnias)
+- [Restless Legs Syndrome (Willis-Ekbom Disease) (333.94 (G25.81) / 7A80)](https://psikiyatri.io/en/clinical/disorders/restless_legs)
+- [Postpartum Psychosis (Clinical Syndrome) (Bağımsız DSM-5-TR tanısı değildir (Bipolar I/Kısa Psikotik Bozukluk + "Peripartum Başlangıç" belirteci) / 6E21 (Gebelik, Doğum veya Lohusalıkla İlişkili Psikotik Özellikli Ruhsal Bozukluk))](https://psikiyatri.io/en/clinical/disorders/postpartum_psychosis)
+- [Catatonia (Clinical Syndrome & Specifier) (293.89 (F06.1 — başka bozukluğa eşlik eden belirteç / genel tıbbi durum) / 6A40 (Katatoni — ICD-11’de bağımsız sendrom grubu olarak yükselmiştir))](https://psikiyatri.io/en/clinical/disorders/catatonia_syndrome)
+- [Perinatal Depression (Pregnancy & Postpartum MDD) (296.xx (F32/F33 + "Peripartum Başlangıç" belirteci) / 6E20 (Doğumla İlişkili Psikozsuz Ruhsal ve Davranışsal Bozukluklar))](https://psikiyatri.io/en/clinical/disorders/perinatal_depression)
+
+### Psychotropic Medication Monographs — Turkish (99)
+- [Sertralin (SSRI)](https://psikiyatri.io/klinik/tedaviler/sertraline)
+- [Essitalopram (SSRI)](https://psikiyatri.io/klinik/tedaviler/escitalopram)
+- [Fluoksetin (SSRI)](https://psikiyatri.io/klinik/tedaviler/fluoxetine)
+- [Venlafaksin (SNRI)](https://psikiyatri.io/klinik/tedaviler/venlafaxine)
+- [Duloksetin (SNRI)](https://psikiyatri.io/klinik/tedaviler/duloxetine)
+- [Bupropion (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/bupropion)
+- [Mirtazapin (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/mirtazapine)
+- [Olanzapin (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/olanzapine)
+- [Ketiapin (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/quetiapine)
+- [Risperidon (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/risperidone)
+- [Aripiprazol (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/aripiprazole)
+- [Klozapin (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/clozapine)
+- [Lityum Karbonat (Duygudurum Dengeleyici)](https://psikiyatri.io/klinik/tedaviler/lithium)
+- [Sodyum Valproat / Divalproeks (Duygudurum Dengeleyici)](https://psikiyatri.io/klinik/tedaviler/valproate)
+- [Lamotrijin (Duygudurum Dengeleyici)](https://psikiyatri.io/klinik/tedaviler/lamotrigine)
+- [Haloperidol (Tipik Antipsikotik (1. Kuşak))](https://psikiyatri.io/klinik/tedaviler/haloperidol)
+- [Diazepam (Benzodiazepin)](https://psikiyatri.io/klinik/tedaviler/diazepam)
+- [Metilfenidat (DEHB İlacı)](https://psikiyatri.io/klinik/tedaviler/methylphenidate)
+- [Paroksetin (SSRI)](https://psikiyatri.io/klinik/tedaviler/paroxetine)
+- [Fluvoksamin (SSRI)](https://psikiyatri.io/klinik/tedaviler/fluvoxamine)
+- [Sitalopram (SSRI)](https://psikiyatri.io/klinik/tedaviler/citalopram)
+- [Desvenlafaksin (SNRI)](https://psikiyatri.io/klinik/tedaviler/desvenlafaxine)
+- [Milnasipran (SNRI)](https://psikiyatri.io/klinik/tedaviler/milnacipran)
+- [Vortioksetin (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/vortioxetine)
+- [Trazodon (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/trazodone)
+- [Agomelatin (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/agomelatine)
+- [Moklobemid (MAOI)](https://psikiyatri.io/klinik/tedaviler/moclobemide)
+- [Tianeptin (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/tianeptine)
+- [Reboksetin (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/reboxetine)
+- [Amitriptilin (Trisiklik Antidepresan (TSA))](https://psikiyatri.io/klinik/tedaviler/amitriptyline)
+- [Klomipramin (Trisiklik Antidepresan (TSA))](https://psikiyatri.io/klinik/tedaviler/clomipramine)
+- [İmipramin (Trisiklik Antidepresan (TSA))](https://psikiyatri.io/klinik/tedaviler/imipramine)
+- [Opipramol (Trisiklik Antidepresan (TSA))](https://psikiyatri.io/klinik/tedaviler/opipramol)
+- [Paliperidon (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/paliperidone)
+- [Amisülprid (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/amisulpride)
+- [Sülpirid (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/sulpiride)
+- [Ziprasidon (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/ziprasidone)
+- [Sertindol (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/sertindole)
+- [Lurasidon (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/lurasidone)
+- [Kariprazin (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/cariprazine)
+- [Brekspiprazol (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/brexpiprazole)
+- [Klorpromazin (Tipik Antipsikotik (1. Kuşak))](https://psikiyatri.io/klinik/tedaviler/chlorpromazine)
+- [Zuklopentiksol (Tipik Antipsikotik (1. Kuşak))](https://psikiyatri.io/klinik/tedaviler/zuclopenthixol)
+- [Flupentiksol (Tipik Antipsikotik (1. Kuşak))](https://psikiyatri.io/klinik/tedaviler/flupenthixol)
+- [Trifluoperazin (Tipik Antipsikotik (1. Kuşak))](https://psikiyatri.io/klinik/tedaviler/trifluoperazine)
+- [Pimozid (Tipik Antipsikotik (1. Kuşak))](https://psikiyatri.io/klinik/tedaviler/pimozide)
+- [Alprazolam (Benzodiazepin)](https://psikiyatri.io/klinik/tedaviler/alprazolam)
+- [Lorazepam (Benzodiazepin)](https://psikiyatri.io/klinik/tedaviler/lorazepam)
+- [Klonazepam (Benzodiazepin)](https://psikiyatri.io/klinik/tedaviler/clonazepam)
+- [Oksazepam (Benzodiazepin)](https://psikiyatri.io/klinik/tedaviler/oxazepam)
+- [Midazolam (Benzodiazepin)](https://psikiyatri.io/klinik/tedaviler/midazolam)
+- [Klorazepat Dipotasyum (Benzodiazepin)](https://psikiyatri.io/klinik/tedaviler/clorazepate)
+- [Buspiron (Anksiyolitik / Sedatif (Non-BZD))](https://psikiyatri.io/klinik/tedaviler/buspirone)
+- [Pregabalin (Anksiyolitik / Sedatif (Non-BZD))](https://psikiyatri.io/klinik/tedaviler/pregabalin)
+- [Hidroksizin (Anksiyolitik / Sedatif (Non-BZD))](https://psikiyatri.io/klinik/tedaviler/hydroxyzine)
+- [Zolpidem (Non-Benzodiazepin Hipnotik)](https://psikiyatri.io/klinik/tedaviler/zolpidem)
+- [Zopiklon (Non-Benzodiazepin Hipnotik)](https://psikiyatri.io/klinik/tedaviler/zopiclone)
+- [Melatonin (Hızlı ve Uzatılmış Salımlı) (Non-Benzodiazepin Hipnotik)](https://psikiyatri.io/klinik/tedaviler/melatonin)
+- [Karbamazepin (Duygudurum Dengeleyici)](https://psikiyatri.io/klinik/tedaviler/carbamazepine)
+- [Okskarbazepin (Duygudurum Dengeleyici)](https://psikiyatri.io/klinik/tedaviler/oxcarbazepine)
+- [Atomoksetin (DEHB İlacı)](https://psikiyatri.io/klinik/tedaviler/atomoxetine)
+- [Lisdeksamfetamin Dimesilat (DEHB İlacı)](https://psikiyatri.io/klinik/tedaviler/lisdexamfetamine)
+- [Guanfasin (Uzatılmış Salımlı — XR) (DEHB İlacı)](https://psikiyatri.io/klinik/tedaviler/guanfacine)
+- [Klonidin (Oral / Uzatılmış Salımlı) (DEHB İlacı)](https://psikiyatri.io/klinik/tedaviler/clonidine)
+- [Donepezil (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA))](https://psikiyatri.io/klinik/tedaviler/donepezil)
+- [Rivastigmin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA))](https://psikiyatri.io/klinik/tedaviler/rivastigmine)
+- [Galantamin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA))](https://psikiyatri.io/klinik/tedaviler/galantamine)
+- [Memantin (Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA))](https://psikiyatri.io/klinik/tedaviler/memantine)
+- [Naltrekson (Oral & Uzun Etkili Depo) (Bağımlılık Tedavisi / Antidot)](https://psikiyatri.io/klinik/tedaviler/naltrexone)
+- [Akamprosat Kalsiyum (Bağımlılık Tedavisi / Antidot)](https://psikiyatri.io/klinik/tedaviler/acamprosate)
+- [Disülfiram (Bağımlılık Tedavisi / Antidot)](https://psikiyatri.io/klinik/tedaviler/disulfiram)
+- [Buprenorfin / Nalokson (Bağımlılık Tedavisi / Antidot)](https://psikiyatri.io/klinik/tedaviler/buprenorphine)
+- [Metadon (Bağımlılık Tedavisi / Antidot)](https://psikiyatri.io/klinik/tedaviler/methadone)
+- [Vareniklin (Bağımlılık Tedavisi / Antidot)](https://psikiyatri.io/klinik/tedaviler/varenicline)
+- [Nalokson (Bağımlılık Tedavisi / Antidot)](https://psikiyatri.io/klinik/tedaviler/naloxone)
+- [Biperiden (Antikolinerjik / Düzeltici)](https://psikiyatri.io/klinik/tedaviler/biperiden)
+- [Propranolol (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı)](https://psikiyatri.io/klinik/tedaviler/propranolol)
+- [Triheksifenidil (Antikolinerjik / Düzeltici)](https://psikiyatri.io/klinik/tedaviler/trihexyphenidyl)
+- [Valbenazin (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı)](https://psikiyatri.io/klinik/tedaviler/valbenazine)
+- [Deutetrabenazin (Yan Etki Yönetimi / Hareket Bozukluğu Ajanı)](https://psikiyatri.io/klinik/tedaviler/deutetrabenazine)
+- [Modafinil (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan)](https://psikiyatri.io/klinik/tedaviler/modafinil)
+- [Topiramat (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan)](https://psikiyatri.io/klinik/tedaviler/topiramate)
+- [Gabapentin (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan)](https://psikiyatri.io/klinik/tedaviler/gabapentin)
+- [Prazosin (Özel Klinik Psikotrop / Nöropsikiyatrik Ajan)](https://psikiyatri.io/klinik/tedaviler/prazosin)
+- [Flufenazin (Oral / Dekanoat Depo) (Tipik Antipsikotik (1. Kuşak))](https://psikiyatri.io/klinik/tedaviler/fluphenazine)
+- [Asenapin (Atipik Antipsikotik (2./3. Kuşak))](https://psikiyatri.io/klinik/tedaviler/asenapine)
+- [Levomepromazin (Metotrimeprazin) (Tipik Antipsikotik (1. Kuşak))](https://psikiyatri.io/klinik/tedaviler/levomepromazine)
+- [Esketamin Nazal Sprey (S-Ketamin) (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/esketamine)
+- [Rasemik Ketamin (IV / SC — Depresyon İçin Off-Label) (Diğer Antidepresan)](https://psikiyatri.io/klinik/tedaviler/racemic_ketamine)
+- [Nortriptilin (Trisiklik Antidepresan (TSA))](https://psikiyatri.io/klinik/tedaviler/nortriptyline)
+- [Doksepin (Düşük Doz İnsomni vs Antidepresan Doz) (Trisiklik Antidepresan (TSA))](https://psikiyatri.io/klinik/tedaviler/doxepin)
+- [Maprotilin (Trisiklik Antidepresan (TSA))](https://psikiyatri.io/klinik/tedaviler/maprotiline)
+- [Paliperidon Palmitat — 1 Aylık Depo (PP1M) (Uzun Etkili Depo Antipsikotik (LAI))](https://psikiyatri.io/klinik/tedaviler/paliperidone_lai_1m)
+- [Paliperidon Palmitat — 3 Aylık (PP3M) & 6 Aylık (PP6M) Depo (Uzun Etkili Depo Antipsikotik (LAI))](https://psikiyatri.io/klinik/tedaviler/paliperidone_lai_3m)
+- [Aripiprazol Uzun Etkili Enjeksiyon — 1 Aylık / 2 Aylık (LAI) (Uzun Etkili Depo Antipsikotik (LAI))](https://psikiyatri.io/klinik/tedaviler/aripiprazole_lai)
+- [Risperidon Uzun Etkili Enjeksiyon (Mikrosfer 2 Haftalık / SC Aylık) (Uzun Etkili Depo Antipsikotik (LAI))](https://psikiyatri.io/klinik/tedaviler/risperidone_lai)
+- [Olanzapin Pamoat Uzun Etkili Depo (LAI) (Uzun Etkili Depo Antipsikotik (LAI))](https://psikiyatri.io/klinik/tedaviler/olanzapine_lai)
+- [Zuklopentiksol Dekanoat (Depo) vs Asetat (Acuphase) — Formülasyon Rehberi (Uzun Etkili Depo Antipsikotik (LAI))](https://psikiyatri.io/klinik/tedaviler/zuclopenthixol_depo)
+- [Haloperidol Dekanoat (Uzun Etkili Depo — LAI) (Uzun Etkili Depo Antipsikotik (LAI))](https://psikiyatri.io/klinik/tedaviler/haloperidol_depo)
+
+### Psychotropic Medication Monographs — English (99)
+- [Sertraline (SSRI)](https://psikiyatri.io/en/clinical/medications/sertraline)
+- [Escitalopram (SSRI)](https://psikiyatri.io/en/clinical/medications/escitalopram)
+- [Fluoxetine (SSRI)](https://psikiyatri.io/en/clinical/medications/fluoxetine)
+- [Venlafaxine (SNRI)](https://psikiyatri.io/en/clinical/medications/venlafaxine)
+- [Duloxetine (SNRI)](https://psikiyatri.io/en/clinical/medications/duloxetine)
+- [Bupropion (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/bupropion)
+- [Mirtazapine (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/mirtazapine)
+- [Olanzapine (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/olanzapine)
+- [Quetiapine (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/quetiapine)
+- [Risperidone (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/risperidone)
+- [Aripiprazole (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/aripiprazole)
+- [Clozapine (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/clozapine)
+- [Lithium Carbonate (Mood Stabilizer)](https://psikiyatri.io/en/clinical/medications/lithium)
+- [Sodium Valproate / Divalproex (Mood Stabilizer)](https://psikiyatri.io/en/clinical/medications/valproate)
+- [Lamotrigine (Mood Stabilizer)](https://psikiyatri.io/en/clinical/medications/lamotrigine)
+- [Haloperidol (Typical Antipsychotic (1st Gen))](https://psikiyatri.io/en/clinical/medications/haloperidol)
+- [Diazepam (Benzodiazepine)](https://psikiyatri.io/en/clinical/medications/diazepam)
+- [Methylphenidate (ADHD Medication)](https://psikiyatri.io/en/clinical/medications/methylphenidate)
+- [Paroxetine (SSRI)](https://psikiyatri.io/en/clinical/medications/paroxetine)
+- [Fluvoxamine (SSRI)](https://psikiyatri.io/en/clinical/medications/fluvoxamine)
+- [Citalopram (SSRI)](https://psikiyatri.io/en/clinical/medications/citalopram)
+- [Desvenlafaxine (SNRI)](https://psikiyatri.io/en/clinical/medications/desvenlafaxine)
+- [Milnacipran (SNRI)](https://psikiyatri.io/en/clinical/medications/milnacipran)
+- [Vortioxetine (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/vortioxetine)
+- [Trazodone (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/trazodone)
+- [Agomelatine (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/agomelatine)
+- [Moclobemide (MAOI)](https://psikiyatri.io/en/clinical/medications/moclobemide)
+- [Tianeptine (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/tianeptine)
+- [Reboxetine (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/reboxetine)
+- [Amitriptyline (Tricyclic Antidepressant (TCA))](https://psikiyatri.io/en/clinical/medications/amitriptyline)
+- [Clomipramine (Tricyclic Antidepressant (TCA))](https://psikiyatri.io/en/clinical/medications/clomipramine)
+- [Imipramine (Tricyclic Antidepressant (TCA))](https://psikiyatri.io/en/clinical/medications/imipramine)
+- [Opipramol (Tricyclic Antidepressant (TCA))](https://psikiyatri.io/en/clinical/medications/opipramol)
+- [Paliperidone (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/paliperidone)
+- [Amisulpride (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/amisulpride)
+- [Sulpiride (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/sulpiride)
+- [Ziprasidone (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/ziprasidone)
+- [Sertindole (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/sertindole)
+- [Lurasidone (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/lurasidone)
+- [Cariprazine (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/cariprazine)
+- [Brexpiprazole (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/brexpiprazole)
+- [Chlorpromazine (Typical Antipsychotic (1st Gen))](https://psikiyatri.io/en/clinical/medications/chlorpromazine)
+- [Zuclopenthixol (Typical Antipsychotic (1st Gen))](https://psikiyatri.io/en/clinical/medications/zuclopenthixol)
+- [Flupenthixol (Typical Antipsychotic (1st Gen))](https://psikiyatri.io/en/clinical/medications/flupenthixol)
+- [Trifluoperazine (Typical Antipsychotic (1st Gen))](https://psikiyatri.io/en/clinical/medications/trifluoperazine)
+- [Pimozide (Typical Antipsychotic (1st Gen))](https://psikiyatri.io/en/clinical/medications/pimozide)
+- [Alprazolam (Benzodiazepine)](https://psikiyatri.io/en/clinical/medications/alprazolam)
+- [Lorazepam (Benzodiazepine)](https://psikiyatri.io/en/clinical/medications/lorazepam)
+- [Clonazepam (Benzodiazepine)](https://psikiyatri.io/en/clinical/medications/clonazepam)
+- [Oxazepam (Benzodiazepine)](https://psikiyatri.io/en/clinical/medications/oxazepam)
+- [Midazolam (Benzodiazepine)](https://psikiyatri.io/en/clinical/medications/midazolam)
+- [Clorazepate (Benzodiazepine)](https://psikiyatri.io/en/clinical/medications/clorazepate)
+- [Buspirone (Anxiolytic / Non-BZD Sedative)](https://psikiyatri.io/en/clinical/medications/buspirone)
+- [Pregabalin (Anxiolytic / Non-BZD Sedative)](https://psikiyatri.io/en/clinical/medications/pregabalin)
+- [Hydroxyzine (Anxiolytic / Non-BZD Sedative)](https://psikiyatri.io/en/clinical/medications/hydroxyzine)
+- [Zolpidem (Non-Benzodiazepine Hypnotic)](https://psikiyatri.io/en/clinical/medications/zolpidem)
+- [Zopiclone (Non-Benzodiazepine Hypnotic)](https://psikiyatri.io/en/clinical/medications/zopiclone)
+- [Melatonin (Non-Benzodiazepine Hypnotic)](https://psikiyatri.io/en/clinical/medications/melatonin)
+- [Carbamazepine (Mood Stabilizer)](https://psikiyatri.io/en/clinical/medications/carbamazepine)
+- [Oxcarbazepine (Mood Stabilizer)](https://psikiyatri.io/en/clinical/medications/oxcarbazepine)
+- [Atomoxetine (ADHD Medication)](https://psikiyatri.io/en/clinical/medications/atomoxetine)
+- [Lisdexamfetamine (ADHD Medication)](https://psikiyatri.io/en/clinical/medications/lisdexamfetamine)
+- [Guanfacine (ADHD Medication)](https://psikiyatri.io/en/clinical/medications/guanfacine)
+- [Clonidine (ADHD Medication)](https://psikiyatri.io/en/clinical/medications/clonidine)
+- [Donepezil (Dementia / Cognitive Enhancer (ChEI / NMDA))](https://psikiyatri.io/en/clinical/medications/donepezil)
+- [Rivastigmine (Dementia / Cognitive Enhancer (ChEI / NMDA))](https://psikiyatri.io/en/clinical/medications/rivastigmine)
+- [Galantamine (Dementia / Cognitive Enhancer (ChEI / NMDA))](https://psikiyatri.io/en/clinical/medications/galantamine)
+- [Memantine (Dementia / Cognitive Enhancer (ChEI / NMDA))](https://psikiyatri.io/en/clinical/medications/memantine)
+- [Naltrexone (Addiction Treatment / Antidote)](https://psikiyatri.io/en/clinical/medications/naltrexone)
+- [Acamprosate (Addiction Treatment / Antidote)](https://psikiyatri.io/en/clinical/medications/acamprosate)
+- [Disulfiram (Addiction Treatment / Antidote)](https://psikiyatri.io/en/clinical/medications/disulfiram)
+- [Buprenorphine / Naloxone (Addiction Treatment / Antidote)](https://psikiyatri.io/en/clinical/medications/buprenorphine)
+- [Methadone (Addiction Treatment / Antidote)](https://psikiyatri.io/en/clinical/medications/methadone)
+- [Varenicline (Addiction Treatment / Antidote)](https://psikiyatri.io/en/clinical/medications/varenicline)
+- [Naloxone (Addiction Treatment / Antidote)](https://psikiyatri.io/en/clinical/medications/naloxone)
+- [Biperiden (Anticholinergic / EPS Agent)](https://psikiyatri.io/en/clinical/medications/biperiden)
+- [Propranolol (Side-Effect / Movement Disorder Agent)](https://psikiyatri.io/en/clinical/medications/propranolol)
+- [Trihexyphenidyl (Anticholinergic / EPS Agent)](https://psikiyatri.io/en/clinical/medications/trihexyphenidyl)
+- [Valbenazine (Side-Effect / Movement Disorder Agent)](https://psikiyatri.io/en/clinical/medications/valbenazine)
+- [Deutetrabenazine (Side-Effect / Movement Disorder Agent)](https://psikiyatri.io/en/clinical/medications/deutetrabenazine)
+- [Modafinil (Special Neuropsychiatric Agent)](https://psikiyatri.io/en/clinical/medications/modafinil)
+- [Topiramate (Special Neuropsychiatric Agent)](https://psikiyatri.io/en/clinical/medications/topiramate)
+- [Gabapentin (Special Neuropsychiatric Agent)](https://psikiyatri.io/en/clinical/medications/gabapentin)
+- [Prazosin (Special Neuropsychiatric Agent)](https://psikiyatri.io/en/clinical/medications/prazosin)
+- [Fluphenazine (Typical Antipsychotic (1st Gen))](https://psikiyatri.io/en/clinical/medications/fluphenazine)
+- [Asenapine (Atypical Antipsychotic (2nd/3rd Gen))](https://psikiyatri.io/en/clinical/medications/asenapine)
+- [Levomepromazine (Typical Antipsychotic (1st Gen))](https://psikiyatri.io/en/clinical/medications/levomepromazine)
+- [Esketamine (Intranasal) (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/esketamine)
+- [Ketamine (Racemic IV) (Other Antidepressant)](https://psikiyatri.io/en/clinical/medications/racemic_ketamine)
+- [Nortriptyline (Tricyclic Antidepressant (TCA))](https://psikiyatri.io/en/clinical/medications/nortriptyline)
+- [Doxepin (Tricyclic Antidepressant (TCA))](https://psikiyatri.io/en/clinical/medications/doxepin)
+- [Maprotiline (Tricyclic Antidepressant (TCA))](https://psikiyatri.io/en/clinical/medications/maprotiline)
+- [Paliperidone Palmitate 1-Month LAI (Long-Acting Injectable Antipsychotic (LAI))](https://psikiyatri.io/en/clinical/medications/paliperidone_lai_1m)
+- [Paliperidone Palmitate 3-Month LAI (Long-Acting Injectable Antipsychotic (LAI))](https://psikiyatri.io/en/clinical/medications/paliperidone_lai_3m)
+- [Aripiprazole 1-Month LAI (Long-Acting Injectable Antipsychotic (LAI))](https://psikiyatri.io/en/clinical/medications/aripiprazole_lai)
+- [Risperidone Microspheres LAI (Long-Acting Injectable Antipsychotic (LAI))](https://psikiyatri.io/en/clinical/medications/risperidone_lai)
+- [Olanzapine Pamoate LAI (Long-Acting Injectable Antipsychotic (LAI))](https://psikiyatri.io/en/clinical/medications/olanzapine_lai)
+- [Zuclopenthixol Decanoate (Long-Acting Injectable Antipsychotic (LAI))](https://psikiyatri.io/en/clinical/medications/zuclopenthixol_depo)
+- [Haloperidol Decanoate (Long-Acting Injectable Antipsychotic (LAI))](https://psikiyatri.io/en/clinical/medications/haloperidol_depo)
+
+### Psychodynamic Insights — Turkish (20)
+- [#1 Bilinçdışı ve Buzdağı: Bizi Yöneten Görünmez Akıntılar](https://psikiyatri.io/psikodinamik/makale/1)
+- [#2 Çocukluk Şablonları: Yetişkin İlişkilerinde Sahnelenen Eski Oyunlar](https://psikiyatri.io/psikodinamik/makale/2)
+- [#3 Bölme (Splitting): İnsanları Melek ya da Şeytan Yapmak](https://psikiyatri.io/psikodinamik/makale/3)
+- [#4 Yansıtma (Projeksiyon): "Bende Yok, Sende Var"](https://psikiyatri.io/psikodinamik/makale/4)
+- [#5 Yansıtmalı Özdeşim: Karşı Tarafa Duyguyu Yaşatma Sanatı](https://psikiyatri.io/psikodinamik/makale/5)
+- [#6 Yer Değiştirme (Displacement): Gücünün Yettiğine Çıkışmak](https://psikiyatri.io/psikodinamik/makale/6)
+- [#7 Yüceltme (Sublimation): Dürtüleri Sanata ve Başarıya Dönüştürmek](https://psikiyatri.io/psikodinamik/makale/7)
+- [#8 Bastırma vs. İnkar: Görmezden Gelmenin Ağır Bedeli](https://psikiyatri.io/psikodinamik/makale/8)
+- [#9 Gölge Arketipi: Kendimizden Gizlediğimiz Karanlık Güç](https://psikiyatri.io/psikodinamik/makale/9)
+- [#10 Günlük Hayatta Aktarım: Eski Hayaletleri Yeni İnsanlara Giydirmek](https://psikiyatri.io/psikodinamik/makale/10)
+- [#11 İçsel Eleştirmen: Kafamızın İçindeki Acımasız Yargıç](https://psikiyatri.io/psikodinamik/makale/11)
+- [#12 "Yeterince İyi Ebeveyn": Kusursuzluk İllüzyonunu Yıkmak](https://psikiyatri.io/psikodinamik/makale/12)
+- [#13 Geçiş Nesnesi: İç Dünya ile Dış Gerçeklik Arasındaki Güvenli Köprü](https://psikiyatri.io/psikodinamik/makale/13)
+- [#14 Sahte Kendilik vs. Gerçek Kendilik: Başkalarını Memnun Etme Maskesi](https://psikiyatri.io/psikodinamik/makale/14)
+- [#15 Yas ve Melankoli: Kaybı Bırakabilmek ile Kendini Cezalandırmak](https://psikiyatri.io/psikodinamik/makale/15)
+- [#16 Karşı-Bağımlılık (Counter-dependency): Yakınlıktan Kaçış Kalkanı](https://psikiyatri.io/psikodinamik/makale/16)
+- [#17 Tekrarlama Zorlantısı: Eski Yarayı Yeniden Açma Takıntısı](https://psikiyatri.io/psikodinamik/makale/17)
+- [#18 Haset vs. Kıskançlık: Başkasının İyiliğini Tahrip Etme Dürtüsü](https://psikiyatri.io/psikodinamik/makale/18)
+- [#19 Somatizasyon: Söylenemeyen Sözlerin Beden Diline Dönüşmesi](https://psikiyatri.io/psikodinamik/makale/19)
+- [#20 İçgörü ve İyileşme: Otomatik Pilotu Kapatıp Seçme Özgürlüğü](https://psikiyatri.io/psikodinamik/makale/20)
+
+### Psychodynamic Insights — English (20)
+- [#1 The Unconscious & the Iceberg: Hidden Currents Guiding Our Choices](https://psikiyatri.io/en/psychodynamic/article/1)
+- [#2 Childhood Templates: Old Scripts Replayed in Adult Relationships](https://psikiyatri.io/en/psychodynamic/article/2)
+- [#3 Splitting: Seeing People as All-Good Angels or All-Bad Villains](https://psikiyatri.io/en/psychodynamic/article/3)
+- [#4 Projection: "It Is Not in Me—It Is in You"](https://psikiyatri.io/en/psychodynamic/article/4)
+- [#5 Projective Identification: Inducing Our Unspoken Feeling in Someone Else](https://psikiyatri.io/en/psychodynamic/article/5)
+- [#6 Displacement: Redirecting Anger Toward a Safer Target](https://psikiyatri.io/en/psychodynamic/article/6)
+- [#7 Sublimation: Channeling Raw Drives Into Art, Science, and Craft](https://psikiyatri.io/en/psychodynamic/article/7)
+- [#8 Repression vs. Denial: The Cost of Looking Away from Reality](https://psikiyatri.io/en/psychodynamic/article/8)
+- [#9 The Shadow Archetype: The Unacknowledged Strengths & Impulses Inside Us](https://psikiyatri.io/en/psychodynamic/article/9)
+- [#10 Everyday Transference: Dressing New People in Old Ghosts](https://psikiyatri.io/en/psychodynamic/article/10)
+- [#11 The Inner Critic: The Relentless Judge Inside Our Thoughts](https://psikiyatri.io/en/psychodynamic/article/11)
+- [#12 "Good Enough" Parenting: Letting Go of the Perfection Myth](https://psikiyatri.io/en/psychodynamic/article/12)
+- [#13 Transitional Objects: Safe Bridges Between Inner World and Reality](https://psikiyatri.io/en/psychodynamic/article/13)
+- [#14 False Self vs. True Self: The Exhausting Mask of Constant Pleasing](https://psikiyatri.io/en/psychodynamic/article/14)
+- [#15 Mourning & Melancholia: Grieving a Loss vs. Turning Anger Inward](https://psikiyatri.io/en/psychodynamic/article/15)
+- [#16 Counter-Dependency: Using Hyper-Independence as Armor](https://psikiyatri.io/en/psychodynamic/article/16)
+- [#17 Repetition Compulsion: Revisiting Unfinished Emotional Pain](https://psikiyatri.io/en/psychodynamic/article/17)
+- [#18 Envy vs. Jealousy: Understanding Comparison Without Shame](https://psikiyatri.io/en/psychodynamic/article/18)
+- [#19 Somatization: When Unspoken Distress Speaks Through the Body](https://psikiyatri.io/en/psychodynamic/article/19)
+- [#20 Insight & Recovery: Moving from Autopilot to Conscious Choice](https://psikiyatri.io/en/psychodynamic/article/20)
+
+### Psychiatry A–Z Concepts & Symptoms — Turkish (176)
+- [Psikiyatri nedir? (Psikiyatri (Ruh Sağlığı ve Hastalıkları Tıp Dalı))](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir)
+- [Psikiyatrist nedir ve ne yapar? (Ruh Sağlığı ve Hastalıkları Uzmanı (Psikiyatri Hekimi))](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir)
+- [Psikiyatrist ve psikolog farkı nedir? (Psikiyatri ve Klinik Psikoloji Disiplinleri Karşılaştırması)](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki)
+- [Psikiyatri neye ve hangi hastalıklara bakar? (Psikiyatri Bölümünün İlgilendiği Klinik Alanlar)](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar)
+- [Mani nedir? (Manik Epizod (Mani))](https://psikiyatri.io/bireysel/belirtiler/mani-nedir)
+- [Psikoz nedir? (Psikotik Sendrom)](https://psikiyatri.io/bireysel/belirtiler/psikoz-nedir)
+- [Halüsinasyon (Varsanı) (Halüsinasyon / Varsanı)](https://psikiyatri.io/bireysel/belirtiler/halusinasyon-nedir)
+- [Hezeyan (Sanrı) (Hezeyan / Sanrı)](https://psikiyatri.io/bireysel/belirtiler/hezeyan-nedir)
+- [Hipomani nedir? (Hipomanik Epizod)](https://psikiyatri.io/bireysel/belirtiler/hipomani-nedir)
+- [Panik atak (Panik Atak)](https://psikiyatri.io/bireysel/belirtiler/panik-atak)
+- [Depresyon nedir? (Majör Depresif Epizod)](https://psikiyatri.io/bireysel/belirtiler/depresyon-nedir)
+- [Anksiyete nedir? (Anksiyete / Yaygın Kaygı)](https://psikiyatri.io/bireysel/belirtiler/anksiyete-nedir)
+- [Uykusuzluk (İnsomni) (İnsomni)](https://psikiyatri.io/bireysel/belirtiler/uykusuzluk)
+- [Takıntı (OKB) (Obsesif-Kompulsif Belirtiler)](https://psikiyatri.io/bireysel/belirtiler/takinti-okb)
+- [Dikkat eksikliği (Dikkat Eksikliği / Yürütücü İşlev Güçlüğü)](https://psikiyatri.io/bireysel/belirtiler/dikkat-eksikligi)
+- [Sosyal fobi (Sosyal Anksiyete)](https://psikiyatri.io/bireysel/belirtiler/sosyal-fobi)
+- [Tükenmişlik (Tükenmişlik Sendromu (Burnout))](https://psikiyatri.io/bireysel/belirtiler/tukenmislik)
+- [Travma (TSSB) (Travma Sonrası Stres Tepkisi)](https://psikiyatri.io/bireysel/belirtiler/travma-tssb)
+- [Anhedoni nedir? (Anhedoni (Haz Yitimi))](https://psikiyatri.io/bireysel/belirtiler/anhedoni-nedir)
+- [Deliryum nedir? (Deliryum (Akut Konfüzyonel Durum))](https://psikiyatri.io/bireysel/belirtiler/deliryum-nedir)
+- [Katatoni nedir? (Katatonik Sendrom)](https://psikiyatri.io/bireysel/belirtiler/katatoni-nedir)
+- [Dissosiyasyon (Dissosiyasyon (Çözülme))](https://psikiyatri.io/bireysel/belirtiler/dissosiyasyon-nedir)
+- [Hastalık kaygısı (Hastalık Kaygısı (Hipokondriazis))](https://psikiyatri.io/bireysel/belirtiler/hastalik-kaygisi)
+- [Yeme bozukluğu (Yeme Bozukluğu Belirtileri)](https://psikiyatri.io/bireysel/belirtiler/yeme-bozuklugu)
+- [Bağımlılık (Madde / Davranışsal Bağımlılık)](https://psikiyatri.io/bireysel/belirtiler/bagimlilik)
+- [Uzamış yas (Uzamış Yas Bozukluğu)](https://psikiyatri.io/bireysel/belirtiler/uzamis-yas)
+- [İntihar düşüncesi (Suisidal İdeasyon (İntihar Düşüncesi))](https://psikiyatri.io/bireysel/belirtiler/intihar-dusuncesi)
+- [Duygudurum dalgalanması (Duygudurum Değişkenliği / Bipolar Dalgalanma)](https://psikiyatri.io/bireysel/belirtiler/duygudurum-dalgalanmasi)
+- [Disfori nedir? (Disfori (Disforik Duygudurum))](https://psikiyatri.io/bireysel/belirtiler/disfori-nedir)
+- [Öfori nedir? (Öfori (Öforik Duygudurum))](https://psikiyatri.io/bireysel/belirtiler/ofori-nedir)
+- [Apati nedir? (Apati (İlgisizlik ve Güdülenme Eksikliği))](https://psikiyatri.io/bireysel/belirtiler/apati-nedir)
+- [Avolisyon nedir? (Avolisyon (İrade ve Başlatma Kaybı))](https://psikiyatri.io/bireysel/belirtiler/avolisyon-nedir)
+- [İrritabilite nedir? (İrritabilite (Çabuk Sinirlenme ve Tahammülsüzlük))](https://psikiyatri.io/bireysel/belirtiler/irritabilite-nedir)
+- [Duygulanımda küntleşme (Küntleşmiş Duygulanım (Blunted Affect))](https://psikiyatri.io/bireysel/belirtiler/duygulanmada-kuntlesme)
+- [Duygulanımda düzleşme (Düzleşmiş Duygulanım (Flat Affect))](https://psikiyatri.io/bireysel/belirtiler/duygulanmada-duzlesme)
+- [Duygulanımda daralma (Kısıtlı / Daralmış Duygulanım (Restricted Affect))](https://psikiyatri.io/bireysel/belirtiler/duygulanmada-daralma)
+- [Aleksitimi nedir? (Aleksitimi (Duygu Körlüğü))](https://psikiyatri.io/bireysel/belirtiler/aleksitimi-nedir)
+- [Affektif labilite (Affektif Labilite (Duygusal Oynaklık))](https://psikiyatri.io/bireysel/belirtiler/affektif-labilite)
+- [Uygunsuz duygulanım (Uygunsuz Duygulanım (Inappropriate Affect))](https://psikiyatri.io/bireysel/belirtiler/uygunsuz-duygulanma)
+- [Ambivalans nedir? (Ambivalans (Çifte Değerlilik))](https://psikiyatri.io/bireysel/belirtiler/ambivalans-nedir)
+- [Emosyonel disregülasyon (Duygu Düzenleme Güçlüğü (Emosyonel Disregülasyon))](https://psikiyatri.io/bireysel/belirtiler/duygu-duzenleme-guclugu)
+- [Melankoli nedir? (Melankolik Özellikli Depresyon)](https://psikiyatri.io/bireysel/belirtiler/melankoli-nedir)
+- [Abuli nedir? (Abuli (Ağır İrade ve Eylem Yokluğu))](https://psikiyatri.io/bireysel/belirtiler/abuli-nedir)
+- [Beklenti anksiyetesi (Beklenti Anksiyetesi (Anticipatory Anxiety))](https://psikiyatri.io/bireysel/belirtiler/beklenti-anksiyetesi)
+- [Obsesyon nedir? (Obsesyon (Takıntılı Düşünce / Dürtü / İmge))](https://psikiyatri.io/bireysel/belirtiler/obsesyon-nedir)
+- [Kompulsiyon nedir? (Kompulsiyon (Zorlantı Davranışı / Zihinsel Eylem))](https://psikiyatri.io/bireysel/belirtiler/kompulsiyon-nedir)
+- [Ruminasyon nedir? (Ruminasyon (Zihinsel Geviş Getirme))](https://psikiyatri.io/bireysel/belirtiler/ruminasyon-nedir)
+- [İntruzif düşünceler (İntruzif (İstemsiz / Araya Giren) Düşünceler)](https://psikiyatri.io/bireysel/belirtiler/intruzif-dusunce)
+- [Kaçınma davranışı (Fobik / Güvenlik Amaçlı Kaçınma)](https://psikiyatri.io/bireysel/belirtiler/kacinma-davranisi)
+- [Fobi nedir? (Özgül Fobi / Fobik Korku)](https://psikiyatri.io/bireysel/belirtiler/fobi-nedir)
+- [Hipervijilans nedir? (Hipervijilans (Aşırı Tetikte Olma Hali))](https://psikiyatri.io/bireysel/belirtiler/hipervijilans-nedir)
+- [Felaketleştirme (Katastrofizasyon (Felaketleştirme))](https://psikiyatri.io/bireysel/belirtiler/felaketlestirme)
+- [Güvence arama davranışı (Aşırı Güvence Arama (Reassurance Seeking))](https://psikiyatri.io/bireysel/belirtiler/guvence-arama)
+- [Ego-distonik düşünce (Ego-Distonik vs Ego-Sintonik Yaşantı)](https://psikiyatri.io/bireysel/belirtiler/ego-distonik-dusunce)
+- [Agorafobi nedir? (Agorafobi)](https://psikiyatri.io/bireysel/belirtiler/agorafobi-nedir)
+- [Ölüm korkusu (Panik ve Kaygı İlişkili Ölüm Korkusu)](https://psikiyatri.io/bireysel/belirtiler/olum-korkusu-tanatofobi)
+- [İllüzyon (Yanılsama) (İllüzyon / Algı Yanılsaması)](https://psikiyatri.io/bireysel/belirtiler/illuzyon-nedir)
+- [Paranoya nedir? (Paranoid Düşünce / Aşırı Kuşkuculuk)](https://psikiyatri.io/bireysel/belirtiler/paranoya-nedir)
+- [Referans düşünceleri (Referans Düşünceleri ve Referans Sanrıları)](https://psikiyatri.io/bireysel/belirtiler/referans-dusunceleri)
+- [Büyüklük sanrısı (Grandiyöz (Büyüklük) Hezeyan)](https://psikiyatri.io/bireysel/belirtiler/buyukluk-sanrisi)
+- [Perseküsyon sanrısı (Perseküsyon (Kötülük Görme) Hezeyanı)](https://psikiyatri.io/bireysel/belirtiler/persekusyon-sanrisi)
+- [Düşünce okunması (Düşüncelerinin Okunması İnancı (Schneideriyan Belirti))](https://psikiyatri.io/bireysel/belirtiler/dusunce-okunmasi)
+- [Düşünce sokulması (Düşünce Sokulması (Thought Insertion))](https://psikiyatri.io/bireysel/belirtiler/dusunce-sokulmasi)
+- [Düşünce çekilmesi (Düşünce Çekilmesi (Thought Withdrawal))](https://psikiyatri.io/bireysel/belirtiler/dusunce-cekilmesi)
+- [Düşünce yayınlanması (Düşünce Yayınlanması (Thought Broadcasting))](https://psikiyatri.io/bireysel/belirtiler/dusunce-yayinlanmasi)
+- [Somatik sanrı (Somatik Hezeyan (Bedensel Sanrı))](https://psikiyatri.io/bireysel/belirtiler/somatik-sanri)
+- [Psödohalüsinasyon (Psödohalüsinasyon (Yalancı Varsanı))](https://psikiyatri.io/bireysel/belirtiler/psedohalusinasyon)
+- [İçgörü kaybı (İçgörü Eksikliği / Bozulmuş Klinik İçgörü)](https://psikiyatri.io/bireysel/belirtiler/icgoru-kaybi)
+- [Depersonalizasyon (Depersonalizasyon (Kendine Yabancılaşma))](https://psikiyatri.io/bireysel/belirtiler/depersonalizasyon-nedir)
+- [Derealizasyon (Derealizasyon (Çevreye Yabancılaşma))](https://psikiyatri.io/bireysel/belirtiler/derealizasyon-nedir)
+- [Dissosiyatif amnezi (Dissosiyatif Amnezi)](https://psikiyatri.io/bireysel/belirtiler/dissosiyatif-amnezi)
+- [Dissosiyatif füg (Dissosiyatif Füg)](https://psikiyatri.io/bireysel/belirtiler/dissosiyatif-fug)
+- [Kimlik karmaşası (Kimlik Karmaşası ve Kimlik Değişimi (Identity Confusion / Alteration))](https://psikiyatri.io/bireysel/belirtiler/kimlik-karmasasi)
+- [Flashback nedir? (Flashback (Dissosiyatif Yeniden Yaşantılama))](https://psikiyatri.io/bireysel/belirtiler/flashback-nedir)
+- [Emosyonel uyuşma (Duygusal Uyuşma (Emotional Numbing))](https://psikiyatri.io/bireysel/belirtiler/emosyonel-uyusma)
+- [Otoskopik fenomenler (Otoskopi & Beden Dışı Deneyim (Autoscopic Phenomena))](https://psikiyatri.io/bireysel/belirtiler/otoskopik-fenomen)
+- [Déjà vu (Déjà Vu (Aşinalık Yanılsaması))](https://psikiyatri.io/bireysel/belirtiler/deja-vu-psikiyatri)
+- [Jamais vu nedir? (Jamais Vu (Yabancılaşma Yanılsaması))](https://psikiyatri.io/bireysel/belirtiler/jamais-vu-nedir)
+- [Fikir uçuşması (Fikir Uçuşması (Flight of Ideas))](https://psikiyatri.io/bireysel/belirtiler/fikir-ucusmasi)
+- [Çağrışım gevşekliği (Çağrışımlarda Gevşeme / Raydan Çıkma (Derailment))](https://psikiyatri.io/bireysel/belirtiler/cagrisim-gevsekligi)
+- [Düşünce blokajı (Düşünce Blokajı (Thought Blocking))](https://psikiyatri.io/bireysel/belirtiler/dusunce-blokaji)
+- [Perseverasyon nedir? (Perseverasyon (Aynı Yanıt / Düşüncede Takılma))](https://psikiyatri.io/bireysel/belirtiler/perseverasyon-nedir)
+- [Neolojizm nedir? (Neolojizm (Yeni Sözcük Uydurma))](https://psikiyatri.io/bireysel/belirtiler/neolojizm-nedir)
+- [Tangansiyalite (Tangansiyalite (Konudan Teğet Geçme))](https://psikiyatri.io/bireysel/belirtiler/tangansiyalite-nedir)
+- [Çevresellik (Ayrıntıcılık) (Çevresellik (Circumstantiality))](https://psikiyatri.io/bireysel/belirtiler/cevresellik-nedir)
+- [Dezorganize konuşma (Dezorganize Konuşma / Enkoherans (Kelime Salatası))](https://psikiyatri.io/bireysel/belirtiler/dezorganize-konusma)
+- [Logore nedir? (Logore (Konuşma Seli / Aşırı Konuşkanlık))](https://psikiyatri.io/bireysel/belirtiler/logore-nedir)
+- [Basınçlı konuşma (Basınçlı Konuşma (Pressured Speech))](https://psikiyatri.io/bireysel/belirtiler/basincli-konusma)
+- [Aloji nedir? (Aloji (Konuşma Fakirliği))](https://psikiyatri.io/bireysel/belirtiler/aloji-nedir)
+- [Mutizm nedir? (Mutizm (Tam Konuşmama / Suskunluk))](https://psikiyatri.io/bireysel/belirtiler/mutizm-nedir)
+- [Ekolali nedir? (Ekolali (Konuşma Yankılama))](https://psikiyatri.io/bireysel/belirtiler/ekolali-nedir)
+- [Bradipsişi (Bradipsişi (Düşünce Akışında Yavaşlama))](https://psikiyatri.io/bireysel/belirtiler/bradipsisi-nedir)
+- [Takipsişi (Takipsişi (Düşünce Hızlanması / Yarışması))](https://psikiyatri.io/bireysel/belirtiler/takipsisi-nedir)
+- [Psikomotor ajitasyon (Psikomotor Ajitasyon)](https://psikiyatri.io/bireysel/belirtiler/ajitasyon-nedir)
+- [Psikomotor retardasyon (Psikomotor Retardasyon (Fiziksel ve Zihinsel Yavaşlama))](https://psikiyatri.io/bireysel/belirtiler/psikomotor-retardasyon)
+- [Stupor nedir? (Stupor (Donakalım / Tepkisizlik))](https://psikiyatri.io/bireysel/belirtiler/stupor-nedir)
+- [Akatizi nedir? (Akatizi (İlaç Kaynaklı İçsel Huzursuzluk))](https://psikiyatri.io/bireysel/belirtiler/akatizi-nedir)
+- [Akut distoni (Akut Distoni (İlaç Kaynaklı Kas Kasılması))](https://psikiyatri.io/bireysel/belirtiler/akut-distoni)
+- [Diskinezi nedir? (Diskinezi (İstemsiz Koreoatetoid Hareketler))](https://psikiyatri.io/bireysel/belirtiler/diskinezi-nedir)
+- [Tardif diskinezi (Tardif (Geç) Diskinezi)](https://psikiyatri.io/bireysel/belirtiler/tardif-diskinezi)
+- [İlaç parkinsonizmi (İlaca Bağlı Parkinsonizm (Psödoparkinsonizm))](https://psikiyatri.io/bireysel/belirtiler/ilac-parkinsonizmi)
+- [Tremor (Titreme) (Psikiyatri İlaçları ve Kaygı İlişkili Tremor)](https://psikiyatri.io/bireysel/belirtiler/tremor-psikiyatri)
+- [Ekopraksi nedir? (Ekopraksi (Hareket Taklidi))](https://psikiyatri.io/bireysel/belirtiler/ekopraksi-nedir)
+- [Negativizm nedir? (Katatonik Negativizm)](https://psikiyatri.io/bireysel/belirtiler/negativizm-nedir)
+- [Stereotipi nedir? (Stereotipi (Yineleyici Amaçsız Hareket))](https://psikiyatri.io/bireysel/belirtiler/stereotipi-nedir)
+- [Balmumu esnekliği (Balmumu Esnekliği (Waxy Flexibility / Cerea Flexibilitas))](https://psikiyatri.io/bireysel/belirtiler/balmumu-esnekligi)
+- [Katalepsi ve postür alma (Katalepsi & Postür Alma (Posturing))](https://psikiyatri.io/bireysel/belirtiler/katalepsi-posturing)
+- [Aşırı uyuma (Hipersomni) (Hipersomni / Hipersomnolans)](https://psikiyatri.io/bireysel/belirtiler/hipersomni-nedir)
+- [Uyku ihtiyacında azalma (Azalmış Uyku İhtiyacı (Decreased Need for Sleep))](https://psikiyatri.io/bireysel/belirtiler/uyku-ihtiyacinda-azalma)
+- [Uyku paralizisi (Karabasan) (İzole veya Tekrarlayıcı Uyku Paralizisi)](https://psikiyatri.io/bireysel/belirtiler/uyku-paralizisi)
+- [Hipnagojik varsanılar (Hipnagojik ve Hipnopompik Halüsinasyonlar)](https://psikiyatri.io/bireysel/belirtiler/hipnagojik-varsani)
+- [Sirkadiyen ritim bozulması (Sirkadiyen Uyku-Uyanıklık Ritim Bozukluğu)](https://psikiyatri.io/bireysel/belirtiler/sirkadiyen-ritim-bozuklugu)
+- [Parasomniler (Uyurgezerlik vb.) (Parasomniler (NREM ve REM Uyku Davranışları))](https://psikiyatri.io/bireysel/belirtiler/parasomni-nedir)
+- [Zihinsel yorgunluk (Kronik Zihinsel Yorgunluk & Bitkinlik)](https://psikiyatri.io/bireysel/belirtiler/mental-yorgunluk)
+- [Cinsel istekte azalma (Libido Azalması / İlaca Bağlı Cinsel İşlev Değişimi)](https://psikiyatri.io/bireysel/belirtiler/libido-azalmasi)
+- [İştah ve kilo değişimleri (Psikiyatrik İştah ve Kilo Değişiklikleri)](https://psikiyatri.io/bireysel/belirtiler/istah-kilo-degisimi)
+- [Konfabulasyon (Masallama) (Konfabulasyon (Bellek Boşluğunu Uydurma İle Doldurma))](https://psikiyatri.io/bireysel/belirtiler/konfabulasyon-nedir)
+- [Beyin sisi (Brain fog) (Subjektif Bilişsel Bulanıklık ("Beyin Sisi"))](https://psikiyatri.io/bireysel/belirtiler/beyin-sisi)
+- [Yürütücü işlev bozukluğu (Yürütücü İşlev Güçlüğü (Executive Dysfunction))](https://psikiyatri.io/bireysel/belirtiler/yurutucu-islev-bozuklugu)
+- [Çalışma belleği eksikliği (Çalışma Belleği (Working Memory) Güçlüğü)](https://psikiyatri.io/bireysel/belirtiler/calisma-bellegi-sorunu)
+- [Amnezi türleri (Anterograd ve Retrograd Amnezi)](https://psikiyatri.io/bireysel/belirtiler/amnezi-turleri)
+- [Apraksi ve agnozi (Apraksi & Agnozi)](https://psikiyatri.io/bireysel/belirtiler/apraksi-ve-agnozi)
+- [Konsantrasyon bozukluğu (Konsantrasyon ve Sürdürülebilir Dikkat Bozukluğu)](https://psikiyatri.io/bireysel/belirtiler/dikkat-daginikligi)
+- [Bölme (Splitting) (Bölme Savunması (Splitting))](https://psikiyatri.io/bireysel/belirtiler/bolme-splitting)
+- [İdealizasyon nedir? (İlkel İdealizasyon (Aşırı Yüceltme))](https://psikiyatri.io/bireysel/belirtiler/idealizasyon-nedir)
+- [Değersizleştirme (Değersizleştirme (Devaluation))](https://psikiyatri.io/bireysel/belirtiler/degersizlestirme)
+- [Gaslighting nedir? (Gaslighting (Gerçeklik Algısını Aşındıran Manipülasyon))](https://psikiyatri.io/bireysel/belirtiler/gaslighting-nedir)
+- [Reddedilme duyarlılığı (Reddedilme Duyarlılığı & RSD)](https://psikiyatri.io/bireysel/belirtiler/reddedilme-duyarliligi)
+- [Terk edilme korkusu (Terk Edilmeden Kaçınma Çabası & Bağlanma Kaygısı)](https://psikiyatri.io/bireysel/belirtiler/terk-edilme-korkusu)
+- [Dürtüsellik nedir? (Dürtüsellik (İmpulsivite))](https://psikiyatri.io/bireysel/belirtiler/durtusellik-nedir)
+- [Kompulsivite nedir? (Kompulsivite (Zorlantılı Tekrar Eğilimi))](https://psikiyatri.io/bireysel/belirtiler/kompulsivite-nedir)
+- [Projeksiyon (Yansıtma) (Projeksiyon (Yansıtma Savunma Mekanizması))](https://psikiyatri.io/bireysel/belirtiler/projeksiyon-yansitma)
+- [Yansıtmalı özdeşim (Yansıtmalı Özdeşim (Projective Identification))](https://psikiyatri.io/bireysel/belirtiler/projektif-identifikasyon)
+- [Aktarım (Transferans) (Aktarım (Transferans))](https://psikiyatri.io/bireysel/belirtiler/aktarim-transferans)
+- [Karşı aktarım (Karşı Aktarım (Countertransference))](https://psikiyatri.io/bireysel/belirtiler/karsi-aktarim)
+- [Mentalizasyon (Mentalizasyon / Zihinselleştirme)](https://psikiyatri.io/bireysel/belirtiler/mentalizasyon-nedir)
+- [Bağlanma biçimleri (Bağlanma Örüntüleri (Güvenli, Kaygılı, Kaçıngan, Dezorganize))](https://psikiyatri.io/bireysel/belirtiler/baglanma-bicimleri)
+- [Savunma mekanizmaları (Ego Savunma Mekanizmaları (İlkel, Nevrotik, Olgun))](https://psikiyatri.io/bireysel/belirtiler/savunma-mekanizmalari)
+- [Bilinçdışı çatışma (Bilinçdışı Ruhsal Çatışma & Tekrarlama Zorlantısı)](https://psikiyatri.io/bireysel/belirtiler/bilincdisi-catisma)
+- [Anosognozi nedir? (Anosognozi (Nörolojik Hastalık Farkındasızlığı))](https://psikiyatri.io/bireysel/belirtiler/anosognozi-nedir)
+- [Apati ve depresyon farkı (Nöropsikiyatrik Apati vs Majör Depresyon Ayrımı)](https://psikiyatri.io/bireysel/belirtiler/apati-vs-depresyon)
+- [Tıbbi / ikincil psikiyatri (Genel Tıbbi Duruma Bağlı (Sekonder / Organik) Ruhsal Belirtiler)](https://psikiyatri.io/bireysel/belirtiler/organik-beyin-sendromu)
+- [Otoimmün ensefalit psikozu (Otoimmün Ensefalit İlişkili Psikoz ve Katatoni)](https://psikiyatri.io/bireysel/belirtiler/otoimmun-ensefalit-psikoz)
+- [Demans BPSD (Davranışsal) (Demansa Bağlı Davranışsal ve Psikolojik Belirtiler (BPSD))](https://psikiyatri.io/bireysel/belirtiler/demans-davranissal-belirti)
+- [Capgras sendromu (Capgras Sendromu (Yanlış Tanıma Sanrısı — İkiz/Sahtekar))](https://psikiyatri.io/bireysel/belirtiler/capgras-sendromu)
+- [Fregoli sendromu (Fregoli Sendromu (Kılık Değiştirmiş Tanıdık Sanrısı))](https://psikiyatri.io/bireysel/belirtiler/fregoli-sendromu)
+- [Cotard sendromu (Cotard Sendromu (Nihilistik Sanrı / Yürüyen Ceset İnancı))](https://psikiyatri.io/bireysel/belirtiler/cotard-sendromu)
+- [Othello sendromu (Othello Sendromu (Sanrısal Kıskançlık))](https://psikiyatri.io/bireysel/belirtiler/othello-sendromu)
+- [Erotomani (de Clérambault) (Erotomani / de Clérambault Sendromu)](https://psikiyatri.io/bireysel/belirtiler/erotomani-clerambault)
+- [Folie à deux (Paylaşılmış sanrı) (Folie à Deux / Paylaşılmış Psikotik Bozukluk)](https://psikiyatri.io/bireysel/belirtiler/folie-a-deux)
+- [Ekbom sendromu (Parazitoz) (Ekbom Sendromu / Delüzyonel Parazitoz)](https://psikiyatri.io/bireysel/belirtiler/ekbom-sendromu)
+- [Ganser sendromu (Ganser Sendromu (Yaklaşık Yanıtlar Sendromu))](https://psikiyatri.io/bireysel/belirtiler/ganser-sendromu)
+- [Alice Harikalar Diyarında Sendromu (Alice Harikalar Diyarında Sendromu (AIWS / Todd Sendromu))](https://psikiyatri.io/bireysel/belirtiler/alice-harikalar-diyarinda-sendromu)
+- [Prosopagnozi (Yüz körlüğü) (Prosopagnozi (Yüz Tanıma Bozukluğu))](https://psikiyatri.io/bireysel/belirtiler/prosopagnozi-nedir)
+- [Alien Hand Sendromu (Yabancı El Sendromu (Alien Hand Syndrome))](https://psikiyatri.io/bireysel/belirtiler/alien-hand-sendromu)
+- [Çifte muhasebe (Double bookkeeping) (Çifte Muhasebe (Double Bookkeeping))](https://psikiyatri.io/bireysel/belirtiler/double-bookkeeping)
+- [SSRI nedir? (SSRI (Seçici Serotonin Geri Alım İnhibitörü))](https://psikiyatri.io/bireysel/belirtiler/ssri-nedir)
+- [SNRI nedir? (SNRI (Serotonin-Noradrenalin Geri Alım İnhibitörü))](https://psikiyatri.io/bireysel/belirtiler/snri-nedir)
+- [Antipsikotik nedir? (Antipsikotik (Nöroleptik) İlaçlar — 1. ve 2. Kuşak)](https://psikiyatri.io/bireysel/belirtiler/antipsikotik-nedir)
+- [Duygudurum düzenleyici (Duygudurum Dengeleyici (Mood Stabilizer))](https://psikiyatri.io/bireysel/belirtiler/duygudurum-duzenleyici)
+- [Augmentasyon (Güçlendirme) (Tedavi Güçlendirme (Augmentasyon Stratejisi))](https://psikiyatri.io/bireysel/belirtiler/augmentasyon-nedir)
+- [Remisyon ve yanıt (Klinik Yanıt (Response), Remisyon (Tam Düzelme) ve İyileşme)](https://psikiyatri.io/bireysel/belirtiler/remisyon-nedir)
+- [Relaps ve rekürrens (Relaps (Nüks / Erken Geri Dönüş) vs Rekürrens (Yeni Atak))](https://psikiyatri.io/bireysel/belirtiler/relaps-vs-rekurrens)
+- [Tedavi direnci (Tedaviye Dirençli Depresyon (TRD) & Şizofreni (TRS))](https://psikiyatri.io/bireysel/belirtiler/tedavi-direnci)
+- [Tolerans vs bağımlılık (Tolerans, Fiziksel Bağımlılık ve Kullanım Bozukluğu Ayrımı)](https://psikiyatri.io/bireysel/belirtiler/tolerans-vs-bagimlilik)
+- [İlaç kesilme sendromu (Antidepresan / Psikotrop Kesilme (Discontinuation) Sendromu)](https://psikiyatri.io/bireysel/belirtiler/kesilme-sendromu)
+- [Serotonin sendromu (Acil) (Serotonin Sendromu / Serotonin Toksisitesi)](https://psikiyatri.io/bireysel/belirtiler/serotonin-sendromu)
+- [Nöroleptik Malign Sendrom (Nöroleptik Malign Sendrom (NMS))](https://psikiyatri.io/bireysel/belirtiler/noroleptik-malign-sendrom)
+- [QTc uzaması (İlaca Bağlı EKG QTc Uzaması ve Aritmi Riski)](https://psikiyatri.io/bireysel/belirtiler/qtc-uzamasi-psikiyatri)
+- [BDT nedir? (Bilişsel Davranışçı Terapi (BDT / CBT))](https://psikiyatri.io/bireysel/belirtiler/bdt-nedir)
+- [EMDR nedir? (EMDR (Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme))](https://psikiyatri.io/bireysel/belirtiler/emdr-nedir)
+- [ERP terapisi (OKB) (Maruz Bırakma ve Tepki Önleme (ERP))](https://psikiyatri.io/bireysel/belirtiler/erp-terapisi)
+- [DBT (Diyalektik Terapi) (Diyalektik Davranışçı Terapi (DBT))](https://psikiyatri.io/bireysel/belirtiler/dbt-nedir)
+- [Şema terapi (Şema Terapi (Erken Dönem Uyumsuz Şemalar))](https://psikiyatri.io/bireysel/belirtiler/sema-terapi)
+- [EKT (Elektrokonvülsif tedavi) (Elektrokonvülsif Tedavi (EKT))](https://psikiyatri.io/bireysel/belirtiler/ekt-nedir)
+- [TMS (Manyetik uyarım) (Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS / TBS))](https://psikiyatri.io/bireysel/belirtiler/tms-nedir)
+
+### Psychiatry A–Z Concepts & Symptoms — English (176)
+- [What is Psychiatry? (Psychiatry (Medical Specialty))](https://psikiyatri.io/en/everyone/symptoms/what-is-psychiatry)
+- [What is a Psychiatrist and What Do They Do? (Psychiatrist (Medical Doctor))](https://psikiyatri.io/en/everyone/symptoms/what-is-a-psychiatrist)
+- [Psychiatrist vs Psychologist: Key Differences (Psychiatrist vs Psychologist)](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
+- [What Conditions Does Psychiatry Treat? (What Conditions Does Psychiatry Treat?)](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
+- [What is Mania? (Mania / Manic Episode)](https://psikiyatri.io/en/everyone/symptoms/what-is-mania)
+- [What is Psychosis? (Psychosis)](https://psikiyatri.io/en/everyone/symptoms/what-is-psychosis)
+- [What is a Hallucination? (Hallucination)](https://psikiyatri.io/en/everyone/symptoms/what-is-hallucination)
+- [What is a Delusion? (Delusion)](https://psikiyatri.io/en/everyone/symptoms/what-is-delusion)
+- [What is Hypomania? (Hypomania)](https://psikiyatri.io/en/everyone/symptoms/what-is-hypomania)
+- [Panic Attack (Panic Attack)](https://psikiyatri.io/en/everyone/symptoms/panic-attack)
+- [Major Depression (Major Depression)](https://psikiyatri.io/en/everyone/symptoms/major-depression)
+- [Anxiety (Anxiety)](https://psikiyatri.io/en/everyone/symptoms/anxiety)
+- [Insomnia (Insomnia)](https://psikiyatri.io/en/everyone/symptoms/insomnia)
+- [Obsessive-Compulsive Symptoms (Obsessive-Compulsive Symptoms)](https://psikiyatri.io/en/everyone/symptoms/obsessive-compulsive-symptoms)
+- [Inattention / ADHD Symptoms (Inattention / ADHD Symptoms)](https://psikiyatri.io/en/everyone/symptoms/inattention)
+- [Social Anxiety (Social Anxiety)](https://psikiyatri.io/en/everyone/symptoms/social-anxiety)
+- [Burnout (Burnout)](https://psikiyatri.io/en/everyone/symptoms/burnout)
+- [PTSD / Trauma Response (PTSD / Trauma Response)](https://psikiyatri.io/en/everyone/symptoms/ptsd)
+- [What is Anhedonia? (Anhedonia)](https://psikiyatri.io/en/everyone/symptoms/what-is-anhedonia)
+- [What is Delirium? (Delirium)](https://psikiyatri.io/en/everyone/symptoms/what-is-delirium)
+- [What is Catatonia? (Catatonia)](https://psikiyatri.io/en/everyone/symptoms/what-is-catatonia)
+- [What is Dissociation? (Dissociation)](https://psikiyatri.io/en/everyone/symptoms/what-is-dissociation)
+- [Illness Anxiety / Health Anxiety (Illness Anxiety / Health Anxiety)](https://psikiyatri.io/en/everyone/symptoms/illness-anxiety)
+- [Eating Disorder Symptoms (Eating Disorder Symptoms)](https://psikiyatri.io/en/everyone/symptoms/eating-disorder-symptoms)
+- [Addiction / Substance Use Disorder (Addiction / Substance Use Disorder)](https://psikiyatri.io/en/everyone/symptoms/addiction)
+- [Prolonged Grief Disorder (Prolonged Grief Disorder)](https://psikiyatri.io/en/everyone/symptoms/prolonged-grief-disorder)
+- [Suicidal Ideation (Suicidal Ideation)](https://psikiyatri.io/en/everyone/symptoms/suicidal-ideation)
+- [Mood Swings / Affective Instability (Mood Swings / Affective Instability)](https://psikiyatri.io/en/everyone/symptoms/mood-swings)
+- [Dysphoria (Dysphoria)](https://psikiyatri.io/en/everyone/symptoms/dysphoria)
+- [Euphoria (Euphoria)](https://psikiyatri.io/en/everyone/symptoms/euphoria)
+- [Apathy (Apathy)](https://psikiyatri.io/en/everyone/symptoms/apathy)
+- [Avolition (Avolition)](https://psikiyatri.io/en/everyone/symptoms/avolition)
+- [Irritability (Irritability)](https://psikiyatri.io/en/everyone/symptoms/irritability)
+- [Blunted Affect (Blunted Affect)](https://psikiyatri.io/en/everyone/symptoms/blunted-affect)
+- [Flat Affect (Flat Affect)](https://psikiyatri.io/en/everyone/symptoms/flat-affect)
+- [Restricted / Constricted Affect (Restricted / Constricted Affect)](https://psikiyatri.io/en/everyone/symptoms/restricted)
+- [Alexithymia (Alexithymia)](https://psikiyatri.io/en/everyone/symptoms/alexithymia)
+- [Affective Lability (Affective Lability)](https://psikiyatri.io/en/everyone/symptoms/affective-lability)
+- [Inappropriate / Incongruent Affect (Inappropriate / Incongruent Affect)](https://psikiyatri.io/en/everyone/symptoms/inappropriate)
+- [Ambivalence (Ambivalence)](https://psikiyatri.io/en/everyone/symptoms/ambivalence)
+- [Emotional Dysregulation (Emotional Dysregulation)](https://psikiyatri.io/en/everyone/symptoms/emotional-dysregulation)
+- [Melancholia / Melancholic Features (Melancholia / Melancholic Features)](https://psikiyatri.io/en/everyone/symptoms/melancholia)
+- [Abulia (Abulia)](https://psikiyatri.io/en/everyone/symptoms/abulia)
+- [Anticipatory Anxiety (Anticipatory Anxiety)](https://psikiyatri.io/en/everyone/symptoms/anticipatory-anxiety)
+- [What is an Obsession? (Obsession)](https://psikiyatri.io/en/everyone/symptoms/what-is-obsession)
+- [What is a Compulsion? (Compulsion)](https://psikiyatri.io/en/everyone/symptoms/what-is-compulsion)
+- [What is Rumination? (Rumination)](https://psikiyatri.io/en/everyone/symptoms/what-is-rumination)
+- [Intrusive Thoughts (Intrusive Thoughts)](https://psikiyatri.io/en/everyone/symptoms/intrusive-thoughts)
+- [Avoidance Behavior (Avoidance Behavior)](https://psikiyatri.io/en/everyone/symptoms/avoidance-behavior)
+- [Phobia / Specific Phobia (Phobia / Specific Phobia)](https://psikiyatri.io/en/everyone/symptoms/phobia)
+- [Hypervigilance (Hypervigilance)](https://psikiyatri.io/en/everyone/symptoms/hypervigilance)
+- [Catastrophizing (Catastrophizing)](https://psikiyatri.io/en/everyone/symptoms/catastrophizing)
+- [Reassurance Seeking (Reassurance Seeking)](https://psikiyatri.io/en/everyone/symptoms/reassurance-seeking)
+- [Ego-Dystonic vs Ego-Syntonic (Ego-Dystonic vs Ego-Syntonic)](https://psikiyatri.io/en/everyone/symptoms/ego-dystonic-vs-ego-syntonic)
+- [Agoraphobia (Agoraphobia)](https://psikiyatri.io/en/everyone/symptoms/agoraphobia)
+- [Fear of Dying / Panic-Related Death Anxiety (Fear of Dying / Panic-Related Death Anxiety)](https://psikiyatri.io/en/everyone/symptoms/fear-of-dying)
+- [Illusion (Illusion)](https://psikiyatri.io/en/everyone/symptoms/illusion)
+- [Paranoia / Paranoid Ideation (Paranoia / Paranoid Ideation)](https://psikiyatri.io/en/everyone/symptoms/paranoia)
+- [Ideas / Delusions of Reference (Ideas / Delusions of Reference)](https://psikiyatri.io/en/everyone/symptoms/ideas)
+- [Grandiose Delusion (Grandiose Delusion)](https://psikiyatri.io/en/everyone/symptoms/grandiose-delusion)
+- [Persecutory Delusion (Persecutory Delusion)](https://psikiyatri.io/en/everyone/symptoms/persecutory-delusion)
+- [Thought Reading (Passivity Phenomenon) (Thought Reading (Passivity Phenomenon))](https://psikiyatri.io/en/everyone/symptoms/thought-reading)
+- [Thought Insertion (Thought Insertion)](https://psikiyatri.io/en/everyone/symptoms/thought-insertion)
+- [Thought Withdrawal (Thought Withdrawal)](https://psikiyatri.io/en/everyone/symptoms/thought-withdrawal)
+- [Thought Broadcasting (Thought Broadcasting)](https://psikiyatri.io/en/everyone/symptoms/thought-broadcasting)
+- [Somatic Delusion (Somatic Delusion)](https://psikiyatri.io/en/everyone/symptoms/somatic-delusion)
+- [Pseudohallucination (Pseudohallucination)](https://psikiyatri.io/en/everyone/symptoms/pseudohallucination)
+- [Lack of Insight / Impaired Insight (Lack of Insight / Impaired Insight)](https://psikiyatri.io/en/everyone/symptoms/lack-of-insight)
+- [What is Depersonalization? (Depersonalization)](https://psikiyatri.io/en/everyone/symptoms/what-is-depersonalization)
+- [What is Derealization? (Derealization)](https://psikiyatri.io/en/everyone/symptoms/what-is-derealization)
+- [Dissociative Amnesia (Dissociative Amnesia)](https://psikiyatri.io/en/everyone/symptoms/dissociative-amnesia)
+- [Dissociative Fugue (Dissociative Fugue)](https://psikiyatri.io/en/everyone/symptoms/dissociative-fugue)
+- [Identity Confusion / Alteration (Identity Confusion / Alteration)](https://psikiyatri.io/en/everyone/symptoms/identity-confusion)
+- [Flashback (Flashback)](https://psikiyatri.io/en/everyone/symptoms/what-is-flashback)
+- [Emotional Numbing (Emotional Numbing)](https://psikiyatri.io/en/everyone/symptoms/emotional-numbing)
+- [Autoscopy / Out-of-Body Experience (Autoscopy / Out-of-Body Experience)](https://psikiyatri.io/en/everyone/symptoms/autoscopy)
+- [Déjà Vu (Déjà Vu)](https://psikiyatri.io/en/everyone/symptoms/d-j-vu)
+- [Jamais Vu (Jamais Vu)](https://psikiyatri.io/en/everyone/symptoms/jamais-vu)
+- [Flight of Ideas (Flight of Ideas)](https://psikiyatri.io/en/everyone/symptoms/flight-of-ideas)
+- [Loosening of Associations / Derailment (Loosening of Associations / Derailment)](https://psikiyatri.io/en/everyone/symptoms/loosening-of-associations)
+- [Thought Blocking (Thought Blocking)](https://psikiyatri.io/en/everyone/symptoms/thought-blocking)
+- [Perseveration (Perseveration)](https://psikiyatri.io/en/everyone/symptoms/perseveration)
+- [Neologism (Neologism)](https://psikiyatri.io/en/everyone/symptoms/neologism)
+- [Tangentiality (Tangentiality)](https://psikiyatri.io/en/everyone/symptoms/tangentiality)
+- [Circumstantiality (Circumstantiality)](https://psikiyatri.io/en/everyone/symptoms/circumstantiality)
+- [Disorganized Speech / Incoherence (Disorganized Speech / Incoherence)](https://psikiyatri.io/en/everyone/symptoms/disorganized-speech)
+- [Logorrhea / Verbosity (Logorrhea / Verbosity)](https://psikiyatri.io/en/everyone/symptoms/logorrhea)
+- [Pressured Speech (Pressured Speech)](https://psikiyatri.io/en/everyone/symptoms/pressured-speech)
+- [Alogia (Poverty of Speech) (Alogia (Poverty of Speech))](https://psikiyatri.io/en/everyone/symptoms/what-is-alogia)
+- [Mutism (Mutism)](https://psikiyatri.io/en/everyone/symptoms/mutism)
+- [Echolalia (Echolalia)](https://psikiyatri.io/en/everyone/symptoms/echolalia)
+- [Bradyphrenia / Retardation of Thought (Bradyphrenia / Retardation of Thought)](https://psikiyatri.io/en/everyone/symptoms/bradyphrenia)
+- [Racing Thoughts / Tachypsychia (Racing Thoughts / Tachypsychia)](https://psikiyatri.io/en/everyone/symptoms/racing-thoughts)
+- [Psychomotor Agitation (Psychomotor Agitation)](https://psikiyatri.io/en/everyone/symptoms/psychomotor-agitation)
+- [Psychomotor Retardation (Psychomotor Retardation)](https://psikiyatri.io/en/everyone/symptoms/psychomotor-retardation)
+- [Stupor (Psychomotor / Catatonic) (Stupor (Psychomotor / Catatonic))](https://psikiyatri.io/en/everyone/symptoms/stupor)
+- [What is Akathisia? (Akathisia)](https://psikiyatri.io/en/everyone/symptoms/what-is-akathisia)
+- [Acute Dystonia (Acute Dystonia)](https://psikiyatri.io/en/everyone/symptoms/acute-dystonia)
+- [Dyskinesia (Dyskinesia)](https://psikiyatri.io/en/everyone/symptoms/dyskinesia)
+- [Tardive Dyskinesia (TD) (Tardive Dyskinesia (TD))](https://psikiyatri.io/en/everyone/symptoms/tardive-dyskinesia)
+- [Drug-Induced Parkinsonism (Drug-Induced Parkinsonism)](https://psikiyatri.io/en/everyone/symptoms/drug-induced-parkinsonism)
+- [Tremor (Anxiety / Drug-Induced) (Tremor (Anxiety / Drug-Induced))](https://psikiyatri.io/en/everyone/symptoms/tremor)
+- [Echopraxia (Echopraxia)](https://psikiyatri.io/en/everyone/symptoms/echopraxia)
+- [Negativism (Catatonic) (Negativism (Catatonic))](https://psikiyatri.io/en/everyone/symptoms/negativism)
+- [Stereotypy (Stereotypy)](https://psikiyatri.io/en/everyone/symptoms/stereotypy)
+- [Waxy Flexibility (Waxy Flexibility)](https://psikiyatri.io/en/everyone/symptoms/waxy-flexibility)
+- [Catalepsy / Posturing (Catalepsy / Posturing)](https://psikiyatri.io/en/everyone/symptoms/catalepsy)
+- [Hypersomnia / Hypersomnolence (Hypersomnia / Hypersomnolence)](https://psikiyatri.io/en/everyone/symptoms/hypersomnia)
+- [Decreased Need for Sleep (Decreased Need for Sleep)](https://psikiyatri.io/en/everyone/symptoms/decreased-need-for-sleep)
+- [Sleep Paralysis (Sleep Paralysis)](https://psikiyatri.io/en/everyone/symptoms/sleep-paralysis)
+- [Hypnagogic & Hypnopompic Hallucinations (Hypnagogic & Hypnopompic Hallucinations)](https://psikiyatri.io/en/everyone/symptoms/hypnagogic-hypnopompic-hallucinations)
+- [Circadian Rhythm Disruption (Circadian Rhythm Disruption)](https://psikiyatri.io/en/everyone/symptoms/circadian-rhythm-disruption)
+- [Parasomnias (Parasomnias)](https://psikiyatri.io/en/everyone/symptoms/parasomnias)
+- [Mental Fatigue / Exhaustion (Mental Fatigue / Exhaustion)](https://psikiyatri.io/en/everyone/symptoms/mental-fatigue)
+- [Decreased Libido / Sexual Dysfunction (Decreased Libido / Sexual Dysfunction)](https://psikiyatri.io/en/everyone/symptoms/decreased-libido)
+- [Appetite & Weight Changes in Psychiatry (Appetite & Weight Changes in Psychiatry)](https://psikiyatri.io/en/everyone/symptoms/appetite-weight-changes-in-psychiatry)
+- [Confabulation (Confabulation)](https://psikiyatri.io/en/everyone/symptoms/confabulation)
+- [Brain Fog (Brain Fog)](https://psikiyatri.io/en/everyone/symptoms/brain-fog)
+- [Executive Dysfunction (Executive Dysfunction)](https://psikiyatri.io/en/everyone/symptoms/executive-dysfunction)
+- [Working Memory Deficit (Working Memory Deficit)](https://psikiyatri.io/en/everyone/symptoms/working-memory-deficit)
+- [Anterograde & Retrograde Amnesia (Anterograde & Retrograde Amnesia)](https://psikiyatri.io/en/everyone/symptoms/anterograde-retrograde-amnesia)
+- [Apraxia & Agnosia (Apraxia & Agnosia)](https://psikiyatri.io/en/everyone/symptoms/apraxia-agnosia)
+- [Impaired Concentration / Distractibility (Impaired Concentration / Distractibility)](https://psikiyatri.io/en/everyone/symptoms/impaired-concentration)
+- [Splitting (Black-and-White Thinking) (Splitting (Black-and-White Thinking))](https://psikiyatri.io/en/everyone/symptoms/splitting)
+- [Idealization (Idealization)](https://psikiyatri.io/en/everyone/symptoms/idealization)
+- [Devaluation (Devaluation)](https://psikiyatri.io/en/everyone/symptoms/devaluation)
+- [Gaslighting (Gaslighting)](https://psikiyatri.io/en/everyone/symptoms/gaslighting)
+- [Rejection Sensitivity / Rejection Sensitive Dysphoria (Rejection Sensitivity / Rejection Sensitive Dysphoria)](https://psikiyatri.io/en/everyone/symptoms/rejection-sensitivity)
+- [Fear of Abandonment (Fear of Abandonment)](https://psikiyatri.io/en/everyone/symptoms/fear-of-abandonment)
+- [Impulsivity (Impulsivity)](https://psikiyatri.io/en/everyone/symptoms/impulsivity)
+- [Compulsivity (Compulsivity)](https://psikiyatri.io/en/everyone/symptoms/compulsivity)
+- [Projection (Projection)](https://psikiyatri.io/en/everyone/symptoms/projection)
+- [Projective Identification (Projective Identification)](https://psikiyatri.io/en/everyone/symptoms/projective-identification)
+- [Transference (Transference)](https://psikiyatri.io/en/everyone/symptoms/transference)
+- [Countertransference (Countertransference)](https://psikiyatri.io/en/everyone/symptoms/countertransference)
+- [Mentalization (Mentalization)](https://psikiyatri.io/en/everyone/symptoms/mentalization)
+- [Attachment Styles (Attachment Styles)](https://psikiyatri.io/en/everyone/symptoms/attachment-styles)
+- [Defense Mechanisms (Defense Mechanisms)](https://psikiyatri.io/en/everyone/symptoms/defense-mechanisms)
+- [Unconscious Conflict / Repetition Compulsion (Unconscious Conflict / Repetition Compulsion)](https://psikiyatri.io/en/everyone/symptoms/unconscious-conflict)
+- [Anosognosia (Anosognosia)](https://psikiyatri.io/en/everyone/symptoms/anosognosia)
+- [Apathy vs Depression Differentiation (Apathy vs Depression Differentiation)](https://psikiyatri.io/en/everyone/symptoms/apathy-vs-depression-differentiation)
+- [Secondary / Medical Psychiatric Syndromes (Secondary / Medical Psychiatric Syndromes)](https://psikiyatri.io/en/everyone/symptoms/secondary)
+- [Autoimmune Encephalitis (e.g., Anti-NMDAR) (Autoimmune Encephalitis (e.g., Anti-NMDAR))](https://psikiyatri.io/en/everyone/symptoms/autoimmune-encephalitis)
+- [Behavioral and Psychological Symptoms of Dementia (Behavioral and Psychological Symptoms of Dementia)](https://psikiyatri.io/en/everyone/symptoms/behavioral-and-psychological-symptoms-of-dementia)
+- [Capgras Delusion / Syndrome (Capgras Delusion / Syndrome)](https://psikiyatri.io/en/everyone/symptoms/capgras-delusion)
+- [Fregoli Delusion (Fregoli Delusion)](https://psikiyatri.io/en/everyone/symptoms/fregoli-delusion)
+- [Cotard's Syndrome / Nihilistic Delusion (Cotard's Syndrome / Nihilistic Delusion)](https://psikiyatri.io/en/everyone/symptoms/cotards-syndrome)
+- [Othello Syndrome / Delusional Jealousy (Othello Syndrome / Delusional Jealousy)](https://psikiyatri.io/en/everyone/symptoms/othello-syndrome)
+- [Erotomania / de Clérambault Syndrome (Erotomania / de Clérambault Syndrome)](https://psikiyatri.io/en/everyone/symptoms/erotomania)
+- [Shared Delusional / Psychotic Disorder (Shared Delusional / Psychotic Disorder)](https://psikiyatri.io/en/everyone/symptoms/shared-delusional)
+- [Delusional Parasitosis (Ekbom Syndrome) (Delusional Parasitosis (Ekbom Syndrome))](https://psikiyatri.io/en/everyone/symptoms/delusional-parasitosis)
+- [Ganser Syndrome (Ganser Syndrome)](https://psikiyatri.io/en/everyone/symptoms/ganser-syndrome)
+- [Alice in Wonderland Syndrome (AIWS) (Alice in Wonderland Syndrome (AIWS))](https://psikiyatri.io/en/everyone/symptoms/alice-in-wonderland-syndrome)
+- [Prosopagnosia (Prosopagnosia)](https://psikiyatri.io/en/everyone/symptoms/prosopagnosia)
+- [Alien Hand Syndrome (Alien Hand Syndrome)](https://psikiyatri.io/en/everyone/symptoms/alien-hand-syndrome)
+- [Double Bookkeeping (Double Bookkeeping)](https://psikiyatri.io/en/everyone/symptoms/double-bookkeeping)
+- [Selective Serotonin Reuptake Inhibitor (Selective Serotonin Reuptake Inhibitor)](https://psikiyatri.io/en/everyone/symptoms/selective-serotonin-reuptake-inhibitor)
+- [Serotonin-Norepinephrine Reuptake Inhibitor (Serotonin-Norepinephrine Reuptake Inhibitor)](https://psikiyatri.io/en/everyone/symptoms/serotonin-norepinephrine-reuptake-inhibitor)
+- [Antipsychotic Medications (Antipsychotic Medications)](https://psikiyatri.io/en/everyone/symptoms/antipsychotic-medications)
+- [Mood Stabilizer (Mood Stabilizer)](https://psikiyatri.io/en/everyone/symptoms/mood-stabilizer)
+- [Augmentation Therapy (Augmentation Therapy)](https://psikiyatri.io/en/everyone/symptoms/augmentation-therapy)
+- [Response, Remission & Recovery (Response, Remission & Recovery)](https://psikiyatri.io/en/everyone/symptoms/response-remission-recovery)
+- [Relapse vs Recurrence (Relapse vs Recurrence)](https://psikiyatri.io/en/everyone/symptoms/relapse-vs-recurrence)
+- [Treatment-Resistant Depression / Schizophrenia (Treatment-Resistant Depression / Schizophrenia)](https://psikiyatri.io/en/everyone/symptoms/treatment-resistant-depression)
+- [Tolerance, Physical Dependence vs Addiction (Tolerance, Physical Dependence vs Addiction)](https://psikiyatri.io/en/everyone/symptoms/tolerance-physical-dependence-vs-addiction)
+- [Antidepressant Discontinuation Syndrome (Antidepressant Discontinuation Syndrome)](https://psikiyatri.io/en/everyone/symptoms/antidepressant-discontinuation-syndrome)
+- [Serotonin Syndrome / Toxicity (Serotonin Syndrome / Toxicity)](https://psikiyatri.io/en/everyone/symptoms/serotonin-syndrome)
+- [Neuroleptic Malignant Syndrome (NMS) (Neuroleptic Malignant Syndrome (NMS))](https://psikiyatri.io/en/everyone/symptoms/neuroleptic-malignant-syndrome)
+- [Drug-Induced QTc Prolongation (Drug-Induced QTc Prolongation)](https://psikiyatri.io/en/everyone/symptoms/drug-induced-qtc-prolongation)
+- [Cognitive Behavioral Therapy (CBT) (Cognitive Behavioral Therapy (CBT))](https://psikiyatri.io/en/everyone/symptoms/cognitive-behavioral-therapy)
+- [Eye Movement Desensitization and Reprocessing (Eye Movement Desensitization and Reprocessing)](https://psikiyatri.io/en/everyone/symptoms/eye-movement-desensitization-and-reprocessing)
+- [Exposure and Response Prevention (ERP) (Exposure and Response Prevention (ERP))](https://psikiyatri.io/en/everyone/symptoms/exposure-and-response-prevention)
+- [Dialectical Behavior Therapy (DBT) (Dialectical Behavior Therapy (DBT))](https://psikiyatri.io/en/everyone/symptoms/dialectical-behavior-therapy)
+- [Schema Therapy (Schema Therapy)](https://psikiyatri.io/en/everyone/symptoms/schema-therapy)
+- [Electroconvulsive Therapy (ECT) (Electroconvulsive Therapy (ECT))](https://psikiyatri.io/en/everyone/symptoms/electroconvulsive-therapy)
+- [Transcranial Magnetic Stimulation (rTMS) (Transcranial Magnetic Stimulation (rTMS))](https://psikiyatri.io/en/everyone/symptoms/transcranial-magnetic-stimulation)

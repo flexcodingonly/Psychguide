@@ -263,3 +263,197 @@ export const PSYCHODYNAMIC_SCHOOLS_DATA: PsychodynamicSchool[] = [
     clinicalRelevanceInPsychiatry: 'Tükenmişliği (burnout) önler, klinisyenin sınır ihlallerini engeller ve zorlu hasta ilişkilerini tedavi edici işbirliğine dönüştürür.'
   }
 ];
+
+export interface PsychInsight {
+  id: number;
+  title: string;
+  concept: string;
+  category: 'Savunma Mekanizmaları' | 'İlişkiler & Aktarım' | 'İç Dünya & Ego' | 'Gelişim & Ebeveynlik';
+  categoryLabel?: string;
+  summary: string;
+  realLifeExample: string;
+  practicalInsight: string;
+}
+
+export const PSYCHODYNAMIC_INSIGHTS_TR: PsychInsight[] = [
+  {
+    id: 1,
+    title: 'Bilinçdışı ve Buzdağı: Bizi Yöneten Görünmez Akıntılar',
+    concept: 'Bilinçdışı Zihin (Freud)',
+    category: 'İç Dünya & Ego',
+    summary: 'Gündelik kararlarımızın, ani öfkelerimizin ve ısrarlı tercihlerimizin büyük bir kısmı bilincimizin farkında olmadığı arzu, korku ve anılardan beslenir. Buzdağının suyun üstündeki kısmı günlük mantığımız, altındaki devasa kütle ise bilinçdışımızdır.',
+    realLifeExample: 'Mantıken size çok iyi davranan birinden sebepsizce soğumanız veya size zarar vereceğini bildiğiniz kişilere açıklanamaz bir çekim duymanız.',
+    practicalInsight: '"Neden böyle hissettim?" sorusunu hemen mantığa büründürmek yerine, geçmişte bu duygunun size kimi veya neyi hatırlattığını sorgulayın.'
+  },
+  {
+    id: 2,
+    title: 'Çocukluk Şablonları: Yetişkin İlişkilerinde Sahnelenen Eski Oyunlar',
+    concept: 'İçsel Nesne İlişkileri & Bağlanma',
+    category: 'Gelişim & Ebeveynlik',
+    summary: 'Çocukken anne-baba ve bakım verenlerle kurduğumuz ilişki biçimi, zihnimize bir "ilişki şablonu" olarak kazınır. Büyüdüğümüzde bu tanıdık iklimi (sevgi dolu veya ihmalkar) farkında olmadan partnerlerimizde ararız.',
+    realLifeExample: 'Sürekli eleştiren bir ebeveynle büyüyen birinin, eşinin en ufak uyarısında aşırı savunmaya geçmesi veya onay bağımlısı olması.',
+    practicalInsight: 'Eşinizle ya da bir arkadaşınızla yaşadığınız yoğun bir çatışmada durun: "Şu an gerçekten onunla mı tartışıyorum, yoksa geçmişteki bir ebeveynimle mi?"'
+  },
+  {
+    id: 3,
+    title: 'Bölme (Splitting): İnsanları Melek ya da Şeytan Yapmak',
+    concept: 'Bölme Savunma Mekanizması',
+    category: 'Savunma Mekanizmaları',
+    summary: 'Bir insanı aynı anda hem iyi hem kusurlu yönleriyle bir bütün olarak kabul edememe halidir. Zihin karmaşıklıktan ve hayal kırıklığından kaçmak için insanları "kusursuz kurtarıcı" veya "tamamen kötü ve zalim" diye iki uca böler.',
+    realLifeExample: 'Yeni tanıştığınız birini ilk haftalarda göklere çıkarıp övmek, en ufak bir hatasında ise anında "en güvenilmez insan" ilan edip silmek.',
+    practicalInsight: 'Hiç kimse yüzde yüz kusursuz ya da yüzde yüz kötü değildir. Sevdiğiniz birinin kusurunu gördüğünüzde, onun iyi yanlarını da aynı resimde tutmaya gayret edin.'
+  },
+  {
+    id: 4,
+    title: 'Yansıtma (Projeksiyon): "Bende Yok, Sende Var"',
+    concept: 'Yansıtma Mekanizması',
+    category: 'Savunma Mekanizmaları',
+    summary: 'Kendimizde kabul etmekten utandığımız, egomuzu tehdit eden arzu, kusur, öfke ya da haset duygularını bilinçdışı olarak karşımızdaki insana mal etme durumudur.',
+    realLifeExample: 'İçten içe karşı tarafa kızgın ve soğuk olan birinin, sürekli eşine "Sen bana kızgınsın, benden uzaklaşıyorsun değil mi?" diye ısrar etmesi.',
+    practicalInsight: 'Bir insanda sizi orantısız şekilde öfkelendiren bir özellik varsa, kendinize dürüstçe sorun: "Bu özelliğin bir kırıntısı bende de var olabilir mi?"'
+  },
+  {
+    id: 5,
+    title: 'Yansıtmalı Özdeşim: Karşı Tarafa Duyguyu Yaşatma Sanatı',
+    concept: 'Yansıtmalı Özdeşim (Melanie Klein)',
+    category: 'Savunma Mekanizmaları',
+    summary: 'Kendi içimizdeki yoğun çaresizlik, değersizlik veya öfkeyi taşıyamayıp, karşımızdaki insanın da tam olarak öyle hissetmesini sağlayacak söz ve tavırlar sergilemektir.',
+    realLifeExample: 'İçten içe yoğun yetersizlik hisseden bir yöneticinin, çalışanını o kadar mikro-yönetimle boğması ki sonunda çalışanın kendini yetersiz hissedip hata yapması.',
+    practicalInsight: 'Birinin yanındayken durup dururken içinizde sebepsiz bir yoğun suçluluk ya da çaresizlik peydah oluyorsa, bu duygu sizin değil, karşı tarafın size aktardığı bir yük olabilir.'
+  },
+  {
+    id: 6,
+    title: 'Yer Değiştirme (Displacement): Gücünün Yettiğine Çıkışmak',
+    concept: 'Yer Değiştirme Savunması',
+    category: 'Savunma Mekanizmaları',
+    summary: 'Asıl tehdit oluşturan veya korkulan kişiye ifade edilemeyen öfke ve gerilimin, daha az tehlikeli ve gücümüzün yettiği bir hedefe yönlendirilmesidir.',
+    realLifeExample: 'İş yerinde haksız yere azar işiten birinin sesini çıkaramayıp, akşam eve gelince eşine ya da çocuğuna ufacık bir dağınıklık yüzünden parlaması.',
+    practicalInsight: 'Ani ve orantısız öfke patlamalarında kendinize sorun: "Bu öfkenin asıl adresi gerçekten burası mı, yoksa daha önce başka bir yerde sustum mu?"'
+  },
+  {
+    id: 7,
+    title: 'Yüceltme (Sublimation): Dürtüleri Sanata ve Başarıya Dönüştürmek',
+    concept: 'Matür (Olgun) Savunma',
+    category: 'Savunma Mekanizmaları',
+    summary: 'Yıkıcı, agresif veya kaygı verici içsel enerjilerin toplumsal olarak üretken, yaratıcı ve takdir gören alanlara (sanat, spor, cerrahi, bilim) kanalize edilmesidir.',
+    realLifeExample: 'Yoğun içsel keder ve yas yaşayan bir yazarın bu duyguyu edebiyat şaheserine dönüştürmesi; yüksek agresyon potansiyeli olan birinin disiplinli bir dövüş sporcusu olması.',
+    practicalInsight: 'Zorlayıcı duyguları bastırmaya çalışmak yerine, onlara üretici bir form verin: yazın, üretin, çizin veya bedeninizi terletin.'
+  },
+  {
+    id: 8,
+    title: 'Bastırma vs. İnkar: Görmezden Gelmenin Ağır Bedeli',
+    concept: 'Represyon & Denial',
+    category: 'Savunma Mekanizmaları',
+    summary: 'Acı veren gerçekleri ya da duyguları hiç yaşanmamış gibi bilinçten kovmak (bastırma) veya gözümüzün önündeki apaçık gerçeği reddetmektir (inkar). Klasik psikodinamik kuramda bastırılan çatışmaların zamanla dolaylı belirtiler veya kaygı örüntüleri biçiminde dışavurulabildiği öne sürülür.',
+    realLifeExample: 'Ciddi bir sağlık sorununu ya da eşinin aldattığını gösteren somut delilleri "yok canım, kuruntu yapıyorum" diyerek yıllarca görmezden gelmek.',
+    practicalInsight: 'Gerçekle yüzleşmek anlık bir acı verir; gerçeği inkar etmek ise bir ömür süren kronik bir kaygı ve tükenmişlik yaratır.'
+  },
+  {
+    id: 9,
+    title: 'Gölge Arketipi: Kendimizden Gizlediğimiz Karanlık Güç',
+    concept: 'Gölge (Carl Gustav Jung)',
+    category: 'İç Dünya & Ego',
+    summary: 'Kişiliğimizin toplumca ya da ailemizce onaylanmayacağı için bodruma kilitlediğimiz yanlarıdır (hırs, saldırganlık, kıskançlık, cinsellik). Gölgeyle yüzleşmeyen insan kendini "fazla iyi" sanır ama gölgesi tarafından yönetilir.',
+    realLifeExample: '"Ben asla kimseyi kıskanmam, hiç kimsede gözüm yoktur" diyen birinin başkalarının başarılarını sürekli küçümsemesi ve alay etmesi.',
+    practicalInsight: 'İçinizdeki karanlık ve bencil tarafları kabul edin. Onları kabul etmek o şekilde davranacağınız anlamına gelmez; aksine onları kontrol edebilmenizi sağlar.'
+  },
+  {
+    id: 10,
+    title: 'Günlük Hayatta Aktarım: Eski Hayaletleri Yeni İnsanlara Giydirmek',
+    concept: 'Transference (Aktarım)',
+    category: 'İlişkiler & Aktarım',
+    summary: 'Geçmişteki önemli figürlere (anne, baba, öğretmen) karşı duyulan sevgi, nefret veya korkuyu, bugün hayatımıza giren insanlara (patron, hekim, eş) yansıtmamızdır.',
+    realLifeExample: 'Otoriter ve katı bir babayla büyüyen birinin, işe yeni gelen ılımlı erkek müdüründen sebepsizce korkması ve onun yanında kekelemesi.',
+    practicalInsight: 'Karşınızdaki insana verdiğiniz duygusal tepki mevcut durumun boyutunu aşıyorsa, ona geçmişten gelen bir ebeveyn kostümü giydirmiş olabilirsiniz.'
+  },
+  {
+    id: 11,
+    title: 'İçsel Eleştirmen: Kafamızın İçindeki Acımasız Yargıç',
+    concept: 'Katı Süperego (Freud)',
+    category: 'İç Dünya & Ego',
+    summary: 'Çocuklukta içselleştirdiğimiz talepkar, yargılayıcı ve cezalandırıcı ebeveyn sesleridir. Ne yaparsak yapalım "yetmedi, daha iyi olmalıydın, bir hiçsin" diyerek kişiyi depresyon ve tükenmişliğe iter.',
+    realLifeExample: 'Büyük bir başarı elde ettikten hemen sonra sevinememek; "bu sadece şanstı, yakında rezil olacaksın" hissiyle boğuşmak.',
+    practicalInsight: 'Psikodinamik yaklaşımda bu sert içsel ses, gelişim döneminde içselleştirilmiş eleştirel beklentilerin yansıması olarak kavramsallaştırılır. Onu fark edip daha gerçekçi ve şefkatli bir iç konuşma geliştirilebilirsiniz.'
+  },
+  {
+    id: 12,
+    title: '"Yeterince İyi Ebeveyn": Kusursuzluk İllüzyonunu Yıkmak',
+    concept: 'Good Enough Mother (Donald Winnicott)',
+    category: 'Gelişim & Ebeveynlik',
+    summary: 'Çocuğun sağlıklı büyümesi için kusursuz, her an her ihtiyaca koşan bir ebeveyne değil; şefkatli ama zaman zaman küçük hayal kırıklıklarına alan tanıyan "yeterince iyi" bir ebeveyne ihtiyacı vardır.',
+    realLifeExample: 'Bebeğinin her ağlamasında kendini suçlayan ve mükemmel olmaya çalışırken panik atak yaşayan ebeveynin rahatlaması.',
+    practicalInsight: 'Kusursuz ebeveynlik çocuğu hayatın gerçeklerine karşı kırılgan yapar. Önemli olan hiç hata yapmamak değil; hatadan sonra ilişkiyi onarabilmektir.'
+  },
+  {
+    id: 13,
+    title: 'Geçiş Nesnesi: İç Dünya ile Dış Gerçeklik Arasındaki Güvenli Köprü',
+    concept: 'Transitional Object (Winnicott)',
+    category: 'Gelişim & Ebeveynlik',
+    summary: 'Çocuğun anneden ayrışırken güvende hissetmek için sarıldığı battaniye veya oyuncak ayı; içsel güvenlik hissini dış dünyadaki bir nesneye bağlama sürecidir. Yetişkinlikte de semboller, ritüeller ve kitaplar bu işlevi görür.',
+    realLifeExample: 'Zor bir yolculuğa çıkarken anneannenin hediye ettiği yüzüğü takmak; stresli zamanlarda sevilen bir kafenin köşesinde kahve içmek.',
+    practicalInsight: 'Kendi güvenli alanlarınızı ve ruhunuza iyi gelen nesneleri küçümsemeyin; onlar zihninizin sığınağıdır.'
+  },
+  {
+    id: 14,
+    title: 'Sahte Kendilik vs. Gerçek Kendilik: Başkalarını Memnun Etme Maskesi',
+    concept: 'False Self vs. True Self (Winnicott)',
+    category: 'İç Dünya & Ego',
+    summary: 'Ebeveynlerinin ve çevresinin sevgisini kaybetmemek için gerçek duygularını (öfke, yaramazlık, hüzün) saklayıp "örnek çocuk" rolü oynamak. Yıllar sonra kişi kim olduğunu ve ne istediğini unutur.',
+    realLifeExample: '"Herkes beni çok kibar ve uyumlu bilir ama içimde koca bir boşluk var, kimse gerçek beni tanımıyor" diyen başarılı bir profesyonel.',
+    practicalInsight: 'Sırf başkaları rahatsız olmasın diye kaç kere "hayır" diyemediniz? Gerçek kendiliğinize nefes alma alanı açın; sevilmeme riskini göze alın.'
+  },
+  {
+    id: 15,
+    title: 'Yas ve Melankoli: Kaybı Bırakabilmek ile Kendini Cezalandırmak',
+    concept: 'Mourning and Melancholia (Freud)',
+    category: 'İç Dünya & Ego',
+    summary: 'Sağlıklı yasta dünya boşalır (kaybedilen kişinin yokluğu acıtır); melankolide (depresyonda) ise kişinin kendisi boşalır ve değersizleşir. Kaybedilen nesneye duyulan gizli öfke kişinin kendi içine döner.',
+    realLifeExample: 'Ayrılık sonrası "O gitti, çok üzgünüm" demek (yas) yerine "Ben zaten sevilmeye layık değilim, her şeyi ben mahvettim" demek (melankoli).',
+    practicalInsight: 'Bir kayıptan sonra kendinize yönelik acımasız suçlamalar hissediyorsanız, aslında giden kişiye duyduğunuz ifade edilmemiş bir kırgınlık olabilir.'
+  },
+  {
+    id: 16,
+    title: 'Karşı-Bağımlılık (Counter-dependency): Yakınlıktan Kaçış Kalkanı',
+    concept: 'Kaçıngan Bağlanma Savunması',
+    category: 'İlişkiler & Aktarım',
+    summary: 'Aşırı bağımsızlık, "bana kimse lazım değil" tavrı aslında derin bir terk edilme ve boğulma korkusunun zırhıdır. Kırılgan olmaktan o kadar korkulur ki kimsenin yaklaşmasına izin verilmez.',
+    realLifeExample: 'İlişki ciddileşip duygusal derinlik kazandığı anda bahaneler uydurup partnerinden soğumak ve uzaklaşmak.',
+    practicalInsight: 'Bağımsızlık erdemdir; ancak duvar örmek özgürlük değil, korkunun hapishanesidir. Güvenli insanlara karşı kırılganlığınızı açmayı deneyin.'
+  },
+  {
+    id: 17,
+    title: 'Tekrarlama Zorlantısı: Eski Yarayı Yeniden Açma Takıntısı',
+    concept: 'Repetition Compulsion (Freud)',
+    category: 'İlişkiler & Aktarım',
+    summary: 'Zihnin çocuklukta çözemediği acı verici bir durumu, "bu kez üstesinden geleceğim ve senaryoyu değiştireceğim" bilinçdışı umuduyla benzer insanlarla tekrar tekrar sahnelemesidir.',
+    realLifeExample: 'Kendisini ihmal eden babanın sevgisini kazanamamış bir kadının, hayatı boyunca kendisine mesafeli ve ilgisiz erkeklere aşık olup onların sevgisini kazanmaya çabalaması.',
+    practicalInsight: 'Hep aynı tip insanlarla aynı sonu yaşıyorsanız, sorun talihsizlik değil; bilinçdışınızın yarım kalmış eski bir hesabı kapatma çabasıdır.'
+  },
+  {
+    id: 18,
+    title: 'Haset vs. Kıskançlık: Başkasının İyiliğini Tahrip Etme Dürtüsü',
+    concept: 'Envy and Gratitude (Melanie Klein)',
+    category: 'İç Dünya & Ego',
+    summary: 'Kıskançlık "onda olan bende de olsun" derken; haset "bende yoksa onda da olmasın, bozulsun" der. Haset, kişinin kendi içindeki yetersizliğin acısını dindirmek için başkasının güzelliğini lekeleme arzusudur.',
+    realLifeExample: 'Çok başarılı bir arkadaşının ödül aldığını duyduğunda samimi sevinememek; arkasından "zaten torpili vardı" diyerek o başarıyı itibarsızlaştırmak.',
+    practicalInsight: 'Haset hissettiğinizi yakaladığınızda kendinizi yargılamayın; bu hissinizin ardında yatan kendi eksiklik ve doyumsuzluk yaranıza şefkatle bakın.'
+  },
+  {
+    id: 19,
+    title: 'Somatizasyon: Söylenemeyen Sözlerin Beden Diline Dönüşmesi',
+    concept: 'Psikosomatik Dönüşüm',
+    category: 'Savunma Mekanizmaları',
+    summary: 'Zihnin yüzleşemediği, dile dökemediği ve ağlayamadığı acıların beden üzerinden migren, boyun sertliği, mide krampları veya fibromiyalji olarak konuşmasıdır.',
+    realLifeExample: 'Haftalardır sınır çizemediği bir aile krizinin ortasında olan birinin, hiçbir fiziksel sebep bulunamayan şiddetli mide ağrıları yaşaması.',
+    practicalInsight: 'Bedeniniz sebepsizce alarm veriyorsa kendinize sorun: "Eğer bu ağrım konuşabilseydi ve dürüstçe bir cümle söyleseydi, kime ne söylerdi?"'
+  },
+  {
+    id: 20,
+    title: 'İçgörü ve İyileşme: Otomatik Pilotu Kapatıp Seçme Özgürlüğü',
+    concept: 'Psikodinamik İçgörü (Insight)',
+    category: 'İç Dünya & Ego',
+    summary: 'İçgörü kazanmak geçmişi bir çırpıda silip atmaz; ancak bizi yöneten görünmez ipleri görünür kılar. Freud\'un dediği gibi: "İd\'in olduğu yerde Ego var olacaktır." Yani otomatik tepkiler yerini bilinçli seçimlere bırakır.',
+    realLifeExample: 'Eskiye ait bir öfke tetiğiyle karşılaştığında anında bağırmak yerine durup: "Şu an içimdeki çocuk korktu, ama ben artık bir yetişkinim" diyebilmek.',
+    practicalInsight: 'Kendinizi anlamak bir suçlama süreci değil, kendi hikayenizin efendisi olma yolculuğudur.'
+  }
+];

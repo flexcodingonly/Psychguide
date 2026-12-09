@@ -153,16 +153,18 @@ async function startServer() {
     const isExplicitSensitiveDotPath =
       /(^|\/)\.env(?:\.|$)/i.test(reqPath) ||
       /(^|\/)\.git(?:\/|$)/i.test(reqPath) ||
+      /(^|\/)\.aistudio(?:\/|$)/i.test(reqPath) ||
       /(^|\/)\.(?:htaccess|htpasswd|ds_store|npmrc|yarnrc)$/i.test(reqPath);
     const isSensitiveRootFile =
-      /^\/(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo_.*\.json)$/i.test(
+      /^\/(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo[_-].*\.json)$/i.test(
         reqPath
       );
     const isProductionOnlyBlockedPath =
       isProduction &&
       (/\/\.(?!well-known(?:\/|$))/i.test(reqPath) ||
         /^\/(src|scripts|tests|node_modules)\//i.test(reqPath) ||
-        /\.md$/i.test(reqPath));
+        /\.md$/i.test(reqPath) ||
+        /\.map$/i.test(reqPath));
 
     if (isExplicitSensitiveDotPath || isSensitiveRootFile || isProductionOnlyBlockedPath) {
       return res.status(404).type('text/plain; charset=utf-8').send('Not Found');
@@ -296,7 +298,7 @@ async function startServer() {
       const statusCode = is404 ? 404 : 200;
 
       if (!is404) {
-        res.append('Link', '</llms.txt>; rel="describedby"');
+        res.setHeader('Link', '</llms.txt>; rel="describedby"');
       }
 
       res

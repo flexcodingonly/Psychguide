@@ -380,6 +380,67 @@ record(
   `Deliverables missing=${missingDeliverables.length}; Disorders with refs=${disordersWithRefs}/${DISORDERS_DATA.length}; Medications with refs=${medsWithRefs}/${MEDICATIONS_DATA.length}; A-Z terms=${COMMON_SYMPTOMS_DATA.length}; Active scales=${activeScalesCount} (disabled=${disabledScalesCount})`
 );
 
+// 10. GEO Semantic HTML, Schema Integrity & Separated llms.txt Links
+const llmsTxtContent = fs.existsSync(path.resolve(PUBLIC_DIR, 'llms.txt'))
+  ? fs.readFileSync(path.resolve(PUBLIC_DIR, 'llms.txt'), 'utf-8')
+  : '';
+const llmsFullContent = fs.existsSync(path.resolve(PUBLIC_DIR, 'llms-full.txt'))
+  ? fs.readFileSync(path.resolve(PUBLIC_DIR, 'llms-full.txt'), 'utf-8')
+  : '';
+const hasCombinedPipeUrls = [llmsTxtContent, llmsFullContent].some(txt =>
+  txt.split('\n').some(line => line.includes('http') && line.includes('|'))
+);
+const hasDirectoryScopeLabel = llmsFullContent.includes('Expanded Bilingual Route Directory');
+const hasServiceSeparation =
+  llmsTxtContent.includes('112 (Turkey / EU)') &&
+  llmsTxtContent.includes('115 YEDAM') &&
+  llmsTxtContent.includes('182 MHRS');
+
+let semanticRichHtmlOk = true;
+let schemaCleanOk = true;
+if (distExists) {
+  const samplePages = [
+    'klinik/tanilar/mdd/index.html',
+    'en/clinical/disorders/mdd/index.html',
+    'klinik/tedaviler/sertraline/index.html',
+    'en/clinical/medications/sertraline/index.html',
+    'bireysel/belirtiler/psikiyatri-nedir/index.html',
+    'en/everyone/symptoms/what-is-psychiatry/index.html',
+    'psikodinamik/makale/1/index.html',
+    'en/psychodynamic/article/1/index.html'
+  ];
+  for (const rel of samplePages) {
+    const fp = path.resolve(DIST_DIR, rel);
+    if (!fs.existsSync(fp)) {
+      semanticRichHtmlOk = false;
+      continue;
+    }
+    const pageHtml = fs.readFileSync(fp, 'utf-8');
+    if (!pageHtml.includes('<section') || !pageHtml.includes('<h2>') || !pageHtml.includes('id="static-seo-jsonld"')) {
+      semanticRichHtmlOk = false;
+    }
+    if (rel.includes('tanilar/mdd') || rel.includes('tedaviler/sertraline') || rel.includes('disorders/mdd') || rel.includes('medications/sertraline')) {
+      if (!pageHtml.includes('<table') || !pageHtml.includes('<caption') || !pageHtml.includes('<th scope="col"')) {
+        semanticRichHtmlOk = false;
+      }
+    }
+    if (pageHtml.includes('"reviewedBy"') || pageHtml.includes('trpsikiyatri.com')) {
+      schemaCleanOk = false;
+    }
+  }
+}
+
+record(
+  'CHK-14',
+  'GEO Semantic HTML, Schema Hygiene & Validated llms.txt Directory',
+  !hasCombinedPipeUrls &&
+    hasDirectoryScopeLabel &&
+    hasServiceSeparation &&
+    semanticRichHtmlOk &&
+    schemaCleanOk,
+  `pipeUrls=${hasCombinedPipeUrls}, dirLabel=${hasDirectoryScopeLabel}, serviceSeparation=${hasServiceSeparation}, semanticHtml=${semanticRichHtmlOk}, cleanSchema=${schemaCleanOk}`
+);
+
 // Write SEO_VALIDATION_REPORT.md
 const passedCount = results.filter(r => r.status === 'PASS').length;
 const failedCount = results.filter(r => r.status === 'FAIL').length;

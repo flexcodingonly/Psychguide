@@ -176,9 +176,7 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
     isBlank: liIsBlank,
     inputError: liInputError,
     toxicityGuard: liToxicityGuard,
-    guardrailBlocked: liGuardrailBlocked,
-    rawPredicted: liRawPredicted,
-    predictedRounded: liPredictedRounded
+    guardrailBlocked: liGuardrailBlocked
   } = calculateLithiumDoseEstimate({
     currentDoseRaw: liCurrentDoseRaw,
     currentLevelRaw: liCurrentLevelRaw,
@@ -1042,23 +1040,25 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
               </p>
             </div>
           ) : (
-            <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
+            <div className="p-5 sm:p-6 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="space-y-1.5 max-w-2xl">
+                <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#724e10]">
                   {isEn
-                    ? `THEORETICAL NEW DOSE ESTIMATE FOR TARGET ${liTargetLevel.toFixed(2)} mEq/L`
-                    : `HEDEF ${liTargetLevel.toFixed(2)} mEq/L İÇİN TEORİK YENİ DOZ KESTİRİMİ`}
+                    ? `CLINICAL VALIDATION HOLD · TARGET CONTEXT ${liTargetLevel.toFixed(2)} mEq/L`
+                    : `KLİNİK DOĞRULAMA BEKLEMEDE · HEDEF BAĞLAM ${liTargetLevel.toFixed(2)} mEq/L`}
                 </div>
-                <div className="text-4xl font-serif font-semibold text-[#0F1C2E] mt-1 tabular-nums">
-                  ≈ {liPredictedRounded} <span className="text-lg font-sans font-normal text-[#4E616E]">{isEn ? 'mg/day' : 'mg/gün'}</span>
-                </div>
-                <p className="text-xs text-[#4E616E] mt-1">
+                <div className="text-lg sm:text-xl font-serif font-semibold text-[#0F1C2E]">
                   {isEn
-                    ? `Raw mathematical ratio: ${Math.round(liRawPredicted ?? 0)} mg/day · Applied solely by a clinician per available tablet strengths and tolerability; repeat serum level in 5–7 days.`
-                    : `Ham matematiksel oran: ${Math.round(liRawPredicted ?? 0)} mg/gün · Gerçek reçetede mevcut preparat dozajı ve klinik toleransa göre yalnızca hekimce uygulanır; 5–7 gün sonra düzey kontrolü gerekir.`}
+                    ? 'Automated Numeric Dose Recommendation Disabled'
+                    : 'Otomatik Sayısal Doz Önerisi Devre Dışı'}
+                </div>
+                <p className="text-xs text-[#3B4E5C] leading-relaxed">
+                  {isEn
+                    ? 'Proportional mg/day lithium dose calculation has been disabled pending formal clinical validation. Individualize dosing directly with the treating psychiatrist considering renal function (eGFR/CrCl), hydration, concomitant NSAIDs/ACEi/ARBs/thiazides, pregnancy/elderly sensitivity, and repeat 12-hour trough level 5–7 days after any adjustment.'
+                    : 'Orantısal mg/gün lityum doz önerisi, klinik doğrulama süreci tamamlanana kadar güvenlik amacıyla devre dışı bırakılmıştır. Doz değişikliği hekim tarafından böbrek fonksiyonları (eGFR/CrCl), hidrasyon, eşlik eden NSAİİ/ADEİ/ARB/tiazid kullanımı ve hasta toleransına göre bireysel planlanmalı; değişiklikten 5–7 gün sonra 12 saatlik çukur düzey kontrol edilmelidir.'}
                 </p>
               </div>
-              <div className="sm:text-right space-y-1 text-xs font-mono text-[#3B4E5C]">
+              <div className="lg:text-right space-y-1 text-xs font-mono text-[#3B4E5C] shrink-0">
                 <div>
                   {isEn ? 'Acute Mania General Target:' : 'Akut Mani Genel Hedef:'}{' '}
                   <span className="font-semibold text-[#0F1C2E]">0.80 – 1.20 mEq/L</span>

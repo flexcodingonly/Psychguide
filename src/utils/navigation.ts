@@ -77,24 +77,23 @@ function removeLinkTag(rel: string, hreflang?: string): void {
 }
 
 function upsertJsonLdScript(jsonLd: Record<string, unknown> | undefined): void {
-  const staticScript = document.getElementById('static-seo-jsonld');
-  const existing = document.getElementById('dynamic-seo-jsonld');
+  const existingDynamic = document.getElementById('dynamic-seo-jsonld') as HTMLScriptElement | null;
+  document.querySelectorAll('script[type="application/ld+json"]').forEach((el) => {
+    if (!jsonLd || el !== existingDynamic) {
+      el.remove();
+    }
+  });
   if (!jsonLd) {
-    if (existing) existing.remove();
-    if (staticScript) staticScript.remove();
     return;
   }
-  let script = existing as HTMLScriptElement | null;
-  if (!script) {
+  let script = existingDynamic;
+  if (!script || !script.isConnected) {
     script = document.createElement('script');
     script.id = 'dynamic-seo-jsonld';
     script.type = 'application/ld+json';
     document.head.appendChild(script);
   }
   script.textContent = JSON.stringify(jsonLd);
-  if (staticScript) {
-    staticScript.remove();
-  }
 }
 
 /**

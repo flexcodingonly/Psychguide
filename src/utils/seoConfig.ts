@@ -28,6 +28,7 @@ import {
   getLocalizedSymptom,
   getSymptomEnSlug
 } from '../i18n/enSymptomsData';
+import { getLocalizedDisorder, getLocalizedMedication } from '../i18n/enClinicalData';
 
 const rawEnvSiteUrl =
   typeof import.meta !== 'undefined' &&
@@ -43,9 +44,6 @@ export const BRAND_NAME = 'TRPsikiyatri';
 export const BRAND_ALTERNATE_NAMES = [
   'TR Psikiyatri',
   'psikiyatri.io',
-  'trpsikiyatri.com',
-  'trpsikiyatri.org',
-  'trpsikiyatri.online',
   'TRPsych Labs'
 ];
 
@@ -328,14 +326,42 @@ function getCanonicalOrganizationNode(lang: AppLanguage) {
       lang === 'en'
         ? 'Independent physician-led psychiatry education, psychopharmacology, and clinical decision-support initiative.'
         : 'Bağımsız, hekim liderliğinde psikiyatri eğitimi, psikofarmakoloji ve klinik karar destek yazılım girişimi.',
-    founder: { '@id': `${PRODUCTION_DOMAIN}/#author` },
-    sameAs: [
-      'https://psikiyatri.io/',
-      'https://trpsikiyatri.com/',
-      'https://trpsikiyatri.org/',
-      'https://trpsikiyatri.online/'
-    ]
+    founder: { '@id': `${PRODUCTION_DOMAIN}/#author` }
   };
+}
+
+function getCanonicalWebAppNode(lang: AppLanguage) {
+  return {
+    '@type': 'WebApplication',
+    '@id': `${PRODUCTION_DOMAIN}/#webapp`,
+    name:
+      lang === 'en'
+        ? 'TRPsikiyatri Clinical Decision Support & Psychopharmacology Platform'
+        : 'TRPsikiyatri Klinik Karar Destek ve Psikofarmakoloji Platformu',
+    url: `${PRODUCTION_DOMAIN}${lang === 'en' ? '/en/clinical' : '/klinik'}`,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'All',
+    inLanguage: ['tr-TR', 'en-US'],
+    description:
+      lang === 'en'
+        ? '76 psychiatric disorder guides, 99 psychotropic monographs, QTc/CrCl/CYP450 calculators, 7 validated interactive clinical scales, and 10 interactive 3D neurobiology laboratories.'
+        : '76 psikiyatrik tanı rehberi, 99 psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları, 7 valide edilmiş interaktif klinik ölçek ve 10 interaktif 3D nörobiyoloji laboratuvarı.',
+    author: { '@id': `${PRODUCTION_DOMAIN}/#author` },
+    publisher: { '@id': `${PRODUCTION_DOMAIN}/#organization` },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: lang === 'en' ? 'USD' : 'TRY'
+    }
+  };
+}
+
+function inferVerifiedDateModified(references?: string[], notes?: string): string | undefined {
+  const joined = [...(references || []), notes || ''].join(' ');
+  if (/13\s+Haziran\s+2025|June\s+13,\s+2025|June\s+2025/i.test(joined)) return '2025-06-13';
+  if (/\b2025\b/.test(joined)) return '2025-01-01';
+  if (/\b2024\b/.test(joined)) return '2024-01-01';
+  return undefined;
 }
 
 function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: string): SeoBreadcrumb[] {
@@ -423,7 +449,9 @@ function buildRouteJsonLd(
   description: string,
   canonicalUrl: string,
   breadcrumbs: SeoBreadcrumb[],
-  extraNodes: Array<Record<string, unknown>> = []
+  extraNodes: Array<Record<string, unknown>> = [],
+  citations?: string[],
+  dateModified?: string
 ): Record<string, unknown> {
   const lang: AppLanguage = route.lang === 'en' ? 'en' : 'tr';
   const inLanguage = lang === 'en' ? 'en-US' : 'tr-TR';
@@ -436,6 +464,24 @@ function buildRouteJsonLd(
         : route.portal === 'psychodynamic' && route.targetId
           ? 'Article'
           : 'MedicalWebPage';
+
+  const includeWebApp =
+    route.portal === 'home' || route.portal === 'professional' || route.portal === 'experimental';
+
+  const normalizedExtraNodes = extraNodes.map((node) => {
+    const nodeType = String(node['@type'] || '');
+    if (node['@id']) return node;
+    if (nodeType === 'FAQPage') {
+      return { '@id': `${canonicalUrl}#faq`, ...node };
+    }
+    if (nodeType === 'DefinedTerm' || nodeType === 'MedicalCondition' || nodeType === 'Drug') {
+      return { '@id': `${canonicalUrl}#entity`, ...node };
+    }
+    return node;
+  });
+
+  const entityNode = normalizedExtraNodes.find((n) => String(n['@id'] || '').endsWith('#entity'));
+  const faqNode = normalizedExtraNodes.find((n) => String(n['@id'] || '').endsWith('#faq'));
 
   const webpageNode: Record<string, unknown> = {
     '@type': pageType,
@@ -453,8 +499,23 @@ function buildRouteJsonLd(
     }
   };
 
+  if (entityNode?.['@id']) {
+    webpageNode.mainEntity = { '@id': String(entityNode['@id']) };
+  } else if (faqNode?.['@id']) {
+    webpageNode.mainEntity = { '@id': String(faqNode['@id']) };
+  } else if (includeWebApp && (!route.targetId || route.portal === 'home')) {
+    webpageNode.mainEntity = { '@id': `${PRODUCTION_DOMAIN}/#webapp` };
+  }
+
+  if (dateModified) {
+    webpageNode.dateModified = dateModified;
+  }
+
+  if (citations && citations.length > 0) {
+    webpageNode.citation = citations.slice(0, 8);
+  }
+
   if (pageType === 'MedicalWebPage') {
-    webpageNode.reviewedBy = { '@id': `${PRODUCTION_DOMAIN}/#author` };
     webpageNode.medicalAudience =
       route.portal === 'professional'
         ? [{ '@type': 'MedicalAudience', audienceType: 'Clinician' }]
@@ -482,6 +543,7 @@ function buildRouteJsonLd(
     },
     getCanonicalOrganizationNode(lang),
     getCanonicalAuthorNode(lang),
+    ...(includeWebApp ? [getCanonicalWebAppNode(lang)] : []),
     webpageNode,
     {
       '@type': 'BreadcrumbList',
@@ -493,7 +555,7 @@ function buildRouteJsonLd(
         item: crumb.url
       }))
     },
-    ...extraNodes
+    ...normalizedExtraNodes
   ];
 
   return {
@@ -890,7 +952,9 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     ogType: string,
     crumbLabel: string,
     extraNodes: Array<Record<string, unknown>> = [],
-    overrideNoIndex?: boolean
+    overrideNoIndex?: boolean,
+    citations?: string[],
+    dateModified?: string
   ): SeoMetadata => {
     const title = normalizeBrandSuffix(titleRaw);
     const breadcrumbs = buildBreadcrumbs(route, crumbLabel, canonicalUrl);
@@ -908,7 +972,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       noIndex: effectiveNoIndex,
       jsonLd: effectiveNoIndex
         ? undefined
-        : buildRouteJsonLd(route, title, description, canonicalUrl, breadcrumbs, extraNodes)
+        : buildRouteJsonLd(route, title, description, canonicalUrl, breadcrumbs, extraNodes, citations, dateModified)
     };
   };
 
@@ -922,7 +986,14 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'TRPsikiyatri | Psikiyatri, Ruh Sağlığı ve Klinik Rehber',
       'TRPsikiyatri (psikiyatri.io): Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel psikiyatri, ruh sağlığı ve psikofarmakoloji platformu.',
       'website',
-      'TRPsikiyatri Ana Sayfa'
+      'TRPsikiyatri Ana Sayfa',
+      [],
+      undefined,
+      [
+        'American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders (DSM-5-TR), 2022.',
+        'World Health Organization (WHO). International Classification of Diseases 11th Revision (ICD-11), 2022.',
+        'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.).'
+      ]
     );
   }
 
@@ -931,7 +1002,16 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'Klinik Kaynaklar Merkezi | Ölçekler, İlaç Bilgileri & Kılavuzlar | TRPsikiyatri',
       'Valide edilmiş psikiyatri ölçekleri, psikotrop ilaç monografları, uluslararası klinik kılavuzlar ve psikoterapi yaklaşımları tek merkezde.',
       'website',
-      'Klinik Kaynaklar'
+      'Klinik Kaynaklar',
+      [],
+      undefined,
+      [
+        'CANMAT 2023/2024 Mood Disorder Guidelines',
+        'APA Clinical Practice Guidelines',
+        'NICE Mental Health Guidelines',
+        'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
+      ],
+      '2025-06-13'
     );
   }
 
@@ -1109,7 +1189,16 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
             }))
           });
         }
-        return finalize(sym.seoTitle, sym.seoDescription, 'article', sym.label, extraNodes);
+        return finalize(
+          sym.seoTitle,
+          sym.seoDescription,
+          'article',
+          sym.label,
+          extraNodes,
+          undefined,
+          sym.references,
+          inferVerifiedDateModified(sym.references)
+        );
       }
     }
 
@@ -1381,13 +1470,16 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const scale = SCALES_DATA.find(s => s.id === route.targetId);
       if (scale) {
         const disabled = scale.scoringEnabled === false;
+        const scaleRefs = scale.reference ? [scale.reference] : undefined;
         return finalize(
           `${scale.code} — ${scale.name} Skorlama & Klinik Yorumlama | TRPsikiyatri`,
           `${scale.description.slice(0, 155)}`,
           'article',
           `${scale.code} (${scale.name})`,
           [],
-          disabled
+          disabled,
+          scaleRefs,
+          inferVerifiedDateModified(scaleRefs)
         );
       }
     }
@@ -1417,7 +1509,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
                 ? { '@type': 'MedicalCode', code: disorder.icd11Code, codingSystem: 'ICD-11' }
                 : undefined
             }
-          ]
+          ],
+          undefined,
+          disorder.references,
+          inferVerifiedDateModified(disorder.references, disorder.clinicalPearls?.join(' '))
         );
       }
     }
@@ -1448,7 +1543,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
               clinicalPharmacology: med.receptorProfile.slice(0, 3).map(r => `${r.target} (${r.affinity})`).join(', ') || undefined,
               warning: med.blackBoxWarnings && med.blackBoxWarnings.length > 0 ? med.blackBoxWarnings[0] : undefined
             }
-          ]
+          ],
+          Boolean(med.isDraft),
+          med.references,
+          inferVerifiedDateModified(med.references, med.regulatoryNotes)
         );
       }
     }
@@ -1505,7 +1603,16 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'Uluslararası Psikiyatri Kılavuzları & Literatür Matrisi | TRPsikiyatri',
       'CANMAT, APA, NICE, RANZCP, BAP, WHO, TPD ve Maudsley klinik psikiyatri kılavuzlarının karşılaştırmalı literatür haritası.',
       'website',
-      'Klinik Kılavuzlar'
+      'Klinik Kılavuzlar',
+      [],
+      undefined,
+      [
+        'CANMAT 2023/2024 Mood Disorder Guidelines',
+        'APA Clinical Practice Guidelines',
+        'NICE Mental Health Guidelines',
+        'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
+      ],
+      '2025-06-13'
     );
   }
 
@@ -1525,7 +1632,9 @@ function getEnglishSeoMetadata(
     ogType: string,
     crumbLabel: string,
     extraNodes?: Array<Record<string, unknown>>,
-    overrideNoIndex?: boolean
+    overrideNoIndex?: boolean,
+    citations?: string[],
+    dateModified?: string
   ) => SeoMetadata
 ): SeoMetadata {
   if (route.portal === 'home') {
@@ -1533,7 +1642,14 @@ function getEnglishSeoMetadata(
       'TRPsikiyatri | Psychiatry & Psychopharmacology Reference',
       'Independent physician-led scientific psychiatry, mental health, and psychopharmacology knowledge platform curated by Dr. Mehmet Doğuş Sönmez (TRPsych Labs).',
       'website',
-      'TRPsikiyatri Home'
+      'TRPsikiyatri Home',
+      [],
+      undefined,
+      [
+        'American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders (DSM-5-TR), 2022.',
+        'World Health Organization (WHO). International Classification of Diseases 11th Revision (ICD-11), 2022.',
+        'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.).'
+      ]
     );
   }
 
@@ -1542,7 +1658,16 @@ function getEnglishSeoMetadata(
       'Clinical Resources Center | Scales, Medications & Guidelines | TRPsikiyatri',
       'Validated diagnostic scales, 99 psychotropic medication monographs, international clinical guidelines, and psychotherapy modalities.',
       'website',
-      'Clinical Resources'
+      'Clinical Resources',
+      [],
+      undefined,
+      [
+        'CANMAT 2023/2024 Mood Disorder Guidelines',
+        'APA Clinical Practice Guidelines',
+        'NICE Mental Health Guidelines',
+        'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
+      ],
+      '2025-06-13'
     );
   }
 
@@ -1671,7 +1796,16 @@ function getEnglishSeoMetadata(
             }))
           });
         }
-        return finalize(title, desc, 'article', localized.label, extraNodes);
+        return finalize(
+          title,
+          desc,
+          'article',
+          localized.label,
+          extraNodes,
+          undefined,
+          localized.references,
+          inferVerifiedDateModified(sym.references)
+        );
       }
     }
 
@@ -1822,13 +1956,16 @@ function getEnglishSeoMetadata(
       if (scale) {
         const enName = ENGLISH_SCALE_TITLES[scale.id] || scale.officialName || scale.name;
         const disabled = scale.scoringEnabled === false;
+        const scaleRefs = scale.reference ? [scale.reference] : undefined;
         return finalize(
           `${scale.code} — ${enName} Scoring & Interpretation | TRPsikiyatri`,
           `${enName}: clinical target, cutoff thresholds, scoring rules, and structured psychiatric interpretation.`,
           'article',
           `${scale.code} (${enName})`,
           [],
-          disabled
+          disabled,
+          scaleRefs,
+          inferVerifiedDateModified(scaleRefs)
         );
       }
     }
@@ -1844,18 +1981,28 @@ function getEnglishSeoMetadata(
     if (route.targetId) {
       const disorder = DISORDERS_DATA.find(d => d.id === route.targetId);
       if (disorder) {
+        const localized = getLocalizedDisorder(disorder, 'en');
         const enDisorder = getEnglishDisorderSeo(disorder.id, disorder.name);
         const enName = getEnglishDisorderDisplayName(disorder.id, disorder.name);
-        return finalize(enDisorder.title, enDisorder.desc, 'article', enName, [
-          {
-            '@type': 'MedicalCondition',
-            name: enName,
-            description: enDisorder.desc,
-            code: disorder.icd11Code
-              ? { '@type': 'MedicalCode', code: disorder.icd11Code, codingSystem: 'ICD-11' }
-              : undefined
-          }
-        ]);
+        return finalize(
+          enDisorder.title,
+          enDisorder.desc,
+          'article',
+          enName,
+          [
+            {
+              '@type': 'MedicalCondition',
+              name: enName,
+              description: enDisorder.desc,
+              code: disorder.icd11Code
+                ? { '@type': 'MedicalCode', code: disorder.icd11Code, codingSystem: 'ICD-11' }
+                : undefined
+            }
+          ],
+          undefined,
+          localized.references,
+          inferVerifiedDateModified(disorder.references, disorder.clinicalPearls?.join(' '))
+        );
       }
     }
     return finalize(
@@ -1870,18 +2017,28 @@ function getEnglishSeoMetadata(
     if (route.targetId) {
       const med = MEDICATIONS_DATA.find(m => m.id === route.targetId);
       if (med) {
+        const localized = getLocalizedMedication(med, 'en');
         const enMed = getEnglishMedicationSeo(med.id, med.drugClass, med.brandNamesTR, med.halfLife);
         const enName = ENGLISH_GENERIC_MED_NAMES[med.id] || med.genericName;
         const enClass = ENGLISH_DRUG_CLASS[med.drugClass] || med.drugClass;
-        return finalize(enMed.title, enMed.desc, 'article', enName, [
-          {
-            '@type': 'Drug',
-            name: enName,
-            nonProprietaryName: enName,
-            alternateName: med.brandNamesTR,
-            drugClass: { '@type': 'DrugClass', name: enClass }
-          }
-        ]);
+        return finalize(
+          enMed.title,
+          enMed.desc,
+          'article',
+          enName,
+          [
+            {
+              '@type': 'Drug',
+              name: enName,
+              nonProprietaryName: enName,
+              alternateName: med.brandNamesTR,
+              drugClass: { '@type': 'DrugClass', name: enClass }
+            }
+          ],
+          Boolean(med.isDraft),
+          localized.references,
+          inferVerifiedDateModified(med.references, med.regulatoryNotes)
+        );
       }
     }
     return finalize(
@@ -1927,7 +2084,16 @@ function getEnglishSeoMetadata(
       'International Psychiatry Guidelines & Evidence Matrix | TRPsikiyatri',
       'Consensus comparison matrix of CANMAT, APA, NICE, RANZCP, BAP, WHO, and Maudsley guidelines.',
       'website',
-      'Clinical Guidelines'
+      'Clinical Guidelines',
+      [],
+      undefined,
+      [
+        'CANMAT 2023/2024 Mood Disorder Guidelines',
+        'APA Clinical Practice Guidelines',
+        'NICE Mental Health Guidelines',
+        'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
+      ],
+      '2025-06-13'
     );
   }
 

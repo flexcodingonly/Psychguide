@@ -9,6 +9,28 @@
  */
 
 /**
+ * @typedef {Object} SemanticSectionBlock
+ * @property {string} heading
+ * @property {string[]=} paragraphs
+ * @property {'ul' | 'ol'=} listType
+ * @property {string[]=} items
+ * @property {Array<{ term: string; description: string }>=} definitionList
+ */
+
+/**
+ * @typedef {Object} SemanticTableBlock
+ * @property {string} caption
+ * @property {string[]} headers
+ * @property {string[][]} rows
+ */
+
+/**
+ * @typedef {Object} SemanticWarningBlock
+ * @property {string} title
+ * @property {string[]} items
+ */
+
+/**
  * @typedef {Object} SerializedSeoRoute
  * @property {string} path
  * @property {'tr' | 'en'} lang
@@ -23,6 +45,12 @@
  * @property {string} h1
  * @property {string} lead
  * @property {string[]} bullets
+ * @property {Array<{ label: string; value: string }>=} summaryMeta
+ * @property {string=} editorialNote
+ * @property {SemanticWarningBlock[]=} warnings
+ * @property {SemanticSectionBlock[]=} sections
+ * @property {SemanticTableBlock[]=} tables
+ * @property {string[]=} citations
  * @property {PrerenderLink[]} relatedLinks
  * @property {Array<{ name: string; url: string }>} breadcrumbs
  * @property {Record<string, unknown>=} jsonLd
@@ -90,11 +118,97 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
         { label: 'English', href: altEnPath }
       ];
 
+  const summaryMetaHtml =
+    Array.isArray(route.summaryMeta) && route.summaryMeta.length > 0
+      ? `<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:14px;background:#fff;border:1px solid #D5DEE7;border-radius:10px;margin:16px 0;">${route.summaryMeta
+          .filter((m) => m && m.label && m.value)
+          .map(
+            (m) =>
+              `<div><dt style="font-size:12px;font-weight:600;color:#4E616E;">${escapeHtmlText(m.label)}</dt><dd style="margin:2px 0 0;font-weight:600;color:#0F1C2E;">${escapeHtmlText(m.value)}</dd></div>`
+          )
+          .join('')}</dl>`
+      : '';
+
+  const editorialNoteHtml = route.editorialNote
+    ? `<aside role="note" style="padding:12px 14px;background:#E9EEF3;border:1px solid #D5DEE7;border-radius:10px;margin:16px 0;font-size:14px;">${escapeHtmlText(route.editorialNote)}</aside>`
+    : '';
+
+  const warningsHtml =
+    Array.isArray(route.warnings) && route.warnings.length > 0
+      ? route.warnings
+          .filter((w) => w && Array.isArray(w.items) && w.items.length > 0)
+          .map(
+            (w) =>
+              `<section style="padding:14px;background:#fdf3f2;border:1px solid #ebcbc8;border-radius:10px;margin:16px 0;"><h2 style="margin-top:0;font-size:16px;color:#8c2d29;">${escapeHtmlText(w.title)}</h2><ul>${w.items
+                .map((item) => `<li>${escapeHtmlText(item)}</li>`)
+                .join('')}</ul></section>`
+          )
+          .join('')
+      : '';
+
+  const hasRichSections = Array.isArray(route.sections) && route.sections.length > 0;
+
   const bulletsHtml =
-    Array.isArray(route.bullets) && route.bullets.length > 0
+    !hasRichSections && Array.isArray(route.bullets) && route.bullets.length > 0
       ? `<section><h2>${isEn ? 'Key Clinical & Educational Points' : 'Öne Çıkan Klinik ve Eğitici Noktalar'}</h2><ul>${route.bullets
           .map((b) => `<li>${escapeHtmlText(b)}</li>`)
           .join('')}</ul></section>`
+      : '';
+
+  const sectionsHtml = hasRichSections
+    ? route.sections
+        .map((sec) => {
+          const paragraphs = Array.isArray(sec.paragraphs)
+            ? sec.paragraphs.map((p) => `<p>${escapeHtmlText(p)}</p>`).join('')
+            : '';
+          const tag = sec.listType === 'ol' ? 'ol' : 'ul';
+          const items =
+            Array.isArray(sec.items) && sec.items.length > 0
+              ? `<${tag}>${sec.items.map((it) => `<li>${escapeHtmlText(it)}</li>`).join('')}</${tag}>`
+              : '';
+          const defs =
+            Array.isArray(sec.definitionList) && sec.definitionList.length > 0
+              ? `<dl>${sec.definitionList
+                  .map(
+                    (d) =>
+                      `<dt style="font-weight:600;margin-top:8px;">${escapeHtmlText(d.term)}</dt><dd style="margin-left:16px;">${escapeHtmlText(d.description)}</dd>`
+                  )
+                  .join('')}</dl>`
+              : '';
+          if (!paragraphs && !items && !defs) return '';
+          return `<section style="margin:20px 0;"><h2>${escapeHtmlText(sec.heading)}</h2>${paragraphs}${items}${defs}</section>`;
+        })
+        .join('')
+    : '';
+
+  const tablesHtml =
+    Array.isArray(route.tables) && route.tables.length > 0
+      ? route.tables
+          .filter((t) => t && Array.isArray(t.rows) && t.rows.length > 0)
+          .map(
+            (t) =>
+              `<section style="margin:20px 0;overflow-x:auto;"><table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #D5DEE7;"><caption style="text-align:left;font-weight:700;margin-bottom:8px;">${escapeHtmlText(t.caption)}</caption><thead><tr style="background:#E9EEF3;">${t.headers
+                .map(
+                  (h) =>
+                    `<th scope="col" style="padding:8px 10px;border:1px solid #D5DEE7;text-align:left;">${escapeHtmlText(h)}</th>`
+                )
+                .join('')}</tr></thead><tbody>${t.rows
+                .map(
+                  (row) =>
+                    `<tr>${row
+                      .map((cell) => `<td style="padding:8px 10px;border:1px solid #D5DEE7;vertical-align:top;">${escapeHtmlText(cell)}</td>`)
+                      .join('')}</tr>`
+                )
+                .join('')}</tbody></table></section>`
+          )
+          .join('')
+      : '';
+
+  const citationsHtml =
+    Array.isArray(route.citations) && route.citations.length > 0
+      ? `<section style="margin:20px 0;"><h2>${isEn ? 'Scientific References & Guidelines' : 'Bilimsel Kaynakça ve Kılavuzlar'}</h2><ol>${route.citations
+          .map((c) => `<li>${escapeHtmlText(c)}</li>`)
+          .join('')}</ol></section>`
       : '';
 
   const relatedHtml =
@@ -105,8 +219,8 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
       : '';
 
   const disclaimer = isEn
-    ? 'Independent physician-led scientific and educational reference curated by Dr. Mehmet Doğuş Sönmez (TRPsych Labs). Not intended for individual diagnosis, prescribing, or emergency medical care. Emergencies: 988 (US/Canada), 112 (EU/Turkey), 999 (UK).'
-    : 'Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız bilimsel ve eğitici başvuru platformudur. Bireysel tanı, reçete veya acil müdahale yerine geçmez. Acil durumlar: 112.';
+    ? 'Independent physician-led scientific and educational reference curated by Dr. Mehmet Doğuş Sönmez (TRPsych Labs). Not intended for individual diagnosis, prescribing, or emergency medical care. Emergencies: 112 (Turkey/EU), 999 (UK), 911 (US/Canada). Crisis helplines: 988 (US/Canada), NHS 111 (UK), 115 YEDAM (Turkey addiction counseling). Public hospital appointments (Turkey): 182 MHRS.'
+    : 'Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız bilimsel ve eğitici başvuru platformudur. Bireysel tanı, reçete, randevu veya acil müdahale yerine geçmez. Acil durumlar: 112 · Bağımlılık danışma: 115 YEDAM · Kamu hastanesi randevu: 182 MHRS.';
 
   return `
       <header style="max-width:1120px;margin:0 auto;padding:24px 20px;border-bottom:1px solid #D5DEE7;">
@@ -116,10 +230,18 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
         </nav>
       </header>
       <main style="max-width:1120px;margin:0 auto;padding:32px 20px;">
-        <h1>${escapeHtmlText(route.h1)}</h1>
-        <p>${escapeHtmlText(route.lead)}</p>
-        ${bulletsHtml}
-        ${relatedHtml}
+        <article>
+          <h1>${escapeHtmlText(route.h1)}</h1>
+          <p>${escapeHtmlText(route.lead)}</p>
+          ${summaryMetaHtml}
+          ${editorialNoteHtml}
+          ${bulletsHtml}
+          ${warningsHtml}
+          ${sectionsHtml}
+          ${tablesHtml}
+          ${citationsHtml}
+          ${relatedHtml}
+        </article>
         <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #D5DEE7;font-size:13px;color:#4E616E;">
           <p>${escapeHtmlText(disclaimer)}</p>
           <nav aria-label="${isEn ? 'Footer Links' : 'Alt Bilgi Bağlantıları'}" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">

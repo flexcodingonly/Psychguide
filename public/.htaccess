@@ -51,10 +51,10 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
-  # Block access to hidden dotfiles (except .well-known/) and internal build/source files
+  # Block access to hidden dotfiles (except .well-known/) and internal build/source/map files
   RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
-  RewriteRule ^(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo_.*\.json|.*\.md)$ - [F,L,NC]
-  RewriteRule ^(scripts|tests|src)/ - [F,L,NC]
+  RewriteRule ^(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo[-_].*\.json|.*\.md|.*\.map)$ - [F,L,NC]
+  RewriteRule ^(scripts|tests|src|node_modules)/ - [F,L,NC]
 
   # OPTIONAL: Uncomment below ONLY after confirming owner preference to consolidate
   # secondary domains (trpsikiyatri.com/.org/.online) onto primary https://psikiyatri.io

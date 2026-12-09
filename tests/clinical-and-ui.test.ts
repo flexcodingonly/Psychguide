@@ -42,7 +42,7 @@ test('Lithium calculator starts blocked on blank inputs and requires both safety
   assert.equal(missingConfirm2.predictedRounded, null);
 });
 
-test('Lithium calculator enforces >=1.2 mEq/L toxicity guardrail and computes valid proportional estimate', () => {
+test('Lithium calculator enforces >=1.2 mEq/L toxicity guardrail and keeps unvalidated numeric dose disabled', () => {
   const toxic = calculateLithiumDoseEstimate({
     currentDoseRaw: '900',
     currentLevelRaw: '1.2',
@@ -52,6 +52,8 @@ test('Lithium calculator enforces >=1.2 mEq/L toxicity guardrail and computes va
   });
   assert.equal(toxic.toxicityGuard, true);
   assert.equal(toxic.guardrailBlocked, true);
+  assert.equal(toxic.doseRecommendationDisabled, true);
+  assert.equal(toxic.rawPredicted, null);
   assert.equal(toxic.predictedRounded, null);
 
   const valid = calculateLithiumDoseEstimate({
@@ -64,7 +66,9 @@ test('Lithium calculator enforces >=1.2 mEq/L toxicity guardrail and computes va
   assert.equal(valid.toxicityGuard, false);
   assert.equal(valid.guardrailBlocked, false);
   assert.equal(valid.inputError, null);
-  assert.equal(valid.predictedRounded, 1350);
+  assert.equal(valid.doseRecommendationDisabled, true);
+  assert.equal(valid.rawPredicted, null);
+  assert.equal(valid.predictedRounded, null);
 
   const outOfRange = calculateLithiumDoseEstimate({
     currentDoseRaw: '50',

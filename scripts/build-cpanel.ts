@@ -90,8 +90,50 @@ fs.writeFileSync(
   renderStaticRouteHtml(baseIndexHtml, notFoundSpec, seoRoutesData.primaryDomain, true),
   'utf-8'
 );
+
+let pkgVersion = '0.0.0';
+try {
+  const pkgJson = JSON.parse(fs.readFileSync(path.resolve(rootDir, 'package.json'), 'utf-8'));
+  if (typeof pkgJson.version === 'string' && pkgJson.version.trim()) {
+    pkgVersion = pkgJson.version.trim();
+  }
+} catch {
+  // ignore
+}
+
+let gitSha: string | null = null;
+try {
+  const sha = execSync('git rev-parse HEAD', { cwd: rootDir, stdio: ['ignore', 'pipe', 'ignore'] })
+    .toString()
+    .trim();
+  if (/^[0-9a-f]{7,40}$/i.test(sha)) {
+    gitSha = sha;
+  }
+} catch {
+  gitSha = null;
+}
+
+fs.writeFileSync(
+  path.resolve(distDir, 'version.json'),
+  JSON.stringify(
+    {
+      version: pkgVersion,
+      buildTimestamp: new Date().toISOString(),
+      gitSha,
+      primaryDomain: seoRoutesData.primaryDomain,
+      counts: {
+        ...seoRoutesData.counts,
+        renderedHtmlPages: prerenderCount
+      }
+    },
+    null,
+    2
+  ) + '\n',
+  'utf-8'
+);
+
 console.log(
-  `  [✓] ${prerenderCount} statik HTML sayfası (${seoRoutesData.counts.indexableTr} TR + ${seoRoutesData.counts.indexableEn} EN indekslenebilir + ${seoRoutesData.counts.noIndexTotal} noindex) ve 404.html üretildi.`
+  `  [✓] ${prerenderCount} statik HTML sayfası (${seoRoutesData.counts.indexableTr} TR + ${seoRoutesData.counts.indexableEn} EN indekslenebilir + ${seoRoutesData.counts.noIndexTotal} noindex), 404.html ve version.json üretildi.`
 );
 
 // 5. Sync .htaccess & create clean dist-cpanel export folder

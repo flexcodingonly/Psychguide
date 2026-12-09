@@ -16,6 +16,58 @@ export interface UserSavedItem {
 const FAVORITES_STORAGE_KEY = 'psychds_user_favorites';
 const RECENTLY_VIEWED_STORAGE_KEY = 'psychds_recently_viewed';
 const MAX_RECENT_ITEMS = 10;
+const MAX_FAVORITE_ITEMS = 100;
+const ALLOWED_PORTALS = new Set<UserSavedItem['portal']>(['patient', 'professional', 'psychodynamic']);
+
+export function sanitizeSavedItems(rawValue: unknown, maxItems = MAX_FAVORITE_ITEMS): UserSavedItem[] {
+  if (!Array.isArray(rawValue)) return [];
+  const validItems: UserSavedItem[] = [];
+  const seenIds = new Set<string>();
+
+  for (const entry of rawValue) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    const record = entry as Record<string, unknown>;
+
+    const id = typeof record.id === 'string' ? record.id.trim() : '';
+    const title = typeof record.title === 'string' ? record.title.trim() : '';
+    const category = typeof record.category === 'string' ? record.category.trim() : '';
+    const portal = record.portal as UserSavedItem['portal'];
+
+    if (!id || id.length > 200 || !title || title.length > 300 || !category || category.length > 100) {
+      continue;
+    }
+    if (!ALLOWED_PORTALS.has(portal)) {
+      continue;
+    }
+    if (seenIds.has(id)) {
+      continue;
+    }
+    seenIds.add(id);
+
+    const sanitized: UserSavedItem = {
+      id,
+      title,
+      category,
+      portal,
+      timestamp: typeof record.timestamp === 'number' && Number.isFinite(record.timestamp) ? record.timestamp : Date.now()
+    };
+
+    if (typeof record.subtitle === 'string' && record.subtitle.trim()) {
+      sanitized.subtitle = record.subtitle.trim().slice(0, 300);
+    }
+    if (typeof record.section === 'string' && record.section.trim()) {
+      sanitized.section = record.section.trim().slice(0, 64);
+    }
+    if (typeof record.targetId === 'string' && record.targetId.trim()) {
+      sanitized.targetId = record.targetId.trim().slice(0, 200);
+    }
+
+    validItems.push(sanitized);
+    if (validItems.length >= maxItems) break;
+  }
+
+  return validItems;
+}
 
 /**
  * Get all bookmarked favorites from localStorage
@@ -24,7 +76,8 @@ export function getFavorites(): UserSavedItem[] {
   try {
     const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
     if (!raw) return [];
-    return JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw);
+    return sanitizeSavedItems(parsed, MAX_FAVORITE_ITEMS);
   } catch {
     return [];
   }
@@ -50,7 +103,7 @@ export function toggleFavorite(item: Omit<UserSavedItem, 'timestamp'>): boolean 
     if (exists) {
       updated = favs.filter(f => f.id !== item.id);
     } else {
-      updated = [{ ...item, timestamp: Date.now() }, ...favs];
+      updated = sanitizeSavedItems([{ ...item, timestamp: Date.now() }, ...favs], MAX_FAVORITE_ITEMS);
     }
 
     localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(updated));
@@ -94,7 +147,8 @@ export function getRecentlyViewed(): UserSavedItem[] {
   try {
     const raw = localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY);
     if (!raw) return [];
-    return JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw);
+    return sanitizeSavedItems(parsed, MAX_RECENT_ITEMS);
   } catch {
     return [];
   }
@@ -106,7 +160,7 @@ export function getRecentlyViewed(): UserSavedItem[] {
 export function addRecentlyViewed(item: Omit<UserSavedItem, 'timestamp'>): void {
   try {
     const recent = getRecentlyViewed().filter(r => r.id !== item.id);
-    const updated = [{ ...item, timestamp: Date.now() }, ...recent].slice(0, MAX_RECENT_ITEMS);
+    const updated = sanitizeSavedItems([{ ...item, timestamp: Date.now() }, ...recent], MAX_RECENT_ITEMS);
     localStorage.setItem(RECENTLY_VIEWED_STORAGE_KEY, JSON.stringify(updated));
     window.dispatchEvent(new Event('psychds_recently_viewed_updated'));
   } catch {

@@ -1,41 +1,24 @@
 # robots.txt for TRPsikiyatri (https://psikiyatri.io)
+# Consolidated crawler rules preserving search indexing, AI discovery, and API/query exclusions
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Applebot-Extended
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /*?q=
 Disallow: /*?search=
+Disallow: /*?*q=
+Disallow: /*?*search=
 Content-Signal: search=yes, ai-input=yes
-
-# Major Search Engines & AI Search / Discovery Crawlers
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
 
 # Primary Bilingual & Language-Segmented Sitemaps
 Sitemap: https://psikiyatri.io/sitemap.xml

@@ -13,6 +13,28 @@ const buildId =
   `${appVersion}-${buildTime.slice(0, 10).replace(/-/g, '')}`;
 const appEnv = process.env.VITE_APP_ENV || (process.env.NODE_ENV === 'production' ? 'production' : 'development');
 
+function buildAllowedHosts(): string[] {
+  const hosts = new Set<string>(['localhost', '127.0.0.1', '.run.app', 'psikiyatri.io', '.psikiyatri.io']);
+  const envHostList = (process.env.VITE_ALLOWED_HOSTS || '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  for (const h of envHostList) hosts.add(h);
+
+  for (const urlVar of [process.env.APP_URL, process.env.SITE_URL, process.env.VITE_SITE_URL]) {
+    if (!urlVar) continue;
+    try {
+      const parsed = new URL(urlVar);
+      if (parsed.hostname) hosts.add(parsed.hostname);
+    } catch {
+      // ignore malformed optional env URL
+    }
+  }
+  return Array.from(hosts);
+}
+
+const ALLOWED_HOSTS = buildAllowedHosts();
+
 export default defineConfig(() => {
   return {
     base: '/',
@@ -51,7 +73,7 @@ export default defineConfig(() => {
       },
     },
     server: {
-      allowedHosts: true as const,
+      allowedHosts: ALLOWED_HOSTS,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
@@ -59,7 +81,7 @@ export default defineConfig(() => {
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
     preview: {
-      allowedHosts: true as const,
+      allowedHosts: ALLOWED_HOSTS,
     },
   };
 });

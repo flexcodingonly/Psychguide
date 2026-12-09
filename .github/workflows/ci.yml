@@ -21,11 +21,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Production dependency audit
+        run: npm audit --omit=dev
+
       - name: TypeScript type-check
         run: npm run lint
 
       - name: Run unit & regression tests
         run: npm test
 
-      - name: Run production SEO + Vite + prerender build
+      - name: Run production SEO + Vite + prerender release build
         run: npm run build
+
+      - name: Verify cPanel export & SEO validation suite
+        run: npm run build:cpanel && npm run seo:validate

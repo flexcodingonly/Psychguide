@@ -1,44 +1,76 @@
-# TRPsikiyatri (psikiyatri.io) — Bilingual Scientific Psychiatry & Psychopharmacology Reference
+# TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
-> TRPsikiyatri (primary canonical domain: https://psikiyatri.io) is an independent, physician-led bilingual (Turkish and English) scientific psychiatry, mental health, and psychopharmacology knowledge platform curated by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez and TRPsych Labs.
-> Educational & clinical decision-support reference only: TRPsikiyatri does not diagnose individuals, prescribe medications, offer telehealth/appointments, or replace emergency medical evaluation. Not affiliated with any government or university authority.
+> TRPsikiyatri (canonical site: https://psikiyatri.io) is an independent bilingual (Turkish and English) scientific psychiatry, mental health, and psychopharmacology educational platform curated by Dr. Mehmet Doğuş Sönmez and TRPsych Labs.
+> Scope & Disclaimer: Educational and clinical decision-support reference only. TRPsikiyatri does not diagnose individuals, prescribe medications, provide telehealth, schedule clinical appointments, operate emergency dispatch, or replace medical evaluation. TRPsikiyatri is an independent publication with no government, regulatory, or university endorsement claimed.
 
-## Core Identity & Ecosystem
-- Brand: TRPsikiyatri (alternate names: TR Psikiyatri, psikiyatri.io, TRPsych Labs)
+## Core Identity & Scope
+- Brand: TRPsikiyatri (TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
-- Languages: Turkish (default: /) and English (/en) with reciprocal hreflang
-- Official Domains: psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online
-- Evidence Frameworks: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
+- Canonical Domain: https://psikiyatri.io
+- Languages: Turkish (default: /) and English (/en) across 878 approved indexable routes (439 TR + 439 EN)
+- Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
-## Primary Pillar Pages (Turkish & English)
+## Primary Pillar Pages (Turkish)
 - [TRPsikiyatri Ana Sayfa (TR)](https://psikiyatri.io/)
+- [Psikiyatri nedir? (Psikiyatri (Ruh Sağlığı ve Hastalıkları Tıp Dalı))](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir)
+- [Psikiyatrist nedir ve ne yapar? (Ruh Sağlığı ve Hastalıkları Uzmanı (Psikiyatri Hekimi))](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir)
+- [Psikiyatrist ve psikolog farkı nedir? (Psikiyatri ve Klinik Psikoloji Disiplinleri Karşılaştırması)](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki)
+- [Psikiyatri neye ve hangi hastalıklara bakar? (Psikiyatri Bölümünün İlgilendiği Klinik Alanlar)](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar)
+
+## Primary Pillar Pages (English)
 - [TRPsikiyatri Home (EN)](https://psikiyatri.io/en)
-- [Psikiyatri nedir?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir) | [What Is Psychiatry?](https://psikiyatri.io/en/everyone/symptoms/what-is-psychiatry)
-- [Psikiyatrist nedir?](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir) | [What Is a Psychiatrist?](https://psikiyatri.io/en/everyone/symptoms/what-is-a-psychiatrist)
-- [Psikiyatrist ve psikolog farkı](https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki) | [Psychiatrist vs. Psychologist](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
-- [Psikiyatri neye bakar?](https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar) | [What Does Psychiatry Treat?](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
+- [What is Psychiatry? (Psychiatry (Medical Specialty))](https://psikiyatri.io/en/everyone/symptoms/what-is-psychiatry)
+- [What is a Psychiatrist and What Do They Do? (Psychiatrist (Medical Doctor))](https://psikiyatri.io/en/everyone/symptoms/what-is-a-psychiatrist)
+- [Psychiatrist vs Psychologist: Key Differences (Psychiatrist vs Psychologist)](https://psikiyatri.io/en/everyone/symptoms/psychiatrist-vs-psychologist)
+- [What Conditions Does Psychiatry Treat? (What Conditions Does Psychiatry Treat?)](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
 
-## Major Portals & Trust Pages
-- [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel) | [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
-- [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://psikiyatri.io/bireysel/belirtiler) | [Symptoms & Psychiatry A–Z (176 Concepts)](https://psikiyatri.io/en/everyone/symptoms)
-- [Klinik Portal (TR)](https://psikiyatri.io/klinik) | [Clinical Portal (EN)](https://psikiyatri.io/en/clinical)
-- [76 Psikiyatrik Tanı Rehberi (DSM-5-TR / ICD-11)](https://psikiyatri.io/klinik/tanilar) | [76 Psychiatric Disorders (EN)](https://psikiyatri.io/en/clinical/disorders)
-- [99 Psikotrop İlaç Monografı](https://psikiyatri.io/klinik/tedaviler) | [99 Psychotropic Monographs (EN)](https://psikiyatri.io/en/clinical/medications)
-- [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar) | [Clinical Calculators (EN)](https://psikiyatri.io/en/clinical/calculators)
-- [Valide Klinik Ölçekler (7 İnteraktif)](https://psikiyatri.io/klinik/olcekler) | [Validated Clinical Scales (EN)](https://psikiyatri.io/en/clinical/scales)
-- [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil) | [Emergency Psychiatry Protocols (EN)](https://psikiyatri.io/en/clinical/emergency)
-- [Özel Klinik Alanlar (8)](https://psikiyatri.io/klinik/ozel-alanlar) | [Special Populations & CLP (EN)](https://psikiyatri.io/en/clinical/special-areas)
-- [Klinik Kaynaklar Merkezi](https://psikiyatri.io/kaynaklar) | [Clinical Resources Center (EN)](https://psikiyatri.io/en/resources)
-- [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel) | [Experimental 3D Lab (EN)](https://psikiyatri.io/en/experimental)
-- [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik) | [Psychodynamic Insights (EN)](https://psikiyatri.io/en/psychodynamic)
-- [Hakkında · TRPsych Labs](https://psikiyatri.io/hakkinda) | [About · TRPsych Labs (EN)](https://psikiyatri.io/en/about)
-- [İletişim & Editöryal Geri Bildirim](https://psikiyatri.io/iletisim) | [Contact & Editorial Feedback (EN)](https://psikiyatri.io/en/contact)
+## Major Portals & Sections (Turkish)
+- [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel)
+- [Ruh Sağlığı Hastalık Rehberleri (15)](https://psikiyatri.io/bireysel/hastaliklar)
+- [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://psikiyatri.io/bireysel/belirtiler)
+- [Psikoterapi Rehberi: BDT, EMDR, Şema Terapi, ACT ve Dinamik Terapi](https://psikiyatri.io/bireysel/terapiler)
+- [Psikiyatri İlaçları Hakkında Sıkça Sorulan Sorular](https://psikiyatri.io/bireysel/ilaclar-sss)
+- [50 Önemli Ruh Sağlığı Gerçeği ve Doğru Bilinen Yanlışlar](https://psikiyatri.io/bireysel/yaklasimlar-ve-bilgiler)
+- [Klinik Portal (TR)](https://psikiyatri.io/klinik)
+- [DSM-5-TR / ICD-11 Tanı Rehberleri (76)](https://psikiyatri.io/klinik/tanilar)
+- [Psikotrop İlaç Monografları (99)](https://psikiyatri.io/klinik/tedaviler)
+- [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar)
+- [Valide Aktif Klinik Ölçekler (7)](https://psikiyatri.io/klinik/olcekler)
+- [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil)
+- [Özel Klinik Alanlar (8)](https://psikiyatri.io/klinik/ozel-alanlar)
+- [Klinik Kaynaklar Merkezi](https://psikiyatri.io/kaynaklar)
+- [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel)
+- [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik)
+- [Hakkında · TRPsych Labs ve Dr. Mehmet Doğuş Sönmez](https://psikiyatri.io/hakkinda)
+- [İletişim ve Editöryal Geri Bildirim · TRPsikiyatri](https://psikiyatri.io/iletisim)
 
-## Emergency & Crisis Notice
-- [Acil Durumlar & Kriz Hatları (TR)](https://psikiyatri.io/bireysel/acil-durumlar) | [Crisis Support Helplines (EN)](https://psikiyatri.io/en/everyone/emergency)
-- Turkey: 112 Emergency, 182 MHRS, 115 YEDAM
-- International: 988 (US/Canada), 112 (EU), 999 / NHS 111 (UK)
+## Major Portals & Sections (English)
+- [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
+- [Mental Health Condition Guides (15)](https://psikiyatri.io/en/everyone/conditions)
+- [Symptoms & Psychiatry A–Z (176 Concepts)](https://psikiyatri.io/en/everyone/symptoms)
+- [Psychotherapy Guide: CBT, EMDR, Schema Therapy, ACT & Psychodynamic Care](https://psikiyatri.io/en/everyone/therapies)
+- [Psychiatric Medications: Frequently Asked Questions](https://psikiyatri.io/en/everyone/medications-faq)
+- [50 Key Mental Health Facts & Common Myths](https://psikiyatri.io/en/everyone/facts-myths)
+- [Clinical Portal (EN)](https://psikiyatri.io/en/clinical)
+- [DSM-5-TR / ICD-11 Disorder Guides (76)](https://psikiyatri.io/en/clinical/disorders)
+- [Psychotropic Medication Monographs (99)](https://psikiyatri.io/en/clinical/medications)
+- [Clinical Calculators (QTc, CrCl, CYP450)](https://psikiyatri.io/en/clinical/calculators)
+- [Validated Active Clinical Scales (7)](https://psikiyatri.io/en/clinical/scales)
+- [Emergency Psychiatry Protocols (6)](https://psikiyatri.io/en/clinical/emergency)
+- [Special Populations & CLP (8)](https://psikiyatri.io/en/clinical/special-areas)
+- [Clinical Resources Center](https://psikiyatri.io/en/resources)
+- [Experimental 3D Neurobiology Lab (10)](https://psikiyatri.io/en/experimental)
+- [Psychodynamic Insights (20 Articles)](https://psikiyatri.io/en/psychodynamic)
+- [About · TRPsych Labs & Dr. Mehmet Doğuş Sönmez](https://psikiyatri.io/en/about)
+- [Contact & Editorial Feedback · TRPsikiyatri](https://psikiyatri.io/en/contact)
 
-## Full Structured Index
-- [llms-full.txt](https://psikiyatri.io/llms-full.txt)
-- [Primary Bilingual Sitemap](https://psikiyatri.io/sitemap.xml)
+## Emergency, Crisis & Public Appointment Services (Not Operated by TRPsikiyatri)
+- [Acil Psikiyatrik Başvuru Bilgisi (TR)](https://psikiyatri.io/bireysel/acil-durumlar)
+- [Crisis & Emergency Information Guide (EN)](https://psikiyatri.io/en/everyone/emergency)
+- Immediate Life-Threatening Medical Emergencies: 112 (Turkey / EU), 999 (UK), 911 (US / Canada)
+- Crisis & Addiction Counseling Helplines (Support / Non-Dispatch): 988 Suicide & Crisis Lifeline (US / Canada), NHS 111 Mental Health (UK), 115 YEDAM Addiction Counseling Helpline (Turkey)
+- Public Hospital Outpatient Appointment Scheduling (Non-Emergency): 182 MHRS Central Physician Appointment System (Turkey — routine outpatient appointments only, not an emergency hotline)
+
+## Directory & Sitemaps
+- [Expanded Bilingual Route Directory (llms-full.txt)](https://psikiyatri.io/llms-full.txt)
+- [Primary Bilingual XML Sitemap (sitemap.xml)](https://psikiyatri.io/sitemap.xml)

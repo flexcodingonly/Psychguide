@@ -197,16 +197,24 @@ test('every route in public/seo-routes.json resolves cleanly and non-home static
   );
 });
 
+import { calculateLithiumDoseEstimate } from '../src/utils/lithiumCalculator';
+import { sanitizeSavedItems } from '../src/utils/userPreferences';
+
 test('AI visibility & production security baseline rules are present', () => {
   const indexHtml = fs.readFileSync(path.resolve(ROOT, 'index.html'), 'utf-8');
   assert.ok(indexHtml.includes('rel="describedby"'), 'index.html should declare rel="describedby" for llms.txt');
   assert.ok(indexHtml.includes('href="/llms.txt"'), 'index.html should link to /llms.txt');
+  assert.equal(indexHtml.includes('"reviewedBy"'), false, 'index.html JSON-LD must not emit unverified reviewedBy claims');
+  assert.equal(indexHtml.includes('trpsikiyatri.com'), false, 'index.html JSON-LD must not list unverified alternate domains');
+  assert.ok(indexHtml.includes('112 Acil Çağrı Merkezi') && indexHtml.includes('115 YEDAM') && indexHtml.includes('182 MHRS'));
 
   const robotsTxt = fs.readFileSync(path.resolve(ROOT, 'public/robots.txt'), 'utf-8');
   assert.ok(robotsTxt.includes('Content-Signal: search=yes, ai-input=yes'));
   assert.ok(robotsTxt.includes('OAI-SearchBot'));
   assert.ok(robotsTxt.includes('Claude-SearchBot'));
-  assert.ok(robotsTxt.includes('PerplexityBot'));
+  assert.ok(robotsTxt.includes('Claude-User'));
+  assert.ok(robotsTxt.includes('Disallow: /*?*q='));
+  assert.ok(robotsTxt.includes('Disallow: /*?*search='));
 
   const htaccess = fs.readFileSync(path.resolve(ROOT, 'public/.htaccess'), 'utf-8');
   assert.ok(htaccess.includes('Header merge Link "</llms.txt>; rel=\\"describedby\\""'));
@@ -214,6 +222,7 @@ test('AI visibility & production security baseline rules are present', () => {
   assert.ok(htaccess.includes('X-Frame-Options "SAMEORIGIN"'));
   assert.ok(htaccess.includes('Cross-Origin-Opener-Policy "same-origin-allow-popups"'));
   assert.ok(htaccess.includes('(?!well-known(?:/|$))'), '.htaccess should block dotfiles except .well-known/');
+  assert.ok(htaccess.includes('seo[-_].*\\.json') && htaccess.includes('.*\\.map'), '.htaccess must block seo manifests and source maps');
 
   const secTxt = fs.readFileSync(path.resolve(ROOT, 'public/.well-known/security.txt'), 'utf-8');
   assert.ok(secTxt.includes('Contact: https://psikiyatri.io/iletisim'));
@@ -224,4 +233,130 @@ test('AI visibility & production security baseline rules are present', () => {
     serverTs.includes('isExplicitSensitiveDotPath') && serverTs.includes('isProductionOnlyBlockedPath'),
     'server.ts must separate always-blocked secrets from production-only dotfile blocking so Vite /node_modules/.vite/ works in dev'
   );
+  assert.ok(serverTs.includes("res.setHeader('Link', '</llms.txt>; rel=\"describedby\"')"));
+
+  const viteCfg = fs.readFileSync(path.resolve(ROOT, 'vite.config.ts'), 'utf-8');
+  assert.equal(viteCfg.includes('allowedHosts: true'), false, 'vite.config.ts must use explicit allowlist rather than allowedHosts: true');
+  assert.ok(viteCfg.includes('buildAllowedHosts()'));
+});
+
+test('llms.txt and llms-full.txt emit separate verified Markdown links and distinguish services cleanly', () => {
+  const llmsTxt = fs.readFileSync(path.resolve(ROOT, 'public/llms.txt'), 'utf-8');
+  const llmsFull = fs.readFileSync(path.resolve(ROOT, 'public/llms-full.txt'), 'utf-8');
+
+  for (const [name, content] of [
+    ['llms.txt', llmsTxt],
+    ['llms-full.txt', llmsFull]
+  ] as const) {
+    for (const line of content.split('\n')) {
+      if (line.includes('http')) {
+        assert.equal(line.includes('|'), false, `${name} must not combine URLs with pipe separators: ${line}`);
+      }
+    }
+    assert.equal(content.includes('trpsikiyatri.com'), false, `${name} must not include unverified alternate domains`);
+  }
+
+  assert.ok(llmsFull.includes('Expanded Bilingual Route Directory'));
+  assert.ok(llmsTxt.includes('112 (Turkey / EU)') && llmsTxt.includes('988 Suicide & Crisis Lifeline') && llmsTxt.includes('182 MHRS'));
+});
+
+test('semantic HTML renderer produces structured criteria tables, warnings, citations, and no disabled scale leakage', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'public/seo-routes.json'), 'utf-8')) as {
+    routes: Record<string, SerializedSeoRoute>;
+    noIndexRoutes: Record<string, SerializedSeoRoute>;
+  };
+  const templateHtml = fs.readFileSync(path.resolve(ROOT, 'index.html'), 'utf-8');
+
+  for (const routePath of ['/klinik/tanilar/mdd', '/en/clinical/disorders/mdd', '/klinik/tedaviler/sertraline', '/en/clinical/medications/sertraline']) {
+    const route = manifest.routes[routePath];
+    assert.ok(route, `Expected ${routePath} in manifest.routes`);
+    const html = renderStaticRouteHtml(templateHtml, route, PRODUCTION_DOMAIN, false);
+    assert.ok(html.includes('<table') && html.includes('<caption') && html.includes('<th scope="col"'), `${routePath} must render accessible tables`);
+    assert.ok(html.includes('<dl') && html.includes('<dt') && html.includes('<dd'), `${routePath} must render summary definition lists`);
+    assert.ok(html.includes('<ol>') || html.includes('<li>'), `${routePath} must render structured lists/citations`);
+    assert.equal(html.includes('"reviewedBy"'), false, `${routePath} must not emit unverified reviewedBy JSON-LD`);
+  }
+
+  const disabledScale = SCALES_DATA.find(s => s.scoringEnabled === false);
+  if (disabledScale) {
+    const noIdxEntry = manifest.noIndexRoutes[`/klinik/olcekler/${disabledScale.id}`];
+    assert.ok(noIdxEntry);
+    assert.equal(noIdxEntry.noIndex, true);
+    assert.equal((noIdxEntry.sections || []).length, 0);
+  }
+});
+
+test('lithium calculator disables unvalidated numeric dosing while preserving validation and toxicity guardrails', () => {
+  const blockedBlank = calculateLithiumDoseEstimate({
+    currentDoseRaw: '',
+    currentLevelRaw: '',
+    targetLevel: 0.8,
+    steadyStateConfirmed: false,
+    troughRenalConfirmed: false,
+    isEn: true
+  });
+  assert.equal(blockedBlank.guardrailBlocked, true);
+  assert.equal(blockedBlank.rawPredicted, null);
+  assert.equal(blockedBlank.predictedRounded, null);
+  assert.equal(blockedBlank.doseRecommendationDisabled, true);
+
+  const toxic = calculateLithiumDoseEstimate({
+    currentDoseRaw: '900',
+    currentLevelRaw: '1.35',
+    targetLevel: 0.8,
+    steadyStateConfirmed: true,
+    troughRenalConfirmed: true,
+    isEn: true
+  });
+  assert.equal(toxic.toxicityGuard, true);
+  assert.equal(toxic.guardrailBlocked, true);
+  assert.equal(toxic.rawPredicted, null);
+  assert.equal(toxic.predictedRounded, null);
+
+  const confirmedValidInputs = calculateLithiumDoseEstimate({
+    currentDoseRaw: '900',
+    currentLevelRaw: '0.55',
+    targetLevel: 0.8,
+    steadyStateConfirmed: true,
+    troughRenalConfirmed: true,
+    isEn: false
+  });
+  assert.equal(confirmedValidInputs.inputError, null);
+  assert.equal(confirmedValidInputs.toxicityGuard, false);
+  assert.equal(confirmedValidInputs.guardrailBlocked, false);
+  assert.equal(confirmedValidInputs.doseRecommendationDisabled, true);
+  assert.equal(confirmedValidInputs.rawPredicted, null);
+  assert.equal(confirmedValidInputs.predictedRounded, null);
+});
+
+test('sanitizeSavedItems rejects malformed storage payloads while preserving valid bookmarks', () => {
+  assert.deepEqual(sanitizeSavedItems(null), []);
+  assert.deepEqual(sanitizeSavedItems({ notAnArray: true }), []);
+
+  const mixed = sanitizeSavedItems([
+    { id: 'bad-portal', title: 'X', category: 'clinical', portal: 'evil', timestamp: 1 },
+    { id: '', title: 'Missing ID', category: 'clinical', portal: 'patient', timestamp: 1 },
+    'raw-string-entry',
+    {
+      id: 'mdd',
+      title: 'Major Depressive Disorder',
+      subtitle: 'DSM-5-TR',
+      category: 'disorder',
+      portal: 'professional',
+      section: 'disorders',
+      targetId: 'mdd',
+      timestamp: 1700000000000
+    },
+    {
+      id: 'mdd',
+      title: 'Duplicate ignored',
+      category: 'disorder',
+      portal: 'professional',
+      timestamp: 1700000000001
+    }
+  ]);
+
+  assert.equal(mixed.length, 1);
+  assert.equal(mixed[0].id, 'mdd');
+  assert.equal(mixed[0].portal, 'professional');
 });

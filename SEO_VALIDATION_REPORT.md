@@ -1,8 +1,8 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-09T16:23:10.284Z
+- **Generated:** 2026-12-09T18:30:09.401Z
 - **Primary Canonical Domain:** `https://psikiyatri.io`
-- **Summary:** **13 PASS** · **0 WARN** · **0 FAIL** (13 total checks)
+- **Summary:** **14 PASS** · **0 WARN** · **0 FAIL** (14 total checks)
 
 ## Verified Indexable & Excluded Route Counts
 | Metric | Count |
@@ -33,6 +33,7 @@
 | CHK-11 | 4 Core Psychiatry Pillar Pages Present in Both TR & EN | **PASS** | All 8 bilingual pillar routes present and indexable. |
 | CHK-12 | Deployment Artifact Synchronization (public/ == dist/ == dist-cpanel/) | **PASS** | All 7 SEO & Apache files match byte-for-byte across public/, dist/, and dist-cpanel/. |
 | CHK-13 | SEO Deliverables & Clinical Data Integrity | **PASS** | Deliverables missing=0; Disorders with refs=76/76; Medications with refs=99/99; A-Z terms=176; Active scales=7 (disabled=34) |
+| CHK-14 | GEO Semantic HTML, Schema Hygiene & Validated llms.txt Directory | **PASS** | pipeUrls=false, dirLabel=true, serviceSeparation=true, semanticHtml=true, cleanSchema=true |
 
 ## Re-Running This Verification Suite
 ```bash

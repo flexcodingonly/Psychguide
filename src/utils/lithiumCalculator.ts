@@ -14,8 +14,9 @@ export interface LithiumEstimateResult {
   inputError: string | null;
   toxicityGuard: boolean;
   guardrailBlocked: boolean;
-  rawPredicted: number | null;
-  predictedRounded: number | null;
+  doseRecommendationDisabled: true;
+  rawPredicted: null;
+  predictedRounded: null;
 }
 
 const parseFiniteNumber = (raw: string): number | null => {
@@ -55,14 +56,6 @@ export function calculateLithiumDoseEstimate({
   const guardrailBlocked =
     !!inputError || toxicityGuard || !steadyStateConfirmed || !troughRenalConfirmed;
 
-  const rawPredicted =
-    !guardrailBlocked && currentDose !== null && currentLevel !== null
-      ? currentDose * (targetLevel / currentLevel)
-      : null;
-
-  const predictedRounded =
-    rawPredicted !== null ? Math.round(rawPredicted / 150) * 150 : null;
-
   return {
     currentDose,
     currentLevel,
@@ -70,7 +63,8 @@ export function calculateLithiumDoseEstimate({
     inputError,
     toxicityGuard,
     guardrailBlocked,
-    rawPredicted,
-    predictedRounded
+    doseRecommendationDisabled: true,
+    rawPredicted: null,
+    predictedRounded: null
   };
 }
