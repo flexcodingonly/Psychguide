@@ -30,19 +30,22 @@ import {
 } from '../i18n/enSymptomsData';
 import { getLocalizedDisorder, getLocalizedMedication } from '../i18n/enClinicalData';
 
-const rawEnvSiteUrl =
-  typeof import.meta !== 'undefined' &&
-  (import.meta as unknown as { env?: Record<string, string> })?.env?.VITE_SITE_URL
-    ? (import.meta as unknown as { env?: Record<string, string> }).env.VITE_SITE_URL.trim().replace(/\/+$/, '')
-    : '';
+import {
+  ALLOWED_ECOSYSTEM_HOSTS,
+  DEFAULT_PRIMARY_DOMAIN,
+  EDITORIAL_CONTACT_EMAIL,
+  getSecondaryMainDomains,
+  resolveConfiguredPrimaryDomain
+} from './domainConfig';
 
-const ENV_SITE_URL = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawEnvSiteUrl) ? rawEnvSiteUrl : '';
-
-export const PRODUCTION_DOMAIN = ENV_SITE_URL || 'https://psikiyatri.io';
+export const PRODUCTION_DOMAIN = resolveConfiguredPrimaryDomain();
+export const PRIMARY_DOMAIN_HOST = new URL(PRODUCTION_DOMAIN).hostname;
+export { ALLOWED_ECOSYSTEM_HOSTS, DEFAULT_PRIMARY_DOMAIN };
 
 export const BRAND_NAME = 'TRPsikiyatri';
 export const BRAND_ALTERNATE_NAMES = [
   'TR Psikiyatri',
+  'trpsikiyatri.com',
   'psikiyatri.io',
   'TRPsych Labs'
 ];
@@ -135,6 +138,7 @@ export interface SeoMetadata {
   };
   breadcrumbs?: SeoBreadcrumb[];
   jsonLd?: Record<string, unknown>;
+  dateModified?: string;
   is404?: boolean;
   noIndex?: boolean;
 }
@@ -328,7 +332,7 @@ function getCanonicalOrganizationNode(lang: AppLanguage) {
     typeof import.meta !== 'undefined'
       ? (import.meta as unknown as { env?: Record<string, string> })?.env
       : undefined;
-  const contactEmail = (envMeta?.VITE_SITE_CONTACT_EMAIL || 'dogussonmez@trpsikiyatri.com').trim();
+  const contactEmail = (envMeta?.VITE_SITE_CONTACT_EMAIL || EDITORIAL_CONTACT_EMAIL).trim();
   const contactPhone = (envMeta?.VITE_SITE_CONTACT_PHONE || '').trim();
 
   const contactPoint: Record<string, unknown> = {
@@ -341,12 +345,15 @@ function getCanonicalOrganizationNode(lang: AppLanguage) {
     contactPoint.email = contactEmail;
   }
 
+  const secondaryDomains = getSecondaryMainDomains(PRODUCTION_DOMAIN);
+
   const node: Record<string, unknown> = {
     '@type': 'Organization',
     '@id': `${PRODUCTION_DOMAIN}/#organization`,
     name: 'TRPsych Labs',
-    alternateName: ['TRPsikiyatri', 'psikiyatri.io'],
+    alternateName: ['TRPsikiyatri', 'trpsikiyatri.com', 'psikiyatri.io'],
     url: `${PRODUCTION_DOMAIN}/`,
+    ...(secondaryDomains.length > 0 ? { sameAs: secondaryDomains } : {}),
     logo: {
       '@type': 'ImageObject',
       url: `${PRODUCTION_DOMAIN}/og-cover.jpg`,
@@ -1078,6 +1085,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       siteName,
       alternateUrls,
       breadcrumbs,
+      dateModified,
       noIndex: effectiveNoIndex,
       jsonLd: effectiveNoIndex
         ? undefined
@@ -1093,7 +1101,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'home') {
     return finalize(
       'TRPsikiyatri | Psikiyatri, Ruh Sağlığı ve Klinik Rehber',
-      'TRPsikiyatri (psikiyatri.io): Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel psikiyatri, ruh sağlığı ve psikofarmakoloji platformu.',
+      `TRPsikiyatri (${PRIMARY_DOMAIN_HOST}): Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel psikiyatri, ruh sağlığı ve psikofarmakoloji platformu.`,
       'website',
       'TRPsikiyatri Ana Sayfa',
       [],
@@ -1154,7 +1162,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'about') {
     return finalize(
       'Hakkında · TRPsych Labs & Dr. Mehmet Doğuş Sönmez | TRPsikiyatri',
-      'TRPsikiyatri ve TRPsych Labs çatısı altındaki bağımsız, hekim liderliğinde bilimsel psikiyatri platformu (psikiyatri.io) ile Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez hakkında.',
+      `TRPsikiyatri ve TRPsych Labs çatısı altındaki bağımsız, hekim liderliğinde bilimsel psikiyatri platformu (${PRIMARY_DOMAIN_HOST}) ile Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez hakkında.`,
       'website',
       'Hakkında'
     );
@@ -1172,7 +1180,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'legal') {
     return finalize(
       'Kullanım Koşulları, Gizlilik ve Yasal Uyarı · TRPsych Labs | TRPsikiyatri',
-      'TRPsikiyatri (psikiyatri.io) ve TRPsych Labs kullanım koşulları, KVKK uyumlu veri toplamama taahhüdü ve tıbbi sorumluluk sınırları.',
+      `TRPsikiyatri (${PRIMARY_DOMAIN_HOST}) ve TRPsych Labs kullanım koşulları, KVKK uyumlu veri toplamama taahhüdü ve tıbbi sorumluluk sınırları.`,
       'website',
       'Kullanım Koşulları & Yasal Uyarı'
     );
@@ -1981,7 +1989,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'about') {
     return finalize(
       'About · TRPsych Labs & Dr. Mehmet Doğuş Sönmez | TRPsikiyatri',
-      'About TRPsikiyatri and TRPsych Labs (psikiyatri.io) — an independent physician-led scientific psychiatry initiative founded by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez.',
+      `About TRPsikiyatri and TRPsych Labs (${PRIMARY_DOMAIN_HOST}) — an independent physician-led scientific psychiatry initiative founded by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez.`,
       'website',
       'About'
     );
@@ -1999,7 +2007,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'legal') {
     return finalize(
       'Terms of Use, Privacy & Medical Disclaimer · TRPsych Labs | TRPsikiyatri',
-      'Terms of use, zero-tracking privacy commitment, regulatory independence, and medical disclaimer for TRPsikiyatri (psikiyatri.io) and TRPsych Labs.',
+      `Terms of use, zero-tracking privacy commitment, regulatory independence, and medical disclaimer for TRPsikiyatri (${PRIMARY_DOMAIN_HOST}) and TRPsych Labs.`,
       'website',
       'Terms & Privacy'
     );

@@ -90,7 +90,7 @@ for (const file of requiredPublicFiles) {
 }
 
 const baseIndexHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
-const primaryDomain = seoRoutesData.primaryDomain || 'https://psikiyatri.io';
+const primaryDomain = seoRoutesData.primaryDomain || 'https://trpsikiyatri.com';
 
 // Verify all JS/CSS assets referenced by dist/index.html actually exist in dist/
 const assetAttrRegex = /(?:src|href)=["'](\/assets\/[^"']+)["']/gi;

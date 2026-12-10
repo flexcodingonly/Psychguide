@@ -110,8 +110,7 @@ export function initWebMcpTools(): void {
 
     modelContext.registerTool({
       name: 'resolve_psychiatry_route',
-      description:
-        'Resolve a TRPsikiyatri portal section or topic identifier to its canonical Turkish or English URL on psikiyatri.io.',
+      description: `Resolve a TRPsikiyatri portal section or topic identifier to its canonical Turkish or English URL on ${new URL(PRODUCTION_DOMAIN).hostname}.`,
       inputSchema: {
         type: 'object',
         properties: {

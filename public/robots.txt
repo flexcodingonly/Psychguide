@@ -1,4 +1,4 @@
-# robots.txt for TRPsikiyatri (https://psikiyatri.io)
+# robots.txt for TRPsikiyatri (https://trpsikiyatri.com)
 # Consolidated crawler rules preserving search indexing, AI discovery, and API/query exclusions
 User-agent: Googlebot
 User-agent: Bingbot
@@ -21,6 +21,6 @@ Disallow: /*?*search=
 Content-Signal: search=yes, ai-input=yes
 
 # Primary Bilingual & Language-Segmented Sitemaps
-Sitemap: https://psikiyatri.io/sitemap.xml
-Sitemap: https://psikiyatri.io/sitemap-tr.xml
-Sitemap: https://psikiyatri.io/sitemap-en.xml
+Sitemap: https://trpsikiyatri.com/sitemap.xml
+Sitemap: https://trpsikiyatri.com/sitemap-tr.xml
+Sitemap: https://trpsikiyatri.com/sitemap-en.xml

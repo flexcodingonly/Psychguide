@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
+import { ALLOWED_ECOSYSTEM_HOSTS } from './src/utils/domainConfig';
 
 const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'package.json'), 'utf-8'));
 const appVersion: string = pkg.version || '1.0.0';
@@ -14,7 +15,7 @@ const buildId =
 const appEnv = process.env.VITE_APP_ENV || (process.env.NODE_ENV === 'production' ? 'production' : 'development');
 
 function buildAllowedHosts(): string[] {
-  const hosts = new Set<string>(['localhost', '127.0.0.1', '.run.app', 'psikiyatri.io', '.psikiyatri.io']);
+  const hosts = new Set<string>(['localhost', '127.0.0.1', '.run.app', ...ALLOWED_ECOSYSTEM_HOSTS]);
   const envHostList = (process.env.VITE_ALLOWED_HOSTS || '')
     .split(',')
     .map((item) => item.trim())

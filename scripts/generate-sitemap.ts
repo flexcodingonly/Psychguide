@@ -1,6 +1,6 @@
 // scripts/generate-sitemap.ts
 // Single-source-of-truth bilingual SEO generator:
-// Emits sitemap.xml, sitemap-tr.xml, sitemap-en.xml, sitemap-trpsikiyatri.xml,
+// Emits sitemap.xml, sitemap-tr.xml, sitemap-en.xml,
 // public/seo-routes.json, public/llms.txt, public/llms-full.txt,
 // SEO_KEYWORD_REGISTRY.json, and SEO_CONTENT_MAP.json.
 
@@ -44,14 +44,15 @@ import {
   getSeoMetadataForRoute
 } from '../src/utils/seoConfig';
 
+import { resolveConfiguredPrimaryDomain, SECONDARY_MAIN_DOMAIN } from '../src/utils/domainConfig';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 
-const rawDomain = (process.env.SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
-const PRIMARY_DOMAIN = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawDomain) ? rawDomain : 'https://psikiyatri.io';
-const SECONDARY_DOMAIN = 'https://trpsikiyatri.com';
+const PRIMARY_DOMAIN = resolveConfiguredPrimaryDomain();
+const PRIMARY_HOST = new URL(PRIMARY_DOMAIN).hostname;
 const TODAY = new Date().toISOString().split('T')[0];
 
 interface PrerenderLink {
@@ -111,6 +112,7 @@ export interface SerializedSeoRoute extends SemanticRoutePayload {
   bullets: string[];
   relatedLinks: PrerenderLink[];
   breadcrumbs: Array<{ name: string; url: string }>;
+  dateModified?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -168,8 +170,8 @@ const routeSpecs: RoutePairSpec[] = [
     includeImageInSitemap: true,
     h1Tr: 'TRPsikiyatri — Psikiyatriye dair güvenilir, güncel ve bilimsel bilgiler',
     h1En: 'TRPsikiyatri — Physician-Led Psychiatry & Psychopharmacology Reference',
-    leadTr: `TRPsikiyatri (psikiyatri.io), Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel ve eğitici psikiyatri platformudur. ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, ${COMMON_SYMPTOMS_DATA.length} Psikiyatri A–Z kavramı ve klinik araçlar sunar.`,
-    leadEn: `TRPsikiyatri (psikiyatri.io) is an independent, physician-led bilingual scientific psychiatry and psychopharmacology platform curated by Dr. Mehmet Doğuş Sönmez and TRPsych Labs, featuring ${DISORDERS_DATA.length} diagnostic guides, ${MEDICATIONS_DATA.length} medication monographs, ${COMMON_SYMPTOMS_DATA.length} Psychiatry A–Z concepts, and validated clinical tools.`,
+    leadTr: `TRPsikiyatri (${PRIMARY_HOST}), Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel ve eğitici psikiyatri platformudur. ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, ${COMMON_SYMPTOMS_DATA.length} Psikiyatri A–Z kavramı ve klinik araçlar sunar.`,
+    leadEn: `TRPsikiyatri (${PRIMARY_HOST}) is an independent, physician-led bilingual scientific psychiatry and psychopharmacology platform curated by Dr. Mehmet Doğuş Sönmez and TRPsych Labs, featuring ${DISORDERS_DATA.length} diagnostic guides, ${MEDICATIONS_DATA.length} medication monographs, ${COMMON_SYMPTOMS_DATA.length} Psychiatry A–Z concepts, and validated clinical tools.`,
     bulletsTr: [
       'Herkes İçin Psikiyatri: Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve psikoterapi rehberleri',
       `Psikiyatri A–Z Ansiklopedisi: ${COMMON_SYMPTOMS_DATA.length} belirti, sendrom ve klinik kavram`,
@@ -234,12 +236,12 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: 'TRPsikiyatri is an independent physician-led scientific psychiatry education and clinical reference initiative developed under TRPsych Labs by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez.',
     bulletsTr: [
       'Bağımsız bilimsel yayın ve eğitim girişimi (kamu kurumu, hastane veya üniversite bağlılığı iddiası taşımaz)',
-      'Birincil kanonik alan adı: psikiyatri.io',
+      `Birincil kanonik alan adı: ${PRIMARY_HOST} (ikincil aktif alan adı: psikiyatri.io)`,
       'DSM-5-TR, ICD-11, Maudsley, Stahl, APA, CANMAT, NICE ve TPD kaynaklarıyla uyumlu içerik politikası'
     ],
     bulletsEn: [
       'Independent physician-led scientific and educational platform (not affiliated with any ministry, hospital, or university authority)',
-      'Primary canonical domain: psikiyatri.io',
+      `Primary canonical domain: ${PRIMARY_HOST} (secondary active domain: psikiyatri.io)`,
       'Evidence-based editorial methodology grounded in DSM-5-TR, ICD-11, Maudsley, Stahl, APA, CANMAT, NICE, and WHO guidance'
     ],
     relatedTr: [
@@ -284,8 +286,8 @@ const routeSpecs: RoutePairSpec[] = [
     changefreq: 'monthly',
     h1Tr: 'Kullanım Koşulları, Gizlilik ve Tıbbi Sorumluluk · TRPsikiyatri',
     h1En: 'Terms of Use, Privacy Policy & Medical Disclaimer · TRPsikiyatri',
-    leadTr: 'TRPsikiyatri (psikiyatri.io) ve TRPsych Labs kullanım koşulları, KVKK/GDPR uyumlu veri toplamama ilkesi, telif hakkı çerçevesi ve tıbbi sorumluluk sınırları.',
-    leadEn: 'Institutional terms of use, zero-tracking privacy policy, regulatory independence, and clinical scope boundaries for TRPsikiyatri (psikiyatri.io) and TRPsych Labs.',
+    leadTr: `TRPsikiyatri (${PRIMARY_HOST}) ve TRPsych Labs kullanım koşulları, KVKK/GDPR uyumlu veri toplamama ilkesi, telif hakkı çerçevesi ve tıbbi sorumluluk sınırları.`,
+    leadEn: `Institutional terms of use, zero-tracking privacy policy, regulatory independence, and clinical scope boundaries for TRPsikiyatri (${PRIMARY_HOST}) and TRPsych Labs.`,
     bulletsTr: [
       'Yalnızca eğitim ve klinik karar destek hazırlığı amaçlıdır; tanı veya reçete yerine geçmez',
       'Kullanıcı hesabı, reklam izleyicisi veya sunucu taraflı kişisel sağlık verisi kaydı yoktur',
@@ -1495,6 +1497,7 @@ for (const spec of routeSpecs) {
       ...(semanticPayload || {}),
       relatedLinks: lang === 'en' ? spec.relatedEn : spec.relatedTr,
       breadcrumbs: seo.breadcrumbs || [],
+      dateModified: isNoIndex ? undefined : seo.dateModified,
       jsonLd: isNoIndex ? undefined : seo.jsonLd
     };
 
@@ -1587,12 +1590,15 @@ function buildXmlSitemap(routes: SerializedSeoRoute[], domain: string): string {
     const enAlt = escXml(rewriteOrigin(r.alternateUrls.en));
     const xDef = escXml(rewriteOrigin(r.alternateUrls.xDefault));
     const isHub = r.priority === '1.0' || r.priority === '0.95';
+    const verifiedLastmod =
+      r.dateModified && /^\d{4}-\d{2}-\d{2}$/.test(r.dateModified)
+        ? `\n    <lastmod>${escXml(r.dateModified)}</lastmod>`
+        : '';
     const imageTag = isHub
       ? `\n    <image:image>\n      <image:loc>${escXml(domain)}/og-cover.jpg</image:loc>\n      <image:title>${escXml(r.title)}</image:title>\n    </image:image>`
       : '';
     return `  <url>
-    <loc>${loc}</loc>
-    <lastmod>${TODAY}</lastmod>
+    <loc>${loc}</loc>${verifiedLastmod}
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="${trAlt}" />
@@ -1610,12 +1616,12 @@ ${urlBlocks.join('\n')}
 `;
 }
 
-// 1. Emit Sitemaps
+// 1. Emit Sitemaps (single canonical domain inventory; never emit competing secondary sitemap inventories)
 const allIndexableRoutes = [...trIndexableList, ...enIndexableList];
 fs.writeFileSync(path.resolve(PUBLIC_DIR, 'sitemap.xml'), buildXmlSitemap(allIndexableRoutes, PRIMARY_DOMAIN), 'utf-8');
 fs.writeFileSync(path.resolve(PUBLIC_DIR, 'sitemap-tr.xml'), buildXmlSitemap(trIndexableList, PRIMARY_DOMAIN), 'utf-8');
 fs.writeFileSync(path.resolve(PUBLIC_DIR, 'sitemap-en.xml'), buildXmlSitemap(enIndexableList, PRIMARY_DOMAIN), 'utf-8');
-fs.writeFileSync(path.resolve(PUBLIC_DIR, 'sitemap-trpsikiyatri.xml'), buildXmlSitemap(allIndexableRoutes, SECONDARY_DOMAIN), 'utf-8');
+fs.rmSync(path.resolve(PUBLIC_DIR, 'sitemap-trpsikiyatri.xml'), { force: true });
 
 // 2. Emit public/seo-routes.json (consumed by server.ts and build-cpanel.ts prerenderer)
 const clusterCountsTr = trIndexableList.reduce<Record<string, number>>((acc, route) => {
@@ -1721,7 +1727,8 @@ const llmsTxt = `# TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Re
 ## Core Identity & Scope
 - Brand: TRPsikiyatri (TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
-- Canonical Domain: ${PRIMARY_DOMAIN}
+- Primary Canonical Domain: ${PRIMARY_DOMAIN}
+- Secondary Active Main Domain: ${SECONDARY_MAIN_DOMAIN}
 - Languages: Turkish (default: /) and English (/en) across ${counts.indexableTotal} approved indexable routes (${counts.indexableTr} TR + ${counts.indexableEn} EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 

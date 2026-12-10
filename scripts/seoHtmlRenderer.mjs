@@ -226,7 +226,7 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
 
   return `
       <header style="max-width:1120px;margin:0 auto;padding:24px 20px;border-bottom:1px solid #D5DEE7;">
-        <strong>TRPsikiyatri</strong> · <span>psikiyatri.io · TRPsych Labs</span>
+        <strong>TRPsikiyatri</strong> · <span>trpsikiyatri.com · psikiyatri.io · TRPsych Labs</span>
         <nav aria-label="${isEn ? 'Primary Navigation' : 'Ana Menü'}" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
           ${navLinks.map((n) => `<a href="${escapeHtmlAttr(n.href)}">${escapeHtmlText(n.label)}</a>`).join('')}
         </nav>

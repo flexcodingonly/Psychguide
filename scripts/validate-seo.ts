@@ -32,6 +32,7 @@ interface SerializedSeoRoute {
   h1: string;
   lead: string;
   relatedLinks: Array<{ label: string; href: string }>;
+  dateModified?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -155,10 +156,10 @@ for (const r of routes) {
 
 record(
   'CHK-04',
-  'Self-Referencing Canonical URLs (https://psikiyatri.io)',
-  canonicalErrors.length === 0,
+  'Self-Referencing Canonical URLs (https://trpsikiyatri.com)',
+  payload.primaryDomain === 'https://trpsikiyatri.com' && canonicalErrors.length === 0,
   canonicalErrors.length === 0
-    ? `All ${routes.length} routes emit valid self-referencing canonicals.`
+    ? `All ${routes.length} routes emit valid self-referencing canonicals on ${payload.primaryDomain}.`
     : `${canonicalErrors.length} errors (first: ${canonicalErrors[0]})`
 );
 
@@ -192,16 +193,24 @@ const allLocSet = new Set(allLocs);
 const missingFromSitemap = routes.filter(r => !allLocSet.has(r.canonicalUrl));
 const leakedNoIndex = noIndexRoutes.filter(r => allLocSet.has(r.canonicalUrl));
 const hasXhtmlLinks = sitemapXml.includes('xhtml:link rel="alternate" hreflang="en"');
-const lastmodCount = (sitemapXml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length;
+const lastmodMatches = sitemapXml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || [];
+const lastmodCount = lastmodMatches.length;
+const expectedLastmodCount = routes.filter(r => Boolean(r.dateModified && /^\d{4}-\d{2}-\d{2}$/.test(r.dateModified))).length;
+const todayIso = new Date().toISOString().split('T')[0];
+const fabricatedTodayCount = lastmodMatches.filter(tag => tag === `<lastmod>${todayIso}</lastmod>`).length;
+const competingSecondarySitemapExists = fs.existsSync(path.resolve(PUBLIC_DIR, 'sitemap-trpsikiyatri.xml'));
 
 record(
   'CHK-06',
-  'Bilingual Sitemap Coverage, <lastmod> & Hreflang Annotations',
+  'Bilingual Sitemap Coverage, Honest Verified <lastmod> & Hreflang Annotations',
   missingFromSitemap.length === 0 &&
     trLocs.length + enLocs.length === allLocs.length &&
     hasXhtmlLinks &&
-    lastmodCount === allLocs.length,
-  `sitemap.xml=${allLocs.length} URLs (sitemap-tr.xml=${trLocs.length}, sitemap-en.xml=${enLocs.length}), lastmod=${lastmodCount}/${allLocs.length}, missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
+    lastmodCount === expectedLastmodCount &&
+    lastmodCount > 0 &&
+    fabricatedTodayCount === 0 &&
+    !competingSecondarySitemapExists,
+  `sitemap.xml=${allLocs.length} URLs (sitemap-tr.xml=${trLocs.length}, sitemap-en.xml=${enLocs.length}), verifiedLastmod=${lastmodCount}/${expectedLastmodCount} (omitted=${allLocs.length - lastmodCount}, todayLeak=${fabricatedTodayCount}), competingSitemap=${competingSecondarySitemapExists}, missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
 );
 
 record(
@@ -444,8 +453,11 @@ if (distExists) {
         semanticRichHtmlOk = false;
       }
     }
-    const htmlWithoutVerifiedEmail = pageHtml.replace(/dogussonmez@trpsikiyatri\.com/gi, '');
-    if (pageHtml.includes('"reviewedBy"') || htmlWithoutVerifiedEmail.includes('trpsikiyatri.com')) {
+    if (
+      pageHtml.includes('"reviewedBy"') ||
+      !pageHtml.includes(`rel="canonical" href="${payload.primaryDomain}/`) ||
+      !pageHtml.includes('"https://psikiyatri.io/"')
+    ) {
       schemaCleanOk = false;
     }
   }
@@ -460,6 +472,44 @@ record(
     semanticRichHtmlOk &&
     schemaCleanOk,
   `pipeUrls=${hasCombinedPipeUrls}, dirLabel=${hasDirectoryScopeLabel}, serviceSeparation=${hasServiceSeparation}, semanticHtml=${semanticRichHtmlOk}, cleanSchema=${schemaCleanOk}`
+);
+
+// 11. Dual-Domain Integrity, Robots.txt Directive Preservation & Markdown Indexing Controls
+const robotsTxtContent = fs.existsSync(path.resolve(PUBLIC_DIR, 'robots.txt'))
+  ? fs.readFileSync(path.resolve(PUBLIC_DIR, 'robots.txt'), 'utf-8')
+  : '';
+const htaccessContent = fs.existsSync(path.resolve(PUBLIC_DIR, '.htaccess'))
+  ? fs.readFileSync(path.resolve(PUBLIC_DIR, '.htaccess'), 'utf-8')
+  : '';
+const serverTsContent = fs.existsSync(path.resolve(ROOT, 'server.ts'))
+  ? fs.readFileSync(path.resolve(ROOT, 'server.ts'), 'utf-8')
+  : '';
+
+const robotsPreservedOk =
+  robotsTxtContent.includes('User-agent: Googlebot') &&
+  robotsTxtContent.includes('OAI-SearchBot') &&
+  robotsTxtContent.includes('Claude-SearchBot') &&
+  robotsTxtContent.includes('Content-Signal: search=yes, ai-input=yes') &&
+  robotsTxtContent.includes('Disallow: /*?*q=') &&
+  robotsTxtContent.includes('Disallow: /*?*search=') &&
+  robotsTxtContent.includes(`Sitemap: ${payload.primaryDomain}/sitemap.xml`);
+
+const hasActiveCrossDomainRedirect = htaccessContent
+  .split('\n')
+  .some(line => {
+    const t = line.trim();
+    return t && !t.startsWith('#') && /RewriteRule.*\b(psikiyatri\.io|trpsikiyatri\.com)\b.*R=301/i.test(t);
+  });
+
+const markdownNoIndexOk =
+  htaccessContent.includes('Header set X-Robots-Tag "noindex, follow"') &&
+  serverTsContent.includes("res.setHeader('X-Robots-Tag', 'noindex, follow')");
+
+record(
+  'CHK-15',
+  'Dual-Domain Integrity, Robots.txt Preservation & Markdown Indexing Controls',
+  robotsPreservedOk && !hasActiveCrossDomainRedirect && markdownNoIndexOk,
+  `robotsPreserved=${robotsPreservedOk}, crossDomainRedirect=${hasActiveCrossDomainRedirect}, markdownNoIndex=${markdownNoIndexOk}`
 );
 
 // Write SEO_VALIDATION_REPORT.md

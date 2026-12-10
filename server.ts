@@ -10,6 +10,7 @@ import {
   buildNotFoundRouteSpec,
   type SerializedSeoRoute
 } from './scripts/seoHtmlRenderer.mjs';
+import { resolveConfiguredPrimaryDomain } from './src/utils/domainConfig';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,9 +40,7 @@ function resolveServerPort(): number {
 }
 
 const PORT = resolveServerPort();
-const rawExplicitDomain = (process.env.SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
-const EXPLICIT_DOMAIN = /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(rawExplicitDomain) ? rawExplicitDomain : '';
-const PRODUCTION_DOMAIN = EXPLICIT_DOMAIN || 'https://psikiyatri.io';
+const PRODUCTION_DOMAIN = resolveConfiguredPrimaryDomain();
 
 interface SeoRoutesFile {
   routes: Record<string, SerializedSeoRoute>;
@@ -201,21 +200,21 @@ async function startServer() {
     }
   });
 
-  // 2. Bilingual & Language-Segmented Sitemaps
-  app.get('/sitemap.xml', (req: Request, res: Response) => {
-    const reqHost = ((req.headers['x-forwarded-host'] as string) || req.get('host') || '').toLowerCase();
-    const secondaryPath = path.resolve(__dirname, 'public/sitemap-trpsikiyatri.xml');
+  // 2. Bilingual & Language-Segmented Sitemaps (always serve canonical trpsikiyatri.com sitemap inventory)
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
     const sitemapPath = path.resolve(__dirname, 'public/sitemap.xml');
-    if (reqHost.includes('trpsikiyatri.com') && fs.existsSync(secondaryPath)) {
-      res.type('application/xml').sendFile(secondaryPath);
-    } else if (fs.existsSync(sitemapPath)) {
+    if (fs.existsSync(sitemapPath)) {
       res.type('application/xml').sendFile(sitemapPath);
     } else {
       res.status(404).send('Sitemap not found');
     }
   });
 
-  for (const mapName of ['sitemap-tr.xml', 'sitemap-en.xml', 'sitemap-trpsikiyatri.xml']) {
+  app.get('/sitemap-trpsikiyatri.xml', (_req: Request, res: Response) => {
+    res.redirect(301, '/sitemap.xml');
+  });
+
+  for (const mapName of ['sitemap-tr.xml', 'sitemap-en.xml']) {
     app.get(`/${mapName}`, (_req: Request, res: Response) => {
       const filePath = path.resolve(__dirname, `public/${mapName}`);
       if (fs.existsSync(filePath)) {
@@ -465,6 +464,13 @@ async function startServer() {
 
       if (prefersMarkdownResponse(req)) {
         const markdown = renderRouteMarkdown(route, PRODUCTION_DOMAIN, is404);
+        res.setHeader('X-Robots-Tag', 'noindex, follow');
+        if (!is404 && route.canonicalUrl) {
+          res.setHeader(
+            'Link',
+            `<${route.canonicalUrl}>; rel="canonical", </llms.txt>; rel="describedby"`
+          );
+        }
         return res
           .status(statusCode)
           .set({

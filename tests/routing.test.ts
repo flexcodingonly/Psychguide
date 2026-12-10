@@ -17,6 +17,19 @@ import {
   escapeHtmlText,
   type SerializedSeoRoute
 } from '../scripts/seoHtmlRenderer.mjs';
+import {
+  DEFAULT_PRIMARY_DOMAIN,
+  SECONDARY_MAIN_DOMAIN,
+  getSecondaryMainDomains,
+  resolveConfiguredPrimaryDomain
+} from '../src/utils/domainConfig';
+import {
+  upsertEnvVariable,
+  updateRobotsTxtDomain,
+  updateIndexHtmlDomain,
+  updateMcpServerCardDomain,
+  updateSecurityTxtDomain
+} from '../scripts/set-domain';
 
 const ROOT = process.cwd();
 
@@ -223,11 +236,9 @@ test('AI visibility & production security baseline rules are present', () => {
   assert.ok(indexHtml.includes('rel="describedby"'), 'index.html should declare rel="describedby" for llms.txt');
   assert.ok(indexHtml.includes('href="/llms.txt"'), 'index.html should link to /llms.txt');
   assert.equal(indexHtml.includes('"reviewedBy"'), false, 'index.html JSON-LD must not emit unverified reviewedBy claims');
-  assert.equal(
-    indexHtml.replace(/dogussonmez@trpsikiyatri\.com/gi, '').includes('trpsikiyatri.com'),
-    false,
-    'index.html JSON-LD must not list unverified alternate domains'
-  );
+  assert.equal(/<meta\s+name=["']keywords["']/i.test(indexHtml), false, 'index.html should omit obsolete meta keywords tag');
+  assert.ok(indexHtml.includes('<link rel="canonical" href="https://trpsikiyatri.com/"'), 'index.html canonical should point to https://trpsikiyatri.com/');
+  assert.ok(indexHtml.includes('"sameAs": ["https://psikiyatri.io/"]'), 'index.html Organization JSON-LD should include secondary active domain psikiyatri.io in sameAs');
   assert.ok(indexHtml.includes('mailto:dogussonmez@trpsikiyatri.com'), 'index.html should expose official editorial email');
   assert.ok(indexHtml.includes('112 Acil Çağrı Merkezi') && indexHtml.includes('115 YEDAM') && indexHtml.includes('182 MHRS'));
 
@@ -238,9 +249,11 @@ test('AI visibility & production security baseline rules are present', () => {
   assert.ok(robotsTxt.includes('Claude-User'));
   assert.ok(robotsTxt.includes('Disallow: /*?*q='));
   assert.ok(robotsTxt.includes('Disallow: /*?*search='));
+  assert.ok(robotsTxt.includes('Sitemap: https://trpsikiyatri.com/sitemap.xml'));
 
   const htaccess = fs.readFileSync(path.resolve(ROOT, 'public/.htaccess'), 'utf-8');
   assert.ok(htaccess.includes('Header merge Link "</llms.txt>; rel=\\"describedby\\""'));
+  assert.ok(htaccess.includes('Header set X-Robots-Tag "noindex, follow"'));
   assert.ok(htaccess.includes('Content-Security-Policy-Report-Only'));
   assert.ok(htaccess.includes('X-Frame-Options "SAMEORIGIN"'));
   assert.ok(htaccess.includes('Cross-Origin-Opener-Policy "same-origin-allow-popups"'));
@@ -248,7 +261,8 @@ test('AI visibility & production security baseline rules are present', () => {
   assert.ok(htaccess.includes('seo[-_].*\\.json') && htaccess.includes('.*\\.map'), '.htaccess must block seo manifests and source maps');
 
   const secTxt = fs.readFileSync(path.resolve(ROOT, 'public/.well-known/security.txt'), 'utf-8');
-  assert.ok(secTxt.includes('Contact: https://psikiyatri.io/iletisim'));
+  assert.ok(secTxt.includes('Contact: https://trpsikiyatri.com/iletisim'));
+  assert.ok(secTxt.includes('Canonical: https://trpsikiyatri.com/.well-known/security.txt'));
   assert.ok(secTxt.includes('Expires:'));
 
   const serverTs = fs.readFileSync(path.resolve(ROOT, 'server.ts'), 'utf-8');
@@ -257,14 +271,17 @@ test('AI visibility & production security baseline rules are present', () => {
     'server.ts must separate always-blocked secrets from production-only dotfile blocking so Vite /node_modules/.vite/ works in dev'
   );
   assert.ok(serverTs.includes("res.setHeader('Link', '</llms.txt>; rel=\"describedby\"')"));
+  assert.ok(serverTs.includes("res.setHeader('X-Robots-Tag', 'noindex, follow')"));
 
   const viteCfg = fs.readFileSync(path.resolve(ROOT, 'vite.config.ts'), 'utf-8');
   assert.equal(viteCfg.includes('allowedHosts: true'), false, 'vite.config.ts must use explicit allowlist rather than allowedHosts: true');
   assert.ok(viteCfg.includes('buildAllowedHosts()'));
+  assert.ok(viteCfg.includes('ALLOWED_ECOSYSTEM_HOSTS'));
 
   const mcpCardRaw = fs.readFileSync(path.resolve(ROOT, 'public/.well-known/mcp/server-card.json'), 'utf-8');
   const mcpCard = JSON.parse(mcpCardRaw) as { name?: string; version?: string; endpoint?: string; capabilities?: unknown };
   assert.ok(mcpCard.name && mcpCard.version && mcpCard.endpoint && mcpCard.capabilities, 'MCP server card must include SEP-1649 fields');
+  assert.equal(mcpCard.endpoint, 'https://trpsikiyatri.com/mcp');
   assert.ok(indexHtml.includes('/kullanim-kosullari') && indexHtml.includes('href="tel:112"'), 'Homepage snapshot must link terms page and tel: helpline');
   assert.ok(indexHtml.includes('"PostalAddress"') && indexHtml.includes('"ContactPoint"'), 'Homepage JSON-LD Organization must include PostalAddress and ContactPoint');
 
@@ -272,7 +289,7 @@ test('AI visibility & production security baseline rules are present', () => {
     routes: Record<string, SerializedSeoRoute>;
   };
   const homeMd = renderRouteMarkdown(manifest.routes['/'], PRODUCTION_DOMAIN, false);
-  assert.ok(homeMd.startsWith('# ') && homeMd.includes('https://psikiyatri.io/kullanim-kosullari'));
+  assert.ok(homeMd.startsWith('# ') && homeMd.includes(`${PRODUCTION_DOMAIN}/kullanim-kosullari`));
 });
 
 test('llms.txt and llms-full.txt emit separate verified Markdown links and distinguish services cleanly', () => {
@@ -288,7 +305,8 @@ test('llms.txt and llms-full.txt emit separate verified Markdown links and disti
         assert.equal(line.includes('|'), false, `${name} must not combine URLs with pipe separators: ${line}`);
       }
     }
-    assert.equal(content.includes('trpsikiyatri.com'), false, `${name} must not include unverified alternate domains`);
+    assert.ok(content.includes('https://trpsikiyatri.com'), `${name} should use primary canonical trpsikiyatri.com`);
+    assert.ok(content.includes('https://psikiyatri.io'), `${name} should acknowledge secondary active domain psikiyatri.io`);
   }
 
   assert.ok(llmsFull.includes('Expanded Bilingual Route Directory'));
@@ -452,4 +470,68 @@ test('Explore dashboard /kesfet and /en/explore routes, SEO metadata, and all 13
   };
   assert.ok(manifest.routes['/kesfet'], 'Expected /kesfet in public/seo-routes.json');
   assert.ok(manifest.routes['/en/explore'], 'Expected /en/explore in public/seo-routes.json');
+});
+
+test('dual-domain config, set-domain.ts exact env/robots/HTML idempotency, and honest sitemap lastmod', () => {
+  assert.equal(DEFAULT_PRIMARY_DOMAIN, 'https://trpsikiyatri.com');
+  assert.equal(SECONDARY_MAIN_DOMAIN, 'https://psikiyatri.io');
+  assert.equal(resolveConfiguredPrimaryDomain('https://psikiyatri.io/'), 'https://psikiyatri.io');
+  assert.deepEqual(getSecondaryMainDomains('https://trpsikiyatri.com'), ['https://psikiyatri.io/']);
+  assert.deepEqual(getSecondaryMainDomains('https://psikiyatri.io'), ['https://trpsikiyatri.com/']);
+
+  // Exact env variable matching (no SITE_URL vs VITE_SITE_URL collision)
+  const initialEnv = [
+    'VITE_APP_ENV=production',
+    'VITE_SITE_URL=https://psikiyatri.io',
+    'CUSTOM_SITE_URL=https://keep-me.example',
+    'PORT=3000'
+  ].join('\n');
+  const afterVite = upsertEnvVariable(initialEnv, 'VITE_SITE_URL', 'https://trpsikiyatri.com');
+  const afterBoth = upsertEnvVariable(afterVite, 'SITE_URL', 'https://trpsikiyatri.com');
+  assert.ok(afterBoth.includes('VITE_SITE_URL=https://trpsikiyatri.com\n'));
+  assert.ok(afterBoth.includes('\nSITE_URL=https://trpsikiyatri.com\n'));
+  assert.ok(afterBoth.includes('CUSTOM_SITE_URL=https://keep-me.example\n'));
+  assert.equal(afterBoth, upsertEnvVariable(afterBoth, 'SITE_URL', 'https://trpsikiyatri.com'));
+
+  // Robots.txt preservation & round-trip idempotency
+  const robotsBase = fs.readFileSync(path.resolve(ROOT, 'public/robots.txt'), 'utf-8');
+  const robotsSwitched = updateRobotsTxtDomain(robotsBase, 'https://psikiyatri.io');
+  assert.ok(robotsSwitched.includes('User-agent: Googlebot'));
+  assert.ok(robotsSwitched.includes('OAI-SearchBot'));
+  assert.ok(robotsSwitched.includes('Content-Signal: search=yes, ai-input=yes'));
+  assert.ok(robotsSwitched.includes('Sitemap: https://psikiyatri.io/sitemap.xml'));
+  const robotsRestored = updateRobotsTxtDomain(robotsSwitched, 'https://trpsikiyatri.com');
+  assert.equal(robotsRestored, robotsBase);
+
+  // HTML, MCP card, and security.txt round-trip idempotency
+  const extractJsonLd = (html: string) => {
+    const m = html.match(/<script\s+id=["']static-seo-jsonld["']\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
+    assert.ok(m, 'Expected static-seo-jsonld in HTML');
+    return JSON.parse(m[1]) as { '@graph': Array<Record<string, unknown>> };
+  };
+  const htmlBase = fs.readFileSync(path.resolve(ROOT, 'index.html'), 'utf-8');
+  const htmlSwitched = updateIndexHtmlDomain(htmlBase, 'https://psikiyatri.io');
+  assert.ok(htmlSwitched.includes('<link rel="canonical" href="https://psikiyatri.io/" />'));
+  const switchedOrg = extractJsonLd(htmlSwitched)['@graph'].find((n) => n['@type'] === 'Organization');
+  assert.deepEqual(switchedOrg?.sameAs, ['https://trpsikiyatri.com/']);
+
+  const htmlRestored = updateIndexHtmlDomain(htmlSwitched, 'https://trpsikiyatri.com');
+  assert.ok(htmlRestored.includes('<link rel="canonical" href="https://trpsikiyatri.com/" />'));
+  const restoredOrg = extractJsonLd(htmlRestored)['@graph'].find((n) => n['@type'] === 'Organization');
+  assert.deepEqual(restoredOrg?.sameAs, ['https://psikiyatri.io/']);
+  assert.equal(htmlRestored, updateIndexHtmlDomain(htmlRestored, 'https://trpsikiyatri.com'));
+
+  const mcpBase = fs.readFileSync(path.resolve(ROOT, 'public/.well-known/mcp/server-card.json'), 'utf-8');
+  const mcpRoundTrip = updateMcpServerCardDomain(updateMcpServerCardDomain(mcpBase, 'https://psikiyatri.io'), 'https://trpsikiyatri.com');
+  assert.equal(mcpRoundTrip, mcpBase);
+
+  const secBase = fs.readFileSync(path.resolve(ROOT, 'public/.well-known/security.txt'), 'utf-8');
+  const secRoundTrip = updateSecurityTxtDomain(updateSecurityTxtDomain(secBase, 'https://psikiyatri.io'), 'https://trpsikiyatri.com');
+  assert.equal(secRoundTrip, secBase);
+
+  // Sitemap honest lastmod & single canonical inventory check
+  const sitemapXml = fs.readFileSync(path.resolve(ROOT, 'public/sitemap.xml'), 'utf-8');
+  const todayIso = new Date().toISOString().split('T')[0];
+  assert.equal(sitemapXml.includes(`<lastmod>${todayIso}</lastmod>`), false, 'sitemap.xml must not stamp arbitrary build date onto URLs');
+  assert.equal(fs.existsSync(path.resolve(ROOT, 'public/sitemap-trpsikiyatri.xml')), false, 'competing sitemap-trpsikiyatri.xml must not exist');
 });

@@ -1,5 +1,6 @@
-Contact: https://psikiyatri.io/iletisim
-Contact: https://psikiyatri.io/en/contact
-Canonical: https://psikiyatri.io/.well-known/security.txt
+Contact: https://trpsikiyatri.com/iletisim
+Contact: https://trpsikiyatri.com/en/contact
+Contact: mailto:dogussonmez@trpsikiyatri.com
+Canonical: https://trpsikiyatri.com/.well-known/security.txt
 Preferred-Languages: tr, en
 Expires: 2027-12-09T00:00:00Z

@@ -14,9 +14,10 @@ ErrorDocument 404 /404.html
   # RFC 8288 AI content discovery header on 2xx/3xx responses (non-duplicating)
   Header merge Link "</llms.txt>; rel=\"describedby\""
 
-  # Markdown negotiation headers
+  # Markdown negotiation headers (prevent Markdown alternates from competing in SERPs)
   <FilesMatch "\.md$">
     Header set Content-Type "text/markdown; charset=utf-8"
+    Header set X-Robots-Tag "noindex, follow"
     Header merge Vary "Accept"
   </FilesMatch>
 
@@ -71,10 +72,12 @@ ErrorDocument 404 /404.html
   RewriteRule ^(?!agent-md/).*\.md$ - [F,L,NC]
   RewriteRule ^(scripts|tests|src|node_modules)/ - [F,L,NC]
 
-  # OPTIONAL: Uncomment below ONLY after confirming owner preference to consolidate
-  # secondary domains (trpsikiyatri.com/.org/.online) onto primary https://psikiyatri.io
-  # RewriteCond %{HTTP_HOST} ^(www\.)?(trpsikiyatri\.(com|org|online)|www\.psikiyatri\.io)$ [NC]
-  # RewriteRule ^(.*)$ https://psikiyatri.io/$1 [R=301,L]
+  # Dual-domain policy: both https://trpsikiyatri.com (primary canonical) and
+  # https://psikiyatri.io (secondary active main domain) remain independently accessible
+  # without cross-domain redirects or global noindex.
+
+  # Legacy sitemap consolidation onto canonical sitemap.xml
+  RewriteRule ^sitemap-trpsikiyatri\.xml$ /sitemap.xml [R=301,L,NC]
 
   # Enforce HTTPS in production (optional; safe behind reverse proxies)
   # RewriteCond %{HTTPS} !=on

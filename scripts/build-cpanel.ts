@@ -177,7 +177,7 @@ copyDirRecursive(distDir, cpanelDir);
 fs.copyFileSync(distHtaccess, path.resolve(cpanelDir, 'htaccess_yedek.txt'));
 
 const cpanelReadme = `================================================================================
-TRPsikiyatri (psikiyatri.io · TRPsych Labs) — cPanel / Apache KURULUM TALİMATI
+TRPsikiyatri (${seoRoutesData.primaryDomain.replace(/^https?:\/\//, '')} · psikiyatri.io · TRPsych Labs) — cPanel / Apache KURULUM TALİMATI
 ================================================================================
 
 Bu klasör ("dist-cpanel"), TRPsikiyatri platformunun iki dilli (TR + EN) statik
@@ -194,7 +194,7 @@ KURULUM:
 1. cPanel -> Dosya Yöneticisi (File Manager) -> public_html dizinine girin.
 2. "dist-cpanel" klasörünün içindeki tüm dosya ve klasörleri public_html içine yükleyin.
 3. ".htaccess" dosyasının görünür olduğundan emin olun (Ayarlar -> Gizli Dosyaları Göster).
-4. Google Search Console ve Bing Webmaster Tools üzerinden https://psikiyatri.io/sitemap.xml
+4. Google Search Console ve Bing Webmaster Tools üzerinden ${seoRoutesData.primaryDomain}/sitemap.xml
    haritasını gönderin.
 
 Hazırlayan: TRPsych Labs · Dr. Mehmet Doğuş Sönmez
