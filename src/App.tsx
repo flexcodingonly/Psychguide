@@ -7,6 +7,7 @@ import { AboutModal } from './components/AboutModal';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
 import { AboutStudioView } from './components/AboutStudioView';
 import { ContactView } from './components/ContactView';
+import { LegalTermsView } from './components/LegalTermsView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppLanguage, NavSection, UserPortalMode } from './types';
 
@@ -385,6 +386,10 @@ export default function App() {
       const routeState: RouteState = { portal: 'contact', lang };
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
+    } else if (userMode === 'legal') {
+      const routeState: RouteState = { portal: 'legal', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
     } else if (userMode === 'patient') {
       const activeAzQuery =
         typeof window !== 'undefined' &&
@@ -608,34 +613,36 @@ export default function App() {
               )}
 
               {userMode === 'experimental' && (
-                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-                  <ErrorBoundary
-                    resetKey={`exp-${lang}-${experimentalTarget || ''}`}
-                    lang={lang}
-                    compact
-                    onReturnHome={() => handleNavigatePortal('home')}
-                  >
-                    <Suspense
-                      fallback={
-                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
-                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#566A77]">
-                            {lang === 'en' ? '3D LABORATORY' : '3D LABORATUVAR'}
-                          </div>
-                          <p className="text-sm font-medium text-[#0F1C2E]">
-                            {lang === 'en'
-                              ? 'Loading Experimental 3D Lab...'
-                              : 'Deneysel 3D Laboratuvar yükleniyor...'}
-                          </p>
-                        </div>
-                      }
+                <div className="w-full bg-[#090D13] text-[#F4F4F5] border-b border-[#293341]">
+                  <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                    <ErrorBoundary
+                      resetKey={`exp-${lang}-${experimentalTarget || ''}`}
+                      lang={lang}
+                      compact
+                      onReturnHome={() => handleNavigatePortal('home')}
                     >
-                      <ExperimentalLabView
-                        initialScene={experimentalTarget}
-                        onNavigatePortal={handleNavigatePortal}
-                        onOpenClassicInteractions={() => handleOpenClinicalTool('interactions')}
-                      />
-                    </Suspense>
-                  </ErrorBoundary>
+                      <Suspense
+                        fallback={
+                          <div className="bg-[#101820] border border-[#293341] rounded-2xl p-8 text-center space-y-2">
+                            <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#9AB4CE]">
+                              {lang === 'en' ? 'ACADEMIC HUB · 3D LABORATORY' : 'AKADEMİK MERKEZ · 3D LABORATUVAR'}
+                            </div>
+                            <p className="text-sm font-medium text-[#F4F4F5]">
+                              {lang === 'en'
+                                ? 'Loading Academic Hub & 3D Laboratory...'
+                                : 'Akademik Merkez ve 3D Laboratuvar yükleniyor...'}
+                            </p>
+                          </div>
+                        }
+                      >
+                        <ExperimentalLabView
+                          initialScene={experimentalTarget}
+                          onNavigatePortal={handleNavigatePortal}
+                          onOpenClassicInteractions={() => handleOpenClinicalTool('interactions')}
+                        />
+                      </Suspense>
+                    </ErrorBoundary>
+                  </div>
                 </div>
               )}
 
@@ -651,6 +658,15 @@ export default function App() {
           {userMode === 'contact' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
               <ContactView
+                onNavigatePortal={handleNavigatePortal}
+                onNavigateHome={() => handleNavigatePortal('home')}
+              />
+            </div>
+          )}
+
+          {userMode === 'legal' && (
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+              <LegalTermsView
                 onNavigatePortal={handleNavigatePortal}
                 onNavigateHome={() => handleNavigatePortal('home')}
               />
@@ -838,132 +854,170 @@ export default function App() {
           )}
         </main>
 
-        {/* Calm Midnight Editorial Footer */}
-        <footer className="mt-14 bg-[#E9EEF3] border-t border-[#D5DEE7] text-[#3B4E5C]">
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D5DEE7] pb-6">
-              <div className="flex items-start sm:items-center gap-3.5">
-                <MedicalBrandLogo size="sm" showText={true} />
-                <span className="hidden sm:inline-block h-4 w-px bg-[#AAB7C4]" />
-                <p className="text-xs text-[#4E616E] leading-relaxed">
-                  {ui.footer.guidelinesNote}
-                </p>
+        {/* Midnight Institutional TRPsych Labs Footer */}
+        <footer className="mt-14 bg-[#090D13] border-t border-[#1D2836] text-[#AAB7C4]">
+          <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-8">
+            {/* Brand Header */}
+            <div className="border-b border-[#1D2836] pb-7">
+              <a
+                href={getRoutePath('home', undefined, undefined, lang)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigatePortal('home');
+                }}
+                className="inline-flex items-center hover:opacity-90 transition-opacity"
+              >
+                <img
+                  src="/assets/aistudio/16FE1B8A-1D3C-4E8C-94F1-E2B8C0A100A4_84b5423c.png"
+                  alt="TRPsych Labs"
+                  className="h-9 sm:h-11 w-auto object-contain select-none"
+                />
+              </a>
+            </div>
+
+            {/* Two-Column Directory */}
+            <div className="grid grid-cols-2 gap-8 sm:gap-16 border-b border-[#1D2836] pb-8">
+              <div className="space-y-3.5">
+                <h2 className="text-sm font-semibold text-[#F4F4F5] tracking-tight">
+                  Platform
+                </h2>
+                <ul className="space-y-2.5 text-sm text-[#AAB7C4]">
+                  <li>
+                    <a
+                      href={getRoutePath('patient', undefined, 'hastaliklar', lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('patient', undefined, 'hastaliklar');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.footer.everyone}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('professional', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('professional', undefined);
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.footer.clinical}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('patient', undefined, 'belirtiler', lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('patient', undefined, 'belirtiler');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {lang === 'en' ? 'Psychiatry A–Z' : 'Psikiyatri A–Z'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('experimental', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('experimental');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      Experimental Lab
+                    </a>
+                  </li>
+                </ul>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <a
-                  href={getRoutePath('patient', undefined, 'hastaliklar', lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('patient', undefined, 'hastaliklar');
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
-                >
-                  {ui.footer.everyone}
-                </a>
-                <a
-                  href={getRoutePath('professional', undefined, undefined, lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('professional', undefined);
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
-                >
-                  {ui.footer.clinical}
-                </a>
-                <a
-                  href={getRoutePath('resources', undefined, undefined, lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('resources');
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
-                >
-                  {ui.footer.resources}
-                </a>
-                <a
-                  href={getRoutePath('research', undefined, undefined, lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('research');
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
-                >
-                  {ui.footer.research}
-                </a>
-                <a
-                  href={getRoutePath('experimental', undefined, undefined, lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('experimental');
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
-                >
-                  {ui.footer.experimental}
-                </a>
-                <a
-                  href={getRoutePath('about', undefined, undefined, lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('about');
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
-                >
-                  {ui.footer.about}
-                </a>
-                <a
-                  href={getRoutePath('contact', undefined, undefined, lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('contact');
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
-                >
-                  {ui.footer.contact}
-                </a>
+              <div className="space-y-3.5">
+                <h2 className="text-sm font-semibold text-[#F4F4F5] tracking-tight">
+                  {lang === 'en' ? 'Scientific Transparency' : 'Bilimsel Şeffaflık'}
+                </h2>
+                <ul className="space-y-2.5 text-sm text-[#AAB7C4]">
+                  <li>
+                    <a
+                      href={getRoutePath('about', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('about');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {lang === 'en' ? 'Editorial principles' : 'Editoryal ilkeler'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('resources', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('resources');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {lang === 'en' ? 'Academic references' : 'Akademik kaynaklar'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('legal', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('legal');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {lang === 'en' ? 'Privacy policy' : 'Gizlilik politikası'}
+                    </a>
+                  </li>
+                  <li className="space-y-1">
+                    <a
+                      href={getRoutePath('contact', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('contact');
+                      }}
+                      className="block hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.footer.contact}
+                    </a>
+                    <a
+                      href="mailto:dogussonmez@trpsikiyatri.com"
+                      className="block text-xs text-[#9AB4CE] hover:text-[#F4F4F5] transition-colors break-all"
+                    >
+                      dogussonmez@trpsikiyatri.com
+                    </a>
+                  </li>
+                </ul>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-              <div className="space-y-1 text-center sm:text-left">
-                <p className="text-[#4E616E] leading-relaxed">
-                  {ui.footer.copyright}
-                </p>
-                <p className="font-medium text-[#0F1C2E]">
-                  {ui.footer.author}
-                </p>
-              </div>
+            {/* Bottom Signature Bar */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-[#AAB7C4]">
+              <p className="font-medium text-[#CBD5E1]">
+                TRPsikiyatri · psikiyatri.io
+              </p>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-4 text-xs">
+                <a
+                  href="mailto:dogussonmez@trpsikiyatri.com"
+                  className="text-[#9AB4CE] hover:text-[#F4F4F5] transition-colors"
+                >
+                  dogussonmez@trpsikiyatri.com
+                </a>
                 <a
                   href={getRoutePath('home', undefined, undefined, lang === 'tr' ? 'en' : 'tr')}
                   onClick={(e) => {
                     e.preventDefault();
                     handleSwitchLanguage(lang === 'tr' ? 'en' : 'tr');
                   }}
-                  className="min-h-[38px] inline-flex items-center px-3 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#1B2A41] font-semibold text-xs transition-colors cursor-pointer rounded-lg"
+                  className="px-2.5 py-1 bg-[#101820] hover:bg-[#182331] border border-[#293341] text-[#F4F4F5] font-medium transition-colors cursor-pointer rounded-md"
                 >
                   {lang === 'tr' ? 'English (/en)' : 'Türkçe (/)'}
-                </a>
-                <a
-                  href={getRoutePath('about', undefined, undefined, lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('about');
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-4 py-2 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#1B2A41] font-medium text-xs transition-colors cursor-pointer rounded-lg"
-                >
-                  {ui.footer.aboutBtn}
-                </a>
-                <a
-                  href={getRoutePath('contact', undefined, undefined, lang)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigatePortal('contact');
-                  }}
-                  className="min-h-[38px] inline-flex items-center px-4 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white font-medium text-xs transition-colors cursor-pointer rounded-lg"
-                >
-                  {ui.footer.contact}
                 </a>
               </div>
             </div>

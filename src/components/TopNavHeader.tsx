@@ -49,7 +49,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   const { lang, isEn, setLanguage } = useLanguage();
   const ui = getUiStrings(lang);
 
-  const [openDropdown, setOpenDropdown] = useState<'patient' | 'clinical' | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<'patient' | 'clinical' | 'academic' | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -311,13 +311,79 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
       ];
 
   const isPatientActive = userMode === 'patient' || userMode === 'psychodynamic';
-  const isClinicalActive = userMode === 'professional';
-  const isExperimentalActive = userMode === 'experimental';
-  const isResearchActive = userMode === 'research';
+  const isClinicalActive = userMode === 'professional' && activeSection !== 'references';
+  const isAcademicHubActive =
+    userMode === 'experimental' ||
+    userMode === 'research' ||
+    (userMode === 'professional' && activeSection === 'references');
+
+  const academicHubLinks: {
+    portal: UserPortalMode;
+    section?: NavSection;
+    targetId?: string;
+    label: string;
+    desc: string;
+    icon: React.ReactNode;
+  }[] = isEn
+    ? [
+        {
+          portal: 'experimental',
+          label: 'Experimental Lab · 3D Simulations',
+          desc: 'All 10 interactive 3D molecular, neural & psychological models',
+          icon: <Boxes className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'research',
+          label: 'Research Hub & Innovations',
+          desc: 'Landmark trials, regulatory status & translational studies',
+          icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'research',
+          targetId: 'methodology',
+          label: 'Research Methodology & Biostatistics',
+          desc: 'Study design, NNT, risk metrics, bias & GRADE appraisal',
+          icon: <Activity className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'professional',
+          section: 'references',
+          label: 'Scientific Library & Guidelines',
+          desc: 'International guideline matrix (APA, NICE, CANMAT, Maudsley)',
+          icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />
+        }
+      ]
+    : [
+        {
+          portal: 'experimental',
+          label: 'Deneysel Lab · 3D Simülasyonlar',
+          desc: 'Moleküler, nöral ve psikolojik 10 etkileşimli 3D laboratuvar',
+          icon: <Boxes className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'research',
+          label: 'Araştırma Merkezi & Yenilikler',
+          desc: 'Güncel RKÇ’ler, ruhsat durumları ve dönüm noktası çalışmalar',
+          icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'research',
+          targetId: 'methodology',
+          label: 'Araştırma Metodolojisi & Biyoistatistik',
+          desc: 'Çalışma tasarımları, NNT, yanlılık tuzakları ve GRADE ilkeleri',
+          icon: <Activity className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'professional',
+          section: 'references',
+          label: 'Bilimsel Kütüphane & Kılavuzlar',
+          desc: 'Uluslararası kılavuz matrisi (APA, NICE, CANMAT, Maudsley, TPD)',
+          icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />
+        }
+      ];
 
   const homeHref = getRoutePath('home', undefined, undefined, lang);
   const resourcesHref = getRoutePath('resources', undefined, undefined, lang);
-  const researchHref = getRoutePath('research', undefined, undefined, lang);
   const expHref = getRoutePath('experimental', undefined, undefined, lang);
   const aboutHref = getRoutePath('about', undefined, undefined, lang);
   const contactHref = getRoutePath('contact', undefined, undefined, lang);
@@ -548,47 +614,74 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             )}
           </a>
 
-          {/* 4b. Research Hub / Araştırmalar */}
-          <a
-            href={researchHref}
-            onClick={(e) => {
-              e.preventDefault();
-              setOpenDropdown(null);
-              onNavigatePortal('research');
-            }}
-            className={`px-2 xl:px-2.5 h-full inline-flex items-center gap-1.5 text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
-              isResearchActive
-                ? 'text-[#0F1C2E] font-semibold'
-                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
-            }`}
-          >
-            <FlaskConical className="w-3.5 h-3.5 text-[#1B2A41]" />
-            <span>{ui.nav.research}</span>
-            {isResearchActive && (
-              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
-            )}
-          </a>
+          {/* 5. Consolidated Academic Hub Dropdown */}
+          <div className="relative h-full flex items-center">
+            <button
+              type="button"
+              onClick={() => setOpenDropdown(openDropdown === 'academic' ? null : 'academic')}
+              aria-expanded={openDropdown === 'academic'}
+              className={`inline-flex items-center gap-1 px-2 xl:px-2.5 h-full text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+                isAcademicHubActive
+                  ? 'text-[#0F1C2E] font-semibold'
+                  : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
+              }`}
+            >
+              <FlaskConical className="w-3.5 h-3.5 text-[#1B2A41]" />
+              <span>{ui.nav.academicHub}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#AAB7C4] transition-transform duration-150 ${
+                  openDropdown === 'academic' ? 'rotate-180 text-[#1B2A41]' : ''
+                }`}
+              />
+              {isAcademicHubActive && (
+                <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+              )}
+            </button>
 
-          {/* 5. Experimental */}
-          <a
-            href={expHref}
-            onClick={(e) => {
-              e.preventDefault();
-              setOpenDropdown(null);
-              onNavigatePortal('experimental');
-            }}
-            className={`px-2 xl:px-2.5 h-full inline-flex items-center gap-1.5 text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
-              isExperimentalActive
-                ? 'text-[#0F1C2E] font-semibold'
-                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
-            }`}
-          >
-            <Boxes className="w-3.5 h-3.5 text-[#1B2A41]" />
-            <span>{isEn ? 'Experimental' : 'Deneysel (Experimental)'}</span>
-            {isExperimentalActive && (
-              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+            {openDropdown === 'academic' && (
+              <div className="absolute right-0 top-full mt-1.5 w-88 bg-white border border-[#D5DEE7] rounded-xl shadow-sm p-2 z-50">
+                <div className="px-3 py-2 border-b border-[#E9EEF3] mb-1 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-[#566A77]">
+                    {isEn ? 'TRPsych Labs · Academic Hub' : 'TRPsych Labs · Akademik Merkez'}
+                  </span>
+                  <a
+                    href={expHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setOpenDropdown(null);
+                      onNavigatePortal('experimental');
+                    }}
+                    className="text-xs font-semibold text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    {isEn ? 'Open Hub →' : 'Merkezi Aç →'}
+                  </a>
+                </div>
+                <div className="space-y-0.5">
+                  {academicHubLinks.map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => {
+                        setOpenDropdown(null);
+                        onNavigatePortal(item.portal, item.section, item.targetId);
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-lg flex items-start gap-2.5 hover:bg-[#F7F8F6] transition-colors cursor-pointer"
+                    >
+                      <span className="mt-0.5 shrink-0">{item.icon}</span>
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-medium text-[#0F1C2E] leading-snug">
+                          {item.label}
+                        </div>
+                        <div className="text-[11.5px] text-[#566A77] leading-snug mt-0.5">
+                          {item.desc}
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
-          </a>
+          </div>
 
           {/* 6. About / Hakkında */}
           <a
@@ -798,48 +891,27 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                onNavigatePortal('research');
-              }}
-              className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between border cursor-pointer transition-colors ${
-                isResearchActive
-                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                  : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7]'
-              }`}
-            >
-              <span className="inline-flex items-center gap-2">
-                <FlaskConical className="w-4 h-4" />
-                <span>{ui.nav.research}</span>
-              </span>
-              <span className={`text-[11px] ${isResearchActive ? 'text-white/80' : 'text-[#566A77]'}`}>
-                {isEn ? 'Evidence' : 'Literatür'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                onNavigatePortal('experimental');
-              }}
-              className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between border cursor-pointer transition-colors ${
-                isExperimentalActive
-                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                  : 'bg-[#E9EEF3]/70 text-[#0F1C2E] border-[#D5DEE7]'
-              }`}
-            >
-              <span className="inline-flex items-center gap-2">
-                <Boxes className="w-4 h-4" />
-                <span>{ui.nav.experimental}</span>
-              </span>
-              <span className={`text-[11px] ${isExperimentalActive ? 'text-white/80' : 'text-[#566A77]'}`}>
-                3D Lab
-              </span>
-            </button>
+          {/* Academic Hub (Consolidated Scientific Portal) */}
+          <div className="space-y-1.5">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#566A77] px-1">
+              {ui.nav.academicHub}
+            </div>
+            <div className="divide-y divide-[#E9EEF3] border border-[#D5DEE7] rounded-xl overflow-hidden">
+              {academicHubLinks.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    onNavigatePortal(item.portal, item.section, item.targetId);
+                  }}
+                  className="w-full min-h-[44px] text-left px-3.5 py-2.5 flex items-center gap-2.5 text-sm font-medium bg-white hover:bg-[#F7F8F6] text-[#0F1C2E] transition-colors cursor-pointer"
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Psychiatry for Everyone */}

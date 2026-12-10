@@ -33,7 +33,14 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'research',
   'about',
   'contact',
-  'resources'
+  'resources',
+  'kullanim-kosullari',
+  'yasal',
+  'yasal-uyari',
+  'gizlilik',
+  'terms',
+  'legal',
+  'privacy'
 ];
 
 export function isLegacyHashRoute(hash: string): boolean {

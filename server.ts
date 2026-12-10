@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 
 import {
   renderStaticRouteHtml,
+  renderRouteMarkdown,
   buildNotFoundRouteSpec,
   type SerializedSeoRoute
 } from './scripts/seoHtmlRenderer.mjs';
@@ -94,8 +95,25 @@ const LEGACY_PATH_ALIASES: Record<string, string> = {
   '/bireysel/hastalik/addiction': '/bireysel/hastalik/bagimlilik',
   '/bireysel/hastalik/grief': '/bireysel/hastalik/yas',
   '/en/everyone/condition/social_anxiety': '/en/everyone/condition/social-anxiety',
-  '/en/everyone/condition/eating_disorders': '/en/everyone/condition/eating-disorders'
+  '/en/everyone/condition/eating_disorders': '/en/everyone/condition/eating-disorders',
+  '/yasal': '/kullanim-kosullari',
+  '/yasal-uyari': '/kullanim-kosullari',
+  '/gizlilik': '/kullanim-kosullari',
+  '/terms': '/kullanim-kosullari',
+  '/legal': '/kullanim-kosullari',
+  '/privacy': '/kullanim-kosullari',
+  '/en/legal': '/en/terms',
+  '/en/privacy': '/en/terms'
 };
+
+function prefersMarkdownResponse(req: Request): boolean {
+  const accept = String(req.headers.accept || '').toLowerCase();
+  if (!accept.includes('text/markdown') && !accept.includes('text/x-markdown')) {
+    return false;
+  }
+  const best = req.accepts(['text/markdown', 'text/x-markdown', 'text/html']);
+  return best === 'text/markdown' || best === 'text/x-markdown';
+}
 
 function normalizePath(rawUrl: string): string {
   let clean = (rawUrl || '/').split('?')[0].split('#')[0].trim();
@@ -234,7 +252,7 @@ async function startServer() {
     });
   }
 
-  // 2c. RFC 9116 security.txt
+  // 2c. RFC 9116 security.txt & SEP-1649 MCP Server Card
   app.get('/.well-known/security.txt', (_req: Request, res: Response) => {
     const prodPath = path.resolve(__dirname, 'dist/.well-known/security.txt');
     const pubPath = path.resolve(__dirname, 'public/.well-known/security.txt');
@@ -244,6 +262,136 @@ async function startServer() {
     } else {
       res.status(404).send('Not Found');
     }
+  });
+
+  app.get('/.well-known/mcp/server-card.json', (_req: Request, res: Response) => {
+    const prodPath = path.resolve(__dirname, 'dist/.well-known/mcp/server-card.json');
+    const pubPath = path.resolve(__dirname, 'public/.well-known/mcp/server-card.json');
+    const targetPath = isProduction && fs.existsSync(prodPath) ? prodPath : pubPath;
+    if (fs.existsSync(targetPath)) {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+      res.type('application/json; charset=utf-8').sendFile(targetPath);
+    } else {
+      res.status(404).json({ error: 'MCP server card not found' });
+    }
+  });
+
+  // 2d. Lightweight read-only MCP Streamable HTTP endpoint (/mcp)
+  app.get('/mcp', (_req: Request, res: Response) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.status(200).json({
+      name: 'TRPsikiyatri / TRPsych Labs Reference',
+      version: '1.0.0',
+      protocol: 'mcp',
+      transport: 'streamable-http',
+      serverCard: `${PRODUCTION_DOMAIN}/.well-known/mcp/server-card.json`,
+      documentationUrl: `${PRODUCTION_DOMAIN}/llms.txt`
+    });
+  });
+
+  app.post('/mcp', express.json({ limit: '64kb' }), (req: Request, res: Response) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    const body = (req.body || {}) as {
+      jsonrpc?: string;
+      id?: string | number | null;
+      method?: string;
+      params?: Record<string, unknown>;
+    };
+    const id = body.id ?? null;
+    const method = body.method || '';
+
+    if (method === 'initialize') {
+      return res.status(200).json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          protocolVersion: '2025-03-26',
+          serverInfo: { name: 'trpsikiyatri-mcp', version: '1.0.0' },
+          capabilities: { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false } }
+        }
+      });
+    }
+
+    if (method === 'tools/list') {
+      return res.status(200).json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          tools: [
+            {
+              name: 'search_psychiatry_reference',
+              description: 'Search TRPsikiyatri disorders, medications, Psychiatry A-Z symptoms, and clinical scales.',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  query: { type: 'string' },
+                  lang: { type: 'string', enum: ['tr', 'en'] }
+                },
+                required: ['query']
+              }
+            }
+          ]
+        }
+      });
+    }
+
+    if (method === 'tools/call') {
+      const params = (body.params || {}) as { name?: string; arguments?: Record<string, unknown> };
+      if (params.name === 'search_psychiatry_reference') {
+        const q = String(params.arguments?.query || '').trim().toLowerCase();
+        const lang = params.arguments?.lang === 'en' ? 'en' : 'tr';
+        const idxFile = lang === 'en' ? 'search-index-en.json' : 'search-index-tr.json';
+        const idxPath = path.resolve(__dirname, isProduction ? `dist/${idxFile}` : `public/${idxFile}`);
+        let matches: unknown[] = [];
+        try {
+          if (fs.existsSync(idxPath) && q) {
+            const parsed = JSON.parse(fs.readFileSync(idxPath, 'utf-8')) as unknown;
+            const list = Array.isArray(parsed)
+              ? parsed
+              : Array.isArray((parsed as { entries?: unknown[] })?.entries)
+                ? (parsed as { entries: unknown[] }).entries
+                : [];
+            matches = list
+              .filter((item) => JSON.stringify(item).toLowerCase().includes(q))
+              .slice(0, 8);
+          }
+        } catch {
+          matches = [];
+        }
+        return res.status(200).json({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: JSON.stringify({ query: q, lang, matches }, null, 2) }]
+          }
+        });
+      }
+      return res.status(404).json({
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32601, message: 'Tool not found' }
+      });
+    }
+
+    if (method === 'resources/list') {
+      return res.status(200).json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          resources: [
+            { uri: `${PRODUCTION_DOMAIN}/llms.txt`, name: 'TRPsikiyatri AI Index', mimeType: 'text/plain' },
+            { uri: `${PRODUCTION_DOMAIN}/llms-full.txt`, name: 'TRPsikiyatri Full Directory', mimeType: 'text/plain' }
+          ]
+        }
+      });
+    }
+
+    return res.status(200).json({
+      jsonrpc: '2.0',
+      id,
+      error: { code: -32601, message: `Unsupported method: ${method}` }
+    });
   });
 
   // 3. Setup Vite (Development) vs Express Static (Production)
@@ -308,12 +456,25 @@ async function startServer() {
       }
 
       const { route, is404 } = resolveRouteFromCatalog(url);
-      const htmlWithSeo = renderStaticRouteHtml(rawTemplate, route, PRODUCTION_DOMAIN, is404);
       const statusCode = is404 ? 404 : 200;
 
       if (!is404) {
         res.setHeader('Link', '</llms.txt>; rel="describedby"');
       }
+      res.setHeader('Vary', 'Accept');
+
+      if (prefersMarkdownResponse(req)) {
+        const markdown = renderRouteMarkdown(route, PRODUCTION_DOMAIN, is404);
+        return res
+          .status(statusCode)
+          .set({
+            'Content-Type': 'text/markdown; charset=utf-8',
+            'Content-Language': route.lang === 'en' ? 'en-US' : 'tr-TR'
+          })
+          .send(markdown);
+      }
+
+      const htmlWithSeo = renderStaticRouteHtml(rawTemplate, route, PRODUCTION_DOMAIN, is404);
 
       res
         .status(statusCode)

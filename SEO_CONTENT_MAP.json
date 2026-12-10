@@ -2,9 +2,9 @@
   "generatedAt": "2026-12-10",
   "primaryDomain": "https://psikiyatri.io",
   "summary": {
-    "indexableTotal": 1088,
-    "indexableTr": 544,
-    "indexableEn": 544,
+    "indexableTotal": 1090,
+    "indexableTr": 545,
+    "indexableEn": 545,
     "noIndexTotal": 89,
     "disorders": 120,
     "medications": 159,
@@ -27,8 +27,8 @@
     },
     {
       "cluster": "brand_authority",
-      "trCount": 2,
-      "enCount": 2,
+      "trCount": 3,
+      "enCount": 3,
       "sampleTr": "/hakkinda",
       "sampleEn": "/en/about"
     },
@@ -281,6 +281,19 @@
       "alternateTr": "https://psikiyatri.io/iletisim",
       "alternateEn": "https://psikiyatri.io/en/contact",
       "priority": "0.75",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/kullanim-kosullari",
+      "lang": "tr",
+      "cluster": "brand_authority",
+      "audience": "both",
+      "intent": "brand_navigation",
+      "title": "Kullanım Koşulları, Gizlilik ve Yasal Uyarı · TRPsych Labs | TRPsikiyatri",
+      "canonicalUrl": "https://psikiyatri.io/kullanim-kosullari",
+      "alternateTr": "https://psikiyatri.io/kullanim-kosullari",
+      "alternateEn": "https://psikiyatri.io/en/terms",
+      "priority": "0.7",
       "relatedLinksCount": 2
     },
     {
@@ -7353,6 +7366,19 @@
       "alternateTr": "https://psikiyatri.io/iletisim",
       "alternateEn": "https://psikiyatri.io/en/contact",
       "priority": "0.75",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/terms",
+      "lang": "en",
+      "cluster": "brand_authority",
+      "audience": "both",
+      "intent": "brand_navigation",
+      "title": "Terms of Use, Privacy & Medical Disclaimer · TRPsych Labs | TRPsikiyatri",
+      "canonicalUrl": "https://psikiyatri.io/en/terms",
+      "alternateTr": "https://psikiyatri.io/kullanim-kosullari",
+      "alternateEn": "https://psikiyatri.io/en/terms",
+      "priority": "0.7",
       "relatedLinksCount": 2
     },
     {

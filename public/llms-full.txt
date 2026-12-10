@@ -1,6 +1,6 @@
 # TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing all 1088 approved indexable routes (544 Turkish + 544 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
+> Directory Scope: This file is an expanded bilingual route directory listing all 1090 approved indexable routes (545 Turkish + 545 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
 
 # TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
@@ -11,7 +11,7 @@
 - Brand: TRPsikiyatri (TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Canonical Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 1088 approved indexable routes (544 TR + 544 EN)
+- Languages: Turkish (default: /) and English (/en) across 1090 approved indexable routes (545 TR + 545 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -48,6 +48,7 @@
 - [Psikodinamik İçgörüler (20 Makale)](https://psikiyatri.io/psikodinamik)
 - [Hakkında · TRPsych Labs ve Dr. Mehmet Doğuş Sönmez](https://psikiyatri.io/hakkinda)
 - [İletişim ve Editöryal Geri Bildirim · TRPsikiyatri](https://psikiyatri.io/iletisim)
+- [Kullanım Koşulları, Gizlilik ve Tıbbi Sorumluluk · TRPsikiyatri](https://psikiyatri.io/kullanim-kosullari)
 
 ## Major Portals & Sections (English)
 - [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
@@ -69,6 +70,7 @@
 - [Psychodynamic Insights (20 Articles)](https://psikiyatri.io/en/psychodynamic)
 - [About · TRPsych Labs & Dr. Mehmet Doğuş Sönmez](https://psikiyatri.io/en/about)
 - [Contact & Editorial Feedback · TRPsikiyatri](https://psikiyatri.io/en/contact)
+- [Terms of Use, Privacy Policy & Medical Disclaimer · TRPsikiyatri](https://psikiyatri.io/en/terms)
 
 ## Emergency, Crisis & Public Appointment Services (Not Operated by TRPsikiyatri)
 - [Acil Psikiyatrik Başvuru Bilgisi (TR)](https://psikiyatri.io/bireysel/acil-durumlar)
@@ -83,7 +85,7 @@
 
 ---
 
-## Expanded Directory by Content Cluster (1088 Approved Indexable Routes)
+## Expanded Directory by Content Cluster (1090 Approved Indexable Routes)
 
 ### Patient & Family Condition Guides — Turkish (15)
 - [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://psikiyatri.io/bireysel/hastalik/depresyon)

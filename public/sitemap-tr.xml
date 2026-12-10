@@ -4,6 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://psikiyatri.io/</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/" />
@@ -16,6 +17,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/hakkinda</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/hakkinda" />
@@ -24,6 +26,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/iletisim</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/iletisim" />
@@ -31,7 +34,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/iletisim" />
   </url>
   <url>
+    <loc>https://psikiyatri.io/kullanim-kosullari</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/kullanim-kosullari" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/kullanim-kosullari" />
+  </url>
+  <url>
     <loc>https://psikiyatri.io/kaynaklar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/kaynaklar" />
@@ -40,6 +53,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/arastirmalar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/arastirmalar" />
@@ -48,6 +62,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel" />
@@ -60,6 +75,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastaliklar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastaliklar" />
@@ -68,6 +84,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler" />
@@ -80,6 +97,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/terapiler</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/terapiler" />
@@ -88,6 +106,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/ilaclar-sss</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/ilaclar-sss" />
@@ -96,6 +115,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/yaklasimlar-ve-bilgiler</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/yaklasimlar-ve-bilgiler" />
@@ -104,6 +124,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/acil-durumlar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/acil-durumlar" />
@@ -112,6 +133,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik" />
@@ -124,6 +146,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tablolar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tablolar" />
@@ -132,6 +155,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/degerlendirme</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/degerlendirme" />
@@ -140,6 +164,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/olcekler</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/olcekler" />
@@ -148,6 +173,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar" />
@@ -160,6 +186,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler" />
@@ -172,6 +199,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/acil</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/acil" />
@@ -180,6 +208,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar" />
@@ -188,6 +217,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/kilavuzlar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/kilavuzlar" />
@@ -196,6 +226,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik" />
@@ -204,6 +235,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel" />
@@ -212,6 +244,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/depresyon</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/depresyon" />
@@ -220,6 +253,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/anksiyete</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/anksiyete" />
@@ -228,6 +262,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/panik-atak</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/panik-atak" />
@@ -236,6 +271,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/bipolar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/bipolar" />
@@ -244,6 +280,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/okb</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/okb" />
@@ -252,6 +289,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/dehb</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/dehb" />
@@ -260,6 +298,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/tssb</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/tssb" />
@@ -268,6 +307,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/sosyal-kaygi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/sosyal-kaygi" />
@@ -276,6 +316,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/uykusuzluk</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/uykusuzluk" />
@@ -284,6 +325,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/bedensellestirme</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/bedensellestirme" />
@@ -292,6 +334,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/sizofreni</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/sizofreni" />
@@ -300,6 +343,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/yeme-bozuklugu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/yeme-bozuklugu" />
@@ -308,6 +352,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/tukenmislik</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/tukenmislik" />
@@ -316,6 +361,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/bagimlilik</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/bagimlilik" />
@@ -324,6 +370,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/hastalik/yas</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/hastalik/yas" />
@@ -332,6 +379,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/mani-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/mani-nedir" />
@@ -340,6 +388,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/psikoz-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/psikoz-nedir" />
@@ -348,6 +397,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/halusinasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/halusinasyon-nedir" />
@@ -356,6 +406,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/hezeyan-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/hezeyan-nedir" />
@@ -364,6 +415,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/hipomani-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/hipomani-nedir" />
@@ -372,6 +424,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/panik-atak</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/panik-atak" />
@@ -380,6 +433,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/depresyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/depresyon-nedir" />
@@ -388,6 +442,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/anksiyete-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/anksiyete-nedir" />
@@ -396,6 +451,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/uykusuzluk</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/uykusuzluk" />
@@ -404,6 +460,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/takinti-okb</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/takinti-okb" />
@@ -412,6 +469,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dikkat-eksikligi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dikkat-eksikligi" />
@@ -420,6 +478,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/sosyal-fobi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/sosyal-fobi" />
@@ -428,6 +487,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/tukenmislik</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/tukenmislik" />
@@ -436,6 +496,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/travma-tssb</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/travma-tssb" />
@@ -444,6 +505,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/anhedoni-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/anhedoni-nedir" />
@@ -452,6 +514,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/deliryum-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/deliryum-nedir" />
@@ -460,6 +523,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/katatoni-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/katatoni-nedir" />
@@ -468,6 +532,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dissosiyasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dissosiyasyon-nedir" />
@@ -476,6 +541,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/hastalik-kaygisi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/hastalik-kaygisi" />
@@ -484,6 +550,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/yeme-bozuklugu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/yeme-bozuklugu" />
@@ -492,6 +559,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/bagimlilik</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/bagimlilik" />
@@ -500,6 +568,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/uzamis-yas</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/uzamis-yas" />
@@ -508,6 +577,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/intihar-dusuncesi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/intihar-dusuncesi" />
@@ -516,6 +586,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/duygudurum-dalgalanmasi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/duygudurum-dalgalanmasi" />
@@ -524,6 +595,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/psikiyatri-nedir" />
@@ -536,6 +608,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-nedir" />
@@ -548,6 +621,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/psikiyatrist-psikolog-farki" />
@@ -560,6 +634,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/psikiyatri-neye-bakar" />
@@ -572,6 +647,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/disfori-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/disfori-nedir" />
@@ -580,6 +656,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ofori-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ofori-nedir" />
@@ -588,6 +665,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/apati-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/apati-nedir" />
@@ -596,6 +674,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/avolisyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/avolisyon-nedir" />
@@ -604,6 +683,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/irritabilite-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/irritabilite-nedir" />
@@ -612,6 +692,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/duygulanmada-kuntlesme</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/duygulanmada-kuntlesme" />
@@ -620,6 +701,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/duygulanmada-duzlesme</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/duygulanmada-duzlesme" />
@@ -628,6 +710,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/duygulanmada-daralma</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/duygulanmada-daralma" />
@@ -636,6 +719,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/aleksitimi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/aleksitimi-nedir" />
@@ -644,6 +728,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/affektif-labilite</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/affektif-labilite" />
@@ -652,6 +737,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/uygunsuz-duygulanma</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/uygunsuz-duygulanma" />
@@ -660,6 +746,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ambivalans-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ambivalans-nedir" />
@@ -668,6 +755,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/duygu-duzenleme-guclugu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/duygu-duzenleme-guclugu" />
@@ -676,6 +764,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/melankoli-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/melankoli-nedir" />
@@ -684,6 +773,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/abuli-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/abuli-nedir" />
@@ -692,6 +782,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/beklenti-anksiyetesi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/beklenti-anksiyetesi" />
@@ -700,6 +791,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/obsesyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/obsesyon-nedir" />
@@ -708,6 +800,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/kompulsiyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/kompulsiyon-nedir" />
@@ -716,6 +809,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ruminasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ruminasyon-nedir" />
@@ -724,6 +818,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/intruzif-dusunce</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/intruzif-dusunce" />
@@ -732,6 +827,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/kacinma-davranisi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/kacinma-davranisi" />
@@ -740,6 +836,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/fobi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/fobi-nedir" />
@@ -748,6 +845,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/hipervijilans-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/hipervijilans-nedir" />
@@ -756,6 +854,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/felaketlestirme</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/felaketlestirme" />
@@ -764,6 +863,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/guvence-arama</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/guvence-arama" />
@@ -772,6 +872,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ego-distonik-dusunce</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ego-distonik-dusunce" />
@@ -780,6 +881,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/agorafobi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/agorafobi-nedir" />
@@ -788,6 +890,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/olum-korkusu-tanatofobi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/olum-korkusu-tanatofobi" />
@@ -796,6 +899,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/illuzyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/illuzyon-nedir" />
@@ -804,6 +908,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/paranoya-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/paranoya-nedir" />
@@ -812,6 +917,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/referans-dusunceleri</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/referans-dusunceleri" />
@@ -820,6 +926,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/buyukluk-sanrisi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/buyukluk-sanrisi" />
@@ -828,6 +935,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/persekusyon-sanrisi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/persekusyon-sanrisi" />
@@ -836,6 +944,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dusunce-okunmasi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dusunce-okunmasi" />
@@ -844,6 +953,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dusunce-sokulmasi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dusunce-sokulmasi" />
@@ -852,6 +962,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dusunce-cekilmesi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dusunce-cekilmesi" />
@@ -860,6 +971,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dusunce-yayinlanmasi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dusunce-yayinlanmasi" />
@@ -868,6 +980,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/somatik-sanri</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/somatik-sanri" />
@@ -876,6 +989,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/psedohalusinasyon</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/psedohalusinasyon" />
@@ -884,6 +998,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/icgoru-kaybi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/icgoru-kaybi" />
@@ -892,6 +1007,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/depersonalizasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/depersonalizasyon-nedir" />
@@ -900,6 +1016,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/derealizasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/derealizasyon-nedir" />
@@ -908,6 +1025,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dissosiyatif-amnezi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dissosiyatif-amnezi" />
@@ -916,6 +1034,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dissosiyatif-fug</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dissosiyatif-fug" />
@@ -924,6 +1043,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/kimlik-karmasasi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/kimlik-karmasasi" />
@@ -932,6 +1052,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/flashback-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/flashback-nedir" />
@@ -940,6 +1061,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/emosyonel-uyusma</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/emosyonel-uyusma" />
@@ -948,6 +1070,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/otoskopik-fenomen</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/otoskopik-fenomen" />
@@ -956,6 +1079,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/deja-vu-psikiyatri</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/deja-vu-psikiyatri" />
@@ -964,6 +1088,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/jamais-vu-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/jamais-vu-nedir" />
@@ -972,6 +1097,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/fikir-ucusmasi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/fikir-ucusmasi" />
@@ -980,6 +1106,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/cagrisim-gevsekligi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/cagrisim-gevsekligi" />
@@ -988,6 +1115,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dusunce-blokaji</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dusunce-blokaji" />
@@ -996,6 +1124,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/perseverasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/perseverasyon-nedir" />
@@ -1004,6 +1133,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/neolojizm-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/neolojizm-nedir" />
@@ -1012,6 +1142,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/tangansiyalite-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/tangansiyalite-nedir" />
@@ -1020,6 +1151,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/cevresellik-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/cevresellik-nedir" />
@@ -1028,6 +1160,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dezorganize-konusma</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dezorganize-konusma" />
@@ -1036,6 +1169,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/logore-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/logore-nedir" />
@@ -1044,6 +1178,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/basincli-konusma</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/basincli-konusma" />
@@ -1052,6 +1187,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/aloji-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/aloji-nedir" />
@@ -1060,6 +1196,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/mutizm-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/mutizm-nedir" />
@@ -1068,6 +1205,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ekolali-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ekolali-nedir" />
@@ -1076,6 +1214,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/bradipsisi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/bradipsisi-nedir" />
@@ -1084,6 +1223,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/takipsisi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/takipsisi-nedir" />
@@ -1092,6 +1232,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ajitasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ajitasyon-nedir" />
@@ -1100,6 +1241,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/psikomotor-retardasyon</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/psikomotor-retardasyon" />
@@ -1108,6 +1250,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/stupor-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/stupor-nedir" />
@@ -1116,6 +1259,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/akatizi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/akatizi-nedir" />
@@ -1124,6 +1268,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/akut-distoni</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/akut-distoni" />
@@ -1132,6 +1277,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/diskinezi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/diskinezi-nedir" />
@@ -1140,6 +1286,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/tardif-diskinezi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/tardif-diskinezi" />
@@ -1148,6 +1295,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ilac-parkinsonizmi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ilac-parkinsonizmi" />
@@ -1156,6 +1304,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/tremor-psikiyatri</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/tremor-psikiyatri" />
@@ -1164,6 +1313,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ekopraksi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ekopraksi-nedir" />
@@ -1172,6 +1322,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/negativizm-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/negativizm-nedir" />
@@ -1180,6 +1331,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/stereotipi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/stereotipi-nedir" />
@@ -1188,6 +1340,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/balmumu-esnekligi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/balmumu-esnekligi" />
@@ -1196,6 +1349,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/katalepsi-posturing</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/katalepsi-posturing" />
@@ -1204,6 +1358,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/hipersomni-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/hipersomni-nedir" />
@@ -1212,6 +1367,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/uyku-ihtiyacinda-azalma</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/uyku-ihtiyacinda-azalma" />
@@ -1220,6 +1376,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/uyku-paralizisi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/uyku-paralizisi" />
@@ -1228,6 +1385,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/hipnagojik-varsani</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/hipnagojik-varsani" />
@@ -1236,6 +1394,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/sirkadiyen-ritim-bozuklugu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/sirkadiyen-ritim-bozuklugu" />
@@ -1244,6 +1403,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/parasomni-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/parasomni-nedir" />
@@ -1252,6 +1412,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/mental-yorgunluk</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/mental-yorgunluk" />
@@ -1260,6 +1421,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/libido-azalmasi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/libido-azalmasi" />
@@ -1268,6 +1430,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/istah-kilo-degisimi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/istah-kilo-degisimi" />
@@ -1276,6 +1439,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/konfabulasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/konfabulasyon-nedir" />
@@ -1284,6 +1448,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/beyin-sisi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/beyin-sisi" />
@@ -1292,6 +1457,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/yurutucu-islev-bozuklugu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/yurutucu-islev-bozuklugu" />
@@ -1300,6 +1466,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/calisma-bellegi-sorunu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/calisma-bellegi-sorunu" />
@@ -1308,6 +1475,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/amnezi-turleri</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/amnezi-turleri" />
@@ -1316,6 +1484,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/apraksi-ve-agnozi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/apraksi-ve-agnozi" />
@@ -1324,6 +1493,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dikkat-daginikligi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dikkat-daginikligi" />
@@ -1332,6 +1502,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/bolme-splitting</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/bolme-splitting" />
@@ -1340,6 +1511,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/idealizasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/idealizasyon-nedir" />
@@ -1348,6 +1520,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/degersizlestirme</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/degersizlestirme" />
@@ -1356,6 +1529,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/gaslighting-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/gaslighting-nedir" />
@@ -1364,6 +1538,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/reddedilme-duyarliligi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/reddedilme-duyarliligi" />
@@ -1372,6 +1547,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/terk-edilme-korkusu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/terk-edilme-korkusu" />
@@ -1380,6 +1556,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/durtusellik-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/durtusellik-nedir" />
@@ -1388,6 +1565,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/kompulsivite-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/kompulsivite-nedir" />
@@ -1396,6 +1574,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/projeksiyon-yansitma</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/projeksiyon-yansitma" />
@@ -1404,6 +1583,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/projektif-identifikasyon</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/projektif-identifikasyon" />
@@ -1412,6 +1592,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/aktarim-transferans</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/aktarim-transferans" />
@@ -1420,6 +1601,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/karsi-aktarim</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/karsi-aktarim" />
@@ -1428,6 +1610,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/mentalizasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/mentalizasyon-nedir" />
@@ -1436,6 +1619,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/baglanma-bicimleri</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/baglanma-bicimleri" />
@@ -1444,6 +1628,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/savunma-mekanizmalari</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/savunma-mekanizmalari" />
@@ -1452,6 +1637,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/bilincdisi-catisma</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/bilincdisi-catisma" />
@@ -1460,6 +1646,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/anosognozi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/anosognozi-nedir" />
@@ -1468,6 +1655,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/apati-vs-depresyon</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/apati-vs-depresyon" />
@@ -1476,6 +1664,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/organik-beyin-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/organik-beyin-sendromu" />
@@ -1484,6 +1673,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/otoimmun-ensefalit-psikoz</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/otoimmun-ensefalit-psikoz" />
@@ -1492,6 +1682,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/demans-davranissal-belirti</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/demans-davranissal-belirti" />
@@ -1500,6 +1691,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/capgras-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/capgras-sendromu" />
@@ -1508,6 +1700,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/fregoli-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/fregoli-sendromu" />
@@ -1516,6 +1709,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/cotard-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/cotard-sendromu" />
@@ -1524,6 +1718,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/othello-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/othello-sendromu" />
@@ -1532,6 +1727,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/erotomani-clerambault</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/erotomani-clerambault" />
@@ -1540,6 +1736,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/folie-a-deux</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/folie-a-deux" />
@@ -1548,6 +1745,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ekbom-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ekbom-sendromu" />
@@ -1556,6 +1754,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ganser-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ganser-sendromu" />
@@ -1564,6 +1763,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/alice-harikalar-diyarinda-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/alice-harikalar-diyarinda-sendromu" />
@@ -1572,6 +1772,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/prosopagnozi-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/prosopagnozi-nedir" />
@@ -1580,6 +1781,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/alien-hand-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/alien-hand-sendromu" />
@@ -1588,6 +1790,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/double-bookkeeping</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/double-bookkeeping" />
@@ -1596,6 +1799,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ssri-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ssri-nedir" />
@@ -1604,6 +1808,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/snri-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/snri-nedir" />
@@ -1612,6 +1817,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/antipsikotik-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/antipsikotik-nedir" />
@@ -1620,6 +1826,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/duygudurum-duzenleyici</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/duygudurum-duzenleyici" />
@@ -1628,6 +1835,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/augmentasyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/augmentasyon-nedir" />
@@ -1636,6 +1844,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/remisyon-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/remisyon-nedir" />
@@ -1644,6 +1853,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/relaps-vs-rekurrens</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/relaps-vs-rekurrens" />
@@ -1652,6 +1862,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/tedavi-direnci</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/tedavi-direnci" />
@@ -1660,6 +1871,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/tolerans-vs-bagimlilik</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/tolerans-vs-bagimlilik" />
@@ -1668,6 +1880,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/kesilme-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/kesilme-sendromu" />
@@ -1676,6 +1889,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/serotonin-sendromu</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/serotonin-sendromu" />
@@ -1684,6 +1898,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/noroleptik-malign-sendrom</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/noroleptik-malign-sendrom" />
@@ -1692,6 +1907,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/qtc-uzamasi-psikiyatri</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/qtc-uzamasi-psikiyatri" />
@@ -1700,6 +1916,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/bdt-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/bdt-nedir" />
@@ -1708,6 +1925,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/emdr-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/emdr-nedir" />
@@ -1716,6 +1934,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/erp-terapisi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/erp-terapisi" />
@@ -1724,6 +1943,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/dbt-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/dbt-nedir" />
@@ -1732,6 +1952,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/sema-terapi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/sema-terapi" />
@@ -1740,6 +1961,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/ekt-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/ekt-nedir" />
@@ -1748,6 +1970,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/bireysel/belirtiler/tms-nedir</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/bireysel/belirtiler/tms-nedir" />
@@ -1756,6 +1979,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/1</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/1" />
@@ -1764,6 +1988,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/2</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/2" />
@@ -1772,6 +1997,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/3</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/3" />
@@ -1780,6 +2006,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/4</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/4" />
@@ -1788,6 +2015,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/5</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/5" />
@@ -1796,6 +2024,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/6</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/6" />
@@ -1804,6 +2033,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/7</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/7" />
@@ -1812,6 +2042,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/8</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/8" />
@@ -1820,6 +2051,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/9</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/9" />
@@ -1828,6 +2060,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/10</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/10" />
@@ -1836,6 +2069,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/11</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/11" />
@@ -1844,6 +2078,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/12</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/12" />
@@ -1852,6 +2087,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/13</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/13" />
@@ -1860,6 +2096,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/14</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/14" />
@@ -1868,6 +2105,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/15</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/15" />
@@ -1876,6 +2114,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/16</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/16" />
@@ -1884,6 +2123,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/17</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/17" />
@@ -1892,6 +2132,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/18</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/18" />
@@ -1900,6 +2141,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/19</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/19" />
@@ -1908,6 +2150,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/psikodinamik/makale/20</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/psikodinamik/makale/20" />
@@ -1916,6 +2159,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/ilac-etkilesimi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/ilac-etkilesimi" />
@@ -1924,6 +2168,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/sinaps</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/sinaps" />
@@ -1932,6 +2177,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/farmakokinetik</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/farmakokinetik" />
@@ -1940,6 +2186,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/beyin-devreleri</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/beyin-devreleri" />
@@ -1948,6 +2195,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/uyku-mimarisi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/uyku-mimarisi" />
@@ -1956,6 +2204,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/hpa-stres</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/hpa-stres" />
@@ -1964,6 +2213,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/otonom-vagus</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/otonom-vagus" />
@@ -1972,6 +2222,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/noromodulasyon</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/noromodulasyon" />
@@ -1980,6 +2231,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/zihin-haritasi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/zihin-haritasi" />
@@ -1988,6 +2240,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/deneysel/savunma-mekanizmalari</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/deneysel/savunma-mekanizmalari" />
@@ -1996,6 +2249,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/mdd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/mdd" />
@@ -2004,6 +2258,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/bipolar</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/bipolar" />
@@ -2012,6 +2267,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/schizophrenia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/schizophrenia" />
@@ -2020,6 +2276,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/gad</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/gad" />
@@ -2028,6 +2285,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/panic</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/panic" />
@@ -2036,6 +2294,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/ocd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ocd" />
@@ -2044,6 +2303,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/ptsd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ptsd" />
@@ -2052,6 +2312,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/adhd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/adhd" />
@@ -2060,6 +2321,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/borderline</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/borderline" />
@@ -2068,6 +2330,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/delirium</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/delirium" />
@@ -2076,6 +2339,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/bipolar2</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/bipolar2" />
@@ -2084,6 +2348,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/schizoaffective</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/schizoaffective" />
@@ -2092,6 +2357,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/delusional</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/delusional" />
@@ -2100,6 +2366,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/pdd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pdd" />
@@ -2108,6 +2375,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/social_anxiety</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/social_anxiety" />
@@ -2116,6 +2384,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/agoraphobia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/agoraphobia" />
@@ -2124,6 +2393,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/antisocial</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/antisocial" />
@@ -2132,6 +2402,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/anorexia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/anorexia" />
@@ -2140,6 +2411,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/bulimia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/bulimia" />
@@ -2148,6 +2420,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/somatic</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/somatic" />
@@ -2156,6 +2429,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/alcohol_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/alcohol_use" />
@@ -2164,6 +2438,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/insomnia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/insomnia" />
@@ -2172,6 +2447,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/cyclothymia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/cyclothymia" />
@@ -2180,6 +2456,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/pmdd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pmdd" />
@@ -2188,6 +2465,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/brief_psychotic</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/brief_psychotic" />
@@ -2196,6 +2474,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/schizophreniform</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/schizophreniform" />
@@ -2204,6 +2483,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/substance_psychosis</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/substance_psychosis" />
@@ -2212,6 +2492,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/specific_phobia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/specific_phobia" />
@@ -2220,6 +2501,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/separation_anxiety</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/separation_anxiety" />
@@ -2228,6 +2510,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/selective_mutism</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/selective_mutism" />
@@ -2236,6 +2519,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/trichotillomania</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/trichotillomania" />
@@ -2244,6 +2528,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/excoriation</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/excoriation" />
@@ -2252,6 +2537,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/hoarding</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hoarding" />
@@ -2260,6 +2546,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/bdd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/bdd" />
@@ -2268,6 +2555,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/acute_stress</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/acute_stress" />
@@ -2276,6 +2564,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/complex_ptsd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/complex_ptsd" />
@@ -2284,6 +2573,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/adjustment_disorder</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/adjustment_disorder" />
@@ -2292,6 +2582,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/prolonged_grief</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/prolonged_grief" />
@@ -2300,6 +2591,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/did</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/did" />
@@ -2308,6 +2600,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/dissociative_amnesia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dissociative_amnesia" />
@@ -2316,6 +2609,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/dpdr</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dpdr" />
@@ -2324,6 +2618,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/narcissistic_pd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/narcissistic_pd" />
@@ -2332,6 +2627,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/paranoid_pd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/paranoid_pd" />
@@ -2340,6 +2636,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/schizoid_pd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/schizoid_pd" />
@@ -2348,6 +2645,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/schizotypal_pd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/schizotypal_pd" />
@@ -2356,6 +2654,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/histrionic_pd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/histrionic_pd" />
@@ -2364,6 +2663,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/avoidant_pd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/avoidant_pd" />
@@ -2372,6 +2672,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/dependent_pd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dependent_pd" />
@@ -2380,6 +2681,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/ocpd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ocpd" />
@@ -2388,6 +2690,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/binge_eating</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/binge_eating" />
@@ -2396,6 +2699,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/arfid</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/arfid" />
@@ -2404,6 +2708,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/pica</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pica" />
@@ -2412,6 +2717,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/rumination_disorder</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/rumination_disorder" />
@@ -2420,6 +2726,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/illness_anxiety</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/illness_anxiety" />
@@ -2428,6 +2735,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/fnd_conversion</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/fnd_conversion" />
@@ -2436,6 +2744,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/factitious</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/factitious" />
@@ -2444,6 +2753,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/opioid_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/opioid_use" />
@@ -2452,6 +2762,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/cannabis_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/cannabis_use" />
@@ -2460,6 +2771,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/stimulant_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/stimulant_use" />
@@ -2468,6 +2780,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/sedative_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/sedative_use" />
@@ -2476,6 +2789,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/gambling_disorder</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/gambling_disorder" />
@@ -2484,6 +2798,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/alzheimer_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/alzheimer_ncd" />
@@ -2492,6 +2807,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/vascular_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/vascular_ncd" />
@@ -2500,6 +2816,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/lewy_body_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/lewy_body_ncd" />
@@ -2508,6 +2825,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/frontotemporal_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/frontotemporal_ncd" />
@@ -2516,6 +2834,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/mild_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/mild_ncd" />
@@ -2524,6 +2843,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/autism_spectrum</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/autism_spectrum" />
@@ -2532,6 +2852,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/childhood_adhd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/childhood_adhd" />
@@ -2540,6 +2861,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/tourette_tic</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/tourette_tic" />
@@ -2548,6 +2870,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/hypersomnolence</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hypersomnolence" />
@@ -2556,6 +2879,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/narcolepsy</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/narcolepsy" />
@@ -2564,6 +2888,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/parasomnias</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/parasomnias" />
@@ -2572,6 +2897,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/restless_legs</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/restless_legs" />
@@ -2580,6 +2906,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/postpartum_psychosis</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/postpartum_psychosis" />
@@ -2588,6 +2915,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/catatonia_syndrome</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/catatonia_syndrome" />
@@ -2596,6 +2924,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/perinatal_depression</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/perinatal_depression" />
@@ -2604,6 +2933,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/rad_attachment</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/rad_attachment" />
@@ -2612,6 +2942,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/dsed_social_engagement</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dsed_social_engagement" />
@@ -2620,6 +2951,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/odd_oppositional</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/odd_oppositional" />
@@ -2628,6 +2960,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/conduct_disorder</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/conduct_disorder" />
@@ -2636,6 +2969,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/ied_explosive</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ied_explosive" />
@@ -2644,6 +2978,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/dmdd_dysregulation</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dmdd_dysregulation" />
@@ -2652,6 +2987,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/intellectual_disability</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/intellectual_disability" />
@@ -2660,6 +2996,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/specific_learning</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/specific_learning" />
@@ -2668,6 +3005,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/dcd_coordination</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dcd_coordination" />
@@ -2676,6 +3014,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/stereotypic_movement</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/stereotypic_movement" />
@@ -2684,6 +3023,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/speech_sound</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/speech_sound" />
@@ -2692,6 +3032,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/language_disorder</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/language_disorder" />
@@ -2700,6 +3041,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/childhood_fluency</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/childhood_fluency" />
@@ -2708,6 +3050,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/social_communication</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/social_communication" />
@@ -2716,6 +3059,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/enuresis</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/enuresis" />
@@ -2724,6 +3068,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/encopresis</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/encopresis" />
@@ -2732,6 +3077,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/pyromania</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pyromania" />
@@ -2740,6 +3086,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/kleptomania</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/kleptomania" />
@@ -2748,6 +3095,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/gaming_disorder</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/gaming_disorder" />
@@ -2756,6 +3104,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/tobacco_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/tobacco_use" />
@@ -2764,6 +3113,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/inhalant_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/inhalant_use" />
@@ -2772,6 +3122,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/hallucinogen_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hallucinogen_use" />
@@ -2780,6 +3131,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/hppd_perception</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hppd_perception" />
@@ -2788,6 +3140,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/ketamine_pcp_use</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ketamine_pcp_use" />
@@ -2796,6 +3149,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/caffeine_disorders</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/caffeine_disorders" />
@@ -2804,6 +3158,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/obstructive_sleep_apnea</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/obstructive_sleep_apnea" />
@@ -2812,6 +3167,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/central_sleep_apnea</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/central_sleep_apnea" />
@@ -2820,6 +3176,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/circadian_rhythm_sleep</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/circadian_rhythm_sleep" />
@@ -2828,6 +3185,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/nightmare_disorder</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/nightmare_disorder" />
@@ -2836,6 +3194,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/rem_sleep_behavior</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/rem_sleep_behavior" />
@@ -2844,6 +3203,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/nrem_arousal_parasomnia</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/nrem_arousal_parasomnia" />
@@ -2852,6 +3212,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/parkinson_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/parkinson_ncd" />
@@ -2860,6 +3221,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/huntington_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/huntington_ncd" />
@@ -2868,6 +3230,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/prion_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/prion_ncd" />
@@ -2876,6 +3239,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/tbi_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/tbi_ncd" />
@@ -2884,6 +3248,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/hiv_ncd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hiv_ncd" />
@@ -2892,6 +3257,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/anti_nmdar_encephalitis</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/anti_nmdar_encephalitis" />
@@ -2900,6 +3266,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/epilepsy_neuropsych</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/epilepsy_neuropsych" />
@@ -2908,6 +3275,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/pans_pandas_note</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pans_pandas_note" />
@@ -2916,6 +3284,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/sexual_dysfunctions_overview</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/sexual_dysfunctions_overview" />
@@ -2924,6 +3293,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/paraphilic_disorders_overview</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/paraphilic_disorders_overview" />
@@ -2932,6 +3302,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/gender_incongruence</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/gender_incongruence" />
@@ -2940,6 +3311,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/peripartum_anxiety_ocd</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/peripartum_anxiety_ocd" />
@@ -2948,6 +3320,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tanilar/hyperprolactinemia_iatrogenic</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hyperprolactinemia_iatrogenic" />
@@ -2956,6 +3329,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/sertraline</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sertraline" />
@@ -2964,6 +3338,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/escitalopram</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/escitalopram" />
@@ -2972,6 +3347,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/fluoxetine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/fluoxetine" />
@@ -2980,6 +3356,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/venlafaxine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/venlafaxine" />
@@ -2988,6 +3365,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/duloxetine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/duloxetine" />
@@ -2996,6 +3374,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/bupropion</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/bupropion" />
@@ -3004,6 +3383,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/mirtazapine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/mirtazapine" />
@@ -3012,6 +3392,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/olanzapine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/olanzapine" />
@@ -3020,6 +3401,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/quetiapine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/quetiapine" />
@@ -3028,6 +3410,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/risperidone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/risperidone" />
@@ -3036,6 +3419,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/aripiprazole</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/aripiprazole" />
@@ -3044,6 +3428,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/clozapine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/clozapine" />
@@ -3052,6 +3437,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/lithium</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lithium" />
@@ -3060,6 +3446,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/valproate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/valproate" />
@@ -3068,6 +3455,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/lamotrigine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lamotrigine" />
@@ -3076,6 +3464,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/haloperidol</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/haloperidol" />
@@ -3084,6 +3473,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/diazepam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/diazepam" />
@@ -3092,6 +3482,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/methylphenidate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/methylphenidate" />
@@ -3100,6 +3491,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/paroxetine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/paroxetine" />
@@ -3108,6 +3500,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/fluvoxamine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/fluvoxamine" />
@@ -3116,6 +3509,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/citalopram</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/citalopram" />
@@ -3124,6 +3518,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/desvenlafaxine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/desvenlafaxine" />
@@ -3132,6 +3527,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/milnacipran</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/milnacipran" />
@@ -3140,6 +3536,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/vortioxetine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/vortioxetine" />
@@ -3148,6 +3545,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/trazodone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/trazodone" />
@@ -3156,6 +3554,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/agomelatine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/agomelatine" />
@@ -3164,6 +3563,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/moclobemide</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/moclobemide" />
@@ -3172,6 +3572,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/tianeptine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/tianeptine" />
@@ -3180,6 +3581,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/reboxetine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/reboxetine" />
@@ -3188,6 +3590,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/amitriptyline</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/amitriptyline" />
@@ -3196,6 +3599,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/clomipramine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/clomipramine" />
@@ -3204,6 +3608,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/imipramine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/imipramine" />
@@ -3212,6 +3617,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/opipramol</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/opipramol" />
@@ -3220,6 +3626,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/paliperidone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/paliperidone" />
@@ -3228,6 +3635,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/amisulpride</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/amisulpride" />
@@ -3236,6 +3644,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/sulpiride</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sulpiride" />
@@ -3244,6 +3653,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/ziprasidone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/ziprasidone" />
@@ -3252,6 +3662,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/sertindole</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sertindole" />
@@ -3260,6 +3671,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/lurasidone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lurasidone" />
@@ -3268,6 +3680,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/cariprazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/cariprazine" />
@@ -3276,6 +3689,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/brexpiprazole</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/brexpiprazole" />
@@ -3284,6 +3698,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/chlorpromazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/chlorpromazine" />
@@ -3292,6 +3707,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/zuclopenthixol</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zuclopenthixol" />
@@ -3300,6 +3716,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/flupenthixol</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/flupenthixol" />
@@ -3308,6 +3725,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/trifluoperazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/trifluoperazine" />
@@ -3316,6 +3734,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/pimozide</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pimozide" />
@@ -3324,6 +3743,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/alprazolam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/alprazolam" />
@@ -3332,6 +3752,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/lorazepam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lorazepam" />
@@ -3340,6 +3761,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/clonazepam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/clonazepam" />
@@ -3348,6 +3770,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/oxazepam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/oxazepam" />
@@ -3356,6 +3779,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/midazolam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/midazolam" />
@@ -3364,6 +3788,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/clorazepate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/clorazepate" />
@@ -3372,6 +3797,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/buspirone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/buspirone" />
@@ -3380,6 +3806,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/pregabalin</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pregabalin" />
@@ -3388,6 +3815,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/hydroxyzine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/hydroxyzine" />
@@ -3396,6 +3824,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/zolpidem</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zolpidem" />
@@ -3404,6 +3833,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/zopiclone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zopiclone" />
@@ -3412,6 +3842,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/melatonin</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/melatonin" />
@@ -3420,6 +3851,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/carbamazepine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/carbamazepine" />
@@ -3428,6 +3860,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/oxcarbazepine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/oxcarbazepine" />
@@ -3436,6 +3869,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/atomoxetine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/atomoxetine" />
@@ -3444,6 +3878,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/lisdexamfetamine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lisdexamfetamine" />
@@ -3452,6 +3887,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/guanfacine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/guanfacine" />
@@ -3460,6 +3896,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/clonidine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/clonidine" />
@@ -3468,6 +3905,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/donepezil</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/donepezil" />
@@ -3476,6 +3914,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/rivastigmine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/rivastigmine" />
@@ -3484,6 +3923,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/galantamine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/galantamine" />
@@ -3492,6 +3932,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/memantine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/memantine" />
@@ -3500,6 +3941,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/naltrexone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/naltrexone" />
@@ -3508,6 +3950,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/acamprosate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/acamprosate" />
@@ -3516,6 +3959,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/disulfiram</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/disulfiram" />
@@ -3524,6 +3968,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/buprenorphine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/buprenorphine" />
@@ -3532,6 +3977,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/methadone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/methadone" />
@@ -3540,6 +3986,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/varenicline</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/varenicline" />
@@ -3548,6 +3995,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/naloxone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/naloxone" />
@@ -3556,6 +4004,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/biperiden</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/biperiden" />
@@ -3564,6 +4013,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/propranolol</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/propranolol" />
@@ -3572,6 +4022,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/trihexyphenidyl</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/trihexyphenidyl" />
@@ -3580,6 +4031,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/valbenazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/valbenazine" />
@@ -3588,6 +4040,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/deutetrabenazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/deutetrabenazine" />
@@ -3596,6 +4049,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/modafinil</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/modafinil" />
@@ -3604,6 +4058,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/topiramate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/topiramate" />
@@ -3612,6 +4067,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/gabapentin</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/gabapentin" />
@@ -3620,6 +4076,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/prazosin</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/prazosin" />
@@ -3628,6 +4085,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/fluphenazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/fluphenazine" />
@@ -3636,6 +4094,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/asenapine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/asenapine" />
@@ -3644,6 +4103,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/levomepromazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/levomepromazine" />
@@ -3652,6 +4112,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/esketamine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/esketamine" />
@@ -3660,6 +4121,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/racemic_ketamine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/racemic_ketamine" />
@@ -3668,6 +4130,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/nortriptyline</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/nortriptyline" />
@@ -3676,6 +4139,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/doxepin</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/doxepin" />
@@ -3684,6 +4148,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/maprotiline</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/maprotiline" />
@@ -3692,6 +4157,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/paliperidone_lai_1m</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/paliperidone_lai_1m" />
@@ -3700,6 +4166,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/paliperidone_lai_3m</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/paliperidone_lai_3m" />
@@ -3708,6 +4175,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/aripiprazole_lai</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/aripiprazole_lai" />
@@ -3716,6 +4184,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/risperidone_lai</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/risperidone_lai" />
@@ -3724,6 +4193,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/olanzapine_lai</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/olanzapine_lai" />
@@ -3732,6 +4202,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/zuclopenthixol_depo</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zuclopenthixol_depo" />
@@ -3740,6 +4211,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/haloperidol_depo</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/haloperidol_depo" />
@@ -3748,6 +4220,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/zuranolone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zuranolone" />
@@ -3756,6 +4229,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/brexanolone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/brexanolone" />
@@ -3764,6 +4238,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/dextromethorphan_bupropion</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_bupropion" />
@@ -3772,6 +4247,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/xanomeline_trospium</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/xanomeline_trospium" />
@@ -3780,6 +4256,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/lumateperone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lumateperone" />
@@ -3788,6 +4265,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/iloperidone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/iloperidone" />
@@ -3796,6 +4274,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/pimavanserin</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pimavanserin" />
@@ -3804,6 +4283,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/gepirone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/gepirone" />
@@ -3812,6 +4292,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/olanzapine_samidorphan</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/olanzapine_samidorphan" />
@@ -3820,6 +4301,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/suvorexant</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/suvorexant" />
@@ -3828,6 +4310,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/desipramine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/desipramine" />
@@ -3836,6 +4319,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/protriptyline</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/protriptyline" />
@@ -3844,6 +4328,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/tranylcypromine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/tranylcypromine" />
@@ -3852,6 +4337,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/phenelzine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/phenelzine" />
@@ -3860,6 +4346,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/selegiline_transdermal</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/selegiline_transdermal" />
@@ -3868,6 +4355,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/perphenazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/perphenazine" />
@@ -3876,6 +4364,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/loxapine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/loxapine" />
@@ -3884,6 +4373,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/molindone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/molindone" />
@@ -3892,6 +4382,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/thiothixene</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thiothixene" />
@@ -3900,6 +4391,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/thioridazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thioridazine" />
@@ -3908,6 +4400,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/pericyazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pericyazine" />
@@ -3916,6 +4409,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/chlordiazepoxide</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/chlordiazepoxide" />
@@ -3924,6 +4418,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/temazepam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/temazepam" />
@@ -3932,6 +4427,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/triazolam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/triazolam" />
@@ -3940,6 +4436,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/flurazepam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/flurazepam" />
@@ -3948,6 +4445,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/bromazepam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/bromazepam" />
@@ -3956,6 +4454,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/medazepam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/medazepam" />
@@ -3964,6 +4463,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/clobazam</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/clobazam" />
@@ -3972,6 +4472,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/eszopiclone</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/eszopiclone" />
@@ -3980,6 +4481,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/zaleplon</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zaleplon" />
@@ -3988,6 +4490,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/ramelteon</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/ramelteon" />
@@ -3996,6 +4499,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/lemborexant</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lemborexant" />
@@ -4004,6 +4508,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/daridorexant</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/daridorexant" />
@@ -4012,6 +4517,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/mixed_amphetamine_salts</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/mixed_amphetamine_salts" />
@@ -4020,6 +4526,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/dexmethylphenidate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dexmethylphenidate" />
@@ -4028,6 +4535,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/viloxazine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/viloxazine" />
@@ -4036,6 +4544,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/solriamfetol</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/solriamfetol" />
@@ -4044,6 +4553,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/pitolisant</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pitolisant" />
@@ -4052,6 +4562,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/armodafinil</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/armodafinil" />
@@ -4060,6 +4571,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/l_methylfolate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/l_methylfolate" />
@@ -4068,6 +4580,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/liothyronine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/liothyronine" />
@@ -4076,6 +4589,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/levothyroxine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/levothyroxine" />
@@ -4084,6 +4598,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/benztropine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/benztropine" />
@@ -4092,6 +4607,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/amantadine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/amantadine" />
@@ -4100,6 +4616,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/pramipexole</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pramipexole" />
@@ -4108,6 +4625,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/ropinirole</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/ropinirole" />
@@ -4116,6 +4634,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/cyproheptadine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/cyproheptadine" />
@@ -4124,6 +4643,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/acetylcysteine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/acetylcysteine" />
@@ -4132,6 +4652,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/nicotine_replacement</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/nicotine_replacement" />
@@ -4140,6 +4661,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/cytisine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/cytisine" />
@@ -4148,6 +4670,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/flumazenil</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/flumazenil" />
@@ -4156,6 +4679,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/thiamine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thiamine" />
@@ -4164,6 +4688,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/dantrolene</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dantrolene" />
@@ -4172,6 +4697,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/bromocriptine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/bromocriptine" />
@@ -4180,6 +4706,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/sodium_bicarbonate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sodium_bicarbonate" />
@@ -4188,6 +4715,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/dextromethorphan_quinidine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_quinidine" />
@@ -4196,6 +4724,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/lecanemab</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lecanemab" />
@@ -4204,6 +4733,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/donanemab</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/donanemab" />
@@ -4212,6 +4742,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/sodium_oxybate</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sodium_oxybate" />
@@ -4220,6 +4751,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/riluzole</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/riluzole" />
@@ -4228,6 +4760,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/olcekler/cgi</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/olcekler/cgi" />
@@ -4236,6 +4769,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/olcekler/edsdo</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/olcekler/edsdo" />
@@ -4244,6 +4778,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/olcekler/phq9</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/olcekler/phq9" />
@@ -4252,6 +4787,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/olcekler/gad7</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/olcekler/gad7" />
@@ -4260,6 +4796,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/olcekler/fnbt</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/olcekler/fnbt" />
@@ -4268,6 +4805,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/olcekler/asrs</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/olcekler/asrs" />
@@ -4276,6 +4814,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/olcekler/asex</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/olcekler/asex" />
@@ -4284,6 +4823,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/acil/agitation-violence</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/acil/agitation-violence" />
@@ -4292,6 +4832,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/acil/catatonia-emergency</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/acil/catatonia-emergency" />
@@ -4300,6 +4841,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/acil/delirium-acute</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/acil/delirium-acute" />
@@ -4308,6 +4850,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/acil/suicide-crisis</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/acil/suicide-crisis" />
@@ -4316,6 +4859,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/acil/withdrawal-syndromes</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/acil/withdrawal-syndromes" />
@@ -4324,6 +4868,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/acil/toxicities-poisoning</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/acil/toxicities-poisoning" />
@@ -4332,6 +4877,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar/clp-medicine</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar/clp-medicine" />
@@ -4340,6 +4886,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar/addiction-psychiatry</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar/addiction-psychiatry" />
@@ -4348,6 +4895,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar/child-adolescent</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar/child-adolescent" />
@@ -4356,6 +4904,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar/geriatric-psychiatry</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar/geriatric-psychiatry" />
@@ -4364,6 +4913,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar/perinatal-pregnancy</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar/perinatal-pregnancy" />
@@ -4372,6 +4922,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar/sleep-disorders</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar/sleep-disorders" />
@@ -4380,6 +4931,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar/neuropsychiatry</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar/neuropsychiatry" />
@@ -4388,6 +4940,7 @@
   </url>
   <url>
     <loc>https://psikiyatri.io/klinik/ozel-alanlar/forensic-psychiatry</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/ozel-alanlar/forensic-psychiatry" />

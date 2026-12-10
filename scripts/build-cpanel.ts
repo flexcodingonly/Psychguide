@@ -9,6 +9,7 @@ import { execSync } from 'child_process';
 
 import {
   renderStaticRouteHtml,
+  renderRouteMarkdown,
   buildNotFoundRouteSpec,
   type SerializedSeoRoute
 } from './seoHtmlRenderer.mjs';
@@ -70,15 +71,23 @@ const allRoutesToRender: SerializedSeoRoute[] = [
   ...Object.values(seoRoutesData.noIndexRoutes)
 ];
 
+const agentMdDir = path.resolve(distDir, 'agent-md');
+fs.mkdirSync(agentMdDir, { recursive: true });
+
 for (const route of allRoutesToRender) {
   const renderedHtml = renderStaticRouteHtml(baseIndexHtml, route, seoRoutesData.primaryDomain, false);
+  const renderedMd = renderRouteMarkdown(route, seoRoutesData.primaryDomain, false);
   if (route.path === '/') {
     fs.writeFileSync(path.resolve(distDir, 'index.html'), renderedHtml, 'utf-8');
+    fs.writeFileSync(path.resolve(agentMdDir, 'index.md'), renderedMd, 'utf-8');
   } else {
     const relPath = route.path.replace(/^\/+/, '');
     const outDir = path.resolve(distDir, relPath);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), renderedHtml, 'utf-8');
+    const mdOutDir = path.resolve(agentMdDir, relPath);
+    fs.mkdirSync(mdOutDir, { recursive: true });
+    fs.writeFileSync(path.resolve(mdOutDir, 'index.md'), renderedMd, 'utf-8');
   }
   prerenderCount++;
 }

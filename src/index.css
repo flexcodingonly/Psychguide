@@ -118,6 +118,75 @@
   height: 0;
 }
 
+/* Scoped Midnight Research coordinate grid (Academic Hub & 3D Lab shell only) */
+.midnight-research-grid {
+  background-image:
+    linear-gradient(to right, rgba(132, 149, 170, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(132, 149, 170, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scoped Midnight Research theme mapping for slotted 3D scene parameter controls */
+.midnight-hud-scope {
+  color: #F4F4F5;
+}
+.midnight-hud-scope label,
+.midnight-hud-scope span.text-\[\#4E616E\],
+.midnight-hud-scope span.text-\[\#566A77\] {
+  color: #AAB7C4 !important;
+}
+.midnight-hud-scope .text-\[\#0F1C2E\] {
+  color: #F4F4F5 !important;
+}
+.midnight-hud-scope .text-\[\#1B2A41\] {
+  color: #9AB4CE !important;
+}
+.midnight-hud-scope .text-\[\#4E616E\],
+.midnight-hud-scope .text-\[\#566A77\] {
+  color: #AAB7C4 !important;
+}
+.midnight-hud-scope .bg-\[\#F7F8F6\],
+.midnight-hud-scope .bg-\[\#E9EEF3\] {
+  background-color: #182331 !important;
+}
+.midnight-hud-scope .border-\[\#D5DEE7\] {
+  border-color: #293341 !important;
+}
+.midnight-hud-scope .bg-\[\#1B2A41\] {
+  background-color: #9AB4CE !important;
+  color: #090D13 !important;
+}
+.midnight-hud-scope .bg-\[\#1B2A41\].text-white,
+.midnight-hud-scope button.bg-\[\#1B2A41\] {
+  color: #090D13 !important;
+  border-color: #9AB4CE !important;
+  font-weight: 600;
+}
+.midnight-hud-scope .hover\:bg-\[\#E9EEF3\]:hover {
+  background-color: #1B2532 !important;
+}
+.midnight-hud-scope .hover\:border-\[\#AAB7C4\]:hover {
+  border-color: #8495AA !important;
+}
+.midnight-hud-scope .hover\:text-\[\#0F1C2E\]:hover {
+  color: #F4F4F5 !important;
+}
+.midnight-hud-scope select {
+  background-color: #182331 !important;
+  color: #F4F4F5 !important;
+  border-color: #293341 !important;
+}
+.midnight-hud-scope input[type='range'] {
+  accent-color: #9AB4CE !important;
+}
+.midnight-hud-scope button:focus-visible,
+.midnight-hud-scope select:focus-visible,
+.midnight-hud-scope input:focus-visible {
+  outline: 2px solid #9AB4CE;
+  outline-offset: 2px;
+}
+
+
 /* Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

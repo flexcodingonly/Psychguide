@@ -12,6 +12,7 @@ import { isLegacyHashRoute } from '../src/utils/navigation';
 import { SCALES_DATA } from '../src/data/scalesData';
 import {
   renderStaticRouteHtml,
+  renderRouteMarkdown,
   buildNotFoundRouteSpec,
   escapeHtmlText,
   type SerializedSeoRoute
@@ -35,7 +36,8 @@ test('valid TR and EN routes resolve cleanly and round-trip symmetrically', () =
     ['/deneysel/sinaps', 'experimental', undefined, 'sinaps'],
     ['/kaynaklar', 'resources', undefined, undefined],
     ['/hakkinda', 'about', undefined, undefined],
-    ['/iletisim', 'contact', undefined, undefined]
+    ['/iletisim', 'contact', undefined, undefined],
+    ['/kullanim-kosullari', 'legal', undefined, undefined]
   ];
 
   for (const [pathname, portal, section, targetId] of trCases) {
@@ -205,7 +207,12 @@ test('AI visibility & production security baseline rules are present', () => {
   assert.ok(indexHtml.includes('rel="describedby"'), 'index.html should declare rel="describedby" for llms.txt');
   assert.ok(indexHtml.includes('href="/llms.txt"'), 'index.html should link to /llms.txt');
   assert.equal(indexHtml.includes('"reviewedBy"'), false, 'index.html JSON-LD must not emit unverified reviewedBy claims');
-  assert.equal(indexHtml.includes('trpsikiyatri.com'), false, 'index.html JSON-LD must not list unverified alternate domains');
+  assert.equal(
+    indexHtml.replace(/dogussonmez@trpsikiyatri\.com/gi, '').includes('trpsikiyatri.com'),
+    false,
+    'index.html JSON-LD must not list unverified alternate domains'
+  );
+  assert.ok(indexHtml.includes('mailto:dogussonmez@trpsikiyatri.com'), 'index.html should expose official editorial email');
   assert.ok(indexHtml.includes('112 Acil Çağrı Merkezi') && indexHtml.includes('115 YEDAM') && indexHtml.includes('182 MHRS'));
 
   const robotsTxt = fs.readFileSync(path.resolve(ROOT, 'public/robots.txt'), 'utf-8');
@@ -238,6 +245,18 @@ test('AI visibility & production security baseline rules are present', () => {
   const viteCfg = fs.readFileSync(path.resolve(ROOT, 'vite.config.ts'), 'utf-8');
   assert.equal(viteCfg.includes('allowedHosts: true'), false, 'vite.config.ts must use explicit allowlist rather than allowedHosts: true');
   assert.ok(viteCfg.includes('buildAllowedHosts()'));
+
+  const mcpCardRaw = fs.readFileSync(path.resolve(ROOT, 'public/.well-known/mcp/server-card.json'), 'utf-8');
+  const mcpCard = JSON.parse(mcpCardRaw) as { name?: string; version?: string; endpoint?: string; capabilities?: unknown };
+  assert.ok(mcpCard.name && mcpCard.version && mcpCard.endpoint && mcpCard.capabilities, 'MCP server card must include SEP-1649 fields');
+  assert.ok(indexHtml.includes('/kullanim-kosullari') && indexHtml.includes('href="tel:112"'), 'Homepage snapshot must link terms page and tel: helpline');
+  assert.ok(indexHtml.includes('"PostalAddress"') && indexHtml.includes('"ContactPoint"'), 'Homepage JSON-LD Organization must include PostalAddress and ContactPoint');
+
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'public/seo-routes.json'), 'utf-8')) as {
+    routes: Record<string, SerializedSeoRoute>;
+  };
+  const homeMd = renderRouteMarkdown(manifest.routes['/'], PRODUCTION_DOMAIN, false);
+  assert.ok(homeMd.startsWith('# ') && homeMd.includes('https://psikiyatri.io/kullanim-kosullari'));
 });
 
 test('llms.txt and llms-full.txt emit separate verified Markdown links and distinguish services cleanly', () => {

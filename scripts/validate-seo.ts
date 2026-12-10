@@ -192,12 +192,16 @@ const allLocSet = new Set(allLocs);
 const missingFromSitemap = routes.filter(r => !allLocSet.has(r.canonicalUrl));
 const leakedNoIndex = noIndexRoutes.filter(r => allLocSet.has(r.canonicalUrl));
 const hasXhtmlLinks = sitemapXml.includes('xhtml:link rel="alternate" hreflang="en"');
+const lastmodCount = (sitemapXml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length;
 
 record(
   'CHK-06',
-  'Bilingual Sitemap Coverage & Hreflang Annotations',
-  missingFromSitemap.length === 0 && trLocs.length + enLocs.length === allLocs.length && hasXhtmlLinks,
-  `sitemap.xml=${allLocs.length} URLs (sitemap-tr.xml=${trLocs.length}, sitemap-en.xml=${enLocs.length}), missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
+  'Bilingual Sitemap Coverage, <lastmod> & Hreflang Annotations',
+  missingFromSitemap.length === 0 &&
+    trLocs.length + enLocs.length === allLocs.length &&
+    hasXhtmlLinks &&
+    lastmodCount === allLocs.length,
+  `sitemap.xml=${allLocs.length} URLs (sitemap-tr.xml=${trLocs.length}, sitemap-en.xml=${enLocs.length}), lastmod=${lastmodCount}/${allLocs.length}, missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
 );
 
 record(
@@ -336,6 +340,7 @@ const syncFiles = [
   'llms-full.txt',
   'search-index-tr.json',
   'search-index-en.json',
+  '.well-known/mcp/server-card.json',
   '.htaccess'
 ];
 const syncMismatches: string[] = [];
@@ -439,7 +444,8 @@ if (distExists) {
         semanticRichHtmlOk = false;
       }
     }
-    if (pageHtml.includes('"reviewedBy"') || pageHtml.includes('trpsikiyatri.com')) {
+    const htmlWithoutVerifiedEmail = pageHtml.replace(/dogussonmez@trpsikiyatri\.com/gi, '');
+    if (pageHtml.includes('"reviewedBy"') || htmlWithoutVerifiedEmail.includes('trpsikiyatri.com')) {
       schemaCleanOk = false;
     }
   }

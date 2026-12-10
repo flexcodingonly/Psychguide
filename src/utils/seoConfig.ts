@@ -310,7 +310,24 @@ function getCanonicalAuthorNode(lang: AppLanguage) {
 }
 
 function getCanonicalOrganizationNode(lang: AppLanguage) {
-  return {
+  const envMeta =
+    typeof import.meta !== 'undefined'
+      ? (import.meta as unknown as { env?: Record<string, string> })?.env
+      : undefined;
+  const contactEmail = (envMeta?.VITE_SITE_CONTACT_EMAIL || 'dogussonmez@trpsikiyatri.com').trim();
+  const contactPhone = (envMeta?.VITE_SITE_CONTACT_PHONE || '').trim();
+
+  const contactPoint: Record<string, unknown> = {
+    '@type': 'ContactPoint',
+    contactType: 'editorial support',
+    url: `${PRODUCTION_DOMAIN}${lang === 'en' ? '/en/contact' : '/iletisim'}`,
+    availableLanguage: ['Turkish', 'English']
+  };
+  if (contactEmail) {
+    contactPoint.email = contactEmail;
+  }
+
+  const node: Record<string, unknown> = {
     '@type': 'Organization',
     '@id': `${PRODUCTION_DOMAIN}/#organization`,
     name: 'TRPsych Labs',
@@ -326,8 +343,22 @@ function getCanonicalOrganizationNode(lang: AppLanguage) {
       lang === 'en'
         ? 'Independent physician-led psychiatry education, psychopharmacology, and clinical decision-support initiative.'
         : 'Bağımsız, hekim liderliğinde psikiyatri eğitimi, psikofarmakoloji ve klinik karar destek yazılım girişimi.',
-    founder: { '@id': `${PRODUCTION_DOMAIN}/#author` }
+    founder: { '@id': `${PRODUCTION_DOMAIN}/#author` },
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'TR'
+    },
+    contactPoint
   };
+
+  if (contactEmail) {
+    node.email = contactEmail;
+  }
+  if (contactPhone) {
+    node.telephone = contactPhone;
+  }
+
+  return node;
 }
 
 function getCanonicalWebAppNode(lang: AppLanguage) {
@@ -609,6 +640,10 @@ export function getRoutePath(
     return isEn ? '/en/contact' : '/iletisim';
   }
 
+  if (portal === 'legal') {
+    return isEn ? '/en/terms' : '/kullanim-kosullari';
+  }
+
   if (portal === 'patient') {
     const base = isEn ? '/en/everyone' : '/bireysel';
     if (!targetId || targetId === 'hastaliklar' || targetId === 'disorders' || targetId === 'conditions') {
@@ -774,6 +809,19 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   if (first === 'iletisim' || first === 'contact') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'contact', lang };
+  }
+
+  if (
+    first === 'kullanim-kosullari' ||
+    first === 'yasal-uyari' ||
+    first === 'yasal' ||
+    first === 'gizlilik' ||
+    first === 'terms' ||
+    first === 'legal' ||
+    first === 'privacy'
+  ) {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'legal', lang };
   }
 
   // 1. Bireysel / Everyone / Patient Portal
@@ -1063,6 +1111,15 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'TRPsikiyatri ve TRPsych Labs için editöryal geri bildirim, bilimsel kaynak önerileri ve Türkiye resmi acil ruh sağlığı destek hatları (112, 182 MHRS, 115 YEDAM).',
       'website',
       'İletişim'
+    );
+  }
+
+  if (route.portal === 'legal') {
+    return finalize(
+      'Kullanım Koşulları, Gizlilik ve Yasal Uyarı · TRPsych Labs | TRPsikiyatri',
+      'TRPsikiyatri (psikiyatri.io) ve TRPsych Labs kullanım koşulları, KVKK uyumlu veri toplamama taahhüdü ve tıbbi sorumluluk sınırları.',
+      'website',
+      'Kullanım Koşulları & Yasal Uyarı'
     );
   }
 
@@ -1737,6 +1794,15 @@ function getEnglishSeoMetadata(
       'Editorial feedback, scientific citation inquiries for TRPsikiyatri / TRPsych Labs, and international crisis helplines (988, 112, 999).',
       'website',
       'Contact'
+    );
+  }
+
+  if (route.portal === 'legal') {
+    return finalize(
+      'Terms of Use, Privacy & Medical Disclaimer · TRPsych Labs | TRPsikiyatri',
+      'Terms of use, zero-tracking privacy commitment, regulatory independence, and medical disclaimer for TRPsikiyatri (psikiyatri.io) and TRPsych Labs.',
+      'website',
+      'Terms & Privacy'
     );
   }
 

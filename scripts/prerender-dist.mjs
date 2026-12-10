@@ -9,6 +9,7 @@ import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import {
   renderStaticRouteHtml,
+  renderRouteMarkdown,
   buildNotFoundRouteSpec
 } from './seoHtmlRenderer.mjs';
 
@@ -71,7 +72,15 @@ if (
   process.exit(1);
 }
 
-const requiredPublicFiles = ['sitemap.xml', 'sitemap-tr.xml', 'sitemap-en.xml', 'robots.txt', 'llms.txt', 'llms-full.txt'];
+const requiredPublicFiles = [
+  'sitemap.xml',
+  'sitemap-tr.xml',
+  'sitemap-en.xml',
+  'robots.txt',
+  'llms.txt',
+  'llms-full.txt',
+  '.well-known/mcp/server-card.json'
+];
 for (const file of requiredPublicFiles) {
   const distFile = path.resolve(distDir, file);
   if (!fs.existsSync(distFile) || fs.statSync(distFile).size === 0) {
@@ -100,22 +109,31 @@ while ((assetMatch = assetAttrRegex.exec(baseIndexHtml)) !== null) {
 }
 
 const allRoutesToRender = [...indexableEntries, ...noIndexEntries];
+const agentMdDir = path.resolve(distDir, 'agent-md');
+fs.mkdirSync(agentMdDir, { recursive: true });
 let count = 0;
 
 for (const route of allRoutesToRender) {
   const renderedHtml = renderStaticRouteHtml(baseIndexHtml, route, primaryDomain, false);
+  const renderedMd = renderRouteMarkdown(route, primaryDomain, false);
   const outPath =
     route.path === '/'
       ? path.resolve(distDir, 'index.html')
       : path.resolve(distDir, route.path.replace(/^\/+/, ''), 'index.html');
+  const mdOutPath =
+    route.path === '/'
+      ? path.resolve(agentMdDir, 'index.md')
+      : path.resolve(agentMdDir, route.path.replace(/^\/+/, ''), 'index.md');
 
   if (route.path !== '/') {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.mkdirSync(path.dirname(mdOutPath), { recursive: true });
   }
   fs.writeFileSync(outPath, renderedHtml, 'utf-8');
+  fs.writeFileSync(mdOutPath, renderedMd, 'utf-8');
 
-  if (!fs.existsSync(outPath)) {
-    console.error(`[prerender-dist] Failed to emit HTML file for ${route.path}`);
+  if (!fs.existsSync(outPath) || !fs.existsSync(mdOutPath)) {
+    console.error(`[prerender-dist] Failed to emit HTML/Markdown files for ${route.path}`);
     process.exit(1);
   }
   count++;

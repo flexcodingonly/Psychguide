@@ -237,8 +237,32 @@ const routeSpecs: RoutePairSpec[] = [
       'Educational platform only — no medical prescribing, personal diagnosis, or appointment booking',
       'Editorial feedback and scientific citation updates for TRPsych Labs'
     ],
-    relatedTr: [{ label: 'Hakkında · TRPsych Labs', href: '/hakkinda' }, { label: 'Acil Destek Hatları', href: '/bireysel/acil-durumlar' }],
-    relatedEn: [{ label: 'About · TRPsych Labs', href: '/en/about' }, { label: 'Crisis Support Helplines', href: '/en/everyone/emergency' }]
+    relatedTr: [{ label: 'Hakkında · TRPsych Labs', href: '/hakkinda' }, { label: 'Kullanım Koşulları & Gizlilik', href: '/kullanim-kosullari' }, { label: 'Acil Destek Hatları', href: '/bireysel/acil-durumlar' }],
+    relatedEn: [{ label: 'About · TRPsych Labs', href: '/en/about' }, { label: 'Terms & Privacy', href: '/en/terms' }, { label: 'Crisis Support Helplines', href: '/en/everyone/emergency' }]
+  },
+  {
+    routeBase: { portal: 'legal' },
+    cluster: 'brand_authority',
+    audience: 'both',
+    intent: 'brand_navigation',
+    priority: '0.7',
+    changefreq: 'monthly',
+    h1Tr: 'Kullanım Koşulları, Gizlilik ve Tıbbi Sorumluluk · TRPsikiyatri',
+    h1En: 'Terms of Use, Privacy Policy & Medical Disclaimer · TRPsikiyatri',
+    leadTr: 'TRPsikiyatri (psikiyatri.io) ve TRPsych Labs kullanım koşulları, KVKK/GDPR uyumlu veri toplamama ilkesi, telif hakkı çerçevesi ve tıbbi sorumluluk sınırları.',
+    leadEn: 'Institutional terms of use, zero-tracking privacy policy, regulatory independence, and clinical scope boundaries for TRPsikiyatri (psikiyatri.io) and TRPsych Labs.',
+    bulletsTr: [
+      'Yalnızca eğitim ve klinik karar destek hazırlığı amaçlıdır; tanı veya reçete yerine geçmez',
+      'Kullanıcı hesabı, reklam izleyicisi veya sunucu taraflı kişisel sağlık verisi kaydı yoktur',
+      'Resmi reçeteleme için TİTCK, EMA ve FDA güncel KÜB/SmPC metinleri esastır'
+    ],
+    bulletsEn: [
+      'Strictly for medical education and clinical decision-support preparation; not diagnosis or prescribing',
+      'Zero user accounts, zero advertising trackers, and no backend collection of personal health inputs',
+      'Official national regulatory labeling (FDA, EMA, MHRA, TITCK) governs prescribing decisions'
+    ],
+    relatedTr: [{ label: 'Hakkında · TRPsych Labs', href: '/hakkinda' }, { label: 'İletişim & Editöryal Geri Bildirim', href: '/iletisim' }],
+    relatedEn: [{ label: 'About · TRPsych Labs', href: '/en/about' }, { label: 'Contact & Editorial Feedback', href: '/en/contact' }]
   },
   {
     routeBase: { portal: 'resources' },
@@ -1471,6 +1495,7 @@ function buildXmlSitemap(routes: SerializedSeoRoute[], domain: string): string {
       : '';
     return `  <url>
     <loc>${loc}</loc>
+    <lastmod>${TODAY}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="${trAlt}" />
@@ -1637,6 +1662,7 @@ ${approvedRouteMarkdown('/deneysel', `Deneysel 3D Nörobiyoloji Laboratuvarı ($
 ${approvedRouteMarkdown('/psikodinamik', `Psikodinamik İçgörüler (${counts.psychodynamicArticles} Makale)`)}
 ${approvedRouteMarkdown('/hakkinda')}
 ${approvedRouteMarkdown('/iletisim')}
+${approvedRouteMarkdown('/kullanim-kosullari')}
 
 ## Major Portals & Sections (English)
 ${approvedRouteMarkdown('/en/everyone', 'Psychiatry for Everyone (EN)')}
@@ -1658,6 +1684,7 @@ ${approvedRouteMarkdown('/en/experimental', `Experimental 3D Neurobiology Lab ($
 ${approvedRouteMarkdown('/en/psychodynamic', `Psychodynamic Insights (${counts.psychodynamicArticles} Articles)`)}
 ${approvedRouteMarkdown('/en/about')}
 ${approvedRouteMarkdown('/en/contact')}
+${approvedRouteMarkdown('/en/terms')}
 
 ## Emergency, Crisis & Public Appointment Services (Not Operated by TRPsikiyatri)
 ${approvedRouteMarkdown('/bireysel/acil-durumlar', 'Acil Psikiyatrik Başvuru Bilgisi (TR)')}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/server-card/v1.json",
+  "name": "TRPsikiyatri / TRPsych Labs Reference",
+  "version": "1.0.0",
+  "description": "Independent, physician-led bilingual (Turkish/English) psychiatry, DSM-5-TR/ICD-11 disorders, psychotropic medication monographs, Psychiatry A-Z, and clinical reference server.",
+  "homepage": "https://psikiyatri.io/",
+  "documentationUrl": "https://psikiyatri.io/llms.txt",
+  "endpoint": "https://psikiyatri.io/mcp",
+  "serverInfo": {
+    "name": "trpsikiyatri-mcp",
+    "title": "TRPsikiyatri / TRPsych Labs MCP Endpoint",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp"
+  },
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "uri": "https://psikiyatri.io/llms.txt",
+      "name": "TRPsikiyatri Bilingual AI Index",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://psikiyatri.io/llms-full.txt",
+      "name": "TRPsikiyatri Full Route Directory",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://psikiyatri.io/search-index-tr.json",
+      "name": "Turkish Clinical Search Index",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "https://psikiyatri.io/search-index-en.json",
+      "name": "English Clinical Search Index",
+      "mimeType": "application/json"
+    }
+  ]
+}

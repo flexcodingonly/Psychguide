@@ -208,6 +208,12 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           {/* Inline Search Trigger */}
           <form
             onSubmit={handleHeroSearch}
+            toolname="search_psychiatry_reference"
+            tooldescription={
+              isEn
+                ? 'Search TRPsikiyatri bilingual mental health conditions, Psychiatry A-Z terms, psychotropic medications, and clinical calculators.'
+                : 'TRPsikiyatri ruh sağlığı rehberleri, Psikiyatri A-Z terimleri, ilaç monografları ve klinik araçlar içinde arama yap.'
+            }
             className="flex items-center bg-white border border-[#D5DEE7] rounded-xl p-1 max-w-lg focus-within:border-[#1B2A41] transition-colors"
           >
             <Search className="w-4 h-4 text-[#AAB7C4] ml-3 shrink-0" />
@@ -607,7 +613,13 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           </div>
           <p className="text-xs sm:text-sm text-[#4a2b2a] leading-relaxed flex-1">
             {ui.home.emergencyLinePrefix}{' '}
-            <strong className="font-semibold text-[#8c2d29]">{ui.home.emergencyLineStrong}</strong>{' '}
+            <a
+              href={isEn ? 'tel:988' : 'tel:112'}
+              onClick={(e) => e.stopPropagation()}
+              className="font-semibold text-[#8c2d29] underline underline-offset-2 hover:text-[#661b18]"
+            >
+              {ui.home.emergencyLineStrong}
+            </a>{' '}
             {ui.home.emergencyLineSuffix}
           </p>
           <span className="text-xs font-medium text-[#8c2d29] inline-flex items-center gap-1 shrink-0">

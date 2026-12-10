@@ -14,15 +14,29 @@ ErrorDocument 404 /404.html
   # RFC 8288 AI content discovery header on 2xx/3xx responses (non-duplicating)
   Header merge Link "</llms.txt>; rel=\"describedby\""
 
+  # Markdown negotiation headers
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header merge Vary "Accept"
+  </FilesMatch>
+
   # HTML & version/manifest JSON must always revalidate
   <FilesMatch "\.(html|json)$">
     Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.html$">
+    Header merge Vary "Accept"
   </FilesMatch>
 
   # 1-year immutable caching ONLY for content-hashed Vite bundle assets
   <FilesMatch "^.+-[A-Za-z0-9_-]{6,}\.(js|css|jpe?g|png|webp|svg|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/markdown;charset=utf-8 .md
 </IfModule>
 
 # Gzip / Deflate Compression for Core Web Vitals
@@ -53,7 +67,8 @@ ErrorDocument 404 /404.html
 
   # Block access to hidden dotfiles (except .well-known/) and internal build/source/map files
   RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
-  RewriteRule ^(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo[-_].*\.json|.*\.md|.*\.map)$ - [F,L,NC]
+  RewriteRule ^(package(-lock)?\.json|bun\.lock|tsconfig\.json|vite\.config\..*|server\.ts|metadata\.json|seo[-_].*\.json|.*\.map)$ - [F,L,NC]
+  RewriteRule ^(?!agent-md/).*\.md$ - [F,L,NC]
   RewriteRule ^(scripts|tests|src|node_modules)/ - [F,L,NC]
 
   # OPTIONAL: Uncomment below ONLY after confirming owner preference to consolidate
@@ -89,13 +104,26 @@ ErrorDocument 404 /404.html
   RewriteRule ^en/everyone/condition/social_anxiety/?$ /en/everyone/condition/social-anxiety [R=301,L]
   RewriteRule ^en/everyone/condition/eating_disorders/?$ /en/everyone/condition/eating-disorders [R=301,L]
 
+  # Legal & Terms legacy redirects
+  RewriteRule ^(yasal|yasal-uyari|gizlilik|terms|legal|privacy)/?$ /kullanim-kosullari [R=301,L]
+  RewriteRule ^en/(legal|privacy)/?$ /en/terms [R=301,L]
+
   # Top-level clinical shortcut redirects
   RewriteRule ^(tablolar|degerlendirme|olcekler|tanilar|tedaviler|acil|ozel-alanlar|kilavuzlar)(/.*)?$ /klinik/$1$2 [R=301,L]
+
+  # 0. Serve prerendered Markdown when agent explicitly sends Accept: text/markdown
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/agent-md/index.md -f
+  RewriteRule ^$ /agent-md/index.md [L]
+
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/agent-md/$1/index.md -f
+  RewriteRule ^(.+?)/?$ /agent-md/$1/index.md [L]
 
   # 1. Always serve root homepage directly (fixes LiteSpeed/Apache 404 on /)
   RewriteRule ^$ /index.html [L]
 
-  # 2. Serve existing static files directly (JS, CSS, images, sitemap.xml, robots.txt, llms.txt, version.json)
+  # 2. Serve existing static files directly (JS, CSS, images, sitemap.xml, robots.txt, llms.txt, version.json, .well-known/*)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 

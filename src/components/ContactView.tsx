@@ -300,8 +300,34 @@ export const ContactView: React.FC<ContactViewProps> = ({
           )}
         </section>
 
-        {/* Right: TRPsych Labs Domain Studio + Helplines */}
+        {/* Right: Direct Email Contact + TRPsych Labs Ecosystem + Helplines */}
         <aside className="lg:col-span-5 space-y-4">
+          <div className="bg-white border border-[#D5DEE7] rounded-3xl p-6 space-y-3">
+            <div className="space-y-1">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41] block">
+                {isEn ? 'DIRECT EDITORIAL CONTACT' : 'DOĞRUDAN EDİTÖRYAL İLETİŞİM'}
+              </span>
+              <h3 className="font-serif font-semibold text-lg text-[#0F1C2E]">
+                {isEn ? 'Email Only' : 'E-posta İletişimi'}
+              </h3>
+            </div>
+            <a
+              href="mailto:dogussonmez@trpsikiyatri.com"
+              className="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-sm font-medium text-[#1B2A41] transition-colors break-all"
+            >
+              <span className="inline-flex items-center gap-2 min-w-0">
+                <Mail className="w-4 h-4 shrink-0 text-[#1B2A41]" />
+                <span>dogussonmez@trpsikiyatri.com</span>
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#566A77]" />
+            </a>
+            <p className="text-xs text-[#4E616E] leading-relaxed">
+              {isEn
+                ? 'For editorial corrections, scientific references, and academic collaboration only. Do not send personal health records.'
+                : 'Yalnızca bilimsel kaynak bildirimi, editöryal düzeltme ve akademik iş birliği içindir. Kişisel sağlık verisi göndermeyiniz.'}
+            </p>
+          </div>
+
           <div className="bg-white border border-[#D5DEE7] rounded-3xl p-6 space-y-4">
             <div className="space-y-1 border-b border-[#D5DEE7] pb-3">
               <span className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41] block">

@@ -247,10 +247,11 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
         <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #D5DEE7;font-size:13px;color:#4E616E;">
           <p>${escapeHtmlText(disclaimer)}</p>
           <nav aria-label="${isEn ? 'Footer Links' : 'Alt Bilgi Bağlantıları'}" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
-            <a href="${isEn ? '/en/about' : '/hakkinda'}">${isEn ? 'About · TRPsych Labs' : 'Hakkında · TRPsych Labs'}</a>
-            <a href="${isEn ? '/en/contact' : '/iletisim'}">${isEn ? 'Contact & Editorial Feedback' : 'İletişim & Editöryal Geri Bildirim'}</a>
-            <a href="${isEn ? '/en/everyone/emergency' : '/bireysel/acil-durumlar'}">${isEn ? 'Crisis Support Helplines' : 'Acil Destek Hatları'}</a>
-            <a href="/llms.txt">llms.txt</a>
+            <a href="${isEn ? '/en/about' : '/hakkinda'}">${isEn ? 'Editorial principles' : 'Editoryal ilkeler'}</a>
+            <a href="${isEn ? '/en/resources' : '/kaynaklar'}">${isEn ? 'Academic references' : 'Akademik kaynaklar'}</a>
+            <a href="${isEn ? '/en/terms' : '/kullanim-kosullari'}">${isEn ? 'Privacy policy' : 'Gizlilik politikası'}</a>
+            <a href="${isEn ? '/en/contact' : '/iletisim'}">${isEn ? 'Contact' : 'İletişim'}</a>
+            <a href="mailto:dogussonmez@trpsikiyatri.com">dogussonmez@trpsikiyatri.com</a>
           </nav>
           ${is404 ? `<p style="margin-top:10px;"><a href="${isEn ? '/en' : '/'}">${isEn ? 'Return to TRPsikiyatri Home' : 'TRPsikiyatri Ana Sayfasına Dön'}</a></p>` : ''}
         </footer>
@@ -442,4 +443,137 @@ export function buildNotFoundRouteSpec(primaryDomain, cleanPath = '/404', lang =
     ],
     breadcrumbs: []
   };
+}
+
+/**
+ * Render clean token-efficient Markdown for agents requesting `Accept: text/markdown`.
+ * @param {SerializedSeoRoute} route
+ * @param {string} primaryDomain
+ * @param {boolean} [is404=false]
+ * @returns {string}
+ */
+export function renderRouteMarkdown(route, primaryDomain, is404 = false) {
+  const isEn = route.lang === 'en';
+  const lines = [];
+  const escapePipe = (val) => String(val || '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
+  const absUrl = (href) => {
+    if (!href) return primaryDomain;
+    if (/^https?:\/\//i.test(href)) return href;
+    return `${primaryDomain}${href.startsWith('/') ? href : `/${href}`}`;
+  };
+
+  lines.push(`# ${route.h1 || route.title}`);
+  lines.push('');
+  lines.push(`> ${route.lead || route.description}`);
+  lines.push('');
+  if (!is404) {
+    lines.push(`- **Canonical URL:** ${route.canonicalUrl || absUrl(route.path)}`);
+  }
+  lines.push(`- **Language:** ${isEn ? 'en-US' : 'tr-TR'}`);
+  if (route.alternateUrls?.tr && route.alternateUrls?.en) {
+    lines.push(`- **Alternates:** [Turkish](${route.alternateUrls.tr}) | [English](${route.alternateUrls.en})`);
+  }
+  lines.push('');
+
+  if (Array.isArray(route.summaryMeta) && route.summaryMeta.length > 0) {
+    lines.push(`## ${isEn ? 'Clinical Summary' : 'Klinik Özet'}`);
+    for (const m of route.summaryMeta) {
+      if (m?.label && m?.value) {
+        lines.push(`- **${m.label}:** ${m.value}`);
+      }
+    }
+    lines.push('');
+  }
+
+  if (route.editorialNote) {
+    lines.push(`> **${isEn ? 'Editorial Note' : 'Editöryal Not'}:** ${route.editorialNote}`);
+    lines.push('');
+  }
+
+  if (Array.isArray(route.warnings) && route.warnings.length > 0) {
+    for (const w of route.warnings) {
+      if (w?.items?.length) {
+        lines.push(`## ${w.title}`);
+        for (const item of w.items) lines.push(`- ${item}`);
+        lines.push('');
+      }
+    }
+  }
+
+  const hasRichSections = Array.isArray(route.sections) && route.sections.length > 0;
+  if (!hasRichSections && Array.isArray(route.bullets) && route.bullets.length > 0) {
+    lines.push(`## ${isEn ? 'Key Clinical & Educational Points' : 'Öne Çıkan Klinik ve Eğitici Noktalar'}`);
+    for (const b of route.bullets) lines.push(`- ${b}`);
+    lines.push('');
+  }
+
+  if (hasRichSections) {
+    for (const sec of route.sections) {
+      lines.push(`## ${sec.heading}`);
+      lines.push('');
+      if (Array.isArray(sec.paragraphs)) {
+        for (const p of sec.paragraphs) {
+          lines.push(p);
+          lines.push('');
+        }
+      }
+      if (Array.isArray(sec.items) && sec.items.length > 0) {
+        sec.items.forEach((it, idx) => {
+          lines.push(sec.listType === 'ol' ? `${idx + 1}. ${it}` : `- ${it}`);
+        });
+        lines.push('');
+      }
+      if (Array.isArray(sec.definitionList) && sec.definitionList.length > 0) {
+        for (const d of sec.definitionList) {
+          lines.push(`- **${d.term}:** ${d.description}`);
+        }
+        lines.push('');
+      }
+    }
+  }
+
+  if (Array.isArray(route.tables) && route.tables.length > 0) {
+    for (const t of route.tables) {
+      if (!t?.headers?.length || !t?.rows?.length) continue;
+      lines.push(`### ${t.caption}`);
+      lines.push('');
+      lines.push(`| ${t.headers.map(escapePipe).join(' | ')} |`);
+      lines.push(`| ${t.headers.map(() => '---').join(' | ')} |`);
+      for (const row of t.rows) {
+        lines.push(`| ${row.map(escapePipe).join(' | ')} |`);
+      }
+      lines.push('');
+    }
+  }
+
+  if (Array.isArray(route.citations) && route.citations.length > 0) {
+    lines.push(`## ${isEn ? 'Scientific References & Guidelines' : 'Bilimsel Kaynakça ve Kılavuzlar'}`);
+    route.citations.forEach((c, idx) => {
+      lines.push(`${idx + 1}. ${c}`);
+    });
+    lines.push('');
+  }
+
+  if (Array.isArray(route.relatedLinks) && route.relatedLinks.length > 0) {
+    lines.push(`## ${isEn ? 'Related Guides & Resources' : 'İlgili Rehberler ve Kaynaklar'}`);
+    for (const l of route.relatedLinks) {
+      lines.push(`- [${l.label}](${absUrl(l.href)})`);
+    }
+    lines.push('');
+  }
+
+  lines.push('---');
+  lines.push('');
+  lines.push(
+    isEn
+      ? 'TRPsikiyatri (TRPsych Labs · Dr. Mehmet Doğuş Sönmez) — Independent educational reference only. Emergencies: 988 (US/CA), 112 (TR/EU), 999 (UK).'
+      : 'TRPsikiyatri (TRPsych Labs · Dr. Mehmet Doğuş Sönmez) — Yalnızca bilimsel ve eğitici başvuru platformudur. Acil durumlar: 112 · Randevu: 182 MHRS · Danışma: 115 YEDAM.'
+  );
+  lines.push(
+    isEn
+      ? `- [Editorial principles](${absUrl('/en/about')})\n- [Academic references](${absUrl('/en/resources')})\n- [Privacy policy](${absUrl('/en/terms')})\n- [Contact](${absUrl('/en/contact')}) · [dogussonmez@trpsikiyatri.com](mailto:dogussonmez@trpsikiyatri.com)\n- [AI Index (llms.txt)](${absUrl('/llms.txt')})`
+      : `- [Editoryal ilkeler](${absUrl('/hakkinda')})\n- [Akademik kaynaklar](${absUrl('/kaynaklar')})\n- [Gizlilik politikası](${absUrl('/kullanim-kosullari')})\n- [İletişim](${absUrl('/iletisim')}) · [dogussonmez@trpsikiyatri.com](mailto:dogussonmez@trpsikiyatri.com)\n- [AI Index (llms.txt)](${absUrl('/llms.txt')})`
+  );
+
+  return `${lines.join('\n').trim()}\n`;
 }
