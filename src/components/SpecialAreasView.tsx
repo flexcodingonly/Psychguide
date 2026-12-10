@@ -8,11 +8,13 @@ import {
   Heart, 
   Moon, 
   BrainCircuit, 
-  Scale
+  Scale,
+  ArrowRight
 } from 'lucide-react';
 import { SPECIAL_AREAS_DATA } from '../data/specialAreasData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SPECIAL_AREAS_DATA_EN } from '../i18n/enProtocolsPart1';
+import { getRoutePath } from '../utils/seoConfig';
 
 const EN_SPECIAL_CATEGORIES: Record<string, { full: string; short: string }> = {
   'Konsültasyon-Liyezon (CLP)': { full: 'Consultation-Liaison (CLP)', short: 'CLP Medicine' },
@@ -29,13 +31,15 @@ const EN_SPECIAL_CATEGORIES: Record<string, { full: string; short: string }> = {
 interface SpecialAreasViewProps {
   selectedAreaId?: string;
   onSelectArea?: (id: string) => void;
+  onOpenChildPsychiatryCenter?: () => void;
 }
 
 export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
   selectedAreaId: propSelectedAreaId,
-  onSelectArea
+  onSelectArea,
+  onOpenChildPsychiatryCenter
 }) => {
-  const { isEn } = useLanguage();
+  const { lang, isEn } = useLanguage();
   const areas = isEn ? SPECIAL_AREAS_DATA_EN : SPECIAL_AREAS_DATA;
   const [internalAreaId, setInternalAreaId] = useState<string>(
     propSelectedAreaId || SPECIAL_AREAS_DATA[0].id
@@ -123,6 +127,33 @@ export const SpecialAreasView: React.FC<SpecialAreasViewProps> = ({
           <p className="text-xs sm:text-sm text-[#0F1C2E] mt-3 leading-relaxed bg-[#E9EEF3] p-4 border border-[#D5DEE7] rounded-xl">
             {currentArea.summary}
           </p>
+          {currentArea.id === 'child-adolescent' && (
+            <div className="mt-3 p-4 bg-[#1B2A41] text-white rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-[10.5px] font-mono uppercase tracking-[0.09em] text-[#CBD5E1] block">
+                  {isEn ? 'SPECIALTY PORTAL' : 'UZMANLIK MERKEZİ'}
+                </span>
+                <p className="text-xs sm:text-sm font-medium leading-snug">
+                  {isEn
+                    ? 'Open the dedicated Child & Adolescent Psychiatry center with Parent & Clinician modes, age-band guidance, and clinical directory.'
+                    : 'Ebeveyn ve Hekim modları, yaşa göre gelişim rehberi ve klinik tanı dizinini içeren Çocuk & Ergen Psikiyatrisi merkezine gidin.'}
+                </p>
+              </div>
+              <a
+                href={getRoutePath('child_psychiatry', undefined, undefined, lang)}
+                onClick={(e) => {
+                  if (onOpenChildPsychiatryCenter) {
+                    e.preventDefault();
+                    onOpenChildPsychiatryCenter();
+                  }
+                }}
+                className="min-h-[38px] px-4 py-2 bg-white text-[#0F1C2E] hover:bg-[#E9EEF3] text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+              >
+                <span>{isEn ? 'Child & Adolescent Center' : 'Çocuk & Ergen Merkezi'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
         </div>
 
         {/* Core Principles */}

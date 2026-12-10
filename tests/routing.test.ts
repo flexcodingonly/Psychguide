@@ -37,7 +37,8 @@ test('valid TR and EN routes resolve cleanly and round-trip symmetrically', () =
     ['/kaynaklar', 'resources', undefined, undefined],
     ['/hakkinda', 'about', undefined, undefined],
     ['/iletisim', 'contact', undefined, undefined],
-    ['/kullanim-kosullari', 'legal', undefined, undefined]
+    ['/kullanim-kosullari', 'legal', undefined, undefined],
+    ['/cocuk-ergen-psikiyatrisi', 'child_psychiatry', undefined, undefined]
   ];
 
   for (const [pathname, portal, section, targetId] of trCases) {
@@ -185,6 +186,18 @@ test('every route in public/seo-routes.json resolves cleanly and non-home static
     const resolvedScale = resolveRouteFromPath(`/klinik/olcekler/${disabledScale.id}`);
     assert.notEqual(resolvedScale.isNotFound, true);
     assert.equal(getSeoMetadataForRoute(resolvedScale).noIndex, true);
+  }
+
+  // Child & Adolescent Psychiatry center and populated draft patient guides sanity check
+  const childTrSeo = getSeoMetadataForRoute(resolveRouteFromPath('/cocuk-ergen-psikiyatrisi'));
+  assert.notEqual(childTrSeo.noIndex, true);
+  assert.ok(childTrSeo.title.includes('Çocuk ve Ergen Psikiyatrisi'));
+
+  for (const draftRoute of ['/bireysel/hastalik/cocuk-dehb', '/bireysel/hastalik/borderline', '/en/everyone/condition/postpartum-psychosis']) {
+    const resolvedDraft = resolveRouteFromPath(draftRoute);
+    assert.notEqual(resolvedDraft.isNotFound, true, `Expected ${draftRoute} to resolve`);
+    const draftSeo = getSeoMetadataForRoute(resolvedDraft);
+    assert.equal(draftSeo.noIndex, true, `Expected ${draftRoute} to remain noIndex while editorial draft`);
   }
 
   // Verify prerender HTML snapshot replaces root H1 cleanly for an arbitrary EN clinical subpage

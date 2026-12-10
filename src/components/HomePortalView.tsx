@@ -122,9 +122,14 @@ const OTHER_DISORDERS_TR: { id: string; title: string; isDraft?: boolean }[] = [
   { id: 'pmdb', title: 'Adet Öncesi Disforik Bozukluk (PMDB)', isDraft: true },
   { id: 'dissosiyatif', title: 'Dissosiyatif Bozukluklar', isDraft: true },
   { id: 'beden-dismorfik', title: 'Beden Algısı (Dismorfik) Bozukluğu', isDraft: true },
-  { id: 'trikotillomani', title: 'Saç & Deri Yolma Bozukluğu', isDraft: true },
+  { id: 'trikotillomani', title: 'Trikotillomani (Saç Yolma Bozukluğu)', isDraft: true },
   { id: 'demans', title: 'Demans & Bilişsel Bozukluklar', isDraft: true },
-  { id: 'otizm', title: 'Otizm Spektrum Bozukluğu', isDraft: true }
+  { id: 'otizm', title: 'Otizm Spektrum Bozukluğu', isDraft: true },
+  { id: 'cocuk-dehb', title: 'Çocuklarda DEHB', isDraft: true },
+  { id: 'tourette-tik', title: 'Tourette Sendromu & Tikler', isDraft: true },
+  { id: 'deri-yolma', title: 'Deri Yolma Bozukluğu', isDraft: true },
+  { id: 'tikinircasina-yeme', title: 'Tıkınırcasına Yeme Bozukluğu', isDraft: true },
+  { id: 'postpartum-psikoz', title: 'Postpartum Psikoz', isDraft: true }
 ];
 
 const OTHER_DISORDERS_EN: { id: string; title: string; isDraft?: boolean }[] = [
@@ -144,9 +149,14 @@ const OTHER_DISORDERS_EN: { id: string; title: string; isDraft?: boolean }[] = [
   { id: 'pmdd', title: 'Premenstrual Dysphoric Disorder (PMDD)', isDraft: true },
   { id: 'dissociative', title: 'Dissociative Disorders', isDraft: true },
   { id: 'bdd', title: 'Body Dysmorphic Disorder (BDD)', isDraft: true },
-  { id: 'trichotillomania', title: 'Hair-Pulling & Skin-Picking Disorders', isDraft: true },
+  { id: 'trichotillomania', title: 'Trichotillomania (Hair-Pulling Disorder)', isDraft: true },
   { id: 'dementia', title: 'Dementia & Neurocognitive Disorders', isDraft: true },
-  { id: 'autism', title: 'Autism Spectrum Disorder', isDraft: true }
+  { id: 'autism', title: 'Autism Spectrum Disorder', isDraft: true },
+  { id: 'childhood-adhd', title: 'ADHD in Children', isDraft: true },
+  { id: 'tourette-tic', title: 'Tourette & Tic Disorders', isDraft: true },
+  { id: 'excoriation', title: 'Excoriation (Skin-Picking) Disorder', isDraft: true },
+  { id: 'binge-eating', title: 'Binge Eating Disorder', isDraft: true },
+  { id: 'postpartum-psychosis', title: 'Postpartum Psychosis', isDraft: true }
 ];
 
 export const HomePortalView: React.FC<HomePortalViewProps> = ({
@@ -333,7 +343,9 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             <span className="font-medium text-[#0F1C2E] uppercase tracking-wider">
               {ui.home.otherHeading}
             </span>
-            <span className="text-[#566A77] tabular-nums">{ui.home.otherCount}</span>
+            <span className="text-[#566A77] tabular-nums">
+              {otherDisorders.length} {isEn ? 'topics' : 'konu'}
+            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1">

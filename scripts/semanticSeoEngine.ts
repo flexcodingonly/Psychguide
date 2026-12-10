@@ -153,7 +153,7 @@ export interface ClientSearchIndexRecord {
   title: string;
   sub: string;
   badge?: string;
-  portal: 'patient' | 'professional' | 'psychodynamic' | 'experimental' | 'research' | 'resources';
+  portal: 'patient' | 'professional' | 'psychodynamic' | 'experimental' | 'research' | 'resources' | 'child_psychiatry';
   section?: string;
   targetId?: string;
   queryTab?: string;
@@ -1736,6 +1736,99 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     });
   });
 
+  // Child & Adolescent Psychiatry Center (Part E Pediatric Keywords)
+  entityKeywords.push(
+    buildRecord(
+      {
+        id: 'child-psychiatry-center-tr',
+        category: 'SPECIAL_POPULATION',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'patient_education',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/cocuk-ergen-psikiyatrisi`,
+        primaryKeyword: 'çocuk ve ergen psikiyatrisi',
+        secondaryKeywords: [
+          'çocuk psikiyatrisi',
+          'çocuk psikiyatristi',
+          'çocuk psikiyatri doktoru',
+          'ergen psikiyatrisi',
+          'çocuk ruh sağlığı',
+          'çocuklarda DEHB',
+          'otizm belirtileri',
+          'çocuklarda dikkat eksikliği',
+          'hiperaktivite',
+          'disleksi',
+          'öğrenme güçlüğü',
+          'çocuklarda tik',
+          'konuşma gecikmesi',
+          'enürezis',
+          'ergen depresyonu',
+          'çocuklarda kaygı',
+          'pediatrik psikiyatri',
+          'çocuk psikiyatrisi klinik rehberi'
+        ],
+        relatedEntities: ['childhood_adhd', 'autism_spectrum', 'tourette_tic', 'specific_learning']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'child-psychiatry-center-en',
+        category: 'SPECIAL_POPULATION',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'patient_education',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/child-adolescent-psychiatry`,
+        primaryKeyword: 'child and adolescent psychiatry',
+        secondaryKeywords: [
+          'child psychiatry',
+          'child psychiatrist',
+          'pediatric psychiatry',
+          'paediatric psychiatry',
+          'child mental health',
+          'adolescent mental health',
+          'childhood ADHD',
+          'autism assessment',
+          'learning disorders',
+          'tic disorders',
+          'childhood anxiety',
+          'CAMHS',
+          'child psychiatry clinical reference'
+        ],
+        relatedEntities: ['childhood_adhd', 'autism_spectrum', 'tourette_tic', 'specific_learning']
+      },
+      stats
+    )
+  );
+  searchIndexTr.push({
+    id: 'portal-child-psychiatry',
+    cat: 'disorders',
+    catLabel: 'Uzmanlık Merkezi',
+    title: 'Çocuk ve Ergen Psikiyatrisi Merkezi',
+    sub: 'Ebeveynler için yaş dönemleri ve hekimler için gelişimsel klinik tanı dizini.',
+    badge: 'Ebeveyn & Hekim',
+    portal: 'child_psychiatry',
+    terms: buildCompactTerms([
+      'çocuk psikiyatrisi çocuk ve ergen psikiyatrisi ergen psikiyatrisi çocuk ruh sağlığı',
+      'çocuklarda DEHB otizm belirtileri disleksi öğrenme güçlüğü çocuklarda tik konuşma gecikmesi enürezis ergen depresyonu çocuklarda kaygı'
+    ])
+  });
+  searchIndexEn.push({
+    id: 'portal-child-psychiatry',
+    cat: 'disorders',
+    catLabel: 'Specialty Center',
+    title: 'Child & Adolescent Psychiatry Center',
+    sub: 'Age-band parent guides and developmentally informed clinical directory for clinicians.',
+    badge: 'Parents & Clinicians',
+    portal: 'child_psychiatry',
+    terms: buildCompactTerms([
+      'child psychiatry child and adolescent psychiatry pediatric paediatric psychiatry child adolescent mental health CAMHS',
+      'childhood ADHD autism assessment learning disorders tic disorders childhood anxiety'
+    ])
+  });
+
   // =========================================================================
   // 13. EMERGENCY PSYCHIATRY & CRISIS HELPLINES (6 Protocols + Toxidromes)
   // =========================================================================
@@ -1889,19 +1982,219 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     });
   }
 
-  // Track Draft Patient Conditions as Content Gaps (without creating indexable routes)
-  const uniqueDraftTopics = new Set<string>([
-    'borderline', 'specific_phobia', 'agoraphobia', 'postpartum',
-    'pmdd', 'dissociative', 'bdd', 'trichotillomania', 'dementia', 'autism'
-  ]);
-  for (const draftTopic of uniqueDraftTopics) {
-    if (DRAFT_PATIENT_CONDITION_KEYS.has(draftTopic)) {
+  // Track Populated Draft Patient Conditions (10 Part B + 5 Part C, marked noindex_reference until clinical sign-off)
+  const draftPatientGuidesMeta: Array<{
+    key: string;
+    trSlug: string;
+    enSlug: string;
+    trTitle: string;
+    enKey: keyof typeof ENGLISH_DISORDER_GUIDES;
+    seoTr: string[];
+    seoEn: string[];
+  }> = [
+    {
+      key: 'borderline',
+      trSlug: 'borderline',
+      enSlug: 'borderline',
+      trTitle: 'Borderline Kişilik Bozukluğu',
+      enKey: 'borderline',
+      seoTr: ['borderline nedir', 'borderline belirtileri', 'sınırda kişilik bozukluğu', 'bipolar borderline farkı', 'terk edilme korkusu'],
+      seoEn: ['borderline personality disorder', 'BPD symptoms', 'BPD vs bipolar', 'emotional dysregulation']
+    },
+    {
+      key: 'specific_phobia',
+      trSlug: 'ozgul-fobi',
+      enSlug: 'specific-phobia',
+      trTitle: 'Özgül Fobi',
+      enKey: 'specific_phobia',
+      seoTr: ['fobi nedir', 'özgül fobi', 'uçak korkusu', 'yükseklik korkusu', 'iğne korkusu', 'klostrofobi'],
+      seoEn: ['specific phobia', 'fear of flying', 'fear of heights', 'exposure therapy']
+    },
+    {
+      key: 'agoraphobia',
+      trSlug: 'agorafobi',
+      enSlug: 'agoraphobia',
+      trTitle: 'Agorafobi',
+      seoTr: ['agorafobi nedir', 'evden çıkma korkusu', 'kalabalık korkusu', 'agorafobi panik atak farkı'],
+      enKey: 'agoraphobia',
+      seoEn: ['agoraphobia symptoms', 'fear of leaving home', 'agoraphobia treatment']
+    },
+    {
+      key: 'postpartum',
+      trSlug: 'dogum-sonrasi',
+      enSlug: 'postpartum',
+      trTitle: 'Doğum Sonrası Depresyon',
+      enKey: 'postpartum',
+      seoTr: ['doğum sonrası depresyon', 'lohusa depresyonu', 'postpartum depresyon belirtileri', 'emzirme ve depresyon'],
+      seoEn: ['postpartum depression', 'postnatal depression', 'PPD symptoms', 'breastfeeding and depression']
+    },
+    {
+      key: 'pmdd',
+      trSlug: 'pmdb',
+      enSlug: 'pmdd',
+      trTitle: 'Premenstrüel Disforik Bozukluk (PMDB)',
+      enKey: 'pmdd',
+      seoTr: ['PMDD', 'PMDB', 'PMS', 'adet öncesi depresyon', 'adet öncesi sinirlilik', 'PMS PMDD farkı'],
+      seoEn: ['PMDD symptoms', 'PMS vs PMDD', 'premenstrual depression', 'PMDD treatment']
+    },
+    {
+      key: 'dissociative',
+      trSlug: 'dissosiyatif',
+      enSlug: 'dissociative',
+      trTitle: 'Dissosiyatif Bozukluklar',
+      enKey: 'dissociative',
+      seoTr: ['dissosiyasyon nedir', 'kendime yabancılaşıyorum', 'depersonalizasyon', 'derealizasyon', 'dissosiyatif amnezi'],
+      seoEn: ['dissociation symptoms', 'depersonalisation', 'derealisation', 'dissociative disorders']
+    },
+    {
+      key: 'bdd',
+      trSlug: 'beden-dismorfik',
+      enSlug: 'bdd',
+      trTitle: 'Beden Dismorfik Bozukluğu',
+      enKey: 'bdd',
+      seoTr: ['beden dismorfik bozukluğu', 'beden algısı bozukluğu', 'dismorfofobi', 'görünüş takıntısı'],
+      seoEn: ['body dysmorphic disorder', 'BDD symptoms', 'appearance obsession', 'dysmorphophobia']
+    },
+    {
+      key: 'trichotillomania',
+      trSlug: 'trikotillomani',
+      enSlug: 'trichotillomania',
+      trTitle: 'Trikotillomani (Saç Yolma Bozukluğu)',
+      enKey: 'trichotillomania',
+      seoTr: ['saç yolma hastalığı', 'trikotillomani nedir', 'kaş yolma', 'kirpik yolma'],
+      seoEn: ['trichotillomania', 'hair pulling disorder', 'eyebrow pulling', 'habit reversal training']
+    },
+    {
+      key: 'dementia',
+      trSlug: 'demans',
+      enSlug: 'dementia',
+      trTitle: 'Demans',
+      enKey: 'dementia',
+      seoTr: ['demans nedir', 'Alzheimer belirtileri', 'unutkanlık', 'demans Alzheimer farkı', 'erken demans'],
+      seoEn: ['dementia symptoms', 'Alzheimer’s disease', 'dementia vs Alzheimer’s', 'cognitive decline']
+    },
+    {
+      key: 'autism',
+      trSlug: 'otizm',
+      enSlug: 'autism',
+      trTitle: 'Otizm Spektrum Bozukluğu',
+      enKey: 'autism',
+      seoTr: ['otizm belirtileri', 'otizm nedir', 'yetişkin otizm', 'erken otizm belirtileri', 'otizm DEHB farkı'],
+      seoEn: ['autism symptoms', 'adult autism', 'autism in women', 'autism assessment', 'autism spectrum disorder']
+    },
+    {
+      key: 'childhood_adhd',
+      trSlug: 'cocuk-dehb',
+      enSlug: 'childhood-adhd',
+      trTitle: 'Çocuklarda DEHB',
+      enKey: 'childhood_adhd',
+      seoTr: ['çocuklarda DEHB', 'dikkat eksikliği belirtileri', 'hiperaktivite', 'çocuk DEHB tedavisi'],
+      seoEn: ['ADHD in children', 'childhood ADHD symptoms', 'hyperactivity', 'pediatric ADHD']
+    },
+    {
+      key: 'tourette_tic',
+      trSlug: 'tourette-tik',
+      enSlug: 'tourette-tic',
+      trTitle: 'Tourette Sendromu ve Tik Bozuklukları',
+      enKey: 'tourette_tic',
+      seoTr: ['Tourette sendromu', 'tik bozukluğu', 'çocuklarda tik', 'göz kırpma tiki', 'istemsiz hareketler'],
+      seoEn: ['Tourette syndrome', 'motor tics', 'vocal tics', 'tic disorders', 'CBIT']
+    },
+    {
+      key: 'excoriation',
+      trSlug: 'deri-yolma',
+      enSlug: 'excoriation',
+      trTitle: 'Deri Yolma Bozukluğu',
+      enKey: 'excoriation',
+      seoTr: ['deri yolma hastalığı', 'dermatillomani', 'ekskoriyasyon', 'sürekli cilt yolma'],
+      seoEn: ['skin picking disorder', 'dermatillomania', 'excoriation disorder']
+    },
+    {
+      key: 'binge_eating',
+      trSlug: 'tikinircasina-yeme',
+      enSlug: 'binge-eating',
+      trTitle: 'Tıkınırcasına Yeme Bozukluğu',
+      enKey: 'binge_eating',
+      seoTr: ['tıkınırcasına yeme', 'binge eating', 'yeme atakları', 'yeme kontrolü kaybı'],
+      seoEn: ['binge eating disorder', 'BED symptoms', 'loss of control eating', 'binge eating vs bulimia']
+    },
+    {
+      key: 'postpartum_psychosis',
+      trSlug: 'postpartum-psikoz',
+      enSlug: 'postpartum-psychosis',
+      trTitle: 'Postpartum Psikoz',
+      enKey: 'postpartum_psychosis',
+      seoTr: ['postpartum psikoz', 'lohusa psikozu', 'doğum sonrası psikoz', 'postpartum depresyon psikoz farkı'],
+      seoEn: ['postpartum psychosis', 'postnatal psychosis', 'postpartum mania', 'psychiatric emergency']
+    }
+  ];
+
+  for (const draft of draftPatientGuidesMeta) {
+    const enGuide = ENGLISH_DISORDER_GUIDES[draft.enKey];
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `patient-draft-tr-${draft.trSlug}`,
+          category: 'PATIENT_FAMILY_EDUCATION',
+          language: 'tr',
+          audience: 'public',
+          searchIntent: 'patient_education',
+          indexingStatus: 'noindex_reference',
+          canonicalUrl: `${primaryDomain}/bireysel/hastalik/${draft.trSlug}`,
+          primaryKeyword: draft.seoTr[0] || draft.trTitle,
+          secondaryKeywords: draft.seoTr,
+          synonyms: [draft.trTitle, enGuide?.name, ...draft.seoEn.slice(0, 2)],
+          relatedEntities: [draft.key]
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `patient-draft-en-${draft.enSlug}`,
+          category: 'PATIENT_FAMILY_EDUCATION',
+          language: 'en',
+          audience: 'public',
+          searchIntent: 'patient_education',
+          indexingStatus: 'noindex_reference',
+          canonicalUrl: `${primaryDomain}/en/everyone/condition/${draft.enSlug}`,
+          primaryKeyword: draft.seoEn[0] || enGuide?.name || draft.enSlug,
+          secondaryKeywords: draft.seoEn,
+          synonyms: [draft.trTitle, ...draft.seoTr.slice(0, 2)],
+          naturalLanguageQuestions: (enGuide?.faqs || []).map(f => f.q),
+          relatedEntities: [draft.key]
+        },
+        stats
+      )
+    );
+    searchIndexTr.push({
+      id: `cond-${draft.trSlug}`,
+      cat: 'disorders',
+      catLabel: 'Hasta Rehberi · Taslak',
+      title: draft.trTitle,
+      sub: enGuide?.warmIntro?.slice(0, 95) || 'Editöryal taslak hasta ve aile rehberi',
+      badge: 'Taslak',
+      portal: 'patient',
+      targetId: draft.trSlug,
+      terms: buildCompactTerms([draft.trTitle, ...draft.seoTr, enGuide?.name])
+    });
+    searchIndexEn.push({
+      id: `cond-${draft.enSlug}`,
+      cat: 'disorders',
+      catLabel: 'Patient Guide · Draft',
+      title: enGuide?.name || draft.enSlug,
+      sub: (enGuide?.warmIntro || '').slice(0, 95),
+      badge: 'Draft',
+      portal: 'patient',
+      targetId: draft.enSlug,
+      terms: buildCompactTerms([enGuide?.name, ...draft.seoEn, draft.trTitle])
+    });
+    if (DRAFT_PATIENT_CONDITION_KEYS.has(draft.key)) {
       contentGaps.push({
-        id: draftTopic,
+        id: draft.key,
         category: 'PATIENT_FAMILY_EDUCATION',
         gapType: 'draft_condition_guide',
         status: 'excluded_noindex',
-        note: `Patient condition guide "${draftTopic}" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication.`
+        note: `Patient condition guide "${draft.key}" is populated as an editorial draft (noindex, follow) pending clinical review sign-off.`
       });
     }
   }

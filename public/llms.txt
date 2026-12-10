@@ -7,7 +7,7 @@
 - Brand: TRPsikiyatri (TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Canonical Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 1090 approved indexable routes (545 TR + 545 EN)
+- Languages: Turkish (default: /) and English (/en) across 1092 approved indexable routes (546 TR + 546 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -37,7 +37,8 @@
 - [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar)
 - [Valide Aktif Klinik Ölçekler (7)](https://psikiyatri.io/klinik/olcekler)
 - [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil)
-- [Özel Klinik Alanlar (8)](https://psikiyatri.io/klinik/ozel-alanlar)
+- [Özel Klinik Alanlar (9)](https://psikiyatri.io/klinik/ozel-alanlar)
+- [Çocuk ve Ergen Psikiyatrisi Merkezi](https://psikiyatri.io/cocuk-ergen-psikiyatrisi)
 - [Klinik Kaynaklar Merkezi](https://psikiyatri.io/kaynaklar)
 - [Araştırmalar & Bilimsel Yenilikler Merkezi (25 Çalışma)](https://psikiyatri.io/arastirmalar)
 - [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel)
@@ -59,7 +60,8 @@
 - [Clinical Calculators (QTc, CrCl, CYP450)](https://psikiyatri.io/en/clinical/calculators)
 - [Validated Active Clinical Scales (7)](https://psikiyatri.io/en/clinical/scales)
 - [Emergency Psychiatry Protocols (6)](https://psikiyatri.io/en/clinical/emergency)
-- [Special Populations & CLP (8)](https://psikiyatri.io/en/clinical/special-areas)
+- [Special Populations & CLP (9)](https://psikiyatri.io/en/clinical/special-areas)
+- [Child & Adolescent Psychiatry Center](https://psikiyatri.io/en/child-adolescent-psychiatry)
 - [Clinical Resources Center](https://psikiyatri.io/en/resources)
 - [Research & Scientific Innovation Hub (25 Entries)](https://psikiyatri.io/en/research)
 - [Experimental 3D Neurobiology Lab (10)](https://psikiyatri.io/en/experimental)

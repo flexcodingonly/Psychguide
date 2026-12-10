@@ -383,6 +383,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
       ];
 
   const homeHref = getRoutePath('home', undefined, undefined, lang);
+  const childPsychiatryHref = getRoutePath('child_psychiatry', undefined, undefined, lang);
   const resourcesHref = getRoutePath('resources', undefined, undefined, lang);
   const expHref = getRoutePath('experimental', undefined, undefined, lang);
   const aboutHref = getRoutePath('about', undefined, undefined, lang);
@@ -593,6 +594,27 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               </div>
             )}
           </div>
+
+          {/* 3b. Child & Adolescent Psychiatry */}
+          <a
+            href={childPsychiatryHref}
+            onClick={(e) => {
+              e.preventDefault();
+              setOpenDropdown(null);
+              onNavigatePortal('child_psychiatry');
+            }}
+            aria-current={userMode === 'child_psychiatry' ? 'page' : undefined}
+            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+              userMode === 'child_psychiatry'
+                ? 'text-[#0F1C2E] font-semibold'
+                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
+            }`}
+          >
+            <span>{ui.nav.childPsychiatry}</span>
+            {userMode === 'child_psychiatry' && (
+              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+            )}
+          </a>
 
           {/* 4. Resources / Kaynaklar */}
           <a
@@ -890,6 +912,27 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               <span>{ui.nav.resources}</span>
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              onNavigatePortal('child_psychiatry');
+            }}
+            className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between gap-2 border cursor-pointer transition-colors ${
+              userMode === 'child_psychiatry'
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7]'
+            }`}
+          >
+            <span className="inline-flex items-center gap-2">
+              <Heart className="w-4 h-4" />
+              <span>{ui.nav.childPsychiatryFull}</span>
+            </span>
+            <span className="text-[11px] opacity-80">
+              {isEn ? 'Parents & Clinicians' : 'Ebeveyn & Hekim'}
+            </span>
+          </button>
 
           {/* Academic Hub (Consolidated Scientific Portal) */}
           <div className="space-y-1.5">

@@ -131,7 +131,21 @@ export const PATIENT_CONDITION_TR_TO_EN: Record<string, string> = {
   demans: 'dementia',
   dementia: 'dementia',
   otizm: 'autism',
-  autism: 'autism'
+  autism: 'autism',
+  'cocuk-dehb': 'childhood-adhd',
+  'childhood-adhd': 'childhood-adhd',
+  childhood_adhd: 'childhood-adhd',
+  'tourette-tik': 'tourette-tic',
+  'tourette-tic': 'tourette-tic',
+  tourette_tic: 'tourette-tic',
+  'deri-yolma': 'excoriation',
+  excoriation: 'excoriation',
+  'tikinircasina-yeme': 'binge-eating',
+  'binge-eating': 'binge-eating',
+  binge_eating: 'binge-eating',
+  'postpartum-psikoz': 'postpartum-psychosis',
+  'postpartum-psychosis': 'postpartum-psychosis',
+  postpartum_psychosis: 'postpartum-psychosis'
 };
 
 export const PATIENT_CONDITION_EN_TO_TR: Record<string, string> = {
@@ -162,7 +176,16 @@ export const PATIENT_CONDITION_EN_TO_TR: Record<string, string> = {
   bdd: 'beden-dismorfik',
   trichotillomania: 'trikotillomani',
   dementia: 'demans',
-  autism: 'otizm'
+  autism: 'otizm',
+  'childhood-adhd': 'cocuk-dehb',
+  childhood_adhd: 'cocuk-dehb',
+  'tourette-tic': 'tourette-tik',
+  tourette_tic: 'tourette-tik',
+  excoriation: 'deri-yolma',
+  'binge-eating': 'tikinircasina-yeme',
+  binge_eating: 'tikinircasina-yeme',
+  'postpartum-psychosis': 'postpartum-psikoz',
+  postpartum_psychosis: 'postpartum-psikoz'
 };
 
 export function getLocalizedPatientConditionSlug(rawTarget: string, lang: AppLanguage): string {
@@ -196,9 +219,14 @@ const DISORDER_TARGET_LABELS_EN: Record<string, string> = {
   pmdd: 'PMDD Guide',
   dissociative: 'Dissociative Disorders Guide',
   bdd: 'Body Dysmorphic Disorder Guide',
-  trichotillomania: 'Hair-Pulling & Skin-Picking Guide',
+  trichotillomania: 'Trichotillomania (Hair-Pulling Disorder) Guide',
   dementia: 'Dementia & Neurocognitive Guide',
-  autism: 'Autism Spectrum Guide'
+  autism: 'Autism Spectrum Guide',
+  childhood_adhd: 'Childhood ADHD Guide',
+  tourette_tic: 'Tourette & Tic Disorders Guide',
+  excoriation: 'Excoriation (Skin-Picking) Disorder Guide',
+  binge_eating: 'Binge Eating Disorder Guide',
+  postpartum_psychosis: 'Postpartum Psychosis Guide'
 };
 
 interface EnSymptomOverride {

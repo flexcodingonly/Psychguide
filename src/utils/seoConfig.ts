@@ -90,7 +90,21 @@ export const DRAFT_PATIENT_CONDITION_KEYS = new Set<string>([
   'dementia',
   'demans',
   'autism',
-  'otizm'
+  'otizm',
+  'childhood_adhd',
+  'childhood-adhd',
+  'cocuk-dehb',
+  'tourette_tic',
+  'tourette-tic',
+  'tourette-tik',
+  'excoriation',
+  'deri-yolma',
+  'binge_eating',
+  'binge-eating',
+  'tikinircasina-yeme',
+  'postpartum_psychosis',
+  'postpartum-psychosis',
+  'postpartum-psikoz'
 ]);
 
 export interface RouteState {
@@ -476,6 +490,11 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'child_psychiatry') {
+    crumbs.push({ name: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi', url: canonicalUrl });
+    return crumbs;
+  }
+
   crumbs.push({ name: pageLabel, url: canonicalUrl });
   return crumbs;
 }
@@ -642,6 +661,10 @@ export function getRoutePath(
 
   if (portal === 'legal') {
     return isEn ? '/en/terms' : '/kullanim-kosullari';
+  }
+
+  if (portal === 'child_psychiatry') {
+    return isEn ? '/en/child-adolescent-psychiatry' : '/cocuk-ergen-psikiyatrisi';
   }
 
   if (portal === 'patient') {
@@ -822,6 +845,15 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   ) {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'legal', lang };
+  }
+
+  if (
+    first === 'cocuk-ergen-psikiyatrisi' ||
+    first === 'child-adolescent-psychiatry' ||
+    first === 'child-psychiatry'
+  ) {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'child_psychiatry', lang };
   }
 
   // 1. Bireysel / Everyone / Patient Portal
@@ -1123,6 +1155,25 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     );
   }
 
+  if (route.portal === 'child_psychiatry') {
+    return finalize(
+      'Çocuk ve Ergen Psikiyatrisi | Ebeveyn ve Hekim Rehberi | TRPsikiyatri',
+      'Çocukluk ve ergenlik dönemindeki ruhsal, davranışsal ve nörogelişimsel güçlüklerin değerlendirilmesine yönelik bilimsel bilgi merkezi: DEHB, otizm, tik bozuklukları ve yaşa göre gelişim.',
+      'website',
+      'Çocuk & Ergen Psikiyatrisi',
+      [],
+      undefined,
+      [
+        'https://www.nice.org.uk/guidance/ng87',
+        'https://www.nice.org.uk/guidance/cg128',
+        'https://www.nice.org.uk/guidance/cg170',
+        'https://www.nice.org.uk/guidance/cg158',
+        'https://www.nice.org.uk/guidance/ng134',
+        'https://www.nice.org.uk/guidance/ng225'
+      ]
+    );
+  }
+
   if (route.portal === 'experimental') {
     const expTitles: Record<string, { title: string; desc: string; label: string }> = {
       'ilac-etkilesimi': {
@@ -1400,14 +1451,14 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         desc: 'Uykuya dalma ve sürdürme güçlüğü, uyku hijyeni, BDT-İ (CBT-I) ve tıbbi ayırıcı tanı hakkında bilimsel rehber.'
       },
       bedensellestirme: {
-        name: 'Hastalık Kaygısı ve Bedenselleştirme',
-        title: 'Hastalık Kaygısı ve Bedenselleştirme (Somatizasyon) Nedir? | TRPsikiyatri',
-        desc: 'Normal tıbbi tetkiklere rağmen süren bedensel şikayetler ve sağlık anksiyetesi: nedenleri ve bilimsel yaklaşım.'
+        name: 'Somatik Belirti ve Hastalık Kaygısı Bozuklukları',
+        title: 'Somatik Belirti ve Hastalık Kaygısı Bozuklukları Nedir? | TRPsikiyatri',
+        desc: 'Somatik belirti bozukluğu ile hastalık kaygısı bozukluğu arasındaki farklar, yeni tıbbi belirtilerin değerlendirilmesi ve bilimsel yaklaşım.'
       },
       somatization: {
-        name: 'Hastalık Kaygısı ve Bedenselleştirme',
-        title: 'Hastalık Kaygısı ve Bedenselleştirme (Somatizasyon) Nedir? | TRPsikiyatri',
-        desc: 'Normal tıbbi tetkiklere rağmen süren bedensel şikayetler ve sağlık anksiyetesi: nedenleri ve bilimsel yaklaşım.'
+        name: 'Somatik Belirti ve Hastalık Kaygısı Bozuklukları',
+        title: 'Somatik Belirti ve Hastalık Kaygısı Bozuklukları Nedir? | TRPsikiyatri',
+        desc: 'Somatik belirti bozukluğu ile hastalık kaygısı bozukluğu arasındaki farklar, yeni tıbbi belirtilerin değerlendirilmesi ve bilimsel yaklaşım.'
       },
       sizofreni: {
         name: 'Şizofreni ve Psikotik Bozukluklar',
@@ -1435,14 +1486,14 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         desc: 'Anoreksiya nervoza, bulimiya nervoza ve tıkınırcasına yeme bozukluğu: tıbbi riskler, belirtiler ve multidisipliner tedavi.'
       },
       tukenmislik: {
-        name: 'Tükenmişlik Sendromu (Burnout)',
-        title: 'Tükenmişlik Sendromu (Burnout) Nedir, Depresyondan Farkı | TRPsikiyatri',
-        desc: 'Kronik iş stresi kaynaklı duygusal tükenme, duyarsızlaşma ve depresyonla ayırıcı tanısı hakkında bilimsel rehber.'
+        name: 'Tükenmişlik (Burnout) — ICD-11 Mesleki Fenomen',
+        title: 'Tükenmişlik (Burnout) Nedir? ICD-11 Mesleki Fenomen & Ayırıcı Tanı | TRPsikiyatri',
+        desc: 'ICD-11’de kronik iş yeri stresiyle ilişkili mesleki fenomen olarak tanımlanan tükenmişlik ile depresyon ve anksiyete ayırıcı tanısı.'
       },
       burnout: {
-        name: 'Tükenmişlik Sendromu (Burnout)',
-        title: 'Tükenmişlik Sendromu (Burnout) Nedir, Depresyondan Farkı | TRPsikiyatri',
-        desc: 'Kronik iş stresi kaynaklı duygusal tükenme, duyarsızlaşma ve depresyonla ayırıcı tanısı hakkında bilimsel rehber.'
+        name: 'Tükenmişlik (Burnout) — ICD-11 Mesleki Fenomen',
+        title: 'Tükenmişlik (Burnout) Nedir? ICD-11 Mesleki Fenomen & Ayırıcı Tanı | TRPsikiyatri',
+        desc: 'ICD-11’de kronik iş yeri stresiyle ilişkili mesleki fenomen olarak tanımlanan tükenmişlik ile depresyon ve anksiyete ayırıcı tanısı.'
       },
       bagimlilik: {
         name: 'Alkol ve Madde Bağımlılığı',
@@ -1455,14 +1506,14 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         desc: 'Bağımlılık nörobiyolojisi, yoksunluk güvenliği, tıbbi tedavi seçenekleri ve Türkiye ücretsiz destek kaynakları.'
       },
       yas: {
-        name: 'Uzamış ve Komplike Yas',
-        title: 'Yas Süreci ve Uzamış Yas Bozukluğu Nedir? | TRPsikiyatri',
-        desc: 'Sağlıklı yas ile uzamış yas bozukluğu ve depresyon arasındaki farklar, destekleyici yaklaşımlar ve klinik yardım zamanı.'
+        name: 'Uzamış Yas Bozukluğu ve Yas Süreci',
+        title: 'Yas Süreci ve Uzamış Yas Bozukluğu (DSM-5-TR / ICD-11) Nedir? | TRPsikiyatri',
+        desc: 'Normal yas ile uzamış yas bozukluğu arasındaki farklar, DSM-5-TR/ICD-11 zaman çerçeveleri ve yas odaklı psikoterapi yaklaşımları.'
       },
       grief: {
-        name: 'Uzamış ve Komplike Yas',
-        title: 'Yas Süreci ve Uzamış Yas Bozukluğu Nedir? | TRPsikiyatri',
-        desc: 'Sağlıklı yas ile uzamış yas bozukluğu ve depresyon arasındaki farklar, destekleyici yaklaşımlar ve klinik yardım zamanı.'
+        name: 'Uzamış Yas Bozukluğu ve Yas Süreci',
+        title: 'Yas Süreci ve Uzamış Yas Bozukluğu (DSM-5-TR / ICD-11) Nedir? | TRPsikiyatri',
+        desc: 'Normal yas ile uzamış yas bozukluğu arasındaki farklar, DSM-5-TR/ICD-11 zaman çerçeveleri ve yas odaklı psikoterapi yaklaşımları.'
       }
     };
 
@@ -1474,12 +1525,128 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
 
     if (DRAFT_PATIENT_CONDITION_KEYS.has(key)) {
+      const trDraftMeta: Record<string, { name: string; title: string; desc: string }> = {
+        borderline: {
+          name: 'Borderline Kişilik Bozukluğu',
+          title: 'Borderline Kişilik Bozukluğu Nedir? | TRPsikiyatri',
+          desc: 'Borderline kişilik bozukluğu, duyguların düzenlenmesi, kendilik algısı ve kişilerarası ilişkilerde süreğen güçlüklerle karakterize bir ruhsal bozukluktur. Uygun psikoterapiyle belirtiler ve işlevsellik önemli ölçüde düzelebilir.'
+        },
+        specific_phobia: {
+          name: 'Özgül Fobi',
+          title: 'Özgül Fobi Nedir? | TRPsikiyatri',
+          desc: 'Özgül fobi, belirli bir nesne veya durum karşısında gerçek tehlikeyle orantısız korku yaşanmasıdır. Hayvanlar, yükseklik, uçak yolculuğu, enjeksiyonlar ve kapalı alanlar sık görülen örneklerdir.'
+        },
+        agoraphobia: {
+          name: 'Agorafobi',
+          title: 'Agorafobi Nedir? | TRPsikiyatri',
+          desc: 'Agorafobi, kaçmanın zor olacağı veya ihtiyaç duyulduğunda yardım alınamayacağı düşünülen ortamlara yönelik yoğun korkudur.'
+        },
+        postpartum: {
+          name: 'Doğum Sonrası Depresyon',
+          title: 'Doğum Sonrası Depresyon Nedir? | TRPsikiyatri',
+          desc: 'Doğum sonrası depresyon, doğumdan sonraki dönemde gelişebilen ve kişinin duygudurumunu, günlük işlevlerini ve yaşam kalitesini etkileyen depresif bir tablodur.'
+        },
+        pmdd: {
+          name: 'Premenstrüel Disforik Bozukluk (PMDB)',
+          title: 'Premenstrüel Disforik Bozukluk (PMDB) Nedir? | TRPsikiyatri',
+          desc: 'PMDB, adet döngüsünün adet öncesi döneminde belirgin duygusal ve fiziksel belirtiler oluşturan, günlük yaşamı ve ilişkileri etkileyebilen bir bozukluktur.'
+        },
+        dissociative: {
+          name: 'Dissosiyatif Bozukluklar',
+          title: 'Dissosiyatif Bozukluklar Nedir? | TRPsikiyatri',
+          desc: 'Dissosiyasyon; bilinç, bellek, kimlik, algı ve kendilik deneyimi arasındaki bütünleşmenin geçici veya süreğen biçimde bozulmasıdır.'
+        },
+        bdd: {
+          name: 'Beden Dismorfik Bozukluğu',
+          title: 'Beden Dismorfik Bozukluğu Nedir? | TRPsikiyatri',
+          desc: 'Beden dismorfik bozukluğu, başkaları tarafından fark edilmeyen veya hafif görülen fiziksel özelliklerle yoğun ve sıkıntı verici biçimde uğraşılmasıdır.'
+        },
+        trichotillomania: {
+          name: 'Trikotillomani (Saç Yolma Bozukluğu)',
+          title: 'Trikotillomani (Saç Yolma Bozukluğu) Nedir? | TRPsikiyatri',
+          desc: 'Trikotillomani, saçların veya vücuttaki diğer kılların tekrarlayıcı biçimde yolunması ve bu davranışı durdurmakta güçlük yaşanmasıdır.'
+        },
+        dementia: {
+          name: 'Demans',
+          title: 'Demans Nedir? | TRPsikiyatri',
+          desc: 'Demans, bilişsel işlevlerde önceki düzeye göre gelişen ve bağımsız günlük yaşamı etkileyen gerilemeyi tanımlayan bir klinik sendromdur.'
+        },
+        autism: {
+          name: 'Otizm Spektrum Bozukluğu',
+          title: 'Otizm Spektrum Bozukluğu Nedir? | TRPsikiyatri',
+          desc: 'Otizm, sosyal iletişim ve etkileşim özellikleriyle, sınırlı veya tekrarlayıcı davranış ve ilgi örüntüleriyle karakterize nörogelişimsel bir durumdur.'
+        },
+        childhood_adhd: {
+          name: 'Çocuklarda DEHB',
+          title: 'Çocuklarda DEHB Nedir? | TRPsikiyatri',
+          desc: 'Dikkat eksikliği ve hiperaktivite bozukluğu, gelişim düzeyiyle uyumsuz dikkat, hareketlilik veya dürtü kontrolü güçlükleriyle karakterize nörogelişimsel bir bozukluktur.'
+        },
+        tourette_tic: {
+          name: 'Tourette Sendromu ve Tik Bozuklukları',
+          title: 'Tourette Sendromu ve Tik Bozuklukları | TRPsikiyatri',
+          desc: 'Tikler, ani, tekrarlayıcı motor hareketler veya seslerdir. Tourette sendromunda çocukluk döneminde başlayan motor ve vokal tiklerin bir yıldan uzun süreli öyküsü bulunur.'
+        },
+        excoriation: {
+          name: 'Deri Yolma Bozukluğu',
+          title: 'Deri Yolma Bozukluğu Nedir? | TRPsikiyatri',
+          desc: 'Ekskoriyasyon bozukluğu, kişinin cildini tekrarlayıcı biçimde yolması sonucunda lezyonların oluşması ve davranışı kontrol etmekte zorlanmasıdır.'
+        },
+        binge_eating: {
+          name: 'Tıkınırcasına Yeme Bozukluğu',
+          title: 'Tıkınırcasına Yeme Bozukluğu Nedir? | TRPsikiyatri',
+          desc: 'Tıkınırcasına yeme bozukluğu, tekrarlayan aşırı yeme atakları sırasında kontrol kaybı yaşanması ve bunun belirgin sıkıntıya neden olmasıyla karakterizedir.'
+        },
+        postpartum_psychosis: {
+          name: 'Postpartum Psikoz',
+          title: 'Postpartum Psikoz Nedir? | TRPsikiyatri',
+          desc: 'Postpartum psikoz, doğum sonrasında çoğunlukla ilk haftalarda ortaya çıkan ağır bir psikiyatrik acildir. Hızlı değerlendirme ve tedavi gerektirir.'
+        }
+      };
+      const draftAliasToCanonical: Record<string, string> = {
+        borderline: 'borderline',
+        'sinir-kisilik': 'borderline',
+        specific_phobia: 'specific_phobia',
+        'specific-phobia': 'specific_phobia',
+        'ozgul-fobi': 'specific_phobia',
+        agoraphobia: 'agoraphobia',
+        agorafobi: 'agoraphobia',
+        postpartum: 'postpartum',
+        'dogum-sonrasi': 'postpartum',
+        pmdd: 'pmdd',
+        pmdb: 'pmdd',
+        dissociative: 'dissociative',
+        dissosiyatif: 'dissociative',
+        bdd: 'bdd',
+        'beden-dismorfik': 'bdd',
+        trichotillomania: 'trichotillomania',
+        trikotillomani: 'trichotillomania',
+        dementia: 'dementia',
+        demans: 'dementia',
+        autism: 'autism',
+        otizm: 'autism',
+        childhood_adhd: 'childhood_adhd',
+        'childhood-adhd': 'childhood_adhd',
+        'cocuk-dehb': 'childhood_adhd',
+        tourette_tic: 'tourette_tic',
+        'tourette-tic': 'tourette_tic',
+        'tourette-tik': 'tourette_tic',
+        excoriation: 'excoriation',
+        'deri-yolma': 'excoriation',
+        binge_eating: 'binge_eating',
+        'binge-eating': 'binge_eating',
+        'tikinircasina-yeme': 'binge_eating',
+        postpartum_psychosis: 'postpartum_psychosis',
+        'postpartum-psychosis': 'postpartum_psychosis',
+        'postpartum-psikoz': 'postpartum_psychosis'
+      };
+      const canonicalDraft = draftAliasToCanonical[key];
+      const meta = canonicalDraft ? trDraftMeta[canonicalDraft] : undefined;
       return finalize(
-        `${route.targetId} — Taslak Hasta Rehberi | TRPsikiyatri`,
-        'Bu hasta ve aile bilgilendirme sayfası editöryal hazırlık aşamasındadır.',
+        meta?.title || `${route.targetId} — Taslak Hasta Rehberi | TRPsikiyatri`,
+        meta?.desc || 'Bu hasta ve aile bilgilendirme sayfası editöryal hazırlık aşamasındadır.',
         'article',
-        route.targetId,
-        [],
+        meta?.name || route.targetId,
+        meta ? [{ '@type': 'MedicalCondition', name: meta.name, description: meta.desc }] : [],
         true
       );
     }
@@ -1806,6 +1973,25 @@ function getEnglishSeoMetadata(
     );
   }
 
+  if (route.portal === 'child_psychiatry') {
+    return finalize(
+      'Child & Adolescent Psychiatry | Parents & Clinicians Center | TRPsikiyatri',
+      'A scientific educational center covering mental health, behavioural and neurodevelopmental difficulties during childhood and adolescence, with age-band parent guides and pediatric clinical references.',
+      'website',
+      'Child & Adolescent Psychiatry',
+      [],
+      undefined,
+      [
+        'https://www.nice.org.uk/guidance/ng87',
+        'https://www.nice.org.uk/guidance/cg128',
+        'https://www.nice.org.uk/guidance/cg170',
+        'https://www.nice.org.uk/guidance/cg158',
+        'https://www.nice.org.uk/guidance/ng134',
+        'https://www.nice.org.uk/guidance/ng225'
+      ]
+    );
+  }
+
   if (route.portal === 'experimental') {
     const enSlug = getExperimentalSlug(route.targetId, 'en');
     const exp = enSlug ? EN_EXP_BY_EN_SLUG[enSlug] : undefined;
@@ -1927,17 +2113,6 @@ function getEnglishSeoMetadata(
     }
 
     const cleanKey = route.targetId.toLowerCase();
-    if (DRAFT_PATIENT_CONDITION_KEYS.has(cleanKey)) {
-      return finalize(
-        `${route.targetId} — Draft Patient Guide | TRPsikiyatri`,
-        'This patient educational overview is currently in editorial preparation.',
-        'article',
-        route.targetId,
-        [],
-        true
-      );
-    }
-
     const aliasToPatientKey: Record<string, keyof typeof ENGLISH_DISORDER_GUIDES> = {
       depression: 'depression',
       depresyon: 'depression',
@@ -1973,10 +2148,57 @@ function getEnglishSeoMetadata(
       addiction: 'addiction',
       bagimlilik: 'addiction',
       grief: 'grief',
-      yas: 'grief'
+      yas: 'grief',
+      borderline: 'borderline',
+      'sinir-kisilik': 'borderline',
+      specific_phobia: 'specific_phobia',
+      'specific-phobia': 'specific_phobia',
+      'ozgul-fobi': 'specific_phobia',
+      agoraphobia: 'agoraphobia',
+      agorafobi: 'agoraphobia',
+      postpartum: 'postpartum',
+      'dogum-sonrasi': 'postpartum',
+      pmdd: 'pmdd',
+      pmdb: 'pmdd',
+      dissociative: 'dissociative',
+      dissosiyatif: 'dissociative',
+      bdd: 'bdd',
+      'beden-dismorfik': 'bdd',
+      trichotillomania: 'trichotillomania',
+      trikotillomani: 'trichotillomania',
+      dementia: 'dementia',
+      demans: 'dementia',
+      autism: 'autism',
+      otizm: 'autism',
+      childhood_adhd: 'childhood_adhd',
+      'childhood-adhd': 'childhood_adhd',
+      'cocuk-dehb': 'childhood_adhd',
+      tourette_tic: 'tourette_tic',
+      'tourette-tic': 'tourette_tic',
+      'tourette-tik': 'tourette_tic',
+      excoriation: 'excoriation',
+      'deri-yolma': 'excoriation',
+      binge_eating: 'binge_eating',
+      'binge-eating': 'binge_eating',
+      'tikinircasina-yeme': 'binge_eating',
+      postpartum_psychosis: 'postpartum_psychosis',
+      'postpartum-psychosis': 'postpartum_psychosis',
+      'postpartum-psikoz': 'postpartum_psychosis'
     };
 
     const patientKey = aliasToPatientKey[cleanKey];
+    if (DRAFT_PATIENT_CONDITION_KEYS.has(cleanKey)) {
+      const draftGuide = patientKey ? ENGLISH_DISORDER_GUIDES[patientKey] : undefined;
+      return finalize(
+        draftGuide ? `${draftGuide.seoHeading} | TRPsikiyatri` : `${route.targetId} — Draft Patient Guide | TRPsikiyatri`,
+        draftGuide?.warmIntro ? draftGuide.warmIntro.slice(0, 165) : 'This patient educational overview is currently in editorial preparation.',
+        'article',
+        draftGuide?.name || route.targetId,
+        draftGuide ? [{ '@type': 'MedicalCondition', name: draftGuide.name, description: draftGuide.warmIntro }] : [],
+        true
+      );
+    }
+
     if (patientKey && ENGLISH_DISORDER_GUIDES[patientKey]) {
       const g = ENGLISH_DISORDER_GUIDES[patientKey];
       const extraNodes: Array<Record<string, unknown>> = [

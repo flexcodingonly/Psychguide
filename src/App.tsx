@@ -14,6 +14,9 @@ import { AppLanguage, NavSection, UserPortalMode } from './types';
 const PatientGuideView = React.lazy(() =>
   import('./components/PatientGuideView').then((m) => ({ default: m.PatientGuideView }))
 );
+const ChildPsychiatryView = React.lazy(() =>
+  import('./components/ChildPsychiatryView').then((m) => ({ default: m.ChildPsychiatryView }))
+);
 const PsychodynamicsView = React.lazy(() =>
   import('./components/PsychodynamicsView').then((m) => ({ default: m.PsychodynamicsView }))
 );
@@ -423,6 +426,20 @@ export default function App() {
         category: 'portal',
         portal: 'patient'
       });
+    } else if (userMode === 'child_psychiatry') {
+      const routeState: RouteState = { portal: 'child_psychiatry', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: 'child-psychiatry-portal',
+        title: lang === 'en' ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi',
+        subtitle:
+          lang === 'en'
+            ? 'Parent Education & Developmental Clinical Directory'
+            : 'Ebeveyn Eğitimi & Gelişimsel Klinik Rehber',
+        category: 'portal',
+        portal: 'child_psychiatry'
+      });
     } else if (userMode === 'psychodynamic') {
       const routeState: RouteState = {
         portal: 'psychodynamic',
@@ -707,6 +724,39 @@ export default function App() {
             </div>
           )}
 
+          {userMode === 'child_psychiatry' && (
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+              <ErrorBoundary
+                resetKey={`child-psychiatry-${lang}`}
+                lang={lang}
+                compact
+                onReturnHome={() => handleNavigatePortal('home')}
+              >
+                <Suspense
+                  fallback={
+                    <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                      <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#566A77]">
+                        {lang === 'en' ? 'CHILD & ADOLESCENT PSYCHIATRY' : 'ÇOCUK VE ERGEN PSİKİYATRİSİ'}
+                      </div>
+                      <p className="text-sm font-medium text-[#0F1C2E]">
+                        {lang === 'en'
+                          ? 'Loading Child & Adolescent Psychiatry Center...'
+                          : 'Çocuk ve Ergen Psikiyatrisi Merkezi yükleniyor...'}
+                      </p>
+                    </div>
+                  }
+                >
+                  <ChildPsychiatryView
+                    onNavigatePortal={handleNavigatePortal}
+                    onOpenClinicalDisorder={(id) => handleNavigatePortal('professional', 'disorders', id)}
+                    onOpenPatientGuide={(key) => handleNavigatePortal('patient', undefined, key)}
+                    onOpenSpecialAreaChild={() => handleNavigatePortal('professional', 'special_areas', 'child-adolescent')}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            </div>
+          )}
+
           {userMode === 'psychodynamic' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
               <ErrorBoundary
@@ -843,6 +893,7 @@ export default function App() {
                     <SpecialAreasView
                       selectedAreaId={selectedSpecialAreaId}
                       onSelectArea={(id) => setSelectedSpecialAreaId(id)}
+                      onOpenChildPsychiatryCenter={() => handleNavigatePortal('child_psychiatry')}
                     />
                   )}
                   {activeSection === 'references' && <AcademicReferencesView />}
@@ -916,6 +967,18 @@ export default function App() {
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Psychiatry A–Z' : 'Psikiyatri A–Z'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('child_psychiatry', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigatePortal('child_psychiatry');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.footer.childPsychiatry}
                     </a>
                   </li>
                   <li>

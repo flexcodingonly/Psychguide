@@ -19,15 +19,15 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 20,
     "conversationalQueryGroups": 18,
-    "entityKeywordEntries": 2407,
+    "entityKeywordEntries": 2439,
     "internalSearchSynonymKeys": 33,
-    "totalCandidatesGenerated": 39428,
-    "uniqueMappedQueries": 28464,
-    "duplicatesRemoved": 7573,
+    "totalCandidatesGenerated": 39787,
+    "uniqueMappedQueries": 28676,
+    "duplicatesRemoved": 7660,
     "coverageByLanguage": {
-      "tr": 14002,
-      "enUsAndCanonical": 14462,
-      "enGbVariants": 586
+      "tr": 14106,
+      "enUsAndCanonical": 14570,
+      "enGbVariants": 589
     },
     "coverageByCategory": [
       {
@@ -98,9 +98,9 @@
       },
       {
         "category": "SPECIAL_POPULATION",
-        "entitiesTr": 8,
-        "entitiesEn": 8,
-        "uniqueQueries": 116
+        "entitiesTr": 9,
+        "entitiesEn": 9,
+        "uniqueQueries": 148
       },
       {
         "category": "EMERGENCY_PSYCHIATRY",
@@ -110,9 +110,9 @@
       },
       {
         "category": "PATIENT_FAMILY_EDUCATION",
-        "entitiesTr": 17,
-        "entitiesEn": 17,
-        "uniqueQueries": 320
+        "entitiesTr": 32,
+        "entitiesEn": 32,
+        "uniqueQueries": 559
       },
       {
         "category": "ACADEMIC_RESOURCE",
@@ -121,9 +121,9 @@
         "uniqueQueries": 952
       }
     ],
-    "contentGapsCount": 300,
-    "supplementalSearchIndexEntriesTr": 125,
-    "supplementalSearchIndexEntriesEn": 125
+    "contentGapsCount": 305,
+    "supplementalSearchIndexEntriesTr": 141,
+    "supplementalSearchIndexEntriesEn": 141
   },
   "coreStrategicClusters": [
     {
@@ -3617,70 +3617,105 @@
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"borderline\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"borderline\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "specific_phobia",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"specific_phobia\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"specific_phobia\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "agoraphobia",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"agoraphobia\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"agoraphobia\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "postpartum",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"postpartum\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"postpartum\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "pmdd",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"pmdd\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"pmdd\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "dissociative",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"dissociative\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"dissociative\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "bdd",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"bdd\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"bdd\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "trichotillomania",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"trichotillomania\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"trichotillomania\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "dementia",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"dementia\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"dementia\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     },
     {
       "id": "autism",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"autism\" is marked isDraft/noindex; standalone clinician/A–Z entries serve core scientific info until patient guide publication."
+      "note": "Patient condition guide \"autism\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
+    },
+    {
+      "id": "childhood_adhd",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "gapType": "draft_condition_guide",
+      "status": "excluded_noindex",
+      "note": "Patient condition guide \"childhood_adhd\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
+    },
+    {
+      "id": "tourette_tic",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "gapType": "draft_condition_guide",
+      "status": "excluded_noindex",
+      "note": "Patient condition guide \"tourette_tic\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
+    },
+    {
+      "id": "excoriation",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "gapType": "draft_condition_guide",
+      "status": "excluded_noindex",
+      "note": "Patient condition guide \"excoriation\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
+    },
+    {
+      "id": "binge_eating",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "gapType": "draft_condition_guide",
+      "status": "excluded_noindex",
+      "note": "Patient condition guide \"binge_eating\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
+    },
+    {
+      "id": "postpartum_psychosis",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "gapType": "draft_condition_guide",
+      "status": "excluded_noindex",
+      "note": "Patient condition guide \"postpartum_psychosis\" is populated as an editorial draft (noindex, follow) pending clinical review sign-off."
     }
   ],
   "entityKeywords": [
@@ -82503,6 +82538,84 @@
       ]
     },
     {
+      "id": "child-psychiatry-center-tr",
+      "category": "SPECIAL_POPULATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "patient_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://psikiyatri.io/cocuk-ergen-psikiyatrisi",
+      "primaryKeyword": "çocuk ve ergen psikiyatrisi",
+      "secondaryKeywords": [
+        "çocuk psikiyatrisi",
+        "çocuk psikiyatristi",
+        "çocuk psikiyatri doktoru",
+        "ergen psikiyatrisi",
+        "çocuk ruh sağlığı",
+        "çocuklarda DEHB",
+        "otizm belirtileri",
+        "çocuklarda dikkat eksikliği",
+        "hiperaktivite",
+        "disleksi",
+        "öğrenme güçlüğü",
+        "çocuklarda tik",
+        "konuşma gecikmesi",
+        "enürezis",
+        "ergen depresyonu",
+        "çocuklarda kaygı",
+        "pediatrik psikiyatri",
+        "çocuk psikiyatrisi klinik rehberi"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "childhood_adhd",
+        "autism_spectrum",
+        "tourette_tic",
+        "specific_learning"
+      ]
+    },
+    {
+      "id": "child-psychiatry-center-en",
+      "category": "SPECIAL_POPULATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "patient_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://psikiyatri.io/en/child-adolescent-psychiatry",
+      "primaryKeyword": "child and adolescent psychiatry",
+      "secondaryKeywords": [
+        "child psychiatry",
+        "child psychiatrist",
+        "pediatric psychiatry",
+        "paediatric psychiatry",
+        "child mental health",
+        "adolescent mental health",
+        "childhood ADHD",
+        "autism assessment",
+        "learning disorders",
+        "tic disorders",
+        "childhood anxiety",
+        "CAMHS",
+        "child psychiatry clinical reference"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "childhood_adhd",
+        "autism_spectrum",
+        "tourette_tic",
+        "specific_learning"
+      ]
+    },
+    {
       "id": "em-tr-agitation-violence",
       "category": "EMERGENCY_PSYCHIATRY",
       "language": "tr",
@@ -83101,7 +83214,7 @@
       ],
       "naturalLanguageQuestions": [
         "How long does a panic attack last?",
-        "Can an isolated panic attack stop the heart?"
+        "Can panic attacks guarantee all medical tests are normal?"
       ],
       "relatedEntities": [
         "panic"
@@ -83336,7 +83449,7 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "How does EMDR therapy help PTSD?"
+        "How does trauma-focused therapy help PTSD?"
       ],
       "relatedEntities": [
         "ptsd"
@@ -83385,7 +83498,7 @@
         "Social Anxiety Disorder (Social Phobia)",
         "Social Anxiety Disorder (Social Phobia) symptoms",
         "Social Anxiety Disorder (Social Phobia) family support",
-        "Fear of embarrassment or appearing incompetent",
+        "Fear of embarrassment or negative evaluation",
         "Days of dread prior to social gatherings",
         "Belief that \"Everyone notices my nervousness and judges me\"",
         "Post-event rumination replaying every spoken sentence"
@@ -83454,7 +83567,7 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Do all sleep medications cause addiction?"
+        "Do sleep medications carry dependence risks?"
       ],
       "relatedEntities": [
         "insomnia"
@@ -83478,7 +83591,7 @@
         "bedensellestirme tedavi ve aile desteği"
       ],
       "synonyms": [
-        "Illness Anxiety & Somatic Symptom Disorder",
+        "Somatic Symptom Disorder & Illness Anxiety Disorder",
         "somatization"
       ],
       "regionalVariants": [],
@@ -83498,15 +83611,15 @@
       "searchIntent": "patient_education",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/somatization",
-      "primaryKeyword": "Illness Anxiety & Somatic Symptom Disorder patient and family guide",
+      "primaryKeyword": "Somatic Symptom Disorder & Illness Anxiety Disorder patient and family guide",
       "secondaryKeywords": [
-        "Illness Anxiety & Somatic Symptom Disorder",
-        "Illness Anxiety & Somatic Symptom Disorder symptoms",
-        "Illness Anxiety & Somatic Symptom Disorder family support",
-        "Persistent fear that doctors missed a hidden fatal disease",
-        "Intense panic while waiting for test results",
+        "Somatic Symptom Disorder & Illness Anxiety Disorder",
+        "Somatic Symptom Disorder & Illness Anxiety Disorder symptoms",
+        "Somatic Symptom Disorder & Illness Anxiety Disorder family support",
+        "Persistent fear that doctors missed a serious illness",
+        "Intense distress while awaiting test results",
         "Hours spent searching medical symptoms online (cyberchondria)",
-        "Medical reassurance lasting only days before doubt returns"
+        "Medical reassurance lasting only briefly before doubt returns"
       ],
       "synonyms": [
         "bedensellestirme"
@@ -83565,7 +83678,7 @@
         "Blunted emotional expression",
         "Marked withdrawal from friends and daily life",
         "Auditory hallucinations (hearing voices or whispers)",
-        "Persecutory delusions (\"People are tracking or plotting against me\")"
+        "Delusions (\"People are tracking or plotting against me\")"
       ],
       "synonyms": [
         "sizofreni"
@@ -83596,7 +83709,7 @@
         "yeme bozuklugu tedavi ve aile desteği"
       ],
       "synonyms": [
-        "Eating Disorders (Anorexia, Bulimia & Binge Eating)",
+        "Eating Disorders (Anorexia, Bulimia, BED & ARFID)",
         "eating-disorders"
       ],
       "regionalVariants": [],
@@ -83616,14 +83729,14 @@
       "searchIntent": "patient_education",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/eating-disorders",
-      "primaryKeyword": "Eating Disorders (Anorexia, Bulimia & Binge Eating) patient and family guide",
+      "primaryKeyword": "Eating Disorders (Anorexia, Bulimia, BED & ARFID) patient and family guide",
       "secondaryKeywords": [
-        "Eating Disorders (Anorexia, Bulimia & Binge Eating)",
-        "Eating Disorders (Anorexia, Bulimia & Binge Eating) symptoms",
-        "Eating Disorders (Anorexia, Bulimia & Binge Eating) family support",
-        "Overwhelming dread of weight gain dominating daily thoughts",
-        "Intense shame and guilt after eating",
-        "Distorted body image (seeing excess weight despite low body weight)",
+        "Eating Disorders (Anorexia, Bulimia, BED & ARFID)",
+        "Eating Disorders (Anorexia, Bulimia, BED & ARFID) symptoms",
+        "Eating Disorders (Anorexia, Bulimia, BED & ARFID) family support",
+        "Distressing preoccupation with weight, shape, or eating control (depending on diagnosis)",
+        "Intense shame and guilt around eating",
+        "Distorted body image or distressing eating rigidity",
         "Compulsive calorie counting and eating in secret"
       ],
       "synonyms": [
@@ -83655,7 +83768,7 @@
         "tukenmislik tedavi ve aile desteği"
       ],
       "synonyms": [
-        "Burnout Syndrome & Chronic Stress",
+        "Burnout (Occupational Phenomenon) & Chronic Stress",
         "burnout"
       ],
       "regionalVariants": [],
@@ -83675,22 +83788,22 @@
       "searchIntent": "patient_education",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/burnout",
-      "primaryKeyword": "Burnout Syndrome & Chronic Stress patient and family guide",
+      "primaryKeyword": "Burnout (Occupational Phenomenon) & Chronic Stress patient and family guide",
       "secondaryKeywords": [
-        "Burnout Syndrome & Chronic Stress",
-        "Burnout Syndrome & Chronic Stress symptoms",
-        "Burnout Syndrome & Chronic Stress family support",
-        "Morning dread and emotional numbness toward once-meaningful work",
-        "Detachment and cynicism",
-        "Persistent sense that \"Nothing I do is enough\"",
-        "Irritability over minor tasks and concentration drift"
+        "Burnout (Occupational Phenomenon) & Chronic Stress",
+        "Burnout (Occupational Phenomenon) & Chronic Stress symptoms",
+        "Burnout (Occupational Phenomenon) & Chronic Stress family support",
+        "Morning dread and emotional numbness toward work",
+        "Mental distance and cynicism",
+        "Reduced sense of professional efficacy",
+        "Irritability and concentration drift"
       ],
       "synonyms": [
         "tukenmislik"
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Can untreated burnout turn into clinical depression?"
+        "Is burnout a medical diagnosis?"
       ],
       "relatedEntities": [
         "burnout"
@@ -83742,7 +83855,7 @@
         "Agitation and irritability when unable to access the substance",
         "Deep secrecy, shame, and guilt",
         "Intense cravings dominating daily thoughts",
-        "Denial or minimizing harmful consequences"
+        "Minimizing or concealing harmful consequences"
       ],
       "synonyms": [
         "bagimlilik"
@@ -83754,7 +83867,7 @@
         "substance & behavioural addictions family support"
       ],
       "naturalLanguageQuestions": [
-        "How should families respond without enabling?"
+        "Is detoxification alone enough to treat opioid use disorder?"
       ],
       "relatedEntities": [
         "addiction"
@@ -83778,7 +83891,7 @@
         "yas tedavi ve aile desteği"
       ],
       "synonyms": [
-        "Prolonged & Complicated Grief",
+        "Prolonged Grief Disorder & Bereavement",
         "grief"
       ],
       "regionalVariants": [],
@@ -83798,15 +83911,15 @@
       "searchIntent": "patient_education",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/grief",
-      "primaryKeyword": "Prolonged & Complicated Grief patient and family guide",
+      "primaryKeyword": "Prolonged Grief Disorder & Bereavement patient and family guide",
       "secondaryKeywords": [
-        "Prolonged & Complicated Grief",
-        "Prolonged & Complicated Grief symptoms",
-        "Prolonged & Complicated Grief family support",
-        "Unrelenting acute longing months after the loss",
+        "Prolonged Grief Disorder & Bereavement",
+        "Prolonged Grief Disorder & Bereavement symptoms",
+        "Prolonged Grief Disorder & Bereavement family support",
+        "Unrelenting acute longing and sorrow",
         "Disbelief or painful survivor guilt",
-        "Avoiding every reminder—or keeping rooms frozen in time",
-        "Inability to imagine any future"
+        "Avoiding every reminder—or intense preoccupation with the deceased",
+        "Difficulty imagining meaning or future engagement"
       ],
       "synonyms": [
         "yas"
@@ -83817,6 +83930,892 @@
       ],
       "relatedEntities": [
         "grief"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-borderline",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/borderline",
+      "primaryKeyword": "borderline nedir",
+      "secondaryKeywords": [
+        "borderline belirtileri",
+        "sınırda kişilik bozukluğu",
+        "bipolar borderline farkı",
+        "terk edilme korkusu"
+      ],
+      "synonyms": [
+        "Borderline Kişilik Bozukluğu",
+        "Borderline Personality Disorder (BPD)",
+        "borderline personality disorder",
+        "BPD symptoms"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "borderline"
+      ]
+    },
+    {
+      "id": "patient-draft-en-borderline",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/borderline",
+      "primaryKeyword": "borderline personality disorder",
+      "secondaryKeywords": [
+        "BPD symptoms",
+        "BPD vs bipolar",
+        "emotional dysregulation"
+      ],
+      "synonyms": [
+        "Borderline Kişilik Bozukluğu",
+        "borderline nedir",
+        "borderline belirtileri"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can BPD improve?"
+      ],
+      "relatedEntities": [
+        "borderline"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-ozgul-fobi",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/ozgul-fobi",
+      "primaryKeyword": "fobi nedir",
+      "secondaryKeywords": [
+        "özgül fobi",
+        "uçak korkusu",
+        "yükseklik korkusu",
+        "iğne korkusu",
+        "klostrofobi"
+      ],
+      "synonyms": [
+        "Specific Phobias",
+        "specific phobia",
+        "fear of flying"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "specific_phobia"
+      ]
+    },
+    {
+      "id": "patient-draft-en-specific-phobia",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/specific-phobia",
+      "primaryKeyword": "specific phobia",
+      "secondaryKeywords": [
+        "fear of flying",
+        "fear of heights",
+        "exposure therapy"
+      ],
+      "synonyms": [
+        "Özgül Fobi",
+        "fobi nedir"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can phobias develop in adulthood?"
+      ],
+      "relatedEntities": [
+        "specific_phobia"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-agorafobi",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/agorafobi",
+      "primaryKeyword": "agorafobi nedir",
+      "secondaryKeywords": [
+        "evden çıkma korkusu",
+        "kalabalık korkusu",
+        "agorafobi panik atak farkı"
+      ],
+      "synonyms": [
+        "Agorafobi",
+        "Agoraphobia",
+        "agoraphobia symptoms",
+        "fear of leaving home"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "agoraphobia"
+      ]
+    },
+    {
+      "id": "patient-draft-en-agoraphobia",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/agoraphobia",
+      "primaryKeyword": "agoraphobia symptoms",
+      "secondaryKeywords": [
+        "fear of leaving home",
+        "agoraphobia treatment"
+      ],
+      "synonyms": [
+        "Agorafobi",
+        "agorafobi nedir",
+        "evden çıkma korkusu"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can agoraphobia be treated?"
+      ],
+      "relatedEntities": [
+        "agoraphobia"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-dogum-sonrasi",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/dogum-sonrasi",
+      "primaryKeyword": "doğum sonrası depresyon",
+      "secondaryKeywords": [
+        "lohusa depresyonu",
+        "postpartum depresyon belirtileri",
+        "emzirme ve depresyon"
+      ],
+      "synonyms": [
+        "Postpartum Depression",
+        "postnatal depression"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "postpartum"
+      ]
+    },
+    {
+      "id": "patient-draft-en-postpartum",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/postpartum",
+      "primaryKeyword": "postpartum depression",
+      "secondaryKeywords": [
+        "postnatal depression",
+        "PPD symptoms",
+        "breastfeeding and depression"
+      ],
+      "synonyms": [
+        "Doğum Sonrası Depresyon",
+        "lohusa depresyonu"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Is treatment possible while breastfeeding?"
+      ],
+      "relatedEntities": [
+        "postpartum"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-pmdb",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/pmdb",
+      "primaryKeyword": "PMDD",
+      "secondaryKeywords": [
+        "PMDB",
+        "PMS",
+        "adet öncesi depresyon",
+        "adet öncesi sinirlilik",
+        "PMS PMDD farkı"
+      ],
+      "synonyms": [
+        "Premenstrüel Disforik Bozukluk (PMDB)",
+        "Premenstrual Dysphoric Disorder (PMDD)",
+        "PMDD symptoms",
+        "PMS vs PMDD"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "pmdd"
+      ]
+    },
+    {
+      "id": "patient-draft-en-pmdd",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/pmdd",
+      "primaryKeyword": "PMDD symptoms",
+      "secondaryKeywords": [
+        "PMS vs PMDD",
+        "premenstrual depression",
+        "PMDD treatment"
+      ],
+      "synonyms": [
+        "Premenstrüel Disforik Bozukluk (PMDB)",
+        "PMDD",
+        "PMDB"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can a hormone test diagnose PMDD?"
+      ],
+      "relatedEntities": [
+        "pmdd"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-dissosiyatif",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/dissosiyatif",
+      "primaryKeyword": "dissosiyasyon nedir",
+      "secondaryKeywords": [
+        "kendime yabancılaşıyorum",
+        "depersonalizasyon",
+        "derealizasyon",
+        "dissosiyatif amnezi"
+      ],
+      "synonyms": [
+        "Dissosiyatif Bozukluklar",
+        "Dissociative Disorders",
+        "dissociation symptoms",
+        "depersonalisation"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "dissociative"
+      ]
+    },
+    {
+      "id": "patient-draft-en-dissociative",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/dissociative",
+      "primaryKeyword": "dissociation symptoms",
+      "secondaryKeywords": [
+        "depersonalisation",
+        "derealisation",
+        "dissociative disorders"
+      ],
+      "synonyms": [
+        "Dissosiyatif Bozukluklar",
+        "dissosiyasyon nedir",
+        "kendime yabancılaşıyorum"
+      ],
+      "regionalVariants": [
+        "depersonalization",
+        "derealization"
+      ],
+      "naturalLanguageQuestions": [
+        "Is dissociation psychosis?"
+      ],
+      "relatedEntities": [
+        "dissociative"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-beden-dismorfik",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/beden-dismorfik",
+      "primaryKeyword": "beden dismorfik bozukluğu",
+      "secondaryKeywords": [
+        "beden algısı bozukluğu",
+        "dismorfofobi",
+        "görünüş takıntısı"
+      ],
+      "synonyms": [
+        "Body Dysmorphic Disorder (BDD)",
+        "body dysmorphic disorder",
+        "BDD symptoms"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "bdd"
+      ]
+    },
+    {
+      "id": "patient-draft-en-bdd",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/bdd",
+      "primaryKeyword": "body dysmorphic disorder",
+      "secondaryKeywords": [
+        "BDD symptoms",
+        "appearance obsession",
+        "dysmorphophobia"
+      ],
+      "synonyms": [
+        "Beden Dismorfik Bozukluğu",
+        "beden algısı bozukluğu"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does cosmetic surgery cure BDD?"
+      ],
+      "relatedEntities": [
+        "bdd"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-trikotillomani",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/trikotillomani",
+      "primaryKeyword": "saç yolma hastalığı",
+      "secondaryKeywords": [
+        "trikotillomani nedir",
+        "kaş yolma",
+        "kirpik yolma"
+      ],
+      "synonyms": [
+        "Trikotillomani (Saç Yolma Bozukluğu)",
+        "Trichotillomania (Hair-Pulling Disorder)",
+        "trichotillomania",
+        "hair pulling disorder"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "trichotillomania"
+      ]
+    },
+    {
+      "id": "patient-draft-en-trichotillomania",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/trichotillomania",
+      "primaryKeyword": "trichotillomania",
+      "secondaryKeywords": [
+        "hair pulling disorder",
+        "eyebrow pulling",
+        "habit reversal training"
+      ],
+      "synonyms": [
+        "Trikotillomani (Saç Yolma Bozukluğu)",
+        "saç yolma hastalığı",
+        "trikotillomani nedir"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Is hair pulling always deliberate?"
+      ],
+      "relatedEntities": [
+        "trichotillomania"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-demans",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/demans",
+      "primaryKeyword": "demans nedir",
+      "secondaryKeywords": [
+        "Alzheimer belirtileri",
+        "unutkanlık",
+        "demans Alzheimer farkı",
+        "erken demans"
+      ],
+      "synonyms": [
+        "Demans",
+        "Dementia & Neurocognitive Disorders",
+        "dementia symptoms",
+        "Alzheimer’s disease"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "dementia"
+      ]
+    },
+    {
+      "id": "patient-draft-en-dementia",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/dementia",
+      "primaryKeyword": "dementia symptoms",
+      "secondaryKeywords": [
+        "Alzheimer’s disease",
+        "dementia vs Alzheimer’s",
+        "cognitive decline"
+      ],
+      "synonyms": [
+        "Demans",
+        "demans nedir",
+        "Alzheimer belirtileri"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Are dementia and Alzheimer’s the same?"
+      ],
+      "relatedEntities": [
+        "dementia"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-otizm",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/otizm",
+      "primaryKeyword": "otizm belirtileri",
+      "secondaryKeywords": [
+        "otizm nedir",
+        "yetişkin otizm",
+        "erken otizm belirtileri",
+        "otizm DEHB farkı"
+      ],
+      "synonyms": [
+        "Otizm Spektrum Bozukluğu",
+        "Autism Spectrum Disorder",
+        "autism symptoms",
+        "adult autism"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "autism"
+      ]
+    },
+    {
+      "id": "patient-draft-en-autism",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/autism",
+      "primaryKeyword": "autism symptoms",
+      "secondaryKeywords": [
+        "adult autism",
+        "autism in women",
+        "autism assessment",
+        "autism spectrum disorder"
+      ],
+      "synonyms": [
+        "Otizm Spektrum Bozukluğu",
+        "otizm belirtileri",
+        "otizm nedir"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can autism be recognized in adulthood?"
+      ],
+      "relatedEntities": [
+        "autism"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-cocuk-dehb",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/cocuk-dehb",
+      "primaryKeyword": "çocuklarda DEHB",
+      "secondaryKeywords": [
+        "dikkat eksikliği belirtileri",
+        "hiperaktivite",
+        "çocuk DEHB tedavisi"
+      ],
+      "synonyms": [
+        "Childhood ADHD",
+        "ADHD in children",
+        "childhood ADHD symptoms"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "childhood_adhd"
+      ]
+    },
+    {
+      "id": "patient-draft-en-childhood-adhd",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/childhood-adhd",
+      "primaryKeyword": "ADHD in children",
+      "secondaryKeywords": [
+        "childhood ADHD symptoms",
+        "hyperactivity",
+        "pediatric ADHD"
+      ],
+      "synonyms": [
+        "Çocuklarda DEHB",
+        "dikkat eksikliği belirtileri"
+      ],
+      "regionalVariants": [
+        "paediatric adhd"
+      ],
+      "naturalLanguageQuestions": [
+        "Does every active child have ADHD?"
+      ],
+      "relatedEntities": [
+        "childhood_adhd"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-tourette-tik",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/tourette-tik",
+      "primaryKeyword": "Tourette sendromu",
+      "secondaryKeywords": [
+        "tik bozukluğu",
+        "çocuklarda tik",
+        "göz kırpma tiki",
+        "istemsiz hareketler"
+      ],
+      "synonyms": [
+        "Tourette Sendromu ve Tik Bozuklukları",
+        "Tourette Syndrome & Tic Disorders",
+        "Tourette syndrome",
+        "motor tics"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "tourette_tic"
+      ]
+    },
+    {
+      "id": "patient-draft-en-tourette-tic",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/tourette-tic",
+      "primaryKeyword": "Tourette syndrome",
+      "secondaryKeywords": [
+        "motor tics",
+        "vocal tics",
+        "tic disorders",
+        "CBIT"
+      ],
+      "synonyms": [
+        "Tourette Sendromu ve Tik Bozuklukları",
+        "Tourette sendromu",
+        "tik bozukluğu"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does everyone with Tourette syndrome swear involuntarily?"
+      ],
+      "relatedEntities": [
+        "tourette_tic"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-deri-yolma",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/deri-yolma",
+      "primaryKeyword": "deri yolma hastalığı",
+      "secondaryKeywords": [
+        "dermatillomani",
+        "ekskoriyasyon",
+        "sürekli cilt yolma"
+      ],
+      "synonyms": [
+        "Deri Yolma Bozukluğu",
+        "Excoriation (Skin-Picking) Disorder",
+        "skin picking disorder",
+        "dermatillomania"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "excoriation"
+      ]
+    },
+    {
+      "id": "patient-draft-en-excoriation",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/excoriation",
+      "primaryKeyword": "skin picking disorder",
+      "secondaryKeywords": [
+        "dermatillomania",
+        "excoriation disorder"
+      ],
+      "synonyms": [
+        "Deri Yolma Bozukluğu",
+        "deri yolma hastalığı",
+        "dermatillomani"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Is skin-picking disorder OCD?"
+      ],
+      "relatedEntities": [
+        "excoriation"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-tikinircasina-yeme",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/tikinircasina-yeme",
+      "primaryKeyword": "tıkınırcasına yeme",
+      "secondaryKeywords": [
+        "binge eating",
+        "yeme atakları",
+        "yeme kontrolü kaybı"
+      ],
+      "synonyms": [
+        "Tıkınırcasına Yeme Bozukluğu",
+        "Binge Eating Disorder",
+        "BED symptoms"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "binge_eating"
+      ]
+    },
+    {
+      "id": "patient-draft-en-binge-eating",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/binge-eating",
+      "primaryKeyword": "binge eating disorder",
+      "secondaryKeywords": [
+        "BED symptoms",
+        "loss of control eating",
+        "binge eating vs bulimia"
+      ],
+      "synonyms": [
+        "Tıkınırcasına Yeme Bozukluğu",
+        "tıkınırcasına yeme",
+        "binge eating"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does this disorder occur only in people with obesity?"
+      ],
+      "relatedEntities": [
+        "binge_eating"
+      ]
+    },
+    {
+      "id": "patient-draft-tr-postpartum-psikoz",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/postpartum-psikoz",
+      "primaryKeyword": "postpartum psikoz",
+      "secondaryKeywords": [
+        "lohusa psikozu",
+        "doğum sonrası psikoz",
+        "postpartum depresyon psikoz farkı"
+      ],
+      "synonyms": [
+        "Postpartum Psychosis",
+        "postnatal psychosis"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "postpartum_psychosis"
+      ]
+    },
+    {
+      "id": "patient-draft-en-postpartum-psychosis",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "noindex_reference",
+      "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/postpartum-psychosis",
+      "primaryKeyword": "postpartum psychosis",
+      "secondaryKeywords": [
+        "postnatal psychosis",
+        "postpartum mania",
+        "psychiatric emergency"
+      ],
+      "synonyms": [
+        "Postpartum Psikoz",
+        "lohusa psikozu"
+      ],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Is postpartum psychosis the same as postpartum depression?"
+      ],
+      "relatedEntities": [
+        "postpartum_psychosis"
       ]
     },
     {

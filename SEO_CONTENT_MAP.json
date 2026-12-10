@@ -2,10 +2,10 @@
   "generatedAt": "2026-12-10",
   "primaryDomain": "https://psikiyatri.io",
   "summary": {
-    "indexableTotal": 1090,
-    "indexableTr": 545,
-    "indexableEn": 545,
-    "noIndexTotal": 89,
+    "indexableTotal": 1092,
+    "indexableTr": 546,
+    "indexableEn": 546,
+    "noIndexTotal": 99,
     "disorders": 120,
     "medications": 159,
     "symptoms": 176,
@@ -13,7 +13,7 @@
     "disabledScales": 34,
     "patientConditionsActive": 15,
     "emergencies": 6,
-    "specialAreas": 8,
+    "specialAreas": 9,
     "psychodynamicArticles": 20,
     "experimental3DLabs": 10
   },
@@ -38,6 +38,13 @@
       "enCount": 1,
       "sampleTr": "/kaynaklar",
       "sampleEn": "/en/resources"
+    },
+    {
+      "cluster": "clinical_special_area",
+      "trCount": 9,
+      "enCount": 9,
+      "sampleTr": "/cocuk-ergen-psikiyatrisi",
+      "sampleEn": "/en/child-adolescent-psychiatry"
     },
     {
       "cluster": "research_hub",
@@ -234,13 +241,6 @@
       "enCount": 6,
       "sampleTr": "/klinik/acil/agitation-violence",
       "sampleEn": "/en/clinical/emergency/agitation-violence"
-    },
-    {
-      "cluster": "clinical_special_area",
-      "trCount": 8,
-      "enCount": 8,
-      "sampleTr": "/klinik/ozel-alanlar/clp-medicine",
-      "sampleEn": "/en/clinical/special-areas/clp-medicine"
     }
   ],
   "routes": [
@@ -308,6 +308,19 @@
       "alternateEn": "https://psikiyatri.io/en/resources",
       "priority": "0.85",
       "relatedLinksCount": 2
+    },
+    {
+      "path": "/cocuk-ergen-psikiyatrisi",
+      "lang": "tr",
+      "cluster": "clinical_special_area",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Çocuk ve Ergen Psikiyatrisi | Ebeveyn ve Hekim Rehberi | TRPsikiyatri",
+      "canonicalUrl": "https://psikiyatri.io/cocuk-ergen-psikiyatrisi",
+      "alternateTr": "https://psikiyatri.io/cocuk-ergen-psikiyatrisi",
+      "alternateEn": "https://psikiyatri.io/en/child-adolescent-psychiatry",
+      "priority": "0.9",
+      "relatedLinksCount": 3
     },
     {
       "path": "/arastirmalar",
@@ -679,7 +692,7 @@
       "cluster": "patient_condition",
       "audience": "public",
       "intent": "patient_education",
-      "title": "Hastalık Kaygısı ve Bedenselleştirme (Somatizasyon) Nedir? | TRPsikiyatri",
+      "title": "Somatik Belirti ve Hastalık Kaygısı Bozuklukları Nedir? | TRPsikiyatri",
       "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/bedensellestirme",
       "alternateTr": "https://psikiyatri.io/bireysel/hastalik/bedensellestirme",
       "alternateEn": "https://psikiyatri.io/en/everyone/condition/somatization",
@@ -718,7 +731,7 @@
       "cluster": "patient_condition",
       "audience": "public",
       "intent": "patient_education",
-      "title": "Tükenmişlik Sendromu (Burnout) Nedir, Depresyondan Farkı | TRPsikiyatri",
+      "title": "Tükenmişlik (Burnout) Nedir? ICD-11 Mesleki Fenomen & Ayırıcı Tanı | TRPsikiyatri",
       "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/tukenmislik",
       "alternateTr": "https://psikiyatri.io/bireysel/hastalik/tukenmislik",
       "alternateEn": "https://psikiyatri.io/en/everyone/condition/burnout",
@@ -744,7 +757,7 @@
       "cluster": "patient_condition",
       "audience": "public",
       "intent": "patient_education",
-      "title": "Yas Süreci ve Uzamış Yas Bozukluğu Nedir? | TRPsikiyatri",
+      "title": "Yas Süreci ve Uzamış Yas Bozukluğu (DSM-5-TR / ICD-11) Nedir? | TRPsikiyatri",
       "canonicalUrl": "https://psikiyatri.io/bireysel/hastalik/yas",
       "alternateTr": "https://psikiyatri.io/bireysel/hastalik/yas",
       "alternateEn": "https://psikiyatri.io/en/everyone/condition/grief",
@@ -7395,6 +7408,19 @@
       "relatedLinksCount": 2
     },
     {
+      "path": "/en/child-adolescent-psychiatry",
+      "lang": "en",
+      "cluster": "clinical_special_area",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Child & Adolescent Psychiatry | Parents & Clinicians Center | TRPsikiyatri",
+      "canonicalUrl": "https://psikiyatri.io/en/child-adolescent-psychiatry",
+      "alternateTr": "https://psikiyatri.io/cocuk-ergen-psikiyatrisi",
+      "alternateEn": "https://psikiyatri.io/en/child-adolescent-psychiatry",
+      "priority": "0.9",
+      "relatedLinksCount": 3
+    },
+    {
       "path": "/en/research",
       "lang": "en",
       "cluster": "research_hub",
@@ -7764,7 +7790,7 @@
       "cluster": "patient_condition",
       "audience": "public",
       "intent": "patient_education",
-      "title": "What Are Health Anxiety & Somatization? Body-Mind Connection | TRPsikiyatri",
+      "title": "Somatic Symptom Disorder & Illness Anxiety Disorder Explained | TRPsikiyatri",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/somatization",
       "alternateTr": "https://psikiyatri.io/bireysel/hastalik/bedensellestirme",
       "alternateEn": "https://psikiyatri.io/en/everyone/condition/somatization",
@@ -7777,7 +7803,7 @@
       "cluster": "patient_condition",
       "audience": "public",
       "intent": "patient_education",
-      "title": "What Is Schizophrenia? Early Signs, Treatment & Recovery Support | TRPsikiyatri",
+      "title": "What Is Schizophrenia? Symptoms, Treatment & Rehabilitation | TRPsikiyatri",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/schizophrenia",
       "alternateTr": "https://psikiyatri.io/bireysel/hastalik/sizofreni",
       "alternateEn": "https://psikiyatri.io/en/everyone/condition/schizophrenia",
@@ -7790,7 +7816,7 @@
       "cluster": "patient_condition",
       "audience": "public",
       "intent": "patient_education",
-      "title": "What Are Eating Disorders? Warning Signs & Multidisciplinary Care | TRPsikiyatri",
+      "title": "What Are Eating Disorders? Warning Signs & Individualized Care | TRPsikiyatri",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/eating-disorders",
       "alternateTr": "https://psikiyatri.io/bireysel/hastalik/yeme-bozuklugu",
       "alternateEn": "https://psikiyatri.io/en/everyone/condition/eating-disorders",
@@ -7803,7 +7829,7 @@
       "cluster": "patient_condition",
       "audience": "public",
       "intent": "patient_education",
-      "title": "What Is Burnout Syndrome? Signs, Boundaries & Recovery | TRPsikiyatri",
+      "title": "What Is Burnout? ICD-11 Definition & Differential Diagnosis | TRPsikiyatri",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/burnout",
       "alternateTr": "https://psikiyatri.io/bireysel/hastalik/tukenmislik",
       "alternateEn": "https://psikiyatri.io/en/everyone/condition/burnout",
@@ -7829,7 +7855,7 @@
       "cluster": "patient_condition",
       "audience": "public",
       "intent": "patient_education",
-      "title": "What Is Prolonged Grief? How It Differs from Normal Mourning | TRPsikiyatri",
+      "title": "Prolonged Grief Disorder: DSM-5-TR, ICD-11 & Grief-Focused Care | TRPsikiyatri",
       "canonicalUrl": "https://psikiyatri.io/en/everyone/condition/grief",
       "alternateTr": "https://psikiyatri.io/bireysel/hastalik/yas",
       "alternateEn": "https://psikiyatri.io/en/everyone/condition/grief",
@@ -14946,6 +14972,66 @@
     },
     {
       "path": "/en/everyone/condition/autism",
+      "lang": "en",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/bireysel/hastalik/cocuk-dehb",
+      "lang": "tr",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/en/everyone/condition/childhood-adhd",
+      "lang": "en",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/bireysel/hastalik/tourette-tik",
+      "lang": "tr",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/en/everyone/condition/tourette-tic",
+      "lang": "en",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/bireysel/hastalik/deri-yolma",
+      "lang": "tr",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/en/everyone/condition/excoriation",
+      "lang": "en",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/bireysel/hastalik/tikinircasina-yeme",
+      "lang": "tr",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/en/everyone/condition/binge-eating",
+      "lang": "en",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/bireysel/hastalik/postpartum-psikoz",
+      "lang": "tr",
+      "cluster": "draft_patient_condition",
+      "reason": "isDraft === true (editorial draft placeholder)"
+    },
+    {
+      "path": "/en/everyone/condition/postpartum-psychosis",
       "lang": "en",
       "cluster": "draft_patient_condition",
       "reason": "isDraft === true (editorial draft placeholder)"

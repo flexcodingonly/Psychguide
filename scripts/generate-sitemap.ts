@@ -281,6 +281,68 @@ const routeSpecs: RoutePairSpec[] = [
     relatedEn: [{ label: 'Clinical Guidelines', href: '/en/clinical/guidelines' }, { label: 'Medication Monographs', href: '/en/clinical/medications' }]
   },
   {
+    routeBase: { portal: 'child_psychiatry' },
+    cluster: 'clinical_special_area',
+    audience: 'both',
+    intent: 'patient_education',
+    priority: '0.9',
+    changefreq: 'weekly',
+    h1Tr: 'Çocuk ve Ergen Psikiyatrisi Merkezi | TRPsikiyatri',
+    h1En: 'Child & Adolescent Psychiatry Center | TRPsikiyatri',
+    leadTr: 'Çocukluk ve ergenlik dönemindeki ruhsal, davranışsal ve nörogelişimsel güçlüklerin değerlendirilmesine yönelik bilimsel bir bilgi merkezi. Ebeveynlere anlaşılır psikoeğitim; hekimlere gelişimsel değerlendirme, klinik tanılar ve kanıta dayalı tedavi kaynakları sunar.',
+    leadEn: 'A scientific educational center covering mental health, behavioural and neurodevelopmental difficulties during childhood and adolescence. Provides accessible information for parents and developmentally informed clinical resources for healthcare professionals.',
+    bulletsTr: [
+      'Ebeveynler İçin: 0–3, 3–6, 6–12 ve 12–18 yaş gelişim dönemleri ile aile rehberleri',
+      'Hekimler İçin: 6 kategoride klinik tanı dizini, 10 alanlı pediatrik değerlendirme ve tedavi ilkeleri',
+      'Kriz ve güvenlik: acil değerlendirme gerektiren durumlar ve özel alanlar bağlantısı'
+    ],
+    bulletsEn: [
+      'For Parents: Developmental expectations across ages 0–3, 3–6, 6–12, and 12–18 plus family guides',
+      'For Clinicians: 6-category clinical directory, 10-point pediatric assessment, and treatment principles',
+      'Safety and emergencies: urgent criteria and direct link to Child & Adolescent Special Area'
+    ],
+    relatedTr: [
+      { label: 'Özel Alanlar: Çocuk ve Ergen Psikiyatrisi', href: '/klinik/ozel-alanlar/child-adolescent' },
+      { label: 'Psikiyatrik Tanılar', href: '/klinik/tanilar' },
+      { label: 'Acil Destek Hatları', href: '/bireysel/acil-durumlar' }
+    ],
+    relatedEn: [
+      { label: 'Special Areas: Child & Adolescent', href: '/en/clinical/special-areas/child-adolescent' },
+      { label: 'Psychiatric Disorders', href: '/en/clinical/disorders' },
+      { label: 'Crisis Support Helplines', href: '/en/everyone/emergency' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Hedef Kitle', value: 'Ebeveynler ve Hekimler (Çift Modlu Merkez)' },
+        { label: 'Kapsam', value: 'Nörogelişimsel, Davranış, İletişim, Duygudurum, Travma, Yeme/Uyku/Boşaltım' }
+      ],
+      editorialNote: 'Çocukların ruhsal değerlendirmesi yaş, gelişim düzeyi, aile ilişkileri, okul ortamı, tıbbi durumlar ve bireysel güçlü yönler dikkate alınarak yapılmalıdır. Erişkin dozları doğrudan çocuklara uygulanmamalıdır.',
+      citations: [
+        'https://www.nice.org.uk/guidance/ng87',
+        'https://www.nice.org.uk/guidance/cg128',
+        'https://www.nice.org.uk/guidance/cg170',
+        'https://www.nice.org.uk/guidance/cg158',
+        'https://www.nice.org.uk/guidance/ng134',
+        'https://www.nice.org.uk/guidance/ng225'
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Audience', value: 'Parents and Clinicians (Dual-Mode Center)' },
+        { label: 'Scope', value: 'Neurodevelopmental, Behavioural, Communication, Mood, Trauma, Eating/Sleep/Elimination' }
+      ],
+      editorialNote: 'Assessment should consider age, developmental stage, family relationships, educational setting, medical factors and individual strengths. Adult doses must not be directly extrapolated to children.',
+      citations: [
+        'https://www.nice.org.uk/guidance/ng87',
+        'https://www.nice.org.uk/guidance/cg128',
+        'https://www.nice.org.uk/guidance/cg170',
+        'https://www.nice.org.uk/guidance/cg158',
+        'https://www.nice.org.uk/guidance/ng134',
+        'https://www.nice.org.uk/guidance/ng225'
+      ]
+    }
+  },
+  {
     routeBase: { portal: 'research' },
     cluster: 'research_hub',
     audience: 'both',
@@ -1656,6 +1718,7 @@ ${approvedRouteMarkdown('/klinik/tablolar', 'Klinik Hesaplayıcılar (QTc, CrCl,
 ${approvedRouteMarkdown('/klinik/olcekler', `Valide Aktif Klinik Ölçekler (${counts.activeScales})`)}
 ${approvedRouteMarkdown('/klinik/acil', `Acil Psikiyatri Protokolleri (${counts.emergencies})`)}
 ${approvedRouteMarkdown('/klinik/ozel-alanlar', `Özel Klinik Alanlar (${counts.specialAreas})`)}
+${approvedRouteMarkdown('/cocuk-ergen-psikiyatrisi', 'Çocuk ve Ergen Psikiyatrisi Merkezi')}
 ${approvedRouteMarkdown('/kaynaklar')}
 ${approvedRouteMarkdown('/arastirmalar', `Araştırmalar & Bilimsel Yenilikler Merkezi (${RESEARCH_STUDIES_DATA.length} Çalışma)`)}
 ${approvedRouteMarkdown('/deneysel', `Deneysel 3D Nörobiyoloji Laboratuvarı (${counts.experimental3DLabs})`)}
@@ -1678,6 +1741,7 @@ ${approvedRouteMarkdown('/en/clinical/calculators', 'Clinical Calculators (QTc, 
 ${approvedRouteMarkdown('/en/clinical/scales', `Validated Active Clinical Scales (${counts.activeScales})`)}
 ${approvedRouteMarkdown('/en/clinical/emergency', `Emergency Psychiatry Protocols (${counts.emergencies})`)}
 ${approvedRouteMarkdown('/en/clinical/special-areas', `Special Populations & CLP (${counts.specialAreas})`)}
+${approvedRouteMarkdown('/en/child-adolescent-psychiatry', 'Child & Adolescent Psychiatry Center')}
 ${approvedRouteMarkdown('/en/resources')}
 ${approvedRouteMarkdown('/en/research', `Research & Scientific Innovation Hub (${RESEARCH_STUDIES_DATA.length} Entries)`)}
 ${approvedRouteMarkdown('/en/experimental', `Experimental 3D Neurobiology Lab (${counts.experimental3DLabs})`)}

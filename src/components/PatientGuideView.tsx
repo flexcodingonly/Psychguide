@@ -205,7 +205,7 @@ export type DisorderKey =
   | 'bipolar' 
   | 'ocd' 
   | 'adhd' 
-  | 'ptsd'
+  | 'ptsd' 
   | 'social_anxiety'
   | 'insomnia'
   | 'somatization'
@@ -223,7 +223,12 @@ export type DisorderKey =
   | 'bdd'
   | 'trichotillomania'
   | 'dementia'
-  | 'autism';
+  | 'autism'
+  | 'childhood_adhd'
+  | 'tourette_tic'
+  | 'excoriation'
+  | 'binge_eating'
+  | 'postpartum_psychosis';
 
 interface DisorderInfo {
   key: DisorderKey;
@@ -252,6 +257,10 @@ interface DisorderInfo {
   whenToDoctor: string;
   faqs: { q: string; a: string }[];
   isDraft?: boolean;
+  contentStatus?: 'complete' | 'placeholder';
+  clinicalReviewStatus?: 'reviewed' | 'pending_review';
+  clinicalDisorderIds?: string[];
+  sources?: string[];
 }
 
 const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
@@ -261,7 +270,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Depresyon (Majör Depresif Bozukluk)',
     shortTag: 'Depresyon Nedir?',
     seoHeading: 'Depresyon Nedir? Belirtileri, Nedenleri ve Tedavi Yolları',
-    warmIntro: 'Depresyon irade zayıflığı ya da tembellik değildir; beynin duygu, enerji ve motivasyon düzenini bozan tıbbi bir durumdur. Toplumda her beş kişiden biri yaşamı boyunca en az bir kez depresyon yaşar. Uygun tedaviyle hastaların büyük çoğunluğunda belirgin düzelme sağlanır.',
+    warmIntro: 'Depresyon irade zayıflığı ya da tembellik değildir; biyolojik, psikolojik ve sosyal etkenlerin etkileşimiyle gelişebilir. Tek bir nörotransmitter eksikliğiyle açıklanamaz. Tedavi seçimi belirtilerin şiddeti, önceki yanıt, riskler ve kişinin tercihleriyle belirlenir.',
     whatIs: 'Depresyon yalnızca üzgün hissetmek değildir. Bazen kişi eskiden keyif aldığı şeylere ilgisini kaybeder, günlük işlerini yapmakta zorlanır veya sürekli yorgun hisseder. Belirtiler herkeste aynı şekilde görülmez; kiminde uykusuzluk ve kilo kaybı, kiminde ise aşırı uyuma ve bedensel ağrılar ön plandadır. Haftalarca süren bu tablo kişinin çalışma, ilişki kurma ve karar alma kapasitesini doğrudan etkiler.',
     whatIsNot: 'Depresyon tavsiye dinlemekle, tatile çıkmakla ya da "güçlü durmaya çalışmakla" düzelmez. Kırık bir kemik iradeyle kaynamayacağı gibi, depresyon da biyolojik ve psikolojik destek gerektirir.',
     symptomsEmotions: [
@@ -322,7 +331,11 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         q: 'İlaç tedavisi ne kadar sürer?',
         a: 'İlk depresyon atağında, belirtiler tamamen düzeldikten sonra beynin iyilik halini pekiştirmek için koruyucu tedaviye genellikle 6 ila 9 ay devam edilir. İlacı erken bırakmak nüks riskini artırır.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['mdd', 'pdd'],
+    sources: ['https://www.nice.org.uk/guidance/ng222']
   },
   anxiety: {
     key: 'anxiety',
@@ -330,7 +343,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Yaygın Anksiyete (Kaygı Bozukluğu)',
     shortTag: 'Anksiyete Nedir?',
     seoHeading: 'Anksiyete (Kaygı Bozukluğu) Nedir? Belirtileri ve Nasıl Geçer?',
-    warmIntro: 'Kaygı, insanı olası tehlikelere karşı uyaran doğal bir savunma sistemidir. Ancak bu alarm sistemi aşırı duyarlı hale gelip ortada somut bir tehlike yokken bile sürekli tetikte kalıyorsa, tablo Yaygın Anksiyete Bozukluğu olarak adlandırılır. Bu bir kuruntu değil, tedavi edilebilen bir sinir sistemi durumudur.',
+    warmIntro: 'Yaygın anksiyete bozukluğu, kontrol edilmesi güç ve işlevselliği etkileyen süreğen endişeyle karakterizedir. BDT ve uygun ilaç tedavileri etkili seçeneklerdir. Bu durum bir kuruntu değil, tedavi edilebilen bir tıbbi tablodur.',
     whatIs: 'Kişinin en az altı aydır kontrol etmekte zorlandığı; sağlık, iş, aile ya da para gibi günlük konular hakkında sürekli ve orantısız bir endişe yaşamasıdır. Zihin sürekli en kötü olasılıkları hesaplar; beden ise sanki her an bir tehditle karşılaşacakmış gibi kasılı kalır.',
     whatIsNot: 'Kaygı bozukluğu aşırı evhamlılık ya da gereksiz telaş değildir. Beynin tehdit algılama mekanizmasındaki işlevsel bir aşırı uyarılmadır.',
     symptomsEmotions: [
@@ -351,7 +364,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       'Olayları sürekli kontrol etme ve aşırı tedbir alma ihtiyacı'
     ],
     causes: [
-      'Biyolojik Faktörler: Beyindeki GABA ve serotonin gibi yatıştırıcı ileticilerin düzenlenme güçlüğü.',
+      'Biyolojik Faktörler: Genetik yatkınlık, tehdit işleme devrelerindeki duyarlılık ve stres yanıt sistemlerinin etkileşimi rol oynayabilir; tablo tek bir kimyasal dengesizliğe indirgenemez.',
       'Yaşam Öyküsü: Öngörülemeyen ya da aşırı koruyucu-kaygılı aile ortamında büyümek.',
       'Süreğen Stres: Uzun süreli iş yoğunluğu, ekonomik güvensizlik ya da tükenmişlik.'
     ],
@@ -381,7 +394,11 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         q: 'Kaygıyla yaşamak bir kader midir?',
         a: 'Hayır. Anksiyete bozuklukları psikiyatride tedavi yanıtı en yüksek tablolardan biridir; terapi ve gerekirse ilaçla yaşam kalitesi yeniden kazanılır.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['gad'],
+    sources: ['https://www.nice.org.uk/guidance/cg113']
   },
   panic: {
     key: 'panic',
@@ -389,9 +406,9 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Panik Atak & Panik Bozukluk',
     shortTag: 'Panik Atak Nedir?',
     seoHeading: 'Panik Atak Nedir? Belirtileri ve Kalp Krizinden Farkı',
-    warmIntro: 'Panik atak anında beden dakikalar içinde en üst alarm seviyesine çıkar. Çarpıntı, göğüs baskısı ve nefes darlığı o kadar yoğundur ki kişi kalp krizi geçirdiğini ya da ölmek üzere olduğunu düşünebilir. Yaşanan deneyim son derece sarsıcıdır; öncelikle kalp ve acil tıbbi nedenler dışlandığında, tanılı panik atak sempatik alarm yanıtıdır ve doğrudan kalp durması ya da felç oluşturmaz.',
-    whatIs: 'Aniden başlayan ve genellikle 10 ila 20 dakika içinde doruğa ulaşıp yatışan yoğun bir korku nöbetidir. Acil servise başvurulduğunda yapılan EKG, kan tahlilleri ve tansiyon ölçümleri tamamen normal çıkar. Çünkü sorun kalbin yapısında değil, sinir sisteminin verdiği yanlış alarmdadır.',
-    whatIsNot: 'Panik atak bir kalp krizi ya da delirme belirtisi değildir. Yangın olmadığı halde devreye giren hassas bir duman dedektörüne benzer.',
+    warmIntro: 'Panik atak belirtileri genellikle dakikalar içinde zirveye ulaşır. İlk kez ortaya çıkan, alışılmadık veya şiddetli göğüs ağrısı, nefes darlığı ve bayılma tıbbi değerlendirme gerektirebilir. Panik atak tanısı bütün tetkiklerin normal olmasını garanti etmez.',
+    whatIs: 'Aniden başlayan ve yoğun korku ya da bedensel belirtilerle seyreden bir nöbettir. Tekrarlayan panik ataklarda çoğu zaman otonom sinir sisteminin yanlış alarmı rol oynasa da, yeni başlayan veya atipik belirtilerde gerekli tıbbi değerlendirme ihmal edilmemelidir.',
+    whatIsNot: 'Bilinen ve tıbbi değerlendirmeden geçmiş panik ataklarda yaşanan belirtiler otonom alarm yanıtıyla ilişkilidir; ancak göğüs ağrısı veya bayılma gibi acil belirtiler her zaman ciddiyetle ele alınmalıdır.',
     symptomsEmotions: [
       'Yoğun ölüm korkusu (“Kalp krizi geçiriyorum” hissi)',
       'Kontrolünü kaybetme veya çıldırma endişesi',
@@ -426,20 +443,24 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       ],
       whatNotToSay: [
         '“Yine mi numara yapıyorsun?”',
-        '“Hemen acile koşalım, kesin kötü bir şey var!” (Korkuyu pekiştirir)'
+        '“Abartıyorsun, kendi kendine geçer!” (Yaşanan sıkıntıyı küçümsemek yalnızlık hissini artırır)'
       ]
     },
-    whenToDoctor: 'İlk kez yaşanıyorsa kardiyak nedenleri dışlamak için acil değerlendirme gerekir; kalp incelemeleri temiz çıktığı halde tekrarlıyorsa doğrudan psikiyatriye başvurulmalıdır.',
+    whenToDoctor: 'İlk kez yaşanıyorsa kardiyak nedenleri dışlamak için acil değerlendirme gerekir; tıbbi incelemeler sonrasında tekrarlıyorsa psikiyatriye başvurulmalıdır.',
     faqs: [
       {
         q: 'Panik atak ne kadar sürer?',
-        a: 'Genellikle 10 ila 20 dakika içinde fizyolojik olarak doruğa ulaşıp kendiliğinden yatışır. Beden biyolojik olarak o alarm seviyesinde uzun süre kalamaz.'
+        a: 'Genellikle dakikalar içinde doruğa ulaşıp kendiliğinden yatışır. Beden fizyolojik olarak o alarm seviyesinde uzun süre kalamaz.'
       },
       {
         q: 'Panik ataktan ölen kimse var mıdır?',
         a: 'Daha önce tıbbi olarak değerlendirilmiş izole bir panik atak doğrudan kalp durmasına yol açmaz; ancak ilk kez yaşanıyorsa ya da göğüs ağrısı, kola/çeneye yayılım, nefes darlığı veya bayılma eşlik ediyorsa kalp ve diğer acil tıbbi nedenleri dışlamak için 112 veya acil servise başvurulmalıdır.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['panic'],
+    sources: ['https://www.nice.org.uk/guidance/cg113']
   },
   bipolar: {
     key: 'bipolar',
@@ -447,9 +468,9 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Bipolar Bozukluk (İki Uçlu Duygudurum)',
     shortTag: 'Bipolar Nedir?',
     seoHeading: 'Bipolar Bozukluk Nedir? Evreleri, Belirtileri ve Tedavisi',
-    warmIntro: 'Bipolar bozukluk, kişinin duygu, enerji ve hareketlilik düzeyinde iki zıt kutup arasında dalgalanmalar yaşadığı biyolojik bir sağlık tablosudur: Enerjinin taştığı taşkınlık (Mani ya da Hipomani) dönemleri ve derin bir durgunluğun yaşandığı çökkünlük (Depresyon) dönemleri. Koruyucu tedavi sürdürüldüğünde bireyler dengeli, üretken ve düzenli bir yaşam sürerler.',
-    whatIs: 'Mani döneminde kişi günlerce sadece 2-3 saat uyumasına rağmen kendini çok enerjik hisseder, düşünceleri hızlanır, çok konuşur ve riskli kararlar alabilir. Depresif dönemde ise yataktan çıkamayacak kadar halsiz, moralsiz ve içine kapanık hale gelir.',
-    whatIsNot: 'Bipolar bozukluk gün içinde aniden bir gülüp bir ağlamak değildir. Ataklar genellikle haftalar ya da aylar sürer ve biyolojik sirkadiyen ritimlerle ilişkilidir.',
+    warmIntro: 'Bipolar bozukluk, kişinin duygu, enerji ve hareketlilik düzeyinde taşkınlık (mani ya da hipomani) ve çökkünlük dönemleriyle seyreden biyolojik bir duygudurum bozukluğudur. Koruyucu tedavi sürdürüldüğünde bireyler dengeli, üretken ve düzenli bir yaşam sürdürebilir.',
+    whatIs: 'Bipolar I tanısı için mani öyküsü esastır; depresif epizod zorunlu değildir. Bipolar II ise hipomani ve majör depresif epizodlarla karakterizedir. Mani döneminde kişi günlerce az uyumasına rağmen kendini çok enerjik hisseder, düşünceleri hızlanır, çok konuşur ve riskli kararlar alabilir.',
+    whatIsNot: 'Ataklar yalnızca gün içindeki olağan duygu değişimleri değildir; genellikle günler veya haftalar sürer ve biyolojik sirkadiyen ritimlerle ilişkilidir.',
     symptomsEmotions: [
       'Mani Dönemi: Aşırı coşku, büyüklük fikirleri ya da orantısız öfke ve tahammülsüzlük',
       'Depresyon Dönemi: Derin keder, hiçbir şeyden tat alamama ve yoğun suçluluk'
@@ -488,7 +509,11 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         q: 'Bipolar tanısı alan kişiler evlenebilir ve çalışabilir mi?',
         a: 'Evet. Düzenli hekim takibi ve koruyucu tedavi ile bipolar bireyler aile kurabilir, mesleklerinde başarılı olabilir ve dengeli bir hayat sürebilirler.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['bipolar', 'bipolar2'],
+    sources: ['https://www.nice.org.uk/guidance/cg185']
   },
   ocd: {
     key: 'ocd',
@@ -496,8 +521,8 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Obsesif Kompulsif Bozukluk (OKB & Takıntı)',
     shortTag: 'OKB Nedir?',
     seoHeading: 'OKB (Obsesif Kompulsif Bozukluk) Nedir? Takıntılar Nasıl Geçer?',
-    warmIntro: 'OKB, kişinin aklına iradesi dışında gelen rahatsız edici düşünceler (obsesyonlar) ile bu düşüncelerin yarattığı yoğun sıkıntıyı hafifletmek için yaptığı tekrarlayıcı davranışların (kompulsiyonlar) oluşturduğu bir döngüdür. Kişi düşüncelerinin mantıksız olduğunu bilse de ritüelleri yapmaktan kendini alıkoyamaz.',
-    whatIs: 'Bulaşma şüphesiyle defalarca el yıkamak, kapının ya da ocağın kapalı olduğundan emin olamayıp tekrar tekrar kontrol etmek veya içinden sayılar sayarak kötü bir şeyi engellemeye çalışmak tipik OKB örnekleridir. Ritüeller kısa süreli bir rahatlama sağlasa da kaygıyı uzun vadede daha da büyütür.',
+    warmIntro: 'OKB obsesyonlar, kompulsiyonlar veya her ikisiyle seyredebilir. İçgörü düzeyi değişkendir. ERP içeren BDT ve SSRI tedavileri temel seçenekler arasındadır.',
+    whatIs: 'Bulaşma şüphesiyle defalarca el yıkamak, kapının ya da ocağın kapalı olduğundan emin olamayıp tekrar tekrar kontrol etmek veya içinden sayılar sayarak kötü bir şeyi engellemeye çalışmak tipik OKB örnekleridir. Ritüeller kısa süreli bir rahatlama sağlasa da kaygıyı uzun vadede sürdürür.',
     whatIsNot: 'OKB sıradan bir titizlik ya da düzen merakı değildir. Kişiye saatlerce acı çektiren ve günlük yaşamını kısıtlayan bir kaygı tablosudur.',
     symptomsEmotions: [
       'İstenmeyen bir düşünce akla geldiğinde duyulan yoğun suçluluk ve huzursuzluk',
@@ -528,7 +553,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         '“Sana sürekli kapının kilitli olduğunu teyit etmem takıntıyı büyütüyor; gel terapistin planına sadık kalalım.”'
       ],
       whatNotToSay: [
-        '“Yıkama şu elini, saçmalama!” (Kişi zaten saçma olduğunu bilir ama durduramaz)',
+        '“Yıkama şu elini, saçmalama!” (Utandırmak ve baskı kurmak sıkıntıyı artırır)',
         'Ritüellere ortak olmak (onun yerine kapıları kontrol etmek OKB\'yi besler)'
       ]
     },
@@ -536,9 +561,13 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     faqs: [
       {
         q: 'Aklıma gelen kötü düşünceler kötü biri olduğumu mu gösterir?',
-        a: 'Hayır. OKB zihni tam da kişinin en çok değer verdiği ve korktuğu konular üzerinden tehdit eder. Bu düşünceler gerçek isteklerinizi değil, beynin ürettiği parazit sinyalleri yansıtır.'
+        a: 'Hayır. OKB zihni tam da kişinin en çok değer verdiği ve korktuğu konular üzerinden tehdit eder. Bu düşünceler gerçek isteklerinizi değil, istemsiz obsesif düşünceleri yansıtır.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['ocd'],
+    sources: ['https://www.nice.org.uk/guidance/cg31']
   },
   adhd: {
     key: 'adhd',
@@ -546,8 +575,8 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Yetişkin DEHB (Dikkat Eksikliği ve Hiperaktivite)',
     shortTag: 'Yetişkin DEHB Nedir?',
     seoHeading: 'Yetişkin DEHB Nedir? Belirtileri ve Tanı Yolları',
-    warmIntro: 'Yetişkinlikte DEHB bir tembellik, disiplinsizlik ya da zeka eksikliği değildir. Beynin odaklanma, önceliklendirme ve motivasyon merkezlerindeki dopamin sinyalleriyle ilişkili nörogelişimsel bir durumdur. Kişi ilgi duymadığı bir işe başlamakta büyük bir zihinsel felç yaşarken, merak duyduğu bir konuda saatlerce bölünmeden çalışabilir.',
-    whatIs: 'Çocukluktan itibaren süregelen; işleri sürekli erteleme, zamanın nasıl geçtiğini tahmin edememe (zaman körlüğü), eşyaları sık kaybetme ve içsel huzursuzlukla seyreden bir tablodur.',
+    warmIntro: 'DEHB nörogelişimsel bir bozukluktur; tembellik, disiplinsizlik ya da zeka eksikliği değildir. Hiperfokus ve zaman yönetimi güçlükleri görülebilir ancak tek başlarına tanı kriteri değildir. Tanı çocukluk öyküsü ve işlev kaybı değerlendirmesine dayanır.',
+    whatIs: 'Çocukluktan itibaren süregelen; dikkat düzenleme güçlüğü, işleri sürekli erteleme, zaman yönetiminde zorlanma, eşyaları sık kaybetme ve içsel huzursuzlukla seyreden nörogelişimsel bir tablodur.',
     whatIsNot: 'DEHB sadece çocuklara özgü bir "yaramazlık" değildir; yetişkinlerin iş hayatını, ilişkilerini ve günlük düzenlerini doğrudan etkiler.',
     symptomsEmotions: [
       'Potansiyelini hayata geçirememe kaynaklı sürekli yetersizlik hissi',
@@ -587,7 +616,11 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         q: 'DEHB ilaçları bağımlılık yapar mı?',
         a: 'Uyarıcı (stimülan) ilaçlar kontrollü reçeteli statüdedir ve hekim dışı yüksek doz/uygunsuz kullanımda kötüye kullanım ve bağımlılık potansiyeli taşır. Bununla birlikte hekim gözetiminde ve terapötik oral dozlarda düzenli kullanıldığında kötüye kullanım riski düşüktür; uzun vadeli çalışmalarda tedavi edilen DEHB\'de madde kullanım riskinin artmadığı gösterilmiştir.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['adhd'],
+    sources: ['https://www.nice.org.uk/guidance/ng87']
   },
   ptsd: {
     key: 'ptsd',
@@ -595,8 +628,8 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Travma Sonrası Stres Bozukluğu (TSSB)',
     shortTag: 'Travma (TSSB) Nedir?',
     seoHeading: 'Travma Sonrası Stres Bozukluğu (TSSB) Nedir? Belirtileri ve Tedavisi',
-    warmIntro: 'Ağır bir kaza, afet, şiddet ya da ani bir kayıp sonrasında zihin bazen yaşananları geçmişe ait bir anı olarak kaydedemez. TSSB\'de olay bitmiş olsa bile kişi sanki her an yeniden yaşanıyormuş gibi hisseder; bedeni sürekli tehlikedeymişçesine tetikte kalır.',
-    whatIs: 'Travmatik olayın zihne istemsizce hücum etmesi (flashback), kabuslar, olayı hatırlatan ortamlardan kaçınma ve sürekli tetikte olma haliyle seyreden nöropsikiyatrik bir durumdur.',
+    warmIntro: 'Travma sonrası stres bozukluğu; yeniden yaşantılama, kaçınma ve diğer travmayla ilişkili belirtilerle seyredebilir. Travma odaklı psikoterapiler temel tedavilerdir. Belleğin beyinde kaydedilememesi tek ve kanıtlanmış bir mekanizma değildir.',
+    whatIs: 'Travmatik olayın zihne istemsizce hücum etmesi (flashback), kabuslar, olayı hatırlatan ortamlardan kaçınma ve sürekli tetikte olma haliyle seyreden psikiyatrik bir tablodur.',
     whatIsNot: 'TSSB yalnızca unutamamak değildir; beynin hafıza ve korku merkezleri arasındaki işleme sürecinin kesintiye uğramasıdır.',
     symptomsEmotions: [
       'Duygusal hissizleşme ve sevdiklerine karşı sevgi hissedememe',
@@ -611,10 +644,10 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       'Olayı hatırlatan kişilerden, mekanlardan ve sohbetlerden kaçınma'
     ],
     causes: [
-      'Hafıza ve Alarm Merkezleri Arasındaki İletişim: Travma anındaki yoğun dehşet nedeniyle anının normal bellek arşivine yerleştirilememesi.'
+      'Nörobiyolojik ve Bilişsel Etkenler: Ağır travmatik yaşantı sonrasında tehdit işleme devreleri, stres yanıt sistemi ve bellek işleme süreçleri çok boyutlu biçimde etkilenebilir.'
     ],
     treatments: {
-      therapy: 'EMDR ve Travma Odaklı BDT: Travmatik anının güvenli ortamda yeniden işlenip beynin geçmiş arşivine kaldırılmasını sağlar.',
+      therapy: 'EMDR ve Travma Odaklı BDT: Travmatik anıların güvenli klinik ortamda yeniden işlenmesine ve travma ilişkili belirtilerin azalmasına yardımcı olur.',
       meds: 'Yoğun kaygı, uyku bozukluğu ve çökkünlüğü yatıştırmak için hekim kontrolünde ilaç tedavisi uygulanır.',
       lifestyle: 'Topraklama teknikleri (beş duyuya odaklanma egzersizleri) ve güvenli bir sosyal destek ortamı.'
     },
@@ -632,9 +665,13 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     faqs: [
       {
         q: 'EMDR terapisi ne işe yarar?',
-        a: 'EMDR, beynin kilitlenmiş travmatik anıyı işleme mekanizmasını yeniden harekete geçirir. Anı silinmez; ancak artık kişiye acı vermeyen normal bir geçmiş anısına dönüşür.'
+        a: 'EMDR ve travma odaklı BDT, travmatik yaşantıya bağlı aşırı tehdit algısının ve yeniden yaşantılama belirtilerinin güvenli biçimde azaltılmasına yardımcı olur.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['ptsd', 'complex_ptsd'],
+    sources: ['https://www.nice.org.uk/guidance/ng116']
   },
   social_anxiety: {
     key: 'social_anxiety',
@@ -642,7 +679,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Sosyal Anksiyete Bozukluğu (Sosyal Fobi)',
     shortTag: 'Sosyal Fobi Nedir?',
     seoHeading: 'Sosyal Anksiyete (Sosyal Fobi) Nedir? Belirtileri ve Tedavi Yolları',
-    warmIntro: 'Sosyal anksiyete, sıradan bir çekingenlik ya da içedönüklük değildir. Kişinin başkaları tarafından dikkatle inceleneceği, rezil olacağı ya da yetersiz bulunacağı endişesiyle sosyal ortamlardan kaçınmasıdır. Kişi aslında insanlarla bağ kurmak ister; ancak yargılanma korkusu iletişimin önüne geçer.',
+    warmIntro: 'Sosyal anksiyete, olumsuz değerlendirilme korkusuyla ilişkili belirgin sıkıntı veya kaçınmadır. Sosyal anksiyeteye özgü BDT temel seçeneklerden biridir. Kişi aslında insanlarla bağ kurmak ister; ancak yargılanma korkusu iletişimin önüne geçer.',
     whatIs: 'Topluluk önünde konuşurken, kalabalık bir ortamda yemek yerken hatta birine adres sorarken ortaya çıkan yoğun kaygı, yüzde kızarma, seste titreme ve terleme gibi bedensel belirtilerle seyreder.',
     whatIsNot: 'Sosyal anksiyete asosyallik ya da insanları sevmeme durumu değildir; yargılanma kaygısının yarattığı bir geri çekilmedir.',
     symptomsEmotions: [
@@ -668,7 +705,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     treatments: {
       therapy: 'Bilişsel Davranışçı Terapi: Rezil olma endişelerini gerçekçi deneylerle sınamayı ve aşamalı maruz bırakma ile sosyal becerileri güçlendirmeyi hedefler.',
       meds: 'Serotonin düzeyini dengeleyen ilaçlar ve belirli durumlarda bedensel belirtileri yatıştıran hekim kontrollü tedaviler.',
-      lifestyle: 'Küçük sosyal hedefler belirlemek (kısa selamlaşmalar, göz teması) ve öz-şefkat pratikleri.'
+      lifestyle: 'Kişinin kendi değer ve hedefleriyle uyumlu, güvenli ve kademeli sosyal adımlar belirlemek ve öz-şefkat pratikleri.'
     },
     familyGuide: {
       whatToSay: [
@@ -690,7 +727,11 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         q: 'Kızarmayı engellemeye çalışmak neden işe yaramaz?',
         a: 'Kızarmayı bastırmaya çalıştıkça beyin durumu tehlike olarak algılar ve kızarma artar. Tedavide amaç kızarmayı saklamak değil, kızarmanın dünyanın sonu olmadığını deneyimlemektir.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['social_anxiety'],
+    sources: ['https://www.nice.org.uk/guidance/cg159']
   },
   insomnia: {
     key: 'insomnia',
@@ -699,7 +740,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     shortTag: 'Uykusuzluk Nedir?',
     seoHeading: 'Kronik Uykusuzluk (İnsomni) Nedir? Neden Olur ve Nasıl Çözülür?',
     warmIntro: 'Uykusuzluk yalnızca gece uyuyamamak değildir; yatağın bir dinlenme alanından çıkıp endişe üretilen bir mekana dönüşmesidir. Uyumaya çalıştıkça kaygının arttığı bu döngü, doğru yaklaşımlarla kalıcı biçimde kırılabilir.',
-    whatIs: 'Haftada en az üç gece olmak üzere, aylarca süren uykuya dalamama, gece sık uyanma ya da sabah erkenden uyanıp tekrar dalamama durumudur. Gece bölünmesi gündüz yorgunluğuna, dikkat dağınıklığına ve tahammülsüzlüğe yol açar.',
+    whatIs: 'Kronik insomni, yeterli uyku fırsatına rağmen uyku güçlüğü ve gündüz işlev kaybının genellikle haftada en az üç gece, en az üç ay sürmesiyle karakterizedir. Gece bölünmesi gündüz yorgunluğuna, dikkat dağınıklığına ve tahammülsüzlüğe yol açar.',
     whatIsNot: 'Kronik uykusuzluk bir karakter kaderi ya da ömür boyu uyku hapına mahkumiyet değildir; beynin uyku-uyanıklık ritminin yeniden düzenlenmesiyle tedavi edilir.',
     symptomsEmotions: [
       'Akşam yaklaştıkça artan “Yine uyuyamayacağım” kaygısı',
@@ -721,8 +762,8 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       'Düzensiz yatış-kalkış saatleri ve gün içi uzun kestirmeler.'
     ],
     treatments: {
-      therapy: 'Uykusuzluk İçin BDT (CBT-I): Uluslararası kılavuzlarda ilk seçenek olarak önerilir; uyaran kontrolü ve uyku kısıtlama yöntemlerini kapsar.',
-      meds: 'Gerekli durumlarda hekim kontrolünde kısa süreli ve bağımlılık yapmayan uyku düzenleyici tedaviler.',
+      therapy: 'Uykusuzluk İçin BDT (CBT-I): Uluslararası kılavuzlarda ilk seçenek ve temel tedavi olarak önerilir; uyaran kontrolü ve uyku kısıtlama yöntemlerini kapsar.',
+      meds: 'Gerekli durumlarda hekim kontrolünde kısa süreli ilaç tedavileri değerlendirilebilir; uyku ilaçlarının güvenlik ve bağımlılık riskleri etken maddeye göre farklıdır.',
       lifestyle: 'Her sabah aynı saatte uyanıp gün ışığı almak, 20 dakikadan fazla yatakta uyanık kalmamak ve öğleden sonra kafeini kesmek.'
     },
     familyGuide: {
@@ -734,22 +775,25 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         '“Kafanı yastığa koy ve hiçbir şey düşünme!”'
       ]
     },
-    whenToDoctor: 'Uykusuzluğunuz haftada üç günden fazla sürüyor ve bir aydır gündüz işlevlerinizi aksatıyorsa hekime başvurmalısınız.',
+    whenToDoctor: 'Uykusuzluğunuz haftada üç günden fazla sürüyor ve gündüz işlevlerinizi aksatıyorsa hekime başvurmalısınız.',
     faqs: [
       {
         q: 'Uyku ilaçları bağımlılık yapar mı?',
-        a: 'Kırmızı ve yeşil reçeteli bazı sedatifler kontrolsüz kullanıldığında bağımlılık riski taşır; uzun vadeli düzenleyici seçenekler (ör. uygun endikasyonda melatonin/non-BZD ajanlar) ise tipik madde bağımlılığı örüntüsü oluşturmaz ve hekim planıyla yönetilir.'
+        a: 'Uyku ilaçlarının güvenlik, tolerans ve bağımlılık riskleri farklıdır. Birçok hipnotik veya sedatif ilaç uzun süreli ya da kontrolsüz kullanımda bağımlılık ve kesilme belirtilerine yol açabilir; bu nedenle yalnızca hekim planıyla değerlendirilir.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['insomnia']
   },
   somatization: {
     key: 'somatization',
     slug: 'somatization',
-    name: 'Hastalık Kaygısı & Bedenselleştirme (Somatizasyon)',
+    name: 'Somatik Belirti Bozukluğu & Hastalık Kaygısı Bozukluğu',
     shortTag: 'Hastalık Kaygısı Nedir?',
-    seoHeading: 'Hastalık Kaygısı (Hipokondriazis) ve Bedenselleştirme Nedir?',
-    warmIntro: 'Tüm muayeneler ve tetkikler temiz çıktığı halde bedensel ağrılar, çarpıntı ya da nefes darlığı devam ediyorsa, bu durum kişinin hastalık uydurduğu anlamına gelmez. Bazen zihin dile dökülemeyen kaygı ve stresi bedensel sinyaller üzerinden dışa vurur.',
-    whatIs: 'Tıbbi olarak açıklanamayan bedensel yakınmalarla seyreden ve vücuttaki en küçük bir değişikliği (bir seğirme, ufak bir ağrı) ağır bir hastalığın kanıtı gibi algılama eğilimidir. Kişi gün boyu nabzını kontrol edebilir ya da internette sürekli belirti arayabilir.',
+    seoHeading: 'Somatik Belirti ve Hastalık Kaygısı Bozukluğu Nedir?',
+    warmIntro: 'Somatik belirti bozukluğunda belirtilerin tıbben açıklanamaması zorunlu değildir. Hastalık kaygısı bozukluğunda ciddi hastalığa sahip olma endişesi ön plandadır ve bedensel belirtiler bulunmayabilir veya hafif olabilir. Yeni tıbbi belirtiler uygun biçimde değerlendirilmelidir.',
+    whatIs: 'Bu iki tanı birbiriyle karıştırılmamalıdır: Somatik belirti bozukluğunda kişi bir veya daha fazla bedensel belirtiye eşlik eden aşırı düşünce, duygu ve davranış yaşar (belirtiler tıbbi bir hastalıkla ilişkili olsa bile). Hastalık kaygısı bozukluğunda ise belirgin bedensel belirtiler olmaksızın ya da çok hafifken ciddi bir hastalığa yakalanma korkusu ön plandadır.',
     whatIsNot: 'Bu durum bir rol yapma değildir; kişi hissettiği ağrıyı ve çarpıntıyı bütünüyle gerçek olarak yaşar.',
     symptomsEmotions: [
       'Sürekli “Doktorların göremediği gizli bir hastalığım var” endişesi',
@@ -786,9 +830,12 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     faqs: [
       {
         q: 'Psikiyatriye gidersem fiziksel bir hastalığım gözden kaçar mı?',
-        a: 'Hayır. Psikiyatri hekimleri tıp doktorudur; gerekli dahili değerlendirmeleri gözden geçirir ve bedensel sağlığınızı bütüncül olarak korur.'
+        a: 'Hayır. Psikiyatri hekimleri tıp doktorudur; yeni veya değişen bedensel belirtilerde gerekli dahili değerlendirmeleri gözden geçirir ve bedensel sağlığınızı bütüncül olarak korur.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['somatic', 'illness_anxiety']
   },
   schizophrenia: {
     key: 'schizophrenia',
@@ -796,9 +843,9 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Şizofreni & Psikotik Bozukluklar',
     shortTag: 'Şizofreni Nedir?',
     seoHeading: 'Şizofreni Nedir? Belirtileri, Erken Tanı ve İyileşme Rehberi',
-    warmIntro: 'Şizofreni, sinemadaki abartılı sahnelerin aksine bir saldırganlık ya da çift kişilik durumu değildir. Beynin algı, düşünce ve duygu işleme süreçlerini etkileyen tıbbi bir sağlık durumudur. Güncel ilaç tedavileri ve psikososyal destekle hastaların önemli bir bölümü toplum içinde bağımsız ve üretken bir hayat sürdürebilir.',
-    whatIs: 'Gerçeklikle bağlantının zayıfladığı dönemlerle seyreder. Başkalarının duymadığı sesleri duyma (varsanı), çevredeki olayları kişisel tehdit olarak yorumlama (hezeyan) ve sosyal hayattan geri çekilme görülebilir.',
-    whatIsNot: 'Şizofreni çoklu kişilik bozukluğu değildir. Tedavi altındaki hastalar iddia edildiği gibi tehlikeli değildir; aksine toplumdaki önyargı ve damgalamanın mağduru durumundadırlar.',
+    warmIntro: 'Şizofreni heterojen bir psikiyatrik bozukluktur. Psikoz birden fazla psikiyatrik veya tıbbi durumda ortaya çıkabilir. Tedavi antipsikotik ilaçlar, psikososyal müdahaleler ve bireyselleştirilmiş rehabilitasyonu içerebilir.',
+    whatIs: 'Gerçeklikle bağlantının zayıfladığı dönemlerle seyreder. Başkalarının duymadığı sesleri duyma (varsanı), çevredeki olayları kişisel tehdit olarak yorumlama (hezeyan) ve sosyal hayattan geri çekilme görülebilir. Şizofreni tanısı ve seyri kişiden kişiye önemli ölçüde değişir.',
+    whatIsNot: 'Şizofreni çoklu kişilik bozukluğu değildir. Tanı kendi başına şiddet davranışı anlamına gelmez; toplumsal önyargı ve damgalama hastaların yaşam kalitesini olumsuz etkileyebilir.',
     symptomsEmotions: [
       'Duygusal ifadede donuklaşma (küntleşme)',
       'Sosyal ilişkilerden ve arkadaş çevresinden belirgin kopuş'
@@ -813,9 +860,9 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       'Konuşmada mantık sıçramaları ve düşünce dağınıklığı'
     ],
     causes: [
-      'Dopamin ve diğer iletici yolaklarındaki nörokimyasal dengesizlikler.',
-      'Yüksek genetik yatkınlık payı.',
-      'Erken dönem beyin gelişimi riskleri ve çevresel tetikleyiciler.'
+      'Genetik, nörogelişimsel, nörobiyolojik ve çevresel etkenlerin karmaşık etkileşimi rol oynar; tablo tek bir kimyasal dengesizliğe indirgenemez.',
+      'Aile öyküsü ve kalıtsal yatkınlık.',
+      'Erken dönem beyin gelişimi etkenleri ve çevresel stresörler.'
     ],
     treatments: {
       therapy: 'Psikososyal rehabilitasyon, Toplum Ruh Sağlığı Merkezleri (TRSM) ve aile bilgilendirme çalışmaları.',
@@ -835,9 +882,13 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     faqs: [
       {
         q: 'Şizofreni tamamen geçer mi?',
-        a: 'Şizofreni diyabet veya tansiyon gibi süreğen bir seyir gösterebilir; ancak ilaçlarını düzenli kullanan bireylerin çoğunda aktif belirtiler susar ve kişi günlük yaşamını sürdürebilir.'
+        a: 'Şizofreni heterojen bir seyir gösterir; düzenli tedavi ve psikososyal rehabilitasyon ile birçok kişide belirtiler kontrol altına alınabilir ve işlevsellik desteklenebilir.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['schizophrenia', 'schizoaffective', 'delusional'],
+    sources: ['https://www.nice.org.uk/guidance/cg178']
   },
   eating_disorders: {
     key: 'eating_disorders',
@@ -845,8 +896,8 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Yeme Bozuklukları (Anoreksiya, Bulimiya & Tıkınırcasına Yeme)',
     shortTag: 'Yeme Bozukluğu Nedir?',
     seoHeading: 'Yeme Bozuklukları Nedir? Nedenleri, Belirtileri ve Tedavisi',
-    warmIntro: 'Yeme bozuklukları basit bir kilo verme hevesi ya da güzellik kaygısı değildir. Kişinin duygusal zorlanmalar, yetersizlik hissi ve kontrol arayışını beslenme ve beden ağırlığı üzerinden yönetmeye çalıştığı tıbbi tablolardır. Psikiyatrist, psikolog ve beslenme uzmanından oluşan bir ekiple tam iyileşme mümkündür.',
-    whatIs: 'Aşırı yemek kısıtlaması (Anoreksiya), kontrolsüzce yemek yiyip ardından suçlulukla kusma veya aşırı egzersiz yapma (Bulimiya) ya da durdurulamayan tıkınırcasına yeme nöbetleri şeklinde görülür.',
+    warmIntro: 'Yeme bozuklukları her beden ağırlığında görülebilir. Tedavi tanıya, yaşa ve tıbbi risklere göre değişir. Anoreksiya, bulimiya, tıkınırcasına yeme ve ARFID birbirinden farklı durumlardır.',
+    whatIs: 'Aşırı yemek kısıtlaması (Anoreksiya), aşırı yeme atakları ve ardından telafi edici davranışlar (Bulimiya), telafi davranışı olmadan tekrarlayan tıkınırcasına yeme atakları ya da beden algısı kaygısı olmaksızın besin kısıtlaması (ARFID) şeklinde görülebilir.',
     whatIsNot: 'Bu durum şımarıklık ya da iradesizlik değildir; kalp, sindirim ve hormonal sistemleri doğrudan etkileyebilen ciddi bir sağlık sorunudur.',
     symptomsEmotions: [
       'Kilo alma korkusunun günlük yaşamın merkezine yerleşmesi',
@@ -868,7 +919,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     treatments: {
       therapy: 'Yeme Bozukluklarına Özgü BDT (CBT-E) ve Aile Temelli Terapi (Maudsley modeli).',
       meds: 'Eşlik eden obsesif düşünceler, dürtüsellik ve depresyonu yatıştırmak için hekim kontrolünde ilaç desteği.',
-      lifestyle: 'Yasaklı yiyecek listelerinden vazgeçmek, tartılma sıklığını haftada bire indirmek ve tıbbi beslenme desteği almak.'
+      lifestyle: 'Beslenme planlaması ve tıbbi takip tek tip kurallarla değil; hastanın tanısına, yaşına ve tıbbi risklerine göre klinik ekip eşliğinde bireyselleştirilerek yürütülür.'
     },
     familyGuide: {
       whatToSay: [
@@ -885,7 +936,11 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         q: 'Yeme bozukluğunda hastaneye yatış gerekir mi?',
         a: 'Aşırı zayıflık ya da kan elektrolitlerinde hayati risk oluşturacak düşüşler varsa önce dahili denge sağlanır; ardından ayaktan poliklinik takibiyle terapi yürütülür.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['anorexia', 'bulimia', 'binge_eating', 'arfid'],
+    sources: ['https://www.nice.org.uk/guidance/ng69']
   },
   burnout: {
     key: 'burnout',
@@ -893,8 +948,8 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Tükenmişlik Sendromu (Burnout) & Kronik Stres',
     shortTag: 'Tükenmişlik Nedir?',
     seoHeading: 'Tükenmişlik Sendromu (Burnout) Nedir? Belirtileri ve Kurtulma Yolları',
-    warmIntro: 'Tükenmişlik, kişinin gücünün yetmemesi değil; uzun süre dinlenmeden, sınır koyamadan ve kendi duygusal ihtiyaçlarını erteleyerek çalışmasının sonucudur. Bedenin ve zihnin durup nefes alma uyarısıdır.',
-    whatIs: 'Süreğen iş ve yaşam stresinin yol açtığı duygusal tükenme, mesleğe ve insanlara karşı yabancılaşma ve kişisel başarı duygusunun körelmesiyle giden bir sendromdur. Hafta sonu dinlenmekle geçmeyen bir yorgunluk eşlik eder.',
+    warmIntro: 'ICD-11’de tükenmişlik, başarıyla yönetilemeyen kronik iş yeri stresiyle ilişkili mesleki bir fenomen olarak tanımlanır; bağımsız bir tıbbi hastalık değildir. Depresyon, anksiyete ve diğer yorgunluk nedenleriyle ayırıcı tanı önemlidir.',
+    whatIs: 'Süreğen iş yeri stresinin yol açtığı duygusal tükenme, işe karşı yabancılaşma ve mesleki etkinlik duygusunda azalmayla tanımlanan mesleki bir fenomendir. Dinlenmekle kolayca geçmeyen bitkinlik görülebilir.',
     whatIsNot: 'Tükenmişlik tembellik değildir; çoğunlukla en çok sorumluluk alan, fedakar ve işini titizlikle yapan kişilerde ortaya çıkar.',
     symptomsEmotions: [
       'Güne başlarken iç sıkıntısı ve boğulma hissi',
@@ -934,9 +989,13 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     faqs: [
       {
         q: 'Tükenmişlik depresyona dönüşür mü?',
-        a: 'Evet. Zamanında müdahale edilmeyen ve sınır konulmayan süreğen tükenmişlik durumları sıklıkla klinik depresyona evrilebilir.'
+        a: 'Tükenmişlik kendi başına bir hastalık değildir ancak depresyon, anksiyete ve tiroid/anemi gibi diğer yorgunluk nedenleriyle belirtileri örtüşebilir; bu nedenle klinik ayırıcı tanı önemlidir.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['mdd', 'adjustment_disorder'],
+    sources: ['https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon']
   },
   addiction: {
     key: 'addiction',
@@ -944,8 +1003,8 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Bağımlılık (Alkol, Madde & Kumar/Davranışsal)',
     shortTag: 'Bağımlılık Nedir?',
     seoHeading: 'Bağımlılık Nedir? Bir İrade Sorunu Değil, Tedavi Edilebilir Beyin Hastalığıdır',
-    warmIntro: 'Bağımlılık ahlaki bir eksiklik ya da irade zayıflığı değildir. Beynin ödül, haz ve karar alma devrelerinin biyolojik olarak etkilendiği, tıbbi tedavisi olan bir tablodur. Başlangıçta kontrol edilebilir gibi görünse de zamanla maddenin ya da davranışın kontrolü ele geçirdiği bir tabloya dönüşür.',
-    whatIs: 'Zararlı sonuçlarına rağmen madde (alkol, uyuşturucu) veya davranışın (kumar) sürdürülmesi, kullanım miktarının giderek artması (tolerans) ve bırakıldığında yoğun bedensel-ruhsal sıkıntı yaşanmasıdır (yoksunluk).',
+    warmIntro: 'Bağımlılık ve madde kullanım bozukluklarında tolerans veya yoksunluk her zaman bulunmaz. Alkol ve benzodiazepinlerin aniden kesilmesi bazı kişilerde tehlikeli olabilir. Opioid kullanım bozukluğunda yalnızca detoks uzun dönem tedavinin yerine geçmez.',
+    whatIs: 'Zararlı sonuçlarına rağmen madde veya davranışın kontrolünü yitirme, kullanım isteği ve işlev kaybıyla seyreden tıbbi durumlardır. Tolerans gelişimi veya kesildiğinde yoksunluk görülmesi önemli bulgulardandır ancak tanı için her vakada bulunmaları şart değildir.',
     whatIsNot: 'Bağımlılık yalnızca keyif arayışı değildir; ilerleyen aşamalarda kişi zevk almak için değil, yoksunluğun yarattığı acıyı dindirebilmek için tüketmeye devam eder.',
     symptomsEmotions: [
       'Maddeye ulaşılamadığında aşırı öfke, saldırganlık ve huzursuzluk',
@@ -984,7 +1043,10 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         q: 'Bağımlı yakını olan aileler nasıl bir tutum sergilemeli?',
         a: 'Ailenin borçları ödemesi veya sonuçları örtbas etmesi hastalığı uzatır. Sağlıklı sınırlar çizerek kişiyi profesyonel tedaviye yönlendirmek esastır.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['alcohol_use', 'opioid_use', 'cannabis_use', 'stimulant_use', 'sedative_use', 'gambling_disorder']
   },
   grief: {
     key: 'grief',
@@ -992,8 +1054,8 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     name: 'Uzamış & Komplike Yas Bozukluğu',
     shortTag: 'Komplike Yas Nedir?',
     seoHeading: 'Uzamış Yas Nedir? Normal Yas ile Farkları ve Tedavisi',
-    warmIntro: 'Sevilen bir insanın ardından acı çekmek, ağlamak ve özlem duymak son derece doğal ve insani bir süreçtir. Yas bir hastalık değildir. Ancak aradan 6 ila 12 aydan fazla zaman geçmesine rağmen acı ilk günkü yakıcılığını koruyor, kişi hayata tutunmakta güçlük çekiyor ve geleceğe adım atamıyorsa yas süreci tıkanmış olabilir.',
-    whatIs: 'Kaybın üzerinden uzun süre geçmesine karşın dinmeyen yoğun özlem, inkar, suçluluk hissi ve kişinin kendisini hayattan tamamen soyutlamasıyla seyreden bir durumdur.',
+    warmIntro: 'Uzamış yas bozukluğu normal yastan farklıdır. DSM-5-TR erişkinlerde kayıptan sonra en az 12 ay, çocuk ve ergenlerde en az 6 ay öngörür. ICD-11 yaklaşımında en az 6 ay ve kültürel beklentileri aşan süreğen belirtiler değerlendirilir. Yas odaklı psikoterapi temel yaklaşımlardandır.',
+    whatIs: 'Sevilen bir kişinin kaybının ardından normal yas sürecinde acı dalgalar halinde hafifler. Uzamış yas bozukluğunda ise belirlenen süre eşiklerinin ötesinde, kültürel beklentileri aşan yoğun özlem ve günlük işlevlerde belirgin bozulma sürer.',
     whatIsNot: 'Yas desteği giden kişiyi unutturmayı amaçlamaz; yaşanan kaybı kabullenerek onun sevgisini yaşamın içinde güvenli bir yere yerleştirmeyi hedefler.',
     symptomsEmotions: [
       'Kaybedilen kişiye karşı dinmeyen derin sızı ve yoğun özlem',
@@ -1026,203 +1088,731 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         '“Güçlü olmak zorundasın, çocukların için gül!”'
       ]
     },
-    whenToDoctor: 'Kaybın üzerinden bir yıl geçmesine rağmen acı hafiflemiyor ve temel ihtiyaçlarınızı bile karşılayamıyorsanız profesyonel destek alınmalıdır.',
+    whenToDoctor: 'Kayıp sonrası günlük yaşamınız belirgin biçimde bozuluyorsa, yoğun sıkıntı veya güvenlik endişesi yaşıyorsanız destek almak için belirli bir sürenin dolmasını beklemeniz gerekmez.',
     faqs: [
       {
         q: 'Normal yas ile depresyon nasıl ayırt edilir?',
         a: 'Normal yasta acı dalgalar halinde gelir; güzel anılar hatırlandığında tebessüm edilebilir. Depresyonda ise sürekli bir değersizlik hissi, anlamsızlık ve hiçbir şeyden tat alamama hakimdir.'
       }
-    ]
+    ],
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'reviewed',
+    clinicalDisorderIds: ['prolonged_grief', 'mdd'],
+    sources: ['https://pmc.ncbi.nlm.nih.gov/articles/PMC7801836/']
   },
   borderline: {
     key: 'borderline',
     slug: 'borderline',
-    name: 'Borderline (Sınır) Kişilik Bozukluğu',
+    name: 'Borderline Kişilik Bozukluğu',
     shortTag: 'Borderline Kişilik',
-    seoHeading: 'Borderline (Sınır) Kişilik Bozukluğu',
-    warmIntro: '',
-    whatIs: '',
+    seoHeading: 'Borderline Kişilik Bozukluğu Nedir?',
+    warmIntro: 'Borderline kişilik bozukluğu, duyguların düzenlenmesi, kendilik algısı ve kişilerarası ilişkilerde süreğen güçlüklerle karakterize bir ruhsal bozukluktur. Uygun psikoterapiyle belirtiler ve işlevsellik önemli ölçüde düzelebilir.',
+    whatIs: 'Duygu düzenleme, benlik algısı ve ilişkilerde süreğen istikrarsızlık ve dürtüsellikle seyreden klinik bir tablodur.',
     whatIsNot: '',
-    symptomsEmotions: [],
+    symptomsEmotions: [
+      'Yoğun duygusal dalgalanmalar',
+      'Terk edilme korkusu',
+      'Kronik boşluk hissi',
+      'Öfke'
+    ],
     symptomsBody: [],
-    symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    symptomsMind: [
+      'İlişkilerde istikrarsızlık',
+      'Değişken benlik algısı',
+      'Dürtüsellik',
+      'Stresle ilişkili dissosiyasyon'
+    ],
+    causes: [
+      'Çok Etkenli Etkileşim: Genetik yatkınlık, mizaç, gelişimsel deneyimler ve çevresel etkenlerin etkileşimi söz konusudur.',
+      'Travma İlişkisi: Çocukluk travması görülebilir ancak tanı için zorunlu değildir.'
+    ],
+    treatments: {
+      therapy: 'Yapılandırılmış psikoterapiler temel yaklaşımdır. DBT, MBT, şema terapi ve TFP uygun hastalarda değerlendirilebilir.',
+      meds: 'İlaçlar temel kişilik örüntüsünü tedavi etmek için rutin olarak kullanılmaz; eşlik eden bozukluklar için planlanabilir.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Duyguları küçümsemeden dinlemek, tutarlı sınırlar koymak ve krizlerde profesyonel destek almak önemlidir.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Bipolar bozukluktan farklı olarak duygusal değişimler sıklıkla kişilerarası olaylarla ilişkilidir. İki bozukluk birlikte bulunabilir.',
+    suicideRiskNotice: 'Tekrarlayan kendine zarar verme, intihar düşünceleri veya ağır işlev kaybı değerlendirme gerektirir. Yakın tehlikede acil yardım alınmalıdır.',
+    whenToDoctor: 'Tekrarlayan kendine zarar verme, intihar düşünceleri veya ağır işlev kaybı değerlendirme gerektirir. Yakın tehlikede acil yardım alınmalıdır.',
+    faqs: [
+      {
+        q: 'Borderline düzelebilir mi?',
+        a: 'Evet. Uzunlamasına çalışmalarda birçok kişide belirtilerin önemli ölçüde azaldığı gösterilmiştir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['borderline'],
+    sources: ['https://www.nice.org.uk/guidance/cg78']
   },
   specific_phobia: {
     key: 'specific_phobia',
     slug: 'specific_phobia',
-    name: 'Özgül Fobiler',
+    name: 'Özgül Fobi',
     shortTag: 'Özgül Fobi Nedir?',
-    seoHeading: 'Özgül Fobiler',
-    warmIntro: '',
-    whatIs: '',
-    whatIsNot: '',
-    symptomsEmotions: [],
-    symptomsBody: [],
-    symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    seoHeading: 'Özgül Fobi Nedir?',
+    warmIntro: 'Özgül fobi, belirli bir nesne veya durum karşısında gerçek tehlikeyle orantısız korku yaşanmasıdır. Hayvanlar, yükseklik, uçak yolculuğu, enjeksiyonlar ve kapalı alanlar sık görülen örneklerdir.',
+    whatIs: 'Belirli bir nesne, hayvan, yükseklik, uçuş, enjeksiyon veya kapalı alan gibi durumlara yönelik yoğun ve süreğen korkudur.',
+    whatIsNot: 'Olağan korkudan farklı olarak belirgin sıkıntı veya işlev kaybı oluşturur.',
+    symptomsEmotions: [
+      'Yoğun korku',
+      'Yaklaşan tehlike hissi'
+    ],
+    symptomsBody: [
+      'Çarpıntı, terleme ve titreme',
+      'Kan-enjeksiyon-yaralanma tipi fobilerde bayılma görülebilir'
+    ],
+    symptomsMind: [
+      'Tetikleyici nesne veya durumdan kaçınma'
+    ],
+    causes: [
+      'Öğrenme ve Mizaç: Öğrenilmiş korku, olumsuz deneyimler, mizaç ve genetik yatkınlık rol oynayabilir.'
+    ],
+    treatments: {
+      therapy: 'Maruz bırakma temelli BDT temel tedavidir. Kan-enjeksiyon fobisinde uygulamalı kas germe tekniği değerlendirilebilir.',
+      meds: 'Rutin uzun süreli ilaç tedavisi genellikle gerekli değildir.',
+      lifestyle: 'Zorlayıcı, hazırlıksız yüzleştirmelerden kaçınarak uzman eşliğinde aşamalı ve güvenli ilerleme.'
+    },
+    familyGuide: {
+      whatToSay: [
+        'Zorlayıcı, hazırlıksız yüzleştirmelerden kaçının. Uzman eşliğinde aşamalı ve güvenli ilerlemeyi destekleyin.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Korku sağlık hizmeti almayı, seyahati, okulu veya işi engelliyorsa destek alınmalıdır.',
+    faqs: [
+      {
+        q: 'Fobi sonradan gelişebilir mi?',
+        a: 'Evet. Çocuklukta veya erişkinlikte başlayabilir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['specific_phobia'],
+    sources: ['https://www.nhs.uk/mental-health/conditions/phobias/']
   },
   agoraphobia: {
     key: 'agoraphobia',
     slug: 'agoraphobia',
     name: 'Agorafobi',
     shortTag: 'Agorafobi Nedir?',
-    seoHeading: 'Agorafobi',
-    warmIntro: '',
-    whatIs: '',
+    seoHeading: 'Agorafobi Nedir?',
+    warmIntro: 'Agorafobi, kaçmanın zor olacağı veya ihtiyaç duyulduğunda yardım alınamayacağı düşünülen ortamlara yönelik yoğun korkudur.',
+    whatIs: 'Toplu taşıma, kalabalıklar, açık veya kapalı alanlar ya da tek başına ev dışında bulunma gibi ortamlardan yoğun kaygı nedeniyle kaçınmayla seyreden anksiyete bozukluğudur.',
     whatIsNot: '',
-    symptomsEmotions: [],
-    symptomsBody: [],
-    symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    symptomsEmotions: [
+      'Kaçmanın zor olacağı ortamlara yönelik yoğun korku'
+    ],
+    symptomsBody: [
+      'Çarpıntı, baş dönmesi ve panik belirtileri eşlik edebilir'
+    ],
+    symptomsMind: [
+      'Toplu taşımadan, kalabalıklardan, açık veya kapalı alanlardan ve tek başına ev dışında bulunmaktan kaçınma'
+    ],
+    causes: [
+      'Sürdürücü Etkenler: Korku öğrenmesi, bedensel duyumlara duyarlılık ve kaçınmanın kısa süreli rahatlama sağlaması belirtileri sürdürebilir.'
+    ],
+    treatments: {
+      therapy: 'Maruz bırakma temelli BDT temel psikoterapi yaklaşımlarındandır.',
+      meds: 'Uygun hastalarda SSRI/SNRI tedavisi değerlendirilebilir.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Kişiyi zorlamadan bağımsızlığını destekleyin. Aşırı güvence verme veya tüm kaçınmaları kolaylaştırma uzun vadede faydalı olmayabilir.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Agorafobi yalnızca açık alan korkusu değildir. Panik bozukluğu olmadan da görülebilir.',
+    whenToDoctor: 'Evden çıkmak, toplu taşıma kullanmak veya günlük sorumlulukları yerine getirmek zorlaşıyorsa değerlendirme gerekir.',
+    faqs: [
+      {
+        q: 'Agorafobi tedavi edilebilir mi?',
+        a: 'Evet. Yapılandırılmış psikoterapiyle kaçınmalar ve işlev kaybı azalabilir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['agoraphobia'],
+    sources: ['https://www.nhs.uk/mental-health/conditions/agoraphobia/']
   },
   postpartum: {
     key: 'postpartum',
     slug: 'postpartum',
     name: 'Doğum Sonrası (Postpartum) Depresyon',
     shortTag: 'Doğum Sonrası Depresyon',
-    seoHeading: 'Doğum Sonrası (Postpartum) Depresyon',
-    warmIntro: '',
-    whatIs: '',
+    seoHeading: 'Doğum Sonrası Depresyon Nedir?',
+    warmIntro: 'Doğum sonrası depresyon, doğumdan sonraki dönemde gelişebilen ve kişinin duygudurumunu, günlük işlevlerini ve yaşam kalitesini etkileyen depresif bir tablodur.',
+    whatIs: 'Doğum sonrası dönemde ortaya çıkan, süreğen çökkünlük, ilgi kaybı ve günlük işlevlerde zorlanmayla seyreden klinik depresyondur.',
     whatIsNot: '',
-    symptomsEmotions: [],
-    symptomsBody: [],
+    symptomsEmotions: [
+      'Süreğen çökkünlük ve ilgi kaybı',
+      'Suçluluk ve kaygı',
+      'Bebekle bağ kurmakta zorlanma'
+    ],
+    symptomsBody: [
+      'Enerji azalması',
+      'Uyku ve iştah değişiklikleri'
+    ],
     symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    causes: [
+      'Risk Etkenleri: Önceki depresyon öyküsü, hormonal değişimler, uyku yoksunluğu, psikososyal stres ve yetersiz destek riske katkıda bulunabilir.'
+    ],
+    treatments: {
+      therapy: 'Psikoterapi ve sosyal destek temel seçenekler arasındadır.',
+      meds: 'Klinik gerekliliğe göre antidepresan tedavisi değerlendirilebilir. Emzirme, önceki tedavi yanıtı ve bipolar bozukluk olasılığı değerlendirilmelidir.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Bebek bakımını paylaşmak, dinlenme fırsatı sağlamak ve suçlayıcı olmayan destek sunmak önemlidir.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Postpartum blues genellikle ilk günlerde görülür ve iki hafta içinde azalır. Postpartum psikoz ise gerçeklik değerlendirmesinde bozulmayla seyreden acil bir tablodur.',
+    suicideRiskNotice: 'İntihar düşünceleri, psikotik belirtiler veya anne/bebek güvenliğini tehdit eden durumlar acil değerlendirilmelidir.',
+    whenToDoctor: 'Belirtiler iki haftayı aşıyorsa, şiddetliyse veya işlevselliği bozuyorsa değerlendirme gerekir. İntihar düşünceleri, psikotik belirtiler veya anne/bebek güvenliğini tehdit eden durumlar acil değerlendirilmelidir.',
+    faqs: [
+      {
+        q: 'Emzirirken tedavi mümkün mü?',
+        a: 'Evet. Tedavi, anne ve bebeğin yararları ve riskleri değerlendirilerek kişiselleştirilebilir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['perinatal_depression'],
+    sources: [
+      'https://www.nice.org.uk/guidance/cg192',
+      'https://pubmed.ncbi.nlm.nih.gov/37486661/'
+    ]
   },
   pmdd: {
     key: 'pmdd',
     slug: 'pmdd',
-    name: 'Adet Öncesi Disforik Bozukluk (PMDB)',
+    name: 'Premenstrüel Disforik Bozukluk (PMDB)',
     shortTag: 'PMDB Nedir?',
-    seoHeading: 'Adet Öncesi Disforik Bozukluk (PMDB)',
-    warmIntro: '',
-    whatIs: '',
+    seoHeading: 'Premenstrüel Disforik Bozukluk (PMDB) Nedir?',
+    warmIntro: 'PMDB, adet döngüsünün adet öncesi döneminde belirgin duygusal ve fiziksel belirtiler oluşturan, günlük yaşamı ve ilişkileri etkileyebilen bir bozukluktur.',
+    whatIs: 'Belirtilerin adet öncesinde artıp adet başladıktan sonra belirgin biçimde azaldığı, günlük işlevselliği etkileyen döngüsel bir duygudurum bozukluğudur. En az iki döngü boyunca günlük belirti kaydı tanıyı destekler.',
     whatIsNot: '',
-    symptomsEmotions: [],
-    symptomsBody: [],
-    symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    symptomsEmotions: [
+      'İrritabilite ve duygusal dalgalanma',
+      'Çökkünlük ve kaygı'
+    ],
+    symptomsBody: [
+      'Enerji azalması',
+      'Şişkinlik ve meme hassasiyeti'
+    ],
+    symptomsMind: [
+      'Konsantrasyon güçlüğü'
+    ],
+    causes: [
+      'Döngüsel Duyarlılık: Normal döngüsel hormon değişimlerine artmış duyarlılığın rol oynadığı düşünülmektedir. Hormon düzeylerinin mutlaka anormal olması gerekmez.'
+    ],
+    treatments: {
+      therapy: 'Bilişsel Davranışçı Terapi (BDT) değerlendirilebilir.',
+      meds: 'SSRI grubu ilaçlar ve uygun hormonal tedaviler değerlendirilebilir.',
+      lifestyle: 'Yaşam tarzı düzenlemeleri, belirti günlüğü ve düzenli uyku yararlı olabilir.'
+    },
+    familyGuide: {
+      whatToSay: [
+        'Belirti günlüğü, düzenli uyku ve kişinin zorlandığı dönemlerde anlayışlı destek yararlı olabilir.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'PMS genellikle daha hafiftir. Mevcut depresyon veya anksiyetenin adet öncesinde kötüleşmesi PMDB ile aynı değildir.',
+    whenToDoctor: 'Döngüsel belirtiler işlevselliği bozuyorsa psikiyatri veya kadın hastalıkları uzmanına başvurulmalıdır.',
+    faqs: [
+      {
+        q: 'PMDB hormon testiyle anlaşılır mı?',
+        a: 'Tek başına tanı koyduran bir hormon testi yoktur.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['pmdd'],
+    sources: ['https://pubmed.ncbi.nlm.nih.gov/37973069/']
   },
   dissociative: {
     key: 'dissociative',
     slug: 'dissociative',
     name: 'Dissosiyatif Bozukluklar',
     shortTag: 'Dissosiyatif Bozukluklar',
-    seoHeading: 'Dissosiyatif Bozukluklar',
-    warmIntro: '',
-    whatIs: '',
+    seoHeading: 'Dissosiyatif Bozukluklar Nedir?',
+    warmIntro: 'Dissosiyasyon; bilinç, bellek, kimlik, algı ve kendilik deneyimi arasındaki bütünleşmenin geçici veya süreğen biçimde bozulmasıdır.',
+    whatIs: 'Başlıca türleri dissosiyatif amnezi, depersonalizasyon/derealizasyon bozukluğu ve dissosiyatif kimlik bozukluğudur.',
     whatIsNot: '',
     symptomsEmotions: [],
     symptomsBody: [],
-    symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    symptomsMind: [
+      'Kendine yabancılaşma ve çevrenin gerçek dışı gelmesi',
+      'Belirli dönemlere ilişkin bellek boşlukları',
+      'Kimlik deneyiminde kesintiler'
+    ],
+    causes: [
+      'İlişkili Etkenler: Travmatik yaşantılar ve yoğun stres önemli ilişkili etkenlerdir. Ancak her dissosiyatif deneyim travma veya psikiyatrik hastalık anlamına gelmez.'
+    ],
+    treatments: {
+      therapy: 'Kişiye özgü psikoterapi, güvenlik, stabilizasyon ve işlevselliğin desteklenmesi temel yaklaşımlardır.',
+      meds: 'Dissosiyasyonu doğrudan tedavi ettiği kanıtlanmış özgül bir ilaç bulunmamaktadır.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Kişiyi travmatik anıları anlatmaya zorlamadan, sakin ve güvenli destek sunun.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Epilepsi, nörolojik hastalıklar, madde etkileri, panik ve psikotik bozukluklar değerlendirilmelidir. Depersonalizasyon/derealizasyonda gerçeklik değerlendirmesi korunur.',
+    whenToDoctor: 'Tekrarlayan bellek boşlukları, bilinç değişiklikleri veya güvenlik sorunları değerlendirme gerektirir. Ani bilinç değişiklikleri tıbbi açıdan acil olabilir.',
+    faqs: [
+      {
+        q: 'Dissosiyasyon psikoz mudur?',
+        a: 'Hayır. Farklı fenomenlerdir; bazen örtüşebilir ve klinik ayırıcı tanı gerektirir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['did', 'dissociative_amnesia', 'dpdr'],
+    sources: ['https://www.nhs.uk/mental-health/conditions/dissociative-disorders/']
   },
   bdd: {
     key: 'bdd',
     slug: 'bdd',
-    name: 'Beden Algısı (Beden Dismorfik) Bozukluğu',
+    name: 'Beden Dismorfik Bozukluğu',
     shortTag: 'Beden Dismorfik Bozukluğu',
-    seoHeading: 'Beden Algısı (Beden Dismorfik) Bozukluğu',
-    warmIntro: '',
-    whatIs: '',
+    seoHeading: 'Beden Dismorfik Bozukluğu Nedir?',
+    warmIntro: 'Beden dismorfik bozukluğu, başkaları tarafından fark edilmeyen veya hafif görülen fiziksel özelliklerle yoğun ve sıkıntı verici biçimde uğraşılmasıdır.',
+    whatIs: 'Algılanan görünüm kusurlarıyla yoğun biçimde meşgul olma, tekrarlayıcı kontrol veya gizleme davranışları ve belirgin işlev kaybıyla seyreden bir bozukluktur.',
     whatIsNot: '',
     symptomsEmotions: [],
     symptomsBody: [],
-    symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    symptomsMind: [
+      'Sürekli aynaya bakma veya aynalardan kaçınma',
+      'Görünümü başkalarıyla karşılaştırma',
+      'Kusurları gizlemeye çalışma, güvence arama ve sosyal kaçınma'
+    ],
+    causes: [
+      'Çok Etkenli Etkileşim: Bilişsel, gelişimsel, biyolojik ve sosyal etkenlerin etkileşimi rol oynayabilir.'
+    ],
+    treatments: {
+      therapy: 'Beden dismorfik bozukluğuna uyarlanmış BDT temel yaklaşımlardandır.',
+      meds: 'Uygun hastalarda SSRI tedavisi değerlendirilebilir. Kozmetik müdahaleler temel psikiyatrik sorunu çözmeyebilir.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Görünüm tartışmalarını ve tekrarlayan güvence döngülerini güçlendirmeden kişinin sıkıntısını kabul edin.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Olağan görünüm kaygısından daha yoğun ve işlev bozucudur. Yalnızca kilo ve beden yağı odaklı kaygılarda yeme bozuklukları değerlendirilmelidir.',
+    suicideRiskNotice: 'Görünüm düşünceleri günlük yaşamı belirgin etkiliyorsa değerlendirme gerekir. İntihar düşünceleri acil önem taşır.',
+    whenToDoctor: 'Görünüm düşünceleri günlük yaşamı belirgin etkiliyorsa değerlendirme gerekir. İntihar düşünceleri acil önem taşır.',
+    faqs: [
+      {
+        q: 'Estetik ameliyat tedavi eder mi?',
+        a: 'Genellikle temel bozukluğu tedavi etmez; psikiyatrik değerlendirme önemlidir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['bdd'],
+    sources: ['https://www.nice.org.uk/guidance/cg31']
   },
   trichotillomania: {
     key: 'trichotillomania',
     slug: 'trichotillomania',
-    name: 'Saç ve Deri Yolma Bozukluğu (Trikotillomani)',
-    shortTag: 'Trikotillomani Nedir?',
-    seoHeading: 'Saç ve Deri Yolma Bozukluğu (Trikotillomani)',
-    warmIntro: '',
-    whatIs: '',
+    name: 'Trikotillomani (Saç Yolma Bozukluğu)',
+    shortTag: 'Trikotillomani',
+    seoHeading: 'Trikotillomani (Saç Yolma Bozukluğu) Nedir?',
+    warmIntro: 'Trikotillomani, saçların veya vücuttaki diğer kılların tekrarlayıcı biçimde yolunması ve bu davranışı durdurmakta güçlük yaşanmasıdır.',
+    whatIs: 'Saç, kaş veya kirpik gibi vücut kıllarının tekrarlayıcı biçimde yolunmasıyla giden ve klinik olarak deri yolma bozukluğundan ayrı ele alınan bir bozukluktur.',
     whatIsNot: '',
-    symptomsEmotions: [],
-    symptomsBody: [],
-    symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    symptomsEmotions: [
+      'Utanç ve gizleme'
+    ],
+    symptomsBody: [
+      'Saç kaybı, kaş veya kirpik yolma'
+    ],
+    symptomsMind: [
+      'Yolma dürtüsü',
+      'Bazen farkında olmadan tekrarlayan yolma davranışı'
+    ],
+    causes: [
+      'Katkı Sağlayan Etkenler: Duyusal özellikler, alışkanlık döngüleri, stres ve bireysel yatkınlık etkili olabilir.'
+    ],
+    treatments: {
+      therapy: 'Alışkanlığı tersine çevirme eğitimi (HRT) ve uyaran kontrolünü içeren davranışçı tedaviler temel yaklaşımlardır.',
+      meds: 'İlaçların kanıtı daha sınırlıdır.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Suçlama, cezalandırma ve sürekli kontrol yerine tetikleyicilerin fark edilmesini destekleyin.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Dermatolojik saç kaybı nedenleri dışlanmalıdır. Deri yolma bozukluğu ayrı bir durumdur.',
+    whenToDoctor: 'Saç kaybı, sosyal kaçınma veya davranışı kontrol etmekte güçlük varsa değerlendirme alınmalıdır. Saç yutma ve buna eşlik eden karın ağrısı tıbbi inceleme gerektirir.',
+    faqs: [
+      {
+        q: 'Kişi saçını bilerek mi yolar?',
+        a: 'Davranış odaklanmış biçimde veya farkındalık azalmışken ortaya çıkabilir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['trichotillomania'],
+    sources: [
+      'https://www.nhs.uk/mental-health/conditions/trichotillomania/',
+      'https://pubmed.ncbi.nlm.nih.gov/30446196/'
+    ]
   },
   dementia: {
     key: 'dementia',
     slug: 'dementia',
-    name: 'Demans ve Bilişsel Bozukluklar',
+    name: 'Demans',
     shortTag: 'Demans Nedir?',
-    seoHeading: 'Demans ve Bilişsel Bozukluklar',
-    warmIntro: '',
-    whatIs: '',
+    seoHeading: 'Demans Nedir?',
+    warmIntro: 'Demans, bilişsel işlevlerde önceki düzeye göre gelişen ve bağımsız günlük yaşamı etkileyen gerilemeyi tanımlayan bir klinik sendromdur.',
+    whatIs: 'Bellek, planlama, dil, yönelim veya davranış alanlarındaki gerilemenin günlük yaşamda bağımsızlığı etkilediği klinik bir sendromdur. Belirtiler altta yatan demans türüne göre değişebilir.',
     whatIsNot: '',
-    symptomsEmotions: [],
+    symptomsEmotions: [
+      'Davranış veya kişilik değişiklikleri'
+    ],
     symptomsBody: [],
-    symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    symptomsMind: [
+      'Bellek sorunları ve sözcük bulamama',
+      'Planlama güçlüğü ve yönelim bozukluğu'
+    ],
+    causes: [
+      'Başlıca Nedenler: Alzheimer hastalığı, vasküler hastalıklar, Lewy cisimcikli demans ve frontotemporal dejenerasyon başlıca nedenler arasındadır.'
+    ],
+    treatments: {
+      therapy: 'Rehabilitasyon, çevresel düzenlemeler ve bakım veren desteği temel bileşenlerdir.',
+      meds: 'Nedene özgü tedavi ve uygun hastalarda bilişsel belirtilere yönelik ilaçlar değerlendirilebilir.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Düzenli günlük rutinler, sade iletişim ve kişinin bağımsızlığını mümkün olduğunca koruyan güvenli bir ortam sağlayın.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Normal yaşlanma, hafif bilişsel bozukluk, depresyon, ilaç etkileri ve deliryum değerlendirilmelidir. Ani bilinç veya dikkat değişikliği acil tıbbi neden düşündürür.',
+    whenToDoctor: 'Bilişsel değişiklikler ilaç yönetimini, mali işleri veya günlük yaşamı etkiliyorsa değerlendirme gerekir.',
+    faqs: [
+      {
+        q: 'Demans ve Alzheimer aynı şey midir?',
+        a: 'Hayır. Alzheimer, demansın önemli nedenlerinden biridir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['alzheimer_ncd', 'vascular_ncd', 'lewy_body_ncd', 'frontotemporal_ncd', 'mild_ncd'],
+    sources: ['https://www.nice.org.uk/guidance/ng97']
   },
   autism: {
     key: 'autism',
     slug: 'autism',
     name: 'Otizm Spektrum Bozukluğu',
-    shortTag: 'Otizm Spektrumu Nedir?',
-    seoHeading: 'Otizm Spektrum Bozukluğu',
-    warmIntro: '',
-    whatIs: '',
+    shortTag: 'Otizm Spektrumu',
+    seoHeading: 'Otizm Spektrum Bozukluğu Nedir?',
+    warmIntro: 'Otizm, sosyal iletişim ve etkileşim özellikleriyle, sınırlı veya tekrarlayıcı davranış ve ilgi örüntüleriyle karakterize nörogelişimsel bir durumdur. Destek gereksinimleri kişiden kişiye değişir.',
+    whatIs: 'Gelişimsel öykü, klinik gözlem, aile ve okul bilgilerinin birlikte değerlendirilmesiyle tanınan nörogelişimsel bir durumdur. Tek bir çevrimiçi test tanı koydurmaz.',
     whatIsNot: '',
     symptomsEmotions: [],
-    symptomsBody: [],
+    symptomsBody: [
+      'Tekrarlayıcı hareketler ve duyusal hassasiyetler'
+    ],
+    symptomsMind: [
+      'Sosyal iletişimde farklılıklar',
+      'Rutin değişikliklerinde zorlanma',
+      'Yoğun ilgi alanları'
+    ],
+    causes: [
+      'Gelişimsel ve Genetik Etkenler: Güçlü genetik katkı ve çeşitli gelişimsel etkenler söz konusudur. Otizm ebeveyn tutumlarından veya aşılardan kaynaklanmaz.'
+    ],
+    treatments: {
+      therapy: 'Bireyselleştirilmiş gelişimsel, iletişimsel ve eğitimsel müdahaleler; aile desteği.',
+      meds: 'İlaçlar otizmin temel özelliklerini ortadan kaldırmaz; eşlik eden klinik sorunlar için kullanılabilir.',
+      lifestyle: 'Duyusal düzenlemeler, bireyin iletişim biçimine ve güçlü yönlerine uygun destek.'
+    },
+    familyGuide: {
+      whatToSay: [
+        'Çocuğun iletişim biçimini, duyusal ihtiyaçlarını ve güçlü yönlerini dikkate alın. Zorlayıcı göz teması veya zararsız davranışları bastırmaya odaklanmayın.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Gelişimsel gecikme, iletişim güçlüğü veya kazanılmış becerilerde kayıp değerlendirilmelidir.',
+    faqs: [
+      {
+        q: 'Otizm erişkinlikte fark edilebilir mi?',
+        a: 'Evet. Bazı kişiler destek gereksinimleri belirginleştiğinde daha geç tanı alır.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['autism_spectrum'],
+    sources: [
+      'https://www.nice.org.uk/guidance/cg128',
+      'https://www.nice.org.uk/guidance/cg170',
+      'https://www.nice.org.uk/guidance/cg142'
+    ]
+  },
+  childhood_adhd: {
+    key: 'childhood_adhd',
+    slug: 'childhood_adhd',
+    name: 'Çocuklarda DEHB',
+    shortTag: 'Çocuklarda DEHB',
+    seoHeading: 'Çocuklarda DEHB Nedir?',
+    warmIntro: 'Dikkat eksikliği ve hiperaktivite bozukluğu, gelişim düzeyiyle uyumsuz dikkat, hareketlilik veya dürtü kontrolü güçlükleriyle karakterize nörogelişimsel bir bozukluktur.',
+    whatIs: 'Belirtilerin çocuklukta başlaması, birden fazla ortamda görülmesi ve işlevselliği etkilemesi önemlidir. Değerlendirmede uyku, öğrenme bozuklukları ve anksiyete göz önünde bulundurulmalıdır.',
+    whatIsNot: '',
+    symptomsEmotions: [],
+    symptomsBody: [
+      'Aşırı hareketlilik'
+    ],
+    symptomsMind: [
+      'Dikkatin kolay dağılması, görevleri tamamlayamama ve unutkanlık',
+      'Söz kesme ve sıra beklemekte zorlanma'
+    ],
+    causes: [
+      'Nörogelişimsel Etkenler: Genetik ve nörogelişimsel etkenler önemlidir. Yetersiz disiplin DEHB’nin nedeni değildir.'
+    ],
+    treatments: {
+      therapy: 'Psikoeğitim, ebeveyn davranış yönetimi eğitimi ve okul düzenlemeleri.',
+      meds: 'Gerektiğinde yaşa uygun ilaç tedavisi değerlendirilir.',
+      lifestyle: 'Kısa ve açık yönergeler, düzenli rutinler ve öğretmenle iş birliği.'
+    },
+    familyGuide: {
+      whatToSay: [
+        'Kısa ve açık yönergeler, düzenli rutinler, olumlu pekiştirme ve öğretmenle iş birliği yararlıdır.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Dikkat veya davranış güçlükleri okul, ev ve akran ilişkilerini etkiliyorsa çocuk psikiyatrisi değerlendirmesi önerilir.',
+    faqs: [
+      {
+        q: 'Hareketli her çocukta DEHB var mıdır?',
+        a: 'Hayır. Gelişim düzeyi ve işlev kaybı birlikte değerlendirilir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['childhood_adhd'],
+    sources: ['https://www.nice.org.uk/guidance/ng87']
+  },
+  tourette_tic: {
+    key: 'tourette_tic',
+    slug: 'tourette_tic',
+    name: 'Tourette Sendromu ve Tik Bozuklukları',
+    shortTag: 'Tourette & Tikler',
+    seoHeading: 'Tourette Sendromu ve Tik Bozuklukları',
+    warmIntro: 'Tikler, ani, tekrarlayıcı motor hareketler veya seslerdir. Tourette sendromunda çocukluk döneminde başlayan motor ve vokal tiklerin bir yıldan uzun süreli öyküsü bulunur.',
+    whatIs: 'Motor ve/veya vokal tiklerin türü ve şiddeti zamanla dalgalanabilir. Çocukluk ve ergenlikte başlayabilen bu nörogelişimsel durumda stres ve yorgunluk bazı kişilerde tikleri artırabilir.',
+    whatIsNot: '',
+    symptomsEmotions: [],
+    symptomsBody: [
+      'Göz kırpma, yüz hareketleri ve omuz silkme',
+      'Boğaz temizleme ve kısa sesler çıkarma'
+    ],
     symptomsMind: [],
-    causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' },
-    familyGuide: { whatToSay: [], whatNotToSay: [] },
-    whenToDoctor: '',
-    faqs: [],
-    isDraft: true
+    causes: [
+      'Nörogelişimsel Etkenler: Genetik ve nörogelişimsel etkenler rol oynar. Stres ve yorgunluk bazı kişilerde tikleri artırabilir.'
+    ],
+    treatments: {
+      therapy: 'İşlev kaybı olmayan tiklerde bilgilendirme ve izlem yeterli olabilir. Uygun durumlarda tikler için kapsamlı davranışsal müdahale (CBIT) uygulanabilir.',
+      meds: 'Gerektiğinde uzman tarafından seçilen ilaçlar kullanılabilir.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Tikleri cezalandırmayın veya çocuğu sürekli bastırmaya zorlamayın. Okul ortamında damgalamayı önleyin.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Stereotipiler, kompulsiyonlar, ilaç ilişkili hareketler ve nörolojik hareket bozuklukları değerlendirilmelidir.',
+    whenToDoctor: 'Tikler ağrıya, yaralanmaya, sosyal güçlüğe veya okul sorunlarına yol açıyorsa değerlendirme gerekir.',
+    faqs: [
+      {
+        q: 'Tourette sendromunda herkes küfür eder mi?',
+        a: 'Hayır. Koprolali tüm hastalarda bulunmaz.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['tourette_tic'],
+    sources: [
+      'https://www.cdc.gov/tourette-syndrome/diagnosis/',
+      'https://www.cdc.gov/tourette-syndrome/articles/behavioral-treatment-for-tics-that-works.html'
+    ]
+  },
+  excoriation: {
+    key: 'excoriation',
+    slug: 'excoriation',
+    name: 'Deri Yolma Bozukluğu (Ekskoriyasyon)',
+    shortTag: 'Deri Yolma Bozukluğu',
+    seoHeading: 'Deri Yolma Bozukluğu Nedir?',
+    warmIntro: 'Ekskoriyasyon bozukluğu, kişinin cildini tekrarlayıcı biçimde yolması sonucunda lezyonların oluşması ve davranışı kontrol etmekte zorlanmasıdır.',
+    whatIs: 'Ciltteki kabukların, sivilcelerin veya sağlıklı derinin tekrarlayıcı biçimde yolunması, durdurma girişimlerine karşın lezyon ve izlerin gelişmesiyle seyreden ayrı bir tanıdır.',
+    whatIsNot: '',
+    symptomsEmotions: [
+      'Utanç'
+    ],
+    symptomsBody: [
+      'Kabukları, sivilceleri veya sağlıklı cildi yolma',
+      'Yara ve izler'
+    ],
+    symptomsMind: [
+      'Davranışı durduramama'
+    ],
+    causes: [
+      'Katkı Sağlayan Etkenler: Alışkanlık döngüleri, duyusal tetikleyiciler, stres ve bireysel yatkınlık katkıda bulunabilir.'
+    ],
+    treatments: {
+      therapy: 'Alışkanlığı tersine çevirme eğitimi ve uyaran kontrolü içeren davranışçı tedaviler.',
+      meds: 'Deri yaralarının tıbbi bakımı önemlidir; gerekirse uzman değerlendirmesi planlanır.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Eleştiri yerine destek sunun. Tetikleyicilerin fark edilmesini kolaylaştırın.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Dermatolojik hastalıklar, madde etkileri, beden dismorfik bozukluğu ve farklı amaçlarla ortaya çıkan kendine zarar verme davranışları değerlendirilmelidir.',
+    whenToDoctor: 'Tekrarlayan yaralar veya işlev kaybında destek alınmalıdır. Enfeksiyon belirtileri tıbbi değerlendirme gerektirir.',
+    faqs: [
+      {
+        q: 'Deri yolma OKB midir?',
+        a: 'OKB ile ilişkili bozukluklar arasında sınıflandırılır ancak ayrı bir tanıdır.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['excoriation'],
+    sources: [
+      'https://www.nhs.uk/mental-health/conditions/skin-picking-disorder/',
+      'https://pubmed.ncbi.nlm.nih.gov/30446196/'
+    ]
+  },
+  binge_eating: {
+    key: 'binge_eating',
+    slug: 'binge_eating',
+    name: 'Tıkınırcasına Yeme Bozukluğu',
+    shortTag: 'Tıkınırcasına Yeme',
+    seoHeading: 'Tıkınırcasına Yeme Bozukluğu Nedir?',
+    warmIntro: 'Tıkınırcasına yeme bozukluğu, tekrarlayan aşırı yeme atakları sırasında kontrol kaybı yaşanması ve bunun belirgin sıkıntıya neden olmasıyla karakterizedir.',
+    whatIs: 'Kısa sürede olağandan belirgin ölçüde fazla yemek yeme ve bu sırada kontrol kaybı hissetmeyle seyreden, düzenli telafi edici davranışların eşlik etmediği bir yeme bozukluğudur.',
+    whatIsNot: '',
+    symptomsEmotions: [
+      'Sonrasında suçluluk veya sıkıntı'
+    ],
+    symptomsBody: [
+      'Hızlı yeme, aç olmadan yeme ve rahatsızlık hissedene kadar yeme'
+    ],
+    symptomsMind: [
+      'Gizli yeme ve yeme sırasında kontrol kaybı hissi'
+    ],
+    causes: [
+      'Çok Etkenli Yapı: Genetik, psikolojik, sosyal ve beslenme davranışlarıyla ilişkili çeşitli etkenler rol oynayabilir.'
+    ],
+    treatments: {
+      therapy: 'Yeme bozukluğuna özgü rehberli öz-yardım ve BDT gibi psikolojik yaklaşımlar.',
+      meds: 'İlaçlar seçilmiş hastalarda değerlendirilebilir ancak tek başına temel tedavi olarak sunulmamalıdır.',
+      lifestyle: 'Düzenli öğünleri desteklemek; aşırı kısıtlayıcı diyetlerden kaçınmak.'
+    },
+    familyGuide: {
+      whatToSay: [
+        'Düzenli öğünleri destekleyin; aşırı kısıtlayıcı diyetlerden, utandırma ve kilo odaklı eleştirilerden kaçının.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Bulimiya nervozadan farklı olarak düzenli telafi edici davranışlar bulunmaz. Her aşırı yeme olayı bozukluk anlamına gelmez.',
+    whenToDoctor: 'Kontrol kaybı ve yeme atakları tekrarlıyorsa profesyonel destek alınmalıdır.',
+    faqs: [
+      {
+        q: 'Tıkınırcasına yeme yalnızca kilolu kişilerde mi görülür?',
+        a: 'Hayır. Her beden ağırlığında görülebilir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['binge_eating'],
+    sources: ['https://www.nice.org.uk/guidance/ng69']
+  },
+  postpartum_psychosis: {
+    key: 'postpartum_psychosis',
+    slug: 'postpartum_psychosis',
+    name: 'Postpartum Psikoz',
+    shortTag: 'Postpartum Psikoz',
+    seoHeading: 'Postpartum Psikoz Nedir?',
+    warmIntro: 'Postpartum psikoz, doğum sonrasında çoğunlukla ilk haftalarda ortaya çıkan ağır bir psikiyatrik acildir. Hızlı değerlendirme ve tedavi gerektirir.',
+    whatIs: 'Doğum sonrasında ani başlayan, gerçeklik değerlendirmesinin ve düşünce süreçlerinin ağır biçimde etkilenebildiği acil klinik bir tablodur.',
+    whatIsNot: '',
+    symptomsEmotions: [
+      'Mani veya ağır depresyon belirtileri'
+    ],
+    symptomsBody: [
+      'Belirgin uykusuzluk veya azalmış uyku ihtiyacı'
+    ],
+    symptomsMind: [
+      'Düşünce ve davranışlarda hızlı değişiklik',
+      'Kafa karışıklığı, sanrılar ve halüsinasyonlar'
+    ],
+    causes: [
+      'Risk Faktörleri: Önceki postpartum psikoz, bipolar bozukluk ve bazı ailesel yatkınlıklar riski artırır. Önceden psikiyatrik tanısı olmayan kişilerde de gelişebilir.'
+    ],
+    treatments: {
+      therapy: 'Acil uzman değerlendirmesi ve çoğunlukla hastanede güvenli bakım gerekir.',
+      meds: 'Klinik duruma göre antipsikotikler, duygudurum düzenleyiciler veya EKT değerlendirilebilir.',
+      lifestyle: ''
+    },
+    familyGuide: {
+      whatToSay: [
+        'Kişiyi yalnız bırakmayın, bebeğin güvenli bakımını sağlayın ve acil yardım isteyin. Sanrılarla tartışmayın.'
+      ],
+      whatNotToSay: []
+    },
+    differentialDiagnosis: 'Postpartum depresyon, postpartum blues, deliryum ve doğumla ilişkili tıbbi komplikasyonlar değerlendirilmelidir.',
+    suicideRiskNotice: 'Postpartum psikoz şüphesinde beklenmemelidir. Anne veya bebeğin güvenliği açısından acil yardım alınmalıdır.',
+    whenToDoctor: 'Postpartum psikoz şüphesinde beklenmemelidir. Anne veya bebeğin güvenliği açısından acil yardım alınmalıdır.',
+    faqs: [
+      {
+        q: 'Postpartum psikoz ile lohusa depresyonu aynı mı?',
+        a: 'Hayır. Psikozda gerçeklik değerlendirmesi ve düşünce süreçleri ağır biçimde etkilenebilir.'
+      }
+    ],
+    isDraft: true,
+    contentStatus: 'complete',
+    clinicalReviewStatus: 'pending_review',
+    clinicalDisorderIds: ['postpartum_psychosis'],
+    sources: [
+      'https://www.nice.org.uk/guidance/cg192',
+      'https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/'
+    ]
   }
 };
 
@@ -1283,14 +1873,19 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     if (clean === 'anxiety' || clean === 'anksiyete' || clean === 'yab' || clean === 'gad' || clean === 'separation_anxiety' || clean === 'selective_mutism') return 'anxiety';
     if (clean === 'panic' || clean === 'panik' || clean === 'panik-atak') return 'panic';
     if (clean === 'bipolar' || clean === 'bipolar2' || clean === 'cyclothymia') return 'bipolar';
-    if (clean === 'ocd' || clean === 'okb' || clean === 'excoriation' || clean === 'hoarding') return 'ocd';
-    if (clean === 'adhd' || clean === 'dehb' || clean === 'childhood_adhd') return 'adhd';
+    if (clean === 'ocd' || clean === 'okb' || clean === 'hoarding') return 'ocd';
+    if (clean === 'adhd' || clean === 'dehb') return 'adhd';
+    if (clean === 'childhood_adhd' || clean === 'childhood-adhd' || clean === 'cocuk-dehb') return 'childhood_adhd';
+    if (clean === 'tourette_tic' || clean === 'tourette-tic' || clean === 'tourette-tik') return 'tourette_tic';
+    if (clean === 'excoriation' || clean === 'deri-yolma' || clean === 'skin-picking') return 'excoriation';
+    if (clean === 'binge_eating' || clean === 'binge-eating' || clean === 'tikinircasina-yeme') return 'binge_eating';
+    if (clean === 'postpartum_psychosis' || clean === 'postpartum-psychosis' || clean === 'postpartum-psikoz') return 'postpartum_psychosis';
     if (clean === 'ptsd' || clean === 'travma' || clean === 'tssb' || clean === 'complex_ptsd' || clean === 'acute_stress' || clean === 'adjustment_disorder') return 'ptsd';
     if (clean === 'social_anxiety' || clean === 'social-anxiety' || clean === 'sosyal_fobi' || clean === 'sosyal-kaygi' || clean === 'sosyalfobi') return 'social_anxiety';
     if (clean === 'insomnia' || clean === 'uyku' || clean === 'uykusuzluk' || clean === 'insomni' || clean === 'hypersomnolence' || clean === 'narcolepsy' || clean === 'parasomnias' || clean === 'restless_legs') return 'insomnia';
     if (clean === 'somatization' || clean === 'bedensellestirme' || clean === 'hipokondriazis' || clean === 'hastalik-kaygisi' || clean === 'somatic' || clean === 'illness_anxiety' || clean === 'fnd_conversion' || clean === 'factitious') return 'somatization';
-    if (clean === 'schizophrenia' || clean === 'sizofreni' || clean === 'psikoz' || clean === 'schizoaffective' || clean === 'delusional' || clean === 'brief_psychotic' || clean === 'schizophreniform' || clean === 'substance_psychosis' || clean === 'postpartum_psychosis' || clean === 'catatonia_syndrome') return 'schizophrenia';
-    if (clean === 'eating_disorders' || clean === 'eating-disorders' || clean === 'yeme_bozukluklari' || clean === 'anoreksiya' || clean === 'bulimiya' || clean === 'yeme-bozuklugu' || clean === 'anorexia' || clean === 'bulimia' || clean === 'binge_eating' || clean === 'arfid' || clean === 'pica' || clean === 'rumination_disorder') return 'eating_disorders';
+    if (clean === 'schizophrenia' || clean === 'sizofreni' || clean === 'psikoz' || clean === 'schizoaffective' || clean === 'delusional' || clean === 'brief_psychotic' || clean === 'schizophreniform' || clean === 'substance_psychosis' || clean === 'catatonia_syndrome') return 'schizophrenia';
+    if (clean === 'eating_disorders' || clean === 'eating-disorders' || clean === 'yeme_bozukluklari' || clean === 'anoreksiya' || clean === 'bulimiya' || clean === 'yeme-bozuklugu' || clean === 'anorexia' || clean === 'bulimia' || clean === 'arfid' || clean === 'pica' || clean === 'rumination_disorder') return 'eating_disorders';
     if (clean === 'burnout' || clean === 'tukenmislik' || clean === 'tukenmislik-sendromu') return 'burnout';
     if (clean === 'addiction' || clean === 'bagimlilik' || clean === 'alkol-bagimliligi' || clean === 'alcohol_use' || clean === 'opioid_use' || clean === 'cannabis_use' || clean === 'stimulant_use' || clean === 'sedative_use' || clean === 'gambling_disorder') return 'addiction';
     if (clean === 'grief' || clean === 'yas' || clean === 'komplike-yas' || clean === 'uzamis-yas' || clean === 'prolonged_grief') return 'grief';
@@ -1303,7 +1898,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     if (clean === 'bdd' || clean === 'beden-dismorfik') return 'bdd';
     if (clean === 'trichotillomania' || clean === 'trikotillomani') return 'trichotillomania';
     if (clean === 'dementia' || clean === 'demans' || clean === 'alzheimer' || clean === 'alzheimer_ncd' || clean === 'vascular_ncd' || clean === 'lewy_body_ncd' || clean === 'frontotemporal_ncd' || clean === 'mild_ncd' || clean === 'delirium') return 'dementia';
-    if (clean === 'autism' || clean === 'otizm' || clean === 'autism_spectrum' || clean === 'tourette_tic') return 'autism';
+    if (clean === 'autism' || clean === 'otizm' || clean === 'autism_spectrum') return 'autism';
     return 'depression';
   };
 
@@ -1582,9 +2177,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       ...enGuide,
       key: base.key,
       slug: base.slug,
-      isDraft: base.isDraft
+      isDraft: base.isDraft,
+      contentStatus: base.contentStatus,
+      clinicalReviewStatus: base.clinicalReviewStatus,
+      clinicalDisorderIds: base.clinicalDisorderIds,
+      sources: base.sources
     };
   }, [selectedDisorder, isEn]);
+
+  const patientTopicsList = useMemo(() => Object.values(DISORDERS_PATIENT_DATA), []);
 
   const requestedClinicalDisorder = useMemo(() => {
     if (!initialTarget) return undefined;
@@ -1963,48 +2564,22 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 {isEn ? 'Choose a Condition or Topic' : 'Bilgi Almak İstediğiniz Konuyu Seçin'}
               </span>
               <span className="text-xs text-[#4E616E]">
-                {isEn ? '25 Topics' : '25 Konu Başlığı'}
+                {isEn ? `${patientTopicsList.length} Topics` : `${patientTopicsList.length} Konu Başlığı`}
               </span>
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap scrollbar-none pb-1">
-              {[
-                { key: 'depression', label: 'Depresyon Nedir?' },
-                { key: 'anxiety', label: 'Anksiyete Nedir?' },
-                { key: 'panic', label: 'Panik Atak Nedir?' },
-                { key: 'social_anxiety', label: 'Sosyal Fobi Nedir?' },
-                { key: 'bipolar', label: 'Bipolar Nedir?' },
-                { key: 'ocd', label: 'OKB (Takıntı) Nedir?' },
-                { key: 'adhd', label: 'Yetişkin DEHB Nedir?' },
-                { key: 'ptsd', label: 'Travma (TSSB) Nedir?' },
-                { key: 'insomnia', label: 'Uykusuzluk (İnsomni)' },
-                { key: 'somatization', label: 'Hastalık Kaygısı' },
-                { key: 'schizophrenia', label: 'Şizofreni & Psikoz' },
-                { key: 'eating_disorders', label: 'Yeme Bozuklukları' },
-                { key: 'burnout', label: 'Tükenmişlik (Burnout)' },
-                { key: 'addiction', label: 'Bağımlılık Nedir?' },
-                { key: 'grief', label: 'Komplike Yas Nedir?' },
-                { key: 'borderline', label: 'Borderline Kişilik', isDraft: true },
-                { key: 'specific_phobia', label: 'Özgül Fobiler', isDraft: true },
-                { key: 'agoraphobia', label: 'Agorafobi', isDraft: true },
-                { key: 'postpartum', label: 'Doğum Sonrası Depresyon', isDraft: true },
-                { key: 'pmdd', label: 'Adet Öncesi Disfori (PMDB)', isDraft: true },
-                { key: 'dissociative', label: 'Dissosiyatif Bozukluklar', isDraft: true },
-                { key: 'bdd', label: 'Beden Dismorfik Bozukluğu', isDraft: true },
-                { key: 'trichotillomania', label: 'Trikotillomani', isDraft: true },
-                { key: 'dementia', label: 'Demans & Bilişsel', isDraft: true },
-                { key: 'autism', label: 'Otizm Spektrumu', isDraft: true }
-              ].map((d) => {
+              {patientTopicsList.map((d) => {
                 const chipLabel = isEn
-                  ? ENGLISH_DISORDER_GUIDES[d.key as DisorderKey]?.shortTag || d.label
-                  : d.label;
+                  ? ENGLISH_DISORDER_GUIDES[d.key]?.shortTag || d.shortTag
+                  : d.shortTag;
                 return (
                   <a
                     key={d.key}
                     href={getRoutePath('patient', undefined, d.key, lang)}
                     onClick={(e) => {
                       e.preventDefault();
-                      handleSelectDisorder(d.key as DisorderKey);
+                      handleSelectDisorder(d.key);
                     }}
                     className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer select-none inline-flex items-center gap-1.5 border ${
                       selectedDisorder === d.key
@@ -2019,7 +2594,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                           selectedDisorder === d.key ? 'text-white/80' : 'text-[#566A77]'
                         }`}
                       >
-                        · {isEn ? 'In Progress' : 'Düzenleniyor'}
+                        · {isEn ? 'Draft' : 'Taslak'}
                       </span>
                     )}
                   </a>
@@ -2029,6 +2604,83 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           </section>
 
           {/* Active Disease Comprehensive Editorial Guide Card */}
+          {(() => {
+            const hasArticleContent = Boolean(currentDisorder.warmIntro || currentDisorder.whatIs);
+            const symptomGroups = [
+              {
+                id: 'emotions',
+                title: isEn ? 'Emotional Symptoms' : 'Duygusal Belirtiler',
+                items: currentDisorder.symptomsEmotions
+              },
+              {
+                id: 'body',
+                title: isEn ? 'Physical & Somatic Signs' : 'Bedensel & Fiziksel Belirtiler',
+                items: currentDisorder.symptomsBody
+              },
+              {
+                id: 'mind',
+                title: isEn ? 'Cognitive & Thought Signs' : 'Zihinsel & Bilişsel Belirtiler',
+                items: currentDisorder.symptomsMind
+              }
+            ].filter((g) => g.items && g.items.length > 0);
+
+            const treatmentCards = [
+              currentDisorder.treatments.therapy
+                ? {
+                    id: 'therapy',
+                    title: isEn ? 'Psychotherapy' : 'Psikoterapi',
+                    body: currentDisorder.treatments.therapy,
+                    cls: 'bg-[#E9EEF3] border-[#D5DEE7]'
+                  }
+                : null,
+              currentDisorder.treatments.meds
+                ? {
+                    id: 'meds',
+                    title: isEn ? 'Pharmacotherapy (Physician-Guided)' : 'İlaç Tedavisi (Hekim Kontrolünde)',
+                    body: currentDisorder.treatments.meds,
+                    cls: 'bg-[#F7F8F6] border-[#D5DEE7]'
+                  }
+                : null,
+              currentDisorder.treatments.lifestyle
+                ? {
+                    id: 'lifestyle',
+                    title: isEn ? 'Daily Lifestyle Support' : 'Günlük Yaşam Desteği',
+                    body: currentDisorder.treatments.lifestyle,
+                    cls: 'bg-white border-[#D5DEE7]'
+                  }
+                : null
+            ].filter(Boolean) as Array<{ id: string; title: string; body: string; cls: string }>;
+
+            const hasFamilySay = currentDisorder.familyGuide.whatToSay.length > 0;
+            const hasFamilyAvoid = currentDisorder.familyGuide.whatNotToSay.length > 0;
+            const hasFamilySection = hasFamilySay || hasFamilyAvoid;
+
+            const availableSections = [
+              currentDisorder.whatIs
+                ? { id: 'sec-nedir', jumpLabel: isEn ? 'Overview' : 'Genel Bilgi', tocLabel: isEn ? `1. What Is ${currentDisorder.name}?` : `1. ${currentDisorder.name} Nedir?` }
+                : null,
+              symptomGroups.length > 0
+                ? { id: 'sec-belirtiler', jumpLabel: isEn ? 'Symptoms' : 'Belirtiler', tocLabel: isEn ? '2. Common Symptoms' : '2. Başlıca Belirtileri Nelerdir?' }
+                : null,
+              currentDisorder.causes.length > 0
+                ? { id: 'sec-nedenler', jumpLabel: isEn ? 'Causes' : 'Nedenler', tocLabel: isEn ? '3. Underlying Causes' : '3. Neden Olur?' }
+                : null,
+              treatmentCards.length > 0
+                ? { id: 'sec-tedavi', jumpLabel: isEn ? 'Treatment' : 'Tedavi', tocLabel: isEn ? '4. Treatment & Recovery Options' : '4. Tedavi Seçenekleri' }
+                : null,
+              hasFamilySection
+                ? { id: 'sec-aile', jumpLabel: isEn ? 'Family Guide' : 'Aile Rehberi', tocLabel: isEn ? '5. Guide for Families & Loved Ones' : '5. Aile ve Yakınlar İçin Öneriler' }
+                : null,
+              currentDisorder.faqs.length > 0
+                ? { id: 'sec-sss', jumpLabel: isEn ? 'FAQs' : 'SSS', tocLabel: isEn ? '6. Frequently Asked Questions' : '6. Sıkça Sorulan Sorular' }
+                : null
+            ].filter(Boolean) as Array<{ id: string; jumpLabel: string; tocLabel: string }>;
+
+            const relatedClinicalRecords = (currentDisorder.clinicalDisorderIds || [])
+              .map((cid) => DISORDERS_DATA.find((d) => d.id === cid))
+              .filter(Boolean);
+
+            return (
           <article className="bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-8 lg:p-10 space-y-8">
             <header className="space-y-4 border-b border-[#D5DEE7] pb-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2036,10 +2688,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   {isEn ? 'PATIENT & FAMILY GUIDE' : 'HASTA & AİLE KILAVUZU'}
                 </span>
                 <span className="text-xs text-[#566A77]">
-                  {currentDisorder.isDraft
+                  {currentDisorder.isDraft || currentDisorder.clinicalReviewStatus === 'pending_review'
                     ? isEn
-                      ? 'Currently under editorial review'
-                      : 'Henüz düzenleniyor'
+                      ? 'Editorial Draft · Pending Clinical Review'
+                      : 'Editöryal Taslak · Klinik İnceleme Bekliyor'
                     : isEn
                       ? 'Evidence-based plain-language guide'
                       : 'Kanıta dayalı sadeleştirilmiş rehber'}
@@ -2055,264 +2707,252 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 </h2>
               </div>
 
-              {!currentDisorder.isDraft && (
+              {hasArticleContent && (
                 <>
-                  <p className="text-[15px] sm:text-base text-[#0F1C2E] leading-relaxed bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-[68ch]">
-                    {currentDisorder.warmIntro}
-                  </p>
+                  {currentDisorder.warmIntro && (
+                    <p className="text-[15px] sm:text-base text-[#0F1C2E] leading-relaxed bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-[68ch]">
+                      {currentDisorder.warmIntro}
+                    </p>
+                  )}
 
-              {/* Quick Section Jump Bar */}
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-1">
-                {[
-                  { id: 'sec-nedir', label: isEn ? 'Overview' : 'Genel Bilgi' },
-                  { id: 'sec-belirtiler', label: isEn ? 'Symptoms' : 'Belirtiler' },
-                  { id: 'sec-nedenler', label: isEn ? 'Causes' : 'Nedenler' },
-                  { id: 'sec-tedavi', label: isEn ? 'Treatment' : 'Tedavi' },
-                  { id: 'sec-aile', label: isEn ? 'Family Guide' : 'Aile Rehberi' },
-                  { id: 'sec-sss', label: isEn ? 'FAQs' : 'SSS' }
-                ].map((jump) => (
-                  <button
-                    key={jump.id}
-                    type="button"
-                    onClick={() => {
-                      document.getElementById(jump.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium bg-[#F7F8F6] hover:bg-[#1B2A41] text-[#0F1C2E] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    {jump.label}
-                  </button>
-                ))}
-                  </div>
+                  {currentDisorder.isDraft && (
+                    <div className="p-3.5 sm:p-4 bg-[#fdf8ee] border border-[#e7d8b5] rounded-2xl text-xs text-[#6d4b0f] leading-relaxed max-w-[68ch] flex items-start gap-2.5">
+                      <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#8a6014]" />
+                      <span>
+                        {isEn
+                          ? 'Editorial notice: This patient overview is currently in draft status (noindex) awaiting formal clinical publication review. For urgent symptoms, please seek in-person medical care.'
+                          : 'Editöryal bilgi: Bu hasta rehberi şu anda taslak aşamasında olup (noindex) resmi klinik yayın incelemesi beklemektedir. Acil belirtilerde yüz yüze tıbbi değerlendirme alınız.'}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Quick Section Jump Bar */}
+                  {availableSections.length > 0 && (
+                    <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-1">
+                      {availableSections.map((jump) => (
+                        <button
+                          key={jump.id}
+                          type="button"
+                          onClick={() => {
+                            document.getElementById(jump.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          }}
+                          className="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium bg-[#F7F8F6] hover:bg-[#1B2A41] text-[#0F1C2E] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        >
+                          {jump.jumpLabel}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </>
               )}
             </header>
 
-            {currentDisorder.isDraft ? (
+            {!hasArticleContent ? (
               <DraftEditorialPlaceholder kind="disorder" title={currentDisorder.name} />
             ) : (
               <>
             {/* Editorial Table of Contents */}
-            <nav
-              aria-label={isEn ? 'Article Contents' : 'Makale İçindekiler'}
-              className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-xl space-y-2"
-            >
-              <div className="text-sm font-semibold text-[#0F1C2E]">
-                {isEn ? 'On This Page' : 'Bu Sayfada'}
-              </div>
-              <div className="divide-y divide-[#D5DEE7]">
-                {[
-                  { id: 'sec-nedir', label: isEn ? `1. What Is ${currentDisorder.name}?` : `1. ${currentDisorder.name} Nedir?` },
-                  { id: 'sec-belirtiler', label: isEn ? '2. Common Symptoms' : '2. Başlıca Belirtileri Nelerdir?' },
-                  { id: 'sec-nedenler', label: isEn ? '3. Underlying Causes' : '3. Neden Olur?' },
-                  { id: 'sec-tedavi', label: isEn ? '4. Treatment & Recovery Options' : '4. Tedavi Seçenekleri' },
-                  { id: 'sec-aile', label: isEn ? '5. Guide for Families & Loved Ones' : '5. Aile ve Yakınlar İçin Öneriler' },
-                  { id: 'sec-sss', label: isEn ? '6. Frequently Asked Questions' : '6. Sıkça Sorulan Sorular' }
-                ].map((toc) => (
-                  <button
-                    key={toc.id}
-                    type="button"
-                    onClick={() => {
-                      document.getElementById(toc.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    className="w-full min-h-[40px] py-2 text-left text-xs sm:text-sm font-medium text-[#2D3E4A] hover:text-[#1B2A41] flex items-center justify-between gap-2 transition-colors cursor-pointer"
-                  >
-                    <span>{toc.label}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#AAB7C4] shrink-0" />
-                  </button>
-                ))}
-              </div>
-            </nav>
+            {availableSections.length > 1 && (
+              <nav
+                aria-label={isEn ? 'Article Contents' : 'Makale İçindekiler'}
+                className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-xl space-y-2"
+              >
+                <div className="text-sm font-semibold text-[#0F1C2E]">
+                  {isEn ? 'On This Page' : 'Bu Sayfada'}
+                </div>
+                <div className="divide-y divide-[#D5DEE7]">
+                  {availableSections.map((toc) => (
+                    <button
+                      key={toc.id}
+                      type="button"
+                      onClick={() => {
+                        document.getElementById(toc.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                      className="w-full min-h-[40px] py-2 text-left text-xs sm:text-sm font-medium text-[#2D3E4A] hover:text-[#1B2A41] flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                    >
+                      <span>{toc.tocLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#AAB7C4] shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              </nav>
+            )}
 
             {/* Section 1: What is it & What is it not */}
-            <section id="sec-nedir" className="space-y-4 scroll-mt-24 max-w-[68ch]">
-              <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                {isEn ? `1. What Is ${currentDisorder.name}?` : `1. ${currentDisorder.name} Nedir?`}
-              </h3>
-              <p className="text-[15px] sm:text-base text-[#2D3E4A] leading-[1.75]">
-                {currentDisorder.whatIs}
-              </p>
-              <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] leading-relaxed flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-[#0F1C2E] block mb-0.5">
-                    {isEn ? 'Key Fact · Common Misconception' : 'Kısa Bilgi · Yaygın Bir Yanılgı'}
-                  </span>
-                  <span>{currentDisorder.whatIsNot}</span>
-                </div>
-              </div>
-            </section>
+            {currentDisorder.whatIs && (
+              <section id="sec-nedir" className="space-y-4 scroll-mt-24 max-w-[68ch]">
+                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                  {isEn ? `1. What Is ${currentDisorder.name}?` : `1. ${currentDisorder.name} Nedir?`}
+                </h3>
+                <p className="text-[15px] sm:text-base text-[#2D3E4A] leading-[1.75]">
+                  {currentDisorder.whatIs}
+                </p>
+                {currentDisorder.whatIsNot && (
+                  <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] leading-relaxed flex items-start gap-3">
+                    <Info className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-semibold text-[#0F1C2E] block mb-0.5">
+                        {isEn ? 'Key Fact · Differential Context' : 'Kısa Bilgi · Ayırıcı Bağlam'}
+                      </span>
+                      <span>{currentDisorder.whatIsNot}</span>
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
 
             {/* Section 2: Symptoms categorized cleanly */}
-            <section id="sec-belirtiler" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
-              <div className="space-y-1 max-w-[68ch]">
-                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                  {isEn ? '2. Most Common Symptoms' : '2. En Yaygın Belirtileri Nelerdir?'}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#4E616E]">
-                  {isEn
-                    ? 'If several of the symptoms below persist for two weeks or longer and interfere with daily life, a clinical evaluation is recommended.'
-                    : 'Aşağıdaki belirtilerin birden fazlası en az iki haftadır sürüyorsa ve günlük yaşamınızı zorlaştırıyorsa klinik değerlendirme önerilir.'}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-                {/* Emotional */}
-                <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl overflow-hidden">
-                  <div className="px-4 py-2.5 bg-[#E9EEF3] border-b border-[#D5DEE7] text-xs font-medium text-[#0F1C2E]">
-                    {isEn ? 'Emotional Symptoms' : 'Duygusal Belirtiler'}
-                  </div>
-                  <ul className="p-4 space-y-2.5 text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    {currentDisorder.symptomsEmotions.map((s, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[#1B2A41] shrink-0">•</span>
-                        <span>{s}</span>
-                      </li>
-                    ))}
-                  </ul>
+            {symptomGroups.length > 0 && (
+              <section id="sec-belirtiler" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
+                <div className="space-y-1 max-w-[68ch]">
+                  <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                    {isEn ? '2. Most Common Symptoms' : '2. En Yaygın Belirtileri Nelerdir?'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#4E616E]">
+                    {isEn
+                      ? 'If several of these symptoms persist and interfere with daily life, a clinical evaluation is recommended.'
+                      : 'Aşağıdaki belirtilerin birden fazlası sürüyor ve günlük yaşamınızı zorlaştırıyorsa klinik değerlendirme önerilir.'}
+                  </p>
                 </div>
 
-                {/* Body */}
-                <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl overflow-hidden">
-                  <div className="px-4 py-2.5 bg-[#E9EEF3] border-b border-[#D5DEE7] text-xs font-medium text-[#0F1C2E]">
-                    {isEn ? 'Physical & Somatic Signs' : 'Bedensel & Fiziksel Belirtiler'}
-                  </div>
-                  <ul className="p-4 space-y-2.5 text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    {currentDisorder.symptomsBody.map((s, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[#1B2A41] shrink-0">•</span>
-                        <span>{s}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div
+                  className={`grid grid-cols-1 gap-4 pt-1 ${
+                    symptomGroups.length === 1
+                      ? 'md:grid-cols-1 max-w-xl'
+                      : symptomGroups.length === 2
+                        ? 'md:grid-cols-2'
+                        : 'md:grid-cols-3'
+                  }`}
+                >
+                  {symptomGroups.map((grp) => (
+                    <div key={grp.id} className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl overflow-hidden">
+                      <div className="px-4 py-2.5 bg-[#E9EEF3] border-b border-[#D5DEE7] text-xs font-medium text-[#0F1C2E]">
+                        {grp.title}
+                      </div>
+                      <ul className="p-4 space-y-2.5 text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                        {grp.items.map((s, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-[#1B2A41] shrink-0">•</span>
+                            <span>{s}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
-
-                {/* Mind */}
-                <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl overflow-hidden">
-                  <div className="px-4 py-2.5 bg-[#E9EEF3] border-b border-[#D5DEE7] text-xs font-medium text-[#0F1C2E]">
-                    {isEn ? 'Cognitive & Thought Signs' : 'Zihinsel & Bilişsel Belirtiler'}
-                  </div>
-                  <ul className="p-4 space-y-2.5 text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    {currentDisorder.symptomsMind.map((s, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[#1B2A41] shrink-0">•</span>
-                        <span>{s}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             {/* Section 3: Causes */}
-            <section id="sec-nedenler" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
-              <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                {isEn ? '3. Underlying Causes (Biological & Environmental Factors)' : '3. Neden Olur? (Biyolojik ve Çevresel Etkenler)'}
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {currentDisorder.causes.map((c, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] leading-relaxed"
-                  >
-                    <span className="font-semibold text-[#0F1C2E] block mb-1">
-                      {c.split(':')[0]}
-                    </span>
-                    <span>{c.includes(':') ? c.slice(c.indexOf(':') + 1).trim() : c}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {currentDisorder.causes.length > 0 && (
+              <section id="sec-nedenler" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
+                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                  {isEn ? '3. Underlying Causes (Biological & Environmental Factors)' : '3. Neden Olur? (Biyolojik ve Çevresel Etkenler)'}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {currentDisorder.causes.map((c, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] leading-relaxed"
+                    >
+                      <span className="font-semibold text-[#0F1C2E] block mb-1">
+                        {c.split(':')[0]}
+                      </span>
+                      <span>{c.includes(':') ? c.slice(c.indexOf(':') + 1).trim() : c}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Section 4: How it's treated */}
-            <section id="sec-tedavi" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
-              <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-                {isEn ? '4. Evidence-Based Treatments & Recovery' : '4. Tedavi Seçenekleri ve İyileşme Süreci'}
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-1.5">
-                  <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
-                    {isEn ? 'Psychotherapy' : 'Psikoterapi'}
-                  </span>
-                  <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    {currentDisorder.treatments.therapy}
-                  </p>
+            {treatmentCards.length > 0 && (
+              <section id="sec-tedavi" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
+                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
+                  {isEn ? '4. Evidence-Based Treatments & Recovery' : '4. Tedavi Seçenekleri ve İyileşme Süreci'}
+                </h3>
+                <div
+                  className={`grid grid-cols-1 gap-4 ${
+                    treatmentCards.length === 1
+                      ? 'md:grid-cols-1 max-w-xl'
+                      : treatmentCards.length === 2
+                        ? 'md:grid-cols-2'
+                        : 'md:grid-cols-3'
+                  }`}
+                >
+                  {treatmentCards.map((card) => (
+                    <div key={card.id} className={`p-5 border rounded-2xl space-y-1.5 ${card.cls}`}>
+                      <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
+                        {card.title}
+                      </span>
+                      <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                        {card.body}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-
-                <div className="p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl space-y-1.5">
-                  <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
-                    {isEn ? 'Pharmacotherapy (Physician-Guided)' : 'İlaç Tedavisi (Hekim Kontrolünde)'}
-                  </span>
-                  <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    {currentDisorder.treatments.meds}
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white border border-[#D5DEE7] rounded-2xl space-y-1.5">
-                  <span className="text-sm font-semibold text-[#0F1C2E] font-serif block">
-                    {isEn ? 'Daily Lifestyle Support' : 'Günlük Yaşam Desteği'}
-                  </span>
-                  <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                    {currentDisorder.treatments.lifestyle}
-                  </p>
-                </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             {/* Section 5: Family & Loved Ones Communication Guide */}
-            <section id="sec-aile" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
-              <div className="space-y-1 max-w-[68ch]">
-                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
-                  <Users className="w-5 h-5 text-[#1B2A41] shrink-0" />
-                  <span>{isEn ? '5. Guide for Families & Loved Ones' : '5. Aile ve Yakınlar İçin Rehber'}</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-[#4E616E]">
-                  {isEn
-                    ? 'When someone close to you is struggling, supportive language reduces shame—while dismissive phrases unintentionally add weight.'
-                    : 'Bir yakınınız bu süreci yaşarken seçtiğiniz sözler destekleyici de olabilir, farkında olmadan yük de bindirebilir.'}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* What to say */}
-                <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-3">
-                  <div className="flex items-center gap-2 text-[#1B2A41] font-medium text-sm">
-                    <Check className="w-4 h-4 text-[#1B2A41] shrink-0" />
-                    <span>{isEn ? 'Supportive Phrases (What to Say)' : 'Destekleyici Yaklaşım (Ne Söylenmeli?)'}</span>
-                  </div>
-                  <ul className="space-y-2 text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
-                    {currentDisorder.familyGuide.whatToSay.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[#1B2A41]">•</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+            {hasFamilySection && (
+              <section id="sec-aile" className="space-y-4 border-t border-[#D5DEE7] pt-7 scroll-mt-24">
+                <div className="space-y-1 max-w-[68ch]">
+                  <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
+                    <Users className="w-5 h-5 text-[#1B2A41] shrink-0" />
+                    <span>{isEn ? '5. Guide for Families & Loved Ones' : '5. Aile ve Yakınlar İçin Rehber'}</span>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#4E616E]">
+                    {isEn
+                      ? 'When someone close to you is struggling, supportive language reduces shame and encourages appropriate care.'
+                      : 'Bir yakınınız bu süreci yaşarken seçtiğiniz sözler ve yaklaşım destekleyici ve güven verici olabilir.'}
+                  </p>
                 </div>
 
-                {/* What NOT to say */}
-                <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl space-y-3">
-                  <div className="flex items-center gap-2 text-[#8c2d29] font-medium text-sm">
-                    <X className="w-4 h-4 text-[#8c2d29] shrink-0" />
-                    <span>{isEn ? 'Phrases to Avoid (What Not to Say)' : 'Kaçınılması Gereken Sözler (Ne Söylenmemeli?)'}</span>
-                  </div>
-                  <ul className="space-y-2 text-xs sm:text-sm text-[#5c201d] leading-relaxed">
-                    {currentDisorder.familyGuide.whatNotToSay.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[#8c2d29]">•</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </section>
+                <div className={`grid grid-cols-1 gap-4 ${hasFamilySay && hasFamilyAvoid ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
+                  {hasFamilySay && (
+                    <div className="p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-3">
+                      <div className="flex items-center gap-2 text-[#1B2A41] font-medium text-sm">
+                        <Check className="w-4 h-4 text-[#1B2A41] shrink-0" />
+                        <span>{isEn ? 'Supportive Approach' : 'Destekleyici Yaklaşım'}</span>
+                      </div>
+                      <ul className="space-y-2 text-xs sm:text-sm text-[#0F1C2E] leading-relaxed">
+                        {currentDisorder.familyGuide.whatToSay.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-[#1B2A41]">•</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
-            {/* Differential Diagnosis (e.g. Bipolar vs MDD) */}
+                  {hasFamilyAvoid && (
+                    <div className="p-5 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl space-y-3">
+                      <div className="flex items-center gap-2 text-[#8c2d29] font-medium text-sm">
+                        <X className="w-4 h-4 text-[#8c2d29] shrink-0" />
+                        <span>{isEn ? 'Phrases to Avoid (What Not to Say)' : 'Kaçınılması Gereken Sözler (Ne Söylenmemeli?)'}</span>
+                      </div>
+                      <ul className="space-y-2 text-xs sm:text-sm text-[#5c201d] leading-relaxed">
+                        {currentDisorder.familyGuide.whatNotToSay.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-[#8c2d29]">•</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* Differential Diagnosis */}
             {currentDisorder.differentialDiagnosis && (
               <section className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] border-l-2 border-l-[#1B2A41] rounded-2xl space-y-1.5 max-w-[68ch]">
                 <div className="flex items-center gap-2 text-[#0F1C2E] font-medium text-xs sm:text-sm">
                   <AlertTriangle className="w-4 h-4 text-[#1B2A41] shrink-0" />
-                  <span>{isEn ? 'Critical Differential Diagnosis Note' : 'Kritik Ayırıcı Tanı Bilgisi'}</span>
+                  <span>{isEn ? 'Differential Diagnosis & Clinical Context' : 'Ayırıcı Tanı ve Klinik Bağlam'}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed pl-6">
                   {currentDisorder.differentialDiagnosis}
@@ -2325,7 +2965,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               <section className="p-4 sm:p-5 bg-[#fdf3f2] border border-[#ebcbc7] rounded-2xl space-y-1.5 max-w-[68ch]">
                 <div className="flex items-center gap-2 text-[#8c2d29] font-medium text-xs sm:text-sm">
                   <PhoneCall className="w-4 h-4 text-[#8c2d29] shrink-0" />
-                  <span>{isEn ? 'Crisis & Suicide Risk Warning' : 'Kriz Durumunda ve İntihar Riski Uyarıları'}</span>
+                  <span>{isEn ? 'Safety & Urgent Assessment Notice' : 'Güvenlik ve Acil Değerlendirme Uyarısı'}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#5c201d] leading-relaxed pl-6">
                   {currentDisorder.suicideRiskNotice}
@@ -2334,58 +2974,121 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             )}
 
             {/* Section 6: When to see a doctor */}
-            <section className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl flex items-start gap-3 max-w-[68ch]">
-              <Clock className="w-5 h-5 text-[#1B2A41] shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <span className="text-sm font-semibold text-[#0F1C2E] block">
-                  {isEn ? 'When Should You Consult a Psychiatrist?' : 'Ne Zaman Bir Psikiyatri Hekimine Başvurmalısınız?'}
-                </span>
-                <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
-                  {currentDisorder.whenToDoctor}
-                </p>
-              </div>
-            </section>
+            {currentDisorder.whenToDoctor && (
+              <section className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl flex items-start gap-3 max-w-[68ch]">
+                <Clock className="w-5 h-5 text-[#1B2A41] shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <span className="text-sm font-semibold text-[#0F1C2E] block">
+                    {isEn ? 'When Should You Seek Clinical Assessment?' : 'Ne Zaman Bir Uzmana Başvurmalısınız?'}
+                  </span>
+                  <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                    {currentDisorder.whenToDoctor}
+                  </p>
+                </div>
+              </section>
+            )}
 
             {/* Section 7: FAQs Accordion */}
-            <section id="sec-sss" className="space-y-3 border-t border-[#D5DEE7] pt-7 scroll-mt-24 max-w-[68ch]">
-              <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-[#1B2A41] shrink-0" />
-                <span>{isEn ? '6. Frequently Asked Questions (FAQ)' : '6. Sıkça Sorulan Sorular (SSS)'}</span>
-              </h3>
+            {currentDisorder.faqs.length > 0 && (
+              <section id="sec-sss" className="space-y-3 border-t border-[#D5DEE7] pt-7 scroll-mt-24 max-w-[68ch]">
+                <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E] flex items-center gap-2">
+                  <HelpCircle className="w-5 h-5 text-[#1B2A41] shrink-0" />
+                  <span>{isEn ? '6. Frequently Asked Questions (FAQ)' : '6. Sıkça Sorulan Sorular (SSS)'}</span>
+                </h3>
 
-              <div className="space-y-2.5 pt-1">
-                {currentDisorder.faqs.map((faq, idx) => {
-                  const isOpen = expandedFaqIndex === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className="border border-[#D5DEE7] rounded-2xl overflow-hidden transition-colors"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setExpandedFaqIndex(isOpen ? null : idx)}
-                        className="w-full min-h-[44px] p-4 text-left flex items-center justify-between gap-3 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] font-medium text-xs sm:text-sm transition-colors cursor-pointer"
+                <div className="space-y-2.5 pt-1">
+                  {currentDisorder.faqs.map((faq, idx) => {
+                    const isOpen = expandedFaqIndex === idx;
+                    return (
+                      <div
+                        key={idx}
+                        className="border border-[#D5DEE7] rounded-2xl overflow-hidden transition-colors"
                       >
-                        <span>{faq.q}</span>
-                        {isOpen ? (
-                          <ChevronUp className="w-4 h-4 text-[#1B2A41] shrink-0" />
-                        ) : (
-                          <ChevronDown className="w-4 h-4 text-[#AAB7C4] shrink-0" />
+                        <button
+                          type="button"
+                          onClick={() => setExpandedFaqIndex(isOpen ? null : idx)}
+                          className="w-full min-h-[44px] p-4 text-left flex items-center justify-between gap-3 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] font-medium text-xs sm:text-sm transition-colors cursor-pointer"
+                        >
+                          <span>{faq.q}</span>
+                          {isOpen ? (
+                            <ChevronUp className="w-4 h-4 text-[#1B2A41] shrink-0" />
+                          ) : (
+                            <ChevronDown className="w-4 h-4 text-[#AAB7C4] shrink-0" />
+                          )}
+                        </button>
+                        {isOpen && (
+                          <div className="p-4 sm:p-5 bg-white text-xs sm:text-sm text-[#2D3E4A] leading-relaxed border-t border-[#D5DEE7]">
+                            {faq.a}
+                          </div>
                         )}
-                      </button>
-                      {isOpen && (
-                        <div className="p-4 sm:p-5 bg-white text-xs sm:text-sm text-[#2D3E4A] leading-relaxed border-t border-[#D5DEE7]">
-                          {faq.a}
-                        </div>
-                      )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {/* Related Professional References & Verified Sources */}
+            {(relatedClinicalRecords.length > 0 || (currentDisorder.sources && currentDisorder.sources.length > 0)) && (
+              <footer className="border-t border-[#D5DEE7] pt-6 space-y-4 max-w-[68ch]">
+                {relatedClinicalRecords.length > 0 && onOpenClinicalDisorder && (
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
+                      {isEn ? 'Related Professional References' : 'İlgili Profesyonel Klinik Tanı Rehberleri'}
                     </div>
-                  );
-                })}
-              </div>
-            </section>
+                    <div className="flex flex-wrap gap-2">
+                      {relatedClinicalRecords.map((rec) => {
+                        if (!rec) return null;
+                        const label = isEn
+                          ? ENGLISH_DISORDER_NAMES[rec.id] || rec.name
+                          : rec.name;
+                        return (
+                          <a
+                            key={rec.id}
+                            href={getRoutePath('professional', 'disorders', rec.id, lang)}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onOpenClinicalDisorder(rec.id);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] transition-colors"
+                          >
+                            <Stethoscope className="w-3.5 h-3.5 text-[#566A77] shrink-0" />
+                            <span>{label}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {currentDisorder.sources && currentDisorder.sources.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
+                      {isEn ? 'Clinical Guidelines & References' : 'Kaynakça ve Klinik Kılavuzlar'}
+                    </div>
+                    <ul className="space-y-1 text-xs text-[#3B4E5C]">
+                      {currentDisorder.sources.map((src) => (
+                        <li key={src}>
+                          <a
+                            href={src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-[#1B2A41] underline underline-offset-2 break-all"
+                          >
+                            {src}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </footer>
+            )}
               </>
             )}
           </article>
+            );
+          })()}
         </main>
       )}
 

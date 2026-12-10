@@ -40,7 +40,10 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'gizlilik',
   'terms',
   'legal',
-  'privacy'
+  'privacy',
+  'cocuk-ergen-psikiyatrisi',
+  'child-adolescent-psychiatry',
+  'child-psychiatry'
 ];
 
 export function isLegacyHashRoute(hash: string): boolean {

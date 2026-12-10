@@ -79,7 +79,7 @@ interface SupplementalSearchEntry {
   title: string;
   sub: string;
   badge?: string;
-  portal: 'patient' | 'professional' | 'psychodynamic' | 'experimental' | 'research' | 'resources';
+  portal: 'patient' | 'professional' | 'psychodynamic' | 'experimental' | 'research' | 'resources' | 'child_psychiatry';
   section?: NavSection;
   targetId?: string;
   terms: string;

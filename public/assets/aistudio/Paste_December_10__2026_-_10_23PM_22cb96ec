@@ -1,0 +1,1177 @@
+TRPSIKIYATRI — PATIENT GUIDES & CHILD PSYCHIATRY UPDATE
+
+Implement the supplied bilingual content directly. Work efficiently with minimal reasoning and token consumption. Do not conduct redundant research, rewrite the supplied content, generate additional articles or produce lengthy implementation explanations.
+
+Complete four tasks:
+
+1. Fill all 10 empty patient condition guides.
+2. Add 5 new guides, reaching exactly 30 patient topics.
+3. Apply targeted scientific corrections to the existing 15 guides.
+4. Create a separate Child & Adolescent Psychiatry section.
+
+Preserve all existing layouts, clinical content, colors, typography, functionality, SEO, security and deployment infrastructure.
+
+PART A — IMPLEMENTATION RULES
+
+Update PatientGuideView.tsx, enContentMap.ts and the relevant patient guide, routing and SEO registries.
+
+Use the supplied TR/EN content below. Map each entry to the existing fields: name, shortTag, seoHeading, warmIntro, whatIs, whatIsNot, symptomsEmotions, symptomsBody, symptomsMind, causes, treatments, familyGuide, whenToDoctor and faqs.
+
+Split supplied symptom statements into appropriate existing fields without inventing symptoms. If a field is clinically irrelevant, omit that subsection instead of generating filler.
+
+Reuse each existing clinical disorder ID for related professional references.
+
+Generate title and description from the supplied localized title and introductory paragraph.
+
+Maintain separate content-completion and clinical-review statuses. Never label AI-generated material physician-reviewed without actual approval. Replace empty placeholders with the supplied editorial content while retaining draft disclosure and noindex until genuine clinical publication approval.
+
+Derive visible topic counts and status labels dynamically from the actual registry. Do not hardcode 25 or 30.
+
+⸻
+
+PART B — COMPLETE THE 10 EMPTY GUIDES
+
+01. BORDERLINE PERSONALITY DISORDER
+
+Existing key: borderline
+Clinical ID: borderline
+
+TR — Borderline Kişilik Bozukluğu Nedir?
+
+Giriş: Borderline kişilik bozukluğu, duyguların düzenlenmesi, kendilik algısı ve kişilerarası ilişkilerde süreğen güçlüklerle karakterize bir ruhsal bozukluktur. Uygun psikoterapiyle belirtiler ve işlevsellik önemli ölçüde düzelebilir.
+
+Belirtiler: Yoğun duygusal dalgalanmalar, terk edilme korkusu, ilişkilerde istikrarsızlık, değişken benlik algısı, dürtüsellik, kronik boşluk hissi, öfke ve stresle ilişkili dissosiyasyon.
+
+Nedenler: Genetik yatkınlık, mizaç, gelişimsel deneyimler ve çevresel etkenlerin etkileşimi söz konusudur. Çocukluk travması görülebilir ancak tanı için zorunlu değildir.
+
+Ayırıcı tanı: Bipolar bozukluktan farklı olarak duygusal değişimler sıklıkla kişilerarası olaylarla ilişkilidir. İki bozukluk birlikte bulunabilir.
+
+Tedavi: Yapılandırılmış psikoterapiler temel yaklaşımdır. DBT, MBT, şema terapi ve TFP uygun hastalarda değerlendirilebilir. İlaçlar temel kişilik örüntüsünü tedavi etmek için rutin olarak kullanılmaz; eşlik eden bozukluklar için planlanabilir.
+
+Aile: Duyguları küçümsemeden dinlemek, tutarlı sınırlar koymak ve krizlerde profesyonel destek almak önemlidir.
+
+Başvuru: Tekrarlayan kendine zarar verme, intihar düşünceleri veya ağır işlev kaybı değerlendirme gerektirir. Yakın tehlikede acil yardım alınmalıdır.
+
+SSS: Borderline düzelebilir mi? Evet. Uzunlamasına çalışmalarda birçok kişide belirtilerin önemli ölçüde azaldığı gösterilmiştir.
+
+EN — What Is Borderline Personality Disorder?
+
+BPD involves persistent difficulties with emotion regulation, identity and interpersonal relationships. Appropriate psychotherapy can substantially improve symptoms and functioning.
+
+Symptoms: Emotional instability, fear of abandonment, unstable relationships, changing self-image, impulsivity, chronic emptiness, anger and stress-related dissociation.
+
+Causes: Genetic vulnerability, temperament, developmental experiences and environmental influences interact. Childhood trauma is neither necessary nor sufficient for diagnosis.
+
+Differential diagnosis: Emotional changes are often related to interpersonal events, unlike the sustained mood episodes typical of bipolar disorder. Both conditions may coexist.
+
+Treatment: Structured psychotherapy is central. Options include DBT, MBT, schema therapy and TFP. Medication is not routinely indicated for the core personality disorder but may address coexisting conditions.
+
+Family support: Validate distress, maintain consistent boundaries and encourage professional care.
+
+Seek help for recurrent self-harm, suicidal thoughts or severe functional impairment. Immediate danger requires emergency care.
+
+FAQ: Can BPD improve? Yes. Many people experience substantial symptomatic improvement over time.
+
+Source: https://www.nice.org.uk/guidance/cg78
+
+SEO TR: borderline nedir, borderline belirtileri, sınırda kişilik bozukluğu, bipolar borderline farkı, terk edilme korkusu.
+
+SEO EN: borderline personality disorder, BPD symptoms, BPD vs bipolar, emotional dysregulation.
+
+⸻
+
+02. SPECIFIC PHOBIA
+
+Existing key: specific_phobia
+Clinical ID: specific_phobia
+
+TR — Özgül Fobi Nedir?
+
+Özgül fobi, belirli bir nesne veya durum karşısında gerçek tehlikeyle orantısız korku yaşanmasıdır. Hayvanlar, yükseklik, uçak yolculuğu, enjeksiyonlar ve kapalı alanlar sık görülen örneklerdir.
+
+Belirtiler: Yoğun korku, kaçınma, çarpıntı, terleme, titreme ve yaklaşan tehlike hissi. Kan-enjeksiyon-yaralanma tipi fobilerde bayılma görülebilir.
+
+Nedenler: Öğrenilmiş korku, olumsuz deneyimler, mizaç ve genetik yatkınlık rol oynayabilir.
+
+Ayırıcı tanı: Olağan korkudan farklı olarak belirgin sıkıntı veya işlev kaybı oluşturur.
+
+Tedavi: Maruz bırakma temelli BDT temel tedavidir. Kan-enjeksiyon fobisinde uygulamalı kas germe tekniği değerlendirilebilir. Rutin uzun süreli ilaç tedavisi genellikle gerekli değildir.
+
+Günlük yaşam ve aile: Zorlayıcı, hazırlıksız yüzleştirmelerden kaçının. Uzman eşliğinde aşamalı ve güvenli ilerlemeyi destekleyin.
+
+Başvuru: Korku sağlık hizmeti almayı, seyahati, okulu veya işi engelliyorsa destek alınmalıdır.
+
+SSS: Fobi sonradan gelişebilir mi? Evet. Çocuklukta veya erişkinlikte başlayabilir.
+
+EN — What Is a Specific Phobia?
+
+A specific phobia involves disproportionate fear of a particular object or situation, such as animals, heights, flying, injections or enclosed spaces.
+
+Symptoms: Intense fear, avoidance, palpitations, sweating, trembling and anticipation of danger. Blood-injection-injury phobias may involve fainting.
+
+Causes: Fear learning, adverse experiences, temperament and genetic vulnerability may contribute.
+
+Difference from ordinary fear: Symptoms cause significant distress or interfere with functioning.
+
+Treatment: Exposure-based CBT is the main intervention. Applied tension may be helpful for blood-injection-injury phobia. Long-term medication is not routinely needed.
+
+Family and daily life: Avoid forced exposure. Support gradual, professionally guided progress.
+
+Seek help when avoidance interferes with healthcare, travel, education or employment.
+
+FAQ: Can phobias develop in adulthood? Yes. Onset can occur in childhood or later life.
+
+Source: https://www.nhs.uk/mental-health/conditions/phobias/
+
+SEO TR: fobi nedir, özgül fobi, uçak korkusu, yükseklik korkusu, iğne korkusu, klostrofobi.
+
+SEO EN: specific phobia, fear of flying, fear of heights, exposure therapy.
+
+⸻
+
+03. AGORAPHOBIA
+
+Existing key: agoraphobia
+Clinical ID: agoraphobia
+
+TR — Agorafobi Nedir?
+
+Agorafobi, kaçmanın zor olacağı veya ihtiyaç duyulduğunda yardım alınamayacağı düşünülen ortamlara yönelik yoğun korkudur.
+
+Belirtiler: Toplu taşımadan, kalabalıklardan, açık veya kapalı alanlardan ve tek başına ev dışında bulunmaktan kaçınma. Çarpıntı, baş dönmesi ve panik belirtileri eşlik edebilir.
+
+Nedenler: Korku öğrenmesi, bedensel duyumlara duyarlılık ve kaçınmanın kısa süreli rahatlama sağlaması belirtileri sürdürebilir.
+
+Ayırıcı tanı: Agorafobi yalnızca açık alan korkusu değildir. Panik bozukluğu olmadan da görülebilir.
+
+Tedavi: Maruz bırakma temelli BDT ve uygun hastalarda SSRI/SNRI tedavisi değerlendirilebilir.
+
+Aile: Kişiyi zorlamadan bağımsızlığını destekleyin. Aşırı güvence verme veya tüm kaçınmaları kolaylaştırma uzun vadede faydalı olmayabilir.
+
+Başvuru: Evden çıkmak, toplu taşıma kullanmak veya günlük sorumlulukları yerine getirmek zorlaşıyorsa değerlendirme gerekir.
+
+SSS: Agorafobi tedavi edilebilir mi? Evet. Yapılandırılmış psikoterapiyle kaçınmalar ve işlev kaybı azalabilir.
+
+EN — What Is Agoraphobia?
+
+Agoraphobia is intense fear of situations where escape might be difficult or help unavailable if distressing symptoms occur.
+
+Symptoms: Avoidance of public transportation, crowds, open or enclosed spaces, and leaving home alone. Panic-like physical symptoms may accompany the fear.
+
+Causes: Fear learning, sensitivity to bodily sensations and the short-term relief produced by avoidance can maintain symptoms.
+
+Differential diagnosis: Agoraphobia is not simply fear of open spaces and may occur without panic disorder.
+
+Treatment: Exposure-based CBT and, when appropriate, SSRI or SNRI medication.
+
+Family support: Encourage gradual independence without coercion or excessive accommodation.
+
+Seek assessment when avoidance interferes with everyday activities.
+
+FAQ: Can agoraphobia be treated? Yes. Structured treatment can reduce avoidance and improve functioning.
+
+Source: https://www.nhs.uk/mental-health/conditions/agoraphobia/
+
+SEO TR: agorafobi nedir, evden çıkma korkusu, kalabalık korkusu, agorafobi panik atak farkı.
+
+SEO EN: agoraphobia symptoms, fear of leaving home, agoraphobia treatment.
+
+⸻
+
+04. POSTPARTUM DEPRESSION
+
+Existing key: postpartum
+Clinical ID: perinatal_depression
+
+TR — Doğum Sonrası Depresyon Nedir?
+
+Doğum sonrası depresyon, doğumdan sonraki dönemde gelişebilen ve kişinin duygudurumunu, günlük işlevlerini ve yaşam kalitesini etkileyen depresif bir tablodur.
+
+Belirtiler: Süreğen çökkünlük, ilgi kaybı, suçluluk, kaygı, enerji azalması, uyku ve iştah değişiklikleri, bebekle bağ kurmakta zorlanma.
+
+Nedenler: Önceki depresyon öyküsü, hormonal değişimler, uyku yoksunluğu, psikososyal stres ve yetersiz destek riske katkıda bulunabilir.
+
+Ayırıcı tanı: Postpartum blues genellikle ilk günlerde görülür ve iki hafta içinde azalır. Postpartum psikoz ise gerçeklik değerlendirmesinde bozulmayla seyreden acil bir tablodur.
+
+Tedavi: Psikoterapi, sosyal destek ve klinik gerekliliğe göre antidepresan tedavisi. Emzirme, önceki tedavi yanıtı ve bipolar bozukluk olasılığı değerlendirilmelidir.
+
+Aile: Bebek bakımını paylaşmak, dinlenme fırsatı sağlamak ve suçlayıcı olmayan destek sunmak önemlidir.
+
+Başvuru: Belirtiler iki haftayı aşıyorsa, şiddetliyse veya işlevselliği bozuyorsa değerlendirme gerekir. İntihar düşünceleri, psikotik belirtiler veya anne/bebek güvenliğini tehdit eden durumlar acil değerlendirilmelidir.
+
+SSS: Emzirirken tedavi mümkün mü? Evet. Tedavi, anne ve bebeğin yararları ve riskleri değerlendirilerek kişiselleştirilebilir.
+
+EN — What Is Postpartum Depression?
+
+Postpartum depression is a depressive condition occurring after childbirth that affects mood, daily functioning and quality of life.
+
+Symptoms: Persistent low mood, loss of interest, guilt, anxiety, fatigue, sleep or appetite changes and difficulties bonding with the baby.
+
+Risk factors: Previous depression, hormonal changes, sleep deprivation, psychosocial stress and limited support.
+
+Differential diagnosis: Baby blues usually resolve within two weeks. Postpartum psychosis involves severe disturbances in mental state and requires emergency assessment.
+
+Treatment: Psychotherapy, practical support and antidepressants when clinically indicated. Breastfeeding, previous treatment response and possible bipolar disorder must be considered.
+
+Family support: Share infant-care responsibilities and provide opportunities for rest without blame.
+
+Seek help for persistent, severe or disabling symptoms. Suicidal thoughts, psychosis or threats to maternal or infant safety require urgent assessment.
+
+FAQ: Is treatment possible while breastfeeding? Yes. Individualized risk-benefit assessment guides treatment selection.
+
+Sources: https://www.nice.org.uk/guidance/cg192
+https://pubmed.ncbi.nlm.nih.gov/37486661/
+
+SEO TR: doğum sonrası depresyon, lohusa depresyonu, postpartum depresyon belirtileri, emzirme ve depresyon.
+
+SEO EN: postpartum depression, postnatal depression, PPD symptoms, breastfeeding and depression.
+
+⸻
+
+05. PREMENSTRUAL DYSPHORIC DISORDER
+
+Existing key: pmdd
+Clinical ID: pmdd
+
+TR — Premenstrüel Disforik Bozukluk (PMDB) Nedir?
+
+PMDB, adet döngüsünün adet öncesi döneminde belirgin duygusal ve fiziksel belirtiler oluşturan, günlük yaşamı ve ilişkileri etkileyebilen bir bozukluktur.
+
+Belirtiler: İrritabilite, duygusal dalgalanma, çökkünlük, kaygı, enerji azalması, konsantrasyon güçlüğü, şişkinlik ve meme hassasiyeti.
+
+Nedenler: Normal döngüsel hormon değişimlerine artmış duyarlılığın rol oynadığı düşünülmektedir. Hormon düzeylerinin mutlaka anormal olması gerekmez.
+
+Tanı: Belirtilerin adet öncesinde artması ve adet başladıktan sonra belirgin azalması beklenir. En az iki döngü boyunca günlük belirti kaydı tanıyı destekler.
+
+Ayırıcı tanı: PMS genellikle daha hafiftir. Mevcut depresyon veya anksiyetenin adet öncesinde kötüleşmesi PMDB ile aynı değildir.
+
+Tedavi: SSRI grubu ilaçlar, uygun hormonal tedaviler, BDT ve yaşam tarzı düzenlemeleri değerlendirilebilir.
+
+Aile ve günlük yaşam: Belirti günlüğü, düzenli uyku ve kişinin zorlandığı dönemlerde anlayışlı destek yararlı olabilir.
+
+Başvuru: Döngüsel belirtiler işlevselliği bozuyorsa psikiyatri veya kadın hastalıkları uzmanına başvurulmalıdır.
+
+SSS: PMDB hormon testiyle anlaşılır mı? Tek başına tanı koyduran bir hormon testi yoktur.
+
+EN — What Is Premenstrual Dysphoric Disorder?
+
+PMDD involves significant emotional and physical symptoms during the premenstrual phase, causing distress or functional impairment.
+
+Symptoms: Irritability, mood swings, depressed mood, anxiety, fatigue, poor concentration, bloating and breast tenderness.
+
+Mechanisms: Increased sensitivity to normal hormonal fluctuations is thought to contribute. Hormone concentrations need not be abnormal.
+
+Assessment: Symptoms increase before menstruation and improve after its onset. Prospective daily ratings across at least two cycles help confirm the diagnosis.
+
+Differential diagnosis: PMS is generally less impairing. Premenstrual worsening of an existing mood or anxiety disorder is not necessarily PMDD.
+
+Treatment: SSRIs, appropriate hormonal interventions, CBT and lifestyle measures may be considered.
+
+Support: Track symptoms, maintain regular sleep and acknowledge cyclical difficulties.
+
+Seek care when symptoms interfere with daily functioning.
+
+FAQ: Can a hormone test diagnose PMDD? No single hormone test establishes the diagnosis.
+
+Source: https://pubmed.ncbi.nlm.nih.gov/37973069/
+
+SEO TR: PMDD, PMDB, PMS, adet öncesi depresyon, adet öncesi sinirlilik, PMS PMDD farkı.
+
+SEO EN: PMDD symptoms, PMS vs PMDD, premenstrual depression, PMDD treatment.
+
+⸻
+
+06. DISSOCIATIVE DISORDERS
+
+Existing key: dissociative
+Clinical IDs: did, dissociative_amnesia, dpdr
+
+TR — Dissosiyatif Bozukluklar Nedir?
+
+Dissosiyasyon; bilinç, bellek, kimlik, algı ve kendilik deneyimi arasındaki bütünleşmenin geçici veya süreğen biçimde bozulmasıdır.
+
+Belirtiler: Kendine yabancılaşma, çevrenin gerçek dışı gelmesi, belirli dönemlere ilişkin bellek boşlukları ve kimlik deneyiminde kesintiler.
+
+Türler: Dissosiyatif amnezi, depersonalizasyon/derealizasyon bozukluğu ve dissosiyatif kimlik bozukluğu.
+
+Nedenler: Travmatik yaşantılar ve yoğun stres önemli ilişkili etkenlerdir. Ancak her dissosiyatif deneyim travma veya psikiyatrik hastalık anlamına gelmez.
+
+Ayırıcı tanı: Epilepsi, nörolojik hastalıklar, madde etkileri, panik ve psikotik bozukluklar değerlendirilmelidir. Depersonalizasyon/derealizasyonda gerçeklik değerlendirmesi korunur.
+
+Tedavi: Kişiye özgü psikoterapi, güvenlik, stabilizasyon ve işlevselliğin desteklenmesi temel yaklaşımlardır. Dissosiyasyonu doğrudan tedavi ettiği kanıtlanmış özgül bir ilaç bulunmamaktadır.
+
+Aile: Kişiyi travmatik anıları anlatmaya zorlamadan, sakin ve güvenli destek sunun.
+
+Başvuru: Tekrarlayan bellek boşlukları, bilinç değişiklikleri veya güvenlik sorunları değerlendirme gerektirir. Ani bilinç değişiklikleri tıbbi açıdan acil olabilir.
+
+SSS: Dissosiyasyon psikoz mudur? Hayır. Farklı fenomenlerdir; bazen örtüşebilir ve klinik ayırıcı tanı gerektirir.
+
+EN — What Are Dissociative Disorders?
+
+Dissociation involves disruption in the integration of consciousness, memory, identity, perception or the experience of self.
+
+Symptoms: Detachment from oneself, feelings of unreality, memory gaps and interruptions in the experience of identity.
+
+Types include dissociative amnesia, depersonalization/derealization disorder and dissociative identity disorder.
+
+Associated factors: Trauma and severe stress may contribute, but dissociative experiences do not necessarily indicate trauma or mental illness.
+
+Differential diagnosis: Consider neurological disorders, epilepsy, substances, panic and psychotic disorders. Reality testing remains intact in depersonalization/derealization disorder.
+
+Treatment: Individualized psychotherapy emphasizing safety, stabilization and functioning. No specific medication has established efficacy for dissociation itself.
+
+Family support: Offer calm reassurance without pressuring the person to recall traumatic experiences.
+
+Seek help for recurrent memory gaps, altered consciousness or safety concerns. Sudden changes in consciousness may require emergency medical assessment.
+
+FAQ: Is dissociation psychosis? No. These are distinct phenomena that may overlap and require careful assessment.
+
+Source: https://www.nhs.uk/mental-health/conditions/dissociative-disorders/
+
+SEO TR: dissosiyasyon nedir, kendime yabancılaşıyorum, depersonalizasyon, derealizasyon, dissosiyatif amnezi.
+
+SEO EN: dissociation symptoms, depersonalisation, derealisation, dissociative disorders.
+
+⸻
+
+07. BODY DYSMORPHIC DISORDER
+
+Existing key: bdd
+Clinical ID: bdd
+
+TR — Beden Dismorfik Bozukluğu Nedir?
+
+Beden dismorfik bozukluğu, başkaları tarafından fark edilmeyen veya hafif görülen fiziksel özelliklerle yoğun ve sıkıntı verici biçimde uğraşılmasıdır.
+
+Belirtiler: Sürekli aynaya bakma veya aynalardan kaçınma, görünümü başkalarıyla karşılaştırma, kusurları gizlemeye çalışma, güvence arama ve sosyal kaçınma.
+
+Nedenler: Bilişsel, gelişimsel, biyolojik ve sosyal etkenlerin etkileşimi rol oynayabilir.
+
+Ayırıcı tanı: Olağan görünüm kaygısından daha yoğun ve işlev bozucudur. Yalnızca kilo ve beden yağı odaklı kaygılarda yeme bozuklukları değerlendirilmelidir.
+
+Tedavi: Beden dismorfik bozukluğuna uyarlanmış BDT ve uygun hastalarda SSRI tedavisi. Kozmetik müdahaleler temel psikiyatrik sorunu çözmeyebilir.
+
+Aile: Görünüm tartışmalarını ve tekrarlayan güvence döngülerini güçlendirmeden kişinin sıkıntısını kabul edin.
+
+Başvuru: Görünüm düşünceleri günlük yaşamı belirgin etkiliyorsa değerlendirme gerekir. İntihar düşünceleri acil önem taşır.
+
+SSS: Estetik ameliyat tedavi eder mi? Genellikle temel bozukluğu tedavi etmez; psikiyatrik değerlendirme önemlidir.
+
+EN — What Is Body Dysmorphic Disorder?
+
+BDD involves distressing preoccupation with perceived appearance flaws that are minor or not observable to others.
+
+Symptoms: Repetitive mirror checking or avoidance, appearance comparisons, concealment, reassurance seeking and social withdrawal.
+
+Causes: Cognitive, developmental, biological and social factors may contribute.
+
+Differential diagnosis: BDD is more impairing than ordinary appearance concerns. Weight-focused symptoms may require assessment for eating disorders.
+
+Treatment: BDD-specific CBT and SSRIs where appropriate. Cosmetic procedures may not address the underlying psychiatric condition.
+
+Family support: Validate distress without reinforcing repeated reassurance or appearance checking.
+
+Seek assessment when appearance concerns significantly affect daily functioning. Suicidal thoughts require urgent attention.
+
+FAQ: Does cosmetic surgery cure BDD? It generally does not treat the underlying disorder.
+
+Source: https://www.nice.org.uk/guidance/cg31
+
+SEO TR: beden dismorfik bozukluğu, beden algısı bozukluğu, dismorfofobi, görünüş takıntısı.
+
+SEO EN: body dysmorphic disorder, BDD symptoms, appearance obsession, dysmorphophobia.
+
+⸻
+
+08. TRICHOTILLOMANIA
+
+Existing key: trichotillomania
+Clinical ID: trichotillomania
+
+Rename existing title to hair-pulling disorder only. Do not combine with excoriation disorder.
+
+TR — Trikotillomani (Saç Yolma Bozukluğu) Nedir?
+
+Trikotillomani, saçların veya vücuttaki diğer kılların tekrarlayıcı biçimde yolunması ve bu davranışı durdurmakta güçlük yaşanmasıdır.
+
+Belirtiler: Saç kaybı, kaş veya kirpik yolma, yolma dürtüsü, bazen farkında olmadan tekrarlayan yolma davranışı, utanç ve gizleme.
+
+Nedenler: Duyusal özellikler, alışkanlık döngüleri, stres ve bireysel yatkınlık etkili olabilir.
+
+Ayırıcı tanı: Dermatolojik saç kaybı nedenleri dışlanmalıdır. Deri yolma bozukluğu ayrı bir durumdur.
+
+Tedavi: Alışkanlığı tersine çevirme eğitimi (HRT) ve uyaran kontrolünü içeren davranışçı tedaviler temel yaklaşımlardır. İlaçların kanıtı daha sınırlıdır.
+
+Aile: Suçlama, cezalandırma ve sürekli kontrol yerine tetikleyicilerin fark edilmesini destekleyin.
+
+Başvuru: Saç kaybı, sosyal kaçınma veya davranışı kontrol etmekte güçlük varsa değerlendirme alınmalıdır. Saç yutma ve buna eşlik eden karın ağrısı tıbbi inceleme gerektirir.
+
+SSS: Kişi saçını bilerek mi yolar? Davranış odaklanmış biçimde veya farkındalık azalmışken ortaya çıkabilir.
+
+EN — What Is Trichotillomania?
+
+Trichotillomania is recurrent hair pulling associated with difficulty reducing or stopping the behaviour.
+
+Symptoms: Hair loss, eyebrow or eyelash pulling, urges, automatic pulling, shame and concealment.
+
+Contributing factors: Sensory experiences, habit learning, stress and individual vulnerability.
+
+Differential diagnosis: Dermatological causes of hair loss should be considered. Skin-picking disorder is a separate condition.
+
+Treatment: Behavioural therapy incorporating habit reversal training and stimulus control is a central approach. Evidence for medication is more limited.
+
+Family support: Avoid punishment and excessive monitoring. Encourage awareness of triggers.
+
+Seek care for hair loss, social avoidance or difficulty controlling the behaviour. Hair ingestion with abdominal symptoms requires medical assessment.
+
+FAQ: Is hair pulling always deliberate? No. It may occur with focused attention or reduced awareness.
+
+Sources: https://www.nhs.uk/mental-health/conditions/trichotillomania/
+https://pubmed.ncbi.nlm.nih.gov/30446196/
+
+SEO TR: saç yolma hastalığı, trikotillomani nedir, kaş yolma, kirpik yolma.
+
+SEO EN: trichotillomania, hair pulling disorder, eyebrow pulling, habit reversal training.
+
+⸻
+
+09. DEMENTIA
+
+Existing key: dementia
+Clinical IDs: alzheimer_ncd, vascular_ncd, lewy_body_ncd, frontotemporal_ncd, mild_ncd
+
+TR — Demans Nedir?
+
+Demans, bilişsel işlevlerde önceki düzeye göre gelişen ve bağımsız günlük yaşamı etkileyen gerilemeyi tanımlayan bir klinik sendromdur.
+
+Belirtiler: Bellek sorunları, planlama güçlüğü, sözcük bulamama, yönelim bozukluğu, davranış veya kişilik değişiklikleri. Belirtiler demans türüne göre değişebilir.
+
+Nedenler: Alzheimer hastalığı, vasküler hastalıklar, Lewy cisimcikli demans ve frontotemporal dejenerasyon başlıca nedenler arasındadır.
+
+Ayırıcı tanı: Normal yaşlanma, hafif bilişsel bozukluk, depresyon, ilaç etkileri ve deliryum değerlendirilmelidir. Ani bilinç veya dikkat değişikliği acil tıbbi neden düşündürür.
+
+Tedavi: Nedene özgü tedavi, uygun hastalarda bilişsel belirtilere yönelik ilaçlar, rehabilitasyon, çevresel düzenlemeler ve bakım veren desteği.
+
+Aile: Düzenli günlük rutinler, sade iletişim ve kişinin bağımsızlığını mümkün olduğunca koruyan güvenli bir ortam sağlayın.
+
+Başvuru: Bilişsel değişiklikler ilaç yönetimini, mali işleri veya günlük yaşamı etkiliyorsa değerlendirme gerekir.
+
+SSS: Demans ve Alzheimer aynı şey midir? Hayır. Alzheimer, demansın önemli nedenlerinden biridir.
+
+EN — What Is Dementia?
+
+Dementia is a clinical syndrome involving cognitive decline that interferes with independent everyday functioning.
+
+Symptoms: Memory difficulties, impaired planning, word-finding problems, disorientation and behavioural or personality changes. Patterns differ by cause.
+
+Causes include Alzheimer’s disease, vascular disease, dementia with Lewy bodies and frontotemporal degeneration.
+
+Differential diagnosis: Consider normal ageing, mild cognitive impairment, depression, medication effects and delirium. Sudden changes in attention or consciousness require urgent medical evaluation.
+
+Treatment: Cause-specific care, medication when appropriate, rehabilitation, environmental adaptation and caregiver support.
+
+Family support: Maintain routines, communicate clearly and preserve safe independence.
+
+Seek assessment when cognitive changes affect medication management, finances or daily activities.
+
+FAQ: Are dementia and Alzheimer’s the same? No. Alzheimer’s disease is one important cause of dementia.
+
+Source: https://www.nice.org.uk/guidance/ng97
+
+SEO TR: demans nedir, Alzheimer belirtileri, unutkanlık, demans Alzheimer farkı, erken demans.
+
+SEO EN: dementia symptoms, Alzheimer’s disease, dementia vs Alzheimer’s, cognitive decline.
+
+⸻
+
+10. AUTISM SPECTRUM DISORDER
+
+Existing key: autism
+Clinical ID: autism_spectrum
+
+TR — Otizm Spektrum Bozukluğu Nedir?
+
+Otizm, sosyal iletişim ve etkileşim özellikleriyle, sınırlı veya tekrarlayıcı davranış ve ilgi örüntüleriyle karakterize nörogelişimsel bir durumdur. Destek gereksinimleri kişiden kişiye değişir.
+
+Belirtiler: Sosyal iletişimde farklılıklar, rutin değişikliklerinde zorlanma, yoğun ilgi alanları, tekrarlayıcı hareketler ve duyusal hassasiyetler.
+
+Nedenler: Güçlü genetik katkı ve çeşitli gelişimsel etkenler söz konusudur. Otizm ebeveyn tutumlarından veya aşılardan kaynaklanmaz.
+
+Değerlendirme: Gelişimsel öykü, klinik gözlem, aile ve okul bilgileri birlikte değerlendirilir. Tek bir çevrimiçi test tanı koydurmaz.
+
+Tedavi ve destek: Bireyselleştirilmiş gelişimsel, iletişimsel ve eğitimsel müdahaleler; duyusal düzenlemeler ve aile desteği. İlaçlar otizmin temel özelliklerini ortadan kaldırmaz; eşlik eden klinik sorunlar için kullanılabilir.
+
+Aile: Çocuğun iletişim biçimini, duyusal ihtiyaçlarını ve güçlü yönlerini dikkate alın. Zorlayıcı göz teması veya zararsız davranışları bastırmaya odaklanmayın.
+
+Başvuru: Gelişimsel gecikme, iletişim güçlüğü veya kazanılmış becerilerde kayıp değerlendirilmelidir.
+
+SSS: Otizm erişkinlikte fark edilebilir mi? Evet. Bazı kişiler destek gereksinimleri belirginleştiğinde daha geç tanı alır.
+
+EN — What Is Autism Spectrum Disorder?
+
+Autism is a neurodevelopmental condition involving differences in social communication and interaction, alongside restricted or repetitive patterns of behaviour and interests. Support needs vary substantially.
+
+Features: Social communication differences, difficulty with unexpected changes, focused interests, repetitive movements and sensory differences.
+
+Causes: Genetic and developmental factors contribute. Autism is not caused by parenting or vaccination.
+
+Assessment: Developmental history, clinical observation and information from family and educational settings. No online test can establish the diagnosis alone.
+
+Support: Individualized developmental, communication and educational interventions, sensory accommodations and family support. Medication does not eliminate core autistic characteristics but may address coexisting clinical problems.
+
+Family support: Recognize communication preferences, sensory needs and strengths. Avoid forcing eye contact or suppressing harmless self-regulatory behaviours.
+
+Seek assessment for developmental delays, communication difficulties or loss of acquired skills.
+
+FAQ: Can autism be recognized in adulthood? Yes. Some individuals receive a diagnosis later in life.
+
+Sources: https://www.nice.org.uk/guidance/cg128
+https://www.nice.org.uk/guidance/cg170
+https://www.nice.org.uk/guidance/cg142
+
+SEO TR: otizm belirtileri, otizm nedir, yetişkin otizm, erken otizm belirtileri, otizm DEHB farkı.
+
+SEO EN: autism symptoms, adult autism, autism in women, autism assessment, autism spectrum disorder.
+
+⸻
+
+PART C — ADD FIVE NEW PATIENT GUIDES
+
+26. CHILDHOOD ADHD
+
+New key: childhood_adhd
+Clinical ID: childhood_adhd
+
+TR — Çocuklarda DEHB Nedir?
+
+Dikkat eksikliği ve hiperaktivite bozukluğu, gelişim düzeyiyle uyumsuz dikkat, hareketlilik veya dürtü kontrolü güçlükleriyle karakterize nörogelişimsel bir bozukluktur.
+
+Belirtiler: Dikkatin kolay dağılması, görevleri tamamlayamama, unutkanlık, aşırı hareketlilik, söz kesme ve sıra beklemekte zorlanma.
+
+Nedenler: Genetik ve nörogelişimsel etkenler önemlidir. Yetersiz disiplin DEHB’nin nedeni değildir.
+
+Tanı: Belirtilerin çocuklukta başlaması, birden fazla ortamda görülmesi ve işlevselliği etkilemesi önemlidir. Uyku, öğrenme bozuklukları ve anksiyete değerlendirilmelidir.
+
+Tedavi: Psikoeğitim, ebeveyn davranış yönetimi eğitimi, okul düzenlemeleri ve gerektiğinde yaşa uygun ilaç tedavisi.
+
+Aile: Kısa ve açık yönergeler, düzenli rutinler, olumlu pekiştirme ve öğretmenle iş birliği yararlıdır.
+
+Başvuru: Dikkat veya davranış güçlükleri okul, ev ve akran ilişkilerini etkiliyorsa çocuk psikiyatrisi değerlendirmesi önerilir.
+
+SSS: Hareketli her çocukta DEHB var mıdır? Hayır. Gelişim düzeyi ve işlev kaybı birlikte değerlendirilir.
+
+EN — ADHD in Children
+
+ADHD is a neurodevelopmental disorder involving developmentally inappropriate difficulties with attention, activity regulation or impulse control.
+
+Symptoms: Distractibility, unfinished tasks, forgetfulness, excessive activity, interrupting and difficulty waiting.
+
+Causes: Genetic and neurodevelopmental factors are important. Poor discipline does not cause ADHD.
+
+Assessment: Symptoms begin in childhood, occur across settings and impair functioning. Sleep problems, learning difficulties and anxiety should be considered.
+
+Treatment: Psychoeducation, parent training, educational accommodations and age-appropriate medication when indicated.
+
+Family support: Use clear instructions, predictable routines, positive reinforcement and collaboration with teachers.
+
+Seek assessment when symptoms interfere with school, home life or peer relationships.
+
+FAQ: Does every active child have ADHD? No. Developmental expectations and functional impairment are essential considerations.
+
+Source: https://www.nice.org.uk/guidance/ng87
+
+SEO TR: çocuklarda DEHB, dikkat eksikliği belirtileri, hiperaktivite, çocuk DEHB tedavisi.
+
+SEO EN: ADHD in children, childhood ADHD symptoms, hyperactivity, pediatric ADHD.
+
+⸻
+
+27. TOURETTE AND TIC DISORDERS
+
+New key: tourette_tic
+Clinical ID: tourette_tic
+
+TR — Tourette Sendromu ve Tik Bozuklukları
+
+Tikler, ani, tekrarlayıcı motor hareketler veya seslerdir. Tourette sendromunda çocukluk döneminde başlayan motor ve vokal tiklerin bir yıldan uzun süreli öyküsü bulunur.
+
+Belirtiler: Göz kırpma, yüz hareketleri, omuz silkme, boğaz temizleme ve kısa sesler çıkarma. Tiklerin türü ve şiddeti zamanla değişebilir.
+
+Nedenler: Genetik ve nörogelişimsel etkenler rol oynar. Stres ve yorgunluk bazı kişilerde tikleri artırabilir.
+
+Ayırıcı tanı: Stereotipiler, kompulsiyonlar, ilaç ilişkili hareketler ve nörolojik hareket bozuklukları değerlendirilmelidir.
+
+Tedavi: İşlev kaybı olmayan tiklerde bilgilendirme ve izlem yeterli olabilir. CBIT ve gerektiğinde uzman tarafından seçilen ilaçlar kullanılabilir.
+
+Aile: Tikleri cezalandırmayın veya çocuğu sürekli bastırmaya zorlamayın. Okul ortamında damgalamayı önleyin.
+
+Başvuru: Tikler ağrıya, yaralanmaya, sosyal güçlüğe veya okul sorunlarına yol açıyorsa değerlendirme gerekir.
+
+SSS: Tourette sendromunda herkes küfür eder mi? Hayır. Koprolali tüm hastalarda bulunmaz.
+
+EN — Tourette Syndrome and Tic Disorders
+
+Tics are sudden, recurrent movements or vocalizations. Tourette syndrome involves a history of both motor and vocal tics beginning during childhood or adolescence and persisting for more than one year.
+
+Symptoms: Blinking, facial movements, shoulder shrugging, throat clearing and brief sounds. Tic characteristics and severity may fluctuate.
+
+Causes: Genetic and neurodevelopmental factors contribute. Stress and fatigue can worsen tics in some individuals.
+
+Differential diagnosis: Consider stereotypies, compulsions, medication-related movements and neurological movement disorders.
+
+Treatment: Education and monitoring may be sufficient for non-impairing tics. CBIT and specialist-directed medication are options when needed.
+
+Family support: Avoid punishment or repeated demands to suppress tics. Address stigma at school.
+
+Seek assessment if tics cause pain, injury, distress or functional impairment.
+
+FAQ: Does everyone with Tourette syndrome swear involuntarily? No. Coprolalia occurs in only a subset.
+
+Sources: https://www.cdc.gov/tourette-syndrome/diagnosis/
+https://www.cdc.gov/tourette-syndrome/articles/behavioral-treatment-for-tics-that-works.html
+
+SEO TR: Tourette sendromu, tik bozukluğu, çocuklarda tik, göz kırpma tiki, istemsiz hareketler.
+
+SEO EN: Tourette syndrome, motor tics, vocal tics, tic disorders, CBIT.
+
+⸻
+
+28. EXCORIATION DISORDER
+
+New key: excoriation
+Clinical ID: excoriation
+
+TR — Deri Yolma Bozukluğu Nedir?
+
+Ekskoriyasyon bozukluğu, kişinin cildini tekrarlayıcı biçimde yolması sonucunda lezyonların oluşması ve davranışı kontrol etmekte zorlanmasıdır.
+
+Belirtiler: Kabukları, sivilceleri veya sağlıklı cildi yolma, davranışı durduramama, utanç, yara ve izler.
+
+Nedenler: Alışkanlık döngüleri, duyusal tetikleyiciler, stres ve bireysel yatkınlık katkıda bulunabilir.
+
+Ayırıcı tanı: Dermatolojik hastalıklar, madde etkileri, beden dismorfik bozukluğu ve farklı amaçlarla ortaya çıkan kendine zarar verme davranışları değerlendirilmelidir.
+
+Tedavi: Alışkanlığı tersine çevirme eğitimi ve uyaran kontrolü içeren davranışçı tedaviler. Deri yaralarının tıbbi bakımı da önemlidir.
+
+Aile: Eleştiri yerine destek sunun. Tetikleyicilerin fark edilmesini kolaylaştırın.
+
+Başvuru: Tekrarlayan yaralar veya işlev kaybında destek alınmalıdır. Enfeksiyon belirtileri tıbbi değerlendirme gerektirir.
+
+SSS: Deri yolma OKB midir? OKB ile ilişkili bozukluklar arasında sınıflandırılır ancak ayrı bir tanıdır.
+
+EN — What Is Skin-Picking Disorder?
+
+Excoriation disorder involves recurrent skin picking that produces lesions and difficulty controlling the behaviour.
+
+Symptoms: Picking scabs, blemishes or intact skin, repeated unsuccessful attempts to stop, shame, wounds and scarring.
+
+Contributing factors: Habit learning, sensory triggers, stress and individual vulnerability.
+
+Differential diagnosis: Consider skin diseases, substance effects, body dysmorphic disorder and other forms of self-injury.
+
+Treatment: Behavioural therapy incorporating habit reversal training and stimulus control. Appropriate wound care is also important.
+
+Family support: Avoid criticism and encourage awareness of triggers.
+
+Seek care for recurrent wounds or functional impairment. Signs of infection require medical assessment.
+
+FAQ: Is skin-picking disorder OCD? It belongs to the obsessive-compulsive and related disorders category but is a distinct diagnosis.
+
+Sources: https://www.nhs.uk/mental-health/conditions/skin-picking-disorder/
+https://pubmed.ncbi.nlm.nih.gov/30446196/
+
+SEO TR: deri yolma hastalığı, dermatillomani, ekskoriyasyon, sürekli cilt yolma.
+
+SEO EN: skin picking disorder, dermatillomania, excoriation disorder.
+
+⸻
+
+29. BINGE EATING DISORDER
+
+New key: binge_eating
+Clinical ID: binge_eating
+
+TR — Tıkınırcasına Yeme Bozukluğu Nedir?
+
+Tıkınırcasına yeme bozukluğu, tekrarlayan aşırı yeme atakları sırasında kontrol kaybı yaşanması ve bunun belirgin sıkıntıya neden olmasıyla karakterizedir.
+
+Belirtiler: Hızlı yeme, aç olmadan yeme, rahatsızlık hissedene kadar yeme, gizli yeme ve sonrasında suçluluk veya sıkıntı.
+
+Nedenler: Genetik, psikolojik, sosyal ve beslenme davranışlarıyla ilişkili çeşitli etkenler rol oynayabilir.
+
+Ayırıcı tanı: Bulimiya nervozadan farklı olarak düzenli telafi edici davranışlar bulunmaz. Her aşırı yeme olayı bozukluk anlamına gelmez.
+
+Tedavi: Yeme bozukluğuna özgü rehberli öz-yardım ve BDT gibi psikolojik yaklaşımlar. İlaçlar seçilmiş hastalarda değerlendirilebilir ancak tek başına temel tedavi olarak sunulmamalıdır.
+
+Günlük yaşam ve aile: Düzenli öğünleri destekleyin; aşırı kısıtlayıcı diyetlerden, utandırma ve kilo odaklı eleştirilerden kaçının.
+
+Başvuru: Kontrol kaybı ve yeme atakları tekrarlıyorsa profesyonel destek alınmalıdır.
+
+SSS: Tıkınırcasına yeme yalnızca kilolu kişilerde mi görülür? Hayır. Her beden ağırlığında görülebilir.
+
+EN — What Is Binge Eating Disorder?
+
+Binge eating disorder involves recurrent episodes of eating unusually large amounts of food with a sense of loss of control and significant distress.
+
+Symptoms: Rapid eating, eating without hunger, eating until uncomfortably full, eating in secret and subsequent guilt or distress.
+
+Contributing factors: Genetic, psychological, social and eating-related influences may interact.
+
+Differential diagnosis: Unlike bulimia nervosa, regular compensatory behaviours are absent. Occasional overeating does not establish the diagnosis.
+
+Treatment: Eating-disorder-focused guided self-help and CBT are established options. Medication may be considered in selected cases but should not be presented as the sole primary treatment.
+
+Support: Encourage regular eating and avoid restrictive dieting, shaming and weight-focused criticism.
+
+Seek professional assessment for recurrent distressing episodes of loss of control.
+
+FAQ: Does this disorder occur only in people with obesity? No. It can occur across body weights.
+
+Source: https://www.nice.org.uk/guidance/ng69
+
+SEO TR: tıkınırcasına yeme, binge eating, yeme atakları, yeme kontrolü kaybı.
+
+SEO EN: binge eating disorder, BED symptoms, loss of control eating, binge eating vs bulimia.
+
+⸻
+
+30. POSTPARTUM PSYCHOSIS
+
+New key: postpartum_psychosis
+Clinical ID: postpartum_psychosis
+
+TR — Postpartum Psikoz Nedir?
+
+Postpartum psikoz, doğum sonrasında çoğunlukla ilk haftalarda ortaya çıkan ağır bir psikiyatrik acildir. Hızlı değerlendirme ve tedavi gerektirir.
+
+Belirtiler: Belirgin uykusuzluk veya azalmış uyku ihtiyacı, düşünce ve davranışlarda hızlı değişiklik, mani, ağır depresyon, kafa karışıklığı, sanrılar ve halüsinasyonlar.
+
+Risk faktörleri: Önceki postpartum psikoz, bipolar bozukluk ve bazı ailesel yatkınlıklar riski artırır. Önceden psikiyatrik tanısı olmayan kişilerde de gelişebilir.
+
+Ayırıcı tanı: Postpartum depresyon, postpartum blues, deliryum ve doğumla ilişkili tıbbi komplikasyonlar değerlendirilmelidir.
+
+Tedavi: Acil uzman değerlendirmesi ve çoğunlukla hastanede tedavi gerekir. Klinik duruma göre antipsikotikler, duygudurum düzenleyiciler veya EKT değerlendirilebilir.
+
+Aile: Kişiyi yalnız bırakmayın, bebeğin güvenli bakımını sağlayın ve acil yardım isteyin. Sanrılarla tartışmayın.
+
+Başvuru: Postpartum psikoz şüphesinde beklenmemelidir. Anne veya bebeğin güvenliği açısından acil yardım alınmalıdır.
+
+SSS: Postpartum psikoz ile lohusa depresyonu aynı mı? Hayır. Psikozda gerçeklik değerlendirmesi ve düşünce süreçleri ağır biçimde etkilenebilir.
+
+EN — What Is Postpartum Psychosis?
+
+Postpartum psychosis is a severe psychiatric emergency that most commonly develops during the first weeks after childbirth.
+
+Symptoms: Marked insomnia or reduced need for sleep, rapid behavioural changes, mania, severe depression, confusion, delusions and hallucinations.
+
+Risk factors: Previous postpartum psychosis, bipolar disorder and familial vulnerability. It can also occur without a previous psychiatric diagnosis.
+
+Differential diagnosis: Postpartum depression, baby blues, delirium and childbirth-related medical complications.
+
+Treatment: Immediate specialist assessment and usually hospital-based care. Antipsychotics, mood stabilizers or ECT may be considered according to clinical circumstances.
+
+Family support: Stay with the person, arrange safe infant care and seek emergency assistance. Avoid arguing about delusional beliefs.
+
+Suspected postpartum psychosis requires immediate assessment; do not wait for symptoms to resolve.
+
+FAQ: Is postpartum psychosis the same as postpartum depression? No. Psychosis may severely impair reality testing and thought processes.
+
+Sources: https://www.nice.org.uk/guidance/cg192
+https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/
+
+SEO TR: postpartum psikoz, lohusa psikozu, doğum sonrası psikoz, postpartum depresyon psikoz farkı.
+
+SEO EN: postpartum psychosis, postnatal psychosis, postpartum mania, psychiatric emergency.
+
+⸻
+
+PART D — TARGETED CORRECTIONS TO ALL 15 EXISTING GUIDES
+
+Preserve existing valuable content. Replace inaccurate or overly absolute statements with the following compact bilingual corrections. Do not rewrite entire articles.
+
+1. Depression
+
+TR: Depresyon biyolojik, psikolojik ve sosyal etkenlerin etkileşimiyle gelişebilir. Tek bir nörotransmitter eksikliğiyle açıklanamaz. Tedavi seçimi belirtilerin şiddeti, önceki yanıt, riskler ve kişinin tercihleriyle belirlenir.
+
+EN: Depression reflects interacting biological, psychological and social influences. It cannot be explained by a single neurotransmitter deficiency. Treatment depends on severity, previous response, risks and patient preferences.
+
+Remove unsupported prevalence figures and guaranteed recovery statements.
+
+2. Anxiety
+
+TR: Yaygın anksiyete bozukluğu, kontrol edilmesi güç ve işlevselliği etkileyen süreğen endişeyle karakterizedir. BDT ve uygun ilaç tedavileri etkili seçeneklerdir.
+
+EN: Generalized anxiety disorder involves persistent, difficult-to-control worry that affects functioning. CBT and appropriate medication are established treatment options.
+
+Avoid simplistic GABA or serotonin imbalance explanations.
+
+3. Panic attacks
+
+TR: Panik atak belirtileri genellikle dakikalar içinde zirveye ulaşır. İlk kez ortaya çıkan, alışılmadık veya şiddetli göğüs ağrısı, nefes darlığı ve bayılma tıbbi değerlendirme gerektirebilir. Panik atak tanısı bütün tetkiklerin normal olmasını garanti etmez.
+
+EN: Panic symptoms typically peak within minutes. New, unusual or severe chest pain, breathlessness or fainting may require urgent medical evaluation. Panic attacks do not guarantee normal medical investigations.
+
+Remove statements discouraging emergency assessment of potentially serious symptoms.
+
+4. Bipolar disorder
+
+TR: Bipolar I tanısı için mani öyküsü esastır; depresif epizod zorunlu değildir. Bipolar II hipomani ve majör depresif epizodlarla karakterizedir. Ataklar yalnızca gün içindeki olağan duygu değişimleri değildir.
+
+EN: Bipolar I requires a history of mania; major depression is not required. Bipolar II involves hypomania and major depressive episodes without a history of mania.
+
+5. OCD
+
+TR: OKB obsesyonlar, kompulsiyonlar veya her ikisiyle seyredebilir. İçgörü düzeyi değişkendir. ERP içeren BDT ve SSRI tedavileri temel seçenekler arasındadır.
+
+EN: OCD may involve obsessions, compulsions or both. Insight varies. CBT incorporating ERP and SSRIs are established treatments.
+
+6. Adult ADHD
+
+TR: DEHB nörogelişimsel bir bozukluktur. Hiperfokus ve zaman yönetimi güçlükleri görülebilir ancak tek başlarına tanı kriteri değildir. Tanı çocukluk öyküsü ve işlev kaybı değerlendirmesine dayanır.
+
+EN: ADHD is a neurodevelopmental disorder. Hyperfocus and time-management difficulties may occur but are not independent diagnostic criteria. Assessment requires developmental history and functional evaluation.
+
+7. PTSD
+
+TR: Travma sonrası stres bozukluğu; yeniden yaşantılama, kaçınma ve diğer travmayla ilişkili belirtilerle seyredebilir. Travma odaklı psikoterapiler temel tedavilerdir. Belleğin beyinde kaydedilememesi tek ve kanıtlanmış bir mekanizma değildir.
+
+EN: PTSD may involve re-experiencing, avoidance and other trauma-related symptoms. Trauma-focused psychotherapies are central treatments. Failure to store traumatic memories normally is not an established single explanation.
+
+8. Social anxiety
+
+TR: Sosyal anksiyete, olumsuz değerlendirilme korkusuyla ilişkili belirgin sıkıntı veya kaçınmadır. Sosyal anksiyeteye özgü BDT temel seçeneklerden biridir.
+
+EN: Social anxiety involves significant distress or avoidance related to fear of negative evaluation. Disorder-specific CBT is an established option.
+
+Do not present forced eye contact as a universal therapeutic objective.
+
+9. Insomnia
+
+TR: Kronik insomni, yeterli uyku fırsatına rağmen uyku güçlüğü ve gündüz işlev kaybının genellikle haftada en az üç gece, en az üç ay sürmesiyle karakterizedir. CBT-I temel tedavidir. Uyku ilaçlarının güvenlik ve bağımlılık riskleri farklıdır.
+
+EN: Chronic insomnia generally involves sleep difficulties despite adequate opportunity, with daytime impairment at least three nights weekly for at least three months. CBT-I is first-line. Medication safety and dependence risks vary.
+
+Remove claims that all suggested hypnotics are non-addictive.
+
+10. Somatic symptoms and illness anxiety
+
+TR: Somatik belirti bozukluğunda belirtilerin tıbben açıklanamaması zorunlu değildir. Hastalık kaygısı bozukluğunda ciddi hastalığa sahip olma endişesi ön plandadır ve bedensel belirtiler bulunmayabilir veya hafif olabilir. Yeni tıbbi belirtiler uygun biçimde değerlendirilmelidir.
+
+EN: Somatic symptom disorder does not require medically unexplained symptoms. Illness anxiety disorder primarily involves fear of serious illness, with absent or mild somatic symptoms. New medical symptoms require appropriate assessment.
+
+Preserve the existing route but distinguish the two diagnoses clearly.
+
+11. Schizophrenia
+
+TR: Şizofreni heterojen bir psikiyatrik bozukluktur. Psikoz birden fazla psikiyatrik veya tıbbi durumda ortaya çıkabilir. Tedavi antipsikotik ilaçlar, psikososyal müdahaleler ve bireyselleştirilmiş rehabilitasyonu içerebilir.
+
+EN: Schizophrenia is a heterogeneous psychiatric disorder. Psychosis can occur in various psychiatric and medical conditions. Treatment may include antipsychotics, psychosocial interventions and individualized rehabilitation.
+
+Avoid simplistic dopamine imbalance claims and absolute statements about violence risk.
+
+12. Eating disorders
+
+TR: Yeme bozuklukları her beden ağırlığında görülebilir. Tedavi tanıya, yaşa ve tıbbi risklere göre değişir. Anoreksiya, bulimiya, tıkınırcasına yeme ve ARFID birbirinden farklı durumlardır.
+
+EN: Eating disorders can occur across body weights. Treatment depends on diagnosis, age and medical risk. Anorexia, bulimia, binge eating disorder and ARFID are distinct conditions.
+
+Remove universal weighing schedules and unsupervised dietary recommendations.
+
+13. Burnout
+
+TR: ICD-11’de tükenmişlik, başarıyla yönetilemeyen kronik iş yeri stresiyle ilişkili mesleki bir fenomen olarak tanımlanır; bağımsız bir tıbbi hastalık değildir. Depresyon, anksiyete ve diğer yorgunluk nedenleriyle ayırıcı tanı önemlidir.
+
+EN: ICD-11 classifies burnout as an occupational phenomenon related to unsuccessfully managed chronic workplace stress, not a medical disorder. Depression, anxiety and other causes of fatigue should be considered.
+
+14. Addiction
+
+TR: Bağımlılık ve madde kullanım bozukluklarında tolerans veya yoksunluk her zaman bulunmaz. Alkol ve benzodiazepinlerin aniden kesilmesi bazı kişilerde tehlikeli olabilir. Opioid kullanım bozukluğunda yalnızca detoks uzun dönem tedavinin yerine geçmez.
+
+EN: Tolerance and withdrawal are not universally present in substance use disorders. Abrupt cessation of alcohol or benzodiazepines can be dangerous in some individuals. Detoxification alone is not a substitute for long-term opioid use disorder treatment.
+
+15. Prolonged grief
+
+TR: Uzamış yas bozukluğu normal yastan farklıdır. DSM-5-TR erişkinlerde kayıptan sonra en az 12 ay, çocuk ve ergenlerde en az 6 ay öngörür. ICD-11 yaklaşımında en az 6 ay ve kültürel beklentileri aşan süreğen belirtiler değerlendirilir. Yas odaklı psikoterapi temel yaklaşımlardandır.
+
+EN: Prolonged grief disorder differs from normal bereavement. DSM-5-TR specifies at least 12 months after loss for adults and six months for children and adolescents. ICD-11 uses a minimum six-month framework with attention to cultural expectations. Grief-focused psychotherapy is central.
+
+Do not imply everyone with persistent grief has a disorder or must wait to seek help.
+
+Correction references
+
+NICE NG222 — Depression
+https://www.nice.org.uk/guidance/ng222
+
+NICE CG113 — GAD and panic disorder
+https://www.nice.org.uk/guidance/cg113
+
+NICE CG185 — Bipolar disorder
+https://www.nice.org.uk/guidance/cg185
+
+NICE NG87 — ADHD
+https://www.nice.org.uk/guidance/ng87
+
+NICE CG31 — OCD and BDD
+https://www.nice.org.uk/guidance/cg31
+
+NICE NG116 — PTSD
+https://www.nice.org.uk/guidance/ng116
+
+NICE CG159 — Social anxiety
+https://www.nice.org.uk/guidance/cg159
+
+NICE CG178 — Psychosis and schizophrenia
+https://www.nice.org.uk/guidance/cg178
+
+NICE NG69 — Eating disorders
+https://www.nice.org.uk/guidance/ng69
+
+WHO ICD-11 — Burnout
+https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon
+
+DSM-5-TR prolonged grief validation
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7801836/
+
+Use the existing verified clinical registry references for other topics. Do not invent missing source details.
+
+⸻
+
+PART E — CHILD & ADOLESCENT PSYCHIATRY
+
+Create a separate main navigation entry using the current design system.
+
+TR: Çocuk & Ergen Psikiyatrisi
+EN: Child & Adolescent Psychiatry
+
+Suggested routes:
+TR: /cocuk-ergen-psikiyatrisi
+EN: /en/child-adolescent-psychiatry
+
+Reuse existing canonical disorder pages instead of creating duplicate diagnosis articles.
+
+Preserve the old Special Areas child-adolescent route and its full content. Add a direct link to the new specialty center.
+
+1. Landing page text
+
+TR
+
+Çocuk ve Ergen Psikiyatrisi
+
+Çocukluk ve ergenlik dönemindeki ruhsal, davranışsal ve nörogelişimsel güçlüklerin değerlendirilmesine yönelik bilimsel bir bilgi merkezi.
+
+Ebeveynlere anlaşılır psikoeğitim; hekimlere gelişimsel değerlendirme, klinik tanılar ve kanıta dayalı tedavi kaynakları sunar.
+
+Çocukların ruhsal değerlendirmesi yaş, gelişim düzeyi, aile ilişkileri, okul ortamı, tıbbi durumlar ve bireysel güçlü yönler dikkate alınarak yapılmalıdır.
+
+EN
+
+Child & Adolescent Psychiatry
+
+A scientific educational center covering mental health, behavioural and neurodevelopmental difficulties during childhood and adolescence.
+
+Provides accessible information for parents and developmentally informed clinical resources for healthcare professionals.
+
+Assessment should consider age, developmental stage, family relationships, educational setting, medical factors and individual strengths.
+
+2. Two audience modes
+
+Create two compact entry cards:
+
+TR: Ebeveynler İçin
+EN: For Parents
+
+TR description: Belirtileri anlamak, gelişimsel farklılıkları tanımak ve uygun profesyonel desteğe ulaşmak.
+
+EN description: Understanding symptoms, developmental differences and pathways to appropriate professional support.
+
+TR: Hekimler İçin
+EN: For Clinicians
+
+TR description: Gelişimsel psikopatoloji, klinik değerlendirme, tanı rehberleri ve kanıta dayalı tedaviler.
+
+EN description: Developmental psychopathology, clinical assessment, diagnostic references and evidence-based treatment.
+
+Both modes must reuse the shared content registry.
+
+3. Clinical topic directory
+
+Map existing disorder IDs to these bilingual categories. Resolve all IDs against the actual repository.
+
+Neurodevelopmental disorders / Nörogelişimsel bozukluklar
+
+* Çocuklarda DEHB / Childhood ADHD
+* Otizm spektrum bozukluğu / Autism spectrum disorder
+* Entelektüel gelişimsel bozukluk / Intellectual developmental disorder
+* Özgül öğrenme bozukluğu / Specific learning disorder
+* Gelişimsel koordinasyon bozukluğu / Developmental coordination disorder
+* Stereotipik hareket bozukluğu / Stereotypic movement disorder
+* Tourette ve tik bozuklukları / Tourette and tic disorders
+
+Behavioural disorders / Davranış bozuklukları
+
+* Karşıt olma karşı gelme bozukluğu / Oppositional defiant disorder
+* Davranım bozukluğu / Conduct disorder
+* Yıkıcı duygudurum düzenleyememe bozukluğu / Disruptive mood dysregulation disorder
+
+Communication / İletişim ve dil
+
+* Dil bozukluğu / Language disorder
+* Konuşma sesi bozukluğu / Speech sound disorder
+* Kekemelik / Childhood-onset fluency disorder
+* Sosyal pragmatik iletişim bozukluğu / Social pragmatic communication disorder
+* Selektif mutizm / Selective mutism
+
+Mood and anxiety / Duygudurum ve anksiyete
+
+* Çocukluk ve ergenlik depresyonu / Childhood and adolescent depression
+* Ayrılma anksiyetesi / Separation anxiety
+* Sosyal anksiyete / Social anxiety
+* Özgül fobiler / Specific phobias
+* Pediatrik OKB / Pediatric OCD
+* Bipolar bozukluk / Bipolar disorder
+
+Trauma and attachment / Travma ve bağlanma
+
+* Tepkisel bağlanma bozukluğu / Reactive attachment disorder
+* Sınırsız toplumsal katılım bozukluğu / Disinhibited social engagement disorder
+* Travma sonrası stres bozukluğu / PTSD
+
+Eating, sleep and elimination / Yeme, uyku ve boşaltım
+
+* ARFID
+* Pika / Pica
+* Anoreksiya nervoza / Anorexia nervosa
+* Bulimiya nervoza / Bulimia nervosa
+* Enürezis / Enuresis
+* Enkoprezis / Encopresis
+* Uyku bozuklukları / Sleep disorders
+
+Link to existing pediatric sections or clinically appropriate existing references. Clearly distinguish pediatric-specific information from adult treatment content.
+
+If a pediatric-specific article is unavailable, label it as a general clinical reference. Never imply that adult doses or treatment algorithms automatically apply to children.
+
+4. Parent education content
+
+Development by age / Yaşa göre gelişim
+
+0–3 yaş / Ages 0–3
+
+TR: Dil, sosyal iletişim, oyun ve motor gelişimin birlikte değerlendirilmesi önemlidir. Kazanılmış becerilerin kaybı, belirgin iletişim güçlüğü veya gelişimsel gecikmeler profesyonel değerlendirme gerektirir.
+
+EN: Language, social communication, play and motor development should be considered together. Loss of acquired skills, significant communication difficulties or developmental delays warrant assessment.
+
+3–6 yaş / Ages 3–6
+
+TR: Duygu düzenleme, oyun, akran ilişkileri ve günlük rutinler gelişmeye devam eder. Davranışlar değerlendirilirken yaşa uygun beklentiler göz önünde bulundurulmalıdır.
+
+EN: Emotion regulation, play, peer relationships and routines continue developing. Behaviour should be interpreted in relation to developmental expectations.
+
+6–12 yaş / Ages 6–12
+
+TR: Dikkat, öğrenme, okul uyumu, arkadaşlıklar ve özgüven önemli değerlendirme alanlarıdır. Okul güçlükleri tek başına DEHB anlamına gelmez.
+
+EN: Attention, learning, school adjustment, friendships and self-esteem are important domains. Academic difficulties alone do not establish ADHD.
+
+12–18 yaş / Ages 12–18
+
+TR: Kimlik gelişimi, bağımsızlaşma, duygusal değişimler, beden algısı ve akran ilişkileri ön plana çıkar. Süreğen işlev kaybı, depresif belirtiler veya kendine zarar verme değerlendirilmelidir.
+
+EN: Identity development, autonomy, emotional changes, body image and peer relationships become increasingly important. Persistent impairment, depressive symptoms or self-harm warrant assessment.
+
+5. Pediatric clinical assessment
+
+TR
+
+Çocuk psikiyatrisi değerlendirmesinde temel alanlar:
+
+* Başvuru yakınması ve gelişimsel öykü.
+* Gebelik, doğum ve erken gelişim öyküsü.
+* Dil, motor, bilişsel ve sosyal gelişim.
+* Aile ve okuldan alınan bilgiler.
+* Yaşa uyarlanmış ruhsal durum muayenesi.
+* Uyku, beslenme ve fiziksel sağlık.
+* Eşlik eden öğrenme ve nörogelişimsel güçlükler.
+* Akran zorbalığı, ihmal ve istismar açısından değerlendirme.
+* Kendine zarar verme ve güvenlik değerlendirmesi.
+* Çocuğun güçlü yönleri ve destek gereksinimleri.
+
+EN
+
+Core domains of child psychiatric assessment:
+
+* Presenting concerns and developmental history.
+* Prenatal, birth and early developmental history.
+* Language, motor, cognitive and social development.
+* Information from family and educational settings.
+* Developmentally adapted mental status examination.
+* Sleep, nutrition and physical health.
+* Coexisting learning and neurodevelopmental difficulties.
+* Assessment of bullying, neglect and abuse.
+* Self-harm and safeguarding assessment.
+* Individual strengths and support needs.
+
+6. Clinical treatment principles
+
+TR: Tedavi yaşa, gelişim düzeyine, tanıya, işlev kaybına ve ailenin koşullarına göre planlanmalıdır. Psikoeğitim, ebeveyn desteği, okul düzenlemeleri ve yaşa uygun psikoterapiler birçok klinik durumda önemlidir.
+
+İlaç kullanımı tanıya, yaşa, kanıt düzeyine ve ruhsat koşullarına bağlıdır. Erişkin dozları doğrudan çocuklara uygulanmamalıdır.
+
+EN: Treatment should be individualized according to age, developmental level, diagnosis, impairment and family circumstances. Psychoeducation, parent support, educational accommodations and developmentally appropriate psychotherapy are important in many conditions.
+
+Medication depends on diagnosis, age, evidence and regulatory requirements. Adult doses must not be directly extrapolated to children.
+
+7. Safety and emergencies
+
+TR: İntihar düşünceleri, ağır kendine zarar verme, akut psikoz, belirgin bilinç değişikliği, ciddi yeme reddi veya yakın güvenlik tehlikesi acil değerlendirme gerektirebilir.
+
+EN: Suicidal thoughts, severe self-harm, acute psychosis, significant changes in consciousness, severe food refusal or immediate safety threats may require emergency assessment.
+
+Use verified country-specific emergency information. Keep the site’s existing crisis resources.
+
+Never create automated diagnostic assessments or predictive suicide-risk scores.
+
+8. Pediatric sources
+
+https://www.nice.org.uk/guidance/ng87 — ADHD
+
+https://www.nice.org.uk/guidance/cg128 — Autism recognition and diagnosis
+
+https://www.nice.org.uk/guidance/cg170 — Autism support and management
+
+https://www.nice.org.uk/guidance/cg158 — Conduct disorders
+
+https://www.nice.org.uk/guidance/ng134 — Childhood and adolescent depression
+
+https://www.nice.org.uk/guidance/ng225 — Self-harm
+
+9. Pediatric SEO keywords
+
+TR: çocuk psikiyatrisi, çocuk ve ergen psikiyatrisi, çocuk psikiyatristi, çocuk psikiyatri doktoru, ergen psikiyatrisi, çocuk ruh sağlığı, çocuklarda DEHB, otizm belirtileri, çocuklarda dikkat eksikliği, hiperaktivite, disleksi, öğrenme güçlüğü, çocuklarda tik, konuşma gecikmesi, enürezis, ergen depresyonu, çocuklarda kaygı, pediatrik psikiyatri, çocuk psikiyatrisi klinik rehberi.
+
+EN: child psychiatry, child and adolescent psychiatry, child psychiatrist, pediatric psychiatry, paediatric psychiatry, child mental health, adolescent mental health, childhood ADHD, autism assessment, learning disorders, tic disorders, childhood anxiety, CAMHS, child psychiatry clinical reference.
+
+Integrate these into the existing semantic SEO engine. Do not add hidden keyword lists or imply availability of clinical appointments.
+
+⸻
+
+PART F — FINAL VALIDATION
+
+Keep changes lightweight.
+
+* Exactly 30 public patient guide topics.
+* All 10 previously empty guides populated in TR and EN.
+* Five new guides with valid keys and existing clinical links.
+* Apply all 15 targeted scientific corrections.
+* Create the separate bilingual child psychiatry section.
+* Preserve all existing disorder data and Special Areas routes.
+* Keep old canonical URLs and existing SEO architecture.
+* Maintain appropriate editorial status, noindex and sitemap consistency.
+* Use lazy loading for the new specialty center.
+* Verify all routes and language switching.
+* Run type-check, existing tests and production build.
+
+Do not expand pediatric pharmacology, create new scales, modify calculators or redesign unrelated sections in this update.
+
+Provide only a compact completion report with actual topic counts, incomplete items and test/build results. Do not generate lengthy summaries or repeat the supplied content.
+
+Implement now using the supplied content.

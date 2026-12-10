@@ -405,7 +405,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Depression (Major Depressive Disorder)',
     shortTag: 'What Is Depression?',
     seoHeading: 'What Is Depression? Symptoms, Causes, and Evidence-Based Care',
-    warmIntro: 'Depression is not laziness or a lack of willpower; it is a recognized medical condition affecting mood, energy, sleep, and motivation networks in the brain. Roughly one in five people experience an episode during their lifetime, and most recover meaningfully with proper care.',
+    warmIntro: 'Depression is not laziness or a lack of willpower; it reflects interacting biological, psychological, and social influences affecting mood, energy, sleep, and motivation. It cannot be explained by a single neurotransmitter deficiency, and treatment depends on severity, previous response, risks, and patient preferences.',
     whatIs: 'Depression goes far beyond ordinary sadness. People often lose interest in activities they once loved (anhedonia), feel persistently drained, and struggle with concentration or self-worth. Symptoms vary: some experience insomnia and weight loss, while others sleep excessively and feel heavy physical fatigue.',
     whatIsNot: 'Clinical depression cannot be cured simply by taking a vacation or "trying to stay positive." Like any medical condition, it deserves structured psychological and—when indicated—medical care.',
     symptomsEmotions: [
@@ -472,9 +472,9 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Generalized Anxiety Disorder (GAD)',
     shortTag: 'What Is Anxiety?',
     seoHeading: 'What Is Generalized Anxiety Disorder? Symptoms & Effective Relief',
-    warmIntro: 'Anxiety is a natural protective alarm system. In Generalized Anxiety Disorder, however, that alarm remains chronically switched on—generating persistent worry even when no immediate danger is present. It is highly responsive to structured care.',
+    warmIntro: 'Anxiety is a natural protective alarm system. In Generalized Anxiety Disorder (GAD), persistent, difficult-to-control worry interferes with everyday functioning. CBT and appropriate medication are established treatment options.',
     whatIs: 'For six months or longer, a person experiences hard-to-control worry across everyday areas such as health, work, finances, or family safety, accompanied by physical tension and restlessness.',
-    whatIsNot: 'GAD is not mere "overreacting" or personality nervousness—it reflects heightened threat-circuit excitability that responds well to CBT and medical care.',
+    whatIsNot: 'GAD is not mere "overreacting" or personality nervousness—CBT and appropriate medication are established treatment options that help regulate persistent worry.',
     symptomsEmotions: [
       'Feeling persistently keyed up, restless, or on edge most days',
       'Difficulty shutting off repetitive worry loops',
@@ -493,7 +493,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
       'Repeated checking and excessive safety behaviors'
     ],
     causes: [
-      'Neurobiology: Altered regulation in GABAergic calming pathways and amygdala-prefrontal threat circuits.',
+      'Biological & Threat-Processing Factors: Interacting genetic vulnerability and threat-appraisal circuits rather than a simplistic GABA or serotonin imbalance.',
       'Life History: Growing up in unpredictable or highly anxious environments.',
       'Chronic Load: Prolonged work pressure, caregiving burden, or financial insecurity.'
     ],
@@ -528,8 +528,8 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Panic Attacks & Panic Disorder',
     shortTag: 'What Is a Panic Attack?',
     seoHeading: 'What Is a Panic Attack? Symptoms & How It Differs from Cardiac Events',
-    warmIntro: 'During a panic attack, adrenaline surges rapidly—causing pounding heartbeat, chest tightness, and shortness of breath so intense that many fear a heart attack or dying. While terrifying, once cardiac and medical causes are evaluated and ruled out, a diagnosed panic attack reflects a sympathetic false alarm rather than cardiac arrest.',
-    whatIs: 'A sudden surge of intense fear peaking within 10 to 20 minutes and gradually subsiding. Emergency ECG and blood panels often return completely normal because the issue lies in an oversensitive nervous-system alarm rather than heart muscle injury.',
+    warmIntro: 'Panic symptoms typically peak within minutes, often including pounding heartbeat, chest tightness, and shortness of breath. New, unusual, or severe chest pain, breathlessness, or fainting may require urgent medical evaluation, and panic attacks do not guarantee normal medical investigations.',
+    whatIs: 'A sudden surge of intense fear peaking within minutes and gradually subsiding. While diagnosed panic attacks arise from an oversensitive nervous-system alarm rather than heart muscle injury, new or atypical medical symptoms must be evaluated promptly.',
     whatIsNot: 'Panic attacks are not signs of losing your mind—they resemble a sensitive smoke detector firing without an actual fire.',
     symptomsEmotions: [
       'Sudden fear of dying or having a medical catastrophe',
@@ -559,23 +559,23 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     },
     familyGuide: {
       whatToSay: [
-        '"This is a panic surge; your heart is healthy and you are safe."',
-        '"This wave will peak and ease within minutes—I am staying right with you."'
+        '"This wave will peak and ease within minutes—I am staying right with you."',
+        '"If these symptoms feel new, unusual, or severe, we can get medical assessment right away."'
       ],
       whatNotToSay: [
         '"Why are you making this up again?"',
-        '"Quick, run to the ER—something terrible is happening!" (When already evaluated and diagnosed)'
+        '"Just ignore it—nothing could ever be medically wrong."'
       ]
     },
-    whenToDoctor: 'Always seek immediate emergency evaluation if experiencing these symptoms for the very first time (or with atypical chest pain, arm/jaw radiation, or fainting) to rule out cardiac causes; once cleared, consult psychiatry for targeted care.',
+    whenToDoctor: 'Always seek urgent medical evaluation for new, unusual, or severe chest pain, breathlessness, or fainting; once medical causes are appropriately assessed, consult psychiatry for targeted care.',
     faqs: [
       {
         q: 'How long does a panic attack last?',
-        a: 'Most peak physiologically within 10 to 20 minutes and naturally subside as adrenaline clears.'
+        a: 'Panic symptoms typically peak within minutes and gradually subside as adrenaline clears.'
       },
       {
-        q: 'Can an isolated panic attack stop the heart?',
-        a: 'Once underlying cardiac and medical conditions have been excluded by a doctor, diagnosed panic attacks do not directly cause cardiac arrest. Seek urgent care (911/988/112) whenever chest symptoms are new or uncertain.'
+        q: 'Can panic attacks guarantee all medical tests are normal?',
+        a: 'No. Panic attacks do not guarantee normal medical investigations. Seek urgent care (911/988/112) whenever chest pain, breathlessness, or fainting is new, unusual, or severe.'
       }
     ]
   },
@@ -583,7 +583,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Bipolar Disorder (Types I & II)',
     shortTag: 'What Is Bipolar Disorder?',
     seoHeading: 'What Is Bipolar Disorder? Mania, Depression & Long-Term Stability',
-    warmIntro: 'Bipolar disorder is a biological mood condition characterized by shifts between elevated/activated energy states (mania or hypomania) and depressive episodes. With consistent mood-stabilizing treatment and sleep protection, people lead full, productive lives.',
+    warmIntro: 'Bipolar disorder is a biological mood condition. Bipolar I requires a history of mania, whereas major depression is not required; Bipolar II involves hypomania and major depressive episodes without a history of mania. Episodes are not ordinary day-to-day mood swings.',
     whatIs: 'During mania, a person may feel euphoric or intensely irritable, sleep only 2–3 hours without fatigue, speak rapidly, and take major financial or personal risks. Depressive phases bring profound exhaustion, hopelessness, and slowing.',
     whatIsNot: 'Bipolar disorder is not ordinary hour-to-hour moodiness—episodes typically span days to weeks and disrupt circadian rhythms.',
     symptomsEmotions: [
@@ -629,7 +629,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Obsessive-Compulsive Disorder (OCD)',
     shortTag: 'What Is OCD?',
     seoHeading: 'What Is OCD? Obsessions, Compulsions & ERP Treatment',
-    warmIntro: 'OCD traps the mind in unwanted, intrusive thoughts or images (obsessions) followed by repetitive rituals (compulsions) performed to neutralize distress. Even when the person recognizes the fear as irrational, resisting the ritual feels overwhelming without structured therapy.',
+    warmIntro: 'OCD may involve obsessions, compulsions, or both, and insight varies across individuals. CBT incorporating exposure and response prevention (ERP) and SSRIs are established treatments.',
     whatIs: 'Repeated handwashing from contamination fears, endlessly checking locks/stoves, symmetry rituals, or silent mental counting are common presentations. Compulsions bring brief relief that unintentionally reinforces the obsession.',
     whatIsNot: 'OCD is not simply enjoying neatness or organization—it is a distressing, time-consuming cycle that interferes with daily life.',
     symptomsEmotions: [
@@ -676,8 +676,8 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Adult ADHD (Attention-Deficit/Hyperactivity Disorder)',
     shortTag: 'What Is Adult ADHD?',
     seoHeading: 'What Is Adult ADHD? Symptoms, Executive Function & Diagnosis',
-    warmIntro: 'Adult ADHD is not laziness or poor intelligence—it is a neurodevelopmental difference in the brain’s dopamine and executive attention systems. Someone with ADHD may struggle deeply to start routine tasks yet hyperfocus for hours on genuinely engaging work.',
-    whatIs: 'Present since childhood, adult ADHD shows up as chronic procrastination, "time blindness," misplaced keys/phones, mental restlessness, and inconsistent organization.',
+    warmIntro: 'ADHD is a neurodevelopmental disorder. Hyperfocus and time-management difficulties may occur, though they are not independent diagnostic criteria; clinical assessment requires developmental history and functional evaluation.',
+    whatIs: 'Present since childhood, adult ADHD shows up as chronic procrastination, time-management difficulties, misplaced keys/phones, mental restlessness, and inconsistent organization.',
     whatIsNot: 'ADHD is not just childhood hyperactivity—many adults live undiagnosed with quiet inattentive symptoms.',
     symptomsEmotions: [
       'Chronic self-criticism over unrealized potential',
@@ -693,7 +693,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
       'Mind drifting mid-conversation'
     ],
     causes: [
-      'Prefrontal Dopamine & Norepinephrine Signaling: Highly heritable genetic variation in attention and reward regulation.'
+      'Neurodevelopmental & Genetic Factors: Heritable neurodevelopmental variations in attention, executive function, and impulse-control networks.'
     ],
     treatments: {
       therapy: 'ADHD-Focused CBT: Practical external scaffolding, time-blocking, and breaking tasks into small steps.',
@@ -721,9 +721,9 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Post-Traumatic Stress Disorder (PTSD)',
     shortTag: 'What Is PTSD?',
     seoHeading: 'What Is PTSD? Flashbacks, Hypervigilance & Trauma Therapies',
-    warmIntro: 'Following a terrifying accident, disaster, assault, or severe loss, the brain’s alarm system can stay locked in survival mode—replaying the event as if it were still happening right now.',
-    whatIs: 'Characterized by intrusive flashbacks, nightmares, avoidance of trauma reminders, emotional numbing, and constant hypervigilance.',
-    whatIsNot: 'PTSD is not "being unable to let go"—it is an interruption in how traumatic memory is archived.',
+    warmIntro: 'PTSD may involve re-experiencing, avoidance, and other trauma-related symptoms following terrifying or traumatic events. Trauma-focused psychotherapies are central treatments.',
+    whatIs: 'Characterized by intrusive flashbacks, nightmares, avoidance of trauma reminders, negative shifts in mood or beliefs, and heightened hypervigilance.',
+    whatIsNot: 'PTSD is not simply "being unable to let go." Failure to store traumatic memories normally is not an established single explanation; multiple neurobiological and psychological factors interact.',
     symptomsEmotions: [
       'Emotional numbness and detachment from loved ones',
       'Persistent sense of threat or distrust'
@@ -737,10 +737,10 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
       'Active avoidance of reminders, places, or conversations'
     ],
     causes: [
-      'Amygdala-Hippocampal Memory Processing Disruption under overwhelming threat.'
+      'Trauma-Related Threat & Appraisal Factors: Interacting fear-conditioning, cognitive appraisal, and physiological stress responses rather than a single memory-storage defect.'
     ],
     treatments: {
-      therapy: 'EMDR & Trauma-Focused CBT (TF-CBT / CPT): First-line therapies helping reprocess frozen memories safely into the past.',
+      therapy: 'Trauma-Focused Psychotherapies (EMDR, TF-CBT, CPT): Central evidence-based treatments for processing trauma-related distress and avoidance.',
       meds: 'Medical support for severe hyperarousal, sleep disruption, or comorbid depression.',
       lifestyle: 'Five-senses grounding techniques and predictable safe routines.'
     },
@@ -756,8 +756,8 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     whenToDoctor: 'Consult a specialist if nightmares, flashbacks, and avoidance persist beyond one month after trauma.',
     faqs: [
       {
-        q: 'How does EMDR therapy help PTSD?',
-        a: 'EMDR reactivates natural trauma memory processing through bilateral stimulation—turning overwhelming present flashbacks into ordinary past memories.'
+        q: 'How does trauma-focused therapy help PTSD?',
+        a: 'Trauma-focused psychotherapies such as EMDR and trauma-focused CBT help safely reduce intrusive re-experiencing, avoidance, and distress.'
       }
     ]
   },
@@ -765,11 +765,11 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Social Anxiety Disorder (Social Phobia)',
     shortTag: 'What Is Social Anxiety?',
     seoHeading: 'What Is Social Anxiety Disorder? Symptoms & CBT Recovery',
-    warmIntro: 'Social anxiety goes far beyond ordinary shyness. It is an intense fear of being scrutinized, embarrassed, or judged in social or performance situations—leading people to avoid connections they deeply wish to have.',
-    whatIs: 'Speaking in groups, eating in public, or making small talk triggers intense dread, blushing, trembling, sweating, and days of anticipatory worry beforehand.',
-    whatIsNot: 'It is not disliking people—it is fear of harsh evaluation getting in the way of connection.',
+    warmIntro: 'Social anxiety involves significant distress or avoidance related to fear of negative evaluation in social or performance situations. Disorder-specific CBT is an established treatment option.',
+    whatIs: 'Speaking in groups, eating in public, or interacting with unfamiliar people triggers intense dread, blushing, trembling, sweating, and days of anticipatory worry beforehand.',
+    whatIsNot: 'It is not disliking people—it is fear of negative evaluation getting in the way of connection.',
     symptomsEmotions: [
-      'Fear of embarrassment or appearing incompetent',
+      'Fear of embarrassment or negative evaluation',
       'Days of dread prior to social gatherings'
     ],
     symptomsBody: [
@@ -784,9 +784,9 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
       'Heightened social threat sensitivity, past bullying or harsh criticism, and cautious temperament.'
     ],
     treatments: {
-      therapy: 'CBT with gradual exposure tests unrealistic embarrassment predictions and builds real social confidence.',
-      meds: 'Serotonergic medications or targeted performance options under medical guidance.',
-      lifestyle: 'Small daily social steps and self-compassion.'
+      therapy: 'Disorder-Specific CBT with gradual exposure tests unrealistic embarrassment predictions and builds confidence without forcing eye contact as a universal therapeutic objective.',
+      meds: 'Serotonergic medications or targeted options under medical guidance.',
+      lifestyle: 'Small, self-paced social goals and self-compassion.'
     },
     familyGuide: {
       whatToSay: [
@@ -800,7 +800,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     faqs: [
       {
         q: 'Can social anxiety improve without medication?',
-        a: 'Yes. In mild-to-moderate cases, Cognitive Behavioral Therapy alone delivers strong, lasting improvement.'
+        a: 'Yes. Disorder-specific Cognitive Behavioral Therapy is an established first-line option that delivers strong, lasting improvement.'
       }
     ]
   },
@@ -808,8 +808,8 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Chronic Insomnia Disorder',
     shortTag: 'What Is Insomnia?',
     seoHeading: 'What Is Chronic Insomnia? Causes & CBT-I First-Line Relief',
-    warmIntro: 'Chronic insomnia turns the bed from a place of rest into an arena of clock-watching and frustration—keeping the brain hyper-alert at night. It is highly treatable without lifelong reliance on sedatives.',
-    whatIs: 'Difficulty falling asleep, staying asleep, or waking too early at least three nights a week for three months or more despite adequate sleep opportunity.',
+    warmIntro: 'Chronic insomnia generally involves sleep difficulties despite adequate opportunity, with daytime impairment at least three nights weekly for at least three months. CBT-I is first-line treatment.',
+    whatIs: 'Difficulty falling asleep, staying asleep, or waking too early despite adequate opportunity for sleep, paired with daytime fatigue, irritability, or poor focus.',
     whatIsNot: 'Insomnia is not an irreversible destiny—circadian timing and conditioned bedtime arousal can be retrained.',
     symptomsEmotions: [
       'Evening dread ("I will not sleep again tonight")',
@@ -828,7 +828,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     ],
     treatments: {
       therapy: 'CBT for Insomnia (CBT-I): International first-line treatment using stimulus control, sleep scheduling, and cognitive tools.',
-      meds: 'Short-term or targeted non-habit-forming medical options when clinically indicated.',
+      meds: 'Medication safety and dependence risks vary across sleep agents; short-term clinician-guided regimens may be considered when indicated.',
       lifestyle: 'Fixed wake time every morning with bright daylight, caffeine cutoff by early afternoon, and leaving bed if awake past 20 minutes.'
     },
     familyGuide: {
@@ -839,64 +839,65 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
         '"Just close your eyes and stop thinking!"'
       ]
     },
-    whenToDoctor: 'Consult a physician if sleep problems occur 3+ nights weekly for over a month and impair daytime functioning.',
+    whenToDoctor: 'Consult a physician if sleep problems occur 3+ nights weekly for three months or impair daytime functioning.',
     faqs: [
       {
-        q: 'Do all sleep medications cause addiction?',
-        a: 'Certain sedative classes carry dependence risk if misused, whereas CBT-I and targeted non-habit-forming medical regimens managed by a physician avoid typical substance dependence.'
+        q: 'Do sleep medications carry dependence risks?',
+        a: 'Medication safety and dependence risks vary depending on the class and duration of use. CBT-I is recommended first-line, and any medication requires individualized physician guidance.'
       }
     ]
   },
   somatization: {
-    name: 'Illness Anxiety & Somatic Symptom Disorder',
+    name: 'Somatic Symptom Disorder & Illness Anxiety Disorder',
     shortTag: 'What Is Health Anxiety?',
-    seoHeading: 'What Are Health Anxiety & Somatization? Body-Mind Connection',
-    warmIntro: 'When medical workups repeatedly come back normal yet aches, palpitations, or breathlessness continue, it does not mean the person is faking. Physical sensations are real, amplified by heightened body-scanning and nervous-system tension.',
-    whatIs: 'Persistent distressing physical symptoms or intense preoccupation with having an undiagnosed serious illness—often accompanied by repeated pulse checks and online symptom searching (cyberchondria).',
-    whatIsNot: 'It is never "making things up"—the pain and autonomic sensations are genuinely experienced.',
+    seoHeading: 'Somatic Symptom Disorder & Illness Anxiety Disorder Explained',
+    warmIntro: 'Somatic symptom disorder does not require medically unexplained symptoms; it centers on distressing physical symptoms and excessive health-related thoughts or behaviors. Illness anxiety disorder primarily involves fear of having a serious illness, with absent or mild somatic symptoms.',
+    whatIs: 'Distinguishing the two diagnoses matters clinically: in Somatic Symptom Disorder, distressing physical symptoms are present whether or not a medical explanation exists. In Illness Anxiety Disorder, severe worry about having or developing a serious illness predominates while bodily symptoms are mild or absent.',
+    whatIsNot: 'Neither condition is "making things up"—both involve genuine distress, and any new medical symptoms always require appropriate medical assessment.',
     symptomsEmotions: [
-      'Persistent fear that doctors missed a hidden fatal disease',
-      'Intense panic while waiting for test results'
+      'Persistent fear that doctors missed a serious illness',
+      'Intense distress while awaiting test results'
     ],
     symptomsBody: [
-      'Shifting muscle aches, tingling, palpitations, air hunger',
-      'Frequent blood-pressure checking or body scanning'
+      'Somatic Symptom Disorder: Real, distressing bodily aches, fatigue, or autonomic sensations',
+      'Illness Anxiety Disorder: Mild or absent somatic symptoms alongside repeated pulse/body checks'
     ],
     symptomsMind: [
       'Hours spent searching medical symptoms online (cyberchondria)',
-      'Medical reassurance lasting only days before doubt returns'
+      'Medical reassurance lasting only briefly before doubt returns'
     ],
     causes: [
       'Past sudden illness/loss of a loved one, heightened interoceptive focus, and difficulty putting distress into words.'
     ],
     treatments: {
-      therapy: 'CBT reduces body-checking habits and helps reinterpret benign bodily sensations accurately.',
-      meds: 'Serotonergic treatments alongside CBT can reduce somatic hyper-focus and pain threat sensitivity.',
-      lifestyle: 'Coordinating care with one consistent primary doctor and stopping online symptom searches.'
+      therapy: 'CBT reduces body-checking habits and helps address disproportionate health-threat beliefs.',
+      meds: 'Serotonergic treatments alongside CBT can reduce somatic hyper-focus and anxiety when clinically indicated.',
+      lifestyle: 'Coordinating care with one consistent primary physician and limiting online symptom searches.'
     },
+    differentialDiagnosis: 'Somatic Symptom Disorder vs Illness Anxiety Disorder: Somatic symptom disorder does not require medically unexplained symptoms and features prominent physical distress; illness anxiety disorder features fear of serious disease with absent or mild physical symptoms. New medical symptoms require appropriate evaluation.',
     familyGuide: {
       whatToSay: [
-        '"I know your discomfort feels real; your normal test results mean you are medically safe right now."'
+        '"I know your distress feels real; let us rely on consistent medical follow-up rather than repeated online searches."'
       ],
       whatNotToSay: [
         '"You are a hypochondriac—there is nothing wrong with you!"'
       ]
     },
-    whenToDoctor: 'Seek psychiatric support if health fears and repeated clinic visits dominate your daily schedule, finances, or relationships.',
+    whenToDoctor: 'Seek appropriate medical evaluation for any new medical symptoms, and consult psychiatric care if health fears or symptom preoccupation dominate daily life.',
     faqs: [
       {
         q: 'Will seeing a psychiatrist mean physical illnesses get overlooked?',
-        a: 'No. Psychiatrists are medical doctors (MDs) who carefully review physical labs and coordinate integrated medical care.'
+        a: 'No. Psychiatrists are medical doctors (MDs) who ensure new medical symptoms receive appropriate medical assessment alongside mental health care.'
       }
     ]
   },
   schizophrenia: {
     name: 'Schizophrenia & Psychotic Disorders',
     shortTag: 'What Is Schizophrenia?',
-    seoHeading: 'What Is Schizophrenia? Early Signs, Treatment & Recovery Support',
-    warmIntro: 'Contrary to dramatic film stereotypes, schizophrenia is neither "split personality" nor inherent violence. It is a medical brain condition affecting perception, thought organization, and emotional expression. Modern treatment enables many people to live steadily and independently.',
-    whatIs: 'Periods of disrupted reality testing involving hearing voices others do not hear (hallucinations), fixed false beliefs such as being watched or harmed (delusions), disorganized speech, and social withdrawal.',
-    whatIsNot: 'Schizophrenia is NOT Dissociative Identity Disorder ("split personality"). Individuals receiving steady care pose far less danger to others than social stigma suggests.',
+    seoHeading: 'What Is Schizophrenia? Symptoms, Treatment & Rehabilitation',
+    warmIntro: 'Schizophrenia is a heterogeneous psychiatric disorder affecting perception, thinking, and functioning. Psychosis itself can occur in various psychiatric and medical conditions. Treatment may include antipsychotics, psychosocial interventions, and individualized rehabilitation.',
+    whatIs: 'Periods of disrupted reality testing involving hearing voices others do not hear (hallucinations), fixed false beliefs (delusions), disorganized speech, and negative symptoms such as withdrawal.',
+    whatIsNot: 'Schizophrenia is NOT Dissociative Identity Disorder ("split personality"). Clinical assessment addresses individual symptoms, support needs, and risk factors rather than simplistic stereotypes.',
     symptomsEmotions: [
       'Blunted emotional expression',
       'Marked withdrawal from friends and daily life'
@@ -907,59 +908,59 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     ],
     symptomsMind: [
       'Auditory hallucinations (hearing voices or whispers)',
-      'Persecutory delusions ("People are tracking or plotting against me")',
+      'Delusions ("People are tracking or plotting against me")',
       'Disorganized thinking and tangential speech'
     ],
     causes: [
-      'Dopamine and glutamate pathway dysregulation, strong genetic vulnerability, and early neurodevelopmental factors.'
+      'Heterogeneous Neurobiology: Complex interplay of genetic vulnerability, early neurodevelopmental factors, and multiple neurotransmitter pathways rather than a simplistic dopamine imbalance.'
     ],
     treatments: {
-      therapy: 'Psychosocial rehabilitation, community mental health centers, and structured family education.',
-      meds: 'Consistent antipsychotic medication (daily tablets or monthly/quarterly long-acting injections) protects stability.',
-      lifestyle: 'Protecting sleep rhythms and strictly avoiding cannabis or stimulants.'
+      therapy: 'Psychosocial interventions, individualized rehabilitation, and structured family education.',
+      meds: 'Antipsychotic medications (oral or long-acting formulations) guided by individualized clinical response and tolerability.',
+      lifestyle: 'Protecting sleep rhythms and avoiding cannabis or stimulants.'
     },
     familyGuide: {
       whatToSay: [
-        '"I hear how real and frightening those voices feel to you; I do not hear them, yet you are safe and I am right beside you."'
+        '"I hear how real and frightening those experiences feel to you; I am right here beside you."'
       ],
       whatNotToSay: [
         '"You are making it up—be logical!"'
       ]
     },
-    whenToDoctor: 'Seek urgent psychiatric evaluation if someone reports being followed, talks to unseen voices, or suddenly isolates from reality.',
+    whenToDoctor: 'Seek urgent psychiatric evaluation if someone experiences hallucinations, delusions, disorganized speech, or sudden functional decline.',
     faqs: [
       {
         q: 'Can people recover meaningful function with schizophrenia?',
-        a: 'Like diabetes or hypertension, it requires long-term care—with consistent medication and psychosocial support, active psychotic symptoms quiet down for most individuals.'
+        a: 'Outcomes vary because schizophrenia is heterogeneous, and individualized combinations of antipsychotic care, psychosocial support, and rehabilitation help many individuals regain stability and functioning.'
       }
     ]
   },
   eating_disorders: {
-    name: 'Eating Disorders (Anorexia, Bulimia & Binge Eating)',
+    name: 'Eating Disorders (Anorexia, Bulimia, BED & ARFID)',
     shortTag: 'What Are Eating Disorders?',
-    seoHeading: 'What Are Eating Disorders? Warning Signs & Multidisciplinary Care',
-    warmIntro: 'Eating disorders are not vanity or a passing diet fad. They are serious medical and psychiatric conditions in which emotional pain, perfectionism, or need for control become expressed through severe restriction, bingeing, or purging. Full recovery is possible with an integrated team.',
-    whatIs: 'Severe calorie restriction and low weight (Anorexia), recurrent binge episodes followed by compensatory vomiting/laxatives/excess exercise (Bulimia), or distressing uncontrollable binges without purging (Binge Eating Disorder).',
-    whatIsNot: 'They are never "attention-seeking"—electrolyte shifts and malnutrition directly endanger cardiac, bone, and endocrine health.',
+    seoHeading: 'What Are Eating Disorders? Warning Signs & Individualized Care',
+    warmIntro: 'Eating disorders can occur across body weights and affect physical and mental health. Anorexia nervosa, bulimia nervosa, binge eating disorder, and ARFID are distinct conditions, and treatment depends on diagnosis, age, and medical risk.',
+    whatIs: 'Severe restriction and low weight (Anorexia), binge eating with compensatory behaviors (Bulimia), recurrent uncontrollable binges without purging (Binge Eating Disorder), or avoidant/restrictive eating unrelated to body-image distress (ARFID).',
+    whatIsNot: 'They are never "attention-seeking"—medical complications and nutritional compromise require tailored clinical care regardless of body weight.',
     symptomsEmotions: [
-      'Overwhelming dread of weight gain dominating daily thoughts',
-      'Intense shame and guilt after eating'
+      'Distressing preoccupation with weight, shape, or eating control (depending on diagnosis)',
+      'Intense shame and guilt around eating'
     ],
     symptomsBody: [
-      'Rapid weight changes, missed menstrual cycles, dizziness',
+      'Rapid weight shifts, missed menstrual cycles, dizziness',
       'Tooth enamel erosion or sore throat from purging'
     ],
     symptomsMind: [
-      'Distorted body image (seeing excess weight despite low body weight)',
+      'Distorted body image or distressing eating rigidity',
       'Compulsive calorie counting and eating in secret'
     ],
     causes: [
       'Perfectionistic temperament, cultural body pressure, trauma, and genetic vulnerability.'
     ],
     treatments: {
-      therapy: 'Enhanced CBT for Eating Disorders (CBT-E) and Family-Based Treatment (Maudsley approach).',
-      meds: 'Targeted medical support for co-occurring depression, OCD traits, or bulimic/binge impulses.',
-      lifestyle: 'Structured medical nutrition support and ending frequent weighing.'
+      therapy: 'Diagnosis- and age-specific psychological care such as CBT-ED, guided self-help, or Family-Based Treatment.',
+      meds: 'Targeted medical support where clinically indicated alongside primary psychological and nutritional care.',
+      lifestyle: 'Individualized medical and nutritional planning tailored to diagnosis, age, and medical risk—avoiding unsupervised dietary rules or universal weighing schedules.'
     },
     familyGuide: {
       whatToSay: [
@@ -969,7 +970,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
         '"Just eat something—you look like skin and bones!"'
       ]
     },
-    whenToDoctor: 'Seek urgent medical care for rapid weight loss, fainting, food refusal, or frequent self-induced vomiting.',
+    whenToDoctor: 'Seek urgent medical care for rapid weight loss, fainting, food refusal, medical instability, or frequent purging.',
     faqs: [
       {
         q: 'When is hospitalization needed for an eating disorder?',
@@ -978,31 +979,31 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     ]
   },
   burnout: {
-    name: 'Burnout Syndrome & Chronic Stress',
+    name: 'Burnout (Occupational Phenomenon) & Chronic Stress',
     shortTag: 'What Is Burnout?',
-    seoHeading: 'What Is Burnout Syndrome? Signs, Boundaries & Recovery',
-    warmIntro: 'Burnout does not mean you are weak—it happens when dedicated, conscientious people run too long without recovery, autonomy, or emotional boundaries.',
-    whatIs: 'Occupational and caregiving exhaustion characterized by chronic depletion unrelieved by a weekend off, rising cynicism toward work, and reduced sense of personal accomplishment.',
-    whatIsNot: 'Burnout is not laziness—it disproportionately affects high-responsibility, perfectionistic caregivers and professionals.',
+    seoHeading: 'What Is Burnout? ICD-11 Definition & Differential Diagnosis',
+    warmIntro: 'ICD-11 classifies burnout as an occupational phenomenon related to unsuccessfully managed chronic workplace stress, not a medical disorder. Depression, anxiety, and other causes of persistent fatigue should always be considered in differential diagnosis.',
+    whatIs: 'Characterized by feelings of energy depletion or exhaustion, increased mental distance or cynicism related to one’s job, and reduced professional efficacy resulting from chronic workplace stress.',
+    whatIsNot: 'Burnout is not an independent medical disorder and is not laziness—though overlapping symptoms can mask clinical depression or medical fatigue.',
     symptomsEmotions: [
-      'Morning dread and emotional numbness toward once-meaningful work',
-      'Detachment and cynicism'
+      'Morning dread and emotional numbness toward work',
+      'Mental distance and cynicism'
     ],
     symptomsBody: [
       'Persistent neck/shoulder tightness and tension headaches',
-      'Fatigue unrelieved by sleep'
+      'Fatigue unrelieved by brief rest'
     ],
     symptomsMind: [
-      'Persistent sense that "Nothing I do is enough"',
-      'Irritability over minor tasks and concentration drift'
+      'Reduced sense of professional efficacy',
+      'Irritability and concentration drift'
     ],
     causes: [
-      'Chronic workload overload, low control, chronic people-pleasing, and lack of recognition.'
+      'Unsuccessfully managed chronic workplace stress, excessive workload, low autonomy, and lack of recovery.'
     ],
     treatments: {
-      therapy: 'Schema Therapy & CBT address unrelenting standards and teach guilt-free boundary setting.',
-      meds: 'Evaluated if burnout has progressed into clinical Major Depressive Disorder or anxiety.',
-      lifestyle: 'Protected offline hours, delegating, and structured restorative rest.'
+      therapy: 'CBT, stress-management, and boundary-setting strategies alongside workplace workload adjustments.',
+      meds: 'Burnout itself is not treated with medication; pharmacotherapy is considered only if clinical depression or anxiety disorder is diagnosed.',
+      lifestyle: 'Protected off-work recovery, workload boundaries, and addressing sleep or physical health.'
     },
     familyGuide: {
       whatToSay: [
@@ -1012,11 +1013,11 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
         '"Everyone works hard, why are you complaining?"'
       ]
     },
-    whenToDoctor: 'Consult a clinician if exhaustion lasts longer than a month or shifts into persistent depressed mood and hopelessness.',
+    whenToDoctor: 'Consult a clinician if exhaustion persists or overlaps with depressed mood, anxiety, or physical symptoms so medical and psychiatric causes are evaluated.',
     faqs: [
       {
-        q: 'Can untreated burnout turn into clinical depression?',
-        a: 'Yes. Chronic unaddressed burnout frequently progresses into a Major Depressive Episode.'
+        q: 'Is burnout a medical diagnosis?',
+        a: 'No. ICD-11 classifies burnout as an occupational phenomenon rather than a medical disorder, making differential diagnosis with depression and anxiety essential.'
       }
     ]
   },
@@ -1024,27 +1025,27 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     name: 'Substance & Behavioral Addictions',
     shortTag: 'What Is Addiction?',
     seoHeading: 'What Is Addiction? A Treatable Brain Condition, Not Moral Failure',
-    warmIntro: 'Addiction is neither moral failure nor lack of character—it is a treatable medical condition involving the brain’s reward, habit, and impulse-control circuits.',
-    whatIs: 'Continued use of alcohol, drugs, or behaviors (such as gambling) despite clear harm, escalating tolerance, intense craving, and painful withdrawal when stopping.',
-    whatIsNot: 'In later stages, people rarely continue for pleasure—they continue to relieve acute withdrawal distress.',
+    warmIntro: 'Addiction is neither moral failure nor lack of character—it is a treatable medical condition involving reward, habit, and impulse-control circuits. Tolerance and withdrawal are not universally present in substance use disorders.',
+    whatIs: 'Continued use of alcohol, drugs, or behaviors (such as gambling) despite clear harm, impaired control, and intense cravings; tolerance and withdrawal may or may not be present.',
+    whatIsNot: 'Stopping abruptly is not always safe—abrupt cessation of alcohol or benzodiazepines can be dangerous in some individuals and requires medical supervision.',
     symptomsEmotions: [
       'Agitation and irritability when unable to access the substance',
       'Deep secrecy, shame, and guilt'
     ],
     symptomsBody: [
-      'Withdrawal tremor, sweating, nausea, rapid pulse (medical emergency risk with alcohol/sedatives)',
+      'When withdrawal occurs: tremor, sweating, nausea, rapid pulse (abrupt alcohol/benzodiazepine cessation can be medically dangerous)',
       'Sleep and appetite disruption'
     ],
     symptomsMind: [
       'Intense cravings dominating daily thoughts',
-      'Denial or minimizing harmful consequences'
+      'Minimizing or concealing harmful consequences'
     ],
     causes: [
       'Genetic susceptibility, early trauma, and attempting to self-medicate untreated anxiety, depression, or pain.'
     ],
     treatments: {
       therapy: 'Motivational Interviewing, Addiction CBT, and structured peer recovery programs.',
-      meds: 'Supervised medical detoxification (essential for alcohol/benzodiazepine safety) plus anti-craving maintenance medications (e.g., Naltrexone).',
+      meds: 'Supervised medical stabilization where needed (especially for alcohol/benzodiazepines) plus evidence-based maintenance medications (detoxification alone is not a substitute for long-term opioid use disorder treatment).',
       lifestyle: 'Changing trigger environments and seeking confidential recovery services.'
     },
     familyGuide: {
@@ -1055,23 +1056,23 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
         '"We will cover your debts one last time" (Enabling prolongs active addiction).'
       ]
     },
-    whenToDoctor: 'Seek urgent medical care if stopping alcohol or sedatives triggers tremor, fever, confusion, or severe withdrawal—medical detox saves lives.',
+    whenToDoctor: 'Seek urgent medical care if stopping alcohol or benzodiazepines triggers tremor, fever, confusion, or severe withdrawal; seek specialist addiction care for ongoing loss of control.',
     faqs: [
       {
-        q: 'How should families respond without enabling?',
-        a: 'Maintain warm emotional care paired with firm, healthy boundaries—support treatment steps rather than shielding someone from every consequence.'
+        q: 'Is detoxification alone enough to treat opioid use disorder?',
+        a: 'No. Detoxification alone is not a substitute for long-term opioid use disorder treatment, which requires ongoing medication-assisted and psychosocial care.'
       }
     ]
   },
   grief: {
-    name: 'Prolonged & Complicated Grief',
+    name: 'Prolonged Grief Disorder & Bereavement',
     shortTag: 'What Is Prolonged Grief?',
-    seoHeading: 'What Is Prolonged Grief? How It Differs from Normal Mourning',
-    warmIntro: 'Grieving someone you love is deeply human and not an illness. Yet when 6 to 12 months pass and acute longing remains unbearably frozen—preventing basic functioning—specialized grief care can gently reopen healing.',
-    whatIs: 'Persistent intense yearning, disbelief over the loss, or feeling life holds zero meaning long after cultural mourning milestones.',
-    whatIsNot: 'Grief therapy never asks you to forget your loved one—it helps carry their memory without drowning in ongoing devastation.',
+    seoHeading: 'Prolonged Grief Disorder: DSM-5-TR, ICD-11 & Grief-Focused Care',
+    warmIntro: 'Prolonged grief disorder differs from normal bereavement. DSM-5-TR specifies at least 12 months after loss for adults and six months for children and adolescents, while ICD-11 uses a minimum six-month framework with attention to cultural expectations. Grief-focused psychotherapy is central.',
+    whatIs: 'Persistent intense yearning, preoccupation with the deceased, identity disruption, and difficulty engaging in daily life that exceeds expected cultural and developmental norms.',
+    whatIsNot: 'Persistent grief does not mean everyone has a mental disorder, and people experiencing intense distress never have to wait for diagnostic timelines before seeking supportive care.',
     symptomsEmotions: [
-      'Unrelenting acute longing months after the loss',
+      'Unrelenting acute longing and sorrow',
       'Disbelief or painful survivor guilt'
     ],
     symptomsBody: [
@@ -1079,14 +1080,14 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
       'Long-term sleep disruption'
     ],
     symptomsMind: [
-      'Avoiding every reminder—or keeping rooms frozen in time',
-      'Inability to imagine any future'
+      'Avoiding every reminder—or intense preoccupation with the deceased',
+      'Difficulty imagining meaning or future engagement'
     ],
     causes: [
       'Sudden, traumatic, or unexpected bereavement, or unresolved relational conflict prior to loss.'
     ],
     treatments: {
-      therapy: 'Complicated Grief Therapy & EMDR help process traumatic aspects of loss and rebuild meaning.',
+      therapy: 'Grief-Focused Psychotherapy is central for processing painful bereavement blocks and rebuilding daily meaning.',
       meds: 'Considered under medical care only if co-occurring Major Depressive Disorder develops.',
       lifestyle: 'Sharing memories safely with trusted support and taking gentle daily steps.'
     },
@@ -1098,7 +1099,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
         '"Move on already, crying will not bring them back."'
       ]
     },
-    whenToDoctor: 'Seek professional help if pain remains completely debilitating after 6–12 months or includes thoughts of wanting to join the deceased.',
+    whenToDoctor: 'You do not need to wait 6–12 months to seek help—consult a clinician whenever bereavement distress feels overwhelming, impairs daily care, or involves thoughts of self-harm.',
     faqs: [
       {
         q: 'How do normal grief and depression differ?',
@@ -1109,72 +1110,597 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
   borderline: {
     name: 'Borderline Personality Disorder (BPD)',
     shortTag: 'Borderline Personality',
-    seoHeading: 'Borderline Personality Disorder (BPD)',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Is Borderline Personality Disorder?',
+    warmIntro: 'BPD involves persistent difficulties with emotion regulation, identity, and interpersonal relationships. Appropriate psychotherapy can substantially improve symptoms and functioning.',
+    whatIs: 'A persistent pattern of emotional instability, shifting self-image, intense interpersonal dynamics, and impulsivity that responds meaningfully to structured psychological treatment.',
+    whatIsNot: 'Differential diagnosis: Emotional changes are often related to interpersonal events, unlike the sustained mood episodes typical of bipolar disorder. Both conditions may coexist.',
+    symptomsEmotions: [
+      'Emotional instability',
+      'Fear of abandonment',
+      'Chronic emptiness and anger'
+    ],
+    symptomsBody: [],
+    symptomsMind: [
+      'Unstable relationships and changing self-image',
+      'Impulsivity and stress-related dissociation'
+    ],
+    causes: [
+      'Interacting Factors: Genetic vulnerability, temperament, developmental experiences, and environmental influences interact. Childhood trauma is neither necessary nor sufficient for diagnosis.'
+    ],
+    treatments: {
+      therapy: 'Structured psychotherapy is central. Options include DBT, MBT, schema therapy, and TFP.',
+      meds: 'Medication is not routinely indicated for the core personality disorder but may address coexisting conditions.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Emotional changes are often related to interpersonal events, unlike the sustained mood episodes typical of bipolar disorder. Both conditions may coexist.',
+    familyGuide: {
+      whatToSay: [
+        'Validate distress without dismissing intense feelings.',
+        'Maintain consistent boundaries and encourage professional care.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Seek help for recurrent self-harm, suicidal thoughts, or severe functional impairment. Immediate danger requires emergency care.',
+    faqs: [
+      {
+        q: 'Can BPD improve?',
+        a: 'Yes. Many people experience substantial symptomatic improvement over time.'
+      }
+    ]
   },
   specific_phobia: {
     name: 'Specific Phobias',
-    shortTag: 'What Are Phobias?',
-    seoHeading: 'Specific Phobias',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    shortTag: 'What Is a Specific Phobia?',
+    seoHeading: 'What Is a Specific Phobia?',
+    warmIntro: 'A specific phobia involves disproportionate fear of a particular object or situation, such as animals, heights, flying, injections, or enclosed spaces.',
+    whatIs: 'An intense, persistent fear response triggered by a specific object or situation that leads to active avoidance or severe distress.',
+    whatIsNot: 'Difference from ordinary fear: Unlike everyday caution, specific phobia symptoms cause significant distress or interfere with functioning.',
+    symptomsEmotions: [
+      'Intense fear',
+      'Anticipation of danger'
+    ],
+    symptomsBody: [
+      'Palpitations, sweating, and trembling',
+      'Blood-injection-injury phobias may involve fainting'
+    ],
+    symptomsMind: [
+      'Avoidance of specific feared objects or situations'
+    ],
+    causes: [
+      'Contributing Factors: Fear learning, adverse experiences, temperament, and genetic vulnerability may contribute.'
+    ],
+    treatments: {
+      therapy: 'Exposure-based CBT is the main intervention. Applied tension may be helpful for blood-injection-injury phobia.',
+      meds: 'Long-term medication is not routinely needed.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Symptoms cause significant distress or interfere with functioning, distinguishing phobia from ordinary fear.',
+    familyGuide: {
+      whatToSay: [
+        'Support gradual, professionally guided progress.'
+      ],
+      whatNotToSay: [
+        'Avoid forced, unprepared exposure.'
+      ]
+    },
+    whenToDoctor: 'Seek help when avoidance interferes with healthcare, travel, education, or employment.',
+    faqs: [
+      {
+        q: 'Can phobias develop in adulthood?',
+        a: 'Yes. Onset can occur in childhood or later life.'
+      }
+    ]
   },
   agoraphobia: {
     name: 'Agoraphobia',
     shortTag: 'What Is Agoraphobia?',
-    seoHeading: 'Agoraphobia',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Is Agoraphobia?',
+    warmIntro: 'Agoraphobia is intense fear of situations where escape might be difficult or help unavailable if distressing symptoms occur.',
+    whatIs: 'Marked fear or avoidance of places and situations such as public transport, crowds, enclosed or open spaces, or being outside the home alone.',
+    whatIsNot: 'Differential diagnosis: Agoraphobia is not simply fear of open spaces and may occur without panic disorder.',
+    symptomsEmotions: [
+      'Intense fear of environments where escape feels difficult or help unavailable'
+    ],
+    symptomsBody: [
+      'Panic-like physical symptoms such as palpitations and dizziness may accompany the fear'
+    ],
+    symptomsMind: [
+      'Avoidance of public transportation, crowds, open or enclosed spaces, and leaving home alone'
+    ],
+    causes: [
+      'Contributing Factors: Fear learning, sensitivity to bodily sensations, and the short-term relief produced by avoidance can maintain symptoms.'
+    ],
+    treatments: {
+      therapy: 'Exposure-based CBT is a primary structured intervention.',
+      meds: 'SSRI or SNRI medication may be considered when appropriate.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Agoraphobia is not simply fear of open spaces and may occur without panic disorder.',
+    familyGuide: {
+      whatToSay: [
+        'Encourage gradual independence without coercion.'
+      ],
+      whatNotToSay: [
+        'Avoid coercion or excessive accommodation of all avoidance behaviors.'
+      ]
+    },
+    whenToDoctor: 'Seek assessment when avoidance interferes with everyday activities.',
+    faqs: [
+      {
+        q: 'Can agoraphobia be treated?',
+        a: 'Yes. Structured treatment can reduce avoidance and improve functioning.'
+      }
+    ]
   },
   postpartum: {
     name: 'Postpartum Depression',
     shortTag: 'Postpartum Depression',
-    seoHeading: 'Postpartum Depression',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Is Postpartum Depression?',
+    warmIntro: 'Postpartum depression is a depressive condition occurring after childbirth that affects mood, daily functioning, and quality of life.',
+    whatIs: 'A clinical depressive episode emerging after birth that persists beyond typical early postpartum adjustment and affects emotional well-being and everyday functioning.',
+    whatIsNot: 'Differential diagnosis: Baby blues usually resolve within two weeks. Postpartum psychosis involves severe disturbances in mental state and requires emergency assessment.',
+    symptomsEmotions: [
+      'Persistent low mood and loss of interest',
+      'Guilt, anxiety, and difficulties bonding with the baby'
+    ],
+    symptomsBody: [
+      'Fatigue and sleep or appetite changes'
+    ],
+    symptomsMind: [],
+    causes: [
+      'Risk Factors: Previous depression, hormonal changes, sleep deprivation, psychosocial stress, and limited support.'
+    ],
+    treatments: {
+      therapy: 'Psychotherapy and practical support are central care components.',
+      meds: 'Antidepressants when clinically indicated. Breastfeeding, previous treatment response, and possible bipolar disorder must be considered.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Baby blues usually resolve within two weeks. Postpartum psychosis involves severe disturbances in mental state and requires emergency assessment.',
+    familyGuide: {
+      whatToSay: [
+        'Share infant-care responsibilities and provide opportunities for rest without blame.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Seek help for persistent, severe, or disabling symptoms. Suicidal thoughts, psychosis, or threats to maternal or infant safety require urgent assessment.',
+    faqs: [
+      {
+        q: 'Is treatment possible while breastfeeding?',
+        a: 'Yes. Individualized risk-benefit assessment guides treatment selection.'
+      }
+    ]
   },
   pmdd: {
     name: 'Premenstrual Dysphoric Disorder (PMDD)',
     shortTag: 'What Is PMDD?',
-    seoHeading: 'Premenstrual Dysphoric Disorder (PMDD)',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Is Premenstrual Dysphoric Disorder?',
+    warmIntro: 'PMDD involves significant emotional and physical symptoms during the premenstrual phase, causing distress or functional impairment.',
+    whatIs: 'Symptoms increase before menstruation and improve after its onset. Prospective daily ratings across at least two cycles help confirm the diagnosis.',
+    whatIsNot: 'Differential diagnosis: PMS is generally less impairing. Premenstrual worsening of an existing mood or anxiety disorder is not necessarily PMDD.',
+    symptomsEmotions: [
+      'Irritability, mood swings, depressed mood, and anxiety'
+    ],
+    symptomsBody: [
+      'Fatigue, bloating, and breast tenderness'
+    ],
+    symptomsMind: [
+      'Poor concentration'
+    ],
+    causes: [
+      'Mechanisms: Increased sensitivity to normal hormonal fluctuations is thought to contribute. Hormone concentrations need not be abnormal.'
+    ],
+    treatments: {
+      therapy: 'CBT may be considered alongside symptom tracking.',
+      meds: 'SSRIs and appropriate hormonal interventions may be considered.',
+      lifestyle: 'Lifestyle measures, tracking symptoms, and maintaining regular sleep.'
+    },
+    differentialDiagnosis: 'Symptoms increase before menstruation and improve after onset; prospective daily ratings across at least two cycles help confirm diagnosis. PMS is generally less impairing, and premenstrual worsening of an existing mood or anxiety disorder is not necessarily PMDD.',
+    familyGuide: {
+      whatToSay: [
+        'Track symptoms, maintain regular sleep, and acknowledge cyclical difficulties.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Seek care when cyclical symptoms interfere with daily functioning.',
+    faqs: [
+      {
+        q: 'Can a hormone test diagnose PMDD?',
+        a: 'No single hormone test establishes the diagnosis.'
+      }
+    ]
   },
   dissociative: {
     name: 'Dissociative Disorders',
     shortTag: 'Dissociative Disorders',
-    seoHeading: 'Dissociative Disorders',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Are Dissociative Disorders?',
+    warmIntro: 'Dissociation involves disruption in the integration of consciousness, memory, identity, perception, or the experience of self.',
+    whatIs: 'Types include dissociative amnesia, depersonalization/derealization disorder, and dissociative identity disorder.',
+    whatIsNot: 'Differential diagnosis: Consider neurological disorders, epilepsy, substances, panic, and psychotic disorders. Reality testing remains intact in depersonalization/derealization disorder.',
+    symptomsEmotions: [],
+    symptomsBody: [],
+    symptomsMind: [
+      'Detachment from oneself and feelings of unreality',
+      'Memory gaps and interruptions in the experience of identity'
+    ],
+    causes: [
+      'Associated Factors: Trauma and severe stress may contribute, but dissociative experiences do not necessarily indicate trauma or mental illness.'
+    ],
+    treatments: {
+      therapy: 'Individualized psychotherapy emphasizing safety, stabilization, and functioning.',
+      meds: 'No specific medication has established efficacy for dissociation itself.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Consider neurological disorders, epilepsy, substances, panic, and psychotic disorders. Reality testing remains intact in depersonalization/derealization disorder.',
+    familyGuide: {
+      whatToSay: [
+        'Offer calm reassurance without pressuring the person to recall traumatic experiences.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Seek help for recurrent memory gaps, altered consciousness, or safety concerns. Sudden changes in consciousness may require emergency medical assessment.',
+    faqs: [
+      {
+        q: 'Is dissociation psychosis?',
+        a: 'No. These are distinct phenomena that may overlap and require careful assessment.'
+      }
+    ]
   },
   bdd: {
     name: 'Body Dysmorphic Disorder (BDD)',
     shortTag: 'Body Dysmorphic Disorder',
-    seoHeading: 'Body Dysmorphic Disorder (BDD)',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Is Body Dysmorphic Disorder?',
+    warmIntro: 'BDD involves distressing preoccupation with perceived appearance flaws that are minor or not observable to others.',
+    whatIs: 'Preoccupation with perceived appearance flaws paired with repetitive behaviors or mental acts that significantly interfere with social and daily functioning.',
+    whatIsNot: 'Differential diagnosis: BDD is more impairing than ordinary appearance concerns. Weight-focused symptoms may require assessment for eating disorders.',
+    symptomsEmotions: [
+      'Distressing preoccupation with perceived appearance flaws'
+    ],
+    symptomsBody: [],
+    symptomsMind: [
+      'Repetitive mirror checking or avoidance',
+      'Appearance comparisons, concealment, reassurance seeking, and social withdrawal'
+    ],
+    causes: [
+      'Contributing Factors: Cognitive, developmental, biological, and social factors may contribute.'
+    ],
+    treatments: {
+      therapy: 'BDD-specific CBT is an established psychological treatment.',
+      meds: 'SSRIs where appropriate. Cosmetic procedures may not address the underlying psychiatric condition.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'BDD is more impairing than ordinary appearance concerns. Weight-focused symptoms may require assessment for eating disorders.',
+    familyGuide: {
+      whatToSay: [
+        'Validate distress without reinforcing repeated reassurance or appearance checking.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Seek assessment when appearance concerns significantly affect daily functioning. Suicidal thoughts require urgent attention.',
+    faqs: [
+      {
+        q: 'Does cosmetic surgery cure BDD?',
+        a: 'It generally does not treat the underlying disorder.'
+      }
+    ]
   },
   trichotillomania: {
-    name: 'Hair-Pulling & Skin-Picking Disorders (Trichotillomania)',
+    name: 'Trichotillomania (Hair-Pulling Disorder)',
     shortTag: 'What Is Trichotillomania?',
-    seoHeading: 'Hair-Pulling & Skin-Picking Disorders',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Is Trichotillomania?',
+    warmIntro: 'Trichotillomania is recurrent hair pulling associated with difficulty reducing or stopping the behaviour.',
+    whatIs: 'A body-focused repetitive disorder involving recurrent pulling of hair, eyebrows, or eyelashes accompanied by repeated unsuccessful attempts to stop.',
+    whatIsNot: 'Differential diagnosis: Dermatological causes of hair loss should be considered. Skin-picking disorder is a separate condition.',
+    symptomsEmotions: [
+      'Shame and concealment'
+    ],
+    symptomsBody: [
+      'Hair loss, eyebrow or eyelash pulling'
+    ],
+    symptomsMind: [
+      'Pulling urges and automatic pulling'
+    ],
+    causes: [
+      'Contributing Factors: Sensory experiences, habit learning, stress, and individual vulnerability.'
+    ],
+    treatments: {
+      therapy: 'Behavioural therapy incorporating habit reversal training and stimulus control is a central approach.',
+      meds: 'Evidence for medication is more limited.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Dermatological causes of hair loss should be considered. Skin-picking disorder is a separate condition.',
+    familyGuide: {
+      whatToSay: [
+        'Encourage awareness of triggers.'
+      ],
+      whatNotToSay: [
+        'Avoid punishment and excessive monitoring.'
+      ]
+    },
+    whenToDoctor: 'Seek care for hair loss, social avoidance, or difficulty controlling the behaviour. Hair ingestion with abdominal symptoms requires medical assessment.',
+    faqs: [
+      {
+        q: 'Is hair pulling always deliberate?',
+        a: 'No. It may occur with focused attention or reduced awareness.'
+      }
+    ]
   },
   dementia: {
     name: 'Dementia & Neurocognitive Disorders',
     shortTag: 'What Is Dementia?',
-    seoHeading: 'Dementia & Neurocognitive Disorders',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Is Dementia?',
+    warmIntro: 'Dementia is a clinical syndrome involving cognitive decline that interferes with independent everyday functioning.',
+    whatIs: 'Progressive cognitive decline across memory, executive planning, language, or orientation whose specific symptom profile differs according to underlying cause.',
+    whatIsNot: 'Differential diagnosis: Consider normal ageing, mild cognitive impairment, depression, medication effects, and delirium. Sudden changes in attention or consciousness require urgent medical evaluation.',
+    symptomsEmotions: [
+      'Behavioural or personality changes (patterns differ by cause)'
+    ],
+    symptomsBody: [],
+    symptomsMind: [
+      'Memory difficulties and impaired planning',
+      'Word-finding problems and disorientation'
+    ],
+    causes: [
+      'Underlying Conditions: Causes include Alzheimer’s disease, vascular disease, dementia with Lewy bodies, and frontotemporal degeneration.'
+    ],
+    treatments: {
+      therapy: 'Rehabilitation, environmental adaptation, and caregiver support.',
+      meds: 'Cause-specific care and cognitive medication when appropriate.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Consider normal ageing, mild cognitive impairment, depression, medication effects, and delirium. Sudden changes in attention or consciousness require urgent medical evaluation.',
+    familyGuide: {
+      whatToSay: [
+        'Maintain routines, communicate clearly, and preserve safe independence.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Seek assessment when cognitive changes affect medication management, finances, or daily activities.',
+    faqs: [
+      {
+        q: 'Are dementia and Alzheimer’s the same?',
+        a: 'No. Alzheimer’s disease is one important cause of dementia.'
+      }
+    ]
   },
   autism: {
     name: 'Autism Spectrum Disorder',
     shortTag: 'What Is Autism Spectrum?',
-    seoHeading: 'Autism Spectrum Disorder',
-    warmIntro: '', whatIs: '', whatIsNot: '', symptomsEmotions: [], symptomsBody: [], symptomsMind: [], causes: [],
-    treatments: { therapy: '', meds: '', lifestyle: '' }, familyGuide: { whatToSay: [], whatNotToSay: [] }, whenToDoctor: '', faqs: []
+    seoHeading: 'What Is Autism Spectrum Disorder?',
+    warmIntro: 'Autism is a neurodevelopmental condition involving differences in social communication and interaction, alongside restricted or repetitive patterns of behaviour and interests. Support needs vary substantially.',
+    whatIs: 'Assessment involves developmental history, clinical observation, and information from family and educational settings. No online test can establish the diagnosis alone.',
+    whatIsNot: 'Autism is not caused by parenting or vaccination.',
+    symptomsEmotions: [],
+    symptomsBody: [
+      'Sensory differences and repetitive movements'
+    ],
+    symptomsMind: [
+      'Social communication differences and difficulty with unexpected changes',
+      'Focused interests'
+    ],
+    causes: [
+      'Contributing Factors: Genetic and developmental factors contribute. Autism is not caused by parenting or vaccination.'
+    ],
+    treatments: {
+      therapy: 'Individualized developmental, communication, and educational interventions, sensory accommodations, and family support.',
+      meds: 'Medication does not eliminate core autistic characteristics but may address coexisting clinical problems.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Developmental history, clinical observation, and information from family and educational settings guide assessment; no online test can establish the diagnosis alone.',
+    familyGuide: {
+      whatToSay: [
+        'Recognize communication preferences, sensory needs, and strengths.'
+      ],
+      whatNotToSay: [
+        'Avoid forcing eye contact or suppressing harmless self-regulatory behaviours.'
+      ]
+    },
+    whenToDoctor: 'Seek assessment for developmental delays, communication difficulties, or loss of acquired skills.',
+    faqs: [
+      {
+        q: 'Can autism be recognized in adulthood?',
+        a: 'Yes. Some individuals receive a diagnosis later in life.'
+      }
+    ]
+  },
+  childhood_adhd: {
+    name: 'Childhood ADHD',
+    shortTag: 'ADHD in Children',
+    seoHeading: 'ADHD in Children',
+    warmIntro: 'ADHD is a neurodevelopmental disorder involving developmentally inappropriate difficulties with attention, activity regulation, or impulse control.',
+    whatIs: 'Symptoms begin in childhood, occur across settings, and impair functioning. Sleep problems, learning difficulties, and anxiety should be considered during assessment.',
+    whatIsNot: 'Poor discipline does not cause ADHD.',
+    symptomsEmotions: [],
+    symptomsBody: [
+      'Excessive activity and difficulty waiting'
+    ],
+    symptomsMind: [
+      'Distractibility, unfinished tasks, forgetfulness, and interrupting'
+    ],
+    causes: [
+      'Contributing Factors: Genetic and neurodevelopmental factors are important. Poor discipline does not cause ADHD.'
+    ],
+    treatments: {
+      therapy: 'Psychoeducation, parent training, and educational accommodations.',
+      meds: 'Age-appropriate medication when clinically indicated.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Symptoms begin in childhood, occur across settings, and impair functioning. Sleep problems, learning difficulties, and anxiety should be considered.',
+    familyGuide: {
+      whatToSay: [
+        'Use clear instructions, predictable routines, positive reinforcement, and collaboration with teachers.'
+      ],
+      whatNotToSay: []
+    },
+    whenToDoctor: 'Seek assessment when symptoms interfere with school, home life, or peer relationships.',
+    faqs: [
+      {
+        q: 'Does every active child have ADHD?',
+        a: 'No. Developmental expectations and functional impairment are essential considerations.'
+      }
+    ]
+  },
+  tourette_tic: {
+    name: 'Tourette Syndrome & Tic Disorders',
+    shortTag: 'Tourette & Tics',
+    seoHeading: 'Tourette Syndrome and Tic Disorders',
+    warmIntro: 'Tics are sudden, recurrent movements or vocalizations. Tourette syndrome involves a history of both motor and vocal tics beginning during childhood or adolescence and persisting for more than one year.',
+    whatIs: 'Motor and vocal tics whose characteristics and severity may fluctuate over time, often influenced by stress or fatigue.',
+    whatIsNot: 'Differential diagnosis: Consider stereotypies, compulsions, medication-related movements, and neurological movement disorders.',
+    symptomsEmotions: [],
+    symptomsBody: [
+      'Blinking, facial movements, shoulder shrugging, throat clearing, and brief sounds'
+    ],
+    symptomsMind: [
+      'Tic characteristics and severity may fluctuate over time'
+    ],
+    causes: [
+      'Contributing Factors: Genetic and neurodevelopmental factors contribute. Stress and fatigue can worsen tics in some individuals.'
+    ],
+    treatments: {
+      therapy: 'Education and monitoring may be sufficient for non-impairing tics. CBIT (Comprehensive Behavioral Intervention for Tics) is an option when needed.',
+      meds: 'Specialist-directed medication is an option when needed.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Consider stereotypies, compulsions, medication-related movements, and neurological movement disorders.',
+    familyGuide: {
+      whatToSay: [
+        'Address stigma at school and maintain calm, supportive communication.'
+      ],
+      whatNotToSay: [
+        'Avoid punishment or repeated demands to suppress tics.'
+      ]
+    },
+    whenToDoctor: 'Seek assessment if tics cause pain, injury, distress, or functional impairment.',
+    faqs: [
+      {
+        q: 'Does everyone with Tourette syndrome swear involuntarily?',
+        a: 'No. Coprolalia occurs in only a subset.'
+      }
+    ]
+  },
+  excoriation: {
+    name: 'Excoriation (Skin-Picking) Disorder',
+    shortTag: 'Skin-Picking Disorder',
+    seoHeading: 'What Is Skin-Picking Disorder?',
+    warmIntro: 'Excoriation disorder involves recurrent skin picking that produces lesions and difficulty controlling the behaviour.',
+    whatIs: 'A body-focused repetitive disorder involving repeated skin picking despite repeated unsuccessful attempts to stop.',
+    whatIsNot: 'Differential diagnosis: Consider skin diseases, substance effects, body dysmorphic disorder, and other forms of self-injury.',
+    symptomsEmotions: [
+      'Shame'
+    ],
+    symptomsBody: [
+      'Picking scabs, blemishes, or intact skin, resulting in wounds and scarring'
+    ],
+    symptomsMind: [
+      'Repeated unsuccessful attempts to stop'
+    ],
+    causes: [
+      'Contributing Factors: Habit learning, sensory triggers, stress, and individual vulnerability.'
+    ],
+    treatments: {
+      therapy: 'Behavioural therapy incorporating habit reversal training and stimulus control.',
+      meds: 'Appropriate wound care is important alongside behavioural treatment.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Consider skin diseases, substance effects, body dysmorphic disorder, and other forms of self-injury.',
+    familyGuide: {
+      whatToSay: [
+        'Encourage awareness of triggers.'
+      ],
+      whatNotToSay: [
+        'Avoid criticism.'
+      ]
+    },
+    whenToDoctor: 'Seek care for recurrent wounds or functional impairment. Signs of infection require medical assessment.',
+    faqs: [
+      {
+        q: 'Is skin-picking disorder OCD?',
+        a: 'It belongs to the obsessive-compulsive and related disorders category but is a distinct diagnosis.'
+      }
+    ]
+  },
+  binge_eating: {
+    name: 'Binge Eating Disorder',
+    shortTag: 'Binge Eating Disorder',
+    seoHeading: 'What Is Binge Eating Disorder?',
+    warmIntro: 'Binge eating disorder involves recurrent episodes of eating unusually large amounts of food with a sense of loss of control and significant distress.',
+    whatIs: 'Recurrent distressing binge episodes accompanied by a feeling of loss of control, without regular compensatory behaviours.',
+    whatIsNot: 'Differential diagnosis: Unlike bulimia nervosa, regular compensatory behaviours are absent. Occasional overeating does not establish the diagnosis.',
+    symptomsEmotions: [
+      'Subsequent guilt or distress'
+    ],
+    symptomsBody: [
+      'Eating until uncomfortably full'
+    ],
+    symptomsMind: [
+      'Rapid eating, eating without hunger, and eating in secret with a sense of loss of control'
+    ],
+    causes: [
+      'Contributing Factors: Genetic, psychological, social, and eating-related influences may interact.'
+    ],
+    treatments: {
+      therapy: 'Eating-disorder-focused guided self-help and CBT are established options.',
+      meds: 'Medication may be considered in selected cases but should not be presented as the sole primary treatment.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Unlike bulimia nervosa, regular compensatory behaviours are absent. Occasional overeating does not establish the diagnosis.',
+    familyGuide: {
+      whatToSay: [
+        'Encourage regular eating.'
+      ],
+      whatNotToSay: [
+        'Avoid restrictive dieting, shaming, and weight-focused criticism.'
+      ]
+    },
+    whenToDoctor: 'Seek professional assessment for recurrent distressing episodes of loss of control.',
+    faqs: [
+      {
+        q: 'Does this disorder occur only in people with obesity?',
+        a: 'No. It can occur across body weights.'
+      }
+    ]
+  },
+  postpartum_psychosis: {
+    name: 'Postpartum Psychosis',
+    shortTag: 'Postpartum Psychosis',
+    seoHeading: 'What Is Postpartum Psychosis?',
+    warmIntro: 'Postpartum psychosis is a severe psychiatric emergency that most commonly develops during the first weeks after childbirth.',
+    whatIs: 'An acute, rapidly evolving severe disturbance in mood, sleep, perception, and reality testing after delivery requiring immediate specialist evaluation.',
+    whatIsNot: 'Differential diagnosis: Postpartum depression, baby blues, delirium, and childbirth-related medical complications.',
+    symptomsEmotions: [
+      'Mania or severe depression'
+    ],
+    symptomsBody: [
+      'Marked insomnia or reduced need for sleep',
+      'Rapid behavioural changes'
+    ],
+    symptomsMind: [
+      'Confusion, delusions, and hallucinations'
+    ],
+    causes: [
+      'Risk Factors: Previous postpartum psychosis, bipolar disorder, and familial vulnerability. It can also occur without a previous psychiatric diagnosis.'
+    ],
+    treatments: {
+      therapy: 'Immediate specialist assessment and usually hospital-based care.',
+      meds: 'Antipsychotics, mood stabilizers, or ECT may be considered according to clinical circumstances.',
+      lifestyle: ''
+    },
+    differentialDiagnosis: 'Postpartum depression, baby blues, delirium, and childbirth-related medical complications.',
+    familyGuide: {
+      whatToSay: [
+        'Stay with the person, arrange safe infant care, and seek emergency assistance.'
+      ],
+      whatNotToSay: [
+        'Avoid arguing about delusional beliefs.'
+      ]
+    },
+    whenToDoctor: 'Suspected postpartum psychosis requires immediate assessment; do not wait for symptoms to resolve.',
+    faqs: [
+      {
+        q: 'Is postpartum psychosis the same as postpartum depression?',
+        a: 'No. Psychosis may severely impair reality testing and thought processes.'
+      }
+    ]
   }
 };
 

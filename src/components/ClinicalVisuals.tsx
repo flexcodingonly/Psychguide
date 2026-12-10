@@ -59,6 +59,8 @@ function resolveDisorderDomain(idOrSlug: string, category?: string): DisorderDom
     key.includes('obsesif') ||
     key.includes('triko') ||
     key.includes('ekskori') ||
+    key.includes('excoriat') ||
+    key.includes('deri-yolma') ||
     key.includes('dismorfik') ||
     key.includes('bdd') ||
     key.includes('istif') ||
@@ -92,10 +94,12 @@ function resolveDisorderDomain(idOrSlug: string, category?: string): DisorderDom
     return 'trauma';
   }
   if (key.includes('uyku') || key.includes('insomni') || key.includes('narkolepsi') || key.includes('parasomni') || key.includes('hipersomnolans') || key.includes('huzursuz')) return 'sleep';
-  if (key.includes('sizofren') || key.includes('schizo') || key.includes('psikoz') || key.includes('psikotik') || key.includes('katatoni')) return 'psychosis';
+  if (key.includes('sizofren') || key.includes('schizo') || key.includes('psikoz') || key.includes('psikotik') || key.includes('psychosis') || key.includes('katatoni')) return 'psychosis';
   if (
     key.includes('yeme') ||
     key.includes('eating') ||
+    key.includes('binge') ||
+    key.includes('tikinir') ||
     key.includes('anoreks') ||
     key.includes('bulim') ||
     key.includes('arfid') ||

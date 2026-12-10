@@ -1,6 +1,6 @@
 # TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing all 1090 approved indexable routes (545 Turkish + 545 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
+> Directory Scope: This file is an expanded bilingual route directory listing all 1092 approved indexable routes (546 Turkish + 546 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
 
 # TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
@@ -11,7 +11,7 @@
 - Brand: TRPsikiyatri (TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Canonical Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 1090 approved indexable routes (545 TR + 545 EN)
+- Languages: Turkish (default: /) and English (/en) across 1092 approved indexable routes (546 TR + 546 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -41,7 +41,8 @@
 - [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://psikiyatri.io/klinik/tablolar)
 - [Valide Aktif Klinik Ölçekler (7)](https://psikiyatri.io/klinik/olcekler)
 - [Acil Psikiyatri Protokolleri (6)](https://psikiyatri.io/klinik/acil)
-- [Özel Klinik Alanlar (8)](https://psikiyatri.io/klinik/ozel-alanlar)
+- [Özel Klinik Alanlar (9)](https://psikiyatri.io/klinik/ozel-alanlar)
+- [Çocuk ve Ergen Psikiyatrisi Merkezi](https://psikiyatri.io/cocuk-ergen-psikiyatrisi)
 - [Klinik Kaynaklar Merkezi](https://psikiyatri.io/kaynaklar)
 - [Araştırmalar & Bilimsel Yenilikler Merkezi (25 Çalışma)](https://psikiyatri.io/arastirmalar)
 - [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://psikiyatri.io/deneysel)
@@ -63,7 +64,8 @@
 - [Clinical Calculators (QTc, CrCl, CYP450)](https://psikiyatri.io/en/clinical/calculators)
 - [Validated Active Clinical Scales (7)](https://psikiyatri.io/en/clinical/scales)
 - [Emergency Psychiatry Protocols (6)](https://psikiyatri.io/en/clinical/emergency)
-- [Special Populations & CLP (8)](https://psikiyatri.io/en/clinical/special-areas)
+- [Special Populations & CLP (9)](https://psikiyatri.io/en/clinical/special-areas)
+- [Child & Adolescent Psychiatry Center](https://psikiyatri.io/en/child-adolescent-psychiatry)
 - [Clinical Resources Center](https://psikiyatri.io/en/resources)
 - [Research & Scientific Innovation Hub (25 Entries)](https://psikiyatri.io/en/research)
 - [Experimental 3D Neurobiology Lab (10)](https://psikiyatri.io/en/experimental)
@@ -85,7 +87,7 @@
 
 ---
 
-## Expanded Directory by Content Cluster (1090 Approved Indexable Routes)
+## Expanded Directory by Content Cluster (1092 Approved Indexable Routes)
 
 ### Patient & Family Condition Guides — Turkish (15)
 - [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://psikiyatri.io/bireysel/hastalik/depresyon)
@@ -97,12 +99,12 @@
 - [Travma Sonrası Stres Bozukluğu (TSSB) Nedir ve Tedavisi](https://psikiyatri.io/bireysel/hastalik/tssb)
 - [Sosyal Anksiyete (Sosyal Fobi) Nedir, Belirtileri ve Tedavisi](https://psikiyatri.io/bireysel/hastalik/sosyal-kaygi)
 - [Kronik Uykusuzluk (İnsomni) Nedir, Nedenleri ve BDT-İ Tedavisi](https://psikiyatri.io/bireysel/hastalik/uykusuzluk)
-- [Hastalık Kaygısı ve Bedenselleştirme (Somatizasyon) Nedir?](https://psikiyatri.io/bireysel/hastalik/bedensellestirme)
+- [Somatik Belirti ve Hastalık Kaygısı Bozuklukları Nedir?](https://psikiyatri.io/bireysel/hastalik/bedensellestirme)
 - [Şizofreni ve Psikotik Bozukluklar Nedir? Belirtiler ve Tedavi](https://psikiyatri.io/bireysel/hastalik/sizofreni)
 - [Yeme Bozuklukları (Anoreksiya, Bulimiya, Tıkınırcasına Yeme)](https://psikiyatri.io/bireysel/hastalik/yeme-bozuklugu)
-- [Tükenmişlik Sendromu (Burnout) Nedir, Depresyondan Farkı](https://psikiyatri.io/bireysel/hastalik/tukenmislik)
+- [Tükenmişlik (Burnout) Nedir? ICD-11 Mesleki Fenomen & Ayırıcı Tanı](https://psikiyatri.io/bireysel/hastalik/tukenmislik)
 - [Alkol ve Madde Bağımlılığı Nedir? Tedavi ve Destek (115 YEDAM)](https://psikiyatri.io/bireysel/hastalik/bagimlilik)
-- [Yas Süreci ve Uzamış Yas Bozukluğu Nedir?](https://psikiyatri.io/bireysel/hastalik/yas)
+- [Yas Süreci ve Uzamış Yas Bozukluğu (DSM-5-TR / ICD-11) Nedir?](https://psikiyatri.io/bireysel/hastalik/yas)
 
 ### Patient & Family Condition Guides — English (15)
 - [What Is Depression? Symptoms, Causes, and Evidence-Based Care](https://psikiyatri.io/en/everyone/condition/depression)
@@ -114,12 +116,12 @@
 - [What Is PTSD? Flashbacks, Hypervigilance & Trauma Therapies](https://psikiyatri.io/en/everyone/condition/ptsd)
 - [What Is Social Anxiety Disorder? Symptoms & CBT Recovery](https://psikiyatri.io/en/everyone/condition/social-anxiety)
 - [What Is Chronic Insomnia? Causes & CBT-I First-Line Relief](https://psikiyatri.io/en/everyone/condition/insomnia)
-- [What Are Health Anxiety & Somatization? Body-Mind Connection](https://psikiyatri.io/en/everyone/condition/somatization)
-- [What Is Schizophrenia? Early Signs, Treatment & Recovery Support](https://psikiyatri.io/en/everyone/condition/schizophrenia)
-- [What Are Eating Disorders? Warning Signs & Multidisciplinary Care](https://psikiyatri.io/en/everyone/condition/eating-disorders)
-- [What Is Burnout Syndrome? Signs, Boundaries & Recovery](https://psikiyatri.io/en/everyone/condition/burnout)
+- [Somatic Symptom Disorder & Illness Anxiety Disorder Explained](https://psikiyatri.io/en/everyone/condition/somatization)
+- [What Is Schizophrenia? Symptoms, Treatment & Rehabilitation](https://psikiyatri.io/en/everyone/condition/schizophrenia)
+- [What Are Eating Disorders? Warning Signs & Individualized Care](https://psikiyatri.io/en/everyone/condition/eating-disorders)
+- [What Is Burnout? ICD-11 Definition & Differential Diagnosis](https://psikiyatri.io/en/everyone/condition/burnout)
 - [What Is Addiction? A Treatable Brain Condition, Not Moral Failure](https://psikiyatri.io/en/everyone/condition/addiction)
-- [What Is Prolonged Grief? How It Differs from Normal Mourning](https://psikiyatri.io/en/everyone/condition/grief)
+- [Prolonged Grief Disorder: DSM-5-TR, ICD-11 & Grief-Focused Care](https://psikiyatri.io/en/everyone/condition/grief)
 
 ### Emergency Psychiatry Protocols — Turkish (6)
 - [Akut Ajitasyon ve Şiddet Yönetimi](https://psikiyatri.io/klinik/acil/agitation-violence)
@@ -137,7 +139,8 @@
 - [Alcohol & Sedative Withdrawal Emergency Protocol](https://psikiyatri.io/en/clinical/emergency/withdrawal-syndromes)
 - [NMS, Serotonin Syndrome & Lithium/TCA Toxicity](https://psikiyatri.io/en/clinical/emergency/toxicities-poisoning)
 
-### Special Populations & CLP Guides — Turkish (8)
+### Special Populations & CLP Guides — Turkish (9)
+- [Çocuk ve Ergen Psikiyatrisi Merkezi](https://psikiyatri.io/cocuk-ergen-psikiyatrisi)
 - [Konsültasyon-Liyezon Psikiyatrisi (CLP)](https://psikiyatri.io/klinik/ozel-alanlar/clp-medicine)
 - [Bağımlılık Psikiyatrisi & Toksikoloji](https://psikiyatri.io/klinik/ozel-alanlar/addiction-psychiatry)
 - [Çocuk ve Ergen Psikiyatrisi](https://psikiyatri.io/klinik/ozel-alanlar/child-adolescent)
@@ -147,7 +150,8 @@
 - [Nöropsikiyatri & Organik Sendromlar](https://psikiyatri.io/klinik/ozel-alanlar/neuropsychiatry)
 - [Adli Psikiyatri ve Türk Hukuk Mevzuatı](https://psikiyatri.io/klinik/ozel-alanlar/forensic-psychiatry)
 
-### Special Populations & CLP Guides — English (8)
+### Special Populations & CLP Guides — English (9)
+- [Child & Adolescent Psychiatry Center](https://psikiyatri.io/en/child-adolescent-psychiatry)
 - [Consultation-Liaison Psychiatry (CLP)](https://psikiyatri.io/en/clinical/special-areas/clp-medicine)
 - [Addiction Psychiatry & Dual Diagnosis](https://psikiyatri.io/en/clinical/special-areas/addiction-psychiatry)
 - [Child & Adolescent Psychiatry](https://psikiyatri.io/en/clinical/special-areas/child-adolescent)
