@@ -10,7 +10,7 @@ import {
   buildNotFoundRouteSpec,
   type SerializedSeoRoute
 } from './scripts/seoHtmlRenderer.mjs';
-import { resolveConfiguredPrimaryDomain } from './src/utils/domainConfig';
+import { resolveConfiguredPrimaryDomain } from './src/utils/domainConfig.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

@@ -1,8 +1,8 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-10T21:23:02.688Z
+- **Generated:** 2026-12-10T21:33:57.006Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
-- **Summary:** **15 PASS** · **0 WARN** · **0 FAIL** (15 total checks)
+- **Summary:** **16 PASS** · **0 WARN** · **0 FAIL** (16 total checks)
 
 ## Verified Indexable & Excluded Route Counts
 | Metric | Count |
@@ -32,9 +32,10 @@
 | CHK-10 | Noindex Directives on Draft Guides, Disabled Scales & 404.html | **PASS** | noIndexRouteErrors=0, dist/404.html exists & noindex=true |
 | CHK-11 | 4 Core Psychiatry Pillar Pages Present in Both TR & EN | **PASS** | All 8 bilingual pillar routes present and indexable. |
 | CHK-12 | Deployment Artifact Synchronization (public/ == dist/ == dist-cpanel/) | **PASS** | All 10 SEO & Apache files match byte-for-byte across public/, dist/, and dist-cpanel/. |
-| CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (28684 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=7 (disabled=34) |
+| CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (28766 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=7 (disabled=34) |
 | CHK-14 | GEO Semantic HTML, Schema Hygiene & Validated llms.txt Directory | **PASS** | pipeUrls=false, dirLabel=true, serviceSeparation=true, semanticHtml=true, cleanSchema=true |
 | CHK-15 | Dual-Domain Integrity, Robots.txt Preservation & Markdown Indexing Controls | **PASS** | robotsPreserved=true, crossDomainRedirect=false, markdownNoIndex=true |
+| CHK-16 | Dynamic Count Sync, Registry-Route Parity & Zero Turkish Leakage on EN Routes | **PASS** | staleIndexCounts=false, registryMissingRoutes=0, enTurkishLeaks=0 |
 
 ## Re-Running This Verification Suite
 ```bash

@@ -1,4 +1,4 @@
-// Pure TypeScript English localization layer for Scales (41), Disorders (76), and Medications (99)
+// Pure TypeScript English localization layer for Scales (41), Disorders (120), and Medications (159)
 import {
   AppLanguage,
   ClinicalScale,
@@ -700,7 +700,7 @@ export function getLocalizedScale(scale: ClinicalScale, lang: AppLanguage): Clin
 }
 
 // ============================================================================
-// 2. PSYCHIATRIC DISORDERS (76 DISORDERS — CLEAN ENGLISH CLINICAL CARDS)
+// 2. PSYCHIATRIC DISORDERS (120 DISORDERS — CLEAN ENGLISH CLINICAL CARDS)
 // ============================================================================
 
 interface EnDisorderDetail {
@@ -1208,12 +1208,62 @@ function toStructuredTreatments(items: string[]): Disorder['firstLineTreatments'
   });
 }
 
+const DIAGNOSTIC_CODE_REPLACEMENTS_EN: ReadonlyArray<readonly [string, string]> = [
+  ['DSM-5-TR’de bağımsız kod yoktur (TSSB altında ele alınır)', 'No standalone DSM-5-TR code (coded under PTSD)'],
+  ['DSM-5-TR Resmi Bağımsız Tanı Kodu Yok (Araştırma Kriterleri / Tıbbi Duruma Bağlı OKB)', 'No standalone DSM-5-TR code (Research Criteria / Secondary OCD)'],
+  ['Bağımsız DSM-5-TR tanısı değildir (Bipolar I/Kısa Psikotik Bozukluk + "Peripartum Başlangıç" belirteci)', 'Not a standalone DSM-5-TR code (Bipolar I / Brief Psychotic Disorder with peripartum onset)'],
+  ['DSM-5-TR Bölüm III (İleri Araştırma Durumu: IGD)', 'DSM-5-TR Section III (Condition for Further Study: IGD)'],
+  ['Kişilik Güçlüğü', 'Personality Difficulty'],
+  ['Akut ve Geçici Psikotik Bozukluk', 'Acute and Transient Psychotic Disorder'],
+  ['Şizofreni spektrumu içinde süreye göre ayrışır', 'Differentiated within Schizophrenia Spectrum by duration'],
+  ['Akut Stres Tepkisi — hastalık değil faktör olarak sınıflanır', 'Acute Stress Reaction — classified as a factor rather than a disorder'],
+  ['Füg:', 'Fugue:'],
+  ['Kişilik Bozukluğu — dissocial/anankastic/narcissistic trait specifiers', 'Personality Disorder — dissocial/anankastic/narcissistic trait specifiers'],
+  ['ICD-11’de Şizofreni Spektrumu altında!', 'Under Schizophrenia Spectrum in ICD-11'],
+  ['F98.3 çocuk / F50.8 diğer', 'F98.3 child / F50.8 other'],
+  ['ICD-11’de OKB ve İlişkili Bozukluklar altında!', 'Under OCD & Related Disorders in ICD-11'],
+  ['Dissosiyatif Nörolojik Belirti Bozukluğu', 'Dissociative Neurological Symptom Disorder'],
+  ['ICD-11 Hareket Bozuklukları altında', 'Under ICD-11 Movement Disorders'],
+  ['İdiyopatik Hipersomni', 'Idiopathic Hypersomnia'],
+  ['Gebelik, Doğum veya Lohusalıkla İlişkili Psikotik Özellikli Ruhsal Bozukluk', 'Peripartum Mental Disorder with Psychotic Symptoms'],
+  ['F06.1 — başka bozukluğa eşlik eden belirteç / genel tıbbi durum', 'F06.1 — specifier or due to general medical condition'],
+  ['Katatoni — ICD-11’de bağımsız sendrom grubu olarak yükselmiştir', 'Catatonia — standalone syndrome group in ICD-11'],
+  ['F32/F33 + "Peripartum Başlangıç" belirteci', 'F32/F33 with peripartum onset specifier'],
+  ['Doğumla İlişkili Psikozsuz Ruhsal ve Davranışsal Bozukluklar', 'Peripartum Mental/Behavioural Disorder without Psychotic Symptoms'],
+  ['ICD-11 ODD kronik irritabilite belirleyicisi; ayrı DMDD kodu yok', 'ICD-11 ODD with chronic irritability; no separate DMDD code'],
+  ['Çevrimiçi 6C51.0 / Çevrimdışı 6C51.1', 'Predominantly online 6C51.0 / offline 6C51.1'],
+  ['F51.3 Uyurgezerlik | F51.4 Uyku Terörü', 'F51.3 Sleepwalking | F51.4 Sleep Terrors'],
+  ['F06.2 / F06.1 — Tıbbi Duruma Bağlı Psikoz/Katatoni', 'F06.2 / F06.1 — Psychosis/Catatonia Due to Medical Condition'],
+  ['Post-enfeksiyöz İmmün Hipotez', 'Post-infectious Immune Hypothesis'],
+  ['ICD-11 Bölüm 17 Cinsel Sağlık', 'ICD-11 Chapter 17 Sexual Health'],
+  ['F64.0 Ergen/Erişkin', 'F64.0 Adolescent/Adult'],
+  ['F64.2 Çocuk', 'F64.2 Childhood'],
+  ['Ergen/Erişkin HA60 | Çocukluk HA61 — ICD-11 Bölüm 17', 'Adolescent/Adult HA60 | Childhood HA61 — ICD-11 Ch. 17'],
+  ['F41.x / F42.x — Peripartum Bağlam', 'F41.x / F42.x — Peripartum Context'],
+  ['ICD-11 Gebelik/Lohusalık İlişkili Ruhsal Bozukluk, Psikozsuz', 'ICD-11 Peripartum Mental Disorder without Psychotic Symptoms'],
+  ['İlaç Yan Etkisi', 'Medication-Induced'],
+  ['Madde/İlaç İlişkili', 'Substance/Medication-Induced']
+];
+
+export function localizeDiagnosticCodeToEn(rawCode?: string): string {
+  if (!rawCode) return '';
+  let out = rawCode;
+  for (const [tr, en] of DIAGNOSTIC_CODE_REPLACEMENTS_EN) {
+    if (out.includes(tr)) {
+      out = out.split(tr).join(en);
+    }
+  }
+  return out;
+}
+
 export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
   if (lang !== 'en') return d;
 
   const meta = ENGLISH_DISORDER_NAMES[d.id];
   const nameEn = meta?.name || d.name;
   const catEn = meta?.category || d.category;
+  const dsmCodeEn = localizeDiagnosticCodeToEn(d.dsmCode);
+  const icd11CodeEn = d.icd11Code ? localizeDiagnosticCodeToEn(d.icd11Code) : undefined;
   const curated = CURATED_EN_DISORDERS[d.id];
 
   if (curated) {
@@ -1221,6 +1271,8 @@ export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
       ...d,
       name: nameEn,
       category: catEn,
+      dsmCode: dsmCodeEn,
+      icd11Code: icd11CodeEn,
       summary: curated.summary,
       durationRequired: curated.durationRequired,
       coreCriteria: curated.coreCriteria,
@@ -1243,10 +1295,12 @@ export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
     ...d,
     name: nameEn,
     category: catEn,
-    summary: `${nameEn} (${d.dsmCode} / ICD-11 ${d.icd11Code}) is classified under ${catEn}. Clinical diagnosis requires meeting core syndromal duration and impairment thresholds while ruling out primary medical, neurological, and substance-induced mimics.`,
+    dsmCode: dsmCodeEn,
+    icd11Code: icd11CodeEn,
+    summary: `${nameEn} (${dsmCodeEn} / ICD-11 ${icd11CodeEn || d.icd11Code}) is classified under ${catEn}. Clinical diagnosis requires meeting core syndromal duration and impairment thresholds while ruling out primary medical, neurological, and substance-induced mimics.`,
     durationRequired: 'Per DSM-5-TR / ICD-11 diagnostic duration and functional impairment criteria',
     coreCriteria: [
-      `Core syndromal presentation consistent with ${nameEn} under DSM-5-TR (${d.dsmCode}) and ICD-11 (${d.icd11Code}).`,
+      `Core syndromal presentation consistent with ${nameEn} under DSM-5-TR (${dsmCodeEn}) and ICD-11 (${icd11CodeEn || d.icd11Code}).`,
       'Symptoms cause clinically significant distress or impairment in social, occupational, academic, or personal functioning.',
       'Severity, longitudinal course, and safety risks (self-harm, psychosis, medical compromise) must be assessed systematically.'
     ],
@@ -1294,8 +1348,8 @@ export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
       `Always pair diagnostic criteria for ${nameEn} with collateral history and targeted medical rule-out before finalizing long-term management.`,
       'Monitor treatment response using validated scales and periodically review adverse effects, adherence, and functional recovery.'
     ],
-    dsm5TrNotes: `DSM-5-TR Code: ${d.dsmCode}. Verify full criterion checklist, specifiers, and comorbidity exclusions against the official manual.`,
-    icd11Notes: `ICD-11 Code: ${d.icd11Code}. Note WHO dimensional severity and cross-cultural formulation guidance.`,
+    dsm5TrNotes: `DSM-5-TR Code: ${dsmCodeEn}. Verify full criterion checklist, specifiers, and comorbidity exclusions against the official manual.`,
+    icd11Notes: `ICD-11 Code: ${icd11CodeEn || d.icd11Code}. Note WHO dimensional severity and cross-cultural formulation guidance.`,
     references: [
       'American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders (DSM-5-TR), 2022.',
       'World Health Organization (WHO). ICD-11 Clinical Descriptions and Diagnostic Requirements, 2022.',
@@ -1305,7 +1359,7 @@ export function getLocalizedDisorder(d: Disorder, lang: AppLanguage): Disorder {
 }
 
 // ============================================================================
-// 3. PSYCHOTROPIC MEDICATIONS (99 MONOGRAPHS — CLEAN ENGLISH MONOGRAPHS)
+// 3. PSYCHOTROPIC MEDICATIONS (159 MONOGRAPHS — CLEAN ENGLISH MONOGRAPHS)
 // ============================================================================
 
 function normalizeClinicalUnitsToEn(raw: string): string {

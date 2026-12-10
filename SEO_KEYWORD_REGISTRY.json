@@ -19,34 +19,34 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 20,
     "conversationalQueryGroups": 18,
-    "entityKeywordEntries": 2441,
-    "internalSearchSynonymKeys": 33,
-    "totalCandidatesGenerated": 39798,
-    "uniqueMappedQueries": 28684,
-    "duplicatesRemoved": 7663,
+    "entityKeywordEntries": 2458,
+    "internalSearchSynonymKeys": 43,
+    "totalCandidatesGenerated": 39911,
+    "uniqueMappedQueries": 28766,
+    "duplicatesRemoved": 7687,
     "coverageByLanguage": {
-      "tr": 14110,
-      "enUsAndCanonical": 14574,
-      "enGbVariants": 589
+      "tr": 14142,
+      "enUsAndCanonical": 14624,
+      "enGbVariants": 590
     },
     "coverageByCategory": [
       {
         "category": "CLINICAL_DISORDER",
-        "entitiesTr": 120,
-        "entitiesEn": 120,
-        "uniqueQueries": 5807
+        "entitiesTr": 121,
+        "entitiesEn": 121,
+        "uniqueQueries": 5812
       },
       {
         "category": "MEDICATION_MONOGRAPH",
         "entitiesTr": 159,
         "entitiesEn": 159,
-        "uniqueQueries": 6330
+        "uniqueQueries": 6369
       },
       {
         "category": "PSYCHIATRY_AZ",
         "entitiesTr": 432,
-        "entitiesEn": 432,
-        "uniqueQueries": 10487
+        "entitiesEn": 433,
+        "uniqueQueries": 10490
       },
       {
         "category": "PSYCHOPATHOLOGY_MSE",
@@ -57,8 +57,8 @@
       {
         "category": "CLINICAL_SCALE_CALCULATOR",
         "entitiesTr": 47,
-        "entitiesEn": 47,
-        "uniqueQueries": 988
+        "entitiesEn": 48,
+        "uniqueQueries": 990
       },
       {
         "category": "DRUG_INTERACTION_COMPARISON",
@@ -93,32 +93,32 @@
       {
         "category": "EXPERIMENTAL_3D_LAB",
         "entitiesTr": 10,
-        "entitiesEn": 10,
-        "uniqueQueries": 82
+        "entitiesEn": 11,
+        "uniqueQueries": 84
       },
       {
         "category": "SPECIAL_POPULATION",
         "entitiesTr": 9,
-        "entitiesEn": 9,
-        "uniqueQueries": 148
+        "entitiesEn": 10,
+        "uniqueQueries": 150
       },
       {
         "category": "EMERGENCY_PSYCHIATRY",
-        "entitiesTr": 7,
-        "entitiesEn": 7,
-        "uniqueQueries": 100
+        "entitiesTr": 8,
+        "entitiesEn": 8,
+        "uniqueQueries": 104
       },
       {
         "category": "PATIENT_FAMILY_EDUCATION",
-        "entitiesTr": 32,
-        "entitiesEn": 32,
-        "uniqueQueries": 559
+        "entitiesTr": 33,
+        "entitiesEn": 34,
+        "uniqueQueries": 568
       },
       {
         "category": "ACADEMIC_RESOURCE",
-        "entitiesTr": 85,
-        "entitiesEn": 88,
-        "uniqueQueries": 960
+        "entitiesTr": 88,
+        "entitiesEn": 91,
+        "uniqueQueries": 980
       }
     ],
     "contentGapsCount": 305,
@@ -1208,7 +1208,7 @@
       "clinicalCautionTr": "Uzun süreli sosyal geri çekilme profesyonel değerlendirme ile aydınlatılabilir.",
       "clinicalCautionEn": "Persistent social withdrawal warrants thoughtful clinical evaluation.",
       "canonicalTr": "/bireysel/hastalik/sosyal-kaygi",
-      "canonicalEn": "/en/everyone/condition/social_anxiety"
+      "canonicalEn": "/en/everyone/condition/social-anxiety"
     },
     {
       "id": "conv-hallucinations-paranoia",
@@ -1289,7 +1289,7 @@
       "clinicalCautionTr": "Çevrimiçi kontrol listeleri tanı koymaz; gelişimsel öykü ile klinik değerlendirme gerekir.",
       "clinicalCautionEn": "Online checklists cannot diagnose ADHD; a structured developmental evaluation is required.",
       "canonicalTr": "/bireysel/belirtiler/dikkat-eksikligi",
-      "canonicalEn": "/en/everyone/symptoms/attention-deficit"
+      "canonicalEn": "/en/everyone/symptoms/inattention"
     },
     {
       "id": "conv-panic-heart",
@@ -1578,6 +1578,71 @@
         "overthinking",
         "asiri dusunme",
         "kafam susmuyor"
+      ],
+      "ketiapin": [
+        "ketiapin",
+        "quetiapine",
+        "seroquel",
+        "antipsikotik"
+      ],
+      "aripiprazol": [
+        "aripiprazol",
+        "aripiprazole",
+        "abilify",
+        "antipsikotik"
+      ],
+      "risperidon": [
+        "risperidon",
+        "risperidone",
+        "risperdal",
+        "antipsikotik"
+      ],
+      "lamotrijin": [
+        "lamotrijin",
+        "lamotrigine",
+        "lamictal",
+        "bipolar"
+      ],
+      "karxt": [
+        "karxt",
+        "xanomeline",
+        "ksanomelin",
+        "cobenfy",
+        "sizofreni"
+      ],
+      "zuranolon": [
+        "zuranolon",
+        "zuranolone",
+        "zurzuvae",
+        "postpartum"
+      ],
+      "esketamin": [
+        "esketamin",
+        "esketamine",
+        "spravato",
+        "ketamin",
+        "trd"
+      ],
+      "katatoni": [
+        "katatoni",
+        "catatonia",
+        "lorazepam",
+        "bfcrs",
+        "malign katatoni"
+      ],
+      "deliryum": [
+        "deliryum",
+        "delirium",
+        "akut konfuzyon",
+        "drsr98"
+      ],
+      "perinatal": [
+        "perinatal",
+        "gebelik",
+        "emzirme",
+        "postpartum",
+        "lactmed",
+        "epds"
       ]
     }
   },
@@ -4617,7 +4682,7 @@
         "Borderline Personality Disorder comorbidity",
         "Borderline Personality Disorder special populations",
         "301.83 (F60.3)",
-        "6D10 / Kişilik Güçlüğü",
+        "6D10 / Personality Difficulty",
         "Bipolar I / II Disorder differential diagnosis",
         "Complex PTSD differential diagnosis",
         "Histrionic, Narcissistic, and Antisocial Personality Disorders differential diagnosis"
@@ -4635,7 +4700,7 @@
       "relatedEntities": [
         "Personality Disorders",
         "301.83 (F60.3)",
-        "6D10 / Kişilik Güçlüğü"
+        "6D10 / Personality Difficulty"
       ]
     },
     {
@@ -6225,7 +6290,7 @@
         "Brief Psychotic Disorder comorbidity",
         "Brief Psychotic Disorder special populations",
         "298.8 (F23)",
-        "6A23 (Akut ve Geçici Psikotik Bozukluk)",
+        "6A23 (Acute and Transient Psychotic Disorder)",
         "Related conditions within Psychotic Spectrum differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -6243,7 +6308,7 @@
       "relatedEntities": [
         "Psychotic Spectrum",
         "298.8 (F23)",
-        "6A23 (Akut ve Geçici Psikotik Bozukluk)"
+        "6A23 (Acute and Transient Psychotic Disorder)"
       ]
     },
     {
@@ -6324,7 +6389,7 @@
         "Schizophreniform Disorder comorbidity",
         "Schizophreniform Disorder special populations",
         "295.40 (F20.81)",
-        "6A20 (Şizofreni spektrumu içinde süreye göre ayrışır)",
+        "6A20 (Differentiated within Schizophrenia Spectrum by duration)",
         "Related conditions within Psychotic Spectrum differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -6342,7 +6407,7 @@
       "relatedEntities": [
         "Psychotic Spectrum",
         "295.40 (F20.81)",
-        "6A20 (Şizofreni spektrumu içinde süreye göre ayrışır)"
+        "6A20 (Differentiated within Schizophrenia Spectrum by duration)"
       ]
     },
     {
@@ -7213,7 +7278,7 @@
         "Acute Stress Disorder comorbidity",
         "Acute Stress Disorder special populations",
         "308.3 (F43.0)",
-        "QE84 (Akut Stres Tepkisi — hastalık değil faktör olarak sınıflanır)",
+        "QE84 (Acute Stress Reaction — classified as a factor rather than a disorder)",
         "Related conditions within Trauma & Stressor differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -7232,7 +7297,7 @@
       "relatedEntities": [
         "Trauma & Stressor",
         "308.3 (F43.0)",
-        "QE84 (Akut Stres Tepkisi — hastalık değil faktör olarak sınıflanır)"
+        "QE84 (Acute Stress Reaction — classified as a factor rather than a disorder)"
       ]
     },
     {
@@ -7310,7 +7375,7 @@
         "Complex PTSD prognosis",
         "Complex PTSD comorbidity",
         "Complex PTSD special populations",
-        "DSM-5-TR’de bağımsız kod yoktur (TSSB altında ele alınır)",
+        "No standalone DSM-5-TR code (coded under PTSD)",
         "6B41",
         "Related conditions within Trauma & Stressor differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
@@ -7329,7 +7394,7 @@
       ],
       "relatedEntities": [
         "Trauma & Stressor",
-        "DSM-5-TR’de bağımsız kod yoktur (TSSB altında ele alınır)",
+        "No standalone DSM-5-TR code (coded under PTSD)",
         "6B41"
       ]
     },
@@ -7705,7 +7770,7 @@
         "Dissociative Amnesia prognosis",
         "Dissociative Amnesia comorbidity",
         "Dissociative Amnesia special populations",
-        "300.12 (F44.0) / Füg: 300.13 (F44.1)",
+        "300.12 (F44.0) / Fugue: 300.13 (F44.1)",
         "6B61",
         "Related conditions within Dissociative Disorders differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
@@ -7723,7 +7788,7 @@
       ],
       "relatedEntities": [
         "Dissociative Disorders",
-        "300.12 (F44.0) / Füg: 300.13 (F44.1)",
+        "300.12 (F44.0) / Fugue: 300.13 (F44.1)",
         "6B61"
       ]
     },
@@ -7935,7 +8000,7 @@
         "Narcissistic Personality Disorder comorbidity",
         "Narcissistic Personality Disorder special populations",
         "301.81 (F60.81)",
-        "6D10 (Kişilik Bozukluğu — dissocial/anankastic/narcissistic trait specifiers)",
+        "6D10 (Personality Disorder — dissocial/anankastic/narcissistic trait specifiers)",
         "Related conditions within Personality Disorders differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -7954,7 +8019,7 @@
       "relatedEntities": [
         "Personality Disorders",
         "301.81 (F60.81)",
-        "6D10 (Kişilik Bozukluğu — dissocial/anankastic/narcissistic trait specifiers)"
+        "6D10 (Personality Disorder — dissocial/anankastic/narcissistic trait specifiers)"
       ]
     },
     {
@@ -8227,7 +8292,7 @@
         "Schizotypal Personality Disorder comorbidity",
         "Schizotypal Personality Disorder special populations",
         "301.22 (F21)",
-        "6A22 (ICD-11’de Şizofreni Spektrumu altında!)",
+        "6A22 (Under Schizophrenia Spectrum in ICD-11)",
         "Related conditions within Personality Disorders differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -8245,7 +8310,7 @@
       "relatedEntities": [
         "Personality Disorders",
         "301.22 (F21)",
-        "6A22 (ICD-11’de Şizofreni Spektrumu altında!)"
+        "6A22 (Under Schizophrenia Spectrum in ICD-11)"
       ]
     },
     {
@@ -8911,7 +8976,7 @@
         "Pica prognosis",
         "Pica comorbidity",
         "Pica special populations",
-        "307.52 (F98.3 çocuk / F50.8 diğer)",
+        "307.52 (F98.3 child / F50.8 other)",
         "6B84",
         "Related conditions within Feeding & Eating Disorders differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
@@ -8929,7 +8994,7 @@
       ],
       "relatedEntities": [
         "Feeding & Eating Disorders",
-        "307.52 (F98.3 çocuk / F50.8 diğer)",
+        "307.52 (F98.3 child / F50.8 other)",
         "6B84"
       ]
     },
@@ -9109,7 +9174,7 @@
         "Illness Anxiety Disorder comorbidity",
         "Illness Anxiety Disorder special populations",
         "300.7 (F45.21)",
-        "6B23 (ICD-11’de OKB ve İlişkili Bozukluklar altında!)",
+        "6B23 (Under OCD & Related Disorders in ICD-11)",
         "Related conditions within Somatic Symptom differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -9128,7 +9193,7 @@
       "relatedEntities": [
         "Somatic Symptom",
         "300.7 (F45.21)",
-        "6B23 (ICD-11’de OKB ve İlişkili Bozukluklar altında!)"
+        "6B23 (Under OCD & Related Disorders in ICD-11)"
       ]
     },
     {
@@ -9211,7 +9276,7 @@
         "Functional Neurological Symptom Disorder comorbidity",
         "Functional Neurological Symptom Disorder special populations",
         "300.11 (F44.4–F44.7)",
-        "6B60 (Dissosiyatif Nörolojik Belirti Bozukluğu)",
+        "6B60 (Dissociative Neurological Symptom Disorder)",
         "Related conditions within Somatic Symptom differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -9230,7 +9295,7 @@
       "relatedEntities": [
         "Somatic Symptom",
         "300.11 (F44.4–F44.7)",
-        "6B60 (Dissosiyatif Nörolojik Belirti Bozukluğu)"
+        "6B60 (Dissociative Neurological Symptom Disorder)"
       ]
     },
     {
@@ -10582,7 +10647,7 @@
         "Tourette’s Disorder & Tic Disorders comorbidity",
         "Tourette’s Disorder & Tic Disorders special populations",
         "307.23 (F95.2) / 307.22 (F95.1)",
-        "8A05.00 (ICD-11 Hareket Bozuklukları altında)",
+        "8A05.00 (Under ICD-11 Movement Disorders)",
         "Related conditions within Neurodevelopmental differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -10600,7 +10665,7 @@
       "relatedEntities": [
         "Neurodevelopmental",
         "307.23 (F95.2) / 307.22 (F95.1)",
-        "8A05.00 (ICD-11 Hareket Bozuklukları altında)"
+        "8A05.00 (Under ICD-11 Movement Disorders)"
       ]
     },
     {
@@ -10679,7 +10744,7 @@
         "Hypersomnolence Disorder comorbidity",
         "Hypersomnolence Disorder special populations",
         "307.44 (F51.11)",
-        "7A21 (İdiyopatik Hipersomni)",
+        "7A21 (Idiopathic Hypersomnia)",
         "Related conditions within Sleep-Wake Disorders differential diagnosis",
         "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
         "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
@@ -10697,7 +10762,7 @@
       "relatedEntities": [
         "Sleep-Wake Disorders",
         "307.44 (F51.11)",
-        "7A21 (İdiyopatik Hipersomni)"
+        "7A21 (Idiopathic Hypersomnia)"
       ]
     },
     {
@@ -11072,8 +11137,8 @@
         "Postpartum Psychosis prognosis",
         "Postpartum Psychosis comorbidity",
         "Postpartum Psychosis special populations",
-        "Bağımsız DSM-5-TR tanısı değildir (Bipolar I/Kısa Psikotik Bozukluk + \"Peripartum Başlangıç\" belirteci)",
-        "6E21 (Gebelik, Doğum veya Lohusalıkla İlişkili Psikotik Özellikli Ruhsal Bozukluk)",
+        "Not a standalone DSM-5-TR code (Bipolar I / Brief Psychotic Disorder with peripartum onset)",
+        "6E21 (Peripartum Mental Disorder with Psychotic Symptoms)",
         "Eclampsia / Cerebral Venous Thrombosis / Sepsis Delirium differential diagnosis",
         "Postpartum Thyroid Storm / Autoimmune Encephalitis differential diagnosis",
         "Unipolar Postpartum Depression with Ego-Dystonic OCD Intrusions differential diagnosis"
@@ -11091,8 +11156,8 @@
       ],
       "relatedEntities": [
         "Special Clinical Syndromes",
-        "Bağımsız DSM-5-TR tanısı değildir (Bipolar I/Kısa Psikotik Bozukluk + \"Peripartum Başlangıç\" belirteci)",
-        "6E21 (Gebelik, Doğum veya Lohusalıkla İlişkili Psikotik Özellikli Ruhsal Bozukluk)"
+        "Not a standalone DSM-5-TR code (Bipolar I / Brief Psychotic Disorder with peripartum onset)",
+        "6E21 (Peripartum Mental Disorder with Psychotic Symptoms)"
       ]
     },
     {
@@ -11171,8 +11236,8 @@
         "Catatonia prognosis",
         "Catatonia comorbidity",
         "Catatonia special populations",
-        "293.89 (F06.1 — başka bozukluğa eşlik eden belirteç / genel tıbbi durum)",
-        "6A40 (Katatoni — ICD-11’de bağımsız sendrom grubu olarak yükselmiştir)",
+        "293.89 (F06.1 — specifier or due to general medical condition)",
+        "6A40 (Catatonia — standalone syndrome group in ICD-11)",
         "Neuroleptic Malignant Syndrome differential diagnosis",
         "Anti-NMDAR Autoimmune Encephalitis differential diagnosis",
         "Serotonin Syndrome, Nonconvulsive Status Epilepticus, Locked-in Syndrome differential diagnosis"
@@ -11190,8 +11255,8 @@
       ],
       "relatedEntities": [
         "Special Clinical Syndromes",
-        "293.89 (F06.1 — başka bozukluğa eşlik eden belirteç / genel tıbbi durum)",
-        "6A40 (Katatoni — ICD-11’de bağımsız sendrom grubu olarak yükselmiştir)"
+        "293.89 (F06.1 — specifier or due to general medical condition)",
+        "6A40 (Catatonia — standalone syndrome group in ICD-11)"
       ]
     },
     {
@@ -11270,8 +11335,8 @@
         "Perinatal Depression prognosis",
         "Perinatal Depression comorbidity",
         "Perinatal Depression special populations",
-        "296.xx (F32/F33 + \"Peripartum Başlangıç\" belirteci)",
-        "6E20 (Doğumla İlişkili Psikozsuz Ruhsal ve Davranışsal Bozukluklar)",
+        "296.xx (F32/F33 with peripartum onset specifier)",
+        "6E20 (Peripartum Mental/Behavioural Disorder without Psychotic Symptoms)",
         "Postpartum Blues differential diagnosis",
         "Postpartum Psychosis differential diagnosis",
         "Postpartum Thyroiditis, Severe Anemia, Bipolar I/II Depression differential diagnosis"
@@ -11286,12 +11351,13 @@
       "regionalVariants": [
         "perinatal depression causes and aetiology",
         "perinatal depression talking therapies",
+        "6e20 (peripartum mental/behavioral disorder without psychotic symptoms)",
         "postpartum thyroiditis, severe anaemia, bipolar i/ii depression differential diagnosis"
       ],
       "relatedEntities": [
         "Special Clinical Syndromes",
-        "296.xx (F32/F33 + \"Peripartum Başlangıç\" belirteci)",
-        "6E20 (Doğumla İlişkili Psikozsuz Ruhsal ve Davranışsal Bozukluklar)"
+        "296.xx (F32/F33 with peripartum onset specifier)",
+        "6E20 (Peripartum Mental/Behavioural Disorder without Psychotic Symptoms)"
       ]
     },
     {
@@ -11869,7 +11935,7 @@
         "Disruptive Mood Dysregulation Disorder comorbidity",
         "Disruptive Mood Dysregulation Disorder special populations",
         "296.99 (F34.81)",
-        "6C90.0 (ICD-11 ODD kronik irritabilite belirleyicisi; ayrı DMDD kodu yok)",
+        "6C90.0 (ICD-11 ODD with chronic irritability; no separate DMDD code)",
         "Pediatric Bipolar Disorder differential diagnosis",
         "Oppositional Defiant Disorder & Intermittent Explosive Disorder differential diagnosis"
       ],
@@ -11887,7 +11953,7 @@
       "relatedEntities": [
         "Mood Disorders",
         "296.99 (F34.81)",
-        "6C90.0 (ICD-11 ODD kronik irritabilite belirleyicisi; ayrı DMDD kodu yok)"
+        "6C90.0 (ICD-11 ODD with chronic irritability; no separate DMDD code)"
       ]
     },
     {
@@ -13145,8 +13211,8 @@
         "Gaming Disorder/ IGD prognosis",
         "Gaming Disorder/ IGD comorbidity",
         "Gaming Disorder/ IGD special populations",
-        "DSM-5-TR Bölüm III (İleri Araştırma Durumu: IGD)",
-        "6C51 (Çevrimiçi 6C51.0 / Çevrimdışı 6C51.1)",
+        "DSM-5-TR Section III (Condition for Further Study: IGD)",
+        "6C51 (Predominantly online 6C51.0 / offline 6C51.1)",
         "Major Depressive Disorder / Social Anxiety Disorder differential diagnosis",
         "ADHD differential diagnosis"
       ],
@@ -13162,8 +13228,8 @@
       ],
       "relatedEntities": [
         "Addiction & Toxicology",
-        "DSM-5-TR Bölüm III (İleri Araştırma Durumu: IGD)",
-        "6C51 (Çevrimiçi 6C51.0 / Çevrimdışı 6C51.1)"
+        "DSM-5-TR Section III (Condition for Further Study: IGD)",
+        "6C51 (Predominantly online 6C51.0 / offline 6C51.1)"
       ]
     },
     {
@@ -14336,7 +14402,7 @@
         "Non-REM Sleep Arousal Disorders prognosis",
         "Non-REM Sleep Arousal Disorders comorbidity",
         "Non-REM Sleep Arousal Disorders special populations",
-        "307.46 (F51.3 Uyurgezerlik | F51.4 Uyku Terörü)",
+        "307.46 (F51.3 Sleepwalking | F51.4 Sleep Terrors)",
         "7B00",
         "Nightmare Disorder differential diagnosis",
         "Zolpidem/Zopiclone-Induced Complex Sleep Behaviors differential diagnosis"
@@ -14354,7 +14420,7 @@
       ],
       "relatedEntities": [
         "Sleep-Wake Disorders",
-        "307.46 (F51.3 Uyurgezerlik | F51.4 Uyku Terörü)",
+        "307.46 (F51.3 Sleepwalking | F51.4 Sleep Terrors)",
         "7B00"
       ]
     },
@@ -14923,7 +14989,7 @@
         "Anti-NMDA Receptor Encephalitis & Autoimmune Psychosis prognosis",
         "Anti-NMDA Receptor Encephalitis & Autoimmune Psychosis comorbidity",
         "Anti-NMDA Receptor Encephalitis & Autoimmune Psychosis special populations",
-        "293.81 / 293.89 (F06.2 / F06.1 — Tıbbi Duruma Bağlı Psikoz/Katatoni)",
+        "293.81 / 293.89 (F06.2 / F06.1 — Psychosis/Catatonia Due to Medical Condition)",
         "8E4A.0 / 6E61",
         "First-Episode Schizophrenia / Acute Mania differential diagnosis",
         "Neuroleptic Malignant Syndrome differential diagnosis"
@@ -14939,7 +15005,7 @@
       ],
       "relatedEntities": [
         "Special Clinical Syndromes",
-        "293.81 / 293.89 (F06.2 / F06.1 — Tıbbi Duruma Bağlı Psikoz/Katatoni)",
+        "293.81 / 293.89 (F06.2 / F06.1 — Psychosis/Catatonia Due to Medical Condition)",
         "8E4A.0 / 6E61"
       ]
     },
@@ -15117,8 +15183,8 @@
         "PANS / PANDAS prognosis",
         "PANS / PANDAS comorbidity",
         "PANS / PANDAS special populations",
-        "DSM-5-TR Resmi Bağımsız Tanı Kodu Yok (Araştırma Kriterleri / Tıbbi Duruma Bağlı OKB)",
-        "8E4A / Post-enfeksiyöz İmmün Hipotez",
+        "No standalone DSM-5-TR code (Research Criteria / Secondary OCD)",
+        "8E4A / Post-infectious Immune Hypothesis",
         "Sydenham Chorea / Acute Rheumatic Fever differential diagnosis",
         "Classic Pediatric OCD, ARFID, Tourette Disorder, Autoimmune Encephalitis differential diagnosis"
       ],
@@ -15135,8 +15201,8 @@
       ],
       "relatedEntities": [
         "Special Clinical Syndromes",
-        "DSM-5-TR Resmi Bağımsız Tanı Kodu Yok (Araştırma Kriterleri / Tıbbi Duruma Bağlı OKB)",
-        "8E4A / Post-enfeksiyöz İmmün Hipotez"
+        "No standalone DSM-5-TR code (Research Criteria / Secondary OCD)",
+        "8E4A / Post-infectious Immune Hypothesis"
       ]
     },
     {
@@ -15218,7 +15284,7 @@
         "Sexual Dysfunctions comorbidity",
         "Sexual Dysfunctions special populations",
         "F52.x (302.71–302.76)",
-        "HA00–HA20 (ICD-11 Bölüm 17 Cinsel Sağlık)",
+        "HA00–HA20 (ICD-11 Chapter 17 Sexual Health)",
         "Psychotropic-Induced Sexual Dysfunction differential diagnosis",
         "Atherosclerotic / Diabetic Erectile Dysfunction differential diagnosis"
       ],
@@ -15238,7 +15304,7 @@
       "relatedEntities": [
         "Sexual Health & Perinatal",
         "F52.x (302.71–302.76)",
-        "HA00–HA20 (ICD-11 Bölüm 17 Cinsel Sağlık)"
+        "HA00–HA20 (ICD-11 Chapter 17 Sexual Health)"
       ]
     },
     {
@@ -15418,8 +15484,8 @@
         "Gender Dysphoria/ Gender Incongruence prognosis",
         "Gender Dysphoria/ Gender Incongruence comorbidity",
         "Gender Dysphoria/ Gender Incongruence special populations",
-        "302.85 (F64.0 Ergen/Erişkin) | 302.6 (F64.2 Çocuk)",
-        "HA60 (Ergen/Erişkin HA60 | Çocukluk HA61 — ICD-11 Bölüm 17)",
+        "302.85 (F64.0 Adolescent/Adult) | 302.6 (F64.2 Childhood)",
+        "HA60 (Adolescent/Adult HA60 | Childhood HA61 — ICD-11 Ch. 17)",
         "Gender non-conforming behavior without identity incongruence differential diagnosis",
         "Body Dysmorphic Disorder differential diagnosis"
       ],
@@ -15438,8 +15504,8 @@
       ],
       "relatedEntities": [
         "Sexual Health & Perinatal",
-        "302.85 (F64.0 Ergen/Erişkin) | 302.6 (F64.2 Çocuk)",
-        "HA60 (Ergen/Erişkin HA60 | Çocukluk HA61 — ICD-11 Bölüm 17)"
+        "302.85 (F64.0 Adolescent/Adult) | 302.6 (F64.2 Childhood)",
+        "HA60 (Adolescent/Adult HA60 | Childhood HA61 — ICD-11 Ch. 17)"
       ]
     },
     {
@@ -15518,8 +15584,8 @@
         "Peripartum Anxiety & Perinatal OCD prognosis",
         "Peripartum Anxiety & Perinatal OCD comorbidity",
         "Peripartum Anxiety & Perinatal OCD special populations",
-        "300.02 / 300.3 (F41.x / F42.x — Peripartum Bağlam)",
-        "6E20 (ICD-11 Gebelik/Lohusalık İlişkili Ruhsal Bozukluk, Psikozsuz)",
+        "300.02 / 300.3 (F41.x / F42.x — Peripartum Context)",
+        "6E20 (ICD-11 Peripartum Mental Disorder without Psychotic Symptoms)",
         "Postpartum Psychosis differential diagnosis",
         "Postpartum Thyroiditis differential diagnosis"
       ],
@@ -15535,8 +15601,8 @@
       ],
       "relatedEntities": [
         "Sexual Health & Perinatal",
-        "300.02 / 300.3 (F41.x / F42.x — Peripartum Bağlam)",
-        "6E20 (ICD-11 Gebelik/Lohusalık İlişkili Ruhsal Bozukluk, Psikozsuz)"
+        "300.02 / 300.3 (F41.x / F42.x — Peripartum Context)",
+        "6E20 (ICD-11 Peripartum Mental Disorder without Psychotic Symptoms)"
       ]
     },
     {
@@ -15616,8 +15682,8 @@
         "Psychotropic-Induced Sexual Dysfunction & Hyperprolactinemia prognosis",
         "Psychotropic-Induced Sexual Dysfunction & Hyperprolactinemia comorbidity",
         "Psychotropic-Induced Sexual Dysfunction & Hyperprolactinemia special populations",
-        "302.7x / İlaç Yan Etkisi (F52.x / T50.905 / E22.1)",
-        "HA00–HA02 (Madde/İlaç İlişkili) + 5A60.2",
+        "302.7x / Medication-Induced (F52.x / T50.905 / E22.1)",
+        "HA00–HA02 (Substance/Medication-Induced) + 5A60.2",
         "Pituitary Prolactinoma / Stalk Effect differential diagnosis",
         "Pregnancy, Primary Hypothyroidism, Chronic Kidney Disease differential diagnosis"
       ],
@@ -15632,8 +15698,8 @@
       ],
       "relatedEntities": [
         "Sexual Health & Perinatal",
-        "302.7x / İlaç Yan Etkisi (F52.x / T50.905 / E22.1)",
-        "HA00–HA02 (Madde/İlaç İlişkili) + 5A60.2"
+        "302.7x / Medication-Induced (F52.x / T50.905 / E22.1)",
+        "HA00–HA02 (Substance/Medication-Induced) + 5A60.2"
       ]
     },
     {
@@ -15825,7 +15891,7 @@
         "Escitalopram comparison",
         "Escitalopram CYP2C19",
         "Escitalopram CYP3A4",
-        "Escitalopram CYP2D6 (zayıf inhibitör)",
+        "Escitalopram Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Escitalopram sleep effects sedation insomnia",
         "Escitalopram sexual side effects",
         "Escitalopram pregnancy safety",
@@ -15930,7 +15996,7 @@
         "Fluoxetine monitoring requirements",
         "Fluoxetine contraindications warnings",
         "Fluoxetine comparison",
-        "Fluoxetine CYP2D6 (Güçlü inhibitör)",
+        "Fluoxetine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Fluoxetine CYP2C19",
         "Fluoxetine CYP2C9",
         "Fluoxetine CYP3A4",
@@ -16036,7 +16102,7 @@
         "Venlafaxine monitoring requirements",
         "Venlafaxine contraindications warnings",
         "Venlafaxine comparison",
-        "Venlafaxine CYP2D6 (O-desmetilvenlafaksine dönüşüm)",
+        "Venlafaxine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Venlafaxine CYP3A4",
         "Venlafaxine sleep effects sedation insomnia",
         "Venlafaxine sexual side effects",
@@ -16139,7 +16205,7 @@
         "Duloxetine contraindications warnings",
         "Duloxetine comparison",
         "Duloxetine CYP1A2",
-        "Duloxetine CYP2D6 (Orta düzey inhibitör)",
+        "Duloxetine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Duloxetine sleep effects sedation insomnia",
         "Duloxetine sexual side effects",
         "Duloxetine pregnancy safety",
@@ -16236,8 +16302,8 @@
         "Bupropion monitoring requirements",
         "Bupropion contraindications warnings",
         "Bupropion comparison",
-        "Bupropion CYP2B6 (ana yol)",
-        "Bupropion CYP2D6 (Güçlü inhibitör!)",
+        "Bupropion CYP2B6 (Primary yol)",
+        "Bupropion Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Bupropion weight gain",
         "Bupropion metabolic effects",
         "Bupropion sleep effects sedation insomnia",
@@ -16432,7 +16498,7 @@
         "Zyprexa",
         "Rexapin",
         "Ozaprin",
-        "Zypadhera (Depo)",
+        "Zypadhera",
         "Olanzapine indications",
         "Olanzapine adverse effects side effects",
         "Olanzapine mechanism of action",
@@ -16442,10 +16508,9 @@
         "Olanzapine monitoring requirements",
         "Olanzapine contraindications warnings",
         "Olanzapine comparison",
-        "Olanzapine UGT1A4 (ana yol)",
-        "Olanzapine CYP1A2 (Sigara dumanı PAHs ile indüklenir!)",
+        "Olanzapine UGT1A4 (Primary yol)",
+        "Olanzapine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Olanzapine FMO3",
-        "Olanzapine CYP2D6 (minör)",
         "Olanzapine weight gain",
         "Olanzapine metabolic effects",
         "Olanzapine sleep effects sedation insomnia",
@@ -16645,7 +16710,7 @@
         "Risperidone monitoring requirements",
         "Risperidone contraindications warnings",
         "Risperidone comparison",
-        "Risperidone CYP2D6 (Paliperidona dönüşür)",
+        "Risperidone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Risperidone CYP3A4",
         "Risperidone weight gain",
         "Risperidone metabolic effects",
@@ -16748,7 +16813,7 @@
         "Aripiprazole monitoring requirements",
         "Aripiprazole contraindications warnings",
         "Aripiprazole comparison",
-        "Aripiprazole CYP2D6 (Yavaş metabolize edicide yarı doz!)",
+        "Aripiprazole Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Aripiprazole CYP3A4",
         "Aripiprazole weight gain",
         "Aripiprazole metabolic effects",
@@ -16845,7 +16910,7 @@
         "Clozapine monitoring requirements",
         "Clozapine contraindications warnings",
         "Clozapine comparison",
-        "Clozapine CYP1A2 (ana yol; sigara indükler)",
+        "Clozapine CYP1A2 (primary; induced by tobacco smoke, strongly inhibited by fluvoxamine/ciprofloxacin)",
         "Clozapine CYP2D6",
         "Clozapine CYP3A4",
         "Clozapine CYP2C19",
@@ -16940,7 +17005,7 @@
         "Lithium Carbonate monitoring requirements",
         "Lithium Carbonate contraindications warnings",
         "Lithium Carbonate comparison",
-        "Lithium Carbonate Karaciğerde metabolize edilmez; böbreklerden değişmeden atılır.",
+        "Lithium Carbonate Not hepatically metabolized; excreted unchanged renally (proximal tubule reabsorption tracks sodium).",
         "Lithium Carbonate weight gain",
         "Lithium Carbonate metabolic effects",
         "Lithium Carbonate pregnancy safety",
@@ -17038,10 +17103,9 @@
         "Sodium Valproate / Divalproex monitoring requirements",
         "Sodium Valproate / Divalproex contraindications warnings",
         "Sodium Valproate / Divalproex comparison",
-        "Sodium Valproate / Divalproex Hepatik glukuronidasyon (UGT)",
-        "Sodium Valproate / Divalproex Mitokondriyal beta-oksidasyon",
-        "Sodium Valproate / Divalproex CYP2C9 (zayıf/orta)",
-        "Sodium Valproate / Divalproex Lamotrijin glukuronidasyonunu güçlü inhibe eder!",
+        "Sodium Valproate / Divalproex Hepatic glucuronidation (UGT)",
+        "Sodium Valproate / Divalproex Mitochondrial beta-oxidation",
+        "Sodium Valproate / Divalproex Strongly inhibits lamotrigine glucuronidation (doubles lamotrigine t½!)",
         "Sodium Valproate / Divalproex weight gain",
         "Sodium Valproate / Divalproex metabolic effects",
         "Sodium Valproate / Divalproex sleep effects sedation insomnia",
@@ -17135,7 +17199,7 @@
         "Lamotrigine monitoring requirements",
         "Lamotrigine contraindications warnings",
         "Lamotrigine comparison",
-        "Lamotrigine Hepatik glukuronidasyon (UGT1A4)",
+        "Lamotrigine Hepatik Glucuronidation (UGT1A4)",
         "Lamotrigine sleep effects sedation insomnia",
         "Lamotrigine pregnancy safety",
         "Lamotrigine breastfeeding LactMed"
@@ -17229,7 +17293,7 @@
         "Haloperidol comparison",
         "Haloperidol CYP3A4",
         "Haloperidol CYP2D6",
-        "Haloperidol Karbonil redüktaz / UGT",
+        "Haloperidol Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Haloperidol pregnancy safety",
         "Haloperidol breastfeeding LactMed"
       ],
@@ -17407,7 +17471,7 @@
       "secondaryKeywords": [
         "Methylphenidate",
         "DEHB İlacı",
-        "Concerta (OROS)",
+        "Concerta",
         "Ritalin",
         "Medikinet",
         "Consup",
@@ -17420,7 +17484,7 @@
         "Methylphenidate monitoring requirements",
         "Methylphenidate contraindications warnings",
         "Methylphenidate comparison",
-        "Methylphenidate Karboksilesteraz 1 (CES1A1) ile ritalinik aside hidroliz (CYP450 aracılığı minimaldir)",
+        "Methylphenidate Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Methylphenidate weight gain",
         "Methylphenidate metabolic effects",
         "Methylphenidate sleep effects sedation insomnia",
@@ -17520,7 +17584,7 @@
         "Paroxetine monitoring requirements",
         "Paroxetine contraindications warnings",
         "Paroxetine comparison",
-        "Paroxetine CYP2D6 (Substrat ve çok güçlü inhibitör!)",
+        "Paroxetine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Paroxetine weight gain",
         "Paroxetine metabolic effects",
         "Paroxetine sleep effects sedation insomnia",
@@ -17616,9 +17680,7 @@
         "Fluvoxamine monitoring requirements",
         "Fluvoxamine contraindications warnings",
         "Fluvoxamine comparison",
-        "Fluvoxamine CYP1A2 (Çok güçlü inhibitör!)",
-        "Fluvoxamine CYP2C19 (Güçlü inhibitör)",
-        "Fluvoxamine CYP2C9 / CYP3A4 (Orta inhibitör)",
+        "Fluvoxamine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Fluvoxamine CYP2D6",
         "Fluvoxamine sleep effects sedation insomnia",
         "Fluvoxamine sexual side effects",
@@ -17718,7 +17780,7 @@
         "Citalopram comparison",
         "Citalopram CYP2C19",
         "Citalopram CYP3A4",
-        "Citalopram CYP2D6 (zayıf inhibitör)",
+        "Citalopram Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Citalopram sleep effects sedation insomnia",
         "Citalopram sexual side effects",
         "Citalopram pregnancy safety",
@@ -17810,8 +17872,7 @@
         "Desvenlafaxine monitoring requirements",
         "Desvenlafaxine contraindications warnings",
         "Desvenlafaxine comparison",
-        "Desvenlafaxine UGT glukuronidasyonu ve böbrekten değişmeden atılım (~%45); CYP3A4 (minör)",
-        "Desvenlafaxine CYP2D6'dan bağımsızdır!",
+        "Desvenlafaxine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Desvenlafaxine sleep effects sedation insomnia",
         "Desvenlafaxine sexual side effects",
         "Desvenlafaxine pregnancy safety",
@@ -17902,8 +17963,7 @@
         "Milnacipran monitoring requirements",
         "Milnacipran contraindications warnings",
         "Milnacipran comparison",
-        "Milnacipran Karbamoyl glukuronidasyon (%20-30); çoğunlukla böbrekten değişmeden atılır (%50-60)",
-        "Milnacipran Minimal CYP450 etkileşimi",
+        "Milnacipran Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Milnacipran sexual side effects",
         "Milnacipran pregnancy safety",
         "Milnacipran breastfeeding LactMed",
@@ -17993,7 +18053,7 @@
         "Vortioxetine monitoring requirements",
         "Vortioxetine contraindications warnings",
         "Vortioxetine comparison",
-        "Vortioxetine CYP2D6 (ana yol)",
+        "Vortioxetine CYP2D6 (Primary yol)",
         "Vortioxetine CYP3A4 / CYP2C9 / CYP2C19",
         "Vortioxetine sexual side effects",
         "Vortioxetine pregnancy safety",
@@ -18081,7 +18141,7 @@
         "Trazodone monitoring requirements",
         "Trazodone contraindications warnings",
         "Trazodone comparison",
-        "Trazodone CYP3A4 (aktif metabolit mCPP oluşumu; mCPP CYP2D6 ile yıkılır)",
+        "Trazodone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Trazodone sleep effects sedation insomnia",
         "Trazodone sexual side effects",
         "Trazodone pregnancy safety",
@@ -18264,8 +18324,7 @@
         "Moclobemide monitoring requirements",
         "Moclobemide contraindications warnings",
         "Moclobemide comparison",
-        "Moclobemide CYP2C19 (substrat ve orta inhibitör)",
-        "Moclobemide CYP2D6 / CYP1A2 (zayıf inhibitör)",
+        "Moclobemide Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Moclobemide sleep effects sedation insomnia",
         "Moclobemide sexual side effects",
         "Moclobemide pregnancy safety",
@@ -18352,7 +18411,7 @@
         "Tianeptine monitoring requirements",
         "Tianeptine contraindications warnings",
         "Tianeptine comparison",
-        "Tianeptine Beta-oksidasyon ve N-demetilasyon (CYP450 bağımlılığı minimaldir)",
+        "Tianeptine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Tianeptine sleep effects sedation insomnia",
         "Tianeptine sexual side effects",
         "Tianeptine pregnancy safety",
@@ -18535,7 +18594,7 @@
         "Amitriptyline monitoring requirements",
         "Amitriptyline contraindications warnings",
         "Amitriptyline comparison",
-        "Amitriptyline CYP2C19 (nortriptiline dönüşüm)",
+        "Amitriptyline Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Amitriptyline CYP2D6 (hidroksilasyon)",
         "Amitriptyline CYP3A4",
         "Amitriptyline weight gain",
@@ -18814,7 +18873,7 @@
       "secondaryKeywords": [
         "Opipramol",
         "Trisiklik Antidepresan (TSA)",
-        "İnsidon",
+        "Insidon",
         "Deprenil",
         "Opipramol indications",
         "Opipramol adverse effects side effects",
@@ -18919,7 +18978,7 @@
         "Paliperidone monitoring requirements",
         "Paliperidone contraindications warnings",
         "Paliperidone comparison",
-        "Paliperidone Minimal hepatik metabolizma (%59 böbrekten değişmeden atılır); CYP2D6/3A4 minör",
+        "Paliperidone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Paliperidone weight gain",
         "Paliperidone metabolic effects",
         "Paliperidone pregnancy safety",
@@ -19005,7 +19064,7 @@
         "Amisulpride monitoring requirements",
         "Amisulpride contraindications warnings",
         "Amisulpride comparison",
-        "Amisulpride Karaciğerde minimal metabolize olur; büyük oranda böbreklerden değişmeden atılır.",
+        "Amisulpride Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Amisulpride sleep effects sedation insomnia",
         "Amisulpride pregnancy safety",
         "Amisulpride breastfeeding LactMed"
@@ -19085,7 +19144,7 @@
         "Sulpiride",
         "Atipik Antipsikotik (2./3. Kuşak)",
         "Dogmatil",
-        "Sülpir",
+        "Sulpir",
         "Merese",
         "Sulpiride indications",
         "Sulpiride adverse effects side effects",
@@ -19096,7 +19155,7 @@
         "Sulpiride monitoring requirements",
         "Sulpiride contraindications warnings",
         "Sulpiride comparison",
-        "Sulpiride Karaciğerde minimal metabolize olur; temel olarak böbreklerden değişmeden atılır.",
+        "Sulpiride Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Sulpiride weight gain",
         "Sulpiride metabolic effects",
         "Sulpiride sleep effects sedation insomnia",
@@ -19373,7 +19432,7 @@
         "Lurasidone monitoring requirements",
         "Lurasidone contraindications warnings",
         "Lurasidone comparison",
-        "Lurasidone CYP3A4 (ana yol; güçlü inhibitör ve indükleyicilerle KONTRENDİKE!)",
+        "Lurasidone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Lurasidone weight gain",
         "Lurasidone metabolic effects",
         "Lurasidone sleep effects sedation insomnia",
@@ -19465,8 +19524,8 @@
         "Cariprazine monitoring requirements",
         "Cariprazine contraindications warnings",
         "Cariprazine comparison",
-        "Cariprazine CYP3A4 (ana yol)",
-        "Cariprazine CYP2D6 (minör)",
+        "Cariprazine CYP3A4 (Primary yol)",
+        "Cariprazine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Cariprazine sleep effects sedation insomnia",
         "Cariprazine pregnancy safety",
         "Cariprazine breastfeeding LactMed"
@@ -19837,7 +19896,7 @@
         "Flupenthixol monitoring requirements",
         "Flupenthixol contraindications warnings",
         "Flupenthixol comparison",
-        "Flupenthixol Karaciğer metabolizması (CYP450 kısmi/glukuronidasyon)",
+        "Flupenthixol Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Flupenthixol weight gain",
         "Flupenthixol metabolic effects",
         "Flupenthixol sleep effects sedation insomnia",
@@ -19925,7 +19984,7 @@
         "Trifluoperazine monitoring requirements",
         "Trifluoperazine contraindications warnings",
         "Trifluoperazine comparison",
-        "Trifluoperazine Karaciğer glukuronidasyonu ve CYP1A2 / CYP2D6",
+        "Trifluoperazine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Trifluoperazine pregnancy safety",
         "Trifluoperazine breastfeeding LactMed"
       ],
@@ -20003,7 +20062,7 @@
       "secondaryKeywords": [
         "Pimozide",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Nörofren",
+        "Norofren",
         "Pimozide indications",
         "Pimozide adverse effects side effects",
         "Pimozide mechanism of action",
@@ -20013,7 +20072,7 @@
         "Pimozide monitoring requirements",
         "Pimozide contraindications warnings",
         "Pimozide comparison",
-        "Pimozide CYP3A4 (ana yol)",
+        "Pimozide CYP3A4 (Primary yol)",
         "Pimozide CYP2D6",
         "Pimozide CYP1A2",
         "Pimozide sleep effects sedation insomnia",
@@ -20094,7 +20153,6 @@
         "Alprazolam",
         "Benzodiazepin",
         "Xanax",
-        "TR eşdeğerleri (TİTCK KÜB teyitli)",
         "Alprazolam indications",
         "Alprazolam adverse effects side effects",
         "Alprazolam mechanism of action",
@@ -20104,7 +20162,7 @@
         "Alprazolam monitoring requirements",
         "Alprazolam contraindications warnings",
         "Alprazolam comparison",
-        "Alprazolam CYP3A4 (ana yol — aktif olmayan metabolitler)",
+        "Alprazolam CYP3A4 (Primary yol — aktif olmayan metabolitler)",
         "Alprazolam sleep effects sedation insomnia",
         "Alprazolam pregnancy safety",
         "Alprazolam breastfeeding LactMed",
@@ -20188,7 +20246,6 @@
         "Lorazepam",
         "Benzodiazepin",
         "Ativan",
-        "Lorazepam (TR ticari ruhsat/erişim durumu TİTCK listesi üzerinden teyit edilmelidir)",
         "Lorazepam indications",
         "Lorazepam adverse effects side effects",
         "Lorazepam mechanism of action",
@@ -20198,7 +20255,7 @@
         "Lorazepam monitoring requirements",
         "Lorazepam contraindications warnings",
         "Lorazepam comparison",
-        "Lorazepam UGT Glukuronidasyon (CYP450 KULLANMAZ — \"LOT\" ajanı)",
+        "Lorazepam Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Lorazepam sleep effects sedation insomnia",
         "Lorazepam pregnancy safety",
         "Lorazepam breastfeeding LactMed",
@@ -20291,7 +20348,7 @@
         "Clonazepam monitoring requirements",
         "Clonazepam contraindications warnings",
         "Clonazepam comparison",
-        "Clonazepam CYP3A4 (nitroredüksiyon ve asetilasyon)",
+        "Clonazepam Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Clonazepam sleep effects sedation insomnia",
         "Clonazepam pregnancy safety",
         "Clonazepam breastfeeding LactMed",
@@ -20372,7 +20429,7 @@
       "secondaryKeywords": [
         "Oxazepam",
         "Benzodiazepin",
-        "Serax (Türkiye’de aktif ticari müstahzar bulunmayabilir — TİTCK teyit edilmelidir)",
+        "Serax",
         "Oxazepam indications",
         "Oxazepam adverse effects side effects",
         "Oxazepam mechanism of action",
@@ -20382,7 +20439,7 @@
         "Oxazepam monitoring requirements",
         "Oxazepam contraindications warnings",
         "Oxazepam comparison",
-        "Oxazepam UGT Glukuronidasyon (CYP450 bağımsız — \"LOT\" ajanı)",
+        "Oxazepam Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Oxazepam sleep effects sedation insomnia",
         "Oxazepam pregnancy safety",
         "Oxazepam breastfeeding LactMed",
@@ -20478,7 +20535,7 @@
         "Midazolam monitoring requirements",
         "Midazolam contraindications warnings",
         "Midazolam comparison",
-        "Midazolam CYP3A4 (hidroksimidazolam aktif metabolit — böbrekten atılır!)",
+        "Midazolam Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Midazolam sleep effects sedation insomnia",
         "Midazolam pregnancy safety",
         "Midazolam breastfeeding LactMed",
@@ -20651,7 +20708,7 @@
       "secondaryKeywords": [
         "Buspirone",
         "Anksiyolitik / Sedatif (Non-BZD)",
-        "Buspon (Türkiye piyasasındaki aktif bulunurluğu TİTCK KÜB/ecza stoğu ile teyit edilmelidir)",
+        "Buspon",
         "Buspirone indications",
         "Buspirone adverse effects side effects",
         "Buspirone mechanism of action",
@@ -20661,7 +20718,7 @@
         "Buspirone monitoring requirements",
         "Buspirone contraindications warnings",
         "Buspirone comparison",
-        "Buspirone CYP3A4 (çok yüksek ilk geçiş etkisi — greyfurt suyu ile belirgin artar!)",
+        "Buspirone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Buspirone pregnancy safety",
         "Buspirone breastfeeding LactMed"
       ],
@@ -20758,7 +20815,7 @@
         "Pregabalin monitoring requirements",
         "Pregabalin contraindications warnings",
         "Pregabalin comparison",
-        "Pregabalin Karaciğerde metabolize OLMAZ (CYP etkileşimi yok)",
+        "Pregabalin Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Pregabalin weight gain",
         "Pregabalin metabolic effects",
         "Pregabalin sleep effects sedation insomnia",
@@ -20843,7 +20900,7 @@
         "Hydroxyzine",
         "Anksiyolitik / Sedatif (Non-BZD)",
         "Atarax",
-        "Validol (hidroksizin formları TİTCK KÜB üzerinden teyit edilmelidir)",
+        "Validol",
         "Hydroxyzine indications",
         "Hydroxyzine adverse effects side effects",
         "Hydroxyzine mechanism of action",
@@ -20853,7 +20910,7 @@
         "Hydroxyzine monitoring requirements",
         "Hydroxyzine contraindications warnings",
         "Hydroxyzine comparison",
-        "Hydroxyzine Karaciğer alkol dehidrogenaz / CYP3A4–2D6 katkısı",
+        "Hydroxyzine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Hydroxyzine sleep effects sedation insomnia",
         "Hydroxyzine pregnancy safety",
         "Hydroxyzine breastfeeding LactMed"
@@ -20929,7 +20986,8 @@
       "secondaryKeywords": [
         "Zolpidem",
         "Non-Benzodiazepin Hipnotik",
-        "Ambien / Stilnox (Türkiye’de aktif ticari bulunurluğu TİTCK üzerinden teyit edilmelidir)",
+        "Ambien",
+        "Stilnox",
         "Zolpidem indications",
         "Zolpidem adverse effects side effects",
         "Zolpidem mechanism of action",
@@ -20939,7 +20997,7 @@
         "Zolpidem monitoring requirements",
         "Zolpidem contraindications warnings",
         "Zolpidem comparison",
-        "Zolpidem CYP3A4 (ana yol), CYP2C9, CYP1A2",
+        "Zolpidem CYP3A4 (Primary yol), CYP2C9, CYP1A2",
         "Zolpidem sleep effects sedation insomnia",
         "Zolpidem pregnancy safety",
         "Zolpidem breastfeeding LactMed"
@@ -21026,7 +21084,7 @@
         "Zopiclone monitoring requirements",
         "Zopiclone contraindications warnings",
         "Zopiclone comparison",
-        "Zopiclone CYP3A4 ve CYP2C8 (inaktif ve kısmen aktif metabolitler)",
+        "Zopiclone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Zopiclone sleep effects sedation insomnia",
         "Zopiclone pregnancy safety",
         "Zopiclone breastfeeding LactMed",
@@ -21109,7 +21167,7 @@
       "secondaryKeywords": [
         "Melatonin",
         "Non-Benzodiazepin Hipnotik",
-        "Circadin (uzatılmış salımlı 2 mg KÜB onaylı), çeşitli ruhsatlı/takviye formlar (kalite ve doz TİTCK onaylı müstahzardan seçilmelidir!)",
+        "Circadin",
         "Melatonin indications",
         "Melatonin adverse effects side effects",
         "Melatonin mechanism of action",
@@ -21119,7 +21177,7 @@
         "Melatonin monitoring requirements",
         "Melatonin contraindications warnings",
         "Melatonin comparison",
-        "Melatonin CYP1A2 (DİKKAT: FLUVOKSAMİN melatoninin CYP1A2 yıkımını dramatik inhibe ederek plazma düzeyini 10–17 kat artırır!)",
+        "Melatonin Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Melatonin sleep effects sedation insomnia",
         "Melatonin pregnancy safety",
         "Melatonin breastfeeding LactMed"
@@ -21214,7 +21272,7 @@
         "Carbamazepine monitoring requirements",
         "Carbamazepine contraindications warnings",
         "Carbamazepine comparison",
-        "Carbamazepine GÜÇLÜ CYP3A4, CYP2C9, CYP1A2 ve UGT İNDÜKLEYİCİSİ!",
+        "Carbamazepine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Carbamazepine sleep effects sedation insomnia",
         "Carbamazepine pregnancy safety",
         "Carbamazepine breastfeeding LactMed"
@@ -21301,7 +21359,7 @@
         "Oxcarbazepine monitoring requirements",
         "Oxcarbazepine contraindications warnings",
         "Oxcarbazepine comparison",
-        "Oxcarbazepine Karaciğer sitozolik redüksiyon + UGT (CYP450 indüksiyonu karbamazepinden ÇOK daha zayıftır; yalnızca yüksek dozda >900 mg CYP3A4 indükleyebilir)",
+        "Oxcarbazepine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Oxcarbazepine sleep effects sedation insomnia",
         "Oxcarbazepine pregnancy safety",
         "Oxcarbazepine breastfeeding LactMed"
@@ -21391,7 +21449,7 @@
         "Atomoxetine monitoring requirements",
         "Atomoxetine contraindications warnings",
         "Atomoxetine comparison",
-        "Atomoxetine CYP2D6 (DİKKAT: Fluoksetin, paroksetin, bupropion atomoksetin düzeyini 3–5 kat yükseltir!)",
+        "Atomoxetine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Atomoxetine sleep effects sedation insomnia",
         "Atomoxetine sexual side effects",
         "Atomoxetine pregnancy safety",
@@ -21470,7 +21528,8 @@
       "secondaryKeywords": [
         "Lisdexamfetamine",
         "DEHB İlacı",
-        "Elvanse / Vyvanse (Türkiye’de aktif ruhsatlı ticari bulunurluğu TİTCK listesi üzerinden mutlaka doğrulanmalıdır)",
+        "Elvanse",
+        "Vyvanse",
         "Lisdexamfetamine indications",
         "Lisdexamfetamine adverse effects side effects",
         "Lisdexamfetamine mechanism of action",
@@ -21480,7 +21539,7 @@
         "Lisdexamfetamine monitoring requirements",
         "Lisdexamfetamine contraindications warnings",
         "Lisdexamfetamine comparison",
-        "Lisdexamfetamine Eritrosit hidrolizi (CYP450’den etkilenmez!) -> aktif d-amfetamin (CYP2D6 ve renal pH bağımlı atılım)",
+        "Lisdexamfetamine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Lisdexamfetamine weight gain",
         "Lisdexamfetamine metabolic effects",
         "Lisdexamfetamine pregnancy safety",
@@ -21560,7 +21619,7 @@
       "secondaryKeywords": [
         "Guanfacine",
         "DEHB İlacı",
-        "Intuniv (Türkiye piyasasındaki aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden doğrulanmalıdır)",
+        "Intuniv",
         "Guanfacine indications",
         "Guanfacine adverse effects side effects",
         "Guanfacine mechanism of action",
@@ -21570,7 +21629,7 @@
         "Guanfacine monitoring requirements",
         "Guanfacine contraindications warnings",
         "Guanfacine comparison",
-        "Guanfacine CYP3A4 (güçlü CYP3A4 inhibitörleri dozu %50 düşürmeyi, indükleyiciler artırmayı gerektirir)",
+        "Guanfacine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Guanfacine sleep effects sedation insomnia",
         "Guanfacine pregnancy safety",
         "Guanfacine breastfeeding LactMed"
@@ -21650,7 +21709,8 @@
       "secondaryKeywords": [
         "Clonidine",
         "DEHB İlacı",
-        "Catapres / Kapvay (Türkiye’de aktif bulunurluğu TİTCK üzerinden teyit edilmelidir)",
+        "Catapres",
+        "Kapvay",
         "Clonidine indications",
         "Clonidine adverse effects side effects",
         "Clonidine mechanism of action",
@@ -21660,7 +21720,7 @@
         "Clonidine monitoring requirements",
         "Clonidine contraindications warnings",
         "Clonidine comparison",
-        "Clonidine ~%50 karaciğer, ~%50 böbrekten değişmeden atılım (CYP2D6 minör katkı)",
+        "Clonidine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Clonidine sleep effects sedation insomnia",
         "Clonidine pregnancy safety",
         "Clonidine breastfeeding LactMed"
@@ -21754,7 +21814,7 @@
         "Donepezil monitoring requirements",
         "Donepezil contraindications warnings",
         "Donepezil comparison",
-        "Donepezil CYP2D6 ve CYP3A4 + glukuronidasyon",
+        "Donepezil CYP2D6 ve CYP3A4 + Glucuronidation",
         "Donepezil weight gain",
         "Donepezil metabolic effects",
         "Donepezil sleep effects sedation insomnia",
@@ -21836,7 +21896,6 @@
         "Rivastigmine",
         "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
         "Exelon",
-        "Rivastigmin transdermal / kapsül eşdeğerleri",
         "Rivastigmine indications",
         "Rivastigmine adverse effects side effects",
         "Rivastigmine mechanism of action",
@@ -21846,7 +21905,7 @@
         "Rivastigmine monitoring requirements",
         "Rivastigmine contraindications warnings",
         "Rivastigmine comparison",
-        "Rivastigmine Hedef enzim esterazları ile hidroliz (CYP450’Yİ KULLANMAZ — ilaç etkileşimi çok azdır!)",
+        "Rivastigmine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Rivastigmine weight gain",
         "Rivastigmine metabolic effects",
         "Rivastigmine pregnancy safety",
@@ -21936,7 +21995,7 @@
         "Galantamine monitoring requirements",
         "Galantamine contraindications warnings",
         "Galantamine comparison",
-        "Galantamine CYP2D6 ve CYP3A4 + renal atılım",
+        "Galantamine CYP2D6 ve CYP3A4 + Renal excretion",
         "Galantamine weight gain",
         "Galantamine metabolic effects",
         "Galantamine pregnancy safety",
@@ -22027,7 +22086,7 @@
         "Memantine monitoring requirements",
         "Memantine contraindications warnings",
         "Memantine comparison",
-        "Memantine Karaciğerde minimal metabolizma (%50–80 BÖBREKTEN DEĞİŞMEDEN ATILIR; idrar pH’ı alkaliyse atılım yavaşlar!)",
+        "Memantine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Memantine pregnancy safety",
         "Memantine breastfeeding LactMed"
       ],
@@ -22103,7 +22162,9 @@
       "secondaryKeywords": [
         "Naltrexone",
         "Bağımlılık Tedavisi / Antidot",
-        "Ethylex / Nalorex / Vivitrol (Türkiye ruhsat ve aktif stok durumu TİTCK listesi üzerinden kontrol edilmelidir)",
+        "Ethylex",
+        "Nalorex",
+        "Vivitrol",
         "Naltrexone indications",
         "Naltrexone adverse effects side effects",
         "Naltrexone mechanism of action",
@@ -22113,7 +22174,7 @@
         "Naltrexone monitoring requirements",
         "Naltrexone contraindications warnings",
         "Naltrexone comparison",
-        "Naltrexone Karaciğer sitozolik dihidrodiol dehidrogenaz (CYP450 KULLANMAZ!)",
+        "Naltrexone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Naltrexone pregnancy safety",
         "Naltrexone breastfeeding LactMed",
         "Naltrexone discontinuation withdrawal tapering"
@@ -22183,7 +22244,7 @@
       "secondaryKeywords": [
         "Acamprosate",
         "Bağımlılık Tedavisi / Antidot",
-        "Campral (Türkiye aktif bulunurluğu TİTCK üzerinden kontrol edilmelidir)",
+        "Campral",
         "Acamprosate indications",
         "Acamprosate adverse effects side effects",
         "Acamprosate mechanism of action",
@@ -22193,7 +22254,7 @@
         "Acamprosate monitoring requirements",
         "Acamprosate contraindications warnings",
         "Acamprosate comparison",
-        "Acamprosate Karaciğerde metabolize OLMAZ (%100 BÖBREKTEN DEĞİŞMEDEN ATILIR — alkol ve karaciğer hastalarında büyük avantaj!)",
+        "Acamprosate Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Acamprosate pregnancy safety",
         "Acamprosate breastfeeding LactMed"
       ],
@@ -22261,7 +22322,8 @@
       "secondaryKeywords": [
         "Disulfiram",
         "Bağımlılık Tedavisi / Antidot",
-        "Antabuse / Esperal / Disülfiram (Türkiye güncel ruhsat/erişim durumu TİTCK listesinden teyit edilmelidir)",
+        "Antabuse",
+        "Esperal",
         "Disulfiram indications",
         "Disulfiram adverse effects side effects",
         "Disulfiram mechanism of action",
@@ -22271,7 +22333,7 @@
         "Disulfiram monitoring requirements",
         "Disulfiram contraindications warnings",
         "Disulfiram comparison",
-        "Disulfiram Aldehit Dehidrogenaz (ALDH) irreversibl inhibisyonu + CYP2E1/2C9 inhibisyonu (varfarin ve fenitoin düzeyini artırır!)",
+        "Disulfiram Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Disulfiram pregnancy safety",
         "Disulfiram breastfeeding LactMed"
       ],
@@ -22340,7 +22402,7 @@
       "secondaryKeywords": [
         "Buprenorphine / Naloxone",
         "Bağımlılık Tedavisi / Antidot",
-        "Suboxone (dil altı film/tablet — Türkiye AMATEM’lerde kırmızı/özel protokol reçeteli)",
+        "Suboxone",
         "Buprenorphine / Naloxone indications",
         "Buprenorphine / Naloxone adverse effects side effects",
         "Buprenorphine / Naloxone mechanism of action",
@@ -22350,7 +22412,7 @@
         "Buprenorphine / Naloxone monitoring requirements",
         "Buprenorphine / Naloxone contraindications warnings",
         "Buprenorphine / Naloxone comparison",
-        "Buprenorphine / Naloxone CYP3A4 (aktif norbuprenorfin) + UGT1A1/1A3 (hepatotoksisite ve güçlü CYP3A4 etkileşimleri izlenir)",
+        "Buprenorphine / Naloxone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Buprenorphine / Naloxone pregnancy safety",
         "Buprenorphine / Naloxone breastfeeding LactMed",
         "Buprenorphine / Naloxone discontinuation withdrawal tapering"
@@ -22424,7 +22486,8 @@
       "secondaryKeywords": [
         "Methadone",
         "Bağımlılık Tedavisi / Antidot",
-        "Dolophine / Methadose (DİKKAT: Türkiye’de opioid bağımlılığı idamesinde ruhsatlı/erişilebilir standart preparat DEĞİLDİR!)",
+        "Dolophine",
+        "Methadose",
         "Methadone indications",
         "Methadone adverse effects side effects",
         "Methadone mechanism of action",
@@ -22434,7 +22497,7 @@
         "Methadone monitoring requirements",
         "Methadone contraindications warnings",
         "Methadone comparison",
-        "Methadone CYP3A4, CYP2B6, CYP2C19 (çok sayıda ilaç etkileşimi!)",
+        "Methadone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Methadone weight gain",
         "Methadone metabolic effects",
         "Methadone pregnancy safety",
@@ -22506,7 +22569,7 @@
       "secondaryKeywords": [
         "Varenicline",
         "Bağımlılık Tedavisi / Antidot",
-        "Champix (Türkiye’de aktif tedarik/ruhsat ve N-nitrozo-vareniklin geri çağırma/jenerik durumu TİTCK üzerinden kontrol edilmelidir)",
+        "Champix",
         "Varenicline indications",
         "Varenicline adverse effects side effects",
         "Varenicline mechanism of action",
@@ -22516,7 +22579,7 @@
         "Varenicline monitoring requirements",
         "Varenicline contraindications warnings",
         "Varenicline comparison",
-        "Varenicline Karaciğerde minimal metabolizma (%92 BÖBREKTEN DEĞİŞMEDEN ATILIR — CYP etkileşimi YOK!)",
+        "Varenicline Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Varenicline sleep effects sedation insomnia",
         "Varenicline pregnancy safety",
         "Varenicline breastfeeding LactMed"
@@ -22585,7 +22648,6 @@
       "secondaryKeywords": [
         "Naloxone",
         "Bağımlılık Tedavisi / Antidot",
-        "Nalokson HCl parenteral ampuller (hastane acil; intranazal sprey erişimi ülkeye bağlıdır)",
         "Naloxone indications",
         "Naloxone adverse effects side effects",
         "Naloxone mechanism of action",
@@ -22595,7 +22657,7 @@
         "Naloxone monitoring requirements",
         "Naloxone contraindications warnings",
         "Naloxone comparison",
-        "Naloxone Karaciğer UGT2B7 glukuronidasyon (oral alındığında tamamen ilk geçişte yıkılır; yalnızca parenteral/intranazal aktiftir)",
+        "Naloxone Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Naloxone discontinuation withdrawal tapering"
       ],
       "synonyms": [
@@ -22677,7 +22739,7 @@
         "Biperiden monitoring requirements",
         "Biperiden contraindications warnings",
         "Biperiden comparison",
-        "Biperiden Karaciğer hidroksilasyonu (CYP katkısı)",
+        "Biperiden Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Biperiden pregnancy safety",
         "Biperiden breastfeeding LactMed",
         "Biperiden discontinuation withdrawal tapering"
@@ -22762,7 +22824,7 @@
         "Propranolol monitoring requirements",
         "Propranolol contraindications warnings",
         "Propranolol comparison",
-        "Propranolol CYP2D6 ve CYP1A2 (DİKKAT: Fluoksetin/paroksetin propranolol düzeyini artırır! RİSK: Klorpromazin veya tiyoridazin ile ciddi hipotansiyon!)",
+        "Propranolol Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Propranolol sexual side effects",
         "Propranolol pregnancy safety",
         "Propranolol breastfeeding LactMed",
@@ -22834,7 +22896,7 @@
       "secondaryKeywords": [
         "Trihexyphenidyl",
         "Antikolinerjik / Düzeltici",
-        "Artane (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)",
+        "Artane",
         "Trihexyphenidyl indications",
         "Trihexyphenidyl adverse effects side effects",
         "Trihexyphenidyl mechanism of action",
@@ -22844,7 +22906,7 @@
         "Trihexyphenidyl monitoring requirements",
         "Trihexyphenidyl contraindications warnings",
         "Trihexyphenidyl comparison",
-        "Trihexyphenidyl Karaciğer hidroksilasyonu",
+        "Trihexyphenidyl Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Trihexyphenidyl pregnancy safety",
         "Trihexyphenidyl breastfeeding LactMed"
       ],
@@ -22916,7 +22978,7 @@
       "secondaryKeywords": [
         "Valbenazine",
         "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
-        "Ingrezza (Türkiye’de aktif ruhsatı ve standart eczane erişimi bulunmamaktadır; yurtdışı/APA kılavuz referansıdır)",
+        "Ingrezza",
         "Valbenazine indications",
         "Valbenazine adverse effects side effects",
         "Valbenazine mechanism of action",
@@ -22926,7 +22988,7 @@
         "Valbenazine monitoring requirements",
         "Valbenazine contraindications warnings",
         "Valbenazine comparison",
-        "Valbenazine Hidroliz + CYP3A4 + CYP2D6 (güçlü CYP3A4 indükleyicileriyle — karbamazepin — ÖNERİLMEZ!)",
+        "Valbenazine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Valbenazine sleep effects sedation insomnia",
         "Valbenazine pregnancy safety",
         "Valbenazine breastfeeding LactMed"
@@ -22999,7 +23061,7 @@
       "secondaryKeywords": [
         "Deutetrabenazine",
         "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
-        "Austedo (Türkiye’de aktif standart ruhsatı ve eczane erişimi bulunmamaktadır)",
+        "Austedo",
         "Deutetrabenazine indications",
         "Deutetrabenazine adverse effects side effects",
         "Deutetrabenazine mechanism of action",
@@ -23009,7 +23071,7 @@
         "Deutetrabenazine monitoring requirements",
         "Deutetrabenazine contraindications warnings",
         "Deutetrabenazine comparison",
-        "Deutetrabenazine CYP2D6 (güçlü CYP2D6 inhibitörleri maksimum dozu 36 mg/gün ile sınırlar!)",
+        "Deutetrabenazine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Deutetrabenazine sleep effects sedation insomnia",
         "Deutetrabenazine pregnancy safety",
         "Deutetrabenazine breastfeeding LactMed"
@@ -23099,7 +23161,7 @@
         "Modafinil monitoring requirements",
         "Modafinil contraindications warnings",
         "Modafinil comparison",
-        "Modafinil CYP3A4 (substrat + ZAYIF/ORTA CYP3A4 İNDÜKLEYİCİSİ — DOĞUM KONTROL HAPLARINI ETKİSİZLEŞTİRİR! + CYP2C19 İNHİBİTÖRÜ!)",
+        "Modafinil Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Modafinil weight gain",
         "Modafinil metabolic effects",
         "Modafinil sleep effects sedation insomnia",
@@ -23191,7 +23253,7 @@
         "Topiramate monitoring requirements",
         "Topiramate contraindications warnings",
         "Topiramate comparison",
-        "Topiramate Karaciğerde az metabolize olur (%70 böbrekten atılır); ≥200 mg/gün dozda CYP3A4 zayıf indüksiyonuyla ORAL KONTRASEPTİF etkinliğini azaltabilir",
+        "Topiramate Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Topiramate weight gain",
         "Topiramate metabolic effects",
         "Topiramate pregnancy safety",
@@ -23285,7 +23347,7 @@
         "Gabapentin monitoring requirements",
         "Gabapentin contraindications warnings",
         "Gabapentin comparison",
-        "Gabapentin Karaciğerde metabolize OLMAZ (%100 BÖBREKTEN DEĞİŞMEDEN ATILIR — CYP etkileşimi yok!)",
+        "Gabapentin Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Gabapentin weight gain",
         "Gabapentin metabolic effects",
         "Gabapentin sleep effects sedation insomnia",
@@ -23357,7 +23419,7 @@
       "secondaryKeywords": [
         "Prazosin",
         "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
-        "Minipress (DİKKAT: Türkiye piyasasında aktif ticari preparatı bulunmayabilir / temin güçlüğü — TİTCK kontrol edilmelidir)",
+        "Minipress",
         "Prazosin indications",
         "Prazosin adverse effects side effects",
         "Prazosin mechanism of action",
@@ -23367,7 +23429,7 @@
         "Prazosin monitoring requirements",
         "Prazosin contraindications warnings",
         "Prazosin comparison",
-        "Prazosin Karaciğerde yoğun metabolizma",
+        "Prazosin Extensive hepatic metabolism",
         "Prazosin pregnancy safety",
         "Prazosin breastfeeding LactMed"
       ],
@@ -23438,7 +23500,8 @@
       "secondaryKeywords": [
         "Fluphenazine",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Modecate / Prolixin (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)",
+        "Modecate",
+        "Prolixin",
         "Fluphenazine indications",
         "Fluphenazine adverse effects side effects",
         "Fluphenazine mechanism of action",
@@ -23448,7 +23511,7 @@
         "Fluphenazine monitoring requirements",
         "Fluphenazine contraindications warnings",
         "Fluphenazine comparison",
-        "Fluphenazine CYP2D6 ve UGT (güçlü CYP2D6 inhibitörleriyle düzey yükselir)",
+        "Fluphenazine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Fluphenazine sleep effects sedation insomnia",
         "Fluphenazine pregnancy safety",
         "Fluphenazine breastfeeding LactMed"
@@ -23528,7 +23591,8 @@
       "secondaryKeywords": [
         "Asenapine",
         "Atipik Antipsikotik (2./3. Kuşak)",
-        "Sycrest / Saphris (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)",
+        "Sycrest",
+        "Saphris",
         "Asenapine indications",
         "Asenapine adverse effects side effects",
         "Asenapine mechanism of action",
@@ -23538,7 +23602,7 @@
         "Asenapine monitoring requirements",
         "Asenapine contraindications warnings",
         "Asenapine comparison",
-        "Asenapine UGT1A4 doğrudan glukuronidasyonu + CYP1A2 (fluvoksamin CYP1A2 yoluyla düzeyini artırır!)",
+        "Asenapine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Asenapine weight gain",
         "Asenapine metabolic effects",
         "Asenapine sleep effects sedation insomnia",
@@ -23618,7 +23682,7 @@
       "secondaryKeywords": [
         "Levomepromazine",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Nozinan (Türkiye’de aktif ticari bulunurluğu ve ruhsat durumu TİTCK üzerinden kontrol edilmelidir)",
+        "Nozinan",
         "Levomepromazine indications",
         "Levomepromazine adverse effects side effects",
         "Levomepromazine mechanism of action",
@@ -23628,7 +23692,7 @@
         "Levomepromazine monitoring requirements",
         "Levomepromazine contraindications warnings",
         "Levomepromazine comparison",
-        "Levomepromazine CYP2D6 ve CYP3A4 (güçlü CYP2D6 inhibitörü olabilir!)",
+        "Levomepromazine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Levomepromazine sleep effects sedation insomnia",
         "Levomepromazine pregnancy safety",
         "Levomepromazine breastfeeding LactMed"
@@ -23663,6 +23727,7 @@
         "Esketamin Nazal Sprey (S-Ketamin)",
         "Diğer Antidepresan",
         "Spravato (Türkiye’de aktif ticari erişimi, ruhsat ve özel klinik REMS/uygulama koşulları TİTCK üzerinden doğrulanmalıdır)",
+        "Spravato",
         "Esketamin Nazal Sprey (S-Ketamin) endikasyonları",
         "Esketamin Nazal Sprey (S-Ketamin) yan etkileri",
         "Esketamin Nazal Sprey (S-Ketamin) etki mekanizması ve reseptör profili",
@@ -23706,7 +23771,7 @@
       "secondaryKeywords": [
         "Esketamine (Intranasal)",
         "Diğer Antidepresan",
-        "Spravato (Türkiye’de aktif ticari erişimi, ruhsat ve özel klinik REMS/uygulama koşulları TİTCK üzerinden doğrulanmalıdır)",
+        "Spravato",
         "Esketamine (Intranasal) indications",
         "Esketamine (Intranasal) adverse effects side effects",
         "Esketamine (Intranasal) mechanism of action",
@@ -23794,7 +23859,7 @@
       "secondaryKeywords": [
         "Ketamine (Racemic IV)",
         "Diğer Antidepresan",
-        "Ketalar (Türkiye’de anestezik olarak ruhsatlıdır; DEPRESYONDA KULLANIMI ENDİKASYON DIŞIDIR — OFF-LABEL!)",
+        "Ketalar",
         "Ketamine (Racemic IV) indications",
         "Ketamine (Racemic IV) adverse effects side effects",
         "Ketamine (Racemic IV) mechanism of action",
@@ -23884,7 +23949,8 @@
       "secondaryKeywords": [
         "Nortriptyline",
         "Trisiklik Antidepresan (TSA)",
-        "Pamelor / Aventyl (DİKKAT: Türkiye piyasasında standart ticari oral tablet müstahzarı bulunmamaktadır!)",
+        "Pamelor",
+        "Aventyl",
         "Nortriptyline indications",
         "Nortriptyline adverse effects side effects",
         "Nortriptyline mechanism of action",
@@ -23977,7 +24043,8 @@
       "secondaryKeywords": [
         "Doxepin",
         "Trisiklik Antidepresan (TSA)",
-        "Silenor / Sinequan (Türkiye’de oral psikiyatrik tablet/kapsül bulunurluğu sınırlı/yoktur; TİTCK listesi teyit edilmelidir)",
+        "Silenor",
+        "Sinequan",
         "Doxepin indications",
         "Doxepin adverse effects side effects",
         "Doxepin mechanism of action",
@@ -24068,7 +24135,7 @@
       "secondaryKeywords": [
         "Maprotiline",
         "Trisiklik Antidepresan (TSA)",
-        "Ludiomil (Türkiye’de aktif ticari erişimi TİTCK üzerinden doğrulanmalıdır)",
+        "Ludiomil",
         "Maprotiline indications",
         "Maprotiline adverse effects side effects",
         "Maprotiline mechanism of action",
@@ -24157,7 +24224,7 @@
       "secondaryKeywords": [
         "Paliperidone Palmitate 1-Month LAI",
         "Uzun Etkili Depo Antipsikotik (LAI)",
-        "Xeplion (50, 75, 100, 150 mg kullanıma hazır şırınga)",
+        "Xeplion",
         "Paliperidone Palmitate 1-Month LAI indications",
         "Paliperidone Palmitate 1-Month LAI adverse effects side effects",
         "Paliperidone Palmitate 1-Month LAI mechanism of action",
@@ -24167,7 +24234,7 @@
         "Paliperidone Palmitate 1-Month LAI monitoring requirements",
         "Paliperidone Palmitate 1-Month LAI contraindications warnings",
         "Paliperidone Palmitate 1-Month LAI comparison",
-        "Paliperidone Palmitate 1-Month LAI Karaciğerde minimal metabolizma (%59 BÖBREKTEN DEĞİŞMEDEN ATILIR — CYP etkileşimi yok!)",
+        "Paliperidone Palmitate 1-Month LAI Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Paliperidone Palmitate 1-Month LAI weight gain",
         "Paliperidone Palmitate 1-Month LAI metabolic effects",
         "Paliperidone Palmitate 1-Month LAI pregnancy safety",
@@ -24245,8 +24312,8 @@
       "secondaryKeywords": [
         "Paliperidone Palmitate 3-Month LAI",
         "Uzun Etkili Depo Antipsikotik (LAI)",
-        "Trevicta (3 aylık: 175, 263, 350, 525 mg)",
-        "Byannli (6 aylık: 700, 1000 mg — TR erişimi/SGK durumu TİTCK/SUT üzerinden doğrulanmalıdır)",
+        "Trevicta",
+        "Byannli",
         "Paliperidone Palmitate 3-Month LAI indications",
         "Paliperidone Palmitate 3-Month LAI adverse effects side effects",
         "Paliperidone Palmitate 3-Month LAI mechanism of action",
@@ -24256,7 +24323,7 @@
         "Paliperidone Palmitate 3-Month LAI monitoring requirements",
         "Paliperidone Palmitate 3-Month LAI contraindications warnings",
         "Paliperidone Palmitate 3-Month LAI comparison",
-        "Paliperidone Palmitate 3-Month LAI Karaciğerde minimal metabolizma (Böbrekten değişmeden atılım)",
+        "Paliperidone Palmitate 3-Month LAI Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Paliperidone Palmitate 3-Month LAI weight gain",
         "Paliperidone Palmitate 3-Month LAI metabolic effects",
         "Paliperidone Palmitate 3-Month LAI pregnancy safety",
@@ -24337,8 +24404,9 @@
       "secondaryKeywords": [
         "Aripiprazole 1-Month LAI",
         "Uzun Etkili Depo Antipsikotik (LAI)",
-        "Abilify Maintena (300/400 mg aylık — TR ruhsatlı)",
-        "Abilify Asimtufii (2 aylık) / Aristada (aripiprazol lauroksil — ABD; TR’de erişim TİTCK üzerinden teyit edilmelidir)",
+        "Abilify Maintena",
+        "Abilify Asimtufii",
+        "Aristada",
         "Aripiprazole 1-Month LAI indications",
         "Aripiprazole 1-Month LAI adverse effects side effects",
         "Aripiprazole 1-Month LAI mechanism of action",
@@ -24348,7 +24416,7 @@
         "Aripiprazole 1-Month LAI monitoring requirements",
         "Aripiprazole 1-Month LAI contraindications warnings",
         "Aripiprazole 1-Month LAI comparison",
-        "Aripiprazole 1-Month LAI CYP2D6 ve CYP3A4 (DİKKAT: Fluoksetin/paroksetin/bupropion veya karbamazepin ile ZORUNLU DOZ DÜZENLEMESİ!)",
+        "Aripiprazole 1-Month LAI Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Aripiprazole 1-Month LAI weight gain",
         "Aripiprazole 1-Month LAI metabolic effects",
         "Aripiprazole 1-Month LAI sleep effects sedation insomnia",
@@ -24429,8 +24497,10 @@
       "secondaryKeywords": [
         "Risperidone Microspheres LAI",
         "Uzun Etkili Depo Antipsikotik (LAI)",
-        "Risperdal Consta (25, 37.5, 50 mg 2 haftada bir IM — TR ruhsatlı)",
-        "Perseris / Uzedy / Okedi (aylık SC/ISM formlar — TR erişimi TİTCK teyit edilmelidir)",
+        "Risperdal Consta",
+        "Perseris",
+        "Uzedy",
+        "Okedi",
         "Risperidone Microspheres LAI indications",
         "Risperidone Microspheres LAI adverse effects side effects",
         "Risperidone Microspheres LAI mechanism of action",
@@ -24518,7 +24588,7 @@
       "secondaryKeywords": [
         "Olanzapine Pamoate LAI",
         "Uzun Etkili Depo Antipsikotik (LAI)",
-        "Zypadhera (210, 300, 405 mg — Türkiye’de özel hastane/klinik gözlem ve ruhsat/erişim durumu TİTCK üzerinden kontrol edilmelidir)",
+        "Zypadhera",
         "Olanzapine Pamoate LAI indications",
         "Olanzapine Pamoate LAI adverse effects side effects",
         "Olanzapine Pamoate LAI mechanism of action",
@@ -24528,7 +24598,7 @@
         "Olanzapine Pamoate LAI monitoring requirements",
         "Olanzapine Pamoate LAI contraindications warnings",
         "Olanzapine Pamoate LAI comparison",
-        "Olanzapine Pamoate LAI UGT1A4 ve CYP1A2 (sigara düzeyini düşürür!)",
+        "Olanzapine Pamoate LAI Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Olanzapine Pamoate LAI weight gain",
         "Olanzapine Pamoate LAI metabolic effects",
         "Olanzapine Pamoate LAI sleep effects sedation insomnia",
@@ -24608,8 +24678,9 @@
       "secondaryKeywords": [
         "Zuclopenthixol Decanoate",
         "Uzun Etkili Depo Antipsikotik (LAI)",
-        "Clopixol Depot 200 mg/mL (2–4 haftalık idame)",
-        "Clopixol Acuphase 50 mg/mL (2–3 günlük akut ara form — KARIŞTIRILMAMALI!)",
+        "Clopixol Depot 200 mg",
+        "mL",
+        "Clopixol Acuphase 50 mg",
         "Zuclopenthixol Decanoate indications",
         "Zuclopenthixol Decanoate adverse effects side effects",
         "Zuclopenthixol Decanoate mechanism of action",
@@ -24619,7 +24690,7 @@
         "Zuclopenthixol Decanoate monitoring requirements",
         "Zuclopenthixol Decanoate contraindications warnings",
         "Zuclopenthixol Decanoate comparison",
-        "Zuclopenthixol Decanoate CYP2D6 (ana yol — fluoksetin/paroksetin/bupropion düzeyini artırır!)",
+        "Zuclopenthixol Decanoate Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Zuclopenthixol Decanoate sleep effects sedation insomnia",
         "Zuclopenthixol Decanoate pregnancy safety",
         "Zuclopenthixol Decanoate breastfeeding LactMed"
@@ -24695,7 +24766,7 @@
       "secondaryKeywords": [
         "Haloperidol Decanoate",
         "Uzun Etkili Depo Antipsikotik (LAI)",
-        "Haldol Decanoate (Türkiye aktif ticari erişimi/ruhsatı dönemsel değişebilir — TİTCK kontrol edilmelidir)",
+        "Haldol Decanoate",
         "Haloperidol Decanoate indications",
         "Haloperidol Decanoate adverse effects side effects",
         "Haloperidol Decanoate mechanism of action",
@@ -24705,7 +24776,7 @@
         "Haloperidol Decanoate monitoring requirements",
         "Haloperidol Decanoate contraindications warnings",
         "Haloperidol Decanoate comparison",
-        "Haloperidol Decanoate CYP3A4, CYP2D6 ve karbonil redüktaz",
+        "Haloperidol Decanoate Hepatic CYP450 / Renal clearance (verify interaction matrix)",
         "Haloperidol Decanoate weight gain",
         "Haloperidol Decanoate metabolic effects",
         "Haloperidol Decanoate pregnancy safety",
@@ -24741,6 +24812,7 @@
         "Zuranolon",
         "Diğer Antidepresan",
         "Zurzuvae (ABD/AB/Birleşik Krallık — TR’de henüz rutin ticari ruhsat yok)",
+        "Zurzuvae",
         "Zuranolon endikasyonları",
         "Zuranolon yan etkileri",
         "Zuranolon etki mekanizması ve reseptör profili",
@@ -24781,7 +24853,7 @@
       "secondaryKeywords": [
         "Zuranolone",
         "Diğer Antidepresan",
-        "Zurzuvae (ABD/AB/Birleşik Krallık — TR’de henüz rutin ticari ruhsat yok)",
+        "Zurzuvae",
         "Zuranolone indications",
         "Zuranolone adverse effects side effects",
         "Zuranolone mechanism of action",
@@ -24791,7 +24863,7 @@
         "Zuranolone monitoring requirements",
         "Zuranolone contraindications warnings",
         "Zuranolone comparison",
-        "Zuranolone CYP3A4 (ana metabolik yol)",
+        "Zuranolone CYP3A4 (primary)",
         "Zuranolone sleep effects sedation insomnia",
         "Zuranolone pregnancy safety",
         "Zuranolone breastfeeding LactMed"
@@ -24862,7 +24934,7 @@
       "secondaryKeywords": [
         "Brexanolone (Discontinued US 2025)",
         "Diğer Antidepresan",
-        "Zulresso (ABD’de 1 Ocak 2025 itibarıyla piyasadan çekilmiştir / TR ruhsatı yok)",
+        "Zulresso",
         "Brexanolone (Discontinued US 2025) indications",
         "Brexanolone (Discontinued US 2025) adverse effects side effects",
         "Brexanolone (Discontinued US 2025) mechanism of action",
@@ -24872,7 +24944,7 @@
         "Brexanolone (Discontinued US 2025) monitoring requirements",
         "Brexanolone (Discontinued US 2025) contraindications warnings",
         "Brexanolone (Discontinued US 2025) comparison",
-        "Brexanolone (Discontinued US 2025) Ekstrahepatik keto-redüksiyon, glukuronidasyon ve sülfatasyon (CYP enzimlerinden bağımsız)",
+        "Brexanolone (Discontinued US 2025) Extrahepatic keto-reduction, glucuronidation, sulfation (CYP-independent)",
         "Brexanolone (Discontinued US 2025) sleep effects sedation insomnia",
         "Brexanolone (Discontinued US 2025) pregnancy safety",
         "Brexanolone (Discontinued US 2025) breastfeeding LactMed"
@@ -24903,6 +24975,7 @@
         "Dekstrometorfan / Bupropion",
         "Diğer Antidepresan",
         "Auvelity (ABD FDA onaylı — TR ve EMA ruhsatı henüz yok)",
+        "Auvelity",
         "Dekstrometorfan / Bupropion endikasyonları",
         "Dekstrometorfan / Bupropion yan etkileri",
         "Dekstrometorfan / Bupropion etki mekanizması ve reseptör profili",
@@ -24947,7 +25020,7 @@
       "secondaryKeywords": [
         "Dextromethorphan / Bupropion",
         "Diğer Antidepresan",
-        "Auvelity (ABD FDA onaylı — TR ve EMA ruhsatı henüz yok)",
+        "Auvelity",
         "Dextromethorphan / Bupropion indications",
         "Dextromethorphan / Bupropion adverse effects side effects",
         "Dextromethorphan / Bupropion mechanism of action",
@@ -24957,7 +25030,7 @@
         "Dextromethorphan / Bupropion monitoring requirements",
         "Dextromethorphan / Bupropion contraindications warnings",
         "Dextromethorphan / Bupropion comparison",
-        "Dextromethorphan / Bupropion CYP2D6 (bupropion dekstrometorfan yıkımını bloke ederek plazma düzeyini artırır)",
+        "Dextromethorphan / Bupropion CYP2D6 (inhibited intentionally by bupropion)",
         "Dextromethorphan / Bupropion CYP2B6",
         "Dextromethorphan / Bupropion sleep effects sedation insomnia",
         "Dextromethorphan / Bupropion sexual side effects",
@@ -24992,6 +25065,8 @@
         "Ksanomelin / Trospiyum",
         "Atipik Antipsikotik (2./3. Kuşak)",
         "Cobenfy (ABD FDA onaylı — EMA ve TR ruhsatı henüz yok)",
+        "Cobenfy",
+        "KarXT",
         "Ksanomelin / Trospiyum endikasyonları",
         "Ksanomelin / Trospiyum yan etkileri",
         "Ksanomelin / Trospiyum etki mekanizması ve reseptör profili",
@@ -25032,7 +25107,8 @@
       "secondaryKeywords": [
         "Xanomeline / Trospium",
         "Atipik Antipsikotik (2./3. Kuşak)",
-        "Cobenfy (ABD FDA onaylı — EMA ve TR ruhsatı henüz yok)",
+        "Cobenfy",
+        "KarXT",
         "Xanomeline / Trospium indications",
         "Xanomeline / Trospium adverse effects side effects",
         "Xanomeline / Trospium mechanism of action",
@@ -25042,8 +25118,8 @@
         "Xanomeline / Trospium monitoring requirements",
         "Xanomeline / Trospium contraindications warnings",
         "Xanomeline / Trospium comparison",
-        "Xanomeline / Trospium CYP2D6 & FMO (ksanomelin)",
-        "Xanomeline / Trospium Trospiyum başlıca renal tübüler sekresyonla değişmeden atılır",
+        "Xanomeline / Trospium CYP2D6 & FMO (xanomeline)",
+        "Xanomeline / Trospium Renal tubular secretion unchanged (trospium)",
         "Xanomeline / Trospium pregnancy safety",
         "Xanomeline / Trospium breastfeeding LactMed"
       ],
@@ -25073,6 +25149,7 @@
         "Lumateperon",
         "Atipik Antipsikotik (2./3. Kuşak)",
         "Caplyta (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
+        "Caplyta",
         "Lumateperon endikasyonları",
         "Lumateperon yan etkileri",
         "Lumateperon etki mekanizması ve reseptör profili",
@@ -25122,7 +25199,7 @@
       "secondaryKeywords": [
         "Lumateperone",
         "Atipik Antipsikotik (2./3. Kuşak)",
-        "Caplyta (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
+        "Caplyta",
         "Lumateperone indications",
         "Lumateperone adverse effects side effects",
         "Lumateperone mechanism of action",
@@ -25216,7 +25293,7 @@
       "secondaryKeywords": [
         "Iloperidone",
         "Atipik Antipsikotik (2./3. Kuşak)",
-        "Fanapt (ABD FDA onaylı — EMA reddetmiş olup TR ruhsatı yok)",
+        "Fanapt",
         "Iloperidone indications",
         "Iloperidone adverse effects side effects",
         "Iloperidone mechanism of action",
@@ -25261,6 +25338,7 @@
         "Pimavanserin",
         "Atipik Antipsikotik (2./3. Kuşak)",
         "Nuplazid (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
+        "Nuplazid",
         "Pimavanserin endikasyonları",
         "Pimavanserin yan etkileri",
         "Pimavanserin etki mekanizması ve reseptör profili",
@@ -25300,7 +25378,7 @@
       "secondaryKeywords": [
         "Pimavanserin",
         "Atipik Antipsikotik (2./3. Kuşak)",
-        "Nuplazid (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
+        "Nuplazid",
         "Pimavanserin indications",
         "Pimavanserin adverse effects side effects",
         "Pimavanserin mechanism of action",
@@ -25340,6 +25418,7 @@
         "Gepiron",
         "Diğer Antidepresan",
         "Exxua (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
+        "Exxua",
         "Gepiron endikasyonları",
         "Gepiron yan etkileri",
         "Gepiron etki mekanizması ve reseptör profili",
@@ -25383,7 +25462,7 @@
       "secondaryKeywords": [
         "Gepirone",
         "Diğer Antidepresan",
-        "Exxua (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
+        "Exxua",
         "Gepirone indications",
         "Gepirone adverse effects side effects",
         "Gepirone mechanism of action",
@@ -25393,7 +25472,7 @@
         "Gepirone monitoring requirements",
         "Gepirone contraindications warnings",
         "Gepirone comparison",
-        "Gepirone CYP3A4 (ana yol)",
+        "Gepirone CYP3A4 (primary)",
         "Gepirone weight gain",
         "Gepirone metabolic effects",
         "Gepirone sleep effects sedation insomnia",
@@ -25427,6 +25506,7 @@
         "Olanzapin / Samidorfan",
         "Atipik Antipsikotik (2./3. Kuşak)",
         "Lybalvi (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
+        "Lybalvi",
         "Olanzapin / Samidorfan endikasyonları",
         "Olanzapin / Samidorfan yan etkileri",
         "Olanzapin / Samidorfan etki mekanizması ve reseptör profili",
@@ -25472,7 +25552,7 @@
       "secondaryKeywords": [
         "Olanzapine / Samidorphan",
         "Atipik Antipsikotik (2./3. Kuşak)",
-        "Lybalvi (ABD FDA onaylı — EMA ve TR ruhsatı yok)",
+        "Lybalvi",
         "Olanzapine / Samidorphan indications",
         "Olanzapine / Samidorphan adverse effects side effects",
         "Olanzapine / Samidorphan mechanism of action",
@@ -25482,8 +25562,8 @@
         "Olanzapine / Samidorphan monitoring requirements",
         "Olanzapine / Samidorphan contraindications warnings",
         "Olanzapine / Samidorphan comparison",
-        "Olanzapine / Samidorphan CYP1A2 & UGT1A4 (olanzapin — sigara kesiminde düzeyi artar!)",
-        "Olanzapine / Samidorphan CYP3A4 (samidorfan)",
+        "Olanzapine / Samidorphan CYP1A2 & UGT1A4 (olanzapine)",
+        "Olanzapine / Samidorphan CYP3A4 (samidorphan)",
         "Olanzapine / Samidorphan weight gain",
         "Olanzapine / Samidorphan metabolic effects",
         "Olanzapine / Samidorphan sleep effects sedation insomnia",
@@ -25518,6 +25598,7 @@
         "Suvoreksant",
         "Non-Benzodiazepin Hipnotik",
         "Belsomra (ABD/Japonya onaylı — EMA ve TR ruhsatı yok)",
+        "Belsomra",
         "Suvoreksant endikasyonları",
         "Suvoreksant yan etkileri",
         "Suvoreksant etki mekanizması ve reseptör profili",
@@ -25559,7 +25640,7 @@
       "secondaryKeywords": [
         "Suvorexant",
         "Non-Benzodiazepin Hipnotik",
-        "Belsomra (ABD/Japonya onaylı — EMA ve TR ruhsatı yok)",
+        "Belsomra",
         "Suvorexant indications",
         "Suvorexant adverse effects side effects",
         "Suvorexant mechanism of action",
@@ -25569,8 +25650,8 @@
         "Suvorexant monitoring requirements",
         "Suvorexant contraindications warnings",
         "Suvorexant comparison",
-        "Suvorexant CYP3A4 (ana yol)",
-        "Suvorexant CYP2C19 (minör)",
+        "Suvorexant CYP3A4 (primary)",
+        "Suvorexant CYP2C19",
         "Suvorexant sleep effects sedation insomnia",
         "Suvorexant pregnancy safety",
         "Suvorexant breastfeeding LactMed"
@@ -25643,7 +25724,7 @@
       "secondaryKeywords": [
         "Desipramine",
         "Trisiklik Antidepresan (TSA)",
-        "Norpramin (ABD/Uluslararası — TR’de aktif ticari bulunurluk sınırlı/yok)",
+        "Norpramin",
         "Desipramine indications",
         "Desipramine adverse effects side effects",
         "Desipramine mechanism of action",
@@ -25653,7 +25734,7 @@
         "Desipramine monitoring requirements",
         "Desipramine contraindications warnings",
         "Desipramine comparison",
-        "Desipramine CYP2D6 (ana yol — güçlü CYP2D6 inhibitörleri toksisiteye yol açar!)",
+        "Desipramine CYP2D6 (primary)",
         "Desipramine sleep effects sedation insomnia",
         "Desipramine pregnancy safety",
         "Desipramine breastfeeding LactMed"
@@ -25727,7 +25808,7 @@
       "secondaryKeywords": [
         "Protriptyline",
         "Trisiklik Antidepresan (TSA)",
-        "Vivactil (ABD — TR ruhsatlı preparatı yok)",
+        "Vivactil",
         "Protriptyline indications",
         "Protriptyline adverse effects side effects",
         "Protriptyline mechanism of action",
@@ -25738,7 +25819,7 @@
         "Protriptyline contraindications warnings",
         "Protriptyline comparison",
         "Protriptyline CYP2D6",
-        "Protriptyline Hepatik N-demetilasyon",
+        "Protriptyline Hepatic N-demethylation",
         "Protriptyline sleep effects sedation insomnia",
         "Protriptyline pregnancy safety",
         "Protriptyline breastfeeding LactMed"
@@ -25810,7 +25891,7 @@
       "secondaryKeywords": [
         "Tranylcypromine",
         "MAOI",
-        "Parnate (ABD/AB — TR’de yalnızca yurt dışı ilaç temin yoluyla özel kullanım)",
+        "Parnate",
         "Tranylcypromine indications",
         "Tranylcypromine adverse effects side effects",
         "Tranylcypromine mechanism of action",
@@ -25820,7 +25901,7 @@
         "Tranylcypromine monitoring requirements",
         "Tranylcypromine contraindications warnings",
         "Tranylcypromine comparison",
-        "Tranylcypromine Karaciğerde hızla metabolize olur; temel risk sistemik MAO-A ve MAO-B irreversibl inhibisyonudur",
+        "Tranylcypromine Hepatic metabolism; irreversible MAO-A & MAO-B inhibition",
         "Tranylcypromine sleep effects sedation insomnia",
         "Tranylcypromine sexual side effects",
         "Tranylcypromine pregnancy safety",
@@ -25897,7 +25978,7 @@
       "secondaryKeywords": [
         "Phenelzine",
         "MAOI",
-        "Nardil (ABD/İngiltere/Kanada — TR’de rutin ruhsatlı değil)",
+        "Nardil",
         "Phenelzine indications",
         "Phenelzine adverse effects side effects",
         "Phenelzine mechanism of action",
@@ -25907,7 +25988,7 @@
         "Phenelzine monitoring requirements",
         "Phenelzine contraindications warnings",
         "Phenelzine comparison",
-        "Phenelzine MAO tarafından asetilasyon ve oksidasyon (kendi kendini metabolize eder)",
+        "Phenelzine Acetylation and oxidation by MAO",
         "Phenelzine weight gain",
         "Phenelzine metabolic effects",
         "Phenelzine sleep effects sedation insomnia",
@@ -25985,7 +26066,7 @@
       "secondaryKeywords": [
         "Selegiline Transdermal",
         "MAOI",
-        "Emsam (ABD FDA onaylı transdermal yama — TR’de yalnızca oral Parkinsona yönelik form mevcut)",
+        "Emsam",
         "Selegiline Transdermal indications",
         "Selegiline Transdermal adverse effects side effects",
         "Selegiline Transdermal mechanism of action",
@@ -25997,7 +26078,7 @@
         "Selegiline Transdermal comparison",
         "Selegiline Transdermal CYP2B6",
         "Selegiline Transdermal CYP2C19",
-        "Selegiline Transdermal CYP3A4 (l-metamfetamin ve l-amfetamin minör metabolitleri oluşur)",
+        "Selegiline Transdermal CYP3A4",
         "Selegiline Transdermal sleep effects sedation insomnia",
         "Selegiline Transdermal pregnancy safety",
         "Selegiline Transdermal breastfeeding LactMed"
@@ -26072,7 +26153,7 @@
       "secondaryKeywords": [
         "Perphenazine",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Trilafon (TR’de aktif ticari bulunurluğu kısıtlı/yok — klasik orta potensli FGA)",
+        "Trilafon",
         "Perphenazine indications",
         "Perphenazine adverse effects side effects",
         "Perphenazine mechanism of action",
@@ -26082,7 +26163,7 @@
         "Perphenazine monitoring requirements",
         "Perphenazine contraindications warnings",
         "Perphenazine comparison",
-        "Perphenazine CYP2D6 (ana metabolik yol ve kendisi de CYP2D6 zayıf-orta inhibitörüdür)",
+        "Perphenazine CYP2D6 (major pathway + weak/moderate inhibitor)",
         "Perphenazine sleep effects sedation insomnia",
         "Perphenazine pregnancy safety",
         "Perphenazine breastfeeding LactMed"
@@ -26159,7 +26240,8 @@
       "secondaryKeywords": [
         "Loxapine",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Loxitane / Adasuve (İnhale — AB/ABD onaylı; TR’de rutin ticari bulunurluk yok)",
+        "Loxitane",
+        "Adasuve",
         "Loxapine indications",
         "Loxapine adverse effects side effects",
         "Loxapine mechanism of action",
@@ -26245,7 +26327,7 @@
       "secondaryKeywords": [
         "Molindone",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Moban (ABD’de aralıklı tedarik — TR ruhsatı yok)",
+        "Moban",
         "Molindone indications",
         "Molindone adverse effects side effects",
         "Molindone mechanism of action",
@@ -26255,7 +26337,7 @@
         "Molindone monitoring requirements",
         "Molindone contraindications warnings",
         "Molindone comparison",
-        "Molindone Karaciğerde yoğun metabolizma",
+        "Molindone Extensive hepatic metabolism",
         "Molindone weight gain",
         "Molindone metabolic effects",
         "Molindone sleep effects sedation insomnia",
@@ -26325,7 +26407,7 @@
       "secondaryKeywords": [
         "Thiothixene",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Navane (ABD — TR ruhsatı yok)",
+        "Navane",
         "Thiothixene indications",
         "Thiothixene adverse effects side effects",
         "Thiothixene mechanism of action",
@@ -26335,8 +26417,8 @@
         "Thiothixene monitoring requirements",
         "Thiothixene contraindications warnings",
         "Thiothixene comparison",
-        "Thiothixene CYP1A2 (sigara düzeyi düşürür)",
-        "Thiothixene Hepatik demetilasyon/sülfoksidasyon"
+        "Thiothixene CYP1A2 (smoking lowers levels)",
+        "Thiothixene Hepatic sulfoxidation"
       ],
       "synonyms": [
         "Tiyotiksen",
@@ -26402,7 +26484,8 @@
       "secondaryKeywords": [
         "Thioridazine (Restricted/Withdrawn)",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Melleril / Mellerettes (ÖLÜMCÜL QTc NEDENİYLE KÜRESEL OLARAK ÇEKİLMİŞ / AĞIR KISITLI)",
+        "Melleril",
+        "Mellerettes",
         "Thioridazine (Restricted/Withdrawn) indications",
         "Thioridazine (Restricted/Withdrawn) adverse effects side effects",
         "Thioridazine (Restricted/Withdrawn) mechanism of action",
@@ -26412,7 +26495,7 @@
         "Thioridazine (Restricted/Withdrawn) monitoring requirements",
         "Thioridazine (Restricted/Withdrawn) contraindications warnings",
         "Thioridazine (Restricted/Withdrawn) comparison",
-        "Thioridazine (Restricted/Withdrawn) CYP2D6 (ANA YOL! CYP2D6 yavaş metabolize edicilerde veya fluoksetin/paroksetin/propranolol/fluvoksamin ile ÖLÜMCÜL ARİTMİ!)",
+        "Thioridazine (Restricted/Withdrawn) CYP2D6 (MAJOR RISK: CYP2D6 poor metabolizers or fluoxetine/paroxetine/fluvoxamine/propranolol cause FATAL ARRHYTHMIAS!)",
         "Thioridazine (Restricted/Withdrawn) sexual side effects"
       ],
       "synonyms": [
@@ -26483,7 +26566,7 @@
       "secondaryKeywords": [
         "Pericyazine",
         "Tipik Antipsikotik (1. Kuşak)",
-        "Neuleptil (Bazı AB/Kanada pazarlarında mevcut — TR’de aktif ticari bulunurluk yok)",
+        "Neuleptil",
         "Pericyazine indications",
         "Pericyazine adverse effects side effects",
         "Pericyazine mechanism of action",
@@ -26493,7 +26576,7 @@
         "Pericyazine monitoring requirements",
         "Pericyazine contraindications warnings",
         "Pericyazine comparison",
-        "Pericyazine Karaciğer oksidasyonu ve konjugasyon (CYP2D6/CYP3A4)",
+        "Pericyazine Hepatic oxidation & conjugation (CYP2D6/3A4)",
         "Pericyazine sleep effects sedation insomnia",
         "Pericyazine pregnancy safety",
         "Pericyazine breastfeeding LactMed"
@@ -26570,7 +26653,7 @@
       "secondaryKeywords": [
         "Chlordiazepoxide",
         "Benzodiazepin",
-        "Klipaks (Klidinium kombinasyonu; tekli saf form TR’de kısıtlı/yok — Diazepam en yaygın muadil)",
+        "Klipaks",
         "Librium",
         "Chlordiazepoxide indications",
         "Chlordiazepoxide adverse effects side effects",
@@ -26581,7 +26664,7 @@
         "Chlordiazepoxide monitoring requirements",
         "Chlordiazepoxide contraindications warnings",
         "Chlordiazepoxide comparison",
-        "Chlordiazepoxide CYP3A4 / Hepatik oksidasyon (karaciğer hastalığında birikim!)",
+        "Chlordiazepoxide CYP3A4 / Hepatic oxidation (accumulates severely in liver disease!)",
         "Chlordiazepoxide sleep effects sedation insomnia",
         "Chlordiazepoxide pregnancy safety",
         "Chlordiazepoxide breastfeeding LactMed",
@@ -26655,7 +26738,7 @@
       "secondaryKeywords": [
         "Temazepam",
         "Benzodiazepin",
-        "Restoril (ABD/İngiltere — TR’de ruhsatlı ticari preparatı yok)",
+        "Restoril",
         "Temazepam indications",
         "Temazepam adverse effects side effects",
         "Temazepam mechanism of action",
@@ -26665,7 +26748,7 @@
         "Temazepam monitoring requirements",
         "Temazepam contraindications warnings",
         "Temazepam comparison",
-        "Temazepam UGT2B7 (Doğrudan glukuronidasyon — CYP450/oksidasyondan bağımsız!)",
+        "Temazepam UGT2B7 direct glucuronidation (CYP-independent — \"LOT\" liver-safe agent)",
         "Temazepam sleep effects sedation insomnia",
         "Temazepam pregnancy safety",
         "Temazepam breastfeeding LactMed",
@@ -26736,7 +26819,7 @@
       "secondaryKeywords": [
         "Triazolam",
         "Benzodiazepin",
-        "Halcion (ABD — yüksek amnezi/rebound nedeniyle Birleşik Krallık’ta yasaklanmış/çekilmiştir; TR’de yok)",
+        "Halcion",
         "Triazolam indications",
         "Triazolam adverse effects side effects",
         "Triazolam mechanism of action",
@@ -26746,7 +26829,7 @@
         "Triazolam monitoring requirements",
         "Triazolam contraindications warnings",
         "Triazolam comparison",
-        "Triazolam CYP3A4 (zorunlu ana yol — ritonavir, ketokonazol, nefazodon vb. ile ölümcül solunum depresyonu!)",
+        "Triazolam CYP3A4 (mandatory pathway)",
         "Triazolam sleep effects sedation insomnia",
         "Triazolam pregnancy safety",
         "Triazolam breastfeeding LactMed",
@@ -26817,7 +26900,7 @@
       "secondaryKeywords": [
         "Flurazepam",
         "Benzodiazepin",
-        "Dalmane (ABD — TR’de yok)",
+        "Dalmane",
         "Flurazepam indications",
         "Flurazepam adverse effects side effects",
         "Flurazepam mechanism of action",
@@ -26827,7 +26910,7 @@
         "Flurazepam monitoring requirements",
         "Flurazepam contraindications warnings",
         "Flurazepam comparison",
-        "Flurazepam CYP3A4 / Hepatik oksidasyon",
+        "Flurazepam CYP3A4 / Hepatic oxidation",
         "Flurazepam sleep effects sedation insomnia",
         "Flurazepam pregnancy safety",
         "Flurazepam breastfeeding LactMed",
@@ -26899,7 +26982,7 @@
       "secondaryKeywords": [
         "Bromazepam",
         "Benzodiazepin",
-        "Lexotan (AB/Dünya çapında yaygın; TR’de aktif ticari bulunurluk TİTCK’ten doğrulanmalıdır)",
+        "Lexotan",
         "Bromazepam indications",
         "Bromazepam adverse effects side effects",
         "Bromazepam mechanism of action",
@@ -26910,7 +26993,7 @@
         "Bromazepam contraindications warnings",
         "Bromazepam comparison",
         "Bromazepam CYP1A2",
-        "Bromazepam CYP2D6 / CYP3A4 / UGT konjugasyonu",
+        "Bromazepam CYP2D6 / CYP3A4 / Glucuronidation",
         "Bromazepam sleep effects sedation insomnia",
         "Bromazepam pregnancy safety",
         "Bromazepam breastfeeding LactMed",
@@ -26982,7 +27065,8 @@
       "secondaryKeywords": [
         "Medazepam",
         "Benzodiazepin",
-        "Nobrium / Rudotel (Bazı AB ülkelerinde ve Türkiye’de tarihsel/ulusal ruhsat referansı)",
+        "Nobrium",
+        "Rudotel",
         "Medazepam indications",
         "Medazepam adverse effects side effects",
         "Medazepam mechanism of action",
@@ -26992,8 +27076,7 @@
         "Medazepam monitoring requirements",
         "Medazepam contraindications warnings",
         "Medazepam comparison",
-        "Medazepam CYP3A4",
-        "Medazepam CYP2C19 (diazepam ve nordiazepam metabolitlerine dönüşen ön ilaç!)",
+        "Medazepam CYP3A4 & CYP2C19 (prodrug to diazepam/nordiazepam)",
         "Medazepam sleep effects sedation insomnia",
         "Medazepam pregnancy safety",
         "Medazepam breastfeeding LactMed",
@@ -27066,7 +27149,8 @@
       "secondaryKeywords": [
         "Clobazam",
         "Benzodiazepin",
-        "Onfi / Frisium (Türkiye’de nöroloji/epilepsi yurt dışı veya özel temin listeleri — TİTCK’ten doğrulanır)",
+        "Onfi",
+        "Frisium",
         "Clobazam indications",
         "Clobazam adverse effects side effects",
         "Clobazam mechanism of action",
@@ -27076,8 +27160,8 @@
         "Clobazam monitoring requirements",
         "Clobazam contraindications warnings",
         "Clobazam comparison",
-        "Clobazam CYP3A4 (ana ilaç yıkımı)",
-        "Clobazam CYP2C19 (aktif metabolit yıkımı — CYP2C19 polimorfizmi ve fluvoksamin/ompeazol etkileşimi kritik!)",
+        "Clobazam CYP3A4",
+        "Clobazam CYP2C19 (strongly inhibited by cannabidiol/CBD and omeprazole/fluvoxamine!)",
         "Clobazam sleep effects sedation insomnia",
         "Clobazam discontinuation withdrawal tapering"
       ],
@@ -27150,7 +27234,7 @@
       "secondaryKeywords": [
         "Eszopiclone",
         "Non-Benzodiazepin Hipnotik",
-        "Lunesta (ABD FDA onaylı — TR’de zopiklon formu daha yaygındır)",
+        "Lunesta",
         "Eszopiclone indications",
         "Eszopiclone adverse effects side effects",
         "Eszopiclone mechanism of action",
@@ -27232,7 +27316,7 @@
       "secondaryKeywords": [
         "Zaleplon",
         "Non-Benzodiazepin Hipnotik",
-        "Sonata (ABD — AB’de ruhsat çekilmiştir; TR’de yok)",
+        "Sonata",
         "Zaleplon indications",
         "Zaleplon adverse effects side effects",
         "Zaleplon mechanism of action",
@@ -27242,8 +27326,8 @@
         "Zaleplon monitoring requirements",
         "Zaleplon contraindications warnings",
         "Zaleplon comparison",
-        "Zaleplon Aldehit oksidaz (ana yol)",
-        "Zaleplon CYP3A4 (minör)",
+        "Zaleplon Aldehyde oxidase (primary)",
+        "Zaleplon CYP3A4 (minor)",
         "Zaleplon sleep effects sedation insomnia",
         "Zaleplon pregnancy safety",
         "Zaleplon breastfeeding LactMed"
@@ -27314,7 +27398,7 @@
       "secondaryKeywords": [
         "Ramelteon",
         "Non-Benzodiazepin Hipnotik",
-        "Rozerem (ABD/Japonya onaylı — EMA ve TR ruhsatı yok)",
+        "Rozerem",
         "Ramelteon indications",
         "Ramelteon adverse effects side effects",
         "Ramelteon mechanism of action",
@@ -27324,8 +27408,8 @@
         "Ramelteon monitoring requirements",
         "Ramelteon contraindications warnings",
         "Ramelteon comparison",
-        "Ramelteon CYP1A2 (ANA YOL!)",
-        "Ramelteon CYP2C alt ailesi",
+        "Ramelteon CYP1A2 (PRIMARY)",
+        "Ramelteon CYP2C subfamily",
         "Ramelteon CYP3A4",
         "Ramelteon sleep effects sedation insomnia",
         "Ramelteon pregnancy safety",
@@ -27356,6 +27440,7 @@
         "Lemboreksant",
         "Non-Benzodiazepin Hipnotik",
         "Dayvigo (ABD/Japonya/Kanada onaylı — AB ve TR ruhsatı yok)",
+        "Dayvigo",
         "Lemboreksant endikasyonları",
         "Lemboreksant yan etkileri",
         "Lemboreksant etki mekanizması ve reseptör profili",
@@ -27397,7 +27482,7 @@
       "secondaryKeywords": [
         "Lemborexant",
         "Non-Benzodiazepin Hipnotik",
-        "Dayvigo (ABD/Japonya/Kanada onaylı — AB ve TR ruhsatı yok)",
+        "Dayvigo",
         "Lemborexant indications",
         "Lemborexant adverse effects side effects",
         "Lemborexant mechanism of action",
@@ -27407,7 +27492,7 @@
         "Lemborexant monitoring requirements",
         "Lemborexant contraindications warnings",
         "Lemborexant comparison",
-        "Lemborexant CYP3A4 (ana yol)",
+        "Lemborexant CYP3A4 (primary)",
         "Lemborexant CYP3A5",
         "Lemborexant sleep effects sedation insomnia",
         "Lemborexant pregnancy safety",
@@ -27439,6 +27524,7 @@
         "Daridoreksant",
         "Non-Benzodiazepin Hipnotik",
         "Quviviq (FDA, EMA ve MHRA onaylı — TR’de rutin geri ödeme/eczanede yok)",
+        "Quviviq",
         "Daridoreksant endikasyonları",
         "Daridoreksant yan etkileri",
         "Daridoreksant etki mekanizması ve reseptör profili",
@@ -27479,7 +27565,7 @@
       "secondaryKeywords": [
         "Daridorexant",
         "Non-Benzodiazepin Hipnotik",
-        "Quviviq (FDA, EMA ve MHRA onaylı — TR’de rutin geri ödeme/eczanede yok)",
+        "Quviviq",
         "Daridorexant indications",
         "Daridorexant adverse effects side effects",
         "Daridorexant mechanism of action",
@@ -27489,7 +27575,7 @@
         "Daridorexant monitoring requirements",
         "Daridorexant contraindications warnings",
         "Daridorexant comparison",
-        "Daridorexant CYP3A4 (%89 ana yol)",
+        "Daridorexant CYP3A4 (89%)",
         "Daridorexant sleep effects sedation insomnia",
         "Daridorexant pregnancy safety",
         "Daridorexant breastfeeding LactMed"
@@ -27565,7 +27651,8 @@
       "secondaryKeywords": [
         "Mixed Amphetamine Salts",
         "DEHB İlacı",
-        "Adderall / Adderall XR (ABD/Kanada onaylı — TR ve birçok AB ülkesinde ruhsatlı/mevcut DEĞİL)",
+        "Adderall",
+        "Adderall XR",
         "Mixed Amphetamine Salts indications",
         "Mixed Amphetamine Salts adverse effects side effects",
         "Mixed Amphetamine Salts mechanism of action",
@@ -27576,7 +27663,7 @@
         "Mixed Amphetamine Salts contraindications warnings",
         "Mixed Amphetamine Salts comparison",
         "Mixed Amphetamine Salts CYP2D6",
-        "Mixed Amphetamine Salts Deaminasyon/Glisin konjugasyonu + Renal pH-bağımlı atılım (asidik idrar atılımı hızlandırır!)",
+        "Mixed Amphetamine Salts Deamination + pH-dependent renal excretion",
         "Mixed Amphetamine Salts weight gain",
         "Mixed Amphetamine Salts metabolic effects",
         "Mixed Amphetamine Salts sleep effects sedation insomnia",
@@ -27649,7 +27736,8 @@
       "secondaryKeywords": [
         "Dexmethylphenidate",
         "DEHB İlacı",
-        "Focalin / Focalin XR (ABD — TR’de rasemik metilfenidat ruhsatlıdır)",
+        "Focalin",
+        "Focalin XR",
         "Dexmethylphenidate indications",
         "Dexmethylphenidate adverse effects side effects",
         "Dexmethylphenidate mechanism of action",
@@ -27659,7 +27747,7 @@
         "Dexmethylphenidate monitoring requirements",
         "Dexmethylphenidate contraindications warnings",
         "Dexmethylphenidate comparison",
-        "Dexmethylphenidate CES1A1 (Karboksilesteraz-1 de-esterifikasyonu — CYP450 etkileşimi minimal)",
+        "Dexmethylphenidate CES1A1 de-esterification (minimal CYP450)",
         "Dexmethylphenidate sleep effects sedation insomnia"
       ],
       "synonyms": [
@@ -27688,6 +27776,7 @@
         "Viloksazin",
         "DEHB İlacı",
         "Qelbree (ABD FDA onaylı DEHB ilacı — TR ruhsatı yok)",
+        "Qelbree",
         "Viloksazin endikasyonları",
         "Viloksazin yan etkileri",
         "Viloksazin etki mekanizması ve reseptör profili",
@@ -27728,7 +27817,7 @@
       "secondaryKeywords": [
         "Viloxazine",
         "DEHB İlacı",
-        "Qelbree (ABD FDA onaylı DEHB ilacı — TR ruhsatı yok)",
+        "Qelbree",
         "Viloxazine indications",
         "Viloxazine adverse effects side effects",
         "Viloxazine mechanism of action",
@@ -27738,7 +27827,7 @@
         "Viloxazine monitoring requirements",
         "Viloxazine contraindications warnings",
         "Viloxazine comparison",
-        "Viloxazine CYP2D6 & UGT1A9/2B15; KENDİSİ GÜÇLÜ CYP1A2 İNHİBİTÖRÜDÜR!",
+        "Viloxazine CYP2D6 & UGT1A9/2B15; STRONG CYP1A2 INHIBITOR!",
         "Viloxazine sleep effects sedation insomnia",
         "Viloxazine pregnancy safety",
         "Viloxazine breastfeeding LactMed"
@@ -27769,6 +27858,7 @@
         "Solriamfetol",
         "DEHB İlacı",
         "Sunosi (FDA, EMA ve MHRA onaylı — TR’de yalnızca özel ithalat)",
+        "Sunosi",
         "Solriamfetol endikasyonları",
         "Solriamfetol yan etkileri",
         "Solriamfetol etki mekanizması ve reseptör profili",
@@ -27808,7 +27898,7 @@
       "secondaryKeywords": [
         "Solriamfetol",
         "DEHB İlacı",
-        "Sunosi (FDA, EMA ve MHRA onaylı — TR’de yalnızca özel ithalat)",
+        "Sunosi",
         "Solriamfetol indications",
         "Solriamfetol adverse effects side effects",
         "Solriamfetol mechanism of action",
@@ -27818,7 +27908,7 @@
         "Solriamfetol monitoring requirements",
         "Solriamfetol contraindications warnings",
         "Solriamfetol comparison",
-        "Solriamfetol Minimal hepatik metabolizma; %95 DEĞİŞMEDEN RENAL ATILIM (CYP450 etkileşimi yok!)",
+        "Solriamfetol Minimal hepatic metabolism; 95% RENAL EXCRETION UNCHANGED (zero CYP450 induction!)",
         "Solriamfetol sleep effects sedation insomnia",
         "Solriamfetol pregnancy safety",
         "Solriamfetol breastfeeding LactMed"
@@ -27848,6 +27938,7 @@
         "Pitolisant",
         "DEHB İlacı",
         "Wakix (FDA, EMA ve MHRA onaylı — TR’de yalnızca özel ithalat)",
+        "Wakix",
         "Pitolisant endikasyonları",
         "Pitolisant yan etkileri",
         "Pitolisant etki mekanizması ve reseptör profili",
@@ -27888,7 +27979,7 @@
       "secondaryKeywords": [
         "Pitolisant",
         "DEHB İlacı",
-        "Wakix (FDA, EMA ve MHRA onaylı — TR’de yalnızca özel ithalat)",
+        "Wakix",
         "Pitolisant indications",
         "Pitolisant adverse effects side effects",
         "Pitolisant mechanism of action",
@@ -27898,8 +27989,8 @@
         "Pitolisant monitoring requirements",
         "Pitolisant contraindications warnings",
         "Pitolisant comparison",
-        "Pitolisant CYP2D6 (ana yol!)",
-        "Pitolisant CYP3A4 (ve kendisi zayıf-orta CYP3A4 indükleyicisi -> hormonal kontraseptifleri azaltabilir!)",
+        "Pitolisant CYP2D6 (major)",
+        "Pitolisant CYP3A4 (weak/moderate CYP3A4 INDUCER — reduces hormonal contraception!)",
         "Pitolisant sleep effects sedation insomnia",
         "Pitolisant pregnancy safety",
         "Pitolisant breastfeeding LactMed"
@@ -27972,7 +28063,7 @@
       "secondaryKeywords": [
         "Armodafinil",
         "DEHB İlacı",
-        "Nuvigil (ABD FDA onaylı R-modafinil — TR’de rasemik Modafinil/Modiodal mevcuttur)",
+        "Nuvigil",
         "Armodafinil indications",
         "Armodafinil adverse effects side effects",
         "Armodafinil mechanism of action",
@@ -27982,7 +28073,7 @@
         "Armodafinil monitoring requirements",
         "Armodafinil contraindications warnings",
         "Armodafinil comparison",
-        "Armodafinil Karaciğer hidroliz & CYP3A4; KENDİSİ CYP3A4 İNDÜKLEYİCİSİ VE CYP2C19 İNHİBİTÖRÜDÜR!",
+        "Armodafinil Hepatic hydrolysis & CYP3A4; CYP3A4 INDUCER & CYP2C19 INHIBITOR",
         "Armodafinil sleep effects sedation insomnia",
         "Armodafinil pregnancy safety",
         "Armodafinil breastfeeding LactMed"
@@ -28055,7 +28146,7 @@
       "secondaryKeywords": [
         "L-Methylfolate",
         "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
-        "Deplin (ABD Medikal Gıda) / Çeşitli L-metilfolat 7.5–15 mg müstahzarları",
+        "Deplin",
         "L-Methylfolate indications",
         "L-Methylfolate adverse effects side effects",
         "L-Methylfolate mechanism of action",
@@ -28065,7 +28156,7 @@
         "L-Methylfolate monitoring requirements",
         "L-Methylfolate contraindications warnings",
         "L-Methylfolate comparison",
-        "L-Methylfolate DHFR/MTHFR basamağını bypass ederek doğrudan beyinde BH4 ve monoamin sentezine katılır (CYP etkileşimi yok)",
+        "L-Methylfolate Bypasses MTHFR/DHFR to supply CSF one-carbon donor for BH4 & monoamine synthesis (no CYP interaction)",
         "L-Methylfolate pregnancy safety",
         "L-Methylfolate breastfeeding LactMed"
       ],
@@ -28137,7 +28228,8 @@
       "secondaryKeywords": [
         "Liothyronine (T3)",
         "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
-        "Tiromel (Türkiye’de mevcut!) / Cytomel",
+        "Tiromel",
+        "Cytomel",
         "Liothyronine (T3) indications",
         "Liothyronine (T3) adverse effects side effects",
         "Liothyronine (T3) mechanism of action",
@@ -28147,7 +28239,7 @@
         "Liothyronine (T3) monitoring requirements",
         "Liothyronine (T3) contraindications warnings",
         "Liothyronine (T3) comparison",
-        "Liothyronine (T3) Karaciğerde deiyodinasyon ve glukuronidasyon (CYP450 değil)",
+        "Liothyronine (T3) Hepatic deiodination & glucuronidation (non-CYP)",
         "Liothyronine (T3) sleep effects sedation insomnia",
         "Liothyronine (T3) pregnancy safety",
         "Liothyronine (T3) breastfeeding LactMed"
@@ -28224,7 +28316,9 @@
       "secondaryKeywords": [
         "Levothyroxine (T4)",
         "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
-        "Levotiron / Euthyrox / Tefor (Türkiye’de yaygın mevcut)",
+        "Levotiron",
+        "Euthyrox",
+        "Tefor",
         "Levothyroxine (T4) indications",
         "Levothyroxine (T4) adverse effects side effects",
         "Levothyroxine (T4) mechanism of action",
@@ -28234,7 +28328,7 @@
         "Levothyroxine (T4) monitoring requirements",
         "Levothyroxine (T4) contraindications warnings",
         "Levothyroxine (T4) comparison",
-        "Levothyroxine (T4) Periferik T4 → T3 deiyodinasyon; CYP3A4 indükleyicileri (KARBAMAZEPİN, fenitoin, rifampisin) ve sertralin T4 gereksinimini artırabilir!",
+        "Levothyroxine (T4) Peripheral T4 → T3 deiodination; carbamazepine/phenytoin/sertraline may raise dose needs",
         "Levothyroxine (T4) sleep effects sedation insomnia",
         "Levothyroxine (T4) pregnancy safety",
         "Levothyroxine (T4) breastfeeding LactMed"
@@ -28309,7 +28403,7 @@
       "secondaryKeywords": [
         "Benztropine",
         "Antikolinerjik / Düzeltici",
-        "Cogentin (ABD — Türkiye’de muadil olarak Biperiden/Akineton ve Bornaprin/Sormodren kullanılır)",
+        "Cogentin",
         "Benztropine indications",
         "Benztropine adverse effects side effects",
         "Benztropine mechanism of action",
@@ -28319,7 +28413,7 @@
         "Benztropine monitoring requirements",
         "Benztropine contraindications warnings",
         "Benztropine comparison",
-        "Benztropine Karaciğer metabolizması (ve güçlü antikolinerjik sinerji!)",
+        "Benztropine Hepatic metabolism (strong synergistic anticholinergic toxicity!)",
         "Benztropine pregnancy safety",
         "Benztropine breastfeeding LactMed",
         "Benztropine discontinuation withdrawal tapering"
@@ -28394,7 +28488,8 @@
       "secondaryKeywords": [
         "Amantadine",
         "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
-        "PK-Merz / Amantadin (Türkiye’de mevcut!)",
+        "PK-Merz",
+        "Amantadin",
         "Amantadine indications",
         "Amantadine adverse effects side effects",
         "Amantadine mechanism of action",
@@ -28404,13 +28499,12 @@
         "Amantadine monitoring requirements",
         "Amantadine contraindications warnings",
         "Amantadine comparison",
-        "Amantadine Metabolize olmaz; %90+ DEĞİŞMEDEN RENAL ATILIM!",
+        "Amantadine >90% UNCHANGED RENAL EXCRETION",
         "Amantadine sleep effects sedation insomnia",
         "Amantadine pregnancy safety",
         "Amantadine breastfeeding LactMed"
       ],
       "synonyms": [
-        "Amantadin",
         "Antipsychotic-Induced Parkinsonism (anticholinergic-free option)",
         "Severe TBI Arousal Recovery (Giacino NEJM RCT)",
         "Tardive Dyskinesia / Weight Gain Adjunct (off-label)"
@@ -28484,7 +28578,9 @@
       "secondaryKeywords": [
         "Pramipexole",
         "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
-        "Pexola / Parkyn / Sifrol (Türkiye’de yaygın mevcut)",
+        "Pexola",
+        "Parkyn",
+        "Sifrol",
         "Pramipexole indications",
         "Pramipexole adverse effects side effects",
         "Pramipexole mechanism of action",
@@ -28494,7 +28590,7 @@
         "Pramipexole monitoring requirements",
         "Pramipexole contraindications warnings",
         "Pramipexole comparison",
-        "Pramipexole Minimal CYP metabolizması; >%90 renal tübüler sekresyon (simetidin klirensi azaltır)",
+        "Pramipexole >90% renal tubular secretion unchanged (minimal CYP)",
         "Pramipexole sleep effects sedation insomnia",
         "Pramipexole sexual side effects",
         "Pramipexole pregnancy safety",
@@ -28572,7 +28668,8 @@
       "secondaryKeywords": [
         "Ropinirole",
         "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
-        "Requip / Ropirex (Türkiye’de mevcut)",
+        "Requip",
+        "Ropirex",
         "Ropinirole indications",
         "Ropinirole adverse effects side effects",
         "Ropinirole mechanism of action",
@@ -28582,7 +28679,7 @@
         "Ropinirole monitoring requirements",
         "Ropinirole contraindications warnings",
         "Ropinirole comparison",
-        "Ropinirole CYP1A2 (ANA YOL! Siprofloksasin/fluvoksamin düzeyi artırır; sigara düzeyi düşürür!)",
+        "Ropinirole CYP1A2 (PRIMARY — ciprofloxacin/fluvoxamine raise levels; smoking lowers levels!)",
         "Ropinirole sleep effects sedation insomnia",
         "Ropinirole pregnancy safety",
         "Ropinirole breastfeeding LactMed"
@@ -28661,7 +28758,8 @@
       "secondaryKeywords": [
         "Cyproheptadine",
         "Bağımlılık Tedavisi / Antidot",
-        "Sipraktin / Prakten (Türkiye’de pediyatrik iştah/alerji şurubu/tablet olarak mevcut)",
+        "Sipraktin",
+        "Prakten",
         "Cyproheptadine indications",
         "Cyproheptadine adverse effects side effects",
         "Cyproheptadine mechanism of action",
@@ -28671,7 +28769,7 @@
         "Cyproheptadine monitoring requirements",
         "Cyproheptadine contraindications warnings",
         "Cyproheptadine comparison",
-        "Cyproheptadine Karaciğer glukuronidasyon ve oksidasyon",
+        "Cyproheptadine Hepatic glucuronidation & oxidation",
         "Cyproheptadine weight gain",
         "Cyproheptadine metabolic effects",
         "Cyproheptadine sleep effects sedation insomnia",
@@ -28751,7 +28849,9 @@
       "secondaryKeywords": [
         "N-Acetylcysteine (NAC)",
         "Bağımlılık Tedavisi / Antidot",
-        "Asist / Mucomyst / NAC 600 (Türkiye’de yaygın mevcut)",
+        "Asist",
+        "Mucomyst",
+        "NAC 600",
         "N-Acetylcysteine (NAC) indications",
         "N-Acetylcysteine (NAC) adverse effects side effects",
         "N-Acetylcysteine (NAC) mechanism of action",
@@ -28761,7 +28861,7 @@
         "N-Acetylcysteine (NAC) monitoring requirements",
         "N-Acetylcysteine (NAC) contraindications warnings",
         "N-Acetylcysteine (NAC) comparison",
-        "N-Acetylcysteine (NAC) Karaciğer deasetilasyon → sistein → glutatyon + sistin/glutamat antiporter modülasyonu",
+        "N-Acetylcysteine (NAC) Hepatic deacetylation → cysteine → glutathione & xCT cystine-glutamate antiporter",
         "N-Acetylcysteine (NAC) pregnancy safety",
         "N-Acetylcysteine (NAC) breastfeeding LactMed"
       ],
@@ -28837,7 +28937,8 @@
       "secondaryKeywords": [
         "Nicotine Replacement Therapy (NRT)",
         "Bağımlılık Tedavisi / Antidot",
-        "Nicorette / Nicotinell (Bant, Sakız, Pastil — Türkiye’de mevcut)",
+        "Nicorette",
+        "Nicotinell",
         "Nicotine Replacement Therapy (NRT) indications",
         "Nicotine Replacement Therapy (NRT) adverse effects side effects",
         "Nicotine Replacement Therapy (NRT) mechanism of action",
@@ -28847,7 +28948,7 @@
         "Nicotine Replacement Therapy (NRT) monitoring requirements",
         "Nicotine Replacement Therapy (NRT) contraindications warnings",
         "Nicotine Replacement Therapy (NRT) comparison",
-        "Nicotine Replacement Therapy (NRT) CYP2A6; ÇOK ÖNEMLİ: Saf NRT tütün dumanı hidrokarbonları İÇERMEDİĞİ için CYP1A2’yi İNDÜKLEMEZ!",
+        "Nicotine Replacement Therapy (NRT) CYP2A6; CRITICAL: Pure NRT does NOT induce CYP1A2 (tobacco smoke PAHs do!)",
         "Nicotine Replacement Therapy (NRT) pregnancy safety",
         "Nicotine Replacement Therapy (NRT) breastfeeding LactMed"
       ],
@@ -28917,7 +29018,8 @@
       "secondaryKeywords": [
         "Cytisine (Cytisinicline)",
         "Bağımlılık Tedavisi / Antidot",
-        "Tabex / Desmoxan (Orta/Doğu AB ve Kanada/İngiltere’de yaygın; TR aktif ruhsat TİTCK’ten doğrulanır)",
+        "Tabex",
+        "Desmoxan",
         "Cytisine (Cytisinicline) indications",
         "Cytisine (Cytisinicline) adverse effects side effects",
         "Cytisine (Cytisinicline) mechanism of action",
@@ -28927,7 +29029,7 @@
         "Cytisine (Cytisinicline) monitoring requirements",
         "Cytisine (Cytisinicline) contraindications warnings",
         "Cytisine (Cytisinicline) comparison",
-        "Cytisine (Cytisinicline) Metabolize olmaz; değişmeden renal atılım (CYP450 ilaç etkileşimi yok!)",
+        "Cytisine (Cytisinicline) Renal excretion unchanged (zero CYP450 drug interactions!)",
         "Cytisine (Cytisinicline) sleep effects sedation insomnia",
         "Cytisine (Cytisinicline) pregnancy safety",
         "Cytisine (Cytisinicline) breastfeeding LactMed"
@@ -28997,7 +29099,7 @@
       "secondaryKeywords": [
         "Flumazenil",
         "Bağımlılık Tedavisi / Antidot",
-        "Anexate (Türkiye’de hastane acil/anestezi stoklarında mevcut!)",
+        "Anexate",
         "Flumazenil indications",
         "Flumazenil adverse effects side effects",
         "Flumazenil mechanism of action",
@@ -29007,7 +29109,7 @@
         "Flumazenil monitoring requirements",
         "Flumazenil contraindications warnings",
         "Flumazenil comparison",
-        "Flumazenil Karaciğer esteraz hidrolizi (çok hızlı klirens)",
+        "Flumazenil Rapid hepatic esterase hydrolysis",
         "Flumazenil sleep effects sedation insomnia"
       ],
       "synonyms": [
@@ -29076,7 +29178,8 @@
       "secondaryKeywords": [
         "Thiamine (Vitamin B1)",
         "Bağımlılık Tedavisi / Antidot",
-        "Benerva / Bemiks / Magnezyum-B1 veya Saf IV Tiamin Müstahzarları (TR’de mevcut)",
+        "Benerva",
+        "Bemiks",
         "Thiamine (Vitamin B1) indications",
         "Thiamine (Vitamin B1) adverse effects side effects",
         "Thiamine (Vitamin B1) mechanism of action",
@@ -29086,7 +29189,7 @@
         "Thiamine (Vitamin B1) monitoring requirements",
         "Thiamine (Vitamin B1) contraindications warnings",
         "Thiamine (Vitamin B1) comparison",
-        "Thiamine (Vitamin B1) Karbonhidrat metabolizmasında (pirüvat dehidrogenaz, transketolaz) zorunlu TPP kofaktörü"
+        "Thiamine (Vitamin B1) Co-factor TPP requiring Magnesium for enzymatic activation!"
       ],
       "synonyms": [
         "Tiamin (Vitamin B1)",
@@ -29156,7 +29259,9 @@
       "secondaryKeywords": [
         "Dantrolene",
         "Bağımlılık Tedavisi / Antidot",
-        "Dantrium / Revonto / Ryanodex (Türkiye’de hastane acil/ameliyathane stokları — TİTCK’ten teyit edilir)",
+        "Dantrium",
+        "Revonto",
+        "Ryanodex",
         "Dantrolene indications",
         "Dantrolene adverse effects side effects",
         "Dantrolene mechanism of action",
@@ -29166,7 +29271,7 @@
         "Dantrolene monitoring requirements",
         "Dantrolene contraindications warnings",
         "Dantrolene comparison",
-        "Dantrolene CYP3A4 / Hepatik 5-hidroksilasyon",
+        "Dantrolene CYP3A4 / Hepatic 5-hydroxylation",
         "Dantrolene sleep effects sedation insomnia"
       ],
       "synonyms": [
@@ -29238,7 +29343,7 @@
       "secondaryKeywords": [
         "Bromocriptine",
         "Bağımlılık Tedavisi / Antidot",
-        "Parlodel (Türkiye’de mevcut!)",
+        "Parlodel",
         "Bromocriptine indications",
         "Bromocriptine adverse effects side effects",
         "Bromocriptine mechanism of action",
@@ -29248,7 +29353,7 @@
         "Bromocriptine monitoring requirements",
         "Bromocriptine contraindications warnings",
         "Bromocriptine comparison",
-        "Bromocriptine CYP3A4 (ana yol — makrolidler/azollerle toksik artış!)",
+        "Bromocriptine CYP3A4 (primary — avoid macrolides/azoles!)",
         "Bromocriptine pregnancy safety",
         "Bromocriptine breastfeeding LactMed"
       ],
@@ -29317,7 +29422,6 @@
       "secondaryKeywords": [
         "Sodium Bicarbonate (IV TCA Antidote)",
         "Bağımlılık Tedavisi / Antidot",
-        "%8.4 Sodyum Bikarbonat IV Ampul/Flakon (Tüm acil servislerde mevcut)",
         "Sodium Bicarbonate (IV TCA Antidote) indications",
         "Sodium Bicarbonate (IV TCA Antidote) adverse effects side effects",
         "Sodium Bicarbonate (IV TCA Antidote) mechanism of action",
@@ -29327,7 +29431,7 @@
         "Sodium Bicarbonate (IV TCA Antidote) monitoring requirements",
         "Sodium Bicarbonate (IV TCA Antidote) contraindications warnings",
         "Sodium Bicarbonate (IV TCA Antidote) comparison",
-        "Sodium Bicarbonate (IV TCA Antidote) Biyokimyasal tampon + Yüksek ekstrasellüler Na+ gradienti"
+        "Sodium Bicarbonate (IV TCA Antidote) Chemical buffer & extracellular Na+ gradient"
       ],
       "synonyms": [
         "Sodyum Bikarbonat (IV — TSA Kardiyotoksisite Antidotu)",
@@ -29394,7 +29498,7 @@
       "secondaryKeywords": [
         "Dextromethorphan / Quinidine",
         "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
-        "Nuedexta (ABD FDA onaylı — AB pazarlama yetkisi sonradan geri çekilmiş; TR’de yok)",
+        "Nuedexta",
         "Dextromethorphan / Quinidine indications",
         "Dextromethorphan / Quinidine adverse effects side effects",
         "Dextromethorphan / Quinidine mechanism of action",
@@ -29404,7 +29508,8 @@
         "Dextromethorphan / Quinidine monitoring requirements",
         "Dextromethorphan / Quinidine contraindications warnings",
         "Dextromethorphan / Quinidine comparison",
-        "Dextromethorphan / Quinidine CYP2D6 (kinidin tarafından bloke edilir) & CYP3A4",
+        "Dextromethorphan / Quinidine CYP2D6 (blocked by low-dose quinidine)",
+        "Dextromethorphan / Quinidine CYP3A4",
         "Dextromethorphan / Quinidine pregnancy safety",
         "Dextromethorphan / Quinidine breastfeeding LactMed"
       ],
@@ -29434,6 +29539,7 @@
         "Lekanemab",
         "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
         "Leqembi (FDA, MHRA ve Nisan 2025 EMA onaylı — TR’de rutin SGK/ticari erişim henüz sınırlı/yok)",
+        "Leqembi",
         "Lekanemab endikasyonları",
         "Lekanemab yan etkileri",
         "Lekanemab etki mekanizması ve reseptör profili",
@@ -29471,7 +29577,7 @@
       "secondaryKeywords": [
         "Lecanemab",
         "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
-        "Leqembi (FDA, MHRA ve Nisan 2025 EMA onaylı — TR’de rutin SGK/ticari erişim henüz sınırlı/yok)",
+        "Leqembi",
         "Lecanemab indications",
         "Lecanemab adverse effects side effects",
         "Lecanemab mechanism of action",
@@ -29481,7 +29587,7 @@
         "Lecanemab monitoring requirements",
         "Lecanemab contraindications warnings",
         "Lecanemab comparison",
-        "Lecanemab Monoklonal IgG1 antikor proteolitik katabolizması (CYP450 etkileşimi yok)"
+        "Lecanemab Monoclonal IgG1 proteolytic catabolism (no CYP interaction)"
       ],
       "synonyms": [
         "Lekanemab",
@@ -29509,6 +29615,7 @@
         "Donanemab",
         "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
         "Kisunla (FDA 2024, MHRA ve 2025 EMA onaylı — TR’de rutin ticari erişim yok)",
+        "Kisunla",
         "Donanemab endikasyonları",
         "Donanemab yan etkileri",
         "Donanemab etki mekanizması ve reseptör profili",
@@ -29545,7 +29652,7 @@
       "secondaryKeywords": [
         "Donanemab",
         "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
-        "Kisunla (FDA 2024, MHRA ve 2025 EMA onaylı — TR’de rutin ticari erişim yok)",
+        "Kisunla",
         "Donanemab indications",
         "Donanemab adverse effects side effects",
         "Donanemab mechanism of action",
@@ -29555,7 +29662,7 @@
         "Donanemab monitoring requirements",
         "Donanemab contraindications warnings",
         "Donanemab comparison",
-        "Donanemab Monoklonal antikor proteolitik katabolizması"
+        "Donanemab Monoclonal antibody proteolytic catabolism"
       ],
       "synonyms": [
         "Early Symptomatic Alzheimer’s Disease (amyloid-positive MCI or Mild Dementia)"
@@ -29624,7 +29731,8 @@
       "secondaryKeywords": [
         "Sodium Oxybate / Low-Sodium Oxybate",
         "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
-        "Xyrem / Xywav (ABD REMS / AB EMA onaylı — TR’de çok kısıtlı özel izin)",
+        "Xyrem",
+        "Xywav",
         "Sodium Oxybate / Low-Sodium Oxybate indications",
         "Sodium Oxybate / Low-Sodium Oxybate adverse effects side effects",
         "Sodium Oxybate / Low-Sodium Oxybate mechanism of action",
@@ -29634,7 +29742,7 @@
         "Sodium Oxybate / Low-Sodium Oxybate monitoring requirements",
         "Sodium Oxybate / Low-Sodium Oxybate contraindications warnings",
         "Sodium Oxybate / Low-Sodium Oxybate comparison",
-        "Sodium Oxybate / Low-Sodium Oxybate GHB dehidrogenaz → süksinik semialdehit → Krebs döngüsü (CYP450 değil; valproat GHB dehidrogenazı inhibe ederek düzeyi artırır!)",
+        "Sodium Oxybate / Low-Sodium Oxybate GHB dehydrogenase → Krebs cycle (non-CYP; valproate inhibits GHB dehydrogenase and raises levels!)",
         "Sodium Oxybate / Low-Sodium Oxybate sleep effects sedation insomnia",
         "Sodium Oxybate / Low-Sodium Oxybate pregnancy safety",
         "Sodium Oxybate / Low-Sodium Oxybate breastfeeding LactMed"
@@ -29708,7 +29816,7 @@
       "secondaryKeywords": [
         "Riluzole",
         "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
-        "Rilutek (Türkiye’de ALS için mevcut!)",
+        "Rilutek",
         "Riluzole indications",
         "Riluzole adverse effects side effects",
         "Riluzole mechanism of action",
@@ -29718,7 +29826,7 @@
         "Riluzole monitoring requirements",
         "Riluzole contraindications warnings",
         "Riluzole comparison",
-        "Riluzole CYP1A2 (ANA YOL! Fluvoksaminle düzey yükselir!) & UGT glukuronidasyon",
+        "Riluzole CYP1A2 (PRIMARY — fluvoxamine raises levels!) & Glucuronidation",
         "Riluzole pregnancy safety",
         "Riluzole breastfeeding LactMed"
       ],
@@ -62404,14 +62512,14 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/edsdo",
-      "primaryKeyword": "EDSDÖ / EPDS (Edinburgh Postnatal Depression Scale (EPDS)) scoring and cutoffs",
+      "primaryKeyword": "EPDS (Edinburgh Postnatal Depression Scale (EPDS)) scoring and cutoffs",
       "secondaryKeywords": [
-        "EDSDÖ / EPDS",
+        "EPDS",
         "Edinburgh Postnatal Depression Scale (EPDS)",
-        "EDSDÖ / EPDS psychiatric rating scale",
-        "EDSDÖ / EPDS validation psychometrics",
-        "EDSDÖ / EPDS licensing limitations",
-        "EDSDÖ / EPDS cutoff interpretation"
+        "EPDS psychiatric rating scale",
+        "EPDS validation psychometrics",
+        "EPDS licensing limitations",
+        "EPDS cutoff interpretation"
       ],
       "synonyms": [
         "Edinburgh Doğum Sonrası Depresyon Ölçeği (EDSDÖ / EPDS)",
@@ -62419,7 +62527,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "EDSDÖ / EPDS",
+        "EPDS",
         "Depresyon Ölçekleri"
       ]
     },
@@ -63943,15 +64051,15 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/fnbt",
-      "primaryKeyword": "FNBT (Fagerström Test for Nicotine Dependence (FTND)) scoring and cutoffs",
+      "primaryKeyword": "FTND (Fagerström Test for Nicotine Dependence (FTND)) scoring and cutoffs",
       "secondaryKeywords": [
-        "FNBT",
+        "FTND",
         "Fagerström Test for Nicotine Dependence (FTND)",
         "Fagerström Test for Nicotine Dependence (FTND / Fagerström Test for Cigarette Dependence)",
-        "FNBT psychiatric rating scale",
-        "FNBT validation psychometrics",
-        "FNBT licensing limitations",
-        "FNBT cutoff interpretation"
+        "FTND psychiatric rating scale",
+        "FTND validation psychometrics",
+        "FTND licensing limitations",
+        "FTND cutoff interpretation"
       ],
       "synonyms": [
         "Fagerström Nikotin Bağımlılık Testi (FNBT)",
@@ -63959,7 +64067,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "FNBT",
+        "FTND",
         "Bağımlılık Ölçekleri"
       ]
     },
@@ -64393,14 +64501,14 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/asex",
-      "primaryKeyword": "ACYÖ / ASEX (Arizona Sexual Experiences Scale (ASEX)) scoring and cutoffs",
+      "primaryKeyword": "ASEX (Arizona Sexual Experiences Scale (ASEX)) scoring and cutoffs",
       "secondaryKeywords": [
-        "ACYÖ / ASEX",
+        "ASEX",
         "Arizona Sexual Experiences Scale (ASEX)",
-        "ACYÖ / ASEX psychiatric rating scale",
-        "ACYÖ / ASEX validation psychometrics",
-        "ACYÖ / ASEX licensing limitations",
-        "ACYÖ / ASEX cutoff interpretation"
+        "ASEX psychiatric rating scale",
+        "ASEX validation psychometrics",
+        "ASEX licensing limitations",
+        "ASEX cutoff interpretation"
       ],
       "synonyms": [
         "Arizona Cinsel Yaşantılar Ölçeği (ACYÖ / ASEX)",
@@ -64408,7 +64516,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "ACYÖ / ASEX",
+        "ASEX",
         "Cinsel İşlev Ölçekleri"
       ]
     },
@@ -89739,6 +89847,389 @@
       "relatedEntities": [
         "DSM-5-TR",
         "ICD-11",
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "authority-about-tr",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/hakkinda",
+      "primaryKeyword": "TRPsikiyatri ve TRPsych Labs hakkında",
+      "secondaryKeywords": [
+        "Dr. Mehmet Doğuş Sönmez",
+        "editöryal ilkeler",
+        "bilimsel şeffaflık"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "authority-about-en",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/about",
+      "primaryKeyword": "about TRPsikiyatri and TRPsych Labs",
+      "secondaryKeywords": [
+        "Dr. Mehmet Dogus Sonmez",
+        "editorial standards",
+        "scientific transparency"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "authority-contact-tr",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/iletisim",
+      "primaryKeyword": "TRPsikiyatri iletişim ve editöryal geri bildirim",
+      "secondaryKeywords": [
+        "TRPsych Labs iletişim",
+        "bilimsel düzeltme bildirimi"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "authority-contact-en",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/contact",
+      "primaryKeyword": "contact TRPsikiyatri and TRPsych Labs",
+      "secondaryKeywords": [
+        "editorial feedback",
+        "scientific corrections"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "authority-terms-tr",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kullanim-kosullari",
+      "primaryKeyword": "TRPsikiyatri kullanım koşulları ve gizlilik",
+      "secondaryKeywords": [
+        "tıbbi sorumluluk reddi",
+        "gizlilik politikası"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "authority-terms-en",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/terms",
+      "primaryKeyword": "TRPsikiyatri terms of use and privacy policy",
+      "secondaryKeywords": [
+        "medical disclaimer",
+        "zero tracking privacy"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "hub-patient-en",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/everyone",
+      "primaryKeyword": "psychiatry for everyone mental health guides",
+      "secondaryKeywords": [
+        "patient and family mental health education",
+        "psychiatric condition guides"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Mental Health"
+      ]
+    },
+    {
+      "id": "hub-conditions-tr",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/bireysel/hastaliklar",
+      "primaryKeyword": "ruhsal hastalıklar ve psikiyatrik durumlar rehberi",
+      "secondaryKeywords": [
+        "depresyon kaygı bipolar okb dehb rehberleri",
+        "hasta bilgilendirme dizini"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Herkes İçin Psikiyatri"
+      ]
+    },
+    {
+      "id": "hub-conditions-en",
+      "category": "PATIENT_FAMILY_EDUCATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "public",
+      "searchIntent": "patient_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/everyone/conditions",
+      "primaryKeyword": "common mental health conditions directory",
+      "secondaryKeywords": [
+        "patient mental health guides",
+        "depression anxiety bipolar ocd adhd guides"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Psychiatry for Everyone"
+      ]
+    },
+    {
+      "id": "hub-az-en",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/everyone/symptoms",
+      "primaryKeyword": "psychiatry A-Z symptoms and terminology encyclopedia",
+      "secondaryKeywords": [
+        "psychiatric symptom glossary",
+        "mental health terminology"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Psychiatry A-Z"
+      ]
+    },
+    {
+      "id": "hub-scales-en",
+      "category": "CLINICAL_SCALE_CALCULATOR",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales",
+      "primaryKeyword": "validated psychiatric clinical rating scales",
+      "secondaryKeywords": [
+        "PHQ-9 GAD-7 EPDS ASRS CGI FTND ASEX scoring tools"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Clinical Scales"
+      ]
+    },
+    {
+      "id": "hub-disorders-tr",
+      "category": "CLINICAL_DISORDER",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "physician_clinical_reference",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/tanilar",
+      "primaryKeyword": "psikiyatrik tanılar DSM-5-TR ve ICD-11 rehberi",
+      "secondaryKeywords": [
+        "120 psikiyatrik bozukluk tanı ve ayırıcı tanı"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "DSM-5-TR",
+        "ICD-11"
+      ]
+    },
+    {
+      "id": "hub-disorders-en",
+      "category": "CLINICAL_DISORDER",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "physician_clinical_reference",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/disorders",
+      "primaryKeyword": "psychiatric disorders DSM-5-TR and ICD-11 directory",
+      "secondaryKeywords": [
+        "120 psychiatric disorder criteria and differential diagnosis"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "DSM-5-TR",
+        "ICD-11"
+      ]
+    },
+    {
+      "id": "hub-emergency-tr",
+      "category": "EMERGENCY_PSYCHIATRY",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "emergency_triage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/acil",
+      "primaryKeyword": "acil psikiyatri protokolleri ve kriz yönetimi",
+      "secondaryKeywords": [
+        "akut ajitasyon katatoni deliryum NMS serotonin sendromu"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Acil Psikiyatri"
+      ]
+    },
+    {
+      "id": "hub-emergency-en",
+      "category": "EMERGENCY_PSYCHIATRY",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "emergency_triage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/emergency",
+      "primaryKeyword": "emergency psychiatry clinical protocols",
+      "secondaryKeywords": [
+        "acute agitation catatonia delirium NMS serotonin syndrome management"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Emergency Psychiatry"
+      ]
+    },
+    {
+      "id": "hub-special-areas-en",
+      "category": "SPECIAL_POPULATION",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "physician_clinical_reference",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/special-areas",
+      "primaryKeyword": "special populations and consultation-liaison psychiatry",
+      "secondaryKeywords": [
+        "perinatal geriatric addiction sleep neuropsychiatry forensic psychiatry"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "CLP",
+        "Perinatal Psychiatry"
+      ]
+    },
+    {
+      "id": "hub-experimental-en",
+      "category": "EXPERIMENTAL_3D_LAB",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/experimental",
+      "primaryKeyword": "experimental 3D neuroscience and pharmacology labs",
+      "secondaryKeywords": [
+        "3D synaptic receptor pharmacokinetic drug interaction simulations"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
         "TRPsych Labs"
       ]
     }

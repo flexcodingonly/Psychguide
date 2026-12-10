@@ -12,9 +12,11 @@ import {
   ENGLISH_EMERGENCY_META,
   ENGLISH_SPECIAL_AREA_META,
   ENGLISH_SCALE_TITLES,
+  ENGLISH_SCALE_CODES,
   ENGLISH_DISORDER_NAMES,
   ENGLISH_GENERIC_MED_NAMES,
   ENGLISH_DRUG_CLASS,
+  cleanEnglishBrandList,
   EN_EXP_BY_KEY,
   EN_EXP_BY_TR_SLUG,
   EN_EXP_BY_EN_SLUG,
@@ -2334,13 +2336,15 @@ function getEnglishSeoMetadata(
       const scale = SCALES_DATA.find(s => s.id === route.targetId);
       if (scale) {
         const enName = ENGLISH_SCALE_TITLES[scale.id] || scale.officialName || scale.name;
+        const enCode = ENGLISH_SCALE_CODES[scale.id] || scale.code;
         const disabled = scale.scoringEnabled === false;
         const scaleRefs = scale.reference ? [scale.reference] : undefined;
+        const scaleLabelWithCode = enName.includes(`(${enCode})`) ? enName : `${enName} (${enCode})`;
         return finalize(
-          `${scale.code} — ${enName} Scoring & Interpretation | TRPsikiyatri`,
-          `${enName}: clinical target, cutoff thresholds, scoring rules, and structured psychiatric interpretation.`,
+          `${enCode} — ${enName} Scoring & Interpretation | TRPsikiyatri`,
+          `${scaleLabelWithCode}: clinical target, cutoff thresholds, scoring rules, and structured psychiatric interpretation.`,
           'article',
-          `${scale.code} (${enName})`,
+          `${enCode} (${enName})`,
           [],
           disabled,
           scaleRefs,
@@ -2373,8 +2377,8 @@ function getEnglishSeoMetadata(
               '@type': 'MedicalCondition',
               name: enName,
               description: enDisorder.desc,
-              code: disorder.icd11Code
-                ? { '@type': 'MedicalCode', code: disorder.icd11Code, codingSystem: 'ICD-11' }
+              code: localized.icd11Code
+                ? { '@type': 'MedicalCode', code: localized.icd11Code, codingSystem: 'ICD-11' }
                 : undefined
             }
           ],
@@ -2397,7 +2401,8 @@ function getEnglishSeoMetadata(
       const med = MEDICATIONS_DATA.find(m => m.id === route.targetId);
       if (med) {
         const localized = getLocalizedMedication(med, 'en');
-        const enMed = getEnglishMedicationSeo(med.id, med.drugClass, med.brandNamesTR, med.halfLife);
+        const cleanBrands = cleanEnglishBrandList(med.brandNamesTR);
+        const enMed = getEnglishMedicationSeo(med.id, med.drugClass, cleanBrands, localized.halfLife);
         const enName = ENGLISH_GENERIC_MED_NAMES[med.id] || med.genericName;
         const enClass = ENGLISH_DRUG_CLASS[med.drugClass] || med.drugClass;
         return finalize(
@@ -2410,7 +2415,7 @@ function getEnglishSeoMetadata(
               '@type': 'Drug',
               name: enName,
               nonProprietaryName: enName,
-              alternateName: med.brandNamesTR,
+              ...(cleanBrands.length > 0 ? { alternateName: cleanBrands } : {}),
               drugClass: { '@type': 'DrugClass', name: enClass }
             }
           ],

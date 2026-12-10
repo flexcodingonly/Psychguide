@@ -83,7 +83,17 @@ export const INTERNAL_SEARCH_SYNONYM_MAP: Record<string, string[]> = {
   agorafobi: ['agorafobi', 'agoraphobia', 'kapali alan', 'kalabalik kaygisi'],
   parasomni: ['parasomni', 'uyurgezerlik', 'gece teroru', 'rem', 'kabus'],
   deprescribing: ['deprescribing', 'ilac azaltma', 'ilac kesme', 'tapering'],
-  ruminasyon: ['ruminasyon', 'rumination', 'overthinking', 'asiri dusunme', 'kafam susmuyor']
+  ruminasyon: ['ruminasyon', 'rumination', 'overthinking', 'asiri dusunme', 'kafam susmuyor'],
+  ketiapin: ['ketiapin', 'quetiapine', 'seroquel', 'antipsikotik'],
+  aripiprazol: ['aripiprazol', 'aripiprazole', 'abilify', 'antipsikotik'],
+  risperidon: ['risperidon', 'risperidone', 'risperdal', 'antipsikotik'],
+  lamotrijin: ['lamotrijin', 'lamotrigine', 'lamictal', 'bipolar'],
+  karxt: ['karxt', 'xanomeline', 'ksanomelin', 'cobenfy', 'sizofreni'],
+  zuranolon: ['zuranolon', 'zuranolone', 'zurzuvae', 'postpartum'],
+  esketamin: ['esketamin', 'esketamine', 'spravato', 'ketamin', 'trd'],
+  katatoni: ['katatoni', 'catatonia', 'lorazepam', 'bfcrs', 'malign katatoni'],
+  deliryum: ['deliryum', 'delirium', 'akut konfuzyon', 'drsr98'],
+  perinatal: ['perinatal', 'gebelik', 'emzirme', 'postpartum', 'lactmed', 'epds']
 };
 
 /**
@@ -839,7 +849,7 @@ export const CONVERSATIONAL_QUERY_MAPPINGS: ConversationalQueryMapping[] = [
     clinicalCautionTr: 'Uzun süreli sosyal geri çekilme profesyonel değerlendirme ile aydınlatılabilir.',
     clinicalCautionEn: 'Persistent social withdrawal warrants thoughtful clinical evaluation.',
     canonicalTr: '/bireysel/hastalik/sosyal-kaygi',
-    canonicalEn: '/en/everyone/condition/social_anxiety'
+    canonicalEn: '/en/everyone/condition/social-anxiety'
   },
   {
     id: 'conv-hallucinations-paranoia',
@@ -906,7 +916,7 @@ export const CONVERSATIONAL_QUERY_MAPPINGS: ConversationalQueryMapping[] = [
     clinicalCautionTr: 'Çevrimiçi kontrol listeleri tanı koymaz; gelişimsel öykü ile klinik değerlendirme gerekir.',
     clinicalCautionEn: 'Online checklists cannot diagnose ADHD; a structured developmental evaluation is required.',
     canonicalTr: '/bireysel/belirtiler/dikkat-eksikligi',
-    canonicalEn: '/en/everyone/symptoms/attention-deficit'
+    canonicalEn: '/en/everyone/symptoms/inattention'
   },
   {
     id: 'conv-panic-heart',

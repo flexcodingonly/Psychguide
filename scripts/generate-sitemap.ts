@@ -22,11 +22,13 @@ import {
   ENGLISH_GENERIC_MED_NAMES,
   ENGLISH_DRUG_CLASS,
   ENGLISH_SCALE_TITLES,
+  ENGLISH_SCALE_CODES,
   ENGLISH_PSYCHODYNAMIC_ARTICLES,
   ENGLISH_AZ_CATEGORIES,
   ENGLISH_ENTRY_TYPE_LABELS,
   ENGLISH_EMERGENCY_META,
-  ENGLISH_SPECIAL_AREA_META
+  ENGLISH_SPECIAL_AREA_META,
+  cleanEnglishBrandList
 } from '../src/i18n/enContentMap';
 import {
   AFFINITY_EN_MAP,
@@ -1062,7 +1064,7 @@ for (const exp of ENGLISH_EXPERIMENTAL_META) {
   });
 }
 
-// 10. All 76 Clinical Disorders
+// 10. All 120 Clinical Disorders
 for (const d of DISORDERS_DATA) {
   const enMeta = ENGLISH_DISORDER_NAMES[d.id];
   const enName = enMeta?.name || d.name;
@@ -1191,7 +1193,7 @@ for (const d of DISORDERS_DATA) {
     priority: '0.85',
     changefreq: 'monthly',
     h1Tr: `${d.name} (${d.dsmCode}${d.icd11Code ? ` / ${d.icd11Code}` : ''})`,
-    h1En: `${enName} (${d.dsmCode}${d.icd11Code ? ` / ${d.icd11Code}` : ''})`,
+    h1En: `${enName} (${locEn.dsmCode}${locEn.icd11Code ? ` / ${locEn.icd11Code}` : ''})`,
     leadTr: d.summary,
     leadEn: locEn.summary,
     bulletsTr: [
@@ -1200,7 +1202,7 @@ for (const d of DISORDERS_DATA) {
     ],
     bulletsEn: [
       `Category: ${enCat}`,
-      `DSM-5-TR Code: ${d.dsmCode}${d.icd11Code ? ` · ICD-11: ${d.icd11Code}` : ''}`,
+      `DSM-5-TR Code: ${locEn.dsmCode}${locEn.icd11Code ? ` · ICD-11: ${locEn.icd11Code}` : ''}`,
       'Includes differential diagnosis, red flags, and evidence-based first-line treatment guidance'
     ],
     relatedTr: [
@@ -1218,11 +1220,12 @@ for (const d of DISORDERS_DATA) {
   });
 }
 
-// 11. All 99 Clinical Medications (strictly guarding isDraft placeholders)
+// 11. All 159 Clinical Medications (strictly guarding isDraft placeholders)
 for (const m of MEDICATIONS_DATA) {
   const enName = ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName;
   const enClass = ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass;
   const locEn = getLocalizedMedication(m, 'en');
+  const cleanEnBrands = cleanEnglishBrandList(m.brandNamesTR);
   const isDraftMed = Boolean(m.isDraft);
 
   const semanticTr: SemanticRoutePayload | undefined = isDraftMed
@@ -1283,7 +1286,7 @@ for (const m of MEDICATIONS_DATA) {
     : {
         summaryMeta: [
           { label: 'Drug Class', value: enClass },
-          { label: 'TR Brand References', value: m.brandNamesTR.join(', ') },
+          { label: 'Brand References', value: cleanEnBrands.length > 0 ? cleanEnBrands.join(', ') : enName },
           { label: 'Half-Life (t½)', value: locEn.halfLife },
           { label: 'Metabolism / CYP450', value: locEn.metabolismEnzymes.join(', ') }
         ],
@@ -1365,7 +1368,7 @@ for (const m of MEDICATIONS_DATA) {
           `Drug Class: ${enClass}`,
           `Starting / Target Dose: ${locEn.startingDose} → ${locEn.targetDose}`,
           `Half-Life: ${locEn.halfLife}`,
-          `Local Brand Names (TR): ${m.brandNamesTR.slice(0, 4).join(', ')}`
+          ...(cleanEnBrands.length > 0 ? [`Brand References: ${cleanEnBrands.slice(0, 4).join(', ')}`] : [])
         ],
     relatedTr: [
       { label: `Tüm İlaç Monografları (${MEDICATIONS_DATA.length})`, href: '/klinik/tedaviler' },
@@ -1385,6 +1388,7 @@ for (const m of MEDICATIONS_DATA) {
 // 12. Validated Active Interactive Scales ONLY (7 indexable TR <-> EN pairs)
 for (const s of activeScales) {
   const enName = ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name;
+  const enCode = ENGLISH_SCALE_CODES[s.id] || s.code;
   routeSpecs.push({
     routeBase: { portal: 'professional', section: 'scales', targetId: s.id },
     cluster: 'clinical_scale',
@@ -1393,16 +1397,16 @@ for (const s of activeScales) {
     priority: '0.85',
     changefreq: 'monthly',
     h1Tr: `${s.code} — ${s.name}`,
-    h1En: `${s.code} — ${enName}`,
+    h1En: `${enCode} — ${enName}`,
     leadTr: s.description,
-    leadEn: `${enName} (${s.code}): validated clinical psychiatric rating scale with structured items, cutoff thresholds, and interpretation guidance.`,
+    leadEn: `${enName.includes(`(${enCode})`) ? enName : `${enName} (${enCode})`}: validated clinical psychiatric rating scale with structured items, cutoff thresholds, and interpretation guidance.`,
     bulletsTr: [
       `Hedef alan: ${s.targetCondition}`,
       `Değerlendirme süresi: ${s.timeframe}`,
       `Madde sayısı: ${s.questions.length}`
     ],
     bulletsEn: [
-      `Scale Code: ${s.code}`,
+      `Scale Code: ${enCode}`,
       `Item Count: ${s.questions.length}`,
       'Educational & clinical decision-support scoring tool (does not replace diagnostic clinical interviewing)'
     ],

@@ -54,12 +54,14 @@ import {
   ENGLISH_GENERIC_MED_NAMES,
   ENGLISH_DRUG_CLASS,
   ENGLISH_SCALE_TITLES,
+  ENGLISH_SCALE_CODES,
   ENGLISH_PSYCHODYNAMIC_ARTICLES,
   ENGLISH_EMERGENCY_META,
   ENGLISH_SPECIAL_AREA_META,
   ENGLISH_THERAPIES_DATA,
   ENGLISH_MYTHS_DATA,
-  ENGLISH_MEDICATION_FAQS
+  ENGLISH_MEDICATION_FAQS,
+  cleanEnglishBrandList
 } from '../src/i18n/enContentMap';
 import { getLocalizedDisorder, getLocalizedMedication } from '../src/i18n/enClinicalData';
 import { getLocalizedSymptom, getSymptomEnSlug } from '../src/i18n/enSymptomsData';
@@ -429,12 +431,12 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           `${baseEn} prognosis`,
           `${baseEn} comorbidity`,
           `${baseEn} special populations`,
-          d.dsmCode,
-          d.icd11Code,
+          enLoc.dsmCode,
+          enLoc.icd11Code,
           ...diffEn
         ],
         synonyms: [enCat, d.name, baseTr, ...(enLoc.subtypesOrSpecifiers || []).slice(0, 3)],
-        relatedEntities: [enCat, d.dsmCode, d.icd11Code]
+        relatedEntities: [enCat, enLoc.dsmCode, enLoc.icd11Code]
       },
       stats
     );
@@ -444,10 +446,31 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   // =========================================================================
   // 2. MEDICATION MONOGRAPHS (159 TR + 159 EN, verified brand aliases only)
   // =========================================================================
+  const VERIFIED_MED_BRAND_ALIASES: Record<string, string[]> = {
+    xanomeline_trospium: ['Cobenfy', 'KarXT'],
+    zuranolone: ['Zurzuvae'],
+    dextromethorphan_bupropion: ['Auvelity'],
+    lumateperone: ['Caplyta'],
+    pimavanserin: ['Nuplazid'],
+    gepirone: ['Exxua'],
+    olanzapine_samidorphan: ['Lybalvi'],
+    suvorexant: ['Belsomra'],
+    daridorexant: ['Quviviq'],
+    lemborexant: ['Dayvigo'],
+    viloxazine: ['Qelbree'],
+    lecanemab: ['Leqembi'],
+    donanemab: ['Kisunla'],
+    solriamfetol: ['Sunosi'],
+    pitolisant: ['Wakix'],
+    esketamine: ['Spravato']
+  };
+
   for (const m of MEDICATIONS_DATA) {
     const enMed = getLocalizedMedication(m, 'en');
     const enName = enMed.genericName || ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName;
     const enClass = enMed.drugClass || ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass;
+    const cleanEnBrands = cleanEnglishBrandList(m.brandNamesTR);
+    const verifiedAliases = VERIFIED_MED_BRAND_ALIASES[m.id] || [];
     const sideStr = [...m.commonSideEffects, ...(m.clinicalPearls || [])].join(' ').toLowerCase();
     const enSideStr = [...(enMed.commonSideEffects || []), ...(enMed.clinicalPearls || [])].join(' ').toLowerCase();
     const pregStr = (m.pregnancyLactation || '').toLowerCase();
@@ -490,6 +513,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           m.genericName,
           m.drugClass,
           ...m.brandNamesTR,
+          ...verifiedAliases,
           `${m.genericName} endikasyonları`,
           `${m.genericName} yan etkileri`,
           `${m.genericName} etki mekanizması ve reseptör profili`,
@@ -522,7 +546,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         secondaryKeywords: [
           enName,
           enClass,
-          ...m.brandNamesTR.slice(0, 4),
+          ...cleanEnBrands.slice(0, 4),
+          ...verifiedAliases,
           `${enName} indications`,
           `${enName} adverse effects side effects`,
           `${enName} mechanism of action`,
@@ -532,7 +557,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           `${enName} monitoring requirements`,
           `${enName} contraindications warnings`,
           `${enName} comparison`,
-          ...m.metabolismEnzymes.slice(0, 4).map(e => `${enName} ${e}`),
+          ...enMed.metabolismEnzymes.slice(0, 4).map(e => `${enName} ${e}`),
           ...conditionalEn
         ],
         synonyms: [m.genericName, ...(enMed.indications || []).slice(0, 4)],
@@ -799,6 +824,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   for (const s of SCALES_DATA) {
     const isActive = s.scoringEnabled !== false;
     const enTitle = ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name;
+    const enCode = ENGLISH_SCALE_CODES[s.id] || s.code;
     const trUrl = `${primaryDomain}/klinik/olcekler/${s.id}`;
     const enUrl = `${primaryDomain}/en/clinical/scales/${s.id}`;
 
@@ -838,18 +864,18 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           searchIntent: 'clinical_tool_usage',
           indexingStatus: isActive ? 'indexable' : 'noindex_reference',
           canonicalUrl: enUrl,
-          primaryKeyword: `${s.code} (${enTitle}) scoring and cutoffs`,
+          primaryKeyword: `${enCode} (${enTitle}) scoring and cutoffs`,
           secondaryKeywords: [
-            s.code,
+            enCode,
             enTitle,
             s.officialName,
-            `${s.code} psychiatric rating scale`,
-            `${s.code} validation psychometrics`,
-            `${s.code} licensing limitations`,
-            `${s.code} cutoff interpretation`
+            `${enCode} psychiatric rating scale`,
+            `${enCode} validation psychometrics`,
+            `${enCode} licensing limitations`,
+            `${enCode} cutoff interpretation`
           ],
           synonyms: [s.name, s.targetCondition],
-          relatedEntities: [s.code, s.category]
+          relatedEntities: [enCode, s.category]
         },
         stats
       )
@@ -2462,6 +2488,262 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           'TRPsych Labs 3D neurobiology hub'
         ],
         relatedEntities: ['DSM-5-TR', 'ICD-11', 'TRPsych Labs']
+      },
+      stats
+    ),
+    // Ensure 100% route-registry parity across all published hub & authority routes
+    buildRecord(
+      {
+        id: 'authority-about-tr',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/hakkinda`,
+        primaryKeyword: 'TRPsikiyatri ve TRPsych Labs hakkında',
+        secondaryKeywords: ['Dr. Mehmet Doğuş Sönmez', 'editöryal ilkeler', 'bilimsel şeffaflık'],
+        relatedEntities: ['TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'authority-about-en',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/about`,
+        primaryKeyword: 'about TRPsikiyatri and TRPsych Labs',
+        secondaryKeywords: ['Dr. Mehmet Dogus Sonmez', 'editorial standards', 'scientific transparency'],
+        relatedEntities: ['TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'authority-contact-tr',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/iletisim`,
+        primaryKeyword: 'TRPsikiyatri iletişim ve editöryal geri bildirim',
+        secondaryKeywords: ['TRPsych Labs iletişim', 'bilimsel düzeltme bildirimi'],
+        relatedEntities: ['TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'authority-contact-en',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/contact`,
+        primaryKeyword: 'contact TRPsikiyatri and TRPsych Labs',
+        secondaryKeywords: ['editorial feedback', 'scientific corrections'],
+        relatedEntities: ['TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'authority-terms-tr',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/kullanim-kosullari`,
+        primaryKeyword: 'TRPsikiyatri kullanım koşulları ve gizlilik',
+        secondaryKeywords: ['tıbbi sorumluluk reddi', 'gizlilik politikası'],
+        relatedEntities: ['TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'authority-terms-en',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/terms`,
+        primaryKeyword: 'TRPsikiyatri terms of use and privacy policy',
+        secondaryKeywords: ['medical disclaimer', 'zero tracking privacy'],
+        relatedEntities: ['TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-patient-en',
+        category: 'PATIENT_FAMILY_EDUCATION',
+        language: 'en',
+        audience: 'public',
+        searchIntent: 'patient_education',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/everyone`,
+        primaryKeyword: 'psychiatry for everyone mental health guides',
+        secondaryKeywords: ['patient and family mental health education', 'psychiatric condition guides'],
+        relatedEntities: ['Mental Health']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-conditions-tr',
+        category: 'PATIENT_FAMILY_EDUCATION',
+        language: 'tr',
+        audience: 'public',
+        searchIntent: 'patient_education',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/bireysel/hastaliklar`,
+        primaryKeyword: 'ruhsal hastalıklar ve psikiyatrik durumlar rehberi',
+        secondaryKeywords: ['depresyon kaygı bipolar okb dehb rehberleri', 'hasta bilgilendirme dizini'],
+        relatedEntities: ['Herkes İçin Psikiyatri']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-conditions-en',
+        category: 'PATIENT_FAMILY_EDUCATION',
+        language: 'en',
+        audience: 'public',
+        searchIntent: 'patient_education',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/everyone/conditions`,
+        primaryKeyword: 'common mental health conditions directory',
+        secondaryKeywords: ['patient mental health guides', 'depression anxiety bipolar ocd adhd guides'],
+        relatedEntities: ['Psychiatry for Everyone']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-az-en',
+        category: 'PSYCHIATRY_AZ',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/everyone/symptoms`,
+        primaryKeyword: 'psychiatry A-Z symptoms and terminology encyclopedia',
+        secondaryKeywords: ['psychiatric symptom glossary', 'mental health terminology'],
+        relatedEntities: ['Psychiatry A-Z']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-scales-en',
+        category: 'CLINICAL_SCALE_CALCULATOR',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'clinical_tool_usage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/clinical/scales`,
+        primaryKeyword: 'validated psychiatric clinical rating scales',
+        secondaryKeywords: ['PHQ-9 GAD-7 EPDS ASRS CGI FTND ASEX scoring tools'],
+        relatedEntities: ['Clinical Scales']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-disorders-tr',
+        category: 'CLINICAL_DISORDER',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/klinik/tanilar`,
+        primaryKeyword: 'psikiyatrik tanılar DSM-5-TR ve ICD-11 rehberi',
+        secondaryKeywords: [`${DISORDERS_DATA.length} psikiyatrik bozukluk tanı ve ayırıcı tanı`],
+        relatedEntities: ['DSM-5-TR', 'ICD-11']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-disorders-en',
+        category: 'CLINICAL_DISORDER',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/clinical/disorders`,
+        primaryKeyword: 'psychiatric disorders DSM-5-TR and ICD-11 directory',
+        secondaryKeywords: [`${DISORDERS_DATA.length} psychiatric disorder criteria and differential diagnosis`],
+        relatedEntities: ['DSM-5-TR', 'ICD-11']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-emergency-tr',
+        category: 'EMERGENCY_PSYCHIATRY',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'emergency_triage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/klinik/acil`,
+        primaryKeyword: 'acil psikiyatri protokolleri ve kriz yönetimi',
+        secondaryKeywords: ['akut ajitasyon katatoni deliryum NMS serotonin sendromu'],
+        relatedEntities: ['Acil Psikiyatri']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-emergency-en',
+        category: 'EMERGENCY_PSYCHIATRY',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'emergency_triage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/clinical/emergency`,
+        primaryKeyword: 'emergency psychiatry clinical protocols',
+        secondaryKeywords: ['acute agitation catatonia delirium NMS serotonin syndrome management'],
+        relatedEntities: ['Emergency Psychiatry']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-special-areas-en',
+        category: 'SPECIAL_POPULATION',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/clinical/special-areas`,
+        primaryKeyword: 'special populations and consultation-liaison psychiatry',
+        secondaryKeywords: ['perinatal geriatric addiction sleep neuropsychiatry forensic psychiatry'],
+        relatedEntities: ['CLP', 'Perinatal Psychiatry']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-experimental-en',
+        category: 'EXPERIMENTAL_3D_LAB',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'medical_student_education',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/experimental`,
+        primaryKeyword: 'experimental 3D neuroscience and pharmacology labs',
+        secondaryKeywords: ['3D synaptic receptor pharmacokinetic drug interaction simulations'],
+        relatedEntities: ['TRPsych Labs']
       },
       stats
     )

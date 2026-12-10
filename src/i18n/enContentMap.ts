@@ -2468,6 +2468,12 @@ export const ENGLISH_SCALE_TITLES: Record<string, string> = {
   pid5: 'Personality Inventory for DSM-5 (PID-5)'
 };
 
+export const ENGLISH_SCALE_CODES: Record<string, string> = {
+  edsdo: 'EPDS',
+  fnbt: 'FTND',
+  asex: 'ASEX'
+};
+
 export interface EnglishSymptomDetail {
   label: string;
   medicalTerm: string;
@@ -2596,12 +2602,48 @@ export function getEnglishDisorderSeo(id: string, fallbackName: string): { title
   };
 }
 
+const BRAND_ASCII_REPLACEMENTS: Record<string, string> = {
+  İnsidon: 'Insidon',
+  Sülpir: 'Sulpir',
+  Nörofren: 'Norofren',
+  Disülfiram: 'Disulfiram'
+};
+
+export function cleanEnglishBrandList(brandNamesTR: string[]): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const trNotePattern =
+    /(?:eşdeğer|ruhsat|müstahzar|mevcut|ampul|flakon|takviye|çeşitli|transdermal|parenteral|bikarbonat|tiamin|metilfolat|formlar|kapsül)/i;
+
+  for (const raw of brandNamesTR) {
+    const withoutParens = raw.replace(/\s*\([^)]*\)/g, '').trim();
+    const parts = withoutParens.split(/[,/]+/).map((p) => p.trim()).filter(Boolean);
+    for (let token of parts) {
+      if (BRAND_ASCII_REPLACEMENTS[token]) {
+        token = BRAND_ASCII_REPLACEMENTS[token];
+      }
+      if (!token || token.length > 32) continue;
+      if (/[çğıöşüÇĞİÖŞÜ]/.test(token)) continue;
+      if (trNotePattern.test(token)) continue;
+      if (token.startsWith('%')) continue;
+      const key = token.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push(token);
+      }
+    }
+  }
+  return out;
+}
+
 export function getEnglishMedicationSeo(id: string, drugClass: string, brandNamesTR: string[], halfLife: string): { title: string; desc: string } {
   const name = ENGLISH_GENERIC_MED_NAMES[id] || id;
   const enClass = ENGLISH_DRUG_CLASS[drugClass] || drugClass;
-  const brands = brandNamesTR.length > 0 ? ` (${brandNamesTR.slice(0, 3).join(', ')})` : '';
+  const cleanBrands = cleanEnglishBrandList(brandNamesTR);
+  const brands = cleanBrands.length > 0 ? ` (${cleanBrands.slice(0, 3).join(', ')})` : '';
+  const cleanHalfLife = /[çğıöşüÇĞİÖŞÜ]/.test(halfLife) ? 'see monograph' : halfLife;
   return {
     title: `${name} (${enClass}) Dosing, CYP450 & Monograph | TRPsikiyatri`,
-    desc: `${name}${brands}: ${enClass} monograph covering indications, starting/target dosing, half-life (${halfLife}), CYP metabolism, and monitoring guidelines.`
+    desc: `${name}${brands}: ${enClass} monograph covering indications, starting/target dosing, half-life (${cleanHalfLife}), CYP metabolism, and monitoring guidelines.`
   };
 }

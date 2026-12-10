@@ -512,6 +512,48 @@ record(
   `robotsPreserved=${robotsPreservedOk}, crossDomainRedirect=${hasActiveCrossDomainRedirect}, markdownNoIndex=${markdownNoIndexOk}`
 );
 
+// 12. Count Sync, Keyword Registry Route Parity & English Localization Hygiene
+const indexHtmlContent = fs.existsSync(path.resolve(ROOT, 'index.html'))
+  ? fs.readFileSync(path.resolve(ROOT, 'index.html'), 'utf-8')
+  : '';
+const hasStaleCounts =
+  /\b76\s+psikiyatrik/i.test(indexHtmlContent) ||
+  /\b99\s+psikotrop/i.test(indexHtmlContent);
+
+let registryMissingRoutes = -1;
+if (fs.existsSync(path.resolve(ROOT, 'SEO_KEYWORD_REGISTRY.json'))) {
+  try {
+    const reg = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'SEO_KEYWORD_REGISTRY.json'), 'utf-8'));
+    const regUrls = new Set<string>();
+    for (const item of [...(reg.coreStrategicClusters || []), ...(reg.entityKeywords || [])]) {
+      if (item.canonicalUrl) regUrls.add(item.canonicalUrl);
+      if (item.url) regUrls.add(item.url);
+    }
+    registryMissingRoutes = routes.filter(r => !regUrls.has(r.canonicalUrl)).length;
+  } catch {
+    registryMissingRoutes = -1;
+  }
+}
+
+const trCharRe = /[çğıöşüÇĞİÖŞÜ]/;
+const stripAllowedProperNouns = (s: string) => s.replace(/Fagerström/g, 'Fagerstrom');
+const enMetaLeaks = routes.filter(
+  r =>
+    r.lang === 'en' &&
+    r.cluster !== 'brand_home' &&
+    r.cluster !== 'brand_authority' &&
+    (trCharRe.test(stripAllowedProperNouns(r.h1 || '')) ||
+      trCharRe.test(stripAllowedProperNouns(r.title || '')) ||
+      trCharRe.test(stripAllowedProperNouns(r.description || '')))
+);
+
+record(
+  'CHK-16',
+  'Dynamic Count Sync, Registry-Route Parity & Zero Turkish Leakage on EN Routes',
+  !hasStaleCounts && registryMissingRoutes === 0 && enMetaLeaks.length === 0,
+  `staleIndexCounts=${hasStaleCounts}, registryMissingRoutes=${registryMissingRoutes}, enTurkishLeaks=${enMetaLeaks.length}`
+);
+
 // Write SEO_VALIDATION_REPORT.md
 const passedCount = results.filter(r => r.status === 'PASS').length;
 const failedCount = results.filter(r => r.status === 'FAIL').length;
