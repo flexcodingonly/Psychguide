@@ -15,13 +15,55 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { MEDICATIONS_DATA } from '../data/medicationsData';
-import { Medication } from '../types';
+import { Medication, MedicationClinicalStatus } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { GeometricDiamondCornerOrnament, MedicalDiamondCluster } from './MedicalThemeDecorations';
 import { MedicationClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContentMap';
 import { getLocalizedMedication, AFFINITY_EN_MAP } from '../i18n/enClinicalData';
+
+const getClinicalStatusMeta = (status: MedicationClinicalStatus | undefined, isEn: boolean) => {
+  switch (status) {
+    case 'adjunctive':
+      return {
+        symbol: '◆',
+        label: isEn ? 'Adjunctive / Augmentation' : 'Ek / Güçlendirme',
+        shortLabel: isEn ? 'Adjunctive' : 'Ek Tedavi',
+        badgeClass: 'bg-[#E9EEF3] text-[#1B2A41] border-[#AAB7C4]'
+      };
+    case 'emergency_antidote':
+      return {
+        symbol: '▲',
+        label: isEn ? 'Emergency / Antidote' : 'Acil / Antidot',
+        shortLabel: isEn ? 'Emergency / Antidote' : 'Acil / Antidot',
+        badgeClass: 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc8]'
+      };
+    case 'historical_restricted':
+      return {
+        symbol: '■',
+        label: isEn ? 'Historical / Restricted' : 'Tarihsel / Kısıtlı',
+        shortLabel: isEn ? 'Restricted / Historical' : 'Kısıtlı / Tarihsel',
+        badgeClass: 'bg-[#f6ecd6] text-[#724e10] border-[#e2cf9e]'
+      };
+    case 'investigational_offlabel':
+      return {
+        symbol: '◇',
+        label: isEn ? 'Off-Label / Investigational' : 'Etiket Dışı / Araştırma',
+        shortLabel: isEn ? 'Off-Label / Invest.' : 'Etiket Dışı / Arş.',
+        badgeClass: 'bg-[#F7F8F6] text-[#3B4E5C] border-[#AAB7C4]'
+      };
+    case 'standard_approved':
+      return {
+        symbol: '●',
+        label: isEn ? 'Standard / Approved' : 'Standart / Onaylı',
+        shortLabel: isEn ? 'Approved' : 'Onaylı',
+        badgeClass: 'bg-white text-[#1B2A41] border-[#D5DEE7]'
+      };
+    default:
+      return null;
+  }
+};
 
 interface MedicationsViewProps {
   selectedMedicationId?: string;
@@ -110,25 +152,30 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
       return;
     }
 
+    const statusMeta = getClinicalStatusMeta(med.clinicalStatus, isEn);
     const text = isEn
       ? `PSYCHIATRY Medication Monograph: ${displayName} (${displayClass})\n` +
+        (statusMeta ? `Clinical Status: ${statusMeta.label}\n` : '') +
         `Brand Names (TR Reference — verify local SmPC): ${med.brandNamesTR.join(', ')}\n` +
         `Starting Dose: ${med.startingDose}\n` +
         `Target Therapeutic Dose: ${med.targetDose}\n` +
         `Maximum Dose: ${med.maxDose}\n` +
         `Half-Life: ${med.halfLife}\n` +
         `Monitoring / Labs: ${med.monitoringLabs.join(' | ')}\n` +
+        (med.regionalApprovals ? `Regional Approvals (FDA / EMA / MHRA / TITCK): ${med.regionalApprovals}\n` : '') +
         (med.regulatoryNotes ? `Regulatory / SmPC Note: ${med.regulatoryNotes}\n` : '') +
         (med.offLabelNotes && med.offLabelNotes.length > 0 ? `Off-Label Notes: ${med.offLabelNotes.join(' ')}\n` : '') +
         `References: ${med.references && med.references.length > 0 ? med.references.join('; ') : 'PSYCHIATRY Clinical Reference'}\n` +
         `Scope & Warning: Doses reflect general reference ranges; individual prescribing requires local SmPC verification and physician judgment.`
       : `PSİKİYATRİ İlaç Monografı: ${med.genericName} (${med.drugClass})\n` +
+        (statusMeta ? `Klinik Durum: ${statusMeta.label}\n` : '') +
         `TR Ticari İsimler (KÜB Teyitli Kullanılmalıdır): ${med.brandNamesTR.join(', ')}\n` +
         `Başlangıç Dozu: ${med.startingDose}\n` +
         `Hedef Terapötik Doz: ${med.targetDose}\n` +
         `Maksimum Doz: ${med.maxDose}\n` +
         `Yarılanma Ömrü: ${med.halfLife}\n` +
         `Laboratuvar / İzlem: ${med.monitoringLabs.join(' | ')}\n` +
+        (med.regionalApprovals ? `Bölgesel Ruhsat Durumu (FDA / EMA / MHRA / TİTCK): ${med.regionalApprovals}\n` : '') +
         (med.regulatoryNotes ? `Ruhsat/KÜB Notu: ${med.regulatoryNotes}\n` : '') +
         (med.offLabelNotes && med.offLabelNotes.length > 0 ? `Endikasyon Dışı (Off-label) Notu: ${med.offLabelNotes.join(' ')}\n` : '') +
         `Kaynaklar: ${med.references && med.references.length > 0 ? med.references.join('; ') : 'PSİKİYATRİ Klinik Referans'}\n` +
@@ -229,7 +276,19 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                       {getMedName(med)}
                     </h3>
                   </div>
-                  <div className="flex flex-wrap gap-1 mt-1.5">
+                  <div className="flex flex-wrap gap-1 mt-1.5 items-center">
+                    {med.clinicalStatus && med.clinicalStatus !== 'standard_approved' && (() => {
+                      const listStatus = getClinicalStatusMeta(med.clinicalStatus, isEn);
+                      return listStatus ? (
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded border font-mono font-semibold ${
+                          isSelected
+                            ? 'bg-white/15 text-white border-white/30'
+                            : listStatus.badgeClass
+                        }`}>
+                          {listStatus.symbol} {listStatus.shortLabel}
+                        </span>
+                      ) : null;
+                    })()}
                     {med.brandNamesTR.slice(0, 3).map((brand, idx) => (
                       <span key={idx} className={`text-[10px] px-1.5 py-0.5 rounded border ${
                         isSelected
@@ -255,6 +314,15 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#1B2A41] font-mono">
                   {getDrugClassLabel(activeMed.drugClass)}
                 </span>
+                {(() => {
+                  const activeStatus = getClinicalStatusMeta(activeMed.clinicalStatus, isEn);
+                  return activeStatus ? (
+                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg border font-mono flex items-center gap-1 ${activeStatus.badgeClass}`}>
+                      <span aria-hidden="true">{activeStatus.symbol}</span>
+                      <span>{activeStatus.label}</span>
+                    </span>
+                  ) : null;
+                })()}
                 {activeMed.isDraft ? (
                   <span className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#566A77] flex items-center gap-1.5 font-mono">
                     <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
@@ -530,7 +598,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             </div>
 
             {/* Regulatory, Formulations, Off-label & References */}
-            {(activeMed.formulationsTR || activeMed.regulatoryNotes || (activeMed.offLabelNotes && activeMed.offLabelNotes.length > 0) || (activeMed.references && activeMed.references.length > 0)) && (
+            {(activeMed.formulationsTR || activeMed.regionalApprovals || activeMed.regulatoryNotes || (activeMed.offLabelNotes && activeMed.offLabelNotes.length > 0) || (activeMed.references && activeMed.references.length > 0)) && (
               <div className="space-y-3 pt-2 border-t border-[#D5DEE7]">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {activeMed.formulationsTR && (
@@ -539,6 +607,14 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                         {isEn ? 'TR Formulations & Local SmPC Verification' : 'Türkiye Formülasyon & KÜB Doğrulama Notu'}
                       </span>
                       <span className="text-[#3B4E5C] leading-relaxed">{activeMed.formulationsTR}</span>
+                    </div>
+                  )}
+                  {activeMed.regionalApprovals && (
+                    <div className="p-4 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6] text-xs sm:text-[13px]">
+                      <span className="font-semibold text-[#1B2A41] block mb-1">
+                        {isEn ? 'Regional Approvals (FDA / EMA / MHRA / TİTCK)' : 'Bölgesel Ruhsat Durumu (FDA / EMA / MHRA / TİTCK)'}
+                      </span>
+                      <span className="text-[#3B4E5C] leading-relaxed font-mono text-xs">{activeMed.regionalApprovals}</span>
                     </div>
                   )}
                   {activeMed.regulatoryNotes && (

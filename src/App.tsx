@@ -3,26 +3,51 @@ import { TopNavHeader } from './components/TopNavHeader';
 import { HomePortalView } from './components/HomePortalView';
 import { ResourcesPortalView } from './components/ResourcesPortalView';
 import { ClinicalHubView } from './components/ClinicalHubView';
-import { QuickSearchModal } from './components/QuickSearchModal';
 import { AboutModal } from './components/AboutModal';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
-import { PatientGuideView } from './components/PatientGuideView';
-import { PsychodynamicsView } from './components/PsychodynamicsView';
-import { ClinicalTablesView } from './components/ClinicalTablesView';
-import { AssessmentMSEView } from './components/AssessmentMSEView';
-import { ScalesView } from './components/ScalesView';
-import { DisordersView } from './components/DisordersView';
-import { TreatmentsView } from './components/TreatmentsView';
-import { EmergencyPsychiatryView } from './components/EmergencyPsychiatryView';
-import { SpecialAreasView } from './components/SpecialAreasView';
-import { AcademicReferencesView } from './components/AcademicReferencesView';
 import { AboutStudioView } from './components/AboutStudioView';
 import { ContactView } from './components/ContactView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppLanguage, NavSection, UserPortalMode } from './types';
 
+const PatientGuideView = React.lazy(() =>
+  import('./components/PatientGuideView').then((m) => ({ default: m.PatientGuideView }))
+);
+const PsychodynamicsView = React.lazy(() =>
+  import('./components/PsychodynamicsView').then((m) => ({ default: m.PsychodynamicsView }))
+);
+const ClinicalTablesView = React.lazy(() =>
+  import('./components/ClinicalTablesView').then((m) => ({ default: m.ClinicalTablesView }))
+);
+const AssessmentMSEView = React.lazy(() =>
+  import('./components/AssessmentMSEView').then((m) => ({ default: m.AssessmentMSEView }))
+);
+const ScalesView = React.lazy(() =>
+  import('./components/ScalesView').then((m) => ({ default: m.ScalesView }))
+);
+const DisordersView = React.lazy(() =>
+  import('./components/DisordersView').then((m) => ({ default: m.DisordersView }))
+);
+const TreatmentsView = React.lazy(() =>
+  import('./components/TreatmentsView').then((m) => ({ default: m.TreatmentsView }))
+);
+const EmergencyPsychiatryView = React.lazy(() =>
+  import('./components/EmergencyPsychiatryView').then((m) => ({ default: m.EmergencyPsychiatryView }))
+);
+const SpecialAreasView = React.lazy(() =>
+  import('./components/SpecialAreasView').then((m) => ({ default: m.SpecialAreasView }))
+);
+const QuickSearchModal = React.lazy(() =>
+  import('./components/QuickSearchModal').then((m) => ({ default: m.QuickSearchModal }))
+);
+const AcademicReferencesView = React.lazy(() =>
+  import('./components/AcademicReferencesView').then((m) => ({ default: m.AcademicReferencesView }))
+);
 const ExperimentalLabView = React.lazy(() =>
   import('./components/ExperimentalLabView').then((m) => ({ default: m.ExperimentalLabView }))
+);
+const ResearchHubView = React.lazy(() =>
+  import('./components/ResearchHubView').then((m) => ({ default: m.ResearchHubView }))
 );
 import {
   parseRouteFromUrl,
@@ -110,6 +135,9 @@ export default function App() {
   const [experimentalTarget, setExperimentalTarget] = useState<string | undefined>(() =>
     initialRoute?.portal === 'experimental' ? initialRoute.targetId : undefined
   );
+  const [researchTargetId, setResearchTargetId] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'research' ? initialRoute.targetId : undefined
+  );
 
   // Optional direct tool focus (e.g., jumping straight to QTc, CrCl, or CYP Interactions)
   const [requestedClinicalTool, setRequestedClinicalTool] = useState<string | undefined>(undefined);
@@ -170,6 +198,9 @@ export default function App() {
         if (route.portal === 'experimental') {
           setExperimentalTarget(route.targetId);
         }
+        if (route.portal === 'research') {
+          setResearchTargetId(route.targetId);
+        }
         syncSeoMetadata(route);
       } else {
         setIsNotFound(false);
@@ -184,6 +215,7 @@ export default function App() {
         setPatientTarget(undefined);
         setSelectedPsychArticleId(undefined);
         setExperimentalTarget(undefined);
+        setResearchTargetId(undefined);
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -220,7 +252,25 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleNavigatePortal = (portal: UserPortalMode, section?: NavSection, targetId?: string) => {
+  const handleNavigatePortal = (
+    portal: UserPortalMode,
+    section?: NavSection,
+    targetId?: string,
+    options?: { preserveSearch?: boolean }
+  ) => {
+    if (
+      typeof window !== 'undefined' &&
+      !options?.preserveSearch &&
+      window.location.search &&
+      (window.location.search.includes('term=') || window.location.search.includes('tab='))
+    ) {
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
+        window.dispatchEvent(new CustomEvent('trp:az-query-change'));
+      } catch {
+        // ignore
+      }
+    }
     setIsNotFound(false);
     setUserMode(portal);
     if (portal === 'professional') {
@@ -242,6 +292,9 @@ export default function App() {
     }
     if (portal === 'experimental') {
       setExperimentalTarget(targetId);
+    }
+    if (portal === 'research') {
+      setResearchTargetId(targetId);
     }
     try {
       localStorage.setItem('psychds_user_mode', portal);
@@ -316,6 +369,10 @@ export default function App() {
       const routeState: RouteState = { portal: 'resources', lang };
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
+    } else if (userMode === 'research') {
+      const routeState: RouteState = { portal: 'research', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
     } else if (userMode === 'experimental') {
       const routeState: RouteState = { portal: 'experimental', targetId: experimentalTarget, lang };
       updateRouteUrl(routeState, useReplace);
@@ -329,9 +386,28 @@ export default function App() {
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
     } else if (userMode === 'patient') {
+      const activeAzQuery =
+        typeof window !== 'undefined' &&
+        (window.location.search.includes('term=') || window.location.search.includes('tab=')) &&
+        (patientTarget === 'belirtiler' || patientTarget === 'symptoms')
+          ? window.location.search
+          : '';
       const routeState: RouteState = { portal: 'patient', targetId: patientTarget, lang };
       updateRouteUrl(routeState, useReplace);
+      if (activeAzQuery && typeof window !== 'undefined' && !window.location.search) {
+        try {
+          window.history.replaceState(null, '', `${window.location.pathname}${activeAzQuery}`);
+        } catch {
+          // ignore
+        }
+      }
       syncSeoMetadata(routeState);
+      if (typeof window !== 'undefined' && window.location.search.includes('term=')) {
+        const robotsMeta = document.querySelector('meta[name="robots"]');
+        if (robotsMeta) {
+          robotsMeta.setAttribute('content', 'noindex, follow');
+        }
+      }
       addRecentlyViewed({
         id: 'patient-portal',
         title: lang === 'en' ? 'Psychiatry for Everyone' : 'Herkes İçin Psikiyatri',
@@ -500,6 +576,37 @@ export default function App() {
                 </div>
               )}
 
+              {userMode === 'research' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                  <ErrorBoundary
+                    resetKey={`research-${lang}-${researchTargetId || ''}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#566A77]">
+                            {lang === 'en' ? 'RESEARCH HUB' : 'ARAŞTIRMA MERKEZİ'}
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en'
+                              ? 'Loading Research & Scientific Innovation Hub...'
+                              : 'Araştırmalar & Bilimsel Yenilikler Merkezi yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <ResearchHubView
+                        initialTargetId={researchTargetId}
+                        onNavigatePortal={handleNavigatePortal}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
+              )}
+
               {userMode === 'experimental' && (
                 <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
                   <ErrorBoundary
@@ -552,21 +659,66 @@ export default function App() {
 
           {userMode === 'patient' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-              <PatientGuideView
-                initialTarget={patientTarget}
-                onSwitchToProfessional={() => handleNavigatePortal('professional', undefined)}
-                onOpenClinicalDisorder={(id) => handleNavigatePortal('professional', 'disorders', id)}
-                onNavigateHome={() => handleNavigatePortal('home')}
-              />
+              <ErrorBoundary
+                resetKey={`patient-${lang}-${patientTarget || ''}`}
+                lang={lang}
+                compact
+                onReturnHome={() => handleNavigatePortal('home')}
+              >
+                <Suspense
+                  fallback={
+                    <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                      <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#566A77]">
+                        {lang === 'en' ? 'PSYCHIATRY FOR EVERYONE' : 'HERKES İÇİN PSİKİYATRİ'}
+                      </div>
+                      <p className="text-sm font-medium text-[#0F1C2E]">
+                        {lang === 'en'
+                          ? 'Loading Patient Guide & Psychiatry A–Z...'
+                          : 'Bireysel Rehber ve Psikiyatri A–Z yükleniyor...'}
+                      </p>
+                    </div>
+                  }
+                >
+                  <PatientGuideView
+                    initialTarget={patientTarget}
+                    onSwitchToProfessional={() => handleNavigatePortal('professional', undefined)}
+                    onOpenClinicalDisorder={(id) => handleNavigatePortal('professional', 'disorders', id)}
+                    onOpenExperimentalLab={(scene) => handleNavigatePortal('experimental', undefined, scene)}
+                    onNavigateHome={() => handleNavigatePortal('home')}
+                  />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           )}
 
           {userMode === 'psychodynamic' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-              <PsychodynamicsView
-                initialArticleId={selectedPsychArticleId}
-                onNavigateHome={() => handleNavigatePortal('home')}
-              />
+              <ErrorBoundary
+                resetKey={`psychodynamic-${lang}-${selectedPsychArticleId || ''}`}
+                lang={lang}
+                compact
+                onReturnHome={() => handleNavigatePortal('home')}
+              >
+                <Suspense
+                  fallback={
+                    <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                      <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#566A77]">
+                        {lang === 'en' ? 'PSYCHODYNAMIC LIBRARY' : 'PSİKODİNAMİK KÜTÜPHANE'}
+                      </div>
+                      <p className="text-sm font-medium text-[#0F1C2E]">
+                        {lang === 'en'
+                          ? 'Loading Psychodynamic & Psychology Library...'
+                          : 'Psikodinamik ve Psikoloji Kütüphanesi yükleniyor...'}
+                      </p>
+                    </div>
+                  }
+                >
+                  <PsychodynamicsView
+                    initialArticleId={selectedPsychArticleId}
+                    onNavigateHome={() => handleNavigatePortal('home')}
+                  />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           )}
 
@@ -640,30 +792,45 @@ export default function App() {
                 compact
                 onReturnHome={() => handleNavigatePortal('home')}
               >
-                {activeSection === 'tables' && (
-                  <ClinicalTablesView requestedTool={requestedClinicalTool} />
-                )}
-                {activeSection === 'assessment' && <AssessmentMSEView />}
-                {activeSection === 'scales' && <ScalesView selectedScaleId={selectedScaleId} />}
-                {activeSection === 'disorders' && (
-                  <DisordersView selectedDisorderId={selectedDisorderId} />
-                )}
-                {activeSection === 'treatments' && (
-                  <TreatmentsView selectedMedicationId={selectedMedicationId} />
-                )}
-                {activeSection === 'emergency' && (
-                  <EmergencyPsychiatryView
-                    selectedTopicId={selectedEmergencyId}
-                    onSelectTopic={(id) => setSelectedEmergencyId(id)}
-                  />
-                )}
-                {activeSection === 'special_areas' && (
-                  <SpecialAreasView
-                    selectedAreaId={selectedSpecialAreaId}
-                    onSelectArea={(id) => setSelectedSpecialAreaId(id)}
-                  />
-                )}
-                {activeSection === 'references' && <AcademicReferencesView />}
+                <Suspense
+                  fallback={
+                    <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                      <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#566A77]">
+                        {lang === 'en' ? 'CLINICAL MODULE' : 'KLİNİK MODÜL'}
+                      </div>
+                      <p className="text-sm font-medium text-[#0F1C2E]">
+                        {lang === 'en'
+                          ? `Loading ${sectionMeta[activeSection].short}...`
+                          : `${sectionMeta[activeSection].short} yükleniyor...`}
+                      </p>
+                    </div>
+                  }
+                >
+                  {activeSection === 'tables' && (
+                    <ClinicalTablesView requestedTool={requestedClinicalTool} />
+                  )}
+                  {activeSection === 'assessment' && <AssessmentMSEView />}
+                  {activeSection === 'scales' && <ScalesView selectedScaleId={selectedScaleId} />}
+                  {activeSection === 'disorders' && (
+                    <DisordersView selectedDisorderId={selectedDisorderId} />
+                  )}
+                  {activeSection === 'treatments' && (
+                    <TreatmentsView selectedMedicationId={selectedMedicationId} />
+                  )}
+                  {activeSection === 'emergency' && (
+                    <EmergencyPsychiatryView
+                      selectedTopicId={selectedEmergencyId}
+                      onSelectTopic={(id) => setSelectedEmergencyId(id)}
+                    />
+                  )}
+                  {activeSection === 'special_areas' && (
+                    <SpecialAreasView
+                      selectedAreaId={selectedSpecialAreaId}
+                      onSelectArea={(id) => setSelectedSpecialAreaId(id)}
+                    />
+                  )}
+                  {activeSection === 'references' && <AcademicReferencesView />}
+                </Suspense>
               </ErrorBoundary>
             </div>
           )}
@@ -713,6 +880,16 @@ export default function App() {
                   className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
                 >
                   {ui.footer.resources}
+                </a>
+                <a
+                  href={getRoutePath('research', undefined, undefined, lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePortal('research');
+                  }}
+                  className="min-h-[38px] inline-flex items-center px-3 py-1.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] font-medium rounded-lg transition-colors cursor-pointer"
+                >
+                  {ui.footer.research}
                 </a>
                 <a
                   href={getRoutePath('experimental', undefined, undefined, lang)}
@@ -794,13 +971,19 @@ export default function App() {
         </footer>
 
         {/* Global Modals & Drawers */}
-        <QuickSearchModal
-          isOpen={isSearchOpen}
-          onClose={() => setIsSearchOpen(false)}
-          onNavigate={handleNavigate}
-          onSwitchPortal={(portal, section, targetId) => handleNavigatePortal(portal, section, targetId)}
-          initialQuery={searchInitialQuery}
-        />
+        {isSearchOpen && (
+          <Suspense fallback={null}>
+            <QuickSearchModal
+              isOpen={isSearchOpen}
+              onClose={() => setIsSearchOpen(false)}
+              onNavigate={handleNavigate}
+              onSwitchPortal={(portal, section, targetId, preserveSearch) =>
+                handleNavigatePortal(portal, section, targetId, { preserveSearch })
+              }
+              initialQuery={searchInitialQuery}
+            />
+          </Suspense>
+        )}
 
         <BookmarksDrawer
           isOpen={isBookmarksOpen}

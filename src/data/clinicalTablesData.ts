@@ -225,6 +225,20 @@ export const ANTIDEPRESSANT_SWITCH_DATA: AntidepressantSwitchStrategy[] = [
     strategy: 'Çapraz Azaltma (Cross-Taper)',
     washoutDays: 0,
     instructions: 'Doğrudan geçiş veya çapraz azaltma ajana ve doza göre bireyselleştirilir. Fluoksetin sonrası 4-7 gün ara ve norfluoksetin/paroksetin CYP2D6 inhibisyonu nedeniyle vortioksetin maks 10 mg/gün sınırı gözetilmelidir.'
+  },
+  {
+    fromClass: 'SSRI / SNRI / Klomipramin / MAOI',
+    toClass: 'Linezolid veya İntravenöz Metilen Mavisi (Reversibl Non-selektif MAOI)',
+    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    washoutDays: 14,
+    instructions: 'ACİL/YOĞUN BAKIM UYARISI: Linezolid ve IV metilen mavisi reversibl MAOI özelliği taşıdığından serotonerjik antidepresanlarla birlikte serotonin sendromu riski taşır; acil yaşamı tehdit eden enfeksiyon/methemoglobinemi dışı durumlarda 14 gün (fluoksetin sonrası 5 hafta) yıkanma gerekir; acil endikasyonda antidepresan kesilir, yoğun bakımda yakın serotonin toksisitesi monitörizasyonu altında kullanılır ve linezolid/metilen mavisi bitiminden ≥24 saat sonra (fluoksetin hariç) antidepresana dönülür.'
+  },
+  {
+    fromClass: 'Uzun Süreli Antidepresan (özellikle Paroksetin, Venlafaksin, Duloksetin)',
+    toClass: 'İlaçsız Bırakma — Hiperbolik Azaltım (Maudsley 2024 / NICE NG222)',
+    strategy: 'Çapraz Azaltma (Cross-Taper)',
+    washoutDays: 0,
+    instructions: 'Maudsley Deprescribing Guidelines (Horowitz & Taylor, 2024) ve NICE NG222 uyarınca SERT/NET reseptör doluluğu hiperboliktir: doğrusal mg azaltımı düşük dozlarda ani reseptör düşüşüne yol açar. Uzun süreli kullanıcılarda mevcut dozun %10-%25\'i oranında orantılı (hiperbolik) adımlarla ve düşük dozlarda sıvı/mikro-doz basamaklarıyla haftalar-aylar içinde kesim planlanır; kesilme belirtileri nüksle karıştırılmamalıdır.'
   }
 ];
 
@@ -274,8 +288,8 @@ export const BENZODIAZEPINE_DATA: BenzodiazepineEquivalence[] = [
 
 export const CLOZAPINE_ANC_PROTOCOL = {
   title: 'Klozapin Mutlak Nötrofil Sayısı (ANC / ANS) İzlem Protokolü',
-  summary: 'ABD FDA, 13 Haziran 2025\'te merkezi Clozapine REMS programını kaldırmış olsa da ağır nötropeni riski nedeniyle düzenli ANC izlemi klinik olarak zorunlu ve kritik önemdedir.',
-  frequency: 'TR/EMA uygulamasında genellikle ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir, 1 yıldan sonra aylık (ABD FDA etiketinde ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık); ≥48 saat ara verilirse 12.5 mg\'dan baştan başlanır.',
+  summary: 'ABD FDA, 24 Şubat 2025\'te REMS katılım/doğrulama yaptırımını durdurmuş ve 13 Haziran 2025\'te merkezi Clozapine REMS programını resmen kaldırmıştır; ancak ciddi nötropeni kutu uyarısı ve düzenli ANC izlemi tüm bölgelerde klinik olarak zorunludur.',
+  frequency: 'EMA / TİTCK (TR) uygulamasında ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir, 1 yıldan sonra aylık; ABD FDA etiketinde ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık; ≥48 saat ara verilirse 12.5 mg\'dan baştan başlanır.',
   zones: [
     {
       color: 'Yeşil (Normal)',

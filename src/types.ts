@@ -8,7 +8,7 @@ export type NavSection =
   | 'special_areas' // 7. Diğer / Özel Alanlar
   | 'references';   // 8. Kaynakça & Literatür
 
-export type UserPortalMode = 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental' | 'about' | 'contact';
+export type UserPortalMode = 'home' | 'patient' | 'professional' | 'psychodynamic' | 'resources' | 'experimental' | 'research' | 'about' | 'contact';
 
 export type AppLanguage = 'tr' | 'en';
 
@@ -32,9 +32,21 @@ export interface ClinicalGuideline {
   id: string;
   title: string;
   shortTitle: string;
-  category: 'Duygudurum Bozuklukları' | 'Psikotik Bozukluklar' | 'Anksiyete & Travma' | 'Nörogelişimsel' | 'Acil Psikiyatri & Kriz' | 'Bağımlılık & Toksikoloji' | 'Özel Popülasyonlar';
+  category:
+    | 'Duygudurum Bozuklukları'
+    | 'Psikotik Bozukluklar'
+    | 'Anksiyete & Travma'
+    | 'Nörogelişimsel'
+    | 'Acil Psikiyatri & Kriz'
+    | 'Bağımlılık & Toksikoloji'
+    | 'Özel Popülasyonlar'
+    | 'Yeme & Uyku Bozuklukları'
+    | 'Kişilik & Öz-Zarar';
   sourceReference: string; // e.g. "Maudsley / Stahl / Kaplan & Sadock / APA / TPD"
   lastUpdated: string;
+  evidenceCertainty?: string;
+  recommendationStrength?: string;
+  regionalDifferences?: string;
   diagnosticWorkup: string[]; // Rutin tetkikler, TSH, B12, EKG vb.
   executiveSummary: string;
   corePrinciples: string[];
@@ -80,8 +92,16 @@ export interface Disorder {
   dsm5TrNotes?: string;
   icd11Notes?: string;
   isSyndromeOrSpecifier?: boolean;
+  regulatoryStatusNote?: string;
   references?: string[];
 }
+
+export type MedicationClinicalStatus =
+  | 'standard_approved'
+  | 'adjunctive'
+  | 'emergency_antidote'
+  | 'historical_restricted'
+  | 'investigational_offlabel';
 
 export interface Medication {
   id: string;
@@ -106,6 +126,8 @@ export interface Medication {
     | 'Antikolinerjik / Düzeltici'
     | 'Yan Etki Yönetimi / Hareket Bozukluğu Ajanı'
     | 'Özel Klinik Psikotrop / Nöropsikiyatrik Ajan';
+  clinicalStatus?: MedicationClinicalStatus;
+  regionalApprovals?: string;
   indications: string[];
   startingDose: string;
   targetDose: string;

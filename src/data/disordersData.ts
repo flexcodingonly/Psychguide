@@ -3,6 +3,9 @@ import { MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS } from './disorders/moodPsychoticA
 import { TRAUMA_DISSOC_PERSONALITY_DISORDERS } from './disorders/traumaDissocPersonalityDisorders';
 import { EATING_SOMATIC_ADDICTION_DISORDERS } from './disorders/eatingSomaticAddictionDisorders';
 import { NEUROCOG_NEURODEV_SLEEP_SYNDROMES } from './disorders/neurocogNeurodevSleepSyndromes';
+import { CHILD_ADOLESCENT_DISORDERS } from './disorders/childAdolescentDisorders';
+import { IMPULSE_ADDICTION_SLEEP_DISORDERS } from './disorders/impulseAddictionSleepDisorders';
+import { NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS } from './disorders/neuropsychSexualPerinatalDisorders';
 
 export const DISORDERS_DATA: Disorder[] = [
   {
@@ -407,13 +410,13 @@ export const DISORDERS_DATA: Disorder[] = [
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'SSRI\'lar (Sertralin, Paroksetin) veya SNRI (Venlafaksin). Travma ilişkili kabuslarda Prazosin değerlendirilebilir; ancak büyük çok merkezli çalışmalardaki tutarsız sonuçlar nedeniyle VA/DoD 2023 güncellemesinde kanıt düzeyi koşullu/sınırlı olarak güncellenmiştir.',
-        levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi / Koşullu (Prazosin)'
+        recommendation: 'SSRI\'lar (Sertralin, Paroksetin) veya SNRI (Venlafaksin). VA/DoD 2023 kılavuzu Prazosin konusunda kritik bir ayrım yapar: Yalnızca travma ilişkili KABUSLAR için "Zayıf/Koşullu Öneri (Weak For)" sunarken, GENEL/GLOBAL TSSB semptomları için (monoterapi veya ekleme) KULLANILMAMASINI ("Suggests Against") önermektedir.',
+        levelOfEvidence: 'Birinci Basamak (SSRI/SNRI) | Zayıf Öneri (Kabuslar) vs Karşı Öneri (Genel TSSB - VA/DoD 2023)'
       }
     ],
     clinicalPearls: [
-      'TSSB\'de benzodiazepinler kılavuzlar (VA/DoD 2023, NICE NG116) tarafından etkisiz ve zararlı (bağımlılık, korku sönmesinin engellenmesi, kötüleşen prognoz) kabul edildiğinden kaçınılmalıdır.',
-      'Prazosin kullanılacaksa ortostatik hipotansiyon (özellikle ilk dozda gece kalkarken senkop) riski nedeniyle düşük dozla başlanıp klinik yanıt yakından izlenmelidir.'
+      'TSSB\'de benzodiazepinler ve kannabis kılavuzlar (VA/DoD 2023, NICE NG116) tarafından etkisiz ve zararlı (bağımlılık, korku sönmesinin engellenmesi) kabul edildiğinden kaçınılmalıdır.',
+      'Prazosin yalnızca seçilmiş gece hiperarousal/kabus olgularında değerlendirilmeli (VA PACT 2018 nötr sonuçları sonrası genel TSSB için önerilmez) ve ilk doz senkopu/ortostatik hipotansiyon riski nedeniyle yatmadan hemen önce düşük dozla başlanmalıdır.'
     ],
     dsm5TrNotes: 'DSM-5-TR 4 belirti kümesi (girici anılar, kaçınma, biliş/duygudurumda olumsuz değişimler, aşırı uyarılmışlık) ve dissosiyatif alt tipi tanımlar.',
     icd11Notes: 'ICD-11 (6B40/6B41) TSSB\'yi daha dar 3 çekirdek belirti kümesine odaklar ve ek olarak Karmaşık TSSB (Complex PTSD - 6B41) tanısını ayrı tanımlar.',
@@ -1201,5 +1204,8 @@ export const DISORDERS_DATA: Disorder[] = [
   ...MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS,
   ...TRAUMA_DISSOC_PERSONALITY_DISORDERS,
   ...EATING_SOMATIC_ADDICTION_DISORDERS,
-  ...NEUROCOG_NEURODEV_SLEEP_SYNDROMES
+  ...NEUROCOG_NEURODEV_SLEEP_SYNDROMES,
+  ...CHILD_ADOLESCENT_DISORDERS,
+  ...IMPULSE_ADDICTION_SLEEP_DISORDERS,
+  ...NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS
 ];

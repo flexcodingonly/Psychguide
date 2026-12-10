@@ -6,6 +6,25 @@ import React from 'react';
 import ReactDOMServer from 'react-dom/server';
 import { calculateLithiumDoseEstimate } from '../src/utils/lithiumCalculator';
 import { ErrorBoundary } from '../src/components/ErrorBoundary';
+import { DISORDERS_DATA } from '../src/data/disordersData';
+import { MEDICATIONS_DATA } from '../src/data/medicationsData';
+import { CLINICAL_GUIDELINES_DATA } from '../src/data/guidelinesData';
+import { CLINICAL_GUIDELINES_DATA_EN } from '../src/i18n/enGuidelinesData';
+import { getLocalizedDisorder, getLocalizedMedication } from '../src/i18n/enClinicalData';
+import { RESEARCH_CATEGORIES, RESEARCH_STUDIES_DATA } from '../src/data/researchHubData';
+import { resolveRouteFromPath, getSeoMetadataForRoute } from '../src/utils/seoConfig';
+import { COMMON_SYMPTOMS_DATA } from '../src/data/commonSymptomsData';
+import { getSymptomSlug } from '../src/i18n/enSymptomsData';
+import { EXPANDED_AZ_ENTRIES, TOTAL_ENCYCLOPEDIA_COUNT } from '../src/data/psychiatryAZ/expandedAZCatalog';
+import {
+  DEFENSE_MECHANISMS_DATA,
+  PSYCHODYNAMIC_SCHOOLS_DATA,
+  PSYCHODYNAMIC_INSIGHTS_TR
+} from '../src/data/psychodynamicsData';
+import { PSYCHOLOGY_EXPANDED_CONCEPTS } from '../src/data/psychodynamicsExpandedData';
+import { NEUROSCIENCE_CONCEPTS_DATA } from '../src/data/neuroscienceEducationData';
+import { RESEARCH_METHODOLOGY_DATA } from '../src/data/researchMethodologyData';
+import { CLINICAL_COMPARISONS_DATA } from '../src/data/clinicalComparisonsData';
 
 const ROOT = process.cwd();
 
@@ -118,3 +137,184 @@ test('SafetyPlanBuilder disables silent localStorage auto-save and Lithium defau
   assert.ok(calcSrc.includes("useState<string>('')"));
   assert.ok(calcSrc.includes('resetLithiumConfirmations'));
 });
+
+test('Disorders catalog contains 120 unique referenced disorders with full English localization', () => {
+  assert.equal(DISORDERS_DATA.length, 120);
+  const ids = new Set<string>();
+  for (const disorder of DISORDERS_DATA) {
+    assert.equal(ids.has(disorder.id), false, `Duplicate disorder ID: ${disorder.id}`);
+    ids.add(disorder.id);
+    assert.ok(Array.isArray(disorder.references) && disorder.references.length > 0, `Missing references for ${disorder.id}`);
+    const en = getLocalizedDisorder(disorder, 'en');
+    assert.ok(en.name.trim().length > 0, `EN name missing for ${disorder.id}`);
+    assert.ok(en.summary.trim().length > 20, `EN summary missing for ${disorder.id}`);
+  }
+});
+
+test('Psychotropic catalog contains 159 non-draft monographs with valid clinicalStatus and Clozapine REMS accuracy', () => {
+  assert.equal(MEDICATIONS_DATA.length, 159);
+  const ids = new Set<string>();
+  const validStatuses = new Set([
+    'standard_approved',
+    'adjunctive',
+    'emergency_antidote',
+    'historical_restricted',
+    'investigational_offlabel'
+  ]);
+  let statusTaggedCount = 0;
+  for (const med of MEDICATIONS_DATA) {
+    assert.equal(ids.has(med.id), false, `Duplicate medication ID: ${med.id}`);
+    ids.add(med.id);
+    assert.notEqual(med.isDraft, true, `Draft medication left in catalog: ${med.id}`);
+    if (med.clinicalStatus !== undefined) {
+      statusTaggedCount += 1;
+      assert.ok(validStatuses.has(med.clinicalStatus), `Invalid clinicalStatus on ${med.id}: ${med.clinicalStatus}`);
+    }
+    assert.ok(Array.isArray(med.references) && med.references.length > 0, `Missing references for ${med.id}`);
+    const en = getLocalizedMedication(med, 'en');
+    assert.ok(en.genericName.trim().length > 0, `EN genericName missing for ${med.id}`);
+    assert.ok(Array.isArray(en.indications) && en.indications.length > 0, `EN indications missing for ${med.id}`);
+  }
+  assert.ok(statusTaggedCount >= 60, `Expected >=60 medications with explicit clinicalStatus, got ${statusTaggedCount}`);
+
+  const clozapine = MEDICATIONS_DATA.find((m) => m.id === 'clozapine');
+  assert.ok(clozapine, 'Clozapine monograph must exist');
+  const clozapineText = JSON.stringify(clozapine).toLowerCase();
+  assert.ok(clozapineText.includes('rems') && (clozapineText.includes('2025') || clozapineText.includes('kaldır') || clozapineText.includes('sonlandır')), 'Clozapine monograph must reflect 2025 FDA REMS removal');
+});
+
+test('Clinical guidelines include 25 bilingual TR/EN entries with 1:1 ID parity and evidence grades', () => {
+  assert.equal(CLINICAL_GUIDELINES_DATA.length, 25);
+  assert.equal(CLINICAL_GUIDELINES_DATA_EN.length, 25);
+  const trIds = CLINICAL_GUIDELINES_DATA.map((g) => g.id);
+  const enIds = CLINICAL_GUIDELINES_DATA_EN.map((g) => g.id);
+  assert.deepEqual(enIds, trIds);
+  assert.ok(CLINICAL_GUIDELINES_DATA.filter((g) => Boolean(g.evidenceCertainty)).length >= 22);
+  for (const g of [...CLINICAL_GUIDELINES_DATA, ...CLINICAL_GUIDELINES_DATA_EN]) {
+    assert.ok(g.sourceReference.trim().length > 5, `Missing sourceReference for ${g.id}`);
+    assert.ok(g.executiveSummary.trim().length > 20, `Missing executiveSummary for ${g.id}`);
+    assert.ok(Array.isArray(g.algorithmSteps) && g.algorithmSteps.length > 0, `Missing algorithmSteps for ${g.id}`);
+    for (const step of g.algorithmSteps) {
+      assert.ok(step.evidenceGrade && step.evidenceGrade.trim().length > 0, `Missing evidenceGrade on step ${step.stepNumber} of ${g.id}`);
+    }
+  }
+});
+
+test('Research Hub covers all 9 domains with verified citations, limitations, COI notes, and practice verdicts', () => {
+  assert.equal(RESEARCH_CATEGORIES.length, 9);
+  const coveredCategories = new Set(RESEARCH_STUDIES_DATA.map((s) => s.category));
+  for (const cat of RESEARCH_CATEGORIES) {
+    assert.ok(coveredCategories.has(cat.id), `Missing Research Hub coverage for category ${cat.id}`);
+  }
+  const ids = new Set<string>();
+  for (const study of RESEARCH_STUDIES_DATA) {
+    assert.equal(ids.has(study.id), false, `Duplicate study ID: ${study.id}`);
+    ids.add(study.id);
+    assert.equal(typeof study.changesPractice, 'boolean');
+    assert.ok(study.officialUrl.startsWith('https://'), `Expected https:// officialUrl for ${study.id}`);
+    assert.ok(study.citation.trim().length > 10, `Missing citation for ${study.id}`);
+    assert.ok(study.limitations.tr.trim().length > 15 && study.limitations.en.trim().length > 15, `Missing bilingual limitations for ${study.id}`);
+    assert.ok(study.conflictOfInterestNote.tr.trim().length > 10 && study.conflictOfInterestNote.en.trim().length > 10, `Missing COI note for ${study.id}`);
+    assert.ok(study.regulatoryApproval.tr.trim().length > 10 && study.regulatoryApproval.en.trim().length > 10, `Missing regulatory approval note for ${study.id}`);
+  }
+});
+
+test('Research Hub TR/EN routes resolve cleanly and produce symmetric SEO canonicals and hreflang alternates', () => {
+  const trRoute = resolveRouteFromPath('/arastirmalar');
+  assert.equal(trRoute.portal, 'research');
+  assert.equal(trRoute.lang, 'tr');
+  assert.equal(trRoute.isNotFound, undefined);
+
+  const enRoute = resolveRouteFromPath('/en/research');
+  assert.equal(enRoute.portal, 'research');
+  assert.equal(enRoute.lang, 'en');
+  assert.equal(enRoute.isNotFound, undefined);
+
+  const badSubRoute = resolveRouteFromPath('/arastirmalar/unknown-slug');
+  assert.equal(badSubRoute.isNotFound, true);
+
+  const trSeo = getSeoMetadataForRoute(trRoute);
+  const enSeo = getSeoMetadataForRoute(enRoute);
+  assert.ok(trSeo.canonicalUrl.endsWith('/arastirmalar'));
+  assert.ok(enSeo.canonicalUrl.endsWith('/en/research'));
+  assert.equal(trSeo.alternateUrls.en, enSeo.canonicalUrl);
+  assert.equal(enSeo.alternateUrls.tr, trSeo.canonicalUrl);
+  assert.equal(trSeo.noIndex, false);
+  assert.equal(enSeo.noIndex, false);
+});
+
+test('Psychiatry A–Z catalog preserves 176 canonical entries and >=225 unreviewed expanded drafts totaling >=400 unique terms', () => {
+  assert.equal(COMMON_SYMPTOMS_DATA.length, 176);
+  assert.ok(EXPANDED_AZ_ENTRIES.length >= 225, `Expected >=225 expanded entries, got ${EXPANDED_AZ_ENTRIES.length}`);
+  assert.equal(TOTAL_ENCYCLOPEDIA_COUNT, COMMON_SYMPTOMS_DATA.length + EXPANDED_AZ_ENTRIES.length);
+  assert.ok(TOTAL_ENCYCLOPEDIA_COUNT >= 400, `Expected >=400 total entries, got ${TOTAL_ENCYCLOPEDIA_COUNT}`);
+
+  const trSlugs = new Set<string>();
+  const enSlugs = new Set<string>();
+
+  for (const sym of COMMON_SYMPTOMS_DATA) {
+    assert.equal(trSlugs.has(sym.slug), false, `Duplicate canonical TR slug: ${sym.slug}`);
+    trSlugs.add(sym.slug);
+    const enSlug = getSymptomSlug(sym, 'en');
+    assert.equal(enSlugs.has(enSlug), false, `Duplicate canonical EN slug: ${enSlug}`);
+    enSlugs.add(enSlug);
+  }
+
+  for (const entry of EXPANDED_AZ_ENTRIES) {
+    assert.equal(trSlugs.has(entry.slug), false, `Duplicate expanded TR slug: ${entry.slug}`);
+    trSlugs.add(entry.slug);
+    assert.equal(enSlugs.has(entry.enSlug), false, `Duplicate expanded EN slug: ${entry.enSlug}`);
+    enSlugs.add(entry.enSlug);
+    assert.equal(entry.editorialReviewStatus, 'editorial_draft_unreviewed', `Expected editorial_draft_unreviewed on ${entry.slug}`);
+    assert.ok(entry.labelTr.trim().length > 0 && entry.labelEn.trim().length > 0, `Missing bilingual labels on ${entry.slug}`);
+    assert.ok(entry.shortAnswerTr.trim().length > 20 && entry.shortAnswerEn.trim().length > 20, `Missing short answers on ${entry.slug}`);
+    assert.ok(Array.isArray(entry.references) && entry.references.length > 0, `Missing references on ${entry.slug}`);
+  }
+
+  const popularLaySlugs = [
+    'zaman-korlugu-time-blindness',
+    'pure-o-saf-obsesyonel-okb-kavrami',
+    'sessiz-bpd-quiet-borderline-kavrami',
+    'reddedilme-duyarliligi-disforisi-rsd',
+    'dehb-gorev-felci-task-paralysis',
+    'kisisel-sosyal-pil-social-battery',
+    'yuksek-islevsellikli-depresyon-kavrami',
+    'ortoreksiya-saglikli-yeme-takintisi',
+    'maladaptif-hayal-kurma-kavrami',
+    'derealizasyon-gaze-siberkondri',
+    'kardiyak-duygusal-yeme-uyku-apne-tarama',
+    'kardiyak-duyusal-uyum-tuketimi-hobi',
+    'kardiyak-iklim-ve-eko-anksiyete'
+  ];
+
+  for (const slug of popularLaySlugs) {
+    const found = EXPANDED_AZ_ENTRIES.find((e) => e.slug === slug);
+    assert.ok(found, `Missing popular_lay_term entry: ${slug}`);
+    assert.equal(found.clinicalStatus, 'popular_lay_term', `Expected popular_lay_term status for ${slug}`);
+  }
+});
+
+test('Psychodynamics, psychology, neuroscience, research methodology, and differential comparisons meet scientific expansion targets', () => {
+  assert.equal(PSYCHODYNAMIC_INSIGHTS_TR.length, 20);
+  assert.ok(DEFENSE_MECHANISMS_DATA.length >= 24, `Expected >=24 defense mechanisms, got ${DEFENSE_MECHANISMS_DATA.length}`);
+  assert.ok(PSYCHODYNAMIC_SCHOOLS_DATA.length >= 14, `Expected >=14 psychodynamic schools, got ${PSYCHODYNAMIC_SCHOOLS_DATA.length}`);
+  assert.equal(PSYCHOLOGY_EXPANDED_CONCEPTS.length, 48);
+  assert.equal(NEUROSCIENCE_CONCEPTS_DATA.length, 38);
+  assert.equal(RESEARCH_METHODOLOGY_DATA.length, 34);
+  assert.ok(CLINICAL_COMPARISONS_DATA.length >= 36, `Expected >=36 comparisons, got ${CLINICAL_COMPARISONS_DATA.length}`);
+
+  const checkUniqueIds = (items: { id: string }[], label: string) => {
+    const ids = new Set<string>();
+    for (const item of items) {
+      assert.equal(ids.has(item.id), false, `Duplicate ID in ${label}: ${item.id}`);
+      ids.add(item.id);
+    }
+  };
+
+  checkUniqueIds(PSYCHOLOGY_EXPANDED_CONCEPTS, 'PSYCHOLOGY_EXPANDED_CONCEPTS');
+  checkUniqueIds(NEUROSCIENCE_CONCEPTS_DATA, 'NEUROSCIENCE_CONCEPTS_DATA');
+  checkUniqueIds(RESEARCH_METHODOLOGY_DATA, 'RESEARCH_METHODOLOGY_DATA');
+  checkUniqueIds(CLINICAL_COMPARISONS_DATA, 'CLINICAL_COMPARISONS_DATA');
+});
+
+

@@ -75,11 +75,11 @@ function resolveInitialScene(raw?: string): ExperimentalSceneKey {
   if (s.includes('zihin') || s.includes('mind')) return 'mindmap';
   if (s.includes('sinaps') || s.includes('synapse') || s.includes('reseptor')) return 'synapse';
   if (s.includes('farmakokinetik') || s.includes('pk') || s.includes('kararli')) return 'pk';
-  if (s.includes('beyin') || s.includes('devre') || s.includes('limbik') || s.includes('circuit')) return 'circuits';
-  if (s.includes('uyku') || s.includes('sirkadiyen') || s.includes('sleep')) return 'sleep';
-  if (s.includes('hpa') || s.includes('kortizol') || s.includes('stres')) return 'hpa';
+  if (s.includes('beyin') || s.includes('devre') || s.includes('limbik') || s.includes('circuit') || s.includes('dopamine')) return 'circuits';
+  if (s.includes('uyku') || s.includes('sirkadiyen') || s.includes('sleep') || s.includes('circadian')) return 'sleep';
+  if (s.includes('hpa') || s.includes('kortizol') || s.includes('stres') || s.includes('fear')) return 'hpa';
   if (s.includes('otonom') || s.includes('vagus') || s.includes('panik')) return 'autonomic';
-  if (s.includes('noromodulasyon') || s.includes('rtms') || s.includes('ekt') || s.includes('tdcs')) return 'neuromodulation';
+  if (s.includes('noromodulasyon') || s.includes('rtms') || s.includes('ekt') || s.includes('tdcs') || s.includes('plasticity')) return 'neuromodulation';
   if (s.includes('savunma') || s.includes('ego') || s.includes('defense')) return 'defense';
   return 'interactions';
 }

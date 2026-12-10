@@ -10,11 +10,13 @@ import {
   Pill,
   Flame,
   Brain,
-  Filter
+  Filter,
+  FlaskConical
 } from 'lucide-react';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
 import { CLINICAL_GUIDELINES_DATA_EN } from '../i18n/enGuidelinesData';
+import { RESEARCH_STUDIES_DATA } from '../data/researchHubData';
 import { SCALES_DATA } from '../data/scalesData';
 import { MEDICATIONS_DATA } from '../data/medicationsData';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
@@ -34,16 +36,27 @@ import {
 } from '../i18n/enContentMap';
 import { getSymptomSlug } from '../i18n/enSymptomsData';
 import {
-  INTERNAL_SEARCH_SYNONYM_MAP,
-  CONVERSATIONAL_QUERY_MAPPINGS
-} from '../i18n/seoKeywordRegistry';
-import { PSYCHODYNAMIC_TITLES } from '../utils/seoConfig';
+  normalizeSearchText,
+  generateEnRegionalVariants
+} from '../utils/searchNormalization';
+import { PSYCHODYNAMIC_TITLES, getRoutePath } from '../utils/seoConfig';
+import type { ConversationalQueryMapping } from '../i18n/seoKeywordRegistry';
+import type { ExpandedAZEntry } from '../data/psychiatryAZ/encyclopediaTypes';
+import type { ClinicalComparisonItem } from '../data/clinicalComparisonsData';
+import type { NeuroscienceConcept } from '../data/neuroscienceEducationData';
+import type { ResearchMethodologyConcept } from '../data/researchMethodologyData';
+import type { ExpandedPsychologyConcept } from '../data/psychodynamicsExpandedData';
 
 interface QuickSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigate: (section: NavSection, targetId?: string) => void;
-  onSwitchPortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
+  onSwitchPortal?: (
+    portal: UserPortalMode,
+    section?: NavSection,
+    targetId?: string,
+    preserveSearch?: boolean
+  ) => void;
   initialQuery?: string;
 }
 
@@ -56,34 +69,46 @@ type SearchCategory =
   | 'tools'
   | 'emergency'
   | 'guidelines'
+  | 'research'
   | 'psychodynamic';
+
+interface SupplementalSearchEntry {
+  id: string;
+  cat: SearchCategory;
+  catLabel: string;
+  title: string;
+  sub: string;
+  badge?: string;
+  portal: 'patient' | 'professional' | 'psychodynamic' | 'experimental' | 'research' | 'resources';
+  section?: NavSection;
+  targetId?: string;
+  terms: string;
+}
 
 // Turkish & English character-tolerant normalization
 function normalizeTurkish(str: string): string {
-  if (!str) return '';
-  return str
-    .toLocaleLowerCase('tr-TR')
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/[^a-z0-9\s-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return normalizeSearchText(str);
 }
 
-function buildExpandedQueries(normQuery: string): string[] {
+function buildExpandedQueries(
+  normQuery: string,
+  synonymMap: Record<string, string[]>
+): string[] {
   if (!normQuery) return [];
   const terms = new Set<string>([normQuery]);
-  const direct = INTERNAL_SEARCH_SYNONYM_MAP[normQuery];
+  for (const regVar of generateEnRegionalVariants(normQuery)) {
+    terms.add(normalizeTurkish(regVar));
+  }
+  const direct = synonymMap[normQuery];
   if (direct) {
     direct.forEach(t => terms.add(normalizeTurkish(t)));
   }
   const tokens = normQuery.split(' ').filter(t => t.length >= 3);
   for (const tok of tokens) {
-    const mapped = INTERNAL_SEARCH_SYNONYM_MAP[tok];
+    for (const regTok of generateEnRegionalVariants(tok)) {
+      terms.add(normalizeTurkish(regTok));
+    }
+    const mapped = synonymMap[tok];
     if (mapped) {
       mapped.forEach(t => terms.add(normalizeTurkish(t)));
     }
@@ -119,10 +144,74 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<SearchCategory>('all');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [expandedAzData, setExpandedAzData] = useState<ExpandedAZEntry[]>([]);
+  const [comparisonsData, setComparisonsData] = useState<ClinicalComparisonItem[]>([]);
+  const [neuroData, setNeuroData] = useState<NeuroscienceConcept[]>([]);
+  const [methodologyData, setMethodologyData] = useState<ResearchMethodologyConcept[]>([]);
+  const [psychExpandedData, setPsychExpandedData] = useState<ExpandedPsychologyConcept[]>([]);
+  const [synonymMap, setSynonymMap] = useState<Record<string, string[]>>({});
+  const [conversationalMappings, setConversationalMappings] = useState<ConversationalQueryMapping[]>([]);
+  const [supplementalIndex, setSupplementalIndex] = useState<SupplementalSearchEntry[]>([]);
+  const supplementalCacheRef = useRef<{ tr?: SupplementalSearchEntry[]; en?: SupplementalSearchEntry[] }>({});
+  const expandedLoadedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsContainerRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen && !expandedLoadedRef.current) {
+      expandedLoadedRef.current = true;
+      Promise.all([
+        import('../data/psychiatryAZ/expandedAZCatalog').then(m => m.EXPANDED_AZ_ENTRIES),
+        import('../data/clinicalComparisonsData').then(m => m.CLINICAL_COMPARISONS_DATA),
+        import('../data/neuroscienceEducationData').then(m => m.NEUROSCIENCE_CONCEPTS_DATA),
+        import('../data/researchMethodologyData').then(m => m.RESEARCH_METHODOLOGY_DATA),
+        import('../data/psychodynamicsExpandedData').then(m => m.PSYCHOLOGY_EXPANDED_CONCEPTS),
+        import('../i18n/seoKeywordRegistry').then(m => ({
+          synonyms: m.INTERNAL_SEARCH_SYNONYM_MAP,
+          conversational: m.CONVERSATIONAL_QUERY_MAPPINGS
+        }))
+      ])
+        .then(([az, comp, neuro, meth, psych, seoReg]) => {
+          setExpandedAzData(az);
+          setComparisonsData(comp);
+          setNeuroData(neuro);
+          setMethodologyData(meth);
+          setPsychExpandedData(psych);
+          setSynonymMap(seoReg.synonyms);
+          setConversationalMappings(seoReg.conversational);
+        })
+        .catch(() => {
+          expandedLoadedRef.current = false;
+        });
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const langKey: 'tr' | 'en' = isEn ? 'en' : 'tr';
+    const cached = supplementalCacheRef.current[langKey];
+    if (cached) {
+      setSupplementalIndex(cached);
+      return;
+    }
+    let cancelled = false;
+    fetch(`/search-index-${langKey}.json`)
+      .then(res => (res.ok ? res.json() : []))
+      .then((data: SupplementalSearchEntry[]) => {
+        if (!cancelled && Array.isArray(data)) {
+          supplementalCacheRef.current[langKey] = data;
+          setSupplementalIndex(data);
+        }
+      })
+      .catch(() => {
+        // Non-blocking fallback: core in-memory datasets still search normally
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, isEn]);
 
   useEffect(() => {
     if (isOpen) {
@@ -149,7 +238,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   }, [isOpen, initialQuery]);
 
   const normQuery = useMemo(() => normalizeTurkish(query), [query]);
-  const expandedQueries = useMemo(() => buildExpandedQueries(normQuery), [normQuery]);
+  const expandedQueries = useMemo(() => buildExpandedQueries(normQuery, synonymMap), [normQuery, synonymMap]);
 
   // Comprehensive multi-domain bilingual search results
   const allResults = useMemo<SearchResultItem[]>(() => {
@@ -160,10 +249,10 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
 
     // -1. Conversational Natural-Language & Lay Distress Intent Mappings (Educational, non-diagnostic)
     if (normQuery.length >= 3) {
-      CONVERSATIONAL_QUERY_MAPPINGS.forEach(mapping => {
+      conversationalMappings.forEach(mapping => {
         const exprMatch = mapping.expressions.some(expr => {
           const normExpr = normalizeTurkish(expr);
-          if (normExpr.includes(normQuery) || normQuery.includes(normExpr)) return true;
+          if (expandedQueries.some(eq => normExpr.includes(eq) || eq.includes(normExpr))) return true;
           const queryWords = normQuery.split(' ').filter(w => w.length >= 3);
           return queryWords.length >= 2 && queryWords.every(w => normExpr.includes(w));
         });
@@ -227,6 +316,127 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               onSwitchPortal('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`);
             } else {
               onNavigate('disorders');
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 0b. Expanded Psychiatry A-Z (252+ draft entries routed via ?term=)
+    let expandedHitCount = 0;
+    for (const entry of expandedAzData) {
+      if (expandedHitCount >= 30) break;
+      const match =
+        matchesAnyQuery(entry.labelTr, expandedQueries) ||
+        matchesAnyQuery(entry.labelEn, expandedQueries) ||
+        matchesAnyQuery(entry.medicalTerm, expandedQueries) ||
+        matchesAnyQuery(entry.englishTerm, expandedQueries) ||
+        matchesAnyQuery(entry.category, expandedQueries) ||
+        entry.laySynonymsTr.some(s => matchesAnyQuery(s, expandedQueries)) ||
+        entry.laySynonymsEn.some(s => matchesAnyQuery(s, expandedQueries));
+
+      if (match) {
+        expandedHitCount += 1;
+        const termSlug = isEn ? entry.enSlug : entry.slug;
+        items.push({
+          id: `az-exp-${entry.slug}`,
+          category: 'concepts',
+          categoryLabel: isEn ? 'A–Z Encyclopedia' : 'A–Z Ansiklopedi',
+          title: isEn
+            ? `${entry.labelEn} (${entry.englishTerm})`
+            : `${entry.labelTr} (${entry.medicalTerm})`,
+          subtitle: isEn
+            ? entry.shortAnswerEn.slice(0, 90)
+            : entry.shortAnswerTr.slice(0, 85),
+          badge: isEn ? 'Draft' : 'Taslak',
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', isEn ? 'en' : 'tr');
+            try {
+              window.history.replaceState(null, '', `${basePath}?term=${encodeURIComponent(termSlug)}`);
+              window.dispatchEvent(new CustomEvent('trp:az-query-change'));
+            } catch {
+              // ignore
+            }
+            if (onSwitchPortal) {
+              onSwitchPortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler', true);
+            } else {
+              onNavigate('disorders');
+            }
+            onClose();
+          }
+        });
+      }
+    }
+
+    // 0c. Differential Clinical Comparisons (39 pairs)
+    comparisonsData.forEach(comp => {
+      const match =
+        matchesAnyQuery(comp.titleTr, expandedQueries) ||
+        matchesAnyQuery(comp.titleEn, expandedQueries) ||
+        matchesAnyQuery(comp.entityATr, expandedQueries) ||
+        matchesAnyQuery(comp.entityBTr, expandedQueries) ||
+        matchesAnyQuery(comp.entityAEn, expandedQueries) ||
+        matchesAnyQuery(comp.entityBEn, expandedQueries) ||
+        matchesAnyQuery(comp.overlapTr, expandedQueries) ||
+        matchesAnyQuery(comp.overlapEn, expandedQueries);
+
+      if (match) {
+        items.push({
+          id: `comp-${comp.id}`,
+          category: 'concepts',
+          categoryLabel: isEn ? 'Comparison' : 'Karşılaştırma',
+          title: isEn ? comp.titleEn : comp.titleTr,
+          subtitle: isEn ? comp.overlapEn.slice(0, 90) : comp.overlapTr.slice(0, 85),
+          badge: isEn ? 'Differential' : 'Ayırıcı',
+          icon: <Compass className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', isEn ? 'en' : 'tr');
+            try {
+              window.history.replaceState(null, '', `${basePath}?tab=comparisons`);
+              window.dispatchEvent(new CustomEvent('trp:az-query-change'));
+            } catch {
+              // ignore
+            }
+            if (onSwitchPortal) {
+              onSwitchPortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler', true);
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 0d. Neuroscience & Brain Networks (38 modules)
+    neuroData.forEach(nm => {
+      const match =
+        matchesAnyQuery(nm.titleTr, expandedQueries) ||
+        matchesAnyQuery(nm.titleEn, expandedQueries) ||
+        matchesAnyQuery(nm.clinicalLinkTr, expandedQueries) ||
+        matchesAnyQuery(nm.clinicalLinkEn, expandedQueries) ||
+        matchesAnyQuery(nm.summaryTr, expandedQueries) ||
+        matchesAnyQuery(nm.summaryEn, expandedQueries);
+
+      if (match) {
+        items.push({
+          id: `neuro-${nm.id}`,
+          category: 'concepts',
+          categoryLabel: isEn ? 'Neuroscience' : 'Nörobilim',
+          title: isEn ? nm.titleEn : nm.titleTr,
+          subtitle: isEn ? nm.summaryEn.slice(0, 90) : nm.summaryTr.slice(0, 85),
+          badge: isEn ? 'Brain Circuit' : 'Beyin Ağı',
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', isEn ? 'en' : 'tr');
+            try {
+              window.history.replaceState(null, '', `${basePath}?tab=neuroscience`);
+              window.dispatchEvent(new CustomEvent('trp:az-query-change'));
+            } catch {
+              // ignore
+            }
+            if (onSwitchPortal) {
+              onSwitchPortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler', true);
             }
             onClose();
           }
@@ -532,6 +742,41 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
+    // 6b. Research Hub Studies & Trials
+    RESEARCH_STUDIES_DATA.forEach(st => {
+      const match =
+        matchesAnyQuery(st.title.tr, expandedQueries) ||
+        matchesAnyQuery(st.title.en, expandedQueries) ||
+        matchesAnyQuery(st.citation, expandedQueries) ||
+        matchesAnyQuery(st.journalOrAuthority, expandedQueries) ||
+        (st.pmid && matchesAnyQuery(st.pmid, expandedQueries)) ||
+        (st.doi && matchesAnyQuery(st.doi, expandedQueries)) ||
+        st.tags.some(tag => matchesAnyQuery(tag, expandedQueries));
+
+      if (match) {
+        items.push({
+          id: `research-${st.id}`,
+          category: 'research',
+          categoryLabel: isEn ? 'Research' : 'Araştırma',
+          title: isEn ? st.title.en : st.title.tr,
+          subtitle: `${st.year} · ${st.journalOrAuthority} · ${
+            isEn ? st.changesPracticeSummary.en : st.changesPracticeSummary.tr
+          }`.slice(0, 110),
+          badge: String(st.year),
+          icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (onSwitchPortal) onSwitchPortal('research', undefined, st.id);
+            try {
+              window.dispatchEvent(new CustomEvent('trp:research-target', { detail: st.id }));
+            } catch {
+              // ignore
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
     // 7. Psychodynamic Concepts (All 20 articles)
     Object.entries(PSYCHODYNAMIC_TITLES).forEach(([idStr, p]) => {
       const enArticle = ENGLISH_PSYCHODYNAMIC_ARTICLES[Number(idStr)];
@@ -563,8 +808,117 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
+    // 7b. Research Methodology & EBM (34 concepts)
+    methodologyData.forEach(rm => {
+      const match =
+        matchesAnyQuery(rm.titleTr, expandedQueries) ||
+        matchesAnyQuery(rm.titleEn, expandedQueries) ||
+        matchesAnyQuery(rm.definitionTr, expandedQueries) ||
+        matchesAnyQuery(rm.definitionEn, expandedQueries);
+
+      if (match) {
+        items.push({
+          id: `meth-${rm.id}`,
+          category: 'research',
+          categoryLabel: isEn ? 'Methodology' : 'Metodoloji',
+          title: isEn ? rm.titleEn : rm.titleTr,
+          subtitle: isEn ? rm.definitionEn.slice(0, 90) : rm.definitionTr.slice(0, 85),
+          badge: 'EBM',
+          icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (onSwitchPortal) onSwitchPortal('research', undefined, 'methodology');
+            try {
+              window.dispatchEvent(new CustomEvent('trp:research-target', { detail: 'methodology' }));
+            } catch {
+              // ignore
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 7c. Expanded Psychodynamics, CBT & Attachment Concepts (48 concepts)
+    psychExpandedData.forEach(pc => {
+      const match =
+        matchesAnyQuery(pc.titleTr, expandedQueries) ||
+        matchesAnyQuery(pc.titleEn, expandedQueries) ||
+        matchesAnyQuery(pc.summaryTr, expandedQueries) ||
+        matchesAnyQuery(pc.summaryEn, expandedQueries) ||
+        matchesAnyQuery(pc.frameworkLabelTr, expandedQueries) ||
+        matchesAnyQuery(pc.frameworkLabelEn, expandedQueries);
+
+      if (match) {
+        items.push({
+          id: `psych-exp-${pc.id}`,
+          category: 'psychodynamic',
+          categoryLabel: isEn ? 'Psychology' : 'Psikoloji',
+          title: isEn ? pc.titleEn : pc.titleTr,
+          subtitle: isEn ? pc.summaryEn.slice(0, 90) : pc.summaryTr.slice(0, 85),
+          badge: pc.domain.toUpperCase(),
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (onSwitchPortal) onSwitchPortal('psychodynamic', undefined, undefined);
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 8. Supplemental Language-Specific Semantic Index (MSE, Therapies, Calculators, Interactions, Defenses, Special Areas, References)
+    supplementalIndex.forEach(entry => {
+      if (seenIds.has(entry.id)) return;
+      const hit = expandedQueries.some(q => entry.terms.includes(q) || normalizeTurkish(entry.title).includes(q));
+      if (!hit) return;
+      seenIds.add(entry.id);
+      items.push({
+        id: entry.id,
+        category: entry.cat,
+        categoryLabel: entry.catLabel,
+        title: entry.title,
+        subtitle: entry.sub,
+        badge: entry.badge,
+        icon:
+          entry.cat === 'medications' ? (
+            <Pill className="w-4 h-4 text-[#1B2A41]" />
+          ) : entry.cat === 'tools' ? (
+            <Calculator className="w-4 h-4 text-[#1B2A41]" />
+          ) : entry.cat === 'research' ? (
+            <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
+          ) : entry.cat === 'disorders' ? (
+            <BookOpen className="w-4 h-4 text-[#1B2A41]" />
+          ) : (
+            <Brain className="w-4 h-4 text-[#1B2A41]" />
+          ),
+        action: () => {
+          if (entry.portal === 'professional' && entry.section) {
+            onNavigate(entry.section, entry.targetId);
+          } else if (onSwitchPortal) {
+            onSwitchPortal(entry.portal, entry.section, entry.targetId);
+          } else {
+            onNavigate('disorders');
+          }
+          onClose();
+        }
+      });
+    });
+
     return items;
-  }, [normQuery, expandedQueries, onNavigate, onSwitchPortal, onClose, isEn]);
+  }, [
+    normQuery,
+    expandedQueries,
+    onNavigate,
+    onSwitchPortal,
+    onClose,
+    isEn,
+    expandedAzData,
+    comparisonsData,
+    neuroData,
+    methodologyData,
+    psychExpandedData,
+    conversationalMappings,
+    supplementalIndex
+  ]);
 
   // Filtered by selected category tab
   const filteredResults = useMemo(() => {
@@ -625,6 +979,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         { id: 'tools', label: 'Tools' },
         { id: 'emergency', label: 'Emergency' },
         { id: 'guidelines', label: 'Guidelines' },
+        { id: 'research', label: 'Research' },
         { id: 'psychodynamic', label: 'Psychodynamic' }
       ]
     : [
@@ -636,6 +991,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         { id: 'tools', label: 'Araçlar' },
         { id: 'emergency', label: 'Acil' },
         { id: 'guidelines', label: 'Kılavuzlar' },
+        { id: 'research', label: 'Araştırmalar' },
         { id: 'psychodynamic', label: 'Psikodinamik' }
       ];
 

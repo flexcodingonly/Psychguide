@@ -78,8 +78,11 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
   const handleCopyGuideline = async (guideline: ClinicalGuideline) => {
     const text = isEn
       ? `=== ${guideline.title} ===\n` +
-        `Source: ${guideline.sourceReference} (${guideline.lastUpdated})\n\n` +
-        `Summary: ${guideline.executiveSummary}\n\n` +
+        `Source: ${guideline.sourceReference} (${guideline.lastUpdated})\n` +
+        (guideline.evidenceCertainty ? `Evidence Certainty: ${guideline.evidenceCertainty}\n` : '') +
+        (guideline.recommendationStrength ? `Recommendation Strength: ${guideline.recommendationStrength}\n` : '') +
+        (guideline.regionalDifferences ? `Regional Differences: ${guideline.regionalDifferences}\n` : '') +
+        `\nSummary: ${guideline.executiveSummary}\n\n` +
         `CORE PRINCIPLES:\n${guideline.corePrinciples.map(p => `• ${p}`).join('\n')}\n\n` +
         `ALGORITHM STEPS:\n` +
         guideline.algorithmSteps.map(s =>
@@ -92,8 +95,11 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
         `Reference: PSYCHIATRY (${guideline.sourceReference})\n` +
         `Scope & Warning: Clinical summaries are educational references; dosing, pregnancy/lactation, renal/hepatic status, and local regulatory compliance must be verified individually by a physician.`
       : `=== ${guideline.title} ===\n` +
-        `Kaynak: ${guideline.sourceReference} (${guideline.lastUpdated})\n\n` +
-        `Özet: ${guideline.executiveSummary}\n\n` +
+        `Kaynak: ${guideline.sourceReference} (${guideline.lastUpdated})\n` +
+        (guideline.evidenceCertainty ? `Kanıt Kesinliği: ${guideline.evidenceCertainty}\n` : '') +
+        (guideline.recommendationStrength ? `Öneri Gücü: ${guideline.recommendationStrength}\n` : '') +
+        (guideline.regionalDifferences ? `Bölgesel Farklar: ${guideline.regionalDifferences}\n` : '') +
+        `\nÖzet: ${guideline.executiveSummary}\n\n` +
         `TEMEL İLKELER:\n${guideline.corePrinciples.map(p => `• ${p}`).join('\n')}\n\n` +
         `ALGORİTMA ADIMLARI:\n` +
         guideline.algorithmSteps.map(s => 
@@ -292,6 +298,41 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
               {activeGuideline.title}
             </h2>
+
+            {(activeGuideline.evidenceCertainty || activeGuideline.recommendationStrength || activeGuideline.regionalDifferences) && (
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                {activeGuideline.evidenceCertainty && (
+                  <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
+                    <span className="font-mono font-semibold text-[10.5px] uppercase tracking-wider text-[#566A77] block">
+                      {isEn ? 'Evidence Certainty' : 'Kanıt Kesinliği'}
+                    </span>
+                    <span className="text-[#0F1C2E] font-medium mt-0.5 block">
+                      {activeGuideline.evidenceCertainty}
+                    </span>
+                  </div>
+                )}
+                {activeGuideline.recommendationStrength && (
+                  <div className="p-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl">
+                    <span className="font-mono font-semibold text-[10.5px] uppercase tracking-wider text-[#566A77] block">
+                      {isEn ? 'Recommendation Strength' : 'Öneri Gücü'}
+                    </span>
+                    <span className="text-[#0F1C2E] font-medium mt-0.5 block">
+                      {activeGuideline.recommendationStrength}
+                    </span>
+                  </div>
+                )}
+                {activeGuideline.regionalDifferences && (
+                  <div className="md:col-span-2 p-3 bg-white border border-[#D5DEE7] rounded-xl">
+                    <span className="font-mono font-semibold text-[10.5px] uppercase tracking-wider text-[#1B2A41] block">
+                      {isEn ? 'Regional Regulatory & Guideline Differences (TİTCK / EMA / NICE / FDA)' : 'Bölgesel Ruhsat & Kılavuz Farkları (TİTCK / EMA / NICE / FDA)'}
+                    </span>
+                    <span className="text-[#3B4E5C] leading-relaxed mt-0.5 block">
+                      {activeGuideline.regionalDifferences}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
 
             <p className="text-xs sm:text-sm text-[#3B4E5C] mt-3 leading-relaxed bg-[#E9EEF3]/60 p-4 border border-[#D5DEE7] rounded-xl">
               <strong className="text-[#1B2A41]">{isEn ? 'Executive Summary: ' : 'Yönetici Özeti: '}</strong>

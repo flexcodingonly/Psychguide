@@ -39,6 +39,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/kaynaklar" />
   </url>
   <url>
+    <loc>https://psikiyatri.io/arastirmalar</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/arastirmalar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/research" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/arastirmalar" />
+  </url>
+  <url>
     <loc>https://psikiyatri.io/bireysel</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
@@ -147,7 +155,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar" />
     <image:image>
       <image:loc>https://psikiyatri.io/og-cover.jpg</image:loc>
-      <image:title>Psikiyatrik Tanılar &amp; DSM-5-TR / ICD-11 Rehberi (76 Tanı) | TRPsikiyatri</image:title>
+      <image:title>Psikiyatrik Tanılar &amp; DSM-5-TR / ICD-11 Rehberi (120 Tanı) | TRPsikiyatri</image:title>
     </image:image>
   </url>
   <url>
@@ -159,7 +167,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler" />
     <image:image>
       <image:loc>https://psikiyatri.io/og-cover.jpg</image:loc>
-      <image:title>Psikotrop İlaç Monografları &amp; Tedavi Algoritmaları (99 İlaç) | TRPsikiyatri</image:title>
+      <image:title>Psikotrop İlaç Monografları &amp; Tedavi Algoritmaları (159 İlaç) | TRPsikiyatri</image:title>
     </image:image>
   </url>
   <url>
@@ -2595,6 +2603,358 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/perinatal_depression" />
   </url>
   <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/rad_attachment</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/rad_attachment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/rad_attachment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/rad_attachment" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/dsed_social_engagement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dsed_social_engagement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/dsed_social_engagement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/dsed_social_engagement" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/odd_oppositional</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/odd_oppositional" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/odd_oppositional" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/odd_oppositional" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/conduct_disorder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/conduct_disorder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/conduct_disorder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/conduct_disorder" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/ied_explosive</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ied_explosive" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/ied_explosive" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/ied_explosive" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/dmdd_dysregulation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dmdd_dysregulation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/dmdd_dysregulation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/dmdd_dysregulation" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/intellectual_disability</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/intellectual_disability" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/intellectual_disability" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/intellectual_disability" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/specific_learning</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/specific_learning" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/specific_learning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/specific_learning" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/dcd_coordination</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dcd_coordination" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/dcd_coordination" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/dcd_coordination" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/stereotypic_movement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/stereotypic_movement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/stereotypic_movement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/stereotypic_movement" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/speech_sound</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/speech_sound" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/speech_sound" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/speech_sound" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/language_disorder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/language_disorder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/language_disorder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/language_disorder" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/childhood_fluency</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/childhood_fluency" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/childhood_fluency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/childhood_fluency" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/social_communication</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/social_communication" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/social_communication" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/social_communication" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/enuresis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/enuresis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/enuresis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/enuresis" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/encopresis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/encopresis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/encopresis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/encopresis" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/pyromania</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pyromania" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/pyromania" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/pyromania" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/kleptomania</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/kleptomania" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/kleptomania" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/kleptomania" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/gaming_disorder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/gaming_disorder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/gaming_disorder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/gaming_disorder" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/tobacco_use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/tobacco_use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/tobacco_use" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/tobacco_use" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/inhalant_use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/inhalant_use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/inhalant_use" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/inhalant_use" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/hallucinogen_use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hallucinogen_use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/hallucinogen_use" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/hallucinogen_use" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/hppd_perception</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hppd_perception" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/hppd_perception" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/hppd_perception" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/ketamine_pcp_use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ketamine_pcp_use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/ketamine_pcp_use" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/ketamine_pcp_use" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/caffeine_disorders</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/caffeine_disorders" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/caffeine_disorders" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/caffeine_disorders" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/obstructive_sleep_apnea</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/obstructive_sleep_apnea" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/obstructive_sleep_apnea" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/obstructive_sleep_apnea" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/central_sleep_apnea</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/central_sleep_apnea" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/central_sleep_apnea" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/central_sleep_apnea" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/circadian_rhythm_sleep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/circadian_rhythm_sleep" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/circadian_rhythm_sleep" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/circadian_rhythm_sleep" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/nightmare_disorder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/nightmare_disorder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/nightmare_disorder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/nightmare_disorder" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/rem_sleep_behavior</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/rem_sleep_behavior" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/rem_sleep_behavior" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/rem_sleep_behavior" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/nrem_arousal_parasomnia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/nrem_arousal_parasomnia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/nrem_arousal_parasomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/nrem_arousal_parasomnia" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/parkinson_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/parkinson_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/parkinson_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/parkinson_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/huntington_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/huntington_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/huntington_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/huntington_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/prion_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/prion_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/prion_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/prion_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/tbi_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/tbi_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/tbi_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/tbi_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/hiv_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hiv_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/hiv_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/hiv_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/anti_nmdar_encephalitis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/anti_nmdar_encephalitis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/anti_nmdar_encephalitis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/anti_nmdar_encephalitis" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/epilepsy_neuropsych</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/epilepsy_neuropsych" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/epilepsy_neuropsych" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/epilepsy_neuropsych" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/pans_pandas_note</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pans_pandas_note" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/pans_pandas_note" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/pans_pandas_note" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/sexual_dysfunctions_overview</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/sexual_dysfunctions_overview" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/sexual_dysfunctions_overview" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/sexual_dysfunctions_overview" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/paraphilic_disorders_overview</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/paraphilic_disorders_overview" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/paraphilic_disorders_overview" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/paraphilic_disorders_overview" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/gender_incongruence</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/gender_incongruence" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/gender_incongruence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/gender_incongruence" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/peripartum_anxiety_ocd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/peripartum_anxiety_ocd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/peripartum_anxiety_ocd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/peripartum_anxiety_ocd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tanilar/hyperprolactinemia_iatrogenic</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hyperprolactinemia_iatrogenic" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/hyperprolactinemia_iatrogenic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/hyperprolactinemia_iatrogenic" />
+  </url>
+  <url>
     <loc>https://psikiyatri.io/klinik/tedaviler/sertraline</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -3387,6 +3747,486 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/haloperidol_depo" />
   </url>
   <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/zuranolone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zuranolone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/zuranolone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/zuranolone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/brexanolone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/brexanolone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/brexanolone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/brexanolone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/dextromethorphan_bupropion</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_bupropion" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/dextromethorphan_bupropion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_bupropion" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/xanomeline_trospium</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/xanomeline_trospium" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/xanomeline_trospium" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/xanomeline_trospium" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/lumateperone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lumateperone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/lumateperone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/lumateperone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/iloperidone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/iloperidone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/iloperidone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/iloperidone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/pimavanserin</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pimavanserin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/pimavanserin" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/pimavanserin" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/gepirone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/gepirone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/gepirone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/gepirone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/olanzapine_samidorphan</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/olanzapine_samidorphan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/olanzapine_samidorphan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/olanzapine_samidorphan" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/suvorexant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/suvorexant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/suvorexant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/suvorexant" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/desipramine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/desipramine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/desipramine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/desipramine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/protriptyline</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/protriptyline" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/protriptyline" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/protriptyline" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/tranylcypromine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/tranylcypromine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/tranylcypromine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/tranylcypromine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/phenelzine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/phenelzine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/phenelzine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/phenelzine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/selegiline_transdermal</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/selegiline_transdermal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/selegiline_transdermal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/selegiline_transdermal" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/perphenazine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/perphenazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/perphenazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/perphenazine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/loxapine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/loxapine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/loxapine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/loxapine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/molindone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/molindone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/molindone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/molindone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/thiothixene</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thiothixene" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/thiothixene" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/thiothixene" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/thioridazine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thioridazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/thioridazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/thioridazine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/pericyazine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pericyazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/pericyazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/pericyazine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/chlordiazepoxide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/chlordiazepoxide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/chlordiazepoxide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/chlordiazepoxide" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/temazepam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/temazepam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/temazepam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/temazepam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/triazolam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/triazolam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/triazolam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/triazolam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/flurazepam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/flurazepam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/flurazepam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/flurazepam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/bromazepam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/bromazepam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/bromazepam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/bromazepam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/medazepam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/medazepam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/medazepam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/medazepam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/clobazam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/clobazam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/clobazam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/clobazam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/eszopiclone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/eszopiclone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/eszopiclone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/eszopiclone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/zaleplon</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zaleplon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/zaleplon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/zaleplon" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/ramelteon</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/ramelteon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/ramelteon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/ramelteon" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/lemborexant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lemborexant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/lemborexant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/lemborexant" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/daridorexant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/daridorexant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/daridorexant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/daridorexant" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/mixed_amphetamine_salts</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/mixed_amphetamine_salts" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/mixed_amphetamine_salts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/mixed_amphetamine_salts" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/dexmethylphenidate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dexmethylphenidate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/dexmethylphenidate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/dexmethylphenidate" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/viloxazine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/viloxazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/viloxazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/viloxazine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/solriamfetol</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/solriamfetol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/solriamfetol" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/solriamfetol" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/pitolisant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pitolisant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/pitolisant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/pitolisant" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/armodafinil</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/armodafinil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/armodafinil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/armodafinil" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/l_methylfolate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/l_methylfolate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/l_methylfolate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/l_methylfolate" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/liothyronine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/liothyronine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/liothyronine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/liothyronine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/levothyroxine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/levothyroxine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/levothyroxine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/levothyroxine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/benztropine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/benztropine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/benztropine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/benztropine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/amantadine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/amantadine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/amantadine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/amantadine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/pramipexole</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pramipexole" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/pramipexole" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/pramipexole" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/ropinirole</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/ropinirole" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/ropinirole" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/ropinirole" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/cyproheptadine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/cyproheptadine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/cyproheptadine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/cyproheptadine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/acetylcysteine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/acetylcysteine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/acetylcysteine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/acetylcysteine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/nicotine_replacement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/nicotine_replacement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/nicotine_replacement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/nicotine_replacement" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/cytisine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/cytisine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/cytisine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/cytisine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/flumazenil</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/flumazenil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/flumazenil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/flumazenil" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/thiamine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thiamine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/thiamine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/thiamine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/dantrolene</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dantrolene" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/dantrolene" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/dantrolene" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/bromocriptine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/bromocriptine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/bromocriptine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/bromocriptine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/sodium_bicarbonate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sodium_bicarbonate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/sodium_bicarbonate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/sodium_bicarbonate" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/dextromethorphan_quinidine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_quinidine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/dextromethorphan_quinidine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_quinidine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/lecanemab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lecanemab" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/lecanemab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/lecanemab" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/donanemab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/donanemab" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/donanemab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/donanemab" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/sodium_oxybate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sodium_oxybate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/sodium_oxybate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/sodium_oxybate" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/klinik/tedaviler/riluzole</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/riluzole" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/riluzole" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/riluzole" />
+  </url>
+  <url>
     <loc>https://psikiyatri.io/klinik/olcekler/cgi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -3591,6 +4431,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/kaynaklar" />
   </url>
   <url>
+    <loc>https://psikiyatri.io/en/research</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/arastirmalar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/research" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/arastirmalar" />
+  </url>
+  <url>
     <loc>https://psikiyatri.io/en/everyone</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
@@ -3699,7 +4547,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar" />
     <image:image>
       <image:loc>https://psikiyatri.io/og-cover.jpg</image:loc>
-      <image:title>Psychiatric Disorders &amp; DSM-5-TR / ICD-11 Reference (76 Conditions) | TRPsikiyatri</image:title>
+      <image:title>Psychiatric Disorders &amp; DSM-5-TR / ICD-11 Reference (120 Conditions) | TRPsikiyatri</image:title>
     </image:image>
   </url>
   <url>
@@ -3711,7 +4559,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler" />
     <image:image>
       <image:loc>https://psikiyatri.io/og-cover.jpg</image:loc>
-      <image:title>Psychotropic Drug Monographs &amp; Treatment Algorithms (99 Medications) | TRPsikiyatri</image:title>
+      <image:title>Psychotropic Drug Monographs &amp; Treatment Algorithms (159 Medications) | TRPsikiyatri</image:title>
     </image:image>
   </url>
   <url>
@@ -6147,6 +6995,358 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/perinatal_depression" />
   </url>
   <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/rad_attachment</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/rad_attachment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/rad_attachment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/rad_attachment" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/dsed_social_engagement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dsed_social_engagement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/dsed_social_engagement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/dsed_social_engagement" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/odd_oppositional</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/odd_oppositional" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/odd_oppositional" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/odd_oppositional" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/conduct_disorder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/conduct_disorder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/conduct_disorder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/conduct_disorder" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/ied_explosive</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ied_explosive" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/ied_explosive" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/ied_explosive" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/dmdd_dysregulation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dmdd_dysregulation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/dmdd_dysregulation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/dmdd_dysregulation" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/intellectual_disability</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/intellectual_disability" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/intellectual_disability" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/intellectual_disability" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/specific_learning</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/specific_learning" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/specific_learning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/specific_learning" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/dcd_coordination</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/dcd_coordination" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/dcd_coordination" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/dcd_coordination" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/stereotypic_movement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/stereotypic_movement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/stereotypic_movement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/stereotypic_movement" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/speech_sound</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/speech_sound" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/speech_sound" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/speech_sound" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/language_disorder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/language_disorder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/language_disorder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/language_disorder" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/childhood_fluency</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/childhood_fluency" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/childhood_fluency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/childhood_fluency" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/social_communication</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/social_communication" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/social_communication" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/social_communication" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/enuresis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/enuresis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/enuresis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/enuresis" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/encopresis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/encopresis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/encopresis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/encopresis" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/pyromania</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pyromania" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/pyromania" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/pyromania" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/kleptomania</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/kleptomania" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/kleptomania" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/kleptomania" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/gaming_disorder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/gaming_disorder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/gaming_disorder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/gaming_disorder" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/tobacco_use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/tobacco_use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/tobacco_use" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/tobacco_use" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/inhalant_use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/inhalant_use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/inhalant_use" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/inhalant_use" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/hallucinogen_use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hallucinogen_use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/hallucinogen_use" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/hallucinogen_use" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/hppd_perception</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hppd_perception" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/hppd_perception" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/hppd_perception" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/ketamine_pcp_use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/ketamine_pcp_use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/ketamine_pcp_use" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/ketamine_pcp_use" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/caffeine_disorders</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/caffeine_disorders" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/caffeine_disorders" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/caffeine_disorders" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/obstructive_sleep_apnea</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/obstructive_sleep_apnea" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/obstructive_sleep_apnea" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/obstructive_sleep_apnea" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/central_sleep_apnea</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/central_sleep_apnea" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/central_sleep_apnea" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/central_sleep_apnea" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/circadian_rhythm_sleep</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/circadian_rhythm_sleep" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/circadian_rhythm_sleep" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/circadian_rhythm_sleep" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/nightmare_disorder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/nightmare_disorder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/nightmare_disorder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/nightmare_disorder" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/rem_sleep_behavior</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/rem_sleep_behavior" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/rem_sleep_behavior" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/rem_sleep_behavior" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/nrem_arousal_parasomnia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/nrem_arousal_parasomnia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/nrem_arousal_parasomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/nrem_arousal_parasomnia" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/parkinson_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/parkinson_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/parkinson_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/parkinson_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/huntington_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/huntington_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/huntington_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/huntington_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/prion_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/prion_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/prion_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/prion_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/tbi_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/tbi_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/tbi_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/tbi_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/hiv_ncd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hiv_ncd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/hiv_ncd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/hiv_ncd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/anti_nmdar_encephalitis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/anti_nmdar_encephalitis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/anti_nmdar_encephalitis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/anti_nmdar_encephalitis" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/epilepsy_neuropsych</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/epilepsy_neuropsych" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/epilepsy_neuropsych" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/epilepsy_neuropsych" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/pans_pandas_note</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/pans_pandas_note" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/pans_pandas_note" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/pans_pandas_note" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/sexual_dysfunctions_overview</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/sexual_dysfunctions_overview" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/sexual_dysfunctions_overview" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/sexual_dysfunctions_overview" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/paraphilic_disorders_overview</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/paraphilic_disorders_overview" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/paraphilic_disorders_overview" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/paraphilic_disorders_overview" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/gender_incongruence</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/gender_incongruence" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/gender_incongruence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/gender_incongruence" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/peripartum_anxiety_ocd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/peripartum_anxiety_ocd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/peripartum_anxiety_ocd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/peripartum_anxiety_ocd" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/disorders/hyperprolactinemia_iatrogenic</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tanilar/hyperprolactinemia_iatrogenic" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/disorders/hyperprolactinemia_iatrogenic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tanilar/hyperprolactinemia_iatrogenic" />
+  </url>
+  <url>
     <loc>https://psikiyatri.io/en/clinical/medications/sertraline</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -6937,6 +8137,486 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/haloperidol_depo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/haloperidol_depo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/haloperidol_depo" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/zuranolone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zuranolone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/zuranolone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/zuranolone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/brexanolone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/brexanolone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/brexanolone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/brexanolone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/dextromethorphan_bupropion</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_bupropion" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/dextromethorphan_bupropion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_bupropion" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/xanomeline_trospium</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/xanomeline_trospium" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/xanomeline_trospium" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/xanomeline_trospium" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/lumateperone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lumateperone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/lumateperone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/lumateperone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/iloperidone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/iloperidone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/iloperidone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/iloperidone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/pimavanserin</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pimavanserin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/pimavanserin" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/pimavanserin" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/gepirone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/gepirone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/gepirone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/gepirone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/olanzapine_samidorphan</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/olanzapine_samidorphan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/olanzapine_samidorphan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/olanzapine_samidorphan" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/suvorexant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/suvorexant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/suvorexant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/suvorexant" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/desipramine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/desipramine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/desipramine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/desipramine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/protriptyline</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/protriptyline" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/protriptyline" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/protriptyline" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/tranylcypromine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/tranylcypromine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/tranylcypromine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/tranylcypromine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/phenelzine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/phenelzine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/phenelzine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/phenelzine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/selegiline_transdermal</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/selegiline_transdermal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/selegiline_transdermal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/selegiline_transdermal" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/perphenazine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/perphenazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/perphenazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/perphenazine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/loxapine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/loxapine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/loxapine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/loxapine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/molindone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/molindone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/molindone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/molindone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/thiothixene</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thiothixene" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/thiothixene" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/thiothixene" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/thioridazine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thioridazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/thioridazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/thioridazine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/pericyazine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pericyazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/pericyazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/pericyazine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/chlordiazepoxide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/chlordiazepoxide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/chlordiazepoxide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/chlordiazepoxide" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/temazepam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/temazepam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/temazepam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/temazepam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/triazolam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/triazolam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/triazolam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/triazolam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/flurazepam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/flurazepam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/flurazepam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/flurazepam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/bromazepam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/bromazepam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/bromazepam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/bromazepam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/medazepam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/medazepam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/medazepam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/medazepam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/clobazam</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/clobazam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/clobazam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/clobazam" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/eszopiclone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/eszopiclone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/eszopiclone" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/eszopiclone" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/zaleplon</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/zaleplon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/zaleplon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/zaleplon" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/ramelteon</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/ramelteon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/ramelteon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/ramelteon" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/lemborexant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lemborexant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/lemborexant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/lemborexant" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/daridorexant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/daridorexant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/daridorexant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/daridorexant" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/mixed_amphetamine_salts</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/mixed_amphetamine_salts" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/mixed_amphetamine_salts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/mixed_amphetamine_salts" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/dexmethylphenidate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dexmethylphenidate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/dexmethylphenidate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/dexmethylphenidate" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/viloxazine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/viloxazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/viloxazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/viloxazine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/solriamfetol</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/solriamfetol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/solriamfetol" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/solriamfetol" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/pitolisant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pitolisant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/pitolisant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/pitolisant" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/armodafinil</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/armodafinil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/armodafinil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/armodafinil" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/l_methylfolate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/l_methylfolate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/l_methylfolate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/l_methylfolate" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/liothyronine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/liothyronine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/liothyronine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/liothyronine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/levothyroxine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/levothyroxine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/levothyroxine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/levothyroxine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/benztropine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/benztropine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/benztropine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/benztropine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/amantadine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/amantadine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/amantadine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/amantadine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/pramipexole</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/pramipexole" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/pramipexole" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/pramipexole" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/ropinirole</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/ropinirole" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/ropinirole" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/ropinirole" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/cyproheptadine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/cyproheptadine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/cyproheptadine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/cyproheptadine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/acetylcysteine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/acetylcysteine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/acetylcysteine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/acetylcysteine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/nicotine_replacement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/nicotine_replacement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/nicotine_replacement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/nicotine_replacement" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/cytisine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/cytisine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/cytisine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/cytisine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/flumazenil</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/flumazenil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/flumazenil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/flumazenil" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/thiamine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/thiamine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/thiamine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/thiamine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/dantrolene</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dantrolene" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/dantrolene" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/dantrolene" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/bromocriptine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/bromocriptine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/bromocriptine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/bromocriptine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/sodium_bicarbonate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sodium_bicarbonate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/sodium_bicarbonate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/sodium_bicarbonate" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/dextromethorphan_quinidine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_quinidine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/dextromethorphan_quinidine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/dextromethorphan_quinidine" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/lecanemab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/lecanemab" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/lecanemab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/lecanemab" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/donanemab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/donanemab" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/donanemab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/donanemab" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/sodium_oxybate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/sodium_oxybate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/sodium_oxybate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/sodium_oxybate" />
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/clinical/medications/riluzole</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/klinik/tedaviler/riluzole" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/clinical/medications/riluzole" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/klinik/tedaviler/riluzole" />
   </url>
   <url>
     <loc>https://psikiyatri.io/en/clinical/scales/cgi</loc>

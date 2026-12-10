@@ -1019,6 +1019,20 @@ export const ANTIDEPRESSANT_SWITCH_DATA_EN: AntidepressantSwitchStrategy[] = [
     strategy: 'Çapraz Azaltma (Cross-Taper)',
     washoutDays: 0,
     instructions: 'Individualize direct switch vs cross-taper by agent and dose. Respect 4–7 day wait after fluoxetine and max 10 mg/day vortioxetine ceiling while strong CYP2D6 inhibitors clear.'
+  },
+  {
+    fromClass: 'SSRI / SNRI / Clomipramine / MAOI',
+    toClass: 'Linezolid or IV Methylene Blue (Reversible Non-Selective MAOI)',
+    strategy: 'Yıkama Süresi Gerekir (Washout)',
+    washoutDays: 14,
+    instructions: 'ACUTE/ICU WARNING: Both linezolid and IV methylene blue possess reversible MAOI activity and risk fatal serotonin syndrome with serotonergic antidepressants. Require a 14-day washout (5 weeks after fluoxetine) for non-urgent use; if life-saving emergency use is required, stop the antidepressant immediately, monitor intensively for serotonin toxicity, and wait >=24 hours after the last linezolid/methylene blue dose before restarting.'
+  },
+  {
+    fromClass: 'Long-Term Antidepressant (especially Paroxetine, Venlafaxine, Duloxetine)',
+    toClass: 'Discontinuation — Hyperbolic Tapering (Maudsley 2024 / NICE NG222)',
+    strategy: 'Çapraz Azaltma (Cross-Taper)',
+    washoutDays: 0,
+    instructions: 'Per The Maudsley Deprescribing Guidelines (Horowitz & Taylor, 2024) and NICE NG222, SERT/NET occupancy is hyperbolic: equal linear mg cuts trigger steep occupancy drops at low doses. Taper proportionally (10%–25% of current dose every 2–4 weeks) using liquid/micro-dosing at the tail end over weeks to months, distinguishing withdrawal from relapse.'
   }
 ];
 
@@ -1059,8 +1073,8 @@ export const BENZODIAZEPINE_DATA_EN: BenzodiazepineEquivalence[] = [
 
 export const CLOZAPINE_ANC_PROTOCOL_EN = {
   title: 'Clozapine Absolute Neutrophil Count (ANC) Monitoring Protocol',
-  summary: 'Although the US FDA removed the central Clozapine REMS program on June 13, 2025, regular ANC monitoring remains clinically essential and mandatory in practice due to severe neutropenia risk.',
-  frequency: 'EMA/TR practice: weekly for first 18 weeks, biweekly weeks 18–52, monthly after 1 year (US FDA label: weekly first 6 months, biweekly months 6–12, then monthly); restart from 12.5 mg if interrupted >=48 hours.',
+  summary: 'The US FDA paused REMS enforcement on February 24, 2025 and formally eliminated the centralized Clozapine REMS program on June 13, 2025; however, the boxed warning for severe neutropenia and regular ANC monitoring remain clinically essential across all regions.',
+  frequency: 'EMA/TR practice: weekly for first 18 weeks, biweekly weeks 18–52, monthly after 1 year; US FDA label: weekly first 6 months, biweekly months 6–12, then monthly; restart from 12.5 mg if interrupted >=48 hours.',
   zones: [
     {
       color: 'Green (Normal)',

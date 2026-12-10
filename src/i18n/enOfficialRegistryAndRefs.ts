@@ -10,7 +10,10 @@ export const OFFICIAL_GUIDELINE_CATEGORY_EN: Record<OfficialDiseaseGuideline['ca
   'Obsesif Kompulsif Bozukluklar': 'Obsessive-Compulsive Disorders',
   'Travma & Stres (PTSD)': 'Trauma & Stress (PTSD)',
   'Disosiyatif Bozukluklar': 'Dissociative Disorders',
-  'Madde & Alkol Kullanım Bozuklukları': 'Substance & Alcohol Use Disorders'
+  'Madde & Alkol Kullanım Bozuklukları': 'Substance & Alcohol Use Disorders',
+  'Uyku & Huzursuz Bacak': 'Sleep & Restless Legs Syndrome',
+  'Kadın Ruh Sağlığı & PMDB': 'Women’s Mental Health & PMDD',
+  'Acil Psikiyatri & Özkıyım': 'Emergency Psychiatry & Suicide Risk'
 };
 
 export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
@@ -40,7 +43,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2010',
+    year: '2010 (Historical Archive)',
     hasPdf: true,
     pdfLabel: 'APA Guideline PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -48,7 +51,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'Antidepressant monotherapy (SSRI/SNRI/bupropion/mirtazapine) or evidence-based psychotherapy alone (CBT, IPT) in mild-to-moderate cases.',
     scopeAndRecommendations: 'Three-phase management: acute phase (6–12 weeks to remission), continuation phase (≥4–9 months to prevent relapse), and maintenance phase (multi-year in chronic/recurrent illness).',
-    keyNotes: 'Suicide risk assessment and safety planning are mandatory. Electroconvulsive Therapy (ECT) offers the fastest first-line response in severe psychotic depression or acute suicidal risk.'
+    keyNotes: 'HISTORICAL NOTE: This 2010 APA edition has been superseded in modern treatment algorithms by CANMAT 2023/2024 and NICE NG222 (2022); retained here for historical reference.'
   },
   {
     id: 'dep-nice-2022',
@@ -166,7 +169,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2002 (Watch 2005)',
+    year: '2002 (Watch 2005 — Historical Archive)',
     hasPdf: true,
     pdfLabel: 'APA Bipolar Guideline & Watch PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -174,7 +177,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines',
     firstLineTherapy: 'Mood stabilizers (lithium, valproate) and atypical antipsychotics.',
     scopeAndRecommendations: 'Phase-specific pharmacotherapy, psychosocial interventions (social rhythm therapy), suicide risk management, and ECT indications.',
-    keyNotes: 'Adherence tracking, therapeutic serum lithium/valproate monitoring, and thyroid/renal surveillance are fundamental.'
+    keyNotes: 'HISTORICAL NOTE: This 2002/2005 guideline has been superseded by CANMAT/ISBD 2018 and NICE CG185 (including 2020–2025 valproate restrictions); preserved as a foundational historical entry.'
   },
   {
     id: 'bip-nice-2014',
@@ -400,7 +403,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2009',
+    year: '2009 (Historical Archive)',
     hasPdf: true,
     pdfLabel: 'APA Panic Disorder Guideline PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -408,7 +411,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'SSRI, SNRI, or Panic-Focused Cognitive Behavioral Therapy (CBT).',
     scopeAndRecommendations: 'Acute panic stabilization and reduction of anticipatory anxiety with or without agoraphobia.',
-    keyNotes: 'Start at half the standard depression dose (e.g., sertraline 25 mg) to minimize initial jitteriness/activation.'
+    keyNotes: 'HISTORICAL NOTE: This 2009 guideline has been updated by NICE CG113 (2019), RANZCP 2018, and Canadian guidelines; starting at half the depression dose to limit activation remains clinically valid.'
   },
   {
     id: 'anx-nice-social-2013',
@@ -490,7 +493,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2007 (Watch 2013)',
+    year: '2007 (Watch 2013 — Historical Archive)',
     hasPdf: true,
     pdfLabel: 'APA OCD Guideline & Watch PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -498,7 +501,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'Cognitive Behavioral Therapy (ERP) and/or SSRI monotherapy.',
     scopeAndRecommendations: 'Treatment duration, resistance steps, and last-resort neurosurgical / Deep Brain Stimulation (DBS) criteria.',
-    keyNotes: 'Because relapse rates after early discontinuation are high, maintenance therapy should continue for at least 1–2 years.'
+    keyNotes: 'HISTORICAL NOTE: Retained for historical context; modern algorithms incorporate high-dose SSRI + ERP, atypical antipsychotic augmentation, and rTMS updates from Canadian/NICE CG31 guidance.'
   },
   {
     id: 'tricho-apa-2016',
@@ -562,7 +565,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2004 (Watch 2009)',
+    year: '2004 (Watch 2009 — Superseded Legacy Edition)',
     hasPdf: true,
     pdfLabel: 'APA PTSD Guideline & Watch PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -570,7 +573,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'SSRIs (sertraline and paroxetine are FDA-approved) and exposure-based CBT protocols.',
     scopeAndRecommendations: 'Targeting intrusion, avoidance, and hyperarousal clusters via integrated psychotherapy and pharmacotherapy.',
-    keyNotes: 'Maintain effective pharmacotherapy for at least 12 months and taper very gradually in chronic PTSD.'
+    keyNotes: 'HISTORICAL NOTE: Superseded by VA/DoD 2023 and NICE NG116; rely on VA/DoD 2023 for trauma-focused psychotherapy hierarchy and the nightmare vs global PTSD prazosin distinction.'
   },
   {
     id: 'ptsd-va-dod-2023',
@@ -733,6 +736,96 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     firstLineTherapy: 'Opioid Agonist Therapy (OAT): buprenorphine/naloxone first choice, methadone, and slow-release oral morphine (SROM).',
     scopeAndRecommendations: 'Harm reduction, community take-home naloxone overdose kits, and safe fentanyl-era induction protocols.',
     keyNotes: 'Standalone withdrawal management ("cold detox") sharply increases relapse and fatal overdose risk; long-term OAT maintenance is first-line evidence-based care.'
+  },
+  {
+    id: 'rls-aasm-2025',
+    category: 'Uyku & Huzursuz Bacak',
+    subCategory: 'Restless Legs Syndrome (RLS / WED)',
+    guidelineName: 'AASM Clinical Practice Guideline: Treatment of Restless Legs Syndrome and Periodic Limb Movement Disorder in Adults and Children',
+    organizationAcronym: 'AASM',
+    location: 'USA / International',
+    locationFlag: '🇺🇸 🌐',
+    year: '2025 (JCSM Jan 2025)',
+    hasPdf: true,
+    pdfLabel: 'AASM RLS Guideline (DOI: 10.5664/jcsm.11390)',
+    pdfUrl: 'https://doi.org/10.5664/jcsm.11390',
+    websiteUrl: 'https://aasm.org/clinical-resources/practice-standards/practice-guidelines/',
+    websiteLabel: 'American Academy of Sleep Medicine',
+    firstLineTherapy: 'Alpha-2-delta ligands (gabapentin, gabapentin enacarbil, pregabalin — strong recommendation, moderate certainty) plus iron repletion.',
+    scopeAndRecommendations: 'Measure morning fasting serum ferritin and transferrin saturation (TSAT) regardless of anemia: ferritin <=75 ng/mL or TSAT <20% warrants oral or IV iron; ferritin 75–100 ng/mL warrants IV iron ONLY (ferric carboxymaltose).',
+    keyNotes: 'Standard dopamine agonists (pramipexole, ropinirole, rotigotine) carry a conditional recommendation AGAINST standard use due to high augmentation risk.'
+  },
+  {
+    id: 'pmdd-acog-2023',
+    category: 'Kadın Ruh Sağlığı & PMDB',
+    subCategory: 'Premenstrual Dysphoric Disorder (PMDD)',
+    guidelineName: 'ACOG Clinical Practice Guideline No. 7: Management of Premenstrual Disorders',
+    organizationAcronym: 'ACOG',
+    location: 'USA',
+    locationFlag: '🇺🇸',
+    year: '2023 (Obstet Gynecol Dec 2023)',
+    hasPdf: true,
+    pdfLabel: 'ACOG CPG No. 7 (DOI: 10.1097/AOG.0000000000005426)',
+    pdfUrl: 'https://doi.org/10.1097/AOG.0000000000005426',
+    websiteUrl: 'https://www.acog.org/clinical',
+    websiteLabel: 'American College of Obstetricians & Gynecologists',
+    firstLineTherapy: 'Continuous or luteal-phase (~14 days premenstrual) SSRI therapy (strong recommendation, moderate certainty) or drospirenone/ethinyl estradiol COCs + CBT.',
+    scopeAndRecommendations: 'Diagnostic confirmation requires >=2 consecutive cycles of prospective daily symptom charting (e.g., DRSP) to differentiate PMDD from premenstrual exacerbation of MDD.',
+    keyNotes: 'SSRIs act within hours to days in PMDD via allopregnanolone modulation, making luteal-phase dosing clinically effective.'
+  },
+  {
+    id: 'cat-bap-2023',
+    category: 'Acil Psikiyatri & Özkıyım',
+    subCategory: 'Catatonia & Malignant Catatonia',
+    guidelineName: 'Evidence-Based Consensus Guidelines for the Management of Catatonia (British Association for Psychopharmacology)',
+    organizationAcronym: 'BAP',
+    location: 'UK / International',
+    locationFlag: '🇬🇧 🌐',
+    year: '2023',
+    hasPdf: true,
+    pdfLabel: 'BAP Catatonia Consensus (2023)',
+    pdfUrl: 'https://www.bap.org.uk/guidelines',
+    websiteUrl: 'https://www.bap.org.uk/guidelines',
+    websiteLabel: 'British Association for Psychopharmacology',
+    firstLineTherapy: 'High-dose lorazepam (or diazepam/zolpidem), and early Electroconvulsive Therapy (ECT) for lorazepam non-response or malignant catatonia.',
+    scopeAndRecommendations: 'Structured Bush-Francis Catatonia Rating Scale assessment, avoiding D2 antagonists in malignant catatonia/NMS, and screening for organic causes such as anti-NMDAR encephalitis.',
+    keyNotes: 'A negative lorazepam challenge does NOT rule out catatonia or underlying autoimmune/neurological etiologies.'
+  },
+  {
+    id: 'selfharm-nice-ng225-2022',
+    category: 'Acil Psikiyatri & Özkıyım',
+    subCategory: 'Self-Harm & Suicide Crisis',
+    guidelineName: 'NICE Guideline NG225: Self-harm: Assessment, Management and Preventing Recurrence',
+    organizationAcronym: 'NICE',
+    location: 'UK',
+    locationFlag: '🇬🇧',
+    year: '2022',
+    hasPdf: true,
+    pdfLabel: 'NICE NG225 Official Guidance',
+    pdfUrl: 'https://www.nice.org.uk/guidance/ng225',
+    websiteUrl: 'https://www.nice.org.uk/guidance/ng225',
+    websiteLabel: 'NICE Official NG225 Portal',
+    firstLineTherapy: 'Comprehensive individualized psychosocial assessment, collaborative safety planning, lethal-means restriction, and structured psychological therapies (CBT/DBT).',
+    scopeAndRecommendations: 'Non-judgmental emergency, primary care, and specialist assessment and follow-up following self-harm or suicidal crises.',
+    keyNotes: 'CORE RULE: Do NOT use risk assessment tools or numeric scales alone to predict repeat self-harm/suicide or determine admission or discharge decisions.'
+  },
+  {
+    id: 'bzd-asam-2025',
+    category: 'Madde & Alkol Kullanım Bozuklukları',
+    subCategory: 'Benzodiazepine Tapering (Deprescribing)',
+    guidelineName: 'Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Benzodiazepine Risks Outweigh Benefits',
+    organizationAcronym: 'ASAM & Multi-Society',
+    location: 'USA / International',
+    locationFlag: '🇺🇸 🌐',
+    year: '2025',
+    hasPdf: true,
+    pdfLabel: 'ASAM BZD Tapering Guideline',
+    pdfUrl: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
+    websiteUrl: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
+    websiteLabel: 'ASAM Clinical Guidelines',
+    firstLineTherapy: 'Collaborative gradual dose reduction after risk–benefit reassessment (typically 5%–10% of current dose every 2–4 weeks).',
+    scopeAndRecommendations: 'Preventing abrupt withdrawal in physically dependent patients, evaluating transition to long-acting BZDs, concurrent opioid exposure, pregnancy, and older adult precautions.',
+    keyNotes: 'Pause or slow the taper rate if intolerable withdrawal symptoms emerge; tailor pace strictly to patient tolerance.'
   }
 ];
 
@@ -829,8 +922,8 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     year: 2024,
     category: 'Kılavuz',
     summary: 'Updates acute, maintenance, and treatment-resistant MDD pathways across psychotherapy, pharmacotherapy (SSRI/SNRI/vortioxetine/bupropion), augmentation (aripiprazole, brexpiprazole, quetiapine, lithium), and neurostimulation (rTMS, ECT).',
-    doiOrLink: 'https://www.canmat.org/guidelines/',
-    relevance: 'Current 1st- and 2nd-line depression pharmacotherapy, augmentation, and TRD algorithms (prior 2016 edition DOI: 10.1177/0706743716659418).'
+    doiOrLink: 'https://doi.org/10.1177/07067437241245384',
+    relevance: 'Current 1st- and 2nd-line depression pharmacotherapy, augmentation, and TRD algorithms (Can J Psychiatry 2024;69(9):641–687; prior 2016 DOI: 10.1177/0706743716659418).'
   },
   {
     id: 'canmat_isbd_bipolar',
@@ -889,14 +982,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
   },
   {
     id: 'fda_clozapine_2025',
-    title: 'FDA Drug Safety Information on Clozapine (Removal of Central Clozapine REMS Program)',
+    title: 'FDA Drug Safety Information on Clozapine (Feb 24 Enforcement Pause & June 13, 2025 REMS Removal)',
     authors: 'U.S. Food and Drug Administration (FDA)',
-    journalOrPublisher: 'FDA Center for Drug Evaluation and Research (June 13, 2025 Update)',
+    journalOrPublisher: 'FDA Center for Drug Evaluation and Research (February 24 & June 13, 2025 Updates)',
     year: 2025,
     category: 'Kılavuz',
-    summary: 'As of June 13, 2025, the FDA removed the centralized Clozapine REMS program and pharmacy verification lock while reaffirming the clinical necessity of baseline and ongoing ANC monitoring for severe neutropenia/agranulocytosis.',
+    summary: 'FDA paused Clozapine REMS enforcement on Feb 24, 2025 and formally eliminated the centralized Clozapine REMS program on June 13, 2025 while retaining the boxed warning and clinical requirement for regular ANC monitoring.',
     doiOrLink: 'https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-clozapine',
-    relevance: 'Clozapine hematologic monitoring, ≥48h interruption re-titration, and regional regulatory differences.'
+    relevance: 'Clozapine hematologic monitoring, >=48h interruption re-titration, and US vs EMA/TITCK regional differences.'
   },
   {
     id: 'bap_catatonia_2023',
@@ -963,5 +1056,60 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     summary: 'Landmark RCT demonstrating superiority of lithium monotherapy over valproate monotherapy for Bipolar I relapse prevention, with lithium + valproate combination offering further benefit.',
     doiOrLink: 'https://doi.org/10.1016/S0140-6736(09)61828-6',
     relevance: 'Evidence base establishing lithium’s central role in bipolar maintenance.'
+  },
+  {
+    id: 'aasm_rls_2025',
+    title: 'Treatment of Restless Legs Syndrome and Periodic Limb Movement Disorder in Adults and Children: An American Academy of Sleep Medicine Clinical Practice Guideline',
+    authors: 'Winkelman JW, Berkowski JA, DelRosso LM, et al.',
+    journalOrPublisher: 'Journal of Clinical Sleep Medicine, 21(1), 137–152',
+    year: 2025,
+    category: 'Kılavuz',
+    summary: 'Deprecates standard dopamine agonists due to augmentation risk, strongly recommends alpha-2-delta ligands (gabapentin, gabapentin enacarbil, pregabalin) as first-line therapy, and establishes mandatory morning fasting ferritin and TSAT thresholds (ferritin <=75 ng/mL or TSAT <20% oral/IV iron; 75–100 ng/mL IV iron ONLY).',
+    doiOrLink: 'https://doi.org/10.5664/jcsm.11390',
+    relevance: 'RLS iron thresholds (ferritin/TSAT) and current first-line pharmacotherapy.'
+  },
+  {
+    id: 'acog_pmdd_2023',
+    title: 'ACOG Clinical Practice Guideline No. 7: Management of Premenstrual Disorders',
+    authors: 'American College of Obstetricians and Gynecologists (ACOG)',
+    journalOrPublisher: 'Obstetrics & Gynecology, 142(6), 1516–1533',
+    year: 2023,
+    category: 'Kılavuz',
+    summary: 'Mandates >=2 consecutive cycles of prospective daily symptom charting for PMDD diagnosis and provides graded recommendations for continuous or luteal-phase SSRIs, drospirenone-containing COCs, and CBT.',
+    doiOrLink: 'https://doi.org/10.1097/AOG.0000000000005426',
+    relevance: 'PMDD diagnostic verification, luteal/continuous SSRI regimens, and hormonal options.'
+  },
+  {
+    id: 'maudsley_deprescribing_2024',
+    title: 'The Maudsley Deprescribing Guidelines: Antidepressants, Benzodiazepines, Gabapentinoids and Z-drugs',
+    authors: 'Mark Horowitz, David M. Taylor',
+    journalOrPublisher: 'Wiley-Blackwell, Oxford',
+    year: 2024,
+    category: 'Kılavuz',
+    summary: 'Establishes hyperbolic proportional tapering schedules grounded in SERT/GABA receptor occupancy curves for safely stopping antidepressants, benzodiazepines, gabapentinoids, and Z-drugs while distinguishing withdrawal from relapse.',
+    doiOrLink: 'https://www.wiley.com/en-us/The+Maudsley+Deprescribing+Guidelines%3A+Antidepressants%2C+Benzodiazepines%2C+Gabapentinoids+and+Z-drugs-p-9781119823025',
+    relevance: 'Hyperbolic antidepressant tapering and evidence-based deprescribing protocols.'
+  },
+  {
+    id: 'ema_mhra_valproate_2024',
+    title: 'EMA PRAC & UK MHRA Valproate Safety Measures (Pregnancy Prevention Programme & Male Patient Precautions)',
+    authors: 'European Medicines Agency (EMA) / MHRA',
+    journalOrPublisher: 'EMA Pharmacovigilance Risk Assessment Committee (2023–2024)',
+    year: 2024,
+    category: 'Kılavuz',
+    summary: 'Requires Pregnancy Prevention Programme (PPP) in females plus >=3 months effective male contraception and no sperm donation post-cessation, while emphasizing patients must NEVER abruptly discontinue valproate without specialist consultation.',
+    doiOrLink: 'https://www.ema.europa.eu/en/medicines/human/referrals/valproate-containing-medicines-0',
+    relevance: 'Valproate female and male reproductive safety, two-specialist sign-off, and non-abrupt cessation.'
+  },
+  {
+    id: 'va_dod_ptsd_2023',
+    title: 'VA/DoD Clinical Practice Guideline for the Management of Posttraumatic Stress Disorder and Acute Stress Disorder',
+    authors: 'U.S. Department of Veterans Affairs & Department of Defense (VA/DoD)',
+    journalOrPublisher: 'VA/DoD Evidence-Based Practice Guideline',
+    year: 2023,
+    category: 'Kılavuz',
+    summary: 'Prioritizes individual trauma-focused psychotherapy (PE, CPT, EMDR) over pharmacotherapy; assigns prazosin a "Weak For" recommendation solely for PTSD-associated nightmares while recommending "Suggests Against" prazosin for global PTSD symptoms and advising against benzodiazepines/cannabis.',
+    doiOrLink: 'https://www.healthquality.va.gov/guidelines/MH/ptsd/',
+    relevance: 'PTSD vs nightmare prazosin distinction and first-line trauma-focused psychotherapy.'
   }
 ];

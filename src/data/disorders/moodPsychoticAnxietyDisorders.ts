@@ -26,16 +26,16 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Borderline Kişilik Bozukluğu', distinguishingFeatures: 'Duygudurum oynamaları genellikle kişilerarası reddedilme/terk edilme tetikleyicilerine saniyeler-saatler içinde tepki verir.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'Şiddetli işlevsellik kaybında lityum, valproat (doğurganlık çağındaki kadınlarda kısıtlılıkları gözeterek) veya lamotrijin/ketiapin gibi duygudurum düzenleyiciler düşünülebilir; antidepresan monoterapisi hızlı döngüyü ve hipomani kaymasını artırabileceğinden kaçınılır.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi / Uzman Konsensüsü (CANMAT/ISBD)' },
-      { category: 'Psikoterapi', recommendation: 'Psikoeğitim, Kişilerarası ve Sosyal Ritim Terapisi (IPSRT) ve Bilişsel Davranışçı Terapi uyku-uyanıklık düzenini stabilize etmede temel yaklaşımdır.', levelOfEvidence: 'Kılavuz / Kontrollü Çalışma Önerisi' }
+      { category: 'Farmakoterapi', recommendation: 'Siklotimiye özgü geniş RKÇ kanıtları sınırlı olduğundan farmakoterapi önerileri (lityum, lamotrijin, valproat — doğurganlık/üreme kısıtlılıkları gözetilerek — veya düşük doz ketiapin) CANMAT/ISBD ve BAP Bipolar I/II kılavuzlarından EKSTRAPOLE edilmektedir; duygudurum düzenleyicilerle "düşük başla, yavaş çık" ilkesi uygulanır ve antidepresan monoterapisinden hipomanik kayma/hızlı döngü riskiyle kaçınılır.', levelOfEvidence: 'Bipolar Kılavuzlarından Ekstrapolasyon & Uzman Konsensüsü (CANMAT/ISBD, BAP)' },
+      { category: 'Psikoterapi', recommendation: 'Doğrudan siklotimide en güçlü kontrollü klinik çalışma (RKÇ) kanıtı psikoterapilere aittir: Fava ve ark.’nın ardışık BDT + İyi Oluş Terapisi (Well-Being Therapy — WBT) protokolü, psikoeğitim ve Kişilerarası ve Sosyal Ritim Terapisi (IPSRT).', levelOfEvidence: 'Kontrollü Klinik Çalışma (Fava et al. RCT) / Kılavuz Önerisi' }
     ],
     clinicalPearls: [
-      'Siklotimi hastalarının yaklaşık %15–50’sinde izlemde tam Bipolar I veya Bipolar II epizodları gelişebilir; bu nedenle uzunlamasına izlem şarttır.',
-      'Hastalar genellikle yalnızca depresif ya da huzursuz hissettikleri dönemlerde başvurur; yükselen dönemleri "üretken karakter" sanabilirler.'
+      'Siklotimi hastalarının yaklaşık %15–50’sinde izlemde tam Bipolar I veya Bipolar II epizodları gelişebilir; uzunlamasına izlem şarttır.',
+      'Hastalar genellikle yalnızca depresif ya da huzursuz dönemlerde başvurur; hipomanik yükselmeleri "üretken karakter" sanabilir ve yüksek ilaç dozlarına aşırı duyarlılık gösterebilirler.'
     ],
     dsm5TrNotes: 'DSM-5-TR Bipolar ve İlişkili Bozukluklar bölümünde tanımlanır.',
     icd11Notes: 'ICD-11 (6A62) eşikaltı hipomanik ve depresif belirti kümelerinin süregen döngüsünü vurgular.',
-    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 CDDR (2024)', 'CANMAT/ISBD Bipolar Guidelines']
+    references: ['APA DSM-5-TR (2022)', 'WHO ICD-11 CDDR (2024)', 'Fava GA et al. Psychother Psychosom (2011)', 'CANMAT/ISBD & BAP Bipolar Guidelines']
   },
   {
     id: 'pmdd',
@@ -60,16 +60,16 @@ export const MOOD_PSYCHOTIC_ANXIETY_OCD_DISORDERS: Disorder[] = [
       { condition: 'Premenstrüel Alevlenen Depresyon (PME)', distinguishingFeatures: 'Semptomlar foliküler fazda sıfırlanmaz; tüm ay boyunca sürer.' }
     ],
     firstLineTreatments: [
-      { category: 'Farmakoterapi', recommendation: 'SSRI grubu (fluoksetin, sertralin, paroksetin, essitalopram) hem sürekli hem de yalnızca luteal faz (siklusun 14. gününden adet başlangıcına) dozlamada 1. sıradır; psikomotor/serotonerjik yanıt klasik depresyona kıyasla günler içinde başlayabilir. Kombine oral kontraseptifler (drospirenon/etinilestradiol) de kanıta dayalı seçenektir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (FDA / NICE / RCOG)' },
-      { category: 'Psikoterapi', recommendation: 'BDT, semptom günlüğü ve stres düzenleme yaklaşımları eşlik eden sıkıntıyı azaltır.', levelOfEvidence: 'Klinik Çalışmalar / Kılavuz Önerisi' }
+      { category: 'Farmakoterapi', recommendation: 'ACOG Clinical Practice Guideline No. 7 (Aralık 2023) orta-yüksek kanıt kesinliğiyle SSRI tedavisini (fluoksetin, sertralin, paroksetin — FDA onaylı; ayrıca sitalopram/essitalopram çalışma verisi) hem sürekli hem de yalnızca luteal faz (beklenen adetten ~14 gün önce başlayıp adetle kesilen aralıklı dozlama) olarak GÜÇLÜ ÖNERİ ile 1. basamakta önerir. Kontrasepsiyon veya fiziksel/duygudurum ovülasyon baskılanması isteyenlerde drospirenon içeren kombine oral kontraseptifler (drospirenon/etinilestradiol — FDA PMDD onaylı) etkilidir.', levelOfEvidence: 'Güçlü Öneri / Orta Kanıt Kesinliği (ACOG CPG No. 7, 2023 / RCOG / FDA)' },
+      { category: 'Psikoterapi', recommendation: 'BDT, prospektif semptom günlüğü, düzenli aerobik egzersiz ve stres düzenleme yaklaşımları multimodal bakımda önerilir; şiddetli dirençli olgularda GnRH agonistleri uzman 2. basamak olarak değerlendirilir.', levelOfEvidence: 'Klinik Çalışmalar / ACOG CPG No. 7 (2023)' }
     ],
     clinicalPearls: [
       'PMDB hormon düzeylerindeki mutlak bir eksiklikten değil, östrojen ve progesteron dalgalanmalarına (özellikle allopregnanolon-GABA-A duyarlılığına) santral sinir sisteminin aşırı yanıtından kaynaklanır.',
-      'Sadece retrospektif hatırlamaya dayalı tanı yüksek yanlış pozitiflik taşır; iki aylık prospektif günlük takibi tanısal standart yöntemdir.'
+      'Sadece retrospektif hatırlamaya dayalı tanı yüksek yanlış pozitiflik taşır; iki aylık prospektif günlük takibi tanısal standart yöntemdir (ACOG CPG No. 7).'
     ],
     dsm5TrNotes: 'DSM-5-TR’de Depresif Bozukluklar ana başlığı altında yer alır.',
     icd11Notes: 'ICD-11 üreme sistemi hastalıkları (GA34.41) ve depresif belirtilerle çapraz referanslıdır.',
-    references: ['APA DSM-5-TR (2022)', 'ACOG Clinical Practice Guideline No. 7 (2023)', 'RCOG Green-top Guideline No. 48']
+    references: ['APA DSM-5-TR (2022)', 'ACOG Clinical Practice Guideline No. 7: Management of Premenstrual Disorders (Obstet Gynecol, Dec 2023)', 'RCOG Green-top Guideline No. 48']
   },
   {
     id: 'brief_psychotic',

@@ -21,7 +21,8 @@ import {
   Compass,
   Home,
   Boxes,
-  Globe
+  Globe,
+  FlaskConical
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { MedicalBrandLogo } from './MedicalThemeDecorations';
@@ -206,7 +207,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         {
           section: 'treatments',
           label: '5. Treatments & Monographs',
-          desc: '99 psychotropic drug profiles, ECT/rTMS, therapies & algorithms',
+          desc: '159 psychotropic drug profiles, ECT/rTMS, therapies & algorithms',
           icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
         },
         {
@@ -226,6 +227,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           label: '8. Guidelines & Literature',
           desc: 'International matrix of APA, NICE, CANMAT, Maudsley & WHO',
           icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'research',
+          label: 'Research & Scientific Innovation Hub',
+          desc: 'Emerging trials, FDA/EMA regulatory status & landmark RCT archive',
+          icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           portal: 'experimental',
@@ -290,6 +297,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
         },
         {
+          portal: 'research',
+          label: 'Araştırmalar & Bilimsel Yenilikler',
+          desc: 'Güncel RKÇ’ler, FDA/EMA/TİTCK ruhsat durumu ve klasik çalışmalar',
+          icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           portal: 'experimental',
           label: 'Deneysel (Experimental) · 3D Lab',
           desc: '3D ilaç etkileşim ağı, 3D zihin haritası ve sinaps simülatörü',
@@ -300,9 +313,11 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   const isPatientActive = userMode === 'patient' || userMode === 'psychodynamic';
   const isClinicalActive = userMode === 'professional';
   const isExperimentalActive = userMode === 'experimental';
+  const isResearchActive = userMode === 'research';
 
   const homeHref = getRoutePath('home', undefined, undefined, lang);
   const resourcesHref = getRoutePath('resources', undefined, undefined, lang);
+  const researchHref = getRoutePath('research', undefined, undefined, lang);
   const expHref = getRoutePath('experimental', undefined, undefined, lang);
   const aboutHref = getRoutePath('about', undefined, undefined, lang);
   const contactHref = getRoutePath('contact', undefined, undefined, lang);
@@ -482,6 +497,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                           setOpenDropdown(null);
                           if (item.portal === 'experimental') {
                             onNavigatePortal('experimental');
+                          } else if (item.portal === 'research') {
+                            onNavigatePortal('research');
                           } else if (item.isHub) {
                             onNavigatePortal('professional', undefined);
                           } else if (item.section) {
@@ -528,6 +545,27 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             <span>{ui.nav.resources}</span>
             {userMode === 'resources' && (
               <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#1B2A41]" />
+            )}
+          </a>
+
+          {/* 4b. Research Hub / Araştırmalar */}
+          <a
+            href={researchHref}
+            onClick={(e) => {
+              e.preventDefault();
+              setOpenDropdown(null);
+              onNavigatePortal('research');
+            }}
+            className={`px-2 xl:px-2.5 h-full inline-flex items-center gap-1.5 text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+              isResearchActive
+                ? 'text-[#0F1C2E] font-semibold'
+                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
+            }`}
+          >
+            <FlaskConical className="w-3.5 h-3.5 text-[#1B2A41]" />
+            <span>{ui.nav.research}</span>
+            {isResearchActive && (
+              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
 
@@ -760,26 +798,49 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              onNavigatePortal('experimental');
-            }}
-            className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between border cursor-pointer transition-colors ${
-              isExperimentalActive
-                ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                : 'bg-[#E9EEF3]/70 text-[#0F1C2E] border-[#D5DEE7]'
-            }`}
-          >
-            <span className="inline-flex items-center gap-2">
-              <Boxes className="w-4 h-4" />
-              <span>{ui.nav.experimental}</span>
-            </span>
-            <span className={`text-[11px] ${isExperimentalActive ? 'text-white/80' : 'text-[#566A77]'}`}>
-              3D Lab
-            </span>
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onNavigatePortal('research');
+              }}
+              className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between border cursor-pointer transition-colors ${
+                isResearchActive
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                  : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7]'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2">
+                <FlaskConical className="w-4 h-4" />
+                <span>{ui.nav.research}</span>
+              </span>
+              <span className={`text-[11px] ${isResearchActive ? 'text-white/80' : 'text-[#566A77]'}`}>
+                {isEn ? 'Evidence' : 'Literatür'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onNavigatePortal('experimental');
+              }}
+              className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between border cursor-pointer transition-colors ${
+                isExperimentalActive
+                  ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                  : 'bg-[#E9EEF3]/70 text-[#0F1C2E] border-[#D5DEE7]'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2">
+                <Boxes className="w-4 h-4" />
+                <span>{ui.nav.experimental}</span>
+              </span>
+              <span className={`text-[11px] ${isExperimentalActive ? 'text-white/80' : 'text-[#566A77]'}`}>
+                3D Lab
+              </span>
+            </button>
+          </div>
 
           {/* Psychiatry for Everyone */}
           <div className="space-y-1.5">
@@ -826,6 +887,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                     setIsMobileMenuOpen(false);
                     if (item.portal === 'experimental') {
                       onNavigatePortal('experimental');
+                    } else if (item.portal === 'research') {
+                      onNavigatePortal('research');
                     } else if (item.isHub) {
                       onNavigatePortal('professional', undefined);
                     } else if (item.section) {

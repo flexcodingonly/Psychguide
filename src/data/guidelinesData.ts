@@ -1,4 +1,7 @@
 import { ClinicalGuideline } from '../types';
+import { ANXIETY_TRAUMA_NEURODEV_GUIDELINES } from './guidelines/anxietyTraumaNeurodevGuidelines';
+import { EATING_SLEEP_BPD_SELFHARM_GUIDELINES } from './guidelines/eatingSleepBpdSelfHarmGuidelines';
+import { ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES } from './guidelines/addictionEmergencyNeuropsychGuidelines';
 
 export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
   {
@@ -6,8 +9,11 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     title: 'Majör Depresif Bozukluk Tedavi Kılavuzu',
     shortTitle: 'MDD Kılavuzu',
     category: 'Duygudurum Bozuklukları',
-    sourceReference: 'CANMAT 2023 Update (2024) / APA / NICE NG222 & TPD Konsensüsü',
+    sourceReference: 'CANMAT 2023 Update (Lam et al., Can J Psychiatry 2024; DOI: 10.1177/07067437241245384) / NICE NG222 & TPD Konsensüsü',
     lastUpdated: '2024 (CANMAT 2023 Güncellemesi)',
+    evidenceCertainty: 'Yüksek (Düzey 1 Çoklu RKÇ ve Meta-Analiz)',
+    recommendationStrength: 'Güçlü Öneri (Psikoterapi / 2. Kuşak Antidepresan)',
+    regionalDifferences: 'NICE NG222 hafif depresyonda ilaç dışı yaklaşımları öncelerken CANMAT 2023/2024 orta-ağır depresyonda eşdeğer 1. basamak antidepresan/psikoterapi sunar; esketamin ruhsat ve erişim koşulları ülkeye göre değişir.',
     executiveSummary: 'Majör depresyon tedavisinde orta-ağır olgularda birinci basamak kanıta dayalı psikoterapi (BDT/KİT) ve/veya ikinci kuşak antidepresan monoterapisidir (SSRI/SNRI/Vortioksetin/Bupropion). Hafif depresyonda NICE psikoeğitim, aktif izlem ve düşük yoğunluklu psikoterapiyi ilaçtan önce değerlendirir. 4-6 haftalık yeterli dozda yetersiz yanıtta doz optimizasyonu, güçlendirme (atipik antipsikotik veya lityum) ya da antidepresan değişimi uygulanır.',
     diagnosticWorkup: [
       'Tam Kan Sayımı (CBC) ve Sedimentasyon / CRP',
@@ -20,7 +26,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
       'Antidepresan etkinliğini değerlendirmek için genellikle en az 4-6 hafta terapötik hedef dozda beklenmelidir; ilaç uyumu doğrulanmadan erken kesilmemelidir.',
       'İlk 2-4 haftada klinik belirtilerde erken iyileşme görülmesi daha olumlu yanıt olasılığıyla ilişkilidir; hiç kıpırdama olmaması doz optimizasyonu veya tedavi planının yeniden gözden geçirilmesini gerektirir.',
       'İlk epizodda remisyon sağlandıktan sonra nüksü önlemek için tedavi genellikle en az 6-9 ay aynı terapötik dozda sürdürülmelidir.',
-      'Üç veya daha fazla epizod öyküsü olan, kronik depresyonlu veya yüksek özkıyım riskli hastalarda uzun dönem idame farmakoterapisi değerlendirilir.'
+      'Antidepresan Kesimi (Maudsley Deprescribing Guidelines 2024 / NICE NG222): Uzun süreli kullanımda SERT reseptör doluluğundaki hiperbolik eğri nedeniyle son mg basamaklarında kademeli/orantılı (hiperbolik %10-%25) azaltım uygulanmalı; kesilme belirtileri depresyon relapsı ile karıştırılmamalıdır.'
     ],
     algorithmSteps: [
       {
@@ -159,8 +165,11 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     title: 'Bipolar Bozukluk Akut Mani ve İdame Tedavi Kılavuzu',
     shortTitle: 'Bipolar Bozukluk Kılavuzu',
     category: 'Duygudurum Bozuklukları',
-    sourceReference: 'CANMAT / ISBD Guidelines & Maudsley / APA Kılavuzu',
+    sourceReference: 'CANMAT / ISBD 2018 Guidelines, NICE CG185 & EMA/MHRA/TİTCK Valproat Önlemleri',
     lastUpdated: '2024 Güncellemesi',
+    evidenceCertainty: 'Yüksek (Düzey 1 Akut Mani ve İdame Kanıtları)',
+    recommendationStrength: 'Güçlü Öneri (Lityum / Atipik Antipsikotik / Lamotrijin İdame)',
+    regionalDifferences: 'EMA, MHRA ve TİTCK <55 yaş kadın ve erkeklerde valproat için iki uzman imzalı risk onayı, kadınlarda PPP ve erkeklerde kesim sonrası 3 ay kontrasepsiyon + sperm bağışı yasağı uygular; ABD FDA temel olarak gebelik riskini vurgular.',
     executiveSummary: 'Bipolar I bozuklukta antidepresan monoterapisi manik kayma ve hızlı döngülülük riski nedeniyle kontrendikedir / önerilmez; Bipolar II depresyonunda ise kılavuz yaklaşımları farklılaşabilmekle birlikte yakın klinik izlem ve dikkat gerekir. Akut manide birinci basamak Lityum, Valproat veya Atipik Antipsikotiklerdir. Uzun dönem idamede Lityum temel standart seçeneklerden biridir; intihar riskini azaltmaya yönelik kanıtlar gözlemsel çalışmalarda güçlü olmakla birlikte RKÇ ve meta-analizlerde değişkenlik göstermektedir.',
     diagnosticWorkup: [
       'Serum Lityum Düzeyi (Lityum başlanacaksa başlangıç Kreatinin, GFR, TSH, Kalsiyum, EKG ve Gebelik Testi)',
@@ -192,7 +201,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Sodyum Valproat / Divalproeks',
             classType: 'Antikonvülsan Duygudurum Dengeleyici',
             dosageGuide: '20 mg/kg/gün yükleme dozu; Hedef serum düzeyi: 50 - 100 mcg/mL',
-            clinicalNote: 'Mikst epizodlarda, disforik manide, hızlı döngülü olgularda ve kafa travması/komorbid madde öyküsünde tercih edilen seçenektir. Doğurganlık çağındaki kadınlarda yüksek teratojenite ve nörogelişimsel risk nedeniyle Gebelik Önleme Programı (PPP) olmadan KONTRENDİKEDİR; erkek hastalarda da güncel güvenlik uyarıları gözetilmelidir.'
+            clinicalNote: 'Mikst epizodlarda, disforik manide, hızlı döngülü olgularda ve kafa travması/komorbid madde öyküsünde tercih edilen seçenektir. Doğurganlık çağındaki kadınlarda PPP olmadan KONTRENDİKEDİR; erkeklerde tedavi boyunca ve kesildikten sonra EN AZ 3 AY etkili kontrasepsiyon + sperm bağışı yasağı uygulanır. Hastalar uzmana danışmadan valproatı ASLA aniden kesmemelidir.'
           },
           {
             name: 'Olanzapin / Risperidon / Ketiapin',
@@ -269,7 +278,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     specialPopulations: [
       {
         population: 'Üreme Çağındaki Kadın ve Erkek Hastalar',
-        recommendation: 'Valproat doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmaksızın kontrendikedir; güncel EMA/MHRA/TİTCK uyarıları erkek hastalarda da çocuk sahibi olmadan önceki 3 ayda önlem gerektirir. Gebelikte Lityum/Lamotrijin veya seçilmiş antipsikotikler bireysel yarar-risk ile değerlendirilir.'
+        recommendation: 'Valproat doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmaksızın kontrendikedir; güncel EMA/MHRA/TİTCK uyarıları erkek hastalarda da tedavi süresince ve kesim sonrası en az 3 ay etkili kontrasepsiyon ile sperm bağışı yasağı öngörür. Hiçbir hasta uzman hekime danışmadan valproatı ANİDEN KESMEMELİDİR. Gebelikte Lityum/Lamotrijin veya seçilmiş antipsikotikler bireysel yarar-risk ile değerlendirilir.'
       },
       {
         population: 'Böbrek Yetmezliği Olan Hastalar',
@@ -286,8 +295,11 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     title: 'Şizofreni ve Psikoz Klinik Tedavi Kılavuzu',
     shortTitle: 'Şizofreni Kılavuzu',
     category: 'Psikotik Bozukluklar',
-    sourceReference: 'APA Practice Guideline & Maudsley / Kaplan & Sadock',
-    lastUpdated: '2024 Güncellemesi',
+    sourceReference: 'APA Schizophrenia Guideline (2020), NICE CG178 & Maudsley 14th Ed.',
+    lastUpdated: '2025 (FDA Clozapine REMS Kaldırımı Dahil)',
+    evidenceCertainty: 'Yüksek (Düzey 1 Antipsikotik / Dirençte 1A Klozapin)',
+    recommendationStrength: 'Güçlü Öneri (FEP Düşük Doz SGA / TRS Klozapin)',
+    regionalDifferences: 'ABD FDA 24 Şubat 2025\'te yaptırımı durdurup 13 Haziran 2025\'te Clozapine REMS\'i kaldırmıştır (etikette ilk 6 ay haftalık, 6-12 ay 2 haftada bir, sonra aylık ANC); EMA/MHRA ve TİTCK ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir, sonra aylık ANC izlemini sürdürür.',
     executiveSummary: 'Şizofreni tedavisinde temel amaç semptom remisyonu, nükslerin önlenmesi ve işlevselliğin korunmasıdır. İlk atak psikozda düşük doz 2. Kuşak Antipsikotik başlanır. Uyumsuzluk durumunda Uzun Etkili Enjekte Edilebilirler (LAI) hızla devreye sokulmalı; 2 başarısız antipsikotik denemesinden sonra vakit kaybetmeden KLOZAPİN başlanmalıdır.',
     diagnosticWorkup: [
       'İlk Atak Psikoz (FEP) için Kapsamlı Nörolojik / Organik Tarama',
@@ -372,7 +384,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Klozapin (Leponex)',
             classType: 'Atipik Antipsikotik',
             dosageGuide: '12.5 mg başla; yavaş titre ederek 300 - 450 mg/gün (Hedef vadi düzeyi genellikle ≥ 350 ng/mL)',
-            clinicalNote: 'Agranülositoz riski nedeniyle zorunlu ANC (Mutlak Nötrofil Sayısı) takibi gerektirir (ABD FDA 13 Haziran 2025\'te merkezi REMS programını kaldırmış olsa da düzenli ANC izlemi, ≥48 saat kesintide 12.5 mg\'dan yeniden titrasyon ve Türkiye KÜB izlemi geçerlidir).'
+            clinicalNote: 'Agranülositoz riski nedeniyle düzenli ANC (Mutlak Nötrofil Sayısı) takibi zorunludur: ABD FDA 24 Şubat 2025\'te REMS yaptırımını durdurup 13 Haziran 2025\'te merkezi REMS\'i kaldırmış olsa da ABD etiketinde (6 ay haftalık -> 6-12 ay 2 haftada bir -> aylık) ve EMA/TİTCK uygulamasında (18 hafta haftalık -> 18-52 hafta 2 haftada bir -> aylık) ANC izlemi ile ≥48 saat kesintide 12.5 mg\'dan yeniden titrasyon geçerlidir.'
           }
         ],
         durationBeforeSwitch: 'En az 3 - 6 Ay (Klozapin yanıtı 6 aya kadar gecikebilir)',
@@ -696,5 +708,8 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
       'Alkol yoksunluk nöbetleri genellikle son kadehten sonraki 12-48 saat içinde ortaya çıkar ve jeneralize tonik-kloniktir. Antiepileptik ilaçlar (Fenitoin vb.) bu nöbetleri önlemede etkisizdir; birincil koruyucu ajanlar Benzodiazepinlerdir.',
       'Delirium Tremens (DT) ise tipik olarak 48-96 saat sonra başlar; mikropsuz görsel halüsinasyonlar (böcekler, küçük hayvanlar - lilliputian halüsinasyonlar) ve ağır taşikardi/hipertermi ile seyreder.'
     ]
-  }
+  },
+  ...ANXIETY_TRAUMA_NEURODEV_GUIDELINES,
+  ...EATING_SLEEP_BPD_SELFHARM_GUIDELINES,
+  ...ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES
 ];

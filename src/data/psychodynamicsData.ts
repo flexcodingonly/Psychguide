@@ -181,6 +181,76 @@ export const DEFENSE_MECHANISMS_DATA: DefenseMechanism[] = [
     clinicalExample: '"Şu an çok önemli bir sınavım var, ailevi sorunları sınavdan sonra saat 17:00\'de düşüneceğim" diyerek dikkatini toplayan birey.',
     associatedPathology: 'Yüksek ego kontrolü.',
     therapeuticApproach: 'Bilişsel ve adaptif stratejiler arasında desteklenir.'
+  },
+  {
+    id: 'anticipation',
+    name: 'Anticipation',
+    turkishName: 'Öngörü / Hazırlıklı Beklenti',
+    level: 'Olgun (Matür)',
+    definition: 'Gelecekteki zorlayıcı bir olayın yaratacağı duygusal rahatsızlığı önceden gerçekçi biçimde hissedip pratik ve duygusal hazırlık yapma (George Vaillant).',
+    clinicalExample: 'Büyük bir ameliyattan veya iş sunumundan haftalar önce yaşanabilecek aksilikleri gerçekçi biçimde prova edip B planı ve destek ağı hazırlayan hasta.',
+    associatedPathology: 'Olgun stres başa çıkması (endişeli ruminasyondan farklıdır).',
+    therapeuticApproach: 'Gerçekçi problem çözme ve relaps önleme planlamasında teşvik edilir.'
+  },
+  {
+    id: 'undoing',
+    name: 'Undoing',
+    turkishName: 'Yapıp Bozma (Telafi Ritüeli)',
+    level: 'Nevrotik (Ara Düzey)',
+    definition: 'Kabul edilemez bir düşünce, dürtü veya suçluluğu sembolik olarak "silmek" ya da iptal etmek için büyüsel veya aşırı telafi edici bir söz/eylemde bulunma.',
+    clinicalExample: 'Partnerine anlık öfke duymaktan utanan kişinin hemen abartılı hediye alması ya da OKB hastasının kötü düşünce sonrası üç kez tahtaya vurması.',
+    associatedPathology: 'Obsesif-Kompulsif Bozukluk, Suçluluk Odaklı Nevrotik Çatışmalar.',
+    therapeuticApproach: 'Düşünce ile eylemin aynı olmadığı (thought-action fusion kırılması) çalışılır; duygunun simgesel iptal olmadan tolere edilmesi desteklenir.'
+  },
+  {
+    id: 'intellectualization',
+    name: 'Intellectualization',
+    turkishName: 'Entellektüalizasyon (Usallaştırma)',
+    level: 'Nevrotik (Ara Düzey)',
+    definition: 'Acı verici duygusal yaşantıdan kaçınmak için olayı tamamen soyut, bilimsel, felsefi veya teknik analiz düzeyine taşıma.',
+    clinicalExample: 'Ağır bir yas veya boşanma yaşayan hekimin acısını konuşmak yerine yalnızca "kortizol aksı ve nöroplastisite" literatürünü tartışması.',
+    associatedPathology: 'Obsesif Yapılar, Duygusal Mesafe, Akademik Savunma Örüntüleri.',
+    therapeuticApproach: 'Hastanın bilişsel gücüne saygı duyarken nazikçe duyusal ve afektif bedensel yaşantıya ("Bunu konuşurken göğsünüzde ne oluyor?") köprü kurmak.'
+  },
+  {
+    id: 'idealization',
+    name: 'Primitive Idealization',
+    turkishName: 'İlkel İdealleştirme',
+    level: 'İlkel (Patolojik / Narsistik)',
+    definition: 'Dışsal bir nesneye kusursuz, mutlak güçlü ve hatasız nitelikler atfederek kendi içsel çaresizlik veya kötülük kaygısından korunma.',
+    clinicalExample: 'İlk seansta hekimi "hayatımı tek kelimeyle çözecek kusursuz dahi" olarak göklere çıkaran hastanın en küçük gecikmede sert öfkeye dönmesi.',
+    associatedPathology: 'Borderline ve Narsistik Kişilik Örgütlenmeleri.',
+    therapeuticApproach: 'Övgü tuzağına kapılmadan nötr kalmak; nesnenin gerçekçi insan sınırlarını hayal kırıklığı tolere edilebilir dozda çalışmak.'
+  },
+  {
+    id: 'devaluation',
+    name: 'Devaluation',
+    turkishName: 'Değersizleştirme',
+    level: 'İlkel (Patolojik / Narsistik)',
+    definition: 'Hayal kırıklığı, haset veya incinmiş benliği korumak amacıyla öteki kişiye ya da kendine abartılı biçimde olumsuz, değersiz nitelikler yükleme.',
+    clinicalExample: 'Eleştiri alan narsistik yapının eleştireni anında "cahil, kıskanç ve beceriksiz" ilan ederek içsel utancını bertaraf etmesi.',
+    associatedPathology: 'Narsistik ve Borderline Kişilik Bozuklukları.',
+    therapeuticApproach: 'Saldırının ardındaki kırılganlık ve utanç duygusunu fark etmek; savunmacı misilleme yapmadan sınır ve merak korumak.'
+  },
+  {
+    id: 'omnipotence',
+    name: 'Omnipotent Control',
+    turkishName: 'Tümgüçlü Kontrol (Omnipotans)',
+    level: 'İlkel (Patolojik / Narsistik)',
+    definition: 'Derin çaresizlik kaygısını bastırmak için her şeyi kontrol edebileceğine veya üstün güçlere sahip olduğuna dair gerçekdışı içsel tutum.',
+    clinicalExample: 'Sınır ve kuralları hiçe sayarak "Ben istersem tüm sistemi tek başıma yönetirim, kimseye ihtiyacım yok" duruşu sergileme.',
+    associatedPathology: 'Mani, Antisosyal ve Büyüklenmeci Narsistik Örüntüler.',
+    therapeuticApproach: 'Gerçekçi insan sınırlarını yüzleştirmekten ziyade tümgüçlülük zırhının gizlediği kırılganlık korkusunu güvenli ilişkide çalışmak.'
+  },
+  {
+    id: 'dissociation-defense',
+    name: 'Dissociation (Psychodynamic Defense)',
+    turkishName: 'Ayrışma / Dissosiyatif Savunma',
+    level: 'İlkel (Patolojik / Narsistik)',
+    definition: 'Katlanılamaz travmatik korku veya acı anında bilinç, bellek, kimlik ya da bedensel algı bütünlüğünün geçici olarak koparılması.',
+    clinicalExample: 'Ağır travmatik saldırı sırasında "tavana çıkıp bedenimi dışarıdan izliyormuş gibi hissettim, hiç acı duymadım" yaşantısı.',
+    associatedPathology: 'TSSB (Dissosiyatif Alt Tip), DPDR, Dissosiyatif Bozukluklar, BKB.',
+    therapeuticApproach: 'Şimdi ve burada şefkatli güvenlik çapalaması (grounding) ve aşamalı travma entegrasyonu; erken dönem aşırı deşmeden kaçınma.'
   }
 ];
 
@@ -261,6 +331,136 @@ export const PSYCHODYNAMIC_SCHOOLS_DATA: PsychodynamicSchool[] = [
       }
     ],
     clinicalRelevanceInPsychiatry: 'Tükenmişliği (burnout) önler, klinisyenin sınır ihlallerini engeller ve zorlu hasta ilişkilerini tedavi edici işbirliğine dönüştürür.'
+  },
+  {
+    id: 'jung-analytic',
+    title: 'Analitik Psikoloji & Gölge/Arketipler',
+    theorists: 'Carl Gustav Jung',
+    coreConcepts: [
+      {
+        term: 'Persona, Gölge (Shadow) ve Bireyleşme',
+        explanation: 'Persona toplumsal uyum maskesidir; Gölge ise benliğin reddettiği karanlık/ilkel dürtüler ve kullanılmamış potansiyellerdir. Bireyleşme (individuation) tüm bu zıtlıkların olgun bütünleşmesidir.',
+        clinicalApplication: 'Orta yaş krizleri, anlam arayışı ve bastırılmış öfke/hasetin ötekine yansıtılmasını anlamada zihin açıcı kavramsal çerçeve sunar.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Varoluşsal anlam kaybı, kültürel semboller ve kendini gerçekleştirme temalarının klinik görüşmede anlaşılmasına katkı sağlar.'
+  },
+  {
+    id: 'adler-individual',
+    title: 'Bireysel Psikoloji (Individual Psychology)',
+    theorists: 'Alfred Adler',
+    coreConcepts: [
+      {
+        term: 'Yetersizlik Duygusu, Telafi & Sosyal İlgi',
+        explanation: 'İnsan doğuştan gelen kırılganlık ve yetersizlik duygusunu toplumsal aidiyet (Gemeinschaftsgefühl / social interest) yoluyla yapıcı biçimde ya da üstünlük kompleksiyle telafi etmeye çalışır.',
+        clinicalApplication: 'Cesaret kırılması, mükemmeliyetçilik ve narsistik üstünlük çabasının ardındaki aşağılık hissini çerçeveler.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Danışanın yaşam stili ve erken aile sırası algılarının yetişkin hedeflerini nasıl şekillendirdiğini özetler.'
+  },
+  {
+    id: 'erikson-psychosocial',
+    title: 'Psikososyal Gelişim Evreleri (Ego Psikolojisi)',
+    theorists: 'Erik Erikson, Heinz Hartmann',
+    coreConcepts: [
+      {
+        term: '8 Yaşam Evresi: Temel Güven vs Güvensizlikten Bütünlüğe',
+        explanation: 'Dürtü çatışmalarına ek olarak kültür, kimlik (kimlik vs rol karmaşası) ve yaşam boyu gelişimsel krizler egonun temel yapıtaşlarını belirler.',
+        clinicalApplication: 'Ergen kimlik krizi, genç erişkin yakınlık korkusu ve ileri yaş kayıp/bütünlük yasını yaşam dönemi bağlamında değerlendirir.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Gelişimsel öykü almada yaş dönemine özgü stresörlerin ve kimlik difüzyonunun ayırt edilmesini kolaylaştırır.'
+  },
+  {
+    id: 'bowlby-ainsworth-attachment',
+    title: 'Bağlanma Kuramı (Attachment Theory)',
+    theorists: 'John Bowlby, Mary Ainsworth, Mary Main',
+    coreConcepts: [
+      {
+        term: 'Güvenli, Kaygılı, Kaçıngan & Dağınık İçsel Çalışma Modelleri',
+        explanation: 'Çocuğun bakım verenle stres anındaki düzenlenme deneyimi yetişkin ilişki beklentilerine ("ben sevilmeye değer miyim, öteki güvenilir mi?") dönüşür. Ampirik psikolojide en güçlü desteklenen köprü kuramlardan biridir.',
+        clinicalApplication: 'Terapötik bağda güvenli üs (secure base) kurulması ve yakınlık/terk edilme döngülerinin çalışılmasında temeldir.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Klasik dürtü kuramını doğrudan gözlemsel gelişim bilimi (Strange Situation / AAI) ile birleştirerek depresyon ve BKB etiyolojisine ışık tutar.'
+  },
+  {
+    id: 'bion-containment',
+    title: 'Kapsayıcı İşlev (Containment) & Reverie',
+    theorists: 'Wilfred Bion',
+    coreConcepts: [
+      {
+        term: 'Kapsayan/Kapsanan (Container–Contained) ve Alfa İşlevi',
+        explanation: 'Bebeğin ya da hastanın ham, sindirilememiş dehşetini (beta öğeleri), bakım verenin veya terapistin sakin zihninde tutup anlamlı/dayanılabilir duygulara (alfa öğeleri) dönüştürerek geri sunmasıdır.',
+        clinicalApplication: 'Psikoz ve ağır travma servislerinde hastanın panik veya öfke taşmalarını paniklemeden sakin bir çerçevede tutmanın kuramsal temelidir.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Klinisyenlerin kaotik veya agresif aktarımlar karşısında neden tepkisel olmayan bir kapsayıcı zihin koruması gerektiğini açıklar.'
+  },
+  {
+    id: 'fairbairn-relational',
+    title: 'İlişkisel Nesne Kuramı (Fairbairn)',
+    theorists: 'W.R.D. Fairbairn, Stephen Mitchell',
+    coreConcepts: [
+      {
+        term: '"Libido Haz Değil Nesne (İlişki) Arayışındadır"',
+        explanation: 'İnsan güdülenmesi yalnızca dürtü boşaltımı değil bağ kurma ihtiyacıdır; çocuk kötü veya ihmalkar ebeveyne olan umudu korumak için suçu kendine ("ahlaki savunma") yükler.',
+        clinicalApplication: 'Kötü muamele gören bireylerin neden zararlı ilişkilere sadık kaldığını ve "sorun bende" suçluluğunu açıklar.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Tekrarlayıcı travma ilişkileri ve toksik suçluluk örüntülerinin terapötik çözümlemesinde yol göstericidir.'
+  },
+  {
+    id: 'fonagy-mentalization',
+    title: 'Zihinselleştirme & Epistemik Güven (MBT)',
+    theorists: 'Peter Fonagy, Anthony Bateman',
+    coreConcepts: [
+      {
+        term: 'Mentalizasyon Kapasitesi & Psişik Eşdeğerlik',
+        explanation: 'Hem kendi hem ötekinin davranışını görünmez zihinsel haller (inanç, korku, niyet) üzerinden okuma becerisi; yüksek bağlanma stresinde psişik eşdeğerliğe ("hissediyorsam mutlak gerçektir") çöker.',
+        clinicalApplication: 'Borderline kişilik bozukluğunda RKÇ kanıtlı Zihinselleştirme Temelli Terapi (MBT) protokolünün temelini oluşturur.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Ağır duygu fırtınasında erken derin yorum yapmak yerine meraklı, "bilmeyen" duruşla düşünme kapasitesini onarır.'
+  },
+  {
+    id: 'sullivan-interpersonal',
+    title: 'Kişilerarası Psikiyatri (Interpersonal Theory)',
+    theorists: 'Harry Stack Sullivan, Gerald Klerman, Myrna Weissman',
+    coreConcepts: [
+      {
+        term: 'Kişilerarası Alan & Katılımcı Gözlemci',
+        explanation: 'Kişilik soyut bir ada değil tekrarlayan kişilerarası örüntülerin bütünüdür; hekim tarafsız dış gözlemci değil "katılımcı gözlemci"dir. Çağdaş Kişilerarası Psikoterapi (IPT) buradan kök almıştır.',
+        clinicalApplication: 'Depresyonda yas, rol çatışması, rol geçişi ve sosyal beceri eksikliklerinin yapılandırılmış tedavisinde uygulanır.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Depresyon ve yeme bozukluklarında ampirik kanıtlı IPT’nin ve terapötik görüşme sanatının temel taşlarından biridir.'
+  },
+  {
+    id: 'kernberg-tfp',
+    title: 'Yapısal Kişilik Örgütlenmesi & TFP',
+    theorists: 'Otto Kernberg, Frank Yeomans, John Clarkin',
+    coreConcepts: [
+      {
+        term: 'Kimlik Bütünleşmesi, Savunma Düzeyi & Gerçeklik Testi',
+        explanation: 'Hastayı yalnızca belirti listesiyle değil; kimlik sürekliliği, bölme/olgun savunmalar ve gerçeklik değerlendirmesi ekseninde yapısal değerlendirerek Aktarım Odaklı Psikoterapi (TFP) uygular.',
+        clinicalApplication: 'Kişilik bozukluklarında intihar/eyleme vurma sözleşmesi ile aktarım kutuplarının entegrasyonunu sağlar.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Ağır kişilik bozukluklarında klinik risk değerlendirmesi ve kanıta dayalı TFP planlamasında ana referanslardandır.'
+  },
+  {
+    id: 'lacan-structural-psychoanalysis',
+    title: 'Yapısalcılık, Ayna Evresi & Dil (Lacan)',
+    theorists: 'Jacques Lacan',
+    coreConcepts: [
+      {
+        term: 'İmgesel, Simgesel, Gerçek Düzenler & Öteki Arzusu',
+        explanation: '"Bilinçdışı dil gibi yapılanmıştır." Öznenin kimliği Ayna Evresinden itibaren ötekinin bakışı ve Simgesel (yasa/dil) düzen içinde şekillenir.',
+        clinicalApplication: 'Psikozda simgesel çapa kaybı (name-of-the-father) ile nevrozdaki arzu-tatminsizlik ikilemlerini dil ve gösterenler üzerinden yorumlayan felsefi–klinik gelenektir.'
+      }
+    ],
+    clinicalRelevanceInPsychiatry: 'Psikanalitik kültür, dilbilim ve özne felsefesinde tarihsel ve çağdaş tartışmaların merkezi damarlarından biridir (ampirik DSM modeli değildir).'
   }
 ];
 

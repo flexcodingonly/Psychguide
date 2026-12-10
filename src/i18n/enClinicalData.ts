@@ -12,6 +12,8 @@ import {
   ENGLISH_GENERIC_MED_NAMES,
   ENGLISH_SCALE_TITLES
 } from './enContentMap';
+import { CURATED_EN_DISORDERS_EXPANSION } from './enDisordersExpansion';
+import { CURATED_EN_MEDICATIONS_EXPANSION } from './enMedicationsExpansion';
 
 // ============================================================================
 // 1. CLINICAL SCALES (41 SCALES — FULL ENGLISH VERBATIM + METADATA)
@@ -748,12 +750,13 @@ const CURATED_EN_DISORDERS: Record<string, EnDisorderDetail> = {
     ],
     clinicalPearls: [
       'Allow 4–6 weeks at a therapeutic target dose before declaring non-response; verify adherence and medical/bipolar confounders.',
-      'Continue maintenance pharmacotherapy for at least 6–9 months after remission of a first episode; longer maintenance for ≥3 episodes or severe/chronic presentations.'
+      'Continue maintenance pharmacotherapy for at least 6–9 months after remission of a first episode; longer maintenance for ≥3 episodes or severe/chronic presentations.',
+      'Antidepressant discontinuation (Maudsley Deprescribing Guidelines 2024 / NICE NG222): taper proportionally (hyperbolic 10%–25% reductions) rather than abrupt linear stops to distinguish withdrawal from relapse.'
     ],
     dsm5TrNotes: 'DSM-5-TR retains the 2-week threshold and adds clarifying text on differentiating normal bereavement from an overlapping major depressive episode.',
     icd11Notes: 'ICD-11 organizes Single Episode (6A70) and Recurrent Depressive Disorder (6A71) with severity and psychotic/melancholic qualifiers.'
   },
-  bipolar1: {
+  bipolar: {
     summary:
       'Episodic mood disorder defined by at least one lifetime Manic Episode, usually alternating with Major Depressive Episodes and carrying substantial genetic heritability and relapse risk without maintenance stabilization.',
     durationRequired: 'Mania: ≥ 7 consecutive days (or any duration if hospitalization is needed or psychotic features occur)',
@@ -785,10 +788,124 @@ const CURATED_EN_DISORDERS: Record<string, EnDisorderDetail> = {
     ],
     clinicalPearls: [
       'Sleep deprivation is one of the most potent biological triggers of manic relapse; strict circadian stabilization is essential.',
-      'Valproate is contraindicated in pregnancy and requires Pregnancy Prevention Program (PPP) protocols (plus updated EMA/MHRA precautionary guidance for males).'
+      'Valproate is contraindicated in pregnancy without a strict Pregnancy Prevention Program (PPP); EMA/MHRA/TITCK mandate >=3 months male contraception + no sperm donation post-cessation, and patients must NEVER stop valproate abruptly without consulting a specialist.'
     ],
     dsm5TrNotes: 'DSM-5-TR requires both mood elevation/irritability AND increased energy/activity as Criterion A.',
     icd11Notes: 'ICD-11 (6A60) classifies Bipolar Type I Disorder by current episode polarity, severity, and psychotic features.'
+  },
+  bipolar2: {
+    summary:
+      'Recurrent mood disorder characterized by at least one lifetime Hypomanic Episode (≥4 days, without marked impairment, hospitalization, or psychosis) and at least one lifetime Major Depressive Episode; depressive burden typically predominates across the longitudinal course.',
+    durationRequired: 'Hypomania: ≥4 consecutive days; Major Depressive Episode: ≥2 consecutive weeks',
+    coreCriteria: [
+      'Lifetime history of at least one Hypomanic Episode (unequivocal observable change in functioning without severe impairment or psychosis).',
+      'Lifetime history of at least one Major Depressive Episode.',
+      'No lifetime Manic Episode (a single full manic episode shifts the diagnosis to Bipolar I Disorder).'
+    ],
+    exclusions: ['Never met criteria for a full Manic Episode.', 'Not attributable to substances, stimulants, or medical conditions.'],
+    subtypesOrSpecifiers: ['Current episode depressed or hypomanic', 'With anxious distress / With rapid cycling / With mixed features'],
+    differentialDiagnosis: [
+      'Major Depressive Disorder (actively screen past hypomania and family bipolar history)',
+      'Bipolar I Disorder (full mania ≥7 days, hospitalization, or psychosis)',
+      'Cyclothymic Disorder (chronic subthreshold fluctuations ≥2 years without full MDE)',
+      'Borderline Personality Disorder (reactive mood shifts lasting hours vs multi-day episodes)'
+    ],
+    firstLineTreatments: [
+      'Bipolar II Depression: Quetiapine monotherapy (Level 1 in CANMAT/ISBD 2018); second-line options include lithium, lamotrigine, or carefully monitored adjunctive antidepressants paired with mood stabilization where appropriate.',
+      'Hypomania & Maintenance: Lithium, lamotrigine, or quetiapine + Interpersonal and Social Rhythm Therapy (IPSRT).',
+      'Avoid unopposed antidepressant monotherapy in patients with mixed features or rapid cycling.'
+    ],
+    clinicalPearls: [
+      'Most patients with Bipolar II present during depression and rarely report hypomania spontaneously unless specifically probed for decreased need for sleep and elevated energy.',
+      'Misdiagnosis as unipolar MDD risks antidepressant-induced mood destabilization or rapid cycling.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR maintains ≥4 days for hypomania and distinguishes it from mania by absence of psychosis, hospitalization, or marked impairment.',
+    icd11Notes: 'ICD-11 (6A61) notes that hypomania may last "at least several days" rather than requiring a rigid 4-day cutoff.'
+  },
+  cyclothymia: {
+    summary:
+      'Chronic fluctuating mood disturbance with numerous periods of hypomanic symptoms and numerous periods of depressive symptoms lasting ≥2 years (≥1 year in youth) that do not meet full criteria for a hypomanic or major depressive episode.',
+    durationRequired: '≥ 2 consecutive years in adults (≥ 1 year in children/adolescents), symptom-free intervals < 2 months',
+    coreCriteria: [
+      'Numerous periods with hypomanic symptoms (insufficient number/duration/severity for full hypomania) and numerous periods with depressive symptoms (not meeting full MDE criteria) for ≥2 years.',
+      'During this 2-year period, symptomatic periods occur at least half the time and the patient is never symptom-free for >2 months at a time.',
+      'Full criteria for Major Depressive, Manic, or Hypomanic Episode have never been met during the initial 2 years.'
+    ],
+    exclusions: ['Rule out Bipolar I/II Disorder, Schizoaffective Disorder, Borderline Personality Disorder, ADHD, and substance-induced mood instability.'],
+    subtypesOrSpecifiers: ['With anxious distress'],
+    differentialDiagnosis: [
+      'Bipolar II Disorder (if a full MDE or hypomanic episode occurs)',
+      'Borderline Personality Disorder (interpersonal reactivity, identity disturbance, abandonment fears)',
+      'Substance-induced mood lability and adult ADHD emotional impulsivity'
+    ],
+    firstLineTreatments: [
+      'Psychotherapy has the strongest direct RCT evidence (Fava et al.): Cognitive Behavioral Therapy (CBT) combined with Well-Being Therapy (WBT), plus IPSRT and psychoeducation.',
+      'Pharmacotherapy: Very few direct cyclothymia-only RCTs exist; clinical prescribing is largely extrapolated from CANMAT/ISBD and BAP Bipolar I/II guidelines (cautious low-dose lithium, lamotrigine, or quetiapine when impairment is significant; avoid unopposed antidepressants due to switching risk).'
+    ],
+    clinicalPearls: [
+      'Longitudinal follow-up shows 15%–50% of patients with cyclothymia eventually transition to full Bipolar I or II Disorder.',
+      'Distinguish clearly between direct cyclothymia trials (psychotherapy-led) and bipolar-extrapolated pharmacotherapy.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR specifies that if MDE or hypomania emerges after the first 2 years, both Cyclothymia and Bipolar diagnosis may apply.',
+    icd11Notes: 'ICD-11 (6A62) allows brief hypomanic symptoms even if mild subthreshold depressive mood episodes are interspersed early.'
+  },
+  pmdd: {
+    summary:
+      'Severe luteal-phase affective, cognitive, and somatic mood syndrome recurring in the majority of menstrual cycles, causing marked functional impairment and remitting promptly after menses onset.',
+    durationRequired: 'Symptomatic in the final week before menses across most cycles in the past year, prospectively confirmed over ≥ 2 consecutive cycles',
+    coreCriteria: [
+      '≥ 5 total symptoms present in the final week before menses, improving within a few days after menses onset, and minimal/absent in the week post-menses.',
+      '≥ 1 Core Affective Symptom: marked affective lability, marked irritability/anger, depressed mood/hopelessness, or marked anxiety/tension.',
+      'Additional symptoms (lethargy, appetite/food cravings, sleep shifts, feeling overwhelmed, breast tenderness/bloating) confirmed prospectively by ≥2 cycles of daily ratings (e.g., DRSP).'
+    ],
+    exclusions: ['Not merely premenstrual exacerbation (PME) of underlying MDD, Panic Disorder, Dysthymia, or Bipolar Disorder; rule out thyroid disease and anemia.'],
+    subtypesOrSpecifiers: ['Provisional diagnosis before 2-cycle prospective daily diary confirmation'],
+    differentialDiagnosis: [
+      'Premenstrual Syndrome (PMS — milder and lacks ≥5 severe affective symptoms)',
+      'Premenstrual Exacerbation (PME) of Major Depression or Bipolar Disorder (symptoms persist in follicular phase)',
+      'Thyroid dysfunction, perimenopause, iron-deficiency fatigue'
+    ],
+    firstLineTreatments: [
+      'ACOG CPG No. 7 (Dec 2023): Continuous OR luteal-phase (~14 days pre-menses) SSRI therapy (sertraline, fluoxetine, paroxetine CR, escitalopram) carries a STRONG recommendation with moderate-certainty evidence.',
+      'Combined Oral Contraceptives containing drospirenone + ethinyl estradiol (24/4 regimen — FDA-approved & ACOG-recommended).',
+      'Cognitive Behavioral Therapy (CBT) and structured lifestyle/sleep regulation.'
+    ],
+    clinicalPearls: [
+      'Unlike MDD where SSRIs require 2–6 weeks, SSRIs relieve PMDD affective symptoms within hours to days via rapid neurosteroid (allopregnanolone) modulation, enabling luteal-phase-only dosing.',
+      'Retrospective recall frequently overdiagnoses PMDD; ACOG requires 2 consecutive prospective menstrual diary cycles to separate true PMDD from PME.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR classifies PMDD as an independent Depressive Disorder and stresses provisional status until 2-cycle prospective charting.',
+    icd11Notes: 'ICD-11 places PMDD under GA34.41 (gynecological/hormonal link) with cross-listing in depressive disorders.'
+  },
+  restless_legs: {
+    summary:
+      'Sensorimotor sleep-wake neurological disorder marked by an irresistible urge to move the legs accompanied by unpleasant dysesthesias that worsen at rest/evening and improve transiently with movement.',
+    durationRequired: '≥ 3 nights/week for ≥ 3 months with clinically significant distress or sleep impairment',
+    coreCriteria: [
+      'Urge to move the legs usually accompanied by uncomfortable deep sensations (creeping, pulling, aching).',
+      'Urge/sensations begin or worsen during periods of rest or inactivity (lying/sitting).',
+      'Partially or totally relieved by movement (walking, stretching) for as long as activity continues.',
+      'Marked circadian worsening in the evening or night.'
+    ],
+    exclusions: ['Rule out akathisia (antipsychotic/SSRI-induced without circadian night predominance), peripheral neuropathy, nocturnal leg cramps, venous stasis, and positional discomfort.'],
+    subtypesOrSpecifiers: ['Primary/idiopathic vs. Secondary (iron deficiency, CKD/uremia, pregnancy, serotonergic/antidopaminergic drugs)'],
+    differentialDiagnosis: [
+      'Drug-Induced Akathisia (inner motor restlessness without strong evening/sleep worsening)',
+      'Peripheral Neuropathy (burning/numbness unaffected by movement)',
+      'Nocturnal Leg Cramps (acute painful involuntary muscle contraction)'
+    ],
+    firstLineTreatments: [
+      'AASM 2024/2025 Guideline (Winkelman et al., JCSM Jan 2025): Check morning fasting serum ferritin and transferrin saturation (TSAT) in ALL patients regardless of hemoglobin/anemia status.',
+      'Iron Repletion Thresholds: Ferritin <=75 ng/mL or TSAT <20% -> oral ferrous sulfate (+ vitamin C) OR IV iron; Ferritin 75–100 ng/mL -> IV iron ONLY (e.g., ferric carboxymaltose), as oral iron absorption is inadequate above 75 ng/mL.',
+      'First-Line Pharmacotherapy: Alpha-2-delta ligands (gabapentin, gabapentin enacarbil, pregabalin — STRONG recommendation, moderate certainty).',
+      'Dopamine Agonist Deprecation: AASM recommends AGAINST standard use of pramipexole, ropinirole, and rotigotine due to high long-term augmentation risk; review/eliminate aggravating SSRIs, mirtazapine, antihistamines, and dopamine blockers.'
+    ],
+    clinicalPearls: [
+      'Antipsychotics, mirtazapine, sedating H1-antihistamines (diphenhydramine/hydroxyzine), and SSRIs frequently trigger or worsen RLS—always review the psychotropic list first!',
+      'Dopaminergic augmentation manifests as earlier afternoon symptom onset, higher intensity, and spread to the arms.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR classifies RLS alongside Sleep-Wake Disorders requiring ≥3x/week for ≥3 months.',
+    icd11Notes: 'ICD-11 (7A80) separates chronic RLS from secondary drug-induced or gestational presentations.'
   },
   schizophrenia: {
     summary:
@@ -914,11 +1031,146 @@ const CURATED_EN_DISORDERS: Record<string, EnDisorderDetail> = {
     ],
     clinicalPearls: [
       'Routine compulsory single-session psychological debriefing immediately after trauma is contraindicated (NICE NG116).',
-      'VA/DoD 2023 downgraded prazosin for trauma nightmares to a weak/conditional option due to mixed large-trial data.'
+      'VA/DoD 2023 critical distinction: Prazosin carries a "Weak For" conditional recommendation SOLELY for PTSD-associated nightmares, whereas VA/DoD 2023 "Suggests Against" prazosin (monotherapy or augmentation) for global/general PTSD symptoms.'
     ],
     dsm5TrNotes: 'DSM-5-TR includes a preschool subtype (≤6 years) and dissociative specifier.',
     icd11Notes: 'ICD-11 (6B40) defines a streamlined 3-cluster PTSD model (re-experiencing in the present, avoidance, sense of current threat) and introduces Complex PTSD (6B41).'
-  }
+  },
+  borderline: {
+    summary:
+      'Pervasive pattern of instability in interpersonal relationships, self-image, and affects alongside marked impulsivity beginning by early adulthood, carrying high risk of recurrent non-suicidal self-injury and suicide.',
+    durationRequired: 'Pervasive, stable longitudinal pattern starting by early adulthood across diverse contexts',
+    coreCriteria: [
+      '≥ 5 of 9 DSM-5-TR criteria: frantic efforts to avoid real/imagined abandonment, unstable intense relationships (idealization/devaluation), identity disturbance, potentially self-damaging impulsivity, recurrent suicidal/self-harm behavior, affective instability, chronic emptiness, intense inappropriate anger, transient stress-related paranoia or severe dissociation.'
+    ],
+    exclusions: ['Differentiate acute affective storms (hours) from episodic Bipolar I/II mood episodes and complex PTSD.'],
+    subtypesOrSpecifiers: ['Comorbid MDD, PTSD, Eating Disorders, and Substance Use Disorders frequently co-occur'],
+    differentialDiagnosis: [
+      'Bipolar I / II Disorder (sustained multi-day autonomous mood/sleep episodes vs hourly interpersonal affective shifts)',
+      'Complex PTSD (ICD-11: trauma-linked shame/avoidance without classic frantic abandonment alternation)',
+      'Histrionic, Narcissistic, and Antisocial Personality Disorders'
+    ],
+    firstLineTreatments: [
+      'Primary Evidence-Based Treatment: Specialized structured psychotherapy — Dialectical Behavior Therapy (DBT), Mentalization-Based Therapy (MBT), Schema Therapy, or Transference-Focused Psychotherapy (TFP).',
+      'Pharmacotherapy Role (APA / NICE CG78): No medication treats core BPD pathology; avoid routine polypharmacy. Target specific severe comorbid syndromes or transient acute crisis symptoms conservatively.',
+      'Crisis & Self-Harm Management (NICE NG225): Use collaborative safety planning and psychosocial formulation rather than numeric suicide risk scores alone to guide admission/discharge.'
+    ],
+    clinicalPearls: [
+      'Avoid escalating polypharmacy or long-term benzodiazepines (disinhibition/self-harm risk) when distressed behavior stems from unmet attachment/emotion-regulation needs.',
+      'DBT skills training markedly reduces parasuicidal behavior and acute emergency admissions.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR retains both the categorical Section II criteria (≥5/9) and the Alternative Model (AMPD) trait profile.',
+    icd11Notes: 'ICD-11 replaces discrete personality subtypes with a single Personality Disorder severity dimension plus an explicit "Borderline Pattern" qualifier (6D11.5).'
+  },
+  delirium: {
+    summary:
+      'Acute, fluctuating neurocognitive medical emergency characterized by disturbed attention and awareness plus additional cognitive deficits driven directly by an underlying physiological etiology, intoxication, or withdrawal.',
+    durationRequired: 'Acute onset (hours to days) with fluctuating severity across the 24-hour cycle (often sundowning)',
+    coreCriteria: [
+      'Disturbance in attention (reduced ability to direct, focus, sustain, and shift attention) and awareness.',
+      'Acute onset over hours to a few days representing a clear baseline change with day–night fluctuation.',
+      'At least one additional cognitive deficit (memory, disorientation, language, visuospatial ability, or perception/hallucinations).'
+    ],
+    exclusions: ['Does NOT occur solely during a coma; not better explained by pre-existing dementia alone (though dementia + acute insult causes superimposed delirium).'],
+    subtypesOrSpecifiers: ['Hyperactive', 'Hypoactive (frequently missed as depression!)', 'Mixed level of activity'],
+    differentialDiagnosis: [
+      'Major Neurocognitive Disorder / Dementia (insidious chronic progression without acute attentional fluctuation)',
+      'Lewy Body Dementia (recurrent visual hallucinations with fluctuating cognition over months/years)',
+      'Primary Psychotic Episode or Major Depression (hypoactive delirium mimic)'
+    ],
+    firstLineTreatments: [
+      'URGENT MEDICAL WORKUP & ETIOLOGY REVERSAL: Treat underlying infection, hypoxia, metabolic/electrolyte derangement, urinary retention/fecal impaction, pain, or offending anticholinergic/sedative drugs.',
+      'Non-Pharmacologic Multicomponent Care (HELP / NICE CG103): Reorientation, sensory aids (glasses/hearing aids), early mobilization, sleep preservation, hydration.',
+      'Pharmacotherapy ONLY if severe danger/distress: Lowest effective short-term dose of antipsychotic (haloperidol, risperidone, quetiapine) AFTER checking QTc and excluding Lewy Body/Parkinsonism/alcohol withdrawal (where benzodiazepines are indicated).'
+    ],
+    clinicalPearls: [
+      'Hypoactive delirium carries equal or higher mortality than hyperactive delirium because it is routinely misdiagnosed as severe depression.',
+      'Avoid benzodiazepines in non-withdrawal delirium (especially older adults) because they prolong and worsen delirium.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR emphasizes attentional impairment (Criterion A) plus physiological evidence on exam/labs.',
+    icd11Notes: 'ICD-11 (6D70) classifies delirium by etiology (disease, medication, substance intoxication/withdrawal, or multiple factors).'
+  },
+  catatonia_syndrome: {
+    summary:
+      'Potentially life-threatening neuropsychiatric psychomotor syndrome marked by >=3 classic motor/behavioral signs (stupor, mutism, waxy flexibility, negativism, posturing, echolalia/echopraxia), occurring across mood, psychotic, and medical/neurological conditions.',
+    durationRequired: 'Acute or subacute syndromal presentation; Malignant Catatonia requires emergency intervention',
+    coreCriteria: [
+      '>=3 of 12 DSM-5-TR catatonia features: stupor, catalepsy, waxy flexibility, mutism, negativism, posturing, mannerism, stereotypy, agitation, grimacing, echolalia, echopraxia.'
+    ],
+    exclusions: ['Always investigate underlying general medical/neurological etiologies (anti-NMDAR encephalitis, nonconvulsive status epilepticus, metabolic encephalopathy) and differentiate from Neuroleptic Malignant Syndrome (NMS).'],
+    subtypesOrSpecifiers: ['Retarded vs. Excited Catatonia', 'Malignant Catatonia (fever, autonomic instability, rigidity, elevated CK)'],
+    differentialDiagnosis: [
+      'Neuroleptic Malignant Syndrome (dopamine-blocker exposure, lead-pipe rigidity, hyperthermia, elevated CK)',
+      'Anti-NMDAR Autoimmune Encephalitis (young patient, subacute psychosis, seizures, dyskinesias, autonomic instability)',
+      'Serotonin Syndrome, Nonconvulsive Status Epilepticus, Locked-in Syndrome'
+    ],
+    firstLineTreatments: [
+      'BAP 2023 Catatonia Consensus: First-line high-dose benzodiazepines (typically lorazepam 1–2 mg PO/IM/IV test and scheduled titration up to 6–16+ mg/day as needed).',
+      'Electroconvulsive Therapy (ECT): Urgent first-line alongside/after lorazepam in Malignant Catatonia, severe food/fluid refusal, or benzodiazepine non-response.',
+      'CRITICAL CAUTION: Hold/avoid dopamine D2 antagonists during acute catatonia (risk of precipitating Malignant Catatonia/NMS). Remember a negative lorazepam test does NOT rule out catatonia or autoimmune encephalitis!'
+    ],
+    clinicalPearls: [
+      'Up to 20%–30% of medical/psychiatric catatonia cases stem from non-psychiatric medical/autoimmune etiologies—always check brain MRI, EEG, and CSF/autoimmune panels in new unexplained presentations.',
+      'Use Bush-Francis Catatonia Rating Scale (BFCRS) to track objective response to lorazepam.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR classifies catatonia as a specifier across mood/psychotic/neurodevelopmental disorders, due to another medical condition, or unspecified catatonia.',
+    icd11Notes: 'ICD-11 elevates Catatonia (6A40–6A4Z) to an independent parent category given its transdiagnostic emergency relevance.'
+  },
+  perinatal_depression: {
+    summary:
+      'Major depressive episode occurring during pregnancy or within the first postpartum year, requiring prompt screening (EPDS), differential exclusion of bipolarity and medical mimics, and individualized benefit–risk management.',
+    durationRequired: '≥ 2 consecutive weeks during pregnancy or postpartum (DSM-5-TR specifier: onset during pregnancy or within 4 weeks postpartum; clinical guidelines screen up to 12 months)',
+    coreCriteria: [
+      'Full Major Depressive Episode criteria (≥5 of 9 symptoms including depressed mood or anhedonia) with perinatal onset.',
+      'Screen carefully for intrusive ego-dystonic harm thoughts vs. ego-syntonic psychotic delusions, and screen for past hypomania/mania.'
+    ],
+    exclusions: ['Distinguish from transient "postpartum blues" (days 3–10, mild, self-limited), hypothyroidism/postpartum thyroiditis, severe iron deficiency, and Bipolar Depression / Postpartum Psychosis.'],
+    subtypesOrSpecifiers: ['Antepartum vs. Postpartum onset', 'With anxious distress or obsessive-compulsive intrusive symptoms'],
+    differentialDiagnosis: [
+      'Postpartum Blues (self-resolving within 2 weeks without functional collapse)',
+      'Postpartum Psychosis (psychiatric emergency with hallucinations, delusions, rapid mood lability, infanticide/suicide risk)',
+      'Postpartum Thyroiditis, Severe Anemia, Bipolar I/II Depression'
+    ],
+    firstLineTreatments: [
+      'Mild-to-Moderate: Evidence-based CBT or Interpersonal Psychotherapy (IPT) as primary intervention (ACOG CPG No. 5, 2023).',
+      'Moderate-to-Severe Pharmacotherapy: SSRIs (sertraline widely preferred during lactation per NIH LactMed; continue an effective pre-pregnancy SSRI when relapse risk is high) via shared individualized benefit–risk counseling.',
+      'Severe Postpartum Depression (FDA-approved options in US): Oral Zuranolone (50 mg daily for 14 days — rapid GABA-A PAM action; avoid breastfeeding data gaps/counsel per label and warn 12h driving restriction) or IV Brexanolone in monitored settings.'
+    ],
+    clinicalPearls: [
+      'Untreated severe maternal depression itself impairs fetal/infant bonding, obstetric outcomes, and suicide safety—untreated illness is NOT risk-free.',
+      'Always screen EPDS + Mood Disorder Questionnaire (MDQ) before starting an SSRI postpartum to avoid triggering mania/psychosis.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR uses the "with peripartum onset" specifier (pregnancy or within 4 weeks post-delivery).',
+    icd11Notes: 'ICD-11 uses specific mental/behavioral disorders associated with pregnancy, childbirth, and the puerperium (6E20 without psychotic symptoms).'
+  },
+  postpartum_psychosis: {
+    summary:
+      'Acute, rapidly evolving life-threatening psychiatric emergency typically presenting within the first 2 weeks after delivery with bizarre delusions, hallucinations, confusion/delirium-like perplexity, severe mood swings, and acute risk of suicide or infanticide.',
+    durationRequired: 'Rapid onset typically 2–14 days postpartum (medical/psychiatric emergency)',
+    coreCriteria: [
+      'Abrupt postpartum onset of delusions, hallucinations, disorganized thought, severe insomnia, marked affective lability (often mania or mixed states), or perplexity/confusion.',
+      'Strong biological association with underlying Bipolar I Disorder or prior postpartum psychosis.'
+    ],
+    exclusions: ['Rule out organic postpartum emergencies: eclampsia, Sheehan syndrome, autoimmune encephalitis, CNS thrombosis/hemorrhage, sepsis, and steroid/thyroid storm.'],
+    subtypesOrSpecifiers: ['Bipolar-spectrum mania/mixed psychosis (most common)', 'Brief polymorphic psychotic presentation'],
+    differentialDiagnosis: [
+      'Eclampsia / Cerebral Venous Thrombosis / Sepsis Delirium (check BP, labs, neuroimaging)',
+      'Postpartum Thyroid Storm / Autoimmune Encephalitis',
+      'Unipolar Postpartum Depression with Ego-Dystonic OCD Intrusions (insight intact vs loss of reality testing)'
+    ],
+    firstLineTreatments: [
+      'IMMEDIATE INPATIENT PSYCHIATRIC STABILIZATION & MOTHER–INFANT SAFETY PROTECTION (never leave acutely psychotic mother unsupervised with infant).',
+      'Pharmacotherapy (ACOG CPG No. 5 / BAP / NICE CG192): Prompt initiation of an antipsychotic (e.g., haloperidol, olanzapine, risperidone, quetiapine) combined with Lithium (cornerstone mood stabilizer; check LactMed regarding breastfeeding—lithium generally requires specialist monitoring/avoidance).',
+      'Electroconvulsive Therapy (ECT): Highly effective first-line option for severe, catatonic, refractory, or acutely suicidal presentations.'
+    ],
+    clinicalPearls: [
+      'History of Bipolar I or prior postpartum psychosis confers a 30%–50%+ recurrence risk in subsequent pregnancies—prophylactic lithium/antipsychotic planning post-delivery is essential.',
+      'Confusion, waxing-waning perplexity, and rapid fluctuation within hours are hallmark clinical features.'
+    ],
+    dsm5TrNotes: 'Coded under Brief Psychotic Disorder or Bipolar/Depressive Disorder "with peripartum onset".',
+    icd11Notes: 'ICD-11 assigns 6E21 (Mental or behavioural disorders associated with pregnancy, childbirth or the puerperium, with psychotic symptoms).'
+  },
+  ...CURATED_EN_DISORDERS_EXPANSION
 };
 
 function toStructuredDiff(items: string[]): Disorder['differentialDiagnosis'] {
@@ -1169,12 +1421,144 @@ function getDrugClassProfileEn(drugClassEn: string, nameEn: string) {
   };
 }
 
+interface CuratedEnMedicationOverride {
+  indications?: string[];
+  startingDose?: string;
+  targetDose?: string;
+  maxDose?: string;
+  halfLife?: string;
+  metabolismEnzymes?: string[];
+  commonSideEffects?: string[];
+  blackBoxWarnings?: string[];
+  monitoringLabs?: string[];
+  pregnancyLactation?: string;
+  clinicalPearls?: string[];
+  formulationsTR?: string;
+  regulatoryNotes?: string;
+  regionalApprovals?: string;
+  offLabelNotes?: string[];
+  references?: string[];
+}
+
+export const CURATED_EN_MEDICATIONS: Record<string, CuratedEnMedicationOverride> = {
+  clozapine: {
+    indications: [
+      'Treatment-Resistant Schizophrenia (failure of >=2 adequate antipsychotic trials)',
+      'Reduction of Recurrent Suicidal Behavior in Schizophrenia or Schizoaffective Disorder (FDA-approved)'
+    ],
+    startingDose: '12.5 mg once or twice daily (slow titration to minimize orthostasis/bradycardia)',
+    targetDose: '300–450 mg/day (therapeutic trough plasma concentration commonly targeted >=350 ng/mL)',
+    maxDose: '900 mg/day',
+    halfLife: '12 hours (range 6–26 hours)',
+    metabolismEnzymes: ['CYP1A2 (primary; induced by tobacco smoke, strongly inhibited by fluvoxamine/ciprofloxacin)', 'CYP2D6', 'CYP3A4', 'CYP2C19'],
+    commonSideEffects: [
+      'Severe neutropenia / agranulocytosis',
+      'Severe constipation and gastrointestinal hypomotility / paralytic ileus',
+      'Nocturnal hypersalivation',
+      'Marked sedation, weight gain, diabetes/dyslipidemia',
+      'Myocarditis / cardiomyopathy and dose-dependent seizures'
+    ],
+    blackBoxWarnings: [
+      '1. Severe neutropenia / agranulocytosis (mandatory regular ANC monitoring!).',
+      '2. Orthostatic hypotension, bradycardia, and syncope (especially during rapid titration or after >=48h interruption).',
+      '3. Dose-related seizures.',
+      '4. Myocarditis, pericarditis, and cardiomyopathy (monitor fever, tachycardia, CRP, troponin, ECG during weeks 1–8).',
+      '5. Increased mortality in elderly patients with dementia-related psychosis.',
+      '6. Fatal gastrointestinal hypomotility / bowel obstruction.'
+    ],
+    monitoringLabs: [
+      'ANC Monitoring & REMS Timeline: The US FDA paused REMS enforcement on Feb 24, 2025 and formally eliminated the centralized Clozapine REMS program on June 13, 2025; however, the boxed warning and routine ANC monitoring remain clinically mandatory! US label: weekly 6 mo -> biweekly 6–12 mo -> monthly; EMA/MHRA/TITCK: weekly weeks 1–18 -> biweekly weeks 18–52 -> monthly (adapted thresholds for Benign Ethnic Neutropenia / Duffy-null).',
+      'If interrupted >=48 hours, restart from 12.5 mg with slow re-titration!',
+      'Weekly vitals, fever check, CRP, and troponin during weeks 1–6; proactive bowel-habit monitoring and metabolic panel.'
+    ],
+    pregnancyLactation: 'Individualize benefit–risk in pregnancy (screen gestational diabetes and neonatal sedation/CBC). Generally contraindicated/not recommended during breastfeeding due to infant agranulocytosis/sedation risk (NIH LactMed).',
+    clinicalPearls: [
+      'Gold-standard agent with strongest efficacy in treatment-resistant schizophrenia and suicidality in schizophrenia/schizoaffective disorder.',
+      'Gastrointestinal hypomotility can be fatal—initiate prophylactic bowel regimens early. Sudden smoking cessation or fluvoxamine/ciprofloxacin co-administration sharply raises clozapine levels.'
+    ],
+    regulatoryNotes: 'US FDA paused REMS enforcement on Feb 24, 2025 and ended centralized Clozapine REMS on June 13, 2025; EMA/MHRA/TITCK local hematologic surveillance rules remain active.',
+    offLabelNotes: ['Severe refractory tardive dyskinesia or low-dose Parkinson’s disease psychosis (off-label in some jurisdictions).'],
+    references: ['FDA Clozapine REMS Removal Update (Feb 24 & June 13, 2025)', 'FDA DailyMed: Clozaril', 'EMA SmPC: Leponex', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed']
+  },
+  lithium: {
+    indications: ['Bipolar Disorder Acute Mania', 'Bipolar Disorder Maintenance Prophylaxis', 'Adjunctive Treatment-Resistant Depression (guideline-supported)'],
+    startingDose: '300–600 mg/day (guided by weight, age, and eGFR)',
+    targetDose: 'Maintenance: 0.6–0.8 mEq/L (up to 0.8–1.0 mEq/L in selected patients); Acute Mania: 0.8–1.2 mEq/L (12h trough)',
+    maxDose: 'Titrate strictly to 12-hour trough serum level (>1.2–1.5 mEq/L raises toxicity). EXTRIP Hemodialysis: Recommended if >4.0 mEq/L + renal impairment OR impaired consciousness/seizures/life-threatening dysrhythmia at any level; Suggested if >5.0 mEq/L, significant confusion, or >36h expected to fall <1.0 mEq/L.',
+    halfLife: '18–24 hours (extends to >=36 hours in older adults or renal impairment)',
+    metabolismEnzymes: ['Not hepatically metabolized; excreted unchanged renally (proximal tubule reabsorption tracks sodium).'],
+    commonSideEffects: ['Fine postural tremor', 'Polyuria and polydipsia (nephrogenic diabetes insipidus)', 'Weight gain', 'Hypothyroidism and goiter', 'Hyperparathyroidism / hypercalcemia', 'Acne / psoriasis exacerbation'],
+    blackBoxWarnings: ['Narrow therapeutic index! Toxicity can occur close to therapeutic concentrations; monitor serum lithium levels and clinical neurotoxicity signs closely (FDA Boxed Warning).'],
+    monitoringLabs: [
+      '12-hour trough serum lithium (~5 days after dose change; every 3–6 months once stable).',
+      'Serum creatinine / eGFR and electrolytes (Na) at baseline and every 3–6 months.',
+      'TSH, Free T4, and serum calcium at baseline and every 6–12 months; baseline ECG if cardiac risk / age >40–50; pregnancy test when applicable.'
+    ],
+    pregnancyLactation: 'Small absolute increase in cardiac malformations (including Ebstein anomaly) during 1st trimester (~2–3/1000 baseline vs modest risk increase—lower than historical estimates); weigh against high peripartum relapse risk and obtain fetal echocardiography. Passes significantly into breast milk; most guidelines advise caution/avoidance or strict infant serum/TSH/renal monitoring (LactMed).',
+    clinicalPearls: [
+      'Strong observational and meta-analytic evidence for reduced suicide and all-cause mortality in mood disorders, though short-term RCT data vary and never substitute for crisis safety planning.',
+      'NSAIDs, thiazide diuretics, ACE inhibitors/ARBs, dehydration, and sodium depletion precipitate acute lithium toxicity.'
+    ],
+    regulatoryNotes: 'Approved for acute mania and bipolar maintenance; unipolar TRD augmentation and suicide-risk reduction are guideline-supported.',
+    references: ['FDA DailyMed: Lithium Carbonate', 'EXTRIP Lithium Poisoning Guideline (Decker et al., CJASN 2015)', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed: Lithium']
+  },
+  valproate: {
+    indications: ['Bipolar Disorder Acute Manic or Mixed Episodes', 'Bipolar Maintenance (alternative where non-teratogenic options fail)', 'Epilepsy', 'Migraine Prophylaxis'],
+    startingDose: '500–750 mg/day (inpatient acute mania loading 20–30 mg/kg/day under specialist monitoring)',
+    targetDose: '50–100 mcg/mL trough (up to 85–125 mcg/mL in selected acute mania)',
+    maxDose: 'Typically <=60 mg/kg/day (~2500–3000 mg/day max; guided by serum trough & tolerability)',
+    halfLife: '9–16 hours',
+    metabolismEnzymes: ['Hepatic glucuronidation (UGT)', 'Mitochondrial beta-oxidation', 'Strongly inhibits lamotrigine glucuronidation (doubles lamotrigine t½!)'],
+    commonSideEffects: ['Weight gain', 'Alopecia (hair thinning)', 'Tremor', 'Nausea/dyspepsia', 'Thrombocytopenia', 'Sedation', 'Hyperammonemia / PCOS-like endocrine features'],
+    blackBoxWarnings: [
+      '1. SEVERE TERATOGENICITY & NEURODEVELOPMENTAL RISK: Major congenital malformations (neural tube defects) and persistent childhood IQ reduction/autism spectrum risk. CONTRAINDICATED in females of childbearing potential without a strict Pregnancy Prevention Program (PPP).',
+      '2. Fatal hepatotoxicity (especially age <2 years or POLG mitochondrial disorders).',
+      '3. Life-threatening pancreatitis.'
+    ],
+    monitoringLabs: [
+      'Trough serum valproate, LFTs (AST/ALT), CBC (platelets), pregnancy test in females of reproductive potential, and serum ammonia if lethargy/confusion develops.',
+      'EMA/MHRA/TITCK Male Precautions: Male patients must use effective contraception during treatment and for AT LEAST 3 MONTHS after stopping valproate, and must NOT donate sperm for 3 months after cessation.'
+    ],
+    pregnancyLactation: 'HIGH TERATOGEN! Contraindicated in pregnancy for bipolar disorder and migraine. Per EMA/MHRA/TITCK safety measures, male patients also carry precautionary paternal neurodevelopmental warnings requiring effective contraception during treatment and >=3 months post-cessation + 3-month sperm-donation ban. CRITICAL WARNING: Patients must NEVER stop valproate abruptly without consulting a specialist!',
+    clinicalPearls: [
+      'Co-prescribing with lamotrigine halves lamotrigine clearance—always use the strict reduced-dose valproate-lamotrigine starter schedule to prevent SJS/TEN.',
+      'Valproate-induced hyperammonemic encephalopathy (lethargy, confusion, ataxia) can occur despite completely normal transaminases.',
+      'Counsel both female and male patients never to discontinue valproate abruptly without specialist oversight due to status epilepticus or manic relapse risk.'
+    ],
+    regulatoryNotes: 'EMA, MHRA, and TITCK enforce PPP, two-specialist sign-off (<55 years), and >=3-month male contraception + sperm donation restrictions.',
+    references: ['FDA DailyMed: Depakote', 'EMA / MHRA / TITCK Valproate Safety Updates (2023–2024)', 'NIH LactMed: Valproic Acid']
+  },
+  prazosin: {
+    indications: [
+      'Hypertension (FDA-approved)',
+      'PTSD-Associated Nightmares (VA/DoD 2023: conditional "Weak For" recommendation SOLELY for nightmares; "Suggests Against" for global PTSD symptoms — off-label)'
+    ],
+    startingDose: '1 mg AT BEDTIME ONLY (take while at bedside and lie down immediately to prevent First-Dose Syncope!)',
+    targetDose: '2–10 mg/day (evening/divided for nightmares; higher doses studied in male combat veterans)',
+    maxDose: '15–20 mg/day',
+    halfLife: '2–3 hours',
+    metabolismEnzymes: ['Extensive hepatic metabolism'],
+    commonSideEffects: ['FIRST-DOSE ORTHOSTATIC HYPOTENSION & SYNCOPE', 'Dizziness, palpitations', 'Nasal congestion', 'Rare priapism'],
+    monitoringLabs: ['Orthostatic blood pressure (supine/standing) with every dose escalation; avoid additive hypotension with PDE-5 inhibitors'],
+    pregnancyLactation: 'Insufficient safety data for nightmare use during pregnancy or lactation.',
+    clinicalPearls: [
+      'Critical VA/DoD 2023 PTSD CPG distinction: Prazosin receives a conditional "Weak For" recommendation ONLY for PTSD-associated trauma nightmares, whereas VA/DoD 2023 "Suggests Against" prazosin (monotherapy or augmentation) for global/overall PTSD symptoms following mixed large-trial findings (Raskind et al., NEJM 2018 VA PACT trial).',
+      'Prioritize trauma-focused psychotherapy (PE, CPT, EMDR) and Imagery Rehearsal Therapy (IRT) for chronic nightmares.'
+    ],
+    regulatoryNotes: 'Off-label worldwide for PTSD-related nightmares; not recommended for global PTSD symptom severity.',
+    offLabelNotes: ['PTSD-associated nightmares only (VA/DoD 2023 "Weak For" nightmares vs "Suggests Against" global PTSD symptoms)'],
+    references: ['VA/DoD Clinical Practice Guideline for PTSD (2023)', 'Raskind MA et al. NEJM (2018)', 'AASM Nightmare Disorder Position Paper', 'FDA DailyMed: Minipress']
+  },
+  ...CURATED_EN_MEDICATIONS_EXPANSION
+};
+
 export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medication {
   if (lang !== 'en') return med;
 
   const genericEn = ENGLISH_GENERIC_MED_NAMES[med.id] || med.genericName;
   const classEn = ENGLISH_DRUG_CLASS[med.drugClass] || med.drugClass;
   const profile = getDrugClassProfileEn(classEn, genericEn);
+  const curated = CURATED_EN_MEDICATIONS[med.id];
 
   const safeText = (trStr: string, fallback: string) => {
     const normalized = normalizeClinicalUnitsToEn(trStr);
@@ -1194,25 +1578,27 @@ export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medi
     ...med,
     genericName: genericEn,
     drugClass: med.drugClass,
-    indications: profile.indications,
-    startingDose: safeText(med.startingDose, 'RANGE:Individualized per official SmPC / FDA label'),
-    targetDose: safeText(med.targetDose, 'RANGE:Titrate to clinical response & tolerability'),
-    maxDose: safeText(med.maxDose, 'RANGE:Per FDA / EMA maximum label ceiling'),
-    halfLife: safeText(med.halfLife, 'RANGE:See official pharmacokinetic label'),
-    metabolismEnzymes: med.metabolismEnzymes.map((e) => {
-      const cleaned = e
-        .replace(/Substratı?/gi, 'Substrate')
-        .replace(/İnhibitörü?/gi, 'Inhibitor')
-        .replace(/İndükleyici(si)?/gi, 'Inducer')
-        .replace(/Renal atılım/gi, 'Renal excretion')
-        .replace(/Glukuronidasyon/gi, 'Glucuronidation')
-        .replace(/Güçlü/gi, 'Strong')
-        .replace(/Orta/gi, 'Moderate')
-        .replace(/Zayıf/gi, 'Weak')
-        .replace(/Ana/gi, 'Primary')
-        .replace(/Minimal/gi, 'Minimal');
-      return /[çğıöşüÇĞİÖŞÜ]/.test(cleaned) ? 'Hepatic CYP450 / Renal clearance (verify interaction matrix)' : cleaned;
-    }),
+    indications: curated?.indications || profile.indications,
+    startingDose: curated?.startingDose || safeText(med.startingDose, 'RANGE:Individualized per official SmPC / FDA label'),
+    targetDose: curated?.targetDose || safeText(med.targetDose, 'RANGE:Titrate to clinical response & tolerability'),
+    maxDose: curated?.maxDose || safeText(med.maxDose, 'RANGE:Per FDA / EMA maximum label ceiling'),
+    halfLife: curated?.halfLife || safeText(med.halfLife, 'RANGE:See official pharmacokinetic label'),
+    metabolismEnzymes:
+      curated?.metabolismEnzymes ||
+      med.metabolismEnzymes.map((e) => {
+        const cleaned = e
+          .replace(/Substratı?/gi, 'Substrate')
+          .replace(/İnhibitörü?/gi, 'Inhibitor')
+          .replace(/İndükleyici(si)?/gi, 'Inducer')
+          .replace(/Renal atılım/gi, 'Renal excretion')
+          .replace(/Glukuronidasyon/gi, 'Glucuronidation')
+          .replace(/Güçlü/gi, 'Strong')
+          .replace(/Orta/gi, 'Moderate')
+          .replace(/Zayıf/gi, 'Weak')
+          .replace(/Ana/gi, 'Primary')
+          .replace(/Minimal/gi, 'Minimal');
+        return /[çğıöşüÇĞİÖŞÜ]/.test(cleaned) ? 'Hepatic CYP450 / Renal clearance (verify interaction matrix)' : cleaned;
+      }),
     receptorProfile: med.receptorProfile.map((r) => ({
       target: r.target
         .replace(/Taşıyıcısı/gi, 'Transporter')
@@ -1221,21 +1607,32 @@ export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medi
       affinity: r.affinity,
       clinicalEffect: `Pharmacodynamic action at ${r.target.split('(')[0].trim()} (${AFFINITY_EN_MAP[r.affinity] || r.affinity} affinity) — contributes to therapeutic efficacy and/or side-effect profile.`
     })),
-    commonSideEffects: profile.sideEffects,
-    blackBoxWarnings: profile.warnings,
-    monitoringLabs: profile.labs,
-    pregnancyLactation: profile.pregnancy,
-    clinicalPearls: profile.pearls,
-    formulationsTR: med.formulationsTR
+    commonSideEffects: curated?.commonSideEffects || profile.sideEffects,
+    blackBoxWarnings: curated?.blackBoxWarnings || profile.warnings,
+    monitoringLabs: curated?.monitoringLabs || profile.labs,
+    pregnancyLactation: curated?.pregnancyLactation || profile.pregnancy,
+    clinicalPearls: curated?.clinicalPearls || profile.pearls,
+    formulationsTR: curated?.formulationsTR
+      ? curated.formulationsTR
+      : med.formulationsTR
       ? 'Available in standard oral and/or specialized formulations; verify local brand names, strengths, and official SmPC / FDA package inserts before prescribing.'
       : undefined,
-    regulatoryNotes: med.regulatoryNotes
+    regulatoryNotes: curated?.regulatoryNotes
+      ? curated.regulatoryNotes
+      : med.regulatoryNotes
       ? 'Approved indications, pediatric age thresholds, and dosing ceilings may differ across FDA, EMA, NICE, and local regulatory agencies; confirm local labeling.'
       : undefined,
-    offLabelNotes: med.offLabelNotes && med.offLabelNotes.length > 0
+    regionalApprovals: curated?.regionalApprovals
+      ? curated.regionalApprovals
+      : med.regionalApprovals
+      ? 'Regulatory approval scope varies across FDA, EMA, MHRA, and national formularies; consult current local prescribing information.'
+      : undefined,
+    offLabelNotes: curated?.offLabelNotes
+      ? curated.offLabelNotes
+      : med.offLabelNotes && med.offLabelNotes.length > 0
       ? ['Certain clinical uses discussed in international guidelines may be off-label depending on jurisdiction and require documented informed consent.']
       : undefined,
-    references: [
+    references: curated?.references || [
       'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.).',
       'Stahl SM. Stahl’s Essential Psychopharmacology & Prescriber’s Guide.',
       'U.S. FDA Prescribing Information & European Medicines Agency (EMA) SmPC.'

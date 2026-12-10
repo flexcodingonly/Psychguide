@@ -24,9 +24,18 @@ export const MedicalBrandLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; showText?: 
   const { isEn } = useLanguage();
   const textSize =
     size === 'sm' ? 'text-lg sm:text-[19px]' : size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl';
+  const markSize =
+    size === 'sm' ? 'w-7 h-7 rounded-md' : size === 'lg' ? 'w-11 h-11 rounded-xl' : 'w-9 h-9 rounded-lg';
 
   return (
-    <div className="flex items-center gap-2 select-none cursor-pointer">
+    <div className="flex items-center gap-2.5 select-none cursor-pointer">
+      <img
+        src="/trpsych-mark.png"
+        alt="TRPsych Labs"
+        width={44}
+        height={44}
+        className={`${markSize} object-cover bg-black border border-[#1B2A41]/25 shrink-0`}
+      />
       {showText && (
         <span className={`font-serif font-semibold tracking-tight text-[#0F1C2E] ${textSize} whitespace-nowrap`}>
           {isEn ? 'PSYCHIATRY' : 'PSİKİYATRİ'}

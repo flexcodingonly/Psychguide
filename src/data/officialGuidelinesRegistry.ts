@@ -9,7 +9,10 @@ export interface OfficialDiseaseGuideline {
     | 'Obsesif Kompulsif Bozukluklar'
     | 'Travma & Stres (PTSD)'
     | 'Disosiyatif Bozukluklar'
-    | 'Madde & Alkol Kullanım Bozuklukları';
+    | 'Madde & Alkol Kullanım Bozuklukları'
+    | 'Uyku & Huzursuz Bacak'
+    | 'Kadın Ruh Sağlığı & PMDB'
+    | 'Acil Psikiyatri & Özkıyım';
   subCategory?: string;
   guidelineName: string;
   organizationAcronym: string;
@@ -56,7 +59,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2010',
+    year: '2010 (Tarihsel Arşiv)',
     hasPdf: true,
     pdfLabel: 'APA Guideline PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -64,7 +67,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'Antidepresan monoterapisi (SSRI/SNRI/Bupropion/Mirtazapin) veya hafif-orta vakalarda tek başına kanıta dayalı psikoterapi (BDT, IPT).',
     scopeAndRecommendations: 'Akut faz (remisyona kadar 6-12 hafta), sürdürüm fazı (nüksü önlemek için en az 4-9 ay) ve idame fazı (kronik veya rekürran vakalarda yıllarca) olarak 3 evreli yönetim.',
-    keyNotes: 'İntihar riski değerlendirmesi ve güvenlik planı zorunludur. Elektrokonvülsif Terapi (EKT) ağır psikotik depresyonda ve acil intihar riskinde en hızlı 1. basamak yanıttır.'
+    keyNotes: 'TARİHSEL NOT: 2010 tarihli bu kılavuz günümüz klinik algoritmalarında CANMAT 2023/2024 ve NICE NG222 (2022) ile güncellenmiştir; tarihsel referans olarak korunur.'
   },
   {
     id: 'dep-nice-2022',
@@ -190,7 +193,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2002 (Watch 2005)',
+    year: '2002 (Watch 2005 — Tarihsel Arşiv)',
     hasPdf: true,
     pdfLabel: 'APA Bipolar Guideline & Watch PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -198,7 +201,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines',
     firstLineTherapy: 'Duygudurum dengeleyiciler (Lityum, Valproat) ve atipik antipsikotikler.',
     scopeAndRecommendations: 'Hastalık evrelerine göre farmakoterapi, psikososyal müdahaleler (sosyal ritim terapisi), intihar risk yönetimi ve EKT endikasyonları.',
-    keyNotes: 'Tedaviye uyumun izlenmesi, terapötik serum lityum/valproat düzey takibi ve tiroid/renal fonksiyon izlemi esastır.'
+    keyNotes: 'TARİHSEL NOT: 2002/2005 tarihli eski baskı güncel pratikte CANMAT/ISBD 2018 ve NICE CG185 (2020–2025 valproat kısıtlamaları) tarafından aşılmıştır; temel tarihsel çerçeve olarak listelenir.'
   },
   {
     id: 'bip-nice-2014',
@@ -432,7 +435,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2009',
+    year: '2009 (Tarihsel Arşiv)',
     hasPdf: true,
     pdfLabel: 'APA Panic Disorder Guideline PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -440,7 +443,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'SSRI, SNRI veya Panik Odaklı Bilişsel Davranışçı Terapi (CBT).',
     scopeAndRecommendations: 'Agorafobili veya agorafobisiz panik bozuklukta akut semptom kontrolü ve beklenti kaygısının (anticipatory anxiety) giderilmesi.',
-    keyNotes: 'İlaca başlarken "ilk doz anksiyetesi" riskine karşı başlangıç dozu depresyon dozunun yarısı kadar tutulmalı (örn. Sertralin 25 mg), kademeli artırılmalıdır.'
+    keyNotes: 'TARİHSEL NOT: 2009 baskısı günümüzde NICE CG113 (2019), RANZCP 2018 ve Kanada kılavuzları ile güncellenmiştir. "İlk doz anksiyetesi"ne karşı yarım başlangıç dozu ilkesi geçerlidir.'
   },
   {
     id: 'anx-nice-social-2013',
@@ -526,7 +529,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2007 (Watch 2013)',
+    year: '2007 (Watch 2013 — Tarihsel Arşiv)',
     hasPdf: true,
     pdfLabel: 'APA OCD Guideline & Watch PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -534,7 +537,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'Bilişsel Davranışçı Terapi (ERP) ve/veya SSRI monoterapisi.',
     scopeAndRecommendations: 'Tedavi süresi, direnç basamakları, nöroşirürjikal ve derin beyin stimülasyonu (DBS) son çare endikasyonları.',
-    keyNotes: 'Başarılı tedaviden sonra nüks oranı çok yüksek olduğundan idame tedavisi en az 1-2 yıl sürdürülmelidir.'
+    keyNotes: 'TARİHSEL NOT: Tarihsel APA baskısıdır; modern yaklaşımda yüksek doz SSRI + ERP, atipik antipsikotik augmentasyonu ve rTMS güncellemeleri (CANMAT/Kanada & NICE CG31) esas alınır.'
   },
   {
     id: 'tricho-apa-2016',
@@ -602,7 +605,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     organizationAcronym: 'APA',
     location: 'USA',
     locationFlag: '🇺🇸',
-    year: '2004 (Watch 2009)',
+    year: '2004 (Watch 2009 — Aşılmış Eski Baskı)',
     hasPdf: true,
     pdfLabel: 'APA PTSD Guideline & Watch PDF',
     pdfUrl: 'https://psychiatryonline.org/guidelines',
@@ -610,7 +613,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'SSRI (Sertralin ve Paroksetin FDA onaylı) ve BDT maruz bırakma protokolleri.',
     scopeAndRecommendations: 'Yeniden yaşantılama, kaçınma ve aşırı uyarılmışlık küme semptomlarının farmakoterapi ve psikoterapi ile tedavisi.',
-    keyNotes: 'Tedavi süresi en az 12 ay olmalı; kronik TSSB olgularında tedavi sonlandırma çok yavaş yapılmalıdır.'
+    keyNotes: 'TARİHSEL NOT: 2004/2009 baskısı VA/DoD 2023 ve NICE NG116 tarafından aşılmıştır; güncel klinik kararlarda travma odaklı psikoterapi önceliği ve prazosin ayrımı için VA/DoD 2023 esas alınmalıdır.'
   },
   {
     id: 'ptsd-va-dod-2023',
@@ -781,5 +784,95 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     firstLineTherapy: 'Opioid Agonist Tedavisi (OAT): Buprenorfin/Nalokson (Suboxone) ilk tercih, Metadon ve Yavaş Salınımlı Oral Morfin (SROM).',
     scopeAndRecommendations: 'Zarar azaltma (harm reduction), aşırı doz (overdose) önleme için toplumsal Nalokson kitleri temini, Fentanil dönemi güvenli indüksiyon protokolleri.',
     keyNotes: 'Opioid bağımlılığında tek başına "kuru detoks" nüks ve ölümcül aşırı doz riskini belirgin artırır; uzun dönem OAT idamesi birinci basamak kanıta dayalı yaklaşımdır.'
+  },
+  {
+    id: 'rls-aasm-2025',
+    category: 'Uyku & Huzursuz Bacak',
+    subCategory: 'Huzursuz Bacak Sendromu (RLS / WED)',
+    guidelineName: 'AASM Clinical Practice Guideline: Treatment of Restless Legs Syndrome and Periodic Limb Movement Disorder in Adults and Children',
+    organizationAcronym: 'AASM',
+    location: 'USA / International',
+    locationFlag: '🇺🇸 🌐',
+    year: '2025 (JCSM Jan 2025)',
+    hasPdf: true,
+    pdfLabel: 'AASM RLS Guideline (DOI: 10.5664/jcsm.11390)',
+    pdfUrl: 'https://doi.org/10.5664/jcsm.11390',
+    websiteUrl: 'https://aasm.org/clinical-resources/practice-standards/practice-guidelines/',
+    websiteLabel: 'American Academy of Sleep Medicine',
+    firstLineTherapy: 'Alfa-2-delta ligandları (gabapentin, gabapentin enakarbil, pregabalin — güçlü öneri, orta kesinlik) + demir replasmanı.',
+    scopeAndRecommendations: 'Tüm HBS hastalarında anemi olsun olmasın sabah açlık serum ferritin ve transferrin satürasyonu (TSAT) ölçülür: ferritin ≤75 ng/mL veya TSAT <%20 ise oral/IV demir; ferritin 75–100 ng/mL ise YALNIZCA IV demir (ferrik karboksimaltoz) önerilir.',
+    keyNotes: 'Pramipeksol, ropinirol ve rotigotin gibi standart dopamin agonistleri yüksek augmentasyon riski nedeniyle standart ilk basamaktan çıkarılmıştır ("conditional against standard use").'
+  },
+  {
+    id: 'pmdd-acog-2023',
+    category: 'Kadın Ruh Sağlığı & PMDB',
+    subCategory: 'Premenstrüel Disforik Bozukluk (PMDB / PMDD)',
+    guidelineName: 'ACOG Clinical Practice Guideline No. 7: Management of Premenstrual Disorders',
+    organizationAcronym: 'ACOG',
+    location: 'USA',
+    locationFlag: '🇺🇸',
+    year: '2023 (Obstet Gynecol Dec 2023)',
+    hasPdf: true,
+    pdfLabel: 'ACOG CPG No. 7 (DOI: 10.1097/AOG.0000000000005426)',
+    pdfUrl: 'https://doi.org/10.1097/AOG.0000000000005426',
+    websiteUrl: 'https://www.acog.org/clinical',
+    websiteLabel: 'American College of Obstetricians & Gynecologists',
+    firstLineTherapy: 'Sürekli veya luteal faz (~14 gün premenstrüel) SSRI tedavisi (güçlü öneri, orta kesinlik) veya drospirenon/etinil estradiol kombine oral kontraseptifler + BDT.',
+    scopeAndRecommendations: 'Kesin tanı için en az 2 ardışık siklus prospektif günlük semptom takibi (DRSP) şarttır; depresyon ve premenstrüel alevlenmeden ayırır.',
+    keyNotes: 'PMDB\'de SSRI yanıtı major depresyondan çok daha hızlı (saatler-günler içinde allopregnanolon modülasyonuyla) ortaya çıktığından luteal faz dozlama etkilidir.'
+  },
+  {
+    id: 'cat-bap-2023',
+    category: 'Acil Psikiyatri & Özkıyım',
+    subCategory: 'Katatoni & Malign Katatoni',
+    guidelineName: 'Evidence-Based Consensus Guidelines for the Management of Catatonia (British Association for Psychopharmacology)',
+    organizationAcronym: 'BAP',
+    location: 'UK / International',
+    locationFlag: '🇬🇧 🌐',
+    year: '2023',
+    hasPdf: true,
+    pdfLabel: 'BAP Catatonia Consensus (2023)',
+    pdfUrl: 'https://www.bap.org.uk/guidelines',
+    websiteUrl: 'https://www.bap.org.uk/guidelines',
+    websiteLabel: 'British Association for Psychopharmacology',
+    firstLineTherapy: 'Yüksek doz Lorazepam (veya diazepam/zolpidem) ve lorazepam yanıtı yetersizliğinde veya malign katatonide erken Elektrokonvülsif Terapi (EKT).',
+    scopeAndRecommendations: 'Bush-Francis Katatoni Ölçeği taraması, D2 antagonistlerinden (özellikle malign katatoni/NMS şüphesinde) kaçınma ve anti-NMDAR ensefaliti gibi organik nedenlerin dışlanması.',
+    keyNotes: 'Lorazepam testine yanıt alınamaması katatoni tanısını veya altta yatan otoimmün/nörolojik etiyolojiyi DIŞLAMAZ.'
+  },
+  {
+    id: 'selfharm-nice-ng225-2022',
+    category: 'Acil Psikiyatri & Özkıyım',
+    subCategory: 'Kendine Zarar Verme & Özkıyım Krizi',
+    guidelineName: 'NICE Guideline NG225: Self-harm: Assessment, Management and Preventing Recurrence',
+    organizationAcronym: 'NICE',
+    location: 'UK',
+    locationFlag: '🇬🇧',
+    year: '2022',
+    hasPdf: true,
+    pdfLabel: 'NICE NG225 Official Guidance',
+    pdfUrl: 'https://www.nice.org.uk/guidance/ng225',
+    websiteUrl: 'https://www.nice.org.uk/guidance/ng225',
+    websiteLabel: 'NICE Official NG225 Portal',
+    firstLineTherapy: 'Kapsamlı bireysel psikososyal değerlendirme, işbirlikçi güvenlik planlaması, öldürücü araç kısıtlaması ve yapılandırılmış psikolojik müdahaleler (BDT/DBT).',
+    scopeAndRecommendations: 'Acil servis, birinci basamak ve psikiyatri kliniklerinde özkıyım ve kendine zarar verme başvurularının yargılayıcı olmayan değerlendirmesi ve izlemi.',
+    keyNotes: 'KRİTİK İLKE: Sayısal risk tahmin araçları veya skorlama ölçekleri özkıyım tekrarı öngörmek, yatış ya da taburculuk kararı vermek için TEK BAŞINA KULLANILMAMALIDIR.'
+  },
+  {
+    id: 'bzd-asam-2025',
+    category: 'Madde & Alkol Kullanım Bozuklukları',
+    subCategory: 'Benzodiazepin Azaltma (Deprescribing)',
+    guidelineName: 'Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Benzodiazepine Risks Outweigh Benefits',
+    organizationAcronym: 'ASAM & Multi-Society',
+    location: 'USA / International',
+    locationFlag: '🇺🇸 🌐',
+    year: '2025',
+    hasPdf: true,
+    pdfLabel: 'ASAM BZD Tapering Guideline',
+    pdfUrl: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
+    websiteUrl: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
+    websiteLabel: 'ASAM Clinical Guidelines',
+    firstLineTherapy: 'Yarar-risk değerlendirmesi sonrası hasta işbirliği ile çok yavaş kademeli doz azaltımı (tipik olarak her 2-4 haftada mevcut dozun %5-%10\'u oranında).',
+    scopeAndRecommendations: 'Fiziksel bağımlı hastalarda ani kesimden kaçınma, uzun etkili BZD değişimi değerlendirmesi, opioid eşlik eden hastalar ve gebelik/yaşlı güvenliği.',
+    keyNotes: 'Hasta dirençli yoksunluk yaşarsa azaltım hızı duraklatılır veya yavaşlatılır; kesme hızı hastanın toleransına göre esnetilir.'
   }
 ];

@@ -344,8 +344,8 @@ function getCanonicalWebAppNode(lang: AppLanguage) {
     inLanguage: ['tr-TR', 'en-US'],
     description:
       lang === 'en'
-        ? '76 psychiatric disorder guides, 99 psychotropic monographs, QTc/CrCl/CYP450 calculators, 7 validated interactive clinical scales, and 10 interactive 3D neurobiology laboratories.'
-        : '76 psikiyatrik tanı rehberi, 99 psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları, 7 valide edilmiş interaktif klinik ölçek ve 10 interaktif 3D nörobiyoloji laboratuvarı.',
+        ? `${DISORDERS_DATA.length} psychiatric disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, QTc/CrCl/CYP450 calculators, 7 validated interactive clinical scales, and 10 interactive 3D neurobiology laboratories.`
+        : `${DISORDERS_DATA.length} psikiyatrik tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları, 7 valide edilmiş interaktif klinik ölçek ve 10 interaktif 3D nörobiyoloji laboratuvarı.`,
     author: { '@id': `${PRODUCTION_DOMAIN}/#author` },
     publisher: { '@id': `${PRODUCTION_DOMAIN}/#organization` },
     offers: {
@@ -436,6 +436,12 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     if (route.targetId) {
       crumbs.push({ name: pageLabel, url: canonicalUrl });
     }
+    return crumbs;
+  }
+
+  if (route.portal === 'research') {
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('research', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Research Hub' : 'Araştırmalar', url: base });
     return crumbs;
   }
 
@@ -581,6 +587,10 @@ export function getRoutePath(
 
   if (portal === 'resources') {
     return isEn ? '/en/resources' : '/kaynaklar';
+  }
+
+  if (portal === 'research') {
+    return isEn ? '/en/research' : '/arastirmalar';
   }
 
   if (portal === 'experimental') {
@@ -734,6 +744,11 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   if (first === 'kaynaklar' || first === 'resources') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'resources', lang };
+  }
+
+  if (first === 'arastirmalar' || first === 'arastirma' || first === 'research') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'research', lang };
   }
 
   if (first === 'deneysel' || first === 'experimental') {
@@ -1000,7 +1015,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'resources') {
     return finalize(
       'Klinik Kaynaklar Merkezi | Ölçekler, İlaç Bilgileri & Kılavuzlar | TRPsikiyatri',
-      'Valide edilmiş psikiyatri ölçekleri, psikotrop ilaç monografları, uluslararası klinik kılavuzlar ve psikoterapi yaklaşımları tek merkezde.',
+      `Valide edilmiş psikiyatri ölçekleri, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, 25 klinik kılavuz ve psikoterapi yaklaşımları tek merkezde.`,
       'website',
       'Klinik Kaynaklar',
       [],
@@ -1012,6 +1027,24 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
       ],
       '2025-06-13'
+    );
+  }
+
+  if (route.portal === 'research') {
+    return finalize(
+      'Araştırmalar & Bilimsel Yenilikler Merkezi | Psikiyatri Literatürü | TRPsikiyatri',
+      'Ksanomelin-trospiyum (EMERGENT), zuranolon (SKYLARK), ELEKT-D ketamin vs EKT, GLP-1 AKB çalışması, CPIC farmakogenomik ve STAR*D/CATIE/BALANCE klasik çalışmaları.',
+      'website',
+      'Araştırmalar & Bilimsel Yenilikler',
+      [],
+      undefined,
+      [
+        'Kaul I, et al. EMERGENT-2 KarXT Phase 3 RCT. Lancet 2024; PMID: 38104575',
+        'Anand A, et al. ELEKT-D Ketamine vs ECT. N Engl J Med 2023; DOI: 10.1056/NEJMoa2302399',
+        'Hendershot CS, et al. Semaglutide in Alcohol Use Disorder. JAMA Psychiatry 2025; PMID: 39937469',
+        'Bousman CA, et al. CPIC Guideline for CYP2D6/CYP2C19 & SSRIs. Clin Pharmacol Ther 2023; PMID: 37032427'
+      ],
+      '2025-02-12'
     );
   }
 
@@ -1440,7 +1473,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (!route.section) {
     return finalize(
       'Profesyoneller İçin Klinik Destek Merkezi | TRPsikiyatri',
-      'Hekimler ve ruh sağlığı profesyonelleri için 76 DSM-5-TR/ICD-11 tanı rehberi, 99 psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları ve valide klinik ölçekler.',
+      `Hekimler ve ruh sağlığı profesyonelleri için ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları ve valide klinik ölçekler.`,
       'website',
       'Klinik Portal'
     );
@@ -1656,7 +1689,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'resources') {
     return finalize(
       'Clinical Resources Center | Scales, Medications & Guidelines | TRPsikiyatri',
-      'Validated diagnostic scales, 99 psychotropic medication monographs, international clinical guidelines, and psychotherapy modalities.',
+      `Validated diagnostic scales, ${MEDICATIONS_DATA.length} psychotropic medication monographs, 25 international clinical guidelines, and psychotherapy modalities.`,
       'website',
       'Clinical Resources',
       [],
@@ -1668,6 +1701,24 @@ function getEnglishSeoMetadata(
         'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
       ],
       '2025-06-13'
+    );
+  }
+
+  if (route.portal === 'research') {
+    return finalize(
+      'Research & Scientific Innovation Hub | Psychiatry Trials & Appraisal | TRPsikiyatri',
+      'Critical appraisal of EMERGENT KarXT, SKYLARK zuranolone, ELEKT-D ketamine vs ECT, Hendershot semaglutide AUD RCT, CPIC pharmacogenomics, and STAR*D/CATIE/BALANCE.',
+      'website',
+      'Research Hub',
+      [],
+      undefined,
+      [
+        'Kaul I, et al. EMERGENT-2 KarXT Phase 3 RCT. Lancet 2024; PMID: 38104575',
+        'Anand A, et al. ELEKT-D Ketamine vs ECT. N Engl J Med 2023; DOI: 10.1056/NEJMoa2302399',
+        'Hendershot CS, et al. Semaglutide in Alcohol Use Disorder. JAMA Psychiatry 2025; PMID: 39937469',
+        'Bousman CA, et al. CPIC Guideline for CYP2D6/CYP2C19 & SSRIs. Clin Pharmacol Ther 2023; PMID: 37032427'
+      ],
+      '2025-02-12'
     );
   }
 
@@ -1925,7 +1976,7 @@ function getEnglishSeoMetadata(
   if (!route.section) {
     return finalize(
       'Clinical Psychiatry Decision Support Portal | TRPsikiyatri',
-      'Evidence-based clinical calculators, 76 DSM-5-TR/ICD-11 disorder guides, 99 psychotropic monographs, and validated psychiatric rating scales.',
+      `Evidence-based clinical calculators, ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, and validated psychiatric rating scales.`,
       'website',
       'Clinical Portal'
     );

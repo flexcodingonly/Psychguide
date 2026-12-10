@@ -30,16 +30,26 @@ const EN_DISORDER_CATEGORIES: Record<string, string> = {
   'Psikotik Bozukluklar': 'Psychotic Spectrum',
   'Anksiyete Bozuklukları': 'Anxiety Disorders',
   'OKB ve İlişkili Bozukluklar': 'OCD & Related',
+  'Obsesif-Kompulsif ve İlişkili Bozukluklar': 'OCD & Related',
   'Travma ve Stresör İlişkili': 'Trauma & Stressor',
+  'Travma ve Stresörle İlişkili Bozukluklar': 'Trauma & Stressor',
+  'Anksiyete & Travma': 'Anxiety & Trauma',
   'Dissosiyatif Bozukluklar': 'Dissociative Disorders',
   'Kişilik Bozuklukları': 'Personality Disorders',
+  'Kişilik Bozuklukları (Küme B)': 'Personality Disorders (Cluster B)',
+  'Dürtü Kontrol ve Davranım Bozuklukları': 'Impulse-Control & Conduct',
   'Beslenme ve Yeme Bozuklukları': 'Feeding & Eating Disorders',
+  'Yeme Bozuklukları': 'Feeding & Eating Disorders',
   'Bedensel Belirti Bozuklukları': 'Somatic Symptom',
+  'Somatoform & İlişkili': 'Somatic Symptom & Related',
   'Madde Kullanım ve Bağımlılık': 'Substance Use & Addictions',
+  'Bağımlılık & Toksikoloji': 'Addiction & Toxicology',
   'Nörobilişsel Bozukluklar': 'Neurocognitive Disorders',
   'Nörogelişimsel Bozukluklar': 'Neurodevelopmental',
   'Uyku-Uyanıklık Bozuklukları': 'Sleep-Wake Disorders',
-  'Özel Klinik Sendromlar': 'Special Clinical Syndromes'
+  'Cinsel Sağlık ve Perinatal Psikiyatri': 'Sexual Health & Perinatal',
+  'Özel Klinik Sendromlar': 'Special Clinical Syndromes',
+  'Özel Klinik Tablolar / Sendromlar': 'Special Clinical Syndromes'
 };
 
 interface DisordersViewProps {

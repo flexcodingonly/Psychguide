@@ -10,6 +10,7 @@ export const UI_STRINGS = {
       everyone: 'Herkes İçin Psikiyatri',
       clinical: 'Hekimler İçin',
       resources: 'Kaynaklar',
+      research: 'Araştırmalar',
       experimental: 'Deneysel (Experimental)',
       about: 'Hakkında',
       contact: 'İletişim',
@@ -81,6 +82,7 @@ export const UI_STRINGS = {
       everyone: 'Herkes İçin Psikiyatri',
       clinical: 'Hekimler İçin Portal',
       resources: 'Kaynaklar',
+      research: 'Araştırmalar',
       experimental: 'Deneysel (Experimental)',
       about: 'Hakkında',
       contact: 'İletişim',
@@ -139,6 +141,7 @@ export const UI_STRINGS = {
       everyone: 'Psychiatry for Everyone',
       clinical: 'For Clinicians',
       resources: 'Resources',
+      research: 'Research',
       experimental: 'Experimental (3D Lab)',
       about: 'About',
       contact: 'Contact',
@@ -210,6 +213,7 @@ export const UI_STRINGS = {
       everyone: 'Psychiatry for Everyone',
       clinical: 'Clinical Portal',
       resources: 'Resources',
+      research: 'Research Hub',
       experimental: 'Experimental (3D Lab)',
       about: 'About',
       contact: 'Contact',
@@ -241,7 +245,7 @@ export const UI_STRINGS = {
       treatments: {
         short: 'Medications & Care',
         title: 'Treatments & Psychotropic Monographs',
-        subtitle: '99 psychotropic drug profiles, dosing, psychotherapy, ECT/rTMS, and side-effect management.'
+        subtitle: '159 psychotropic drug profiles, dosing, psychotherapy, ECT/rTMS, and side-effect management.'
       },
       emergency: {
         short: 'Emergency Care',

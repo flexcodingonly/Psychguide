@@ -335,15 +335,16 @@ export const NEUROCOG_NEURODEV_SLEEP_SYNDROMES: Disorder[] = [
       { condition: 'Periferik Nöropati', distinguishingFeatures: 'Hareket etmekle tamamen geçmez ve duyu muayenesi/EMG anormalliği gösterir.' }
     ],
     firstLineTreatments: [
-      { category: 'Biyolojik / Diğer', recommendation: 'İlk adım FERRİTİN ve transferrin satürasyonu kontrolüdür! Ferritin ≤75 ng/mL (bazı kılavuzlarda <100 ng/mL) ise oral veya IV demir replasmanı temel tedavidir. Kafein, alkol ve TETİKLEYİCİ İLAÇLAR (antihistaminikler, mirtazapin, antidepresanlar, dopamin blokörleri) gözden geçirilir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AASM RLS Guideline Update 2024)' },
-      { category: 'Farmakoterapi', recommendation: 'Güncel AASM 2024 kılavuzu "augmentation" (belirti tersine şiddetlenmesi) riski nedeniyle artık alfa-2-delta ligandlarını (gabapentin, pregabalin — gabapentin enakarbil) dopamin agonistlerine (pramipeksol, ropinirol) tercih edilen 1. basamak ilaç olarak önermektedir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AASM 2024)' }
+      { category: 'Biyolojik / Diğer', recommendation: 'Anemi olmasa dahi klinik olarak anlamlı tüm HBS hastalarında sabah açlık SERUM FERRİTİN ve TRANSFERRİN SATÜRASYONU (TSAT) bakılmalıdır! Erişkinlerde AASM kılavuzuna göre Ferritin ≤75 ng/mL VEYA TSAT <%20 ise oral veya IV demir; Ferritin 75–100 ng/mL aralığında ise oral emilim yetersiz kaldığından YALNIZCA IV DEMİR (ör. ferrik karboksimaltoz) önerilir. Kafein, alkol ve tetikleyici ilaçlar (mirtazapin, antihistaminikler, SSRI/SNRI, dopamin blokörleri) kesilir.', levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (AASM RLS Guideline, Winkelman et al., JCSM Jan 2025)' },
+      { category: 'Farmakoterapi', recommendation: 'AASM 2024/2025 kılavuzu yüksek "augmentation" (belirti şiddetlenmesi ve öne kayması) riski nedeniyle artık dopamin agonistlerinin (pramipeksol, ropinirol, rotigotin) standart 1. sıra kullanımını önermemekte; bunun yerine alfa-2-delta ligandlarını (gabapentin, gabapentin enakarbil, pregabalin — güçlü öneri, orta düzey kanıt) birinci basamak farmakoterapi olarak önermektedir.', levelOfEvidence: 'Güçlü Öneri / Orta Kanıt Kesinliği (AASM 2024/2025)' }
     ],
     clinicalPearls: [
-      'Mirtazapin ve SSRI’lar (özellikle mirtazapin çok güçlü biçimde!) huzursuz bacak sendromunu sıkça tetikler veya alevlendirir; uykusuzluk şikayeti olan hastada mirtazapin sonrası bacak huzursuzluğu başlarsa bu yan etki akla gelmelidir.'
+      'Mirtazapin ve SSRI’lar (özellikle mirtazapin güçlü biçimde) HBS’yi tetikleyebilir veya alevlendirebilir; uykusuzluk nedeniyle başlanan mirtazapin sonrası akşam bacak huzursuzluğu başlarsa ilaç yan etkisi akla gelmelidir.',
+      'Ferritin 75–100 ng/mL aralığında oral demir bağırsak hepsidin engeli nedeniyle yeterince emilemez; bu pencerede IV demir tercih edilmelidir.'
     ],
-    dsm5TrNotes: '≥3/hafta ve ≥3 ay klinik eşik.',
+    dsm5TrNotes: '≥3 gece/hafta ve ≥3 ay klinik eşik.',
     icd11Notes: 'ICD-11 (7A80) uykuyla ilişkili hareket bozuklukları içindedir.',
-    references: ['Winkelman JW et al. AASM Clinical Practice Guideline for RLS (2024/2025)', 'IRLSSG Consensus Criteria']
+    references: ['Winkelman JW et al. Treatment of restless legs syndrome and periodic limb movement disorder: AASM Clinical Practice Guideline (J Clin Sleep Med, Jan 2025)', 'IRLSSG Consensus Criteria']
   },
   // ÖZEL KLİNİK TABLOLAR / SENDROMLAR (Bağımsız DSM tanısı olmayan, belirteç veya sendrom düzeyindeki tablolar)
   {

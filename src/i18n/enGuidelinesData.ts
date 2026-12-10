@@ -1,4 +1,7 @@
 import { ClinicalGuideline } from '../types';
+import { ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN } from './guidelinesEn/anxietyTraumaNeurodevGuidelinesEn';
+import { EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN } from './guidelinesEn/eatingSleepBpdSelfHarmGuidelinesEn';
+import { ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN } from './guidelinesEn/addictionEmergencyNeuropsychGuidelinesEn';
 
 export const GUIDELINE_CATEGORY_EN: Record<ClinicalGuideline['category'], string> = {
   'Duygudurum Bozuklukları': 'Mood Disorders',
@@ -7,7 +10,9 @@ export const GUIDELINE_CATEGORY_EN: Record<ClinicalGuideline['category'], string
   'Acil Psikiyatri & Kriz': 'Emergency Psychiatry & Crisis',
   'Bağımlılık & Toksikoloji': 'Addiction & Toxicology',
   'Nörogelişimsel': 'Neurodevelopmental',
-  'Özel Popülasyonlar': 'Special Populations'
+  'Özel Popülasyonlar': 'Special Populations',
+  'Yeme & Uyku Bozuklukları': 'Eating & Sleep Disorders',
+  'Kişilik & Öz-Zarar': 'Personality & Self-Harm'
 };
 
 export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
@@ -16,8 +21,11 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     title: 'Major Depressive Disorder Clinical Practice Guideline',
     shortTitle: 'MDD Guideline',
     category: 'Duygudurum Bozuklukları',
-    sourceReference: 'CANMAT 2023 Update (2024) / APA / NICE NG222 & PAT Consensus',
+    sourceReference: 'CANMAT 2023 Update (Lam et al., Can J Psychiatry 2024; DOI: 10.1177/07067437241245384) / NICE NG222 & PAT Consensus',
     lastUpdated: '2024 (CANMAT 2023 Update)',
+    evidenceCertainty: 'High (Level 1 Multiple RCTs & Meta-Analyses)',
+    recommendationStrength: 'Strong Recommendation (Psychotherapy / 2nd-Generation Antidepressants)',
+    regionalDifferences: 'NICE NG222 prioritizes non-pharmacological care first in less severe adult depression, whereas CANMAT 2023/2024 positions psychotherapy and second-generation antidepressants as co-equal first-line options in moderate-to-severe MDD; intranasal esketamine access/licensing varies across jurisdictions.',
     executiveSummary:
       'For moderate-to-severe major depressive disorder (MDD), first-line treatment consists of evidence-based psychotherapy (CBT/IPT) and/or second-generation antidepressant monotherapy (SSRI, SNRI, vortioxetine, or bupropion). For less severe depression, NICE recommends psychoeducation, active monitoring, and low-intensity psychotherapy before medication. If response is inadequate after 4–6 weeks at a therapeutic dose, optimize the dose, augment (atypical antipsychotic or lithium), or switch agents.',
     diagnosticWorkup: [
@@ -31,7 +39,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
       'Allow at least 4–6 weeks at a therapeutic target dose to evaluate antidepressant efficacy; confirm adherence before stopping prematurely.',
       'Early symptomatic improvement in the first 2–4 weeks predicts higher likelihood of full response; absence of any improvement warrants dose optimization or reassessment.',
       'After achieving remission in a first episode, continue treatment at the same therapeutic dose for at least 6–9 months to prevent relapse.',
-      'Long-term maintenance pharmacotherapy is recommended for patients with 3 or more episodes, chronic depression, or elevated suicide risk.'
+      'Antidepressant Discontinuation (Maudsley Deprescribing Guidelines 2024 / NICE NG222): Because SERT occupancy is hyperbolic, taper long-term antidepressants proportionally (10%–25% of current dose) down to small tail-end doses to minimize withdrawal and avoid misattributing discontinuation symptoms to relapse.'
     ],
     algorithmSteps: [
       {
@@ -184,8 +192,11 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     title: 'Bipolar Disorder Acute Mania & Maintenance Guideline',
     shortTitle: 'Bipolar Disorder Guideline',
     category: 'Duygudurum Bozuklukları',
-    sourceReference: 'CANMAT / ISBD Guidelines & Maudsley / APA Guideline',
+    sourceReference: 'CANMAT / ISBD 2018 Guidelines, NICE CG185 & EMA/MHRA/TITCK Valproate Precautions',
     lastUpdated: '2024 Update',
+    evidenceCertainty: 'High (Level 1 Acute Mania & Maintenance Evidence)',
+    recommendationStrength: 'Strong Recommendation (Lithium / Atypical Antipsychotic / Lamotrigine Maintenance)',
+    regionalDifferences: 'EMA, MHRA, and TITCK enforce two-specialist sign-off (<55 years), female PPP, and >=3-month male contraception + no sperm donation post-cessation; US FDA labeling primarily emphasizes fetal pregnancy risk.',
     executiveSummary:
       'In Bipolar I disorder, antidepressant monotherapy is contraindicated/not recommended due to manic switch and rapid-cycling risk; in Bipolar II depression, guidelines vary but require close clinical vigilance. First-line acute mania therapy includes lithium, valproate, or atypical antipsychotics. Lithium remains a cornerstone maintenance agent; observational studies strongly link lithium with reduced suicide risk, though RCT and meta-analytic estimates vary.',
     diagnosticWorkup: [
@@ -221,7 +232,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
             classType: 'Anticonvulsant Mood Stabilizer',
             dosageGuide: '20 mg/kg/day loading; Target serum level: 50–100 mcg/mL',
             clinicalNote:
-              'Favored in mixed episodes, dysphoric mania, rapid cycling, or comorbid head trauma/substance use. CONTRAINDICATED in females of childbearing potential without a Pregnancy Prevention Program (PPP) due to high teratogenic/neurodevelopmental risk; current regulatory precautions also apply to male patients.'
+              'Favored in mixed episodes, dysphoric mania, rapid cycling, or comorbid head trauma/substance use. CONTRAINDICATED in females of childbearing potential without a Pregnancy Prevention Program (PPP); males require effective contraception during therapy and >=3 months after stopping plus no sperm donation for 3 months. Patients must NEVER stop valproate abruptly without consulting a specialist.'
           },
           {
             name: 'Olanzapine / Risperidone / Quetiapine',
@@ -305,7 +316,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
       {
         population: 'Reproductive-Age Female and Male Patients',
         recommendation:
-          'Valproate is contraindicated in females of childbearing potential without a Pregnancy Prevention Program (PPP); updated EMA/MHRA/regulatory guidance also mandates precautions for males planning conception within 3 months. Lithium, lamotrigine, or selected antipsychotics are evaluated via individualized benefit–risk.'
+          'Valproate is contraindicated in females of childbearing potential without a Pregnancy Prevention Program (PPP); EMA/MHRA/TITCK guidance also requires effective contraception during treatment and >=3 months post-cessation plus no sperm donation for 3 months in males. Warn patients NEVER to stop valproate abruptly without consulting their specialist. Evaluate lithium, lamotrigine, or selected antipsychotics via individualized benefit–risk.'
       },
       {
         population: 'Renal Impairment',
@@ -323,8 +334,11 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     title: 'Schizophrenia & Psychosis Clinical Practice Guideline',
     shortTitle: 'Schizophrenia Guideline',
     category: 'Psikotik Bozukluklar',
-    sourceReference: 'APA Practice Guideline & Maudsley / Kaplan & Sadock',
-    lastUpdated: '2024 Update',
+    sourceReference: 'APA Schizophrenia Guideline (2020), NICE CG178 & Maudsley 14th Ed.',
+    lastUpdated: '2025 (Including FDA Clozapine REMS Removal)',
+    evidenceCertainty: 'High (Level 1 Antipsychotics / Level 1A Clozapine in TRS)',
+    recommendationStrength: 'Strong Recommendation (Low-Dose SGA in FEP / Clozapine in TRS)',
+    regionalDifferences: 'US FDA paused REMS enforcement on Feb 24, 2025 and eliminated the centralized REMS program on June 13, 2025 (US label: weekly 6 mo -> biweekly 6–12 mo -> monthly); EMA/MHRA/TITCK retain weekly weeks 1–18 -> biweekly weeks 18–52 -> monthly ANC schedules.',
     executiveSummary:
       'Primary goals in schizophrenia are symptom remission, relapse prevention, and functional preservation. Initiate a low-dose second-generation antipsychotic in first-episode psychosis (FEP). Proactively offer long-acting injectables (LAIs) when adherence is challenged, and initiate CLOZAPINE without delay after 2 failed adequate antipsychotic trials.',
     diagnosticWorkup: [
@@ -413,7 +427,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
             classType: 'Atypical Antipsychotic',
             dosageGuide: 'Start 12.5 mg; slowly titrate to 300–450 mg/day (target trough level typically ≥350 ng/mL)',
             clinicalNote:
-              'Requires ongoing ANC (Absolute Neutrophil Count) monitoring for agranulocytosis risk (while the US FDA removed the centralized REMS program on June 13, 2025, routine ANC monitoring, re-titration from 12.5 mg after ≥48-hour interruption, and local regulatory monitoring remain essential).'
+              'Requires ongoing ANC monitoring for agranulocytosis risk: although the US FDA paused REMS enforcement on Feb 24, 2025 and eliminated the centralized Clozapine REMS program on June 13, 2025, routine ANC monitoring (US label: weekly 6 mo -> biweekly 6–12 mo -> monthly; EMA/TR: weekly 18 wks -> biweekly wks 18–52 -> monthly) and re-titration from 12.5 mg after >=48h interruption remain essential.'
           }
         ],
         durationBeforeSwitch: 'At least 3–6 Months (clozapine response may continue to emerge up to 6 months)',
@@ -755,5 +769,8 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
       'Alcohol withdrawal seizures typically occur 12–48 hours after the last drink and are generalized tonic-clonic. Anticonvulsants like phenytoin are ineffective for prevention; benzodiazepines are the primary prophylactic therapy.',
       'Delirium Tremens (DT) typically begins at 48–96 hours with vivid visual/tactile hallucinations (e.g., insects/small animals—Lilliputian hallucinations), severe tachycardia, and hyperthermia.'
     ]
-  }
+  },
+  ...ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN,
+  ...EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN,
+  ...ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN
 ];

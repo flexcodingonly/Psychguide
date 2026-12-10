@@ -3,6 +3,10 @@ import { BENZO_ANXIOLYTIC_SLEEP_MEDS } from './medications/benzoAnxiolyticSleepM
 import { MOOD_ADHD_DEMENTIA_MEDS } from './medications/moodAdhdDementiaMeds';
 import { ADDICTION_SIDEEFFECT_SPECIAL_MEDS } from './medications/addictionSideEffectSpecialMeds';
 import { ANTIPSYCHOTIC_ANTIDEPRESSANT_LAI_MEDS } from './medications/antipsychoticAntidepressantLaiMeds';
+import { NEWER_AND_ATYPICAL_MEDS } from './medications/newerAndAtypicalAgents';
+import { LEGACY_TCA_MAOI_TYPICAL_MEDS } from './medications/legacyTcaMaoiTypicalMeds';
+import { SLEEP_ADHD_BZD_MEDS } from './medications/sleepAdhdBzdMeds';
+import { ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS } from './medications/adjunctiveEmergencyNeuropsychMeds';
 
 export const MEDICATIONS_DATA: Medication[] = [
   {
@@ -356,7 +360,7 @@ export const MEDICATIONS_DATA: Medication[] = [
       '6. Ciddi gastrointestinal hipomobilite (paralitik ileus, barsak obstrüksiyonu) riski.'
     ],
     monitoringLabs: [
-      'ANC Takibi: ABD FDA, 13 Haziran 2025 itibarıyla merkezi REMS dağıtım programını kaldırmıştır; ancak ağır nötropeni riski nedeniyle düzenli ANC (Mutlak Nötrofil Sayısı) izlemi ve klinisyen dikkati halen kritik ve zorunludur! Türkiye/AB uygulamasında genellikle ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir ve sonrasında aylık ANC izlemi (FDA etiketinde ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık); Benign Etnik Nötropeni (BEN/Duffy-null) için uyarlanmış eşikler dikkate alınır.',
+      'ANC Takibi: ABD FDA, 24 Şubat 2025\'te REMS katılım/dağıtım kilidi yaptırımını durdurmuş ve 13 Haziran 2025\'te merkezi Clozapine REMS programını resmen kaldırmıştır; buna karşın ciddi nötropeni kutu uyarısı ve düzenli ANC (Mutlak Nötrofil Sayısı) izlemi klinikte zorunlu kalmaya devam etmektedir! ABD etiketinde ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık; EMA/MHRA ve Türkiye KÜB uygulamasında ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir, 1 yıldan sonra aylık ANC izlemi (Benign Etnik Nötropeni / Duffy-null fenotipinde uyarlanmış eşikler) uygulanır.',
       '≥48 saat doz kesintisi olursa yeniden 12.5 mg başlangıç dozundan yavaş titrasyonla başlanmalıdır!',
       'İlk 4-6 haftada haftalık ateş, nabız, CRP ve troponin takibi; düzenli metabolik panel ve barsak alışkanlığı sorgulaması.'
     ],
@@ -366,9 +370,9 @@ export const MEDICATIONS_DATA: Medication[] = [
       'Ağır gastrointestinal hipomobilite (paralitik ileus) ölümcül olabilmektedir; erken dönemde proaktif barsak takibi ve gereğinde laksatif stratejisi hayati önem taşır. Sigarayı bırakma ve fluvoksamin/siprofloksasin düzeyleri tehlikeli şekilde yükseltir.'
     ],
     formulationsTR: 'Oral tablet formları mevcuttur; kesintisiz izlem için güncel TİTCK KÜB güvenlik takip kuralları uygulanmalıdır.',
-    regulatoryNotes: 'FDA 13 Haziran 2025\'te Clozapine REMS idari zorunluluğunu kaldırmıştır; ancak Türkiye/EMA yerel hematolojik izlem kuralları geçerliliğini koruyabilir ve klinik ANC takibi kesilmemelidir.',
+    regulatoryNotes: 'FDA 24 Şubat 2025\'te REMS yaptırımını durdurup 13 Haziran 2025\'te Clozapine REMS programını resmen sonlandırmıştır; ancak Türkiye (TİTCK) ve Avrupa (EMA/MHRA) yerel hematolojik izlem kuralları geçerliliğini korur ve düzenli ANC takibi tüm bölgelerde esastır.',
     offLabelNotes: ['Şiddetli dirençli tardif diskinezi veya Parkinson psikozunda (düşük doz) kullanımı birçok bölgede endikasyon dışıdır.'],
-    references: ['FDA Clozapine Safety & REMS Removal Update (June 13, 2025)', 'FDA DailyMed: Clozaril (Clozapine)', 'EMA SmPC: Leponex', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed: Clozapine']
+    references: ['FDA Clozapine Safety & REMS Removal Update (Feb 24 & June 13, 2025)', 'FDA DailyMed: Clozaril (Clozapine)', 'EMA SmPC: Leponex', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed: Clozapine']
   },
   {
     id: 'lithium',
@@ -424,14 +428,15 @@ export const MEDICATIONS_DATA: Medication[] = [
       '2. Fatal hepatotoksisite (özellikle <2 yaş ve mitokondriyal/POLG bozukluğu olanlarda).',
       '3. Hayatı tehdit eden pankreatit.'
     ],
-    monitoringLabs: ['Serum valproat trough düzeyi, KCFT (AST/ALT), Tam Kan Sayımı (trombosit), çocuk doğurma çağında gebelik testi; uyuklama/konfüzyonda serum amonyak; EMA/MHRA/TİTCK erkek üreme tedbirleri (çocuk sahibi olmayı planlayan erkeklerde prekonsepsiyonel alternatif değerlendirme ve 3 ay kontrasepsiyon uyarısı) gözetilmelidir.'],
-    pregnancyLactation: 'YÜKSEK TERATOJEN! Gebelikte bipolar/migren için KONTRENDİKEDİR; yalnızca alternatif tedavilerin yetersiz olduğu dirençli epilepside uzman kurul kararıyla tartışılır. EMA ve TİTCK erkek hastalarda da baba adayı açısından potansiyel nörogelişimsel risk ve 3 aylık kontrasepsiyon önlemlerini güncelledi. LactMed\'e göre süte düşük düzeyde geçse de maternal teratogenez ve bebekte nadir hepatotoksisite/trombositopeni nedeniyle yakın izlem gerekir.',
+    monitoringLabs: ['Serum valproat trough düzeyi, KCFT (AST/ALT), Tam Kan Sayımı (trombosit), çocuk doğurma çağında gebelik testi; uyuklama/konfüzyonda serum amonyak; EMA/MHRA/TİTCK erkek üreme tedbirleri uyarınca erkek hastalarda tedavi süresince ve ilaç kesildikten sonra EN AZ 3 AY etkili kontrasepsiyon + 3 ay sperm bağışı yapmama kuralı gözetilmelidir.'],
+    pregnancyLactation: 'YÜKSEK TERATOJEN! Gebelikte bipolar/migren için KONTRENDİKEDİR; yalnızca alternatif tedavilerin yetersiz olduğu dirençli epilepside uzman kurul kararıyla tartışılır. EMA/MHRA/TİTCK erkek hastalarda da baba adayı açısından potansiyel nörogelişimsel risk nedeniyle tedavi süresince ve kesildikten sonraki en az 3 ay etkili kontrasepsiyon + sperm bağışı yasağı öngörmüştür. KRİTİK UYARI: Hastalar hiçbir koşulda bir uzmana danışmadan valproatı ANİDEN KESMEMELİDİR! LactMed\'e göre süte düşük düzeyde geçse de maternal riskler nedeniyle yakın izlem gerekir.',
     clinicalPearls: [
       'Lamotrijin ile birlikte kullanıldığında lamotrijin metabolizmasını baskılayarak yarılanma ömrünü yaklaşık iki katına çıkarır; mutlaka lamotrijin valproat şemasıyla yarı/düşük dozda başlatılmalıdır.',
-      'Karaciğer enzimleri normalken dahi valproat ilişkili hiperamonyemik ensefalopati (letarji, konfüzyon, ataksi) gelişebilir.'
+      'Karaciğer enzimleri normalken dahi valproat ilişkili hiperamonyemik ensefalopati (letarji, konfüzyon, ataksi) gelişebilir.',
+      'Üreme güvenliği uyarılarına rağmen hastalar hekime/uzmana danışmadan ilacı ASLA aniden kesmemelidir (status epileptikus veya akut mani relaps riski).'
     ],
     formulationsTR: 'Enterik kaplı tablet, kronik salımlı (Chrono) ve oral solüsyon/IV formlarının güncel TR güçleri TİTCK KÜB üzerinden doğrulanmalıdır.',
-    regulatoryNotes: 'EMA, MHRA ve TİTCK valproat için sıkı Gebelik Önleme Programı (PPP) ve yeni erkek hasta/baba adayı üreme uyarıları uygulamaktadır; hastanın yazılı bilgilendirme/onam süreçleri resmi kurallara tabidir.',
+    regulatoryNotes: 'EMA, MHRA ve TİTCK valproat için sıkı Gebelik Önleme Programı (PPP), iki uzman imzalı risk onayı (<55 yaş) ve erkek hastalarda kesim sonrası 3 ay kontrasepsiyon + sperm bağışı yasağı uygulamaktadır; uzmana danışmadan ani kesim kesinlikle yapılmamalıdır.',
     references: ['FDA DailyMed: Depakote (Divalproex)', 'EMA / MHRA / TITCK Valproate Pregnancy Prevention & Male Precaution Updates (2023-2024)', 'NIH LactMed: Valproic Acid']
   },
   {
@@ -1312,5 +1317,9 @@ export const MEDICATIONS_DATA: Medication[] = [
   ...BENZO_ANXIOLYTIC_SLEEP_MEDS,
   ...MOOD_ADHD_DEMENTIA_MEDS,
   ...ADDICTION_SIDEEFFECT_SPECIAL_MEDS,
-  ...ANTIPSYCHOTIC_ANTIDEPRESSANT_LAI_MEDS
+  ...ANTIPSYCHOTIC_ANTIDEPRESSANT_LAI_MEDS,
+  ...NEWER_AND_ATYPICAL_MEDS,
+  ...LEGACY_TCA_MAOI_TYPICAL_MEDS,
+  ...SLEEP_ADHD_BZD_MEDS,
+  ...ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS
 ];

@@ -86,8 +86,8 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     year: 2024,
     category: 'Kılavuz',
     summary: 'Major depresif bozukluğun akut, sürdürüm ve tedaviye dirençli evrelerinde psikoterapi, farmakoterapi (SSRI/SNRI/Vortioksetin/Bupropion), augmentasyon (Aripiprazol, Brekspiprazol, Ketiapin, Lityum) ve nörostimülasyon (rTMS, EKT) basamaklarını günceller.',
-    doiOrLink: 'https://www.canmat.org/guidelines/',
-    relevance: 'Depresyonda güncel 1. ve 2. basamak farmakoterapi, güçlendirme ve direnç algoritmaları (not: 2016 önceki basım DOI: 10.1177/0706743716659418).'
+    doiOrLink: 'https://doi.org/10.1177/07067437241245384',
+    relevance: 'Depresyonda güncel 1. ve 2. basamak farmakoterapi, güçlendirme ve direnç algoritmaları (Can J Psychiatry 2024;69(9):641-687; önceki 2016 basımı DOI: 10.1177/0706743716659418).'
   },
   {
     id: 'canmat_isbd_bipolar',
@@ -146,14 +146,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
   },
   {
     id: 'fda_clozapine_2025',
-    title: 'FDA Drug Safety Information on Clozapine (Removal of Central Clozapine REMS Program)',
+    title: 'FDA Drug Safety Information on Clozapine (Feb 24 Enforcement Pause & June 13, 2025 REMS Removal)',
     authors: 'U.S. Food and Drug Administration (FDA)',
-    journalOrPublisher: 'FDA Center for Drug Evaluation and Research (June 13, 2025 Update)',
+    journalOrPublisher: 'FDA Center for Drug Evaluation and Research (February 24 & June 13, 2025 Updates)',
     year: 2025,
     category: 'Kılavuz',
-    summary: 'FDA 13 Haziran 2025 itibarıyla merkezi Klozapin REMS programını ve eczane/reçete doğrulama kilidini kaldırmış; ancak ciddi nötropeni/agranülositoz riski nedeniyle reçete öncesi ve tedavi süresince düzenli ANC (Mutlak Nötrofil Sayısı) takibinin klinik gerekliliğini sürdürmüştür.',
+    summary: 'FDA 24 Şubat 2025\'te Clozapine REMS yaptırımını durdurmuş ve 13 Haziran 2025 itibarıyla merkezi Clozapine REMS programını resmen kaldırmış; ancak ciddi nötropeni/agranülositoz kutu uyarısı ile düzenli ANC izleminin klinik gerekliliğini korumuştur.',
     doiOrLink: 'https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-clozapine',
-    relevance: 'Klozapin hematolojik izlem rejimi, kesinti sonrası re-titrasyon ve düzenleyici farklılıklar.'
+    relevance: 'Klozapin hematolojik izlem rejimi, kesinti sonrası re-titrasyon ve ABD vs EMA/TİTCK bölgesel farkları.'
   },
   {
     id: 'bap_catatonia_2023',
@@ -220,5 +220,60 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     summary: 'Bipolar I bozukluk idame tedavisinde Lityum monoterapisinin Valproat monoterapisinden relapsı önlemede üstün olduğunu ve kombinasyon tedavisinin daha da etkili olduğunu gösteren dönüm noktası RKÇ.',
     doiOrLink: 'https://doi.org/10.1016/S0140-6736(09)61828-6',
     relevance: 'Bipolar idame tedavisinde Lityumun yeri.'
+  },
+  {
+    id: 'aasm_rls_2025',
+    title: 'Treatment of Restless Legs Syndrome and Periodic Limb Movement Disorder in Adults and Children: An American Academy of Sleep Medicine Clinical Practice Guideline',
+    authors: 'Winkelman JW, Berkowski JA, DelRosso LM, et al.',
+    journalOrPublisher: 'Journal of Clinical Sleep Medicine, 21(1), 137-152',
+    year: 2025,
+    category: 'Kılavuz',
+    summary: 'Huzursuz Bacak Sendromunda (HBS) dopamin agonistlerini augmentasyon riski nedeniyle standart ilk basamaktan çıkarır; alfa-2-delta ligandlarını (gabapentin, enakarbil, pregabalin) güçlü ilk basamak önerir ve açlık serum ferritin (≤75 ng/mL veya TSAT <%20 oral/IV demir; 75-100 ng/mL YALNIZCA IV demir) kurallarını tanımlar.',
+    doiOrLink: 'https://doi.org/10.5664/jcsm.11390',
+    relevance: 'Huzursuz Bacak Sendromu demir eşikleri (ferritin/TSAT) ve güncel ilk basamak farmakoterapi.'
+  },
+  {
+    id: 'acog_pmdd_2023',
+    title: 'ACOG Clinical Practice Guideline No. 7: Management of Premenstrual Disorders',
+    authors: 'American College of Obstetricians and Gynecologists (ACOG)',
+    journalOrPublisher: 'Obstetrics & Gynecology, 142(6), 1516-1533',
+    year: 2023,
+    category: 'Kılavuz',
+    summary: 'Premenstrüel Disforik Bozukluk (PMDB) tanısı için en az 2 siklus prospektif günlük semptom kaydını vurgular; sürekli veya luteal faz SSRI tedavisi ile drospirenon içeren kombine oral kontraseptifler ve BDT için kanıta dayalı öneri derecelerini sunar.',
+    doiOrLink: 'https://doi.org/10.1097/AOG.0000000000005426',
+    relevance: 'PMDB tanısal doğrulama, luteal/sürekli SSRI ve hormonal tedavi kanıtları.'
+  },
+  {
+    id: 'maudsley_deprescribing_2024',
+    title: 'The Maudsley Deprescribing Guidelines: Antidepressants, Benzodiazepines, Gabapentinoids and Z-drugs',
+    authors: 'Mark Horowitz, David M. Taylor',
+    journalOrPublisher: 'Wiley-Blackwell, Oxford',
+    year: 2024,
+    category: 'Kılavuz',
+    summary: 'Antidepresan, benzodiazepin, gabapentinoid ve Z-ilaçlarının kesilmesinde hiperbolik reseptör doluluğu eğrilerine dayalı orantılı doz azaltım protokollerini ve kesilme-relaps ayrımını sunar.',
+    doiOrLink: 'https://www.wiley.com/en-us/The+Maudsley+Deprescribing+Guidelines%3A+Antidepressants%2C+Benzodiazepines%2C+Gabapentinoids+and+Z-drugs-p-9781119823025',
+    relevance: 'Hiperbolik antidepresan azaltımı ve güvenli deprescribing algoritmaları.'
+  },
+  {
+    id: 'ema_mhra_valproate_2024',
+    title: 'EMA PRAC & UK MHRA Valproate Safety Measures (Pregnancy Prevention Programme & Male Patient Precautions)',
+    authors: 'European Medicines Agency (EMA) / MHRA',
+    journalOrPublisher: 'EMA Pharmacovigilance Risk Assessment Committee (2023-2024)',
+    year: 2024,
+    category: 'Kılavuz',
+    summary: 'Kadınlarda Gebelik Önleme Programına (PPP) ek olarak erkek hastalarda tedavi süresince ve kesildikten sonraki en az 3 ay etkili kontrasepsiyon + sperm bağışı yapmama tedbirlerini ve hiçbir hastanın uzmana danışmadan valproatı aniden kesmemesi uyarısını getirir.',
+    doiOrLink: 'https://www.ema.europa.eu/en/medicines/human/referrals/valproate-containing-medicines-0',
+    relevance: 'Valproat kadın ve erkek üreme güvenliği, iki uzman onayı ve ani kesim uyarısı.'
+  },
+  {
+    id: 'va_dod_ptsd_2023',
+    title: 'VA/DoD Clinical Practice Guideline for the Management of Posttraumatic Stress Disorder and Acute Stress Disorder',
+    authors: 'U.S. Department of Veterans Affairs & Department of Defense (VA/DoD)',
+    journalOrPublisher: 'VA/DoD Evidence-Based Practice Guideline',
+    year: 2023,
+    category: 'Kılavuz',
+    summary: 'TSSB\'de travma odaklı psikoterapiyi (PE, CPT, EMDR) farmakoterapiye öncelikli önerir; prazosini yalnızca TSSB ilişkili kabuslar için "Weak For" olarak sınıflandırırken genel TSSB semptomları için "Suggests Against" önerisi verir ve benzodiazepin/esrardan kaçınmayı şart koşar.',
+    doiOrLink: 'https://www.healthquality.va.gov/guidelines/MH/ptsd/',
+    relevance: 'TSSB vs kabus prazosin ayrımı ve travma odaklı birinci basamak terapi.'
   }
 ];

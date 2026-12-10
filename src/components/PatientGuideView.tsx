@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { Suspense, useState, useEffect, useMemo } from 'react';
 import {
   Heart,
   AlertTriangle,
@@ -23,7 +23,9 @@ import {
   Search,
   Copy,
   Activity,
-  ChevronRight
+  ChevronRight,
+  Box,
+  ArrowLeftRight
 } from 'lucide-react';
 
 import { PsychiatricFactsExplorer } from './PsychiatricFactsExplorer';
@@ -35,6 +37,10 @@ import {
   PsychiatryAZCategory,
   PsychiatryAZEntryType
 } from '../data/commonSymptomsData';
+import type {
+  HydratedEncyclopediaTerm,
+  ScientificTermStatus
+} from '../data/psychiatryAZ/encyclopediaTypes';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -52,9 +58,58 @@ import {
 } from '../i18n/enContentMap';
 import { findSymptomByAnySlug, getLocalizedSymptom, getSymptomSlug } from '../i18n/enSymptomsData';
 
+const ClinicalComparisonsPanel = React.lazy(() =>
+  import('./ClinicalComparisonsPanel').then((m) => ({ default: m.ClinicalComparisonsPanel }))
+);
+const NeuroscienceEducationView = React.lazy(() =>
+  import('./NeuroscienceEducationView').then((m) => ({ default: m.NeuroscienceEducationView }))
+);
+
+const SCIENTIFIC_STATUS_LABELS: Record<
+  ScientificTermStatus,
+  { tr: string; en: string; cls: string }
+> = {
+  dsm_icd_construct: {
+    tr: 'DSM-5-TR / ICD-11 Yapısı',
+    en: 'DSM-5-TR / ICD-11 Construct',
+    cls: 'bg-[#eef4f8] text-[#1B2A41] border-[#c5d7e5]'
+  },
+  clinical_phenomenon: {
+    tr: 'Klinik Fenomen',
+    en: 'Clinical Phenomenon',
+    cls: 'bg-[#eff7f2] text-[#1f5737] border-[#bfd9c8]'
+  },
+  neuroscience_concept: {
+    tr: 'Nörobilim Kavramı',
+    en: 'Neuroscience Concept',
+    cls: 'bg-[#f4f1fb] text-[#452c7a] border-[#d6c9ef]'
+  },
+  research_concept: {
+    tr: 'Araştırma & Metodoloji',
+    en: 'Research & Methodology',
+    cls: 'bg-[#f1f6f9] text-[#244c66] border-[#c7dbe7]'
+  },
+  psychodynamic_model: {
+    tr: 'Psikodinamik Model',
+    en: 'Psychodynamic Model',
+    cls: 'bg-[#fdf8ee] text-[#6d4b0f] border-[#e7d8b5]'
+  },
+  cognitive_behavioral_construct: {
+    tr: 'BDT / Davranışçı Kavram',
+    en: 'CBT / Behavioral Construct',
+    cls: 'bg-[#eff7f2] text-[#1f5737] border-[#bfd9c8]'
+  },
+  popular_lay_term: {
+    tr: 'Popüler / Halk Terimi (Resmi Tanı Değil)',
+    en: 'Popular / Lay Term (Non-Diagnostic)',
+    cls: 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
+  }
+};
+
 interface PatientGuideViewProps {
   onSwitchToProfessional: () => void;
   onOpenClinicalDisorder?: (id: string) => void;
+  onOpenExperimentalLab?: (scene?: string) => void;
   onNavigateHome?: () => void;
   initialTarget?: string;
 }
@@ -129,6 +184,19 @@ const ENTRY_TYPE_LABELS: Record<PsychiatryAZEntryType, string> = {
   syndrome: 'Sendrom / Tablo',
   treatment: 'Tedavi & Klinik Kavram'
 };
+
+const LAB_MODULE_TO_SCENE_KEY: Record<string, string> = {
+  synapse: 'synapse',
+  dopamine: 'circuits',
+  fear: 'hpa',
+  plasticity: 'neuromodulation',
+  circadian: 'sleep'
+};
+
+function mapLabModuleToScene(mod?: string): string | undefined {
+  if (!mod) return undefined;
+  return LAB_MODULE_TO_SCENE_KEY[mod] || mod;
+}
 
 export type DisorderKey = 
   | 'depression' 
@@ -1158,213 +1226,13 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   }
 };
 
-export interface TherapyEntry {
-  id: string;
-  code: string;
-  name: string;
-  category: 'cbt' | 'insight' | 'trauma' | 'relational' | 'supportive';
-  categoryLabel: string;
-  summary: string;
-  bestFor: string[];
-  sessionInfo: string;
-}
-
-export const THERAPIES_DATA: TherapyEntry[] = [
-  {
-    id: 'cbt',
-    code: 'BDT / CBT',
-    name: 'Bilişsel Davranışçı Terapi',
-    category: 'cbt',
-    categoryLabel: 'Bilişsel & Davranışçı',
-    summary: 'Düşüncelerin duyguları ve davranışları nasıl etkilediğini inceler. Gerçekçi olmayan otomatik olumsuz düşünceleri fark edip değiştirmeyi ve kaçınılan durumlarla aşamalı yüzleşmeyi hedefler.',
-    bestFor: ['Depresyon', 'Panik Atak', 'Sosyal Fobi', 'Yaygın Anksiyete', 'OKB (Takıntı)'],
-    sessionInfo: '12 - 20 Seans • Hedefe Yönelik ve Yapılandırılmış'
-  },
-  {
-    id: 'emdr',
-    code: 'EMDR',
-    name: 'Göz Hareketleriyle Duyarsızlaştırma ve Yeniden İşleme',
-    category: 'trauma',
-    categoryLabel: 'Travma & Beden',
-    summary: 'TSSB (Travma Sonrası Stres Bozukluğu) ve travmatik anılarda uluslararası kılavuzlarca (WHO, NICE, APA) A düzeyi kanıtla önerilen 8 aşamalı yapılandırılmış bir protokoldür. Çift yönlü göz hareketleri veya dokunsal uyarımlarla anının kilitlenmiş duygusal yükünü duyarsızlaştırıp beynin doğal bilgi işleme sürecine katar.',
-    bestFor: ['Travma Sonrası Stres (TSSB)', 'Kaza ve Afet Travmaları', 'Komplike Kayıplar', 'Fiziksel / Psikolojik Yaralar'],
-    sessionInfo: '6 - 15 Seans • Travma Odaklı Yapılandırılmış Protokol'
-  },
-  {
-    id: 'psychodynamic',
-    code: 'Dinamik / Analitik',
-    name: 'Psikodinamik ve Psikanalitik Terapi',
-    category: 'insight',
-    categoryLabel: 'Derinlik & İçgörü',
-    summary: 'Bugünkü çatışmaların kökenlerini erken çocukluk ilişkilerinde, bilinçdışı süreçlerde ve savunma mekanizmalarında arar. Güvenli terapötik bağ üzerinden derinlemesine içgörü ve benlik onarımı amaçlar.',
-    bestFor: ['Tekrarlayan İlişki Sorunları', 'Kronik Boşluk ve Değersizlik', 'Kişilik Örüntüleri'],
-    sessionInfo: 'Orta ve Uzun Vadeli • Derin İçgörü ve Dönüşüm'
-  },
-  {
-    id: 'schema',
-    code: 'Şema Terapi',
-    name: 'Şema Terapi',
-    category: 'insight',
-    categoryLabel: 'Derinlik & İçgörü',
-    summary: 'Çocuklukta karşılanmamış temel duygusal ihtiyaçlardan doğan kökleşmiş kalıpları (terk edilme, kusurluluk, fedakarlık şemaları) ve baş etme modlarını dönüştürmeyi hedefler.',
-    bestFor: ['Dirençli Depresyon', 'Sınırda (Borderline) Özellikler', 'Süreğen İlişki Döngüleri'],
-    sessionInfo: '20+ Seans • Bilişsel, Dinamik ve Yaşantısal Ekol'
-  },
-  {
-    id: 'act',
-    code: 'ACT',
-    name: 'Kabul ve Kararlılık Terapisi',
-    category: 'cbt',
-    categoryLabel: 'Bilişsel & Davranışçı',
-    summary: 'Zorlayıcı düşünce ve duygularla sürekli mücadele etmek yerine onları olduğu gibi kabul etmeyi, bireyin kendi temel değerlerine uygun anlamlı adımlar atmasını destekler.',
-    bestFor: ['Kronik Bedensel Ağrılar', 'Süreğen Kaygı', 'Tükenmişlik', 'Yaşam Krizleri'],
-    sessionInfo: '8 - 16 Seans • Farkındalık ve Değer Odaklı'
-  },
-  {
-    id: 'dbt',
-    code: 'DBT',
-    name: 'Diyalektik Davranış Terapisi',
-    category: 'cbt',
-    categoryLabel: 'Bilişsel & Davranışçı',
-    summary: 'Yoğun duygusal iniş çıkışlar yaşayan bireylerde duygu düzenleme, kriz anına tahammül, bilinçli farkındalık ve kişilerarası etkili iletişim becerilerini öğretir.',
-    bestFor: ['Duygudurum Dalgalanmaları', 'Sınırda (Borderline) Kişilik', 'Aşırı Dürtüsellik'],
-    sessionInfo: 'Bireysel Seanslar ve Beceri Eğitimi Grupları'
-  },
-  {
-    id: 'erp',
-    code: 'ERP',
-    name: 'Maruz Bırakma ve Tepki Önleme Terapisi',
-    category: 'cbt',
-    categoryLabel: 'Bilişsel & Davranışçı',
-    summary: 'Obsesif Kompulsif Bozuklukta (OKB) uluslararası kılavuzlarda birinci basamak önerilen kanıta dayalı davranışçı yaklaşımdır. Kişi terapistle birlikte derecelendirilmiş bir korku hiyerarşisi oluşturur; takıntılı düşünceyle kontrollü yüzleşirken kompulsif ritüelleri (el yıkama, kontrol vb.) erteleyerek engelleyici öğrenme ve anksiyetenin doğal düşüşünü (habituasyon) deneyimler.',
-    bestFor: ['Obsesif Kompulsif Bozukluk (OKB)', 'Spesifik Fobiler', 'Hastalık Kaygısı'],
-    sessionInfo: '12 - 20 Seans • OKB\'de Kılavuzlarda Birinci Sıra Öneri'
-  },
-  {
-    id: 'ipt',
-    code: 'KİPT / IPT',
-    name: 'Kişilerarası İlişkiler Terapisi',
-    category: 'relational',
-    categoryLabel: 'İlişki & Aile',
-    summary: 'Psikiyatrik belirtilerin bireyin yakın ilişkileri, sosyal rolleri, yaşadığı kayıplar ve rol geçişleriyle olan bağına odaklanır. İletişim kalıplarını ve sosyal desteği güçlendirir.',
-    bestFor: ['Majör Depresyon', 'Doğum Sonrası Depresyon', 'Rol Geçişleri ve Uyum Sorunları'],
-    sessionInfo: '12 - 16 Seans • Kısa Süreli ve İlişki Odaklı'
-  },
-  {
-    id: 'systemic',
-    code: 'Sistemik / Çift',
-    name: 'Çift ve Aile Terapisi',
-    category: 'relational',
-    categoryLabel: 'İlişki & Aile',
-    summary: 'Sorunları tek bir kişinin kusuru olarak değil, aile veya çift sistemi içindeki iletişim döngülerinin tıkanması olarak ele alır; karşılıklı anlayışı ve duygusal bağı güçlendirir.',
-    bestFor: ['İletişim Kopuklukları', 'Güven ve Sadakatsizlik Krizleri', 'Boşanma Süreçleri', 'Aile Çatışmaları'],
-    sessionInfo: '10 - 25 Seans • Çift veya Aile Katılımlı'
-  },
-  {
-    id: 'mbct',
-    code: 'MBCT',
-    name: 'Bilinçli Farkındalık Temelli Bilişsel Terapi',
-    category: 'cbt',
-    categoryLabel: 'Bilişsel & Davranışçı',
-    summary: 'Farkındalık (mindfulness) meditasyonlarını bilişsel tekniklerle harmanlar. Özellikle tekrarlayan majör depresyon öyküsü olan bireylerde remisyon döneminde nüksleri önlemede (relapse prevention) NICE kılavuzlarınca A düzeyi kanıtla önerilir; akut ağır atakta değil, nüks önleme ve ruminasyon yönetiminde etkilidir.',
-    bestFor: ['Depresyonun Nüksünü Önleme', 'Kronik Ruminasyon (Geviş Getirme)', 'Süreğen Stres Yönetimi'],
-    sessionInfo: '8 Haftalık Yapılandırılmış Grup/Bireysel Program'
-  },
-  {
-    id: 'tf_cbt',
-    code: 'TO-BDT / TF-CBT',
-    name: 'Travma Odaklı Bilişsel Davranışçı Terapi',
-    category: 'trauma',
-    categoryLabel: 'Travma & Beden',
-    summary: 'Özellikle çocuk, ergen ve yetişkinlerde travmatik deneyimlerin (doğal afet, kaza, şiddet, kayıp) ardından gelişen TSSB ve travma belirtilerini hedefleyen; psiko-eğitim, duygu düzenleme, kademeli anlatı (trauma narrative) ve bilişsel işlemleme içeren kanıta dayalı birinci sıra protokoldür.',
-    bestFor: ['Çocuk ve Ergen Travmaları', 'Afet ve Kaza Sonrası TSSB', 'Komplike Yas ve Kayıp'],
-    sessionInfo: '12 - 16 Seans • Yapılandırılmış Kılavuz Protokolü'
-  },
-  {
-    id: 'cpt',
-    code: 'BİT / CPT',
-    name: 'Bilişsel İşleme Terapisi (Cognitive Processing Therapy)',
-    category: 'trauma',
-    categoryLabel: 'Travma & Beden',
-    summary: 'TSSB tedavisinde travmatik yaşantı sonrasında kişinin kendisi, dünya ve diğer insanlar hakkında edindiği katı inançları ("güven, kontrol, değerlilik, yakınlık ve suçluluk" takılma noktaları - stuck points) sokratik sorgulama ve yazılı anlatımlarla yeniden yapılandıran özel bir ekoldür.',
-    bestFor: ['Yetişkin TSSB', 'Askeri / Görev Travmaları', 'Şiddet ve İstismar Sonrası Suçluluk'],
-    sessionInfo: '12 Seans • Manuelize Bilişsel Travma Terapisi'
-  },
-  {
-    id: 'mct',
-    code: 'MCT / Metakognitif',
-    name: 'Metakognitif Terapi (Metacognitive Therapy)',
-    category: 'cbt',
-    categoryLabel: 'Bilişsel & Davranışçı',
-    summary: 'Düşüncelerin içeriğiyle (ne düşünüldüğü) değil, düşünceye verilen tepkiler ve düşünme süreçleriyle (nasıl düşünüldüğü) ilgilenir. Bireyin "Endişelenmek beni korur" veya "Kaygımı durduramam" şeklindeki üst-bilişsel inançlarını sorgulayarak kontrolsüz ruminasyon ve tehdit izleme döngüsünü kırar.',
-    bestFor: ['Yaygın Anksiyete Bozukluğu', 'Dirençli Depresyon Ruminasyonları', 'Sağlık Anksiyetesi'],
-    sessionInfo: '8 - 14 Seans • Adrian Wells Üst-Biliş Protokolü'
-  },
-  {
-    id: 'cbt_i',
-    code: 'CBT-I',
-    name: 'Kronik Uykusuzluk İçin BDT',
-    category: 'cbt',
-    categoryLabel: 'Bilişsel & Davranışçı',
-    summary: 'İlaçsız olarak uyaran kontrolü, uyku kısıtlama ve uyku hijyeni teknikleriyle beynin doğal biyolojik uyku ritmini yeniden kurar. İnsomnide birinci basamak tedavidir.',
-    bestFor: ['Kronik Uykusuzluk (İnsomni)', 'Gece Sık Uyanma', 'Uyku Kaygısı'],
-    sessionInfo: '4 - 8 Seans • Somut Protokol ve Uyku Günlüğü'
-  },
-  {
-    id: 'sfbt',
-    code: 'SFBT',
-    name: 'Çözüm Odaklı Kısa Süreli Terapi',
-    category: 'supportive',
-    categoryLabel: 'Destekleyici & Diğer',
-    summary: 'Sorunların geçmişteki nedenlerini uzun uzun incelemek yerine, bireyin mevcut güçlü yönlerini ve geleceğe yönelik somut çözüm hedeflerini öne çıkarır.',
-    bestFor: ['Dönemsel Yaşam Krizleri', 'Kariyer ve Okul Sorunları', 'Hedef Belirleme'],
-    sessionInfo: '5 - 10 Seans • Hızlı ve Hedef Merkezli'
-  },
-  {
-    id: 'existential',
-    code: 'Varoluşçu',
-    name: 'Varoluşçu ve İnsancıl Terapiler',
-    category: 'insight',
-    categoryLabel: 'Derinlik & İçgörü',
-    summary: 'Yaşamın anlamı, ölüm, özgürlük, yalnızlık ve kişisel sorumluluk gibi evrensel temaları ele alır; kişinin kendi otantik seçimlerini yapmasına rehberlik eder.',
-    bestFor: ['Anlam Arayışı ve Boşluk Hissi', 'Varoluşsal Krizler', 'Ağır Kayıp ve Yas Süreçleri'],
-    sessionInfo: 'Danışan Merkezli ve Esnek Süreç'
-  },
-  {
-    id: 'supportive',
-    code: 'Destekleyici',
-    name: 'Destekleyici Psikoterapi',
-    category: 'supportive',
-    categoryLabel: 'Destekleyici & Diğer',
-    summary: 'Bireyin var olan savunma ve baş etme mekanizmalarını güçlendirmeyi, kriz anlarında duygusal dengesini korumasını ve benlik saygısını desteklemeyi amaçlar.',
-    bestFor: ['Akut Yaşam Krizleri', 'Kronik Tıbbi ve Psikiyatrik Durumlar', 'Uyum Güçlükleri'],
-    sessionInfo: 'Esnek Seans Aralığı • Güçlendirici ve Rehber Yaklaşım'
-  },
-  {
-    id: 'play_therapy',
-    code: 'Oyun Terapisi',
-    name: 'Çocuk Merkezli Oyun Terapisi',
-    category: 'supportive',
-    categoryLabel: 'Destekleyici & Diğer',
-    summary: 'Çocukların duygusal zorluklarını, kaygılarını ve iç çatışmalarını kelimeler yerine oyuncaklar ve sembolik oyunlar aracılığıyla dışa vurup işlemesini sağlar.',
-    bestFor: ['Çocukluk Çağı Korku ve Kaygıları', 'Öfke ve Davranış Sorunları', 'Boşanma Etkileri'],
-    sessionInfo: '10 - 20 Seans • Özel Oyun Odasında Uzman Eşliğinde'
-  },
-  {
-    id: 'art_therapy',
-    code: 'Sanat / Dışavurum',
-    name: 'Sanat ve Dışavurumcu Terapiler',
-    category: 'trauma',
-    categoryLabel: 'Travma & Beden',
-    summary: 'Resim, heykel, müzik ya da bedensel hareket gibi yaratıcı ifade yolları üzerinden söze dökülemeyen duyguların ve travmaların güvenle işlenmesini destekler.',
-    bestFor: ['Travma', 'Duyguları İfade Etme Güçlüğü (Aleksitimi)', 'Stres Azaltma'],
-    sessionInfo: 'Bireysel veya Grup Seansları • Yaratıcı ve İyileştirici'
-  }
-];
+import { THERAPIES_DATA, type TherapyEntry } from '../data/patientTherapiesData';
+export { THERAPIES_DATA, type TherapyEntry };
 
 export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   onSwitchToProfessional,
   onOpenClinicalDisorder,
+  onOpenExperimentalLab,
   onNavigateHome,
   initialTarget
 }) => {
@@ -1439,15 +1307,37 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     return 'depression';
   };
 
-  const [activeTab, setActiveTab] = useState<'disorders' | 'symptoms' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies'>(() =>
-    getInitialTab(initialTarget)
-  );
+  const [activeTab, setActiveTab] = useState<'disorders' | 'symptoms' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies'>(() => {
+    if (typeof window !== 'undefined') {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('term') || qs.get('tab') === 'comparisons' || qs.get('tab') === 'neuroscience') {
+        return 'symptoms';
+      }
+    }
+    return getInitialTab(initialTarget);
+  });
+  const [azSubMode, setAzSubMode] = useState<'encyclopedia' | 'comparisons' | 'neuroscience'>(() => {
+    if (typeof window !== 'undefined') {
+      const tabParam = new URLSearchParams(window.location.search).get('tab');
+      if (tabParam === 'comparisons') return 'comparisons';
+      if (tabParam === 'neuroscience') return 'neuroscience';
+    }
+    return 'encyclopedia';
+  });
   const [selectedDisorder, setSelectedDisorder] = useState<DisorderKey>(() =>
     getInitialDisorderKey(initialTarget)
   );
   const [selectedSymptomSlug, setSelectedSymptomSlug] = useState<string>(() =>
     getInitialSymptomSlug(initialTarget)
   );
+  const [selectedExpandedSlug, setSelectedExpandedSlug] = useState<string | null>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('term');
+    }
+    return null;
+  });
+  const [expandedTerms, setExpandedTerms] = useState<HydratedEncyclopediaTerm[] | null>(null);
+  const [showAllDirectory, setShowAllDirectory] = useState<boolean>(false);
   const [symptomSearchQuery, setSymptomSearchQuery] = useState<string>('');
   const [symptomCategoryFilter, setSymptomCategoryFilter] = useState<'ALL' | PsychiatryAZCategory>('ALL');
   const [symptomTypeFilter, setSymptomTypeFilter] = useState<'ALL' | 'symptom' | 'terminology' | 'treatment'>('ALL');
@@ -1463,28 +1353,72 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const [therapyCategory, setTherapyCategory] = useState<string>('ALL');
   const [therapySearchQuery, setTherapySearchQuery] = useState<string>('');
 
+  // Lazy-load expanded 252+ A-Z catalog when entering symptoms tab or opening ?term=
   useEffect(() => {
-    setActiveTab(getInitialTab(initialTarget));
-    if (
-      initialTarget &&
-      (initialTarget === 'belirtiler' ||
-        initialTarget === 'symptoms' ||
-        initialTarget.startsWith('belirtiler/') ||
-        initialTarget.startsWith('symptoms/'))
-    ) {
-      setSelectedSymptomSlug(getInitialSymptomSlug(initialTarget));
-    } else if (
-      initialTarget &&
-      initialTarget !== 'hastaliklar' &&
-      initialTarget !== 'disorders' &&
-      initialTarget !== 'conditions'
-    ) {
-      setSelectedDisorder(getInitialDisorderKey(initialTarget));
+    if ((activeTab === 'symptoms' || selectedExpandedSlug) && !expandedTerms) {
+      import('../data/psychiatryAZ/expandedAZCatalog').then((mod) => {
+        setExpandedTerms(mod.getHydratedExpandedTerms(lang));
+      });
     }
+  }, [activeTab, selectedExpandedSlug, expandedTerms, lang]);
+
+  // Re-hydrate expanded catalog when language changes if already loaded
+  useEffect(() => {
+    if (expandedTerms) {
+      import('../data/psychiatryAZ/expandedAZCatalog').then((mod) => {
+        setExpandedTerms(mod.getHydratedExpandedTerms(lang));
+      });
+    }
+  }, [lang]);
+
+  useEffect(() => {
+    const syncFromUrlOrTarget = () => {
+      const qs = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const urlTerm = qs?.get('term') || null;
+      const urlTab = qs?.get('tab');
+      if (urlTerm) {
+        setActiveTab('symptoms');
+        setAzSubMode('encyclopedia');
+        setSelectedExpandedSlug(urlTerm);
+        return;
+      }
+      if (urlTab === 'comparisons' || urlTab === 'neuroscience') {
+        setActiveTab('symptoms');
+        setAzSubMode(urlTab);
+        setSelectedExpandedSlug(null);
+        return;
+      }
+      setActiveTab(getInitialTab(initialTarget));
+      if (
+        initialTarget &&
+        (initialTarget === 'belirtiler' ||
+          initialTarget === 'symptoms' ||
+          initialTarget.startsWith('belirtiler/') ||
+          initialTarget.startsWith('symptoms/'))
+      ) {
+        setSelectedExpandedSlug(null);
+        setSelectedSymptomSlug(getInitialSymptomSlug(initialTarget));
+      } else if (
+        initialTarget &&
+        initialTarget !== 'hastaliklar' &&
+        initialTarget !== 'disorders' &&
+        initialTarget !== 'conditions'
+      ) {
+        setSelectedDisorder(getInitialDisorderKey(initialTarget));
+      }
+    };
+
+    syncFromUrlOrTarget();
+    window.addEventListener('trp:az-query-change', syncFromUrlOrTarget);
+    return () => window.removeEventListener('trp:az-query-change', syncFromUrlOrTarget);
   }, [initialTarget]);
 
   const handleSelectTab = (tab: 'disorders' | 'symptoms' | 'approaches_info' | 'therapies' | 'meds_faq' | 'emergencies') => {
     setActiveTab(tab);
+    setSelectedExpandedSlug(null);
+    if (tab === 'symptoms') {
+      setAzSubMode('encyclopedia');
+    }
     let target = 'hastaliklar';
     if (tab === 'disorders') target = selectedDisorder;
     else if (tab === 'symptoms') {
@@ -1504,12 +1438,32 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
   const handleSelectDisorder = (key: DisorderKey) => {
     setSelectedDisorder(key);
+    setSelectedExpandedSlug(null);
     const route: RouteState = { portal: 'patient', targetId: key, lang };
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
   };
 
-  const handleSelectSymptom = (term: CommonSymptomTerm) => {
+  const handleSelectSymptom = (term: CommonSymptomTerm | HydratedEncyclopediaTerm) => {
+    if ('isExpandedDraft' in term && term.isExpandedDraft) {
+      const termQuerySlug = isEn ? term.enSlug : term.slug;
+      setSelectedExpandedSlug(termQuerySlug);
+      setExpandedAzFaqIndex(0);
+      const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang);
+      try {
+        window.history.replaceState(null, '', `${basePath}?term=${encodeURIComponent(termQuerySlug)}`);
+        document.title = `${isEn ? term.englishLabel : term.label} | TRPsikiyatri`;
+        const robotsMeta = document.querySelector('meta[name="robots"]');
+        if (robotsMeta) {
+          robotsMeta.setAttribute('content', 'noindex, follow');
+        }
+      } catch {
+        // ignore
+      }
+      return;
+    }
+
+    setSelectedExpandedSlug(null);
     setSelectedSymptomSlug(term.slug);
     setExpandedAzFaqIndex(0);
     const route: RouteState = {
@@ -1521,47 +1475,94 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     syncSeoMetadata(route);
   };
 
+  const activeExpandedTerm = useMemo<HydratedEncyclopediaTerm | null>(() => {
+    if (!selectedExpandedSlug || !expandedTerms) return null;
+    const clean = selectedExpandedSlug.toLowerCase();
+    return (
+      expandedTerms.find(
+        (t) => t.slug.toLowerCase() === clean || t.enSlug.toLowerCase() === clean
+      ) || null
+    );
+  }, [selectedExpandedSlug, expandedTerms]);
+
+  // Enforce noindex, follow and keep localized ?term= slug synchronized when switching language
+  useEffect(() => {
+    if (activeTab === 'symptoms' && activeExpandedTerm) {
+      const termQuerySlug = isEn ? activeExpandedTerm.enSlug : activeExpandedTerm.slug;
+      const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang);
+      try {
+        if (window.location.search !== `?term=${encodeURIComponent(termQuerySlug)}`) {
+          window.history.replaceState(null, '', `${basePath}?term=${encodeURIComponent(termQuerySlug)}`);
+        }
+        document.title = `${isEn ? activeExpandedTerm.englishLabel : activeExpandedTerm.label} | TRPsikiyatri`;
+      } catch {
+        // ignore
+      }
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (robotsMeta) {
+        robotsMeta.setAttribute('content', 'noindex, follow');
+      }
+    }
+  }, [activeTab, activeExpandedTerm, isEn, lang]);
+
   const rawActiveSymptom = useMemo(
     () => COMMON_SYMPTOMS_DATA.find(s => s.slug === selectedSymptomSlug) || COMMON_SYMPTOMS_DATA[0],
     [selectedSymptomSlug]
   );
 
-  const activeSymptom = useMemo(
+  const localizedCanonicalSymptom = useMemo(
     () => getLocalizedSymptom(rawActiveSymptom, lang),
     [rawActiveSymptom, lang]
   );
 
-  const activeSymptomEn = useMemo(() => getEnglishSymptomView(rawActiveSymptom), [rawActiveSymptom]);
+  const activeSymptom: CommonSymptomTerm | HydratedEncyclopediaTerm =
+    activeExpandedTerm || localizedCanonicalSymptom;
+
+  const activeSymptomEn = useMemo(
+    () => getEnglishSymptomView(rawActiveSymptom),
+    [rawActiveSymptom]
+  );
 
   const activeLetterGroups = isEn ? EN_LETTER_GROUPS : AZ_LETTER_GROUPS;
+
+  const allEncyclopediaEntries: (CommonSymptomTerm | HydratedEncyclopediaTerm)[] = useMemo(() => {
+    if (!expandedTerms || expandedTerms.length === 0) return COMMON_SYMPTOMS_DATA;
+    return [...COMMON_SYMPTOMS_DATA, ...expandedTerms];
+  }, [expandedTerms]);
 
   const filteredSymptoms = useMemo(() => {
     const q = normalizeTrSearch(symptomSearchQuery);
     const letterObj = activeLetterGroups.find(l => l.id === symptomLetterFilter);
-    return COMMON_SYMPTOMS_DATA.filter(item => {
-      const symEn = getEnglishSymptomView(item);
+    return allEncyclopediaEntries.filter(item => {
+      const isExpanded = 'isExpandedDraft' in item && item.isExpandedDraft;
+      const itemLabelEn = isExpanded ? item.englishLabel : getEnglishSymptomView(item).label;
+      const itemCatEn = isExpanded ? (ENGLISH_AZ_CATEGORIES[item.category] || item.category) : getEnglishSymptomView(item).categoryEn;
+      const itemShortEn = isExpanded ? item.englishShortAnswer : getEnglishSymptomView(item).shortAnswer;
+
       if (symptomCategoryFilter !== 'ALL' && item.category !== symptomCategoryFilter) return false;
       if (symptomTypeFilter === 'symptom' && item.entryType !== 'symptom') return false;
       if (symptomTypeFilter === 'terminology' && item.entryType !== 'phenomenon' && item.entryType !== 'syndrome') return false;
       if (symptomTypeFilter === 'treatment' && item.entryType !== 'treatment') return false;
       if (letterObj && letterObj.id !== 'ALL') {
         const displayForLetter = isEn
-          ? symEn.label.replace(/^what is (an? )?/i, '').trim()
+          ? itemLabelEn.replace(/^what is (an? )?/i, '').trim()
           : item.label.trim();
         const firstChar = displayForLetter.charAt(0).toLocaleLowerCase(isEn ? 'en-US' : 'tr-TR');
         if (!letterObj.chars.some(ch => ch.toLocaleLowerCase(isEn ? 'en-US' : 'tr-TR') === firstChar)) return false;
       }
       if (q) {
+        const extraSearch = isExpanded ? [...item.searchQueries, ...item.englishLaySynonyms] : [];
         const haystack = [
           item.label,
           item.medicalTerm,
           item.englishTerm,
           item.category,
           item.shortAnswer,
-          symEn.label,
-          symEn.categoryEn,
-          symEn.shortAnswer,
-          ...item.laySynonyms
+          itemLabelEn,
+          itemCatEn,
+          itemShortEn,
+          ...item.laySynonyms,
+          ...extraSearch
         ]
           .map(normalizeTrSearch)
           .join(' ');
@@ -1569,7 +1570,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       }
       return true;
     });
-  }, [symptomSearchQuery, symptomCategoryFilter, symptomTypeFilter, symptomLetterFilter, isEn, activeLetterGroups]);
+  }, [allEncyclopediaEntries, symptomSearchQuery, symptomCategoryFilter, symptomTypeFilter, symptomLetterFilter, isEn, activeLetterGroups]);
 
   const currentDisorder = useMemo(() => {
     const base = DISORDERS_PATIENT_DATA[selectedDisorder];
@@ -3114,22 +3115,122 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           ======================================================== */}
       {activeTab === 'symptoms' && (
         <main className="space-y-6">
+          {/* Sub-module Switcher: A–Z Encyclopedia (428) | Comparisons (39) | Neuroscience (38) */}
+          <div className="bg-white border border-[#D5DEE7] rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            {[
+              {
+                id: 'encyclopedia',
+                label: isEn
+                  ? `Psychiatry A–Z (${allEncyclopediaEntries.length})`
+                  : `Psikiyatri A–Z (${allEncyclopediaEntries.length})`,
+                icon: <Activity className="w-3.5 h-3.5" />
+              },
+              {
+                id: 'comparisons',
+                label: isEn
+                  ? 'Clinical Comparisons (39)'
+                  : 'Ayırıcı Karşılaştırmalar (39)',
+                icon: <ArrowLeftRight className="w-3.5 h-3.5" />
+              },
+              {
+                id: 'neuroscience',
+                label: isEn
+                  ? 'Neuroscience & Circuits (38)'
+                  : 'Nörobilim & Beyin Ağları (38)',
+                icon: <Brain className="w-3.5 h-3.5" />
+              }
+            ].map((sub) => {
+              const isAct = azSubMode === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => {
+                    const nextMode = sub.id as 'encyclopedia' | 'comparisons' | 'neuroscience';
+                    setAzSubMode(nextMode);
+                    if (nextMode !== 'encyclopedia') {
+                      setSelectedExpandedSlug(null);
+                      const base = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang);
+                      try {
+                        window.history.replaceState(null, '', `${base}?tab=${nextMode}`);
+                      } catch {
+                        // ignore
+                      }
+                    } else {
+                      handleSelectSymptom(rawActiveSymptom);
+                    }
+                  }}
+                  className={`min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    isAct
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                      : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]'
+                  }`}
+                >
+                  {sub.icon}
+                  <span>{sub.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {azSubMode === 'comparisons' && (
+            <Suspense
+              fallback={
+                <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center text-xs text-[#4E616E]">
+                  {isEn ? 'Loading clinical comparisons...' : 'Karşılaştırmalar yükleniyor...'}
+                </div>
+              }
+            >
+              <ClinicalComparisonsPanel
+                onSelectCanonicalLink={(comp) => {
+                  if (comp.relatedPatientDisorder) {
+                    setActiveTab('disorders');
+                    handleSelectDisorder(comp.relatedPatientDisorder);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (comp.canonicalTargetTr.includes('terapiler')) {
+                    handleSelectTab('therapies');
+                  } else if (comp.canonicalTargetTr.includes('ilaclar')) {
+                    handleSelectTab('meds_faq');
+                  } else {
+                    handleSelectTab('disorders');
+                  }
+                }}
+              />
+            </Suspense>
+          )}
+
+          {azSubMode === 'neuroscience' && (
+            <Suspense
+              fallback={
+                <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center text-xs text-[#4E616E]">
+                  {isEn ? 'Loading neuroscience education...' : 'Nörobilim modülü yükleniyor...'}
+                </div>
+              }
+            >
+              <NeuroscienceEducationView
+                onOpenLabModule={(mod) => onOpenExperimentalLab?.(mapLabModuleToScene(mod))}
+              />
+            </Suspense>
+          )}
+
+          {azSubMode === 'encyclopedia' && (
+          <>
           {/* Psychiatry A-Z Header & 4 Entry Bridges */}
           <section className="bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
               <div className="space-y-1.5 max-w-2xl">
                 <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
                   {isEn
-                    ? `PSYCHIATRY ENCYCLOPEDIA · ${COMMON_SYMPTOMS_DATA.length} CONCEPTS · 14 CATEGORIES`
-                    : `TÜRKÇE PSİKİYATRİ ANSİKLOPEDİSİ · ${COMMON_SYMPTOMS_DATA.length} KAVRAM · 14 KATEGORİ`}
+                    ? `PSYCHIATRY ENCYCLOPEDIA · ${allEncyclopediaEntries.length} CONCEPTS · 14 CATEGORIES`
+                    : `TÜRKÇE PSİKİYATRİ ANSİKLOPEDİSİ · ${allEncyclopediaEntries.length} KAVRAM · 14 KATEGORİ`}
                 </span>
                 <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
                   {isEn ? 'Symptoms & Psychiatry A–Z' : 'Belirtiler & Psikiyatri A–Z'}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#4E616E] leading-relaxed">
                   {isEn
-                    ? 'A searchable, evidence-grounded reference spanning everyday symptoms, psychopathologic phenomena, clinical syndromes, and psychiatric treatments.'
-                    : 'Günlük hayatta yaşanan belirtilerden psikiyatrik terimlere, özel sendromlardan tedavi kavramlarına kadar halk diliyle aranabilir ve bilimsel kaynaklı başvuru dizini.'}
+                    ? 'A searchable, evidence-grounded encyclopedia spanning clinical symptoms, psychopathologic phenomena, neuroscience concepts, CBT/psychodynamic terms, and research literacy.'
+                    : 'Günlük hayatta yaşanan belirtilerden psikiyatrik terimlere, nörobilimden araştırma metodolojisi ve halk dili arayışlarına kadar genişletilmiş, kaynaklı başvuru dizini.'}
                 </p>
               </div>
 
@@ -3139,7 +3240,11 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   type="text"
                   value={symptomSearchQuery}
                   onChange={(e) => setSymptomSearchQuery(e.target.value)}
-                  placeholder={isEn ? 'Search concept or symptom (e.g. mania, psychosis)...' : 'Kavram veya şikayet ara (örn. mani, içgörü, capgras)...'}
+                  placeholder={
+                    isEn
+                      ? `Search ${allEncyclopediaEntries.length} concepts (e.g. mania, RSD, DMN)...`
+                      : `${allEncyclopediaEntries.length} kavramda ara (örn. mani, RSD, DMN)...`
+                  }
                   aria-label={isEn ? 'Search symptom or psychiatric concept' : 'Belirti veya psikiyatrik kavram ara'}
                   className="w-full min-h-[40px] pl-8 pr-8 py-2 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
                 />
@@ -3225,10 +3330,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]'
                 }`}
               >
-                {isEn ? `All Categories (${COMMON_SYMPTOMS_DATA.length})` : `Tüm Kategoriler (${COMMON_SYMPTOMS_DATA.length})`}
+                {isEn ? `All Categories (${allEncyclopediaEntries.length})` : `Tüm Kategoriler (${allEncyclopediaEntries.length})`}
               </button>
               {PSYCHIATRY_AZ_CATEGORIES.map((cat) => {
-                const count = COMMON_SYMPTOMS_DATA.filter(i => i.category === cat).length;
+                const count = allEncyclopediaEntries.filter(i => i.category === cat).length;
                 const isActive = symptomCategoryFilter === cat;
                 return (
                   <button
@@ -3269,38 +3374,97 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               })}
             </div>
 
-            {/* Results Counter + Reset */}
-            <div className="flex items-center justify-between text-xs text-[#566A77]">
+            {/* Results Counter + Reset + Expand Toggle */}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
               <span>
                 {isEn ? 'Displayed concepts:' : 'Gösterilen kavram:'}{' '}
-                <strong className="text-[#0F1C2E]">{filteredSymptoms.length}</strong> / {COMMON_SYMPTOMS_DATA.length}
+                <strong className="text-[#0F1C2E]">{filteredSymptoms.length}</strong> / {allEncyclopediaEntries.length}
               </span>
-              {(symptomSearchQuery || symptomCategoryFilter !== 'ALL' || symptomTypeFilter !== 'ALL' || symptomLetterFilter !== 'ALL') && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSymptomSearchQuery('');
-                    setSymptomCategoryFilter('ALL');
-                    setSymptomTypeFilter('ALL');
-                    setSymptomLetterFilter('ALL');
-                  }}
-                  className="text-xs font-medium text-[#1B2A41] hover:underline cursor-pointer"
-                >
-                  {isEn ? 'Reset All Filters' : 'Tüm Filtreleri Sıfırla'}
-                </button>
-              )}
+              <div className="flex items-center gap-3">
+                {filteredSymptoms.length > 60 && !symptomSearchQuery && symptomCategoryFilter === 'ALL' && symptomLetterFilter === 'ALL' && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllDirectory((prev) => !prev)}
+                    className="text-xs font-medium text-[#1B2A41] hover:underline cursor-pointer"
+                  >
+                    {showAllDirectory
+                      ? (isEn ? 'Show Compact Preview' : 'Özet Görünüme Dön')
+                      : (isEn ? `Show All ${filteredSymptoms.length} Entries` : `Tüm ${filteredSymptoms.length} Kavramı Listele`)}
+                  </button>
+                )}
+                {(symptomSearchQuery || symptomCategoryFilter !== 'ALL' || symptomTypeFilter !== 'ALL' || symptomLetterFilter !== 'ALL') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSymptomSearchQuery('');
+                      setSymptomCategoryFilter('ALL');
+                      setSymptomTypeFilter('ALL');
+                      setSymptomLetterFilter('ALL');
+                    }}
+                    className="text-xs font-medium text-[#1B2A41] hover:underline cursor-pointer"
+                  >
+                    {isEn ? 'Reset All Filters' : 'Tüm Filtreleri Sıfırla'}
+                  </button>
+                )}
+              </div>
             </div>
 
-            {/* Compact Scannable Directory Grid (SEO-crawlable anchors) */}
+            {/* Compact Scannable Directory Grid (SEO-crawlable anchors for canonical; ?term= buttons for drafts) */}
             {filteredSymptoms.length > 0 ? (
-              <div className="max-h-[300px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                {filteredSymptoms.map((item) => {
-                  const isSelected = rawActiveSymptom.slug === item.slug;
-                  const symEn = getEnglishSymptomView(item);
+              <div className="max-h-[320px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                {(showAllDirectory || symptomSearchQuery || symptomCategoryFilter !== 'ALL' || symptomTypeFilter !== 'ALL' || symptomLetterFilter !== 'ALL'
+                  ? filteredSymptoms
+                  : filteredSymptoms.slice(0, 64)
+                ).map((item) => {
+                  const isExpanded = 'isExpandedDraft' in item && item.isExpandedDraft;
+                  const isSelected = isExpanded
+                    ? activeExpandedTerm?.slug === item.slug
+                    : !activeExpandedTerm && rawActiveSymptom.slug === item.slug;
+                  const displayLabel = isExpanded
+                    ? (isEn ? item.englishLabel : item.label)
+                    : (isEn ? getEnglishSymptomView(item).label : item.label);
+
+                  if (isExpanded) {
+                    const baseHref = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang);
+                    const qSlug = isEn ? item.enSlug : item.slug;
+                    return (
+                      <a
+                        key={`exp-${item.slug}`}
+                        href={`${baseHref}?term=${encodeURIComponent(qSlug)}`}
+                        rel="nofollow"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleSelectSymptom(item);
+                        }}
+                        className={`min-h-[42px] px-3 py-2 rounded-xl border text-xs font-medium flex items-center justify-between gap-2 transition-colors ${
+                          isSelected
+                            ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                            : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
+                        }`}
+                      >
+                        <span className="truncate flex items-center gap-1.5">
+                          <span className="truncate">{displayLabel}</span>
+                          <span
+                            className={`text-[9px] px-1 py-0.5 rounded uppercase shrink-0 ${
+                              isSelected ? 'bg-white/20 text-white' : 'bg-[#fdf8ee] text-[#6d4b0f] border border-[#e7d8b5]'
+                            }`}
+                          >
+                            {isEn ? 'Draft' : 'Taslak'}
+                          </span>
+                        </span>
+                        <ChevronRight
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            isSelected ? 'text-white/80' : 'text-[#AAB7C4]'
+                          }`}
+                        />
+                      </a>
+                    );
+                  }
+
                   return (
                     <a
                       key={item.slug}
-                      href={getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${item.slug}`, lang)}
+                      href={getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${getSymptomSlug(item, lang)}`, lang)}
                       onClick={(e) => {
                         e.preventDefault();
                         handleSelectSymptom(item);
@@ -3311,7 +3475,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                           : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
                       }`}
                     >
-                      <span className="truncate">{isEn ? symEn.label : item.label}</span>
+                      <span className="truncate">{displayLabel}</span>
                       <ChevronRight
                         className={`w-3.5 h-3.5 shrink-0 ${
                           isSelected ? 'text-white/80' : 'text-[#AAB7C4]'
@@ -3332,15 +3496,59 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
           {/* Selected Psychiatry A-Z Comprehensive Encyclopedia Article */}
           <article className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-6">
+            {/* Editorial Draft Disclosure Banner for Expanded Terms */}
+            {activeExpandedTerm && (
+              <div className="bg-[#fdf8ee] border border-[#e7d8b5] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5C3A21]">
+                <div className="flex items-start gap-2">
+                  <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#8c6419]" />
+                  <span>
+                    <strong>
+                      {isEn
+                        ? 'Editorial Draft — Pending Physician Review:'
+                        : 'Taslak İçerik — Hekim İncelemesi Bekliyor:'}
+                    </strong>{' '}
+                    {isEn
+                      ? 'This expanded educational entry is marked non-indexable (noindex, follow) pending formal clinician verification.'
+                      : 'Bu genişletilmiş eğitim maddesi henüz hekim onayından geçmemiş taslak statüsündedir ve arama motorlarına kapalıdır (noindex, follow).'}
+                  </span>
+                </div>
+                {activeExpandedTerm.relatedLabModule && onOpenExperimentalLab && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenExperimentalLab(mapLabModuleToScene(activeExpandedTerm.relatedLabModule))}
+                    className="min-h-[34px] px-3 py-1 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white rounded-xl font-medium inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  >
+                    <Box className="w-3.5 h-3.5" />
+                    <span>{isEn ? 'Open 3D Lab' : '3D Labı Aç'}</span>
+                  </button>
+                )}
+              </div>
+            )}
+
             <header className="space-y-3 border-b border-[#D5DEE7] pb-5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-lg bg-[#E9EEF3] text-[#1B2A41] font-medium border border-[#D5DEE7]">
-                    {isEn ? activeSymptomEn.categoryEn : activeSymptom.category}
+                    {activeExpandedTerm
+                      ? (isEn ? (ENGLISH_AZ_CATEGORIES[activeExpandedTerm.category] || activeExpandedTerm.category) : activeExpandedTerm.category)
+                      : (isEn ? activeSymptomEn.categoryEn : activeSymptom.category)}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-lg bg-[#F7F8F6] text-[#4E616E] border border-[#D5DEE7]">
-                    {isEn ? activeSymptomEn.entryTypeEn : ENTRY_TYPE_LABELS[activeSymptom.entryType]}
+                    {activeExpandedTerm
+                      ? (isEn ? ENGLISH_ENTRY_TYPE_LABELS[activeExpandedTerm.entryType] : ENTRY_TYPE_LABELS[activeExpandedTerm.entryType])
+                      : (isEn ? activeSymptomEn.entryTypeEn : ENTRY_TYPE_LABELS[activeSymptom.entryType])}
                   </span>
+                  {activeExpandedTerm && (
+                    <span
+                      className={`px-2.5 py-0.5 rounded-lg font-medium border ${
+                        SCIENTIFIC_STATUS_LABELS[activeExpandedTerm.clinicalStatus].cls
+                      }`}
+                    >
+                      {isEn
+                        ? SCIENTIFIC_STATUS_LABELS[activeExpandedTerm.clinicalStatus].en
+                        : SCIENTIFIC_STATUS_LABELS[activeExpandedTerm.clinicalStatus].tr}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -3379,7 +3587,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
               <div className="space-y-1">
                 <h3 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
-                  {isEn ? activeSymptomEn.label : activeSymptom.label}
+                  {activeExpandedTerm
+                    ? (isEn ? activeExpandedTerm.englishLabel : activeExpandedTerm.label)
+                    : (isEn ? activeSymptomEn.label : activeSymptom.label)}
                 </h3>
                 <div className="text-xs sm:text-sm text-[#4E616E] flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="font-medium text-[#1B2A41]">
@@ -3415,7 +3625,11 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8c2d29]">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
-                    <span>{isEn ? activeSymptomEn.emergencyTitle : 'Acil Uyarı İşaretleri'}</span>
+                    <span>
+                      {isEn
+                        ? (activeExpandedTerm ? 'Emergency Warning Signs' : activeSymptomEn.emergencyTitle)
+                        : 'Acil Uyarı İşaretleri'}
+                    </span>
                   </div>
                   <ul className="space-y-1 text-xs sm:text-sm text-[#4a2b2a]">
                     {activeSymptom.emergencySigns.map((em, idx) => (
@@ -3434,10 +3648,28 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             )}
 
             {/* Plain-language core answer */}
-            <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-[74ch]">
+            <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-[74ch] space-y-3">
               <p className="text-[15px] sm:text-base text-[#0F1C2E] leading-relaxed">
-                {isEn ? activeSymptomEn.shortAnswer : activeSymptom.shortAnswer}
+                {activeExpandedTerm
+                  ? activeExpandedTerm.shortAnswer
+                  : (isEn ? activeSymptomEn.shortAnswer : activeSymptom.shortAnswer)}
               </p>
+              {activeExpandedTerm && (
+                <div className="pt-3 border-t border-[#D5DEE7] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#2D3E4A]">
+                  <div className="p-3 rounded-xl bg-white/80 border border-[#D5DEE7]">
+                    <strong className="text-[#1B2A41] block mb-1">
+                      {isEn ? 'Clinical Formulation' : 'Klinik Çerçeve'}
+                    </strong>
+                    <p className="leading-relaxed">{activeExpandedTerm.professionalExplanation}</p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-white/80 border border-[#D5DEE7]">
+                    <strong className="text-[#1B2A41] block mb-1">
+                      {isEn ? 'Mechanisms & Evidence Models' : 'Mekanizma & Kuramsal Model'}
+                    </strong>
+                    <p className="leading-relaxed">{activeExpandedTerm.mechanismsAndModels}</p>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Grid 1: Signs & Daily Examples vs Clinical Features & Differential Comparison */}
@@ -3608,13 +3840,22 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {activeSymptom.relatedSlugs.map((relSlug) => {
-                    const relItem = COMMON_SYMPTOMS_DATA.find(s => s.slug === relSlug);
+                    const relItem = allEncyclopediaEntries.find(
+                      s => s.slug === relSlug || ('enSlug' in s && s.enSlug === relSlug)
+                    );
                     if (!relItem) return null;
-                    const relEn = getEnglishSymptomView(relItem);
+                    const isRelExp = 'isExpandedDraft' in relItem && relItem.isExpandedDraft;
+                    const relLabel = isRelExp
+                      ? (isEn ? relItem.englishLabel : relItem.label)
+                      : (isEn ? getEnglishSymptomView(relItem).label : relItem.label);
+                    const href = isRelExp
+                      ? `${getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang)}?term=${encodeURIComponent(isEn ? relItem.enSlug : relItem.slug)}`
+                      : getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${relItem.slug}`, lang);
                     return (
                       <a
                         key={relSlug}
-                        href={getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${relItem.slug}`, lang)}
+                        href={href}
+                        rel={isRelExp ? 'nofollow' : undefined}
                         onClick={(e) => {
                           e.preventDefault();
                           handleSelectSymptom(relItem);
@@ -3622,7 +3863,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                         }}
                         className="px-3 py-1.5 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] transition-colors inline-flex items-center gap-1"
                       >
-                        <span>{isEn ? relEn.label : relItem.label}</span>
+                        <span>{relLabel}</span>
                         <ChevronRight className="w-3 h-3 text-[#AAB7C4]" />
                       </a>
                     );
@@ -3643,6 +3884,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </span>
             </div>
           </article>
+          </>
+          )}
         </main>
       )}
 

@@ -391,7 +391,7 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
     genericName: 'Prazosin',
     brandNamesTR: ['Minipress (DİKKAT: Türkiye piyasasında aktif ticari preparatı bulunmayabilir / temin güçlüğü — TİTCK kontrol edilmelidir)'],
     drugClass: 'Özel Klinik Psikotrop / Nöropsikiyatrik Ajan',
-    indications: ['Hipertansiyon (onaylı)', 'TSSB (Travma Sonrası Stres Bozukluğu) İlişkili Kabuslar (off-label — kanıtlar heterojen olsa da klinik pratikte seçilmiş olgularda)'],
+    indications: ['Hipertansiyon (onaylı)', 'TSSB İlişkili Kabuslar (VA/DoD 2023: yalnızca kabuslar için "Weak For"; genel/global TSSB belirtileri için önerilmez — off-label)'],
     startingDose: '1 mg YATMADAN HEMEN ÖNCE ("İlk Doz Senkopu" riskini önlemek için yatağın kenarında alınıp hemen yatılmalıdır!)',
     targetDose: '2–10 mg/gün (kabuslarda akşam/bölünmüş; erkek savaş gazilerinde daha yüksek dozlar çalışılmıştır)',
     maxDose: '15–20 mg/gün',
@@ -404,12 +404,12 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
     monitoringLabs: ['Her doz artışında yatarak-ayakta kan basıncı (ortostatik TA); PDE-5 inhibitörleriyle (sildenafil/tadalafil) birlikte ciddi hipotansiyon riski!'],
     pregnancyLactation: 'Gebelik ve emzirmede kabus tedavisi için güvenlilik verisi yetersizdir.',
     clinicalPearls: [
-      'Raskind’in ilk küçük RCT’lerinde TSSB kabuslarında çok çarpıcı başarı göstermiş, ancak büyük VA PACT çok merkezli çalışması (Raskind et al. NEJM 2018) plasebodan üstünlük bulamayınca VA/DoD ve APA kılavuzlarında kanıt düzeyi "düşük/tartışmalı"ya çekilmiştir; yine de gece yüksek otonomik uyarılmışlığı (ortostatik TA artışı olan) hastalarda seçilmiş olgularda hâlâ denenir.',
-      'TÜRKİYE ERİŞİM NOTU: Türkiye piyasasında prazosin bulunmadığı dönemlerde hekimler aynı gruptan olmayan veya farklı alfa-blokörleri (doksazosin gibi — ancak KBB geçişi daha düşüktür) ya da psikoterapi (IRT — İmgeleme Prova Terapisi) önceliklendirir.'
+      'VA/DoD 2023 TSSB Kılavuzu kritik ayrımı: Prazosin YALNIZCA TSSB ilişkili kabuslar için zayıf/koşullu öneri ("Weak For") alır; buna karşılık genel/global TSSB semptomları için monoterapi veya güçlendirme olarak KULLANILMAMASI önerilir ("Suggests Against" — büyük VA PACT RKÇ [Raskind et al. NEJM 2018] dahil kanıtlara dayanarak).',
+      'TÜRKİYE ERİŞİM NOTU: Türkiye piyasasında prazosin bulunmadığı dönemlerde hekimler kanıta dayalı travma odaklı psikoterapiyi ve kabuslarda IRT (İmgeleme Prova Terapisi) yaklaşımını önceliklendirir; alternatif alfa-blokörler (ör. doksazosin) KBB geçişi ve sınırlı veri nedeniyle dikkatle değerlendirilmelidir.'
     ],
     formulationsTR: 'Türkiye piyasasında standart eczane erişimi sınırlı/yoktur; reçetelemeden önce TİTCK ithalat/stok durumu teyit edilmelidir.',
-    regulatoryNotes: 'TSSB kabusları için dünya genelinde off-label statüdedir.',
-    offLabelNotes: ['TSSB ilişkili travmatik kabuslar (2018 VA PACT RCT sonrası seçilmiş hiperarousal olgularında)'],
-    references: ['Raskind MA et al. NEJM (2018)', 'AASM Nightmare Disorder Position Paper', 'FDA DailyMed: Minipress']
+    regulatoryNotes: 'TSSB ilişkili kabuslar için dünya genelinde off-label statüdedir; genel TSSB belirtileri için kılavuzlar önermemektedir.',
+    offLabelNotes: ['TSSB ilişkili kabuslar (VA/DoD 2023: yalnızca kabuslara yönelik "Weak For"; genel TSSB belirtileri için "Suggests Against")'],
+    references: ['VA/DoD Clinical Practice Guideline for PTSD (2023)', 'Raskind MA et al. NEJM (2018)', 'AASM Nightmare Disorder Position Paper', 'FDA DailyMed: Minipress']
   }
 ];

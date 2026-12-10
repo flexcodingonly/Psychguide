@@ -334,6 +334,8 @@ const syncFiles = [
   'robots.txt',
   'llms.txt',
   'llms-full.txt',
+  'search-index-tr.json',
+  'search-index-en.json',
   '.htaccess'
 ];
 const syncMismatches: string[] = [];
@@ -370,14 +372,27 @@ const activeScalesCount = SCALES_DATA.filter(s => s.scoringEnabled !== false).le
 const disabledScalesCount = SCALES_DATA.filter(s => s.scoringEnabled === false).length;
 const disordersWithRefs = DISORDERS_DATA.filter(d => (d.references || []).length > 0).length;
 const medsWithRefs = MEDICATIONS_DATA.filter(m => (m.references || []).length > 0).length;
+let semanticCategoriesCovered = 0;
+let semanticUniqueQueries = 0;
+if (fs.existsSync(path.resolve(ROOT, 'SEO_KEYWORD_REGISTRY.json'))) {
+  try {
+    const reg = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'SEO_KEYWORD_REGISTRY.json'), 'utf-8'));
+    semanticCategoriesCovered = reg?.summary?.categoriesCovered || 0;
+    semanticUniqueQueries = reg?.summary?.uniqueMappedQueries || 0;
+  } catch {
+    semanticCategoriesCovered = 0;
+  }
+}
 
 record(
   'CHK-13',
-  'SEO Deliverables & Clinical Data Integrity',
+  'SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity',
   missingDeliverables.length === 0 &&
+    semanticCategoriesCovered === 15 &&
+    semanticUniqueQueries > 0 &&
     disordersWithRefs === DISORDERS_DATA.length &&
     medsWithRefs === MEDICATIONS_DATA.length,
-  `Deliverables missing=${missingDeliverables.length}; Disorders with refs=${disordersWithRefs}/${DISORDERS_DATA.length}; Medications with refs=${medsWithRefs}/${MEDICATIONS_DATA.length}; A-Z terms=${COMMON_SYMPTOMS_DATA.length}; Active scales=${activeScalesCount} (disabled=${disabledScalesCount})`
+  `Deliverables missing=${missingDeliverables.length}; Semantic categories=${semanticCategoriesCovered}/15 (${semanticUniqueQueries} unique queries); Disorders with refs=${disordersWithRefs}/${DISORDERS_DATA.length}; Medications with refs=${medsWithRefs}/${MEDICATIONS_DATA.length}; A-Z terms=${COMMON_SYMPTOMS_DATA.length}; Active scales=${activeScalesCount} (disabled=${disabledScalesCount})`
 );
 
 // 10. GEO Semantic HTML, Schema Integrity & Separated llms.txt Links

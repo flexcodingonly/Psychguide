@@ -14,6 +14,7 @@ import { EMERGENCY_TOPICS_DATA } from '../src/data/emergencyData';
 import { SPECIAL_AREAS_DATA } from '../src/data/specialAreasData';
 import { COMMON_SYMPTOMS_DATA } from '../src/data/commonSymptomsData';
 import { PSYCHODYNAMIC_INSIGHTS_TR } from '../src/data/psychodynamicsData';
+import { RESEARCH_STUDIES_DATA } from '../src/data/researchHubData';
 import {
   ENGLISH_EXPERIMENTAL_META,
   ENGLISH_DISORDER_GUIDES,
@@ -33,11 +34,7 @@ import {
   getLocalizedMedication
 } from '../src/i18n/enClinicalData';
 import { getLocalizedSymptom, getSymptomEnSlug } from '../src/i18n/enSymptomsData';
-import {
-  CORE_SEO_KEYWORD_CLUSTERS,
-  CONVERSATIONAL_QUERY_MAPPINGS,
-  INTERNAL_SEARCH_SYNONYM_MAP
-} from '../src/i18n/seoKeywordRegistry';
+import { buildUniversalSemanticSeo } from './semanticSeoEngine';
 import {
   ACTIVE_PATIENT_CONDITION_PAIRS,
   DRAFT_PATIENT_CONDITION_KEYS,
@@ -259,6 +256,76 @@ const routeSpecs: RoutePairSpec[] = [
     relatedTr: [{ label: 'Klinik Kılavuzlar', href: '/klinik/kilavuzlar' }, { label: 'İlaç Monografları', href: '/klinik/tedaviler' }],
     relatedEn: [{ label: 'Clinical Guidelines', href: '/en/clinical/guidelines' }, { label: 'Medication Monographs', href: '/en/clinical/medications' }]
   },
+  {
+    routeBase: { portal: 'research' },
+    cluster: 'research_hub',
+    audience: 'both',
+    intent: 'academic_research',
+    priority: '0.9',
+    changefreq: 'weekly',
+    h1Tr: 'Araştırmalar & Bilimsel Yenilikler Merkezi | Psikiyatri Literatürü',
+    h1En: 'Research & Scientific Innovation Hub | Psychiatry Trials & Appraisal',
+    leadTr: `Yeni psikofarmakoloji (KarXT, zuranolon), girişimsel psikiyatri (ELEKT-D, SAINT), GLP-1 AKB çalışması, CPIC farmakogenomik ve ${RESEARCH_STUDIES_DATA.length} kritik çalışmanın kanıta dayalı eleştirel analizi.`,
+    leadEn: `Critical appraisal of ${RESEARCH_STUDIES_DATA.length} pivotal clinical trials and regulatory milestones separating peer-reviewed breakthroughs from premature hype.`,
+    bulletsTr: [
+      'Her çalışmada doğrulanmış PMID/DOI, sınırlılıklar ve çıkar çatışması beyanı',
+      'Bugün Klinik Pratiği Değiştirir mi? açık karar çerçevesi ve STAR*D / CATIE / BALANCE klasik arşivi'
+    ],
+    bulletsEn: [
+      'Verified PMID/DOI identifiers, methodological limitations, and funding disclosures',
+      'Explicit "Does This Change Practice Today?" verdict alongside STAR*D, CATIE, CUtLASS, and BALANCE archive'
+    ],
+    relatedTr: [
+      { label: 'Klinik Kılavuzlar (25)', href: '/klinik/kilavuzlar' },
+      { label: `Psikotrop İlaç Monografları (${MEDICATIONS_DATA.length})`, href: '/klinik/tedaviler' }
+    ],
+    relatedEn: [
+      { label: 'Clinical Guidelines (25)', href: '/en/clinical/guidelines' },
+      { label: `Psychotropic Monographs (${MEDICATIONS_DATA.length})`, href: '/en/clinical/medications' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Kayıtlı Çalışma', value: `${RESEARCH_STUDIES_DATA.length} Kritik Yayın & Karar` },
+        { label: 'Kapsam', value: '9 Güncel Araştırma Alanı + Klasik RKÇ Arşivi' }
+      ],
+      editorialNote:
+        'Bu merkez hakemli klinik araştırmaları ve FDA/EMA/MHRA/TİTCK düzenleyici otorite kararlarını nesnel olarak değerlendirir; erken faz çalışmaların rutin tedavi yerine geçmediğini özellikle vurgular.',
+      tables: [
+        {
+          caption: 'Öne Çıkan Araştırma ve Düzenleyici Karar Özeti',
+          headers: ['Çalışma / Otorite', 'Yıl', 'Dergi / Kurum', 'Pratiği Değiştirir mi?'],
+          rows: RESEARCH_STUDIES_DATA.map((st) => [
+            st.title.tr,
+            String(st.year),
+            st.journalOrAuthority,
+            st.changesPractice ? 'Evet (belirtilen kapsamda)' : 'Henüz Hayır / Araştırma'
+          ])
+        }
+      ],
+      citations: RESEARCH_STUDIES_DATA.map((st) => st.citation)
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Indexed Entries', value: `${RESEARCH_STUDIES_DATA.length} Trials & Regulatory Milestones` },
+        { label: 'Scope', value: '9 Emerging Domains + Landmark Trials Archive' }
+      ],
+      editorialNote:
+        'Critical synthesis separating peer-reviewed evidence and regulatory labeling (FDA/EMA/MHRA/TITCK) from unvalidated clinical hype; investigational agents remain outside routine care.',
+      tables: [
+        {
+          caption: 'Research Hub Appraisal Summary Matrix',
+          headers: ['Study / Milestone', 'Year', 'Journal / Authority', 'Changes Practice Today?'],
+          rows: RESEARCH_STUDIES_DATA.map((st) => [
+            st.title.en,
+            String(st.year),
+            st.journalOrAuthority,
+            st.changesPractice ? 'Yes (within approved scope)' : 'Not Routine Yet'
+          ])
+        }
+      ],
+      citations: RESEARCH_STUDIES_DATA.map((st) => st.citation)
+    }
+  },
 
   // 2. Patient / Everyone Portal Hubs
   {
@@ -354,8 +421,8 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: 'Evidence-based answers on antidepressant onset, non-addiction vs. gradual tapering, side-effect management, and maintenance duration.',
     bulletsTr: ['SSRI/SNRI etki başlangıcı (2–4 hafta)', 'Bağımlılık ile kesilme belirtisi arasındaki bilimsel fark', 'Hekim kontrolünde kademeli azaltma'],
     bulletsEn: ['SSRI/SNRI onset timeline (2–4 weeks)', 'Scientific distinction between addiction and discontinuation symptoms', 'Clinician-guided tapering'],
-    relatedTr: [{ label: '99 Psikotrop İlaç Monografı (Klinik)', href: '/klinik/tedaviler' }, { label: 'Doğrular ve Yanlışlar', href: '/bireysel/yaklasimlar-ve-bilgiler' }],
-    relatedEn: [{ label: '99 Psychotropic Drug Monographs (Clinical)', href: '/en/clinical/medications' }, { label: 'Mental Health Facts & Myths', href: '/en/everyone/facts-myths' }]
+    relatedTr: [{ label: `${MEDICATIONS_DATA.length} Psikotrop İlaç Monografı (Klinik)`, href: '/klinik/tedaviler' }, { label: 'Doğrular ve Yanlışlar', href: '/bireysel/yaklasimlar-ve-bilgiler' }],
+    relatedEn: [{ label: `${MEDICATIONS_DATA.length} Psychotropic Drug Monographs (Clinical)`, href: '/en/clinical/medications' }, { label: 'Mental Health Facts & Myths', href: '/en/everyone/facts-myths' }]
   },
   {
     routeBase: { portal: 'patient', targetId: 'yaklasimlar-ve-bilgiler' },
@@ -424,15 +491,15 @@ const routeSpecs: RoutePairSpec[] = [
       `${activeScales.length} validated interactive psychiatric scales and 6 emergency psychiatry protocols`
     ],
     relatedTr: [
-      { label: 'Psikiyatrik Tanılar (76)', href: '/klinik/tanilar' },
-      { label: 'İlaç Monografları (99)', href: '/klinik/tedaviler' },
+      { label: `Psikiyatrik Tanılar (${DISORDERS_DATA.length})`, href: '/klinik/tanilar' },
+      { label: `İlaç Monografları (${MEDICATIONS_DATA.length})`, href: '/klinik/tedaviler' },
       { label: 'Klinik Hesaplayıcılar (QTc/CYP)', href: '/klinik/tablolar' },
       { label: 'Klinik Ölçekler', href: '/klinik/olcekler' },
       { label: 'Acil Psikiyatri Protokolleri', href: '/klinik/acil' }
     ],
     relatedEn: [
-      { label: 'Psychiatric Disorders (76)', href: '/en/clinical/disorders' },
-      { label: 'Psychotropic Monographs (99)', href: '/en/clinical/medications' },
+      { label: `Psychiatric Disorders (${DISORDERS_DATA.length})`, href: '/en/clinical/disorders' },
+      { label: `Psychotropic Monographs (${MEDICATIONS_DATA.length})`, href: '/en/clinical/medications' },
       { label: 'Clinical Calculators (QTc/CYP)', href: '/en/clinical/calculators' },
       { label: 'Clinical Scales', href: '/en/clinical/scales' },
       { label: 'Emergency Psychiatry Protocols', href: '/en/clinical/emergency' }
@@ -451,8 +518,8 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: 'Automated ECG QTc calculator (Bazett, Fridericia, Framingham, Hodges), Cockcroft-Gault CrCl, CYP450 interaction matrix, lithium estimator, and antipsychotic/benzodiazepine equivalence tables.',
     bulletsTr: ['QTc otomatik düzeltme formülleri', 'CYP450 inhibitör/indükleyici etkileşim matrisi', 'Antipsikotik CPZ eşdeğerlik ve geçiş (switch) rehberi'],
     bulletsEn: ['Automated QTc correction formulas', 'CYP450 inhibitor/inducer interaction matrix', 'Antipsychotic CPZ equivalence and cross-titration reference'],
-    relatedTr: [{ label: '99 İlaç Monografı', href: '/klinik/tedaviler' }, { label: '3D İlaç Etkileşim Ağı', href: '/deneysel/ilac-etkilesimi' }],
-    relatedEn: [{ label: '99 Drug Monographs', href: '/en/clinical/medications' }, { label: '3D Drug Interaction Network', href: '/en/experimental/drug-interactions' }]
+    relatedTr: [{ label: `${MEDICATIONS_DATA.length} İlaç Monografı`, href: '/klinik/tedaviler' }, { label: '3D İlaç Etkileşim Ağı', href: '/deneysel/ilac-etkilesimi' }],
+    relatedEn: [{ label: `${MEDICATIONS_DATA.length} Drug Monographs`, href: '/en/clinical/medications' }, { label: '3D Drug Interaction Network', href: '/en/experimental/drug-interactions' }]
   },
   {
     routeBase: { portal: 'professional', section: 'assessment' },
@@ -1014,12 +1081,12 @@ for (const d of DISORDERS_DATA) {
       'Includes differential diagnosis, red flags, and evidence-based first-line treatment guidance'
     ],
     relatedTr: [
-      { label: 'Tüm Psikiyatrik Tanılar (76)', href: '/klinik/tanilar' },
+      { label: `Tüm Psikiyatrik Tanılar (${DISORDERS_DATA.length})`, href: '/klinik/tanilar' },
       { label: 'Psikotrop İlaç Monografları', href: '/klinik/tedaviler' },
       { label: 'Klinik Kılavuzlar', href: '/klinik/kilavuzlar' }
     ],
     relatedEn: [
-      { label: 'All Psychiatric Disorders (76)', href: '/en/clinical/disorders' },
+      { label: `All Psychiatric Disorders (${DISORDERS_DATA.length})`, href: '/en/clinical/disorders' },
       { label: 'Psychotropic Drug Monographs', href: '/en/clinical/medications' },
       { label: 'Clinical Guidelines', href: '/en/clinical/guidelines' }
     ],
@@ -1178,12 +1245,12 @@ for (const m of MEDICATIONS_DATA) {
           `Local Brand Names (TR): ${m.brandNamesTR.slice(0, 4).join(', ')}`
         ],
     relatedTr: [
-      { label: 'Tüm İlaç Monografları (99)', href: '/klinik/tedaviler' },
+      { label: `Tüm İlaç Monografları (${MEDICATIONS_DATA.length})`, href: '/klinik/tedaviler' },
       { label: 'QTc & CYP450 Hesaplayıcıları', href: '/klinik/tablolar' },
       { label: '3D İlaç Etkileşim Ağı', href: '/deneysel/ilac-etkilesimi' }
     ],
     relatedEn: [
-      { label: 'All Psychotropic Monographs (99)', href: '/en/clinical/medications' },
+      { label: `All Psychotropic Monographs (${MEDICATIONS_DATA.length})`, href: '/en/clinical/medications' },
       { label: 'QTc & CYP450 Calculators', href: '/en/clinical/calculators' },
       { label: '3D Drug Interaction Network', href: '/en/experimental/drug-interactions' }
     ],
@@ -1565,6 +1632,7 @@ ${approvedRouteMarkdown('/klinik/olcekler', `Valide Aktif Klinik Ölçekler (${c
 ${approvedRouteMarkdown('/klinik/acil', `Acil Psikiyatri Protokolleri (${counts.emergencies})`)}
 ${approvedRouteMarkdown('/klinik/ozel-alanlar', `Özel Klinik Alanlar (${counts.specialAreas})`)}
 ${approvedRouteMarkdown('/kaynaklar')}
+${approvedRouteMarkdown('/arastirmalar', `Araştırmalar & Bilimsel Yenilikler Merkezi (${RESEARCH_STUDIES_DATA.length} Çalışma)`)}
 ${approvedRouteMarkdown('/deneysel', `Deneysel 3D Nörobiyoloji Laboratuvarı (${counts.experimental3DLabs})`)}
 ${approvedRouteMarkdown('/psikodinamik', `Psikodinamik İçgörüler (${counts.psychodynamicArticles} Makale)`)}
 ${approvedRouteMarkdown('/hakkinda')}
@@ -1585,6 +1653,7 @@ ${approvedRouteMarkdown('/en/clinical/scales', `Validated Active Clinical Scales
 ${approvedRouteMarkdown('/en/clinical/emergency', `Emergency Psychiatry Protocols (${counts.emergencies})`)}
 ${approvedRouteMarkdown('/en/clinical/special-areas', `Special Populations & CLP (${counts.specialAreas})`)}
 ${approvedRouteMarkdown('/en/resources')}
+${approvedRouteMarkdown('/en/research', `Research & Scientific Innovation Hub (${RESEARCH_STUDIES_DATA.length} Entries)`)}
 ${approvedRouteMarkdown('/en/experimental', `Experimental 3D Neurobiology Lab (${counts.experimental3DLabs})`)}
 ${approvedRouteMarkdown('/en/psychodynamic', `Psychodynamic Insights (${counts.psychodynamicArticles} Articles)`)}
 ${approvedRouteMarkdown('/en/about')}
@@ -1675,164 +1744,16 @@ validateLlmsMarkdownLinks(normalizedLlmsFullTxt, 'public/llms-full.txt');
 fs.writeFileSync(path.resolve(PUBLIC_DIR, 'llms.txt'), normalizedLlmsTxt, 'utf-8');
 fs.writeFileSync(path.resolve(PUBLIC_DIR, 'llms-full.txt'), normalizedLlmsFullTxt, 'utf-8');
 
-// 4. Emit Root Deliverable: SEO_KEYWORD_REGISTRY.json
-const entityKeywords = [
-  // Disorders (76 TR + 76 EN)
-  ...DISORDERS_DATA.flatMap(d => {
-    const enMeta = ENGLISH_DISORDER_NAMES[d.id];
-    const enName = enMeta?.name || d.name;
-    return [
-      {
-        id: `disorder-tr-${d.id}`,
-        category: 'CLINICAL_DISORDER',
-        language: 'tr',
-        audience: 'clinician',
-        searchIntent: 'physician_clinical_reference',
-        canonicalUrl: `${PRIMARY_DOMAIN}/klinik/tanilar/${d.id}`,
-        primaryKeyword: `${d.name.toLowerCase()} tanı kriterleri`,
-        secondaryKeywords: [d.name, d.dsmCode, d.icd11Code || '', `${d.name} tedavisi`, `${d.name} DSM-5-TR`].filter(Boolean),
-        synonyms: [d.category, enName],
-        relatedEntities: [d.category, d.dsmCode]
-      },
-      {
-        id: `disorder-en-${d.id}`,
-        category: 'CLINICAL_DISORDER_EN',
-        language: 'en',
-        audience: 'clinician',
-        searchIntent: 'physician_clinical_reference',
-        canonicalUrl: `${PRIMARY_DOMAIN}/en/clinical/disorders/${d.id}`,
-        primaryKeyword: `${enName.toLowerCase()} DSM-5-TR criteria`,
-        secondaryKeywords: [enName, `${enName} treatment guidelines`, d.dsmCode, d.icd11Code || ''].filter(Boolean),
-        synonyms: [enMeta?.category || 'Psychiatry', d.name],
-        relatedEntities: [enMeta?.category || 'Psychiatry', d.dsmCode]
-      }
-    ];
-  }),
-  // Medications (99 TR + 99 EN)
-  ...MEDICATIONS_DATA.flatMap(m => {
-    const enName = ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName;
-    const enClass = ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass;
-    return [
-      {
-        id: `med-tr-${m.id}`,
-        category: 'MEDICATION_MONOGRAPH',
-        language: 'tr',
-        audience: 'clinician',
-        searchIntent: 'medication_information',
-        canonicalUrl: `${PRIMARY_DOMAIN}/klinik/tedaviler/${m.id}`,
-        primaryKeyword: `${m.genericName.toLowerCase()} dozaj ve yan etkileri`,
-        secondaryKeywords: [m.genericName, m.drugClass, ...m.brandNamesTR.slice(0, 4), `${m.genericName} CYP450`],
-        synonyms: [enName, enClass],
-        relatedEntities: [m.drugClass, ...m.indications.slice(0, 3)]
-      },
-      {
-        id: `med-en-${m.id}`,
-        category: 'MEDICATION_MONOGRAPH_EN',
-        language: 'en',
-        audience: 'clinician',
-        searchIntent: 'medication_information',
-        canonicalUrl: `${PRIMARY_DOMAIN}/en/clinical/medications/${m.id}`,
-        primaryKeyword: `${enName.toLowerCase()} dosing and pharmacology`,
-        secondaryKeywords: [enName, enClass, `${enName} CYP450 interactions`, `${enName} side effects`],
-        synonyms: [m.genericName, ...m.brandNamesTR.slice(0, 3)],
-        relatedEntities: [enClass]
-      }
-    ];
-  }),
-  // Symptoms & Psychiatry A–Z (176 TR + 176 EN)
-  ...COMMON_SYMPTOMS_DATA.flatMap(sym => {
-    const enSlug = getSymptomEnSlug(sym);
-    const locEn = getLocalizedSymptom(sym, 'en');
-    return [
-      {
-        id: `az-tr-${sym.slug}`,
-        category: 'PSYCHIATRY_AZ',
-        language: 'tr',
-        audience: 'both',
-        searchIntent: 'patient_education',
-        canonicalUrl: `${PRIMARY_DOMAIN}/bireysel/belirtiler/${sym.slug}`,
-        primaryKeyword: sym.label.toLowerCase(),
-        secondaryKeywords: [sym.medicalTerm, sym.englishTerm, sym.category],
-        synonyms: sym.laySynonyms,
-        naturalLanguageQuestions: (sym.faqs || []).map(f => f.q),
-        relatedEntities: sym.relatedSlugs || []
-      },
-      {
-        id: `az-en-${enSlug}`,
-        category: 'PSYCHIATRY_AZ_EN',
-        language: 'en',
-        audience: 'both',
-        searchIntent: 'patient_education',
-        canonicalUrl: `${PRIMARY_DOMAIN}/en/everyone/symptoms/${enSlug}`,
-        primaryKeyword: locEn.label.toLowerCase(),
-        secondaryKeywords: [sym.englishTerm, sym.medicalTerm],
-        synonyms: [sym.label],
-        naturalLanguageQuestions: (locEn.faqs || []).map(f => f.q),
-        relatedEntities: sym.relatedSlugs || []
-      }
-    ];
-  }),
-  // Validated Active Scales (7 TR + 7 EN)
-  ...activeScales.flatMap(s => {
-    const enName = ENGLISH_SCALE_TITLES[s.id] || s.name;
-    return [
-      {
-        id: `scale-tr-${s.id}`,
-        category: 'CLINICAL_SCALE',
-        language: 'tr',
-        audience: 'clinician',
-        searchIntent: 'clinical_tool_usage',
-        canonicalUrl: `${PRIMARY_DOMAIN}/klinik/olcekler/${s.id}`,
-        primaryKeyword: `${s.code} ölçeği puanlama`,
-        secondaryKeywords: [s.code, s.name, `${s.code} kesme değeri`, s.targetCondition],
-        synonyms: [enName],
-        relatedEntities: [s.targetCondition]
-      },
-      {
-        id: `scale-en-${s.id}`,
-        category: 'CLINICAL_SCALE_EN',
-        language: 'en',
-        audience: 'clinician',
-        searchIntent: 'clinical_tool_usage',
-        canonicalUrl: `${PRIMARY_DOMAIN}/en/clinical/scales/${s.id}`,
-        primaryKeyword: `${s.code} psychiatric rating scale scoring`,
-        secondaryKeywords: [s.code, enName, `${s.code} cutoffs`],
-        synonyms: [s.name],
-        relatedEntities: [s.code]
-      }
-    ];
-  })
-];
-
-const keywordRegistryPayload = {
-  generatedAt: TODAY,
-  brand: {
-    primaryName: 'TRPsikiyatri',
-    canonicalDomain: PRIMARY_DOMAIN,
-    developmentIdentity: 'TRPsych Labs',
-    editor: 'Dr. Mehmet Doğuş Sönmez',
-    legitimateAlternateNames: ['TR Psikiyatri', 'psikiyatri.io', 'TRPsych Labs'],
-    note: 'No search volumes, keyword difficulties, or external ranking figures are fabricated in this registry.'
-  },
-  summary: {
-    coreStrategicClusters: CORE_SEO_KEYWORD_CLUSTERS.length,
-    conversationalQueryGroups: CONVERSATIONAL_QUERY_MAPPINGS.length,
-    entityKeywordEntries: entityKeywords.length,
-    internalSearchSynonymKeys: Object.keys(INTERNAL_SEARCH_SYNONYM_MAP).length
-  },
-  coreStrategicClusters: CORE_SEO_KEYWORD_CLUSTERS.map(c => ({
-    ...c,
-    canonicalUrl: `${PRIMARY_DOMAIN}${c.canonicalPath === '/' ? '/' : c.canonicalPath}`
-  })),
-  conversationalQueryMappings: CONVERSATIONAL_QUERY_MAPPINGS,
-  internalSearchOnlySynonymMap: {
-    internalSearchOnly: true,
-    note: 'Used exclusively inside QuickSearchModal for typo and shorthand tolerance; misspellings are never shown in public copy.',
-    map: INTERNAL_SEARCH_SYNONYM_MAP
-  },
-  entityKeywords
-};
-fs.writeFileSync(path.resolve(ROOT_DIR, 'SEO_KEYWORD_REGISTRY.json'), JSON.stringify(keywordRegistryPayload, null, 2), 'utf-8');
+// 4. Emit Root Deliverable: SEO_KEYWORD_REGISTRY.json & Language-Specific Lazy Search Indexes
+const {
+  registryPayload,
+  searchIndexTr,
+  searchIndexEn,
+  summary: semanticSummary
+} = buildUniversalSemanticSeo(PRIMARY_DOMAIN, TODAY);
+fs.writeFileSync(path.resolve(ROOT_DIR, 'SEO_KEYWORD_REGISTRY.json'), JSON.stringify(registryPayload, null, 2), 'utf-8');
+fs.writeFileSync(path.resolve(PUBLIC_DIR, 'search-index-tr.json'), JSON.stringify(searchIndexTr), 'utf-8');
+fs.writeFileSync(path.resolve(PUBLIC_DIR, 'search-index-en.json'), JSON.stringify(searchIndexEn), 'utf-8');
 
 // 5. Emit Root Deliverable: SEO_CONTENT_MAP.json
 const contentMapPayload = {
@@ -1880,5 +1801,5 @@ const contentMapPayload = {
 fs.writeFileSync(path.resolve(ROOT_DIR, 'SEO_CONTENT_MAP.json'), JSON.stringify(contentMapPayload, null, 2), 'utf-8');
 
 console.log(
-  `[SEO Generator] Built bilingual sitemaps (${trIndexableList.length} TR + ${enIndexableList.length} EN = ${allIndexableRoutes.length} indexable URLs; ${Object.keys(noIndexRoutesByPath).length} noindex routes excluded), seo-routes.json, llms.txt, llms-full.txt, SEO_KEYWORD_REGISTRY.json, and SEO_CONTENT_MAP.json.`
+  `[SEO Generator] Built bilingual sitemaps (${trIndexableList.length} TR + ${enIndexableList.length} EN = ${allIndexableRoutes.length} indexable URLs; ${Object.keys(noIndexRoutesByPath).length} noindex routes excluded), seo-routes.json, llms.txt, llms-full.txt, SEO_KEYWORD_REGISTRY.json (${semanticSummary.categoriesCovered}/15 categories, ${semanticSummary.entityKeywordEntries} entities, ${semanticSummary.uniqueMappedQueries} unique queries, ${semanticSummary.duplicatesRemoved} duplicates removed), search-index-tr/en.json, and SEO_CONTENT_MAP.json.`
 );

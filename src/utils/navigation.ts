@@ -21,6 +21,8 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'hakkimizda',
   'iletisim',
   'kaynaklar',
+  'arastirmalar',
+  'arastirma',
   'en',
   'patient',
   'everyone',
@@ -28,6 +30,7 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'professional',
   'psychodynamic',
   'experimental',
+  'research',
   'about',
   'contact',
   'resources'

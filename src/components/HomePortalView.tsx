@@ -498,6 +498,35 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
         </div>
       </section>
 
+      {/* 4b. RESEARCH & SCIENTIFIC INNOVATION STRIP */}
+      <section>
+        <button
+          type="button"
+          onClick={() => onNavigatePortal('research')}
+          className="w-full text-left bg-[#E9EEF3]/70 hover:bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors cursor-pointer"
+        >
+          <div className="space-y-1">
+            <div className="text-[11px] font-mono uppercase tracking-[0.09em] text-[#1B2A41]">
+              {isEn ? 'RESEARCH & SCIENTIFIC INNOVATION' : 'ARAŞTIRMALAR & BİLİMSEL YENİLİKLER'}
+            </div>
+            <div className="font-serif font-semibold text-lg text-[#0F1C2E]">
+              {isEn
+                ? 'Emerging Trials, FDA/EMA Regulatory Decisions & Landmark RCT Archive'
+                : 'Yeni Klinik Çalışmalar, FDA/EMA/TİTCK Ruhsat Kararları ve Dönüm Noktası Arşiv'}
+            </div>
+            <p className="text-xs text-[#4E616E] leading-relaxed">
+              {isEn
+                ? 'Critical appraisal of KarXT, zuranolone, ELEKT-D, semaglutide AUD trial, CPIC pharmacogenomics, anti-amyloid antibodies, and STAR*D/CATIE/BALANCE.'
+                : 'KarXT, zuranolon, ELEKT-D, semaglutid AKB çalışması, CPIC farmakogenomik, anti-amiloid antikorlar ve STAR*D/CATIE/BALANCE eleştirel sentezi.'}
+            </p>
+          </div>
+          <span className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#D5DEE7] text-[#1B2A41] text-xs font-semibold rounded-xl whitespace-nowrap shrink-0">
+            <span>{isEn ? 'Open Research Hub' : 'Araştırma Merkezini Aç'}</span>
+            <ArrowRight className="w-4 h-4" />
+          </span>
+        </button>
+      </section>
+
       {/* 5. DISCOVERY & BRIDGE CARDS */}
       <section className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#D5DEE7] bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
         <button

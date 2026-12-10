@@ -208,7 +208,7 @@ async function startServer() {
     });
   }
 
-  // 2b. AI Discoverability llms.txt routes
+  // 2b. AI Discoverability llms.txt routes & Lazy Language Search Indexes
   for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
     app.get(`/${llmsFile}`, (_req: Request, res: Response) => {
       const filePath = path.resolve(__dirname, `public/${llmsFile}`);
@@ -216,6 +216,20 @@ async function startServer() {
         res.type('text/plain; charset=utf-8').sendFile(filePath);
       } else {
         res.status(404).send(`${llmsFile} not found`);
+      }
+    });
+  }
+
+  for (const idxFile of ['search-index-tr.json', 'search-index-en.json']) {
+    app.get(`/${idxFile}`, (_req: Request, res: Response) => {
+      const prodPath = path.resolve(__dirname, `dist/${idxFile}`);
+      const pubPath = path.resolve(__dirname, `public/${idxFile}`);
+      const targetPath = isProduction && fs.existsSync(prodPath) ? prodPath : pubPath;
+      if (fs.existsSync(targetPath)) {
+        res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+        res.type('application/json; charset=utf-8').sendFile(targetPath);
+      } else {
+        res.status(404).send(`${idxFile} not found`);
       }
     });
   }
