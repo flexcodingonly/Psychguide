@@ -2426,6 +2426,47 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     );
   });
 
+  entityKeywords.push(
+    buildRecord(
+      {
+        id: 'hub-explore-tr',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/kesfet`,
+        primaryKeyword: 'TRPsikiyatri keşfet modüller ve klinik araçlar',
+        secondaryKeywords: [
+          'psikiyatri araçları ve ölçekler dizini',
+          'psikofarmakoloji ilaç etkileşimleri ve hesaplayıcılar',
+          'TRPsych Labs 3D laboratuvar ve akademik kaynaklar'
+        ],
+        relatedEntities: ['DSM-5-TR', 'ICD-11', 'TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-explore-en',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/explore`,
+        primaryKeyword: 'TRPsikiyatri explore clinical tools and modules',
+        secondaryKeywords: [
+          'psychiatry calculators scales and drug interactions directory',
+          'psychopharmacology monographs and disorder guides',
+          'TRPsych Labs 3D neurobiology hub'
+        ],
+        relatedEntities: ['DSM-5-TR', 'ICD-11', 'TRPsych Labs']
+      },
+      stats
+    )
+  );
+
   // Check if any disorder/medication lacks EN coverage (completeness audit)
   for (const d of DISORDERS_DATA) {
     const en = getLocalizedDisorder(d, 'en');

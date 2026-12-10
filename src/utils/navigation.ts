@@ -43,7 +43,9 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'privacy',
   'cocuk-ergen-psikiyatrisi',
   'child-adolescent-psychiatry',
-  'child-psychiatry'
+  'child-psychiatry',
+  'kesfet',
+  'explore'
 ];
 
 export function isLegacyHashRoute(hash: string): boolean {

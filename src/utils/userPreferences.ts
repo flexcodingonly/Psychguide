@@ -7,7 +7,7 @@ export interface UserSavedItem {
   title: string;
   subtitle?: string;
   category: string;
-  portal: 'patient' | 'professional' | 'psychodynamic' | 'child_psychiatry';
+  portal: 'patient' | 'professional' | 'psychodynamic' | 'child_psychiatry' | 'resources' | 'experimental' | 'research' | 'explore';
   section?: string;
   targetId?: string;
   timestamp: number;
@@ -17,7 +17,16 @@ const FAVORITES_STORAGE_KEY = 'psychds_user_favorites';
 const RECENTLY_VIEWED_STORAGE_KEY = 'psychds_recently_viewed';
 const MAX_RECENT_ITEMS = 10;
 const MAX_FAVORITE_ITEMS = 100;
-const ALLOWED_PORTALS = new Set<UserSavedItem['portal']>(['patient', 'professional', 'psychodynamic', 'child_psychiatry']);
+const ALLOWED_PORTALS = new Set<UserSavedItem['portal']>([
+  'patient',
+  'professional',
+  'psychodynamic',
+  'child_psychiatry',
+  'resources',
+  'experimental',
+  'research',
+  'explore'
+]);
 
 export function sanitizeSavedItems(rawValue: unknown, maxItems = MAX_FAVORITE_ITEMS): UserSavedItem[] {
   if (!Array.isArray(rawValue)) return [];

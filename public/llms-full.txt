@@ -1,6 +1,6 @@
 # TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing all 1092 approved indexable routes (546 Turkish + 546 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
+> Directory Scope: This file is an expanded bilingual route directory listing all 1094 approved indexable routes (547 Turkish + 547 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
 
 # TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
@@ -11,7 +11,7 @@
 - Brand: TRPsikiyatri (TRPsych Labs)
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Canonical Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 1092 approved indexable routes (546 TR + 546 EN)
+- Languages: Turkish (default: /) and English (/en) across 1094 approved indexable routes (547 TR + 547 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -29,6 +29,7 @@
 - [What Conditions Does Psychiatry Treat? (What Conditions Does Psychiatry Treat?)](https://psikiyatri.io/en/everyone/symptoms/what-does-psychiatry-treat)
 
 ## Major Portals & Sections (Turkish)
+- [Keşfet Panosu — Tüm Modüller ve Klinik Araçlar (TR)](https://psikiyatri.io/kesfet)
 - [Herkes İçin Psikiyatri (TR)](https://psikiyatri.io/bireysel)
 - [Ruh Sağlığı Hastalık Rehberleri (15)](https://psikiyatri.io/bireysel/hastaliklar)
 - [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://psikiyatri.io/bireysel/belirtiler)
@@ -52,6 +53,7 @@
 - [Kullanım Koşulları, Gizlilik ve Tıbbi Sorumluluk · TRPsikiyatri](https://psikiyatri.io/kullanim-kosullari)
 
 ## Major Portals & Sections (English)
+- [Explore Dashboard — All Modules & Clinical Tools (EN)](https://psikiyatri.io/en/explore)
 - [Psychiatry for Everyone (EN)](https://psikiyatri.io/en/everyone)
 - [Mental Health Condition Guides (15)](https://psikiyatri.io/en/everyone/conditions)
 - [Symptoms & Psychiatry A–Z (176 Concepts)](https://psikiyatri.io/en/everyone/symptoms)
@@ -87,7 +89,7 @@
 
 ---
 
-## Expanded Directory by Content Cluster (1092 Approved Indexable Routes)
+## Expanded Directory by Content Cluster (1094 Approved Indexable Routes)
 
 ### Patient & Family Condition Guides — Turkish (15)
 - [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://psikiyatri.io/bireysel/hastalik/depresyon)

@@ -186,6 +186,41 @@ const routeSpecs: RoutePairSpec[] = [
     relatedEn: CORE_PILLAR_LINKS_EN
   },
   {
+    routeBase: { portal: 'explore' },
+    cluster: 'platform_explore',
+    audience: 'both',
+    intent: 'brand_navigation',
+    priority: '0.95',
+    changefreq: 'daily',
+    includeImageInSitemap: true,
+    h1Tr: 'Keşfet — TRPsikiyatri Modüller, Klinik Araçlar ve Kaynaklar',
+    h1En: 'Explore — TRPsikiyatri Clinical Tools, Guides & 3D Labs',
+    leadTr: `TRPsikiyatri Keşfet panosu üzerinden ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} ilaç monografı, ${COMMON_SYMPTOMS_DATA.length} Psikiyatri A–Z kavramı, ${activeScales.length} aktif klinik ölçek (${disabledScales.length} referans ölçek özeti), QTc/CYP450 hesaplayıcıları ve 10 interaktif 3D laboratuvara tek noktadan ulaşın.`,
+    leadEn: `Unified Explore directory connecting ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 disorder guides, ${MEDICATIONS_DATA.length} medication monographs, ${COMMON_SYMPTOMS_DATA.length} Psychiatry A–Z concepts, ${activeScales.length} active clinical scales (${disabledScales.length} reference-only summaries), QTc/CYP450 tools, and 10 interactive 3D labs.`,
+    bulletsTr: [
+      'Ruh Sağlığı, Klinik Psikiyatri, Psikodinamik, Psikofarmakoloji ve Psikiyatri A–Z modülleri',
+      `${activeScales.length} aktif interaktif skorlanan ölçek ve ${disabledScales.length} telif/referans özeti ayrımı`,
+      'Klinik hesaplayıcılar, ilaç etkileşim radarı, acil psikiyatri, akademik kaynaklar ve TRPsych Labs 3D'
+    ],
+    bulletsEn: [
+      'Direct access to Mental Health, Clinical Psychiatry, Psychodynamics, Psychopharmacology, and Psychiatry A–Z',
+      `Clear separation between ${activeScales.length} active scoring scales and ${disabledScales.length} reference-only scale summaries`,
+      'Clinical calculators, drug interaction radar, emergency protocols, academic library, and TRPsych Labs 3D'
+    ],
+    relatedTr: [
+      { label: 'Herkes İçin Psikiyatri', href: '/bireysel' },
+      { label: 'Klinik Portal', href: '/klinik' },
+      { label: 'Psikofarmakoloji Monografları', href: '/klinik/tedaviler' },
+      { label: 'Deneysel 3D Laboratuvar', href: '/deneysel' }
+    ],
+    relatedEn: [
+      { label: 'Psychiatry for Everyone', href: '/en/everyone' },
+      { label: 'Clinical Portal', href: '/en/clinical' },
+      { label: 'Psychopharmacology Monographs', href: '/en/clinical/medications' },
+      { label: 'Experimental 3D Lab', href: '/en/experimental' }
+    ]
+  },
+  {
     routeBase: { portal: 'about' },
     cluster: 'brand_authority',
     audience: 'both',
@@ -1705,6 +1740,7 @@ ${approvedRouteMarkdown('/en/everyone/symptoms/psychiatrist-vs-psychologist')}
 ${approvedRouteMarkdown('/en/everyone/symptoms/what-does-psychiatry-treat')}
 
 ## Major Portals & Sections (Turkish)
+${approvedRouteMarkdown('/kesfet', 'Keşfet Panosu — Tüm Modüller ve Klinik Araçlar (TR)')}
 ${approvedRouteMarkdown('/bireysel', 'Herkes İçin Psikiyatri (TR)')}
 ${approvedRouteMarkdown('/bireysel/hastaliklar', `Ruh Sağlığı Hastalık Rehberleri (${counts.patientConditionsActive})`)}
 ${approvedRouteMarkdown('/bireysel/belirtiler', `Belirtiler & Psikiyatri A–Z (${counts.symptoms} Kavram)`)}
@@ -1728,6 +1764,7 @@ ${approvedRouteMarkdown('/iletisim')}
 ${approvedRouteMarkdown('/kullanim-kosullari')}
 
 ## Major Portals & Sections (English)
+${approvedRouteMarkdown('/en/explore', 'Explore Dashboard — All Modules & Clinical Tools (EN)')}
 ${approvedRouteMarkdown('/en/everyone', 'Psychiatry for Everyone (EN)')}
 ${approvedRouteMarkdown('/en/everyone/conditions', `Mental Health Condition Guides (${counts.patientConditionsActive})`)}
 ${approvedRouteMarkdown('/en/everyone/symptoms', `Symptoms & Psychiatry A–Z (${counts.symptoms} Concepts)`)}

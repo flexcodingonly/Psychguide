@@ -38,7 +38,8 @@ test('valid TR and EN routes resolve cleanly and round-trip symmetrically', () =
     ['/hakkinda', 'about', undefined, undefined],
     ['/iletisim', 'contact', undefined, undefined],
     ['/kullanim-kosullari', 'legal', undefined, undefined],
-    ['/cocuk-ergen-psikiyatrisi', 'child_psychiatry', undefined, undefined]
+    ['/cocuk-ergen-psikiyatrisi', 'child_psychiatry', undefined, undefined],
+    ['/kesfet', 'explore', undefined, undefined]
   ];
 
   for (const [pathname, portal, section, targetId] of trCases) {
@@ -65,6 +66,8 @@ test('invalid entity IDs and extra segments return isNotFound: true', () => {
   const invalidPaths = [
     '/bilinmeyen-sayfa',
     '/en/unknown-page',
+    '/kesfet/extra',
+    '/en/explore/extra',
     '/hakkinda/extra',
     '/iletisim/extra',
     '/kaynaklar/extra',
@@ -391,4 +394,62 @@ test('sanitizeSavedItems rejects malformed storage payloads while preserving val
   assert.equal(mixed.length, 1);
   assert.equal(mixed[0].id, 'mdd');
   assert.equal(mixed[0].portal, 'professional');
+
+  const exploreSaved = sanitizeSavedItems([
+    { id: 'exp-1', title: 'Explore', category: 'portal', portal: 'explore', timestamp: 1700000000002 }
+  ]);
+  assert.equal(exploreSaved.length, 1);
+  assert.equal(exploreSaved[0].portal, 'explore');
+});
+
+test('Explore dashboard /kesfet and /en/explore routes, SEO metadata, and all 13 module destinations resolve cleanly', () => {
+  assert.equal(isLegacyHashRoute('#/kesfet'), true);
+  assert.equal(isLegacyHashRoute('#/explore'), true);
+
+  const trExplore = resolveRouteFromPath('/kesfet');
+  const enExplore = resolveRouteFromPath('/en/explore');
+  assert.equal(trExplore.portal, 'explore');
+  assert.equal(trExplore.lang, 'tr');
+  assert.notEqual(trExplore.isNotFound, true);
+  assert.equal(enExplore.portal, 'explore');
+  assert.equal(enExplore.lang, 'en');
+  assert.notEqual(enExplore.isNotFound, true);
+
+  const trSeo = getSeoMetadataForRoute(trExplore);
+  const enSeo = getSeoMetadataForRoute(enExplore);
+  assert.ok(trSeo.title.includes('Keşfet'));
+  assert.ok(enSeo.title.includes('Explore'));
+  assert.equal(trSeo.alternateUrls.en, `${PRODUCTION_DOMAIN}/en/explore`);
+  assert.equal(enSeo.alternateUrls.tr, `${PRODUCTION_DOMAIN}/kesfet`);
+
+  const activeScales = SCALES_DATA.filter((s) => s.scoringEnabled !== false).length;
+  const restrictedScales = SCALES_DATA.filter((s) => s.scoringEnabled === false).length;
+  assert.ok(activeScales > 0 && restrictedScales > 0);
+  assert.equal(activeScales + restrictedScales, SCALES_DATA.length);
+
+  const exploreDestinations: Array<[string, string]> = [
+    [getRoutePath('patient', undefined, undefined, 'tr'), getRoutePath('patient', undefined, undefined, 'en')],
+    [getRoutePath('professional', undefined, undefined, 'tr'), getRoutePath('professional', undefined, undefined, 'en')],
+    [getRoutePath('psychodynamic', undefined, undefined, 'tr'), getRoutePath('psychodynamic', undefined, undefined, 'en')],
+    [getRoutePath('professional', 'treatments', undefined, 'tr'), getRoutePath('professional', 'treatments', undefined, 'en')],
+    [getRoutePath('patient', undefined, 'belirtiler', 'tr'), getRoutePath('patient', undefined, 'belirtiler', 'en')],
+    [getRoutePath('professional', 'disorders', undefined, 'tr'), getRoutePath('professional', 'disorders', undefined, 'en')],
+    [getRoutePath('patient', undefined, 'terapiler', 'tr'), getRoutePath('patient', undefined, 'terapiler', 'en')],
+    [getRoutePath('professional', 'scales', undefined, 'tr'), getRoutePath('professional', 'scales', undefined, 'en')],
+    [getRoutePath('professional', 'tables', undefined, 'tr'), getRoutePath('professional', 'tables', undefined, 'en')],
+    [getRoutePath('professional', 'emergency', undefined, 'tr'), getRoutePath('professional', 'emergency', undefined, 'en')],
+    [getRoutePath('resources', undefined, undefined, 'tr'), getRoutePath('resources', undefined, undefined, 'en')],
+    [getRoutePath('experimental', undefined, undefined, 'tr'), getRoutePath('experimental', undefined, undefined, 'en')]
+  ];
+
+  for (const [trPath, enPath] of exploreDestinations) {
+    assert.notEqual(resolveRouteFromPath(trPath).isNotFound, true, `Expected TR route ${trPath} to resolve`);
+    assert.notEqual(resolveRouteFromPath(enPath).isNotFound, true, `Expected EN route ${enPath} to resolve`);
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'public/seo-routes.json'), 'utf-8')) as {
+    routes: Record<string, SerializedSeoRoute>;
+  };
+  assert.ok(manifest.routes['/kesfet'], 'Expected /kesfet in public/seo-routes.json');
+  assert.ok(manifest.routes['/en/explore'], 'Expected /en/explore in public/seo-routes.json');
 });

@@ -2,9 +2,9 @@
   "generatedAt": "2026-12-10",
   "primaryDomain": "https://psikiyatri.io",
   "summary": {
-    "indexableTotal": 1092,
-    "indexableTr": 546,
-    "indexableEn": 546,
+    "indexableTotal": 1094,
+    "indexableTr": 547,
+    "indexableEn": 547,
     "noIndexTotal": 99,
     "disorders": 120,
     "medications": 159,
@@ -24,6 +24,13 @@
       "enCount": 1,
       "sampleTr": "/",
       "sampleEn": "/en"
+    },
+    {
+      "cluster": "platform_explore",
+      "trCount": 1,
+      "enCount": 1,
+      "sampleTr": "/kesfet",
+      "sampleEn": "/en/explore"
     },
     {
       "cluster": "brand_authority",
@@ -256,6 +263,19 @@
       "alternateEn": "https://psikiyatri.io/en",
       "priority": "1.0",
       "relatedLinksCount": 6
+    },
+    {
+      "path": "/kesfet",
+      "lang": "tr",
+      "cluster": "platform_explore",
+      "audience": "both",
+      "intent": "brand_navigation",
+      "title": "Keşfet — Tüm Modüller, Klinik Araçlar ve Kaynaklar | TRPsikiyatri",
+      "canonicalUrl": "https://psikiyatri.io/kesfet",
+      "alternateTr": "https://psikiyatri.io/kesfet",
+      "alternateEn": "https://psikiyatri.io/en/explore",
+      "priority": "0.95",
+      "relatedLinksCount": 4
     },
     {
       "path": "/hakkinda",
@@ -7354,6 +7374,19 @@
       "alternateEn": "https://psikiyatri.io/en",
       "priority": "1.0",
       "relatedLinksCount": 6
+    },
+    {
+      "path": "/en/explore",
+      "lang": "en",
+      "cluster": "platform_explore",
+      "audience": "both",
+      "intent": "brand_navigation",
+      "title": "Explore — Clinical Tools, Guides & 3D Labs Directory | TRPsikiyatri",
+      "canonicalUrl": "https://psikiyatri.io/en/explore",
+      "alternateTr": "https://psikiyatri.io/kesfet",
+      "alternateEn": "https://psikiyatri.io/en/explore",
+      "priority": "0.95",
+      "relatedLinksCount": 4
     },
     {
       "path": "/en/about",

@@ -420,6 +420,11 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'explore') {
+    crumbs.push({ name: isEn ? 'Explore' : 'Keşfet', url: canonicalUrl });
+    return crumbs;
+  }
+
   if (route.portal === 'patient') {
     const portalUrl = `${PRODUCTION_DOMAIN}${getRoutePath('patient', undefined, undefined, route.lang)}`;
     crumbs.push({ name: isEn ? 'Psychiatry for Everyone' : 'Herkes İçin Psikiyatri', url: portalUrl });
@@ -635,6 +640,10 @@ export function getRoutePath(
     return isEn ? '/en' : '/';
   }
 
+  if (portal === 'explore') {
+    return isEn ? '/en/explore' : '/kesfet';
+  }
+
   if (portal === 'resources') {
     return isEn ? '/en/resources' : '/kaynaklar';
   }
@@ -798,6 +807,11 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   }
 
   const first = segments[0]?.toLowerCase();
+
+  if (first === 'kesfet' || first === 'explore') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'explore', lang };
+  }
 
   if (first === 'kaynaklar' || first === 'resources') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
@@ -1089,6 +1103,15 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'World Health Organization (WHO). International Classification of Diseases 11th Revision (ICD-11), 2022.',
         'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.).'
       ]
+    );
+  }
+
+  if (route.portal === 'explore') {
+    return finalize(
+      'Keşfet — Tüm Modüller, Klinik Araçlar ve Kaynaklar | TRPsikiyatri',
+      `TRPsikiyatri Keşfet paneli: ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} ilaç monografı, ${COMMON_SYMPTOMS_DATA.length} Psikiyatri A–Z kavramı, klinik ölçekler, QTc/CYP450 araçları ve 3D laboratuvarlara hızlı erişim.`,
+      'website',
+      'Keşfet'
     );
   }
 
@@ -1907,6 +1930,15 @@ function getEnglishSeoMetadata(
         'World Health Organization (WHO). International Classification of Diseases 11th Revision (ICD-11), 2022.',
         'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.).'
       ]
+    );
+  }
+
+  if (route.portal === 'explore') {
+    return finalize(
+      'Explore — Clinical Tools, Guides & 3D Labs Directory | TRPsikiyatri',
+      `TRPsikiyatri Explore dashboard: unified navigation across ${DISORDERS_DATA.length} disorder guides, ${MEDICATIONS_DATA.length} medication monographs, ${COMMON_SYMPTOMS_DATA.length} Psychiatry A–Z concepts, clinical scales, calculators, and 3D labs.`,
+      'website',
+      'Explore'
     );
   }
 

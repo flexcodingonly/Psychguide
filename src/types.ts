@@ -8,7 +8,7 @@ export type NavSection =
   | 'special_areas' // 7. Diğer / Özel Alanlar
   | 'references';   // 8. Kaynakça & Literatür
 
-export type UserPortalMode = 'home' | 'patient' | 'professional' | 'child_psychiatry' | 'psychodynamic' | 'resources' | 'experimental' | 'research' | 'about' | 'contact' | 'legal';
+export type UserPortalMode = 'home' | 'explore' | 'patient' | 'professional' | 'child_psychiatry' | 'psychodynamic' | 'resources' | 'experimental' | 'research' | 'about' | 'contact' | 'legal';
 
 export type AppLanguage = 'tr' | 'en';
 

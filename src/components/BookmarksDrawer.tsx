@@ -8,11 +8,12 @@ import {
   Heart,
   Brain,
   Stethoscope,
-  AlertTriangle
+  AlertTriangle,
+  Compass
 } from 'lucide-react';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
-import { NavSection } from '../types';
+import { NavSection, UserPortalMode } from '../types';
 import {
   getFavorites,
   getRecentlyViewed,
@@ -20,6 +21,7 @@ import {
   clearAllFavorites,
   UserSavedItem
 } from '../utils/userPreferences';
+import { getRoutePath, resolveRouteFromPath } from '../utils/seoConfig';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
 
@@ -29,7 +31,7 @@ interface BookmarksDrawerProps {
   bookmarkedIds?: string[];
   onRemoveBookmark?: (id: string) => void;
   onNavigate: (section: NavSection, targetId?: string) => void;
-  onNavigatePortal?: (portal: 'patient' | 'professional' | 'psychodynamic', section?: NavSection, targetId?: string) => void;
+  onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
   onClearAll?: () => void;
 }
 
@@ -87,10 +89,18 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
   const legacyGuidelines = CLINICAL_GUIDELINES_DATA.filter(g => bookmarkedIds.includes(g.id));
 
   const handleItemClick = (item: UserSavedItem) => {
+    const safeSection = item.portal === 'professional' ? (item.section as NavSection | undefined) : undefined;
+    const candidatePath = getRoutePath(item.portal, safeSection, item.targetId, 'tr');
+    const resolved = resolveRouteFromPath(candidatePath);
+
     if (onNavigatePortal) {
-      onNavigatePortal(item.portal, (item.section as NavSection) || 'tables', item.targetId);
-    } else if (item.section) {
-      onNavigate(item.section as NavSection, item.targetId);
+      if (!resolved.isNotFound) {
+        onNavigatePortal(resolved.portal, resolved.section, resolved.targetId);
+      } else {
+        onNavigatePortal(item.portal, safeSection, undefined);
+      }
+    } else if (safeSection) {
+      onNavigate(safeSection, resolved.isNotFound ? undefined : item.targetId);
     }
     onClose();
   };
@@ -212,6 +222,9 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                           {item.portal === 'patient' && <Heart className="w-3 h-3 text-[#1B2A41] shrink-0" />}
                           {item.portal === 'professional' && <Stethoscope className="w-3 h-3 text-[#1B2A41] shrink-0" />}
                           {item.portal === 'psychodynamic' && <Brain className="w-3 h-3 text-[#3B4E5C] shrink-0" />}
+                          {item.portal !== 'patient' && item.portal !== 'professional' && item.portal !== 'psychodynamic' && (
+                            <Compass className="w-3 h-3 text-[#52677F] shrink-0" />
+                          )}
                           <span className="text-[10px] font-mono text-[#566A77] uppercase">
                             {item.category}
                           </span>

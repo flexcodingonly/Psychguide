@@ -7,6 +7,7 @@ export const UI_STRINGS = {
     tagline: 'Psikiyatri Bilgi ve Klinik Destek Platformu',
     nav: {
       home: 'Ana Sayfa',
+      explore: 'Keşfet',
       everyone: 'Herkes İçin Psikiyatri',
       clinical: 'Hekimler İçin',
       childPsychiatry: 'Çocuk & Ergen',
@@ -82,6 +83,7 @@ export const UI_STRINGS = {
     },
     footer: {
       guidelinesNote: 'Maudsley, Stahl, Kaplan & Sadock, DSM-5-TR, APA, NICE, WHO ve TPD kılavuzları esas alınarak yapılandırılmıştır.',
+      explore: 'Keşfet',
       everyone: 'Herkes İçin Psikiyatri',
       clinical: 'Hekimler İçin Portal',
       childPsychiatry: 'Çocuk & Ergen Psikiyatrisi',
@@ -143,6 +145,7 @@ export const UI_STRINGS = {
     tagline: 'Evidence-Based Psychiatry & Clinical Support Platform',
     nav: {
       home: 'Home',
+      explore: 'Explore',
       everyone: 'Psychiatry for Everyone',
       clinical: 'For Clinicians',
       childPsychiatry: 'Child & Youth',
@@ -218,6 +221,7 @@ export const UI_STRINGS = {
     },
     footer: {
       guidelinesNote: 'Structured around Maudsley, Stahl, Kaplan & Sadock, DSM-5-TR, APA, NICE, WHO, and TPD clinical guidelines.',
+      explore: 'Explore',
       everyone: 'Psychiatry for Everyone',
       clinical: 'Clinical Portal',
       childPsychiatry: 'Child & Adolescent Psychiatry',

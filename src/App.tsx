@@ -14,6 +14,9 @@ import { AppLanguage, NavSection, UserPortalMode } from './types';
 const PatientGuideView = React.lazy(() =>
   import('./components/PatientGuideView').then((m) => ({ default: m.PatientGuideView }))
 );
+const ExploreDashboardView = React.lazy(() =>
+  import('./components/ExploreDashboardView').then((m) => ({ default: m.ExploreDashboardView }))
+);
 const ChildPsychiatryView = React.lazy(() =>
   import('./components/ChildPsychiatryView').then((m) => ({ default: m.ChildPsychiatryView }))
 );
@@ -195,16 +198,15 @@ export default function App() {
         setSelectedMedicationId(route.section === 'treatments' ? route.targetId : undefined);
         setSelectedEmergencyId(route.section === 'emergency' ? route.targetId : undefined);
         setSelectedSpecialAreaId(route.section === 'special_areas' ? route.targetId : undefined);
-        if (route.portal === 'patient') setPatientTarget(route.targetId);
-        if (route.portal === 'psychodynamic') {
-          setSelectedPsychArticleId(route.targetId ? parseInt(route.targetId, 10) : undefined);
-        }
-        if (route.portal === 'experimental') {
-          setExperimentalTarget(route.targetId);
-        }
-        if (route.portal === 'research') {
-          setResearchTargetId(route.targetId);
-        }
+        setRequestedClinicalTool(undefined);
+        setPatientTarget(route.portal === 'patient' ? route.targetId : undefined);
+        setSelectedPsychArticleId(
+          route.portal === 'psychodynamic' && route.targetId
+            ? parseInt(route.targetId, 10) || undefined
+            : undefined
+        );
+        setExperimentalTarget(route.portal === 'experimental' ? route.targetId : undefined);
+        setResearchTargetId(route.portal === 'research' ? route.targetId : undefined);
         syncSeoMetadata(route);
       } else {
         setIsNotFound(false);
@@ -367,6 +369,10 @@ export default function App() {
 
     if (userMode === 'home') {
       const routeState: RouteState = { portal: 'home', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+    } else if (userMode === 'explore') {
+      const routeState: RouteState = { portal: 'explore', lang };
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
     } else if (userMode === 'resources') {
@@ -586,6 +592,43 @@ export default function App() {
                     onOpenClinicalTool={handleOpenClinicalTool}
                     onSearchWithQuery={handleSearchWithQuery}
                   />
+                </div>
+              )}
+
+              {userMode === 'explore' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                  <ErrorBoundary
+                    resetKey={`explore-${lang}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
+                            {lang === 'en' ? 'TRPSIKIYATRI · EXPLORE' : 'TRPSİKİYATRİ · KEŞFET'}
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en'
+                              ? 'Loading Explore Dashboard...'
+                              : 'Keşfet Panosu yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <ExploreDashboardView
+                        onNavigatePortal={handleNavigatePortal}
+                        onOpenClinicalTool={handleOpenClinicalTool}
+                        onOpenSearch={() => {
+                          setSearchInitialQuery('');
+                          setIsSearchOpen(true);
+                        }}
+                        onSearchWithQuery={handleSearchWithQuery}
+                        onOpenBookmarks={() => setIsBookmarksOpen(true)}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
                 </div>
               )}
 
@@ -935,8 +978,22 @@ export default function App() {
                 <ul className="space-y-2.5 text-sm text-[#AAB7C4]">
                   <li>
                     <a
+                      href={getRoutePath('explore', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('explore');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.footer.explore}
+                    </a>
+                  </li>
+                  <li>
+                    <a
                       href={getRoutePath('patient', undefined, 'hastaliklar', lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('patient', undefined, 'hastaliklar');
                       }}
@@ -949,6 +1006,7 @@ export default function App() {
                     <a
                       href={getRoutePath('professional', undefined, undefined, lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('professional', undefined);
                       }}
@@ -961,6 +1019,7 @@ export default function App() {
                     <a
                       href={getRoutePath('patient', undefined, 'belirtiler', lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('patient', undefined, 'belirtiler');
                       }}
@@ -973,6 +1032,7 @@ export default function App() {
                     <a
                       href={getRoutePath('child_psychiatry', undefined, undefined, lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('child_psychiatry');
                       }}
@@ -985,6 +1045,7 @@ export default function App() {
                     <a
                       href={getRoutePath('experimental', undefined, undefined, lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('experimental');
                       }}
@@ -1005,6 +1066,7 @@ export default function App() {
                     <a
                       href={getRoutePath('about', undefined, undefined, lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('about');
                       }}
@@ -1017,6 +1079,7 @@ export default function App() {
                     <a
                       href={getRoutePath('resources', undefined, undefined, lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('resources');
                       }}
@@ -1029,6 +1092,7 @@ export default function App() {
                     <a
                       href={getRoutePath('legal', undefined, undefined, lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('legal');
                       }}
@@ -1041,6 +1105,7 @@ export default function App() {
                     <a
                       href={getRoutePath('contact', undefined, undefined, lang)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         handleNavigatePortal('contact');
                       }}
@@ -1075,6 +1140,7 @@ export default function App() {
                 <a
                   href={getRoutePath('home', undefined, undefined, lang === 'tr' ? 'en' : 'tr')}
                   onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
                     handleSwitchLanguage(lang === 'tr' ? 'en' : 'tr');
                   }}

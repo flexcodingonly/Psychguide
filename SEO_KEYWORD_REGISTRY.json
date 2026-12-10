@@ -19,14 +19,14 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 20,
     "conversationalQueryGroups": 18,
-    "entityKeywordEntries": 2439,
+    "entityKeywordEntries": 2441,
     "internalSearchSynonymKeys": 33,
-    "totalCandidatesGenerated": 39787,
-    "uniqueMappedQueries": 28676,
-    "duplicatesRemoved": 7660,
+    "totalCandidatesGenerated": 39798,
+    "uniqueMappedQueries": 28684,
+    "duplicatesRemoved": 7663,
     "coverageByLanguage": {
-      "tr": 14106,
-      "enUsAndCanonical": 14570,
+      "tr": 14110,
+      "enUsAndCanonical": 14574,
       "enGbVariants": 589
     },
     "coverageByCategory": [
@@ -116,9 +116,9 @@
       },
       {
         "category": "ACADEMIC_RESOURCE",
-        "entitiesTr": 84,
-        "entitiesEn": 87,
-        "uniqueQueries": 952
+        "entitiesTr": 85,
+        "entitiesEn": 88,
+        "uniqueQueries": 960
       }
     ],
     "contentGapsCount": 305,
@@ -89689,6 +89689,57 @@
       "relatedEntities": [
         "Clinical Reasoning",
         "MSE"
+      ]
+    },
+    {
+      "id": "hub-explore-tr",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://psikiyatri.io/kesfet",
+      "primaryKeyword": "TRPsikiyatri keşfet modüller ve klinik araçlar",
+      "secondaryKeywords": [
+        "psikiyatri araçları ve ölçekler dizini",
+        "psikofarmakoloji ilaç etkileşimleri ve hesaplayıcılar",
+        "TRPsych Labs 3D laboratuvar ve akademik kaynaklar"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "DSM-5-TR",
+        "ICD-11",
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "hub-explore-en",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://psikiyatri.io/en/explore",
+      "primaryKeyword": "TRPsikiyatri explore clinical tools and modules",
+      "secondaryKeywords": [
+        "psychiatry calculators scales and drug interactions directory",
+        "psychopharmacology monographs and disorder guides",
+        "TRPsych Labs 3D neurobiology hub"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "DSM-5-TR",
+        "ICD-11",
+        "TRPsych Labs"
       ]
     }
   ]

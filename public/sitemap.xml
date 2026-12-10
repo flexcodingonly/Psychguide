@@ -16,6 +16,19 @@
     </image:image>
   </url>
   <url>
+    <loc>https://psikiyatri.io/kesfet</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/kesfet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/explore" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/kesfet" />
+    <image:image>
+      <image:loc>https://psikiyatri.io/og-cover.jpg</image:loc>
+      <image:title>Keşfet — Tüm Modüller, Klinik Araçlar ve Kaynaklar | TRPsikiyatri</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://psikiyatri.io/hakkinda</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -4967,6 +4980,19 @@
     <image:image>
       <image:loc>https://psikiyatri.io/og-cover.jpg</image:loc>
       <image:title>TRPsikiyatri | Psychiatry &amp; Psychopharmacology Reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://psikiyatri.io/en/explore</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://psikiyatri.io/kesfet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://psikiyatri.io/en/explore" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://psikiyatri.io/kesfet" />
+    <image:image>
+      <image:loc>https://psikiyatri.io/og-cover.jpg</image:loc>
+      <image:title>Explore — Clinical Tools, Guides &amp; 3D Labs Directory | TRPsikiyatri</image:title>
     </image:image>
   </url>
   <url>

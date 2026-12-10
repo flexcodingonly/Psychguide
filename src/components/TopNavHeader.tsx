@@ -22,7 +22,8 @@ import {
   Home,
   Boxes,
   Globe,
-  FlaskConical
+  FlaskConical,
+  LayoutGrid
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { MedicalBrandLogo } from './MedicalThemeDecorations';
@@ -383,6 +384,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
       ];
 
   const homeHref = getRoutePath('home', undefined, undefined, lang);
+  const exploreHref = getRoutePath('explore', undefined, undefined, lang);
   const childPsychiatryHref = getRoutePath('child_psychiatry', undefined, undefined, lang);
   const resourcesHref = getRoutePath('resources', undefined, undefined, lang);
   const expHref = getRoutePath('experimental', undefined, undefined, lang);
@@ -420,17 +422,18 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         {/* Center/Right: Slim Desktop Primary Navigation */}
         <nav
           aria-label={isEn ? 'Main Navigation' : 'Ana Menü'}
-          className="hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0 h-full"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0 h-full"
         >
           {/* 1. Home / Ana Sayfa */}
           <a
             href={homeHref}
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               setOpenDropdown(null);
               onNavigatePortal('home');
             }}
-            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-1.5 xl:px-2 h-full inline-flex items-center text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'home'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -438,7 +441,30 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           >
             <span>{ui.nav.home}</span>
             {userMode === 'home' && (
-              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+              <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
+            )}
+          </a>
+
+          {/* 1b. Explore / Keşfet */}
+          <a
+            href={exploreHref}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              setOpenDropdown(null);
+              onNavigatePortal('explore');
+            }}
+            aria-current={userMode === 'explore' ? 'page' : undefined}
+            className={`px-1.5 xl:px-2 h-full inline-flex items-center gap-1 text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+              userMode === 'explore'
+                ? 'text-[#0F1C2E] font-semibold'
+                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
+            }`}
+          >
+            <LayoutGrid className="w-3.5 h-3.5 text-[#52677F] shrink-0" />
+            <span>{ui.nav.explore}</span>
+            {userMode === 'explore' && (
+              <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
 
@@ -448,7 +474,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'patient' ? null : 'patient')}
               aria-expanded={openDropdown === 'patient'}
-              className={`inline-flex items-center gap-1 px-2 xl:px-2.5 h-full text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-1.5 xl:px-2 h-full text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 isPatientActive
                   ? 'text-[#0F1C2E] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -517,7 +543,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'clinical' ? null : 'clinical')}
               aria-expanded={openDropdown === 'clinical'}
-              className={`inline-flex items-center gap-1 px-2 xl:px-2.5 h-full text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-1.5 xl:px-2 h-full text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 isClinicalActive
                   ? 'text-[#0F1C2E] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -599,12 +625,13 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           <a
             href={childPsychiatryHref}
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               setOpenDropdown(null);
               onNavigatePortal('child_psychiatry');
             }}
             aria-current={userMode === 'child_psychiatry' ? 'page' : undefined}
-            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-1.5 xl:px-2 h-full inline-flex items-center text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'child_psychiatry'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -612,7 +639,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           >
             <span>{ui.nav.childPsychiatry}</span>
             {userMode === 'child_psychiatry' && (
-              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+              <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
 
@@ -620,11 +647,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           <a
             href={resourcesHref}
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               setOpenDropdown(null);
               onNavigatePortal('resources');
             }}
-            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-1.5 xl:px-2 h-full inline-flex items-center text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'resources'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -632,7 +660,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           >
             <span>{ui.nav.resources}</span>
             {userMode === 'resources' && (
-              <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] bg-[#1B2A41]" />
+              <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
 
@@ -642,7 +670,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'academic' ? null : 'academic')}
               aria-expanded={openDropdown === 'academic'}
-              className={`inline-flex items-center gap-1 px-2 xl:px-2.5 h-full text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+              className={`inline-flex items-center gap-1 px-1.5 xl:px-2 h-full text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 isAcademicHubActive
                   ? 'text-[#0F1C2E] font-semibold'
                   : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -709,11 +737,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           <a
             href={aboutHref}
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               setOpenDropdown(null);
               onNavigatePortal('about');
             }}
-            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-1.5 xl:px-2 h-full inline-flex items-center text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'about'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -721,7 +750,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           >
             <span>{ui.nav.about}</span>
             {userMode === 'about' && (
-              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+              <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
 
@@ -729,11 +758,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           <a
             href={contactHref}
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               setOpenDropdown(null);
               onNavigatePortal('contact');
             }}
-            className={`px-2 xl:px-2.5 h-full inline-flex items-center text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+            className={`px-1.5 xl:px-2 h-full inline-flex items-center text-[13px] xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
               userMode === 'contact'
                 ? 'text-[#0F1C2E] font-semibold'
                 : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
@@ -741,7 +771,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           >
             <span>{ui.nav.contact}</span>
             {userMode === 'contact' && (
-              <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#1B2A41]" />
+              <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
             )}
           </a>
 
@@ -900,18 +930,39 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               type="button"
               onClick={() => {
                 setIsMobileMenuOpen(false);
-                onNavigatePortal('resources');
+                onNavigatePortal('explore');
               }}
               className={`min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-center gap-2 border cursor-pointer transition-colors ${
-                userMode === 'resources'
+                userMode === 'explore'
                   ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
                   : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7]'
               }`}
             >
-              <Compass className="w-4 h-4" />
-              <span>{ui.nav.resources}</span>
+              <LayoutGrid className="w-4 h-4" />
+              <span>{ui.nav.explore}</span>
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              onNavigatePortal('resources');
+            }}
+            className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between gap-2 border cursor-pointer transition-colors ${
+              userMode === 'resources'
+                ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7]'
+            }`}
+          >
+            <span className="inline-flex items-center gap-2">
+              <Compass className="w-4 h-4" />
+              <span>{ui.nav.resources}</span>
+            </span>
+            <span className="text-[11px] opacity-80">
+              {isEn ? 'Guidelines & Tools' : 'Kılavuzlar & Kaynaklar'}
+            </span>
+          </button>
 
           <button
             type="button"
