@@ -57,10 +57,11 @@ interface QuickSearchModalProps {
     targetId?: string,
     preserveSearch?: boolean
   ) => void;
+  onOpenClinicalTool?: (toolId: string) => void;
   initialQuery?: string;
 }
 
-type SearchCategory =
+export type SearchCategory =
   | 'all'
   | 'concepts'
   | 'disorders'
@@ -85,12 +86,14 @@ interface SupplementalSearchEntry {
   terms: string;
 }
 
+const MAX_RENDERED_RESULTS = 80;
+
 // Turkish & English character-tolerant normalization
-function normalizeTurkish(str: string): string {
+export function normalizeTurkish(str: string): string {
   return normalizeSearchText(str);
 }
 
-function buildExpandedQueries(
+export function buildExpandedQueries(
   normQuery: string,
   synonymMap: Record<string, string[]>
 ): string[] {
@@ -116,10 +119,92 @@ function buildExpandedQueries(
   return Array.from(terms).filter(Boolean);
 }
 
-function matchesAnyQuery(text: string, queries: string[]): boolean {
+function matchesAnyQuery(text: string | undefined, queries: string[]): boolean {
   if (!text) return false;
   const norm = normalizeTurkish(text);
+  if (!norm) return false;
   return queries.some(q => norm.includes(q));
+}
+
+export function scoreQuickSearchCandidate(params: {
+  normQuery: string;
+  expandedQueries: string[];
+  primaryFields: Array<string | undefined>;
+  secondaryFields?: Array<string | undefined>;
+  bodyFields?: Array<string | undefined>;
+  authorityBoost?: number;
+}): number {
+  const {
+    normQuery,
+    expandedQueries,
+    primaryFields,
+    secondaryFields = [],
+    bodyFields = [],
+    authorityBoost = 50
+  } = params;
+
+  if (!normQuery) return 0;
+
+  const normPrimaries = primaryFields.map(f => normalizeTurkish(f || '')).filter(Boolean);
+  const normSecondaries = secondaryFields.map(f => normalizeTurkish(f || '')).filter(Boolean);
+  const normBodies = bodyFields.map(f => normalizeTurkish(f || '')).filter(Boolean);
+
+  let matchScore = 0;
+
+  for (const p of normPrimaries) {
+    if (p === normQuery) {
+      matchScore = Math.max(matchScore, 1200);
+    } else if (p.startsWith(normQuery)) {
+      matchScore = Math.max(matchScore, 820);
+    } else if (normQuery.length >= 2 && p.split(/[\s/()-]+/).some(word => word === normQuery)) {
+      matchScore = Math.max(matchScore, 760);
+    } else if (normQuery.length >= 2 && p.split(/[\s/()-]+/).some(word => word.startsWith(normQuery))) {
+      matchScore = Math.max(matchScore, 640);
+    } else if (p.includes(normQuery)) {
+      matchScore = Math.max(matchScore, 500);
+    } else if (expandedQueries.some(q => q !== normQuery && p.includes(q))) {
+      matchScore = Math.max(matchScore, 340);
+    }
+  }
+
+  for (const s of normSecondaries) {
+    if (s === normQuery) {
+      matchScore = Math.max(matchScore, 700);
+    } else if (s.startsWith(normQuery)) {
+      matchScore = Math.max(matchScore, 420);
+    } else if (s.includes(normQuery)) {
+      matchScore = Math.max(matchScore, 280);
+    } else if (expandedQueries.some(q => q !== normQuery && s.includes(q))) {
+      matchScore = Math.max(matchScore, 190);
+    }
+  }
+
+  const queryTokens = normQuery.split(' ').filter(t => t.length >= 2);
+  if (queryTokens.length >= 2) {
+    const combinedHead = `${normPrimaries.join(' ')} ${normSecondaries.join(' ')}`;
+    if (queryTokens.every(tok => combinedHead.includes(tok))) {
+      matchScore = Math.max(matchScore, 440);
+    }
+  }
+
+  if (matchScore === 0) {
+    for (const b of normBodies) {
+      if (b.includes(normQuery)) {
+        matchScore = Math.max(matchScore, 95);
+      } else if (expandedQueries.some(q => q !== normQuery && b.includes(q))) {
+        matchScore = Math.max(matchScore, 65);
+      }
+    }
+    if (matchScore === 0 && queryTokens.length >= 2) {
+      const combinedAll = `${normPrimaries.join(' ')} ${normSecondaries.join(' ')} ${normBodies.join(' ')}`;
+      if (queryTokens.every(tok => combinedAll.includes(tok))) {
+        matchScore = Math.max(matchScore, 120);
+      }
+    }
+  }
+
+  if (matchScore === 0) return 0;
+  return matchScore + authorityBoost;
 }
 
 interface SearchResultItem {
@@ -129,15 +214,26 @@ interface SearchResultItem {
   title: string;
   subtitle: string;
   badge?: string;
+  score: number;
   icon: React.ReactNode;
   action: () => void;
 }
+
+const TOOL_KEY_BY_SUPPLEMENTAL_ID: Record<string, string> = {
+  'calc-qtc': 'qtc',
+  'calc-crcl': 'crcl',
+  'calc-lithium-tdm': 'lithium',
+  'calc-cpz-switch': 'switching',
+  'calc-bzd-eq': 'benzo',
+  'calc-clozapine-anc': 'neuropsych'
+};
 
 export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   isOpen,
   onClose,
   onNavigate,
   onSwitchPortal,
+  onOpenClinicalTool,
   initialQuery = ''
 }) => {
   const { isEn } = useLanguage();
@@ -152,6 +248,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   const [synonymMap, setSynonymMap] = useState<Record<string, string[]>>({});
   const [conversationalMappings, setConversationalMappings] = useState<ConversationalQueryMapping[]>([]);
   const [supplementalIndex, setSupplementalIndex] = useState<SupplementalSearchEntry[]>([]);
+  const [isLoadingExtras, setIsLoadingExtras] = useState(false);
   const supplementalCacheRef = useRef<{ tr?: SupplementalSearchEntry[]; en?: SupplementalSearchEntry[] }>({});
   const expandedLoadedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -162,6 +259,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   useEffect(() => {
     if (isOpen && !expandedLoadedRef.current) {
       expandedLoadedRef.current = true;
+      setIsLoadingExtras(true);
       Promise.all([
         import('../data/psychiatryAZ/expandedAZCatalog').then(m => m.EXPANDED_AZ_ENTRIES),
         import('../data/clinicalComparisonsData').then(m => m.CLINICAL_COMPARISONS_DATA),
@@ -181,9 +279,11 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           setPsychExpandedData(psych);
           setSynonymMap(seoReg.synonyms);
           setConversationalMappings(seoReg.conversational);
+          setIsLoadingExtras(false);
         })
         .catch(() => {
           expandedLoadedRef.current = false;
+          setIsLoadingExtras(false);
         });
     }
   }, [isOpen]);
@@ -217,14 +317,26 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     if (isOpen) {
       if (!wasOpenRef.current) {
         previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        setQuery(initialQuery || '');
+        setSelectedCategory('all');
+        setSelectedIndex(0);
+      } else if (initialQuery) {
+        setQuery(initialQuery);
+        setSelectedIndex(0);
       }
       wasOpenRef.current = true;
-      if (initialQuery) {
-        setQuery(initialQuery);
-      }
-      setSelectedIndex(0);
-      const timerId = window.setTimeout(() => inputRef.current?.focus(), 50);
-      return () => window.clearTimeout(timerId);
+
+      const rafId = window.requestAnimationFrame(() => {
+        inputRef.current?.focus();
+      });
+      const timerId = window.setTimeout(() => {
+        inputRef.current?.focus();
+      }, 45);
+
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        window.clearTimeout(timerId);
+      };
     }
 
     if (wasOpenRef.current) {
@@ -240,14 +352,303 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   const normQuery = useMemo(() => normalizeTurkish(query), [query]);
   const expandedQueries = useMemo(() => buildExpandedQueries(normQuery, synonymMap), [normQuery, synonymMap]);
 
-  // Comprehensive multi-domain bilingual search results
+  // Comprehensive multi-domain bilingual search results with deterministic relevance ranking
   const allResults = useMemo<SearchResultItem[]>(() => {
     if (!normQuery) return [];
 
     const items: SearchResultItem[] = [];
     const seenIds = new Set<string>();
 
-    // -1. Conversational Natural-Language & Lay Distress Intent Mappings (Educational, non-diagnostic)
+    // 1. Clinical Disorders (DSM-5-TR / ICD-11)
+    DISORDERS_DATA.forEach(d => {
+      const enMeta = ENGLISH_DISORDER_NAMES[d.id];
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [d.name, enMeta?.name, d.dsmCode],
+        secondaryFields: [d.category, enMeta?.category, d.id],
+        bodyFields: [d.summary],
+        authorityBoost: 92
+      });
+
+      if (score > 0) {
+        const itemId = `disorder-${d.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'disorders',
+          categoryLabel: isEn ? 'Diagnosis' : 'Tanı Ölçütü',
+          title: isEn && enMeta ? enMeta.name : d.name,
+          subtitle: isEn && enMeta
+            ? `${enMeta.category} · DSM: ${d.dsmCode}`
+            : `${d.category} · DSM: ${d.dsmCode} · ${d.summary.slice(0, 75)}...`,
+          badge: d.dsmCode,
+          score,
+          icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            onNavigate('disorders', d.id);
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 2. Psychotropic Medications
+    MEDICATIONS_DATA.forEach(m => {
+      const brandStr = m.brandNamesTR.join(' ');
+      const enName = ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName;
+      const enClass = ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass;
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [m.genericName, enName, ...m.brandNamesTR],
+        secondaryFields: [m.drugClass, enClass, ...m.indications, brandStr],
+        authorityBoost: 92
+      });
+
+      if (score > 0) {
+        const itemId = `med-${m.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'medications',
+          categoryLabel: isEn ? 'Drug Monograph' : 'İlaç Monografı',
+          title: isEn
+            ? `${enName} (${m.brandNamesTR.slice(0, 2).join(', ')})`
+            : `${m.genericName} (${m.brandNamesTR.slice(0, 2).join(', ')})`,
+          subtitle: isEn
+            ? m.isDraft
+              ? `${enClass} · Under editorial review`
+              : `${enClass} · t1/2: ${m.halfLife} · Start: ${m.startingDose}`
+            : m.isDraft
+              ? `${m.drugClass} · Henüz düzenleniyor`
+              : `${m.drugClass} · Başlangıç: ${m.startingDose} · Hedef: ${m.targetDose}`,
+          badge: isEn ? enClass : m.drugClass,
+          score,
+          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            onNavigate('treatments', m.id);
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 3. Validated Clinical Scales
+    SCALES_DATA.forEach(s => {
+      const enTitle = ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name;
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [s.code, s.name, enTitle],
+        secondaryFields: [s.targetCondition, s.category, s.id],
+        authorityBoost: 90
+      });
+
+      if (score > 0) {
+        const itemId = `scale-${s.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'scales',
+          categoryLabel: isEn ? 'Clinical Scale' : 'Klinik Ölçek',
+          title: `[${s.code}] ${isEn ? enTitle : s.name}`,
+          subtitle: isEn
+            ? `${s.questions.length} Items · Clinical Severity & Cutoff Reference`
+            : `${s.targetCondition} · ${s.questions.length} Soru · Zaman: ${s.timeframe}`,
+          badge: s.code,
+          score,
+          icon: <Calculator className="w-4 h-4 text-[#724e10]" />,
+          action: () => {
+            onNavigate('scales', s.id);
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 4. Core Clinical Tools & Calculators (aligned IDs with supplementalIndex to prevent duplicates)
+    const tools: Array<{
+      id: string;
+      toolKey?: string;
+      name: string;
+      enName: string;
+      desc: string;
+      enDesc: string;
+      keywords: string[];
+      section: NavSection;
+    }> = [
+      {
+        id: 'calc-qtc',
+        toolKey: 'qtc',
+        name: 'EKG QTc Hesaplayıcı',
+        enName: 'ECG QTc Calculator',
+        desc: 'Fridericia, Bazett, Framingham ve Hodges formülleri ile kare sayısı analizi',
+        enDesc: 'Fridericia, Bazett, Framingham, and Hodges correction formulas',
+        keywords: ['qtc', 'ekg', 'ecg', 'fridericia', 'bazett', 'torsades'],
+        section: 'tables'
+      },
+      {
+        id: 'calc-crcl',
+        toolKey: 'crcl',
+        name: 'Kreatinin Klerensi (CrCl)',
+        enName: 'Creatinine Clearance (CrCl)',
+        desc: 'Cockcroft-Gault formülü ve böbrek yetmezliği doz ayarlaması',
+        enDesc: 'Cockcroft-Gault equation and renal dose adjustment reference',
+        keywords: ['crcl', 'kreatinin', 'creatinine', 'cockcroft', 'gault', 'bobrek', 'renal'],
+        section: 'tables'
+      },
+      {
+        id: 'calc-lithium-tdm',
+        toolKey: 'lithium',
+        name: 'Lityum Düzey & TDM Güvenlik Hesaplayıcısı',
+        enName: 'Lithium Level & TDM Safety Estimator',
+        desc: 'Terapötik ilaç izlemi (TDM), 12 saat çukur düzey ve EXTRIP güvenlik kuralları',
+        enDesc: 'Therapeutic drug monitoring, 12h trough level, and EXTRIP toxicity thresholds',
+        keywords: ['lityum', 'lithium', 'tdm', 'extrip', 'cukur', 'trough'],
+        section: 'tables'
+      },
+      {
+        id: 'tool-interactions',
+        toolKey: 'interactions',
+        name: 'İlaç & Besin Etkileşim Radarı',
+        enName: 'Drug & Food Interaction Radar',
+        desc: 'CYP450 inhibisyonu, serotonin sendromu, QTc riski ve gıda etkileşimleri',
+        enDesc: 'CYP450 metabolism, serotonin syndrome, QTc prolongation, and dietary risks',
+        keywords: ['etkilesim', 'interaction', 'cyp450', 'cyp', 'serotonin'],
+        section: 'tables'
+      },
+      {
+        id: 'calc-cpz-switch',
+        toolKey: 'switching',
+        name: 'Antipsikotik CPZ Eşdeğerliği & Switch Simülatörü',
+        enName: 'Antipsychotic CPZ Equivalence & Cross-Titration',
+        desc: 'Klorpromazin eşdeğer dozu ve çapraz titrasyon planı',
+        enDesc: 'Chlorpromazine equivalents and antipsychotic cross-titration planner',
+        keywords: ['cpz', 'klorpromazin', 'chlorpromazine', 'switch', 'titrasyon', 'antipsikotik'],
+        section: 'tables'
+      },
+      {
+        id: 'tool-mse',
+        name: 'MSE Atlası & Canlı Epikriz Oluşturucu',
+        enName: 'MSE Atlas & Live Note Builder',
+        desc: 'Ruhsal durum muayenesi terim atlası ve otomatik adli epikriz metni',
+        enDesc: 'Mental Status Examination terminology atlas and structured clinical write-up',
+        keywords: ['mse', 'ruhsal durum', 'epikriz', 'mental status'],
+        section: 'assessment'
+      }
+    ];
+
+    tools.forEach(t => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [t.name, t.enName],
+        secondaryFields: t.keywords,
+        bodyFields: [t.desc, t.enDesc],
+        authorityBoost: 90
+      });
+
+      if (score > 0) {
+        seenIds.add(t.id);
+        items.push({
+          id: t.id,
+          category: 'tools',
+          categoryLabel: isEn ? 'Clinical Tool' : 'Klinik Araç',
+          title: isEn ? t.enName : t.name,
+          subtitle: isEn ? t.enDesc : t.desc,
+          badge: isEn ? 'Tool' : 'Araç',
+          score,
+          icon: <Calculator className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (t.toolKey && onOpenClinicalTool) {
+              onOpenClinicalTool(t.toolKey);
+            } else {
+              onNavigate(t.section);
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 5. Emergency Protocols
+    const emergencyList = isEn ? EMERGENCY_TOPICS_DATA_EN : EMERGENCY_TOPICS_DATA;
+    emergencyList.forEach(e => {
+      const enEm = ENGLISH_EMERGENCY_META[e.id];
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [e.title, enEm?.title],
+        secondaryFields: [e.category, e.id],
+        bodyFields: [e.quickSummary, enEm?.desc],
+        authorityBoost: 88
+      });
+
+      if (score > 0) {
+        const itemId = `emergency-${e.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'emergency',
+          categoryLabel: isEn ? 'Emergency Protocol' : 'Acil Protokol',
+          title: e.title,
+          subtitle: isEn
+            ? (e.quickSummary || enEm?.desc || '').slice(0, 90)
+            : `${e.category} · ${(e.quickSummary || '').slice(0, 80)}...`,
+          badge: isEn ? '988 / 112' : '112 / Acil',
+          score,
+          icon: <Flame className="w-4 h-4 text-[#8c2d29]" />,
+          action: () => {
+            onNavigate('emergency', e.id);
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 6. Canonical Symptoms & Psychiatry A-Z (176 entries)
+    COMMON_SYMPTOMS_DATA.forEach(sym => {
+      const symEn = getEnglishSymptomView(sym);
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [sym.label, sym.medicalTerm, sym.englishTerm, symEn.label],
+        secondaryFields: [sym.category, symEn.categoryEn, ...sym.laySynonyms],
+        bodyFields: [sym.shortAnswer, symEn.shortAnswer],
+        authorityBoost: 78
+      });
+
+      if (score > 0) {
+        const itemId = `az-${sym.slug}`;
+        seenIds.add(itemId);
+        const localizedSlug = getSymptomSlug(sym, isEn ? 'en' : 'tr');
+        items.push({
+          id: itemId,
+          category: 'concepts',
+          categoryLabel: isEn ? 'Psychiatry A–Z' : 'Psikiyatri A–Z',
+          title: isEn
+            ? `${symEn.label} (${sym.englishTerm})`
+            : `${sym.label} (${sym.medicalTerm})`,
+          subtitle: isEn
+            ? `${symEn.categoryEn} · ${symEn.shortAnswer.slice(0, 80)}...`
+            : `${sym.category} · ${sym.shortAnswer.slice(0, 75)}...`,
+          badge: isEn ? symEn.categoryEn : sym.category,
+          score,
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (onSwitchPortal) {
+              onSwitchPortal('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`);
+            } else {
+              onNavigate('disorders');
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 7. Conversational Natural-Language & Lay Distress Intent Mappings
     if (normQuery.length >= 3) {
       conversationalMappings.forEach(mapping => {
         const exprMatch = mapping.expressions.some(expr => {
@@ -256,7 +657,17 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           const queryWords = normQuery.split(' ').filter(w => w.length >= 3);
           return queryWords.length >= 2 && queryWords.every(w => normExpr.includes(w));
         });
-        if (exprMatch) {
+        const titleScore = scoreQuickSearchCandidate({
+          normQuery,
+          expandedQueries,
+          primaryFields: [mapping.titleTr, mapping.titleEn],
+          secondaryFields: mapping.expressions,
+          bodyFields: [mapping.subtitleTr, mapping.subtitleEn],
+          authorityBoost: 72
+        });
+        const score = exprMatch ? Math.max(titleScore, 360) : titleScore;
+
+        if (score > 0) {
           const itemId = `conv-${mapping.id}`;
           if (seenIds.has(itemId)) return;
           seenIds.add(itemId);
@@ -269,6 +680,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               ? `${mapping.subtitleEn} · ${mapping.clinicalCautionEn}`
               : `${mapping.subtitleTr} · ${mapping.clinicalCautionTr}`,
             badge: isEn ? 'Guide' : 'Rehber',
+            score,
             icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
             action: () => {
               if (mapping.targetPortal === 'professional' && mapping.targetSection) {
@@ -285,338 +697,73 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       });
     }
 
-    // 0. Symptoms & Psychiatry A-Z (lay synonyms, medical terms, syndromes)
-    COMMON_SYMPTOMS_DATA.forEach(sym => {
-      const symEn = getEnglishSymptomView(sym);
-      const match =
-        matchesAnyQuery(sym.label, expandedQueries) ||
-        matchesAnyQuery(sym.medicalTerm, expandedQueries) ||
-        matchesAnyQuery(sym.englishTerm, expandedQueries) ||
-        matchesAnyQuery(sym.category, expandedQueries) ||
-        matchesAnyQuery(symEn.label, expandedQueries) ||
-        matchesAnyQuery(symEn.categoryEn, expandedQueries) ||
-        sym.laySynonyms.some(syn => matchesAnyQuery(syn, expandedQueries));
+    // 8. Clinical Guidelines
+    const guidelinesList = isEn ? CLINICAL_GUIDELINES_DATA_EN : CLINICAL_GUIDELINES_DATA;
+    guidelinesList.forEach(g => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [g.title, g.shortTitle],
+        secondaryFields: [g.category, g.sourceReference],
+        bodyFields: [g.executiveSummary],
+        authorityBoost: 62
+      });
 
-      if (match) {
-        const localizedSlug = getSymptomSlug(sym, isEn ? 'en' : 'tr');
+      if (score > 0) {
+        const itemId = `guideline-${g.id}`;
+        seenIds.add(itemId);
         items.push({
-          id: `az-${sym.slug}`,
-          category: 'concepts',
-          categoryLabel: isEn ? 'Psychiatry A–Z' : 'Psikiyatri A–Z',
-          title: isEn
-            ? `${symEn.label} (${sym.englishTerm})`
-            : `${sym.label} (${sym.medicalTerm})`,
-          subtitle: isEn
-            ? `${symEn.categoryEn} · ${symEn.shortAnswer.slice(0, 80)}...`
-            : `${sym.category} · ${sym.shortAnswer.slice(0, 75)}...`,
-          badge: isEn ? symEn.categoryEn : sym.category,
-          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
-          action: () => {
-            if (onSwitchPortal) {
-              onSwitchPortal('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`);
-            } else {
-              onNavigate('disorders');
-            }
-            onClose();
-          }
-        });
-      }
-    });
-
-    // 0b. Expanded Psychiatry A-Z (252+ draft entries routed via ?term=)
-    let expandedHitCount = 0;
-    for (const entry of expandedAzData) {
-      if (expandedHitCount >= 30) break;
-      const match =
-        matchesAnyQuery(entry.labelTr, expandedQueries) ||
-        matchesAnyQuery(entry.labelEn, expandedQueries) ||
-        matchesAnyQuery(entry.medicalTerm, expandedQueries) ||
-        matchesAnyQuery(entry.englishTerm, expandedQueries) ||
-        matchesAnyQuery(entry.category, expandedQueries) ||
-        entry.laySynonymsTr.some(s => matchesAnyQuery(s, expandedQueries)) ||
-        entry.laySynonymsEn.some(s => matchesAnyQuery(s, expandedQueries));
-
-      if (match) {
-        expandedHitCount += 1;
-        const termSlug = isEn ? entry.enSlug : entry.slug;
-        items.push({
-          id: `az-exp-${entry.slug}`,
-          category: 'concepts',
-          categoryLabel: isEn ? 'A–Z Encyclopedia' : 'A–Z Ansiklopedi',
-          title: isEn
-            ? `${entry.labelEn} (${entry.englishTerm})`
-            : `${entry.labelTr} (${entry.medicalTerm})`,
-          subtitle: isEn
-            ? entry.shortAnswerEn.slice(0, 90)
-            : entry.shortAnswerTr.slice(0, 85),
-          badge: isEn ? 'Draft' : 'Taslak',
-          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
-          action: () => {
-            const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', isEn ? 'en' : 'tr');
-            try {
-              window.history.replaceState(null, '', `${basePath}?term=${encodeURIComponent(termSlug)}`);
-              window.dispatchEvent(new CustomEvent('trp:az-query-change'));
-            } catch {
-              // ignore
-            }
-            if (onSwitchPortal) {
-              onSwitchPortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler', true);
-            } else {
-              onNavigate('disorders');
-            }
-            onClose();
-          }
-        });
-      }
-    }
-
-    // 0c. Differential Clinical Comparisons (39 pairs)
-    comparisonsData.forEach(comp => {
-      const match =
-        matchesAnyQuery(comp.titleTr, expandedQueries) ||
-        matchesAnyQuery(comp.titleEn, expandedQueries) ||
-        matchesAnyQuery(comp.entityATr, expandedQueries) ||
-        matchesAnyQuery(comp.entityBTr, expandedQueries) ||
-        matchesAnyQuery(comp.entityAEn, expandedQueries) ||
-        matchesAnyQuery(comp.entityBEn, expandedQueries) ||
-        matchesAnyQuery(comp.overlapTr, expandedQueries) ||
-        matchesAnyQuery(comp.overlapEn, expandedQueries);
-
-      if (match) {
-        items.push({
-          id: `comp-${comp.id}`,
-          category: 'concepts',
-          categoryLabel: isEn ? 'Comparison' : 'Karşılaştırma',
-          title: isEn ? comp.titleEn : comp.titleTr,
-          subtitle: isEn ? comp.overlapEn.slice(0, 90) : comp.overlapTr.slice(0, 85),
-          badge: isEn ? 'Differential' : 'Ayırıcı',
+          id: itemId,
+          category: 'guidelines',
+          categoryLabel: isEn ? 'Guideline' : 'Kılavuz',
+          title: g.title,
+          subtitle: `${g.sourceReference} · ${g.executiveSummary.slice(0, 80)}...`,
+          badge: g.shortTitle,
+          score,
           icon: <Compass className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
-            const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', isEn ? 'en' : 'tr');
-            try {
-              window.history.replaceState(null, '', `${basePath}?tab=comparisons`);
-              window.dispatchEvent(new CustomEvent('trp:az-query-change'));
-            } catch {
-              // ignore
-            }
-            if (onSwitchPortal) {
-              onSwitchPortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler', true);
-            }
+            onNavigate('references');
             onClose();
           }
         });
       }
     });
 
-    // 0d. Neuroscience & Brain Networks (38 modules)
-    neuroData.forEach(nm => {
-      const match =
-        matchesAnyQuery(nm.titleTr, expandedQueries) ||
-        matchesAnyQuery(nm.titleEn, expandedQueries) ||
-        matchesAnyQuery(nm.clinicalLinkTr, expandedQueries) ||
-        matchesAnyQuery(nm.clinicalLinkEn, expandedQueries) ||
-        matchesAnyQuery(nm.summaryTr, expandedQueries) ||
-        matchesAnyQuery(nm.summaryEn, expandedQueries);
+    // 9. Psychodynamic Concepts (All 20 articles)
+    Object.entries(PSYCHODYNAMIC_TITLES).forEach(([idStr, p]) => {
+      const enArticle = ENGLISH_PSYCHODYNAMIC_ARTICLES[Number(idStr)];
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [p.title, p.concept, enArticle?.title, enArticle?.concept],
+        secondaryFields: [enArticle?.categoryLabel],
+        bodyFields: [p.summary, enArticle?.summary],
+        authorityBoost: 62
+      });
 
-      if (match) {
+      if (score > 0) {
+        const itemId = `psych-${idStr}`;
+        seenIds.add(itemId);
         items.push({
-          id: `neuro-${nm.id}`,
-          category: 'concepts',
-          categoryLabel: isEn ? 'Neuroscience' : 'Nörobilim',
-          title: isEn ? nm.titleEn : nm.titleTr,
-          subtitle: isEn ? nm.summaryEn.slice(0, 90) : nm.summaryTr.slice(0, 85),
-          badge: isEn ? 'Brain Circuit' : 'Beyin Ağı',
+          id: itemId,
+          category: 'psychodynamic',
+          categoryLabel: isEn ? 'Psychodynamic' : 'Psikodinamik',
+          title: isEn && enArticle ? enArticle.title : p.title,
+          subtitle: isEn && enArticle
+            ? `${enArticle.categoryLabel} · ${enArticle.concept}`
+            : `${p.concept} · ${p.summary.slice(0, 75)}...`,
+          badge: isEn ? 'Psychodynamic' : 'Psikodinamik',
+          score,
           icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
-            const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', isEn ? 'en' : 'tr');
-            try {
-              window.history.replaceState(null, '', `${basePath}?tab=neuroscience`);
-              window.dispatchEvent(new CustomEvent('trp:az-query-change'));
-            } catch {
-              // ignore
-            }
-            if (onSwitchPortal) {
-              onSwitchPortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler', true);
-            }
+            if (onSwitchPortal) onSwitchPortal('psychodynamic', undefined, idStr);
             onClose();
           }
         });
       }
     });
 
-    // 1. Disorders
-    DISORDERS_DATA.forEach(d => {
-      const enMeta = ENGLISH_DISORDER_NAMES[d.id];
-      const match =
-        matchesAnyQuery(d.name, expandedQueries) ||
-        matchesAnyQuery(d.category, expandedQueries) ||
-        matchesAnyQuery(d.dsmCode, expandedQueries) ||
-        matchesAnyQuery(d.summary, expandedQueries) ||
-        (enMeta && (matchesAnyQuery(enMeta.name, expandedQueries) || matchesAnyQuery(enMeta.category, expandedQueries)));
-
-      if (match) {
-        items.push({
-          id: `disorder-${d.id}`,
-          category: 'disorders',
-          categoryLabel: isEn ? 'Diagnosis' : 'Tanı Ölçütü',
-          title: isEn && enMeta ? enMeta.name : d.name,
-          subtitle: isEn && enMeta
-            ? `${enMeta.category} · DSM: ${d.dsmCode}`
-            : `${d.category} · DSM: ${d.dsmCode} · ${d.summary.slice(0, 75)}...`,
-          badge: d.dsmCode,
-          icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />,
-          action: () => {
-            onNavigate('disorders', d.id);
-            onClose();
-          }
-        });
-      }
-    });
-
-    // 2. Medications
-    MEDICATIONS_DATA.forEach(m => {
-      const brandStr = m.brandNamesTR.join(' ');
-      const enName = ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName;
-      const enClass = ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass;
-      const match =
-        matchesAnyQuery(m.genericName, expandedQueries) ||
-        matchesAnyQuery(enName, expandedQueries) ||
-        matchesAnyQuery(brandStr, expandedQueries) ||
-        matchesAnyQuery(m.drugClass, expandedQueries) ||
-        matchesAnyQuery(enClass, expandedQueries) ||
-        m.indications.some(ind => matchesAnyQuery(ind, expandedQueries));
-
-      if (match) {
-        items.push({
-          id: `med-${m.id}`,
-          category: 'medications',
-          categoryLabel: isEn ? 'Drug Monograph' : 'İlaç Monografı',
-          title: isEn
-            ? `${enName} (${m.brandNamesTR.slice(0, 2).join(', ')})`
-            : `${m.genericName} (${m.brandNamesTR.slice(0, 2).join(', ')})`,
-          subtitle: isEn
-            ? m.isDraft
-              ? `${enClass} · Under editorial review`
-              : `${enClass} · t1/2: ${m.halfLife} · Start: ${m.startingDose}`
-            : m.isDraft
-              ? `${m.drugClass} · Henüz düzenleniyor`
-              : `${m.drugClass} · Başlangıç: ${m.startingDose} · Hedef: ${m.targetDose}`,
-          badge: isEn ? enClass : m.drugClass,
-          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />,
-          action: () => {
-            onNavigate('treatments', m.id);
-            onClose();
-          }
-        });
-      }
-    });
-
-    // 3. Scales
-    SCALES_DATA.forEach(s => {
-      const enTitle = ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name;
-      const match =
-        matchesAnyQuery(s.code, expandedQueries) ||
-        matchesAnyQuery(s.name, expandedQueries) ||
-        matchesAnyQuery(enTitle, expandedQueries) ||
-        matchesAnyQuery(s.targetCondition, expandedQueries) ||
-        matchesAnyQuery(s.category, expandedQueries);
-
-      if (match) {
-        items.push({
-          id: `scale-${s.id}`,
-          category: 'scales',
-          categoryLabel: isEn ? 'Clinical Scale' : 'Klinik Ölçek',
-          title: `[${s.code}] ${isEn ? enTitle : s.name}`,
-          subtitle: isEn
-            ? `${s.questions.length} Items · Clinical Severity & Cutoff Reference`
-            : `${s.targetCondition} · ${s.questions.length} Soru · Zaman: ${s.timeframe}`,
-          badge: s.code,
-          icon: <Calculator className="w-4 h-4 text-[#724e10]" />,
-          action: () => {
-            onNavigate('scales', s.id);
-            onClose();
-          }
-        });
-      }
-    });
-
-    // 4. Clinical Tools & Calculators
-    const tools = [
-      {
-        id: 'qtc',
-        name: 'EKG QTc Hesaplayıcı',
-        enName: 'ECG QTc Calculator',
-        desc: 'Fridericia, Bazett, Framingham ve Hodges formülleri ile kare sayısı analizi',
-        enDesc: 'Fridericia, Bazett, Framingham, and Hodges correction formulas',
-        section: 'tables' as NavSection
-      },
-      {
-        id: 'crcl',
-        name: 'Kreatinin Klerensi (CrCl)',
-        enName: 'Creatinine Clearance (CrCl)',
-        desc: 'Cockcroft-Gault formülü ve böbrek yetmezliği doz ayarlaması',
-        enDesc: 'Cockcroft-Gault equation and renal dose adjustment reference',
-        section: 'tables' as NavSection
-      },
-      {
-        id: 'lithium',
-        name: 'Lityum Düzey & Doz Tahmincisi',
-        enName: 'Lithium Level & Dose Estimator',
-        desc: 'Mevcut lityum kan konsantrasyonundan hedef doza lineer modelleme',
-        enDesc: 'Linear pharmacokinetic dosing estimation from serum lithium concentration',
-        section: 'tables' as NavSection
-      },
-      {
-        id: 'interactions',
-        name: 'İlaç & Besin Etkileşim Radarı',
-        enName: 'Drug & Food Interaction Radar',
-        desc: 'CYP450 inhibisyonu, serotonin sendromu, QTc riski ve gıda etkileşimleri',
-        enDesc: 'CYP450 metabolism, serotonin syndrome, QTc prolongation, and dietary risks',
-        section: 'tables' as NavSection
-      },
-      {
-        id: 'switching',
-        name: 'Antipsikotik CPZ Eşdeğerliği & Switch Simülatörü',
-        enName: 'Antipsychotic CPZ Equivalence & Cross-Titration',
-        desc: 'Klorpromazin eşdeğer dozu ve çapraz titrasyon planı',
-        enDesc: 'Chlorpromazine equivalents and antipsychotic cross-titration planner',
-        section: 'tables' as NavSection
-      },
-      {
-        id: 'mse',
-        name: 'MSE Atlası & Canlı Epikriz Oluşturucu',
-        enName: 'MSE Atlas & Live Note Builder',
-        desc: 'Ruhsal durum muayenesi terim atlası ve otomatik adli epikriz metni',
-        enDesc: 'Mental Status Examination terminology atlas and structured clinical write-up',
-        section: 'assessment' as NavSection
-      }
-    ];
-
-    tools.forEach(t => {
-      const match =
-        normalizeTurkish(t.name).includes(normQuery) ||
-        normalizeTurkish(t.desc).includes(normQuery) ||
-        normalizeTurkish(t.enName).includes(normQuery) ||
-        normalizeTurkish(t.enDesc).includes(normQuery);
-
-      if (match) {
-        items.push({
-          id: `tool-${t.id}`,
-          category: 'tools',
-          categoryLabel: isEn ? 'Clinical Tool' : 'Klinik Araç',
-          title: isEn ? t.enName : t.name,
-          subtitle: isEn ? t.enDesc : t.desc,
-          badge: isEn ? 'Tool' : 'Araç',
-          icon: <Calculator className="w-4 h-4 text-[#1B2A41]" />,
-          action: () => {
-            onNavigate(t.section);
-            onClose();
-          }
-        });
-      }
-    });
-
-    // 4b. Experimental 3D Lab entries (All 10 exhibits)
+    // 10. Experimental 3D Lab exhibits (All 10 scenes)
     const experimentalTrMap: Record<string, { title: string; desc: string }> = {
       interactions: {
         title: 'Deneysel (3D): İlaç Etkileşim Ağı',
@@ -662,24 +809,28 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
 
     ENGLISH_EXPERIMENTAL_META.forEach((exp) => {
       const trMeta = experimentalTrMap[exp.key];
-      const match =
-        normalizeTurkish(trMeta.title).includes(normQuery) ||
-        normalizeTurkish(trMeta.desc).includes(normQuery) ||
-        normalizeTurkish(exp.label).includes(normQuery) ||
-        normalizeTurkish(exp.caption).includes(normQuery) ||
-        (normalizeTurkish('experimental 3d deneysel zihin haritasi').includes(normQuery) &&
-          normQuery.length >= 2 &&
-          ('experimental'.includes(normQuery) ||
-            'deneysel'.includes(normQuery) ||
-            '3d'.includes(normQuery)));
-      if (match) {
+      const trTitle = trMeta?.title || exp.label;
+      const trDesc = trMeta?.desc || exp.caption;
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [trTitle, exp.label],
+        secondaryFields: ['experimental', 'deneysel', '3d lab', exp.badge],
+        bodyFields: [trDesc, exp.caption],
+        authorityBoost: 60
+      });
+
+      if (score > 0) {
+        const itemId = `exp-${exp.key}`;
+        seenIds.add(itemId);
         items.push({
-          id: `exp-${exp.key}`,
+          id: itemId,
           category: 'tools',
           categoryLabel: isEn ? 'Experimental (3D)' : 'Deneysel (3D)',
-          title: isEn ? `Experimental: ${exp.label}` : trMeta.title,
-          subtitle: isEn ? exp.caption : trMeta.desc,
+          title: isEn ? `Experimental: ${exp.label}` : trTitle,
+          subtitle: isEn ? exp.caption : trDesc,
           badge: '3D Lab',
+          score,
           icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             if (onSwitchPortal) onSwitchPortal('experimental', undefined, isEn ? exp.enSlug : exp.trSlug);
@@ -689,73 +840,22 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
-    // 5. Emergency Protocols
-    const emergencyList = isEn ? EMERGENCY_TOPICS_DATA_EN : EMERGENCY_TOPICS_DATA;
-    emergencyList.forEach(e => {
-      const enEm = ENGLISH_EMERGENCY_META[e.id];
-      const match =
-        normalizeTurkish(e.title).includes(normQuery) ||
-        normalizeTurkish(e.category).includes(normQuery) ||
-        normalizeTurkish(e.quickSummary || '').includes(normQuery) ||
-        (enEm && (normalizeTurkish(enEm.title).includes(normQuery) || normalizeTurkish(enEm.desc).includes(normQuery)));
-
-      if (match) {
-        items.push({
-          id: `emergency-${e.id}`,
-          category: 'emergency',
-          categoryLabel: isEn ? 'Emergency Protocol' : 'Acil Protokol',
-          title: e.title,
-          subtitle: isEn ? (e.quickSummary || enEm?.desc || '').slice(0, 90) : `${e.category} · ${(e.quickSummary || '').slice(0, 80)}...`,
-          badge: isEn ? '988 / 112' : '112 / Acil',
-          icon: <Flame className="w-4 h-4 text-[#8c2d29]" />,
-          action: () => {
-            onNavigate('emergency', e.id);
-            onClose();
-          }
-        });
-      }
-    });
-
-    // 6. Guidelines
-    const guidelinesList = isEn ? CLINICAL_GUIDELINES_DATA_EN : CLINICAL_GUIDELINES_DATA;
-    guidelinesList.forEach(g => {
-      const match =
-        normalizeTurkish(g.title).includes(normQuery) ||
-        normalizeTurkish(g.category).includes(normQuery) ||
-        normalizeTurkish(g.sourceReference).includes(normQuery) ||
-        normalizeTurkish(g.executiveSummary).includes(normQuery);
-
-      if (match) {
-        items.push({
-          id: `guideline-${g.id}`,
-          category: 'guidelines',
-          categoryLabel: isEn ? 'Guideline' : 'Kılavuz',
-          title: g.title,
-          subtitle: `${g.sourceReference} · ${g.executiveSummary.slice(0, 80)}...`,
-          badge: g.shortTitle,
-          icon: <Compass className="w-4 h-4 text-blue-500" />,
-          action: () => {
-            onNavigate('references');
-            onClose();
-          }
-        });
-      }
-    });
-
-    // 6b. Research Hub Studies & Trials
+    // 11. Research Hub Studies & Trials
     RESEARCH_STUDIES_DATA.forEach(st => {
-      const match =
-        matchesAnyQuery(st.title.tr, expandedQueries) ||
-        matchesAnyQuery(st.title.en, expandedQueries) ||
-        matchesAnyQuery(st.citation, expandedQueries) ||
-        matchesAnyQuery(st.journalOrAuthority, expandedQueries) ||
-        (st.pmid && matchesAnyQuery(st.pmid, expandedQueries)) ||
-        (st.doi && matchesAnyQuery(st.doi, expandedQueries)) ||
-        st.tags.some(tag => matchesAnyQuery(tag, expandedQueries));
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [st.title.tr, st.title.en],
+        secondaryFields: [st.journalOrAuthority, st.pmid, st.doi, ...st.tags],
+        bodyFields: [st.citation, st.changesPracticeSummary.tr, st.changesPracticeSummary.en],
+        authorityBoost: 58
+      });
 
-      if (match) {
+      if (score > 0) {
+        const itemId = `research-${st.id}`;
+        seenIds.add(itemId);
         items.push({
-          id: `research-${st.id}`,
+          id: itemId,
           category: 'research',
           categoryLabel: isEn ? 'Research' : 'Araştırma',
           title: isEn ? st.title.en : st.title.tr,
@@ -763,6 +863,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
             isEn ? st.changesPracticeSummary.en : st.changesPracticeSummary.tr
           }`.slice(0, 110),
           badge: String(st.year),
+          score,
           icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             if (onSwitchPortal) onSwitchPortal('research', undefined, st.id);
@@ -777,53 +878,106 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
-    // 7. Psychodynamic Concepts (All 20 articles)
-    Object.entries(PSYCHODYNAMIC_TITLES).forEach(([idStr, p]) => {
-      const enArticle = ENGLISH_PSYCHODYNAMIC_ARTICLES[Number(idStr)];
-      const match =
-        matchesAnyQuery(p.title, expandedQueries) ||
-        matchesAnyQuery(p.concept, expandedQueries) ||
-        matchesAnyQuery(p.summary, expandedQueries) ||
-        (enArticle &&
-          (matchesAnyQuery(enArticle.title, expandedQueries) ||
-            matchesAnyQuery(enArticle.concept, expandedQueries) ||
-            matchesAnyQuery(enArticle.categoryLabel, expandedQueries)));
+    // 12. Differential Clinical Comparisons (39 pairs)
+    comparisonsData.forEach(comp => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [comp.titleTr, comp.titleEn, comp.entityATr, comp.entityBTr, comp.entityAEn, comp.entityBEn],
+        bodyFields: [comp.overlapTr, comp.overlapEn],
+        authorityBoost: 48
+      });
 
-      if (match) {
+      if (score > 0) {
+        const itemId = `comp-${comp.id}`;
+        seenIds.add(itemId);
         items.push({
-          id: `psych-${idStr}`,
-          category: 'psychodynamic',
-          categoryLabel: isEn ? 'Psychodynamic' : 'Psikodinamik',
-          title: isEn && enArticle ? enArticle.title : p.title,
-          subtitle: isEn && enArticle
-            ? `${enArticle.categoryLabel} · ${enArticle.concept}`
-            : `${p.concept} · ${p.summary.slice(0, 75)}...`,
-          badge: isEn ? 'Psychodynamic' : 'Psikodinamik',
-          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          id: itemId,
+          category: 'concepts',
+          categoryLabel: isEn ? 'Comparison' : 'Karşılaştırma',
+          title: isEn ? comp.titleEn : comp.titleTr,
+          subtitle: isEn ? comp.overlapEn.slice(0, 90) : comp.overlapTr.slice(0, 85),
+          badge: isEn ? 'Differential' : 'Ayırıcı',
+          score,
+          icon: <Compass className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
-            if (onSwitchPortal) onSwitchPortal('psychodynamic', undefined, idStr);
+            const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', isEn ? 'en' : 'tr');
+            try {
+              window.history.replaceState(null, '', `${basePath}?tab=comparisons`);
+              window.dispatchEvent(new CustomEvent('trp:az-query-change'));
+            } catch {
+              // ignore
+            }
+            if (onSwitchPortal) {
+              onSwitchPortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler', true);
+            }
             onClose();
           }
         });
       }
     });
 
-    // 7b. Research Methodology & EBM (34 concepts)
-    methodologyData.forEach(rm => {
-      const match =
-        matchesAnyQuery(rm.titleTr, expandedQueries) ||
-        matchesAnyQuery(rm.titleEn, expandedQueries) ||
-        matchesAnyQuery(rm.definitionTr, expandedQueries) ||
-        matchesAnyQuery(rm.definitionEn, expandedQueries);
+    // 13. Neuroscience & Brain Networks (38 modules)
+    neuroData.forEach(nm => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [nm.titleTr, nm.titleEn],
+        secondaryFields: [nm.clinicalLinkTr, nm.clinicalLinkEn],
+        bodyFields: [nm.summaryTr, nm.summaryEn],
+        authorityBoost: 46
+      });
 
-      if (match) {
+      if (score > 0) {
+        const itemId = `neuro-${nm.id}`;
+        seenIds.add(itemId);
         items.push({
-          id: `meth-${rm.id}`,
+          id: itemId,
+          category: 'concepts',
+          categoryLabel: isEn ? 'Neuroscience' : 'Nörobilim',
+          title: isEn ? nm.titleEn : nm.titleTr,
+          subtitle: isEn ? nm.summaryEn.slice(0, 90) : nm.summaryTr.slice(0, 85),
+          badge: isEn ? 'Brain Circuit' : 'Beyin Ağı',
+          score,
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', isEn ? 'en' : 'tr');
+            try {
+              window.history.replaceState(null, '', `${basePath}?tab=neuroscience`);
+              window.dispatchEvent(new CustomEvent('trp:az-query-change'));
+            } catch {
+              // ignore
+            }
+            if (onSwitchPortal) {
+              onSwitchPortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler', true);
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
+    // 14. Research Methodology & EBM (34 concepts)
+    methodologyData.forEach(rm => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [rm.titleTr, rm.titleEn],
+        bodyFields: [rm.definitionTr, rm.definitionEn],
+        authorityBoost: 44
+      });
+
+      if (score > 0) {
+        const itemId = `meth-${rm.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
           category: 'research',
           categoryLabel: isEn ? 'Methodology' : 'Metodoloji',
           title: isEn ? rm.titleEn : rm.titleTr,
           subtitle: isEn ? rm.definitionEn.slice(0, 90) : rm.definitionTr.slice(0, 85),
           badge: 'EBM',
+          score,
           icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             if (onSwitchPortal) onSwitchPortal('research', undefined, 'methodology');
@@ -838,24 +992,28 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
-    // 7c. Expanded Psychodynamics, CBT & Attachment Concepts (48 concepts)
+    // 15. Expanded Psychodynamics, CBT & Attachment Concepts (48 concepts)
     psychExpandedData.forEach(pc => {
-      const match =
-        matchesAnyQuery(pc.titleTr, expandedQueries) ||
-        matchesAnyQuery(pc.titleEn, expandedQueries) ||
-        matchesAnyQuery(pc.summaryTr, expandedQueries) ||
-        matchesAnyQuery(pc.summaryEn, expandedQueries) ||
-        matchesAnyQuery(pc.frameworkLabelTr, expandedQueries) ||
-        matchesAnyQuery(pc.frameworkLabelEn, expandedQueries);
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [pc.titleTr, pc.titleEn],
+        secondaryFields: [pc.frameworkLabelTr, pc.frameworkLabelEn, pc.domain],
+        bodyFields: [pc.summaryTr, pc.summaryEn],
+        authorityBoost: 44
+      });
 
-      if (match) {
+      if (score > 0) {
+        const itemId = `psych-exp-${pc.id}`;
+        seenIds.add(itemId);
         items.push({
-          id: `psych-exp-${pc.id}`,
+          id: itemId,
           category: 'psychodynamic',
           categoryLabel: isEn ? 'Psychology' : 'Psikoloji',
           title: isEn ? pc.titleEn : pc.titleTr,
           subtitle: isEn ? pc.summaryEn.slice(0, 90) : pc.summaryTr.slice(0, 85),
           badge: pc.domain.toUpperCase(),
+          score,
           icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
             if (onSwitchPortal) onSwitchPortal('psychodynamic', undefined, undefined);
@@ -865,12 +1023,80 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
-    // 8. Supplemental Language-Specific Semantic Index (MSE, Therapies, Calculators, Interactions, Defenses, Special Areas, References)
+    // 16. Expanded Psychiatry A-Z (282 entries with standalone localized URLs & editorial status)
+    for (const entry of expandedAzData) {
+      const termSlug = isEn ? entry.enSlug : entry.slug;
+      const itemId = `az-exp-${termSlug}`;
+      const isReviewed = entry.editorialReviewStatus === 'physician_reviewed';
+
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [entry.medicalTermTr, entry.englishTerm, entry.labelTr, entry.labelEn],
+        secondaryFields: [
+          entry.category,
+          ...entry.laySynonymsTr,
+          ...entry.laySynonymsEn,
+          ...entry.searchQueriesTr,
+          ...entry.searchQueriesEn
+        ],
+        bodyFields: [entry.shortAnswerTr, entry.shortAnswerEn],
+        authorityBoost: isReviewed ? 74 : 36
+      });
+
+      if (score > 0) {
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'concepts',
+          categoryLabel: isEn ? 'A–Z Encyclopedia' : 'A–Z Ansiklopedi',
+          title: isEn
+            ? `${entry.labelEn} (${entry.englishTerm})`
+            : `${entry.labelTr} (${entry.medicalTermTr})`,
+          subtitle: isEn
+            ? entry.shortAnswerEn.slice(0, 90)
+            : entry.shortAnswerTr.slice(0, 85),
+          badge: isReviewed
+            ? (isEn ? 'A–Z' : 'A–Z')
+            : (isEn ? 'Draft' : 'Taslak'),
+          score,
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            const targetPath = `${isEn ? 'symptoms' : 'belirtiler'}/${termSlug}`;
+            if (onSwitchPortal) {
+              onSwitchPortal('patient', undefined, targetPath);
+            } else {
+              onNavigate('disorders');
+            }
+            onClose();
+          }
+        });
+      }
+    }
+
+    // 17. Supplemental Language-Specific Semantic Index (Guides, Therapies, Defenses, MSE sections, Interactions, Special Areas, References)
     supplementalIndex.forEach(entry => {
       if (seenIds.has(entry.id)) return;
-      const hit = expandedQueries.some(q => entry.terms.includes(q) || normalizeTurkish(entry.title).includes(q));
-      if (!hit) return;
+      const isGuide = entry.id.startsWith('cond-') || entry.id === 'portal-child-psychiatry';
+      const isCoreToolOrTherapy =
+        entry.id.startsWith('calc-') ||
+        entry.id.startsWith('therapy-') ||
+        entry.id.startsWith('special-') ||
+        entry.id.startsWith('def-');
+
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [entry.title],
+        secondaryFields: [entry.catLabel, entry.badge],
+        bodyFields: [entry.terms, entry.sub],
+        authorityBoost: isGuide ? 76 : isCoreToolOrTherapy ? 56 : 32
+      });
+
+      if (score <= 0) return;
       seenIds.add(entry.id);
+      const mappedToolKey = TOOL_KEY_BY_SUPPLEMENTAL_ID[entry.id];
+
       items.push({
         id: entry.id,
         category: entry.cat,
@@ -878,6 +1104,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         title: entry.title,
         subtitle: entry.sub,
         badge: entry.badge,
+        score,
         icon:
           entry.cat === 'medications' ? (
             <Pill className="w-4 h-4 text-[#1B2A41]" />
@@ -891,7 +1118,9 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
             <Brain className="w-4 h-4 text-[#1B2A41]" />
           ),
         action: () => {
-          if (entry.portal === 'professional' && entry.section) {
+          if (mappedToolKey && onOpenClinicalTool) {
+            onOpenClinicalTool(mappedToolKey);
+          } else if (entry.portal === 'professional' && entry.section) {
             onNavigate(entry.section, entry.targetId);
           } else if (onSwitchPortal) {
             onSwitchPortal(entry.portal, entry.section, entry.targetId);
@@ -903,12 +1132,14 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       });
     });
 
+    items.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, isEn ? 'en' : 'tr'));
     return items;
   }, [
     normQuery,
     expandedQueries,
     onNavigate,
     onSwitchPortal,
+    onOpenClinicalTool,
     onClose,
     isEn,
     expandedAzData,
@@ -920,11 +1151,16 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     supplementalIndex
   ]);
 
-  // Filtered by selected category tab
-  const filteredResults = useMemo(() => {
+  // Filtered by selected category tab, then capped for snappy rendering
+  const categoryMatchedResults = useMemo(() => {
     if (selectedCategory === 'all') return allResults;
     return allResults.filter(r => r.category === selectedCategory);
   }, [allResults, selectedCategory]);
+
+  const filteredResults = useMemo(
+    () => categoryMatchedResults.slice(0, MAX_RENDERED_RESULTS),
+    [categoryMatchedResults]
+  );
 
   // Clamp selectedIndex when filtered results shrink or become empty
   useEffect(() => {
@@ -934,6 +1170,17 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       setSelectedIndex(filteredResults.length - 1);
     }
   }, [filteredResults.length, selectedIndex]);
+
+  // Keep keyboard-selected result scrolled into view
+  useEffect(() => {
+    if (!isOpen || filteredResults.length === 0) return;
+    const container = resultsContainerRef.current;
+    if (!container) return;
+    const activeEl = container.querySelector<HTMLElement>(`[data-result-index="${selectedIndex}"]`);
+    if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }, [isOpen, selectedIndex, filteredResults.length]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -1033,7 +1280,11 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           {query && (
             <button
               type="button"
-              onClick={() => setQuery('')}
+              onClick={() => {
+                setQuery('');
+                setSelectedIndex(0);
+                inputRef.current?.focus();
+              }}
               className="p-1.5 text-[#566A77] hover:text-[#1B2A41] rounded-lg cursor-pointer min-w-[32px] min-h-[32px] flex items-center justify-center"
               aria-label={isEn ? 'Clear Search' : 'Aramayı Temizle'}
             >
@@ -1093,7 +1344,11 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                   <button
                     key={tag}
                     type="button"
-                    onClick={() => setQuery(tag)}
+                    onClick={() => {
+                      setQuery(tag);
+                      setSelectedIndex(0);
+                      inputRef.current?.focus();
+                    }}
                     className="min-h-[32px] text-xs px-2.5 py-1 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] transition-all cursor-pointer rounded-lg"
                   >
                     {tag}
@@ -1104,13 +1359,17 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           ) : filteredResults.length === 0 ? (
             <div className="py-12 text-center text-xs text-[#4E616E] space-y-1">
               <p className="font-semibold text-sm text-[#0F1C2E]">
-                {isEn ? 'No Results Found' : 'Sonuç Bulunamadı'}
+                {isLoadingExtras
+                  ? (isEn ? 'Searching catalog...' : 'Katalog taranıyor...')
+                  : (isEn ? 'No Results Found' : 'Sonuç Bulunamadı')}
               </p>
-              <p>
-                {isEn
-                  ? `No diagnosis, medication, scale, or guideline matched "${query}". Please check your spelling.`
-                  : `"${query}" ile eşleşen bir tanı, ilaç, ölçek veya kılavuz bulunamadı. Yazımı kontrol ediniz.`}
-              </p>
+              {!isLoadingExtras && (
+                <p>
+                  {isEn
+                    ? `No diagnosis, medication, scale, or guideline matched "${query}". Please check your spelling.`
+                    : `"${query}" ile eşleşen bir tanı, ilaç, ölçek veya kılavuz bulunamadı. Yazımı kontrol ediniz.`}
+                </p>
+              )}
             </div>
           ) : (
             filteredResults.map((item, idx) => {
@@ -1118,6 +1377,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               return (
                 <button
                   key={item.id}
+                  data-result-index={idx}
                   type="button"
                   onClick={item.action}
                   onMouseEnter={() => setSelectedIndex(idx)}
@@ -1170,7 +1430,9 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         {/* Footer info strip */}
         <div className="px-4 py-2 border-t border-[#D5DEE7] bg-[#F7F8F6] flex items-center justify-between text-[11px] text-[#566A77]">
           <span>
-            {filteredResults.length} {isEn ? 'results found' : 'sonuç bulundu'}
+            {categoryMatchedResults.length > MAX_RENDERED_RESULTS
+              ? `${MAX_RENDERED_RESULTS} / ${categoryMatchedResults.length} ${isEn ? 'top results shown' : 'en ilgili sonuç gösteriliyor'}`
+              : `${categoryMatchedResults.length} ${isEn ? 'results found' : 'sonuç bulundu'}`}
           </span>
           <div className="hidden sm:flex items-center gap-2">
             <span>

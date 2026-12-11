@@ -81,6 +81,24 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
     } else if (base === 'cyp') {
       setActiveCluster('interactions');
       setActiveTool('cyp');
+    } else if (base === 'switching') {
+      setActiveCluster('treatments');
+      setActiveTool('switching');
+    } else if (base === 'benzo') {
+      setActiveCluster('treatments');
+      setActiveTool('benzo');
+    } else if (base === 'cases') {
+      setActiveCluster('assessment');
+      setActiveTool('cases');
+    } else if (base === 'neuropsych') {
+      setActiveCluster('assessment');
+      setActiveTool('neuropsych');
+    } else if (base === 'renal_hepatic') {
+      setActiveCluster('monitoring');
+      setActiveTool('renal_hepatic');
+    } else if (base === 'monitoring') {
+      setActiveCluster('monitoring');
+      setActiveTool('monitoring');
     }
   }, [requestedTool]);
 

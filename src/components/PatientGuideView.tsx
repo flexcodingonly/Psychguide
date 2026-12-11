@@ -1998,6 +1998,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         setSelectedExpandedSlug(null);
         return;
       }
+      setAzSubMode('encyclopedia');
       setActiveTab(getInitialTab(initialTarget));
       if (
         initialTarget &&
@@ -2019,6 +2020,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         initialTarget !== 'disorders' &&
         initialTarget !== 'conditions'
       ) {
+        setSelectedExpandedSlug(null);
         setSelectedDisorder(getInitialDisorderKey(initialTarget));
       }
     };

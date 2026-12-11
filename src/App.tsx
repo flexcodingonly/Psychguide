@@ -74,6 +74,7 @@ import {
 import {
   Home,
   ChevronRight,
+  ArrowRight,
   Calculator,
   ClipboardCheck,
   Activity,
@@ -151,6 +152,7 @@ export default function App() {
 
   // Modals state
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
   const [searchInitialQuery, setSearchInitialQuery] = useState('');
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
@@ -234,6 +236,7 @@ export default function App() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchInitialQuery('');
+        setHasOpenedSearch(true);
         setIsSearchOpen(prev => !prev);
       }
     };
@@ -242,6 +245,18 @@ export default function App() {
   }, []);
 
   const handleNavigate = (section: NavSection, targetId?: string) => {
+    if (
+      typeof window !== 'undefined' &&
+      window.location.search &&
+      (window.location.search.includes('term=') || window.location.search.includes('tab='))
+    ) {
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
+        window.dispatchEvent(new CustomEvent('trp:az-query-change'));
+      } catch {
+        // ignore
+      }
+    }
     setIsNotFound(false);
     setUserMode('professional');
     setActiveSection(section);
@@ -317,6 +332,7 @@ export default function App() {
 
   const handleSearchWithQuery = (q: string) => {
     setSearchInitialQuery(q);
+    setHasOpenedSearch(true);
     setIsSearchOpen(true);
   };
 
@@ -536,6 +552,7 @@ export default function App() {
           onNavigatePortal={handleNavigatePortal}
           onOpenSearch={() => {
             setSearchInitialQuery('');
+            setHasOpenedSearch(true);
             setIsSearchOpen(true);
           }}
           onOpenBookmarks={() => setIsBookmarksOpen(true)}
@@ -622,6 +639,7 @@ export default function App() {
                         onOpenClinicalTool={handleOpenClinicalTool}
                         onOpenSearch={() => {
                           setSearchInitialQuery('');
+                          setHasOpenedSearch(true);
                           setIsSearchOpen(true);
                         }}
                         onSearchWithQuery={handleSearchWithQuery}
@@ -1111,6 +1129,42 @@ export default function App() {
               </div>
             </div>
 
+            {/* Standalone Editorial About Block */}
+            <div className="border-b border-white/15 pb-8">
+              <a
+                href={getRoutePath('about', undefined, undefined, lang)}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  handleNavigatePortal('about');
+                }}
+                className="group block w-full rounded-2xl bg-[#0B0F17] hover:bg-[#111824] border border-white/15 hover:border-[#9AB4CE]/45 p-5 sm:p-6 transition-all"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#9AB4CE]">
+                      {lang === 'en' ? 'ABOUT TRPSYCH LABS' : 'TRPSYCH LABS · HAKKINDA'}
+                    </div>
+                    <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#F4F4F5] tracking-tight leading-snug">
+                      {lang === 'en'
+                        ? 'About TRPsych Labs — Independent Scientific Psychiatry Studio'
+                        : 'TRPsych Labs Hakkında — Bağımsız Bilimsel Psikiyatri Stüdyosu'}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#AAB7C4] leading-relaxed max-w-2xl">
+                      {lang === 'en'
+                        ? 'Physician-led mission, editorial independence, clinical review methodology, and our scientific domain ecosystem.'
+                        : 'Hekim öncülüğünde misyonumuz, editoryal bağımsızlığımız, klinik doğrulama ilkelerimiz ve bilimsel yayın ekosistemimiz.'}
+                    </p>
+                  </div>
+
+                  <span className="inline-flex items-center justify-center gap-2 shrink-0 self-start sm:self-center px-4 py-2.5 rounded-xl bg-[#101820] group-hover:bg-[#F4F4F5] border border-white/20 group-hover:border-[#F4F4F5] text-xs font-semibold text-[#F4F4F5] group-hover:text-[#0B0F17] transition-colors whitespace-nowrap">
+                    <span>{lang === 'en' ? 'About' : 'Hakkında'}</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </a>
+            </div>
+
             {/* Bottom Signature Bar */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-[#AAB7C4]">
               <p className="font-medium text-[#CBD5E1]">
@@ -1141,18 +1195,45 @@ export default function App() {
         </footer>
 
         {/* Global Modals & Drawers */}
-        {isSearchOpen && (
-          <Suspense fallback={null}>
-            <QuickSearchModal
-              isOpen={isSearchOpen}
-              onClose={() => setIsSearchOpen(false)}
-              onNavigate={handleNavigate}
-              onSwitchPortal={(portal, section, targetId, preserveSearch) =>
-                handleNavigatePortal(portal, section, targetId, { preserveSearch })
+        {hasOpenedSearch && (
+          <ErrorBoundary
+            compact
+            lang={lang}
+            resetKey={`quick-search-${lang}`}
+            onReturnHome={() => setIsSearchOpen(false)}
+          >
+            <Suspense
+              fallback={
+                isSearchOpen ? (
+                  <div
+                    className="fixed inset-0 z-50 flex items-start justify-center pt-[8vh] sm:pt-[12vh] px-4 bg-[#0F1C2E]/60 backdrop-blur-sm"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <div className="w-full max-w-2xl bg-white border border-[#D5DEE7] rounded-2xl shadow-2xl px-5 py-6 text-center space-y-1.5">
+                      <div className="text-[11px] font-mono uppercase tracking-[0.09em] text-[#566A77]">
+                        TRPSİKİYATRİ · SPOTLIGHT
+                      </div>
+                      <p className="text-sm font-medium text-[#0F1C2E]">
+                        {lang === 'en' ? 'Loading Spotlight Search...' : 'Hızlı Arama (Spotlight) yükleniyor...'}
+                      </p>
+                    </div>
+                  </div>
+                ) : null
               }
-              initialQuery={searchInitialQuery}
-            />
-          </Suspense>
+            >
+              <QuickSearchModal
+                isOpen={isSearchOpen}
+                onClose={() => setIsSearchOpen(false)}
+                onNavigate={handleNavigate}
+                onSwitchPortal={(portal, section, targetId, preserveSearch) =>
+                  handleNavigatePortal(portal, section, targetId, { preserveSearch })
+                }
+                onOpenClinicalTool={handleOpenClinicalTool}
+                initialQuery={searchInitialQuery}
+              />
+            </Suspense>
+          </ErrorBoundary>
         )}
 
         <BookmarksDrawer
