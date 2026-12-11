@@ -18,6 +18,7 @@ import {
 import { DISORDERS_DATA } from '../data/disordersData';
 import { Disorder } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
+import { normalizeSearchText } from '../utils/searchNormalization';
 import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -111,19 +112,19 @@ export const DisordersView: React.FC<DisordersViewProps> = ({
   // Filtered disorders list
   const filteredDisorders = useMemo(() => {
     const locale = isEn ? 'en-US' : 'tr-TR';
+    const q = normalizeSearchText(searchQuery);
     return DISORDERS_DATA.filter((disorder) => {
       const matchesCategory =
         selectedCategory === 'Tümü' || disorder.category === selectedCategory;
-      const q = searchQuery.toLowerCase().trim();
       const enMeta = ENGLISH_DISORDER_NAMES[disorder.id];
       const matchesSearch =
         !q ||
-        disorder.name.toLowerCase().includes(q) ||
-        (enMeta?.name && enMeta.name.toLowerCase().includes(q)) ||
-        (enMeta?.category && enMeta.category.toLowerCase().includes(q)) ||
-        disorder.dsmCode.toLowerCase().includes(q) ||
-        disorder.icd11Code.toLowerCase().includes(q) ||
-        disorder.summary.toLowerCase().includes(q);
+        normalizeSearchText(disorder.name).includes(q) ||
+        (enMeta?.name && normalizeSearchText(enMeta.name).includes(q)) ||
+        (enMeta?.category && normalizeSearchText(enMeta.category).includes(q)) ||
+        normalizeSearchText(disorder.dsmCode).includes(q) ||
+        normalizeSearchText(disorder.icd11Code).includes(q) ||
+        normalizeSearchText(disorder.summary).includes(q);
       const displayName = isEn ? (enMeta?.name || disorder.name) : disorder.name;
       const firstLetter = displayName.trim().charAt(0).toLocaleUpperCase(locale);
       const matchesLetter = selectedLetter === 'ALL' || firstLetter === selectedLetter;

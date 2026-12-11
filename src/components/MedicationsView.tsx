@@ -17,6 +17,7 @@ import {
 import { MEDICATIONS_DATA } from '../data/medicationsData';
 import { Medication, MedicationClinicalStatus } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
+import { normalizeSearchText } from '../utils/searchNormalization';
 import { GeometricDiamondCornerOrnament, MedicalDiamondCluster } from './MedicalThemeDecorations';
 import { MedicationClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -105,19 +106,19 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
   }, []);
 
   const filteredMeds = useMemo(() => {
+    const q = normalizeSearchText(searchQuery);
     return MEDICATIONS_DATA.filter((med) => {
       const matchesClass = selectedClass === 'Tümü' || med.drugClass === selectedClass;
-      const q = searchQuery.toLowerCase().trim();
-      const enName = (ENGLISH_GENERIC_MED_NAMES[med.id] || '').toLowerCase();
-      const enClass = (ENGLISH_DRUG_CLASS[med.drugClass] || '').toLowerCase();
+      const enName = normalizeSearchText(ENGLISH_GENERIC_MED_NAMES[med.id] || '');
+      const enClass = normalizeSearchText(ENGLISH_DRUG_CLASS[med.drugClass] || '');
       const matchesSearch =
         !q ||
-        med.genericName.toLowerCase().includes(q) ||
+        normalizeSearchText(med.genericName).includes(q) ||
         enName.includes(q) ||
-        med.drugClass.toLowerCase().includes(q) ||
+        normalizeSearchText(med.drugClass).includes(q) ||
         enClass.includes(q) ||
-        med.brandNamesTR.some((b) => b.toLowerCase().includes(q)) ||
-        med.indications.some((ind) => ind.toLowerCase().includes(q));
+        med.brandNamesTR.some((b) => normalizeSearchText(b).includes(q)) ||
+        med.indications.some((ind) => normalizeSearchText(ind).includes(q));
       return matchesClass && matchesSearch;
     });
   }, [searchQuery, selectedClass]);

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { SCALES_DATA, SCALE_CATEGORIES } from '../data/scalesData';
 import { copyToClipboard } from '../utils/clipboard';
+import { normalizeSearchText } from '../utils/searchNormalization';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_SCALE_TITLES } from '../i18n/enContentMap';
 import { getLocalizedScale } from '../i18n/enClinicalData';
@@ -108,20 +109,20 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
   }, []);
 
   const filteredScales = useMemo(() => {
+    const q = normalizeSearchText(searchQuery);
     return SCALES_DATA.filter(scale => {
       const matchesCategory = selectedCategory === 'all' || scale.category === selectedCategory;
       if (!matchesCategory) return false;
 
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase().trim();
+      if (!q) return true;
       const enTitle = ENGLISH_SCALE_TITLES[scale.id] || '';
       return (
-        scale.code.toLowerCase().includes(q) ||
-        scale.name.toLowerCase().includes(q) ||
-        enTitle.toLowerCase().includes(q) ||
-        scale.officialName.toLowerCase().includes(q) ||
-        scale.targetCondition.toLowerCase().includes(q) ||
-        scale.description.toLowerCase().includes(q)
+        normalizeSearchText(scale.code).includes(q) ||
+        normalizeSearchText(scale.name).includes(q) ||
+        normalizeSearchText(enTitle).includes(q) ||
+        normalizeSearchText(scale.officialName).includes(q) ||
+        normalizeSearchText(scale.targetCondition).includes(q) ||
+        normalizeSearchText(scale.description).includes(q)
       );
     });
   }, [selectedCategory, searchQuery]);

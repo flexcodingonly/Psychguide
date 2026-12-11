@@ -279,18 +279,6 @@ export const Pharmacokinetics3DScene: React.FC = () => {
     stateRef.current.settings = settings;
   }, [drugKey, doseMg, clearancePct, showWindowPlanes, settings]);
 
-  useEffect(() => {
-    if (!autoTour) return;
-    const id = window.setInterval(() => {
-      setActiveStepIndex((prev) => {
-        const next = (prev + 1) % NARRATION_STEPS.length;
-        handleSelectStep(next);
-        return next;
-      });
-    }, 6500);
-    return () => window.clearInterval(id);
-  });
-
   const handleSelectStep = (idx: number) => {
     setActiveStepIndex(idx);
     if (idx === 0) {
@@ -312,6 +300,18 @@ export const Pharmacokinetics3DScene: React.FC = () => {
     }
     stateRef.current.cameraFly = true;
   };
+
+  const autoTourStateRef = useRef({ activeStepIndex, handleSelectStep });
+  autoTourStateRef.current = { activeStepIndex, handleSelectStep };
+
+  useEffect(() => {
+    if (!autoTour) return;
+    const id = window.setInterval(() => {
+      const { activeStepIndex: currIdx, handleSelectStep: selectStep } = autoTourStateRef.current;
+      selectStep((currIdx + 1) % NARRATION_STEPS.length);
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [autoTour]);
 
   useEffect(() => {
     const container = mountRef.current;

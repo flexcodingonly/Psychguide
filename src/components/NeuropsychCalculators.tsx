@@ -286,7 +286,7 @@ export const NeuropsychCalculators: React.FC = () => {
   const [mocaRaw, setMocaRaw] = useState<string>('22');
   const mocaInput = parseNum(mocaRaw);
   const mocaError =
-    mocaInput === null || mocaInput < 0 || mocaInput > 30
+    mocaInput === null || !Number.isInteger(mocaInput) || mocaInput < 0 || mocaInput > 30
       ? isEn
         ? 'MoCA score must be an integer between 0 and 30.'
         : 'MoCA puanı 0–30 aralığında bir tam sayı olmalıdır.'

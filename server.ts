@@ -15,9 +15,14 @@ import { resolveConfiguredPrimaryDomain } from './src/utils/domainConfig.ts';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const distIndexPath = path.resolve(__dirname, 'dist/index.html');
+const hasBuiltDist = fs.existsSync(distIndexPath);
+const isExplicitDev =
+  process.env.NODE_ENV === 'development' ||
+  process.env.npm_lifecycle_event === 'dev';
 const isProduction =
   process.env.NODE_ENV === 'production' ||
-  (process.env.npm_lifecycle_event === 'start' && fs.existsSync(path.resolve(__dirname, 'dist/index.html')));
+  (hasBuiltDist && !isExplicitDev);
 function resolveServerPort(): number {
   const args = process.argv.slice(2);
   for (let i = 0; i < args.length; i++) {
@@ -393,6 +398,18 @@ async function startServer() {
     });
   });
 
+  app.use('/mcp', (err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof SyntaxError && 'body' in err) {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      return res.status(400).json({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32700, message: 'Parse error: invalid JSON payload' }
+      });
+    }
+    next(err);
+  });
+
   // 3. Setup Vite (Development) vs Express Static (Production)
   let viteDevServer: any = null;
 
@@ -414,7 +431,7 @@ async function startServer() {
             res.setHeader('Link', '</llms.txt>; rel="describedby"');
           } else if (/\.(html|json)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-          } else if (/^.+-[A-Za-z0-9_-]{6,}\.(js|css|jpe?g|png|webp|svg|woff2?)$/i.test(filePath)) {
+          } else if (/^.+-[A-Za-z0-9_-]{6,}\.(js|css|jpe?g|png|webp|svg|woff2?)$/i.test(path.basename(filePath))) {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
           } else {
             res.setHeader('Cache-Control', 'public, max-age=3600');
@@ -497,11 +514,48 @@ async function startServer() {
     }
   });
 
-  app.listen(PORT, '0.0.0.0', () => {
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    const statusCode =
+      typeof err === 'object' &&
+      err !== null &&
+      'status' in err &&
+      typeof (err as { status?: unknown }).status === 'number'
+        ? (err as { status: number }).status
+        : 500;
+    const safeStatus = statusCode >= 400 && statusCode < 600 ? statusCode : 500;
+    if (!res.headersSent) {
+      res
+        .status(safeStatus)
+        .type('text/plain; charset=utf-8')
+        .send(safeStatus >= 500 ? 'Internal Server Error' : 'Bad Request');
+    }
+  });
+
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(
       `TRPsikiyatri bilingual SEO server running on http://0.0.0.0:${PORT} [mode: ${isProduction ? 'production' : 'development'}, routes: ${Object.keys(SEO_ROUTES_DATA.routes).length}]`
     );
   });
+
+  let shuttingDown = false;
+  const handleShutdown = () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    server.close(async () => {
+      if (viteDevServer && typeof viteDevServer.close === 'function') {
+        try {
+          await viteDevServer.close();
+        } catch {
+          // ignore close errors during shutdown
+        }
+      }
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(0), 3000).unref();
+  };
+
+  process.once('SIGTERM', handleShutdown);
+  process.once('SIGINT', handleShutdown);
 }
 
 startServer().catch((err) => {

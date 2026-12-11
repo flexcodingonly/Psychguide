@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { ClinicalInteractionCategory } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
+import { normalizeSearchText } from '../utils/searchNormalization';
 
 export interface SubstanceItem {
   id: string;
@@ -1145,18 +1146,18 @@ export const DrugInteractionChecker: React.FC = () => {
   }, [matchedInteractions, filterSeverity]);
 
   const filteredSubstances = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
+    const q = normalizeSearchText(searchQuery);
     if (!q) return localizedSubstances;
     return localizedSubstances.filter((s) => {
       const tr = SUBSTANCE_DATABASE.find((orig) => orig.id === s.id);
       const en = EN_SUBSTANCE_FIELDS[s.id];
       return (
-        s.name.toLowerCase().includes(q) ||
-        s.genericName.toLowerCase().includes(q) ||
-        s.categoryLabel.toLowerCase().includes(q) ||
-        (s.cypRole && s.cypRole.toLowerCase().includes(q)) ||
-        (tr && (tr.name.toLowerCase().includes(q) || tr.categoryLabel.toLowerCase().includes(q))) ||
-        (en && (en.name.toLowerCase().includes(q) || en.categoryLabel.toLowerCase().includes(q)))
+        normalizeSearchText(s.name).includes(q) ||
+        normalizeSearchText(s.genericName).includes(q) ||
+        normalizeSearchText(s.categoryLabel).includes(q) ||
+        (s.cypRole && normalizeSearchText(s.cypRole).includes(q)) ||
+        (tr && (normalizeSearchText(tr.name).includes(q) || normalizeSearchText(tr.categoryLabel).includes(q))) ||
+        (en && (normalizeSearchText(en.name).includes(q) || normalizeSearchText(en.categoryLabel).includes(q)))
       );
     });
   }, [searchQuery, localizedSubstances]);

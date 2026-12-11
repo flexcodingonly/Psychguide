@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Search,
   FlaskConical,
@@ -23,6 +23,8 @@ import {
 } from '../data/researchHubData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { NavSection, UserPortalMode } from '../types';
+import { copyToClipboard } from '../utils/clipboard';
+import { normalizeSearchText } from '../utils/searchNormalization';
 
 const ResearchMethodologyPanel = React.lazy(() =>
   import('./ResearchMethodologyPanel').then((m) => ({ default: m.ResearchMethodologyPanel }))
@@ -53,6 +55,15 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
       : RESEARCH_STUDIES_DATA[0].id
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const applyTarget = (target?: string) => {
@@ -77,27 +88,27 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
   }, [initialTargetId]);
 
   const filteredStudies = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = normalizeSearchText(searchQuery);
     return RESEARCH_STUDIES_DATA.filter((study) => {
       if (selectedCategory !== 'all' && study.category !== selectedCategory) return false;
       if (practiceFilter === 'changes_practice' && !study.changesPractice) return false;
       if (practiceFilter === 'not_yet' && study.changesPractice) return false;
       if (!q) return true;
-      const haystack = [
-        study.title.tr,
-        study.title.en,
-        study.citation,
-        study.journalOrAuthority,
-        study.pmid || '',
-        study.doi || '',
-        study.primaryOutcomes.tr,
-        study.primaryOutcomes.en,
-        study.clinicalImplications.tr,
-        study.clinicalImplications.en,
-        ...study.tags
-      ]
-        .join(' ')
-        .toLowerCase();
+      const haystack = normalizeSearchText(
+        [
+          study.title.tr,
+          study.title.en,
+          study.citation,
+          study.journalOrAuthority,
+          study.pmid || '',
+          study.doi || '',
+          study.primaryOutcomes.tr,
+          study.primaryOutcomes.en,
+          study.clinicalImplications.tr,
+          study.clinicalImplications.en,
+          ...study.tags
+        ].join(' ')
+      );
       return haystack.includes(q);
     });
   }, [selectedCategory, practiceFilter, searchQuery]);
@@ -152,13 +163,17 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
     ]
       .filter(Boolean)
       .join('\n');
-    try {
-      navigator.clipboard.writeText(text);
+    void copyToClipboard(text).then((ok) => {
+      if (!ok) return;
       setCopiedId(study.id);
-      window.setTimeout(() => setCopiedId(null), 2000);
-    } catch {
-      // ignore clipboard errors in restricted frames
-    }
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedId(null);
+        copyTimerRef.current = null;
+      }, 2000);
+    });
   };
 
   const activeCategoryMeta = RESEARCH_CATEGORIES.find((c) => c.id === activeStudy.category);

@@ -213,13 +213,17 @@ export const Neuromodulation3DScene: React.FC = () => {
     stateRef.current.cameraFly = true;
   };
 
+  const autoTourStateRef = useRef({ activeStepIndex, handleSelectStep });
+  autoTourStateRef.current = { activeStepIndex, handleSelectStep };
+
   useEffect(() => {
     if (!autoTour) return;
     const id = window.setInterval(() => {
-      handleSelectStep((activeStepIndex + 1) % NARRATION_STEPS.length);
+      const { activeStepIndex: currIdx, handleSelectStep: selectStep } = autoTourStateRef.current;
+      selectStep((currIdx + 1) % NARRATION_STEPS.length);
     }, 6500);
     return () => window.clearInterval(id);
-  });
+  }, [autoTour]);
 
   useEffect(() => {
     const container = mountRef.current;
