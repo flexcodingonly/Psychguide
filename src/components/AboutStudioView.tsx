@@ -33,7 +33,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
   const { isEn } = useLanguage();
 
   return (
-    <div className="w-full space-y-6 pb-10">
+    <div className="w-full space-y-7 pb-12">
       {/* Breadcrumb */}
       <nav aria-label={isEn ? 'Breadcrumb' : 'Sayfa Yolu'} className="flex items-center gap-1.5 text-xs text-[#4E616E]">
         <button
@@ -151,8 +151,8 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
       </section>
 
       {/* PART 2: ABOUT DR. MEHMET DOĞUŞ SÖNMEZ (PSYCHIATRIST & PSYCHOTHERAPIST) */}
-      <section className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[#D5DEE7] pb-5">
+      <section className="bg-white border border-[#D5DEE7]/85 rounded-3xl p-7 sm:p-9 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[#E9EEF3] pb-5">
           <div className="space-y-1.5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
               {isEn ? 'FOUNDER & SCIENTIFIC EDITOR' : 'KURUCU & BİLİMSEL EDİTÖR'}

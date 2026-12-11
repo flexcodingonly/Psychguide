@@ -142,11 +142,11 @@ export const AcademicReferencesView: React.FC = () => {
           </div>
 
           {/* Unboxed Clean Academic Bibliography List */}
-          <div className="bg-white border border-[#D5DEE7] rounded-2xl divide-y divide-[#D5DEE7]">
+          <div className="bg-white border border-[#D5DEE7]/80 rounded-2xl divide-y divide-[#E9EEF3]">
             {filteredReferences.map((ref, idx) => (
               <article
                 key={ref.id}
-                className="p-6 sm:p-7 space-y-3 hover:bg-[#F7F8F6]/60 transition-colors"
+                className="p-6 sm:p-8 space-y-3 hover:bg-[#F7F8F6]/50 transition-colors"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
                   <div className="flex items-center gap-2 font-medium">

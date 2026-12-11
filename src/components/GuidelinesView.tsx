@@ -282,15 +282,16 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
         {/* Right Column: Active Guideline Details */}
         <div className="lg:col-span-8 bg-white border border-[#D5DEE7] p-6 sm:p-8 space-y-6 rounded-2xl">
           {/* Header & Meta */}
-          <div className="border-b border-[#D5DEE7] pb-5">
-            <div className="flex flex-wrap items-center gap-2 mb-3">
+          <div className="relative overflow-hidden border-b border-[#E9EEF3] pb-5">
+            <GeometricDiamondCornerOrnament className="absolute -right-2 -top-2 w-20 h-20 text-[#1B2A41]/[0.06]" />
+            <div className="relative z-10 flex flex-wrap items-center gap-2 mb-3">
               <span className="px-2.5 py-0.5 text-xs font-semibold bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono rounded-lg">
                 {getCategoryLabel(activeGuideline.category)}
               </span>
               <span className="px-2.5 py-0.5 text-xs font-mono font-medium bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] rounded-lg">
                 {activeGuideline.sourceReference}
               </span>
-              <span className="px-2 py-0.5 text-[11px] text-[#566A77] bg-white border border-[#D5DEE7] font-mono rounded-lg">
+              <span className="px-2 py-0.5 text-[11px] text-[#566A77] bg-white border border-[#D5DEE7] font-mono tabular-nums rounded-lg">
                 {activeGuideline.lastUpdated}
               </span>
             </div>

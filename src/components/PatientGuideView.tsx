@@ -4108,8 +4108,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             </div>
 
             {/* A-Z Alphabet Strip */}
-            <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pt-1 border-t border-[#E9EEF3]">
-              <span className="text-[11px] font-medium text-[#566A77] mr-1 shrink-0">A–Z:</span>
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-2 border-t border-[#E9EEF3]">
+              <span className="text-[11px] font-mono font-semibold tracking-[0.06em] text-[#566A77] mr-1 shrink-0">A–Z</span>
               {activeLetterGroups.map((ltr) => {
                 const isAct = symptomLetterFilter === ltr.id;
                 return (
@@ -4117,10 +4117,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     key={ltr.id}
                     type="button"
                     onClick={() => setSymptomLetterFilter(ltr.id)}
-                    className={`min-w-[30px] h-[30px] px-1.5 rounded-lg text-xs font-medium border transition-colors shrink-0 cursor-pointer ${
+                    className={`min-w-[30px] h-[30px] px-1.5 rounded-lg text-xs font-mono tabular-nums font-medium border transition-colors shrink-0 cursor-pointer ${
                       isAct
-                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                        : 'bg-white hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]'
+                        ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
+                        : 'bg-white hover:bg-[#E9EEF3] text-[#3B4E5C] border-[#D5DEE7]/85'
                     }`}
                   >
                     {ltr.label}
@@ -4131,9 +4131,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
             {/* Results Counter + Reset + Expand Toggle */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
-              <span>
+              <span className="tabular-nums">
                 {isEn ? 'Displayed concepts:' : 'Gösterilen kavram:'}{' '}
-                <strong className="text-[#0F1C2E]">{filteredSymptoms.length}</strong> / {allEncyclopediaEntries.length}
+                <strong className="text-[#0F1C2E] font-mono tabular-nums">{filteredSymptoms.length}</strong> / <span className="font-mono">{allEncyclopediaEntries.length}</span>
               </span>
               <div className="flex items-center gap-3">
                 {filteredSymptoms.length > 60 && !symptomSearchQuery && symptomCategoryFilter === 'ALL' && symptomLetterFilter === 'ALL' && (
@@ -4258,7 +4258,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           </section>
 
           {/* Selected Psychiatry A-Z Comprehensive Encyclopedia Article */}
-          <article className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-6">
+          <article className="bg-white border border-[#D5DEE7]/85 rounded-3xl p-6 sm:p-9 space-y-6">
             {/* Editorial Draft Disclosure Banner for Unreviewed Expanded Terms */}
             {activeExpandedTerm && (activeExpandedTerm.isExpandedDraft || activeExpandedTerm.relatedLabModule) && (
               <div className="bg-[#fdf8ee] border border-[#e7d8b5] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5C3A21]">
@@ -4294,7 +4294,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             )}
 
-            <header className="space-y-3 border-b border-[#D5DEE7] pb-5">
+            <header className="space-y-3 border-b border-[#E9EEF3] pb-5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-lg bg-[#E9EEF3] text-[#1B2A41] font-medium border border-[#D5DEE7]">
@@ -4502,7 +4502,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             </div>
 
             {/* Associated Conditions Split Cleanly */}
-            <section className="space-y-3 border-t border-[#D5DEE7] pt-5">
+            <section className="space-y-3 border-t border-[#E9EEF3] pt-5">
               <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
                 {isEn ? 'Differential Causes & Clinical Context' : 'Olası Nedenler & Klinik Çerçeve'}
               </div>

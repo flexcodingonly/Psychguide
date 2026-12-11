@@ -74,5 +74,47 @@ export const SlidePresentationHeader: React.FC<{
   );
 };
 
-export const GeometricDiamondCornerOrnament: React.FC<{ className?: string }> = () => null;
-export const MedicalDiamondCluster: React.FC<{ className?: string }> = () => null;
+export const GeometricDiamondCornerOrnament: React.FC<{ className?: string }> = ({
+  className = 'w-16 h-16 text-[#1B2A41]/[0.08]'
+}) => (
+  <svg
+    viewBox="0 0 80 80"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={`pointer-events-none select-none ${className}`}
+  >
+    <path
+      d="M40 6L74 40L40 74L6 40L40 6Z"
+      stroke="currentColor"
+      strokeWidth="0.9"
+    />
+    <path
+      d="M40 18L62 40L40 62L18 40L40 18Z"
+      stroke="currentColor"
+      strokeWidth="0.75"
+      strokeDasharray="2 3"
+    />
+    <line x1="40" y1="2" x2="40" y2="78" stroke="currentColor" strokeWidth="0.6" />
+    <line x1="2" y1="40" x2="78" y2="40" stroke="currentColor" strokeWidth="0.6" />
+    <circle cx="40" cy="40" r="2.2" fill="currentColor" />
+  </svg>
+);
+
+export const MedicalDiamondCluster: React.FC<{ className?: string }> = ({
+  className = 'w-5 h-5 text-[#1B2A41]/30'
+}) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={`pointer-events-none select-none ${className}`}
+  >
+    <path d="M12 2L17 7L12 12L7 7L12 2Z" stroke="currentColor" strokeWidth="1.1" />
+    <path d="M12 12L17 17L12 22L7 17L12 12Z" stroke="currentColor" strokeWidth="1.1" />
+    <path d="M2 12L7 17L12 12L7 7L2 12Z" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
+    <path d="M12 12L17 17L22 12L17 7L12 12Z" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
+    <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+  </svg>
+);

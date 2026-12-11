@@ -330,24 +330,24 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
               </p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto border border-[#D5DEE7]/80 rounded-xl">
               <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono uppercase text-[#1B2A41]">
+                  <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono tracking-[0.06em] uppercase text-[#1B2A41]">
                     <th className="py-3 px-4">{isEn ? 'Medication & Class' : 'İlaç & Sınıf'}</th>
                     <th className="py-3 px-4">{isEn ? 'CredibleMeds Tier' : 'CredibleMeds Kategorisi'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Mean QTc Increase' : 'Ortalama QTc Artışı'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Mean QTc Increase' : 'Ortalama QTc Artışı'}</th>
                     <th className="py-3 px-4">{isEn ? 'Clinical Management' : 'Klinik Yönetim / Öneri'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D5DEE7]">
+                <tbody className="divide-y divide-[#E9EEF3]">
                   {qtcData.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#F7F8F6]">
+                    <tr key={idx} className="hover:bg-[#F7F8F6] align-top">
                       <td className="py-3 px-4">
                         <div className="font-semibold text-[#0F1C2E]">{row.drug}</div>
                         <div className="text-[11px] text-[#566A77] font-mono">{row.drugClass}</div>
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3 px-4 whitespace-nowrap">
                         <span className={`px-2.5 py-1 rounded-md text-[11px] font-medium ${
                           row.credibleMedsCategory.includes('Known') ? 'bg-[#fdf3f2] text-[#8c2d29] border border-[#ebcbc8]' :
                           row.credibleMedsCategory.includes('Possible') ? 'bg-[#f6ecd6] text-[#724e10] border border-[#e2cf9e]' :
@@ -356,7 +356,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
                           {row.credibleMedsCategory}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[#0F1C2E]">{row.meanQcProlongation}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums whitespace-nowrap text-[#0F1C2E]">{row.meanQcProlongation}</td>
                       <td className="py-3 px-4 text-[#3B4E5C] leading-relaxed">{row.clinicalRecommendation}</td>
                     </tr>
                   ))}
@@ -437,26 +437,26 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
               </p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto border border-[#D5DEE7]/80 rounded-xl">
               <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono uppercase text-[#1B2A41]">
+                  <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono tracking-[0.06em] uppercase text-[#1B2A41]">
                     <th className="py-3 px-4">{isEn ? 'Medication & Class' : 'İlaç & Sınıf'}</th>
                     <th className="py-3 px-4">{isEn ? 'Renal Adjustment' : 'Renal Doz Ayarı'}</th>
                     <th className="py-3 px-4">{isEn ? 'Hepatic Adjustment' : 'Hepatik Doz Ayarı'}</th>
                     <th className="py-3 px-4">{isEn ? 'Key Clinical Rule' : 'Kritik Klinik Kural'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D5DEE7]">
+                <tbody className="divide-y divide-[#E9EEF3]">
                   {renalHepaticData.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#F7F8F6]">
+                    <tr key={idx} className="hover:bg-[#F7F8F6] align-top">
                       <td className="py-3 px-4">
                         <div className="font-semibold text-[#0F1C2E]">{row.drug}</div>
                         <div className="text-[11px] text-[#566A77] font-mono">{row.classType}</div>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[#0F1C2E]">{row.renalDosing}</td>
-                      <td className="py-3 px-4 text-[#3B4E5C]">{row.hepaticDosing}</td>
-                      <td className="py-3 px-4 text-[#1B2A41] font-medium">{row.keyRule}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#0F1C2E]">{row.renalDosing}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#3B4E5C]">{row.hepaticDosing}</td>
+                      <td className="py-3 px-4 text-[#1B2A41] font-medium leading-relaxed">{row.keyRule}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -481,24 +481,24 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
               </p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto border border-[#D5DEE7]/80 rounded-xl">
               <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono uppercase text-[#1B2A41]">
+                  <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono tracking-[0.06em] uppercase text-[#1B2A41]">
                     <th className="py-3 px-4">{isEn ? 'Molecule' : 'Molekül & İsim'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Equivalent Dose (Diazepam 10 mg)' : 'Eşdeğer Doz (Diazepam 10 mg)'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Half-Life (t1/2)' : 'Yarı Ömür (t1/2)'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Onset' : 'Başlangıç Hızı'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Equivalent Dose (Diazepam 10 mg)' : 'Eşdeğer Doz (Diazepam 10 mg)'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Half-Life (t1/2)' : 'Yarı Ömür (t1/2)'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Onset' : 'Başlangıç Hızı'}</th>
                     <th className="py-3 px-4">{isEn ? 'Clinical Use & Profile' : 'Klinik Kullanım & Profil'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D5DEE7]">
+                <tbody className="divide-y divide-[#E9EEF3]">
                   {benzoData.map((b, idx) => (
-                    <tr key={idx} className="hover:bg-[#F7F8F6]">
-                      <td className="py-3 px-4 font-semibold text-[#0F1C2E]">{b.name}</td>
-                      <td className="py-3 px-4 font-mono font-bold text-[#1B2A41]">{b.equivalentDose} mg</td>
-                      <td className="py-3 px-4 font-mono text-[#3B4E5C]">{b.halfLifeHours}</td>
-                      <td className="py-3 px-4 text-[#3B4E5C]">{b.onset}</td>
+                    <tr key={idx} className="hover:bg-[#F7F8F6] align-top">
+                      <td className="py-3 px-4 font-semibold text-[#0F1C2E] whitespace-nowrap">{b.name}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums whitespace-nowrap font-bold text-[#1B2A41]">{b.equivalentDose} mg</td>
+                      <td className="py-3 px-4 font-mono tabular-nums whitespace-nowrap text-[#3B4E5C]">{b.halfLifeHours}</td>
+                      <td className="py-3 px-4 text-[#3B4E5C] whitespace-nowrap">{b.onset}</td>
                       <td className="py-3 px-4 text-[#4E616E] leading-relaxed">{b.clinicalUse}</td>
                     </tr>
                   ))}
@@ -520,27 +520,27 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
               </p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto border border-[#D5DEE7]/80 rounded-xl">
               <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono uppercase text-[#1B2A41]">
+                  <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3] text-[11px] font-mono tracking-[0.06em] uppercase text-[#1B2A41]">
                     <th className="py-3 px-4">{isEn ? 'Parameter' : 'Parametre'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Baseline' : 'Başlangıçta'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Week 4' : '4. Hafta'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Week 8' : '8. Hafta'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Week 12' : '12. Hafta'}</th>
-                    <th className="py-3 px-4">{isEn ? 'Annual' : 'Yıllık İzlem'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Baseline' : 'Başlangıçta'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Week 4' : '4. Hafta'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Week 8' : '8. Hafta'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Week 12' : '12. Hafta'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">{isEn ? 'Annual' : 'Yıllık İzlem'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D5DEE7]">
+                <tbody className="divide-y divide-[#E9EEF3]">
                   {metabolicProtocol.schedule.map((m, idx) => (
-                    <tr key={idx} className="hover:bg-[#F7F8F6]">
+                    <tr key={idx} className="hover:bg-[#F7F8F6] align-top">
                       <td className="py-3 px-4 font-semibold text-[#0F1C2E]">{m.parameter}</td>
-                      <td className="py-3 px-4 font-mono text-[#3B4E5C]">{m.baseline}</td>
-                      <td className="py-3 px-4 font-mono text-[#3B4E5C]">{m.week4}</td>
-                      <td className="py-3 px-4 font-mono text-[#3B4E5C]">{m.week8}</td>
-                      <td className="py-3 px-4 font-mono text-[#3B4E5C]">{m.week12}</td>
-                      <td className="py-3 px-4 font-mono text-[#3B4E5C]">{m.annually}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#3B4E5C]">{m.baseline}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#3B4E5C]">{m.week4}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#3B4E5C]">{m.week8}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#3B4E5C]">{m.week12}</td>
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#3B4E5C]">{m.annually}</td>
                     </tr>
                   ))}
                 </tbody>

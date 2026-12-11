@@ -165,93 +165,103 @@ export const MedicationComparisonTapering: React.FC = () => {
       </div>
 
       {/* Comparison Matrix Table */}
-      <div className="border border-neutral-200 bg-white rounded-xl overflow-hidden shadow-xs">
-        <div className="p-3.5 bg-neutral-50 border-b border-neutral-200 flex items-center justify-between">
-          <h3 className="text-xs font-bold font-mono uppercase text-neutral-900 flex items-center gap-2">
-            <Scale className="w-4 h-4 text-neutral-800" />
+      <div className="border border-[#D5DEE7] bg-white rounded-xl overflow-hidden">
+        <div className="p-3.5 bg-[#F7F8F6] border-b border-[#D5DEE7] flex items-center justify-between">
+          <h3 className="text-xs font-bold font-mono tracking-[0.05em] uppercase text-[#0F1C2E] flex items-center gap-2">
+            <Scale className="w-4 h-4 text-[#1B2A41]" />
             <span>Klinik Yan Etki &amp; Güvenlik Profili Karşılaştırması</span>
           </h3>
-          <span className="text-[11px] text-neutral-500 font-mono">Bireysel Yanıt Değişkendir</span>
+          <span className="text-[11px] text-[#566A77] font-mono">Bireysel Yanıt Değişkendir</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-neutral-200 bg-[#fbfbfd]">
-                <th className="p-3.5 font-mono uppercase text-[11px] text-neutral-500 w-1/4">Klinik Boyut</th>
-                <th className="p-3.5 font-bold text-neutral-900 w-1/4 border-l border-neutral-200">{drugA.name}</th>
-                <th className="p-3.5 font-bold text-neutral-900 w-1/4 border-l border-neutral-200">{drugB.name}</th>
-                <th className="p-3.5 font-bold text-neutral-900 w-1/4 border-l border-neutral-200">{drugC.name}</th>
+              <tr className="border-b border-[#D5DEE7] bg-[#E9EEF3]/70">
+                <th className="p-3.5 font-mono uppercase tracking-[0.06em] text-[11px] text-[#1B2A41] w-1/4">Klinik Boyut</th>
+                <th className="p-3.5 font-bold text-[#0F1C2E] w-1/4 border-l border-[#E9EEF3]">{drugA.name}</th>
+                <th className="p-3.5 font-bold text-[#0F1C2E] w-1/4 border-l border-[#E9EEF3]">{drugB.name}</th>
+                <th className="p-3.5 font-bold text-[#0F1C2E] w-1/4 border-l border-[#E9EEF3]">{drugC.name}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-200">
-              <tr>
-                <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
-                  <Weight className="w-4 h-4 text-neutral-700" />
-                  <span>Kilo Değişimi</span>
+            <tbody className="divide-y divide-[#E9EEF3]">
+              <tr className="align-top">
+                <td className="p-3.5 font-semibold text-[#0F1C2E] bg-[#F7F8F6]/70">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Weight className="w-4 h-4 text-[#1B2A41] shrink-0" />
+                    <span>Kilo Değişimi</span>
+                  </span>
                 </td>
                 {[drugA, drugB, drugC].map((d, i) => (
-                  <td key={i} className="p-3.5 border-l border-neutral-200">
+                  <td key={i} className="p-3.5 border-l border-[#E9EEF3] tabular-nums">
                     <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(d.weightEffect.level)}`}>
                       {d.weightEffect.level}
                     </span>
-                    <p className="text-[11px] text-neutral-600 leading-tight">{d.weightEffect.note}</p>
+                    <p className="text-[11px] text-[#4E616E] leading-tight">{d.weightEffect.note}</p>
                   </td>
                 ))}
               </tr>
 
-              <tr>
-                <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
-                  <Moon className="w-4 h-4 text-neutral-700" />
-                  <span>Sedasyon / Aktivasyon</span>
+              <tr className="align-top">
+                <td className="p-3.5 font-semibold text-[#0F1C2E] bg-[#F7F8F6]/70">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Moon className="w-4 h-4 text-[#1B2A41] shrink-0" />
+                    <span>Sedasyon / Aktivasyon</span>
+                  </span>
                 </td>
                 {[drugA, drugB, drugC].map((d, i) => (
-                  <td key={i} className="p-3.5 border-l border-neutral-200">
+                  <td key={i} className="p-3.5 border-l border-[#E9EEF3] tabular-nums">
                     <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(d.sedationEffect.level)}`}>
                       {d.sedationEffect.level}
                     </span>
-                    <p className="text-[11px] text-neutral-600 leading-tight">{d.sedationEffect.note}</p>
+                    <p className="text-[11px] text-[#4E616E] leading-tight">{d.sedationEffect.note}</p>
                   </td>
                 ))}
               </tr>
 
-              <tr>
-                <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
-                  <Heart className="w-4 h-4 text-neutral-700" />
-                  <span>Cinsel Yan Etki</span>
+              <tr className="align-top">
+                <td className="p-3.5 font-semibold text-[#0F1C2E] bg-[#F7F8F6]/70">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Heart className="w-4 h-4 text-[#1B2A41] shrink-0" />
+                    <span>Cinsel Yan Etki</span>
+                  </span>
                 </td>
                 {[drugA, drugB, drugC].map((d, i) => (
-                  <td key={i} className="p-3.5 border-l border-neutral-200">
+                  <td key={i} className="p-3.5 border-l border-[#E9EEF3] tabular-nums">
                     <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(d.sexualDysfunction.level)}`}>
                       {d.sexualDysfunction.level}
                     </span>
-                    <p className="text-[11px] text-neutral-600 leading-tight">{d.sexualDysfunction.note}</p>
+                    <p className="text-[11px] text-[#4E616E] leading-tight">{d.sexualDysfunction.note}</p>
                   </td>
                 ))}
               </tr>
 
-              <tr>
-                <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
-                  <TrendingDown className="w-4 h-4 text-neutral-700" />
-                  <span>Kesilme (FINISH) Riski</span>
+              <tr className="align-top">
+                <td className="p-3.5 font-semibold text-[#0F1C2E] bg-[#F7F8F6]/70">
+                  <span className="inline-flex items-center gap-1.5">
+                    <TrendingDown className="w-4 h-4 text-[#1B2A41] shrink-0" />
+                    <span>Kesilme (FINISH) Riski</span>
+                  </span>
                 </td>
                 {[drugA, drugB, drugC].map((d, i) => (
-                  <td key={i} className="p-3.5 border-l border-neutral-200">
+                  <td key={i} className="p-3.5 border-l border-[#E9EEF3] tabular-nums">
                     <span className={`px-2 py-0.5 rounded text-[11px] border block w-fit mb-1 ${getBadgeStyle(d.withdrawalRisk.level)}`}>
                       {d.withdrawalRisk.level}
                     </span>
-                    <p className="text-[11px] text-neutral-600 leading-tight">{d.withdrawalRisk.note}</p>
+                    <p className="text-[11px] text-[#4E616E] leading-tight">{d.withdrawalRisk.note}</p>
                   </td>
                 ))}
               </tr>
 
-              <tr>
-                <td className="p-3.5 font-semibold text-neutral-800 bg-neutral-50/50 flex items-center gap-1.5">
-                  <Activity className="w-4 h-4 text-neutral-700" />
-                  <span>Azaltım (Taper) Yaklaşımı</span>
+              <tr className="align-top">
+                <td className="p-3.5 font-semibold text-[#0F1C2E] bg-[#F7F8F6]/70">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Activity className="w-4 h-4 text-[#1B2A41] shrink-0" />
+                    <span>Azaltım (Taper) Yaklaşımı</span>
+                  </span>
                 </td>
                 {[drugA, drugB, drugC].map((d, i) => (
-                  <td key={i} className="p-3.5 border-l border-neutral-200 text-[11px] text-neutral-800 bg-neutral-50/30 leading-relaxed">
+                  <td key={i} className="p-3.5 border-l border-[#E9EEF3] text-[11px] text-[#0F1C2E] bg-[#F7F8F6]/40 leading-relaxed">
                     {d.taperingNote}
                   </td>
                 ))}

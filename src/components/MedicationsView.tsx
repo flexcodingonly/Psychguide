@@ -260,7 +260,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                     </span>
                     <div className="flex items-center gap-1.5">
                       {hasBookmark && <BookmarkCheck className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`} />}
-                      <span className={`text-[10px] font-medium font-mono ${
+                      <span className={`text-[10px] font-medium font-mono tabular-nums ${
                         isSelected ? 'text-[#DCE4ED]' : 'text-[#4E616E]'
                       }`}>
                         {med.isDraft
@@ -309,11 +309,13 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
         {/* Right Detail Card */}
         <div className="lg:col-span-8 bg-white rounded-2xl border border-[#D5DEE7] overflow-hidden text-[#0F1C2E]">
           {/* Header */}
-          <div className="p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div className="relative overflow-hidden p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
+            <GeometricDiamondCornerOrnament className="absolute -right-2 -top-2 w-20 h-20 text-[#1B2A41]/[0.07]" />
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#1B2A41] font-mono">
-                  {getDrugClassLabel(activeMed.drugClass)}
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#1B2A41] font-mono inline-flex items-center gap-1.5">
+                  <MedicalDiamondCluster className="w-3.5 h-3.5 text-[#1B2A41]/45" />
+                  <span>{getDrugClassLabel(activeMed.drugClass)}</span>
                 </span>
                 {(() => {
                   const activeStatus = getClinicalStatusMeta(activeMed.clinicalStatus, isEn);
@@ -330,7 +332,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                     {isEn ? 'In editorial review' : 'Henüz düzenleniyor'}
                   </span>
                 ) : (
-                  <span className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#3B4E5C] flex items-center gap-1.5 font-mono">
+                  <span className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#3B4E5C] flex items-center gap-1.5 font-mono tabular-nums">
                     <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
                     {isEn ? 'Half-Life (t½):' : 'Yarılanma Ömrü (t½):'} {activeMed.halfLife}
                   </span>

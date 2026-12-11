@@ -544,11 +544,11 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
               {filteredExpandedConcepts.map((c) => (
                 <article
                   key={c.id}
-                  className="bg-white border border-[#D5DEE7] rounded-2xl p-5 space-y-3 flex flex-col justify-between"
+                  className="bg-white border border-[#D5DEE7]/80 rounded-2xl p-5 sm:p-6 space-y-3 flex flex-col justify-between"
                 >
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="px-2.5 py-0.5 rounded-lg bg-[#E9EEF3] text-[#1B2A41] font-medium border border-[#D5DEE7]">
+                    <div className="flex items-center justify-between gap-2 text-[11px] pb-2 border-b border-[#E9EEF3]">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-[#E9EEF3] text-[#1B2A41] font-medium">
                         {isEn ? c.frameworkLabelEn : c.frameworkLabelTr}
                       </span>
                       <span className="text-[#566A77] truncate">{c.references[0]}</span>
@@ -556,21 +556,21 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                     <h2 className="font-serif font-semibold text-lg text-[#0F1C2E]">
                       {isEn ? c.titleEn : c.titleTr}
                     </h2>
-                    <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#2D3E4A] leading-[1.68]">
                       {isEn ? c.summaryEn : c.summaryTr}
                     </p>
-                    <div className="p-3 rounded-xl bg-[#F7F8F6] border border-[#D5DEE7] text-xs text-[#2D3E4A]">
+                    <div className="pl-3.5 py-1 border-l-2 border-[#D5DEE7] text-xs text-[#2D3E4A]">
                       <strong className="text-[#0F1C2E]">
                         {isEn ? 'Everyday / Clinical Example: ' : 'Örnek: '}
                       </strong>
                       {isEn ? c.exampleEn : c.exampleTr}
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#FDF7F2] border border-[#ECD6C4] text-[11px] text-[#5C3A21]">
+                    <div className="p-2.5 rounded-xl bg-[#FDF7F2]/80 border border-[#ECD6C4]/80 text-[11px] text-[#5C3A21]">
                       <strong>{isEn ? 'Scientific Status: ' : 'Bilimsel Çerçeve Notu: '}</strong>
                       {isEn ? c.evidenceNoteEn : c.evidenceNoteTr}
                     </div>
                   </div>
-                  <div className="pt-2 border-t border-[#E9EEF3] text-[11px] text-[#566A77]">
+                  <div className="pt-2.5 border-t border-[#E9EEF3] text-[11px] text-[#566A77]">
                     {c.references.join(' · ')}
                   </div>
                 </article>
@@ -605,10 +605,10 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
               aria-modal="true"
             >
               <div
-                className="bg-white border border-[#D5DEE7] rounded-2xl max-w-2xl w-full p-6 sm:p-9 space-y-6 shadow-sm relative text-[#0F1C2E]"
+                className="bg-white border border-[#D5DEE7]/85 rounded-2xl max-w-2xl w-full p-6 sm:p-10 space-y-6 shadow-[0_18px_40px_-16px_rgba(15,28,46,0.16)] relative text-[#0F1C2E]"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-center justify-between border-b border-[#D5DEE7] pb-4 gap-3">
+                <div className="flex items-center justify-between border-b border-[#E9EEF3] pb-4 gap-3">
                   <div className="flex items-center gap-2 text-xs text-[#566A77]">
                     <span className="font-medium text-[#1B2A41]">
                       #{article.id} · {article.concept}
@@ -656,38 +656,40 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                   </div>
                 </div>
 
-                <div className="space-y-5">
+                <div className="space-y-6">
                   <div className="space-y-2">
                     <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41]">
                       {article.categoryLabel}
                     </span>
-                    <h2 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-snug">
+                    <h2 className="font-serif font-semibold text-2xl sm:text-[27px] text-[#0F1C2E] leading-snug">
                       {article.title}
                     </h2>
                   </div>
 
-                  <p className="text-[15px] text-[#2C3E4A] leading-[1.75] max-w-[65ch]">
+                  <p className="text-[15px] text-[#2C3E4A] leading-[1.78] max-w-[65ch]">
                     {article.summary}
                   </p>
 
-                  <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl space-y-1.5">
-                    <span className="text-xs font-medium uppercase tracking-wider text-[#566A77] block">
-                      {isEn ? 'Everyday Life Vignette' : 'Gündelik Yaşamdan Bir Kesit'}
-                    </span>
-                    <p className="text-sm text-[#0F1C2E] leading-relaxed italic">
-                      &ldquo;{article.realLifeExample}&rdquo;
-                    </p>
-                  </div>
+                  <div className="pt-4 border-t border-[#E9EEF3] space-y-5">
+                    <div className="pl-4 border-l-2 border-[#D5DEE7] space-y-1.5">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#566A77] block">
+                        {isEn ? 'Everyday Life Vignette' : 'Gündelik Yaşamdan Bir Kesit'}
+                      </span>
+                      <p className="text-sm text-[#0F1C2E] leading-relaxed italic">
+                        &ldquo;{article.realLifeExample}&rdquo;
+                      </p>
+                    </div>
 
-                  <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl space-y-1.5">
-                    <span className="text-xs font-medium uppercase tracking-wider text-[#1B2A41] block">
-                      {isEn ? 'What You Can Do When You Notice This' : 'Bunu Fark Ettiğinizde Ne Yapabilirsiniz?'}
-                    </span>
-                    <p className="text-sm text-[#0F1C2E] leading-relaxed">{article.practicalInsight}</p>
+                    <div className="pl-4 border-l-2 border-[#1B2A41]/40 space-y-1.5">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#1B2A41] block">
+                        {isEn ? 'What You Can Do When You Notice This' : 'Bunu Fark Ettiğinizde Ne Yapabilirsiniz?'}
+                      </span>
+                      <p className="text-sm text-[#0F1C2E] leading-relaxed">{article.practicalInsight}</p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#D5DEE7] flex items-center justify-between gap-3 text-xs">
+                <div className="pt-4 border-t border-[#E9EEF3] flex items-center justify-between gap-3 text-xs">
                   {prevArticle ? (
                     <button
                       type="button"

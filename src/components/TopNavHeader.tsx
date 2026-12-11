@@ -394,7 +394,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-40 bg-[#F7F8F6]/95 backdrop-blur-md border-b border-[#D5DEE7]"
+      className="sticky top-0 z-40 bg-[#F7F8F6]/88 backdrop-blur-xl border-b border-[#D5DEE7]/80"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
         {/* Left: Brand + Tagline */}
@@ -492,8 +492,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
 
             {openDropdown === 'patient' && (
-              <div className="absolute left-0 top-full mt-1.5 w-80 bg-white border border-[#D5DEE7] rounded-xl shadow-sm p-1.5 z-50">
-                <div className="px-3 py-2 border-b border-[#E9EEF3] mb-1">
+              <div className="absolute left-0 top-full mt-1.5 w-80 bg-white/92 backdrop-blur-xl border border-[#D5DEE7]/85 rounded-xl shadow-[0_14px_34px_-14px_rgba(15,28,46,0.14)] p-1.5 z-50">
+                <div className="px-3 py-2 border-b border-[#E9EEF3]/80 mb-1">
                   <span className="text-[11px] font-medium tracking-wider uppercase text-[#566A77]">
                     {isEn ? 'Psychiatry for Everyone Guide' : 'Herkes İçin Psikiyatri Rehberi'}
                   </span>
@@ -561,8 +561,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
 
             {openDropdown === 'clinical' && (
-              <div className="absolute right-0 top-full mt-1.5 w-[430px] bg-white border border-[#D5DEE7] rounded-xl shadow-sm p-2 z-50">
-                <div className="px-3 py-2 border-b border-[#E9EEF3] mb-1 flex items-center justify-between">
+              <div className="absolute right-0 top-full mt-1.5 w-[430px] bg-white/92 backdrop-blur-xl border border-[#D5DEE7]/85 rounded-xl shadow-[0_14px_34px_-14px_rgba(15,28,46,0.14)] p-2 z-50">
+                <div className="px-3 py-2 border-b border-[#E9EEF3]/80 mb-1 flex items-center justify-between">
                   <span className="text-[11px] font-medium uppercase tracking-wider text-[#566A77]">
                     {isEn ? 'Clinical Portal for Professionals' : 'Profesyoneller İçin Klinik Portal'}
                   </span>
@@ -689,8 +689,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             </button>
 
             {openDropdown === 'academic' && (
-              <div className="absolute right-0 top-full mt-1.5 w-88 bg-white border border-[#D5DEE7] rounded-xl shadow-sm p-2 z-50">
-                <div className="px-3 py-2 border-b border-[#E9EEF3] mb-1 flex items-center justify-between gap-2">
+              <div className="absolute right-0 top-full mt-1.5 w-88 bg-white/92 backdrop-blur-xl border border-[#D5DEE7]/85 rounded-xl shadow-[0_14px_34px_-14px_rgba(15,28,46,0.14)] p-2 z-50">
+                <div className="px-3 py-2 border-b border-[#E9EEF3]/80 mb-1 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-medium uppercase tracking-wider text-[#566A77]">
                     {isEn ? 'TRPsych Labs · Academic Hub' : 'TRPsych Labs · Akademik Merkez'}
                   </span>
@@ -874,7 +874,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="xl:hidden bg-white border-t border-[#D5DEE7] max-h-[82vh] overflow-y-auto px-4 py-4 space-y-5">
+        <div className="xl:hidden bg-white/95 backdrop-blur-xl border-t border-[#D5DEE7]/80 max-h-[82vh] overflow-y-auto px-4 py-4 space-y-5">
           {/* Language switcher row inside mobile drawer */}
           <div className="flex items-center justify-between gap-3 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl px-3.5 py-2">
             <span className="inline-flex items-center gap-2 text-xs font-medium text-[#3B4E5C]">

@@ -217,25 +217,25 @@ export const EmergencyPsychiatryView: React.FC<EmergencyPsychiatryViewProps> = (
               <Syringe className="w-4 h-4 text-[#1B2A41]" />
               <span>{isEn ? 'Emergency Pharmacotherapy Dosing Table' : 'Acil Farmakoterapi İlaç Doz Tablosu'}</span>
             </h4>
-            <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
-              <table className="min-w-full text-xs text-left divide-y divide-[#D5DEE7]">
-                <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono text-[11px] uppercase tracking-wider">
+            <div className="overflow-x-auto border border-[#D5DEE7]/85 rounded-xl">
+              <table className="min-w-full text-xs text-left divide-y divide-[#E9EEF3]">
+                <thead className="bg-[#E9EEF3] text-[#0F1C2E] font-mono text-[11px] uppercase tracking-[0.06em]">
                   <tr>
-                    <th className="px-3.5 py-3">{isEn ? 'Drug' : 'İlaç'}</th>
-                    <th className="px-3.5 py-3">{isEn ? 'Route' : 'Yol'}</th>
-                    <th className="px-3.5 py-3">{isEn ? 'Dose' : 'Doz'}</th>
-                    <th className="px-3.5 py-3">{isEn ? 'Frequency' : 'Sıklık'}</th>
-                    <th className="px-3.5 py-3">{isEn ? 'Clinical Note & Practice Principle' : 'Klinik Not & Uygulama İlkesi'}</th>
+                    <th className="px-4 py-3">{isEn ? 'Drug' : 'İlaç'}</th>
+                    <th className="px-4 py-3">{isEn ? 'Route' : 'Yol'}</th>
+                    <th className="px-4 py-3">{isEn ? 'Dose' : 'Doz'}</th>
+                    <th className="px-4 py-3">{isEn ? 'Frequency' : 'Sıklık'}</th>
+                    <th className="px-4 py-3">{isEn ? 'Clinical Note & Practice Principle' : 'Klinik Not & Uygulama İlkesi'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D5DEE7] text-[#3B4E5C] bg-white">
+                <tbody className="divide-y divide-[#E9EEF3] text-[#3B4E5C] bg-white">
                   {currentTopic.pharmacotherapyDosing.map((d, idx) => (
-                    <tr key={idx} className="hover:bg-[#F7F8F6]">
-                      <td className="px-3.5 py-3 font-bold text-[#1B2A41] whitespace-nowrap">{d.drug}</td>
-                      <td className="px-3.5 py-3 font-mono whitespace-nowrap">{d.route}</td>
-                      <td className="px-3.5 py-3 font-mono tabular-nums whitespace-nowrap">{d.dose}</td>
-                      <td className="px-3.5 py-3 text-[#566A77] whitespace-nowrap">{d.frequency}</td>
-                      <td className="px-3.5 py-3 text-[#3B4E5C] leading-relaxed">{d.pearl}</td>
+                    <tr key={idx} className="hover:bg-[#F7F8F6] align-top">
+                      <td className="px-4 py-3 font-bold text-[#1B2A41] whitespace-nowrap">{d.drug}</td>
+                      <td className="px-4 py-3 font-mono whitespace-nowrap">{d.route}</td>
+                      <td className="px-4 py-3 font-mono tabular-nums whitespace-nowrap">{d.dose}</td>
+                      <td className="px-4 py-3 font-mono tabular-nums text-[#566A77] whitespace-nowrap">{d.frequency}</td>
+                      <td className="px-4 py-3 text-[#3B4E5C] leading-relaxed">{d.pearl}</td>
                     </tr>
                   ))}
                 </tbody>

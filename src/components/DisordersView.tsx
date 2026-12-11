@@ -289,19 +289,19 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
         </div>
 
         {/* A-Z Alphabetical Quick Jumper Bar */}
-        <div className="pt-2 border-t border-[#D5DEE7] flex items-center gap-1 overflow-x-auto scrollbar-none">
-          <span className="text-[11px] font-mono font-semibold text-[#566A77] uppercase mr-1.5 shrink-0">
-            A–Z:
+        <div className="pt-2.5 border-t border-[#D5DEE7]/75 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <span className="text-[11px] font-mono font-semibold tracking-[0.06em] text-[#566A77] uppercase mr-1 shrink-0">
+            A–Z
           </span>
           {availableLetters.map(letter => (
             <button
               key={letter}
               type="button"
               onClick={() => setSelectedLetter(letter)}
-              className={`min-w-[28px] h-7 px-2 text-xs font-mono font-semibold rounded-md transition-colors cursor-pointer select-none shrink-0 ${
+              className={`min-w-[28px] h-7 px-2 text-xs font-mono tabular-nums font-semibold rounded-md transition-colors cursor-pointer select-none shrink-0 ${
                 selectedLetter === letter
                   ? 'bg-[#1B2A41] text-white'
-                  : 'bg-white hover:bg-[#E9EEF3] text-[#3B4E5C] border border-[#D5DEE7]'
+                  : 'bg-white hover:bg-[#E9EEF3] text-[#3B4E5C] border border-[#D5DEE7]/85'
               }`}
             >
               {letter === 'ALL' ? (isEn ? 'ALL' : 'TÜMÜ') : letter}
@@ -315,10 +315,10 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
           ======================================================== */}
       {viewMode === 'index' && (
         <div className="space-y-5">
-          <div className="bg-white border border-[#D5DEE7] rounded-xl px-4 py-3 flex items-center justify-between text-xs text-[#4E616E]">
+          <div className="bg-white border border-[#D5DEE7]/85 rounded-xl px-4 py-3 flex items-center justify-between text-xs text-[#4E616E]">
             <div>
               {isEn ? 'Showing:' : 'Gösterilen Tanı:'}{' '}
-              <strong className="text-[#1B2A41] font-mono">{filteredDisorders.length} / {DISORDERS_DATA.length}</strong>
+              <strong className="text-[#1B2A41] font-mono tabular-nums">{filteredDisorders.length} / {DISORDERS_DATA.length}</strong>
               {selectedLetter !== 'ALL' && (
                 <span className="ml-2 font-mono bg-[#E9EEF3] text-[#1B2A41] px-2 py-0.5 rounded">
                   {isEn ? 'Letter:' : 'Harf:'} {selectedLetter}
@@ -330,7 +330,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                 </span>
               )}
             </div>
-            <span className="text-[11px] font-mono text-[#566A77] hidden sm:inline">
+            <span className="text-[11px] font-mono tracking-wide text-[#566A77] hidden sm:inline">
               DSM-5-TR &amp; ICD-11
             </span>
           </div>
@@ -342,13 +342,18 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
           ) : (
             <div className="space-y-6">
               {groupedByLetter.map(([letter, disorders]) => (
-                <div key={letter} className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-4">
-                  <div className="flex items-center gap-3 border-b border-[#D5DEE7] pb-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#1B2A41] text-white font-serif font-bold text-base flex items-center justify-center">
-                      {letter}
-                    </span>
-                    <span className="text-xs font-semibold text-[#566A77] font-mono uppercase tracking-wider">
-                      {disorders.length} {isEn ? 'Diagnoses' : 'Tanı'}
+                <div key={letter} className="bg-white border border-[#D5DEE7]/85 rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#E9EEF3] pb-3">
+                    <div className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-lg bg-[#1B2A41] text-white font-serif font-bold text-base flex items-center justify-center tabular-nums">
+                        {letter}
+                      </span>
+                      <span className="text-xs font-semibold text-[#566A77] font-mono tabular-nums uppercase tracking-wider">
+                        {disorders.length} {isEn ? 'Diagnoses' : 'Tanı'}
+                      </span>
+                    </div>
+                    <span className="text-[10.5px] font-mono uppercase tracking-[0.08em] text-[#AAB7C4]">
+                      {isEn ? 'Index Section' : 'Alfabetik Bölüm'}
                     </span>
                   </div>
 
@@ -482,8 +487,9 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
         {/* Right Column: Full Detail Card */}
         <div className="lg:col-span-8 bg-white border border-[#D5DEE7] overflow-hidden rounded-2xl">
           {/* Header of Active Disorder */}
-          <div className="p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div className="relative overflow-hidden p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
+            <GeometricDiamondCornerOrnament className="absolute -right-2 -top-2 w-20 h-20 text-[#1B2A41]/[0.07]" />
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="font-semibold px-2.5 py-1 bg-white text-[#1B2A41] border border-[#D5DEE7] font-mono rounded-lg">
                   DSM-5-TR: {activeDisorder.dsmCode}
