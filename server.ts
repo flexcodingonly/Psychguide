@@ -419,6 +419,21 @@ async function startServer() {
       server: { middlewareMode: true, host: '0.0.0.0', port: PORT, hmr: false, ws: false },
       appType: 'custom'
     });
+    app.get('/@vite/client', async (_req: Request, res: Response, next: NextFunction) => {
+      try {
+        const result = await viteDevServer.transformRequest('/@vite/client');
+        if (!result?.code) return next();
+        const patched = result.code.replace(
+          'transport.connect(createHMRHandler(handleMessage));',
+          '/* WebSocket HMR disabled in Express middlewareMode (ws: false, hmr: false) */'
+        );
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+        return res.status(200).send(patched);
+      } catch (err) {
+        return next(err);
+      }
+    });
     app.use(viteDevServer.middlewares);
   } else {
     app.use(
