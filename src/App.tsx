@@ -948,11 +948,11 @@ export default function App() {
           )}
         </main>
 
-        {/* Midnight Institutional TRPsych Labs Footer */}
-        <footer className="mt-14 bg-[#090D13] border-t border-[#1D2836] text-[#AAB7C4]">
+        {/* Institutional Pure Black TRPsych Labs Footer */}
+        <footer className="relative z-10 mt-14 bg-black border-t border-white/15 text-[#AAB7C4]">
           <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-8">
             {/* Brand Header */}
-            <div className="border-b border-[#1D2836] pb-7">
+            <div className="border-b border-white/15 pb-7">
               <a
                 href={getRoutePath('home', undefined, undefined, lang)}
                 onClick={(e) => {
@@ -970,7 +970,7 @@ export default function App() {
             </div>
 
             {/* Two-Column Directory */}
-            <div className="grid grid-cols-2 gap-8 sm:gap-16 border-b border-[#1D2836] pb-8">
+            <div className="grid grid-cols-2 gap-8 sm:gap-16 border-b border-white/15 pb-8">
               <div className="space-y-3.5">
                 <h2 className="text-sm font-semibold text-[#F4F4F5] tracking-tight">
                   Platform
@@ -1026,19 +1026,6 @@ export default function App() {
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Psychiatry A–Z' : 'Psikiyatri A–Z'}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={getRoutePath('child_psychiatry', undefined, undefined, lang)}
-                      onClick={(e) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                        e.preventDefault();
-                        handleNavigatePortal('child_psychiatry');
-                      }}
-                      className="hover:text-[#F4F4F5] transition-colors"
-                    >
-                      {ui.footer.childPsychiatry}
                     </a>
                   </li>
                   <li>

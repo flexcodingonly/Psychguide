@@ -331,51 +331,37 @@ export const ContactView: React.FC<ContactViewProps> = ({
           <div className="bg-white border border-[#D5DEE7] rounded-3xl p-6 space-y-4">
             <div className="space-y-1 border-b border-[#D5DEE7] pb-3">
               <span className="text-[11px] font-medium uppercase tracking-wider text-[#1B2A41] block">
-                {isEn ? 'PUBLISHING ECOSYSTEM' : 'YAYIN ÇATISI'}
+                {isEn ? 'UNIFIED PLATFORM ACCESS' : 'ORTAK PLATFORM ERİŞİMİ'}
               </span>
               <h3 className="font-serif font-semibold text-lg text-[#0F1C2E]">
                 {isEn ? 'TRPsych Labs Domains' : 'TRPsych Labs Alan Adları'}
               </h3>
+              <p className="text-xs text-[#4E616E]">
+                {isEn
+                  ? 'All four domains connect to the same TRPsikiyatri / TRPsych Labs platform.'
+                  : 'Dört alan adı da aynı TRPsikiyatri / TRPsych Labs platformuna yönlenir.'}
+              </p>
             </div>
 
-            <div className="space-y-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {[
-                {
-                  label: 'psikiyatri.io',
-                  href: isEn ? 'https://psikiyatri.io/en' : 'https://psikiyatri.io/',
-                  note: isEn ? 'Main Clinical & Info Hub' : 'Ana Klinik & Bilgi Portalı'
-                },
-                {
-                  label: 'trpsikiyatri.com',
-                  href: isEn ? 'https://trpsikiyatri.com/en' : 'https://trpsikiyatri.com/',
-                  note: isEn ? 'Psychiatry for Everyone' : 'Herkes İçin Psikiyatri'
-                },
-                {
-                  label: 'trpsikiyatri.org',
-                  href: isEn ? 'https://trpsikiyatri.org/en' : 'https://trpsikiyatri.org/',
-                  note: isEn ? 'Scientific Archive' : 'Bilimsel Kaynak Arşivi'
-                },
-                {
-                  label: 'trpsikiyatri.online',
-                  href: isEn ? 'https://trpsikiyatri.online/en' : 'https://trpsikiyatri.online/',
-                  note: isEn ? 'Digital Psychiatry Suite' : 'Dijital Psikiyatri Ekosistemi'
-                }
-              ].map((d) => (
+                'trpsikiyatri.com',
+                'psikiyatri.io',
+                'trpsikiyatri.org',
+                'trpsikiyatri.online'
+              ].map((domain) => (
                 <a
-                  key={d.label}
-                  href={d.href}
+                  key={domain}
+                  href={`https://${domain}${isEn ? '/en' : '/'}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] transition-colors"
+                  className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] transition-colors"
                 >
-                  <div className="flex items-center gap-2 min-w-0">
+                  <span className="flex items-center gap-2 min-w-0">
                     <Globe className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
-                    <span className="font-medium text-[#0F1C2E]">{d.label}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[#566A77] shrink-0">
-                    <span>{d.note}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </div>
+                    <span className="font-medium text-[#0F1C2E] truncate">{domain}</span>
+                  </span>
+                  <ExternalLink className="w-3 h-3 text-[#566A77] shrink-0" />
                 </a>
               ))}
             </div>

@@ -3,13 +3,10 @@ import {
   ArrowRight,
   Globe,
   Stethoscope,
-  BookOpen,
   ShieldCheck,
-  Brain,
   ExternalLink,
   Mail,
   Sparkles,
-  CheckCircle2,
   AlertCircle
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
@@ -22,70 +19,21 @@ interface AboutStudioViewProps {
 
 const TRPSYCH_LOGO_SRC = '/assets/aistudio/16FE1B8A-1D3C-4E8C-94F1-E2B8C0A100A4_84b5423c.png';
 
-const STUDIO_DOMAINS = {
-  tr: [
-    {
-      domain: 'psikiyatri.io',
-      url: 'https://psikiyatri.io/',
-      role: 'Ana Bilgi & Klinik Karar Destek Platformu',
-      desc: 'Hekimler için klinik hesaplayıcılar (QTc, CrCl, CYP450), 41 ölçek, DSM-5-TR/ICD-11 tanılar ve 3D nörobiyoloji laboratuvarının ana yayın adresi.'
-    },
-    {
-      domain: 'trpsikiyatri.com',
-      url: 'https://trpsikiyatri.com/',
-      role: 'Herkes İçin Psikiyatri & Hasta-Aile Rehberi',
-      desc: 'Toplum, hastalar ve aileler için anlaşılır ruh sağlığı kılavuzları, psikoterapiler, ilaç SSS ve Psikiyatri A–Z ansiklopedisi erişim adresi.'
-    },
-    {
-      domain: 'trpsikiyatri.org',
-      url: 'https://trpsikiyatri.org/',
-      role: 'Bilimsel Kaynaklar & Akademik Arşiv',
-      desc: 'Uluslararası psikiyatri kılavuz matrisleri, psikodinamik okumalar ve kanıta dayalı literatür dizinini barındıran proje alan adı.'
-    },
-    {
-      domain: 'trpsikiyatri.online',
-      url: 'https://trpsikiyatri.online/',
-      role: 'Dijital Psikiyatri & Çevrimiçi Ekosistem',
-      desc: 'TRPsych Labs çatısı altındaki etkileşimli öğrenme modülleri, 3D laboratuvarlar ve dijital ruh sağlığı bilgilendirme kapısı.'
-    }
-  ],
-  en: [
-    {
-      domain: 'psikiyatri.io',
-      url: 'https://psikiyatri.io/en',
-      role: 'Primary Knowledge & Clinical Decision Support Platform',
-      desc: 'Core publishing hub hosting clinical calculators (QTc, CrCl, CYP450), 41 validated scales, DSM-5-TR/ICD-11 criteria, and 3D neurobiology laboratories.'
-    },
-    {
-      domain: 'trpsikiyatri.com',
-      url: 'https://trpsikiyatri.com/en',
-      role: 'Psychiatry for Everyone & Patient-Family Guide',
-      desc: 'Accessible mental health guides for patients and families, psychotherapy overviews, medication FAQs, and the Psychiatry A–Z encyclopedia.'
-    },
-    {
-      domain: 'trpsikiyatri.org',
-      url: 'https://trpsikiyatri.org/en',
-      role: 'Scientific Resources & Academic Archive',
-      desc: 'Project domain housing international psychiatric guideline matrices, psychodynamic readings, and evidence-based reference literature.'
-    },
-    {
-      domain: 'trpsikiyatri.online',
-      url: 'https://trpsikiyatri.online/en',
-      role: 'Digital Psychiatry & Interactive Ecosystem',
-      desc: 'Gateway to interactive learning modules, 3D neuropharmacology scenes, and digital mental health literacy tools under TRPsych Labs.'
-    }
-  ]
-} as const;
+const UNIFIED_DOMAINS = [
+  'trpsikiyatri.com',
+  'psikiyatri.io',
+  'trpsikiyatri.org',
+  'trpsikiyatri.online'
+] as const;
 
 export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
   onNavigatePortal,
   onNavigateHome
 }) => {
   const { isEn } = useLanguage();
-  const domains = isEn ? STUDIO_DOMAINS.en : STUDIO_DOMAINS.tr;
 
   return (
-    <div className="w-full space-y-8 pb-10">
+    <div className="w-full space-y-6 pb-10">
       {/* Breadcrumb */}
       <nav aria-label={isEn ? 'Breadcrumb' : 'Sayfa Yolu'} className="flex items-center gap-1.5 text-xs text-[#4E616E]">
         <button
@@ -102,28 +50,19 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
       </nav>
 
       {/* PART 1: TRPSYCH LABS STUDIO SHOWCASE (HERO + LOGO) */}
-      <section className="rounded-3xl overflow-hidden border border-[#1B2A41] bg-[#0B0D11] text-white">
+      <section className="rounded-3xl overflow-hidden border border-[#1D2836] bg-black text-white">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-          {/* Logo Panel on matched dark ground */}
-          <div className="lg:col-span-5 bg-black p-8 sm:p-10 lg:p-12 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10">
+          {/* Logo Panel on matched pure black ground */}
+          <div className="lg:col-span-5 bg-black p-7 sm:p-8 lg:p-10 flex flex-col items-center justify-center">
             <img
               src={TRPSYCH_LOGO_SRC}
               alt={isEn ? 'TRPsych Labs official logo' : 'TRPsych Labs resmi logosu'}
-              className="w-full max-w-[320px] h-auto object-contain select-none"
+              className="w-full max-w-[290px] h-auto object-contain select-none"
             />
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-[11px] text-white/70 font-mono">
-              <span>psikiyatri.io</span>
-              <span>·</span>
-              <span>trpsikiyatri.com</span>
-              <span>·</span>
-              <span>trpsikiyatri.org</span>
-              <span>·</span>
-              <span>trpsikiyatri.online</span>
-            </div>
           </div>
 
           {/* Studio Manifesto */}
-          <div className="lg:col-span-7 p-6 sm:p-9 lg:p-10 space-y-5">
+          <div className="lg:col-span-7 bg-black p-6 sm:p-8 lg:p-9 space-y-4">
             <div className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#AAB7C4]">
               <Sparkles className="w-3.5 h-3.5 text-white/80" />
               <span>
@@ -131,7 +70,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
               </span>
             </div>
 
-            <h1 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-[34px] text-white leading-tight [text-wrap:balance]">
+            <h1 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-[32px] text-white leading-tight [text-wrap:balance]">
               {isEn
                 ? 'TRPsych Labs: Psychiatric Knowledge & Clinical Decision Support Under One Roof'
                 : 'TRPsych Labs: Psikiyatri Bilgisi ve Klinik Karar Desteği Tek Çatıda'}
@@ -179,55 +118,40 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
         </div>
       </section>
 
-      {/* PART 1B: 4 UNIFIED DOMAINS UNDER TRPSYCH LABS */}
-      <section className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#D5DEE7] pb-4">
-          <div className="space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              {isEn ? 'ONE PROJECT · 4 OFFICIAL DOMAINS' : 'TEK PROJE · 4 RESMİ ALAN ADI'}
-            </span>
-            <h2 className="font-serif font-semibold text-xl sm:text-2xl text-[#0F1C2E]">
-              {isEn ? 'TRPsych Labs Publishing Ecosystem' : 'TRPsych Labs Yayın Ekosistemi'}
-            </h2>
+      {/* PART 1B: COMPACT UNIFIED DOMAINS STRIP */}
+      <section className="bg-white border border-[#D5DEE7] rounded-2xl px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="space-y-0.5">
+          <div className="text-xs font-semibold text-[#0F1C2E]">
+            {isEn ? 'TRPsych Labs Ecosystem' : 'TRPsych Labs Ekosistemi'}
           </div>
-          <span className="text-xs text-[#4E616E]">
+          <p className="text-xs text-[#4E616E]">
             {isEn
-              ? 'All domains share the same bilingual scientific backbone and review updates'
-              : 'Tüm alan adları aynı bilimsel içerik ve güncelleme omurgasını paylaşır'}
-          </span>
+              ? 'All 4 official domains connect to the same unified platform.'
+              : 'Tüm resmi alan adları aynı ortak platforma bağlanır.'}
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {domains.map((item) => (
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          {UNIFIED_DOMAINS.map((domain) => (
             <a
-              key={item.domain}
-              href={item.url}
+              key={domain}
+              href={`https://${domain}${isEn ? '/en' : '/'}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-5 rounded-2xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#1B2A41]/40 transition-colors flex flex-col justify-between gap-3"
+              className="group inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] hover:border-[#1B2A41]/40 text-xs font-medium text-[#0F1C2E] transition-colors"
             >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 text-base font-serif font-semibold text-[#0F1C2E] group-hover:text-[#1B2A41]">
-                    <Globe className="w-4 h-4 text-[#1B2A41] shrink-0" />
-                    <span>{item.domain}</span>
-                  </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#566A77] group-hover:text-[#1B2A41] shrink-0" />
-                </div>
-                <div className="text-xs font-medium text-[#1B2A41]">
-                  {item.role}
-                </div>
-                <p className="text-xs sm:text-sm text-[#3B4E5C] leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
+              <span className="inline-flex items-center gap-1.5 min-w-0">
+                <Globe className="w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
+                <span className="truncate">{domain}</span>
+              </span>
+              <ExternalLink className="w-3 h-3 text-[#566A77] group-hover:text-[#1B2A41] shrink-0" />
             </a>
           ))}
         </div>
       </section>
 
       {/* PART 2: ABOUT DR. MEHMET DOĞUŞ SÖNMEZ (PSYCHIATRIST & PSYCHOTHERAPIST) */}
-      <section className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-9 space-y-6">
+      <section className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-5">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[#D5DEE7] pb-5">
           <div className="space-y-1.5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
@@ -251,76 +175,32 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 space-y-4 text-sm sm:text-[15px] text-[#2D3E4A] leading-[1.75]">
-            {isEn ? (
-              <>
-                <p>
-                  <strong className="text-[#0F1C2E] font-semibold">Dr. Mehmet Doğuş Sönmez</strong> is a specialist in psychiatry and psychotherapy integrating evidence-based medicine, rational psychopharmacology, and psychodynamic as well as cognitive-behavioral psychotherapy perspectives in clinical care.
-                </p>
-                <p>
-                  <strong className="text-[#0F1C2E] font-semibold">TRPsych Labs</strong> and its four publishing domains (<em>psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online</em>) were created under Dr. Sönmez&apos;s scientific editorship to counter online health misinformation and stigma, give patients and families clear medical facts, and equip clinicians with rapid point-of-care reference tools.
-                </p>
-                <p>
-                  Our editorial standard strictly separates clinical diagnostic criteria from everyday symptom language, upholds transparency on medication benefits and risks (including regulatory nuances across FDA, EMA, NICE, and TİTCK), and emphasizes timely medical referral in emergency situations.
-                </p>
-              </>
-            ) : (
-              <>
-                <p>
-                  <strong className="text-[#0F1C2E] font-semibold">Dr. Mehmet Doğuş Sönmez</strong>, psikiyatri ve psikoterapi pratiğinde kanıta dayalı tıbbı, bütüncül psikofarmakolojiyi ve psikodinamik/bilişsel psikoterapi perspektiflerini bir arada ele alan bir psikiyatri uzmanı ve psikoterapisttir.
-                </p>
-                <p>
-                  <strong className="text-[#0F1C2E] font-semibold">TRPsych Labs</strong> ve bünyesindeki 4 alan adı (<em>psikiyatri.io, trpsikiyatri.com, trpsikiyatri.org, trpsikiyatri.online</em>); Türkçe konuşan toplumun internette karşılaştığı bilgi kirliliğini ve damgalamayı azaltmak, hasta ve ailelerin tıbbi gerçeklere yalın bir dille ulaşmasını sağlamak ve meslektaşlara günlük pratikte hızlı klinik başvuru araçları sunmak amacıyla Dr. Sönmez’in bilimsel editörlüğünde geliştirilmiştir.
-                </p>
-                <p>
-                  İçerik üretiminde tanı ölçütleri ile halk dilindeki belirtilerin net biçimde ayrıştırılması, ilaç tedavilerinde etki-yan etki şeffaflığı (TİTCK/FDA/EMA ayrımı dahil) ve acil durumlarda doğru tıbbi yönlendirme temel ilke olarak benimsenir.
-                </p>
-              </>
-            )}
-          </div>
-
-          <div className="lg:col-span-5 space-y-3">
-            <div className="p-4 sm:p-5 bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl space-y-2.5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41] flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>{isEn ? 'Clinical & Academic Focus Areas' : 'İlgi ve Çalışma Odakları'}</span>
-              </div>
-              <ul className="space-y-2 text-xs sm:text-sm text-[#2D3E4A]">
-                {(isEn
-                  ? [
-                      'Mood disorders (Major Depression, Bipolar spectrum) and anxiety / OCD care',
-                      'Psychotherapy approaches (Cognitive Behavioral Therapy, Psychodynamic Psychotherapy, and supportive care)',
-                      'Clinical psychopharmacology, drug interaction safety, and rational prescribing',
-                      'Public mental health literacy, family psychoeducation, and digital clinical decision support'
-                    ]
-                  : [
-                      'Duygudurum bozuklukları (Depresyon, Bipolar spektrum) ve anksiyete/OKB tedavileri',
-                      'Psikoterapi yaklaşımları (Bilişsel Davranışçı Terapi, Psikodinamik Psikoterapi ve destekleyici yöntemler)',
-                      'Klinik psikofarmakoloji, ilaç etkileşim güvenliği ve akılcı ilaç kullanımı',
-                      'Toplum ruh sağlığı okuryazarlığı, aile psikoeğitimi ve dijital klinik karar destek sistemleri'
-                    ]
-                ).map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl space-y-1.5 text-xs text-[#2D3E4A]">
-              <div className="font-semibold text-[#0F1C2E] flex items-center gap-1.5">
-                <Brain className="w-3.5 h-3.5 text-[#1B2A41]" />
-                <span>{isEn ? 'Reference Standards' : 'Referans Standartları'}</span>
-              </div>
-              <p className="leading-relaxed">
-                {isEn
-                  ? 'DSM-5-TR (APA), ICD-11 (WHO), Maudsley Prescribing Guidelines, Stahl’s Essential Psychopharmacology, CANMAT, NICE, and Psychiatric Association of Turkey (TPD) guidelines.'
-                  : 'DSM-5-TR (APA), ICD-11 (WHO), Maudsley Prescribing Guidelines, Stahl’s Essential Psychopharmacology, CANMAT, NICE ve Türkiye Psikiyatri Derneği (TPD) kılavuzları.'}
+        <div className="space-y-4 text-sm sm:text-[15px] text-[#2D3E4A] leading-[1.75] max-w-[78ch]">
+          {isEn ? (
+            <>
+              <p>
+                <strong className="text-[#0F1C2E] font-semibold">Dr. Mehmet Doğuş Sönmez</strong> is a specialist in psychiatry and psychotherapy integrating evidence-based medicine, rational psychopharmacology, and psychodynamic as well as cognitive-behavioral psychotherapy perspectives in clinical care.
               </p>
-            </div>
-          </div>
+              <p>
+                <strong className="text-[#0F1C2E] font-semibold">TRPsych Labs</strong> (accessible via <em>trpsikiyatri.com, psikiyatri.io, trpsikiyatri.org, trpsikiyatri.online</em>) was created under Dr. Sönmez&apos;s scientific editorship to counter online health misinformation and stigma, give patients and families clear medical facts, and equip clinicians with rapid point-of-care reference tools.
+              </p>
+              <p>
+                Our editorial standard strictly separates clinical diagnostic criteria from everyday symptom language, upholds transparency on medication benefits and risks (including regulatory nuances across FDA, EMA, NICE, and TİTCK), and emphasizes timely medical referral in emergency situations.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                <strong className="text-[#0F1C2E] font-semibold">Dr. Mehmet Doğuş Sönmez</strong>, psikiyatri ve psikoterapi pratiğinde kanıta dayalı tıbbı, bütüncül psikofarmakolojiyi ve psikodinamik/bilişsel psikoterapi perspektiflerini bir arada ele alan bir psikiyatri uzmanı ve psikoterapisttir.
+              </p>
+              <p>
+                <strong className="text-[#0F1C2E] font-semibold">TRPsych Labs</strong> (<em>trpsikiyatri.com, psikiyatri.io, trpsikiyatri.org, trpsikiyatri.online</em>); Türkçe konuşan toplumun internette karşılaştığı bilgi kirliliğini ve damgalamayı azaltmak, hasta ve ailelerin tıbbi gerçeklere yalın bir dille ulaşmasını sağlamak ve meslektaşlara günlük pratikte hızlı klinik başvuru araçları sunmak amacıyla Dr. Sönmez’in bilimsel editörlüğünde geliştirilmiştir.
+              </p>
+              <p>
+                İçerik üretiminde tanı ölçütleri ile halk dilindeki belirtilerin net biçimde ayrıştırılması, ilaç tedavilerinde etki-yan etki şeffaflığı (TİTCK/FDA/EMA ayrımı dahil) ve acil durumlarda doğru tıbbi yönlendirme temel ilke olarak benimsenir.
+              </p>
+            </>
+          )}
         </div>
       </section>
 
