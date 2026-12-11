@@ -10,6 +10,7 @@ import heroWarmStudy from '../assets/images/hero_warm_study_1794669477320.jpg';
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getUiStrings } from '../i18n/uiStrings';
+import { isDraftPatientGuideTarget } from '../data/publicationRegistry';
 
 interface HomePortalViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -105,7 +106,7 @@ const FEATURED_DISORDERS_EN: {
   }
 ];
 
-const OTHER_DISORDERS_TR: { id: string; title: string; isDraft?: boolean }[] = [
+const OTHER_DISORDERS_TR: { id: string; title: string }[] = [
   { id: 'tssb', title: 'TSSB (Travma Sonrası Stres)' },
   { id: 'sosyal-kaygi', title: 'Sosyal Kaygı Bozukluğu' },
   { id: 'uykusuzluk', title: 'Uykusuzluk (İnsomni)' },
@@ -115,24 +116,24 @@ const OTHER_DISORDERS_TR: { id: string; title: string; isDraft?: boolean }[] = [
   { id: 'tukenmislik', title: 'Tükenmişlik Sendromu' },
   { id: 'bagimlilik', title: 'Alkol & Madde Bağımlılığı' },
   { id: 'yas', title: 'Uyum & Uzamış Yas Süreci' },
-  { id: 'borderline', title: 'Borderline (Sınır) Kişilik Bozukluğu', isDraft: true },
-  { id: 'ozgul-fobi', title: 'Özgül Fobiler', isDraft: true },
-  { id: 'agorafobi', title: 'Agorafobi', isDraft: true },
-  { id: 'dogum-sonrasi', title: 'Doğum Sonrası (Postpartum) Depresyon', isDraft: true },
-  { id: 'pmdb', title: 'Adet Öncesi Disforik Bozukluk (PMDB)', isDraft: true },
-  { id: 'dissosiyatif', title: 'Dissosiyatif Bozukluklar', isDraft: true },
-  { id: 'beden-dismorfik', title: 'Beden Algısı (Dismorfik) Bozukluğu', isDraft: true },
-  { id: 'trikotillomani', title: 'Trikotillomani (Saç Yolma Bozukluğu)', isDraft: true },
-  { id: 'demans', title: 'Demans & Bilişsel Bozukluklar', isDraft: true },
-  { id: 'otizm', title: 'Otizm Spektrum Bozukluğu', isDraft: true },
-  { id: 'cocuk-dehb', title: 'Çocuklarda DEHB', isDraft: true },
-  { id: 'tourette-tik', title: 'Tourette Sendromu & Tikler', isDraft: true },
-  { id: 'deri-yolma', title: 'Deri Yolma Bozukluğu', isDraft: true },
-  { id: 'tikinircasina-yeme', title: 'Tıkınırcasına Yeme Bozukluğu', isDraft: true },
-  { id: 'postpartum-psikoz', title: 'Postpartum Psikoz', isDraft: true }
+  { id: 'borderline', title: 'Borderline (Sınır) Kişilik Bozukluğu' },
+  { id: 'ozgul-fobi', title: 'Özgül Fobiler' },
+  { id: 'agorafobi', title: 'Agorafobi' },
+  { id: 'dogum-sonrasi', title: 'Doğum Sonrası (Postpartum) Depresyon' },
+  { id: 'pmdb', title: 'Adet Öncesi Disforik Bozukluk (PMDB)' },
+  { id: 'dissosiyatif', title: 'Dissosiyatif Bozukluklar' },
+  { id: 'beden-dismorfik', title: 'Beden Algısı (Dismorfik) Bozukluğu' },
+  { id: 'trikotillomani', title: 'Trikotillomani (Saç Yolma Bozukluğu)' },
+  { id: 'demans', title: 'Demans & Bilişsel Bozukluklar' },
+  { id: 'otizm', title: 'Otizm Spektrum Bozukluğu' },
+  { id: 'cocuk-dehb', title: 'Çocuklarda DEHB' },
+  { id: 'tourette-tik', title: 'Tourette Sendromu & Tikler' },
+  { id: 'deri-yolma', title: 'Deri Yolma Bozukluğu' },
+  { id: 'tikinircasina-yeme', title: 'Tıkınırcasına Yeme Bozukluğu' },
+  { id: 'postpartum-psikoz', title: 'Postpartum Psikoz' }
 ];
 
-const OTHER_DISORDERS_EN: { id: string; title: string; isDraft?: boolean }[] = [
+const OTHER_DISORDERS_EN: { id: string; title: string }[] = [
   { id: 'ptsd', title: 'PTSD (Post-Traumatic Stress)' },
   { id: 'social_anxiety', title: 'Social Anxiety Disorder' },
   { id: 'insomnia', title: 'Chronic Insomnia' },
@@ -142,21 +143,21 @@ const OTHER_DISORDERS_EN: { id: string; title: string; isDraft?: boolean }[] = [
   { id: 'burnout', title: 'Burnout Syndrome' },
   { id: 'addiction', title: 'Alcohol & Substance Use Disorders' },
   { id: 'grief', title: 'Prolonged Grief & Adjustment' },
-  { id: 'borderline', title: 'Borderline Personality Disorder', isDraft: true },
-  { id: 'specific_phobia', title: 'Specific Phobias', isDraft: true },
-  { id: 'agoraphobia', title: 'Agoraphobia', isDraft: true },
-  { id: 'postpartum', title: 'Postpartum Depression', isDraft: true },
-  { id: 'pmdd', title: 'Premenstrual Dysphoric Disorder (PMDD)', isDraft: true },
-  { id: 'dissociative', title: 'Dissociative Disorders', isDraft: true },
-  { id: 'bdd', title: 'Body Dysmorphic Disorder (BDD)', isDraft: true },
-  { id: 'trichotillomania', title: 'Trichotillomania (Hair-Pulling Disorder)', isDraft: true },
-  { id: 'dementia', title: 'Dementia & Neurocognitive Disorders', isDraft: true },
-  { id: 'autism', title: 'Autism Spectrum Disorder', isDraft: true },
-  { id: 'childhood-adhd', title: 'ADHD in Children', isDraft: true },
-  { id: 'tourette-tic', title: 'Tourette & Tic Disorders', isDraft: true },
-  { id: 'excoriation', title: 'Excoriation (Skin-Picking) Disorder', isDraft: true },
-  { id: 'binge-eating', title: 'Binge Eating Disorder', isDraft: true },
-  { id: 'postpartum-psychosis', title: 'Postpartum Psychosis', isDraft: true }
+  { id: 'borderline', title: 'Borderline Personality Disorder' },
+  { id: 'specific_phobia', title: 'Specific Phobias' },
+  { id: 'agoraphobia', title: 'Agoraphobia' },
+  { id: 'postpartum', title: 'Postpartum Depression' },
+  { id: 'pmdd', title: 'Premenstrual Dysphoric Disorder (PMDD)' },
+  { id: 'dissociative', title: 'Dissociative Disorders' },
+  { id: 'bdd', title: 'Body Dysmorphic Disorder (BDD)' },
+  { id: 'trichotillomania', title: 'Trichotillomania (Hair-Pulling Disorder)' },
+  { id: 'dementia', title: 'Dementia & Neurocognitive Disorders' },
+  { id: 'autism', title: 'Autism Spectrum Disorder' },
+  { id: 'childhood-adhd', title: 'ADHD in Children' },
+  { id: 'tourette-tic', title: 'Tourette & Tic Disorders' },
+  { id: 'excoriation', title: 'Excoriation (Skin-Picking) Disorder' },
+  { id: 'binge-eating', title: 'Binge Eating Disorder' },
+  { id: 'postpartum-psychosis', title: 'Postpartum Psychosis' }
 ];
 
 export const HomePortalView: React.FC<HomePortalViewProps> = ({
@@ -363,7 +364,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 shrink-0">
-                  {item.isDraft && (
+                  {isDraftPatientGuideTarget(item.id) && (
                     <span className="text-[11px] text-[#566A77]">{ui.home.draftBadge}</span>
                   )}
                   <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 transition-colors" />

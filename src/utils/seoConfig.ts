@@ -25,12 +25,20 @@ import {
   getEnglishMedicationSeo
 } from '../i18n/enContentMap';
 import {
+  findAnyAZEntryBySlug,
   findSymptomByAnySlug,
   getLocalizedPatientConditionSlug,
   getLocalizedSymptom,
   getSymptomEnSlug
 } from '../i18n/enSymptomsData';
 import { getLocalizedDisorder, getLocalizedMedication } from '../i18n/enClinicalData';
+import {
+  ACTIVE_PATIENT_CONDITION_PAIRS_FROM_REGISTRY,
+  DRAFT_PATIENT_CONDITION_KEYS_FROM_REGISTRY,
+  findPatientGuideBySlugOrKey,
+  isDraftPatientGuideTarget
+} from '../data/publicationRegistry';
+import { EXPANDED_AZ_ROUTE_META_LIST } from '../data/psychiatryAZ/expandedAZRouteIndex';
 
 import {
   ALLOWED_ECOSYSTEM_HOSTS,
@@ -52,65 +60,18 @@ export const BRAND_ALTERNATE_NAMES = [
   'TRPsych Labs'
 ];
 
-export const ACTIVE_PATIENT_CONDITION_PAIRS: Array<{ tr: string; en: string; guideKey: keyof typeof ENGLISH_DISORDER_GUIDES }> = [
-  { tr: 'depresyon', en: 'depression', guideKey: 'depression' },
-  { tr: 'anksiyete', en: 'anxiety', guideKey: 'anxiety' },
-  { tr: 'panik-atak', en: 'panic', guideKey: 'panic' },
-  { tr: 'bipolar', en: 'bipolar', guideKey: 'bipolar' },
-  { tr: 'okb', en: 'ocd', guideKey: 'ocd' },
-  { tr: 'dehb', en: 'adhd', guideKey: 'adhd' },
-  { tr: 'tssb', en: 'ptsd', guideKey: 'ptsd' },
-  { tr: 'sosyal-kaygi', en: 'social-anxiety', guideKey: 'social_anxiety' },
-  { tr: 'uykusuzluk', en: 'insomnia', guideKey: 'insomnia' },
-  { tr: 'bedensellestirme', en: 'somatization', guideKey: 'somatization' },
-  { tr: 'sizofreni', en: 'schizophrenia', guideKey: 'schizophrenia' },
-  { tr: 'yeme-bozuklugu', en: 'eating-disorders', guideKey: 'eating_disorders' },
-  { tr: 'tukenmislik', en: 'burnout', guideKey: 'burnout' },
-  { tr: 'bagimlilik', en: 'addiction', guideKey: 'addiction' },
-  { tr: 'yas', en: 'grief', guideKey: 'grief' }
-];
+export const ACTIVE_PATIENT_CONDITION_PAIRS: Array<{ tr: string; en: string; guideKey: keyof typeof ENGLISH_DISORDER_GUIDES }> =
+  ACTIVE_PATIENT_CONDITION_PAIRS_FROM_REGISTRY as Array<{
+    tr: string;
+    en: string;
+    guideKey: keyof typeof ENGLISH_DISORDER_GUIDES;
+  }>;
 
 /**
  * Patient guide topics that currently display an editorial draft placeholder.
- * Excluded from sitemaps and marked noindex, follow until full publication.
+ * Derived dynamically from centralized src/data/publicationRegistry.ts.
  */
-export const DRAFT_PATIENT_CONDITION_KEYS = new Set<string>([
-  'borderline',
-  'sinir-kisilik',
-  'specific_phobia',
-  'specific-phobia',
-  'ozgul-fobi',
-  'agoraphobia',
-  'agorafobi',
-  'postpartum',
-  'dogum-sonrasi',
-  'pmdd',
-  'pmdb',
-  'dissociative',
-  'dissosiyatif',
-  'bdd',
-  'beden-dismorfik',
-  'trichotillomania',
-  'trikotillomani',
-  'dementia',
-  'demans',
-  'autism',
-  'otizm',
-  'childhood_adhd',
-  'childhood-adhd',
-  'cocuk-dehb',
-  'tourette_tic',
-  'tourette-tic',
-  'tourette-tik',
-  'excoriation',
-  'deri-yolma',
-  'binge_eating',
-  'binge-eating',
-  'tikinircasina-yeme',
-  'postpartum_psychosis',
-  'postpartum-psychosis',
-  'postpartum-psikoz'
-]);
+export const DRAFT_PATIENT_CONDITION_KEYS = DRAFT_PATIENT_CONDITION_KEYS_FROM_REGISTRY;
 
 export interface RouteState {
   portal: UserPortalMode;
@@ -714,11 +675,15 @@ export function getRoutePath(
       const rawSlug = targetId.startsWith('belirtiler/')
         ? targetId.slice('belirtiler/'.length)
         : targetId.slice('symptoms/'.length);
-      const matchedSym = findSymptomByAnySlug(rawSlug);
-      const localizedSlug = matchedSym
-        ? isEn
-          ? getSymptomEnSlug(matchedSym)
-          : matchedSym.slug
+      const matchedAZ = findAnyAZEntryBySlug(rawSlug);
+      const localizedSlug = matchedAZ
+        ? matchedAZ.kind === 'canonical'
+          ? isEn
+            ? getSymptomEnSlug(matchedAZ.term)
+            : matchedAZ.term.slug
+          : isEn
+            ? matchedAZ.meta.enSlug
+            : matchedAZ.meta.slug
         : rawSlug;
       if (isEn) {
         return localizedSlug ? `${base}/symptoms/${encodeURIComponent(localizedSlug)}` : `${base}/symptoms`;
@@ -751,18 +716,9 @@ export function getRoutePath(
   return `${base}/${slug}`;
 }
 
-const ACTIVE_PATIENT_CONDITION_KEYS = new Set<string>([
-  ...ACTIVE_PATIENT_CONDITION_PAIRS.flatMap(p => [p.tr, p.en, p.guideKey]),
-  'yab',
-  'panik',
-  'travma',
-  'sosyal_fobi'
-]);
-
 function isValidPatientConditionSlug(rawSlug: string): boolean {
   const clean = rawSlug.toLowerCase();
-  if (ACTIVE_PATIENT_CONDITION_KEYS.has(clean)) return true;
-  if (DRAFT_PATIENT_CONDITION_KEYS.has(clean)) return true;
+  if (findPatientGuideBySlugOrKey(clean)) return true;
   return DISORDERS_DATA.some(d => d.id.toLowerCase() === clean);
 }
 
@@ -898,13 +854,15 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
     if (second === 'belirtiler' || second === 'yaygin-sikayetler' || second === 'symptoms') {
       if (segments.length > 3) return { portal: 'patient', lang, isNotFound: true };
       if (segments[2]) {
-        const sym = findSymptomByAnySlug(segments[2]);
-        if (!sym) {
+        const resolvedAZ = findAnyAZEntryBySlug(segments[2]);
+        if (!resolvedAZ) {
           return { portal: 'patient', targetId: `belirtiler/${segments[2]}`, lang, isNotFound: true };
         }
+        const canonicalTargetSlug =
+          resolvedAZ.kind === 'canonical' ? resolvedAZ.term.slug : resolvedAZ.meta.slug;
         return {
           portal: 'patient',
-          targetId: `belirtiler/${sym.slug}`,
+          targetId: `belirtiler/${canonicalTargetSlug}`,
           lang
         };
       }
@@ -1005,8 +963,17 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
 export function isNoIndexRoute(route: RouteState): boolean {
   if (route.isNotFound) return true;
   if (route.portal === 'patient' && route.targetId) {
-    const clean = route.targetId.toLowerCase();
-    if (DRAFT_PATIENT_CONDITION_KEYS.has(clean)) return true;
+    if (route.targetId.startsWith('belirtiler/') || route.targetId.startsWith('symptoms/')) {
+      const rawSlug = route.targetId.startsWith('belirtiler/')
+        ? route.targetId.slice('belirtiler/'.length)
+        : route.targetId.slice('symptoms/'.length);
+      const resolvedAZ = findAnyAZEntryBySlug(rawSlug);
+      if (resolvedAZ && resolvedAZ.kind === 'expanded') {
+        return resolvedAZ.meta.editorialReviewStatus !== 'physician_reviewed';
+      }
+      return false;
+    }
+    if (isDraftPatientGuideTarget(route.targetId)) return true;
   }
   if (route.portal === 'professional' && route.section === 'scales' && route.targetId) {
     const scale = SCALES_DATA.find(s => s.id === route.targetId);
@@ -1328,9 +1295,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
 
     if (route.targetId === 'belirtiler' || route.targetId === 'yaygin-sikayetler') {
+      const totalAZCount = COMMON_SYMPTOMS_DATA.length + EXPANDED_AZ_ROUTE_META_LIST.length;
       return finalize(
-        `Belirtiler & Psikiyatri A–Z (${COMMON_SYMPTOMS_DATA.length} Kavram) | TRPsikiyatri`,
-        'Psikiyatri nedir, psikiyatrist-psikolog farkı, mani, psikoz, halüsinasyon, hezeyan, anhedoni, katatoni ve dissosiyasyon dahil 176 kavramlık Türkçe psikiyatri ansiklopedisi.',
+        `Belirtiler & Psikiyatri A–Z (${totalAZCount} Kavram) | TRPsikiyatri`,
+        `Psikiyatri nedir, psikiyatrist-psikolog farkı, mani, psikoz, halüsinasyon, hezeyan, anhedoni, katatoni ve dissosiyasyon dahil ${totalAZCount} kavramlık Türkçe psikiyatri ansiklopedisi (${COMMON_SYMPTOMS_DATA.length} hekim incelemeli + ${EXPANDED_AZ_ROUTE_META_LIST.length} genişletilmiş kavram).`,
         'article',
         'Belirtiler & Psikiyatri A–Z'
       );
@@ -1342,8 +1310,9 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           ? route.targetId.slice('belirtiler/'.length)
           : route.targetId.slice('symptoms/'.length)
       ).toLowerCase();
-      const sym = findSymptomByAnySlug(symptomSlug);
-      if (sym) {
+      const resolvedAZ = findAnyAZEntryBySlug(symptomSlug);
+      if (resolvedAZ?.kind === 'canonical') {
+        const sym = resolvedAZ.term;
         const extraNodes: Array<Record<string, unknown>> = [
           {
             '@type': 'DefinedTerm',
@@ -1372,6 +1341,29 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           undefined,
           sym.references,
           inferVerifiedDateModified(sym.references)
+        );
+      }
+      if (resolvedAZ?.kind === 'expanded') {
+        const meta = resolvedAZ.meta;
+        const isDraftExp = meta.editorialReviewStatus !== 'physician_reviewed';
+        const extraNodes: Array<Record<string, unknown>> = [
+          {
+            '@type': 'DefinedTerm',
+            name: meta.labelTr,
+            alternateName: [meta.medicalTermTr, meta.englishTerm],
+            description: meta.shortAnswerTr,
+            inDefinedTermSet: `${PRODUCTION_DOMAIN}/bireysel/belirtiler`
+          }
+        ];
+        return finalize(
+          normalizeBrandSuffix(meta.seoTitleTr),
+          meta.seoDescriptionTr || meta.shortAnswerTr,
+          'article',
+          meta.labelTr,
+          extraNodes,
+          isDraftExp,
+          meta.references,
+          isDraftExp ? undefined : inferVerifiedDateModified(meta.references)
         );
       }
     }
@@ -1550,138 +1542,29 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       }
     };
 
+    const registryGuide = findPatientGuideBySlugOrKey(key);
+    if (registryGuide) {
+      if (registryGuide.isIndexable && trConditionSeoMap[key]) {
+        const c = trConditionSeoMap[key];
+        return finalize(c.title, c.desc, 'article', c.name, [
+          { '@type': 'MedicalCondition', name: c.name, description: c.desc }
+        ]);
+      }
+      return finalize(
+        registryGuide.trSeoTitle,
+        registryGuide.trSeoDesc,
+        'article',
+        registryGuide.trName,
+        [{ '@type': 'MedicalCondition', name: registryGuide.trName, description: registryGuide.trSeoDesc }],
+        !registryGuide.isIndexable
+      );
+    }
+
     if (trConditionSeoMap[key]) {
       const c = trConditionSeoMap[key];
       return finalize(c.title, c.desc, 'article', c.name, [
         { '@type': 'MedicalCondition', name: c.name, description: c.desc }
       ]);
-    }
-
-    if (DRAFT_PATIENT_CONDITION_KEYS.has(key)) {
-      const trDraftMeta: Record<string, { name: string; title: string; desc: string }> = {
-        borderline: {
-          name: 'Borderline Kişilik Bozukluğu',
-          title: 'Borderline Kişilik Bozukluğu Nedir? | TRPsikiyatri',
-          desc: 'Borderline kişilik bozukluğu, duyguların düzenlenmesi, kendilik algısı ve kişilerarası ilişkilerde süreğen güçlüklerle karakterize bir ruhsal bozukluktur. Uygun psikoterapiyle belirtiler ve işlevsellik önemli ölçüde düzelebilir.'
-        },
-        specific_phobia: {
-          name: 'Özgül Fobi',
-          title: 'Özgül Fobi Nedir? | TRPsikiyatri',
-          desc: 'Özgül fobi, belirli bir nesne veya durum karşısında gerçek tehlikeyle orantısız korku yaşanmasıdır. Hayvanlar, yükseklik, uçak yolculuğu, enjeksiyonlar ve kapalı alanlar sık görülen örneklerdir.'
-        },
-        agoraphobia: {
-          name: 'Agorafobi',
-          title: 'Agorafobi Nedir? | TRPsikiyatri',
-          desc: 'Agorafobi, kaçmanın zor olacağı veya ihtiyaç duyulduğunda yardım alınamayacağı düşünülen ortamlara yönelik yoğun korkudur.'
-        },
-        postpartum: {
-          name: 'Doğum Sonrası Depresyon',
-          title: 'Doğum Sonrası Depresyon Nedir? | TRPsikiyatri',
-          desc: 'Doğum sonrası depresyon, doğumdan sonraki dönemde gelişebilen ve kişinin duygudurumunu, günlük işlevlerini ve yaşam kalitesini etkileyen depresif bir tablodur.'
-        },
-        pmdd: {
-          name: 'Premenstrüel Disforik Bozukluk (PMDB)',
-          title: 'Premenstrüel Disforik Bozukluk (PMDB) Nedir? | TRPsikiyatri',
-          desc: 'PMDB, adet döngüsünün adet öncesi döneminde belirgin duygusal ve fiziksel belirtiler oluşturan, günlük yaşamı ve ilişkileri etkileyebilen bir bozukluktur.'
-        },
-        dissociative: {
-          name: 'Dissosiyatif Bozukluklar',
-          title: 'Dissosiyatif Bozukluklar Nedir? | TRPsikiyatri',
-          desc: 'Dissosiyasyon; bilinç, bellek, kimlik, algı ve kendilik deneyimi arasındaki bütünleşmenin geçici veya süreğen biçimde bozulmasıdır.'
-        },
-        bdd: {
-          name: 'Beden Dismorfik Bozukluğu',
-          title: 'Beden Dismorfik Bozukluğu Nedir? | TRPsikiyatri',
-          desc: 'Beden dismorfik bozukluğu, başkaları tarafından fark edilmeyen veya hafif görülen fiziksel özelliklerle yoğun ve sıkıntı verici biçimde uğraşılmasıdır.'
-        },
-        trichotillomania: {
-          name: 'Trikotillomani (Saç Yolma Bozukluğu)',
-          title: 'Trikotillomani (Saç Yolma Bozukluğu) Nedir? | TRPsikiyatri',
-          desc: 'Trikotillomani, saçların veya vücuttaki diğer kılların tekrarlayıcı biçimde yolunması ve bu davranışı durdurmakta güçlük yaşanmasıdır.'
-        },
-        dementia: {
-          name: 'Demans',
-          title: 'Demans Nedir? | TRPsikiyatri',
-          desc: 'Demans, bilişsel işlevlerde önceki düzeye göre gelişen ve bağımsız günlük yaşamı etkileyen gerilemeyi tanımlayan bir klinik sendromdur.'
-        },
-        autism: {
-          name: 'Otizm Spektrum Bozukluğu',
-          title: 'Otizm Spektrum Bozukluğu Nedir? | TRPsikiyatri',
-          desc: 'Otizm, sosyal iletişim ve etkileşim özellikleriyle, sınırlı veya tekrarlayıcı davranış ve ilgi örüntüleriyle karakterize nörogelişimsel bir durumdur.'
-        },
-        childhood_adhd: {
-          name: 'Çocuklarda DEHB',
-          title: 'Çocuklarda DEHB Nedir? | TRPsikiyatri',
-          desc: 'Dikkat eksikliği ve hiperaktivite bozukluğu, gelişim düzeyiyle uyumsuz dikkat, hareketlilik veya dürtü kontrolü güçlükleriyle karakterize nörogelişimsel bir bozukluktur.'
-        },
-        tourette_tic: {
-          name: 'Tourette Sendromu ve Tik Bozuklukları',
-          title: 'Tourette Sendromu ve Tik Bozuklukları | TRPsikiyatri',
-          desc: 'Tikler, ani, tekrarlayıcı motor hareketler veya seslerdir. Tourette sendromunda çocukluk döneminde başlayan motor ve vokal tiklerin bir yıldan uzun süreli öyküsü bulunur.'
-        },
-        excoriation: {
-          name: 'Deri Yolma Bozukluğu',
-          title: 'Deri Yolma Bozukluğu Nedir? | TRPsikiyatri',
-          desc: 'Ekskoriyasyon bozukluğu, kişinin cildini tekrarlayıcı biçimde yolması sonucunda lezyonların oluşması ve davranışı kontrol etmekte zorlanmasıdır.'
-        },
-        binge_eating: {
-          name: 'Tıkınırcasına Yeme Bozukluğu',
-          title: 'Tıkınırcasına Yeme Bozukluğu Nedir? | TRPsikiyatri',
-          desc: 'Tıkınırcasına yeme bozukluğu, tekrarlayan aşırı yeme atakları sırasında kontrol kaybı yaşanması ve bunun belirgin sıkıntıya neden olmasıyla karakterizedir.'
-        },
-        postpartum_psychosis: {
-          name: 'Postpartum Psikoz',
-          title: 'Postpartum Psikoz Nedir? | TRPsikiyatri',
-          desc: 'Postpartum psikoz, doğum sonrasında çoğunlukla ilk haftalarda ortaya çıkan ağır bir psikiyatrik acildir. Hızlı değerlendirme ve tedavi gerektirir.'
-        }
-      };
-      const draftAliasToCanonical: Record<string, string> = {
-        borderline: 'borderline',
-        'sinir-kisilik': 'borderline',
-        specific_phobia: 'specific_phobia',
-        'specific-phobia': 'specific_phobia',
-        'ozgul-fobi': 'specific_phobia',
-        agoraphobia: 'agoraphobia',
-        agorafobi: 'agoraphobia',
-        postpartum: 'postpartum',
-        'dogum-sonrasi': 'postpartum',
-        pmdd: 'pmdd',
-        pmdb: 'pmdd',
-        dissociative: 'dissociative',
-        dissosiyatif: 'dissociative',
-        bdd: 'bdd',
-        'beden-dismorfik': 'bdd',
-        trichotillomania: 'trichotillomania',
-        trikotillomani: 'trichotillomania',
-        dementia: 'dementia',
-        demans: 'dementia',
-        autism: 'autism',
-        otizm: 'autism',
-        childhood_adhd: 'childhood_adhd',
-        'childhood-adhd': 'childhood_adhd',
-        'cocuk-dehb': 'childhood_adhd',
-        tourette_tic: 'tourette_tic',
-        'tourette-tic': 'tourette_tic',
-        'tourette-tik': 'tourette_tic',
-        excoriation: 'excoriation',
-        'deri-yolma': 'excoriation',
-        binge_eating: 'binge_eating',
-        'binge-eating': 'binge_eating',
-        'tikinircasina-yeme': 'binge_eating',
-        postpartum_psychosis: 'postpartum_psychosis',
-        'postpartum-psychosis': 'postpartum_psychosis',
-        'postpartum-psikoz': 'postpartum_psychosis'
-      };
-      const canonicalDraft = draftAliasToCanonical[key];
-      const meta = canonicalDraft ? trDraftMeta[canonicalDraft] : undefined;
-      return finalize(
-        meta?.title || `${route.targetId} — Taslak Hasta Rehberi | TRPsikiyatri`,
-        meta?.desc || 'Bu hasta ve aile bilgilendirme sayfası editöryal hazırlık aşamasındadır.',
-        'article',
-        meta?.name || route.targetId,
-        meta ? [{ '@type': 'MedicalCondition', name: meta.name, description: meta.desc }] : [],
-        true
-      );
     }
 
     const clinicalMatch = DISORDERS_DATA.find(d => d.id.toLowerCase() === key);
@@ -2102,9 +1985,10 @@ function getEnglishSeoMetadata(
     }
 
     if (route.targetId === 'belirtiler' || route.targetId === 'yaygin-sikayetler' || route.targetId === 'symptoms') {
+      const totalAZCount = COMMON_SYMPTOMS_DATA.length + EXPANDED_AZ_ROUTE_META_LIST.length;
       return finalize(
-        `Symptoms & Psychiatry A–Z (${COMMON_SYMPTOMS_DATA.length} Clinical Concepts) | TRPsikiyatri`,
-        'Bilingual A–Z psychiatric encyclopedia covering what psychiatry is, psychiatrist vs. psychologist, mania, psychosis, dissociation, hallucinations, delusions, and catatonia.',
+        `Symptoms & Psychiatry A–Z (${totalAZCount} Clinical Concepts) | TRPsikiyatri`,
+        `Bilingual A–Z psychiatric encyclopedia covering ${totalAZCount} concepts (${COMMON_SYMPTOMS_DATA.length} physician-reviewed core terms + ${EXPANDED_AZ_ROUTE_META_LIST.length} expanded clinical & lay concepts) across mania, psychosis, dissociation, hallucinations, delusions, and catatonia.`,
         'article',
         'Symptoms & Psychiatry A–Z'
       );
@@ -2116,8 +2000,9 @@ function getEnglishSeoMetadata(
           ? route.targetId.slice('belirtiler/'.length)
           : route.targetId.slice('symptoms/'.length)
       ).toLowerCase();
-      const sym = findSymptomByAnySlug(symptomSlug);
-      if (sym) {
+      const resolvedAZ = findAnyAZEntryBySlug(symptomSlug);
+      if (resolvedAZ?.kind === 'canonical') {
+        const sym = resolvedAZ.term;
         const localized = getLocalizedSymptom(sym, 'en');
         const symSeo = getEnglishSymptomSeo(sym);
         const title = localized.seoTitle ? normalizeBrandSuffix(localized.seoTitle) : symSeo.title;
@@ -2152,85 +2037,38 @@ function getEnglishSeoMetadata(
           inferVerifiedDateModified(sym.references)
         );
       }
+      if (resolvedAZ?.kind === 'expanded') {
+        const meta = resolvedAZ.meta;
+        const isDraftExp = meta.editorialReviewStatus !== 'physician_reviewed';
+        const title = normalizeBrandSuffix(meta.seoTitleEn || `${meta.labelEn} | TRPsikiyatri`);
+        const desc = meta.seoDescriptionEn || meta.shortAnswerEn;
+        const extraNodes: Array<Record<string, unknown>> = [
+          {
+            '@type': 'DefinedTerm',
+            name: meta.labelEn,
+            alternateName: [meta.englishTerm, meta.medicalTermTr],
+            description: meta.shortAnswerEn,
+            inDefinedTermSet: `${PRODUCTION_DOMAIN}/en/everyone/symptoms`
+          }
+        ];
+        return finalize(
+          title,
+          desc,
+          'article',
+          meta.labelEn,
+          extraNodes,
+          isDraftExp,
+          meta.references,
+          isDraftExp ? undefined : inferVerifiedDateModified(meta.references)
+        );
+      }
     }
 
     const cleanKey = route.targetId.toLowerCase();
-    const aliasToPatientKey: Record<string, keyof typeof ENGLISH_DISORDER_GUIDES> = {
-      depression: 'depression',
-      depresyon: 'depression',
-      anxiety: 'anxiety',
-      anksiyete: 'anxiety',
-      yab: 'anxiety',
-      panic: 'panic',
-      panik: 'panic',
-      'panik-atak': 'panic',
-      bipolar: 'bipolar',
-      ocd: 'ocd',
-      okb: 'ocd',
-      adhd: 'adhd',
-      dehb: 'adhd',
-      ptsd: 'ptsd',
-      travma: 'ptsd',
-      tssb: 'ptsd',
-      social_anxiety: 'social_anxiety',
-      'social-anxiety': 'social_anxiety',
-      sosyal_fobi: 'social_anxiety',
-      'sosyal-kaygi': 'social_anxiety',
-      insomnia: 'insomnia',
-      uykusuzluk: 'insomnia',
-      somatization: 'somatization',
-      bedensellestirme: 'somatization',
-      schizophrenia: 'schizophrenia',
-      sizofreni: 'schizophrenia',
-      eating_disorders: 'eating_disorders',
-      'eating-disorders': 'eating_disorders',
-      'yeme-bozuklugu': 'eating_disorders',
-      burnout: 'burnout',
-      tukenmislik: 'burnout',
-      addiction: 'addiction',
-      bagimlilik: 'addiction',
-      grief: 'grief',
-      yas: 'grief',
-      borderline: 'borderline',
-      'sinir-kisilik': 'borderline',
-      specific_phobia: 'specific_phobia',
-      'specific-phobia': 'specific_phobia',
-      'ozgul-fobi': 'specific_phobia',
-      agoraphobia: 'agoraphobia',
-      agorafobi: 'agoraphobia',
-      postpartum: 'postpartum',
-      'dogum-sonrasi': 'postpartum',
-      pmdd: 'pmdd',
-      pmdb: 'pmdd',
-      dissociative: 'dissociative',
-      dissosiyatif: 'dissociative',
-      bdd: 'bdd',
-      'beden-dismorfik': 'bdd',
-      trichotillomania: 'trichotillomania',
-      trikotillomani: 'trichotillomania',
-      dementia: 'dementia',
-      demans: 'dementia',
-      autism: 'autism',
-      otizm: 'autism',
-      childhood_adhd: 'childhood_adhd',
-      'childhood-adhd': 'childhood_adhd',
-      'cocuk-dehb': 'childhood_adhd',
-      tourette_tic: 'tourette_tic',
-      'tourette-tic': 'tourette_tic',
-      'tourette-tik': 'tourette_tic',
-      excoriation: 'excoriation',
-      'deri-yolma': 'excoriation',
-      binge_eating: 'binge_eating',
-      'binge-eating': 'binge_eating',
-      'tikinircasina-yeme': 'binge_eating',
-      postpartum_psychosis: 'postpartum_psychosis',
-      'postpartum-psychosis': 'postpartum_psychosis',
-      'postpartum-psikoz': 'postpartum_psychosis'
-    };
-
-    const patientKey = aliasToPatientKey[cleanKey];
-    if (DRAFT_PATIENT_CONDITION_KEYS.has(cleanKey)) {
-      const draftGuide = patientKey ? ENGLISH_DISORDER_GUIDES[patientKey] : undefined;
+    const registryGuide = findPatientGuideBySlugOrKey(cleanKey);
+    const patientKey = (registryGuide?.enGuideKey || cleanKey) as keyof typeof ENGLISH_DISORDER_GUIDES;
+    if (registryGuide && !registryGuide.isIndexable) {
+      const draftGuide = ENGLISH_DISORDER_GUIDES[patientKey];
       return finalize(
         draftGuide ? `${draftGuide.seoHeading} | TRPsikiyatri` : `${route.targetId} — Draft Patient Guide | TRPsikiyatri`,
         draftGuide?.warmIntro ? draftGuide.warmIntro.slice(0, 165) : 'This patient educational overview is currently in editorial preparation.',

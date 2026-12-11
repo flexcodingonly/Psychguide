@@ -212,6 +212,12 @@ if (fs.existsSync(validateScript)) {
   console.log('\n[6/6] scripts/validate-seo.ts henüz oluşturulmadı, atlandı.');
 }
 
+const auditScript = path.resolve(rootDir, 'scripts/audit-content-indexability.ts');
+if (fs.existsSync(auditScript)) {
+  console.log('\n[+] Kapsamlı İçerik İndekslenebilirlik Denetimi Üretiliyor...');
+  execSync('npx tsx scripts/audit-content-indexability.ts', { cwd: rootDir, stdio: 'inherit' });
+}
+
 console.log('\n======================================================');
 console.log('✓ TRPsikiyatri üretim derlemesi ve dist-cpanel tamamlandı.');
 console.log('======================================================\n');

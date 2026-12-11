@@ -266,7 +266,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART4: ExpandedAZEntry[] = [
     refs: ['Wells Pseudodementia Features', 'DSM-5-TR']
   }),
   buildCompactAZEntry({
-    slug: 'otoimmün-anti-nmdar-ensefalit-detay',
+    slug: 'otoimmun-anti-nmdar-ensefalit-detay',
     enSlug: 'anti-nmdar-encephalitis-psychiatric-presentation',
     category: 'Nöropsikiyatri & Tıbbi Ayrım',
     entryType: 'syndrome',

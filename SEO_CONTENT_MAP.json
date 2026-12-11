@@ -5,13 +5,20 @@
     "indexableTotal": 1094,
     "indexableTr": 547,
     "indexableEn": 547,
-    "noIndexTotal": 99,
+    "noIndexTotal": 662,
     "disorders": 120,
     "medications": 159,
     "symptoms": 176,
+    "canonicalSymptoms": 176,
+    "expandedAzTotal": 282,
+    "expandedAzIndexable": 0,
+    "expandedAzNoIndex": 282,
+    "totalAzCatalog": 458,
     "activeScales": 7,
     "disabledScales": 34,
+    "patientConditionsTotal": 30,
     "patientConditionsActive": 15,
+    "patientConditionsDraft": 15,
     "emergencies": 6,
     "specialAreas": 9,
     "psychodynamicArticles": 20,
@@ -387,7 +394,7 @@
       "cluster": "psychiatry_az_hub",
       "audience": "both",
       "intent": "general_informational",
-      "title": "Belirtiler & Psikiyatri A–Z (176 Kavram) | TRPsikiyatri",
+      "title": "Belirtiler & Psikiyatri A–Z (458 Kavram) | TRPsikiyatri",
       "canonicalUrl": "https://trpsikiyatri.com/bireysel/belirtiler",
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms",
@@ -7498,7 +7505,7 @@
       "cluster": "psychiatry_az_hub",
       "audience": "both",
       "intent": "general_informational",
-      "title": "Symptoms & Psychiatry A–Z (176 Clinical Concepts) | TRPsikiyatri",
+      "title": "Symptoms & Psychiatry A–Z (458 Clinical Concepts) | TRPsikiyatri",
       "canonicalUrl": "https://trpsikiyatri.com/en/everyone/symptoms",
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms",
@@ -14476,6 +14483,3390 @@
   ],
   "excludedNoIndexRoutes": [
     {
+      "path": "/bireysel/belirtiler/atipik-depresyon-ozellikleri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/atypical-depression-features",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/karma-ozellikli-duygudurum-donemi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/mixed-features-mood-episode",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/mevsimsel-duygudurum-deseni",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/seasonal-pattern-depression",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/distimi-kalici-depresif-bozukluk",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/dysthymia-persistent-depressive-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/siklotimi-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-cyclothymia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/hizli-dongulu-bipolar",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/rapid-cycling-bipolar-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygu-durum-uyumlu-vs-uyumsuz-psikoz",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/mood-congruent-vs-mood-incongruent-psychosis",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yuksek-islevsellikli-depresyon-kavrami",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/high-functioning-depression-popular-term",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/bunaltili-sikinti-belirteci",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/anxious-distress-specifier",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-semptomlari-taklit-eden-panik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/panic-attack-vs-cardiac-symptoms",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/gece-panik-atagi-nocturnal",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/nocturnal-panic-attack",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/interoseptif-maruziyet-ve-duyarlilik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/interoceptive-sensitivity-and-exposure",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/pure-o-saf-obsesyonel-okb-kavrami",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/pure-o-primarily-obsessional-ocd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/not-just-right-deneyimi-njre",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/not-just-right-experiences-njre",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/zarar-ve-tabu-obsesyonlari-hakkinda",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/harm-and-taboo-intrusive-thoughts-ocd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/biriktirme-bozuklugu-hoarding",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/hoarding-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/beden-dismorfik-algisi-ve-ayna",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/body-dysmorphic-perception-mirror-checking",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/secici-mutizm-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-selective-mutism",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ayrilik-anksiyetesi-eriskin",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/adult-separation-anxiety-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/saglik-anksiyetesi-vs-somatik-belirti",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/illness-anxiety-vs-somatic-symptom-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/uyum-bozuklugu-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-adjustment-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kafein-ve-uyarici-tetiklemeli-panik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/caffeine-and-stimulant-induced-anxiety",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kafam-susmuyor-yarisan-dusunce-halk",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/racing-thoughts-anxiety-vs-mania",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygu-patlamasi-ve-ofke-nobeti",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/irritability-anger-outbursts-adults",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygusal-hissizlik-bosluk-duygusu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/emotional-numbness-and-chronic-emptiness",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-ve-otonomik-anksiyete-belirtileri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/autonomic-gastrointestinal-anxiety-symptoms",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/perfeksiyonizm-ve-erteleme-dongusu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/clinical-perfectionism-and-procrastination-cycle",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kuresel-ve-gelecek-kaygisi-belirsizlik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/intolerance-of-uncertainty",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/panik-agorafobi-korkusu-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/fear-of-fear-anxiety-sensitivity",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kacinma-ogrenmesi-ve-guvenlik-davranislari",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/safety-behaviors-anxiety-maintenance",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/dini-ve-ahlaki-okb-scrupulosity",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/scrupulosity-moral-religious-ocd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/iliski-odakli-okb-rocd",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/relationship-ocd-rocd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/travma-sonrasi-utanc-ve-ahlaki-yaralanma",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/moral-injury-and-trauma-shame",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kompleks-tssb-cptsd-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-complex-ptsd-cptsd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-kalp-degiskenligi-hrv-stres",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/autonomic-hyperarousal-window-of-tolerance",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/uzamis-maruziyet-ve-emdr-karsilastirma",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/trauma-focused-cbt-pe-vs-emdr-overview",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/psikotik-prodrom-erken-uyari",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/psychosis-prodrome-clinical-high-risk",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/negatif-semptomlar-primer-vs-sekonder",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/primary-vs-secondary-negative-symptoms",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kisa-psikotik-bozukluk-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/brief-psychotic-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/deluzyonel-bozukluk-sabit-sanri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/delusional-disorder-non-bizarre",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/postiktal-psikoz-epilepsi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/postictal-psychosis-epilepsy",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kling-ekstrakampin-halusinasyon",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/extracampine-hallucination",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/sinestezi-ve-fonksiyonel-halusinasyon",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/functional-vs-reflex-hallucination",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/dusunce-yoksullugu-vs-alogia-konusma",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/poverty-of-content-of-speech",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kafa-sallanmasi-clang-associations",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/clang-associations-punning",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kelime-salatasi-inkoharens",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/word-salad-incoherence",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/somut-dusunce-concrete-thinking",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/concrete-thinking-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/dunya-ruya-gibi-geliyor-dpdr-halk",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/feeling-unreal-dreamlike-dpdr",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/dissosiyatif-kimlik-cogul-kimlik-dikkat",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/dissociative-identity-disorder-did-facts",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/maladaptif-hayal-kurma-kavrami",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/maladaptive-daydreaming-popular-construct",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/sessiz-bpd-quiet-borderline-kavrami",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/quiet-bpd-internalized-borderline-popular-term",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/nssi-intihar-disi-kendine-zarar",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/non-suicidal-self-injury-nssi",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/pasif-olum-istegi-farki",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/passive-suicidal-ideation",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/guvenlik-plani-klinik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/safety-planning-intervention-spi",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kisisel-sinirlar-ve-enmeshment",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/enmeshment-and-healthy-boundaries",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/reddedilme-duyarliligi-disforisi-rsd",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/rejection-sensitive-dysphoria-rsd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kisisel-gazlama-darvo-kavrami",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/darvo-and-relational-manipulation",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/alexithymia-duygu-saptamama-farki",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/alexithymia-vs-anhedonia-vs-apathy",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kisisel-sosyal-pil-social-battery",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/social-battery-exhaustion-popular-term",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-ve-sosyal-maskeleme-otizm",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/autistic-masking-and-burnout",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duyusal-asiri-yuklenme-meltdown",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/sensory-overload-meltdown-vs-shutdown",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-paraklinik-parafazi-konfab",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/tangential-vs-circumstantial-vs-derailment",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yankilanma-dusunce-okunmasi-ikiz",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/thought-echo-gedankenlautwerden",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/emirlere-uyum-otomatik-itaat-katatoni",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/automatic-obedience-mitgehen-catatonia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ambitendans-katatoni-ve-kararsizlik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/ambitendency-catatonia-sign",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/schizotypal-vs-autism-social-diff",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/schizotypal-vs-schizoid-vs-autism-differences",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-antisosyal-vs-psikopati",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/antisocial-personality-vs-psychopathy",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-narsistik-kirilganlik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/grandiose-vs-vulnerable-narcissism",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-okb-vs-okkb-kisilik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/ocd-vs-ocpd-personality",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-travma-fawn-tepki",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/fawn-appease-trauma-response",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/zaman-korlugu-time-blindness",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/time-blindness-adhd-executive-function",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/dehb-gorev-felci-task-paralysis",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/adhd-task-paralysis-executive-dysfunction",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/hiperodaklanma-hyperfocus",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/hyperfocus-in-adhd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/eriskin-dehb-degerlendirme-sureci",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/adult-adhd-assessment-process",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/eriskin-otizm-degerlendirme-sureci",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/adult-autism-assessment-process",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/gec-uyku-fazi-sendromu-dswpd",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/delayed-sleep-wake-phase-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/uyku-apnesi-psikiyatrik-maske",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/obstructive-sleep-apnea-psychiatric-mimic",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/huzursuz-bacak-sendromu-ferritin",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/restless-legs-syndrome-ferritin-antidepressants",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/tikinircasina-yeme-binge-eating",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/binge-eating-disorder-vs-emotional-eating",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ortoreksiya-saglikli-yeme-takintisi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/orthorexia-nervosa-construct",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/arfid-kacingan-kisitli-yeme",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/avoidant-restrictive-food-intake-disorder-arfid",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/trikotillomani-ve-bfrb",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/body-focused-repetitive-behaviors-bfrb",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/alkol-yoksunlugu-ve-deliryum-tremens",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/alcohol-withdrawal-and-delirium-tremens",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/benzodiazepin-cekilme-ve-guvenlik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/benzodiazepine-dependence-and-safe-tapering",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/esrar-psikoz-ve-dpdr-riski",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cannabis-induced-psychosis-and-dpdr",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kumar-bozuklugu-davranissal-bagimlilik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/gambling-disorder-behavioral-addiction",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-uyku-parasomnisi-rem-rbd",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/rem-sleep-behavior-disorder-rbd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/internet-ve-oyun-bozuklugu-icd11",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/gaming-disorder-icd11-criteria",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/psikiyatride-tibbi-kirmizi-bayraklar",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/medical-red-flags-in-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/fonksiyonel-norolojik-bozukluk-fnd",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/functional-neurological-disorder-fnd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/palinopsi-ve-gorsel-algilama-izleri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/palinopsia-visual-afterimages-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/mikropsi-makropsi-metamorfopsi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/micropsia-macropsia-and-metamorphopsia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-charles-bonnet-sendromu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/charles-bonnet-syndrome-visual-release",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/lewy-cisimcikli-demans-ozeti",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/dementia-with-lewy-bodies-neuropsychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/frontotemporal-demans-davranis-fark",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/behavioral-variant-frontotemporal-dementia-bvftd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/depresif-psododemans-farki",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/depressive-pseudodementia-vs-neurodegenerative-dementia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/otoimmun-anti-nmdar-ensefalit-detay",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/anti-nmdar-encephalitis-psychiatric-presentation",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ilac-kaynakli-psikiyatrik-belirtiler",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/medication-induced-psychiatric-symptoms",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/antikolinerjik-yuk-ve-konfuzyon",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/anticholinergic-burden-cognitive-delirium",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/uzun-covid-ve-beyin-sisi-mekanizmalar",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/long-covid-brain-fog-neuropsychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/tiroid-ve-b12-psikiyatri-taklitleri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/thyroid-and-b12-deficiency-psychiatric-mimics",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/perimenopoz-duygudurum-degisimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/perimenopausal-mood-and-brain-fog",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-katatonik-eksitasyon-fark",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/catatonic-excitement-vs-manic-agitation",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/serotonin-kesilme-beyin-carpmasi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/antidepressant-discontinuation-brain-zaps",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/lityum-tiroid-bobrek-guvenlik-izlemi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/lithium-monitoring-thyroid-renal-extrip",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/klozapin-anc-konstipasyon-rems-guncel",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/clozapine-anc-monitoring-constipation-rems-update",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/valproat-reproduktif-guvenlik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/valproate-reproductive-safety-restrictions",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/prolaktin-yuksekligi-belirtileri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/antipsychotic-induced-hyperprolactinemia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kimyasal-dengesizlik-miti-vs-bilim",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/chemical-imbalance-myth-vs-modern-neuroscience",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/noroplastisite-ve-bdnf",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/neuroplasticity-and-bdnf-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/varsayilan-mod-agi-dmn",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/default-mode-network-dmn",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/salience-agi-belirginlik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/salience-network-insula-dacc",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yurutucu-kontrol-agi-cen",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/central-executive-network-dlpfc",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/mezolimbik-ve-mezokortikal-dopamin",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/dopamine-pathways-mesolimbic-mesocortical-nigrostriatal",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/glutamat-gaba-eksitasyon-inhibisyon",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/glutamate-gaba-excitation-inhibition-balance",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/noradrenalin-ve-locus-coeruleus",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/norepinephrine-locus-coeruleus-arousal",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/serotonin-reseptor-cesitliligi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/serotonin-5ht-receptor-diversity",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/asetilkolin-bellek-ve-deliryum",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/acetylcholine-memory-attention-and-delirium",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/histamin-ve-oreksin-uyaniklik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/histamine-and-orexin-wakefulness-weight-gain",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ltp-ve-ltd-sinaptik-ogrenme",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/long-term-potentiation-ltp-and-ltd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/korku-sartlanmasi-ve-sonme-ogrenmesi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/fear-conditioning-and-extinction-learning",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/hpa-ekseni-ve-kortizol-dinamigi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/hpa-axis-cortisol-allostatic-load",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/norogenetik-inflamasyon-sitokin-modeli",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/neuroinflammation-cytokines-depression-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/epigenetik-ve-nesiller-arasi-stres",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/epigenetics-and-stress-gene-expression",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/suprokiyazmatik-nukleus-scn-circadian",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/suprachiasmatic-nucleus-scn-melatonin",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/sinaptik-budanma-ve-ergen-beyni",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/synaptic-pruning-adolescent-brain",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/noron-ici-odul-tahmin-hatasi-rpe",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/reward-prediction-error-dopamine-learning",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/dorsal-striatum-aliskanlik-bagimlilik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/ventral-to-dorsal-striatum-habit-shift",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/on-beyin-hipokampus-ve-stres-bellek",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/hippocampus-context-memory-and-stress",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-beyin-bariyeri-bbb-ilaclar",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/blood-brain-barrier-and-psychotropics",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-polyvagal-gercek-sinirbilim",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/autonomic-vagus-nerve-evidence-vs-popular-claims",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/computational-psychiatry-bayesian-brain",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/computational-psychiatry-bayesian-predictive-coding",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/norokimyasal-oksitosin-vazopressin-baglanma",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/oxytocin-and-vasopressin-social-attachment",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/beyin-dalgalari-eeg-arastirma-sinirlari",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/qeeg-brainwaves-biomarkers-clinical-limits",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/iyi-yeterli-ebeveyn-winnicott",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/good-enough-parent-winnicott-holding",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/gecis-nesnesi-winnicott",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/transitional-object-winnicott",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/nesne-surekliligi-psikodinamik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/object-constancy-psychodynamic",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kapsama-containing-bion",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/bion-container-contained-psychodynamic",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/golge-ve-bireylesme-jung",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/jung-shadow-archetype-individuation",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yinelenme-zorlantisi-repetition-compulsion",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/repetition-compulsion-freud",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yuceltme-sublimasyon-olgun-savunma",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/sublimation-vs-repression-mature-defenses",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/bilissel-carpitmalar-bdt-temel",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cognitive-distortions-cbt-beck",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/bilissel-esneklik-ve-act-ayrisma",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/psychological-flexibility-and-cognitive-defusion-act",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/davranissal-aktivasyon-depresyon",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/behavioral-activation-for-depression",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kisa-psikoterapi-turleri-genel-bakis",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/overview-of-evidence-based-psychotherapies",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/psikofarmakoloji-temel-ilkeler-ozet",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/psychopharmacology-core-principles-overview",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-serotonerjik-yuk-etkilesim",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/serotonergic-drug-interactions-overview",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/guvensiz-baglanma-vs-travma-baglanmasi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/trauma-bonding-vs-healthy-attachment",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kendi-kendini-gerceklestiren-aktarim",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/projective-identification-in-relationships-overview",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/bilissel-empati-vs-duygusal-empati",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cognitive-vs-affective-empathy-mentalization",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygu-stres-toleransi-ve-oz-sefkat",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/distress-tolerance-vs-self-compassion",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/randomize-kontrollu-calisma-rct",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-randomized-controlled-trial-rct",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kohort-ve-vaka-kontrol-calismalari",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cohort-vs-case-control-studies",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/meta-analiz-ve-ag-meta-analizi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/systematic-review-meta-analysis-and-network-meta-analysis",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/nnt-ve-nnh-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-are-nnt-and-nnh",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/or-rr-hr-risk-olcutleri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/odds-ratio-risk-ratio-hazard-ratio",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/cohen-d-ve-klinik-anlamlilik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/effect-size-cohens-d-vs-clinical-significance",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/p-degeri-ve-guven-araligi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/p-value-confidence-interval-and-power",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yayin-yanliligi-ve-heterojenlik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/publication-bias-and-heterogeneity",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/itt-ve-per-protocol-analizi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/intention-to-treat-vs-per-protocol-and-noninferiority",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duyarlilik-ozgulluk-roc-auc",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/sensitivity-specificity-roc-auc-screening",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ic-ve-dis-gecerlilik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/internal-vs-external-validity-trials",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/somut-duygu-postpartum-huzun-vs-depresyon",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/postpartum-blues-vs-postpartum-depression-vs-psychosis",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/pms-vs-pmdd-ayrimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/pms-vs-pmdd-premenstrual-dysphoric-disorder",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yanit-remisyon-relaps-rekurrens-ozet",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/response-vs-remission-relapse-vs-recurrence",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/uzamis-yas-vs-depresyon-ayrimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/prolonged-grief-vs-major-depression",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kabus-bozuklugu-vs-gece-teroru",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/nightmare-disorder-vs-sleep-terrors",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/post-komozyon-noropsikiyatrik-sendrom",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/post-concussion-neuropsychiatric-symptoms",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/bipolar-2-hipomani-neden-atlanir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/why-bipolar-2-is-misdiagnosed-as-depression",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/bipolar-depresyon-vs-unipolar",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/bipolar-depression-vs-unipolar-depression",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-anksiyete-vs-dehb-farki",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/anxiety-vs-adhd-concentration-differences",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-depresyon-vs-tukenmislik-ayrimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/burnout-vs-clinical-depression-differences",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-surekli-huzursuzluk-ic-sikintisi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/chronic-restlessness-inner-tension-causes",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-surekli-asiri-dusunme-overthinking",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/overthinking-worry-vs-rumination-vs-obsessions",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-sosyal-kaygi-vs-utangaclik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/social-anxiety-disorder-vs-shyness",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-agorafobi-panik-iliskisi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/agoraphobia-symptoms-and-panic-link",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-insomnia-cbt-i-altin-standart",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cbt-i-first-line-for-chronic-insomnia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kronik-uyku-yoksunlugu-etkileri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/chronic-sleep-deprivation-psychiatric-effects",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-demans-turleri-ayrimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/alzheimers-vs-vascular-vs-dlb-vs-ftd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/normal-yaslanma-vs-mci-vs-demans",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/normal-aging-vs-mci-vs-dementia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ekstrem-travma-ikincil-travmatik-stres",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/secondary-traumatic-stress-and-compassion-fatigue",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/postpartum-psikoz-acil-farki",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/postpartum-psychosis-psychiatric-emergency",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/gebelikte-psikotrop-karar-dengesi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/perinatal-medication-risk-benefit-decision",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-elektrokonvulsif-tedavi-mitleri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/ect-myths-vs-modern-anesthesia-evidence",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ketamin-esketamin-ve-hizli-etki-gercegi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/ketamine-and-esketamine-evidence-and-limits",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/derealizasyon-gaze-ekran-ve-vr-yorgunlugu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/placebo-and-nocebo-effects-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-ortostatik-hipotansiyon-psikotrop",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/orthostatic-hypotension-psychotropics",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/metabolic-sendrom-atipik-antipsikotik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/metabolic-monitoring-second-generation-antipsychotics",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/derealizasyon-gaze-siberkondri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cyberchondria-health-anxiety-searching",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-duygusal-yeme-uyku-apne-tarama",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/impostor-phenomenon-imposter-syndrome",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-duyusal-uyum-tuketimi-hobi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/doomscrolling-and-stress-hypervigilance",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-duygusal-ihmal-cocukluk",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/childhood-emotional-neglect-cen",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-gecis-panik-ve-nefes-egzersizi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/grounding-and-box-breathing-mechanism",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-iklim-ve-eko-anksiyete",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/eco-anxiety-climate-distress",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-qtc-uzamasi-ilac-riski-ozet",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/qtc-prolongation-psychiatric-medications-safety",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-ekstrapiramidal-tardif-ayrim",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/acute-eps-vs-tardive-dyskinesia-treatment",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-noroleptik-malign-vs-serotonin",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/nms-vs-serotonin-syndrome-differential",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-depresyonda-ekg-elektrolit-tuz-su",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/hyponatremia-siadh-from-ssri-carbamazepine",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-uyarici-yoksunlugu-cokusu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/stimulant-crash-and-withdrawal",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/opioid-yoksunlugu-ve-buprenorfin",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/opioid-withdrawal-and-precipitated-withdrawal",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yanit-vs-remisyon-vs-iyilesme-seyir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/clinical-response-vs-remission-vs-recovery",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-tedaviye-direncli-depresyon-trd",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/treatment-resistant-depression-trd-definition",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-tedavi-direncli-sizofreni-trs",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/treatment-resistant-schizophrenia-trs",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/uzun-etkili-depo-antipsikotik-lai",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/long-acting-injectable-antipsychotics-lai",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-ikincil-kazanc-ve-yapay-temaruz",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/malingering-vs-factitious-disorder-vs-fnd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-cotard-ve-capgras-baglanti",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/delusional-misidentification-syndromes-dms",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-mental-durum-muayenesi-mse",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/mental-status-examination-mse-guide",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-icgoru-ve-yargilama-farki",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/insight-vs-judgment-psychiatry-mse",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-karar-verme-ehliyeti-kapasite",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/medical-decision-making-capacity-four-pillars",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-intihar-ve-koruyucu-faktorler",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/suicide-risk-and-protective-factors-framework",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-biopsikososyal-formulasyon-4p",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/biopsychosocial-formulation-4p-model",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-sosyal-belirleyiciler-sdoh",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/social-determinants-of-mental-health",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-rehabilitasyon-iyilesme-modeli",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/personal-recovery-vs-clinical-recovery-chime",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-damgalama-self-stigma",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/psychiatric-stigma-and-self-stigma",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-psikiyatrik-genetik-kalitim",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/polygenic-risk-heritability-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-farmakogenetik-cyp-sinirlari",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/pharmacogenomics-cyp2d6-cyp2c19-limits",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-transkraniyal-manyetik-rtms-detay",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/rtms-neuromodulation-evidence-guide",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-egzersiz-uyku-isik-birinci-basamak",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/lifestyle-psychiatry-exercise-light-evidence",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-alkol-depresyon-iliskisi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/alcohol-as-depressant-sleep-and-mood-trap",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-madde-bagimliligi-ozur-modeli",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/chronic-brain-model-vs-moral-failure-addiction",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-dikkat-tarama-phq9-gad7-sinir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/screening-scales-phq9-gad7-limitations",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kabus-bozuklugu-ve-rem-uykusu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/nightmare-disorder-and-rem-sleep",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/nrem-parasomni-uyurgezerlik-ve-gece-teroru",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/nrem-parasomnias-sleepwalking-and-sleep-terrors",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/gece-yeme-sendromu-nes",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/night-eating-syndrome-nes",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/premenstruel-disforik-bozukluk-pmdb-cerceve",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/premenstrual-dysphoric-disorder-pmdd-clinical",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/hamilelikte-psikotrop-ilac-kullanimi-risk-denge",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/perinatal-psychotropic-risk-benefit-balance",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/dogum-sonrasi-baba-depresyonu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/paternal-postpartum-depression",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yaslilarda-depresyon-atipik-gorunum",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/late-life-depression-atypical-presentation",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yaslilarda-polifarmasi-ve-deprescribing",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/geriatric-polypharmacy-and-deprescribing",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-guvenlik-ve-qtc-uzamasi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cardiac-safety-and-qtc-prolongation-in-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/nikotin-ve-cyp1a2-ilac-etkilesimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/smoking-cyp1a2-induction-clozapine-olanzapine",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/lityum-ve-nsaii-ilac-etkilesimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/lithium-nsaid-diuretic-renal-interaction",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/antidepresan-cinsel-yan-etki-yonetimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/antidepressant-sexual-dysfunction-management",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/fibromiyalji-ve-santral-duyarlilasma",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/fibromyalgia-and-central-sensitization",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/uyku-apnesi-ve-psikiyatri-maskesi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/obstructive-sleep-apnea-mimicking-depression-adhd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kognitif-davranisci-maruziyet-hiyerarsisi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/exposure-and-response-prevention-hierarchy",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygu-regulasyonunda-bilissel-yeniden-degerlendirme",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cognitive-reappraisal-emotion-regulation",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/farkindalik-mindfulness-ve-klinik-sinirlari",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/mindfulness-mbct-clinical-scope-and-limits",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/zihinsellestirme-temelli-terapi-mbt-ozet",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/mentalization-based-treatment-mbt-summary",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/terapotik-ittifak-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/therapeutic-alliance-in-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygu-bulasmasi-ve-empati-yorgunlugu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/emotional-contagion-vs-compassion-fatigue",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ilac-uyumu-adherence-faktorleri",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/medication-adherence-vs-compliance",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/akut-stres-bozuklugu-ve-tssb-zaman-cizgisi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/acute-stress-disorder-vs-ptsd-timeline",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kardiyak-panik-ve-vestibuler-bas-donmesi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/panic-vs-vestibular-dizziness-pppd",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ergenlerde-depresyon-ve-irritabilite",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/adolescent-depression-irritability-presentation",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yuksek-potensli-uyarici-ve-psikoz-riski",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/high-potency-stimulants-and-psychosis-risk",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yuksek-duygudurum-spektrumu-ve-uyku-ihtiyaci",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/decreased-need-for-sleep-vs-insomnia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/psikodinamik-aktarim-odakli-tfp-ozet",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/transference-focused-psychotherapy-tfp",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kronik-yorgunluk-me-cfs-ve-depresyon-ayrimi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/me-cfs-post-exertional-malaise-vs-depression",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/okb-kontrol-etme-ve-suphe-dongusu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/ocd-checking-and-pathological-doubt",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kognitif-esneklik-ve-katilik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/cognitive-flexibility-vs-rigidity",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/anhedoni-beklenti-vs-tuketim-farki",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/anticipatory-vs-consummatory-anhedonia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/body-doubling-eslik-etme",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/body-doubling-adhd-executive-scaffolding",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/favorite-person-bpd-odak-kisi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/favorite-person-fp-attachment-dynamic",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygulanimin-oynakligi-labile-affect",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/labile-affect-emotional-lability",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/paramnezi-bellek-yanilsamasi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/paramnesia-memory-distortion",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/hiperrefleksivite-fenomeni",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-hyperreflexivity",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/azaltilmis-oz-etkilenim",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-diminished-self-affection",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/minimal-ve-anlatisal-benlik",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/minimal-self-vs-narrative-self",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/manyerizm-katatoni",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-are-mannerisms-in-psychiatry",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/yuz-burusturma-grimacing",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-grimacing-in-catatonia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/otomatik-itaat",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-automatic-obedience",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/gegenhalten-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-gegenhalten",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/mitgehen-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-mitgehen",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/bradikinezi-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-bradykinesia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ego-sintonik-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-ego-syntonic",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/karar-ehliyeti-degerlendirmesi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-decision-making-capacity",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/sinestezi-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-synesthesia",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/refleks-halusinasyon-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-reflex-hallucination",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/fonksiyonel-halusinasyon-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-functional-hallucination",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygusal-tutarsizlik-emotive",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-emotional-incontinence",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kore-ve-miyoklonus",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-are-chorea-and-myoclonus",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duygusal-hissizlesme-bosluk",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/why-do-i-feel-emotionally-numb",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/panik-ve-kardiyak-ayrim",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/panic-attack-vs-cardiac-emergency",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/anksiyete-ve-mide-bagirsak",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/anxiety-gut-brain-axis-symptoms",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kronik-uyku-yoksunlugu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/chronic-sleep-deprivation-mental-health",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/surekli-huzursuzluk-ve-ic-sikintisi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/constant-restlessness-inner-tension",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/ofke-nobetleri-ve-duygu-tasmasi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-causes-sudden-anger-outbursts",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/duyusal-iletisim-yorgunlugu",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-social-battery-exhaustion",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/kafein-panik-tetiklemesi",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/caffeine-and-panic-anxiety-triggers",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/psikotik-prodrom-nedir",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-psychotic-prodrome",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/bireysel/belirtiler/uyurgezerlik-somnambulizm",
+      "lang": "tr",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
+      "path": "/en/everyone/symptoms/what-is-sleepwalking-somnambulism",
+      "lang": "en",
+      "cluster": "psychiatry_az_expanded",
+      "reason": "editorialReviewStatus !== physician_reviewed (expanded A–Z draft)"
+    },
+    {
       "path": "/klinik/olcekler/bfcrs",
       "lang": "tr",
       "cluster": "disabled_scale_reference",
@@ -14887,187 +18278,181 @@
       "path": "/bireysel/hastalik/borderline",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/borderline",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
-    },
-    {
-      "path": "/bireysel/hastalik/sinir-kisilik",
-      "lang": "tr",
-      "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/ozgul-fobi",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/specific-phobia",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/agorafobi",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/agoraphobia",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/dogum-sonrasi",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/postpartum",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/pmdb",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/pmdd",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/dissosiyatif",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/dissociative",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/beden-dismorfik",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/bdd",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/trikotillomani",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/trichotillomania",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/demans",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/dementia",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/otizm",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/autism",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/cocuk-dehb",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/childhood-adhd",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/tourette-tik",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/tourette-tic",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/deri-yolma",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/excoriation",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/tikinircasina-yeme",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/binge-eating",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/bireysel/hastalik/postpartum-psikoz",
       "lang": "tr",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     },
     {
       "path": "/en/everyone/condition/postpartum-psychosis",
       "lang": "en",
       "cluster": "draft_patient_condition",
-      "reason": "isDraft === true (editorial draft placeholder)"
+      "reason": "editorial_draft_pending_clinical_review"
     }
   ]
 }

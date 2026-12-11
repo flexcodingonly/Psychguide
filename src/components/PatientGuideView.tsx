@@ -41,6 +41,8 @@ import type {
   HydratedEncyclopediaTerm,
   ScientificTermStatus
 } from '../data/psychiatryAZ/encyclopediaTypes';
+import { findExpandedRouteMetaByAnySlug } from '../data/psychiatryAZ/expandedAZRouteIndex';
+import { findPatientGuideBySlugOrKey } from '../data/publicationRegistry';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -1922,15 +1924,28 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const [selectedDisorder, setSelectedDisorder] = useState<DisorderKey>(() =>
     getInitialDisorderKey(initialTarget)
   );
+  const getInitialExpandedSlug = (target?: string): string | null => {
+    if (typeof window !== 'undefined') {
+      const termFromQs = new URLSearchParams(window.location.search).get('term');
+      if (termFromQs) return termFromQs;
+    }
+    if (target && (target.startsWith('belirtiler/') || target.startsWith('symptoms/'))) {
+      const prefix = target.startsWith('belirtiler/') ? 'belirtiler/' : 'symptoms/';
+      const slug = target.slice(prefix.length).toLowerCase();
+      if (!findSymptomByAnySlug(slug)) {
+        const expMeta = findExpandedRouteMetaByAnySlug(slug);
+        if (expMeta) return expMeta.slug;
+      }
+    }
+    return null;
+  };
+
   const [selectedSymptomSlug, setSelectedSymptomSlug] = useState<string>(() =>
     getInitialSymptomSlug(initialTarget)
   );
-  const [selectedExpandedSlug, setSelectedExpandedSlug] = useState<string | null>(() => {
-    if (typeof window !== 'undefined') {
-      return new URLSearchParams(window.location.search).get('term');
-    }
-    return null;
-  });
+  const [selectedExpandedSlug, setSelectedExpandedSlug] = useState<string | null>(() =>
+    getInitialExpandedSlug(initialTarget)
+  );
   const [expandedTerms, setExpandedTerms] = useState<HydratedEncyclopediaTerm[] | null>(null);
   const [showAllDirectory, setShowAllDirectory] = useState<boolean>(false);
   const [symptomSearchQuery, setSymptomSearchQuery] = useState<string>('');
@@ -1948,7 +1963,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const [therapyCategory, setTherapyCategory] = useState<string>('ALL');
   const [therapySearchQuery, setTherapySearchQuery] = useState<string>('');
 
-  // Lazy-load expanded 252+ A-Z catalog when entering symptoms tab or opening ?term=
+  // Lazy-load expanded 282 A-Z catalog when entering symptoms tab or opening an expanded standalone route
   useEffect(() => {
     if ((activeTab === 'symptoms' || selectedExpandedSlug) && !expandedTerms) {
       import('../data/psychiatryAZ/expandedAZCatalog').then((mod) => {
@@ -1991,8 +2006,13 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           initialTarget.startsWith('belirtiler/') ||
           initialTarget.startsWith('symptoms/'))
       ) {
-        setSelectedExpandedSlug(null);
-        setSelectedSymptomSlug(getInitialSymptomSlug(initialTarget));
+        const expSlug = getInitialExpandedSlug(initialTarget);
+        if (expSlug) {
+          setSelectedExpandedSlug(expSlug);
+        } else {
+          setSelectedExpandedSlug(null);
+          setSelectedSymptomSlug(getInitialSymptomSlug(initialTarget));
+        }
       } else if (
         initialTarget &&
         initialTarget !== 'hastaliklar' &&
@@ -2040,21 +2060,17 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   };
 
   const handleSelectSymptom = (term: CommonSymptomTerm | HydratedEncyclopediaTerm) => {
-    if ('isExpandedDraft' in term && term.isExpandedDraft) {
-      const termQuerySlug = isEn ? term.enSlug : term.slug;
-      setSelectedExpandedSlug(termQuerySlug);
+    if ('enSlug' in term) {
+      const localizedSlug = isEn ? term.enSlug : term.slug;
+      setSelectedExpandedSlug(localizedSlug);
       setExpandedAzFaqIndex(0);
-      const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang);
-      try {
-        window.history.replaceState(null, '', `${basePath}?term=${encodeURIComponent(termQuerySlug)}`);
-        document.title = `${isEn ? term.englishLabel : term.label} | TRPsikiyatri`;
-        const robotsMeta = document.querySelector('meta[name="robots"]');
-        if (robotsMeta) {
-          robotsMeta.setAttribute('content', 'noindex, follow');
-        }
-      } catch {
-        // ignore
-      }
+      const route: RouteState = {
+        portal: 'patient',
+        targetId: `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`,
+        lang
+      };
+      updateRouteUrl(route, true);
+      syncSeoMetadata(route);
       return;
     }
 
@@ -2073,30 +2089,36 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const activeExpandedTerm = useMemo<HydratedEncyclopediaTerm | null>(() => {
     if (!selectedExpandedSlug || !expandedTerms) return null;
     const clean = selectedExpandedSlug.toLowerCase();
+    const resolvedMeta = findExpandedRouteMetaByAnySlug(clean);
+    const canonicalSlug = resolvedMeta ? resolvedMeta.slug.toLowerCase() : clean;
     return (
       expandedTerms.find(
-        (t) => t.slug.toLowerCase() === clean || t.enSlug.toLowerCase() === clean
+        (t) =>
+          t.slug.toLowerCase() === canonicalSlug ||
+          t.slug.toLowerCase() === clean ||
+          t.enSlug.toLowerCase() === clean
       ) || null
     );
   }, [selectedExpandedSlug, expandedTerms]);
 
-  // Enforce noindex, follow and keep localized ?term= slug synchronized when switching language
+  // Synchronize clean standalone URL and SEO metadata (including editorial noindex status) across language switches
   useEffect(() => {
     if (activeTab === 'symptoms' && activeExpandedTerm) {
-      const termQuerySlug = isEn ? activeExpandedTerm.enSlug : activeExpandedTerm.slug;
-      const basePath = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang);
+      const localizedSlug = isEn ? activeExpandedTerm.enSlug : activeExpandedTerm.slug;
+      const route: RouteState = {
+        portal: 'patient',
+        targetId: `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`,
+        lang
+      };
+      const expectedPath = getRoutePath(route.portal, route.section, route.targetId, lang);
       try {
-        if (window.location.search !== `?term=${encodeURIComponent(termQuerySlug)}`) {
-          window.history.replaceState(null, '', `${basePath}?term=${encodeURIComponent(termQuerySlug)}`);
+        if (window.location.pathname !== expectedPath || window.location.search) {
+          updateRouteUrl(route, false);
         }
-        document.title = `${isEn ? activeExpandedTerm.englishLabel : activeExpandedTerm.label} | TRPsikiyatri`;
       } catch {
         // ignore
       }
-      const robotsMeta = document.querySelector('meta[name="robots"]');
-      if (robotsMeta) {
-        robotsMeta.setAttribute('content', 'noindex, follow');
-      }
+      syncSeoMetadata(route);
     }
   }, [activeTab, activeExpandedTerm, isEn, lang]);
 
@@ -2129,10 +2151,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     const q = normalizeTrSearch(symptomSearchQuery);
     const letterObj = activeLetterGroups.find(l => l.id === symptomLetterFilter);
     return allEncyclopediaEntries.filter(item => {
-      const isExpanded = 'isExpandedDraft' in item && item.isExpandedDraft;
-      const itemLabelEn = isExpanded ? item.englishLabel : getEnglishSymptomView(item).label;
-      const itemCatEn = isExpanded ? (ENGLISH_AZ_CATEGORIES[item.category] || item.category) : getEnglishSymptomView(item).categoryEn;
-      const itemShortEn = isExpanded ? item.englishShortAnswer : getEnglishSymptomView(item).shortAnswer;
+      const isExpandedItem = 'enSlug' in item;
+      const itemLabelEn = isExpandedItem ? item.englishLabel : getEnglishSymptomView(item).label;
+      const itemCatEn = isExpandedItem ? (ENGLISH_AZ_CATEGORIES[item.category] || item.category) : getEnglishSymptomView(item).categoryEn;
+      const itemShortEn = isExpandedItem ? item.englishShortAnswer : getEnglishSymptomView(item).shortAnswer;
 
       if (symptomCategoryFilter !== 'ALL' && item.category !== symptomCategoryFilter) return false;
       if (symptomTypeFilter === 'symptom' && item.entryType !== 'symptom') return false;
@@ -2146,7 +2168,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
         if (!letterObj.chars.some(ch => ch.toLocaleLowerCase(isEn ? 'en-US' : 'tr-TR') === firstChar)) return false;
       }
       if (q) {
-        const extraSearch = isExpanded ? [...item.searchQueries, ...item.englishLaySynonyms] : [];
+        const extraSearch = isExpandedItem ? [...item.searchQueries, ...item.englishLaySynonyms] : [];
         const haystack = [
           item.label,
           item.medicalTerm,
@@ -2169,23 +2191,51 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
   const currentDisorder = useMemo(() => {
     const base = DISORDERS_PATIENT_DATA[selectedDisorder];
-    if (!isEn) return base;
+    const reg = findPatientGuideBySlugOrKey(selectedDisorder);
+    const derivedIsDraft = reg ? !reg.isIndexable : Boolean(base.isDraft);
+    const derivedReview = reg ? reg.clinicalReviewStatus : base.clinicalReviewStatus;
+    if (!isEn) {
+      return {
+        ...base,
+        isDraft: derivedIsDraft,
+        clinicalReviewStatus: derivedReview
+      };
+    }
     const enGuide = ENGLISH_DISORDER_GUIDES[selectedDisorder];
-    if (!enGuide) return base;
+    if (!enGuide) {
+      return {
+        ...base,
+        isDraft: derivedIsDraft,
+        clinicalReviewStatus: derivedReview
+      };
+    }
     return {
       ...base,
       ...enGuide,
       key: base.key,
       slug: base.slug,
-      isDraft: base.isDraft,
+      isDraft: derivedIsDraft,
       contentStatus: base.contentStatus,
-      clinicalReviewStatus: base.clinicalReviewStatus,
+      clinicalReviewStatus: derivedReview,
       clinicalDisorderIds: base.clinicalDisorderIds,
       sources: base.sources
     };
   }, [selectedDisorder, isEn]);
 
-  const patientTopicsList = useMemo(() => Object.values(DISORDERS_PATIENT_DATA), []);
+  const patientTopicsList = useMemo(
+    () =>
+      Object.values(DISORDERS_PATIENT_DATA).map((d) => {
+        const reg = findPatientGuideBySlugOrKey(d.key);
+        return reg
+          ? {
+              ...d,
+              isDraft: !reg.isIndexable,
+              clinicalReviewStatus: reg.clinicalReviewStatus
+            }
+          : d;
+      }),
+    []
+  );
 
   const requestedClinicalDisorder = useMemo(() => {
     if (!initialTarget) return undefined;
@@ -4112,29 +4162,35 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             </div>
 
-            {/* Compact Scannable Directory Grid (SEO-crawlable anchors for canonical; ?term= buttons for drafts) */}
+            {/* Compact Scannable Directory Grid (SEO-crawlable standalone anchors for all 458 concepts) */}
             {filteredSymptoms.length > 0 ? (
               <div className="max-h-[320px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                 {(showAllDirectory || symptomSearchQuery || symptomCategoryFilter !== 'ALL' || symptomTypeFilter !== 'ALL' || symptomLetterFilter !== 'ALL'
                   ? filteredSymptoms
                   : filteredSymptoms.slice(0, 64)
                 ).map((item) => {
-                  const isExpanded = 'isExpandedDraft' in item && item.isExpandedDraft;
-                  const isSelected = isExpanded
+                  const isExpandedItem = 'enSlug' in item;
+                  const isExpandedDraft = 'isExpandedDraft' in item && item.isExpandedDraft;
+                  const isSelected = isExpandedItem
                     ? activeExpandedTerm?.slug === item.slug
                     : !activeExpandedTerm && rawActiveSymptom.slug === item.slug;
-                  const displayLabel = isExpanded
+                  const displayLabel = isExpandedItem
                     ? (isEn ? item.englishLabel : item.label)
                     : (isEn ? getEnglishSymptomView(item).label : item.label);
 
-                  if (isExpanded) {
-                    const baseHref = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang);
-                    const qSlug = isEn ? item.enSlug : item.slug;
+                  if (isExpandedItem) {
+                    const slugForLang = isEn ? item.enSlug : item.slug;
+                    const standaloneHref = getRoutePath(
+                      'patient',
+                      undefined,
+                      `${isEn ? 'symptoms' : 'belirtiler'}/${slugForLang}`,
+                      lang
+                    );
                     return (
                       <a
                         key={`exp-${item.slug}`}
-                        href={`${baseHref}?term=${encodeURIComponent(qSlug)}`}
-                        rel="nofollow"
+                        href={standaloneHref}
+                        rel={isExpandedDraft ? 'nofollow' : undefined}
                         onClick={(e) => {
                           e.preventDefault();
                           handleSelectSymptom(item);
@@ -4147,13 +4203,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                       >
                         <span className="truncate flex items-center gap-1.5">
                           <span className="truncate">{displayLabel}</span>
-                          <span
-                            className={`text-[9px] px-1 py-0.5 rounded uppercase shrink-0 ${
-                              isSelected ? 'bg-white/20 text-white' : 'bg-[#fdf8ee] text-[#6d4b0f] border border-[#e7d8b5]'
-                            }`}
-                          >
-                            {isEn ? 'Draft' : 'Taslak'}
-                          </span>
+                          {isExpandedDraft && (
+                            <span
+                              className={`text-[9px] px-1 py-0.5 rounded uppercase shrink-0 ${
+                                isSelected ? 'bg-white/20 text-white' : 'bg-[#fdf8ee] text-[#6d4b0f] border border-[#e7d8b5]'
+                              }`}
+                            >
+                              {isEn ? 'Draft' : 'Taslak'}
+                            </span>
+                          )}
                         </span>
                         <ChevronRight
                           className={`w-3.5 h-3.5 shrink-0 ${
@@ -4199,22 +4257,28 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
           {/* Selected Psychiatry A-Z Comprehensive Encyclopedia Article */}
           <article className="bg-white border border-[#D5DEE7] rounded-3xl p-6 sm:p-8 space-y-6">
-            {/* Editorial Draft Disclosure Banner for Expanded Terms */}
-            {activeExpandedTerm && (
+            {/* Editorial Draft Disclosure Banner for Unreviewed Expanded Terms */}
+            {activeExpandedTerm && (activeExpandedTerm.isExpandedDraft || activeExpandedTerm.relatedLabModule) && (
               <div className="bg-[#fdf8ee] border border-[#e7d8b5] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5C3A21]">
-                <div className="flex items-start gap-2">
-                  <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#8c6419]" />
-                  <span>
-                    <strong>
+                {activeExpandedTerm.isExpandedDraft ? (
+                  <div className="flex items-start gap-2">
+                    <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#8c6419]" />
+                    <span>
+                      <strong>
+                        {isEn
+                          ? 'Editorial Draft — Pending Physician Review:'
+                          : 'Taslak İçerik — Hekim İncelemesi Bekliyor:'}
+                      </strong>{' '}
                       {isEn
-                        ? 'Editorial Draft — Pending Physician Review:'
-                        : 'Taslak İçerik — Hekim İncelemesi Bekliyor:'}
-                    </strong>{' '}
-                    {isEn
-                      ? 'This expanded educational entry is marked non-indexable (noindex, follow) pending formal clinician verification.'
-                      : 'Bu genişletilmiş eğitim maddesi henüz hekim onayından geçmemiş taslak statüsündedir ve arama motorlarına kapalıdır (noindex, follow).'}
+                        ? 'This expanded educational entry is marked non-indexable (noindex, follow) pending formal clinician verification.'
+                        : 'Bu genişletilmiş eğitim maddesi henüz hekim onayından geçmemiş taslak statüsündedir ve arama motorlarına kapalıdır (noindex, follow).'}
+                    </span>
+                  </div>
+                ) : (
+                  <span className="font-medium text-[#0F1C2E]">
+                    {isEn ? 'Interactive 3D Neurobiology Model Available' : 'İlişkili İnteraktif 3D Nörobiyoloji Simülasyonu'}
                   </span>
-                </div>
+                )}
                 {activeExpandedTerm.relatedLabModule && onOpenExperimentalLab && (
                   <button
                     type="button"
@@ -4547,18 +4611,19 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                       s => s.slug === relSlug || ('enSlug' in s && s.enSlug === relSlug)
                     );
                     if (!relItem) return null;
-                    const isRelExp = 'isExpandedDraft' in relItem && relItem.isExpandedDraft;
-                    const relLabel = isRelExp
+                    const isRelExpItem = 'enSlug' in relItem;
+                    const isRelDraft = 'isExpandedDraft' in relItem && relItem.isExpandedDraft;
+                    const relLabel = isRelExpItem
                       ? (isEn ? relItem.englishLabel : relItem.label)
                       : (isEn ? getEnglishSymptomView(relItem).label : relItem.label);
-                    const href = isRelExp
-                      ? `${getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang)}?term=${encodeURIComponent(isEn ? relItem.enSlug : relItem.slug)}`
-                      : getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${relItem.slug}`, lang);
+                    const href = isRelExpItem
+                      ? getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${isEn ? relItem.enSlug : relItem.slug}`, lang)
+                      : getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${getSymptomSlug(relItem, lang)}`, lang);
                     return (
                       <a
                         key={relSlug}
                         href={href}
-                        rel={isRelExp ? 'nofollow' : undefined}
+                        rel={isRelDraft ? 'nofollow' : undefined}
                         onClick={(e) => {
                           e.preventDefault();
                           handleSelectSymptom(relItem);

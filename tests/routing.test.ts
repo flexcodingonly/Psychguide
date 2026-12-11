@@ -216,6 +216,25 @@ test('every route in public/seo-routes.json resolves cleanly and non-home static
     assert.equal(draftSeo.noIndex, true, `Expected ${draftRoute} to remain noIndex while editorial draft`);
   }
 
+  // Standalone Expanded A–Z route (incl. Part 4B) + alias resolution + noindex parity
+  const expTr = resolveRouteFromPath('/bireysel/belirtiler/hiperrefleksivite-fenomeni');
+  assert.notEqual(expTr.isNotFound, true);
+  assert.equal(expTr.targetId, 'belirtiler/hiperrefleksivite-fenomeni');
+  const expTrSeo = getSeoMetadataForRoute(expTr);
+  assert.equal(expTrSeo.noIndex, true);
+  assert.equal(expTrSeo.canonicalUrl, `${PRODUCTION_DOMAIN}/bireysel/belirtiler/hiperrefleksivite-fenomeni`);
+  assert.equal(expTrSeo.alternateUrls.en, `${PRODUCTION_DOMAIN}/en/everyone/symptoms/what-is-hyperreflexivity`);
+
+  const expEn = resolveRouteFromPath('/en/everyone/symptoms/what-is-hyperreflexivity');
+  assert.notEqual(expEn.isNotFound, true);
+  const expEnSeo = getSeoMetadataForRoute(expEn);
+  assert.equal(expEnSeo.noIndex, true);
+  assert.equal(expEnSeo.alternateUrls.tr, `${PRODUCTION_DOMAIN}/bireysel/belirtiler/hiperrefleksivite-fenomeni`);
+
+  const expAlias = resolveRouteFromPath('/bireysel/belirtiler/ekstrakampin-halusinasyon');
+  assert.notEqual(expAlias.isNotFound, true);
+  assert.equal(expAlias.targetId, 'belirtiler/kling-ekstrakampin-halusinasyon');
+
   // Verify prerender HTML snapshot replaces root H1 cleanly for an arbitrary EN clinical subpage
   const templateHtml = fs.readFileSync(path.resolve(ROOT, 'index.html'), 'utf-8');
   const sampleRoute = manifest.routes['/en/clinical/emergency/catatonia-emergency'];

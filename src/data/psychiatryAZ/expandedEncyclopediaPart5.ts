@@ -233,7 +233,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART5: ExpandedAZEntry[] = [
     searchEn: ['glutamate GABA excitation inhibition balance psychiatry'],
     disorderKey: 'anxiety',
     relatedLabModule: 'synapse',
-    relatedSlugs: ['otoimmün-anti-nmdar-ensefalit-detay', 'alkol-yoksunlugu-ve-deliryum-tremens'],
+    relatedSlugs: ['otoimmun-anti-nmdar-ensefalit-detay', 'alkol-yoksunlugu-ve-deliryum-tremens'],
     refs: ['Stahl Essential Psychopharmacology', 'Krystal Glutamate/Ketamine Reviews']
   }),
   buildCompactAZEntry({

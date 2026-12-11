@@ -267,7 +267,7 @@ export function hydrateExpandedEntry(entry: ExpandedAZEntry, lang: AppLanguage):
     entryType: entry.entryType,
     clinicalStatus: entry.clinicalStatus,
     editorialReviewStatus: entry.editorialReviewStatus,
-    isExpandedDraft: true,
+    isExpandedDraft: entry.editorialReviewStatus !== 'physician_reviewed',
     laySynonyms: isEn ? entry.laySynonymsEn : entry.laySynonymsTr,
     seoTitle: isEn ? entry.seoTitleEn : entry.seoTitleTr,
     seoDescription: isEn ? entry.seoDescriptionEn : entry.seoDescriptionTr,

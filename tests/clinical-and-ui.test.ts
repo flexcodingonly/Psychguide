@@ -15,7 +15,17 @@ import { RESEARCH_CATEGORIES, RESEARCH_STUDIES_DATA } from '../src/data/research
 import { resolveRouteFromPath, getSeoMetadataForRoute } from '../src/utils/seoConfig';
 import { COMMON_SYMPTOMS_DATA } from '../src/data/commonSymptomsData';
 import { getSymptomSlug } from '../src/i18n/enSymptomsData';
-import { EXPANDED_AZ_ENTRIES, TOTAL_ENCYCLOPEDIA_COUNT } from '../src/data/psychiatryAZ/expandedAZCatalog';
+import {
+  EXPANDED_AZ_ENTRIES,
+  TOTAL_ENCYCLOPEDIA_COUNT
+} from '../src/data/psychiatryAZ/expandedAZCatalog';
+import { hydrateExpandedEntry } from '../src/data/psychiatryAZ/encyclopediaTypes';
+import { EXPANDED_AZ_ROUTE_META_LIST } from '../src/data/psychiatryAZ/expandedAZRouteIndex';
+import {
+  PATIENT_GUIDE_REGISTRY,
+  INDEXABLE_PATIENT_GUIDES,
+  DRAFT_PATIENT_GUIDES
+} from '../src/data/publicationRegistry';
 import {
   DEFENSE_MECHANISMS_DATA,
   PSYCHODYNAMIC_SCHOOLS_DATA,
@@ -243,11 +253,11 @@ test('Research Hub TR/EN routes resolve cleanly and produce symmetric SEO canoni
   assert.equal(enSeo.noIndex, false);
 });
 
-test('Psychiatry A–Z catalog preserves 176 canonical entries and >=225 unreviewed expanded drafts totaling >=400 unique terms', () => {
+test('Psychiatry A–Z catalog preserves 176 canonical entries + 282 expanded entries (458 total) and centralized patient guide registry', () => {
   assert.equal(COMMON_SYMPTOMS_DATA.length, 176);
-  assert.ok(EXPANDED_AZ_ENTRIES.length >= 225, `Expected >=225 expanded entries, got ${EXPANDED_AZ_ENTRIES.length}`);
-  assert.equal(TOTAL_ENCYCLOPEDIA_COUNT, COMMON_SYMPTOMS_DATA.length + EXPANDED_AZ_ENTRIES.length);
-  assert.ok(TOTAL_ENCYCLOPEDIA_COUNT >= 400, `Expected >=400 total entries, got ${TOTAL_ENCYCLOPEDIA_COUNT}`);
+  assert.equal(EXPANDED_AZ_ENTRIES.length, 282, `Expected 282 expanded entries (incl. Part 4B), got ${EXPANDED_AZ_ENTRIES.length}`);
+  assert.equal(EXPANDED_AZ_ROUTE_META_LIST.length, EXPANDED_AZ_ENTRIES.length);
+  assert.equal(TOTAL_ENCYCLOPEDIA_COUNT, 458);
 
   const trSlugs = new Set<string>();
   const enSlugs = new Set<string>();
@@ -269,7 +279,27 @@ test('Psychiatry A–Z catalog preserves 176 canonical entries and >=225 unrevie
     assert.ok(entry.labelTr.trim().length > 0 && entry.labelEn.trim().length > 0, `Missing bilingual labels on ${entry.slug}`);
     assert.ok(entry.shortAnswerTr.trim().length > 20 && entry.shortAnswerEn.trim().length > 20, `Missing short answers on ${entry.slug}`);
     assert.ok(Array.isArray(entry.references) && entry.references.length > 0, `Missing references on ${entry.slug}`);
+    const hydrated = hydrateExpandedEntry(entry, 'tr');
+    assert.equal(hydrated.isExpandedDraft, true);
   }
+
+  // Dynamic isExpandedDraft check: reviewing an entry derives isExpandedDraft === false
+  const sampleReviewed = hydrateExpandedEntry({
+    ...EXPANDED_AZ_ENTRIES[0],
+    editorialReviewStatus: 'physician_reviewed'
+  }, 'tr');
+  assert.equal(sampleReviewed.isExpandedDraft, false);
+
+  // Verify Part 4B entries integrated cleanly
+  const part4bSampleSlugs = ['hiperrefleksivite-fenomeni', 'minimal-ve-anlatisal-benlik', 'uyurgezerlik-somnambulizm'];
+  for (const slug of part4bSampleSlugs) {
+    assert.ok(EXPANDED_AZ_ENTRIES.some((e) => e.slug === slug), `Expected Part 4B entry ${slug} in EXPANDED_AZ_ENTRIES`);
+  }
+
+  // Verify centralized Patient Guide registry (30 total: 15 indexable + 15 draft noindex)
+  assert.equal(PATIENT_GUIDE_REGISTRY.length, 30);
+  assert.equal(INDEXABLE_PATIENT_GUIDES.length, 15);
+  assert.equal(DRAFT_PATIENT_GUIDES.length, 15);
 
   const popularLaySlugs = [
     'zaman-korlugu-time-blindness',

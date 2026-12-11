@@ -83,9 +83,13 @@ import {
   INTERNAL_SEARCH_SYNONYM_MAP
 } from '../src/i18n/seoKeywordRegistry';
 import {
-  ACTIVE_PATIENT_CONDITION_PAIRS,
-  DRAFT_PATIENT_CONDITION_KEYS,
-  PSYCHODYNAMIC_TITLES
+  PATIENT_GUIDE_REGISTRY,
+  type PatientGuideRegistryItem
+} from '../src/data/publicationRegistry';
+import {
+  PSYCHODYNAMIC_TITLES,
+  resolveRouteFromPath,
+  isNoIndexRoute
 } from '../src/utils/seoConfig';
 import {
   normalizeSearchText,
@@ -569,7 +573,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   }
 
   // =========================================================================
-  // 3. SYMPTOMS & PSYCHIATRY A–Z (176 Canonical + 256 Expanded = 432 TR + 432 EN)
+  // 3. SYMPTOMS & PSYCHIATRY A–Z (176 Canonical + Expanded Catalog)
   // =========================================================================
   for (const sym of COMMON_SYMPTOMS_DATA) {
     const enSlug = getSymptomEnSlug(sym);
@@ -641,6 +645,9 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   }
 
   for (const exp of EXPANDED_AZ_ENTRIES) {
+    const isReviewed = exp.editorialReviewStatus === 'physician_reviewed';
+    const expIndexingStatus = isReviewed ? 'indexable' : 'noindex_reference';
+
     const recTr = buildRecord(
       {
         id: `az-exp-tr-${exp.slug}`,
@@ -648,8 +655,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         language: 'tr',
         audience: 'both',
         searchIntent: exp.clinicalStatus === 'research_concept' ? 'academic_research' : 'patient_education',
-        indexingStatus: 'in_app_section',
-        canonicalUrl: `${primaryDomain}/bireysel/belirtiler?term=${exp.slug}`,
+        indexingStatus: expIndexingStatus,
+        canonicalUrl: `${primaryDomain}/bireysel/belirtiler/${exp.slug}`,
         primaryKeyword: `${exp.medicalTermTr} nedir`,
         secondaryKeywords: [
           exp.labelTr,
@@ -675,8 +682,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         language: 'en',
         audience: 'both',
         searchIntent: exp.clinicalStatus === 'research_concept' ? 'academic_research' : 'patient_education',
-        indexingStatus: 'in_app_section',
-        canonicalUrl: `${primaryDomain}/en/everyone/symptoms?term=${exp.enSlug}`,
+        indexingStatus: expIndexingStatus,
+        canonicalUrl: `${primaryDomain}/en/everyone/symptoms/${exp.enSlug}`,
         primaryKeyword: `${exp.englishTerm} definition and clinical overview`,
         secondaryKeywords: [
           exp.labelEn,
@@ -695,13 +702,49 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     );
     entityKeywords.push(recEn);
 
-    if (exp.editorialReviewStatus === 'editorial_draft_unreviewed') {
+    searchIndexTr.push({
+      id: `az-exp-${exp.slug}`,
+      cat: 'concepts',
+      catLabel: isReviewed ? 'Psikiyatri A–Z' : 'Psikiyatri A–Z · Taslak',
+      title: exp.medicalTermTr,
+      sub: exp.shortAnswerTr.slice(0, 95),
+      ...(isReviewed ? {} : { badge: 'Taslak' }),
+      portal: 'patient',
+      targetId: `belirtiler/${exp.slug}`,
+      terms: buildCompactTerms([
+        exp.medicalTermTr,
+        exp.labelTr,
+        exp.englishTerm,
+        ...exp.laySynonymsTr,
+        ...exp.searchQueriesTr
+      ])
+    });
+
+    searchIndexEn.push({
+      id: `az-exp-${exp.enSlug}`,
+      cat: 'concepts',
+      catLabel: isReviewed ? 'Psychiatry A–Z' : 'Psychiatry A–Z · Draft',
+      title: exp.englishTerm,
+      sub: exp.shortAnswerEn.slice(0, 95),
+      ...(isReviewed ? {} : { badge: 'Draft' }),
+      portal: 'patient',
+      targetId: `symptoms/${exp.enSlug}`,
+      terms: buildCompactTerms([
+        exp.englishTerm,
+        exp.labelEn,
+        exp.medicalTermTr,
+        ...exp.laySynonymsEn,
+        ...exp.searchQueriesEn
+      ])
+    });
+
+    if (!isReviewed) {
       contentGaps.push({
         id: exp.slug,
         category: 'PSYCHIATRY_AZ',
         gapType: 'unreviewed_az_draft',
-        status: 'in_app_draft',
-        note: `Expanded A–Z entry "${exp.medicalTermTr} / ${exp.englishTerm}" is rendered via ?term= pending full physician review for standalone route promotion.`
+        status: 'excluded_noindex',
+        note: `Expanded A–Z entry "${exp.medicalTermTr} / ${exp.englishTerm}" has standalone URL /bireysel/belirtiler/${exp.slug} & /en/everyone/symptoms/${exp.enSlug} held as noindex, follow pending full physician review.`
       });
     }
   }
@@ -1932,295 +1975,99 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   );
 
   // =========================================================================
-  // 14. PATIENT & FAMILY EDUCATION (Active Condition Guides, 50 Facts, 12 Myths, Med FAQs)
+  // 14. PATIENT & FAMILY EDUCATION (Centralized Publication Registry, 50 Facts, 12 Myths, Med FAQs)
   // =========================================================================
-  for (const pair of ACTIVE_PATIENT_CONDITION_PAIRS) {
-    const enGuide = ENGLISH_DISORDER_GUIDES[pair.guideKey];
+  for (const guide of PATIENT_GUIDE_REGISTRY as PatientGuideRegistryItem[]) {
+    const enGuide = ENGLISH_DISORDER_GUIDES[guide.enGuideKey];
+    const isPublished = guide.isIndexable;
+    const status = isPublished ? 'indexable' : 'noindex_reference';
+
     entityKeywords.push(
       buildRecord(
         {
-          id: `patient-cond-tr-${pair.tr}`,
+          id: isPublished ? `patient-cond-tr-${guide.trSlug}` : `patient-draft-tr-${guide.trSlug}`,
           category: 'PATIENT_FAMILY_EDUCATION',
           language: 'tr',
           audience: 'public',
           searchIntent: 'patient_education',
-          indexingStatus: 'indexable',
-          canonicalUrl: `${primaryDomain}/bireysel/hastalik/${pair.tr}`,
-          primaryKeyword: `${pair.tr.replace(/-/g, ' ')} hasta ve aile rehberi`,
-          secondaryKeywords: [pair.tr.replace(/-/g, ' '), `${pair.tr.replace(/-/g, ' ')} belirtileri`, `${pair.tr.replace(/-/g, ' ')} tedavi ve aile desteği`],
-          synonyms: [enGuide?.name, pair.en],
-          relatedEntities: [pair.guideKey]
+          indexingStatus: status,
+          canonicalUrl: `${primaryDomain}/bireysel/hastalik/${guide.trSlug}`,
+          primaryKeyword: guide.trKeywords[0] || `${guide.trName} nedir`,
+          secondaryKeywords: [
+            guide.trName,
+            ...guide.trKeywords,
+            `${guide.trSlug.replace(/-/g, ' ')} belirtileri`,
+            `${guide.trSlug.replace(/-/g, ' ')} tedavi ve aile desteği`
+          ],
+          synonyms: [enGuide?.name, guide.enSlug, ...guide.enKeywords.slice(0, 2)],
+          relatedEntities: [guide.key]
         },
         stats
       ),
       buildRecord(
         {
-          id: `patient-cond-en-${pair.en}`,
+          id: isPublished ? `patient-cond-en-${guide.enSlug}` : `patient-draft-en-${guide.enSlug}`,
           category: 'PATIENT_FAMILY_EDUCATION',
           language: 'en',
           audience: 'public',
           searchIntent: 'patient_education',
-          indexingStatus: 'indexable',
-          canonicalUrl: `${primaryDomain}/en/everyone/condition/${pair.en}`,
-          primaryKeyword: `${enGuide?.name || pair.en} patient and family guide`,
+          indexingStatus: status,
+          canonicalUrl: `${primaryDomain}/en/everyone/condition/${guide.enSlug}`,
+          primaryKeyword: guide.enKeywords[0] || `${enGuide?.name || guide.enSlug} patient and family guide`,
           secondaryKeywords: [
-            enGuide?.name || pair.en,
-            `${enGuide?.name || pair.en} symptoms`,
-            `${enGuide?.name || pair.en} family support`,
+            enGuide?.name || guide.enSlug,
+            ...guide.enKeywords,
+            `${enGuide?.name || guide.enSlug} symptoms`,
+            `${enGuide?.name || guide.enSlug} family support`,
             ...(enGuide?.symptomsEmotions || []).slice(0, 3),
             ...(enGuide?.symptomsMind || []).slice(0, 2)
           ],
-          synonyms: [pair.tr.replace(/-/g, ' ')],
+          synonyms: [guide.trName, guide.trSlug.replace(/-/g, ' '), ...guide.trKeywords.slice(0, 2)],
           naturalLanguageQuestions: (enGuide?.faqs || []).map(f => f.q),
-          relatedEntities: [pair.guideKey]
+          relatedEntities: [guide.key]
         },
         stats
       )
     );
 
     searchIndexTr.push({
-      id: `cond-${pair.tr}`,
+      id: `cond-${guide.trSlug}`,
       cat: 'disorders',
-      catLabel: 'Hasta Rehberi',
-      title: `${pair.tr.replace(/-/g, ' ').toLocaleUpperCase('tr-TR')} Hasta & Aile Rehberi`,
-      sub: enGuide?.whatIs?.slice(0, 95) || 'Belirtiler, nedenler, tedavi ve aile desteği',
-      badge: 'Hasta Rehberi',
+      catLabel: isPublished ? 'Hasta Rehberi' : 'Hasta Rehberi · Taslak',
+      title: isPublished ? `${guide.trName} — Hasta & Aile Rehberi` : guide.trName,
+      sub: enGuide?.whatIs?.slice(0, 95) || enGuide?.warmIntro?.slice(0, 95) || 'Belirtiler, nedenler, tedavi ve aile desteği',
+      badge: isPublished ? 'Hasta Rehberi' : 'Taslak',
       portal: 'patient',
-      targetId: pair.tr,
-      terms: buildCompactTerms([pair.tr, pair.tr.replace(/-/g, ' '), pair.en, enGuide?.name, 'hasta rehberi aile destegi'])
+      targetId: guide.trSlug,
+      terms: buildCompactTerms([guide.trName, guide.trSlug, guide.enSlug, enGuide?.name, ...guide.trKeywords, 'hasta rehberi aile destegi'])
     });
     searchIndexEn.push({
-      id: `cond-${pair.en}`,
+      id: `cond-${guide.enSlug}`,
       cat: 'disorders',
-      catLabel: 'Patient Guide',
-      title: `${enGuide?.name || pair.en} Guide`,
-      sub: (enGuide?.whatIs || '').slice(0, 95),
-      badge: 'Guide',
+      catLabel: isPublished ? 'Patient Guide' : 'Patient Guide · Draft',
+      title: isPublished ? `${enGuide?.name || guide.enSlug} Guide` : enGuide?.name || guide.enSlug,
+      sub: (enGuide?.whatIs || enGuide?.warmIntro || '').slice(0, 95),
+      badge: isPublished ? 'Guide' : 'Draft',
       portal: 'patient',
-      targetId: pair.en,
+      targetId: guide.enSlug,
       terms: buildCompactTerms([
         enGuide?.name,
-        pair.en,
+        guide.enSlug,
+        guide.trName,
+        ...guide.enKeywords,
         ...(enGuide?.symptomsEmotions || []).slice(0, 3),
         ...(enGuide?.symptomsBody || []).slice(0, 2),
         'patient family support'
       ])
     });
-  }
 
-  // Track Populated Draft Patient Conditions (10 Part B + 5 Part C, marked noindex_reference until clinical sign-off)
-  const draftPatientGuidesMeta: Array<{
-    key: string;
-    trSlug: string;
-    enSlug: string;
-    trTitle: string;
-    enKey: keyof typeof ENGLISH_DISORDER_GUIDES;
-    seoTr: string[];
-    seoEn: string[];
-  }> = [
-    {
-      key: 'borderline',
-      trSlug: 'borderline',
-      enSlug: 'borderline',
-      trTitle: 'Borderline Kişilik Bozukluğu',
-      enKey: 'borderline',
-      seoTr: ['borderline nedir', 'borderline belirtileri', 'sınırda kişilik bozukluğu', 'bipolar borderline farkı', 'terk edilme korkusu'],
-      seoEn: ['borderline personality disorder', 'BPD symptoms', 'BPD vs bipolar', 'emotional dysregulation']
-    },
-    {
-      key: 'specific_phobia',
-      trSlug: 'ozgul-fobi',
-      enSlug: 'specific-phobia',
-      trTitle: 'Özgül Fobi',
-      enKey: 'specific_phobia',
-      seoTr: ['fobi nedir', 'özgül fobi', 'uçak korkusu', 'yükseklik korkusu', 'iğne korkusu', 'klostrofobi'],
-      seoEn: ['specific phobia', 'fear of flying', 'fear of heights', 'exposure therapy']
-    },
-    {
-      key: 'agoraphobia',
-      trSlug: 'agorafobi',
-      enSlug: 'agoraphobia',
-      trTitle: 'Agorafobi',
-      seoTr: ['agorafobi nedir', 'evden çıkma korkusu', 'kalabalık korkusu', 'agorafobi panik atak farkı'],
-      enKey: 'agoraphobia',
-      seoEn: ['agoraphobia symptoms', 'fear of leaving home', 'agoraphobia treatment']
-    },
-    {
-      key: 'postpartum',
-      trSlug: 'dogum-sonrasi',
-      enSlug: 'postpartum',
-      trTitle: 'Doğum Sonrası Depresyon',
-      enKey: 'postpartum',
-      seoTr: ['doğum sonrası depresyon', 'lohusa depresyonu', 'postpartum depresyon belirtileri', 'emzirme ve depresyon'],
-      seoEn: ['postpartum depression', 'postnatal depression', 'PPD symptoms', 'breastfeeding and depression']
-    },
-    {
-      key: 'pmdd',
-      trSlug: 'pmdb',
-      enSlug: 'pmdd',
-      trTitle: 'Premenstrüel Disforik Bozukluk (PMDB)',
-      enKey: 'pmdd',
-      seoTr: ['PMDD', 'PMDB', 'PMS', 'adet öncesi depresyon', 'adet öncesi sinirlilik', 'PMS PMDD farkı'],
-      seoEn: ['PMDD symptoms', 'PMS vs PMDD', 'premenstrual depression', 'PMDD treatment']
-    },
-    {
-      key: 'dissociative',
-      trSlug: 'dissosiyatif',
-      enSlug: 'dissociative',
-      trTitle: 'Dissosiyatif Bozukluklar',
-      enKey: 'dissociative',
-      seoTr: ['dissosiyasyon nedir', 'kendime yabancılaşıyorum', 'depersonalizasyon', 'derealizasyon', 'dissosiyatif amnezi'],
-      seoEn: ['dissociation symptoms', 'depersonalisation', 'derealisation', 'dissociative disorders']
-    },
-    {
-      key: 'bdd',
-      trSlug: 'beden-dismorfik',
-      enSlug: 'bdd',
-      trTitle: 'Beden Dismorfik Bozukluğu',
-      enKey: 'bdd',
-      seoTr: ['beden dismorfik bozukluğu', 'beden algısı bozukluğu', 'dismorfofobi', 'görünüş takıntısı'],
-      seoEn: ['body dysmorphic disorder', 'BDD symptoms', 'appearance obsession', 'dysmorphophobia']
-    },
-    {
-      key: 'trichotillomania',
-      trSlug: 'trikotillomani',
-      enSlug: 'trichotillomania',
-      trTitle: 'Trikotillomani (Saç Yolma Bozukluğu)',
-      enKey: 'trichotillomania',
-      seoTr: ['saç yolma hastalığı', 'trikotillomani nedir', 'kaş yolma', 'kirpik yolma'],
-      seoEn: ['trichotillomania', 'hair pulling disorder', 'eyebrow pulling', 'habit reversal training']
-    },
-    {
-      key: 'dementia',
-      trSlug: 'demans',
-      enSlug: 'dementia',
-      trTitle: 'Demans',
-      enKey: 'dementia',
-      seoTr: ['demans nedir', 'Alzheimer belirtileri', 'unutkanlık', 'demans Alzheimer farkı', 'erken demans'],
-      seoEn: ['dementia symptoms', 'Alzheimer’s disease', 'dementia vs Alzheimer’s', 'cognitive decline']
-    },
-    {
-      key: 'autism',
-      trSlug: 'otizm',
-      enSlug: 'autism',
-      trTitle: 'Otizm Spektrum Bozukluğu',
-      enKey: 'autism',
-      seoTr: ['otizm belirtileri', 'otizm nedir', 'yetişkin otizm', 'erken otizm belirtileri', 'otizm DEHB farkı'],
-      seoEn: ['autism symptoms', 'adult autism', 'autism in women', 'autism assessment', 'autism spectrum disorder']
-    },
-    {
-      key: 'childhood_adhd',
-      trSlug: 'cocuk-dehb',
-      enSlug: 'childhood-adhd',
-      trTitle: 'Çocuklarda DEHB',
-      enKey: 'childhood_adhd',
-      seoTr: ['çocuklarda DEHB', 'dikkat eksikliği belirtileri', 'hiperaktivite', 'çocuk DEHB tedavisi'],
-      seoEn: ['ADHD in children', 'childhood ADHD symptoms', 'hyperactivity', 'pediatric ADHD']
-    },
-    {
-      key: 'tourette_tic',
-      trSlug: 'tourette-tik',
-      enSlug: 'tourette-tic',
-      trTitle: 'Tourette Sendromu ve Tik Bozuklukları',
-      enKey: 'tourette_tic',
-      seoTr: ['Tourette sendromu', 'tik bozukluğu', 'çocuklarda tik', 'göz kırpma tiki', 'istemsiz hareketler'],
-      seoEn: ['Tourette syndrome', 'motor tics', 'vocal tics', 'tic disorders', 'CBIT']
-    },
-    {
-      key: 'excoriation',
-      trSlug: 'deri-yolma',
-      enSlug: 'excoriation',
-      trTitle: 'Deri Yolma Bozukluğu',
-      enKey: 'excoriation',
-      seoTr: ['deri yolma hastalığı', 'dermatillomani', 'ekskoriyasyon', 'sürekli cilt yolma'],
-      seoEn: ['skin picking disorder', 'dermatillomania', 'excoriation disorder']
-    },
-    {
-      key: 'binge_eating',
-      trSlug: 'tikinircasina-yeme',
-      enSlug: 'binge-eating',
-      trTitle: 'Tıkınırcasına Yeme Bozukluğu',
-      enKey: 'binge_eating',
-      seoTr: ['tıkınırcasına yeme', 'binge eating', 'yeme atakları', 'yeme kontrolü kaybı'],
-      seoEn: ['binge eating disorder', 'BED symptoms', 'loss of control eating', 'binge eating vs bulimia']
-    },
-    {
-      key: 'postpartum_psychosis',
-      trSlug: 'postpartum-psikoz',
-      enSlug: 'postpartum-psychosis',
-      trTitle: 'Postpartum Psikoz',
-      enKey: 'postpartum_psychosis',
-      seoTr: ['postpartum psikoz', 'lohusa psikozu', 'doğum sonrası psikoz', 'postpartum depresyon psikoz farkı'],
-      seoEn: ['postpartum psychosis', 'postnatal psychosis', 'postpartum mania', 'psychiatric emergency']
-    }
-  ];
-
-  for (const draft of draftPatientGuidesMeta) {
-    const enGuide = ENGLISH_DISORDER_GUIDES[draft.enKey];
-    entityKeywords.push(
-      buildRecord(
-        {
-          id: `patient-draft-tr-${draft.trSlug}`,
-          category: 'PATIENT_FAMILY_EDUCATION',
-          language: 'tr',
-          audience: 'public',
-          searchIntent: 'patient_education',
-          indexingStatus: 'noindex_reference',
-          canonicalUrl: `${primaryDomain}/bireysel/hastalik/${draft.trSlug}`,
-          primaryKeyword: draft.seoTr[0] || draft.trTitle,
-          secondaryKeywords: draft.seoTr,
-          synonyms: [draft.trTitle, enGuide?.name, ...draft.seoEn.slice(0, 2)],
-          relatedEntities: [draft.key]
-        },
-        stats
-      ),
-      buildRecord(
-        {
-          id: `patient-draft-en-${draft.enSlug}`,
-          category: 'PATIENT_FAMILY_EDUCATION',
-          language: 'en',
-          audience: 'public',
-          searchIntent: 'patient_education',
-          indexingStatus: 'noindex_reference',
-          canonicalUrl: `${primaryDomain}/en/everyone/condition/${draft.enSlug}`,
-          primaryKeyword: draft.seoEn[0] || enGuide?.name || draft.enSlug,
-          secondaryKeywords: draft.seoEn,
-          synonyms: [draft.trTitle, ...draft.seoTr.slice(0, 2)],
-          naturalLanguageQuestions: (enGuide?.faqs || []).map(f => f.q),
-          relatedEntities: [draft.key]
-        },
-        stats
-      )
-    );
-    searchIndexTr.push({
-      id: `cond-${draft.trSlug}`,
-      cat: 'disorders',
-      catLabel: 'Hasta Rehberi · Taslak',
-      title: draft.trTitle,
-      sub: enGuide?.warmIntro?.slice(0, 95) || 'Editöryal taslak hasta ve aile rehberi',
-      badge: 'Taslak',
-      portal: 'patient',
-      targetId: draft.trSlug,
-      terms: buildCompactTerms([draft.trTitle, ...draft.seoTr, enGuide?.name])
-    });
-    searchIndexEn.push({
-      id: `cond-${draft.enSlug}`,
-      cat: 'disorders',
-      catLabel: 'Patient Guide · Draft',
-      title: enGuide?.name || draft.enSlug,
-      sub: (enGuide?.warmIntro || '').slice(0, 95),
-      badge: 'Draft',
-      portal: 'patient',
-      targetId: draft.enSlug,
-      terms: buildCompactTerms([enGuide?.name, ...draft.seoEn, draft.trTitle])
-    });
-    if (DRAFT_PATIENT_CONDITION_KEYS.has(draft.key)) {
+    if (!isPublished) {
       contentGaps.push({
-        id: draft.key,
+        id: guide.key,
         category: 'PATIENT_FAMILY_EDUCATION',
         gapType: 'draft_condition_guide',
         status: 'excluded_noindex',
-        note: `Patient condition guide "${draft.key}" is populated as an editorial draft (noindex, follow) pending clinical review sign-off.`
+        note: `Patient condition guide "${guide.key}" (TR=${guide.contentStatusTr}, EN=${guide.contentStatusEn}, review=${guide.clinicalReviewStatus}) is held as noindex, follow.`
       });
     }
   }
@@ -2765,6 +2612,53 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     }
   }
 
+  // Audit every entity destination & cluster mapping against actual route resolution
+  const urlEntityCounts = new Map<string, number>();
+  for (const entity of entityKeywords) {
+    const rawPath = entity.canonicalUrl.replace(primaryDomain, '') || '/';
+    const cleanPath = rawPath.split('?')[0] || '/';
+    urlEntityCounts.set(cleanPath, (urlEntityCounts.get(cleanPath) || 0) + 1);
+  }
+
+  const destinationCounts = {
+    published_indexable: 0,
+    shared_canonical: 0,
+    internal_search_alias: Object.keys(INTERNAL_SEARCH_SYNONYM_MAP).length,
+    unreviewed_draft_noindex: 0,
+    missing_or_invalid_destination: 0
+  };
+  const missingDestinations: Array<{ id: string; url: string; reason: string }> = [];
+
+  for (const entity of entityKeywords) {
+    const rawPath = entity.canonicalUrl.replace(primaryDomain, '') || '/';
+    const hasQuery = rawPath.includes('?');
+    const cleanPath = rawPath.split('?')[0] || '/';
+    const resolved = resolveRouteFromPath(cleanPath);
+
+    if (!resolved || resolved.isNotFound) {
+      destinationCounts.missing_or_invalid_destination += 1;
+      missingDestinations.push({
+        id: entity.id,
+        url: entity.canonicalUrl,
+        reason: 'Route resolved to 404 / isNotFound'
+      });
+      continue;
+    }
+
+    const routeNoIndex = isNoIndexRoute(resolved);
+    if (entity.indexingStatus === 'noindex_reference' || routeNoIndex) {
+      destinationCounts.unreviewed_draft_noindex += 1;
+      continue;
+    }
+
+    const sharedUsageCount = urlEntityCounts.get(cleanPath) || 1;
+    if (hasQuery || sharedUsageCount > 1) {
+      destinationCounts.shared_canonical += 1;
+    } else {
+      destinationCounts.published_indexable += 1;
+    }
+  }
+
   // Compute aggregated metrics per category & language
   const coverageByCategory = ALL_CATEGORIES.map(cat => ({
     category: cat,
@@ -2772,6 +2666,11 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     entitiesEn: stats.entityCountsByCategory[cat].en,
     uniqueQueries: stats.categoryUniqueQueries[cat].size
   }));
+
+  const destinationAudit = {
+    counts: destinationCounts,
+    missingDestinations
+  };
 
   const summary = {
     categoriesCovered: coverageByCategory.filter(c => c.entitiesTr + c.entitiesEn > 0).length,
@@ -2791,7 +2690,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     coverageByCategory,
     contentGapsCount: contentGaps.length,
     supplementalSearchIndexEntriesTr: searchIndexTr.length,
-    supplementalSearchIndexEntriesEn: searchIndexEn.length
+    supplementalSearchIndexEntriesEn: searchIndexEn.length,
+    destinationAudit: destinationCounts
   };
 
   const registryPayload = {
@@ -2806,6 +2706,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       note: 'Zero search volumes, keyword difficulties, unverified brand aliases, or ranking estimates are fabricated in this registry.'
     },
     summary,
+    destinationAudit,
     coreStrategicClusters: CORE_SEO_KEYWORD_CLUSTERS.map(c => ({
       ...c,
       canonicalUrl: `${primaryDomain}${c.canonicalPath === '/' ? '/' : c.canonicalPath}`

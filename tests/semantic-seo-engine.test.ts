@@ -33,6 +33,20 @@ test('Universal Semantic SEO Engine covers all 15 categories bilingually with de
   assert.ok(registryPayload.contentGaps.some(g => g.gapType === 'disabled_licensed_scale'));
   assert.ok(registryPayload.contentGaps.some(g => g.gapType === 'unreviewed_az_draft'));
 
+  // Destination & publication audit checks
+  assert.equal(registryPayload.destinationAudit.counts.missing_or_invalid_destination, 0, 'All semantic entity keyword URLs must resolve to valid routes');
+  assert.ok(registryPayload.destinationAudit.counts.published_indexable > 0);
+  assert.ok(registryPayload.destinationAudit.counts.shared_canonical > 0);
+  assert.ok(registryPayload.destinationAudit.counts.internal_search_alias > 0);
+  assert.ok(registryPayload.destinationAudit.counts.unreviewed_draft_noindex > 0);
+
+  const expandedKeywordRecords = registryPayload.entityKeywords.filter(e => e.id.startsWith('az-exp-'));
+  assert.equal(expandedKeywordRecords.length, 564, 'Expected 282 TR + 282 EN expanded A-Z keyword records');
+  for (const expRec of expandedKeywordRecords) {
+    assert.equal(expRec.canonicalUrl.includes('?term='), false, `Legacy ?term= URL leaked in ${expRec.id}`);
+    assert.equal(expRec.indexingStatus, 'noindex_reference', `Expected unreviewed draft to stay noindex_reference: ${expRec.id}`);
+  }
+
   // Search indexes should stay lightweight and populated
   assert.ok(searchIndexTr.length > 50);
   assert.ok(searchIndexEn.length > 50);
@@ -69,4 +83,15 @@ test('Generated public/search-index-tr.json and search-index-en.json avoid HTML 
   const kwMatch = indexHtml.match(/<meta[^>]+name=["']keywords["'][^>]+content=["']([^"']*)["']/i);
   assert.ok(!kwMatch || kwMatch[1].length < 350, 'index.html meta keywords must remain compact and free of keyword dumps');
   assert.equal(indexHtml.includes('28464') || indexHtml.includes('CLINICAL_DISORDER'), false, 'index.html must not dump generated SEO registry entries');
+
+  const auditPath = path.resolve(ROOT, 'CONTENT_INDEXABILITY_REPORT.json');
+  if (fs.existsSync(auditPath)) {
+    const audit = JSON.parse(fs.readFileSync(auditPath, 'utf-8'));
+    assert.ok(audit.indexabilityBoundary?.repositoryBuildIndexability);
+    assert.ok(audit.indexabilityBoundary?.actualGoogleSearchIndexing?.includes('NOT VERIFIED'));
+    assert.equal(audit.keywordAuditSummary?.missingDestinations?.length ?? 0, 0);
+    assert.equal(audit.afterCounts?.azExpandedStandaloneTotal, 282);
+    assert.equal(audit.afterCounts?.azCatalogTotal, 458);
+    assert.ok(Array.isArray(audit.items) && audit.items.length > 1000);
+  }
 });

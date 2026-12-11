@@ -2,6 +2,11 @@
 import { AppLanguage } from '../types';
 import { COMMON_SYMPTOMS_DATA, CommonSymptomTerm, PsychiatryAZCategory } from '../data/commonSymptomsData';
 import { ENGLISH_AZ_CATEGORIES, ENGLISH_ENTRY_TYPE_LABELS } from './enContentMap';
+import { PATIENT_GUIDE_REGISTRY } from '../data/publicationRegistry';
+import {
+  ExpandedAZRouteMeta,
+  findExpandedRouteMetaByAnySlug
+} from '../data/psychiatryAZ/expandedAZRouteIndex';
 
 /**
  * High-intent curated English SEO slugs for flagship psychiatry search terms.
@@ -71,122 +76,42 @@ export function findSymptomByAnySlug(rawSlug: string | undefined): CommonSymptom
   return SYMPTOM_BY_ANY_SLUG.get(clean);
 }
 
+export type ResolvedAZRouteEntry =
+  | { kind: 'canonical'; term: CommonSymptomTerm }
+  | { kind: 'expanded'; meta: ExpandedAZRouteMeta };
+
+export function findAnyAZEntryBySlug(rawSlug: string | undefined): ResolvedAZRouteEntry | undefined {
+  const canonical = findSymptomByAnySlug(rawSlug);
+  if (canonical) return { kind: 'canonical', term: canonical };
+  const expanded = findExpandedRouteMetaByAnySlug(rawSlug);
+  if (expanded) return { kind: 'expanded', meta: expanded };
+  return undefined;
+}
+
 /**
- * Bidirectional slug normalization for Patient/Everyone disorder routes:
+ * Bidirectional slug normalization for Patient/Everyone disorder routes,
+ * derived directly from centralized PATIENT_GUIDE_REGISTRY.
  * e.g. /bireysel/hastalik/depresyon <-> /en/everyone/condition/depression
  */
-export const PATIENT_CONDITION_TR_TO_EN: Record<string, string> = {
-  depresyon: 'depression',
-  depression: 'depression',
-  anksiyete: 'anxiety',
-  anxiety: 'anxiety',
-  yab: 'anxiety',
-  'panik-atak': 'panic',
-  panik: 'panic',
-  panic: 'panic',
-  bipolar: 'bipolar',
-  okb: 'ocd',
-  ocd: 'ocd',
-  dehb: 'adhd',
-  adhd: 'adhd',
-  tssb: 'ptsd',
-  travma: 'ptsd',
-  ptsd: 'ptsd',
-  'sosyal-kaygi': 'social-anxiety',
-  sosyal_fobi: 'social-anxiety',
-  social_anxiety: 'social-anxiety',
-  'social-anxiety': 'social-anxiety',
-  uykusuzluk: 'insomnia',
-  insomnia: 'insomnia',
-  bedensellestirme: 'somatization',
-  somatization: 'somatization',
-  sizofreni: 'schizophrenia',
-  schizophrenia: 'schizophrenia',
-  'yeme-bozuklugu': 'eating-disorders',
-  eating_disorders: 'eating-disorders',
-  'eating-disorders': 'eating-disorders',
-  tukenmislik: 'burnout',
-  burnout: 'burnout',
-  bagimlilik: 'addiction',
-  addiction: 'addiction',
-  yas: 'grief',
-  grief: 'grief',
-  borderline: 'borderline',
-  'sinir-kisilik': 'borderline',
-  'ozgul-fobi': 'specific-phobia',
-  specific_phobia: 'specific-phobia',
-  'specific-phobia': 'specific-phobia',
-  agorafobi: 'agoraphobia',
-  agoraphobia: 'agoraphobia',
-  'dogum-sonrasi': 'postpartum',
-  postpartum: 'postpartum',
-  pmdb: 'pmdd',
-  pmdd: 'pmdd',
-  dissosiyatif: 'dissociative',
-  dissociative: 'dissociative',
-  'beden-dismorfik': 'bdd',
-  bdd: 'bdd',
-  trikotillomani: 'trichotillomania',
-  trichotillomania: 'trichotillomania',
-  demans: 'dementia',
-  dementia: 'dementia',
-  otizm: 'autism',
-  autism: 'autism',
-  'cocuk-dehb': 'childhood-adhd',
-  'childhood-adhd': 'childhood-adhd',
-  childhood_adhd: 'childhood-adhd',
-  'tourette-tik': 'tourette-tic',
-  'tourette-tic': 'tourette-tic',
-  tourette_tic: 'tourette-tic',
-  'deri-yolma': 'excoriation',
-  excoriation: 'excoriation',
-  'tikinircasina-yeme': 'binge-eating',
-  'binge-eating': 'binge-eating',
-  binge_eating: 'binge-eating',
-  'postpartum-psikoz': 'postpartum-psychosis',
-  'postpartum-psychosis': 'postpartum-psychosis',
-  postpartum_psychosis: 'postpartum-psychosis'
-};
+export const PATIENT_CONDITION_TR_TO_EN: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const guide of PATIENT_GUIDE_REGISTRY) {
+    for (const alias of guide.aliases) {
+      map[alias] = guide.enSlug;
+    }
+  }
+  return map;
+})();
 
-export const PATIENT_CONDITION_EN_TO_TR: Record<string, string> = {
-  depression: 'depresyon',
-  anxiety: 'anksiyete',
-  panic: 'panik-atak',
-  bipolar: 'bipolar',
-  ocd: 'okb',
-  adhd: 'dehb',
-  ptsd: 'tssb',
-  'social-anxiety': 'sosyal-kaygi',
-  social_anxiety: 'sosyal-kaygi',
-  insomnia: 'uykusuzluk',
-  somatization: 'bedensellestirme',
-  schizophrenia: 'sizofreni',
-  'eating-disorders': 'yeme-bozuklugu',
-  eating_disorders: 'yeme-bozuklugu',
-  burnout: 'tukenmislik',
-  addiction: 'bagimlilik',
-  grief: 'yas',
-  borderline: 'borderline',
-  'specific-phobia': 'ozgul-fobi',
-  specific_phobia: 'ozgul-fobi',
-  agoraphobia: 'agorafobi',
-  postpartum: 'dogum-sonrasi',
-  pmdd: 'pmdb',
-  dissociative: 'dissosiyatif',
-  bdd: 'beden-dismorfik',
-  trichotillomania: 'trikotillomani',
-  dementia: 'demans',
-  autism: 'otizm',
-  'childhood-adhd': 'cocuk-dehb',
-  childhood_adhd: 'cocuk-dehb',
-  'tourette-tic': 'tourette-tik',
-  tourette_tic: 'tourette-tik',
-  excoriation: 'deri-yolma',
-  'binge-eating': 'tikinircasina-yeme',
-  binge_eating: 'tikinircasina-yeme',
-  'postpartum-psychosis': 'postpartum-psikoz',
-  postpartum_psychosis: 'postpartum-psikoz'
-};
+export const PATIENT_CONDITION_EN_TO_TR: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const guide of PATIENT_GUIDE_REGISTRY) {
+    for (const alias of guide.aliases) {
+      map[alias] = guide.trSlug;
+    }
+  }
+  return map;
+})();
 
 export function getLocalizedPatientConditionSlug(rawTarget: string, lang: AppLanguage): string {
   const key = rawTarget.toLowerCase();
