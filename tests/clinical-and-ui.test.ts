@@ -35,6 +35,13 @@ import { PSYCHOLOGY_EXPANDED_CONCEPTS } from '../src/data/psychodynamicsExpanded
 import { NEUROSCIENCE_CONCEPTS_DATA } from '../src/data/neuroscienceEducationData';
 import { RESEARCH_METHODOLOGY_DATA } from '../src/data/researchMethodologyData';
 import { CLINICAL_COMPARISONS_DATA } from '../src/data/clinicalComparisonsData';
+import {
+  OrbitalGeometryOrnament,
+  NeuralNetworkOrnament,
+  MolecularGeometryOrnament,
+  ScientificWaveOrnament,
+  CoordinateGridOrnament
+} from '../src/components/MedicalThemeDecorations';
 
 const ROOT = process.cwd();
 
@@ -346,5 +353,54 @@ test('Psychodynamics, psychology, neuroscience, research methodology, and differ
   checkUniqueIds(RESEARCH_METHODOLOGY_DATA, 'RESEARCH_METHODOLOGY_DATA');
   checkUniqueIds(CLINICAL_COMPARISONS_DATA, 'CLINICAL_COMPARISONS_DATA');
 });
+
+test('Scientific ornaments render accessible decorative SVGs and editorial A-Z indexes preserve locale ordering', () => {
+  const ornaments = [
+    OrbitalGeometryOrnament,
+    NeuralNetworkOrnament,
+    MolecularGeometryOrnament,
+    ScientificWaveOrnament,
+    CoordinateGridOrnament
+  ];
+  for (const Ornament of ornaments) {
+    const html = ReactDOMServer.renderToStaticMarkup(React.createElement(Ornament));
+    assert.ok(html.startsWith('<svg'), 'Ornament must render <svg>');
+    assert.ok(html.includes('aria-hidden="true"'), 'Ornament must be aria-hidden');
+    assert.ok(html.includes('pointer-events-none'), 'Ornament must disable pointer events');
+  }
+
+  for (const file of [
+    'src/components/PatientGuideView.tsx',
+    'src/components/DisordersView.tsx',
+    'src/components/MedicationsView.tsx'
+  ]) {
+    const src = fs.readFileSync(path.resolve(ROOT, file), 'utf-8');
+    assert.ok(src.includes('text-[#AAB7C4]'), `${file} must use muted titanium #AAB7C4 letter headings`);
+    assert.ok(src.includes('divide-[#D5DEE7]'), `${file} must use thin #D5DEE7 horizontal separators`);
+    assert.ok(src.includes('localeCompare'), `${file} must preserve TR/EN localeCompare alphabetical sorting`);
+  }
+
+  const medsSrc = fs.readFileSync(path.resolve(ROOT, 'src/components/MedicationsView.tsx'), 'utf-8');
+  assert.ok(medsSrc.includes("medViewMode === 'browser'") && medsSrc.includes("medViewMode === 'index'"));
+
+  const patientSrc = fs.readFileSync(path.resolve(ROOT, 'src/components/PatientGuideView.tsx'), 'utf-8');
+  assert.ok(patientSrc.includes('cleanAZSortKey'), 'PatientGuideView must strip leading quotes and numbers from A-Z sort keys');
+
+  const stripNonAlpha = (raw: string, isEn: boolean) => {
+    const trimmed = raw.trim();
+    const cleanEn = isEn ? trimmed.replace(/^what is (an? )?/i, '').trim() : trimmed;
+    return cleanEn.replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, '').trim();
+  };
+  const trFirstLetters = [
+    ...COMMON_SYMPTOMS_DATA.map((s) => stripNonAlpha(s.label, false).charAt(0).toLocaleUpperCase('tr-TR')),
+    ...EXPANDED_AZ_ENTRIES.map((e) => stripNonAlpha(e.labelTr, false).charAt(0).toLocaleUpperCase('tr-TR'))
+  ];
+  const uniqueTrLetters = Array.from(new Set(trFirstLetters)).sort((a, b) => a.localeCompare(b, 'tr-TR'));
+  assert.equal(uniqueTrLetters[0], 'A', 'A-Z encyclopedia index must start at A');
+  for (const ltr of uniqueTrLetters) {
+    assert.match(ltr, /^[A-ZÇĞİÖŞÜ]$/, `Unexpected non-letter A-Z heading: ${ltr}`);
+  }
+});
+
 
 

@@ -25,6 +25,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { NavSection, UserPortalMode } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { normalizeSearchText } from '../utils/searchNormalization';
+import { OrbitalGeometryOrnament } from './MedicalThemeDecorations';
 
 const ResearchMethodologyPanel = React.lazy(() =>
   import('./ResearchMethodologyPanel').then((m) => ({ default: m.ResearchMethodologyPanel }))
@@ -201,8 +202,9 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
       </nav>
 
       {/* Hero Header */}
-      <section className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+      <section className="relative overflow-hidden bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-5">
+        <OrbitalGeometryOrnament className="absolute -right-8 -top-8 w-52 h-52 text-[#1B2A41]/[0.07]" />
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
           <div className="space-y-2.5 max-w-3xl">
             <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.11em] text-[#1B2A41]">
               <FlaskConical className="w-4 h-4" />
@@ -532,8 +534,8 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
             </div>
 
             {/* Design & Sample Metadata */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-4 space-y-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-[#E9EEF3]">
+              <div className="space-y-1 pl-3.5 border-l-2 border-[#D5DEE7]">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-[#566A77]">
                   {isEn ? 'Study Design' : 'Çalışma Tasarımı'}
                 </div>
@@ -541,7 +543,7 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
                   {lang === 'en' ? activeStudy.studyDesign.en : activeStudy.studyDesign.tr}
                 </p>
               </div>
-              <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-4 space-y-1">
+              <div className="space-y-1 pl-3.5 border-l-2 border-[#D5DEE7]">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-[#566A77]">
                   {isEn ? 'Sample / Cohort' : 'Örneklem / Popülasyon'}
                 </div>
@@ -552,7 +554,7 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
             </div>
 
             {/* Primary Outcomes */}
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 pt-4 border-t border-[#E9EEF3]">
               <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#1B2A41] flex items-center gap-1.5">
                 <FileCheck2 className="w-4 h-4" />
                 <span>{isEn ? 'Primary Quantitative Outcomes' : 'Birincil Sonuçlar ve Etki Büyüklüğü'}</span>
@@ -563,8 +565,8 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
             </div>
 
             {/* Limitations & Conflict of Interest */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-[#fdf8ee] border border-[#e7d8b5] rounded-xl p-4 space-y-1.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-[#E9EEF3]">
+              <div className="pl-3.5 border-l-2 border-[#C89D54] space-y-1.5">
                 <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#6d4b0f] flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>{isEn ? 'Methodological Limitations' : 'Metodolojik Sınırlılıklar'}</span>
@@ -574,7 +576,7 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-4 space-y-1.5">
+              <div className="pl-3.5 border-l-2 border-[#D5DEE7] space-y-1.5">
                 <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#1B2A41] flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5" />
                   <span>{isEn ? 'Funding & Conflict of Interest' : 'Finansman & Çıkar Çatışması'}</span>
@@ -586,7 +588,7 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
             </div>
 
             {/* Regulatory Status & Clinical Implications */}
-            <div className="space-y-4 pt-2 border-t border-[#E9EEF3]">
+            <div className="space-y-4 pt-4 border-t border-[#E9EEF3]">
               <div className="space-y-1">
                 <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#1B2A41] flex items-center gap-1.5">
                   <Landmark className="w-4 h-4" />
@@ -597,7 +599,7 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#E9EEF3]/60 border border-[#D5DEE7] rounded-xl p-4 space-y-1.5">
+              <div className="pl-3.5 border-l-2 border-[#1B2A41]/40 space-y-1.5 pt-1">
                 <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0F1C2E] flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4" />
                   <span>{isEn ? 'Clinical Practice Takeaway' : 'Klinik Pratik Çıkarımı'}</span>
@@ -607,7 +609,7 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
                 </p>
               </div>
 
-              <div className="text-xs font-mono text-[#4E616E] bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg p-3 leading-relaxed">
+              <div className="text-xs font-mono text-[#4E616E] pt-3 border-t border-[#E9EEF3] leading-relaxed">
                 <strong className="text-[#0F1C2E]">{isEn ? 'Full Citation:' : 'Tam Kaynak:'}</strong>{' '}
                 {activeStudy.citation}
               </div>

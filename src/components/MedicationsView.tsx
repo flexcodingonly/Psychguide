@@ -12,13 +12,16 @@ import {
   BookmarkCheck,
   Copy,
   Check,
-  AlertTriangle
+  AlertTriangle,
+  Layers,
+  List,
+  ArrowRight
 } from 'lucide-react';
 import { MEDICATIONS_DATA } from '../data/medicationsData';
 import { Medication, MedicationClinicalStatus } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { normalizeSearchText } from '../utils/searchNormalization';
-import { GeometricDiamondCornerOrnament, MedicalDiamondCluster } from './MedicalThemeDecorations';
+import { MolecularGeometryOrnament, MedicalDiamondCluster } from './MedicalThemeDecorations';
 import { MedicationClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContentMap';
@@ -81,6 +84,8 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
   const [activeMedId, setActiveMedId] = useState<string>(
     selectedMedicationId || MEDICATIONS_DATA[0]?.id || ''
   );
+  const [medViewMode, setMedViewMode] = useState<'browser' | 'index'>('browser');
+  const [selectedLetter, setSelectedLetter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedClass, setSelectedClass] = useState<string>('Tümü');
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -122,6 +127,44 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
       return matchesClass && matchesSearch;
     });
   }, [searchQuery, selectedClass]);
+
+  const getAlphaKey = (raw: string) =>
+    raw.trim().replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, '').trim();
+
+  const availableMedLetters = useMemo(() => {
+    const locale = isEn ? 'en-US' : 'tr-TR';
+    const letters = new Set<string>();
+    filteredMeds.forEach((med) => {
+      const displayName = isEn ? (ENGLISH_GENERIC_MED_NAMES[med.id] || med.genericName) : med.genericName;
+      const first = getAlphaKey(displayName).charAt(0).toLocaleUpperCase(locale);
+      if (/^[A-ZÇĞİÖŞÜ]$/.test(first)) letters.add(first);
+    });
+    return ['ALL', ...Array.from(letters).sort((a, b) => a.localeCompare(b, locale))];
+  }, [filteredMeds, isEn]);
+
+  const groupedMedsByLetter = useMemo(() => {
+    const locale = isEn ? 'en-US' : 'tr-TR';
+    const sorted = [...filteredMeds]
+      .filter((med) => {
+        if (selectedLetter === 'ALL') return true;
+        const displayName = isEn ? (ENGLISH_GENERIC_MED_NAMES[med.id] || med.genericName) : med.genericName;
+        return getAlphaKey(displayName).charAt(0).toLocaleUpperCase(locale) === selectedLetter;
+      })
+      .sort((a, b) => {
+        const nameA = getAlphaKey(isEn ? (ENGLISH_GENERIC_MED_NAMES[a.id] || a.genericName) : a.genericName);
+        const nameB = getAlphaKey(isEn ? (ENGLISH_GENERIC_MED_NAMES[b.id] || b.genericName) : b.genericName);
+        return nameA.localeCompare(nameB, locale);
+      });
+    const map = new Map<string, Medication[]>();
+    sorted.forEach((med) => {
+      const displayName = isEn ? (ENGLISH_GENERIC_MED_NAMES[med.id] || med.genericName) : med.genericName;
+      const letter = getAlphaKey(displayName).charAt(0).toLocaleUpperCase(locale);
+      if (!/^[A-ZÇĞİÖŞÜ]$/.test(letter)) return;
+      if (!map.has(letter)) map.set(letter, []);
+      map.get(letter)!.push(med);
+    });
+    return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], locale));
+  }, [filteredMeds, selectedLetter, isEn]);
 
   const activeMed = useMemo(() => {
     const found =
@@ -189,42 +232,181 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* Filter and Search Bar */}
-      <div className="bg-[#F7F8F6] p-4 rounded-2xl border border-[#D5DEE7] flex flex-col md:flex-row gap-3 items-center justify-between">
-        <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-[#566A77] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={
-              isEn
-                ? 'Generic or brand name (e.g. Sertraline, Clozapine)...'
-                : 'Jenerik veya ticari isim (örn: Lustral, Leponex)...'
-            }
-            className="w-full pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-white border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-lg focus:outline-none focus:border-[#1B2A41]"
-          />
+      {/* Filter, Search and View Switcher Bar */}
+      <div className="bg-[#F7F8F6] p-4 rounded-2xl border border-[#D5DEE7] space-y-3">
+        <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+          <div className="relative w-full lg:w-80">
+            <Search className="w-4 h-4 text-[#566A77] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                isEn
+                  ? 'Generic or brand name (e.g. Sertraline, Clozapine)...'
+                  : 'Jenerik veya ticari isim (örn: Lustral, Leponex)...'
+              }
+              className="w-full pl-10 pr-3.5 py-2 text-xs sm:text-sm bg-white border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-lg focus:outline-none focus:border-[#1B2A41]"
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            {/* Drug Class Pills */}
+            <div className="flex items-center gap-1.5 overflow-x-auto max-w-full scrollbar-none pb-1 lg:pb-0">
+              {drugClasses.map((cls) => (
+                <button
+                  key={cls}
+                  onClick={() => setSelectedClass(cls)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer border ${
+                    selectedClass === cls
+                      ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
+                      : 'bg-white text-[#3B4E5C] border-[#D5DEE7] hover:text-[#1B2A41] hover:bg-[#E9EEF3]'
+                  }`}
+                >
+                  {getDrugClassLabel(cls)}
+                </button>
+              ))}
+            </div>
+
+            {/* Optional Browser / A-Z Index Toggle */}
+            <div className="inline-flex p-1 bg-white rounded-lg border border-[#D5DEE7] shrink-0">
+              <button
+                type="button"
+                onClick={() => setMedViewMode('browser')}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer select-none ${
+                  medViewMode === 'browser'
+                    ? 'bg-[#1B2A41] text-white'
+                    : 'text-[#4E616E] hover:text-[#1B2A41]'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Browser' : 'Tarayıcı'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMedViewMode('index')}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer select-none ${
+                  medViewMode === 'index'
+                    ? 'bg-[#1B2A41] text-white'
+                    : 'text-[#4E616E] hover:text-[#1B2A41]'
+                }`}
+              >
+                <List className="w-3.5 h-3.5" />
+                <span>{isEn ? 'A–Z Index' : 'A–Z İndeks'}</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Drug Class Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none pb-1 md:pb-0">
-          {drugClasses.map((cls) => (
-            <button
-              key={cls}
-              onClick={() => setSelectedClass(cls)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer border ${
-                selectedClass === cls
-                  ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
-                  : 'bg-white text-[#3B4E5C] border-[#D5DEE7] hover:text-[#1B2A41] hover:bg-[#E9EEF3]'
-              }`}
-            >
-              {getDrugClassLabel(cls)}
-            </button>
-          ))}
-        </div>
+        {medViewMode === 'index' && (
+          <div className="pt-2.5 border-t border-[#D5DEE7]/75 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            <span className="text-[11px] font-mono font-semibold tracking-[0.06em] text-[#566A77] uppercase mr-1 shrink-0">
+              A–Z
+            </span>
+            {availableMedLetters.map((letter) => (
+              <button
+                key={letter}
+                type="button"
+                onClick={() => setSelectedLetter(letter)}
+                className={`min-w-[28px] h-7 px-2 text-xs font-mono tabular-nums font-semibold rounded-md transition-colors cursor-pointer select-none shrink-0 ${
+                  selectedLetter === letter
+                    ? 'bg-[#1B2A41] text-white'
+                    : 'bg-white hover:bg-[#E9EEF3] text-[#3B4E5C] border border-[#D5DEE7]/85'
+                }`}
+              >
+                {letter === 'ALL' ? (isEn ? 'ALL' : 'TÜMÜ') : letter}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
+      {/* Optional Alphabetical Scientific Editorial Index */}
+      {medViewMode === 'index' && (
+        groupedMedsByLetter.length === 0 ? (
+          <div className="p-8 text-center text-[#566A77] bg-white border border-[#D5DEE7] text-sm rounded-2xl">
+            {isEn ? 'No psychotropic medications matched your search.' : 'Aramanızla eşleşen psikotrop ilaç bulunamadı.'}
+          </div>
+        ) : (
+          <div className="bg-white border border-[#D5DEE7]/90 rounded-2xl px-5 sm:px-8 divide-y divide-[#D5DEE7]">
+            {groupedMedsByLetter.map(([letter, meds]) => (
+              <section
+                key={letter}
+                className="py-6 sm:py-7 flex flex-col md:flex-row md:items-start gap-3 md:gap-8"
+              >
+                <div className="md:w-24 shrink-0 flex md:flex-col items-baseline md:items-start justify-between md:justify-start gap-2 md:sticky md:top-24">
+                  <span
+                    className="font-serif font-normal text-[48px] sm:text-[56px] md:text-[72px] leading-none tracking-tight text-[#AAB7C4] select-none"
+                    aria-label={letter}
+                  >
+                    {letter}
+                  </span>
+                  <span className="text-[11px] font-mono tabular-nums text-[#566A77] uppercase tracking-wider">
+                    {meds.length} {isEn ? 'Monographs' : 'Monograf'}
+                  </span>
+                </div>
+
+                <div className="flex-1 min-w-0 divide-y divide-[#D5DEE7]">
+                  {meds.map((med) => {
+                    const isSelected = activeMed.id === med.id;
+                    const statusMeta = getClinicalStatusMeta(med.clinicalStatus, isEn);
+                    return (
+                      <button
+                        key={med.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveMedId(med.id);
+                          setMedViewMode('browser');
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="w-full py-3.5 first:pt-0 last:pb-0 text-left flex items-center justify-between gap-4 group cursor-pointer"
+                      >
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex flex-wrap items-center gap-2 min-w-0">
+                            <MedicationClinicalGlyph drugClass={med.drugClass} size="xs" />
+                            <span
+                              className={`font-serif font-semibold text-base group-hover:text-[#1B2A41] transition-colors ${
+                                isSelected ? 'text-[#1B2A41] underline decoration-[#AAB7C4] underline-offset-4' : 'text-[#0F1C2E]'
+                              }`}
+                            >
+                              {getMedName(med)}
+                            </span>
+                            {statusMeta && med.clinicalStatus !== 'standard_approved' && (
+                              <span className={`text-[10px] px-1.5 py-0.5 rounded border font-mono font-semibold ${statusMeta.badgeClass}`}>
+                                {statusMeta.symbol} {statusMeta.shortLabel}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#4E616E]">
+                            <span>{getDrugClassLabel(med.drugClass)}</span>
+                            {med.brandNamesTR.length > 0 && (
+                              <span className="font-mono text-[11px] text-[#566A77]">
+                                {med.brandNamesTR.slice(0, 3).join(' · ')}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="hidden sm:inline text-[11px] font-mono tabular-nums text-[#566A77]">
+                            {med.isDraft
+                              ? (isEn ? 'Editorial review' : 'Düzenleniyor')
+                              : `${med.targetDose.split(' ')[0]} mg`}
+                          </span>
+                          <ArrowRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] group-hover:translate-x-0.5 transition-all" />
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        )
+      )}
+
       {/* Master-Detail Layout */}
+      {medViewMode === 'browser' && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left List */}
         <div className="lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1">
@@ -310,7 +492,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
         <div className="lg:col-span-8 bg-white rounded-2xl border border-[#D5DEE7] overflow-hidden text-[#0F1C2E]">
           {/* Header */}
           <div className="relative overflow-hidden p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
-            <GeometricDiamondCornerOrnament className="absolute -right-2 -top-2 w-20 h-20 text-[#1B2A41]/[0.07]" />
+            <MolecularGeometryOrnament className="absolute -right-4 -top-4 w-44 h-36 text-[#1B2A41]/[0.07]" />
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#1B2A41] font-mono inline-flex items-center gap-1.5">
@@ -674,6 +856,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
           )}
         </div>
       </div>
+      )}
     </div>
   );
 };

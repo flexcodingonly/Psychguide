@@ -19,7 +19,7 @@ import { DISORDERS_DATA } from '../data/disordersData';
 import { Disorder } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { normalizeSearchText } from '../utils/searchNormalization';
-import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
+import { CoordinateGridOrnament } from './MedicalThemeDecorations';
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
@@ -97,14 +97,17 @@ export const DisordersView: React.FC<DisordersViewProps> = ({
     return ['Tümü', ...cats];
   }, []);
 
+  const getAlphaKey = (raw: string) =>
+    raw.trim().replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, '').trim();
+
   // Available unique first letters
   const availableLetters = useMemo(() => {
     const locale = isEn ? 'en-US' : 'tr-TR';
     const letters = new Set<string>();
     DISORDERS_DATA.forEach(d => {
       const displayName = isEn ? (ENGLISH_DISORDER_NAMES[d.id]?.name || d.name) : d.name;
-      const first = displayName.trim().charAt(0).toLocaleUpperCase(locale);
-      letters.add(first);
+      const first = getAlphaKey(displayName).charAt(0).toLocaleUpperCase(locale);
+      if (/^[A-ZÇĞİÖŞÜ]$/.test(first)) letters.add(first);
     });
     return ['ALL', ...Array.from(letters).sort((a, b) => a.localeCompare(b, locale))];
   }, [isEn]);
@@ -126,7 +129,7 @@ export const DisordersView: React.FC<DisordersViewProps> = ({
         normalizeSearchText(disorder.icd11Code).includes(q) ||
         normalizeSearchText(disorder.summary).includes(q);
       const displayName = isEn ? (enMeta?.name || disorder.name) : disorder.name;
-      const firstLetter = displayName.trim().charAt(0).toLocaleUpperCase(locale);
+      const firstLetter = getAlphaKey(displayName).charAt(0).toLocaleUpperCase(locale);
       const matchesLetter = selectedLetter === 'ALL' || firstLetter === selectedLetter;
       return matchesCategory && matchesSearch && matchesLetter;
     });
@@ -135,10 +138,16 @@ export const DisordersView: React.FC<DisordersViewProps> = ({
   // Grouped by letter for the Index view
   const groupedByLetter = useMemo(() => {
     const locale = isEn ? 'en-US' : 'tr-TR';
+    const sorted = [...filteredDisorders].sort((a, b) => {
+      const nameA = getAlphaKey(isEn ? (ENGLISH_DISORDER_NAMES[a.id]?.name || a.name) : a.name);
+      const nameB = getAlphaKey(isEn ? (ENGLISH_DISORDER_NAMES[b.id]?.name || b.name) : b.name);
+      return nameA.localeCompare(nameB, locale);
+    });
     const map = new Map<string, Disorder[]>();
-    filteredDisorders.forEach(d => {
+    sorted.forEach(d => {
       const displayName = isEn ? (ENGLISH_DISORDER_NAMES[d.id]?.name || d.name) : d.name;
-      const letter = displayName.trim().charAt(0).toLocaleUpperCase(locale);
+      const letter = getAlphaKey(displayName).charAt(0).toLocaleUpperCase(locale);
+      if (!/^[A-ZÇĞİÖŞÜ]$/.test(letter)) return;
       if (!map.has(letter)) {
         map.set(letter, []);
       }
@@ -340,67 +349,70 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
               {isEn ? 'No diagnoses matched your filters or search query.' : 'Filtrelerinize veya aramanıza uyan tanı bulunamadı.'}
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="bg-white border border-[#D5DEE7]/90 rounded-2xl px-5 sm:px-8 divide-y divide-[#D5DEE7]">
               {groupedByLetter.map(([letter, disorders]) => (
-                <div key={letter} className="bg-white border border-[#D5DEE7]/85 rounded-2xl p-5 sm:p-6 space-y-4">
-                  <div className="flex items-center justify-between gap-3 border-b border-[#E9EEF3] pb-3">
-                    <div className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-lg bg-[#1B2A41] text-white font-serif font-bold text-base flex items-center justify-center tabular-nums">
-                        {letter}
-                      </span>
-                      <span className="text-xs font-semibold text-[#566A77] font-mono tabular-nums uppercase tracking-wider">
-                        {disorders.length} {isEn ? 'Diagnoses' : 'Tanı'}
-                      </span>
-                    </div>
-                    <span className="text-[10.5px] font-mono uppercase tracking-[0.08em] text-[#AAB7C4]">
-                      {isEn ? 'Index Section' : 'Alfabetik Bölüm'}
+                <section
+                  key={letter}
+                  className="py-6 sm:py-8 flex flex-col md:flex-row md:items-start gap-3 md:gap-8"
+                >
+                  <div className="md:w-24 shrink-0 flex md:flex-col items-baseline md:items-start justify-between md:justify-start gap-2 md:sticky md:top-24">
+                    <span
+                      className="font-serif font-normal text-[48px] sm:text-[56px] md:text-[72px] leading-none tracking-tight text-[#AAB7C4] select-none"
+                      aria-label={letter}
+                    >
+                      {letter}
+                    </span>
+                    <span className="text-[11px] font-mono tabular-nums text-[#566A77] uppercase tracking-wider">
+                      {disorders.length} {isEn ? 'Diagnoses' : 'Tanı'}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex-1 min-w-0 divide-y divide-[#D5DEE7]">
                     {disorders.map((disorder) => (
                       <div
                         key={disorder.id}
-                        className="p-4 border border-[#D5DEE7] hover:border-[#AAB7C4] rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3]/40 transition-colors space-y-2.5 flex flex-col justify-between"
+                        className="py-4 first:pt-0 last:pb-0 space-y-2.5 group"
                       >
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-semibold text-[#1B2A41] font-mono uppercase tracking-wider">
-                              {getDisorderCategory(disorder)}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[11px] font-medium text-[#4E616E] font-mono uppercase tracking-wider">
+                            {getDisorderCategory(disorder)}
+                          </span>
+                          <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#4E616E]">
+                            <span className="bg-[#F7F8F6] border border-[#D5DEE7] px-1.5 py-0.5 rounded">
+                              DSM: {disorder.dsmCode}
                             </span>
-                            <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#4E616E]">
-                              <span className="bg-[#F7F8F6] border border-[#D5DEE7] px-1.5 py-0.5 rounded">
-                                DSM: {disorder.dsmCode}
+                            <span className="bg-[#F7F8F6] border border-[#D5DEE7] px-1.5 py-0.5 rounded hidden sm:inline">
+                              ICD: {disorder.icd11Code}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                          <div className="space-y-1.5 min-w-0 flex-1">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <DisorderClinicalGlyph id={disorder.id} category={disorder.category} size="xs" />
+                              <h3 className="font-serif font-semibold text-base sm:text-lg text-[#0F1C2E] group-hover:text-[#1B2A41] transition-colors">
+                                {getDisorderName(disorder)}
+                              </h3>
+                            </div>
+
+                            <p className="text-xs sm:text-[13px] text-[#4E616E] line-clamp-2 leading-relaxed">
+                              {disorder.summary}
+                            </p>
+
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#3B4E5C] pt-0.5">
+                              <span>
+                                <strong className="text-[#1B2A41] font-medium">
+                                  {isEn ? 'Minimum Duration:' : 'Asgari Süre:'}
+                                </strong>{' '}
+                                {disorder.durationRequired}
                               </span>
-                              <span className="bg-[#F7F8F6] border border-[#D5DEE7] px-1.5 py-0.5 rounded hidden sm:inline">
-                                ICD: {disorder.icd11Code}
+                              <span className="text-[11px] text-[#566A77] font-mono">
+                                {disorder.coreCriteria.length} {isEn ? 'Criteria' : 'Kriter'} · {disorder.differentialDiagnosis.length} {isEn ? 'Differentials' : 'Ayırıcı Tanı'}
                               </span>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2">
-                            <DisorderClinicalGlyph id={disorder.id} category={disorder.category} size="xs" />
-                            <h3 className="font-serif font-semibold text-base text-[#0F1C2E]">
-                              {getDisorderName(disorder)}
-                            </h3>
-                          </div>
-
-                          <p className="text-xs sm:text-[13px] text-[#4E616E] line-clamp-2 leading-relaxed">
-                            {disorder.summary}
-                          </p>
-
-                          <div className="text-xs text-[#3B4E5C] bg-[#F7F8F6] px-3 py-2 rounded-lg border border-[#D5DEE7]">
-                            <strong className="text-[#1B2A41]">
-                              {isEn ? 'Minimum Duration:' : 'Asgari Süre:'}
-                            </strong>{' '}
-                            {disorder.durationRequired}
-                          </div>
-                        </div>
-
-                        <div className="pt-2.5 border-t border-[#D5DEE7] flex items-center justify-between">
-                          <span className="text-[11px] text-[#566A77] font-mono">
-                            {disorder.coreCriteria.length} {isEn ? 'Criteria' : 'Kriter'} • {disorder.differentialDiagnosis.length} {isEn ? 'Differentials' : 'Ayırıcı Tanı'}
-                          </span>
                           <button
                             type="button"
                             onClick={() => {
@@ -408,7 +420,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                               setViewMode('detail');
                               window.scrollTo({ top: 0, behavior: 'smooth' });
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer select-none"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#1B2A41] text-[#1B2A41] hover:text-white border border-[#D5DEE7] hover:border-[#1B2A41] text-xs font-semibold rounded-lg transition-colors cursor-pointer select-none shrink-0 self-start"
                           >
                             <span>{isEn ? 'View Detail' : 'Detayı İncele'}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -417,7 +429,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                       </div>
                     ))}
                   </div>
-                </div>
+                </section>
               ))}
             </div>
           )}
@@ -488,7 +500,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
         <div className="lg:col-span-8 bg-white border border-[#D5DEE7] overflow-hidden rounded-2xl">
           {/* Header of Active Disorder */}
           <div className="relative overflow-hidden p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
-            <GeometricDiamondCornerOrnament className="absolute -right-2 -top-2 w-20 h-20 text-[#1B2A41]/[0.07]" />
+            <CoordinateGridOrnament className="absolute -right-3 -top-3 w-36 h-36 text-[#1B2A41]/[0.07]" />
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="font-semibold px-2.5 py-1 bg-white text-[#1B2A41] border border-[#D5DEE7] font-mono rounded-lg">

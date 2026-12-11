@@ -31,6 +31,7 @@ import {
 import { PsychiatricFactsExplorer } from './PsychiatricFactsExplorer';
 import { updateRouteUrl, syncSeoMetadata, getRoutePath, RouteState } from '../utils/navigation';
 import { DisorderClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
+import { NeuralNetworkOrnament } from './MedicalThemeDecorations';
 import {
   COMMON_SYMPTOMS_DATA,
   CommonSymptomTerm,
@@ -144,12 +145,14 @@ const AZ_LETTER_GROUPS: { id: string; label: string; chars: string[] }[] = [
   { id: 'G', label: 'G', chars: ['g', 'ğ'] },
   { id: 'H', label: 'H', chars: ['h'] },
   { id: 'I', label: 'I/İ', chars: ['ı', 'i', 'İ'] },
+  { id: 'J', label: 'J', chars: ['j'] },
   { id: 'K', label: 'K', chars: ['k'] },
   { id: 'L', label: 'L', chars: ['l'] },
   { id: 'M', label: 'M', chars: ['m'] },
   { id: 'N', label: 'N', chars: ['n'] },
   { id: 'O', label: 'O/Ö', chars: ['o', 'ö'] },
   { id: 'P', label: 'P', chars: ['p'] },
+  { id: 'Q', label: 'Q', chars: ['q'] },
   { id: 'R', label: 'R', chars: ['r'] },
   { id: 'S', label: 'S/Ş', chars: ['s', 'ş'] },
   { id: 'T', label: 'T', chars: ['t'] },
@@ -167,6 +170,12 @@ const EN_LETTER_GROUPS: { id: string; label: string; chars: string[] }[] = [
     chars: [ch.toLowerCase()]
   }))
 ];
+
+function cleanAZSortKey(raw: string, isEn: boolean): string {
+  const trimmed = (raw || '').trim();
+  const withoutEnPrefix = isEn ? trimmed.replace(/^what is (an? )?/i, '').trim() : trimmed;
+  return withoutEnPrefix.replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, '').trim();
+}
 
 function normalizeTrSearch(str: string): string {
   return (str || '')
@@ -2163,9 +2172,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       if (symptomTypeFilter === 'terminology' && item.entryType !== 'phenomenon' && item.entryType !== 'syndrome') return false;
       if (symptomTypeFilter === 'treatment' && item.entryType !== 'treatment') return false;
       if (letterObj && letterObj.id !== 'ALL') {
-        const displayForLetter = isEn
-          ? itemLabelEn.replace(/^what is (an? )?/i, '').trim()
-          : item.label.trim();
+        const displayForLetter = cleanAZSortKey(isEn ? itemLabelEn : item.label, isEn);
         const firstChar = displayForLetter.charAt(0).toLocaleLowerCase(isEn ? 'en-US' : 'tr-TR');
         if (!letterObj.chars.some(ch => ch.toLocaleLowerCase(isEn ? 'en-US' : 'tr-TR') === firstChar)) return false;
       }
@@ -2190,6 +2197,47 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       return true;
     });
   }, [allEncyclopediaEntries, symptomSearchQuery, symptomCategoryFilter, symptomTypeFilter, symptomLetterFilter, isEn, activeLetterGroups]);
+
+  const groupedEncyclopediaEntries = useMemo(() => {
+    const locale = isEn ? 'en-US' : 'tr-TR';
+    const getSortTitle = (item: CommonSymptomTerm | HydratedEncyclopediaTerm) => {
+      const isExpandedItem = 'enSlug' in item;
+      const raw = isExpandedItem
+        ? (isEn ? item.englishLabel : item.label)
+        : (isEn ? getEnglishSymptomView(item).label : item.label);
+      return cleanAZSortKey(raw, isEn);
+    };
+
+    const sorted = [...filteredSymptoms].sort((a, b) =>
+      getSortTitle(a).localeCompare(getSortTitle(b), locale)
+    );
+    const shouldShowAll =
+      showAllDirectory ||
+      Boolean(symptomSearchQuery) ||
+      symptomCategoryFilter !== 'ALL' ||
+      symptomTypeFilter !== 'ALL' ||
+      symptomLetterFilter !== 'ALL';
+    const visible = shouldShowAll ? sorted : sorted.slice(0, 64);
+
+    const map = new Map<string, (CommonSymptomTerm | HydratedEncyclopediaTerm)[]>();
+    for (const item of visible) {
+      const letter = getSortTitle(item).charAt(0).toLocaleUpperCase(locale);
+      if (!letter || !/^[A-ZÇĞİÖŞÜ]$/.test(letter)) continue;
+      if (!map.has(letter)) {
+        map.set(letter, []);
+      }
+      map.get(letter)!.push(item);
+    }
+    return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], locale));
+  }, [
+    filteredSymptoms,
+    showAllDirectory,
+    symptomSearchQuery,
+    symptomCategoryFilter,
+    symptomTypeFilter,
+    symptomLetterFilter,
+    isEn
+  ]);
 
   const currentDisorder = useMemo(() => {
     const base = DISORDERS_PATIENT_DATA[selectedDisorder];
@@ -3971,8 +4019,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           {azSubMode === 'encyclopedia' && (
           <>
           {/* Psychiatry A-Z Header & 4 Entry Bridges */}
-          <section className="bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-5">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
+          <section className="relative overflow-hidden bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-5">
+            <NeuralNetworkOrnament className="absolute right-0 top-0 w-60 h-40 text-[#1B2A41]/[0.07]" />
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
               <div className="space-y-1.5 max-w-2xl">
                 <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
                   {isEn
@@ -4164,89 +4213,105 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             </div>
 
-            {/* Compact Scannable Directory Grid (SEO-crawlable standalone anchors for all 458 concepts) */}
+            {/* Scientific Editorial Index (SEO-crawlable standalone anchors for all 458 concepts) */}
             {filteredSymptoms.length > 0 ? (
-              <div className="max-h-[320px] overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                {(showAllDirectory || symptomSearchQuery || symptomCategoryFilter !== 'ALL' || symptomTypeFilter !== 'ALL' || symptomLetterFilter !== 'ALL'
-                  ? filteredSymptoms
-                  : filteredSymptoms.slice(0, 64)
-                ).map((item) => {
-                  const isExpandedItem = 'enSlug' in item;
-                  const isExpandedDraft = 'isExpandedDraft' in item && item.isExpandedDraft;
-                  const isSelected = isExpandedItem
-                    ? activeExpandedTerm?.slug === item.slug
-                    : !activeExpandedTerm && rawActiveSymptom.slug === item.slug;
-                  const displayLabel = isExpandedItem
-                    ? (isEn ? item.englishLabel : item.label)
-                    : (isEn ? getEnglishSymptomView(item).label : item.label);
-
-                  if (isExpandedItem) {
-                    const slugForLang = isEn ? item.enSlug : item.slug;
-                    const standaloneHref = getRoutePath(
-                      'patient',
-                      undefined,
-                      `${isEn ? 'symptoms' : 'belirtiler'}/${slugForLang}`,
-                      lang
-                    );
-                    return (
-                      <a
-                        key={`exp-${item.slug}`}
-                        href={standaloneHref}
-                        rel={isExpandedDraft ? 'nofollow' : undefined}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleSelectSymptom(item);
-                        }}
-                        className={`min-h-[42px] px-3 py-2 rounded-xl border text-xs font-medium flex items-center justify-between gap-2 transition-colors ${
-                          isSelected
-                            ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                            : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
-                        }`}
+              <div className="max-h-[420px] overflow-y-auto pr-2 divide-y divide-[#D5DEE7]">
+                {groupedEncyclopediaEntries.map(([letter, entries]) => (
+                  <div
+                    key={letter}
+                    className="py-5 first:pt-1 last:pb-1 flex flex-col md:flex-row md:items-start gap-2.5 md:gap-8"
+                  >
+                    <div className="md:w-20 shrink-0 flex md:flex-col items-baseline md:items-start justify-between md:justify-start gap-2">
+                      <span
+                        className="font-serif font-normal text-[48px] sm:text-[56px] md:text-[72px] leading-none tracking-tight text-[#AAB7C4] select-none"
+                        aria-label={letter}
                       >
-                        <span className="truncate flex items-center gap-1.5">
-                          <span className="truncate">{displayLabel}</span>
-                          {isExpandedDraft && (
-                            <span
-                              className={`text-[9px] px-1 py-0.5 rounded uppercase shrink-0 ${
-                                isSelected ? 'bg-white/20 text-white' : 'bg-[#fdf8ee] text-[#6d4b0f] border border-[#e7d8b5]'
-                              }`}
-                            >
-                              {isEn ? 'Draft' : 'Taslak'}
-                            </span>
-                          )}
-                        </span>
-                        <ChevronRight
-                          className={`w-3.5 h-3.5 shrink-0 ${
-                            isSelected ? 'text-white/80' : 'text-[#AAB7C4]'
-                          }`}
-                        />
-                      </a>
-                    );
-                  }
+                        {letter}
+                      </span>
+                      <span className="text-[10.5px] font-mono tabular-nums text-[#566A77]">
+                        {entries.length}
+                      </span>
+                    </div>
 
-                  return (
-                    <a
-                      key={item.slug}
-                      href={getRoutePath('patient', undefined, `${isEn ? 'symptoms' : 'belirtiler'}/${getSymptomSlug(item, lang)}`, lang)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleSelectSymptom(item);
-                      }}
-                      className={`min-h-[42px] px-3 py-2 rounded-xl border text-xs font-medium flex items-center justify-between gap-2 transition-colors ${
-                        isSelected
-                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                          : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border-[#D5DEE7]'
-                      }`}
-                    >
-                      <span className="truncate">{displayLabel}</span>
-                      <ChevronRight
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected ? 'text-white/80' : 'text-[#AAB7C4]'
-                        }`}
-                      />
-                    </a>
-                  );
-                })}
+                    <div className="flex-1 min-w-0 divide-y divide-[#D5DEE7]">
+                      {entries.map((item) => {
+                        const isExpandedItem = 'enSlug' in item;
+                        const isExpandedDraft = 'isExpandedDraft' in item && item.isExpandedDraft;
+                        const isSelected = isExpandedItem
+                          ? activeExpandedTerm?.slug === item.slug
+                          : !activeExpandedTerm && rawActiveSymptom.slug === item.slug;
+                        const displayLabel = isExpandedItem
+                          ? (isEn ? item.englishLabel : item.label)
+                          : (isEn ? getEnglishSymptomView(item).label : item.label);
+                        const categoryLabel = isExpandedItem
+                          ? (isEn ? (ENGLISH_AZ_CATEGORIES[item.category] || item.category) : item.category)
+                          : (isEn ? getEnglishSymptomView(item).categoryEn : item.category);
+                        const href = isExpandedItem
+                          ? getRoutePath(
+                              'patient',
+                              undefined,
+                              `${isEn ? 'symptoms' : 'belirtiler'}/${isEn ? item.enSlug : item.slug}`,
+                              lang
+                            )
+                          : getRoutePath(
+                              'patient',
+                              undefined,
+                              `${isEn ? 'symptoms' : 'belirtiler'}/${getSymptomSlug(item, lang)}`,
+                              lang
+                            );
+
+                        return (
+                          <a
+                            key={isExpandedItem ? `exp-${item.slug}` : item.slug}
+                            href={href}
+                            rel={isExpandedDraft ? 'nofollow' : undefined}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleSelectSymptom(item);
+                            }}
+                            className={`group min-h-[42px] py-2.5 px-2.5 -mx-2.5 rounded-lg flex items-center justify-between gap-3 transition-colors ${
+                              isSelected
+                                ? 'bg-[#1B2A41] text-white'
+                                : 'text-[#0F1C2E] hover:bg-[#F7F8F6]'
+                            }`}
+                          >
+                            <span className="min-w-0 flex items-center gap-2">
+                              <span className="text-[13px] sm:text-sm font-medium truncate">
+                                {displayLabel}
+                              </span>
+                              {isExpandedDraft && (
+                                <span
+                                  className={`text-[9px] px-1.5 py-0.5 rounded uppercase shrink-0 ${
+                                    isSelected
+                                      ? 'bg-white/20 text-white'
+                                      : 'bg-[#fdf8ee] text-[#6d4b0f] border border-[#e7d8b5]'
+                                  }`}
+                                >
+                                  {isEn ? 'Draft' : 'Taslak'}
+                                </span>
+                              )}
+                            </span>
+
+                            <span className="flex items-center gap-2.5 shrink-0">
+                              <span
+                                className={`hidden sm:inline text-[11px] font-normal truncate max-w-[190px] ${
+                                  isSelected ? 'text-white/75' : 'text-[#566A77]'
+                                }`}
+                              >
+                                {categoryLabel}
+                              </span>
+                              <ChevronRight
+                                className={`w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 ${
+                                  isSelected ? 'text-white/85' : 'text-[#AAB7C4] group-hover:text-[#1B2A41]'
+                                }`}
+                              />
+                            </span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : (
               <div className="p-6 text-center bg-[#F7F8F6] border border-dashed border-[#D5DEE7] rounded-2xl text-xs text-[#4E616E]">

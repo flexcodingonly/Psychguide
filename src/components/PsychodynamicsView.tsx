@@ -16,6 +16,7 @@ import {
 import { isFavorite, toggleFavorite } from '../utils/userPreferences';
 import { updateRouteUrl, syncSeoMetadata } from '../utils/navigation';
 import { useLanguage } from '../i18n/LanguageContext';
+import { ScientificWaveOrnament } from './MedicalThemeDecorations';
 import {
   ENGLISH_PSYCHODYNAMIC_ARTICLES,
   ENGLISH_PSYCHODYNAMIC_CATEGORIES
@@ -182,8 +183,9 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
       </nav>
 
       {/* Editorial Hero Header */}
-      <header className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-4">
-        <div className="space-y-2.5">
+      <header className="relative overflow-hidden bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-4">
+        <ScientificWaveOrnament className="absolute -right-6 -bottom-4 w-72 h-32 text-[#1B2A41]/[0.07]" />
+        <div className="relative z-10 space-y-2.5">
           <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
             {isEn
               ? 'PSYCHODYNAMIC PERSPECTIVES, DEFENSES & CLINICAL PSYCHOLOGY'
@@ -202,7 +204,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
         </div>
 
         {/* 4 Segmented Module Tabs */}
-        <div className="pt-3 border-t border-[#D5DEE7] flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div className="relative z-10 pt-3 border-t border-[#D5DEE7] flex items-center gap-2 overflow-x-auto scrollbar-none">
           {[
             {
               id: 'essays',
@@ -465,7 +467,7 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
       {activeTab === 'defenses' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {filteredDefenses.map((def) => (
-            <article key={def.id} className="bg-white border border-[#D5DEE7] rounded-2xl p-5 space-y-3">
+            <article key={def.id} className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="px-2.5 py-0.5 rounded-lg bg-[#E9EEF3] text-[#1B2A41] font-medium border border-[#D5DEE7]">
                   {isEn ? DEFENSE_LEVEL_EN[def.level] || def.level : def.level}
@@ -476,19 +478,19 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                 {isEn ? `${def.name} (${def.turkishName})` : `${def.turkishName} (${def.name})`}
               </h2>
               <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">{def.definition}</p>
-              <div className="p-3 rounded-xl bg-[#F7F8F6] border border-[#D5DEE7] text-xs text-[#2D3E4A] leading-relaxed">
+              <div className="pt-3 border-t border-[#E9EEF3] pl-3 border-l-2 border-l-[#D5DEE7] text-xs text-[#2D3E4A] leading-relaxed">
                 <strong className="text-[#0F1C2E] block mb-0.5">
                   {isEn ? 'Clinical Example:' : 'Klinik Örnek:'}
                 </strong>
                 {def.clinicalExample}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div className="p-2.5 rounded-xl bg-[#FDF7F2] border border-[#ECD6C4] text-[#5C3A21]">
-                  <strong>{isEn ? 'Clinical Context: ' : 'İlişkili Klinik: '}</strong>
+              <div className="pt-3 border-t border-[#E9EEF3] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="pl-3 border-l-2 border-[#C8A482] text-[#5C3A21] leading-relaxed">
+                  <strong className="block mb-0.5">{isEn ? 'Clinical Context' : 'İlişkili Klinik'}</strong>
                   {def.associatedPathology}
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#E9EEF3]/60 border border-[#D5DEE7] text-[#1B2A41]">
-                  <strong>{isEn ? 'Therapeutic Stance: ' : 'Terapötik Yaklaşım: '}</strong>
+                <div className="pl-3 border-l-2 border-[#AAB7C4] text-[#1B2A41] leading-relaxed">
+                  <strong className="block mb-0.5">{isEn ? 'Therapeutic Stance' : 'Terapötik Yaklaşım'}</strong>
                   {def.therapeuticApproach}
                 </div>
               </div>
@@ -508,16 +510,16 @@ export const PsychodynamicsView: React.FC<PsychodynamicsViewProps> = ({
                 </span>
                 <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">{school.title}</h2>
               </div>
-              <div className="space-y-3">
+              <div className="divide-y divide-[#E9EEF3]">
                 {school.coreConcepts.map((cc, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl bg-[#F7F8F6] border border-[#D5DEE7] space-y-1.5">
+                  <div key={idx} className="py-3 first:pt-0 last:pb-0 space-y-1">
                     <h3 className="text-xs sm:text-sm font-semibold text-[#1B2A41]">{cc.term}</h3>
                     <p className="text-xs text-[#2D3E4A] leading-relaxed">{cc.explanation}</p>
                     <p className="text-[11px] text-[#4E616E] italic">{cc.clinicalApplication}</p>
                   </div>
                 ))}
               </div>
-              <div className="p-3 rounded-xl bg-[#E9EEF3]/60 border border-[#D5DEE7] text-xs text-[#0F1C2E]">
+              <div className="pt-3 border-t border-[#E9EEF3] pl-3.5 border-l-2 border-l-[#1B2A41]/30 text-xs text-[#0F1C2E] leading-relaxed">
                 <strong>{isEn ? 'Psychiatric Relevance: ' : 'Psikiyatride Klinik Önemi: '}</strong>
                 {school.clinicalRelevanceInPsychiatry}
               </div>
