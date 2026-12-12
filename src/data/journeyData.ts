@@ -1,3 +1,5 @@
+import { PLATFORM_METRICS } from './platformMetrics.generated';
+
 export interface BilingualText {
   tr: string;
   en: string;
@@ -5,8 +7,11 @@ export interface BilingualText {
 
 export interface JourneyArtifact {
   id: string;
-  kind?: 'image' | 'word_cover';
+  kind: 'image' | 'word_cover' | 'optional_preview';
   src?: string;
+  optionalSlotPath?: string;
+  width: number;
+  height: number;
   fileName: string;
   versionLabel: string;
   dateTag: BilingualText;
@@ -19,6 +24,7 @@ export interface JourneyArtifact {
 export interface JourneyStat {
   value: string;
   label: BilingualText;
+  detail: BilingualText;
 }
 
 export interface JourneyMilestone {
@@ -33,9 +39,15 @@ export interface JourneyMilestone {
   narrative: BilingualText;
   artifact?: JourneyArtifact;
   verifiedStats?: JourneyStat[];
+  indexSummaryNote?: BilingualText;
   disclaimerNote?: BilingualText;
   isAspirational?: boolean;
 }
+
+export const HISTORICAL_ARCHIVE_DISCLAIMER: BilingualText = {
+  tr: 'Tarihsel Arşiv Notu: Önceki sürüme ait kaynak kodundan statik görseldir. Ekran görüntülerindeki tarihsel klinik içerikler yalnızca kronoloji amaçlıdır; güncel tıbbi öneri veya rehber değildir.',
+  en: 'Historical Archive Notice: Static source-code render from an earlier build. Historical clinical content shown in screenshots is archived for chronology only and is not current medical guidance.'
+};
 
 export const JOURNEY_OPENING = {
   eyebrow: {
@@ -96,6 +108,9 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     artifact: {
       id: 'clinical-pearls-ds',
       kind: 'word_cover',
+      optionalSlotPath: '/journey/clinical-pearls-ds.webp',
+      width: 2160,
+      height: 1500,
       fileName: 'Clinical_Pearls_DS.docx',
       versionLabel: 'DOCUMENT · CLINICAL PEARLS DS',
       dateTag: {
@@ -111,8 +126,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
         en: 'Clinical Pearls DS — The personal clinical reference document that sparked the platform.'
       },
       provenanceNote: {
-        tr: 'Arşiv temsili · Güncel klinik öneri içermez',
-        en: 'Archival cover · Not published as current clinical guidance'
+        tr: 'İsteğe bağlı belge kapağı yuvası (public/journey/clinical-pearls-ds.webp)',
+        en: 'Optional archival cover slot (public/journey/clinical-pearls-ds.webp)'
       },
       isHistoricalUnreviewed: true
     },
@@ -150,6 +165,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       id: 'psikiyatridb-2026-09-03',
       kind: 'image',
       src: '/assets/aistudio/2026-09-03_c1add14d.webp',
+      width: 2160,
+      height: 1500,
       fileName: '2026-09-03_c1add14d.webp',
       versionLabel: 'BUILD · 2026-09-03 · PSIKIYATRIDB',
       dateTag: {
@@ -199,6 +216,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       id: 'psychds-cyan-2026-09-06',
       kind: 'image',
       src: '/assets/aistudio/2026-09-06_700093ba.webp',
+      width: 2160,
+      height: 1500,
       fileName: '2026-09-06_700093ba.webp',
       versionLabel: 'BUILD · 2026-09-06 · PSYCHDS CYAN',
       dateTag: {
@@ -248,6 +267,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       id: 'psychds-mono-2026-09-07',
       kind: 'image',
       src: '/assets/aistudio/2026-09-07_c87578b7.webp',
+      width: 2160,
+      height: 1500,
       fileName: '2026-09-07_c87578b7.webp',
       versionLabel: 'BUILD · 2026-09-07 · PSYCHDS MONOCHROME',
       dateTag: {
@@ -293,12 +314,82 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       tr: 'Bugün TRPsikiyatri ve TRPsych Labs; klinik referansları, psikofarmakoloji monograflarını, Araştırmalar Merkezi’ni, Psikodinamik kütüphaneyi ve Deneysel 3D Laboratuvarı çift dilli tek çatıda buluşturuyor.',
       en: 'Today, TRPsych Labs brings clinical references, psychopharmacology, research appraisal, psychodynamics, and our 3D Neurobiology Lab together in one bilingual platform.'
     },
+    artifact: {
+      id: 'trpsych-labs-current',
+      kind: 'optional_preview',
+      optionalSlotPath: '/journey/trpsych-labs-current.webp',
+      width: 2160,
+      height: 1500,
+      fileName: 'trpsych-labs-current.webp',
+      versionLabel: 'RELEASE · DEC 2026 · TRPSYCH LABS',
+      dateTag: {
+        tr: 'Aralık 2026 · Güncel Platform Önizleme Yuvası',
+        en: 'December 2026 · Current Platform Preview Slot'
+      },
+      alt: {
+        tr: 'TRPsych Labs Aralık 2026 güncel platform ekran görüntüsü yuvası',
+        en: 'Reserved preview slot for current TRPsych Labs platform screenshot'
+      },
+      caption: {
+        tr: 'TRPsych Labs (Aralık 2026) — Güncel platform ekran görüntüsü için ayrılmış arşiv yuvası.',
+        en: 'TRPsych Labs (December 2026) — Reserved slot for an authentic current platform screenshot.'
+      },
+      provenanceNote: {
+        tr: 'İsteğe bağlı güncel görsel yuvası (public/journey/trpsych-labs-current.webp)',
+        en: 'Optional current capture slot (public/journey/trpsych-labs-current.webp)'
+      }
+    },
     verifiedStats: [
-      { value: '120', label: { tr: 'Tanı Rehberi', en: 'Disorders' } },
-      { value: '159', label: { tr: 'İlaç Monografı', en: 'Medications' } },
-      { value: '25', label: { tr: 'Klinik Kılavuz', en: 'Guidelines' } },
-      { value: '458', label: { tr: 'Psikiyatri A–Z', en: 'Psychiatry A–Z' } }
-    ]
+      {
+        value: String(PLATFORM_METRICS.disordersTotal),
+        label: { tr: 'Tanı Rehberi', en: 'Disorders' },
+        detail: {
+          tr: `${PLATFORM_METRICS.disordersIndexable} indekslenebilir`,
+          en: `${PLATFORM_METRICS.disordersIndexable} indexable`
+        }
+      },
+      {
+        value: String(PLATFORM_METRICS.medicationsTotal),
+        label: { tr: 'İlaç Monografı', en: 'Medications' },
+        detail: {
+          tr: `${PLATFORM_METRICS.medicationsIndexable} indekslenebilir`,
+          en: `${PLATFORM_METRICS.medicationsIndexable} indexable`
+        }
+      },
+      {
+        value: String(PLATFORM_METRICS.guidelinesTotal),
+        label: { tr: 'Klinik Kılavuz', en: 'Guidelines' },
+        detail: { tr: 'TR / EN çift dilli', en: 'TR / EN bilingual' }
+      },
+      {
+        value: String(PLATFORM_METRICS.azTotal),
+        label: { tr: 'Psikiyatri A–Z', en: 'Psychiatry A–Z' },
+        detail: {
+          tr: `${PLATFORM_METRICS.azIndexable} indekslenebilir · ${PLATFORM_METRICS.azDraftNoIndex} taslak`,
+          en: `${PLATFORM_METRICS.azIndexable} indexable · ${PLATFORM_METRICS.azDraftNoIndex} draft`
+        }
+      },
+      {
+        value: String(PLATFORM_METRICS.patientGuidesTotal),
+        label: { tr: 'Hasta Rehberi', en: 'Patient Guides' },
+        detail: {
+          tr: `${PLATFORM_METRICS.patientGuidesIndexable} onaylı · ${PLATFORM_METRICS.patientGuidesDraftNoIndex} taslak`,
+          en: `${PLATFORM_METRICS.patientGuidesIndexable} reviewed · ${PLATFORM_METRICS.patientGuidesDraftNoIndex} draft`
+        }
+      },
+      {
+        value: String(PLATFORM_METRICS.scalesTotal),
+        label: { tr: 'Klinik Ölçek', en: 'Clinical Scales' },
+        detail: {
+          tr: `${PLATFORM_METRICS.scalesActiveIndexable} aktif · ${PLATFORM_METRICS.scalesReferenceNoIndex} referans`,
+          en: `${PLATFORM_METRICS.scalesActiveIndexable} active · ${PLATFORM_METRICS.scalesReferenceNoIndex} ref-only`
+        }
+      }
+    ],
+    indexSummaryNote: {
+      tr: `Toplam yayın envanteri: ${PLATFORM_METRICS.indexableRoutesTotal} indekslenebilir çift dilli sayfa (${PLATFORM_METRICS.indexableRoutesTr} TR + ${PLATFORM_METRICS.indexableRoutesEn} EN); inceleme bekleyen veya kısıtlı ${PLATFORM_METRICS.noIndexRoutesTotal} sayfa noindex olarak korunur.`,
+      en: `Published directory scope: ${PLATFORM_METRICS.indexableRoutesTotal} indexable bilingual pages (${PLATFORM_METRICS.indexableRoutesTr} TR + ${PLATFORM_METRICS.indexableRoutesEn} EN); ${PLATFORM_METRICS.noIndexRoutesTotal} draft or restricted reference pages remain noindex.`
+    }
   },
   {
     id: 'chapter-05',

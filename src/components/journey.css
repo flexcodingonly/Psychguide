@@ -112,25 +112,42 @@
   transform: translate3d(0, 0, 0) scale(1);
 }
 
+.journey-zoom-img {
+  transition: transform 0.7s ease-out;
+}
+
+.group:hover .journey-zoom-img {
+  transform: scale(1.02);
+}
+
+/* User-toggled orbital pause */
+.journey-motion-paused .journey-orbit-slow,
+.journey-motion-paused .journey-orbit-reverse,
+.journey-motion-paused .journey-ambient-aura,
+.journey-motion-paused .journey-scroll-cue {
+  animation-play-state: paused !important;
+}
+
+/* Complete reduced-motion support across all Journey transitions, hover zooms & animations */
 @media (prefers-reduced-motion: reduce) {
-  .journey-orbit-slow,
-  .journey-orbit-reverse,
-  .journey-ambient-aura,
-  .journey-hero-stagger-1,
-  .journey-hero-stagger-2,
-  .journey-hero-stagger-3,
-  .journey-scroll-cue {
+  .journey-root,
+  .journey-root *,
+  .journey-root *::before,
+  .journey-root *::after {
     animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 
   .journey-reveal,
   .journey-frame-reveal {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
   }
 
-  .journey-parallax-layer {
+  .journey-parallax-layer,
+  .journey-zoom-img,
+  .group:hover .journey-zoom-img {
     transform: none !important;
   }
 }

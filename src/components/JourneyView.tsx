@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,6 +6,11 @@ import {
   Maximize2,
   X,
   FileText,
+  ImageOff,
+  Pause,
+  Play,
+  ZoomIn,
+  ZoomOut,
   Compass,
   BookOpen,
   Microscope,
@@ -18,6 +23,7 @@ import {
   JOURNEY_MILESTONES,
   JOURNEY_OPENING,
   JOURNEY_CLOSING,
+  HISTORICAL_ARCHIVE_DISCLAIMER,
   JourneyArtifact,
   JourneyMilestone
 } from '../data/journeyData';
@@ -29,9 +35,8 @@ interface JourneyViewProps {
 }
 
 const DarkWordDocumentCover: React.FC<{ isEn: boolean }> = ({ isEn }) => (
-  <div className="bg-[#000000] px-5 py-10 sm:px-10 sm:py-14 flex items-center justify-center">
+  <div className="w-full aspect-[2160/1500] max-h-[540px] bg-[#000000] px-5 py-8 sm:px-10 sm:py-12 flex items-center justify-center">
     <div className="w-full max-w-[440px] rounded-xl bg-[#0B0C10] border border-[#292E36] shadow-[0_24px_60px_rgba(0,0,0,0.75)] overflow-hidden">
-      {/* Minimal Word-style Dark Document Title Bar */}
       <div className="px-4 py-2.5 bg-[#12141B] border-b border-[#292E36] flex items-center justify-between text-[10px] font-mono text-[#9AB4CE]">
         <span className="inline-flex items-center gap-1.5">
           <FileText className="w-3 h-3 text-[#9AB4CE]" />
@@ -40,7 +45,6 @@ const DarkWordDocumentCover: React.FC<{ isEn: boolean }> = ({ isEn }) => (
         <span className="text-[#AAB7C4]/70">.DOCX</span>
       </div>
 
-      {/* Black Minimal Document Sheet */}
       <div className="p-7 sm:p-10 space-y-6 bg-[#07080B]">
         <div className="flex items-center justify-between border-b border-[#292E36]/80 pb-4">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#B0A18A]">
@@ -62,7 +66,6 @@ const DarkWordDocumentCover: React.FC<{ isEn: boolean }> = ({ isEn }) => (
           </div>
         </div>
 
-        {/* Subtle Abstract Document Lines */}
         <div className="space-y-2.5 pt-2 opacity-60" aria-hidden="true">
           <div className="h-1.5 w-3/4 rounded-full bg-[#292E36]" />
           <div className="h-1.5 w-full rounded-full bg-[#1C2028]" />
@@ -70,6 +73,57 @@ const DarkWordDocumentCover: React.FC<{ isEn: boolean }> = ({ isEn }) => (
           <div className="h-1.5 w-2/3 rounded-full bg-[#1C2028]" />
         </div>
       </div>
+    </div>
+  </div>
+);
+
+const OptionalArchiveSlotFrame: React.FC<{ artifact: JourneyArtifact; isEn: boolean }> = ({
+  artifact,
+  isEn
+}) => (
+  <div className="w-full aspect-[2160/1500] max-h-[540px] bg-[#050507] px-6 py-10 flex flex-col items-center justify-center text-center gap-3.5">
+    <div className="w-11 h-11 rounded-xl bg-[#101218] border border-[#292E36] flex items-center justify-center">
+      <Sparkles className="w-4 h-4 text-[#9AB4CE]" />
+    </div>
+    <div className="space-y-1.5 max-w-md">
+      <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B0A18A]">
+        {artifact.versionLabel}
+      </div>
+      <p className="text-xs sm:text-sm text-[#AAB7C4] leading-relaxed">
+        {isEn
+          ? 'Reserved optional archive slot for an authentic current TRPsych Labs platform capture.'
+          : 'Güncel TRPsych Labs platform ekran görüntüsü için ayrılmış isteğe bağlı arşiv yuvası.'}
+      </p>
+      {artifact.optionalSlotPath && (
+        <div className="font-mono text-[11px] text-[#9AB4CE]/85">
+          public{artifact.optionalSlotPath}
+        </div>
+      )}
+    </div>
+  </div>
+);
+
+const UnavailableArtifactImageState: React.FC<{
+  artifact: JourneyArtifact;
+  isEn: boolean;
+}> = ({ artifact, isEn }) => (
+  <div
+    role="status"
+    className="w-full aspect-[2160/1500] max-h-[620px] bg-[#050507] px-6 py-10 flex flex-col items-center justify-center text-center gap-4"
+  >
+    <div className="w-12 h-12 rounded-xl bg-[#17191E] border border-[#292E36] flex items-center justify-center">
+      <ImageOff className="w-5 h-5 text-[#B0A18A]" />
+    </div>
+    <div className="space-y-1.5 max-w-md">
+      <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B0A18A]">
+        {isEn ? 'HISTORICAL IMAGE UNAVAILABLE' : 'TARİHSEL GÖRSEL YÜKLENEMEDİ'}
+      </div>
+      <div className="font-mono text-xs text-[#9AB4CE]">{artifact.versionLabel}</div>
+      <p className="text-xs sm:text-sm text-[#AAB7C4] leading-relaxed">
+        {isEn
+          ? `The archival capture "${artifact.fileName}" (${artifact.dateTag.en}) could not be loaded.`
+          : `"${artifact.fileName}" arşiv görseli (${artifact.dateTag.tr}) şu anda yüklenemedi.`}
+      </p>
     </div>
   </div>
 );
@@ -85,9 +139,35 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
   const [parallaxY, setParallaxY] = useState(0);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [lightboxArtifact, setLightboxArtifact] = useState<JourneyArtifact | null>(null);
+  const [isLightboxZoomed, setIsLightboxZoomed] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [orbitalPaused, setOrbitalPaused] = useState(false);
 
   const chapterRefs = useRef<Record<string, HTMLElement | null>>({});
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
+  const lightboxCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusedElementRef = useRef<HTMLElement | null>(null);
+
+  const l = (b: { tr: string; en: string }) => (isEn ? b.en : b.tr);
+
+  const openLightbox = useCallback((artifact: JourneyArtifact) => {
+    if (typeof document !== 'undefined') {
+      lastFocusedElementRef.current = document.activeElement as HTMLElement | null;
+    }
+    setIsLightboxZoomed(false);
+    setLightboxArtifact(artifact);
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setLightboxArtifact(null);
+    setIsLightboxZoomed(false);
+    if (typeof window !== 'undefined') {
+      window.requestAnimationFrame(() => {
+        lastFocusedElementRef.current?.focus();
+        lastFocusedElementRef.current = null;
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -98,7 +178,7 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  // Scroll progress bar & visible parallax offset
+  // Scroll progress bar & subtle parallax offset
   useEffect(() => {
     if (typeof window === 'undefined') return;
     let rafId = 0;
@@ -113,6 +193,8 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
         setScrollProgress(pct);
         if (!prefersReducedMotion) {
           setParallaxY(Math.min(140, window.scrollY * 0.08));
+        } else {
+          setParallaxY(0);
         }
       });
     };
@@ -175,17 +257,56 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
     };
   }, []);
 
-  // Lightbox Escape key close
+  // Lightbox focus trap, Escape handling & background scroll lock
   useEffect(() => {
-    if (!lightboxArtifact || typeof window === 'undefined') return;
-    const handleKey = (e: KeyboardEvent) => {
+    if (!lightboxArtifact || typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    window.requestAnimationFrame(() => {
+      lightboxCloseBtnRef.current?.focus();
+    });
+
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setLightboxArtifact(null);
+        e.preventDefault();
+        closeLightbox();
+        return;
+      }
+
+      if (e.key === 'Tab' && lightboxRef.current) {
+        const focusables = Array.from(
+          lightboxRef.current.querySelectorAll(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ) as HTMLElement[];
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey) {
+          if (!active || active === first || !lightboxRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !lightboxRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [lightboxArtifact]);
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [lightboxArtifact, closeLightbox]);
 
   const activeMilestone: JourneyMilestone =
     JOURNEY_MILESTONES.find((m) => m.id === activeChapterId) || JOURNEY_MILESTONES[0];
@@ -204,11 +325,15 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
     ((activeMilestone.index + 1) / JOURNEY_MILESTONES.length) * 100
   );
 
-  const l = (b: { tr: string; en: string }) => (isEn ? b.en : b.tr);
+  const isMotionPaused = prefersReducedMotion || orbitalPaused;
 
   return (
     <div
-      className="w-full min-h-screen text-[#F4F4F5] relative overflow-x-hidden transition-colors duration-700"
+      className={`journey-root ${
+        isMotionPaused ? 'journey-motion-paused' : ''
+      } w-full min-h-screen text-[#F4F4F5] relative overflow-x-hidden ${
+        prefersReducedMotion ? '' : 'transition-colors duration-700'
+      }`}
       style={{ backgroundColor: activeMilestone.ambientBg }}
     >
       {/* Top 2px Editorial Reading Progress Bar */}
@@ -217,14 +342,15 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
         aria-hidden="true"
       >
         <div
-          className="h-full bg-[#9AB4CE] transition-[width] duration-150 ease-out"
+          className={`h-full bg-[#9AB4CE] ${
+            prefersReducedMotion ? '' : 'transition-[width] duration-150 ease-out'
+          }`}
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
       {/* SECTION 1: CINEMATIC OPENING (#000000) */}
       <section className="relative bg-[#000000] border-b border-[#292E36] overflow-hidden">
-        {/* Animated ambient lighting */}
         <div
           className="journey-ambient-aura absolute inset-0 pointer-events-none select-none"
           aria-hidden="true"
@@ -294,7 +420,7 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
           </svg>
         </div>
 
-        {/* Non-blocking Top Breadcrumb */}
+        {/* Non-blocking Top Breadcrumb + Orbital Motion Pause Toggle */}
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
           <nav
             aria-label={isEn ? 'Breadcrumb' : 'Sayfa Yolu'}
@@ -331,9 +457,43 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
               </span>
             </div>
 
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#AAB7C4]/80">
-              {isEn ? '2026 — PRESENT' : '2026 — GÜNÜMÜZ'}
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#AAB7C4]/80 hidden sm:inline">
+                {isEn ? '2026 — PRESENT' : '2026 — GÜNÜMÜZ'}
+              </span>
+              {!prefersReducedMotion && (
+                <button
+                  type="button"
+                  onClick={() => setOrbitalPaused((prev) => !prev)}
+                  aria-pressed={orbitalPaused}
+                  aria-label={
+                    orbitalPaused
+                      ? isEn
+                        ? 'Resume orbital motion'
+                        : 'Yörünge hareketini başlat'
+                      : isEn
+                        ? 'Pause orbital motion'
+                        : 'Yörünge hareketini duraklat'
+                  }
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#101218]/90 hover:bg-[#17191E] border border-[#292E36] text-[11px] font-mono text-[#AAB7C4] hover:text-[#F4F4F5] transition-colors cursor-pointer"
+                >
+                  {orbitalPaused ? (
+                    <Play className="w-3 h-3 text-[#9AB4CE]" />
+                  ) : (
+                    <Pause className="w-3 h-3 text-[#9AB4CE]" />
+                  )}
+                  <span>
+                    {orbitalPaused
+                      ? isEn
+                        ? 'Resume motion'
+                        : 'Hareketi başlat'
+                      : isEn
+                        ? 'Pause motion'
+                        : 'Hareketi duraklat'}
+                  </span>
+                </button>
+              )}
+            </div>
           </nav>
         </div>
 
@@ -401,7 +561,6 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
 
       {/* CHRONICLE TIMELINE BODY */}
       <div className="relative max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        {/* Subtle Parallax Background Coordinate Accent */}
         <div
           className="journey-parallax-layer hidden lg:block absolute right-0 top-24 pointer-events-none select-none opacity-[0.08]"
           aria-hidden="true"
@@ -438,7 +597,9 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                   aria-hidden="true"
                 />
                 <div
-                  className="absolute left-[7px] top-2 w-px bg-[#9AB4CE] shadow-[0_0_8px_rgba(154,180,206,0.7)] transition-all duration-500"
+                  className={`absolute left-[7px] top-2 w-px bg-[#9AB4CE] shadow-[0_0_8px_rgba(154,180,206,0.7)] ${
+                    prefersReducedMotion ? '' : 'transition-all duration-500'
+                  }`}
                   style={{ height: `calc(${spinePercentage}% - 16px)` }}
                   aria-hidden="true"
                 />
@@ -453,7 +614,9 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                       className="group relative w-full text-left py-1.5 pl-2 transition-colors cursor-pointer"
                     >
                       <span
-                        className={`absolute -left-[17px] top-3 w-2 h-2 rounded-full border transition-all duration-300 ${
+                        className={`absolute -left-[17px] top-3 w-2 h-2 rounded-full border ${
+                          prefersReducedMotion ? '' : 'transition-all duration-300'
+                        } ${
                           isActive
                             ? 'bg-[#9AB4CE] border-[#9AB4CE] scale-125 shadow-[0_0_12px_rgba(154,180,206,0.85)]'
                             : 'bg-[#050507] border-[#292E36] group-hover:border-[#9AB4CE]/60'
@@ -534,14 +697,13 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                       {l(milestone.narrative)}
                     </p>
 
-                    {/* Archival Disclaimer (e.g. Chapter 00 undated archive note) */}
                     {milestone.disclaimerNote && (
                       <div className="rounded-xl bg-[#101218] border border-[#B0A18A]/30 px-4 py-2.5 text-xs text-[#B0A18A]">
                         {l(milestone.disclaimerNote)}
                       </div>
                     )}
 
-                    {/* Historical Browser / Archival Word Cover Frame */}
+                    {/* Historical Browser / Archival Word Cover / Optional Reserved Preview Frame */}
                     {artifact && (
                       <figure className="journey-frame-reveal rounded-2xl bg-[#101218] border border-[#292E36] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                         {/* Minimal Frame Top Bar */}
@@ -561,10 +723,10 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                             <span className="font-mono text-[10px] text-[#AAB7C4] hidden sm:inline">
                               {l(artifact.dateTag)}
                             </span>
-                            {artifact.kind !== 'word_cover' && artifact.src && !isImageFailed && (
+                            {artifact.kind === 'image' && artifact.src && !isImageFailed && (
                               <button
                                 type="button"
-                                onClick={() => setLightboxArtifact(artifact)}
+                                onClick={() => openLightbox(artifact)}
                                 aria-label={
                                   isEn
                                     ? `Inspect ${artifact.versionLabel} in full screen`
@@ -579,33 +741,48 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                           </div>
                         </div>
 
-                        {artifact.kind === 'word_cover' || !artifact.src || isImageFailed ? (
+                        {artifact.kind === 'word_cover' && !artifact.src ? (
                           <DarkWordDocumentCover isEn={isEn} />
+                        ) : artifact.kind === 'optional_preview' && !artifact.src ? (
+                          <OptionalArchiveSlotFrame artifact={artifact} isEn={isEn} />
+                        ) : !artifact.src || isImageFailed ? (
+                          <UnavailableArtifactImageState artifact={artifact} isEn={isEn} />
                         ) : (
                           <button
                             type="button"
-                            onClick={() => setLightboxArtifact(artifact)}
+                            onClick={() => openLightbox(artifact)}
                             className="group block w-full bg-[#050507] overflow-hidden cursor-zoom-in text-left"
                             aria-label={l(artifact.alt)}
                           >
-                            <img
-                              src={artifact.src}
-                              alt={l(artifact.alt)}
-                              loading="lazy"
-                              decoding="async"
-                              onError={() =>
-                                setFailedImages((prev) => ({ ...prev, [artifact.id]: true }))
-                              }
-                              className="w-full h-auto max-h-[620px] object-contain mx-auto transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                            />
+                            <div className="w-full aspect-[2160/1500] max-h-[620px] flex items-center justify-center bg-[#050507] overflow-hidden">
+                              <img
+                                src={artifact.src}
+                                alt={l(artifact.alt)}
+                                width={artifact.width}
+                                height={artifact.height}
+                                loading="lazy"
+                                decoding="async"
+                                onError={() =>
+                                  setFailedImages((prev) => ({ ...prev, [artifact.id]: true }))
+                                }
+                                className="journey-zoom-img w-full h-full object-contain"
+                              />
+                            </div>
                           </button>
                         )}
 
-                        <figcaption className="px-4 sm:px-5 py-3 bg-[#101218] border-t border-[#292E36] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#AAB7C4]">
-                          <span>{l(artifact.caption)}</span>
-                          <span className="font-mono text-[10px] text-[#9AB4CE]/85 shrink-0">
-                            {l(artifact.provenanceNote)}
-                          </span>
+                        <figcaption className="px-4 sm:px-5 py-3.5 bg-[#101218] border-t border-[#292E36] space-y-2 text-xs text-[#AAB7C4]">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span className="text-[#F4F4F5]/90">{l(artifact.caption)}</span>
+                            <span className="font-mono text-[10px] text-[#9AB4CE]/85 shrink-0">
+                              {l(artifact.provenanceNote)}
+                            </span>
+                          </div>
+                          {(artifact.kind === 'image' || artifact.isHistoricalUnreviewed) && (
+                            <p className="text-[11px] text-[#B0A18A]/90 border-t border-[#292E36]/70 pt-2 leading-relaxed">
+                              {l(HISTORICAL_ARCHIVE_DISCLAIMER)}
+                            </p>
+                          )}
                         </figcaption>
                       </figure>
                     )}
@@ -613,19 +790,30 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                     {/* Verified Platform Snapshot (Chapter 04) */}
                     {milestone.verifiedStats && (
                       <div className="space-y-4 pt-1">
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                           {milestone.verifiedStats.map((stat) => (
                             <div
-                              key={stat.value + stat.label.en}
+                              key={stat.label.en}
                               className="rounded-xl bg-[#101218] border border-[#292E36] p-4 space-y-1"
                             >
                               <div className="font-serif text-2xl sm:text-3xl font-semibold text-[#F4F4F5] tabular-nums">
                                 {stat.value}
                               </div>
-                              <div className="text-xs text-[#9AB4CE]">{l(stat.label)}</div>
+                              <div className="text-xs font-medium text-[#9AB4CE]">
+                                {l(stat.label)}
+                              </div>
+                              <div className="font-mono text-[10px] text-[#AAB7C4]/80">
+                                {l(stat.detail)}
+                              </div>
                             </div>
                           ))}
                         </div>
+
+                        {milestone.indexSummaryNote && (
+                          <p className="text-xs text-[#AAB7C4]/85 leading-relaxed">
+                            {l(milestone.indexSummaryNote)}
+                          </p>
+                        )}
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           <a
@@ -744,14 +932,15 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
       {/* ACCESSIBLE ARCHIVE IMAGE LIGHTBOX */}
       {lightboxArtifact && lightboxArtifact.src && (
         <div
+          ref={lightboxRef}
           role="dialog"
           aria-modal="true"
           aria-label={l(lightboxArtifact.alt)}
-          className="fixed inset-0 z-50 bg-[#000000]/92 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
-          onClick={() => setLightboxArtifact(null)}
+          className="fixed inset-0 z-50 bg-[#000000]/94 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6 overscroll-contain"
+          onClick={closeLightbox}
         >
           <div
-            className="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 pb-3 border-b border-[#292E36]"
+            className="max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-3 border-b border-[#292E36]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="min-w-0">
@@ -762,35 +951,76 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                 {l(lightboxArtifact.dateTag)}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setLightboxArtifact(null)}
-              autoFocus
-              aria-label={isEn ? 'Close archive preview' : 'Arşiv önizlemesini kapat'}
-              className="w-10 h-10 rounded-xl bg-[#17191E] hover:bg-[#292E36] border border-[#292E36] flex items-center justify-center text-[#F4F4F5] transition-colors cursor-pointer shrink-0"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsLightboxZoomed((z) => !z)}
+                aria-pressed={isLightboxZoomed}
+                aria-label={
+                  isLightboxZoomed
+                    ? isEn
+                      ? 'Fit image to screen'
+                      : 'Görseli ekrana sığdır'
+                    : isEn
+                      ? 'Zoom in to inspect image'
+                      : 'Yakınlaştırarak incele'
+                }
+                className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-[#17191E] hover:bg-[#292E36] border border-[#292E36] inline-flex items-center justify-center gap-1.5 text-xs font-mono text-[#F4F4F5] transition-colors cursor-pointer"
+              >
+                {isLightboxZoomed ? (
+                  <ZoomOut className="w-4 h-4 text-[#9AB4CE]" />
+                ) : (
+                  <ZoomIn className="w-4 h-4 text-[#9AB4CE]" />
+                )}
+                <span className="hidden sm:inline">
+                  {isLightboxZoomed ? (isEn ? 'Fit' : 'Sığdır') : isEn ? 'Zoom' : 'Yakınlaştır'}
+                </span>
+              </button>
+
+              <button
+                ref={lightboxCloseBtnRef}
+                type="button"
+                onClick={closeLightbox}
+                aria-label={isEn ? 'Close archive preview' : 'Arşiv önizlemesini kapat'}
+                className="min-w-[44px] min-h-[44px] rounded-xl bg-[#17191E] hover:bg-[#292E36] border border-[#292E36] flex items-center justify-center text-[#F4F4F5] transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
           <div
-            className="flex-1 min-h-0 flex items-center justify-center py-4"
+            className={`flex-1 min-h-0 py-3 sm:py-4 ${
+              isLightboxZoomed
+                ? 'overflow-auto touch-pan-x touch-pan-y flex items-start justify-start sm:justify-center'
+                : 'flex items-center justify-center overflow-hidden'
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={lightboxArtifact.src}
               alt={l(lightboxArtifact.alt)}
-              className="max-w-full max-h-[75vh] w-auto h-auto object-contain rounded-xl border border-[#292E36] bg-[#050507]"
+              width={lightboxArtifact.width}
+              height={lightboxArtifact.height}
+              onClick={() => setIsLightboxZoomed((z) => !z)}
+              className={
+                isLightboxZoomed
+                  ? 'w-[180vw] sm:w-[145vw] max-w-none h-auto rounded-xl border border-[#292E36] bg-[#050507] cursor-zoom-out'
+                  : 'max-w-full max-h-[68vh] sm:max-h-[75vh] w-auto h-auto object-contain rounded-xl border border-[#292E36] bg-[#050507] cursor-zoom-in'
+              }
             />
           </div>
 
           <div
-            className="max-w-4xl w-full mx-auto text-center space-y-1 pt-3 border-t border-[#292E36]"
+            className="max-w-4xl w-full mx-auto text-center space-y-1.5 pt-3 border-t border-[#292E36]"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-xs sm:text-sm text-[#F4F4F5]">{l(lightboxArtifact.caption)}</p>
             <p className="font-mono text-[11px] text-[#9AB4CE]/85">
               {l(lightboxArtifact.provenanceNote)}
+            </p>
+            <p className="text-[11px] text-[#B0A18A]/90 leading-relaxed">
+              {l(HISTORICAL_ARCHIVE_DISCLAIMER)}
             </p>
           </div>
         </div>

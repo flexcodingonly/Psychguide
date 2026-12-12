@@ -45,8 +45,10 @@ import {
 import {
   JOURNEY_MILESTONES,
   JOURNEY_OPENING,
-  JOURNEY_CLOSING
+  JOURNEY_CLOSING,
+  HISTORICAL_ARCHIVE_DISCLAIMER
 } from '../src/data/journeyData';
+import { PLATFORM_METRICS } from '../src/data/platformMetrics.generated';
 import { AboutStudioView } from '../src/components/AboutStudioView';
 import { LanguageProvider } from '../src/i18n/LanguageContext';
 
@@ -418,15 +420,37 @@ test('Our Journey chronicle covers Chapters 00-05, preserves archival image asse
   assert.ok(JOURNEY_CLOSING.headline.en.includes('still being written'));
   assert.ok(JOURNEY_CLOSING.headline.tr.includes('yazılmaya devam ediyor'));
 
-  // Verify Chapter 01-03 historical WebP renders exist on disk
+  // Verify Chapter 01-03 historical WebP renders exist on disk with explicit dimensions
   for (const milestone of JOURNEY_MILESTONES.slice(1, 4)) {
-    assert.ok(milestone.artifact, `Missing artifact on ${milestone.chapterCode}`);
-    const relPublicPath = milestone.artifact!.src.replace(/^\//, '');
+    assert.ok(milestone.artifact?.src, `Missing artifact src on ${milestone.chapterCode}`);
+    assert.equal(milestone.artifact!.width, 2160);
+    assert.equal(milestone.artifact!.height, 1500);
+    const relPublicPath = milestone.artifact!.src!.replace(/^\//, '');
     assert.ok(
       fs.existsSync(path.resolve(ROOT, 'public', relPublicPath)),
       `Missing historical WebP asset at public/${relPublicPath}`
     );
   }
+
+  // Verify optional reserved archive slots and bilingual historical disclaimer
+  assert.equal(JOURNEY_MILESTONES[0].artifact?.optionalSlotPath, '/journey/clinical-pearls-ds.webp');
+  assert.equal(JOURNEY_MILESTONES[4].artifact?.kind, 'optional_preview');
+  assert.equal(JOURNEY_MILESTONES[4].artifact?.optionalSlotPath, '/journey/trpsych-labs-current.webp');
+  assert.ok(HISTORICAL_ARCHIVE_DISCLAIMER.en.includes('not current medical guidance'));
+  assert.ok(HISTORICAL_ARCHIVE_DISCLAIMER.tr.includes('güncel tıbbi öneri'));
+
+  // Verify lightweight derived PLATFORM_METRICS match authoritative datasets and distinguish total vs indexable
+  assert.equal(PLATFORM_METRICS.disordersTotal, DISORDERS_DATA.length);
+  assert.equal(PLATFORM_METRICS.medicationsTotal, MEDICATIONS_DATA.length);
+  assert.equal(PLATFORM_METRICS.guidelinesTotal, CLINICAL_GUIDELINES_DATA.length);
+  assert.equal(PLATFORM_METRICS.azTotal, TOTAL_ENCYCLOPEDIA_COUNT);
+  assert.equal(PLATFORM_METRICS.azIndexable, COMMON_SYMPTOMS_DATA.length);
+  assert.equal(PLATFORM_METRICS.patientGuidesTotal, PATIENT_GUIDE_REGISTRY.length);
+  assert.equal(PLATFORM_METRICS.patientGuidesIndexable, INDEXABLE_PATIENT_GUIDES.length);
+  assert.equal(PLATFORM_METRICS.patientGuidesDraftNoIndex, DRAFT_PATIENT_GUIDES.length);
+  assert.equal(PLATFORM_METRICS.researchStudiesTotal, RESEARCH_STUDIES_DATA.length);
+  assert.ok(PLATFORM_METRICS.azTotal > PLATFORM_METRICS.azIndexable);
+  assert.ok(PLATFORM_METRICS.patientGuidesTotal > PLATFORM_METRICS.patientGuidesIndexable);
 
   // Verify AboutStudioView renders the Our Journey / Hikayemiz cinematic card in both languages
   const enHtml = ReactDOMServer.renderToStaticMarkup(
@@ -451,14 +475,22 @@ test('Our Journey chronicle covers Chapters 00-05, preserves archival image asse
   assert.ok(trHtml.includes('Hikâyemiz'));
   assert.ok(trHtml.includes('Hikâyemizi keşfet'));
 
-  // Verify JourneyView & journey.css include IntersectionObserver, Lightbox Escape, and prefers-reduced-motion
+  // Verify JourneyView & journey.css include unavailable-image fallback, lightbox a11y, orbital pause, and reduced-motion rules
   const journeySrc = fs.readFileSync(path.resolve(ROOT, 'src/components/JourneyView.tsx'), 'utf-8');
+  assert.ok(journeySrc.includes('UnavailableArtifactImageState'));
   assert.ok(journeySrc.includes('IntersectionObserver'));
   assert.ok(journeySrc.includes("e.key === 'Escape'"));
-  assert.ok(journeySrc.includes('prefers-reduced-motion: reduce'));
+  assert.ok(journeySrc.includes("e.key === 'Tab'"));
+  assert.ok(journeySrc.includes('lastFocusedElementRef'));
+  assert.ok(journeySrc.includes("document.body.style.overflow = 'hidden'"));
+  assert.ok(journeySrc.includes('orbitalPaused'));
+  assert.ok(journeySrc.includes('HISTORICAL_ARCHIVE_DISCLAIMER'));
+  assert.ok(journeySrc.includes('aspect-[2160/1500]'));
 
   const journeyCss = fs.readFileSync(path.resolve(ROOT, 'src/components/journey.css'), 'utf-8');
   assert.ok(journeyCss.includes('prefers-reduced-motion: reduce'));
+  assert.ok(journeyCss.includes('.journey-motion-paused'));
+  assert.ok(journeyCss.includes('.journey-zoom-img'));
 });
 
 
