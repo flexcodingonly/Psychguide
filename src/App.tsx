@@ -1128,7 +1128,7 @@ export default function App() {
                       }}
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
-                      {lang === 'en' ? 'Editorial principles' : 'Editoryal ilkeler'}
+                      {lang === 'en' ? 'About' : 'Hakkımızda'}
                     </a>
                   </li>
                   <li>
@@ -1154,7 +1154,7 @@ export default function App() {
                       }}
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
-                      {lang === 'en' ? 'Privacy policy' : 'Gizlilik politikası'}
+                      {lang === 'en' ? 'Terms and Privacy' : 'Kullanım Koşulları ve Gizlilik'}
                     </a>
                   </li>
                   <li className="space-y-1">

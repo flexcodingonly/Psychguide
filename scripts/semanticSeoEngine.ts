@@ -164,6 +164,8 @@ export interface ClientSearchIndexRecord {
   targetId?: string;
   queryTab?: string;
   terms: string;
+  approved?: boolean;
+  reviewStatus?: string;
 }
 
 export interface ContentGapItem {
@@ -445,6 +447,52 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       stats
     );
     entityKeywords.push(recEn);
+
+    searchIndexTr.push({
+      id: `disorder-${d.id}`,
+      cat: 'disorders',
+      catLabel: 'Tanı Ölçütü',
+      title: d.name,
+      sub: `${d.category} · DSM: ${d.dsmCode}${d.icd11Code ? ` · ICD-11: ${d.icd11Code}` : ''}`,
+      badge: d.dsmCode,
+      portal: 'professional',
+      section: 'disorders',
+      targetId: d.id,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([
+        d.name,
+        enName,
+        d.category,
+        d.dsmCode,
+        d.icd11Code,
+        d.summary,
+        ...(d.subtypesOrSpecifiers || []).slice(0, 4)
+      ])
+    });
+
+    searchIndexEn.push({
+      id: `disorder-${d.id}`,
+      cat: 'disorders',
+      catLabel: 'Diagnosis',
+      title: enName,
+      sub: `${enCat} · DSM: ${enLoc.dsmCode}${enLoc.icd11Code ? ` · ICD-11: ${enLoc.icd11Code}` : ''}`,
+      badge: enLoc.dsmCode,
+      portal: 'professional',
+      section: 'disorders',
+      targetId: d.id,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([
+        enName,
+        d.name,
+        enCat,
+        enLoc.dsmCode,
+        enLoc.icd11Code,
+        enLoc.summary,
+        ...(enLoc.subtypesOrSpecifiers || []).slice(0, 4)
+      ])
+    });
   }
 
   // =========================================================================
@@ -570,6 +618,53 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       stats
     );
     entityKeywords.push(recEn);
+
+    const isDraftMed = Boolean(m.isDraft);
+    searchIndexTr.push({
+      id: `med-${m.id}`,
+      cat: 'medications',
+      catLabel: 'İlaç Monografı',
+      title: `${m.genericName}${m.brandNamesTR.length ? ` (${m.brandNamesTR.slice(0, 2).join(', ')})` : ''}`,
+      sub: isDraftMed ? m.drugClass : `${m.drugClass} · Başlangıç: ${m.startingDose} · Hedef: ${m.targetDose}`,
+      badge: m.drugClass,
+      portal: 'professional',
+      section: 'treatments',
+      targetId: m.id,
+      approved: !isDraftMed,
+      reviewStatus: isDraftMed ? 'draft' : 'approved',
+      terms: buildCompactTerms([
+        m.genericName,
+        enName,
+        m.drugClass,
+        ...m.brandNamesTR,
+        ...verifiedAliases,
+        ...m.indications.slice(0, 5),
+        ...m.metabolismEnzymes.slice(0, 4)
+      ])
+    });
+
+    searchIndexEn.push({
+      id: `med-${m.id}`,
+      cat: 'medications',
+      catLabel: 'Drug Monograph',
+      title: `${enName}${cleanEnBrands.length ? ` (${cleanEnBrands.slice(0, 2).join(', ')})` : ''}`,
+      sub: isDraftMed ? enClass : `${enClass} · t1/2: ${enMed.halfLife} · Start: ${enMed.startingDose}`,
+      badge: enClass,
+      portal: 'professional',
+      section: 'treatments',
+      targetId: m.id,
+      approved: !isDraftMed,
+      reviewStatus: isDraftMed ? 'draft' : 'approved',
+      terms: buildCompactTerms([
+        enName,
+        m.genericName,
+        enClass,
+        ...cleanEnBrands.slice(0, 4),
+        ...verifiedAliases,
+        ...(enMed.indications || []).slice(0, 5),
+        ...enMed.metabolismEnzymes.slice(0, 4)
+      ])
+    });
   }
 
   // =========================================================================
@@ -642,6 +737,48 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       stats
     );
     entityKeywords.push(recEn);
+
+    searchIndexTr.push({
+      id: `az-${sym.slug}`,
+      cat: 'concepts',
+      catLabel: 'Psikiyatri A–Z',
+      title: `${sym.label} (${sym.medicalTerm})`,
+      sub: `${sym.category} · ${sym.shortAnswer.slice(0, 80)}`,
+      badge: sym.category,
+      portal: 'patient',
+      targetId: `belirtiler/${sym.slug}`,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([
+        sym.label,
+        sym.medicalTerm,
+        sym.englishTerm,
+        sym.category,
+        ...sym.laySynonyms,
+        ...(sym.associatedConditions?.psychiatric || []).slice(0, 4)
+      ])
+    });
+
+    searchIndexEn.push({
+      id: `az-${sym.slug}`,
+      cat: 'concepts',
+      catLabel: 'Psychiatry A–Z',
+      title: `${locEn.label} (${sym.englishTerm})`,
+      sub: `${locEn.category} · ${locEn.shortAnswer.slice(0, 80)}`,
+      badge: locEn.category,
+      portal: 'patient',
+      targetId: `symptoms/${enSlug}`,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([
+        locEn.label,
+        sym.englishTerm,
+        sym.medicalTerm,
+        locEn.category,
+        ...locEn.laySynonyms,
+        ...(locEn.associatedConditions?.psychiatric || []).slice(0, 4)
+      ])
+    });
   }
 
   for (const exp of EXPANDED_AZ_ENTRIES) {
@@ -705,12 +842,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     searchIndexTr.push({
       id: `az-exp-${exp.slug}`,
       cat: 'concepts',
-      catLabel: isReviewed ? 'Psikiyatri A–Z' : 'Psikiyatri A–Z · Taslak',
+      catLabel: 'Psikiyatri A–Z',
       title: exp.medicalTermTr,
       sub: exp.shortAnswerTr.slice(0, 95),
-      ...(isReviewed ? {} : { badge: 'Taslak' }),
       portal: 'patient',
       targetId: `belirtiler/${exp.slug}`,
+      approved: isReviewed,
+      reviewStatus: isReviewed ? 'approved' : 'draft',
       terms: buildCompactTerms([
         exp.medicalTermTr,
         exp.labelTr,
@@ -723,12 +861,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     searchIndexEn.push({
       id: `az-exp-${exp.enSlug}`,
       cat: 'concepts',
-      catLabel: isReviewed ? 'Psychiatry A–Z' : 'Psychiatry A–Z · Draft',
+      catLabel: 'Psychiatry A–Z',
       title: exp.englishTerm,
       sub: exp.shortAnswerEn.slice(0, 95),
-      ...(isReviewed ? {} : { badge: 'Draft' }),
       portal: 'patient',
       targetId: `symptoms/${exp.enSlug}`,
+      approved: isReviewed,
+      reviewStatus: isReviewed ? 'approved' : 'draft',
       terms: buildCompactTerms([
         exp.englishTerm,
         exp.labelEn,
@@ -801,6 +940,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       badge: 'MSE',
       portal: 'professional',
       section: 'assessment',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([grp.title, grp.description, 'ruhsal durum muayenesi epikriz', ...termsTr, ...(termsEn || [])])
     });
     searchIndexEn.push({
@@ -812,6 +953,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       badge: 'MSE',
       portal: 'professional',
       section: 'assessment',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([enGrp?.title || grp.title, enGrp?.description, 'mental status examination writeup', ...termsEn, ...termsTr.slice(0, 5)])
     });
   });
@@ -933,6 +1076,36 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         note: `Scale [${s.code}] ${enTitle} has scoringEnabled=false (${s.disabledReason || s.licenseNote}); preserved as noindex reference-only.`
       });
     }
+
+    searchIndexTr.push({
+      id: `scale-${s.id}`,
+      cat: 'scales',
+      catLabel: 'Klinik Ölçek',
+      title: `[${s.code}] ${s.name}`,
+      sub: `${s.targetCondition} · ${s.questions.length} Soru`,
+      badge: s.code,
+      portal: 'professional',
+      section: 'scales',
+      targetId: s.id,
+      approved: isActive,
+      reviewStatus: isActive ? 'approved' : 'reference_only',
+      terms: buildCompactTerms([s.code, s.name, s.officialName, s.targetCondition, s.category, enTitle, enCode])
+    });
+
+    searchIndexEn.push({
+      id: `scale-${s.id}`,
+      cat: 'scales',
+      catLabel: 'Clinical Scale',
+      title: `[${enCode}] ${enTitle}`,
+      sub: `${s.questions.length} Items · Validated Rating Scale`,
+      badge: enCode,
+      portal: 'professional',
+      section: 'scales',
+      targetId: s.id,
+      approved: isActive,
+      reviewStatus: isActive ? 'approved' : 'reference_only',
+      terms: buildCompactTerms([enCode, enTitle, s.officialName, s.code, s.name, s.targetCondition, s.category])
+    });
   }
 
   const calculatorSpecs = [
@@ -1025,6 +1198,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       badge: 'Hesaplayıcı',
       portal: 'professional',
       section: 'tables',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([calc.trTitle, ...calc.trKeywords, calc.enTitle])
     });
     searchIndexEn.push({
@@ -1036,6 +1211,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       badge: 'Calculator',
       portal: 'professional',
       section: 'tables',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([calc.enTitle, ...calc.enKeywords, calc.trTitle])
     });
   }
@@ -1086,6 +1263,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       badge: ix.severity,
       portal: 'professional',
       section: 'tables',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([ix.drugA, ix.drugB, ix.title, ix.mechanism, ix.clinicalRisk])
     });
     searchIndexEn.push({
@@ -1097,6 +1276,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       badge: ix.severity,
       portal: 'professional',
       section: 'tables',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([ix.drugA, ix.drugB, 'drug interaction', ix.title, ix.severity])
     });
   });
@@ -1256,6 +1437,33 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         stats
       )
     );
+
+    searchIndexTr.push({
+      id: `guideline-${g.id}`,
+      cat: 'guidelines',
+      catLabel: 'Kılavuz',
+      title: g.title,
+      sub: `${g.sourceReference} · ${g.executiveSummary.slice(0, 80)}`,
+      badge: g.shortTitle,
+      portal: 'professional',
+      section: 'references',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([g.title, g.shortTitle, g.category, g.sourceReference, enG?.title])
+    });
+    searchIndexEn.push({
+      id: `guideline-${g.id}`,
+      cat: 'guidelines',
+      catLabel: 'Guideline',
+      title: enG?.title || g.title,
+      sub: `${enG?.sourceReference || g.sourceReference} · ${(enG?.executiveSummary || g.executiveSummary).slice(0, 80)}`,
+      badge: enG?.shortTitle || g.shortTitle,
+      portal: 'professional',
+      section: 'references',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([enG?.title || g.title, enG?.shortTitle || g.shortTitle, enG?.category || g.category, g.title])
+    });
   });
 
   OFFICIAL_GUIDELINES_REGISTRY.forEach((og, idx) => {
@@ -1381,6 +1589,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       badge: th.code,
       portal: 'patient',
       targetId: 'terapiler',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([th.name, th.code, th.categoryLabel, ...th.bestFor, enTh?.name, enTh?.code])
     });
     searchIndexEn.push({
@@ -1392,6 +1602,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       badge: enTh?.code || th.code,
       portal: 'patient',
       targetId: 'therapies',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([enTh?.name || th.name, enTh?.code || th.code, ...(enTh?.bestFor || th.bestFor), 'talking therapies', 'counselling', th.name])
     });
   }
@@ -1492,6 +1704,33 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         stats
       )
     );
+
+    searchIndexTr.push({
+      id: `psych-${idStr}`,
+      cat: 'psychodynamic',
+      catLabel: 'Psikodinamik',
+      title: p.title,
+      sub: `${p.concept} · ${p.summary.slice(0, 80)}`,
+      badge: 'Psikodinamik',
+      portal: 'psychodynamic',
+      targetId: idStr,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([p.title, p.concept, p.summary, enArt?.title, enArt?.concept])
+    });
+    searchIndexEn.push({
+      id: `psych-${idStr}`,
+      cat: 'psychodynamic',
+      catLabel: 'Psychodynamic',
+      title: enArt?.title || p.title,
+      sub: `${enArt?.concept || p.concept} · ${(enArt?.summary || p.summary).slice(0, 80)}`,
+      badge: 'Psychodynamic',
+      portal: 'psychodynamic',
+      targetId: idStr,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([enArt?.title || p.title, enArt?.concept || p.concept, p.title, p.concept])
+    });
   });
 
   DEFENSE_MECHANISMS_DATA.forEach(def => {
@@ -1537,6 +1776,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       sub: `${def.level} · ${def.definition.slice(0, 85)}`,
       badge: 'Savunma',
       portal: 'psychodynamic',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([def.turkishName, def.name, def.level, def.definition, def.associatedPathology])
     });
     searchIndexEn.push({
@@ -1547,6 +1788,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       sub: def.definition.slice(0, 95),
       badge: 'Defense',
       portal: 'psychodynamic',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([def.name, 'ego defense mechanism', 'defence mechanism', def.turkishName])
     });
   });
@@ -1735,6 +1978,33 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         stats
       )
     );
+
+    searchIndexTr.push({
+      id: `exp-${exp.key}`,
+      cat: 'tools',
+      catLabel: 'Deneysel (3D)',
+      title: `Deneysel 3D: ${exp.label}`,
+      sub: exp.seoDesc.slice(0, 95),
+      badge: '3D Lab',
+      portal: 'experimental',
+      targetId: exp.trSlug,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([exp.label, exp.trSlug, exp.seoDesc, 'deneysel 3d nobiyoloji laboratuvar'])
+    });
+    searchIndexEn.push({
+      id: `exp-${exp.key}`,
+      cat: 'tools',
+      catLabel: 'Experimental (3D)',
+      title: `Experimental 3D: ${exp.label}`,
+      sub: exp.caption.slice(0, 95),
+      badge: '3D Lab',
+      portal: 'experimental',
+      targetId: exp.enSlug,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([exp.label, exp.enSlug, exp.caption, 'experimental 3d neurobiology lab'])
+    });
   });
 
   // =========================================================================
@@ -1789,6 +2059,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       portal: 'professional',
       section: 'special_areas',
       targetId: sa.id,
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([sa.title, sa.category, sa.summary, ...sa.clinicalMatrix.map(m => m.label), enTitle])
     });
     searchIndexEn.push({
@@ -1801,6 +2073,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       portal: 'professional',
       section: 'special_areas',
       targetId: sa.id,
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([enTitle, enSa?.category, enSa?.summary, ...(enSa?.clinicalMatrix || []).map(m => m.label), sa.title])
     });
   });
@@ -1879,6 +2153,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     sub: 'Ebeveynler için yaş dönemleri ve hekimler için gelişimsel klinik tanı dizini.',
     badge: 'Ebeveyn & Hekim',
     portal: 'child_psychiatry',
+    approved: true,
+    reviewStatus: 'approved',
     terms: buildCompactTerms([
       'çocuk psikiyatrisi çocuk ve ergen psikiyatrisi ergen psikiyatrisi çocuk ruh sağlığı',
       'çocuklarda DEHB otizm belirtileri disleksi öğrenme güçlüğü çocuklarda tik konuşma gecikmesi enürezis ergen depresyonu çocuklarda kaygı'
@@ -1892,6 +2168,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     sub: 'Age-band parent guides and developmentally informed clinical directory for clinicians.',
     badge: 'Parents & Clinicians',
     portal: 'child_psychiatry',
+    approved: true,
+    reviewStatus: 'approved',
     terms: buildCompactTerms([
       'child psychiatry child and adolescent psychiatry pediatric paediatric psychiatry child adolescent mental health CAMHS',
       'childhood ADHD autism assessment learning disorders tic disorders childhood anxiety'
@@ -1939,6 +2217,35 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         stats
       )
     );
+
+    searchIndexTr.push({
+      id: `emergency-${em.id}`,
+      cat: 'emergency',
+      catLabel: 'Acil Protokol',
+      title: em.title,
+      sub: em.quickSummary.slice(0, 95),
+      badge: '112 / Acil',
+      portal: 'professional',
+      section: 'emergency',
+      targetId: em.id,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([em.title, em.category, em.quickSummary, enTitle, ...em.pharmacotherapyDosing.map(p => p.drug)])
+    });
+    searchIndexEn.push({
+      id: `emergency-${em.id}`,
+      cat: 'emergency',
+      catLabel: 'Emergency Protocol',
+      title: enTitle,
+      sub: (enEm?.quickSummary || enMeta?.desc || em.quickSummary).slice(0, 95),
+      badge: '988 / 112',
+      portal: 'professional',
+      section: 'emergency',
+      targetId: em.id,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([enTitle, enEm?.category || em.category, enEm?.quickSummary || enMeta?.desc, em.title])
+    });
   });
 
   entityKeywords.push(
@@ -2033,23 +2340,27 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     searchIndexTr.push({
       id: `cond-${guide.trSlug}`,
       cat: 'disorders',
-      catLabel: isPublished ? 'Hasta Rehberi' : 'Hasta Rehberi · Taslak',
+      catLabel: 'Hasta Rehberi',
       title: isPublished ? `${guide.trName} — Hasta & Aile Rehberi` : guide.trName,
       sub: enGuide?.whatIs?.slice(0, 95) || enGuide?.warmIntro?.slice(0, 95) || 'Belirtiler, nedenler, tedavi ve aile desteği',
-      badge: isPublished ? 'Hasta Rehberi' : 'Taslak',
+      ...(isPublished ? { badge: 'Hasta Rehberi' } : {}),
       portal: 'patient',
       targetId: guide.trSlug,
+      approved: isPublished,
+      reviewStatus: isPublished ? 'approved' : 'draft',
       terms: buildCompactTerms([guide.trName, guide.trSlug, guide.enSlug, enGuide?.name, ...guide.trKeywords, 'hasta rehberi aile destegi'])
     });
     searchIndexEn.push({
       id: `cond-${guide.enSlug}`,
       cat: 'disorders',
-      catLabel: isPublished ? 'Patient Guide' : 'Patient Guide · Draft',
+      catLabel: 'Patient Guide',
       title: isPublished ? `${enGuide?.name || guide.enSlug} Guide` : enGuide?.name || guide.enSlug,
       sub: (enGuide?.whatIs || enGuide?.warmIntro || '').slice(0, 95),
-      badge: isPublished ? 'Guide' : 'Draft',
+      ...(isPublished ? { badge: 'Guide' } : {}),
       portal: 'patient',
       targetId: guide.enSlug,
+      approved: isPublished,
+      reviewStatus: isPublished ? 'approved' : 'draft',
       terms: buildCompactTerms([
         enGuide?.name,
         guide.enSlug,
@@ -2265,6 +2576,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       sub: `${ref.authors} (${ref.year}) · ${ref.journalOrPublisher}`,
       badge: String(ref.year),
       portal: 'resources',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([ref.title, ref.authors, ref.journalOrPublisher, ref.category, ref.summary])
     });
     searchIndexEn.push({
@@ -2275,6 +2588,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       sub: `${enRef?.authors || ref.authors} (${ref.year}) · ${enRef?.journalOrPublisher || ref.journalOrPublisher}`,
       badge: String(ref.year),
       portal: 'resources',
+      approved: true,
+      reviewStatus: 'approved',
       terms: buildCompactTerms([enRef?.title || ref.title, enRef?.authors || ref.authors, enRef?.journalOrPublisher || ref.journalOrPublisher, enRef?.category])
     });
   });

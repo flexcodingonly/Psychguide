@@ -10,6 +10,10 @@ import { DISORDERS_DATA } from '../src/data/disordersData';
 import { MEDICATIONS_DATA } from '../src/data/medicationsData';
 import { SCALES_DATA } from '../src/data/scalesData';
 import { COMMON_SYMPTOMS_DATA } from '../src/data/commonSymptomsData';
+import {
+  isValidPastOrPresentIsoDate,
+  type SeoLastmodManifest
+} from './seoLastmodHelper';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -193,24 +197,79 @@ const allLocSet = new Set(allLocs);
 const missingFromSitemap = routes.filter(r => !allLocSet.has(r.canonicalUrl));
 const leakedNoIndex = noIndexRoutes.filter(r => allLocSet.has(r.canonicalUrl));
 const hasXhtmlLinks = sitemapXml.includes('xhtml:link rel="alternate" hreflang="en"');
-const lastmodMatches = sitemapXml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || [];
-const lastmodCount = lastmodMatches.length;
-const expectedLastmodCount = routes.filter(r => Boolean(r.dateModified && /^\d{4}-\d{2}-\d{2}$/.test(r.dateModified))).length;
+
+const manifestPath = path.resolve(ROOT, 'src/data/seoLastmodManifest.json');
+const manifestExists = fs.existsSync(manifestPath);
+const manifest: SeoLastmodManifest = manifestExists
+  ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
+  : {};
+
 const todayIso = new Date().toISOString().split('T')[0];
-const fabricatedTodayCount = lastmodMatches.filter(tag => tag === `<lastmod>${todayIso}</lastmod>`).length;
+const urlBlockRegex = /<url>\s*<loc>(.*?)<\/loc>(?:\s*<lastmod>(.*?)<\/lastmod>)?/g;
+const sitemapLastmodByUrl = new Map<string, string | undefined>();
+let ubMatch: RegExpExecArray | null;
+while ((ubMatch = urlBlockRegex.exec(sitemapXml)) !== null) {
+  sitemapLastmodByUrl.set(ubMatch[1], ubMatch[2]);
+}
+
+let invalidOrFutureDates = 0;
+let manifestMismatchCount = 0;
+let jsonLdDateMismatchCount = 0;
+let todayStampedCount = 0;
+let datedCount = 0;
+
+for (const r of routes) {
+  const manifestDate = manifest[r.path]?.lastmod;
+  const sitemapDate = sitemapLastmodByUrl.get(r.canonicalUrl);
+  const routeDate = r.dateModified;
+
+  if (routeDate !== manifestDate || sitemapDate !== manifestDate) {
+    manifestMismatchCount++;
+  }
+  if (manifestDate !== undefined) {
+    datedCount++;
+    if (!isValidPastOrPresentIsoDate(manifestDate, todayIso)) {
+      invalidOrFutureDates++;
+    }
+    if (manifestDate === todayIso) {
+      todayStampedCount++;
+    }
+  }
+
+  const graph = Array.isArray(r.jsonLd?.['@graph']) ? (r.jsonLd!['@graph'] as Array<Record<string, unknown>>) : [];
+  const webpageNode = graph.find(
+    n =>
+      n &&
+      typeof n === 'object' &&
+      (n['@type'] === 'WebPage' ||
+        n['@type'] === 'MedicalWebPage' ||
+        n['@type'] === 'Article' ||
+        (typeof n['@id'] === 'string' && n['@id'].endsWith('#webpage')))
+  );
+  if (webpageNode) {
+    const ldDate = typeof webpageNode.dateModified === 'string' ? webpageNode.dateModified : undefined;
+    if (ldDate !== manifestDate) {
+      jsonLdDateMismatchCount++;
+    }
+  }
+}
+
+const fabricatedBulkToday = routes.length > 0 && todayStampedCount === routes.length;
 const competingSecondarySitemapExists = fs.existsSync(path.resolve(PUBLIC_DIR, 'sitemap-trpsikiyatri.xml'));
 
 record(
   'CHK-06',
-  'Bilingual Sitemap Coverage, Honest Verified <lastmod> & Hreflang Annotations',
+  'Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations',
   missingFromSitemap.length === 0 &&
     trLocs.length + enLocs.length === allLocs.length &&
     hasXhtmlLinks &&
-    lastmodCount === expectedLastmodCount &&
-    lastmodCount > 0 &&
-    fabricatedTodayCount === 0 &&
+    manifestExists &&
+    manifestMismatchCount === 0 &&
+    jsonLdDateMismatchCount === 0 &&
+    invalidOrFutureDates === 0 &&
+    !fabricatedBulkToday &&
     !competingSecondarySitemapExists,
-  `sitemap.xml=${allLocs.length} URLs (sitemap-tr.xml=${trLocs.length}, sitemap-en.xml=${enLocs.length}), verifiedLastmod=${lastmodCount}/${expectedLastmodCount} (omitted=${allLocs.length - lastmodCount}, todayLeak=${fabricatedTodayCount}), competingSitemap=${competingSecondarySitemapExists}, missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
+  `sitemap.xml=${allLocs.length} URLs (tr=${trLocs.length}, en=${enLocs.length}), manifest=${manifestExists}, dated=${datedCount}/${routes.length} (omitted=${routes.length - datedCount}, todayUpdates=${todayStampedCount}, mismatches=${manifestMismatchCount}, jsonLdMismatches=${jsonLdDateMismatchCount}, invalidDates=${invalidOrFutureDates}, bulkToday=${fabricatedBulkToday}), competingSitemap=${competingSecondarySitemapExists}, missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
 );
 
 record(

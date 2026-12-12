@@ -1,0 +1,3552 @@
+{
+  "/": {
+    "hash": "3f62711055bde37db01991b45daea2aa5d419f19656fe6b75a31245eb7f69350",
+    "lastmod": "2026-12-12"
+  },
+  "/kesfet": {
+    "hash": "19deb7cc1310a16423defbfdcdb6cce855d927044659e9dfee5d1987267bcf4d"
+  },
+  "/hakkinda": {
+    "hash": "022f547cecf9947381aa19fb2bae2e947012dd2c5f29a33ca054fca19f39049e"
+  },
+  "/hikayemiz": {
+    "hash": "099aea35a24908cc568f770db0955a9096a9a4dcaf6c97f5d6f8760be31ba570"
+  },
+  "/iletisim": {
+    "hash": "6d259169b410469943735ee1b72b31b88f4bb6f6e2f141fe686374bec88c7fcd"
+  },
+  "/kullanim-kosullari": {
+    "hash": "e55c1c3e10255dc0ab67ee5018ac7fba76b5c1f196a80a288d33eb08171b7353"
+  },
+  "/kaynaklar": {
+    "hash": "b33b288b22eed1e992a08f83fd9a9117adbfd041a53cfe1ed171bc396794580c"
+  },
+  "/cocuk-ergen-psikiyatrisi": {
+    "hash": "88891817674ac18445adc1cc1ae68276f764edf388795ee140e47919f987364a"
+  },
+  "/arastirmalar": {
+    "hash": "cdb347057d27d80ac9e74bd620eff2638b4904528d814b34eaa902410b98a141"
+  },
+  "/bireysel": {
+    "hash": "e7cf1780e323769b9121b0b18d1e639e5c34ddb535b192ea25baa6101eb95c3f"
+  },
+  "/bireysel/hastaliklar": {
+    "hash": "4742bb5406662269ebe0d31d6a1494be6d7f7f2ab80f86056638daf093b418a5"
+  },
+  "/bireysel/belirtiler": {
+    "hash": "a25e5fd01d2a20aff2b4d957740effeda66f592d1252f290ba5ef64c86382548",
+    "lastmod": "2026-12-12"
+  },
+  "/bireysel/terapiler": {
+    "hash": "fbe2dfc284cfa502487c1b06c48dfdc448de43c3e3acda0f3505dd38983ce9e7"
+  },
+  "/bireysel/ilaclar-sss": {
+    "hash": "013038c19289b71484da6212f6819433c408ee6f332f3a8c91e86ee38bfad087"
+  },
+  "/bireysel/yaklasimlar-ve-bilgiler": {
+    "hash": "2e9b528482aa54abb2fc3dcfc8169ba51fdd6de7cf8192178d3b77baad1ad01b"
+  },
+  "/bireysel/acil-durumlar": {
+    "hash": "c07f80f44bb0bd6b728b2ee597c2d1a0fe943f69ceb8705908ce9d81202ba582"
+  },
+  "/klinik": {
+    "hash": "5076e5b779046f3a9f7ad88e5fcac38fda8d11ad5dd13be5720834edceae102b"
+  },
+  "/klinik/tablolar": {
+    "hash": "7db6f7361152d59870eb4be8e2fbd1e878c13bb7afa3f0d3929bdeb021397282"
+  },
+  "/klinik/degerlendirme": {
+    "hash": "232b1a3f1c8bb13784380851bdf38f863a5c7fdeee79effa8861d31390ab6a7e"
+  },
+  "/klinik/olcekler": {
+    "hash": "091db4b702fcedf605b5ee71cee11e3467176b2c4eaaf3d8d3037cf73f04a0ce"
+  },
+  "/klinik/tanilar": {
+    "hash": "7ffc16b6b5261c74ad71d4a626c09bb2e732b057a9730c69a65d4fb0968ceb14"
+  },
+  "/klinik/tedaviler": {
+    "hash": "bd21dcfe65f3abad400fe520e9ea7274e387201225499ceeba32fba2f509541d"
+  },
+  "/klinik/acil": {
+    "hash": "84972391d0c95191bf67ef27c59ec7451ee7321395b03714b500e6be669b6766"
+  },
+  "/klinik/ozel-alanlar": {
+    "hash": "21b3ad339e91d3269cbe1cfc33f3dabfceebf0bd5c2430a620db51970e27d3bb"
+  },
+  "/klinik/kilavuzlar": {
+    "hash": "3fa5887452d23c474fc5b036dfecd0e844c37ccd0ae5c5ac47f3e84e810f3153"
+  },
+  "/psikodinamik": {
+    "hash": "78fdc04b70f80622ab28a54516254faee73290facfb2f9788d8fa14d873bd96b"
+  },
+  "/deneysel": {
+    "hash": "b0e1e9be4a77891b1a855ec17d3ad7cb0b7b5fb897c3e892a43c01fc0e81352d"
+  },
+  "/bireysel/hastalik/depresyon": {
+    "hash": "5ebae7f395489d09c54939f8b4fe8147dcc7509ff9cc447dca2c5ce3072ed07f"
+  },
+  "/bireysel/hastalik/anksiyete": {
+    "hash": "cdfd51b1fecc5a22efc0d6fa9721d649929f2dd956ca434cbf4e1753a6edc7d2"
+  },
+  "/bireysel/hastalik/panik-atak": {
+    "hash": "41275190a8b528afbe0bef9211cec9704c6c0bbb6de033784bbb908db9d0d6e2"
+  },
+  "/bireysel/hastalik/bipolar": {
+    "hash": "5f13cd181e15cd88ad260a2b986df7b78f7812206c0076f83f17765c9f285a25"
+  },
+  "/bireysel/hastalik/okb": {
+    "hash": "75504d2cfe820746d620f86b0f1acfd9951dfc8048cb25aee3df4e74117b1367"
+  },
+  "/bireysel/hastalik/dehb": {
+    "hash": "f6c6d486c51bc6457577f5efc3051b67cb8c08e0334553a67005d862858056c6"
+  },
+  "/bireysel/hastalik/tssb": {
+    "hash": "865e6aaaf34933fc5b2865f4a9dde9b24b0cc8e046cb4bfd95ba40c5159f3ba1"
+  },
+  "/bireysel/hastalik/sosyal-kaygi": {
+    "hash": "dd9e216c04bee0ee69cb9f6776a23f81b0ed594643e06ff1c03367bb02a772d8"
+  },
+  "/bireysel/hastalik/uykusuzluk": {
+    "hash": "8be550e8102cb6bbfa2ecec324985b460be4011fcbdeab1bbdf7b2b63ba86c46"
+  },
+  "/bireysel/hastalik/bedensellestirme": {
+    "hash": "9afa635a75803ef881fcf38fe9d158918d19b56ba4747887c4127bf9fd01c3a5"
+  },
+  "/bireysel/hastalik/sizofreni": {
+    "hash": "0e7da4dfbb7540846440c6997c07a8e9f69be8edf338b72441af0be4bdce55e6"
+  },
+  "/bireysel/hastalik/yeme-bozuklugu": {
+    "hash": "c4b7d1e2bc6021dc5ea94e2806ab72bcf5ebc8e42fd62c35281905e68f4114e8"
+  },
+  "/bireysel/hastalik/tukenmislik": {
+    "hash": "5aec45d75b92cfaf279ca7748e0ee30cbd0137da74e390350cc63cad14c64999"
+  },
+  "/bireysel/hastalik/bagimlilik": {
+    "hash": "bd9ecf9b660b58df5e33518afb87edd6f735d628f5f817e5b92ee21cfcad3e58"
+  },
+  "/bireysel/hastalik/yas": {
+    "hash": "744f060a43efc749e783f39c8896eabb47c0dcde385886758ce9eb966c701269"
+  },
+  "/bireysel/belirtiler/mani-nedir": {
+    "hash": "6f478897a9712f348e627927ad3d02fec4575a1d4272b8dd8c004d75a93a2b08"
+  },
+  "/bireysel/belirtiler/psikoz-nedir": {
+    "hash": "346fca771fb0360afcf9db51885d1dce1a7c2496ff9b0b2a91963f66626eaa19"
+  },
+  "/bireysel/belirtiler/halusinasyon-nedir": {
+    "hash": "eb0fdb29887be9c3782b51324812525ccb0f1e5b623f8f1568d6e19ddf455de1"
+  },
+  "/bireysel/belirtiler/hezeyan-nedir": {
+    "hash": "a1e8e5d2f46cac46efb7bd40e44a48f24b266d97dc846f333dd50d9200c77c0d"
+  },
+  "/bireysel/belirtiler/hipomani-nedir": {
+    "hash": "a3ab7b002a9586e58d83ad503de2c80269bfb9e0af48706dbd8ec8f9dd31f2c6"
+  },
+  "/bireysel/belirtiler/panik-atak": {
+    "hash": "84f977be710b29dcc49c37dfee49a4d1a8e45d81b61155ffbb2fa9d8fd557f86"
+  },
+  "/bireysel/belirtiler/depresyon-nedir": {
+    "hash": "859fc6800ec61091ed3562063b8e7446bf5398c7eecdefc38cd10bd78648c6a7"
+  },
+  "/bireysel/belirtiler/anksiyete-nedir": {
+    "hash": "4ce0b1992eeda09a3816aebf8f77783923f7309dc35a6a94a159102771ed3543"
+  },
+  "/bireysel/belirtiler/uykusuzluk": {
+    "hash": "631079543486711d2bcfed73e063fb0968066607bdabdabe210b1f08bcc650d1"
+  },
+  "/bireysel/belirtiler/takinti-okb": {
+    "hash": "9cd7e553a5bab88558782122cab2ef3feee6e178a5fc37741148ff7f152f376e"
+  },
+  "/bireysel/belirtiler/dikkat-eksikligi": {
+    "hash": "cfd817c62b22fbe2e875d5e0a55b2fba286704c58986b4bd16e42e4c8148d85a"
+  },
+  "/bireysel/belirtiler/sosyal-fobi": {
+    "hash": "9664523058205d2b6ae2d7a9d79866aecc152d40fb6bea864a5f60096acca19f"
+  },
+  "/bireysel/belirtiler/tukenmislik": {
+    "hash": "e94a4556193d2e4667e49ab30efaa7f05e755d98a61cfec37783ccacc48b18d4"
+  },
+  "/bireysel/belirtiler/travma-tssb": {
+    "hash": "44b7b9bbeff3b553f53e26a9d12c2cdb9240ed6790570614af3ae8cc797ece16"
+  },
+  "/bireysel/belirtiler/anhedoni-nedir": {
+    "hash": "cf67d1bdc7678ac79821acc816fe04efcbfce78c683a8e3bbe5bd74cf2abb5de"
+  },
+  "/bireysel/belirtiler/deliryum-nedir": {
+    "hash": "5ef9a59ee57178fe3e198fd1a0e7140cd6e528b5e25efd201173167e3b30baf0"
+  },
+  "/bireysel/belirtiler/katatoni-nedir": {
+    "hash": "5134b26770c6d1c744d0551ffbe59b4079af2cb42e29a0d730f75331e1890c59"
+  },
+  "/bireysel/belirtiler/dissosiyasyon-nedir": {
+    "hash": "ded665a664505abfb2654f1819abf6754aafa1a850d3067e29922a5f31c7175e"
+  },
+  "/bireysel/belirtiler/hastalik-kaygisi": {
+    "hash": "063c745128942b33c42767149fee239a5b9c88a5b39a604944a7ef5dd55c6161"
+  },
+  "/bireysel/belirtiler/yeme-bozuklugu": {
+    "hash": "8113a1fc5bed7df902df3158fd0e4ea3eda302914ee1ea0678a2fb4bbcbc6ad7"
+  },
+  "/bireysel/belirtiler/bagimlilik": {
+    "hash": "2630e52474e8cd56fd6f12be077deddf05b352bd826084aa047729c56c462120"
+  },
+  "/bireysel/belirtiler/uzamis-yas": {
+    "hash": "a1193b4e38ae6765651b765bc08869b04754f9761da8b14f2c33c84d98593ab5"
+  },
+  "/bireysel/belirtiler/intihar-dusuncesi": {
+    "hash": "634a33f0c2c3977a9280f5972ad2e7e138eebfe0b314ab9103f6287f94237090"
+  },
+  "/bireysel/belirtiler/duygudurum-dalgalanmasi": {
+    "hash": "f00847ed9df47868714102d5d0cd6e8b830e39f527f6933b0ec3704266aaf63d"
+  },
+  "/bireysel/belirtiler/psikiyatri-nedir": {
+    "hash": "04590df436a9d8a4ee96a758e1bee7afdcc95ff2fb9af381a43d3b710724a295"
+  },
+  "/bireysel/belirtiler/psikiyatrist-nedir": {
+    "hash": "aba130c3ef76cc02fcaf5716de4fc544b80507a65207b92b873f353d66046d5e"
+  },
+  "/bireysel/belirtiler/psikiyatrist-psikolog-farki": {
+    "hash": "e09f704b7cb38c009a6d353255447d144673576235992a97b72e0e0f711561a2"
+  },
+  "/bireysel/belirtiler/psikiyatri-neye-bakar": {
+    "hash": "cee70711624bd6f4f4c0f7007ed34e3099bbe49963d168bebc12afebf6c617a0"
+  },
+  "/bireysel/belirtiler/disfori-nedir": {
+    "hash": "fadd6db475e86101648d2a687cdafc97d31b2737201e6a912d2824e3249df485"
+  },
+  "/bireysel/belirtiler/ofori-nedir": {
+    "hash": "8a85ec531790d3a2ffcc6d5c129de8aa8c1d1c0b011eae93d636c72af945ea9c"
+  },
+  "/bireysel/belirtiler/apati-nedir": {
+    "hash": "13ece16c64ff9a48407c8237bb0fb3cd71821fdb7cceb167a88e5a7c287b2068"
+  },
+  "/bireysel/belirtiler/avolisyon-nedir": {
+    "hash": "e33bacb127d348d012046d1a4449411333f9853e9c846ecc439cc44eb2efd41c"
+  },
+  "/bireysel/belirtiler/irritabilite-nedir": {
+    "hash": "63932522162e0b2fd4d28a5bd1c4a2ce450aea471b15e8d028d5e4404507d8e8"
+  },
+  "/bireysel/belirtiler/duygulanmada-kuntlesme": {
+    "hash": "d4a8c548055bb170eed6d7fb1ac7b48114b0a83c8dc0588fb4e7a9c343b3fe0e"
+  },
+  "/bireysel/belirtiler/duygulanmada-duzlesme": {
+    "hash": "e2de4006f0dd89b89270132a82595149c1b0057e90efbb7c57eea00ffbbf3677"
+  },
+  "/bireysel/belirtiler/duygulanmada-daralma": {
+    "hash": "f6ad108fda82d9be2eab50a40e03c9b358704deceb2197c7c5a6304a364ec885"
+  },
+  "/bireysel/belirtiler/aleksitimi-nedir": {
+    "hash": "3a7ccd127f6de711d5c0d9968a796897f5b13e024f011071b4ee606b870d2c78"
+  },
+  "/bireysel/belirtiler/affektif-labilite": {
+    "hash": "a71e46ff59f9960903ffe4365eac1dea2be8bbcc714b997db2ad432e88f7426e"
+  },
+  "/bireysel/belirtiler/uygunsuz-duygulanma": {
+    "hash": "43b0bbcc7f81566c728874210536c8b220663a3e48d1f5bba1d86f8aa1e6087b"
+  },
+  "/bireysel/belirtiler/ambivalans-nedir": {
+    "hash": "9fe33f134c61a954cf28026638d0a4d210be17f3422f9c29df4f98b6b09e8864"
+  },
+  "/bireysel/belirtiler/duygu-duzenleme-guclugu": {
+    "hash": "7f6069b067b2e347eaa2cc5e98395af8c2d9800d9ee596ed2fb0dfc35ceaaa9a"
+  },
+  "/bireysel/belirtiler/melankoli-nedir": {
+    "hash": "392d7c9bf93d2fddc64e502e157db697ef7411ac18ff923ae02201528a810302"
+  },
+  "/bireysel/belirtiler/abuli-nedir": {
+    "hash": "ef3e86c0ae52c09a226372c134e5ca27aacd5409452fe7f60ca6a51a19302258"
+  },
+  "/bireysel/belirtiler/beklenti-anksiyetesi": {
+    "hash": "c1de1ff5d9ff037d421476152e46568e3f9d759126bf3c96fee99b26b7c0ade5"
+  },
+  "/bireysel/belirtiler/obsesyon-nedir": {
+    "hash": "9fbbdcc6b10994030902e268c8a4ffaa54221f8eb2d4432183559fd4f74c6916"
+  },
+  "/bireysel/belirtiler/kompulsiyon-nedir": {
+    "hash": "1d3fc58ef0e9fde41d35e7b6acad7602acc030df79615f74e6dbe2e7fe7a9fbe"
+  },
+  "/bireysel/belirtiler/ruminasyon-nedir": {
+    "hash": "7a2bba0be48d19721778febef2fef44bb465081f43b9badf8aaa119359c39e6c"
+  },
+  "/bireysel/belirtiler/intruzif-dusunce": {
+    "hash": "dfb0c43ec009cfedefb02a9d77620e2cf74e3a2ff1d3a4fc802fe04ba855faf8"
+  },
+  "/bireysel/belirtiler/kacinma-davranisi": {
+    "hash": "36c3e641ebdaafefefaa9486dcfa826ba563c01b2efd4e52d5e8210371d0db94"
+  },
+  "/bireysel/belirtiler/fobi-nedir": {
+    "hash": "3d5b841c7fecc0561f3f988d7c58519cde994405974a696b69e5866678a44063"
+  },
+  "/bireysel/belirtiler/hipervijilans-nedir": {
+    "hash": "f36b074a945b9248a14371d594e8557c7a29e5e22146fd9eb97a24a60dfbde00"
+  },
+  "/bireysel/belirtiler/felaketlestirme": {
+    "hash": "6f1f660f2a20d234c62f4f381c875e849d9f7d5a0256aad8d5a30242acce7bb9"
+  },
+  "/bireysel/belirtiler/guvence-arama": {
+    "hash": "d1b22e5dfe2b5b5039c3a7133f0a82bf9262ab101400cc8e6a50fb90d4185f66"
+  },
+  "/bireysel/belirtiler/ego-distonik-dusunce": {
+    "hash": "1e3d526757d86a4fc18e3c5d0a6db728e44a7883fe2fe1b94ea6eab2d98e5f02"
+  },
+  "/bireysel/belirtiler/agorafobi-nedir": {
+    "hash": "55085402a97a21b389c72dec2e348eaf24f5bf6de532721cf0ebbd0d6ef140b2"
+  },
+  "/bireysel/belirtiler/olum-korkusu-tanatofobi": {
+    "hash": "984f353886e9c890f6bb200f9b5722f9bba23b629249dc98b2cbee67b3e6b0d6"
+  },
+  "/bireysel/belirtiler/illuzyon-nedir": {
+    "hash": "2283845093afd5a28724eaf98a834eed2bd221aa01b69399bb14bd7252002dff"
+  },
+  "/bireysel/belirtiler/paranoya-nedir": {
+    "hash": "0c31749d62b9aee882b8021c5772bb523a885d90d527ab5cbbb90ca4d8215cbe"
+  },
+  "/bireysel/belirtiler/referans-dusunceleri": {
+    "hash": "49464113a747243d157c2bf57f2decbf79976691a7dc7cd37bc8d4da8b04dc81"
+  },
+  "/bireysel/belirtiler/buyukluk-sanrisi": {
+    "hash": "d5b92aa9df7acdbc212bda5862a5a98af0b0ce023523dfe6825193237b55e7f1"
+  },
+  "/bireysel/belirtiler/persekusyon-sanrisi": {
+    "hash": "6904b249c12f6d1d30cc612ff98d6b02dba1d59a5fb3071911a50b300221383d"
+  },
+  "/bireysel/belirtiler/dusunce-okunmasi": {
+    "hash": "d7ec59a95d25aa51937f298f93d867eea21678770e5442c09277f4e57c3423c4"
+  },
+  "/bireysel/belirtiler/dusunce-sokulmasi": {
+    "hash": "90f33e695690706b18083c22eee649b2a175fbc6cac06523f58c45d1a31446cf"
+  },
+  "/bireysel/belirtiler/dusunce-cekilmesi": {
+    "hash": "784306f297f332a172671ad11d08577b2a2ddebae11f9c999548924b421ddd07"
+  },
+  "/bireysel/belirtiler/dusunce-yayinlanmasi": {
+    "hash": "b31d101ea2f3ea5bce65957180093dfb2d7f58ccca07ef6a571c2bf6d15c4e0a"
+  },
+  "/bireysel/belirtiler/somatik-sanri": {
+    "hash": "683358325fe91174d76be5ecdbe7bb797a05caebbcd290ce58cbb9de11d0ff89"
+  },
+  "/bireysel/belirtiler/psedohalusinasyon": {
+    "hash": "258b3352ca80d60344808a5f7371b9d6e109eb87f30066a92789b728277d3555"
+  },
+  "/bireysel/belirtiler/icgoru-kaybi": {
+    "hash": "c4a497533b438c2f7abac8f734eb0220937fd79bfafc2b447dfe61a9dd7cc9db"
+  },
+  "/bireysel/belirtiler/depersonalizasyon-nedir": {
+    "hash": "62f2ef80fd7d5476d8113279100eee91217ebb8d7210b9d1be87fc708e9cc230"
+  },
+  "/bireysel/belirtiler/derealizasyon-nedir": {
+    "hash": "7c870072eaa1623f4eee1fa40e9a5290aea1f3fa7caf02364d290b03a289bbfb"
+  },
+  "/bireysel/belirtiler/dissosiyatif-amnezi": {
+    "hash": "c5162926c4e826f05797c3afa82ed3ff40e2654ab5044774d252a06447405e22"
+  },
+  "/bireysel/belirtiler/dissosiyatif-fug": {
+    "hash": "fec10948e46f22f2bc848abde8dbe37b350f4a4268d0c7eb49637414efdc3a34"
+  },
+  "/bireysel/belirtiler/kimlik-karmasasi": {
+    "hash": "6ed687cbb92392836f3a5fb3b92ed3c23934d289684e74b0c7ac124eedc7daa9"
+  },
+  "/bireysel/belirtiler/flashback-nedir": {
+    "hash": "2eaee354de83a37bac5ed74bee8664737505419e22bbe275617e1fc0eb2789fe"
+  },
+  "/bireysel/belirtiler/emosyonel-uyusma": {
+    "hash": "ad6e2aa142c7c9bcaff470785bc4217aa611d80093e6c0eebc20c97285b2418c"
+  },
+  "/bireysel/belirtiler/otoskopik-fenomen": {
+    "hash": "07b06b2954c782e74311b1f10b256f89608e8e6a1863e846ccd509972ac07aa6"
+  },
+  "/bireysel/belirtiler/deja-vu-psikiyatri": {
+    "hash": "24f66a556fcaa4ccf5b8215bb7e2e036ec5e4427da63a852c4b74c39fd71d609"
+  },
+  "/bireysel/belirtiler/jamais-vu-nedir": {
+    "hash": "a714a9efa0300c293ad1e38bca1fe9d4d3b791ce8380c8d52f8d802225c9943d"
+  },
+  "/bireysel/belirtiler/fikir-ucusmasi": {
+    "hash": "8e0a2e2ca7aff8e3ee5ba0e9dfb0fa2fada04c76a0f923e5b48cc0c08e20ab9b"
+  },
+  "/bireysel/belirtiler/cagrisim-gevsekligi": {
+    "hash": "c913f05e166a4927b18acc4f6309efba13a36acad0105a1d34ac165fa64ed982"
+  },
+  "/bireysel/belirtiler/dusunce-blokaji": {
+    "hash": "12c1509fd94a0d48fd063b2cb7ea9b6c54caabadb85acf7a9bf4a8ffd987215d"
+  },
+  "/bireysel/belirtiler/perseverasyon-nedir": {
+    "hash": "b7ca43dc77bcd36312c90ffa49a657196710274fa77510ca623f7096b398dc0b"
+  },
+  "/bireysel/belirtiler/neolojizm-nedir": {
+    "hash": "d64a327c307bc5f888ed057bef8bc9684125b40c60c470d8c8c4a012ce030209"
+  },
+  "/bireysel/belirtiler/tangansiyalite-nedir": {
+    "hash": "4cefe0c9252abf14d30f8550412e01715659970ee2893a61879f4b2d5612d5c7"
+  },
+  "/bireysel/belirtiler/cevresellik-nedir": {
+    "hash": "71111f37c68fa667f14cc0655a5fe1302918bac615963747cd0ce3aea340b818"
+  },
+  "/bireysel/belirtiler/dezorganize-konusma": {
+    "hash": "a07dbb4da8e0323c01ca579528e9f442bb16161e956976f259e5c8ccaea5a6a4"
+  },
+  "/bireysel/belirtiler/logore-nedir": {
+    "hash": "f4cb700c6385a76066e396d309162114668c6d795c0782c9504e903137a80c5f"
+  },
+  "/bireysel/belirtiler/basincli-konusma": {
+    "hash": "534fd2a18e1e22785d2500b263610460116667c078529f019944b5b7e187231e"
+  },
+  "/bireysel/belirtiler/aloji-nedir": {
+    "hash": "64d87b49bb16e03d44badf07701e062d6b609db31ded772ec392b3650fbebb25"
+  },
+  "/bireysel/belirtiler/mutizm-nedir": {
+    "hash": "7f58e94a4dc00bdf6c063dac25d99845572ea86066900ec57ab98ce202cbc15d"
+  },
+  "/bireysel/belirtiler/ekolali-nedir": {
+    "hash": "a9b4e0901dc99caf40726598487e6014a1cc2b57475ff871e61e3df53434eb83"
+  },
+  "/bireysel/belirtiler/bradipsisi-nedir": {
+    "hash": "3aadad6f3aeef2eb7c81b4254334af79cc6b8c9d5d271966cbfb449eac4ba1bd"
+  },
+  "/bireysel/belirtiler/takipsisi-nedir": {
+    "hash": "d83937d1697a09979a6cc2e98a436ae3c7bd1546745b6599d6d2c6330914bcc8"
+  },
+  "/bireysel/belirtiler/ajitasyon-nedir": {
+    "hash": "6361234de9849b45558d625630dfcbaf586295396c8bdbc74cef82d772945b82"
+  },
+  "/bireysel/belirtiler/psikomotor-retardasyon": {
+    "hash": "1cd1068d25f28b3fe8556eb3de37ef8d1860fe01a20246d56e8f7a67a8d1c38f"
+  },
+  "/bireysel/belirtiler/stupor-nedir": {
+    "hash": "8c60bd29911872af005dc2df3762793880da0afd9e805b679dd6bdf816c0c227"
+  },
+  "/bireysel/belirtiler/akatizi-nedir": {
+    "hash": "0aa71452dd2f13f0ab433684d9206c8d14a2b0f4d90e68abae132055f82a7e09"
+  },
+  "/bireysel/belirtiler/akut-distoni": {
+    "hash": "cbd04469e136c1d00df848e9a79086888ad6d53bb6b95a6762fd4d743fd0ab4d"
+  },
+  "/bireysel/belirtiler/diskinezi-nedir": {
+    "hash": "7f1b1d34a47d0005d7aa8989c205cf80c1a51b07314738a32313e4adf4bebdbe"
+  },
+  "/bireysel/belirtiler/tardif-diskinezi": {
+    "hash": "d08dec81d447e78052620eb2c18fec7b6b4e62eeb52c2a17413c8ffe4b334187"
+  },
+  "/bireysel/belirtiler/ilac-parkinsonizmi": {
+    "hash": "66de2fec3580bff7b964f9cb61626b675681af45c3ed1a2ed3bc93bb065d4aea"
+  },
+  "/bireysel/belirtiler/tremor-psikiyatri": {
+    "hash": "dcfd30171730a73225e689d2b463ccae1434f0f9d969381e44ff26192c59fd8a"
+  },
+  "/bireysel/belirtiler/ekopraksi-nedir": {
+    "hash": "c48644d23dc8a10a26bc3c52169a9de51ecc7110768fc5c4f80643c682d5af9a"
+  },
+  "/bireysel/belirtiler/negativizm-nedir": {
+    "hash": "6037efb44030f04745d999e46dfcb0c00d2d96274989c6e6daa44f2bdd1ac4bb"
+  },
+  "/bireysel/belirtiler/stereotipi-nedir": {
+    "hash": "0380fb96cbbe3040089d22c13639bd4a7b203551625a2abd801ef4d3dd928309"
+  },
+  "/bireysel/belirtiler/balmumu-esnekligi": {
+    "hash": "f9fa8da43e66731debbb79d72acb9417cefca7d2f437468b4a9d0a00ff92c35c"
+  },
+  "/bireysel/belirtiler/katalepsi-posturing": {
+    "hash": "1ca844749e039c2b562f36845df08315252d68fdb432c9b1a8411c58caea232a"
+  },
+  "/bireysel/belirtiler/hipersomni-nedir": {
+    "hash": "c52645c549e3f9f7902b15776fb52aae3410b4cb49c4936c83d5b3c614d1ec5b"
+  },
+  "/bireysel/belirtiler/uyku-ihtiyacinda-azalma": {
+    "hash": "de8d5849f9927db26504284cca6fa2e6c3aedb2aa1e5bb39fe7dde330f241041"
+  },
+  "/bireysel/belirtiler/uyku-paralizisi": {
+    "hash": "21206f29c6345490471785cbf0dbbfef26b86857d89432d6fdca85a22a520b5e"
+  },
+  "/bireysel/belirtiler/hipnagojik-varsani": {
+    "hash": "891ae20f4fd8652512e3441deaef99984a1024caa35975f9c8a850170983e8f9"
+  },
+  "/bireysel/belirtiler/sirkadiyen-ritim-bozuklugu": {
+    "hash": "07018cde3f39268e3e6fa6e0262ada6a4e635469657041fe0292b6d769149a69"
+  },
+  "/bireysel/belirtiler/parasomni-nedir": {
+    "hash": "44adda24f436aed7c56b8a1bd5ff44640608e9db4dd53a572a65a702c5db63c5"
+  },
+  "/bireysel/belirtiler/mental-yorgunluk": {
+    "hash": "7b3a52c6c369f0b408b7e154a498ba895e7ba4a685618da84d510ff4e9d0ad17"
+  },
+  "/bireysel/belirtiler/libido-azalmasi": {
+    "hash": "1247443e9763d939bac6ed872c150c66cf342bc505752e094f7037d453b99849"
+  },
+  "/bireysel/belirtiler/istah-kilo-degisimi": {
+    "hash": "86a8acb4e968aa37c5d8d94f0acbd32532893a8c3c5ebc37bb7e5f938d869663"
+  },
+  "/bireysel/belirtiler/konfabulasyon-nedir": {
+    "hash": "74829da47a26d934ebb1acbd6e3897e06540ae6c90232883e358f4fa4c10d71e"
+  },
+  "/bireysel/belirtiler/beyin-sisi": {
+    "hash": "be21d4a29b0a294c236d1a8e6d8cdc8a68630d5a9dea66692b4af74b79053068"
+  },
+  "/bireysel/belirtiler/yurutucu-islev-bozuklugu": {
+    "hash": "1a2cb52560bf0521e803a7858f395c7e4c4f8e1d1220b6873a46eeaf609b06db"
+  },
+  "/bireysel/belirtiler/calisma-bellegi-sorunu": {
+    "hash": "e744a21ccbfa24c0b13ea9189c54e20919dd0f9ce2301d088a0d81bb8c0beed4"
+  },
+  "/bireysel/belirtiler/amnezi-turleri": {
+    "hash": "379dbdf60b2f2a78e30f97b3a15f6a8d8d71d9b9e36e8b9e7e5b882d8c6690c4"
+  },
+  "/bireysel/belirtiler/apraksi-ve-agnozi": {
+    "hash": "68d178be511b15a90439ae0c80b3bb8ab2b52c9f1ae9154aa80e36f10eac6e25"
+  },
+  "/bireysel/belirtiler/dikkat-daginikligi": {
+    "hash": "8ef962dc33316fdf63d0eaaa023854443813b7dba215d603360dc3bb2ba50e49"
+  },
+  "/bireysel/belirtiler/bolme-splitting": {
+    "hash": "e95183c6a43affc0d289fafaeb092626890d385b8b1303e4547296588f70aa8f"
+  },
+  "/bireysel/belirtiler/idealizasyon-nedir": {
+    "hash": "319ee265481194852ab7673298dfc42de31bd273e499663038b68054edae96bb"
+  },
+  "/bireysel/belirtiler/degersizlestirme": {
+    "hash": "08e2578b2a6f5b90755a8f8ac255a8e44dfd64603c3d55c035ba7d24b73484bf"
+  },
+  "/bireysel/belirtiler/gaslighting-nedir": {
+    "hash": "b36c39b0d34d451f3f26bdbaf7b2155dcca0f6500a553bfd7c08bf9261a13e8a"
+  },
+  "/bireysel/belirtiler/reddedilme-duyarliligi": {
+    "hash": "07ac9924fb3ed4bcd4bcef2ced80878ba9ea4ae1342d87aaa55007eba86074ed"
+  },
+  "/bireysel/belirtiler/terk-edilme-korkusu": {
+    "hash": "d6156c90d0e99a0756901f67e3eaf5959d06c8873fc9f3a3888649505e2ae82e"
+  },
+  "/bireysel/belirtiler/durtusellik-nedir": {
+    "hash": "78a1acd3735f2d054c684f4f4074c21ab93c6457a4d33a55cc029e50197c4e69"
+  },
+  "/bireysel/belirtiler/kompulsivite-nedir": {
+    "hash": "a00f9b4ccf63aecce929809ef73209cdc928c472e376ef32d4d7c6c8431d1c49"
+  },
+  "/bireysel/belirtiler/projeksiyon-yansitma": {
+    "hash": "7d885d07583c8214ed541f1953d3bf2a48b63df6f84284b37c3a71149abcb385"
+  },
+  "/bireysel/belirtiler/projektif-identifikasyon": {
+    "hash": "79f97c28e14fa8a53c14058869054bc1c55f57d8f2e86bf438ad7f0ee21a5d52"
+  },
+  "/bireysel/belirtiler/aktarim-transferans": {
+    "hash": "7eb8fa640cedc3747c37a7dabb674cc19162fb29cf6725366968d7f1b57ed848"
+  },
+  "/bireysel/belirtiler/karsi-aktarim": {
+    "hash": "ad8acb91d9e63d7ca03eef3651d9fc3ce6c865e2d043d63074f278a5decca66d"
+  },
+  "/bireysel/belirtiler/mentalizasyon-nedir": {
+    "hash": "0b24a14141534d8bb398d9663c470aac886f3e0ae95564e764361eed1c3eabba"
+  },
+  "/bireysel/belirtiler/baglanma-bicimleri": {
+    "hash": "bcf762401707f646f68da7ba6e96ffea13cf32799bbf0a486404ce132c6b6a26"
+  },
+  "/bireysel/belirtiler/savunma-mekanizmalari": {
+    "hash": "97d54901faef99e79604550d6c7b61dc31991b41dea64dd8e0b476225b4759f0"
+  },
+  "/bireysel/belirtiler/bilincdisi-catisma": {
+    "hash": "fc72570217a7af5d1d7b932e7fd75e15c20554945e0e11f3fd8835c6606d41e6"
+  },
+  "/bireysel/belirtiler/anosognozi-nedir": {
+    "hash": "c5d7920f5739341bc85dc4b6587996f0ffaeef0850f8553ee722da1d4213878f"
+  },
+  "/bireysel/belirtiler/apati-vs-depresyon": {
+    "hash": "49aede1e4f2e61ba37f1f8abc7801c287d741c10507cdac393e172db2cf3f9bc"
+  },
+  "/bireysel/belirtiler/organik-beyin-sendromu": {
+    "hash": "666e7470fadeabdea7d4e35532ab648080e05173ce161f3f8922cd3afb8b912d"
+  },
+  "/bireysel/belirtiler/otoimmun-ensefalit-psikoz": {
+    "hash": "67e9e9a56b7d79a478a4f033f596934872f8c9c6a591e030824f001d59667b94"
+  },
+  "/bireysel/belirtiler/demans-davranissal-belirti": {
+    "hash": "a3c0451e61e633bc58d63900e2c682341b408dabbac7454851f55cdee5ecde75"
+  },
+  "/bireysel/belirtiler/capgras-sendromu": {
+    "hash": "93e8aab3a7c857f4ae1c5d9543f120859c169081a8f7356e6b313049581a47b1"
+  },
+  "/bireysel/belirtiler/fregoli-sendromu": {
+    "hash": "3725b185807f1bca42f89ddeacfaf8da3e58dd9971a8a6cb9102c851589cacca"
+  },
+  "/bireysel/belirtiler/cotard-sendromu": {
+    "hash": "789bc9f332df5c4721e097ad3af5ed4ca626e68479d246632d22a93aee73991c"
+  },
+  "/bireysel/belirtiler/othello-sendromu": {
+    "hash": "afe061f801fc9953c0800ac3ddc40e777a235ba69049312f3d20f07a493b1c7d"
+  },
+  "/bireysel/belirtiler/erotomani-clerambault": {
+    "hash": "17e3e0faf6e97675bfa6fb57861322b83fe5913a30ee5b561d8d05b1b7105f70"
+  },
+  "/bireysel/belirtiler/folie-a-deux": {
+    "hash": "53ffd7f2e4f17b89f6249dfe4e9c87722f7404a4fa02eb822b2b9fb7ab9c807e"
+  },
+  "/bireysel/belirtiler/ekbom-sendromu": {
+    "hash": "3bba67c7d15bf540a5c7ba099d25e48e5a2864d31fd6061a45372120d2ea0956"
+  },
+  "/bireysel/belirtiler/ganser-sendromu": {
+    "hash": "340ea5dfab049f246bc34fe33a49dfed47155bdff4652b26b2a31e198248c086"
+  },
+  "/bireysel/belirtiler/alice-harikalar-diyarinda-sendromu": {
+    "hash": "0b6743e6385e8a52ce187e5ec0a8cecaa92eee7610d2f4cf78e2f6e8abbc59a3"
+  },
+  "/bireysel/belirtiler/prosopagnozi-nedir": {
+    "hash": "058b187ee55adc1a8b8b425c6ec2879745f47505d44c209836906c4a4273edca"
+  },
+  "/bireysel/belirtiler/alien-hand-sendromu": {
+    "hash": "6f884b1df7bf9f301937b192e90bb6d640b8f3fbd13fb389bdc0713d73192ad8"
+  },
+  "/bireysel/belirtiler/double-bookkeeping": {
+    "hash": "5bfec15ed565bb02ba33640ca0c4572ebd6b72ecf1d63276b89094f214528f1c"
+  },
+  "/bireysel/belirtiler/ssri-nedir": {
+    "hash": "d27c26df48a9383e77397e18278ef11fe6eb34b15de7989d3028743ead16f677"
+  },
+  "/bireysel/belirtiler/snri-nedir": {
+    "hash": "bd504cd6d6722cd052ca3fdb90fda37d07959f765a5a38388a18fe34704db50d"
+  },
+  "/bireysel/belirtiler/antipsikotik-nedir": {
+    "hash": "9040696dde9bae2f4b3a5e09e4e0b0b755c895a855c12ec073cc79a65b429b90"
+  },
+  "/bireysel/belirtiler/duygudurum-duzenleyici": {
+    "hash": "ec831576cb98a7881d12497eb701538692ee7c39bb96056572ed628f32f50681"
+  },
+  "/bireysel/belirtiler/augmentasyon-nedir": {
+    "hash": "08e5f9e2e7e1dc97080ea5148e85b959756949911d14704086cadd1d5d729d33"
+  },
+  "/bireysel/belirtiler/remisyon-nedir": {
+    "hash": "2c10bdbfa56fee6d029d9d249bc5525a6bf83b24dc65bce2421be5bd1ca54575"
+  },
+  "/bireysel/belirtiler/relaps-vs-rekurrens": {
+    "hash": "683910c5e38f3f78d98d83af11a3d67374dad95d344e897a91d195edce3c363e"
+  },
+  "/bireysel/belirtiler/tedavi-direnci": {
+    "hash": "b1c1721d993b401a8b8bca2a36e9ac3f01af15591a88b591f507903b878e2142"
+  },
+  "/bireysel/belirtiler/tolerans-vs-bagimlilik": {
+    "hash": "40e6b666baff7df04f3406208d776a9472d49e05011c92e4b0a751b5ef35eda9"
+  },
+  "/bireysel/belirtiler/kesilme-sendromu": {
+    "hash": "720ad2a3da333c395756ede16301ebf4f8f254c278a7b4853d54d78520b560f2"
+  },
+  "/bireysel/belirtiler/serotonin-sendromu": {
+    "hash": "1877c7c7a19795133dd8fc0b887ed8632cfcb3537642b31436306ce8ae23e88d"
+  },
+  "/bireysel/belirtiler/noroleptik-malign-sendrom": {
+    "hash": "6211ae0a03d7fd0635702dc56034bc504e308e37895b85492e09dd93b57d8073"
+  },
+  "/bireysel/belirtiler/qtc-uzamasi-psikiyatri": {
+    "hash": "f31f504a6d1bd7fa454b2a5c4b7c2ee83a0958fa76117fb1db37213775e2bbd0"
+  },
+  "/bireysel/belirtiler/bdt-nedir": {
+    "hash": "ba7a60014d01f464cfefb39f55a36fd1823a4d7b19af797a8e937c6c50072a96"
+  },
+  "/bireysel/belirtiler/emdr-nedir": {
+    "hash": "109426c511f12099aaf3187bf922d3db35b0bf43f6bd1fb168440c5ca8f2fbe6"
+  },
+  "/bireysel/belirtiler/erp-terapisi": {
+    "hash": "d2bcf5312e38729c0c2b04c8c3bbe0ebebd578f3743d0ebc3f28a30a4ff4567d"
+  },
+  "/bireysel/belirtiler/dbt-nedir": {
+    "hash": "9722a59bc37ee1c9dae576925a843735cd52b592ff9ab350923ebec33300eba6"
+  },
+  "/bireysel/belirtiler/sema-terapi": {
+    "hash": "3b1766c50c54568857be2fbf1b9906b832226aa7f0220575ae6555baadb818ff"
+  },
+  "/bireysel/belirtiler/ekt-nedir": {
+    "hash": "8f91acca94ad748dd7035923be2ff6e9a0a52b42e55c8c399e85847fb6534b0f"
+  },
+  "/bireysel/belirtiler/tms-nedir": {
+    "hash": "46e5bfab86ecdd7d4b59af684b1fffcf579c6c83ef4da62f1c737d39673fff21"
+  },
+  "/psikodinamik/makale/1": {
+    "hash": "04c8cba9c32d0f2aa4d13118c14fe4e697106dd4ffb86b6b78c6ed1b56c89b0f"
+  },
+  "/psikodinamik/makale/2": {
+    "hash": "1d7dbb24a6ccd74633c57aef94425b0067160e2bb8b2f29b7cb878d6287a502a"
+  },
+  "/psikodinamik/makale/3": {
+    "hash": "0948a8cf68fb2d29fa3684228edf26b2abf690d0a3f503138dead2d3f5972c39"
+  },
+  "/psikodinamik/makale/4": {
+    "hash": "34a275b8ed5fa046410c5bec62a4b242867e6d13fa78ef06d1f7f04810befdf8"
+  },
+  "/psikodinamik/makale/5": {
+    "hash": "f2b9094b3c1f0c6c0c6e35ad7a2624d9b9f8684db07305fe360ae88b0fcdae90"
+  },
+  "/psikodinamik/makale/6": {
+    "hash": "7d748afa3837d0ea3d47c051ba6ebf50a7584ca2e0b7efe15be7dd5882eae303"
+  },
+  "/psikodinamik/makale/7": {
+    "hash": "da257d813149b0a5ef7d5461bf27599c328e0b763d6dcbd988ce529755f72ee7"
+  },
+  "/psikodinamik/makale/8": {
+    "hash": "631970ece661410b225be3028e826ed33048ca85340fdbf581f073ad718e677e"
+  },
+  "/psikodinamik/makale/9": {
+    "hash": "06f13cae7d1eec1ec85167c7e84005be446a063d1f9f1e64eb343f45e8a1fb7e"
+  },
+  "/psikodinamik/makale/10": {
+    "hash": "26e0d9809866fe492dc0baaa7cf05c26d8e8654ab6e2f9b2fd6e193d34fd99fa"
+  },
+  "/psikodinamik/makale/11": {
+    "hash": "ac8042d2a018ce49b95897ad21633ccf7e5da867daa47db67c0d6cbb0ad6e027"
+  },
+  "/psikodinamik/makale/12": {
+    "hash": "9cb90445fdc0131607573d28922d9a28e83900faff573a5f4474722da7921c80"
+  },
+  "/psikodinamik/makale/13": {
+    "hash": "6bd9ecb0641c3c39c0299478455e33e2c47904c403f29ec40b6d9a4c8393d04a"
+  },
+  "/psikodinamik/makale/14": {
+    "hash": "18098f4b0908bbed3a35383ffc97ff6372b10592cd1c4fb54df417b1f92c0c88"
+  },
+  "/psikodinamik/makale/15": {
+    "hash": "ccfd431174cde74f89a45290a4be90131e39718896b26b2dd3a0389e4b48d731"
+  },
+  "/psikodinamik/makale/16": {
+    "hash": "54bb6f9c8e6d13c9ef144cc7fa8b864e6927abab47ae8b7ef470fce8ce36065c"
+  },
+  "/psikodinamik/makale/17": {
+    "hash": "4c9b6dcf41a4ab3cf77a7616e41d91cbb1c71e45ccd3002aac931755817c9e54"
+  },
+  "/psikodinamik/makale/18": {
+    "hash": "fc514f7e06ae2bf64ed27ce95e02308f2c1feaa058592bdb379870e21f092e14"
+  },
+  "/psikodinamik/makale/19": {
+    "hash": "64e9bd142d26cd9095c9b47d59df41495c103d5c647559deabead5670f1bd13d"
+  },
+  "/psikodinamik/makale/20": {
+    "hash": "f59beb401eba42a7df19b952d90b26ef2fd16723c4d40a4bd6ef7fe0eb3076cc"
+  },
+  "/deneysel/ilac-etkilesimi": {
+    "hash": "7bb28a14fe291e9d7cc1ce988d74c589939654dca5c86b79baec7c2b945072cc"
+  },
+  "/deneysel/sinaps": {
+    "hash": "d373cf022e2b8b540825801d9019e29873baf80e6b3a5f8c901323be3f8b1f60"
+  },
+  "/deneysel/farmakokinetik": {
+    "hash": "4c78ad4cfbccc22f0dc30a7134b9ec7eaf0e184d7ae1c67678632b46dacd23aa"
+  },
+  "/deneysel/beyin-devreleri": {
+    "hash": "e5436a09b5224bc96fbc1ca91e6e36865798dfdc26543b4828858e76eacbf03c"
+  },
+  "/deneysel/uyku-mimarisi": {
+    "hash": "3b82f8ac5daaac8afff38ad7de3adf0a1803e2fa916c6102da08e6e42417f5bb"
+  },
+  "/deneysel/hpa-stres": {
+    "hash": "e380f8e11815702567018c524a0a6c4d339999ee9472aa33a11b1f806c434abd"
+  },
+  "/deneysel/otonom-vagus": {
+    "hash": "d57798ed6685acd40351f75fcf73174f77c03010921a0332b2ede3f850f3db98"
+  },
+  "/deneysel/noromodulasyon": {
+    "hash": "46ab3810d69c234277c254c262e68742d6b3a75d085d892ecc096840266bf3f0"
+  },
+  "/deneysel/zihin-haritasi": {
+    "hash": "4d2a3d55d4eea08e8951b0ceb03387a78f271a960f106cef6d9393d8cf756d18"
+  },
+  "/deneysel/savunma-mekanizmalari": {
+    "hash": "9f341ae7218910637c4bfcce32da6a054b3ee693dd0c38730afd436ed1e0b82b"
+  },
+  "/klinik/tanilar/mdd": {
+    "hash": "15c2cbd777a8fb10868cfc86e37ebdd391c22651ec4969b4548e608ff81a958d",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/bipolar": {
+    "hash": "24a880500bd2a412aea8f35480acb1a1cfc1042eddeedad09a0067cf8816cfc9",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/schizophrenia": {
+    "hash": "a7207568a9e016de7b3f08be80a36251eb5abcdfd6084dc55cbf80ff50089667",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/gad": {
+    "hash": "73f355be5a1a28ff3ab128ec4a988d34761b5f9130297d460b0b95556be7f65f",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/panic": {
+    "hash": "ece840192103998aa13b89de1e14b28ed81d34ffe9a68d529762ebc64096594b",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/ocd": {
+    "hash": "eca9552c9544ac09fef22a27324fe5ed2271547c7106df45aeae77febcff4b47",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/ptsd": {
+    "hash": "615daf815296b611a4b231b47ca2c28aaa25b230c330fb43123fe85f7695bb66",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/adhd": {
+    "hash": "b3cb01377be6870c1df26a7b8afbd0618b83d1c8a5abf6871483cce329cd3b00",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/borderline": {
+    "hash": "5aead2b7ba4dc420cf8c4df9943449eb16d36ba5d9eea261fb5066e9eaa67269",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/delirium": {
+    "hash": "5ef67f48514ec2ec355b9abc699301b022880ba68689f28037ce2dc01dca8af4",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/bipolar2": {
+    "hash": "03681cd5b9ddce82312c73a0ff6ba082fe87e987b55f556cbaf2d1e1064990d4",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/schizoaffective": {
+    "hash": "8c18bb477abe67771c7c2a9e11457d9c6c8df2271ed4b4bcdfeca5747eb4e94f",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/delusional": {
+    "hash": "4f8c7fe94a3e40c8578f915702e10398809265b4d9ee040a47bdd0b0149f6e40",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/pdd": {
+    "hash": "1d82f40d53b2171d10b5cf43cdd8ee96cd20773b1f3d0882d57aa7ea01b23de3",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/social_anxiety": {
+    "hash": "3906961a46dc4af6b769b175ee9dc70e98b9a6f6ec06eb64e988693f2c2cf3b3",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/agoraphobia": {
+    "hash": "d5895bb411bd4035ec9a7d5d35233545925e3aa7c0a1d7deff981eecf20df07c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/antisocial": {
+    "hash": "f746fac68fcce86667dc3d2b87abdddcf2c60a9c8ad9c018f998e2db89b983e0",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/anorexia": {
+    "hash": "7356d50da1142327c4ee2a601e73d1c51cd6ae4dd6f7794714a4a5494e89f0ed",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/bulimia": {
+    "hash": "ebb4768f2e23736a1546c4088df4674a2408b4c3a05bbd0f359465f29a1bfd07",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/somatic": {
+    "hash": "ed1dc75214da2638a4f3b56bd29e456961fd4ffac5508feb6be1861317b284c2",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/alcohol_use": {
+    "hash": "9e8a762de756d7c463e5ee9e4928e110244cb2052f4d01468ef6094880223c24",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/insomnia": {
+    "hash": "af3bc75d95c13898e9de4f66c7dc504c04ee439bc246eb7df281f61568a06121",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/cyclothymia": {
+    "hash": "566e5f8f21910fcb77dd0954ebfbaf383f2f38ca219517dd6a783a740dcd812f",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/pmdd": {
+    "hash": "9c3c66ab54cb6d543a77161bb1ddc11256ad670e3279e0ee507b00c58a068eaf",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/brief_psychotic": {
+    "hash": "07026434ba8c1877f262b9b69597f6e5d842731643d4ee86fc0ed67657988f09",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/schizophreniform": {
+    "hash": "6d606cee982addfe1a3f2fe8cee64b3f904a3026affbd1bbef3a015d4a583284",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/substance_psychosis": {
+    "hash": "dc8eb80a1b2f08c9d06d5a5d35ab8879b8b7fe3e203ad1b8715348103c45f381",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/specific_phobia": {
+    "hash": "113c547a1df5083d62802da51a9e97d498e98f3df649619dbbc71f4a191c7078",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/separation_anxiety": {
+    "hash": "08ad004f556fcb667865caee15fc26227e8a227633b3aba44c635f1cdbb9808b",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/selective_mutism": {
+    "hash": "91d9e04fb1a6da1366d3ee1fab53060fd58890a035c7d2b1b381673daa73ad4b",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/trichotillomania": {
+    "hash": "443cb40a87e909f84eec57e4404e523c2792ad7309e3ad1cf8b55b9b05d3537f",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/excoriation": {
+    "hash": "f9301b5ad7ef168168132eb708da09938d2c5da293aa98dbe0e75eb93a66826b",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/hoarding": {
+    "hash": "af608db8785c5141048f083e63e9726c09839668470d52524242efc1ff19093c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/bdd": {
+    "hash": "59c975838ec3a6f7ded24d7f5730375fb0719b841f1534da654fa6cd32613e9c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/acute_stress": {
+    "hash": "42976e64a00bbac47b79d79430c345947cb20a65d5921e0aac053429753274db",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/complex_ptsd": {
+    "hash": "c21a6d48efe450d5e3d664f6806331370f7f889a0ecc6f280aef29cccdb960f6",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/adjustment_disorder": {
+    "hash": "8546331dbd02450b35f5b9da6f96c7e6188e5f8a759eb7a75c12031de6b2eb17",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/prolonged_grief": {
+    "hash": "7975ab2cb1af690b20608bba205373b86db81d8d0c8062df32cad316001462aa",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/did": {
+    "hash": "03afe3ea60d5994908293563ac5543df6416149091672327a1033630af605f54",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/dissociative_amnesia": {
+    "hash": "ac34ad244abdd13fd2d000af5fb18ced130792d1817db20e02953baf9ebc2cab",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/dpdr": {
+    "hash": "b3ab9369e0b4f68135a14ad5f8aadf9bcc6db89150aded4d166f60c811ea4ce2",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/narcissistic_pd": {
+    "hash": "1b0d95676185f03558fa2d2865f95db71717f239fb1d6ba59bddbe2ecc2d6b62",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/paranoid_pd": {
+    "hash": "09225be2a0608e1b1ff6885de6a40dae9f8858f33aacf65b0aa94573a34c6365",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/schizoid_pd": {
+    "hash": "b99f3906ea2334c602b155727c62d5da035143acc528fcf0d2fd7fd7bf61e919",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/schizotypal_pd": {
+    "hash": "bde8d83fdd4e9e49ce7541d8f1ffa5d87333e98508ba8b7584d8ca995460d6f8",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/histrionic_pd": {
+    "hash": "090c1173b6147d3654377eb05e3a371238e5dbad5dd8e336d15ae834d6ccba4c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/avoidant_pd": {
+    "hash": "efda506b16a489401d7f057e34d422091ef61d3ac9a2c1ed0acdb50afc4330ef",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/dependent_pd": {
+    "hash": "397ec454e5b8a2295115682a559ee887ccc10a9a604c08b49093868c0e7e77b9",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/ocpd": {
+    "hash": "af08c3cdbf6bec8ec869f9bf6c947142314181a5a5aa5d8f3897c38f76ff1ca7",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/binge_eating": {
+    "hash": "abc2408311dad4a5a1f3f6899b71ae6d5b43359636e36388b4580ceff6fdcb48",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/arfid": {
+    "hash": "d83fdf6a3caac80cbb8ddcd23e2a671b11c53730302b6c34b6f1e22ff5260959",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/pica": {
+    "hash": "515d076794a61e8be315d0399fe4e22d2bff016f5bc7a1fd351dab5ae3d8f528",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/rumination_disorder": {
+    "hash": "727f8625b8f674fdd43366351ea72169831ae87afb9a9e258ef93cb88a11d5f2",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/illness_anxiety": {
+    "hash": "eb96ba1624f3d95702f3259b325544375bd8f5c488855a5a7d3910af76febd3a",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/fnd_conversion": {
+    "hash": "1103748b5a59f52d0360aa3ac3a26399f968b29e8f56e196782de1146cfb313c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/factitious": {
+    "hash": "ccfe6b2cee226302d2863bf8303e044de27ae714283598f8c08a1fdf1d740a3d",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/opioid_use": {
+    "hash": "1cddbf1c36837537615f41f6a668ed1d4be7809ca523d8b742b0d47ec827cf99",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/cannabis_use": {
+    "hash": "7f9287ae5db4b368faf12f3f819148034621b8c37b1ccb55ff0aa0e6586555ca",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/stimulant_use": {
+    "hash": "d36ad9321bf4930bb9d81969ebaa4e14494a49094f79661e2ba8188ba6c2e623",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/sedative_use": {
+    "hash": "cf4bdc24533f204dab1014bde6c26e45060e06db7e539ae2bad66560f8975071",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/gambling_disorder": {
+    "hash": "bbc1b32d90b24144709fd568f87f167ac429cbae7236a948794dfb4f6275d757",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/alzheimer_ncd": {
+    "hash": "dcabdca9c7fc15e4db7ee7e08dee0df73cd50c928399b7e49cf2fad87887fb0d",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/vascular_ncd": {
+    "hash": "c89455be1462d7c0f40a86bbd92ee039dcb8132c89ec8e7d7d3ad1d5df21a784",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/lewy_body_ncd": {
+    "hash": "2c92773feccec365084536b34458ac2e13055892eb2d2b6695c3e8e8bfc1c622",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/frontotemporal_ncd": {
+    "hash": "5370cd1065a97cf2ddf5c7d8ae1dc35e27b06b828f9d569135884959a7ca4216",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/mild_ncd": {
+    "hash": "4efcbfa2dfc2f2b2e09ad2aaafb0f6ee0911412f7d44a5c8784ad6192f19d512",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/autism_spectrum": {
+    "hash": "63ef9f26b7f767db0d066748a421e366b13a0fd0846a7fb567b322bbcf8422dc",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/childhood_adhd": {
+    "hash": "5b3b0b7f041098683cff878b946164d82739f7e45334c3e96ee497c144a45134",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/tourette_tic": {
+    "hash": "b7f561b147a024bc7d2d1da407f89e725c6505b2c1c824b354c22fae85479ce4",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/hypersomnolence": {
+    "hash": "5e7fe862012aaeda38cd5c31e0589e8014be156576e13291308a6399c41ee33b",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/narcolepsy": {
+    "hash": "12dd630f5c26e1fa9c6c0443b2ff0125455540b4eb2ca61665ad2935a40c3e4a",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/parasomnias": {
+    "hash": "fb813505636314e8ffce063b89b6c673b8d24dae1c224d700f676e4b7de145ab",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/restless_legs": {
+    "hash": "c231648e969768bca6aee009e811f7e380a222786d1444cbbc9fbc907e53760f",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/postpartum_psychosis": {
+    "hash": "64cb569b1370a929054f692324c096e4d04d6b87c7f82d4ac9870c4888e8c13c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/catatonia_syndrome": {
+    "hash": "a09309788e6f1b696ea2dcdcdb38fda0ece39067664e9f6d366c869966d6ab12",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/perinatal_depression": {
+    "hash": "4ebd95176ae035d09e020da68fb0b7129b8086459511d7659de295d36cc0d2a0",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/rad_attachment": {
+    "hash": "6ece98aece8a7ed3f0bba7c3a6c369d11f610c55200d5ccb1c997153fb6ffa7a",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/dsed_social_engagement": {
+    "hash": "f22f54e2ae84963e72e4bfd867509e04686461cb17deb0150a08de1e8ef84635",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/odd_oppositional": {
+    "hash": "7f6d6b46b8feeeabce42f0e441ed3f91a14cfc84c3d9cbeb821385c14035eab8",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/conduct_disorder": {
+    "hash": "0c0ffb6e516fc7348777daf18836e3c62bca2230f6dc8364a7da93107cc7142b",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/ied_explosive": {
+    "hash": "2915e9dc8d3fbe2f46b405025a321ec4dcd17c079928b48b5b584fbb283fac0f",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/dmdd_dysregulation": {
+    "hash": "606f96748fa981981723b10cac63940a8bf584c66cf0d0d08a216218dfd777bb",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/intellectual_disability": {
+    "hash": "1e9d52375b5049e89af0cdcbe118b83016bd300ee5f0715fc1a83cef5e0031a6",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/specific_learning": {
+    "hash": "f24abf049e76dced9e6573142f329172a7282efcdeb48e7b65d5d95a19ffc7d3",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/dcd_coordination": {
+    "hash": "51255e3a63cc0eba191bc712f3e2ee7f149d2f3f4504f218da830d157d0a0276",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/stereotypic_movement": {
+    "hash": "eab59915ffaaf914d50cef35dd392a9d93e921fa9fadc902ea53bd06b46c9853",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/speech_sound": {
+    "hash": "c55f938b3f6dbe8f8b6d1e872325a693bfedf7121fd1c42d1dfa49c539e6d981",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/language_disorder": {
+    "hash": "21a231ebca47574a1725b25e5c02df928eb5831de3b355c73c784e39991c0ead",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/childhood_fluency": {
+    "hash": "3aa767aa019103af3a8d3b642c3d937ec95771b11b601aba47693301dd3bbf76",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/social_communication": {
+    "hash": "ee96df444851d99711141a498fdff0f9bb28d7a4bbac526a37723f74213f3302",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/enuresis": {
+    "hash": "c1d9a83d5852973f59b322f30082ddf0b13c441bcc305a21ee8a11f3216a6e9b",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/encopresis": {
+    "hash": "6c576d1b8a9f9e87f83e20aa49f1f653d2e66d021d6b681284098e09df41b6e3",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/pyromania": {
+    "hash": "25d75d3ef06f51abebc4e544308bf8beb04e3c012bfa1c61e8fa7397066e4f28",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/kleptomania": {
+    "hash": "888a5a6e33644bc26fe622e49080c53e41951f098cedad268e259734f6627c44",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/gaming_disorder": {
+    "hash": "844992fdf029f35a7c0b91138e38a77edc5d4964c4e392af889ca7233cbccdc4",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/tobacco_use": {
+    "hash": "e41f7abd3355eaf721582bbc46bf40365f4f5cc7bd7d0ccc10e51ef78e361f18",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/inhalant_use": {
+    "hash": "068fe5eda1431b9ac1172f3a9db4bfffaf98a4255533a856d38fcecda5008957",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/hallucinogen_use": {
+    "hash": "0732c4aa37e6a84ac2bccf643671793608adc4ade68d40335a52df2ab4612ec3",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/hppd_perception": {
+    "hash": "11808ece42ac1d48e61ee145898f2010b583138c35eaca3114f03bed2108ee2a",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/ketamine_pcp_use": {
+    "hash": "f4d8da88606d33188b6dc8e069b82c912cdf029a5f06aa9ba0a2a86ae7e40cf4",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/caffeine_disorders": {
+    "hash": "3e1dccbcc62d62f5f27abc9374fc0458c46f7deb6d9d0ee71e85f33acb99ce9a",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/obstructive_sleep_apnea": {
+    "hash": "4852731b72ee8971019e31d78a9ff9ed9652e4df3c822f2b8251959051996a41",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/central_sleep_apnea": {
+    "hash": "38780c09c35b2738b6b8631cd15b17f3c0cb444c9c57b1aa6f1168d135da68ff",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/circadian_rhythm_sleep": {
+    "hash": "5bd980a7bfefaa0520b238d6a3aba4738c55eaafae1b7e82d7c45d0cb091894d",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/nightmare_disorder": {
+    "hash": "4ad0117473e320ddf8394c65ee068b9e6baf71dcde5cadabb23b5efe7c222c53",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/rem_sleep_behavior": {
+    "hash": "ed1d807b9744be0f9e60da6f33a99f70a2df6fc454936da2abd55538c7f09344",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/nrem_arousal_parasomnia": {
+    "hash": "948992c9f6383ec9f229bcc4be5e7ba2be73524db0d05b971b84ba03073a3bb8",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/parkinson_ncd": {
+    "hash": "2a495ba33fba4e4d3b3892a502b700f9eb78e876cee61513cbfa8834dba3a1f5",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/huntington_ncd": {
+    "hash": "59871b6e98bffc3fbd2876d40376e9720f7f8609fc0d92af3734cd69d463e6c9",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/prion_ncd": {
+    "hash": "e133562fd3b6cad520eb8d22dd4340e7d79c33ee2060a2734fba5e891fc1c74c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/tbi_ncd": {
+    "hash": "9ff8f18757cfe81601a22c70c6099e21783ccf187d4c5ec0bc9de45959f6f0f4",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/hiv_ncd": {
+    "hash": "fc91eafe8514312a86df7f59df6c357e676310a1df864ce62329252494c49791",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/anti_nmdar_encephalitis": {
+    "hash": "e54a152f20e47671ba3fed3fba00875d03087d303049836844f5f9b5b1c3b1e6",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/epilepsy_neuropsych": {
+    "hash": "047159fc0cbbf1d023792073b2f8075a7627d44c7ce2c99e4018f9617227d8b4",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/pans_pandas_note": {
+    "hash": "14376f6de10ae05ba878b7cff9fb35093d14d44547b31e1c758ff29959ad680c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/sexual_dysfunctions_overview": {
+    "hash": "98e48776d338126608037c3421d962d32a23cab2c7314a85e1353aa95a0decaa",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/paraphilic_disorders_overview": {
+    "hash": "9e1b6483e6f93f0abb30797729baa8296c5f09700aa16a5c5dfbc69e4b225e48",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/gender_incongruence": {
+    "hash": "2f443646df89c36724bd47939c41402bb7e04334f662183e743c380c80075f6d",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/peripartum_anxiety_ocd": {
+    "hash": "5ba2c06c7057a0500c044270d673bc08a08800225651467ea9856028920f0d44",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tanilar/hyperprolactinemia_iatrogenic": {
+    "hash": "5d72315e55b195f3c1d29b26e912c076516e3d4376d92d2367cf2e94a79d12a2",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/tedaviler/sertraline": {
+    "hash": "defdd998da55f622088cb5a963359dd841d86eccf85cc65d02146d61e0cc9523"
+  },
+  "/klinik/tedaviler/escitalopram": {
+    "hash": "469c0d7dfbef70f0bcf0858644f759e9999afafe5ebc3aaf678eaeb66b34bb7a"
+  },
+  "/klinik/tedaviler/fluoxetine": {
+    "hash": "c7e9343a5324478fdb42a7e6fcbf2925eefebb953dae884f66a4d38a690298ee"
+  },
+  "/klinik/tedaviler/venlafaxine": {
+    "hash": "3d84a76c35d6ffd54d6233755ed6aa7acb416d7da7eef54cef002497fb10daac"
+  },
+  "/klinik/tedaviler/duloxetine": {
+    "hash": "40c8524ad8303721f8cadc03d5a044b7c81fe4c4fa963e49c5c5b37a6ead5ad4"
+  },
+  "/klinik/tedaviler/bupropion": {
+    "hash": "59a4551db9f01133ce037e7f943c43037c16f8c3de3ffb5b0d1ae9146a442e2c"
+  },
+  "/klinik/tedaviler/mirtazapine": {
+    "hash": "80a938ed1e17c6df3554c900be673060b0d1eb83c32a6f8a692a1057bb7f46aa"
+  },
+  "/klinik/tedaviler/olanzapine": {
+    "hash": "0e47f6023cba16a130d34b420cab03810387de6af20280f2ea1559cd4757ecfd"
+  },
+  "/klinik/tedaviler/quetiapine": {
+    "hash": "707fe4588c0fc77cff6ea401409041ca09ab768e012d1803feb0bb8883fece91"
+  },
+  "/klinik/tedaviler/risperidone": {
+    "hash": "b6119b724a348cd7175fbe9af5eb9eef98c0f32785b64a34584c041a07390d00"
+  },
+  "/klinik/tedaviler/aripiprazole": {
+    "hash": "670635dc419eb0bb11c551e06421631cdd984bb544ca7270bf7cedba83066a35"
+  },
+  "/klinik/tedaviler/clozapine": {
+    "hash": "27d6e45b124a987bba55938b96790463bd483d7466ae881c9a96357b0988b853"
+  },
+  "/klinik/tedaviler/lithium": {
+    "hash": "17f53a8e21a669871e66e7575d9241249a77071b860b02c85994a71217108cf3"
+  },
+  "/klinik/tedaviler/valproate": {
+    "hash": "317de8c30afa0c911ff59c99151a18cab0d70c6f94a44ea9985d4b9c68f04454"
+  },
+  "/klinik/tedaviler/lamotrigine": {
+    "hash": "f595e3caf195cc105cf1d0e3e0d8097e10a8708490bc876084e5be4661aa68d6"
+  },
+  "/klinik/tedaviler/haloperidol": {
+    "hash": "f3c1c495eeba33f3af7863e3139fe223fb6311ffa072ec741091c123c3165c25"
+  },
+  "/klinik/tedaviler/diazepam": {
+    "hash": "ddc5bcb9dbbf81a7eaad296bb5522bc32a6ff885b8fdae1c590242f57a44c231"
+  },
+  "/klinik/tedaviler/methylphenidate": {
+    "hash": "00efbe9dff28743944e5cf348d76c1f7feece4faf20ac7c53ba84600124b9c6f"
+  },
+  "/klinik/tedaviler/paroxetine": {
+    "hash": "ef60d6dc1673e8f4b8b77b595c74b635d1d6db099139d80043d8aac34f4df402"
+  },
+  "/klinik/tedaviler/fluvoxamine": {
+    "hash": "718349230730e34f4c8ea643ed2232b552f492b0292d5870b77c81107d2fae7e"
+  },
+  "/klinik/tedaviler/citalopram": {
+    "hash": "e0487061d00a0065d47d535f7a95e303f1726886a35dda6a64796fed3577e09b"
+  },
+  "/klinik/tedaviler/desvenlafaxine": {
+    "hash": "ed604e64d336cb98afa4e580cc8d52b35c2b4136019bffb95ee5a3b09a478307"
+  },
+  "/klinik/tedaviler/milnacipran": {
+    "hash": "7f2f0a290895391c098a6c678f150a3be917b812046e5427b2c9d728670e2e90"
+  },
+  "/klinik/tedaviler/vortioxetine": {
+    "hash": "4507fcf25e94a547922087f628a88854b46c2dab315fd1c9cbc8213690e699ba"
+  },
+  "/klinik/tedaviler/trazodone": {
+    "hash": "6482c61437b2392fa374df812d245950c113cf1f5fde073bdd771a8fe1190b1a"
+  },
+  "/klinik/tedaviler/agomelatine": {
+    "hash": "be955feede068370e6250ffaa677e11b44f13e7d8e92769cb1600b52bf34df31"
+  },
+  "/klinik/tedaviler/moclobemide": {
+    "hash": "a81fc1cb267b879d6604014b1e8197d2f94840b2fba6d4f13d7a324c0931fdbd"
+  },
+  "/klinik/tedaviler/tianeptine": {
+    "hash": "22b85e26b526c931529becb5ca7afa89220e51bca88f6e1ecbaf9487d23e6c0b"
+  },
+  "/klinik/tedaviler/reboxetine": {
+    "hash": "8e2f4b76dfaf3ce03f69c75ad3a3a63e36ff3d8b637fffa7993d955ed8cb2cde"
+  },
+  "/klinik/tedaviler/amitriptyline": {
+    "hash": "f81954180991e3f4cc19012f207ea8ec6da8d2d7757445b091932261b191f33c"
+  },
+  "/klinik/tedaviler/clomipramine": {
+    "hash": "f1870fb432804d7c1df81c5b7aaa9c97088701394a39523ae7c37e1e24ef553d"
+  },
+  "/klinik/tedaviler/imipramine": {
+    "hash": "24cd1750966de045d62213b93d5fb3339cd74a2ff642fe2b1b71b77d5c744c4e"
+  },
+  "/klinik/tedaviler/opipramol": {
+    "hash": "5961a2d87af39ab8ec0cc84a6af4ce09b586b66f3521f22b91ada7ba70dbe11b"
+  },
+  "/klinik/tedaviler/paliperidone": {
+    "hash": "9f9349819901ad05b04ca88363da62af1e2fbaa1290e5057260f75378fb70056"
+  },
+  "/klinik/tedaviler/amisulpride": {
+    "hash": "c68e80e95ed8d5b9b12a1ac703b22f66fe70f87fb27f79a217a23e585908ae15"
+  },
+  "/klinik/tedaviler/sulpiride": {
+    "hash": "8be7997d14ca4b6788d2ad5182626a2f88847ae891aacc38faa37dbfcd595078"
+  },
+  "/klinik/tedaviler/ziprasidone": {
+    "hash": "8dd003790b5e3ce3e30c94f887c27612447a355da49ed630dfac2cda3a84cb66"
+  },
+  "/klinik/tedaviler/sertindole": {
+    "hash": "ad86ad7fdd273fbcddd15afce90aa140b0f417d3169867067cae387cf8e4a16e"
+  },
+  "/klinik/tedaviler/lurasidone": {
+    "hash": "cd2368b2d605ce56470b4f7da1430ff2a854349a98158e682898551b2e407f0e"
+  },
+  "/klinik/tedaviler/cariprazine": {
+    "hash": "f87c288f5be8d3105a01a9ffa79f3417cb18856c73b1de580f531b32aaa0055e"
+  },
+  "/klinik/tedaviler/brexpiprazole": {
+    "hash": "74df02e0f88c594489bb0cc7c7d0f7fc7b0e4b32bb54405b547a6b1484832e57"
+  },
+  "/klinik/tedaviler/chlorpromazine": {
+    "hash": "4a446fac193f45c99136631f72f0ae5b8f3cb2103c795ae50d543691e6ba63a9"
+  },
+  "/klinik/tedaviler/zuclopenthixol": {
+    "hash": "2ab51e8c28e9db9a6cd812b50fddb61ccc50c5b5b4c537e079e9110c855edb8a"
+  },
+  "/klinik/tedaviler/flupenthixol": {
+    "hash": "f98f8f1b9d8b83294573cba0237df61be8b3bbe47866f1db411d04d544d4be49"
+  },
+  "/klinik/tedaviler/trifluoperazine": {
+    "hash": "b5d3fbf333d6852a2fb7ce94f9a7bfa1aa8c8fc2db89b87bd004df4c8ac97f93"
+  },
+  "/klinik/tedaviler/pimozide": {
+    "hash": "6b91fe8291094340b1a3dc599ed62d9a7101d2f8716734db8d816c88f78ee95b"
+  },
+  "/klinik/tedaviler/alprazolam": {
+    "hash": "e7647fabe689b53e54372e59614c1bb8ea3e2d42bddf3b506080b0f53eb3a21a"
+  },
+  "/klinik/tedaviler/lorazepam": {
+    "hash": "b43d4ce5bd7cd81705607aa8823c3a64955bf0316b6650b5942cd961a235f39c"
+  },
+  "/klinik/tedaviler/clonazepam": {
+    "hash": "d594e8858eafa7071e83868f372f11e1d91319da684332405929139c0a8bd072"
+  },
+  "/klinik/tedaviler/oxazepam": {
+    "hash": "51f14d29494529858bc98c57e269b8bcd19c38086fd33ccab0cda28e36151d00"
+  },
+  "/klinik/tedaviler/midazolam": {
+    "hash": "f8297b9be543b45172fd89d26c84a98e59d4018c53d18861b1cb1178b7cc0d1c"
+  },
+  "/klinik/tedaviler/clorazepate": {
+    "hash": "844ee0d4a22faa4e895422227997e62a4b08e83451a95fd4265ebff3f3c0f2d4"
+  },
+  "/klinik/tedaviler/buspirone": {
+    "hash": "2562c1cc0d0d4db4a8cff3b2b1b4f04f6578f87a3789081fc06cd61beedb5400"
+  },
+  "/klinik/tedaviler/pregabalin": {
+    "hash": "baa5dad91c7846903ed5d027b2ae19f686eb299679d3270d749554c13537c2f7"
+  },
+  "/klinik/tedaviler/hydroxyzine": {
+    "hash": "c642de8d6111dd9130b2d0c5d1796c3e8d5d35ea6168ffbbe990984e218c6bfb"
+  },
+  "/klinik/tedaviler/zolpidem": {
+    "hash": "0a2931afdc167e26811156bafb78ef70438810f2c34f9ee5a98219c60422fbec"
+  },
+  "/klinik/tedaviler/zopiclone": {
+    "hash": "93d03bac7efdadef144088c3e5cca14832d8249b619740da71b0afa45eec9df8"
+  },
+  "/klinik/tedaviler/melatonin": {
+    "hash": "f7e5cdae73137dcde53340fd88ea38d9311b51facf18eb661fd39eef1461c7ed"
+  },
+  "/klinik/tedaviler/carbamazepine": {
+    "hash": "846f7d143268e7ecb0866a797b248294b31cdae9d529bd2db99d4bcb0c51faf7"
+  },
+  "/klinik/tedaviler/oxcarbazepine": {
+    "hash": "07ea05227ca7e6cdff024d478534d5620dc4dafa62a51b5df5fe74e8f936179b"
+  },
+  "/klinik/tedaviler/atomoxetine": {
+    "hash": "a30936d5786d735db4d65c125411ea121d54d5fadc8b8a2c43a527e94fac984d"
+  },
+  "/klinik/tedaviler/lisdexamfetamine": {
+    "hash": "7e8bc7d707b365f803197e1265f87522aec4fbcaf846cd5628730d892b83b389"
+  },
+  "/klinik/tedaviler/guanfacine": {
+    "hash": "1772a750fe5d7f45811303b363cdf70082a83676c15e3a76d594456db6c658f9"
+  },
+  "/klinik/tedaviler/clonidine": {
+    "hash": "99a20d617779a295b5a185b39cad707616f7cf773d5c5408ac86f9d87791bcef"
+  },
+  "/klinik/tedaviler/donepezil": {
+    "hash": "58fdcb8bbada9df1c52b48795615a54fffee3d1ebd6c14a29e5ed4b8945053fd"
+  },
+  "/klinik/tedaviler/rivastigmine": {
+    "hash": "1112023dab46030bae944c2f262a7154d3700754970988fcad4991ae5dfcffa4"
+  },
+  "/klinik/tedaviler/galantamine": {
+    "hash": "67e8c2f63c407a4274229e2e5215f4dd55c72e2b6972f0a18d443408970d811c"
+  },
+  "/klinik/tedaviler/memantine": {
+    "hash": "f48f2813e4d00f95b3a36a80c720e5acafc093621ec84c4f8ff0ccc64538160c"
+  },
+  "/klinik/tedaviler/naltrexone": {
+    "hash": "f06edc72187a576f7939ec5eb8b377597d772aaae9210d4756d85a1131f91264"
+  },
+  "/klinik/tedaviler/acamprosate": {
+    "hash": "ec55ffd45a2c1647bf82f60f6109a8f3459de53ee5a750366bb21bde94007274"
+  },
+  "/klinik/tedaviler/disulfiram": {
+    "hash": "d2142993f15642c0a0b91339890d1e20dafb09fc49277545adefb748042a725b"
+  },
+  "/klinik/tedaviler/buprenorphine": {
+    "hash": "b70397c39ea17cd345fd369ba32aebcfb3e5d90b9f1109f239af8cb153899a9f"
+  },
+  "/klinik/tedaviler/methadone": {
+    "hash": "63b315c9fe30aa5793543d9e5b941389334f5a95e75524d7ca42add032bad7d1"
+  },
+  "/klinik/tedaviler/varenicline": {
+    "hash": "953a9dc5dfdb9b8b1327d000fa4825016eee0165695df8b3e9d116df3346aa94"
+  },
+  "/klinik/tedaviler/naloxone": {
+    "hash": "44811af1c49fb4f40c3952dc77430bb9ff975131f989a49b675924689b5ce469"
+  },
+  "/klinik/tedaviler/biperiden": {
+    "hash": "010bf12e657f1f1eef9697dcbb70ab044dd90e621afa77c61157748cf567332a"
+  },
+  "/klinik/tedaviler/propranolol": {
+    "hash": "3df6c10ff449fcf42afd6718ac7ba46a35d1eab73fde78c1d7c9680f0d76c677"
+  },
+  "/klinik/tedaviler/trihexyphenidyl": {
+    "hash": "310949d3ac2d21c6ba98aade4a34c739292b5e8c1252b6b48a4a44a01ab5244c"
+  },
+  "/klinik/tedaviler/valbenazine": {
+    "hash": "fc343191452df4c7574239109b85336ca2fc31c2e3bbeb2adc2765817c37eace"
+  },
+  "/klinik/tedaviler/deutetrabenazine": {
+    "hash": "9010c94a99d0d7e29d3a2347942993bb7b777eed52fe9c84d0acd8e6df57505b"
+  },
+  "/klinik/tedaviler/modafinil": {
+    "hash": "5e74dcecb335253c179aa8b56724c995a64c14c252673c58c0053364bf634d92"
+  },
+  "/klinik/tedaviler/topiramate": {
+    "hash": "66d900fd5f738e6a1441b8110bf3b12298e9f0894d5e452cce178add5ba160ad"
+  },
+  "/klinik/tedaviler/gabapentin": {
+    "hash": "41863570f858941827b964905b8d653fcee5493d939fe7c23d9a9c79a3cf53d1"
+  },
+  "/klinik/tedaviler/prazosin": {
+    "hash": "6b7526da753101ebacdba12b8edd31127425712f848a557fec445d5e8c03dee8"
+  },
+  "/klinik/tedaviler/fluphenazine": {
+    "hash": "b2185d39445af21356d0e20f6f240d06e3e1f332045546ad8cae448520ba3b4e"
+  },
+  "/klinik/tedaviler/asenapine": {
+    "hash": "b9b9f9f95e12ba85812b7d07cfced5d7ace2ca6790345a827ba9510e075297f8"
+  },
+  "/klinik/tedaviler/levomepromazine": {
+    "hash": "87390091a8efc60a816dc7097e73ad3bbc05b6170dab951c2ebdb9a74dd1ca3a"
+  },
+  "/klinik/tedaviler/esketamine": {
+    "hash": "c652820230a87985d66640c4dacc8ab755cc4582581ec6337b2dfbb173a1e6f5"
+  },
+  "/klinik/tedaviler/racemic_ketamine": {
+    "hash": "d1e847e30ef36d6913a94650e619f100e8345141cc816c7d0eb983b56851ae0a"
+  },
+  "/klinik/tedaviler/nortriptyline": {
+    "hash": "f21fed429f6f1183cc7a1369a0e3012acca81ab7c91e8d16b7d624adfd54751c"
+  },
+  "/klinik/tedaviler/doxepin": {
+    "hash": "30119e91291f258c1f5831eb2a177f26c05b3945f6a126a9a48d48e08104a003"
+  },
+  "/klinik/tedaviler/maprotiline": {
+    "hash": "2f7b42c5f24faec8138a27605d0713ea3d842ccbc3d6a6072d91bff1d609f806"
+  },
+  "/klinik/tedaviler/paliperidone_lai_1m": {
+    "hash": "d93741e3e255bd2533036b3dbb87e70563bab2f026e9bf744842926c3c4952bb"
+  },
+  "/klinik/tedaviler/paliperidone_lai_3m": {
+    "hash": "af6ce2653df2bf98d1375e233e13d063d08afe8d798afce8c763ed614f8805f6"
+  },
+  "/klinik/tedaviler/aripiprazole_lai": {
+    "hash": "722fbaa8412e7d0cfb943e1f65b38341a6994a2bc595d8c2ba029afd255b8653"
+  },
+  "/klinik/tedaviler/risperidone_lai": {
+    "hash": "ca1e8514f7ee887b3d5b4addd7a139d9561b783a37263be00aff348f9db028d2"
+  },
+  "/klinik/tedaviler/olanzapine_lai": {
+    "hash": "284501948e8fb44663e5c73a2d092997dc4a476ed122c648fb27c31204289304"
+  },
+  "/klinik/tedaviler/zuclopenthixol_depo": {
+    "hash": "743898059f008b55035c4e4e4866f259616cb24cd38d76061bc0dd6b2e6451c3"
+  },
+  "/klinik/tedaviler/haloperidol_depo": {
+    "hash": "2a05599b78d1686730796d3382bdc406d8760d303c333fb0c9c113390f572e5e"
+  },
+  "/klinik/tedaviler/zuranolone": {
+    "hash": "4bcb4bcbb96038518869ff453262a8a8b2d089666a48b3c143395ab5ac163666"
+  },
+  "/klinik/tedaviler/brexanolone": {
+    "hash": "ee97d4794de22ca752275f13d1d328b7cf45e171ef6350afcfc592f875dfa5e8"
+  },
+  "/klinik/tedaviler/dextromethorphan_bupropion": {
+    "hash": "ad056d7ebdd20b0ff558b262e2a5e8222291ace29e3b724c0fca453f69c7db29"
+  },
+  "/klinik/tedaviler/xanomeline_trospium": {
+    "hash": "da35f3dfa0614260f806173d68f5b6b7a5e74762d0a06eae2d4f5ac458285a9f"
+  },
+  "/klinik/tedaviler/lumateperone": {
+    "hash": "538acdea26bfc63a4a38c2acfb71699814de5a259522df71d5d5e19a547fa3e8"
+  },
+  "/klinik/tedaviler/iloperidone": {
+    "hash": "805f11f78b079ac38f8d22fa17e102373aa3cd509019439d7ee1f8f0ef4d14f0"
+  },
+  "/klinik/tedaviler/pimavanserin": {
+    "hash": "5e6b6889236a9eee2feebbe30b13610f1507957e6eef86032eda9471b784eb12"
+  },
+  "/klinik/tedaviler/gepirone": {
+    "hash": "747489c53107b6b5805e78ea9d97384e68e5ff3ba2e8cc8c013729bfdb7d7098"
+  },
+  "/klinik/tedaviler/olanzapine_samidorphan": {
+    "hash": "b0ee970ff6426b4074830c2202db1779c4fa7f86ea88e74d4eb59fe45fce687a"
+  },
+  "/klinik/tedaviler/suvorexant": {
+    "hash": "3f01a67ca9a1ee3273a2eccfbe3d19ac4085819d977848adf095d2c23a8f4672"
+  },
+  "/klinik/tedaviler/desipramine": {
+    "hash": "b59aad9db2f66525697973f77c3b1f99d6691a3ec40410117219cf0d1f8030f5"
+  },
+  "/klinik/tedaviler/protriptyline": {
+    "hash": "181f43d2d69e3614663006fcb3a5570faf343eb7fd3c06f003d0ff65b290285c"
+  },
+  "/klinik/tedaviler/tranylcypromine": {
+    "hash": "b2f0f388b4eae1c0a5222ff6a4e2e8e29cf03987e230c27273136e21fb38b898"
+  },
+  "/klinik/tedaviler/phenelzine": {
+    "hash": "6afb06dd32a90e2733959d96b96d175d4f12f75039547b250aba2d49950acf34"
+  },
+  "/klinik/tedaviler/selegiline_transdermal": {
+    "hash": "3def61450e13e2b222d718687017100fb1c9528cbc5335f5137ce0c556eabe3b"
+  },
+  "/klinik/tedaviler/perphenazine": {
+    "hash": "e2bc3972a438504948feedfcaf3f840483da14f5d48186d96874e9bd765fda9f"
+  },
+  "/klinik/tedaviler/loxapine": {
+    "hash": "4e493d7ccef469879f54686b31812975967473672b10b1d63c8b1c5466b24550"
+  },
+  "/klinik/tedaviler/molindone": {
+    "hash": "d9b70f51a3288ae3eaed85aa1bd93636dc4c0b63c5061dc2322722e32be1a0e4"
+  },
+  "/klinik/tedaviler/thiothixene": {
+    "hash": "154ba9777c92cbf3231694888f34f76b4a80f746bc44b8a0701720985b0a7eba"
+  },
+  "/klinik/tedaviler/thioridazine": {
+    "hash": "29254f3c1ac49e91644507ea562982897eefbdd3b5d269580871c5d4d389620a"
+  },
+  "/klinik/tedaviler/pericyazine": {
+    "hash": "ce6aec9fc41ced9c925748e9802926d6d8bde7278b1d3f8df589381ad490be58"
+  },
+  "/klinik/tedaviler/chlordiazepoxide": {
+    "hash": "73c1ed6a50048359755f0fc89acc5f96fdcdb35dd2640d5271751753e1b5a3ab"
+  },
+  "/klinik/tedaviler/temazepam": {
+    "hash": "51966b4bd889d12a5e9d76f9c477542540df2a963c52b81090d993f1d3ea6aa8"
+  },
+  "/klinik/tedaviler/triazolam": {
+    "hash": "44cbac266a4bf295e05f34b024fc44491512bf187b8c25eb6c74fd7a78350532"
+  },
+  "/klinik/tedaviler/flurazepam": {
+    "hash": "ed47a78ad0c0fde88f97c2128955457b97d88bd7484273cff24edf8aadaed164"
+  },
+  "/klinik/tedaviler/bromazepam": {
+    "hash": "278adcd17ae0e9bacf3241abab7a8a33087d4fbef7500a158b76d9aece77ad80"
+  },
+  "/klinik/tedaviler/medazepam": {
+    "hash": "a5547af15000b1ab22dade9fb6adfcc55e37a83fb7a2d9e85984e99d84ee1bc1"
+  },
+  "/klinik/tedaviler/clobazam": {
+    "hash": "6f425ab695002080cb46f5f5e658a641257d62c4a5ea5e08df872aff9db41381"
+  },
+  "/klinik/tedaviler/eszopiclone": {
+    "hash": "7ef73ee70e13947fd7b262edc0f4dc7e0658c91914e46e8f2d66efaede3bd904"
+  },
+  "/klinik/tedaviler/zaleplon": {
+    "hash": "38b4fef7acfba5db1a7035e3b9fecb02ac25c0a53504c72beaa2099bbd04f476"
+  },
+  "/klinik/tedaviler/ramelteon": {
+    "hash": "d0c616eaf942811e25c0ed95ae3b238614ea5ede403fc0b791a28b2793ef66ed"
+  },
+  "/klinik/tedaviler/lemborexant": {
+    "hash": "686a80df368c7fb7816dc115b256124444a442c0ee25f8f289f61c76b8f69dd0"
+  },
+  "/klinik/tedaviler/daridorexant": {
+    "hash": "4c2220ec42501a533c7a1841413341ead569ac09e4e4e3f74795aa6702ae7eca"
+  },
+  "/klinik/tedaviler/mixed_amphetamine_salts": {
+    "hash": "c8ded51e69002c9134eef7c0f9ba0af0924e8b371e16602d7f64f032c4f3ac50"
+  },
+  "/klinik/tedaviler/dexmethylphenidate": {
+    "hash": "9d8b0cde7fc35b0a79b1d499731d4e8b96d00b38482711728c882f7132b3a0b7"
+  },
+  "/klinik/tedaviler/viloxazine": {
+    "hash": "37944f77850e896b50949b49b6f17086f7a238a64a80b7d57c3bb4f923931d76"
+  },
+  "/klinik/tedaviler/solriamfetol": {
+    "hash": "bae4d559b6f4b0215b9e45f1b8aeadd5397bdcaf7954aa06ab05851206bdbd82"
+  },
+  "/klinik/tedaviler/pitolisant": {
+    "hash": "efcace4f64a7da9fdb3c13685cd9f659a83755654942d6ec374a0ec12fcf43df"
+  },
+  "/klinik/tedaviler/armodafinil": {
+    "hash": "38233bb3593b01f2de633841f093e668a5590bdc47b51bef1cfe3b6e4778b229"
+  },
+  "/klinik/tedaviler/l_methylfolate": {
+    "hash": "ccc660cc1cfae8ff4d1f3ba41dd8d8b39f1e5aa8150e1d94fc225d3fcc542715"
+  },
+  "/klinik/tedaviler/liothyronine": {
+    "hash": "f9a247d6a4550c6b365fedd8bd40e1183d8d45525dc200e862da8e375a1dc049"
+  },
+  "/klinik/tedaviler/levothyroxine": {
+    "hash": "98eee0993219dc2ce51ea1f621b4ceb78a938359853801d9cb9445b0f418575c"
+  },
+  "/klinik/tedaviler/benztropine": {
+    "hash": "e53558f9dbefe6f221e67ec155f05405a4f58fa55dd600c98355bf58d73acf8e"
+  },
+  "/klinik/tedaviler/amantadine": {
+    "hash": "08a91c2db5b9ab1e52b90aa9dfce0284aa78c95c7db0871a58dc29df7753d470"
+  },
+  "/klinik/tedaviler/pramipexole": {
+    "hash": "11a8825d5019fff5072329ca50c252e8c135e50e91061ef71121ed3d339d58aa"
+  },
+  "/klinik/tedaviler/ropinirole": {
+    "hash": "56ed16b1ccd92ae8b586b27501eee848e1d4e2b2481cfaf514f91426f832c05a"
+  },
+  "/klinik/tedaviler/cyproheptadine": {
+    "hash": "15fc75f7446608e16551851e6703f0a7c5d53ace95a894ac3014538a9399648f"
+  },
+  "/klinik/tedaviler/acetylcysteine": {
+    "hash": "5f06621b28fcb96cc837d76df54ab800047c515e1eb0f8b1763646406e7e21c9"
+  },
+  "/klinik/tedaviler/nicotine_replacement": {
+    "hash": "e645d3c28ea733eb8346ef032fc1f6ff0fd1cab3191e00baa40e7dc69d1bcbea"
+  },
+  "/klinik/tedaviler/cytisine": {
+    "hash": "30f095b24ef1c192b75bfc9c75066b1e82e36b7cc9779b159425ba93a6b59d5c"
+  },
+  "/klinik/tedaviler/flumazenil": {
+    "hash": "4fef3ae394e3a2521e471839a504b17c0c7085429e16db9217a01ca5b3f25fe6"
+  },
+  "/klinik/tedaviler/thiamine": {
+    "hash": "8a4216b06010fd458aa330022e2bceea584e8ff1b76b85e12091d3c866d9dfd1"
+  },
+  "/klinik/tedaviler/dantrolene": {
+    "hash": "8253b14e3d272fbc99651b2ecf2dd34007c507c8cc962d9d6ba2c91375bc5ba4"
+  },
+  "/klinik/tedaviler/bromocriptine": {
+    "hash": "927e34a0a5e2f9d8495579f8adc1b2929b5ad82bc531e78d3d27a0628039c0a4"
+  },
+  "/klinik/tedaviler/sodium_bicarbonate": {
+    "hash": "d7596787aaa2b8933d62e6c42e9ea932c4938b0d0bc885fdbd9756101cb021f1"
+  },
+  "/klinik/tedaviler/dextromethorphan_quinidine": {
+    "hash": "5d4d10c5b5d9af4e7c0763b9010916f725a51c4c1dd2bee898b8c9cc6f2302d8"
+  },
+  "/klinik/tedaviler/lecanemab": {
+    "hash": "559ef9fab2eed5ab50e6579903aed8e365caf733977cf5c99b8fb2eb558c9d89"
+  },
+  "/klinik/tedaviler/donanemab": {
+    "hash": "78be62fecde9b66e6a5f75c064c683a0bccdfa32b452b6f01421aacd3c7a146d"
+  },
+  "/klinik/tedaviler/sodium_oxybate": {
+    "hash": "ef678b882f0448d224587df88c12d3098a3718cff1409dd71a8498d673bae54d"
+  },
+  "/klinik/tedaviler/riluzole": {
+    "hash": "05ab4cbfe3a4d41c307f972ae153956d9059ffbdaf47140b525f9ecedb35090f"
+  },
+  "/klinik/olcekler/cgi": {
+    "hash": "b2da23b83085c3faf994ec12441de11748b7ed11bd50dd334dc5a092d143b56e",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/olcekler/edsdo": {
+    "hash": "5de2e71df3b90824628debd55f7124b7aac002dbba0be84ea0ced244b3d90716",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/olcekler/phq9": {
+    "hash": "542a5c02e03efba124c0512d21f0542183731bd803633c0e2b5e2383698e2af8",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/olcekler/gad7": {
+    "hash": "13aca2a1e9a9637d79c41a9483b6fc205b54b5c9977d7d5e6a8fbb16483664c3",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/olcekler/fnbt": {
+    "hash": "a120607936da840c7b26efadcc7c0a8052c51d9c59fb7cdcf646ea45878992ae",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/olcekler/asrs": {
+    "hash": "d28e8b59f532e881ebc8f6670a9489586d09fdb46f87819f87c2fe87ddaf6f02",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/olcekler/asex": {
+    "hash": "123e298a04865e95b9c87d31516f3f908ecb1668fc06051cc0f7d37936aa8c4f",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/acil/agitation-violence": {
+    "hash": "b7645ae6c2b4b9a63efbd460ed4a581c2445c5f472887235befffd0a3b1dad0c",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/acil/catatonia-emergency": {
+    "hash": "d40729bc3872fc9dc22a00c1ffe2f75618eb07d574e0223bd223bbc4af15148b",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/acil/delirium-acute": {
+    "hash": "c752ca5e45f61b868c11ef8f86feecadb21b1faece95694bdaf8d6ffbd294825",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/acil/suicide-crisis": {
+    "hash": "a2df135376a72fcb78da89fcbb66142bd65dc2677ad65f9e94261ce698e932e8",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/acil/withdrawal-syndromes": {
+    "hash": "5d633b9102251c198c4c91055b4aef8883a5bad1ac8513f4d436a15c0745b399",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/acil/toxicities-poisoning": {
+    "hash": "75b687bf9ff514fad70799e391a18b7a68397afea503a6956eb7e9df1f65fb62",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/ozel-alanlar/clp-medicine": {
+    "hash": "e4fae487147c05d0fde957fcdc92781c278008d19c53e09c42acb89c4f1f0f2a",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/ozel-alanlar/addiction-psychiatry": {
+    "hash": "6f7a68a4b8d663df3ab78a8eaa77d50f08b15e15e967ee7b7ccc2cdaa566ef57",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/ozel-alanlar/child-adolescent": {
+    "hash": "4a9677a8735d07c48702dfc0b18eb169f2b4699dea0044d65facfdbcc4b684d1",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/ozel-alanlar/geriatric-psychiatry": {
+    "hash": "d75eb404ce9d7ed60ed79fa751fe13fb5af23217b2792c404cc5c4d5f1a29af1",
+    "lastmod": "2026-12-12"
+  },
+  "/klinik/ozel-alanlar/perinatal-pregnancy": {
+    "hash": "d999eacb4890c1d26e73e56cd732934c8bd52d5b53a237f419dda892726860a1"
+  },
+  "/klinik/ozel-alanlar/sleep-disorders": {
+    "hash": "9f3c972ebe6c0d5c0081f7483df3fcdb9363da698eec4bb21534ac89957b9e85"
+  },
+  "/klinik/ozel-alanlar/neuropsychiatry": {
+    "hash": "0165ad6792b91a33eb81fb5993869788c3542005c7b78efbf413ced750fdcd0e"
+  },
+  "/klinik/ozel-alanlar/forensic-psychiatry": {
+    "hash": "f58ab5af9e58db21087f1b3b6fc7b58681e75fed5550e1a642c5ffa28b4a93ec",
+    "lastmod": "2026-12-12"
+  },
+  "/en": {
+    "hash": "414993d48f3f19e22021adb430666ea5ffdf12570b43549e838bd63d11adb44b",
+    "lastmod": "2026-12-12"
+  },
+  "/en/explore": {
+    "hash": "28cfb6fb34b7b8de15a440fc735f13056b0ec7852aded93fdc1616b1f01d7932"
+  },
+  "/en/about": {
+    "hash": "cd78cae83be20c5c6eead06b208327dcfc8827fd333511e29d44af915714242f"
+  },
+  "/en/journey": {
+    "hash": "cc6f0af84659f4d0e016aec4702c7a83dbb371905fabdaac1fde04bc8bd54841"
+  },
+  "/en/contact": {
+    "hash": "307ac0b5642d77c1a73a21cc0331d673c7214d1ac8c5450c9bdfb323d97cd8e0"
+  },
+  "/en/terms": {
+    "hash": "1caf80187e196928c267855d740424f7a82d3d61003b9c030ca74fdd3193da23"
+  },
+  "/en/resources": {
+    "hash": "2456a3ff80abe45e5af34c087ee1ff21f19b050333d5d1eeec03e1b7e0dd75dd"
+  },
+  "/en/child-adolescent-psychiatry": {
+    "hash": "b0c724e75755d21cd3cd81b51f08417e079f30e6e97accb4114b3c2638af59ed"
+  },
+  "/en/research": {
+    "hash": "7bf19b201d0771d6c60e114186f69ff5e227825fea2e74a6d6c8e9d99abcc14e"
+  },
+  "/en/everyone": {
+    "hash": "d821c15507c55de63ff448689a24089987bc703b3392628e7cf0275a89aef782"
+  },
+  "/en/everyone/conditions": {
+    "hash": "eaed1134327f60577de301fd613014df3df3328180ef3ddb86dc72fc96163891"
+  },
+  "/en/everyone/symptoms": {
+    "hash": "0fa22cd4287f30c8106f60477b7b1588f414375a7fbef6abc141c448b2274fc9",
+    "lastmod": "2026-12-12"
+  },
+  "/en/everyone/therapies": {
+    "hash": "b5066370f970714a121a31a1decd64d2ac6f3c6cabe57f20117d90ddff60e47c"
+  },
+  "/en/everyone/medications-faq": {
+    "hash": "5ede4a0fd90ba799813ab08a87e07a4064e05934a936533df721f30935405412"
+  },
+  "/en/everyone/facts-myths": {
+    "hash": "8fcde5828bdc8901f66e56549d668599a74bf4b6f242f2a6d32d0cccc56fa897"
+  },
+  "/en/everyone/emergency": {
+    "hash": "04e9cde297fcfdd9cc7fe529efa9cf9d6d5bab337d09120941362220cd28e917"
+  },
+  "/en/clinical": {
+    "hash": "cc5dbfef47c89a3b10a4f51e982fdb95ea062b04a1ebf828da8ac5c132cdd3ac"
+  },
+  "/en/clinical/calculators": {
+    "hash": "b4f053527ef547e19631c174b73ad871e6381be9ded5023b57957e5fc93ed3fb"
+  },
+  "/en/clinical/assessment": {
+    "hash": "e44a16c830b77694b821046e5dac3560ce79474dd70fb6d9bbe4fe81a74cc53f"
+  },
+  "/en/clinical/scales": {
+    "hash": "d71b08501b4127e57ea1142f8d154e9d93848522bd7c3ca2d5e7ab6339342d81"
+  },
+  "/en/clinical/disorders": {
+    "hash": "8e714570e5250154382ca72bf3216ba1fddd5065a3d4ac79ebcaf709abf2ae5e"
+  },
+  "/en/clinical/medications": {
+    "hash": "d0b062375034c33366379a62a28aa806c891fadab9bf3343d04ffc03c1d29533"
+  },
+  "/en/clinical/emergency": {
+    "hash": "10c56269c2f263eb1e9b3a094fa9937ef986d21892e8a1e0b70b7cb9e5ad846e"
+  },
+  "/en/clinical/special-areas": {
+    "hash": "b8e331e4861d63ccd0bb1f4be043969e03e29a98a841dbec97330c42fa945ae8"
+  },
+  "/en/clinical/guidelines": {
+    "hash": "777c7730fe0529bf21885e2a879b84ba35f0951a28d23402dd338211c7347ca5"
+  },
+  "/en/psychodynamic": {
+    "hash": "aecca02c02a00b35c0e86359bcd9970d4138591830369d5e51c74b2a603c29e1"
+  },
+  "/en/experimental": {
+    "hash": "0bfbcc3b89f0f79c020730cda7dcad0878e75c7def7bdfa82277872cbd4946e2"
+  },
+  "/en/everyone/condition/depression": {
+    "hash": "84fa88de80aec99c0d7675a9cb415d3592f3f78509013115c64872a89c1b0e87"
+  },
+  "/en/everyone/condition/anxiety": {
+    "hash": "4f0709712ed2a3c7d19ec58daecd466056f1972a2d182c65ceb2aad1b7c8bd01"
+  },
+  "/en/everyone/condition/panic": {
+    "hash": "d67d8c11fe867e2318fc6a4066b71a54f714d9bfef2dbdfd5e72e49f65c8138d"
+  },
+  "/en/everyone/condition/bipolar": {
+    "hash": "c510d6e27c54fb23f5d80f9068484a278d810ab33efa09b09fc68cbb1cc71b4e"
+  },
+  "/en/everyone/condition/ocd": {
+    "hash": "7f282d185ad11aee3314ad213a1d50b7121f3d29d809745438770903d9e6f54f"
+  },
+  "/en/everyone/condition/adhd": {
+    "hash": "76fd243e77006a8b1beb7351eed6da232d118b4dc107fbf20749c58b903712d8"
+  },
+  "/en/everyone/condition/ptsd": {
+    "hash": "43d6d06d5c1ab19adc649723580ca6e155349548af92fce24c4514d7eba3f584"
+  },
+  "/en/everyone/condition/social-anxiety": {
+    "hash": "4f7e9a7c21d54c5ee2578d7729b2f404a2cd7e65bc6674bacc29a8499c16010c"
+  },
+  "/en/everyone/condition/insomnia": {
+    "hash": "d4acdf8d8a0068bb4d061ecd9542f806f70c00bd4d907dc477425d368ff6fdde"
+  },
+  "/en/everyone/condition/somatization": {
+    "hash": "200934bfdfd70ce8897740afea57bc20f610623de89328716921086663256af1"
+  },
+  "/en/everyone/condition/schizophrenia": {
+    "hash": "8abc6f04abe48379efbbfa675124ff6ac05af2e6e710681c76e53d034048213b"
+  },
+  "/en/everyone/condition/eating-disorders": {
+    "hash": "321430852b0458e818f50ad12ec11a71af4f61a3619cea2b55fa87e607994b48"
+  },
+  "/en/everyone/condition/burnout": {
+    "hash": "463bce3f507c4c83351d53e67eddc9a8414896e4babac91499019433661794d2"
+  },
+  "/en/everyone/condition/addiction": {
+    "hash": "1932c7a2abc44cc37b52d03ace52f19ebc4b2995418e995a6709d17f1389dee3"
+  },
+  "/en/everyone/condition/grief": {
+    "hash": "cc85c9dc958a935bd6c9c413ba2d632228ba09fbd13c1fd78519989bae8ac199"
+  },
+  "/en/everyone/symptoms/what-is-mania": {
+    "hash": "ee04989be74ed7c47e62a8cea46134e63e2a0f709ab256a6ba4567be94904ad5"
+  },
+  "/en/everyone/symptoms/what-is-psychosis": {
+    "hash": "499b771b28de7406419199120d41d70665bef0e5ac4f13d813f16c2dc3e4e382"
+  },
+  "/en/everyone/symptoms/what-is-hallucination": {
+    "hash": "b485ca869cc5b5a5751d4b85be6b22b34c5c7e0031245604af2b58987c2518e4"
+  },
+  "/en/everyone/symptoms/what-is-delusion": {
+    "hash": "b237e79d71cca808f36c58d34dc1f6521b7f0214e8c97f07c5f6c82ef9b82d8e"
+  },
+  "/en/everyone/symptoms/what-is-hypomania": {
+    "hash": "ef940563242f90200abb447aa93dcf2aff10da4553f3493f4427f1156c97e347"
+  },
+  "/en/everyone/symptoms/panic-attack": {
+    "hash": "ee31578544f279f14927e2eb2a3f4d640065787ba25c510433c457d4ea490a40"
+  },
+  "/en/everyone/symptoms/major-depression": {
+    "hash": "2e68da79384fdcb638a55e08110bfc1c3c7e1362063ac0ae8141d16fb4362394"
+  },
+  "/en/everyone/symptoms/anxiety": {
+    "hash": "2d061b1a1aac071d3a6aa0e701aeeea4f042b6293dd7ff5475dafdf04e8f45a0"
+  },
+  "/en/everyone/symptoms/insomnia": {
+    "hash": "9464d674d6dc5d0924bea71bf0664a56a98e332c4779a37e0fc2e2fe40c4408f"
+  },
+  "/en/everyone/symptoms/obsessive-compulsive-symptoms": {
+    "hash": "e13a41668e2a1e08a8a094fbff96a760f68763a8f3269541ae60de1afa592536"
+  },
+  "/en/everyone/symptoms/inattention": {
+    "hash": "f43f2cda38306c2565ee58a5d94b91977aefe4e68f35352fd902a43cce6c9ea4"
+  },
+  "/en/everyone/symptoms/social-anxiety": {
+    "hash": "4fca8f9f5d905a06feab87213291b9b58c82ddb70ba265685acd8af2d6f720ed"
+  },
+  "/en/everyone/symptoms/burnout": {
+    "hash": "69db7e0c1e58cefb03c86ff1327b93ad4c17661b08d04fa0cbd10984f31fa200"
+  },
+  "/en/everyone/symptoms/ptsd": {
+    "hash": "6604b4b9f99994d31d1709107675d1aad593556ce89d1ec7cf174bff797f89ee"
+  },
+  "/en/everyone/symptoms/what-is-anhedonia": {
+    "hash": "8db02d61b89b5720aa589f6f896245f2f24c8ba4a8f3ea145dfea0f20742223b"
+  },
+  "/en/everyone/symptoms/what-is-delirium": {
+    "hash": "8c84a0aa04b4ead2dbc60dac6af8b2788852e67399a314ffb2a3247d6c199ca2"
+  },
+  "/en/everyone/symptoms/what-is-catatonia": {
+    "hash": "4bfe499ad779bece4e8d3d76422bf4e5f22388f3ce6c802ac598f6388163402a"
+  },
+  "/en/everyone/symptoms/what-is-dissociation": {
+    "hash": "9684a64ff9072ebb88478be3ceead39a543ee77b4262604992eadb64f10bf88d"
+  },
+  "/en/everyone/symptoms/illness-anxiety": {
+    "hash": "745dfe734e641e117279606fd901dd5542f2046a98de477f9b53dabdfc3b3df5"
+  },
+  "/en/everyone/symptoms/eating-disorder-symptoms": {
+    "hash": "b205d8434910e64cbd30ac38ebcabaf166e09a2335572c782a9e5ee752173002"
+  },
+  "/en/everyone/symptoms/addiction": {
+    "hash": "507990d9661cbb49b5b6c64c2ba3ef6b7c814236b5ee5487e2f268bc43c3ce1c"
+  },
+  "/en/everyone/symptoms/prolonged-grief-disorder": {
+    "hash": "aba1fc0637bf6af001ab6e1df409450ea50835805582411fbedbb8a81df9eb7c"
+  },
+  "/en/everyone/symptoms/suicidal-ideation": {
+    "hash": "4237649e2599c55d11018b84670f5b53f82bc4e8bbb4c40b0e3f994357bf8f6e"
+  },
+  "/en/everyone/symptoms/mood-swings": {
+    "hash": "f322477ea553163cb9562f7a17f00d2edf138de7b13f8a65dcae97d00f6740b5"
+  },
+  "/en/everyone/symptoms/what-is-psychiatry": {
+    "hash": "34ebc7e2ca66372b02b5af446eee42681ed9f5dc1a9b159951a437ef0bd7c77a"
+  },
+  "/en/everyone/symptoms/what-is-a-psychiatrist": {
+    "hash": "cdd823465588ba1e49e17951cc4dbdaf3e1521e4035edf82589b174146de021c"
+  },
+  "/en/everyone/symptoms/psychiatrist-vs-psychologist": {
+    "hash": "003b7cdab75a81e876dcdf5bf6e4bfee91a8d3fb2f4dd32c42a246d290e6b0ca"
+  },
+  "/en/everyone/symptoms/what-does-psychiatry-treat": {
+    "hash": "c2ca0bccffe95ba80de2319bd57246f9b49060451fec8886356c65d1ab1d3a7b"
+  },
+  "/en/everyone/symptoms/dysphoria": {
+    "hash": "4a7d4b76cb67e29cdf5ecdee608af7824eb1f823aa3ab408545f3860c1b643fa"
+  },
+  "/en/everyone/symptoms/euphoria": {
+    "hash": "14935df36a517ea58ccdd6180310c691150579279411a2ceabd60e90239403fb"
+  },
+  "/en/everyone/symptoms/apathy": {
+    "hash": "5f6a6ca6162d345c4000dcae226a21fbc0b4976ab8d55068231e36d326af4ba3"
+  },
+  "/en/everyone/symptoms/avolition": {
+    "hash": "f4834148f920f198fd94a82a48220bb896864af6a9895fa6aff8cec031be89ce"
+  },
+  "/en/everyone/symptoms/irritability": {
+    "hash": "bfc8520f8bd8afb357f9b4fdca4e64d13e8929981f01ce9cb1682a1b0116b361"
+  },
+  "/en/everyone/symptoms/blunted-affect": {
+    "hash": "d27e372b9b739b78a1122f36c4170090b4f424ff09ee89c124924afe78b8de02"
+  },
+  "/en/everyone/symptoms/flat-affect": {
+    "hash": "709004eefbf8157a10632bca37d1c7edd288f0be6f160f88e4b8fbbfbade927b"
+  },
+  "/en/everyone/symptoms/restricted": {
+    "hash": "961e6ddcea8356c7fef2125197a13cc17f8202a343a217c8fa0e416a006acccf"
+  },
+  "/en/everyone/symptoms/alexithymia": {
+    "hash": "b2a30f1f88eece98e349cd22bdc7689dcaeba161744d566dc5fd849096fb7492"
+  },
+  "/en/everyone/symptoms/affective-lability": {
+    "hash": "7f84c758f2332670d799aa387386ecc263f33443c681f10ab8e385831604a649"
+  },
+  "/en/everyone/symptoms/inappropriate": {
+    "hash": "3c9a926b04dddcdb1c5d771a1bcc09ca33c0544ac9d28d28fa941973a6a8dbcc"
+  },
+  "/en/everyone/symptoms/ambivalence": {
+    "hash": "74230670cd6c749e6b324da5510addbd51b93d594a461abb941d63b816d4769d"
+  },
+  "/en/everyone/symptoms/emotional-dysregulation": {
+    "hash": "ed0af00a8e8719d850039bbadb1e174dbd90b2dffb1f945f73efd1977224cc32"
+  },
+  "/en/everyone/symptoms/melancholia": {
+    "hash": "a19d84682defdbb7efd7806a6612c3c68b4645765ee8b3f6c53519254f5677cb"
+  },
+  "/en/everyone/symptoms/abulia": {
+    "hash": "dc04387e41a26fa61a6e0af758d8dc0d18fb3c3af401aeffb1d6b939ea83a3f6"
+  },
+  "/en/everyone/symptoms/anticipatory-anxiety": {
+    "hash": "30027c39847a96d3f4ad8923428b7daab0805737e587900774bc2aaf700fbd56"
+  },
+  "/en/everyone/symptoms/what-is-obsession": {
+    "hash": "547d3639e32b9558ff1015dfc09fa142fc72cc2694092a4a646177c36247a076"
+  },
+  "/en/everyone/symptoms/what-is-compulsion": {
+    "hash": "af4e3b2610abc469916ff8721abae353e4b8637e6e52529a2051f5f7b63656b8"
+  },
+  "/en/everyone/symptoms/what-is-rumination": {
+    "hash": "9b688790444a2d87c681497a55f93e53351d1ec5559139da6e528cf2c4ec5d19"
+  },
+  "/en/everyone/symptoms/intrusive-thoughts": {
+    "hash": "70c6583098a50d9e027b86e1765cba62afd64a23701632a97c5960f9f92434b0"
+  },
+  "/en/everyone/symptoms/avoidance-behavior": {
+    "hash": "2efd4c329c659ac94776293fa68c103c94ebbc038edb08cf63a52d6ae8935a72"
+  },
+  "/en/everyone/symptoms/phobia": {
+    "hash": "3b099c3c00be23917903c8f07aeffe8173c4af52b7830bd51aa52b8495f2312e"
+  },
+  "/en/everyone/symptoms/hypervigilance": {
+    "hash": "bca5b27016dfdfa039cd1c946e5160e3d1db9fc5b8e6e672583c5186570cdbfc"
+  },
+  "/en/everyone/symptoms/catastrophizing": {
+    "hash": "ae1847338f02ed8705904d1c059a7e24dc0bf88316783158dcd03b13feda1572"
+  },
+  "/en/everyone/symptoms/reassurance-seeking": {
+    "hash": "683d5ab8d239eebfff4b99947cfc9c105955a94e260000593ee520c516e1baef"
+  },
+  "/en/everyone/symptoms/ego-dystonic-vs-ego-syntonic": {
+    "hash": "cb2e3c3195435af9c075029c0e375a5a09882306b66ae930ae09bb580d525eca"
+  },
+  "/en/everyone/symptoms/agoraphobia": {
+    "hash": "ed231f4a47ba7ee499a2373fb0e99c6ba2a9431110f5d02072b28962f3644c25"
+  },
+  "/en/everyone/symptoms/fear-of-dying": {
+    "hash": "e0c1e58610ac812c54c6d334a38d47f4b22b8024e2ee7607faa71cf5140f5161"
+  },
+  "/en/everyone/symptoms/illusion": {
+    "hash": "b842e3cabc3c27a868a39055e6392b9e4e9c3375c213320273117b9ed9526037"
+  },
+  "/en/everyone/symptoms/paranoia": {
+    "hash": "c5c6d596848ff9ebb82879cbd12b6367c9c849414cdcc602028488a393865e7b"
+  },
+  "/en/everyone/symptoms/ideas": {
+    "hash": "e7cece095cda08b5d4d14621e6ec7fcc24616406a0dd8e5b2f89ca10985f2c04"
+  },
+  "/en/everyone/symptoms/grandiose-delusion": {
+    "hash": "cf7b9aafb92c2b4e01cfc977995404cf5f7b479ad678d9f8f94622599f8a0018"
+  },
+  "/en/everyone/symptoms/persecutory-delusion": {
+    "hash": "b71fc3b446b904a96dac3732ec5c4bb14af8b409b716a48a4d41bf09ec3d7ccd"
+  },
+  "/en/everyone/symptoms/thought-reading": {
+    "hash": "007ec79f235b0fe5599f3a27edb206639326a8509b5ff347501eabf59076df9e"
+  },
+  "/en/everyone/symptoms/thought-insertion": {
+    "hash": "d95bfc2808986fcbcc039d43c0e1f348262e656608aff17e725c48427af8205a"
+  },
+  "/en/everyone/symptoms/thought-withdrawal": {
+    "hash": "1dd6d61a08be6410af2fca7711ce82486bdefa3d8a690ffae7f2fdab2a9a6941"
+  },
+  "/en/everyone/symptoms/thought-broadcasting": {
+    "hash": "02987395ce94f13a7a8f036d003de78dc8c2893f9edccca16f4c2bb81644cee4"
+  },
+  "/en/everyone/symptoms/somatic-delusion": {
+    "hash": "6a74674e340f3ab3ec066e4ae07c7a787cde88e1d790276388e607add88d60b9"
+  },
+  "/en/everyone/symptoms/pseudohallucination": {
+    "hash": "028a2db57b2ab592c3dea53816e3cabc601da408d4737919782425ee4a946ced"
+  },
+  "/en/everyone/symptoms/lack-of-insight": {
+    "hash": "6cdc34af5a81fcbfa600a880610a887c97da174cceafe6d0eefde74e1750e7e2"
+  },
+  "/en/everyone/symptoms/what-is-depersonalization": {
+    "hash": "6d068dc2c8ab102df0f24633fb2dc0347d305eed985d4f3a83e2ed19d50d6b5a"
+  },
+  "/en/everyone/symptoms/what-is-derealization": {
+    "hash": "4c9d0bdedf9c1a121cd3bf05471722846426c5a1ddd7dca8958ec7a723c03678"
+  },
+  "/en/everyone/symptoms/dissociative-amnesia": {
+    "hash": "4c9e6cca3127f44da08eef7a8d92894c6df99d65171c3b1dca32f3c5ffd6ab20"
+  },
+  "/en/everyone/symptoms/dissociative-fugue": {
+    "hash": "d101a41de3a209a5b9c750cae428ba6ee2a9996795e7785f56553100da167318"
+  },
+  "/en/everyone/symptoms/identity-confusion": {
+    "hash": "decd9d9ffc135a88c5caefce4d27e5e165b7cb43faa57b25f7169db869e34788"
+  },
+  "/en/everyone/symptoms/what-is-flashback": {
+    "hash": "2ffe5acfb5798d1498774bab21bb5f237b0b4ca853496b8035f4e075a88df7f9"
+  },
+  "/en/everyone/symptoms/emotional-numbing": {
+    "hash": "4f6c11b29864ae09ef9c930654a194219911f8cdf526e79ea3f8017d3792fe65"
+  },
+  "/en/everyone/symptoms/autoscopy": {
+    "hash": "78579146dd9bb1195698ddbe5a206d4a7bf515f345fe6819f6be464af411973e"
+  },
+  "/en/everyone/symptoms/d-j-vu": {
+    "hash": "1110ddd083fc34859f665ed65e741df3c5984ce748c4c19cf6d33d6abead4aa5"
+  },
+  "/en/everyone/symptoms/jamais-vu": {
+    "hash": "59d56f9f24adde14c113ae299026f5ae117e03329c5cdfe15fb86c15f3e5bdd7"
+  },
+  "/en/everyone/symptoms/flight-of-ideas": {
+    "hash": "df079beb9cf5c9c5dede0e0602951a34c5ef89df85e5b43ff5d63a5d28c811cd"
+  },
+  "/en/everyone/symptoms/loosening-of-associations": {
+    "hash": "89f64fc5dfa6da909ec491d821752ca2084aeb9adc01a3ab33aa7de5f846a529"
+  },
+  "/en/everyone/symptoms/thought-blocking": {
+    "hash": "7e5dbc4166a0340a02d84721705d8e912360a0a54d95e5a7694feb1465e9ad4b"
+  },
+  "/en/everyone/symptoms/perseveration": {
+    "hash": "32d29e2a3cfbe380db80edb91786826ef95788096c0904f47f2858c4bcc18d10"
+  },
+  "/en/everyone/symptoms/neologism": {
+    "hash": "c6ceecee75c076085142ff33d165678eba5b8a4843de0393dea2bedd2a5c4133"
+  },
+  "/en/everyone/symptoms/tangentiality": {
+    "hash": "6b5b8b1ff4676b763cb376259d65bf688c9af8be4d9e6fe260fc5728b9cf4141"
+  },
+  "/en/everyone/symptoms/circumstantiality": {
+    "hash": "cb360ca4cb4d557b2726c6c1be12cf60d9ec31833fcb76bce5968d35efb6c254"
+  },
+  "/en/everyone/symptoms/disorganized-speech": {
+    "hash": "2d406af287dda15fb322a3408058ced7afc40c1960209cd7a5701de3cb64f1e5"
+  },
+  "/en/everyone/symptoms/logorrhea": {
+    "hash": "067264dda5f13d3e94cd3058fba8477975867f282d76cb36d769a8e602d3b7de"
+  },
+  "/en/everyone/symptoms/pressured-speech": {
+    "hash": "feeceaf37876e07fee4a46cfd0215c2931ca334c40080b17b7f9673e36af1f64"
+  },
+  "/en/everyone/symptoms/what-is-alogia": {
+    "hash": "29098e825bc3d99a445124c0cd866315cd47abf9096ee497e5c422e28c7681f0"
+  },
+  "/en/everyone/symptoms/mutism": {
+    "hash": "3ae035ac114df52104394f894bcde76d2166d562ed0505314fda2e53aa713dd3"
+  },
+  "/en/everyone/symptoms/echolalia": {
+    "hash": "4189d121de09a7f04e4b0c5fcfd23e3fef00bf6a6471cf39b521d004ddd1c878"
+  },
+  "/en/everyone/symptoms/bradyphrenia": {
+    "hash": "f48c4e70f7753ba3839c45d6dfeb66a7d464ba0d6874f88f6af38c8239259c66"
+  },
+  "/en/everyone/symptoms/racing-thoughts": {
+    "hash": "0e1f7ceb5ed8af6fa599fb3096577a8e772898db6994847c8cc01235cb12aeab"
+  },
+  "/en/everyone/symptoms/psychomotor-agitation": {
+    "hash": "70ad27481ca5eb6f678fa506d35119f45a3793e35d83b3cc1054e092caf5fe5e"
+  },
+  "/en/everyone/symptoms/psychomotor-retardation": {
+    "hash": "e20713b80c38fc7b323cd82d08a4ab2db5b25f2c4683d57892f57d1c4a64eae1"
+  },
+  "/en/everyone/symptoms/stupor": {
+    "hash": "c2f246e3934b4190fd715a4688ba47c6b885d218ca8adea79470a038e22dbc9f"
+  },
+  "/en/everyone/symptoms/what-is-akathisia": {
+    "hash": "a5018a43dd55a9bb1911075f083bf979cf76ecbe57476fbf1f348465148546ba"
+  },
+  "/en/everyone/symptoms/acute-dystonia": {
+    "hash": "386021814a186dffdb0e881d5c0d8791059255cc36605a9902135c11e65e982e"
+  },
+  "/en/everyone/symptoms/dyskinesia": {
+    "hash": "6d9cff811dd683537c327bff41d6200001c2661042e182f157387934b10ecc20"
+  },
+  "/en/everyone/symptoms/tardive-dyskinesia": {
+    "hash": "c00c3907b1ca3bb146eed8b54216f3434334a53b851561a5dbe0251b73d0da9c"
+  },
+  "/en/everyone/symptoms/drug-induced-parkinsonism": {
+    "hash": "46dbdb8e69cf25aa0c072796b32a76858689b70fda6a1a5252989e09ba3fa49f"
+  },
+  "/en/everyone/symptoms/tremor": {
+    "hash": "1376483126bbab0e381e77e547772aa9209c518cae3f8412cc68260abb789868"
+  },
+  "/en/everyone/symptoms/echopraxia": {
+    "hash": "a1fa7e13789ddd59da9292aef2e54153e9d671fb37d7efcc95530104653750db"
+  },
+  "/en/everyone/symptoms/negativism": {
+    "hash": "0cffe4076a72b3760557feaa3878530c820056beda8bfd6ebe01c9c16db41e49"
+  },
+  "/en/everyone/symptoms/stereotypy": {
+    "hash": "47566e02fb0284a96ceae6205e4495174d4642b6ccd3479da88896754f9e4c61"
+  },
+  "/en/everyone/symptoms/waxy-flexibility": {
+    "hash": "908da422f9a682c1beb5541157c5295ec377318b34cbb9f37f938ac226e82dad"
+  },
+  "/en/everyone/symptoms/catalepsy": {
+    "hash": "acd19105568a4b6fd5441eaac9301fa7a17eb359212a3761a6fd51d4d92998ff"
+  },
+  "/en/everyone/symptoms/hypersomnia": {
+    "hash": "04a1a683761fd92126a6956fc10f0d53d78526f3d80486de2b6baa20a7ae4ebe"
+  },
+  "/en/everyone/symptoms/decreased-need-for-sleep": {
+    "hash": "6bfcc229df0af80000feb1d7e91a3bebae7f4482ae007e4063903ffc068b4b3f"
+  },
+  "/en/everyone/symptoms/sleep-paralysis": {
+    "hash": "cd89e1cbce450850677214d3da662bb0043c4edfed1ddcd249095c8b212372c2"
+  },
+  "/en/everyone/symptoms/hypnagogic-hypnopompic-hallucinations": {
+    "hash": "11c2b086b92e94a81ba91c35cd92fe024164cf571c535dcb95721536620d7935"
+  },
+  "/en/everyone/symptoms/circadian-rhythm-disruption": {
+    "hash": "7e0de172b699ad049d846730169c90773e0d19223a07eed7e8fcc92d10810fc4"
+  },
+  "/en/everyone/symptoms/parasomnias": {
+    "hash": "06155ba81c2ad40b628dcb8cf4ae93a595ac5f36966cdc11884e91543cfb865d"
+  },
+  "/en/everyone/symptoms/mental-fatigue": {
+    "hash": "4cb92381b88ee9ff57cd132e95c3a909056b9ae0652fa9e2acb81d4b25c0725e"
+  },
+  "/en/everyone/symptoms/decreased-libido": {
+    "hash": "1c22ecce665eb117459ce46bb8aede8d44da1f28e0050704d4e5d36d7fd97432"
+  },
+  "/en/everyone/symptoms/appetite-weight-changes-in-psychiatry": {
+    "hash": "94a8416fdbdbb79fb1b401bf8bc44fd4127723cc9f2848e2c9bbf82aa810660e"
+  },
+  "/en/everyone/symptoms/confabulation": {
+    "hash": "6f297dae2435f3d4b26a7276a13027ebed3d16d560e410444eb0e6b7f0e53f57"
+  },
+  "/en/everyone/symptoms/brain-fog": {
+    "hash": "adf9c1b050f35bf1ed6851c4205789457c8773f9e0c837b6e337a2499f0a577e"
+  },
+  "/en/everyone/symptoms/executive-dysfunction": {
+    "hash": "804cc7c3b94fcf73101c19bf9b5abeb5012ea55a1e33154328ddee1918f4478f"
+  },
+  "/en/everyone/symptoms/working-memory-deficit": {
+    "hash": "0ba752611cbb8c927b97effcd45277a99cfbfd2f4fd4f222ff0a468af34d2be0"
+  },
+  "/en/everyone/symptoms/anterograde-retrograde-amnesia": {
+    "hash": "7090d0719a7ae6226c7c34a64c240443e8e2cd36511af0622cd2caf2bac6568a"
+  },
+  "/en/everyone/symptoms/apraxia-agnosia": {
+    "hash": "0b9e1407e85e48d4bc66549a6923f741b6c89c7bafd0d09c9f52633246e8066f"
+  },
+  "/en/everyone/symptoms/impaired-concentration": {
+    "hash": "0165f75de9b1f818d94d2a25559214c9ec9648005f149bc07a3223c7e2f94384"
+  },
+  "/en/everyone/symptoms/splitting": {
+    "hash": "69a08305f57e000a7816b0b106843d899968a855661f490b230cf79b0a76a0d8"
+  },
+  "/en/everyone/symptoms/idealization": {
+    "hash": "20168ff9c315629ae27c14672844f6c01110bb468542b3d228f700b945982b8b"
+  },
+  "/en/everyone/symptoms/devaluation": {
+    "hash": "2862108eaad444dba6892e8fd3f1eeafe0ab29fc2dd75c275e264ecb2b37c851"
+  },
+  "/en/everyone/symptoms/gaslighting": {
+    "hash": "88dfff03b95310a24bab786d57c03b56e7faf3681f9537b6b5bcb326b4b9e72d"
+  },
+  "/en/everyone/symptoms/rejection-sensitivity": {
+    "hash": "1889dbb7ffea9c9b63f9747bef37d400e41ea871d5de4d1d29b5983dab91c9ce"
+  },
+  "/en/everyone/symptoms/fear-of-abandonment": {
+    "hash": "abaa05ed2afbf69dabfc953f19b7eb733c94ca377b6f51dd91600e23a3e8ab9c"
+  },
+  "/en/everyone/symptoms/impulsivity": {
+    "hash": "2f63476f48ba78186010bef89c6552d1ea1da825d2dd811e714aa42d0dbb0530"
+  },
+  "/en/everyone/symptoms/compulsivity": {
+    "hash": "bcee5206b9d4933057d50230a6f212c35c471000a3e0fbb1d833a18a5061f1c7"
+  },
+  "/en/everyone/symptoms/projection": {
+    "hash": "0f7f922a4da7884ef586c262c12334e21a7959bc4b0c00f8cadc9ba0343746bc"
+  },
+  "/en/everyone/symptoms/projective-identification": {
+    "hash": "cce27102fe321fb86187039b15a38a0ac1fc52f6b7d0aae5ebb32e8fdcbf817c"
+  },
+  "/en/everyone/symptoms/transference": {
+    "hash": "27ed0014235091b51726a0911fb8dcff8ecf9f3151baebf2d5a59c33745611bd"
+  },
+  "/en/everyone/symptoms/countertransference": {
+    "hash": "47bca974d756b3fe324807a400bf12124057a3d3149d1a831d8b559b7775104a"
+  },
+  "/en/everyone/symptoms/mentalization": {
+    "hash": "e4502bb433970a17fd4b2370c847014f3ce261878da3e9a88bd009fc8d4e7e20"
+  },
+  "/en/everyone/symptoms/attachment-styles": {
+    "hash": "f737b522574337697911fe6b3d63c32f201dc6b734ab00b645be8de614deec56"
+  },
+  "/en/everyone/symptoms/defense-mechanisms": {
+    "hash": "917035b8df0d915e3073ce7bbc2d4eb099668fa4b1be66cf792b63096a8561b7"
+  },
+  "/en/everyone/symptoms/unconscious-conflict": {
+    "hash": "fba9f5c7bfda27ef4daf9cbd7ca8ab033e93bf30e24b971c218748f24ea467c0"
+  },
+  "/en/everyone/symptoms/anosognosia": {
+    "hash": "fb23a1d5963bcaf680dd81b3a85e4e9a2ec254a11f4008d39460ced4cb11adc2"
+  },
+  "/en/everyone/symptoms/apathy-vs-depression-differentiation": {
+    "hash": "38b9f217b746e3aba5cbda26ad346bdd77570ac5424e8eaf780cc0e7bcf25db2"
+  },
+  "/en/everyone/symptoms/secondary": {
+    "hash": "892f6ef335e593f767f3cda84667105e5f61544613e95fcae8356435a448bd2d"
+  },
+  "/en/everyone/symptoms/autoimmune-encephalitis": {
+    "hash": "8275dbcacd230c126810ec425985c2abf79dccfe90738b318527be5a68093f88"
+  },
+  "/en/everyone/symptoms/behavioral-and-psychological-symptoms-of-dementia": {
+    "hash": "f8de0362aa9be1b85a3127abadfc8ef8ed0c4b49ffa4d1ded58b7af90ec670d6"
+  },
+  "/en/everyone/symptoms/capgras-delusion": {
+    "hash": "609c655a87baa3b32960712e1795c69929b86c34bac874f6d1d2691f01bf4b11"
+  },
+  "/en/everyone/symptoms/fregoli-delusion": {
+    "hash": "f17f0ec73d583aebd32ba0e94d32b1d5d07bf65c6f47368c21380892cdfd3475"
+  },
+  "/en/everyone/symptoms/cotards-syndrome": {
+    "hash": "63a6260a0cf59c976776956cc85dd2bd091b40e482f7db1ab4ce8fe316d50bca"
+  },
+  "/en/everyone/symptoms/othello-syndrome": {
+    "hash": "614a18966bcb3cc6b45fb0afe9428915456a4ade5f86d849e71c50e9c2a5e700"
+  },
+  "/en/everyone/symptoms/erotomania": {
+    "hash": "f69c2b53248eea10e555c83d0e725b543750d90235afd40e6079eaec6f35d4a2"
+  },
+  "/en/everyone/symptoms/shared-delusional": {
+    "hash": "cfcafe10d986bc79ffb8b9c6f3cd42cd680c6c4f986d32afaeb910869b9222b8"
+  },
+  "/en/everyone/symptoms/delusional-parasitosis": {
+    "hash": "f81a408fe6c6fba4ffb1781ea9cf984db0732a0aac3c19941d2c92744cd6c21f"
+  },
+  "/en/everyone/symptoms/ganser-syndrome": {
+    "hash": "1f21bb6adad487ad9fb7e21fd6fd115a3097d20ea3a3b182cc0938b529f7341a"
+  },
+  "/en/everyone/symptoms/alice-in-wonderland-syndrome": {
+    "hash": "aa95bfc17835b8c2710837a59a23238a30e54c14aff06fddd155ad81e3028713"
+  },
+  "/en/everyone/symptoms/prosopagnosia": {
+    "hash": "85f464756202dba8c9e108bcca1cfd995e8b88447f1e4705cfbab3da4d4adb3b"
+  },
+  "/en/everyone/symptoms/alien-hand-syndrome": {
+    "hash": "db6560eea30f1c80207ca882ee8697f8b9ab0c3137a2148d8114536013f5176f"
+  },
+  "/en/everyone/symptoms/double-bookkeeping": {
+    "hash": "a004d05c23a811b12f03eaf245d39683ba2fa11a5021428c4cedd96bd5337e0f"
+  },
+  "/en/everyone/symptoms/selective-serotonin-reuptake-inhibitor": {
+    "hash": "66f20b4a5175b6a1636b23eac532e5e0630aa671f3e5f5c86c09c4c1395b1906"
+  },
+  "/en/everyone/symptoms/serotonin-norepinephrine-reuptake-inhibitor": {
+    "hash": "d1a3883ecf7ae120ebc4cf7b999f45e932794ce1995d6d666ad750dba604a13f"
+  },
+  "/en/everyone/symptoms/antipsychotic-medications": {
+    "hash": "3904932ebb9a1f032ecdd6cd9740aed258e693d21d5ab2dd01aa3834c2395e56"
+  },
+  "/en/everyone/symptoms/mood-stabilizer": {
+    "hash": "913c78e97e6e1882288b39af4a3b7e3c90c083cb6a0638f2fadd1bd0654f07b1"
+  },
+  "/en/everyone/symptoms/augmentation-therapy": {
+    "hash": "2ea08c4ded47691a91a5118ec539c0b490210eaddfdb76aa21dc5e50488c416e"
+  },
+  "/en/everyone/symptoms/response-remission-recovery": {
+    "hash": "3257860f0389bb491443b9aa67f7c4460fa89cb054d224948bfed09c05fac0b5"
+  },
+  "/en/everyone/symptoms/relapse-vs-recurrence": {
+    "hash": "4956734561cc1936e313efb991adcc308f8c4fc409698cc1cdf489cd08fc6241"
+  },
+  "/en/everyone/symptoms/treatment-resistant-depression": {
+    "hash": "5ade0abfda5159a581492df2d5acdb69f4b65336c1e58a7ae87c4897930097e5"
+  },
+  "/en/everyone/symptoms/tolerance-physical-dependence-vs-addiction": {
+    "hash": "452c829153c101e4d9a6dfb98b188a249a021c45fc74b91e50b3d655573df63e"
+  },
+  "/en/everyone/symptoms/antidepressant-discontinuation-syndrome": {
+    "hash": "3d271d8ba4015c8821b5255599d41008e618dfd4b095ecaf9004e28b2a0edf2d"
+  },
+  "/en/everyone/symptoms/serotonin-syndrome": {
+    "hash": "d6053ea58ae5287668a6ac1a2cebac8674e8d2e7349d615d673dff77d80467f0"
+  },
+  "/en/everyone/symptoms/neuroleptic-malignant-syndrome": {
+    "hash": "131567c1b3849ef9691e9301d6ce193d175d1593a0c570d78ab730e1852e6798"
+  },
+  "/en/everyone/symptoms/drug-induced-qtc-prolongation": {
+    "hash": "c3f393214f338dcb1811999e3d6a43614156ead30b218455d321309d42320b3a"
+  },
+  "/en/everyone/symptoms/cognitive-behavioral-therapy": {
+    "hash": "96d625759c09ecbc9a21cc3f1ee4a076a06eda7926cd5bb7552e8f20eb9f570a"
+  },
+  "/en/everyone/symptoms/eye-movement-desensitization-and-reprocessing": {
+    "hash": "cb999ca6a669dd503e47b34dc452a3499acb4e8a5a828453064f17f8fb0bbb2f"
+  },
+  "/en/everyone/symptoms/exposure-and-response-prevention": {
+    "hash": "ad9603c981b6f613b82fbac5438fdf544caa50ae855e8a8a96aee2a788b2e3f4"
+  },
+  "/en/everyone/symptoms/dialectical-behavior-therapy": {
+    "hash": "97afd795134135259133e1f94149c60c5b5aaec8901fd8a06e226087cf5cb0ec"
+  },
+  "/en/everyone/symptoms/schema-therapy": {
+    "hash": "d6a55ef5da537e3f51d1f3004df091b9eb38260498c6c4ac1247b18a28f8bc48"
+  },
+  "/en/everyone/symptoms/electroconvulsive-therapy": {
+    "hash": "a60818b0c80728a5430d7d1cc6ad2c5546a3cf9e8d5f01536ac29165e4c0288f"
+  },
+  "/en/everyone/symptoms/transcranial-magnetic-stimulation": {
+    "hash": "efce149431918fac012cfe67c6d91cba397a9e21398f1e090100d9ae56dcb9da"
+  },
+  "/en/psychodynamic/article/1": {
+    "hash": "eeaeaa40ae94ba11385638de8ad8f378aa6e0c211885aa89ff6ce5ef57564180"
+  },
+  "/en/psychodynamic/article/2": {
+    "hash": "a82c322f63d5591b07bbc26477c552de76a50aa1970d3279dd7c95c09ca10db7"
+  },
+  "/en/psychodynamic/article/3": {
+    "hash": "1adfdfe5a0ae0a28ffeb2880230b5682a0e88b1edb7099d9b0a20a67d54bd849"
+  },
+  "/en/psychodynamic/article/4": {
+    "hash": "da3cfc00df53acbd053af0901c908fcc489cb37414296c53313d1da33b6004e9"
+  },
+  "/en/psychodynamic/article/5": {
+    "hash": "d836592073df6b0d6a08de389e25a306cec37f8812b31fbea002d27043acd0b7"
+  },
+  "/en/psychodynamic/article/6": {
+    "hash": "bdf907247a47a8c67321d8039178648195cf9f5e2082ebdcb4b90864f5e433ca"
+  },
+  "/en/psychodynamic/article/7": {
+    "hash": "9d983b94a15f6a466879d2e1fad1e959accb2988b58439e1d76ab9ee177703b1"
+  },
+  "/en/psychodynamic/article/8": {
+    "hash": "17622f3c3b262d39945d57ca638139f3c3e00638fcda5a6b79b110575dfaea15"
+  },
+  "/en/psychodynamic/article/9": {
+    "hash": "4b35f7953537a0ced9bbcbbde52ca1f596a239af5093c701767528574ee6431f"
+  },
+  "/en/psychodynamic/article/10": {
+    "hash": "5d2be30aa826ab50ce2e3180c0c1c44e831b227ba6a4b269aa4968fb864c2443"
+  },
+  "/en/psychodynamic/article/11": {
+    "hash": "946af96796165994be1447f435b8558a26957cadaca966b8674253fe0b54db9b"
+  },
+  "/en/psychodynamic/article/12": {
+    "hash": "2ad28afa9a1ecd241688d406f38f56340e10be3f6cddf37d76b18daeb8e5fd6f"
+  },
+  "/en/psychodynamic/article/13": {
+    "hash": "73e96b0f2c5d31bfe4ae561c3d7c8793b9e822ada4f651cf0d4d3e9301043064"
+  },
+  "/en/psychodynamic/article/14": {
+    "hash": "b9254d98893f6c389ebb102108c230210f90aeda797b695469184ff76a0e671c"
+  },
+  "/en/psychodynamic/article/15": {
+    "hash": "6695c322b99aafcff30cceb74413855389ce2e2e9df4ecff741cb0273eeeefc3"
+  },
+  "/en/psychodynamic/article/16": {
+    "hash": "678960f7160f752ccd4d56d0842ef5feef483dcbf4763022dfc6655924c20b18"
+  },
+  "/en/psychodynamic/article/17": {
+    "hash": "aba2238be37778a2fa4aa683db0032f0cd4813f56a317946d198d52fd3a7bb46"
+  },
+  "/en/psychodynamic/article/18": {
+    "hash": "8d803c3c77286c3fbf0b19ace1b88f73daef6e024052e098f2b74544ab8acc54"
+  },
+  "/en/psychodynamic/article/19": {
+    "hash": "34fe5d1bfc669e4feb19adc5a9c1c1b8ea31ec28ae0da6f75178a6efebe8c852"
+  },
+  "/en/psychodynamic/article/20": {
+    "hash": "35aad2d1a5fe6be2c22214217b6a21e4cd43cff808a950bef0d880147d161ec7"
+  },
+  "/en/experimental/drug-interactions": {
+    "hash": "b18aa816d4c7b2a0304e34dd4cf030d6c58bfa6ee2fe2788bf2d439c93264590"
+  },
+  "/en/experimental/synapse": {
+    "hash": "3ce050e95fb0c46235cf14fef0967a700de6e0e3ac7b624c124d979a248f8ef0"
+  },
+  "/en/experimental/pharmacokinetics": {
+    "hash": "cdede72c4d35636031968e6f6a675cc0937de1a3e3a5b02b8e5b686dd283f446"
+  },
+  "/en/experimental/brain-circuits": {
+    "hash": "a498c60c419df380714acf7efe601152e26c0728f39410d80ddc0a80cd8d1f81"
+  },
+  "/en/experimental/sleep-architecture": {
+    "hash": "2ad620714fee1936dfd0edb7ef4a66afa0112e468cd4bddf0f42590eef1abcdf"
+  },
+  "/en/experimental/hpa-stress": {
+    "hash": "4c997adcbef2c8ef8fd5854180c2c2c3d7360e057dbdef6269a6db923e2320d1"
+  },
+  "/en/experimental/autonomic-vagus": {
+    "hash": "01f155c862d51ec3bf9f9995bec5065deb7c5d71fa39dfafc3dcd2a506a33855"
+  },
+  "/en/experimental/neuromodulation": {
+    "hash": "7e3d6e29a8e7d2e7efe9496d108c157aa955a4a796ff904131d714d8bb81ed86"
+  },
+  "/en/experimental/mind-map": {
+    "hash": "9eb17c3f6427d930dbf721a802b4d7a7a3449f125a8f62e97b288815fa0d56e0"
+  },
+  "/en/experimental/defense-mechanisms": {
+    "hash": "c79ebee46547a624ad484213299b42f801259e831bf328f1660971581f8c8049"
+  },
+  "/en/clinical/disorders/mdd": {
+    "hash": "9f1d5f71c8d258658716518c4c228c1624ba9a03ef68bdb2644707f834cf3a09",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/bipolar": {
+    "hash": "b302fdaec9811f500bd431be0d1a8279bc86464df30b433028e8dd87471b1f50",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/schizophrenia": {
+    "hash": "9958183ad0f03c9ee7c4c78e584302f8615455635df102639bfb071805ba3f48",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/gad": {
+    "hash": "d80220f8e47ea19cd9a6b1a010a693f2f3cfd145fe9978fa6a89723d6ac0c913",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/panic": {
+    "hash": "adf45324479e12c7c52a3a1a944165d2c099d9f0d18b0e535e07b8fab215aa93",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/ocd": {
+    "hash": "720a4b62ac8be09732f644b31f0055893f6b129a7629c3ce14435d8e522199b2",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/ptsd": {
+    "hash": "d5ee5393cc9316914ea59bfcf52e44eda55a8be2a30f20b9c3714493cdc14568",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/adhd": {
+    "hash": "b11dd490a46377cf16a73803773c2c73a053e536b620a56cd3439b45b0b7165b",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/borderline": {
+    "hash": "e6728c3710ace257fb8568dce1a0c6184024794bba3808d81cfa4f50277f604b",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/delirium": {
+    "hash": "ae730a22773b29665dde50904d0884cd45d196696eed2d66fa523905e8a37132",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/bipolar2": {
+    "hash": "69d321b42304c4c8533b8552a1ec1d9de78ae113bff3d1e9d8054a63036f07b1",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/schizoaffective": {
+    "hash": "a7c0ca5ef542c51c390de9e6541b3c5575d81d22520d2d5aa491a31c9f7c81fe",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/delusional": {
+    "hash": "6e19d6d963d5007653373c705ab1cf9491b48f8cfca4195bcf01eeb05d97a081",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/pdd": {
+    "hash": "934f47d84ac18c764757036eab03069e89a71514787c35e4ca6a600baee1e784",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/social_anxiety": {
+    "hash": "4131df8f72b49fe9e4c76b1416aec019e125ace30f5d072c7224d2493a9aa142",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/agoraphobia": {
+    "hash": "17a01f52eae3772453cc6b8a5cf648855fb3f69f8638935318e289b65eb24274",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/antisocial": {
+    "hash": "ba3407e582052048abf0e3ab20a25a428f1ffaf5e88314e8d9a49b9d083a55ef",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/anorexia": {
+    "hash": "8689c639b5c6e97ac0c6f2cad10c79de1568e0f42daef9b0d509cefd5519f587",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/bulimia": {
+    "hash": "572c2de8658be6275a2ce58e7115ef1a2f9b2bf81aa1e1a9de304a9315e316e7",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/somatic": {
+    "hash": "4d247d3425767fdb50ca59bdcc44633cf0cd2556b6336c504885b65c0c8894d5",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/alcohol_use": {
+    "hash": "110374e83aa05628c79c3bd4a44652fe6d8af9001a3409f90b8f8ecd9e0e1075",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/insomnia": {
+    "hash": "5dc86c15b3939d92960d631623e1b753f20d1bfc18971c27fd09943b392f1de9",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/cyclothymia": {
+    "hash": "97b344b17bdc03476e4e48bcbc5b7ffb43f44d63bdf53d0176cccfb2dabe225a",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/pmdd": {
+    "hash": "333a87dc8c28fdac7f46625266205ee28ea11713ed9dce3da0cf76721a9ba7f7",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/brief_psychotic": {
+    "hash": "d9cd43c3911b3fbecbae16f9d59027b206fc525cef41e509ba5059d80fa83061",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/schizophreniform": {
+    "hash": "2a4d6ed2f91270f1df9d430ba2fb02a60c4977828f47ff719c30c2af18c90cd9",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/substance_psychosis": {
+    "hash": "11ec2ead59926c6c19e367681d7f342d20430460966381f9dbc12fc5b07a782e",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/specific_phobia": {
+    "hash": "196a589a39d475d6ebd8df0a008af78e7670a8f68318ac0d4aa78f9d5bd2b0fd",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/separation_anxiety": {
+    "hash": "0f8429a3e9d1dfceedee561e1f1ff3ce6183d9103fac2ffee93e697ffd960ce8",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/selective_mutism": {
+    "hash": "22923a3e459129152fe1de4f23fc23db714ae13a15be303e6a64255d0eedb84e",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/trichotillomania": {
+    "hash": "b30177d27682121982b9a4e835fc2d2f8231f05bcbf14728e117fa558d1b4bd6",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/excoriation": {
+    "hash": "132ebbab2fdb9572c5334bd544974b4b3e59a43e239ed2efc7c29a38e3d2c903",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/hoarding": {
+    "hash": "d942f88e0d30da9d101ff3e366f8be814e80d08b01c6c3ad0ea01050848dac1b",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/bdd": {
+    "hash": "1f8ab47719bcf21ec3c5b12502c29230d85aae1815fe23f9e302a7ea218f5f0f",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/acute_stress": {
+    "hash": "98d98be67f71250412d34188f9b6efc31ffa8800a2fed3a366232e5bcebaa98d",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/complex_ptsd": {
+    "hash": "77581b5535201a92a2a2859df6af07094c0c59351919aedd928a79a5861c7977",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/adjustment_disorder": {
+    "hash": "c404f5e0dc5752a70efee760c65e6df183ee3042ed87519b99ef0fca1c0a1dfc",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/prolonged_grief": {
+    "hash": "c4ddf6d39a82df3470687895a5aebed6d6c767ad41554886221414a2b292cb46",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/did": {
+    "hash": "58f5aa142b55439c2518c943005b09d3b6250e812122ba7a0687b6c997fa1242",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/dissociative_amnesia": {
+    "hash": "ada5e2a21766425fba746e43f813bae9c8e3fe240cc78c6395fce02e07d93e6a",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/dpdr": {
+    "hash": "3ddede1554c708521616495579ce97898a1ffdb8957d0f8b6ca3db6104d6d836",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/narcissistic_pd": {
+    "hash": "e57dd3479263a71815bde1e901aa7c720e2e926fa567c2cdb2eaa913d6edf8d9",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/paranoid_pd": {
+    "hash": "23bc365cef633e48df0acf4f2963cd2b2fc95cf5950c9e353dc365bfa3441044",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/schizoid_pd": {
+    "hash": "41005c5f27e6c4f20c201ba8057b100b4dd43b60472dd5df9f95a1f7291cf613",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/schizotypal_pd": {
+    "hash": "a026273eff51ca7df8e8f789637f0b46cd967e3aebe81671142a3dd6f962375f",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/histrionic_pd": {
+    "hash": "620d0d7997bc6d357501bcfe4170bb4ead0d8b2710d8d61e0346b4a8271c1d0a",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/avoidant_pd": {
+    "hash": "79a353321ba79e07142eb4859c3376d4586b604fe99611b561ea29ae255fadf7",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/dependent_pd": {
+    "hash": "efb91d1aa1a10f3af26cd8a723e290cb236177b3eecb3bb4b04080ad9f78701e",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/ocpd": {
+    "hash": "d162df51b408a76932b24544c456a8472c88371ca97e0ec2de3e789780b7a604",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/binge_eating": {
+    "hash": "9efd2c69112c3d4b1bc0b6969fbed1b4036dcc0db2562e73e7167c013d7269c4",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/arfid": {
+    "hash": "f60d881876c4ea59325eba83d866c2d994f5f6722527f2a53e62aa7643adc822",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/pica": {
+    "hash": "28bfa77ea62dfdda4bddc365ea41ee598a664e713d02b2e0b2c5c5cfc7868417",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/rumination_disorder": {
+    "hash": "cfbfa5d01820ebea7f751656d47957070197c84c6fb65ae3a0f523ebd522ef46",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/illness_anxiety": {
+    "hash": "033ef8db65814f879611e7d5a88caa402be27066c27a610d262ea40192a3d8e0",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/fnd_conversion": {
+    "hash": "442b2aa47b0d5876cefd472b23d27c8efd92245d4eec485276e647d9e004b14d",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/factitious": {
+    "hash": "1637d258d9a9b35874d272e534127863f1ce4a65dba746f835e7f39ea2a02c92",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/opioid_use": {
+    "hash": "4ad931d2321d443561ff3a7dd23c3d0ade09372d9204ac5c4bd68bbc4de15e33",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/cannabis_use": {
+    "hash": "90e72776742eb743892cde4992ed92987781fde46e6a877bb7f50e3f7d8acf8e",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/stimulant_use": {
+    "hash": "e85d6e7d7cc15265ec4d3935997f3cc951190bee7a0d7c3824b9b0eb6e614e88",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/sedative_use": {
+    "hash": "a2ebbd068280b499b7302d95ef64198220bd6aab9f5e156df1289d21cecd5b55",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/gambling_disorder": {
+    "hash": "9b8a2c2a57658a2559aaa072dd9414cf170a46f15e3f0e8334753e0837b02344",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/alzheimer_ncd": {
+    "hash": "7ca514527d286f10bf8c60ddd85a6cf8328057401807870daecca2f982291a49",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/vascular_ncd": {
+    "hash": "335c203ebf4db53d501f06d2584ef9885e5e5ad0276bbb6e910225588a5794d7",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/lewy_body_ncd": {
+    "hash": "b7561f3bb8a5146d99076cf33881f4a842542f98ecc2bf1c0befb39febe328d0",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/frontotemporal_ncd": {
+    "hash": "62fa88434bb3bcb941f5b17132e56c322595e555d54d2d9e813b4dbd019b1a2e",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/mild_ncd": {
+    "hash": "c8326bdce0c0c67afcd23e5e4026d761a77831638f1ce0ea8511c783c99227ff",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/autism_spectrum": {
+    "hash": "2acf12703b77dfb3865ea49cf6c495081f570f47d54cadc3819a740b79f25fbb",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/childhood_adhd": {
+    "hash": "ed7c68b4b61d9a699c87f7f124e90db32e62d84b917157b78fe5554cb74f61c9",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/tourette_tic": {
+    "hash": "cda85fe2fa3b800c5030da917802a81503c7f416d0eaa27c5b7c47340542bd04",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/hypersomnolence": {
+    "hash": "7d04cc8956c4a70ebe3cc87601d14340baa07f497513006ec73973daf0e7eab0",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/narcolepsy": {
+    "hash": "474c900736b1170a499e111f5c2f9f39069ff11680859a30f74c00da0b78852f",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/parasomnias": {
+    "hash": "e18fd7b9ccd672108a88ea4129e1210f36f3f695e4f5a0437da2fd86d0bd47db",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/restless_legs": {
+    "hash": "72f8bcee85e3a5780da25e33b61f37688ba2747b850c6e177bb2fba347dfabec",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/postpartum_psychosis": {
+    "hash": "28ce09c8266a08c131bd90332ec65db82fc0aed66e5d95c440c1b1e2e52c2a9d",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/catatonia_syndrome": {
+    "hash": "afd0b1f3e2f9b34d747c85fbd4f21f3a27233622fdfb6002483e75114dbc0818",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/perinatal_depression": {
+    "hash": "bca1066b91204394d644fb7affa5c54737ad56a908ace342706894e115f674d7",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/rad_attachment": {
+    "hash": "ad80140b5891ee7d75e411123fd6c30f5b72aa4fc5e1f264282217aeec0d8012",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/dsed_social_engagement": {
+    "hash": "71ac90d4af608c04c02a17469cb6fb6acbb42b059807c4b26f021079ceecc5de",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/odd_oppositional": {
+    "hash": "008c2db5e8b10fba3d0a4078116eb5ba156f3fb8956903cc942fe81a4237380b",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/conduct_disorder": {
+    "hash": "7388a7c27a2e9593783bbdce1d2540e3ec8fa7b81b6df171668759004921da69",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/ied_explosive": {
+    "hash": "f9aee76522896738449b29467a9d4eb5caaff26ec554cccb42750e79c9fc4b66",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/dmdd_dysregulation": {
+    "hash": "fcf86eab723795310513c3a9149a007e8242340b938c496dfd9bd425c90ad177",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/intellectual_disability": {
+    "hash": "8f7ae07f2d277c132a518e80334235c93890a38627d4a3348d344dabb02278a9",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/specific_learning": {
+    "hash": "d1566dcbac94871cf988fe5a1518d81f213b40e0aa7216d92417dc3e9bbb596c",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/dcd_coordination": {
+    "hash": "fc267fa4e933cd5cebd509c6c17b565ee05671179008dde4d2f28a8929a9b1a0",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/stereotypic_movement": {
+    "hash": "e97654af15c8591af7d4a1a0f7a2cf38695a65d43b94fcc148764928fadd2b65",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/speech_sound": {
+    "hash": "318ea1b89add6c48cf32348def043862d2e844e951929386f2c0db5e96fb5a8a",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/language_disorder": {
+    "hash": "cc4e872f4630cbe139ef128f67cf65ec8d3a402236147f5d975574fe21aa079e",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/childhood_fluency": {
+    "hash": "4f06d4c653d38af6edcfff60fa66548e9a5776834eb7d6e2b21a5696991860c7",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/social_communication": {
+    "hash": "67b5e035c71cbc8c53aae9bd7f754579fca52992d9551e3989e6a69ad545a71f",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/enuresis": {
+    "hash": "ef246584de7e09609e3728403c7491b115e6188692b3923c1772f910a7cb5be3",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/encopresis": {
+    "hash": "4df89273837bdd530e728324d070706407042b7e77a4600437cce8e1e3398af8",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/pyromania": {
+    "hash": "2e79cc32f76a6d9c49dc18c97f6023e55e02b274e43117c5740d397a8f39d3e4",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/kleptomania": {
+    "hash": "408d308f62fa960641b9a7ac9ecd5dc558ad503845eaf1a011052f3632acebfc",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/gaming_disorder": {
+    "hash": "56477cfa84ae5de8756af3e96a96bcc8f9bc45b46e197e5d212764268d0c50a5",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/tobacco_use": {
+    "hash": "804c4f6a3c772fd3dfbff0beba47e52b125dd12bf2c79214c8d3d7a388f7c395",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/inhalant_use": {
+    "hash": "f2a74b6d2e526384fc6be0d8b4f2c0227d24819ed9ac925ae6314990dd329583",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/hallucinogen_use": {
+    "hash": "4ce8885c50ff957d818354de8b666aea180a0738e350dbc60c0f2b51d503ac96",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/hppd_perception": {
+    "hash": "0a32a97b0a605e45d32440171390d2c8820de15e820ef7e8341e29161f1c353c",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/ketamine_pcp_use": {
+    "hash": "2107b389aa3b5f3bda0743ec01017081612e26f3d4652d558e87a2e4594ea23d",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/caffeine_disorders": {
+    "hash": "de8da8f4e3b57a1bdd6fada21279d4577008db148f1c1e1811e4b209c6fc94ce",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/obstructive_sleep_apnea": {
+    "hash": "d3fe1a3502219e5cc7b0f91e237f86e9a045563e5a6b6b3c1bb27fd7e092bc07",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/central_sleep_apnea": {
+    "hash": "c2dd811cc2ee9d43d9f318f3a4b036c5dba078bc752dd824d1d0ed3d6dd387dd",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/circadian_rhythm_sleep": {
+    "hash": "0ed94b6b640e9f3068c5c95efcf6fc029c0f477a6cb5f7621f89e4ab9d627463",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/nightmare_disorder": {
+    "hash": "facaaf8cd15c1a1f2858098cf8637702183e0123e96f78c35dde5f594be0e610",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/rem_sleep_behavior": {
+    "hash": "e5675793fb4b799e1db3c302ccab28d3e45282da00ca3bf4c923f51967ccd3d1",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/nrem_arousal_parasomnia": {
+    "hash": "a203ec031e70b8a91abcd5fe4ca1927d8b5f40121b0df7a211aebfe1c3013361",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/parkinson_ncd": {
+    "hash": "1abd815dcef6359d219624eede704d6e14f4dfac8f1ece4996fa9809f875a1da",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/huntington_ncd": {
+    "hash": "8d034c7219aca25c74965a4d1b0b379f90d7e948c5d33de8bc80e94c5e18e20d",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/prion_ncd": {
+    "hash": "3d474354156edec279172b4188e109cda3182a3cb4a37496c198fb2caaf34a35",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/tbi_ncd": {
+    "hash": "9d3fbc6ec602cae34072d9f86d45fb30f8eda07ec0264c452576502d790459fd",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/hiv_ncd": {
+    "hash": "353538881f8222e03c46d397c5c1de01994b1897d60cda6f442d951a26f8d93a",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/anti_nmdar_encephalitis": {
+    "hash": "ade8dd08e97ba64cb621c03e0ccd3511439f5f5125463150812e5ce76cdd1726",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/epilepsy_neuropsych": {
+    "hash": "27884925d48c9b58692394348e97c332383c4276a2186135b203fd0c70684e3f",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/pans_pandas_note": {
+    "hash": "56b0ce091b4a2d7d943df1b00f18762be635c07d9a176f1812fa2275a75c7b77",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/sexual_dysfunctions_overview": {
+    "hash": "41e51501f233e44a40773390f8ea194ff3ee337dba95c3cdc51b0a8e1d06f5c7",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/paraphilic_disorders_overview": {
+    "hash": "a7e4072f3557b8104c2dc960a5edec93f1a74ec4aa8145a975a73af7cff4c1de",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/gender_incongruence": {
+    "hash": "cfbc0638ccbbd9a7ad505fe85102868003a926c85415fafb420ab02b7e90f73e",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/peripartum_anxiety_ocd": {
+    "hash": "fc3556632f8e7d98d9d853aeb5d75f186b0c31dca19f64ee231ec4e9f0c8abac",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/disorders/hyperprolactinemia_iatrogenic": {
+    "hash": "99f0c9cc4ef0b68278e9fc9bb0e2e5ac3c9e7a9114aea969e9ae5b0e2ec78699",
+    "lastmod": "2026-12-12"
+  },
+  "/en/clinical/medications/sertraline": {
+    "hash": "636a53096f1a917c6eddf25d33ae77abbde2049aa0bc703fedb3695074ade83e"
+  },
+  "/en/clinical/medications/escitalopram": {
+    "hash": "5c2eb377d4d88c194f173b7e204945cbeeb29761c641674c4c2c7181c7ac0e2f"
+  },
+  "/en/clinical/medications/fluoxetine": {
+    "hash": "46d5115a0de9efb5e7e6a7a96d64a14cc47440320fea16c1cd9d220f4a666024"
+  },
+  "/en/clinical/medications/venlafaxine": {
+    "hash": "2fcafe4150ee2c7461e5da191849cacbfd6cd0bf1b0b33c9ff64f3b75880e0e8"
+  },
+  "/en/clinical/medications/duloxetine": {
+    "hash": "57381d07a202dfb80117e5d8e1dd4fe69e5611384d22e2c7339126934334d340"
+  },
+  "/en/clinical/medications/bupropion": {
+    "hash": "7393b0eb162fac8c6d983c458234c5335b99464b9a2ed918c32f85c027dc7857"
+  },
+  "/en/clinical/medications/mirtazapine": {
+    "hash": "a4060656ae0e1fe28898b5238bcd44639c89e88bf807a3845c5d53e475cf1f9b"
+  },
+  "/en/clinical/medications/olanzapine": {
+    "hash": "11d9029aa7895e1ddff2c3bbeb0d20f945dc68b4c9736ed452fbd1ca51a7dc10"
+  },
+  "/en/clinical/medications/quetiapine": {
+    "hash": "5a579fab23e42f6500f4c411efb4ed46cc78d06722cc60ea7c29df8c5e52e153"
+  },
+  "/en/clinical/medications/risperidone": {
+    "hash": "9b16dafed689a04f299d4d8e72688681537e1fe84e265054c632c9f8be63e81e"
+  },
+  "/en/clinical/medications/aripiprazole": {
+    "hash": "6931be8c7d52996585c9b6521b4c6e33ec54c8d57c1f47f27f3d76d314b7ec94"
+  },
+  "/en/clinical/medications/clozapine": {
+    "hash": "6087007b270241b8c753060880d12d6709e617434d806ed8c0b6e2ffbb3d09e5"
+  },
+  "/en/clinical/medications/lithium": {
+    "hash": "0c85664b9b89bbc67c5963af05d2d3270788d70e88058c82034e9bfc5899adbc"
+  },
+  "/en/clinical/medications/valproate": {
+    "hash": "8fff6918237bafbee4f2a4ba6a94c531e731e3fe6f496cc369bff666c8064128"
+  },
+  "/en/clinical/medications/lamotrigine": {
+    "hash": "f2c58faf58d18494db3ff06a4ea44ae6fb72ede29bc5e7d2f0e147ca4b8dafa0"
+  },
+  "/en/clinical/medications/haloperidol": {
+    "hash": "f5e138082f5082299de81d28ea3ce0adc1044b591841b2c8e2998431b2465660"
+  },
+  "/en/clinical/medications/diazepam": {
+    "hash": "11dead7a00a8f056b03c115f250cc865a80bafd8c325ef847402e47c4edef7a4"
+  },
+  "/en/clinical/medications/methylphenidate": {
+    "hash": "ef128984df677d0ee5e8fadcf7d7362a74ddb76f4fc781b4a76d73b1e46dd2a2"
+  },
+  "/en/clinical/medications/paroxetine": {
+    "hash": "b5bc7281197c39dbf04fcc536ccecda8b71209084bdacb9b99a7fd8aab71fe22"
+  },
+  "/en/clinical/medications/fluvoxamine": {
+    "hash": "6dd9cd3aed8a0fbf9f8d7487760d909d5733c3f9aaed63e95a80b282e995e939"
+  },
+  "/en/clinical/medications/citalopram": {
+    "hash": "150da5ada9c6bd6b44bba14c165c8a50972e93e1c33d5344d31112351e478ec0"
+  },
+  "/en/clinical/medications/desvenlafaxine": {
+    "hash": "8397173b27bcc42e9e406c95d9db2f12c7924861cbeaee0e4788ad76c83f7c59"
+  },
+  "/en/clinical/medications/milnacipran": {
+    "hash": "527f1eaae018749d56f3cc97f5d181a9981e07cab05fbc5463d572f7205c259e"
+  },
+  "/en/clinical/medications/vortioxetine": {
+    "hash": "22d748f35161d6215ae044a6af5b40bfbcb0a8057ecc2121ef279ba3ee38fc5d"
+  },
+  "/en/clinical/medications/trazodone": {
+    "hash": "288a52f3fcd1b2a1c25ef104e512e570e081af9d23aef020755110b04522ff8a"
+  },
+  "/en/clinical/medications/agomelatine": {
+    "hash": "92a09557ef92b927042cd4445aa6e14ad567daccc26201a47dbdd73adff5f63a"
+  },
+  "/en/clinical/medications/moclobemide": {
+    "hash": "1964a43d98fe0f67058db632321b008d42c8e2cf1867e2c484ba2669215abd3a"
+  },
+  "/en/clinical/medications/tianeptine": {
+    "hash": "ea618f9b092d534ef6b7cad17b29c3340e4f613535da59ba8d20780ca90f4d69"
+  },
+  "/en/clinical/medications/reboxetine": {
+    "hash": "6469789da444acd2e1e51c5fe68ad7781b7879dd45edfdca74cabe7d32631553"
+  },
+  "/en/clinical/medications/amitriptyline": {
+    "hash": "a9a7e2a408accd62042798cc7a8e794c2969ffe98c4409b9f1911973f9060d0d"
+  },
+  "/en/clinical/medications/clomipramine": {
+    "hash": "eab3d8f2d2237b7520fde31f9e3c49066628a36fc77da736629cf37a25a33393"
+  },
+  "/en/clinical/medications/imipramine": {
+    "hash": "54f7d6c8da0f24315afb95dd533cc8e802e4ad65790614022d30862fd10a81a9"
+  },
+  "/en/clinical/medications/opipramol": {
+    "hash": "8a998cdd6b48e57c88054f4d3978813d35727545093ef14ae71472ffadeafac5"
+  },
+  "/en/clinical/medications/paliperidone": {
+    "hash": "208b33d644226d9b289cd57665bcedcedb4ef0f8a81ec49f03d359bdbc5ede2a"
+  },
+  "/en/clinical/medications/amisulpride": {
+    "hash": "f085416ca5d4a9964f824190ee9f26018b0f02cceb221da85081f59de8a95bda"
+  },
+  "/en/clinical/medications/sulpiride": {
+    "hash": "ebb32d21b0f786b525662f1a34a7893e53cb39d485b433e8668f33676fd64cf3"
+  },
+  "/en/clinical/medications/ziprasidone": {
+    "hash": "a6bd84b17844d6f0ed1763c4f814ff7dcc8e7e67cbf476c3633727e1d83d9198"
+  },
+  "/en/clinical/medications/sertindole": {
+    "hash": "9456f735ad4f72ec509f8dc22e13c96c93c945dfbe9482e773ef48a91f8be454"
+  },
+  "/en/clinical/medications/lurasidone": {
+    "hash": "da9bf8a58f707169456e7a0668f06acec7a3386ef2cd4eb77842854816e52296"
+  },
+  "/en/clinical/medications/cariprazine": {
+    "hash": "5036cd4832b942d8801196c80c8c3d26200f11514bd9b778e6d1529c55540d7d"
+  },
+  "/en/clinical/medications/brexpiprazole": {
+    "hash": "71559b32fa365dae049332d47ce6c0f80fb9eed52af5bc319475007aea97647a"
+  },
+  "/en/clinical/medications/chlorpromazine": {
+    "hash": "90e3df5f0d1da97b77aaeecfb5cb4e3608dd3c9a525ee66340ed9a59e8ad299f"
+  },
+  "/en/clinical/medications/zuclopenthixol": {
+    "hash": "1a6d24a288c5180d420369cc7bdf62873d925a86695e274806454789f3b29282"
+  },
+  "/en/clinical/medications/flupenthixol": {
+    "hash": "0d97ff4b6d54880c5510d6310e125d128ffdd62f2cc12f8d71c2ea895c02c410"
+  },
+  "/en/clinical/medications/trifluoperazine": {
+    "hash": "a67ecacaf589b1c3529a1244ab72f25948b6f3a239134e65c641dc6817337653"
+  },
+  "/en/clinical/medications/pimozide": {
+    "hash": "0c70248c1c84e7b8c10e4a9ba2c74e9435aa97a49ef9100f40dc69c76e514f7c"
+  },
+  "/en/clinical/medications/alprazolam": {
+    "hash": "e7d1d7945f0c3de5c97d3a16b8c8a097fa45883dde6a12681f65cb09bab06fac"
+  },
+  "/en/clinical/medications/lorazepam": {
+    "hash": "b4056ca5413c46b3006ac28e70995026e4c2854b8fe3e0eb8913188a14e67dfc"
+  },
+  "/en/clinical/medications/clonazepam": {
+    "hash": "3916ebbf17e1814c1b0a4b5abdacccf7cd82a53e34a56e0ffd6273b5e595f9b7"
+  },
+  "/en/clinical/medications/oxazepam": {
+    "hash": "652943ea2bd4be9414e6dc05eb9f7da15cfd2202d1e6eab47a07098661ac1ac4"
+  },
+  "/en/clinical/medications/midazolam": {
+    "hash": "6d4e0849506945a2425cbba48835921975ac96bfc3c627a9e2583066c9401394"
+  },
+  "/en/clinical/medications/clorazepate": {
+    "hash": "a82fb621c2bcbe2c8e46e89f6f0570da53e789c5a048a906228e36199cfc742d"
+  },
+  "/en/clinical/medications/buspirone": {
+    "hash": "44daceb9024dc335c8609a80ff5eb1dbfe10c94349450f677bd1e5b8399f845c"
+  },
+  "/en/clinical/medications/pregabalin": {
+    "hash": "1183a0a9348a6ca3c9e1157922f7273d46fb0779175abab2fc0a20f07ad2bf86"
+  },
+  "/en/clinical/medications/hydroxyzine": {
+    "hash": "7edf59622bc7948fe964a0c99a921532a21933f167a426778d6aac8b355c0744"
+  },
+  "/en/clinical/medications/zolpidem": {
+    "hash": "171e842ded0e79f9612739508c8933b32bf02f1d976b3adda361911724aee14b"
+  },
+  "/en/clinical/medications/zopiclone": {
+    "hash": "edeced77bac2a2a404124e7e987b4641324287a073cf16aa19898792bcdf6f18"
+  },
+  "/en/clinical/medications/melatonin": {
+    "hash": "fdb8670d02825b709d1bc55983c0fa6e009af6770b4c7a71bb35896f369cc9b2"
+  },
+  "/en/clinical/medications/carbamazepine": {
+    "hash": "8d774548eace01d56ced9cdfdee83eb529ee70d00376f32bcaefc04df9b0e609"
+  },
+  "/en/clinical/medications/oxcarbazepine": {
+    "hash": "fd2737021b459e701f8e0571ead882e13bee3c83a31954daafa764b0a4d822da"
+  },
+  "/en/clinical/medications/atomoxetine": {
+    "hash": "76836652a9fa8b372ab61df806a143ad189e37dc0fb01b6c983c281088aa9c97"
+  },
+  "/en/clinical/medications/lisdexamfetamine": {
+    "hash": "86607a174cf89ede14fb28c6d9429cc17faaf2b002a39eeb1527ee8970172ffa"
+  },
+  "/en/clinical/medications/guanfacine": {
+    "hash": "ecceba0cc3bf2c027d07fc84dc92aa91ebe2c2eb227410bdd45270e579428386"
+  },
+  "/en/clinical/medications/clonidine": {
+    "hash": "f8d3ca1f292a9e24c1441b90dbb25af03f62805c17c0989472f0f2e09ed53346"
+  },
+  "/en/clinical/medications/donepezil": {
+    "hash": "aa3bc85b6886461ff567a982e3b1a76251abde1145b6a7b58ac1ab33fa740618"
+  },
+  "/en/clinical/medications/rivastigmine": {
+    "hash": "a38de13d3ce45d1f7d23e626a5497ec203b8e89309c19fad87f70e0df97a9f21"
+  },
+  "/en/clinical/medications/galantamine": {
+    "hash": "af92c3a39a89c812977c9969be7d24d8ba9c45408918712986844a8dfc1bb83c"
+  },
+  "/en/clinical/medications/memantine": {
+    "hash": "be40ee7b58affd2437e4916a5c6537bfa96fc6f55b60f4a796ddb046c810c3f6"
+  },
+  "/en/clinical/medications/naltrexone": {
+    "hash": "b2e0e63171f9de9eb4f04636c6b51c6ad7d1f4c9e45e8fc47f171a543b15ba55"
+  },
+  "/en/clinical/medications/acamprosate": {
+    "hash": "c3717c4f74c0d2d47b5c8c51d6e86ca8b13d07a78d49c032583dfe73f710e16a"
+  },
+  "/en/clinical/medications/disulfiram": {
+    "hash": "e9c4c5cc7ac815a1df9bf54a5304e18d388c9fa64b8e6e231eb2a56c515261cd"
+  },
+  "/en/clinical/medications/buprenorphine": {
+    "hash": "31416deb8e121bc64411a0e5976e143fde12c0ed1d6a6150b8ff1d9dc7316e80"
+  },
+  "/en/clinical/medications/methadone": {
+    "hash": "ceac9723546c467f28c455110199cc45b3b97d1997900b7b61bdfc0472d1b5d5"
+  },
+  "/en/clinical/medications/varenicline": {
+    "hash": "dcdadbe5594ad2b62877489c7790f9bb284047d6f932ced2f2c82779b1b7bf59"
+  },
+  "/en/clinical/medications/naloxone": {
+    "hash": "2f15d6d0d22b407d4e45c5d46e0950490449bcf3142a7571c0b7bd0785144822"
+  },
+  "/en/clinical/medications/biperiden": {
+    "hash": "5dac7fe41fe37fb41042c64f692351f6d4eb47d661b7c69b0c6f383995f26d62"
+  },
+  "/en/clinical/medications/propranolol": {
+    "hash": "eb7bfc5125216c8181bd1a0632318d6feccd80aa94ed1f71eeaf2a9bb521283e"
+  },
+  "/en/clinical/medications/trihexyphenidyl": {
+    "hash": "e6613296f3864dd3f1a5e7be7a8e793ebf0923465e5647e131ec66efe5a287ae"
+  },
+  "/en/clinical/medications/valbenazine": {
+    "hash": "d2e50db855a0f9f904bd5a35ed2b86ef07b4cfcc2d03a8074dae5ab8f5955d9c"
+  },
+  "/en/clinical/medications/deutetrabenazine": {
+    "hash": "9c27de9d17bd4c58fff691d243f76fe8825a9d183698ef2907ee448e81baee5f"
+  },
+  "/en/clinical/medications/modafinil": {
+    "hash": "ed63ebde5595d9a711ee9789d3f5a487cfbed86458e671007a7373fea7943871"
+  },
+  "/en/clinical/medications/topiramate": {
+    "hash": "a5719d2ac8e6487c684816d3ea6a3427d513ae6e7dbf754783cb2b67a97a5ad7"
+  },
+  "/en/clinical/medications/gabapentin": {
+    "hash": "7c7c0b81fc15119e22b795e83b6317658fd2f9a65b4c5efdd94aa5ddfe5857db"
+  },
+  "/en/clinical/medications/prazosin": {
+    "hash": "8dae21933e207099711751aaf530548602b64010a73ee5b5bf56201090ea9225"
+  },
+  "/en/clinical/medications/fluphenazine": {
+    "hash": "9a141f8700d20a041fc91a9f266b8ed2b997415c50e447c76e704e1b8ed23844"
+  },
+  "/en/clinical/medications/asenapine": {
+    "hash": "dffedf25f7955d31fe33d6160cbcbf44411dce49f6b9a8b6d399ceb38c7a5a66"
+  },
+  "/en/clinical/medications/levomepromazine": {
+    "hash": "a878f22c64e1688f95f5739e48c86a335119cdcd8743dad45ce2705fded76e24"
+  },
+  "/en/clinical/medications/esketamine": {
+    "hash": "01b57538dc458659ac1e386c2585734488a3ddbb51eab6041782f22e77db54cb"
+  },
+  "/en/clinical/medications/racemic_ketamine": {
+    "hash": "aaa5f10711f3eef09a06b736eb40aa0f2f91fba614a50dafa4412992857fae2f"
+  },
+  "/en/clinical/medications/nortriptyline": {
+    "hash": "23a4ae0d9214cf1fc7a10f13f1dc3168fc9058a46b9f15041757aa64d63f4445"
+  },
+  "/en/clinical/medications/doxepin": {
+    "hash": "4319497d4b23041696f28f0724ed6c00507743feb8b62f0134713109392192df"
+  },
+  "/en/clinical/medications/maprotiline": {
+    "hash": "9f15f6e9665b75ba172b9d0d5f2600c20bfa4e83753f7cc8b44e0f5ebbb554c1"
+  },
+  "/en/clinical/medications/paliperidone_lai_1m": {
+    "hash": "e55bd37c17a057b4c4925e4a2755282405c70272c9e838c602f72fc099ca4e9d"
+  },
+  "/en/clinical/medications/paliperidone_lai_3m": {
+    "hash": "b479a870c8b4e57b97a31a8fb8bee74209fe609659865a96f02aec0c29124c5a"
+  },
+  "/en/clinical/medications/aripiprazole_lai": {
+    "hash": "9e8ad685856d5c4e7ed7696bf6990c3d0ca7208667b4ccdf173e927fe1043f93"
+  },
+  "/en/clinical/medications/risperidone_lai": {
+    "hash": "f5019dc06ad9a50363f8f8b0fe6c4a0c0f4f7c0e505a6f1c35f892cbd2edb072"
+  },
+  "/en/clinical/medications/olanzapine_lai": {
+    "hash": "2671d607cfdfa367ac1575340ac662ea272cea621ae5d865b8f572e5e3f31761"
+  },
+  "/en/clinical/medications/zuclopenthixol_depo": {
+    "hash": "8b2d13f20e627664eae43399556ad03afa1cf56f3d202102472dd7304466e974"
+  },
+  "/en/clinical/medications/haloperidol_depo": {
+    "hash": "3b82fd34e192e9b17e1a5f42f09f35cb80ba147e32216b54c0c25028966023e5"
+  },
+  "/en/clinical/medications/zuranolone": {
+    "hash": "2c26bf982a6baa0c7c08f5bfc25f2bdf54e1aafe770ca043d7d1ff134c2e47e9"
+  },
+  "/en/clinical/medications/brexanolone": {
+    "hash": "1bb95b24ced9ef9470e76460c81e8dc1806aaa9043a6584e569a04431bed2705"
+  },
+  "/en/clinical/medications/dextromethorphan_bupropion": {
+    "hash": "551d00285eed7282f78e36a332588211d23c4d35a47fadff4bb6182031175b59"
+  },
+  "/en/clinical/medications/xanomeline_trospium": {
+    "hash": "08cacfe37e19f95268e11b826956b89f9d59427768e594cb997624bd571ed8f3"
+  },
+  "/en/clinical/medications/lumateperone": {
+    "hash": "cdc384d6a7e207ec1e72b77ba2b35831dadcc591f4b7ff460083dc05e00a66c5"
+  },
+  "/en/clinical/medications/iloperidone": {
+    "hash": "7c384effc0b5afe68fa90dc7253f8d0cc20b8ffccdfa54c7843bcab902dfb2ed"
+  },
+  "/en/clinical/medications/pimavanserin": {
+    "hash": "01f03ef00df14cc4c7d0ea01ab98355aa357854c2d9f1c15e2103047efb4925b"
+  },
+  "/en/clinical/medications/gepirone": {
+    "hash": "30b773eba7c1663916677f15037057d4ee3d9596f2b6486dfcc356df0c09396e"
+  },
+  "/en/clinical/medications/olanzapine_samidorphan": {
+    "hash": "30056b36f07dcf9f779d28fd8f4ab882ab753a40e8a2836e5fc5442ca1c672bc"
+  },
+  "/en/clinical/medications/suvorexant": {
+    "hash": "176195d31f781769bfcecd62788f7ecfa90d4f04e61c11d3d8329c23f7ea7527"
+  },
+  "/en/clinical/medications/desipramine": {
+    "hash": "589f1885eb35f0290c53cc7927543583e877d0e46a9525499770476563c6a273"
+  },
+  "/en/clinical/medications/protriptyline": {
+    "hash": "c9c32d1c90c0ad44dff2eb8e8a59f38ca29054f9a7f02662be6f03d861e8fa81"
+  },
+  "/en/clinical/medications/tranylcypromine": {
+    "hash": "7008173326c9215ba832c450ac6070656e56ffabcd743ee701433815cd19355d"
+  },
+  "/en/clinical/medications/phenelzine": {
+    "hash": "f101534a4423b7e3665f3c476c1beb84474b499fde2ca8ae5b25bb082b7e4133"
+  },
+  "/en/clinical/medications/selegiline_transdermal": {
+    "hash": "41893bf736333d1ab6b31bf365dc5283fa21968ab7f9ecb711e8d066ea712262"
+  },
+  "/en/clinical/medications/perphenazine": {
+    "hash": "8bc55a66702c680321446678b74b1f9652980330014fd4a064fa4a36e9297503"
+  },
+  "/en/clinical/medications/loxapine": {
+    "hash": "562c76a0ac608413b25e2a56a65cf0fe762070a63452408d7e7820f0dbb98bba"
+  },
+  "/en/clinical/medications/molindone": {
+    "hash": "f1a40ead00e1594be65b4b006ec7dbe6bb5348604b325e543c081af6422a8930"
+  },
+  "/en/clinical/medications/thiothixene": {
+    "hash": "baed2a6973dd31863eece96dad5be84df5dfd66bd6b3247b2f528dd1fe3e53f0"
+  },
+  "/en/clinical/medications/thioridazine": {
+    "hash": "6b4234624e34f03fb63c8cf1725759af745c69342f2b3755d2916add7c6d41d2"
+  },
+  "/en/clinical/medications/pericyazine": {
+    "hash": "d9bc19b18f8f34d1834ef7e71483dd0352072e3aaf905847c8532d5bb6e356bd"
+  },
+  "/en/clinical/medications/chlordiazepoxide": {
+    "hash": "5888c28e371c8e25d67669f9427cac67c6cd91aa54c4c6534ae73a4cf61ec568"
+  },
+  "/en/clinical/medications/temazepam": {
+    "hash": "c1dfd19e67625b122acc2e21624301742e5e2e6d5f3515b12ee19161b161cbbe"
+  },
+  "/en/clinical/medications/triazolam": {
+    "hash": "cb9575d177c4dc69240fbafa77ffeecc366bbf7cce4d1820695552e941892dca"
+  },
+  "/en/clinical/medications/flurazepam": {
+    "hash": "340eda1162163d9fe78c7a4c23fafc24c3c4e19e3a5f085223b6e187c7b438e8"
+  },
+  "/en/clinical/medications/bromazepam": {
+    "hash": "50084a72dd5cdbf4f6020a66a6a7c58678bc2298ec4ed6c98267bfd35aba31e4"
+  },
+  "/en/clinical/medications/medazepam": {
+    "hash": "add4139f7259127aef4d186a35b3f8d094db50247c7ec838badd3c033504c0ab"
+  },
+  "/en/clinical/medications/clobazam": {
+    "hash": "3a12544db9960d50d52d86c3bfda52d88a200ed1130dc009269fc6d3f88900f7"
+  },
+  "/en/clinical/medications/eszopiclone": {
+    "hash": "972b6f0ce0c9c64b90db6f6db01afe26d5d13936cc3ba5aff01765a6ff3db13b"
+  },
+  "/en/clinical/medications/zaleplon": {
+    "hash": "cad341f7e37b78cb4fd07cff1672287ceb770595b9e125317df2bfe592209ca7"
+  },
+  "/en/clinical/medications/ramelteon": {
+    "hash": "5df1c7b6c8d782cc71ec7e2bbf662e959f3086a055f83836c61e4966b7165c86"
+  },
+  "/en/clinical/medications/lemborexant": {
+    "hash": "06f382ee21db3d4d7c60607b2f9b1da33d4fc878b3ffd465e13eeda9afae9719"
+  },
+  "/en/clinical/medications/daridorexant": {
+    "hash": "e1ddeb12772118e6f70bc5126a2b40c36398b301ea056b375ef4571371fe2011"
+  },
+  "/en/clinical/medications/mixed_amphetamine_salts": {
+    "hash": "a8f5d54c24cd43365be7b2d7abfbf1f6f52effd8ca0adef6ddf894a755234101"
+  },
+  "/en/clinical/medications/dexmethylphenidate": {
+    "hash": "c8983be12a445bcb5aae4f0aec8c97e12c1da5bc94562fd33d278448d7a6b680"
+  },
+  "/en/clinical/medications/viloxazine": {
+    "hash": "d671dc2b157ddccae37d1904c3249cc3826c3e71ce01232377b1d2c01c90606e"
+  },
+  "/en/clinical/medications/solriamfetol": {
+    "hash": "7a69f8767f505e811a518c0f18caacbb6862624408df818014a4c11f419b1d8f"
+  },
+  "/en/clinical/medications/pitolisant": {
+    "hash": "166402f665d3c027a05914b3b595a1c73bc06948e60ce453036205a9b7065540"
+  },
+  "/en/clinical/medications/armodafinil": {
+    "hash": "483bb28bac7c4a37c5921039dbe8a0ef9f1cddca07d7ebeb4e5f11edcda2c4c6"
+  },
+  "/en/clinical/medications/l_methylfolate": {
+    "hash": "b92fd33bcf5796235b290c0d9fb0456364bb553866aa04322fac59eb15cedf01"
+  },
+  "/en/clinical/medications/liothyronine": {
+    "hash": "b6a2eb982c5cdf7fef8446ead363e739ef4cd2188b77a5edcd2ed0318e741823"
+  },
+  "/en/clinical/medications/levothyroxine": {
+    "hash": "31a995da544c5799b55362871d98cb85660de15a3a57696ee8861c40278ee373"
+  },
+  "/en/clinical/medications/benztropine": {
+    "hash": "f233d67ee203162f2587d0f440b55f191841d1f98ceaa1e9ff595fe4cb220623"
+  },
+  "/en/clinical/medications/amantadine": {
+    "hash": "fbb76427335e842aebf278e9e730dce08943902ce3e9b4de29fca7b6771d79b6"
+  },
+  "/en/clinical/medications/pramipexole": {
+    "hash": "aabc61ba97ad2317dd0e1ff272b9bbcf5ecde584e65e85ea139945e59adcd4b5"
+  },
+  "/en/clinical/medications/ropinirole": {
+    "hash": "283d0af46f414e5f2a43c7e9851c2020cd7b1ef16ef3f688c12df63ce53f7698"
+  },
+  "/en/clinical/medications/cyproheptadine": {
+    "hash": "42738db81aa2364d62231b6691baec8429ab646f07ec6ed45c8d4cc10a66ad90"
+  },
+  "/en/clinical/medications/acetylcysteine": {
+    "hash": "d2146ac3cdab312108b165223378255d33e883e44cd2640d343277bf78648b68"
+  },
+  "/en/clinical/medications/nicotine_replacement": {
+    "hash": "22335cf9b7eed26c172b9d313f384365cd02b78730532e68fca0d5057d8c0ed7"
+  },
+  "/en/clinical/medications/cytisine": {
+    "hash": "71c182f6ec705ea569efc1fdcb779d41cf27b33eb3bc66031457cf32d5c470df"
+  },
+  "/en/clinical/medications/flumazenil": {
+    "hash": "dcb46ae11dfa81ad617a8bda27ae4550e43e1331f5420362bb9bc7a3df822696"
+  },
+  "/en/clinical/medications/thiamine": {
+    "hash": "61254fc33270dc79bc114c293c6b0251e6f6a04c93dd5e9dfbdb5d942caafc0d"
+  },
+  "/en/clinical/medications/dantrolene": {
+    "hash": "60d0b303e8088b9864bb230fe5e031bbc995708326f838dfd505eed3be5aba10"
+  },
+  "/en/clinical/medications/bromocriptine": {
+    "hash": "f2fbfdaddc8014517899320616e85aa00d463291f4d0e0ab6a9d8216b66ae2c5"
+  },
+  "/en/clinical/medications/sodium_bicarbonate": {
+    "hash": "f1799992d32d1f18593b3b72d54a7bcc43d4bbfa3ee83fe8510403daa2d65d55"
+  },
+  "/en/clinical/medications/dextromethorphan_quinidine": {
+    "hash": "9e9b3393a1df0ae985f725745cde0f000694b3f8b29289b8cf8b50a3f58b2e63"
+  },
+  "/en/clinical/medications/lecanemab": {
+    "hash": "19590fa7ed13dd1936c1d6deb38accd119e0984b3cc2308a6465ff375d482932"
+  },
+  "/en/clinical/medications/donanemab": {
+    "hash": "3e5d9384009e1de09737e152fd8abdac095a2323fc46bf81485d18127209c4aa"
+  },
+  "/en/clinical/medications/sodium_oxybate": {
+    "hash": "a01498fecab97109892e62a71e173b94e348135f59010d4647152733014f0f03"
+  },
+  "/en/clinical/medications/riluzole": {
+    "hash": "1d0ec70f837f64837f9a7743b791d5959ce233aca81c8bca1ab95796055e4ec8"
+  },
+  "/en/clinical/scales/cgi": {
+    "hash": "ca0f9b01d0c7300ebe74eb26d5df023f441033d119d9a4f50b88921aa7ad7376"
+  },
+  "/en/clinical/scales/edsdo": {
+    "hash": "145866b2ccb31ffc61199e5112847f1f8f056f94af4eebe7e3d8c93e4bbdf821"
+  },
+  "/en/clinical/scales/phq9": {
+    "hash": "2be1831b1d94de6a0992b619e5e937f0275a12014e12df69eec750bf01425e3a"
+  },
+  "/en/clinical/scales/gad7": {
+    "hash": "97db4005104d60b2faeb690e1de7602361fc5402457f8572524e495cf5e79a75"
+  },
+  "/en/clinical/scales/fnbt": {
+    "hash": "d2ee1c0c481bc21a5106919eedf3be35b885cdaa41fcf5254111d1612eb8d11a"
+  },
+  "/en/clinical/scales/asrs": {
+    "hash": "8c61bc878322b28a4c889418230d52456afcd0d4b1fe432531174508d3bc8cff"
+  },
+  "/en/clinical/scales/asex": {
+    "hash": "fa0cba66ba3ff3f0a98d628eb18a9da77c3dd6a713a49dc3a38ab35046b7508e"
+  },
+  "/en/clinical/emergency/agitation-violence": {
+    "hash": "a8fa613ef453111b02338d94586ecf5bb60a57590a815e021eb4cdef76ca98bc"
+  },
+  "/en/clinical/emergency/catatonia-emergency": {
+    "hash": "8a83a03e8471a21d972a2780abdb2584a902816d532eb45423bb25519d804283"
+  },
+  "/en/clinical/emergency/delirium-acute": {
+    "hash": "d87706a556cead8f30c9a0a1aa0a304918e826d164d29360028dde2d52525b0e"
+  },
+  "/en/clinical/emergency/suicide-crisis": {
+    "hash": "3c80d39099f87095db826cf3fa551b0021c7e977c7a5908e5e5b7138a8f8ac06"
+  },
+  "/en/clinical/emergency/withdrawal-syndromes": {
+    "hash": "056bc78aecbac76bfe6d742829f216b184ee5556ca750e941dc7358c00c972b1"
+  },
+  "/en/clinical/emergency/toxicities-poisoning": {
+    "hash": "43e0632197a95d8edb0fe4f3d002e33fcb4ceb8970e68d00eef7c9dad00d5c8c"
+  },
+  "/en/clinical/special-areas/clp-medicine": {
+    "hash": "648e7c8c8667519a22f79ed1e799eaf052c2776f40979d672c39ccd132b8926f"
+  },
+  "/en/clinical/special-areas/addiction-psychiatry": {
+    "hash": "07904feaf6ded13e097e22b25f3f3c6d1f3ac785794b27a7c7bbcc2cf9a122f7"
+  },
+  "/en/clinical/special-areas/child-adolescent": {
+    "hash": "4cc3a55a7235b9361ccbe72e18f17c1740782142b594ad585a39e9ad7cb93e07"
+  },
+  "/en/clinical/special-areas/geriatric-psychiatry": {
+    "hash": "718504d0e96baf95302e2764691ce7354083c7f84331edff1710ffab1b2bc6b0"
+  },
+  "/en/clinical/special-areas/perinatal-pregnancy": {
+    "hash": "605db484d94965f8b01b102d004bee22d48d9836438352fbe676103082bd92f5"
+  },
+  "/en/clinical/special-areas/sleep-disorders": {
+    "hash": "6f41efe4da26f685fcb2f3ccc856075f9320662ad18fdcc79d370907d79d1140"
+  },
+  "/en/clinical/special-areas/neuropsychiatry": {
+    "hash": "1e88c64d94b6fb85d384fc8b1966fa249057017d9d409e79a860ef21e9580f73"
+  },
+  "/en/clinical/special-areas/forensic-psychiatry": {
+    "hash": "787626179e92678a06918182b3cf3d3f595061e44e51ebff11f86692940a5450"
+  }
+}

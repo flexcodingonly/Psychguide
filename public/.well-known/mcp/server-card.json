@@ -25,9 +25,6 @@
     "resources": {
       "subscribe": false,
       "listChanged": false
-    },
-    "prompts": {
-      "listChanged": false
     }
   },
   "resources": [

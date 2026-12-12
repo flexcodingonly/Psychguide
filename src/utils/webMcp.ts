@@ -1,63 +1,73 @@
 import { getRoutePath, PRODUCTION_DOMAIN } from './seoConfig';
+import { calculateQtcMetrics, type QtcGender } from './qtcCalculator';
+import {
+  expandSearchTermsStructured,
+  filterAndRankSearchEntries as baseFilterAndRankSearchEntries,
+  isApprovedSearchIndexEntry,
+  resolveEntryCanonicalUrl as baseResolveEntryCanonicalUrl,
+  type SearchIndexRecord
+} from './searchFilter';
+import type { WebMcpModelContext } from '../types/webmcp';
 import type { AppLanguage, NavSection, UserPortalMode } from '../types';
 
-let webMcpInitialized = false;
+export { isApprovedSearchIndexEntry, type SearchIndexRecord };
 
-interface SearchIndexEntry {
-  title?: string;
-  label?: string;
-  path?: string;
-  category?: string;
-  summary?: string;
-  url?: string;
+const registeredByContext = new WeakMap<WebMcpModelContext, Set<string>>();
+
+export function resolveWebMcpContext(): WebMcpModelContext | undefined {
+  if (typeof document !== 'undefined' && document.modelContext && typeof document.modelContext.registerTool === 'function') {
+    return document.modelContext;
+  }
+  if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+    return navigator.modelContext;
+  }
+  return undefined;
 }
 
-function normalizeQuery(value: unknown): string {
-  return String(value || '')
-    .trim()
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '');
+export function expandSearchTerms(query: string, synonymMap: Record<string, string[]> = {}): string[] {
+  const { primaryTerms, synonymTerms } = expandSearchTermsStructured(query, synonymMap);
+  return [...primaryTerms, ...synonymTerms];
 }
 
-async function queryLocalSearchIndex(query: string, lang: AppLanguage) {
+export function resolveEntryCanonicalUrl(entry: SearchIndexRecord, lang: AppLanguage): { path: string; url: string } {
+  return baseResolveEntryCanonicalUrl(entry, lang, getRoutePath, PRODUCTION_DOMAIN);
+}
+
+export function filterAndRankSearchEntries(
+  raw: unknown,
+  query: string,
+  lang: AppLanguage,
+  synonymMap: Record<string, string[]> = {}
+) {
+  return baseFilterAndRankSearchEntries(raw, query, lang, synonymMap, getRoutePath);
+}
+
+export async function queryLocalSearchIndex(
+  query: string,
+  lang: AppLanguage,
+  fetcher: typeof fetch = fetch
+) {
   const indexPath = lang === 'en' ? '/search-index-en.json' : '/search-index-tr.json';
-  const res = await fetch(indexPath, { headers: { Accept: 'application/json' } });
+  const res = await fetcher(indexPath, { headers: { Accept: 'application/json' } });
   if (!res.ok) {
     return {
       query,
       lang,
+      totalMatches: 0,
       matches: [],
       note: 'Search index temporarily unavailable.'
     };
   }
   const raw = (await res.json()) as unknown;
-  const items: SearchIndexEntry[] = Array.isArray(raw)
-    ? raw
-    : Array.isArray((raw as { entries?: SearchIndexEntry[] })?.entries)
-      ? (raw as { entries: SearchIndexEntry[] }).entries
-      : Array.isArray((raw as { items?: SearchIndexEntry[] })?.items)
-        ? (raw as { items: SearchIndexEntry[] }).items
-        : [];
+  let synonymMap: Record<string, string[]> = {};
+  try {
+    const reg = await import('../i18n/seoKeywordRegistry');
+    synonymMap = reg.INTERNAL_SEARCH_SYNONYM_MAP || {};
+  } catch {
+    synonymMap = {};
+  }
 
-  const q = normalizeQuery(query);
-  const matches = items
-    .filter((entry) => {
-      const hay = normalizeQuery(
-        `${entry.title || ''} ${entry.label || ''} ${entry.category || ''} ${entry.summary || ''}`
-      );
-      return hay.includes(q);
-    })
-    .slice(0, 8)
-    .map((entry) => {
-      const relPath = entry.path || '/';
-      return {
-        title: entry.title || entry.label || relPath,
-        category: entry.category || 'reference',
-        url: entry.url || `${PRODUCTION_DOMAIN}${relPath.startsWith('/') ? relPath : `/${relPath}`}`,
-        summary: entry.summary || ''
-      };
-    });
+  const matches = filterAndRankSearchEntries(raw, query, lang, synonymMap);
 
   return {
     query,
@@ -66,25 +76,28 @@ async function queryLocalSearchIndex(query: string, lang: AppLanguage) {
     matches,
     disclaimer:
       lang === 'en'
-        ? 'Educational reference only; not a substitute for clinical evaluation.'
-        : 'Yalnızca eğitim ve başvuru amaçlıdır; bireysel tıbbi muayene yerine geçmez.'
+        ? 'Educational reference only; approved content only; not a substitute for clinical evaluation.'
+        : 'Yalnızca onaylı eğitim ve başvuru içeriği sunulur; bireysel tıbbi muayene yerine geçmez.'
   };
 }
 
-export function initWebMcpTools(): void {
-  if (webMcpInitialized || typeof navigator === 'undefined') return;
-  const modelContext = navigator.modelContext;
+export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
+  const modelContext = targetContext ?? resolveWebMcpContext();
   if (!modelContext || typeof modelContext.registerTool !== 'function') return;
 
-  webMcpInitialized = true;
+  let registeredSet = registeredByContext.get(modelContext);
+  if (!registeredSet) {
+    registeredSet = new Set<string>();
+    registeredByContext.set(modelContext, registeredSet);
+  }
 
-  try {
-    modelContext.registerTool({
+  const tools = [
+    {
       name: 'search_psychiatry_reference',
       description:
-        'Search TRPsikiyatri bilingual (Turkish/English) DSM-5-TR/ICD-11 disorders, psychotropic drug monographs, Psychiatry A-Z symptoms, and validated clinical scales.',
+        'Search TRPsikiyatri approved bilingual (Turkish/English) DSM-5-TR/ICD-11 disorders, psychotropic drug monographs, Psychiatry A-Z symptoms, and validated clinical scales.',
       inputSchema: {
-        type: 'object',
+        type: 'object' as const,
         properties: {
           query: {
             type: 'string',
@@ -98,7 +111,7 @@ export function initWebMcpTools(): void {
         },
         required: ['query']
       },
-      execute: async (input) => {
+      execute: async (input: Record<string, unknown>) => {
         const query = String(input.query || '').trim();
         const lang: AppLanguage = input.lang === 'en' ? 'en' : 'tr';
         if (!query) {
@@ -106,25 +119,27 @@ export function initWebMcpTools(): void {
         }
         return queryLocalSearchIndex(query, lang);
       }
-    });
-
-    modelContext.registerTool({
+    },
+    {
       name: 'resolve_psychiatry_route',
       description: `Resolve a TRPsikiyatri portal section or topic identifier to its canonical Turkish or English URL on ${new URL(PRODUCTION_DOMAIN).hostname}.`,
       inputSchema: {
-        type: 'object',
+        type: 'object' as const,
         properties: {
           portal: {
             type: 'string',
             enum: [
               'home',
+              'explore',
               'patient',
               'professional',
               'psychodynamic',
+              'child_psychiatry',
               'resources',
               'experimental',
               'research',
               'about',
+              'journey',
               'contact',
               'legal'
             ],
@@ -156,7 +171,7 @@ export function initWebMcpTools(): void {
         },
         required: ['portal']
       },
-      execute: async (input) => {
+      execute: async (input: Record<string, unknown>) => {
         const portal = String(input.portal || 'home') as UserPortalMode;
         const section = input.section ? (String(input.section) as NavSection) : undefined;
         const targetId = input.targetId ? String(input.targetId) : undefined;
@@ -168,14 +183,13 @@ export function initWebMcpTools(): void {
           markdownAcceptHeader: 'Accept: text/markdown'
         };
       }
-    });
-
-    modelContext.registerTool({
+    },
+    {
       name: 'calculate_qtc_interval',
       description:
         'Compute corrected QT interval (Bazett, Fridericia, Framingham, and Hodges formulas) from uncorrected QT (ms) and heart rate (bpm) for educational psychopharmacology review.',
       inputSchema: {
-        type: 'object',
+        type: 'object' as const,
         properties: {
           qtMs: {
             type: 'number',
@@ -184,37 +198,62 @@ export function initWebMcpTools(): void {
           heartRateBpm: {
             type: 'number',
             description: 'Heart rate in beats per minute (30-220).'
+          },
+          gender: {
+            type: 'string',
+            enum: ['male', 'female'],
+            description: 'Optional patient sex for reference QTc threshold interpretation (defaults to "male").'
           }
         },
         required: ['qtMs', 'heartRateBpm']
       },
-      execute: async (input) => {
+      execute: async (input: Record<string, unknown>) => {
         const qt = Number(input.qtMs);
         const hr = Number(input.heartRateBpm);
-        if (!Number.isFinite(qt) || !Number.isFinite(hr) || qt < 200 || qt > 800 || hr < 30 || hr > 220) {
+        const gender: QtcGender = input.gender === 'female' ? 'female' : 'male';
+        const result = calculateQtcMetrics(
+          Number.isFinite(qt) ? qt : null,
+          Number.isFinite(hr) ? hr : null,
+          gender,
+          null,
+          { minQtMs: 200, maxQtMs: 800, minHrBpm: 30, maxHrBpm: 220 }
+        );
+        if (!result.valid || result.rrSeconds === null) {
           return { error: 'Provide qtMs between 200 and 800 ms and heartRateBpm between 30 and 220 bpm.' };
         }
-        const rr = 60 / hr;
-        const bazett = Math.round(qt / Math.sqrt(rr));
-        const fridericia = Math.round(qt / Math.cbrt(rr));
-        const framingham = Math.round(qt + 154 * (1 - rr));
-        const hodges = Math.round(qt + 1.75 * (hr - 60));
         return {
-          qtMs: qt,
-          heartRateBpm: hr,
-          rrSeconds: Number(rr.toFixed(3)),
-          resultsMs: { bazett, fridericia, framingham, hodges },
+          qtMs: result.qtMs,
+          heartRateBpm: result.heartRateBpm,
+          gender,
+          rrSeconds: Number(result.rrSeconds.toFixed(3)),
+          resultsMs: {
+            bazett: result.bazett,
+            fridericia: result.fridericia,
+            framingham: result.framingham,
+            hodges: result.hodges
+          },
+          severityFridericia: result.severity,
           referenceThresholds: {
+            upperNormalMaleMs: 430,
+            upperNormalFemaleMs: 450,
             borderlineMaleMs: 450,
-            borderlineFemaleMs: 460,
-            highRiskMs: 500
+            borderlineFemaleMs: 470,
+            highRiskMs: result.highRiskLimit
           },
           disclaimer:
             'Educational calculation only. Clinical QT management requires 12-lead ECG review, electrolyte assessment, and physician evaluation.'
         };
       }
-    });
-  } catch {
-    // Non-WebMCP browsers or strict environments must never throw on page load
+    }
+  ];
+
+  for (const tool of tools) {
+    if (registeredSet.has(tool.name)) continue;
+    try {
+      modelContext.registerTool(tool);
+      registeredSet.add(tool.name);
+    } catch {
+      // Non-fatal: isolate registration failure per tool so healthy tools remain usable and failed tools can retry
+    }
   }
 }

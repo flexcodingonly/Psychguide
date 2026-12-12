@@ -3493,7 +3493,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/mdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/mdd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/bipolar",
@@ -3506,7 +3506,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/bipolar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/bipolar",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/schizophrenia",
@@ -3519,7 +3519,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizophrenia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizophrenia",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/gad",
@@ -3532,7 +3532,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/gad",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/gad",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/panic",
@@ -3545,7 +3545,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/panic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/panic",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/ocd",
@@ -3558,7 +3558,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ocd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ocd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/ptsd",
@@ -3571,7 +3571,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ptsd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ptsd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/adhd",
@@ -3584,7 +3584,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/adhd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/adhd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/borderline",
@@ -3597,7 +3597,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/borderline",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/borderline",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/delirium",
@@ -3610,7 +3610,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/delirium",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/delirium",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/bipolar2",
@@ -3623,7 +3623,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/bipolar2",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/bipolar2",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/schizoaffective",
@@ -3636,7 +3636,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizoaffective",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizoaffective",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/delusional",
@@ -3649,7 +3649,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/delusional",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/delusional",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/pdd",
@@ -3662,7 +3662,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pdd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/social_anxiety",
@@ -3675,7 +3675,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/social_anxiety",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/social_anxiety",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/agoraphobia",
@@ -3688,7 +3688,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/agoraphobia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/agoraphobia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/antisocial",
@@ -3701,7 +3701,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/antisocial",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/antisocial",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/anorexia",
@@ -3714,7 +3714,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/anorexia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/anorexia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/bulimia",
@@ -3727,7 +3727,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/bulimia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/bulimia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/somatic",
@@ -3740,7 +3740,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/somatic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/somatic",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/alcohol_use",
@@ -3753,7 +3753,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/alcohol_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/alcohol_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/insomnia",
@@ -3766,7 +3766,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/insomnia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/insomnia",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/cyclothymia",
@@ -3779,7 +3779,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/cyclothymia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/cyclothymia",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/pmdd",
@@ -3792,7 +3792,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pmdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pmdd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/brief_psychotic",
@@ -3805,7 +3805,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/brief_psychotic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/brief_psychotic",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/schizophreniform",
@@ -3818,7 +3818,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizophreniform",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizophreniform",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/substance_psychosis",
@@ -3831,7 +3831,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/substance_psychosis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/substance_psychosis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/specific_phobia",
@@ -3844,7 +3844,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/specific_phobia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/specific_phobia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/separation_anxiety",
@@ -3857,7 +3857,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/separation_anxiety",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/separation_anxiety",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/selective_mutism",
@@ -3870,7 +3870,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/selective_mutism",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/selective_mutism",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/trichotillomania",
@@ -3883,7 +3883,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/trichotillomania",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/trichotillomania",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/excoriation",
@@ -3896,7 +3896,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/excoriation",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/excoriation",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/hoarding",
@@ -3909,7 +3909,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hoarding",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hoarding",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/bdd",
@@ -3922,7 +3922,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/bdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/bdd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/acute_stress",
@@ -3935,7 +3935,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/acute_stress",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/acute_stress",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/complex_ptsd",
@@ -3948,7 +3948,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/complex_ptsd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/complex_ptsd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/adjustment_disorder",
@@ -3961,7 +3961,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/adjustment_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/adjustment_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/prolonged_grief",
@@ -3974,7 +3974,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/prolonged_grief",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/prolonged_grief",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/did",
@@ -3987,7 +3987,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/did",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/did",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/dissociative_amnesia",
@@ -4000,7 +4000,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dissociative_amnesia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dissociative_amnesia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/dpdr",
@@ -4013,7 +4013,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dpdr",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dpdr",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/narcissistic_pd",
@@ -4026,7 +4026,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/narcissistic_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/narcissistic_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/paranoid_pd",
@@ -4039,7 +4039,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/paranoid_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/paranoid_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/schizoid_pd",
@@ -4052,7 +4052,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizoid_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizoid_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/schizotypal_pd",
@@ -4065,7 +4065,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizotypal_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizotypal_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/histrionic_pd",
@@ -4078,7 +4078,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/histrionic_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/histrionic_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/avoidant_pd",
@@ -4091,7 +4091,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/avoidant_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/avoidant_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/dependent_pd",
@@ -4104,7 +4104,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dependent_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dependent_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/ocpd",
@@ -4117,7 +4117,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ocpd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ocpd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/binge_eating",
@@ -4130,7 +4130,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/binge_eating",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/binge_eating",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/arfid",
@@ -4143,7 +4143,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/arfid",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/arfid",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/pica",
@@ -4156,7 +4156,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pica",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pica",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/rumination_disorder",
@@ -4169,7 +4169,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/rumination_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/rumination_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/illness_anxiety",
@@ -4182,7 +4182,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/illness_anxiety",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/illness_anxiety",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/fnd_conversion",
@@ -4195,7 +4195,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/fnd_conversion",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/fnd_conversion",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/factitious",
@@ -4208,7 +4208,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/factitious",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/factitious",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/opioid_use",
@@ -4221,7 +4221,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/opioid_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/opioid_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/cannabis_use",
@@ -4234,7 +4234,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/cannabis_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/cannabis_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/stimulant_use",
@@ -4247,7 +4247,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/stimulant_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/stimulant_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/sedative_use",
@@ -4260,7 +4260,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/sedative_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/sedative_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/gambling_disorder",
@@ -4273,7 +4273,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/gambling_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/gambling_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/alzheimer_ncd",
@@ -4286,7 +4286,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/alzheimer_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/alzheimer_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/vascular_ncd",
@@ -4299,7 +4299,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/vascular_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/vascular_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/lewy_body_ncd",
@@ -4312,7 +4312,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/lewy_body_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/lewy_body_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/frontotemporal_ncd",
@@ -4325,7 +4325,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/frontotemporal_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/frontotemporal_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/mild_ncd",
@@ -4338,7 +4338,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/mild_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/mild_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/autism_spectrum",
@@ -4351,7 +4351,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/autism_spectrum",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/autism_spectrum",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/childhood_adhd",
@@ -4364,7 +4364,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/childhood_adhd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/childhood_adhd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/tourette_tic",
@@ -4377,7 +4377,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/tourette_tic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/tourette_tic",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/hypersomnolence",
@@ -4390,7 +4390,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hypersomnolence",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hypersomnolence",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/narcolepsy",
@@ -4403,7 +4403,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/narcolepsy",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/narcolepsy",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/parasomnias",
@@ -4416,7 +4416,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/parasomnias",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/parasomnias",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/restless_legs",
@@ -4429,7 +4429,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/restless_legs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/restless_legs",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/postpartum_psychosis",
@@ -4442,7 +4442,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/postpartum_psychosis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/postpartum_psychosis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/catatonia_syndrome",
@@ -4455,7 +4455,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/catatonia_syndrome",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/catatonia_syndrome",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/perinatal_depression",
@@ -4468,7 +4468,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/perinatal_depression",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/perinatal_depression",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/klinik/tanilar/rad_attachment",
@@ -4481,7 +4481,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/rad_attachment",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/rad_attachment",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/dsed_social_engagement",
@@ -4494,7 +4494,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dsed_social_engagement",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dsed_social_engagement",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/odd_oppositional",
@@ -4507,7 +4507,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/odd_oppositional",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/odd_oppositional",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/conduct_disorder",
@@ -4520,7 +4520,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/conduct_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/conduct_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/ied_explosive",
@@ -4533,7 +4533,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ied_explosive",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ied_explosive",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/dmdd_dysregulation",
@@ -4546,7 +4546,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dmdd_dysregulation",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dmdd_dysregulation",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/intellectual_disability",
@@ -4559,7 +4559,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/intellectual_disability",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/intellectual_disability",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/specific_learning",
@@ -4572,7 +4572,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/specific_learning",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/specific_learning",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/dcd_coordination",
@@ -4585,7 +4585,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dcd_coordination",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dcd_coordination",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/stereotypic_movement",
@@ -4598,7 +4598,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/stereotypic_movement",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/stereotypic_movement",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/speech_sound",
@@ -4611,7 +4611,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/speech_sound",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/speech_sound",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/language_disorder",
@@ -4624,7 +4624,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/language_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/language_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/childhood_fluency",
@@ -4637,7 +4637,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/childhood_fluency",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/childhood_fluency",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/social_communication",
@@ -4650,7 +4650,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/social_communication",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/social_communication",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/enuresis",
@@ -4663,7 +4663,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/enuresis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/enuresis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/encopresis",
@@ -4676,7 +4676,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/encopresis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/encopresis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/pyromania",
@@ -4689,7 +4689,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pyromania",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pyromania",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/kleptomania",
@@ -4702,7 +4702,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/kleptomania",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/kleptomania",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/gaming_disorder",
@@ -4715,7 +4715,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/gaming_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/gaming_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/tobacco_use",
@@ -4728,7 +4728,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/tobacco_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/tobacco_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/inhalant_use",
@@ -4741,7 +4741,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/inhalant_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/inhalant_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/hallucinogen_use",
@@ -4754,7 +4754,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hallucinogen_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hallucinogen_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/hppd_perception",
@@ -4767,7 +4767,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hppd_perception",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hppd_perception",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/ketamine_pcp_use",
@@ -4780,7 +4780,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ketamine_pcp_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ketamine_pcp_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/caffeine_disorders",
@@ -4793,7 +4793,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/caffeine_disorders",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/caffeine_disorders",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/obstructive_sleep_apnea",
@@ -4806,7 +4806,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/obstructive_sleep_apnea",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/obstructive_sleep_apnea",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/central_sleep_apnea",
@@ -4819,7 +4819,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/central_sleep_apnea",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/central_sleep_apnea",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/circadian_rhythm_sleep",
@@ -4832,7 +4832,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/circadian_rhythm_sleep",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/circadian_rhythm_sleep",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/nightmare_disorder",
@@ -4845,7 +4845,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/nightmare_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/nightmare_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/rem_sleep_behavior",
@@ -4858,7 +4858,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/rem_sleep_behavior",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/rem_sleep_behavior",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/nrem_arousal_parasomnia",
@@ -4871,7 +4871,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/nrem_arousal_parasomnia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/nrem_arousal_parasomnia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/parkinson_ncd",
@@ -4884,7 +4884,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/parkinson_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/parkinson_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/huntington_ncd",
@@ -4897,7 +4897,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/huntington_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/huntington_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/prion_ncd",
@@ -4910,7 +4910,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/prion_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/prion_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/tbi_ncd",
@@ -4923,7 +4923,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/tbi_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/tbi_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/hiv_ncd",
@@ -4936,7 +4936,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hiv_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hiv_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/anti_nmdar_encephalitis",
@@ -4949,7 +4949,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/anti_nmdar_encephalitis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/anti_nmdar_encephalitis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/epilepsy_neuropsych",
@@ -4962,7 +4962,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/epilepsy_neuropsych",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/epilepsy_neuropsych",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/pans_pandas_note",
@@ -4975,7 +4975,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pans_pandas_note",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pans_pandas_note",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/sexual_dysfunctions_overview",
@@ -4988,7 +4988,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/sexual_dysfunctions_overview",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/sexual_dysfunctions_overview",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tanilar/paraphilic_disorders_overview",
@@ -5001,7 +5001,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/paraphilic_disorders_overview",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/paraphilic_disorders_overview",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/gender_incongruence",
@@ -5014,7 +5014,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/gender_incongruence",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/gender_incongruence",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/klinik/tanilar/peripartum_anxiety_ocd",
@@ -5027,7 +5027,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/peripartum_anxiety_ocd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/peripartum_anxiety_ocd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/klinik/tanilar/hyperprolactinemia_iatrogenic",
@@ -5040,7 +5040,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hyperprolactinemia_iatrogenic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hyperprolactinemia_iatrogenic",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/klinik/tedaviler/sertraline",
@@ -10617,7 +10617,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/mdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/mdd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/bipolar",
@@ -10630,7 +10630,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/bipolar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/bipolar",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/schizophrenia",
@@ -10643,7 +10643,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizophrenia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizophrenia",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/gad",
@@ -10656,7 +10656,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/gad",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/gad",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/panic",
@@ -10669,7 +10669,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/panic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/panic",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/ocd",
@@ -10682,7 +10682,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ocd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ocd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/ptsd",
@@ -10695,7 +10695,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ptsd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ptsd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/adhd",
@@ -10708,7 +10708,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/adhd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/adhd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/borderline",
@@ -10721,7 +10721,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/borderline",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/borderline",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/delirium",
@@ -10734,7 +10734,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/delirium",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/delirium",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/bipolar2",
@@ -10747,7 +10747,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/bipolar2",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/bipolar2",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/schizoaffective",
@@ -10760,7 +10760,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizoaffective",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizoaffective",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/delusional",
@@ -10773,7 +10773,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/delusional",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/delusional",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/pdd",
@@ -10786,7 +10786,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pdd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/social_anxiety",
@@ -10799,7 +10799,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/social_anxiety",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/social_anxiety",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/agoraphobia",
@@ -10812,7 +10812,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/agoraphobia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/agoraphobia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/antisocial",
@@ -10825,7 +10825,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/antisocial",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/antisocial",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/anorexia",
@@ -10838,7 +10838,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/anorexia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/anorexia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/bulimia",
@@ -10851,7 +10851,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/bulimia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/bulimia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/somatic",
@@ -10864,7 +10864,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/somatic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/somatic",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/alcohol_use",
@@ -10877,7 +10877,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/alcohol_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/alcohol_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/insomnia",
@@ -10890,7 +10890,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/insomnia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/insomnia",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/cyclothymia",
@@ -10903,7 +10903,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/cyclothymia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/cyclothymia",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/pmdd",
@@ -10916,7 +10916,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pmdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pmdd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/brief_psychotic",
@@ -10929,7 +10929,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/brief_psychotic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/brief_psychotic",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/schizophreniform",
@@ -10942,7 +10942,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizophreniform",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizophreniform",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/substance_psychosis",
@@ -10955,7 +10955,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/substance_psychosis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/substance_psychosis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/specific_phobia",
@@ -10968,7 +10968,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/specific_phobia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/specific_phobia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/separation_anxiety",
@@ -10981,7 +10981,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/separation_anxiety",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/separation_anxiety",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/selective_mutism",
@@ -10994,7 +10994,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/selective_mutism",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/selective_mutism",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/trichotillomania",
@@ -11007,7 +11007,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/trichotillomania",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/trichotillomania",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/excoriation",
@@ -11020,7 +11020,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/excoriation",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/excoriation",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/hoarding",
@@ -11033,7 +11033,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hoarding",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hoarding",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/bdd",
@@ -11046,7 +11046,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/bdd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/bdd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/acute_stress",
@@ -11059,7 +11059,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/acute_stress",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/acute_stress",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/complex_ptsd",
@@ -11072,7 +11072,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/complex_ptsd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/complex_ptsd",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/adjustment_disorder",
@@ -11085,7 +11085,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/adjustment_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/adjustment_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/prolonged_grief",
@@ -11098,7 +11098,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/prolonged_grief",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/prolonged_grief",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/did",
@@ -11111,7 +11111,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/did",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/did",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/dissociative_amnesia",
@@ -11124,7 +11124,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dissociative_amnesia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dissociative_amnesia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/dpdr",
@@ -11137,7 +11137,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dpdr",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dpdr",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/narcissistic_pd",
@@ -11150,7 +11150,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/narcissistic_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/narcissistic_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/paranoid_pd",
@@ -11163,7 +11163,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/paranoid_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/paranoid_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/schizoid_pd",
@@ -11176,7 +11176,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizoid_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizoid_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/schizotypal_pd",
@@ -11189,7 +11189,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/schizotypal_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/schizotypal_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/histrionic_pd",
@@ -11202,7 +11202,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/histrionic_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/histrionic_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/avoidant_pd",
@@ -11215,7 +11215,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/avoidant_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/avoidant_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/dependent_pd",
@@ -11228,7 +11228,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dependent_pd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dependent_pd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/ocpd",
@@ -11241,7 +11241,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ocpd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ocpd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/binge_eating",
@@ -11254,7 +11254,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/binge_eating",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/binge_eating",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/arfid",
@@ -11267,7 +11267,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/arfid",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/arfid",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/pica",
@@ -11280,7 +11280,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pica",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pica",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/rumination_disorder",
@@ -11293,7 +11293,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/rumination_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/rumination_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/illness_anxiety",
@@ -11306,7 +11306,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/illness_anxiety",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/illness_anxiety",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/fnd_conversion",
@@ -11319,7 +11319,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/fnd_conversion",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/fnd_conversion",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/factitious",
@@ -11332,7 +11332,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/factitious",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/factitious",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/opioid_use",
@@ -11345,7 +11345,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/opioid_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/opioid_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/cannabis_use",
@@ -11358,7 +11358,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/cannabis_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/cannabis_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/stimulant_use",
@@ -11371,7 +11371,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/stimulant_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/stimulant_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/sedative_use",
@@ -11384,7 +11384,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/sedative_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/sedative_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/gambling_disorder",
@@ -11397,7 +11397,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/gambling_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/gambling_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/alzheimer_ncd",
@@ -11410,7 +11410,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/alzheimer_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/alzheimer_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/vascular_ncd",
@@ -11423,7 +11423,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/vascular_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/vascular_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/lewy_body_ncd",
@@ -11436,7 +11436,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/lewy_body_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/lewy_body_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/frontotemporal_ncd",
@@ -11449,7 +11449,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/frontotemporal_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/frontotemporal_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/mild_ncd",
@@ -11462,7 +11462,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/mild_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/mild_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/autism_spectrum",
@@ -11475,7 +11475,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/autism_spectrum",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/autism_spectrum",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/childhood_adhd",
@@ -11488,7 +11488,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/childhood_adhd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/childhood_adhd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/tourette_tic",
@@ -11501,7 +11501,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/tourette_tic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/tourette_tic",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/hypersomnolence",
@@ -11514,7 +11514,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hypersomnolence",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hypersomnolence",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/narcolepsy",
@@ -11527,7 +11527,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/narcolepsy",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/narcolepsy",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/parasomnias",
@@ -11540,7 +11540,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/parasomnias",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/parasomnias",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/restless_legs",
@@ -11553,7 +11553,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/restless_legs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/restless_legs",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/postpartum_psychosis",
@@ -11566,7 +11566,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/postpartum_psychosis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/postpartum_psychosis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/catatonia_syndrome",
@@ -11579,7 +11579,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/catatonia_syndrome",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/catatonia_syndrome",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/perinatal_depression",
@@ -11592,7 +11592,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/perinatal_depression",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/perinatal_depression",
       "priority": "0.85",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/clinical/disorders/rad_attachment",
@@ -11605,7 +11605,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/rad_attachment",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/rad_attachment",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/dsed_social_engagement",
@@ -11618,7 +11618,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dsed_social_engagement",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dsed_social_engagement",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/odd_oppositional",
@@ -11631,7 +11631,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/odd_oppositional",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/odd_oppositional",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/conduct_disorder",
@@ -11644,7 +11644,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/conduct_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/conduct_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/ied_explosive",
@@ -11657,7 +11657,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ied_explosive",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ied_explosive",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/dmdd_dysregulation",
@@ -11670,7 +11670,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dmdd_dysregulation",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dmdd_dysregulation",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/intellectual_disability",
@@ -11683,7 +11683,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/intellectual_disability",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/intellectual_disability",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/specific_learning",
@@ -11696,7 +11696,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/specific_learning",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/specific_learning",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/dcd_coordination",
@@ -11709,7 +11709,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/dcd_coordination",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/dcd_coordination",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/stereotypic_movement",
@@ -11722,7 +11722,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/stereotypic_movement",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/stereotypic_movement",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/speech_sound",
@@ -11735,7 +11735,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/speech_sound",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/speech_sound",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/language_disorder",
@@ -11748,7 +11748,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/language_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/language_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/childhood_fluency",
@@ -11761,7 +11761,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/childhood_fluency",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/childhood_fluency",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/social_communication",
@@ -11774,7 +11774,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/social_communication",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/social_communication",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/enuresis",
@@ -11787,7 +11787,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/enuresis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/enuresis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/encopresis",
@@ -11800,7 +11800,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/encopresis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/encopresis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/pyromania",
@@ -11813,7 +11813,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pyromania",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pyromania",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/kleptomania",
@@ -11826,7 +11826,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/kleptomania",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/kleptomania",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/gaming_disorder",
@@ -11839,7 +11839,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/gaming_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/gaming_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/tobacco_use",
@@ -11852,7 +11852,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/tobacco_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/tobacco_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/inhalant_use",
@@ -11865,7 +11865,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/inhalant_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/inhalant_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/hallucinogen_use",
@@ -11878,7 +11878,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hallucinogen_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hallucinogen_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/hppd_perception",
@@ -11891,7 +11891,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hppd_perception",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hppd_perception",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/ketamine_pcp_use",
@@ -11904,7 +11904,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/ketamine_pcp_use",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/ketamine_pcp_use",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/caffeine_disorders",
@@ -11917,7 +11917,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/caffeine_disorders",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/caffeine_disorders",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/obstructive_sleep_apnea",
@@ -11930,7 +11930,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/obstructive_sleep_apnea",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/obstructive_sleep_apnea",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/central_sleep_apnea",
@@ -11943,7 +11943,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/central_sleep_apnea",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/central_sleep_apnea",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/circadian_rhythm_sleep",
@@ -11956,7 +11956,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/circadian_rhythm_sleep",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/circadian_rhythm_sleep",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/nightmare_disorder",
@@ -11969,7 +11969,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/nightmare_disorder",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/nightmare_disorder",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/rem_sleep_behavior",
@@ -11982,7 +11982,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/rem_sleep_behavior",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/rem_sleep_behavior",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/nrem_arousal_parasomnia",
@@ -11995,7 +11995,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/nrem_arousal_parasomnia",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/nrem_arousal_parasomnia",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/parkinson_ncd",
@@ -12008,7 +12008,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/parkinson_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/parkinson_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/huntington_ncd",
@@ -12021,7 +12021,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/huntington_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/huntington_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/prion_ncd",
@@ -12034,7 +12034,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/prion_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/prion_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/tbi_ncd",
@@ -12047,7 +12047,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/tbi_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/tbi_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/hiv_ncd",
@@ -12060,7 +12060,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hiv_ncd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hiv_ncd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/anti_nmdar_encephalitis",
@@ -12073,7 +12073,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/anti_nmdar_encephalitis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/anti_nmdar_encephalitis",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/epilepsy_neuropsych",
@@ -12086,7 +12086,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/epilepsy_neuropsych",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/epilepsy_neuropsych",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/pans_pandas_note",
@@ -12099,7 +12099,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/pans_pandas_note",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/pans_pandas_note",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/sexual_dysfunctions_overview",
@@ -12112,7 +12112,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/sexual_dysfunctions_overview",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/sexual_dysfunctions_overview",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/disorders/paraphilic_disorders_overview",
@@ -12125,7 +12125,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/paraphilic_disorders_overview",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/paraphilic_disorders_overview",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/gender_incongruence",
@@ -12138,7 +12138,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/gender_incongruence",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/gender_incongruence",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/clinical/disorders/peripartum_anxiety_ocd",
@@ -12151,7 +12151,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/peripartum_anxiety_ocd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/peripartum_anxiety_ocd",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 7
     },
     {
       "path": "/en/clinical/disorders/hyperprolactinemia_iatrogenic",
@@ -12164,7 +12164,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/hyperprolactinemia_iatrogenic",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/hyperprolactinemia_iatrogenic",
       "priority": "0.85",
-      "relatedLinksCount": 3
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/clinical/medications/sertraline",

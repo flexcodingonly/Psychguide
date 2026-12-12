@@ -68,6 +68,10 @@ import {
 import { findAnyAZEntryBySlug, getLocalizedSymptom, getSymptomEnSlug } from '../src/i18n/enSymptomsData';
 import { buildUniversalSemanticSeo } from './semanticSeoEngine';
 import {
+  reconcileSeoLastmodManifest,
+  type SeoLastmodManifest
+} from './seoLastmodHelper';
+import {
   ACTIVE_PATIENT_CONDITION_PAIRS,
   PSYCHODYNAMIC_TITLES,
   RouteState,
@@ -201,17 +205,17 @@ const routeSpecs: RoutePairSpec[] = [
     includeImageInSitemap: true,
     h1Tr: 'TRPsikiyatri — Psikiyatriye dair güvenilir, güncel ve bilimsel bilgiler',
     h1En: 'TRPsikiyatri — Physician-Led Psychiatry & Psychopharmacology Reference',
-    leadTr: `TRPsikiyatri (${PRIMARY_HOST}), Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel ve eğitici psikiyatri platformudur. ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, ${TOTAL_ENCYCLOPEDIA_COUNT} Psikiyatri A–Z kavramı (${COMMON_SYMPTOMS_DATA.length} yayınlanmış + ${EXPANDED_AZ_ENTRIES.length} genişletilmiş kavram) ve klinik araçlar sunar.`,
-    leadEn: `TRPsikiyatri (${PRIMARY_HOST}) is an independent, physician-led bilingual scientific psychiatry and psychopharmacology platform curated by Dr. Mehmet Doğuş Sönmez and TRPsych Labs, featuring ${DISORDERS_DATA.length} diagnostic guides, ${MEDICATIONS_DATA.length} medication monographs, ${TOTAL_ENCYCLOPEDIA_COUNT} Psychiatry A–Z concepts (${COMMON_SYMPTOMS_DATA.length} reviewed + ${EXPANDED_AZ_ENTRIES.length} expanded draft entries), and validated clinical tools.`,
+    leadTr: `TRPsikiyatri (${PRIMARY_HOST}), Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel ve eğitici psikiyatri platformudur. ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, ${TOTAL_ENCYCLOPEDIA_COUNT} Psikiyatri A–Z kavramı (${COMMON_SYMPTOMS_DATA.length} çekirdek kavram + ${EXPANDED_AZ_ENTRIES.length} genişletilmiş referans kavramı) ve klinik araçlar sunar.`,
+    leadEn: `TRPsikiyatri (${PRIMARY_HOST}) is an independent, physician-led bilingual scientific psychiatry and psychopharmacology platform curated by Dr. Mehmet Doğuş Sönmez and TRPsych Labs, featuring ${DISORDERS_DATA.length} diagnostic guides, ${MEDICATIONS_DATA.length} medication monographs, ${TOTAL_ENCYCLOPEDIA_COUNT} Psychiatry A–Z concepts (${COMMON_SYMPTOMS_DATA.length} core concepts + ${EXPANDED_AZ_ENTRIES.length} expanded reference entries), and validated clinical tools.`,
     bulletsTr: [
       'Herkes İçin Psikiyatri: Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve psikoterapi rehberleri',
-      `Psikiyatri A–Z Ansiklopedisi: ${TOTAL_ENCYCLOPEDIA_COUNT} belirti, sendrom ve klinik kavram (${COMMON_SYMPTOMS_DATA.length} yayınlanmış + ${EXPANDED_AZ_ENTRIES.length} taslak)`,
+      `Psikiyatri A–Z Ansiklopedisi: ${TOTAL_ENCYCLOPEDIA_COUNT} belirti, sendrom ve klinik kavram (${COMMON_SYMPTOMS_DATA.length} çekirdek kavram + ${EXPANDED_AZ_ENTRIES.length} genişletilmiş referans)`,
       `Klinik Portal: ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları`,
       `${activeScales.length} valide edilmiş interaktif klinik ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX)`
     ],
     bulletsEn: [
       'Psychiatry for Everyone: Plain-language medical guides on depression, anxiety, panic, bipolar, OCD, ADHD, PTSD, and therapies',
-      `Psychiatry A–Z Encyclopedia: ${TOTAL_ENCYCLOPEDIA_COUNT} clinical symptoms, phenomena, and syndromes (${COMMON_SYMPTOMS_DATA.length} published + ${EXPANDED_AZ_ENTRIES.length} expanded entries)`,
+      `Psychiatry A–Z Encyclopedia: ${TOTAL_ENCYCLOPEDIA_COUNT} clinical symptoms, phenomena, and syndromes (${COMMON_SYMPTOMS_DATA.length} core concepts + ${EXPANDED_AZ_ENTRIES.length} expanded reference entries)`,
       `Clinical Portal: ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, and QTc/CrCl/CYP450 calculators`,
       `${activeScales.length} validated interactive psychiatric rating scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX)`
     ],
@@ -614,12 +618,12 @@ const routeSpecs: RoutePairSpec[] = [
     leadTr: `Psikiyatri nedir, psikiyatrist-psikolog farkı, mani, psikoz, halüsinasyon, hezeyan, anhedoni, dissosiyasyon, katatoni dahil ${COMMON_SYMPTOMS_DATA.length} hekim onaylı ve ${EXPANDED_AZ_ENTRIES.length} genişletilmiş kavram (${TOTAL_ENCYCLOPEDIA_COUNT} toplam), ${CLINICAL_COMPARISONS_DATA.length} ayırıcı karşılaştırma ve ${NEUROSCIENCE_CONCEPTS_DATA.length} nörobilim kavramı.`,
     leadEn: `Searchable A–Z reference featuring ${COMMON_SYMPTOMS_DATA.length} physician-reviewed entries and ${EXPANDED_AZ_ENTRIES.length} expanded reference entries (${TOTAL_ENCYCLOPEDIA_COUNT} total), ${CLINICAL_COMPARISONS_DATA.length} differential comparisons, and ${NEUROSCIENCE_CONCEPTS_DATA.length} neuroscience education concepts.`,
     bulletsTr: [
-      `14 klinik kategori · ${COMMON_SYMPTOMS_DATA.length} indekslenebilir temel kavram + ${EXPANDED_AZ_ENTRIES.length} genişletilmiş taslak girişi`,
+      `14 klinik kategori · ${COMMON_SYMPTOMS_DATA.length} çekirdek kavram + ${EXPANDED_AZ_ENTRIES.length} genişletilmiş referans maddesi`,
       `${CLINICAL_COMPARISONS_DATA.length} yapılandırılmış ayırıcı tanı & kavram karşılaştırması`,
       `${NEUROSCIENCE_CONCEPTS_DATA.length} beyin devresi, nörotransmitter, plastisite ve biyobelirteç eğitimi`
     ],
     bulletsEn: [
-      `14 clinical categories · ${COMMON_SYMPTOMS_DATA.length} published core concepts + ${EXPANDED_AZ_ENTRIES.length} expanded draft entries`,
+      `14 clinical categories · ${COMMON_SYMPTOMS_DATA.length} published core concepts + ${EXPANDED_AZ_ENTRIES.length} expanded reference entries`,
       `${CLINICAL_COMPARISONS_DATA.length} structured clinical & psychological comparisons`,
       `${NEUROSCIENCE_CONCEPTS_DATA.length} brain-circuit, neurotransmitter, plasticity, and biomarker literacy topics`
     ],
@@ -627,7 +631,7 @@ const routeSpecs: RoutePairSpec[] = [
     relatedEn: CORE_PILLAR_LINKS_EN,
     semanticTr: {
       summaryMeta: [
-        { label: 'Psikiyatri A–Z Toplamı', value: `${TOTAL_ENCYCLOPEDIA_COUNT} Kavram (${COMMON_SYMPTOMS_DATA.length} Yayınlanmış + ${EXPANDED_AZ_ENTRIES.length} Taslak)` },
+        { label: 'Psikiyatri A–Z Toplamı', value: `${TOTAL_ENCYCLOPEDIA_COUNT} Kavram (${COMMON_SYMPTOMS_DATA.length} Çekirdek + ${EXPANDED_AZ_ENTRIES.length} Genişletilmiş Referans)` },
         { label: 'Karşılaştırma & Nörobilim', value: `${CLINICAL_COMPARISONS_DATA.length} Karşılaştırma · ${NEUROSCIENCE_CONCEPTS_DATA.length} Nörobilim Kavramı` }
       ],
       tables: [
@@ -645,7 +649,7 @@ const routeSpecs: RoutePairSpec[] = [
     },
     semanticEn: {
       summaryMeta: [
-        { label: 'Psychiatry A–Z Catalog', value: `${TOTAL_ENCYCLOPEDIA_COUNT} Concepts (${COMMON_SYMPTOMS_DATA.length} Published + ${EXPANDED_AZ_ENTRIES.length} Expanded Drafts)` },
+        { label: 'Psychiatry A–Z Catalog', value: `${TOTAL_ENCYCLOPEDIA_COUNT} Concepts (${COMMON_SYMPTOMS_DATA.length} Published + ${EXPANDED_AZ_ENTRIES.length} Expanded Reference)` },
         { label: 'Comparisons & Neuroscience', value: `${CLINICAL_COMPARISONS_DATA.length} Comparisons · ${NEUROSCIENCE_CONCEPTS_DATA.length} Neuroscience Concepts` }
       ],
       tables: [
@@ -1691,6 +1695,55 @@ for (const d of DISORDERS_DATA) {
   const matchingGuide = PATIENT_GUIDE_REGISTRY.find(
     (g) => g.isIndexable && (g.aliases.includes(d.id.toLowerCase()) || g.key === d.id.toLowerCase())
   );
+
+  const clinicalSignalBlob = [
+    d.name,
+    d.id,
+    d.category,
+    d.summary,
+    ...(d.firstLineTreatments || []).map(t => `${t.category} ${t.recommendation}`),
+    ...(d.clinicalPearls || []),
+    locEn.name,
+    locEn.summary,
+    ...(locEn.firstLineTreatments || []).map(t => `${t.category} ${t.recommendation}`)
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const matchedMeds = MEDICATIONS_DATA.filter((m) => {
+    if (m.isDraft) return false;
+    const enGeneric = (ENGLISH_GENERIC_MED_NAMES[m.id] || '').toLowerCase();
+    const trGeneric = m.genericName.toLowerCase();
+    const candidates = [trGeneric, enGeneric].filter(Boolean);
+    return candidates.some((cand) => new RegExp(`(^|[^a-zçğıöşü])${escapeRegex(cand)}([^a-zçğıöşü]|$)`, 'i').test(clinicalSignalBlob));
+  }).slice(0, 3);
+
+  const scaleMatchId =
+    /postpartum|peripartum|lohusa|edinburgh/.test(clinicalSignalBlob)
+      ? 'edsdo'
+      : /depres|mdd|distimi|dysthym|persistent_depressive/.test(clinicalSignalBlob)
+        ? 'phq9'
+        : /anksiyet|kaygi|anxiety|panik|panic|agorafobi|sosyal|fobi|phobia|yaygin/.test(clinicalSignalBlob)
+          ? 'gad7'
+          : /dehb|adhd|dikkat eksik/.test(clinicalSignalBlob)
+            ? 'asrs'
+            : /tütün|tutun|nikotin|nicotine|tobacco|sigara/.test(clinicalSignalBlob)
+              ? 'fnbt'
+              : /cinsel|sexual|erektil|orgazm|libido/.test(clinicalSignalBlob)
+                ? 'asex'
+                : 'cgi';
+  const matchedScale = activeScales.find((s) => s.id === scaleMatchId);
+
+  const dedupeLinks = (items: PrerenderLink[]): PrerenderLink[] => {
+    const seen = new Set<string>();
+    return items.filter((item) => {
+      if (seen.has(item.href)) return false;
+      seen.add(item.href);
+      return true;
+    });
+  };
+
   routeSpecs.push({
     routeBase: { portal: 'professional', section: 'disorders', targetId: d.id },
     cluster: 'clinical_disorder',
@@ -1711,15 +1764,23 @@ for (const d of DISORDERS_DATA) {
       `DSM-5-TR Code: ${locEn.dsmCode}${locEn.icd11Code ? ` · ICD-11: ${locEn.icd11Code}` : ''}`,
       'Includes differential diagnosis, red flags, and evidence-based first-line treatment guidance'
     ],
-    relatedTr: [
+    relatedTr: dedupeLinks([
       ...(matchingGuide
         ? [{ label: `${matchingGuide.trName} (Hasta ve Aile Rehberi)`, href: `/bireysel/hastalik/${matchingGuide.trSlug}` }]
         : []),
+      ...matchedMeds.map((m) => ({
+        label: `${m.genericName} (${m.drugClass})`,
+        href: `/klinik/tedaviler/${m.id}`
+      })),
+      ...(matchedScale
+        ? [{ label: `${matchedScale.code} — ${matchedScale.name}`, href: `/klinik/olcekler/${matchedScale.id}` }]
+        : []),
+      { label: 'Psikoterapi Yaklaşımları', href: '/bireysel/terapiler' },
+      { label: 'Klinik Hesaplayıcılar & Etkileşimler', href: '/klinik/tablolar' },
       { label: `Tüm Psikiyatrik Tanılar (${DISORDERS_DATA.length})`, href: '/klinik/tanilar' },
-      { label: 'Psikotrop İlaç Monografları', href: '/klinik/tedaviler' },
       { label: 'Klinik Kılavuzlar', href: '/klinik/kilavuzlar' }
-    ],
-    relatedEn: [
+    ]),
+    relatedEn: dedupeLinks([
       ...(matchingGuide
         ? [
             {
@@ -1728,10 +1789,23 @@ for (const d of DISORDERS_DATA) {
             }
           ]
         : []),
+      ...matchedMeds.map((m) => ({
+        label: `${ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName} (${ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass})`,
+        href: `/en/clinical/medications/${m.id}`
+      })),
+      ...(matchedScale
+        ? [
+            {
+              label: `${ENGLISH_SCALE_CODES[matchedScale.id] || matchedScale.code} — ${ENGLISH_SCALE_TITLES[matchedScale.id] || matchedScale.name}`,
+              href: `/en/clinical/scales/${matchedScale.id}`
+            }
+          ]
+        : []),
+      { label: 'Psychotherapy Approaches', href: '/en/everyone/therapies' },
+      { label: 'Clinical Calculators & Interactions', href: '/en/clinical/calculators' },
       { label: `All Psychiatric Disorders (${DISORDERS_DATA.length})`, href: '/en/clinical/disorders' },
-      { label: 'Psychotropic Drug Monographs', href: '/en/clinical/medications' },
       { label: 'Clinical Guidelines', href: '/en/clinical/guidelines' }
-    ],
+    ]),
     semanticTr,
     semanticEn
   });
@@ -2031,6 +2105,58 @@ for (const spec of routeSpecs) {
     }
   }
 }
+
+// Reconcile verified content-hash lastmod ledger (single source of truth across XML sitemaps, seo-routes.json, JSON-LD & Markdown)
+const lastmodManifestPath = path.resolve(ROOT_DIR, 'src/data/seoLastmodManifest.json');
+const baselineSnapshotPath = '/tmp/seo-baseline-hashes.json';
+const existingLastmodManifest: SeoLastmodManifest = fs.existsSync(lastmodManifestPath)
+  ? JSON.parse(fs.readFileSync(lastmodManifestPath, 'utf-8'))
+  : {};
+const baselineHashes =
+  !fs.existsSync(lastmodManifestPath) && fs.existsSync(baselineSnapshotPath)
+    ? JSON.parse(fs.readFileSync(baselineSnapshotPath, 'utf-8'))
+    : undefined;
+
+const { manifest: nextLastmodManifest, stats: lastmodStats } = reconcileSeoLastmodManifest({
+  currentRoutes: [...trIndexableList, ...enIndexableList],
+  existingManifest: existingLastmodManifest,
+  baselineHashes,
+  todayIso: TODAY
+});
+
+for (const entry of [...trIndexableList, ...enIndexableList]) {
+  const verifiedDate = nextLastmodManifest[entry.path]?.lastmod;
+  if (verifiedDate) {
+    entry.dateModified = verifiedDate;
+  } else {
+    delete entry.dateModified;
+  }
+  const graph = entry.jsonLd?.['@graph'];
+  if (Array.isArray(graph)) {
+    for (const rawNode of graph) {
+      if (!rawNode || typeof rawNode !== 'object') continue;
+      const node = rawNode as Record<string, unknown>;
+      const typeVal = node['@type'];
+      const isWebPageNode =
+        typeVal === 'WebPage' ||
+        typeVal === 'MedicalWebPage' ||
+        typeVal === 'Article' ||
+        (typeof node['@id'] === 'string' && node['@id'].endsWith('#webpage'));
+      if (isWebPageNode) {
+        if (verifiedDate) {
+          node.dateModified = verifiedDate;
+        } else {
+          delete node.dateModified;
+        }
+      }
+    }
+  }
+}
+
+fs.writeFileSync(lastmodManifestPath, `${JSON.stringify(nextLastmodManifest, null, 2)}\n`, 'utf-8');
+console.log(
+  `[SEO Lastmod] Reconciled manifest: preservedDated=${lastmodStats.preservedDated}, updatedToday=${lastmodStats.updatedToday}, omittedUndated=${lastmodStats.omittedUndated}, scrubbedInvalid=${lastmodStats.scrubbedInvalid}`
+);
 
 // Materialize remaining noIndex routes (disabled reference-only scales + draft patient guides) so server returns 200 + noindex, follow
 

@@ -551,9 +551,76 @@ test('dual-domain config, set-domain.ts exact env/robots/HTML idempotency, and h
   const secRoundTrip = updateSecurityTxtDomain(updateSecurityTxtDomain(secBase, 'https://psikiyatri.io'), 'https://trpsikiyatri.com');
   assert.equal(secRoundTrip, secBase);
 
-  // Sitemap honest lastmod & single canonical inventory check
+  // Sitemap content-hash verified lastmod & single canonical inventory check
   const sitemapXml = fs.readFileSync(path.resolve(ROOT, 'public/sitemap.xml'), 'utf-8');
   const todayIso = new Date().toISOString().split('T')[0];
-  assert.equal(sitemapXml.includes(`<lastmod>${todayIso}</lastmod>`), false, 'sitemap.xml must not stamp arbitrary build date onto URLs');
+  const manifestPath = path.resolve(ROOT, 'src/data/seoLastmodManifest.json');
+  assert.equal(fs.existsSync(manifestPath), true, 'src/data/seoLastmodManifest.json must exist');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) as Record<string, { hash: string; lastmod?: string }>;
+  const locCount = (sitemapXml.match(/<loc>/g) || []).length;
+  const todayMatches = (sitemapXml.match(new RegExp(`<lastmod>${todayIso}</lastmod>`, 'g')) || []).length;
+  assert.ok(locCount > 0);
+  assert.ok(todayMatches < locCount, `sitemap.xml must never bulk-stamp all ${locCount} URLs with ${todayIso}`);
+  for (const entry of Object.values(manifest)) {
+    if (entry.lastmod !== undefined) {
+      assert.ok(entry.lastmod >= '2020-01-01' && entry.lastmod <= todayIso, `Invalid or future lastmod in manifest: ${entry.lastmod}`);
+    }
+  }
   assert.equal(fs.existsSync(path.resolve(ROOT, 'public/sitemap-trpsikiyatri.xml')), false, 'competing sitemap-trpsikiyatri.xml must not exist');
+});
+
+test('reconcileSeoLastmodManifest preserves unchanged dates, updates modified routes, omits untracked baselines, and rejects future dates', async () => {
+  const { reconcileSeoLastmodManifest, computeRouteContentHash, isValidPastOrPresentIsoDate } = await import(
+    '../scripts/seoLastmodHelper'
+  );
+  assert.equal(isValidPastOrPresentIsoDate('2099-01-01', '2026-12-12'), false);
+  assert.equal(isValidPastOrPresentIsoDate('2026-02-30', '2026-12-12'), false);
+  assert.equal(isValidPastOrPresentIsoDate('2026-12-10', '2026-12-12'), true);
+
+  const unchangedRoute = {
+    path: '/unchanged',
+    title: 'A',
+    description: 'B',
+    h1: 'C',
+    lead: 'D',
+    bullets: ['E'],
+    relatedLinks: [],
+    noIndex: false,
+    canonicalUrl: 'https://trpsikiyatri.com/unchanged'
+  };
+  const modifiedRoute = {
+    ...unchangedRoute,
+    path: '/modified',
+    lead: 'Updated lead',
+    canonicalUrl: 'https://trpsikiyatri.com/modified'
+  };
+  const futureDateRoute = {
+    ...unchangedRoute,
+    path: '/future-scrub',
+    canonicalUrl: 'https://trpsikiyatri.com/future-scrub'
+  };
+  const baselineUndatedRoute = {
+    ...unchangedRoute,
+    path: '/baseline-undated',
+    canonicalUrl: 'https://trpsikiyatri.com/baseline-undated'
+  };
+
+  const result = reconcileSeoLastmodManifest({
+    currentRoutes: [unchangedRoute, modifiedRoute, futureDateRoute, baselineUndatedRoute],
+    existingManifest: {
+      '/unchanged': { hash: computeRouteContentHash(unchangedRoute), lastmod: '2026-11-15' },
+      '/modified': { hash: 'old-hash', lastmod: '2026-10-01' },
+      '/future-scrub': { hash: computeRouteContentHash(futureDateRoute), lastmod: '2099-05-01' }
+    },
+    baselineHashes: {
+      '/baseline-undated': { hash: computeRouteContentHash(baselineUndatedRoute), dateModified: null }
+    },
+    todayIso: '2026-12-12'
+  });
+
+  assert.equal(result.manifest['/unchanged']?.lastmod, '2026-11-15');
+  assert.equal(result.manifest['/modified']?.lastmod, '2026-12-12');
+  assert.equal(result.manifest['/future-scrub']?.lastmod, undefined);
+  assert.equal(result.manifest['/baseline-undated']?.lastmod, undefined);
+  assert.equal(result.stats.scrubbedInvalid, 1);
 });

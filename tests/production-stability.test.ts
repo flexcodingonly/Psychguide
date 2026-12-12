@@ -270,6 +270,120 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
       assert.ok((assetRes.headers['cache-control'] ?? '').includes('immutable'));
     }
 
+    const healthRes = await httpRequest({ port, path: '/health' });
+    assert.equal(healthRes.statusCode, 200);
+    const healthJson = JSON.parse(healthRes.body) as { status: string; routesLoaded: number; templateReady: boolean };
+    assert.equal(healthJson.status, 'ok');
+    assert.ok(healthJson.routesLoaded > 1000);
+    assert.equal(healthJson.templateReady, true);
+
+    const mcpCardRes = await httpRequest({ port, path: '/.well-known/mcp/server-card.json' });
+    assert.equal(mcpCardRes.statusCode, 200);
+    const mcpCard = JSON.parse(mcpCardRes.body) as { capabilities: Record<string, unknown> };
+    assert.equal('prompts' in mcpCard.capabilities, false, 'server-card.json must not declare unsupported prompts capability');
+
+    const badOriginMcpRes = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://evil-rebinding.example'
+      },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' })
+    });
+    assert.equal(badOriginMcpRes.statusCode, 403);
+
+    const initMcpRes = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://trpsikiyatri.com'
+      },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } })
+    });
+    assert.equal(initMcpRes.statusCode, 200);
+    assert.equal(initMcpRes.headers['access-control-allow-origin'], 'https://trpsikiyatri.com');
+    const initJson = JSON.parse(initMcpRes.body);
+    assert.equal(initJson.result?.protocolVersion, '2025-03-26');
+    assert.equal('prompts' in (initJson.result?.capabilities || {}), false);
+
+    const notifMcpRes = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })
+    });
+    assert.equal(notifMcpRes.statusCode, 202);
+
+    const searchMcpRes = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 2,
+        method: 'tools/call',
+        params: {
+          name: 'search_psychiatry_reference',
+          arguments: { query: 'şizofreni', lang: 'tr' }
+        }
+      })
+    });
+    assert.equal(searchMcpRes.statusCode, 200);
+    const searchPayload = JSON.parse(JSON.parse(searchMcpRes.body).result.content[0].text) as {
+      matches: Array<{ url: string; title: string }>;
+    };
+    assert.ok(searchPayload.matches.length > 0);
+    assert.ok(searchPayload.matches.some((m) => m.url.startsWith('https://trpsikiyatri.com/')));
+
+    const draftExclusionRes = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 3,
+        method: 'tools/call',
+        params: {
+          name: 'search_psychiatry_reference',
+          arguments: { query: 'Y-BOCS', lang: 'en' }
+        }
+      })
+    });
+    assert.equal(draftExclusionRes.statusCode, 200);
+    const draftExclPayload = JSON.parse(JSON.parse(draftExclusionRes.body).result.content[0].text) as {
+      matches: Array<{ url: string }>;
+    };
+    assert.equal(
+      draftExclPayload.matches.some((m) => m.url.includes('/scales/ybocs')),
+      false,
+      'MCP search must exclude disabled reference-only scales'
+    );
+
+    const readRes = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 4,
+        method: 'resources/read',
+        params: { uri: 'https://trpsikiyatri.com/llms.txt' }
+      })
+    });
+    assert.equal(readRes.statusCode, 200);
+    assert.ok(JSON.parse(readRes.body).result?.contents?.[0]?.text?.includes('TRPsikiyatri'));
+
+    const missingAssetRes = await httpRequest({ port, path: '/assets/nonexistent-bundle-abc123.js' });
+    assert.equal(missingAssetRes.statusCode, 404);
+
     const notFoundRes = await httpRequest({ port, path: '/bilinmeyen-rotasyon-404' });
     assert.equal(notFoundRes.statusCode, 404);
 

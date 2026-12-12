@@ -15,14 +15,20 @@ export interface WebMcpToolDefinition {
   execute: (input: Record<string, unknown>) => Promise<unknown> | unknown;
 }
 
-export interface NavigatorModelContext {
+export interface WebMcpModelContext {
   registerTool?: (tool: WebMcpToolDefinition) => void;
   unregisterTool?: (name: string) => void;
 }
 
+export type NavigatorModelContext = WebMcpModelContext;
+
 declare global {
+  interface Document {
+    modelContext?: WebMcpModelContext;
+  }
+
   interface Navigator {
-    modelContext?: NavigatorModelContext;
+    modelContext?: WebMcpModelContext;
   }
 }
 

@@ -371,12 +371,13 @@ function getCanonicalWebAppNode(lang: AppLanguage) {
   };
 }
 
-function inferVerifiedDateModified(references?: string[], notes?: string): string | undefined {
-  const joined = [...(references || []), notes || ''].join(' ');
-  if (/13\s+Haziran\s+2025|June\s+13,\s+2025|June\s+2025/i.test(joined)) return '2025-06-13';
-  if (/\b2025\b/.test(joined)) return '2025-01-01';
-  if (/\b2024\b/.test(joined)) return '2024-01-01';
-  return undefined;
+function sliceAtWordBoundary(text: string, maxLength = 155): string {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLength) return clean;
+  const sliced = clean.slice(0, maxLength);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const safe = lastSpace > Math.floor(maxLength * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${safe.replace(/[,:;.\-–—\s]+$/g, '')}…`;
 }
 
 function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: string): SeoBreadcrumb[] {
@@ -1121,8 +1122,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'APA Clinical Practice Guidelines',
         'NICE Mental Health Guidelines',
         'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
-      ],
-      '2025-06-13'
+      ]
     );
   }
 
@@ -1139,8 +1139,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'Anand A, et al. ELEKT-D Ketamine vs ECT. N Engl J Med 2023; DOI: 10.1056/NEJMoa2302399',
         'Hendershot CS, et al. Semaglutide in Alcohol Use Disorder. JAMA Psychiatry 2025; PMID: 39937469',
         'Bousman CA, et al. CPIC Guideline for CYP2D6/CYP2C19 & SSRIs. Clin Pharmacol Ther 2023; PMID: 37032427'
-      ],
-      '2025-02-12'
+      ]
     );
   }
 
@@ -1364,8 +1363,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           sym.label,
           extraNodes,
           undefined,
-          sym.references,
-          inferVerifiedDateModified(sym.references)
+          sym.references
         );
       }
       if (resolvedAZ?.kind === 'expanded') {
@@ -1387,8 +1385,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           meta.labelTr,
           extraNodes,
           isDraftExp,
-          meta.references,
-          isDraftExp ? undefined : inferVerifiedDateModified(meta.references)
+          meta.references
         );
       }
     }
@@ -1684,13 +1681,12 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         const scaleRefs = scale.reference ? [scale.reference] : undefined;
         return finalize(
           `${scale.code} — ${scale.name} Skorlama & Klinik Yorumlama | TRPsikiyatri`,
-          `${scale.description.slice(0, 155)}`,
+          sliceAtWordBoundary(scale.description, 155),
           'article',
           `${scale.code} (${scale.name})`,
           [],
           disabled,
-          scaleRefs,
-          inferVerifiedDateModified(scaleRefs)
+          scaleRefs
         );
       }
     }
@@ -1726,7 +1722,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           }));
         return finalize(
           `${disorder.name} (DSM-5-TR / ICD-11) Tanı & Tedavi | TRPsikiyatri`,
-          `${disorder.summary.slice(0, 155)}`,
+          sliceAtWordBoundary(disorder.summary, 155),
           'article',
           disorder.name,
           [
@@ -1745,8 +1741,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
             }
           ],
           undefined,
-          disorder.references,
-          inferVerifiedDateModified(disorder.references, disorder.clinicalPearls?.join(' '))
+          disorder.references
         );
       }
     }
@@ -1779,8 +1774,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
             }
           ],
           Boolean(med.isDraft),
-          med.references,
-          inferVerifiedDateModified(med.references, med.regulatoryNotes)
+          med.references
         );
       }
     }
@@ -1798,7 +1792,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       if (emergency) {
         return finalize(
           `${emergency.title} Acil Psikiyatri Protokolü | TRPsikiyatri`,
-          `${emergency.quickSummary.slice(0, 155)}`,
+          sliceAtWordBoundary(emergency.quickSummary, 155),
           'article',
           emergency.title
         );
@@ -1818,7 +1812,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       if (special) {
         return finalize(
           `${special.title} Rehberi | TRPsikiyatri`,
-          `${special.summary.slice(0, 155)}`,
+          sliceAtWordBoundary(special.summary, 155),
           'article',
           special.title
         );
@@ -1845,8 +1839,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'APA Clinical Practice Guidelines',
         'NICE Mental Health Guidelines',
         'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
-      ],
-      '2025-06-13'
+      ]
     );
   }
 
@@ -1909,8 +1902,7 @@ function getEnglishSeoMetadata(
         'APA Clinical Practice Guidelines',
         'NICE Mental Health Guidelines',
         'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
-      ],
-      '2025-06-13'
+      ]
     );
   }
 
@@ -1927,8 +1919,7 @@ function getEnglishSeoMetadata(
         'Anand A, et al. ELEKT-D Ketamine vs ECT. N Engl J Med 2023; DOI: 10.1056/NEJMoa2302399',
         'Hendershot CS, et al. Semaglutide in Alcohol Use Disorder. JAMA Psychiatry 2025; PMID: 39937469',
         'Bousman CA, et al. CPIC Guideline for CYP2D6/CYP2C19 & SSRIs. Clin Pharmacol Ther 2023; PMID: 37032427'
-      ],
-      '2025-02-12'
+      ]
     );
   }
 
@@ -2103,8 +2094,7 @@ function getEnglishSeoMetadata(
           localized.label,
           extraNodes,
           undefined,
-          localized.references,
-          inferVerifiedDateModified(sym.references)
+          localized.references
         );
       }
       if (resolvedAZ?.kind === 'expanded') {
@@ -2128,8 +2118,7 @@ function getEnglishSeoMetadata(
           meta.labelEn,
           extraNodes,
           isDraftExp,
-          meta.references,
-          isDraftExp ? undefined : inferVerifiedDateModified(meta.references)
+          meta.references
         );
       }
     }
@@ -2255,8 +2244,7 @@ function getEnglishSeoMetadata(
           `${enCode} (${enName})`,
           [],
           disabled,
-          scaleRefs,
-          inferVerifiedDateModified(scaleRefs)
+          scaleRefs
         );
       }
     }
@@ -2294,7 +2282,7 @@ function getEnglishSeoMetadata(
           }));
         return finalize(
           enDisorder.title,
-          enDisorder.desc,
+          sliceAtWordBoundary(enDisorder.desc, 160),
           'article',
           enName,
           [
@@ -2313,8 +2301,7 @@ function getEnglishSeoMetadata(
             }
           ],
           undefined,
-          localized.references,
-          inferVerifiedDateModified(disorder.references, disorder.clinicalPearls?.join(' '))
+          localized.references
         );
       }
     }
@@ -2350,8 +2337,7 @@ function getEnglishSeoMetadata(
             }
           ],
           Boolean(med.isDraft),
-          localized.references,
-          inferVerifiedDateModified(med.references, med.regulatoryNotes)
+          localized.references
         );
       }
     }
@@ -2406,8 +2392,7 @@ function getEnglishSeoMetadata(
         'APA Clinical Practice Guidelines',
         'NICE Mental Health Guidelines',
         'FDA Clozapine Safety & REMS Removal Update (June 13, 2025)'
-      ],
-      '2025-06-13'
+      ]
     );
   }
 

@@ -16,6 +16,7 @@ import {
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 import { calculateLithiumDoseEstimate } from '../utils/lithiumCalculator';
+import { calculateQtcMetrics } from '../utils/qtcCalculator';
 
 interface ClinicalCalculatorsProps {
   requestedCalc?: string;
@@ -89,41 +90,32 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
     effectiveHr = rrSmallNum && rrSmallNum > 0 ? Math.round((paperSpeed === 25 ? 1500 : 3000) / rrSmallNum) : null;
   }
 
+  const baselineQtcNum = parsePositiveOrNumber(baselineQtcRaw);
+  const baselineValid = baselineQtcNum === null || (baselineQtcNum >= 200 && baselineQtcNum <= 700);
+
+  const qtcMetrics = calculateQtcMetrics(effectiveQt, effectiveHr, gender, baselineValid ? baselineQtcNum : null);
+
   const qtError =
-    effectiveQt === null || effectiveQt < 150 || effectiveQt > 900
+    qtcMetrics.errorCode === 'invalid_qt'
       ? isEn
         ? 'QT interval must be a valid value between 150 and 900 ms.'
         : 'QT süresi 150–900 ms aralığında geçerli bir değer olmalıdır.'
-      : effectiveHr === null || effectiveHr < 20 || effectiveHr > 250
+      : qtcMetrics.errorCode === 'invalid_hr'
       ? isEn
         ? 'Heart rate must be between 20 and 250 bpm (valid RR interval).'
         : 'Kalp hızı 20–250 atım/dk (geçerli RR aralığı) içinde olmalıdır.'
       : null;
 
-  const rrSeconds = !qtError && effectiveHr ? 60 / effectiveHr : 0;
-  const qtcFridericia = !qtError && effectiveQt ? Math.round(effectiveQt / Math.cbrt(rrSeconds)) : null;
-  const qtcBazett = !qtError && effectiveQt ? Math.round(effectiveQt / Math.sqrt(rrSeconds)) : null;
-  const qtcFramingham = !qtError && effectiveQt ? Math.round(effectiveQt + 154 * (1 - rrSeconds)) : null;
-  const qtcHodges = !qtError && effectiveQt && effectiveHr ? Math.round(effectiveQt + 1.75 * (effectiveHr - 60)) : null;
-
-  const upperLimitNormal = gender === 'male' ? 430 : 450;
-  const borderlineLimit = gender === 'male' ? 450 : 470;
-
-  let qtcSeverity: 'normal' | 'borderline' | 'prolonged' | 'danger' | 'invalid' = 'invalid';
-  if (qtcFridericia !== null) {
-    if (qtcFridericia > 500) qtcSeverity = 'danger';
-    else if (qtcFridericia > borderlineLimit) qtcSeverity = 'prolonged';
-    else if (qtcFridericia > upperLimitNormal) qtcSeverity = 'borderline';
-    else qtcSeverity = 'normal';
-  }
-
-  const baselineQtcNum = parsePositiveOrNumber(baselineQtcRaw);
-  const baselineValid = baselineQtcNum === null || (baselineQtcNum >= 200 && baselineQtcNum <= 700);
-  const deltaQtc =
-    qtcFridericia !== null && baselineQtcNum !== null && baselineValid
-      ? qtcFridericia - baselineQtcNum
-      : null;
-  const isDeltaDanger = deltaQtc !== null && deltaQtc >= 60;
+  const rrSeconds = qtcMetrics.rrSeconds ?? 0;
+  const qtcFridericia = qtcMetrics.fridericia;
+  const qtcBazett = qtcMetrics.bazett;
+  const qtcFramingham = qtcMetrics.framingham;
+  const qtcHodges = qtcMetrics.hodges;
+  const upperLimitNormal = qtcMetrics.upperLimitNormal;
+  const borderlineLimit = qtcMetrics.borderlineLimit;
+  const qtcSeverity = qtcMetrics.severity;
+  const deltaQtc = qtcMetrics.deltaQtc;
+  const isDeltaDanger = qtcMetrics.isDeltaDanger;
 
   // ==========================================
   // 2. COCKCROFT-GAULT CrCl STATE

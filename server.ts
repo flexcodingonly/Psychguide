@@ -11,11 +11,21 @@ import {
   type SerializedSeoRoute
 } from './scripts/seoHtmlRenderer.mjs';
 import { resolveConfiguredPrimaryDomain } from './src/utils/domainConfig.ts';
+import { calculateQtcMetrics, type QtcGender } from './src/utils/qtcCalculator.ts';
+import {
+  buildStaticRoutePath,
+  filterAndRankSearchEntries,
+  isApprovedSearchIndexEntry,
+  type SearchIndexRecord
+} from './src/utils/searchFilter.ts';
+import { INTERNAL_SEARCH_SYNONYM_MAP } from './src/i18n/seoKeywordRegistry.ts';
+import type { AppLanguage, NavSection, UserPortalMode } from './src/types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const distIndexPath = path.resolve(__dirname, 'dist/index.html');
+const distDir = path.resolve(__dirname, 'dist');
+const distIndexPath = path.resolve(distDir, 'index.html');
 const hasBuiltDist = fs.existsSync(distIndexPath);
 const isExplicitDev =
   process.env.NODE_ENV === 'development' ||
@@ -23,29 +33,34 @@ const isExplicitDev =
 const isProduction =
   process.env.NODE_ENV === 'production' ||
   (hasBuiltDist && !isExplicitDev);
+
+const MAX_STATIC_CACHE_ENTRIES = 600;
+const STATIC_ASSET_EXT_RE = /\.(js|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|json|xml|txt|md)$/i;
+
 function resolveServerPort(): number {
   const args = process.argv.slice(2);
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--port' && args[i + 1]) {
       const parsed = parseInt(args[i + 1], 10);
-      if (Number.isFinite(parsed) && parsed > 0) return parsed;
+      if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) return parsed;
     } else if (args[i].startsWith('--port=')) {
       const parsed = parseInt(args[i].slice('--port='.length), 10);
-      if (Number.isFinite(parsed) && parsed > 0) return parsed;
+      if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) return parsed;
     }
   }
   const envPort = process.env.PORT;
   const nginxPort = process.env.NGINX_PORT;
   if (envPort && (!nginxPort || envPort !== nginxPort)) {
     const parsed = parseInt(envPort, 10);
-    if (Number.isFinite(parsed) && parsed > 0) return parsed;
+    if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) return parsed;
   }
   const fallback = parseInt(process.env.DEFAULT_APP_PORT || '3000', 10);
-  return Number.isFinite(fallback) && fallback > 0 ? fallback : 3000;
+  return Number.isFinite(fallback) && fallback >= 1 && fallback <= 65535 ? fallback : 3000;
 }
 
 const PORT = resolveServerPort();
 const PRODUCTION_DOMAIN = resolveConfiguredPrimaryDomain();
+const PRIMARY_HOSTNAME = new URL(PRODUCTION_DOMAIN).hostname.toLowerCase();
 
 interface SeoRoutesFile {
   routes: Record<string, SerializedSeoRoute>;
@@ -61,15 +76,15 @@ function loadSeoRoutes(): SeoRoutesFile {
     try {
       if (fs.existsSync(filePath)) {
         const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Partial<SeoRoutesFile>;
-        if (parsed.routes) {
+        if (parsed.routes && typeof parsed.routes === 'object') {
           return {
             routes: parsed.routes,
             noIndexRoutes: parsed.noIndexRoutes || {}
           };
         }
       }
-    } catch {
-      // fall through
+    } catch (err) {
+      console.error(`[server] Failed to parse SEO route catalog (${path.basename(filePath)}):`, (err as Error).message);
     }
   }
   return { routes: {}, noIndexRoutes: {} };
@@ -79,6 +94,7 @@ let SEO_ROUTES_DATA = loadSeoRoutes();
 
 // Legacy alias redirect/lookup normalization so alternate slugs resolve gracefully
 const LEGACY_PATH_ALIASES: Record<string, string> = {
+  '/index.html': '/',
   '/hakkimizda': '/hakkinda',
   '/en/hakkimizda': '/en/about',
   '/bireysel/yaygin-sikayetler': '/bireysel/belirtiler',
@@ -145,15 +161,157 @@ function resolveRouteFromCatalog(rawUrl: string): { route: SerializedSeoRoute; i
     return { route: noIndexHit, is404: false };
   }
 
-  // Build clean 404 route matching detected language prefix
   const isEn = cleanPath === '/en' || cleanPath.startsWith('/en/');
   const notFoundRoute = buildNotFoundRouteSpec(PRODUCTION_DOMAIN, cleanPath, isEn ? 'en' : 'tr');
 
   return { route: notFoundRoute, is404: true };
 }
 
+function setBoundedCache<T>(cache: Map<string, T>, key: string, value: T, maxEntries = MAX_STATIC_CACHE_ENTRIES): void {
+  if (cache.has(key)) {
+    cache.delete(key);
+  } else if (cache.size >= maxEntries) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey !== undefined) {
+      cache.delete(oldestKey);
+    }
+  }
+  cache.set(key, value);
+}
+
+function getBoundedCache<T>(cache: Map<string, T>, key: string): T | undefined {
+  const val = cache.get(key);
+  if (val !== undefined) {
+    cache.delete(key);
+    cache.set(key, val);
+  }
+  return val;
+}
+
+function readConfinedFile(baseDir: string, relativePath: string): string | null {
+  const cleanRel = relativePath.replace(/^\/+/, '');
+  const resolved = path.resolve(baseDir, cleanRel);
+  const baseWithSep = baseDir.endsWith(path.sep) ? baseDir : `${baseDir}${path.sep}`;
+  if (resolved !== baseDir && !resolved.startsWith(baseWithSep)) {
+    return null;
+  }
+  if (!fs.existsSync(resolved)) return null;
+  try {
+    if (!fs.statSync(resolved).isFile()) return null;
+    return fs.readFileSync(resolved, 'utf-8');
+  } catch {
+    return null;
+  }
+}
+
+const ALLOWED_MCP_HOSTS = new Set<string>([
+  PRIMARY_HOSTNAME,
+  `www.${PRIMARY_HOSTNAME}`,
+  'trpsikiyatri.com',
+  'www.trpsikiyatri.com',
+  'psikiyatri.io',
+  'www.psikiyatri.io',
+  'localhost',
+  '127.0.0.1',
+  '[::1]'
+]);
+
+function evaluateMcpOrigin(req: Request): { allowed: boolean; originHeader: string | null } {
+  const rawOrigin = req.headers.origin;
+  if (!rawOrigin || typeof rawOrigin !== 'string') {
+    return { allowed: true, originHeader: null };
+  }
+  try {
+    const parsed = new URL(rawOrigin);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return { allowed: false, originHeader: null };
+    }
+    const originHost = parsed.hostname.toLowerCase();
+    const requestHostHeader = String(req.headers.host || '').split(':')[0].toLowerCase();
+    if (ALLOWED_MCP_HOSTS.has(originHost) || (requestHostHeader && originHost === requestHostHeader)) {
+      return { allowed: true, originHeader: rawOrigin };
+    }
+    return { allowed: false, originHeader: null };
+  } catch {
+    return { allowed: false, originHeader: null };
+  }
+}
+
 async function startServer() {
   const app = express();
+
+  const textFileCache = new Map<string, string>();
+  const prerenderHtmlCache = new Map<string, string>();
+  const prerenderMdCache = new Map<string, string>();
+  const searchIndexCache = new Map<AppLanguage, SearchIndexRecord[]>();
+
+  let cachedDistTemplate: string | null = null;
+  if (isProduction) {
+    if (fs.existsSync(distIndexPath)) {
+      try {
+        cachedDistTemplate = fs.readFileSync(distIndexPath, 'utf-8');
+      } catch (err) {
+        console.error('[server] Unable to read dist/index.html:', (err as Error).message);
+      }
+    } else {
+      console.error('[server] Production mode active but dist/index.html is missing.');
+    }
+    if (Object.keys(SEO_ROUTES_DATA.routes).length === 0) {
+      console.error('[server] Production SEO route catalog is empty; run npm run build:cpanel before starting production server.');
+    }
+  }
+
+  function loadCachedPublicFile(relPath: string): string | null {
+    if (isProduction) {
+      const cached = getBoundedCache(textFileCache, relPath);
+      if (cached !== undefined) return cached;
+    }
+    const candidates = isProduction
+      ? [path.resolve(distDir, relPath), path.resolve(__dirname, 'public', relPath)]
+      : [path.resolve(__dirname, 'public', relPath), path.resolve(distDir, relPath)];
+
+    for (const target of candidates) {
+      try {
+        if (fs.existsSync(target) && fs.statSync(target).isFile()) {
+          const content = fs.readFileSync(target, 'utf-8');
+          if (isProduction) {
+            setBoundedCache(textFileCache, relPath, content);
+          }
+          return content;
+        }
+      } catch {
+        // try next candidate
+      }
+    }
+    return null;
+  }
+
+  function loadApprovedSearchIndex(lang: AppLanguage): SearchIndexRecord[] {
+    if (isProduction) {
+      const cached = searchIndexCache.get(lang);
+      if (cached) return cached;
+    }
+    const idxFile = lang === 'en' ? 'search-index-en.json' : 'search-index-tr.json';
+    const rawText = loadCachedPublicFile(idxFile);
+    if (!rawText) return [];
+    try {
+      const parsed = JSON.parse(rawText) as unknown;
+      const list: SearchIndexRecord[] = Array.isArray(parsed)
+        ? (parsed as SearchIndexRecord[])
+        : Array.isArray((parsed as { entries?: SearchIndexRecord[] })?.entries)
+          ? (parsed as { entries: SearchIndexRecord[] }).entries
+          : Array.isArray((parsed as { items?: SearchIndexRecord[] })?.items)
+            ? (parsed as { items: SearchIndexRecord[] }).items
+            : [];
+      const approvedList = list.filter(isApprovedSearchIndexEntry);
+      if (isProduction) {
+        searchIndexCache.set(lang, approvedList);
+      }
+      return approvedList;
+    } catch {
+      return [];
+    }
+  }
 
   const isIframeSandbox = Boolean(process.env.CSP_HEADER_VALUE || process.env.NGINX_PORT);
   const cspReportOnly =
@@ -195,24 +353,43 @@ async function startServer() {
     next();
   });
 
+  // 0. Lightweight Health Endpoint
+  for (const healthPath of ['/health', '/healthz']) {
+    app.get(healthPath, (_req: Request, res: Response) => {
+      const routesLoaded = Object.keys(SEO_ROUTES_DATA.routes).length;
+      const templateReady = !isProduction || Boolean(cachedDistTemplate);
+      const healthy = routesLoaded > 0 && templateReady;
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Robots-Tag', 'noindex');
+      return res.status(healthy ? 200 : 503).json({
+        status: healthy ? 'ok' : 'degraded',
+        mode: isProduction ? 'production' : 'development',
+        routesLoaded,
+        templateReady
+      });
+    });
+  }
+
   // 1. Robots.txt explicit route
   app.get('/robots.txt', (_req: Request, res: Response) => {
-    const robotsPath = path.resolve(__dirname, 'public/robots.txt');
-    if (fs.existsSync(robotsPath)) {
-      res.type('text/plain; charset=utf-8').sendFile(robotsPath);
-    } else {
-      res.type('text/plain; charset=utf-8').send(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${PRODUCTION_DOMAIN}/sitemap.xml\n`);
+    const robotsText = loadCachedPublicFile('robots.txt');
+    if (robotsText !== null) {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.type('text/plain; charset=utf-8').send(robotsText);
     }
+    return res
+      .type('text/plain; charset=utf-8')
+      .send(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${PRODUCTION_DOMAIN}/sitemap.xml\n`);
   });
 
   // 2. Bilingual & Language-Segmented Sitemaps (always serve canonical trpsikiyatri.com sitemap inventory)
   app.get('/sitemap.xml', (_req: Request, res: Response) => {
-    const sitemapPath = path.resolve(__dirname, 'public/sitemap.xml');
-    if (fs.existsSync(sitemapPath)) {
-      res.type('application/xml').sendFile(sitemapPath);
-    } else {
-      res.status(404).send('Sitemap not found');
+    const xml = loadCachedPublicFile('sitemap.xml');
+    if (xml !== null) {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.type('application/xml; charset=utf-8').send(xml);
     }
+    return res.status(404).send('Sitemap not found');
   });
 
   app.get('/sitemap-trpsikiyatri.xml', (_req: Request, res: Response) => {
@@ -221,69 +398,81 @@ async function startServer() {
 
   for (const mapName of ['sitemap-tr.xml', 'sitemap-en.xml']) {
     app.get(`/${mapName}`, (_req: Request, res: Response) => {
-      const filePath = path.resolve(__dirname, `public/${mapName}`);
-      if (fs.existsSync(filePath)) {
-        res.type('application/xml').sendFile(filePath);
-      } else {
-        res.status(404).send('Sitemap not found');
+      const xml = loadCachedPublicFile(mapName);
+      if (xml !== null) {
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        return res.type('application/xml; charset=utf-8').send(xml);
       }
+      return res.status(404).send('Sitemap not found');
     });
   }
 
   // 2b. AI Discoverability llms.txt routes & Lazy Language Search Indexes
   for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
     app.get(`/${llmsFile}`, (_req: Request, res: Response) => {
-      const filePath = path.resolve(__dirname, `public/${llmsFile}`);
-      if (fs.existsSync(filePath)) {
-        res.type('text/plain; charset=utf-8').sendFile(filePath);
-      } else {
-        res.status(404).send(`${llmsFile} not found`);
+      const txt = loadCachedPublicFile(llmsFile);
+      if (txt !== null) {
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        return res.type('text/plain; charset=utf-8').send(txt);
       }
+      return res.status(404).send(`${llmsFile} not found`);
     });
   }
 
   for (const idxFile of ['search-index-tr.json', 'search-index-en.json']) {
     app.get(`/${idxFile}`, (_req: Request, res: Response) => {
-      const prodPath = path.resolve(__dirname, `dist/${idxFile}`);
-      const pubPath = path.resolve(__dirname, `public/${idxFile}`);
-      const targetPath = isProduction && fs.existsSync(prodPath) ? prodPath : pubPath;
-      if (fs.existsSync(targetPath)) {
+      const jsonText = loadCachedPublicFile(idxFile);
+      if (jsonText !== null) {
         res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-        res.type('application/json; charset=utf-8').sendFile(targetPath);
-      } else {
-        res.status(404).send(`${idxFile} not found`);
+        return res.type('application/json; charset=utf-8').send(jsonText);
       }
+      return res.status(404).send(`${idxFile} not found`);
     });
   }
 
   // 2c. RFC 9116 security.txt & SEP-1649 MCP Server Card
   app.get('/.well-known/security.txt', (_req: Request, res: Response) => {
-    const prodPath = path.resolve(__dirname, 'dist/.well-known/security.txt');
-    const pubPath = path.resolve(__dirname, 'public/.well-known/security.txt');
-    const targetPath = isProduction && fs.existsSync(prodPath) ? prodPath : pubPath;
-    if (fs.existsSync(targetPath)) {
-      res.type('text/plain; charset=utf-8').sendFile(targetPath);
-    } else {
-      res.status(404).send('Not Found');
+    const secText = loadCachedPublicFile('.well-known/security.txt');
+    if (secText !== null) {
+      return res.type('text/plain; charset=utf-8').send(secText);
     }
+    return res.status(404).send('Not Found');
   });
 
   app.get('/.well-known/mcp/server-card.json', (_req: Request, res: Response) => {
-    const prodPath = path.resolve(__dirname, 'dist/.well-known/mcp/server-card.json');
-    const pubPath = path.resolve(__dirname, 'public/.well-known/mcp/server-card.json');
-    const targetPath = isProduction && fs.existsSync(prodPath) ? prodPath : pubPath;
-    if (fs.existsSync(targetPath)) {
+    const cardText = loadCachedPublicFile('.well-known/mcp/server-card.json');
+    if (cardText !== null) {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-      res.type('application/json; charset=utf-8').sendFile(targetPath);
-    } else {
-      res.status(404).json({ error: 'MCP server card not found' });
+      return res.type('application/json; charset=utf-8').send(cardText);
     }
+    return res.status(404).json({ error: 'MCP server card not found' });
   });
 
-  // 2d. Lightweight read-only MCP Streamable HTTP endpoint (/mcp)
+  // 2d. Hardened read-only MCP Streamable HTTP endpoint (/mcp) with Origin validation
+  app.use('/mcp', (req: Request, res: Response, next: NextFunction) => {
+    const originCheck = evaluateMcpOrigin(req);
+    if (!originCheck.allowed) {
+      return res.status(403).json({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32001, message: 'Forbidden origin for MCP endpoint' }
+      });
+    }
+    if (originCheck.originHeader) {
+      res.setHeader('Access-Control-Allow-Origin', originCheck.originHeader);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, MCP-Protocol-Version');
+    }
+    res.setHeader('X-Robots-Tag', 'noindex');
+    if (req.method === 'OPTIONS') {
+      return res.status(204).end();
+    }
+    return next();
+  });
+
   app.get('/mcp', (_req: Request, res: Response) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
     res.status(200).json({
       name: 'TRPsikiyatri / TRPsych Labs Reference',
       version: '1.0.0',
@@ -295,25 +484,60 @@ async function startServer() {
   });
 
   app.post('/mcp', express.json({ limit: '64kb' }), (req: Request, res: Response) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    const body = (req.body || {}) as {
-      jsonrpc?: string;
+    const rawBody = req.body;
+    if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
+      return res.status(400).json({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32600, message: 'Invalid Request: expected JSON-RPC object' }
+      });
+    }
+
+    const body = rawBody as {
+      jsonrpc?: unknown;
       id?: string | number | null;
-      method?: string;
+      method?: unknown;
       params?: Record<string, unknown>;
     };
     const id = body.id ?? null;
-    const method = body.method || '';
+
+    if (body.jsonrpc !== '2.0' || typeof body.method !== 'string' || !body.method.trim()) {
+      return res.status(400).json({
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32600, message: 'Invalid Request: jsonrpc must equal "2.0" and method must be a string' }
+      });
+    }
+
+    const method = body.method.trim();
+
+    if (method === 'notifications/initialized' || (method.startsWith('notifications/') && body.id === undefined)) {
+      return res.status(202).end();
+    }
 
     if (method === 'initialize') {
+      const requestedVersion =
+        typeof body.params?.protocolVersion === 'string' ? body.params.protocolVersion : '2025-03-26';
+      const negotiatedVersion =
+        requestedVersion === '2024-11-05' || requestedVersion === '2025-03-26'
+          ? requestedVersion
+          : '2025-03-26';
       return res.status(200).json({
         jsonrpc: '2.0',
         id,
         result: {
-          protocolVersion: '2025-03-26',
+          protocolVersion: negotiatedVersion,
           serverInfo: { name: 'trpsikiyatri-mcp', version: '1.0.0' },
           capabilities: { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false } }
         }
+      });
+    }
+
+    if (method === 'ping') {
+      return res.status(200).json({
+        jsonrpc: '2.0',
+        id,
+        result: {}
       });
     }
 
@@ -325,14 +549,44 @@ async function startServer() {
           tools: [
             {
               name: 'search_psychiatry_reference',
-              description: 'Search TRPsikiyatri disorders, medications, Psychiatry A-Z symptoms, and clinical scales.',
+              description:
+                'Search approved TRPsikiyatri bilingual DSM-5-TR/ICD-11 disorders, psychotropic drug monographs, Psychiatry A-Z symptoms, and validated clinical scales.',
               inputSchema: {
                 type: 'object',
                 properties: {
-                  query: { type: 'string' },
+                  query: { type: 'string', description: 'Search keyword in Turkish or English.' },
                   lang: { type: 'string', enum: ['tr', 'en'] }
                 },
                 required: ['query']
+              }
+            },
+            {
+              name: 'resolve_psychiatry_route',
+              description:
+                'Resolve a TRPsikiyatri portal section or entity identifier to its canonical Turkish or English URL.',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  portal: { type: 'string' },
+                  section: { type: 'string' },
+                  targetId: { type: 'string' },
+                  lang: { type: 'string', enum: ['tr', 'en'] }
+                },
+                required: ['portal']
+              }
+            },
+            {
+              name: 'calculate_qtc_interval',
+              description:
+                'Calculate Fridericia, Bazett, Framingham, and Hodges corrected QT interval for educational psychopharmacology review.',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  qtMs: { type: 'number', description: 'Uncorrected QT interval in ms (200-800).' },
+                  heartRateBpm: { type: 'number', description: 'Heart rate in bpm (30-220).' },
+                  gender: { type: 'string', enum: ['male', 'female'] }
+                },
+                required: ['qtMs', 'heartRateBpm']
               }
             }
           ]
@@ -341,36 +595,133 @@ async function startServer() {
     }
 
     if (method === 'tools/call') {
-      const params = (body.params || {}) as { name?: string; arguments?: Record<string, unknown> };
-      if (params.name === 'search_psychiatry_reference') {
-        const q = String(params.arguments?.query || '').trim().toLowerCase();
-        const lang = params.arguments?.lang === 'en' ? 'en' : 'tr';
-        const idxFile = lang === 'en' ? 'search-index-en.json' : 'search-index-tr.json';
-        const idxPath = path.resolve(__dirname, isProduction ? `dist/${idxFile}` : `public/${idxFile}`);
-        let matches: unknown[] = [];
-        try {
-          if (fs.existsSync(idxPath) && q) {
-            const parsed = JSON.parse(fs.readFileSync(idxPath, 'utf-8')) as unknown;
-            const list = Array.isArray(parsed)
-              ? parsed
-              : Array.isArray((parsed as { entries?: unknown[] })?.entries)
-                ? (parsed as { entries: unknown[] }).entries
-                : [];
-            matches = list
-              .filter((item) => JSON.stringify(item).toLowerCase().includes(q))
-              .slice(0, 8);
+      const params = (body.params || {}) as { name?: unknown; arguments?: Record<string, unknown> };
+      const toolName = typeof params.name === 'string' ? params.name : '';
+      const args = (params.arguments && typeof params.arguments === 'object' ? params.arguments : {}) as Record<
+        string,
+        unknown
+      >;
+
+      if (toolName === 'search_psychiatry_reference') {
+        const q = String(args.query || '').trim();
+        const lang: AppLanguage = args.lang === 'en' ? 'en' : 'tr';
+        if (!q) {
+          return res.status(200).json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid params: query is required' }
+          });
+        }
+        const approvedEntries = loadApprovedSearchIndex(lang);
+        const matches = filterAndRankSearchEntries(approvedEntries, q, lang, INTERNAL_SEARCH_SYNONYM_MAP);
+        return res.status(200).json({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify(
+                  {
+                    query: q,
+                    lang,
+                    totalMatches: matches.length,
+                    matches,
+                    disclaimer:
+                      lang === 'en'
+                        ? 'Educational reference only; approved content only; not a substitute for clinical evaluation.'
+                        : 'Yalnızca onaylı eğitim ve başvuru içeriği sunulur; bireysel tıbbi muayene yerine geçmez.'
+                  },
+                  null,
+                  2
+                )
+              }
+            ]
           }
-        } catch {
-          matches = [];
+        });
+      }
+
+      if (toolName === 'resolve_psychiatry_route') {
+        const portal = String(args.portal || 'home') as UserPortalMode;
+        const section = args.section ? (String(args.section) as NavSection) : undefined;
+        const targetId = args.targetId ? String(args.targetId) : undefined;
+        const lang: AppLanguage = args.lang === 'en' ? 'en' : 'tr';
+        const routePath = buildStaticRoutePath(portal, section, targetId, lang);
+        return res.status(200).json({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify(
+                  {
+                    path: routePath,
+                    canonicalUrl: `${PRODUCTION_DOMAIN}${routePath === '/' ? '/' : routePath}`,
+                    markdownAcceptHeader: 'Accept: text/markdown'
+                  },
+                  null,
+                  2
+                )
+              }
+            ]
+          }
+        });
+      }
+
+      if (toolName === 'calculate_qtc_interval') {
+        const qt = Number(args.qtMs);
+        const hr = Number(args.heartRateBpm);
+        const gender: QtcGender = args.gender === 'female' ? 'female' : 'male';
+        const calc = calculateQtcMetrics(
+          Number.isFinite(qt) ? qt : null,
+          Number.isFinite(hr) ? hr : null,
+          gender,
+          null,
+          { minQtMs: 200, maxQtMs: 800, minHrBpm: 30, maxHrBpm: 220 }
+        );
+        if (!calc.valid || calc.rrSeconds === null) {
+          return res.status(200).json({
+            jsonrpc: '2.0',
+            id,
+            error: {
+              code: -32602,
+              message: 'Invalid params: provide qtMs (200-800) and heartRateBpm (30-220)'
+            }
+          });
         }
         return res.status(200).json({
           jsonrpc: '2.0',
           id,
           result: {
-            content: [{ type: 'text', text: JSON.stringify({ query: q, lang, matches }, null, 2) }]
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify(
+                  {
+                    qtMs: calc.qtMs,
+                    heartRateBpm: calc.heartRateBpm,
+                    gender,
+                    rrSeconds: Number(calc.rrSeconds.toFixed(3)),
+                    resultsMs: {
+                      bazett: calc.bazett,
+                      fridericia: calc.fridericia,
+                      framingham: calc.framingham,
+                      hodges: calc.hodges
+                    },
+                    severityFridericia: calc.severity,
+                    disclaimer:
+                      'Educational calculation only. Clinical QT management requires 12-lead ECG review and physician evaluation.'
+                  },
+                  null,
+                  2
+                )
+              }
+            ]
           }
         });
       }
+
       return res.status(404).json({
         jsonrpc: '2.0',
         id,
@@ -385,8 +736,54 @@ async function startServer() {
         result: {
           resources: [
             { uri: `${PRODUCTION_DOMAIN}/llms.txt`, name: 'TRPsikiyatri AI Index', mimeType: 'text/plain' },
-            { uri: `${PRODUCTION_DOMAIN}/llms-full.txt`, name: 'TRPsikiyatri Full Directory', mimeType: 'text/plain' }
+            { uri: `${PRODUCTION_DOMAIN}/llms-full.txt`, name: 'TRPsikiyatri Full Directory', mimeType: 'text/plain' },
+            {
+              uri: `${PRODUCTION_DOMAIN}/search-index-tr.json`,
+              name: 'TRPsikiyatri Approved Search Index (TR)',
+              mimeType: 'application/json'
+            },
+            {
+              uri: `${PRODUCTION_DOMAIN}/search-index-en.json`,
+              name: 'TRPsikiyatri Approved Search Index (EN)',
+              mimeType: 'application/json'
+            }
           ]
+        }
+      });
+    }
+
+    if (method === 'resources/read') {
+      const uri = typeof body.params?.uri === 'string' ? body.params.uri.trim() : '';
+      const allowedUris: Record<string, { file: string; mimeType: string; approvedFilterLang?: AppLanguage }> = {
+        [`${PRODUCTION_DOMAIN}/llms.txt`]: { file: 'llms.txt', mimeType: 'text/plain' },
+        [`${PRODUCTION_DOMAIN}/llms-full.txt`]: { file: 'llms-full.txt', mimeType: 'text/plain' },
+        [`${PRODUCTION_DOMAIN}/search-index-tr.json`]: {
+          file: 'search-index-tr.json',
+          mimeType: 'application/json',
+          approvedFilterLang: 'tr'
+        },
+        [`${PRODUCTION_DOMAIN}/search-index-en.json`]: {
+          file: 'search-index-en.json',
+          mimeType: 'application/json',
+          approvedFilterLang: 'en'
+        }
+      };
+      const spec = allowedUris[uri];
+      if (!spec) {
+        return res.status(200).json({
+          jsonrpc: '2.0',
+          id,
+          error: { code: -32602, message: 'Resource not found' }
+        });
+      }
+      const text = spec.approvedFilterLang
+        ? JSON.stringify(loadApprovedSearchIndex(spec.approvedFilterLang))
+        : loadCachedPublicFile(spec.file) ?? '';
+      return res.status(200).json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          contents: [{ uri, mimeType: spec.mimeType, text }]
         }
       });
     }
@@ -400,7 +797,6 @@ async function startServer() {
 
   app.use('/mcp', (err: unknown, _req: Request, res: Response, next: NextFunction) => {
     if (err instanceof SyntaxError && 'body' in err) {
-      res.setHeader('Access-Control-Allow-Origin', '*');
       return res.status(400).json({
         jsonrpc: '2.0',
         id: null,
@@ -437,7 +833,7 @@ async function startServer() {
     app.use(viteDevServer.middlewares);
   } else {
     app.use(
-      express.static(path.resolve(__dirname, 'dist'), {
+      express.static(distDir, {
         index: false,
         redirect: false,
         setHeaders: (res, filePath) => {
@@ -459,9 +855,14 @@ async function startServer() {
   // 4. Universal Bilingual SSR-Meta & Semantic Snapshot Handler with True 404 Status
   app.get('*', async (req: Request, res: Response, next: NextFunction) => {
     const url = req.originalUrl;
-
-    // Don't intercept static assets or files with extensions (.js, .css, .ico, .png, etc.)
     const cleanUrlPath = url.split('?')[0];
+
+    // Return true HTTP 404 for missing static assets instead of rendering HTML shells
+    if (STATIC_ASSET_EXT_RE.test(cleanUrlPath)) {
+      res.setHeader('X-Robots-Tag', 'noindex');
+      return res.status(404).type('text/plain; charset=utf-8').send('Not Found');
+    }
+
     if (cleanUrlPath.includes('.') && !cleanUrlPath.endsWith('.html')) {
       return next();
     }
@@ -472,20 +873,6 @@ async function startServer() {
     }
 
     try {
-      let rawTemplate = '';
-      if (!isProduction && viteDevServer) {
-        const indexPath = path.resolve(__dirname, 'index.html');
-        rawTemplate = fs.readFileSync(indexPath, 'utf-8');
-        rawTemplate = await viteDevServer.transformIndexHtml(url, rawTemplate);
-      } else {
-        const indexPath = path.resolve(__dirname, 'dist/index.html');
-        if (fs.existsSync(indexPath)) {
-          rawTemplate = fs.readFileSync(indexPath, 'utf-8');
-        } else {
-          rawTemplate = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
-        }
-      }
-
       const { route, is404 } = resolveRouteFromCatalog(url);
       const statusCode = is404 ? 404 : 200;
 
@@ -495,7 +882,6 @@ async function startServer() {
       res.setHeader('Vary', 'Accept');
 
       if (prefersMarkdownResponse(req)) {
-        const markdown = renderRouteMarkdown(route, PRODUCTION_DOMAIN, is404);
         res.setHeader('X-Robots-Tag', 'noindex, follow');
         if (!is404 && route.canonicalUrl) {
           res.setHeader(
@@ -503,6 +889,23 @@ async function startServer() {
             `<${route.canonicalUrl}>; rel="canonical", </llms.txt>; rel="describedby"`
           );
         }
+
+        let markdown: string | undefined;
+        if (isProduction && !is404) {
+          const mdRel = route.path === '/' ? 'index.md' : `${route.path.replace(/^\/+/, '')}/index.md`;
+          markdown = getBoundedCache(prerenderMdCache, mdRel);
+          if (markdown === undefined) {
+            const preMd = readConfinedFile(path.resolve(distDir, 'agent-md'), mdRel);
+            if (preMd !== null) {
+              setBoundedCache(prerenderMdCache, mdRel, preMd);
+              markdown = preMd;
+            }
+          }
+        }
+        if (markdown === undefined) {
+          markdown = renderRouteMarkdown(route, PRODUCTION_DOMAIN, is404);
+        }
+
         return res
           .status(statusCode)
           .set({
@@ -512,9 +915,49 @@ async function startServer() {
           .send(markdown);
       }
 
+      if (isProduction && !is404) {
+        const htmlRel = route.path === '/' ? 'index.html' : `${route.path.replace(/^\/+/, '')}/index.html`;
+        let cachedHtml = getBoundedCache(prerenderHtmlCache, htmlRel);
+        if (cachedHtml === undefined) {
+          const preHtml = readConfinedFile(distDir, htmlRel);
+          if (preHtml !== null) {
+            setBoundedCache(prerenderHtmlCache, htmlRel, preHtml);
+            cachedHtml = preHtml;
+          }
+        }
+        if (cachedHtml !== undefined) {
+          res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+          return res
+            .status(200)
+            .set({
+              'Content-Type': 'text/html; charset=utf-8',
+              'Content-Language': route.lang === 'en' ? 'en-US' : 'tr-TR'
+            })
+            .send(cachedHtml);
+        }
+      }
+
+      let rawTemplate = '';
+      if (!isProduction && viteDevServer) {
+        const indexPath = path.resolve(__dirname, 'index.html');
+        rawTemplate = fs.readFileSync(indexPath, 'utf-8');
+        rawTemplate = await viteDevServer.transformIndexHtml(url, rawTemplate);
+      } else {
+        if (!cachedDistTemplate) {
+          res.setHeader('Cache-Control', 'no-store');
+          res.setHeader('Retry-After', '5');
+          return res.status(503).type('text/plain; charset=utf-8').send('Service Temporarily Unavailable');
+        }
+        rawTemplate = cachedDistTemplate;
+      }
+
       const htmlWithSeo = renderStaticRouteHtml(rawTemplate, route, PRODUCTION_DOMAIN, is404);
 
-      res
+      if (isProduction) {
+        res.setHeader('Cache-Control', is404 ? 'no-store' : 'no-cache, must-revalidate');
+      }
+
+      return res
         .status(statusCode)
         .set({
           'Content-Type': 'text/html; charset=utf-8',
@@ -529,7 +972,7 @@ async function startServer() {
     }
   });
 
-  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
     const statusCode =
       typeof err === 'object' &&
       err !== null &&
@@ -538,6 +981,11 @@ async function startServer() {
         ? (err as { status: number }).status
         : 500;
     const safeStatus = statusCode >= 400 && statusCode < 600 ? statusCode : 500;
+    if (safeStatus >= 500) {
+      const safePath = (req.path || '/').slice(0, 120);
+      const errMsg = err instanceof Error ? err.message : 'Unexpected server error';
+      console.error(`[server] ${req.method} ${safePath} -> ${safeStatus}: ${errMsg}`);
+    }
     if (!res.headersSent) {
       res
         .status(safeStatus)

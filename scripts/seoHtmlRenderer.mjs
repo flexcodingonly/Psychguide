@@ -103,8 +103,9 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
         { label: 'Research Hub', href: '/en/research' },
         { label: 'Psychodynamic', href: '/en/psychodynamic' },
         { label: '3D Lab', href: '/en/experimental' },
-        { label: 'About (TRPsych Labs)', href: '/en/about' },
+        { label: 'About', href: '/en/about' },
         { label: 'Contact', href: '/en/contact' },
+        { label: 'Terms and Privacy', href: '/en/terms' },
         { label: 'Türkçe', href: altTrPath }
       ]
     : [
@@ -115,8 +116,9 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
         { label: 'Araştırmalar', href: '/arastirmalar' },
         { label: 'Psikodinamik', href: '/psikodinamik' },
         { label: '3D Laboratuvar', href: '/deneysel' },
-        { label: 'Hakkında (TRPsych Labs)', href: '/hakkinda' },
+        { label: 'Hakkımızda', href: '/hakkinda' },
         { label: 'İletişim', href: '/iletisim' },
+        { label: 'Kullanım Koşulları ve Gizlilik', href: '/kullanim-kosullari' },
         { label: 'English', href: altEnPath }
       ];
 
@@ -247,9 +249,9 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
         <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #D5DEE7;font-size:13px;color:#4E616E;">
           <p>${escapeHtmlText(disclaimer)}</p>
           <nav aria-label="${isEn ? 'Footer Links' : 'Alt Bilgi Bağlantıları'}" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
-            <a href="${isEn ? '/en/about' : '/hakkinda'}">${isEn ? 'Editorial principles' : 'Editoryal ilkeler'}</a>
+            <a href="${isEn ? '/en/about' : '/hakkinda'}">${isEn ? 'About' : 'Hakkımızda'}</a>
             <a href="${isEn ? '/en/resources' : '/kaynaklar'}">${isEn ? 'Academic references' : 'Akademik kaynaklar'}</a>
-            <a href="${isEn ? '/en/terms' : '/kullanim-kosullari'}">${isEn ? 'Privacy policy' : 'Gizlilik politikası'}</a>
+            <a href="${isEn ? '/en/terms' : '/kullanim-kosullari'}">${isEn ? 'Terms and Privacy' : 'Kullanım Koşulları ve Gizlilik'}</a>
             <a href="${isEn ? '/en/contact' : '/iletisim'}">${isEn ? 'Contact' : 'İletişim'}</a>
             <a href="mailto:dogussonmez@trpsikiyatri.com">dogussonmez@trpsikiyatri.com</a>
           </nav>
@@ -470,6 +472,9 @@ export function renderRouteMarkdown(route, primaryDomain, is404 = false) {
     lines.push(`- **Canonical URL:** ${route.canonicalUrl || absUrl(route.path)}`);
   }
   lines.push(`- **Language:** ${isEn ? 'en-US' : 'tr-TR'}`);
+  if (!is404 && route.dateModified) {
+    lines.push(`- **${isEn ? 'Last Verified Update' : 'Son Doğrulanan Güncelleme'}:** ${route.dateModified}`);
+  }
   if (route.alternateUrls?.tr && route.alternateUrls?.en) {
     lines.push(`- **Alternates:** [Turkish](${route.alternateUrls.tr}) | [English](${route.alternateUrls.en})`);
   }
@@ -571,8 +576,8 @@ export function renderRouteMarkdown(route, primaryDomain, is404 = false) {
   );
   lines.push(
     isEn
-      ? `- [Editorial principles](${absUrl('/en/about')})\n- [Academic references](${absUrl('/en/resources')})\n- [Privacy policy](${absUrl('/en/terms')})\n- [Contact](${absUrl('/en/contact')}) · [dogussonmez@trpsikiyatri.com](mailto:dogussonmez@trpsikiyatri.com)\n- [AI Index (llms.txt)](${absUrl('/llms.txt')})`
-      : `- [Editoryal ilkeler](${absUrl('/hakkinda')})\n- [Akademik kaynaklar](${absUrl('/kaynaklar')})\n- [Gizlilik politikası](${absUrl('/kullanim-kosullari')})\n- [İletişim](${absUrl('/iletisim')}) · [dogussonmez@trpsikiyatri.com](mailto:dogussonmez@trpsikiyatri.com)\n- [AI Index (llms.txt)](${absUrl('/llms.txt')})`
+      ? `- [About](${absUrl('/en/about')})\n- [Academic references](${absUrl('/en/resources')})\n- [Terms and Privacy](${absUrl('/en/terms')})\n- [Contact](${absUrl('/en/contact')}) · [dogussonmez@trpsikiyatri.com](mailto:dogussonmez@trpsikiyatri.com)\n- [AI Index (llms.txt)](${absUrl('/llms.txt')})`
+      : `- [Hakkımızda](${absUrl('/hakkinda')})\n- [Akademik kaynaklar](${absUrl('/kaynaklar')})\n- [Kullanım Koşulları ve Gizlilik](${absUrl('/kullanim-kosullari')})\n- [İletişim](${absUrl('/iletisim')}) · [dogussonmez@trpsikiyatri.com](mailto:dogussonmez@trpsikiyatri.com)\n- [AI Index (llms.txt)](${absUrl('/llms.txt')})`
   );
 
   return `${lines.join('\n').trim()}\n`;
