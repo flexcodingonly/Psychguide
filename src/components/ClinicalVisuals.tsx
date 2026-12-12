@@ -389,14 +389,14 @@ export const DraftEditorialPlaceholder: React.FC<{
               : 'İÇERİK DURUMU'}
         </span>
         <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-          {isEn ? 'Currently under editorial review' : 'Henüz düzenleniyor'}
+          {isEn ? 'Pending physician review' : 'Hekim incelemesi bekliyor'}
         </h3>
         <p className="text-sm text-[#3B4E5C] leading-relaxed">
           <strong className="font-semibold text-[#0F1C2E]">{title}</strong>
           {subtitle ? ` (${subtitle})` : ''}{' '}
           {isEn
-            ? 'clinical details are currently being prepared for publication.'
-            : 'başlığına ait klinik detaylar henüz düzenleniyor.'}
+            ? 'clinical details are scheduled for physician review prior to full publication.'
+            : 'başlığına ait klinik detaylar hekim incelemesi sürecindedir.'}
         </p>
       </div>
     </div>

@@ -65,8 +65,8 @@ export const EMERGENCY_TOPICS_DATA_EN: EmergencyTopic[] = [
       },
       {
         step: '3. Mandatory Parenteral (IM) Intervention (Hospital/ED Monitoring Only)',
-        action: 'If oral therapy is refused and severe safety risk persists: Haloperidol 5 mg IM + Lorazepam 2 mg IM OR Olanzapine 10 mg IM monotherapy (2.5–5 mg IM in elderly/frail). Routine IV administration is not first-line.',
-        cautionNote: 'CRITICAL SAFETY WARNING: Parenteral (IM/IV) Olanzapine and parenteral Benzodiazepines must NEVER be given simultaneously or within <2 hours of each other! Risk of cardiorespiratory depression, severe hypotension, and respiratory arrest requires resuscitation readiness and close vital/SpO2 monitoring.'
+        action: 'If oral therapy is refused and severe safety risk persists: Haloperidol 5 mg IM + Lorazepam 2 mg IM OR Olanzapine 10 mg IM monotherapy (2.5–5 mg IM in elderly/frail). Routine IV administration is not first-line; no IV formulation of olanzapine exists.',
+        cautionNote: 'CRITICAL SAFETY WARNING: Co-administering IM olanzapine and parenteral benzodiazepines is NOT recommended (FDA labeling); EMA/TR SmPC specifies at least a 1-hour interval with close cardiorespiratory monitoring if unavoidable, and many emergency protocols enforce >=2 hours to prevent severe hypotension and respiratory depression.'
       }
     ],
     pharmacotherapyDosing: [
@@ -82,7 +82,7 @@ export const EMERGENCY_TOPICS_DATA_EN: EmergencyTopic[] = [
         route: 'Oral (ODT) or Intramuscular (IM)',
         dose: '5–10 mg (2.5–5 mg IM in elderly/frail patients)',
         frequency: 'EMA/TR SmPC combined daily max (PO+IM): 20 mg/day; US FDA IM label max: 30 mg/day',
-        pearl: 'Do not administer parenteral BZD within >=2 hours after IM olanzapine. High risk of severe respiratory depression in acute alcohol/opioid intoxication.'
+        pearl: 'IM-only parenteral route (no IV form). FDA advises against co-administering with parenteral BZDs; EMA/TR SmPC mandates >=1h separation (many ED protocols >=2h). High risk of severe respiratory depression in acute alcohol/opioid intoxication.'
       },
       {
         drug: 'Aripiprazole',

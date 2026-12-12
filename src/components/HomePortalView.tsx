@@ -10,7 +10,6 @@ import heroWarmStudy from '../assets/images/hero_warm_study_1794669477320.jpg';
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getUiStrings } from '../i18n/uiStrings';
-import { isDraftPatientGuideTarget } from '../data/publicationRegistry';
 
 interface HomePortalViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -364,9 +363,6 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 shrink-0">
-                  {isDraftPatientGuideTarget(item.id) && (
-                    <span className="text-[11px] text-[#566A77]">{ui.home.draftBadge}</span>
-                  )}
                   <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4] group-hover:text-[#1B2A41] shrink-0 transition-colors" />
                 </span>
               </button>

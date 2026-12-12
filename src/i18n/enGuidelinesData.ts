@@ -196,9 +196,9 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     lastUpdated: '2024 Update',
     evidenceCertainty: 'High (Level 1 Acute Mania & Maintenance Evidence)',
     recommendationStrength: 'Strong Recommendation (Lithium / Atypical Antipsychotic / Lamotrigine Maintenance)',
-    regionalDifferences: 'EMA, MHRA, and TITCK enforce two-specialist sign-off (<55 years), female PPP, and >=3-month male contraception + no sperm donation post-cessation; US FDA labeling primarily emphasizes fetal pregnancy risk.',
+    regionalDifferences: 'Female PPP is mandatory across Europe and Turkey (EMA/MHRA/TITCK); UK MHRA uniquely enforces two-specialist sign-off for <55-year-old females and males. EMA, TITCK, and MHRA mandate >=3-month male contraception + no sperm donation post-cessation based on observational paternal signals (causality unestablished); US FDA primarily emphasizes pregnancy/migraine contraindications and boxed teratogenicity warnings.',
     executiveSummary:
-      'In Bipolar I disorder, antidepressant monotherapy is contraindicated/not recommended due to manic switch and rapid-cycling risk; in Bipolar II depression, guidelines vary but require close clinical vigilance. First-line acute mania therapy includes lithium, valproate, or atypical antipsychotics. Lithium remains a cornerstone maintenance agent; observational studies strongly link lithium with reduced suicide risk, though RCT and meta-analytic estimates vary.',
+      'In Bipolar I disorder, antidepressant monotherapy is contraindicated/not recommended due to manic switch and rapid-cycling risk; in Bipolar II depression, guidelines vary but require close clinical vigilance. First-line acute mania therapy includes lithium, valproate, or atypical antipsychotics. Lithium remains a cornerstone maintenance agent; observational cohorts and select meta-analyses associate lithium with lower suicide risk, though RCT evidence varies and pharmacotherapy never replaces acute crisis safety planning.',
     diagnosticWorkup: [
       'Baseline Lithium Workup: Serum creatinine, eGFR, TSH, calcium, ECG, and pregnancy test',
       'Baseline Valproate Workup: Hepatic transaminases (AST, ALT), CBC (platelet count), and pregnancy test',
@@ -232,7 +232,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
             classType: 'Anticonvulsant Mood Stabilizer',
             dosageGuide: '20 mg/kg/day loading; Target serum level: 50–100 mcg/mL',
             clinicalNote:
-              'Favored in mixed episodes, dysphoric mania, rapid cycling, or comorbid head trauma/substance use. CONTRAINDICATED in females of childbearing potential without a Pregnancy Prevention Program (PPP); males require effective contraception during therapy and >=3 months after stopping plus no sperm donation for 3 months. Patients must NEVER stop valproate abruptly without consulting a specialist.'
+              'Favored in mixed episodes, dysphoric mania, rapid cycling, or comorbid head trauma/substance use. CONTRAINDICATED in females of childbearing potential without a Pregnancy Prevention Program (PPP); EMA/TITCK/MHRA advise effective male contraception during therapy and >=3 months post-cessation plus no sperm donation (UK MHRA also requires <55y two-specialist sign-off). Patients must NEVER stop valproate abruptly without consulting a specialist.'
           },
           {
             name: 'Olanzapine / Risperidone / Quetiapine',
@@ -294,7 +294,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
             classType: 'Mood Stabilizer',
             dosageGuide: 'Serum level: typically 0.6–0.8 mEq/L (check every 3–6 months)',
             clinicalNote:
-              'Reduces both manic and depressive recurrences; observational cohorts demonstrate significant association with lower suicide risk.'
+              'Reduces both manic and depressive recurrences; observational cohorts and select meta-analyses report lower suicide risk, though short-term RCT data are more variable and never substitute for safety planning.'
           }
         ],
         durationBeforeSwitch: 'Long-term / Ongoing maintenance under clinician supervision',
@@ -316,7 +316,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
       {
         population: 'Reproductive-Age Female and Male Patients',
         recommendation:
-          'Valproate is contraindicated in females of childbearing potential without a Pregnancy Prevention Program (PPP); EMA/MHRA/TITCK guidance also requires effective contraception during treatment and >=3 months post-cessation plus no sperm donation for 3 months in males. Warn patients NEVER to stop valproate abruptly without consulting their specialist. Evaluate lithium, lamotrigine, or selected antipsychotics via individualized benefit–risk.'
+          'Valproate is contraindicated in females of childbearing potential without a Pregnancy Prevention Program (PPP); EMA/TITCK/MHRA guidance also applies >=3-month male contraception and no sperm donation precautions based on observational paternal exposure signals (UK MHRA additionally requires <55y two-specialist sign-off). Warn patients NEVER to stop valproate abruptly without consulting their specialist. Evaluate lithium, lamotrigine, or selected antipsychotics via individualized benefit–risk.'
       },
       {
         population: 'Renal Impairment',
@@ -574,7 +574,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     corePrinciples: [
       'The goal of agitation pharmacotherapy is calm, safe engagement—not deep sedation or coma.',
       'Oral administration always takes priority over IM injection when safely accepted, minimizing trauma.',
-      '⚠️ CRITICAL WARNING: NEVER co-administer parenteral IM olanzapine and parenteral IM benzodiazepines (lorazepam/midazolam) concurrently! Risk of severe hypotension and fatal respiratory arrest; maintain at least a 2-hour separation.'
+      '⚠️ CRITICAL WARNING: Co-administration of IM olanzapine and parenteral benzodiazepines is NOT recommended (FDA warning); EMA/TR SmPC requires at least a 1-hour gap with close monitoring if unavoidable, and many emergency protocols enforce >=2 hours to prevent severe hypotension and cardiorespiratory depression. Note: no IV formulation of olanzapine exists.'
     ],
     algorithmSteps: [
       {

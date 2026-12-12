@@ -473,10 +473,10 @@ export const ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS: Medication[] = [
     brandNamesTR: ['Leqembi (FDA, MHRA ve Nisan 2025 EMA onaylı — TR’de rutin SGK/ticari erişim henüz sınırlı/yok)'],
     drugClass: 'Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)',
     clinicalStatus: 'standard_approved',
-    regionalApprovals: 'FDA Tam Onay; Avrupa Komisyonu / EMA (Nisan 2025) ve MHRA tarafından YALNIZCA APOE4 non-carrier (0 kopya) veya heterozigot (1 kopya) erken Alzheimer hastaları için onaylanmıştır (APOE4 homozigotlarda EMA/MHRA\'da KONTRENDİKEDİR!); TİTCK rutin erişimi henüz tamamlanmamıştır.',
+    regionalApprovals: 'FDA Tam Onay (APOE4 testi/danışmanlık şartlı; homozigotları dışlamaz); Avrupa Komisyonu / EMA (Nisan 2025) ve MHRA tarafından YALNIZCA APOE4 non-carrier (0 kopya) veya heterozigot (1 kopya) erken Alzheimer hastaları için onaylanmıştır (APOE4 homozigotları EMA/MHRA kapsamı dışındadır); TİTCK rutin erişimi henüz tamamlanmamıştır.',
     indications: ['Erken Evre Alzheimer Hastalığı (Hafif Kognitif Bozukluk [MCI] veya Hafif Demans — amiloid pozitifliği PET/BOS ile kanıtlı!)'],
     startingDose: '10 mg/kg IV infüzyon 2 haftada bir (yaklaşık 1 saatlik infüzyon)',
-    targetDose: '10 mg/kg IV her 2 haftada bir (Clarity AD çalışması: 18 ayda CDR-SB progresyonunda ~%27 göreceli yavaşlama)',
+    targetDose: '10 mg/kg IV her 2 haftada bir (Clarity AD: 18 ayda CDR-SB değişimi 1,21 vs 1,66; fark −0,45 puan, ~%27 göreceli yavaşlama)',
     maxDose: '10 mg/kg her 2 haftada bir',
     halfLife: '~5 - 7 gün',
     metabolismEnzymes: ['Monoklonal IgG1 antikor proteolitik katabolizması (CYP450 etkileşimi yok)'],
@@ -485,15 +485,15 @@ export const ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS: Medication[] = [
     ],
     commonSideEffects: ['İnfüzyon reaksiyonları (~%26)', 'ARIA-E (beyin vazojenik ödemi — ~%12.6)', 'ARIA-H (serebral mikrohemoraji/yüzeysel sideroz — ~%17.3)', 'Baş ağrısı'],
     blackBoxWarnings: [
-      'ARIA (AMİLOİD İLİŞKİLİ GÖRÜNTÜLEME ANORMALLİKLERİ — FDA Kutu Uyarısı): Ölümcül olabilen beyin ödemi (ARIA-E) ve beyin kanaması (ARIA-H)! APOE4 homozigot (2 kopya) hastalarda risk çok yüksektir (bu nedenle EMA/MHRA homozigotları HARİÇ TUTMUŞTUR!). ANTİKOAGÜLAN kullananlarda veya tPA trombolizi sırasında ağır ölümcül beyin kanaması riski nedeniyle yüksek tedbir/kaçınma şarttır!'
+      'ARIA (AMİLOİD İLİŞKİLİ GÖRÜNTÜLEME ANORMALLİKLERİ — FDA Kutu Uyarısı): Ölümcül olabilen beyin ödemi (ARIA-E) ve beyin kanaması (ARIA-H)! APOE4 homozigot (2 kopya) hastalarda risk en yüksektir: FDA tedavi öncesi APOE4 testi ve risk danışmanlığı ister (homozigotları dışlamaz); EMA (Nisan 2025) ve MHRA ise homozigotları HARİÇ TUTAR (yalnızca 0 veya 1 kopya)! ANTİKOAGÜLAN kullananlarda veya tPA trombolizi sırasında ağır ölümcül beyin kanaması riski nedeniyle yüksek tedbir/kaçınma şarttır!'
     ],
-    monitoringLabs: ['ZORUNLU: Başlangıç APOE4 genotiplemesi, PET/BOS amiloid teyidi, bazal beyin MRG + 5., 7. ve 14. infüzyonlar öncesi (güncel etiketlerde 3. öncesi dahil!) seri beyin MRG takibi!'],
+    monitoringLabs: ['ZORUNLU: Başlangıç APOE4 genotiplemesi, PET/BOS amiloid teyidi, bazal beyin MRG + 5., 7. ve 14. infüzyonlar öncesi (EMA’da 3. infüzyon öncesi dahil) seri beyin MRG takibi!'],
     pregnancyLactation: 'Geriatrik popülasyon endikasyonudur.',
     clinicalPearls: [
-      'Klinik beklenti dürüstçe yönetilmelidir: Lekanemab hastalığı geri çevirmez, 18 ayda bilişsel kötüleşmeyi yaklaşık 4-5 ay (~%27) yavaşlatır ve sıkı MRG/APOE4 güvenlik programı gerektirir.'
+      'Klinik beklenti dürüstçe yönetilmelidir: Lekanemab hastalığı iyileştirmez veya durdurmaz; Clarity AD çalışmasında 18 ayda 18 puanlık CDR-SB ölçeğinde −0,45 puanlık ortalama fark (1,21 vs 1,66; ~%27 göreceli yavaşlama) sağlamıştır. Göreceli %27 yavaşlama garantili kazanılmış ay süresi olarak yorumlanmamalıdır.'
     ],
     formulationsTR: 'TR\'de henüz yaygın geri ödeme/ticari ruhsatı bulunmamaktadır.',
-    regulatoryNotes: 'FDA + EMA (Nisan 2025 — APOE4 ≤1 kopya kısıtlı) + MHRA onaylı; NICE NHS maliyet-etkinlik erişim engeli sürmüştür.',
+    regulatoryNotes: 'FDA (test/danışmanlık şartlı, homozigotlara açık) vs EMA (Nisan 2025) & MHRA (APOE4 ≤1 kopya kısıtlı) düzenlemeleri farklılaşır; NICE NHS maliyet-etkinlik erişim engeli sürmüştür.',
     references: ['FDA DailyMed: Leqembi', 'EMA Decision on Leqembi (April 2025)', 'Clarity AD Trial (van Dyck et al., NEJM 2023)']
   },
   {
@@ -502,7 +502,7 @@ export const ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS: Medication[] = [
     brandNamesTR: ['Kisunla (FDA 2024, MHRA ve 2025 EMA onaylı — TR’de rutin ticari erişim yok)'],
     drugClass: 'Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)',
     clinicalStatus: 'standard_approved',
-    regionalApprovals: 'FDA (2024), MHRA ve EMA/EC (2025 — modifiye yavaş titrasyonla APOE4 0 veya 1 kopya hastalar için) erken semptomatik Alzheimer onaylıdır; TİTCK rutin geri ödeme/erişimi henüz yoktur.',
+    regionalApprovals: 'FDA (2024; APOE4 testi/danışmanlık şartlı, homozigotları dışlamaz), MHRA ve EMA/EC (2025 — modifiye yavaş titrasyonla APOE4 0 veya 1 kopya hastalar için) erken semptomatik Alzheimer onaylıdır; TİTCK rutin geri ödeme/erişimi henüz yoktur.',
     indications: ['Erken Semptomatik Alzheimer Hastalığı (MCI veya Hafif Demans — amiloid patolojisi doğrulanmış)'],
     startingDose: 'Modifiye yavaş titrasyon (TRAILBLAZER-ALZ 6): 1. infüzyon 350 mg → 2. infüzyon 700 mg → 3. infüzyon 1050 mg → 4. ve sonrası 1400 mg 4 haftada bir IV',
     targetDose: '1400 mg IV her 4 haftada bir (amiloid plaklar PET\'te temizlendiğinde tedavi kesilebilir!)',
@@ -514,7 +514,7 @@ export const ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS: Medication[] = [
     ],
     commonSideEffects: ['ARIA-E (~%24 klasik dozda; TRAILBLAZER-ALZ 6 yavaş titrasyonda ~%14’e düşmüştür)', 'ARIA-H (mikrokanama)', 'İnfüzyon reaksiyonları', 'Baş ağrısı'],
     blackBoxWarnings: [
-      'ARIA (FDA Kutu Uyarısı): Ölüme yol açabilen serebral ödem ve hemoraji; başlangıç öncesi APOE4 testi şarttır; EMA ve MHRA APOE4 homozigotlarını (2 kopya) hariç tutmuştur; antikoagülan/trombolitiklerle kanama riski yüksektir.'
+      'ARIA (FDA Kutu Uyarısı): Ölüme yol açabilen serebral ödem ve hemoraji; FDA başlangıç öncesi APOE4 testi ve risk danışmanlığı ister (homozigotları dışlamaz), EMA ve MHRA ise APOE4 homozigotlarını (2 kopya) hariç tutmuştur; antikoagülan/trombolitiklerle kanama riski yüksektir.'
     ],
     monitoringLabs: ['ZORUNLU APOE4 testi, amiloid PET/BOS, bazal beyin MRG + 2., 3., 4. ve 7. infüzyonlar öncesi beyin MRG izlemi.'],
     pregnancyLactation: 'Geriatrik popülasyon ilacıdır.',

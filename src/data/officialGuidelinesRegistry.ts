@@ -219,7 +219,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG185 Link',
     firstLineTherapy: 'Akut manide Haloperidol, Olanzapin, Risperidon veya Ketiyapin; idame için Lityum (Lityum tolere edilemezse veya yetersizse Olanzapin, Ketiyapin ya da Valproat kısıtlamalara tabi olarak).',
     scopeAndRecommendations: 'Birinci ve ikinci basamak değerlendirme, riskli davranış yönetimi ve üreme çağındaki bireylerde Valproat kısıtlamaları.',
-    keyNotes: 'Valproat teratojenik/nörogelişimsel risk nedeniyle doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmadan kullanılmaz; güncel MHRA/EMA/NICE güncellemeleri 55 yaş altı kadın ve erkek hastalarda iki uzman imzalı risk onayı / erkek preconception uyarılarını eklemiştir.'
+    keyNotes: 'Valproat teratojenik/nörogelişimsel risk nedeniyle doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmadan kullanılmaz; Birleşik Krallık MHRA/NICE güncellemeleri 55 yaş altı kadın ve erkek başlangıçlarında iki uzman imzalı onay şartı eklerken, EMA ve TİTCK PPP ile birlikte erkek hastalarda ≥3 ay kontrasepsiyon/sperm bağışı yasağı öngörür.'
   },
   {
     id: 'bip-bap-2016',

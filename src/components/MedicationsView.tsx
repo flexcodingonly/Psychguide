@@ -184,11 +184,11 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
       const text = isEn
         ? `PSYCHIATRY Medication Monograph: ${displayName} (${displayClass})\n` +
           `Brand Names (TR Reference): ${med.brandNamesTR.join(', ')}\n` +
-          `Status: Currently in editorial review\n` +
+          `Status: Pending physician review\n` +
           `Source: PSYCHIATRY`
         : `PSİKİYATRİ İlaç Monografı: ${med.genericName} (${med.drugClass})\n` +
           `TR Ticari İsimler: ${med.brandNamesTR.join(', ')}\n` +
-          `Durum: Henüz düzenleniyor\n` +
+          `Durum: Hekim incelemesi bekliyor\n` +
           `Kaynak: PSİKİYATRİ`;
       await copyToClipboard(text);
       setCopiedId(med.id);
@@ -442,13 +442,13 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                     </span>
                     <div className="flex items-center gap-1.5">
                       {hasBookmark && <BookmarkCheck className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`} />}
-                      <span className={`text-[10px] font-medium font-mono tabular-nums ${
-                        isSelected ? 'text-[#DCE4ED]' : 'text-[#4E616E]'
-                      }`}>
-                        {med.isDraft
-                          ? (isEn ? 'In editorial review' : 'Henüz düzenleniyor')
-                          : `${isEn ? 'Target:' : 'Hedef:'} ${med.targetDose.split(' ')[0]} mg`}
-                      </span>
+                      {!med.isDraft && (
+                        <span className={`text-[10px] font-medium font-mono tabular-nums ${
+                          isSelected ? 'text-[#DCE4ED]' : 'text-[#4E616E]'
+                        }`}>
+                          {`${isEn ? 'Target:' : 'Hedef:'} ${med.targetDose.split(' ')[0]} mg`}
+                        </span>
+                      )}
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
@@ -508,12 +508,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                     </span>
                   ) : null;
                 })()}
-                {activeMed.isDraft ? (
-                  <span className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#566A77] flex items-center gap-1.5 font-mono">
-                    <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
-                    {isEn ? 'In editorial review' : 'Henüz düzenleniyor'}
-                  </span>
-                ) : (
+                {!activeMed.isDraft && (
                   <span className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[#3B4E5C] flex items-center gap-1.5 font-mono tabular-nums">
                     <Clock className="w-3.5 h-3.5 text-[#1B2A41]" />
                     {isEn ? 'Half-Life (t½):' : 'Yarılanma Ömrü (t½):'} {activeMed.halfLife}

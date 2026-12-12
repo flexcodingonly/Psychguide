@@ -427,7 +427,7 @@ export const COMPARISON_MAP_DATA_EN: GuidelineComparisonDataEn[] = [
       firstLine: 'Mania: haloperidol, olanzapine, risperidone, or quetiapine. Maintenance: lithium.',
       psychotherapy: 'Individual/group psychoeducation and early-warning relapse planning.',
       augmentation: 'Olanzapine/quetiapine or restricted valproate if lithium is unsuitable.',
-      specialHighlight: 'Prohibits valproate in females of childbearing potential without PPP; adds updated male reproductive precautions.'
+      specialHighlight: 'Prohibits valproate in females of childbearing potential without PPP; UK MHRA <55y two-specialist sign-off and male precautions apply regionally.'
     },
     ranzcp: {
       year: '2020',
@@ -437,7 +437,7 @@ export const COMPARISON_MAP_DATA_EN: GuidelineComparisonDataEn[] = [
       specialHighlight: 'Highlights monotherapy strength of lamotrigine and quetiapine in Bipolar II depression.'
     },
     consensusSummary:
-      'Lithium holds the strongest worldwide consensus for bipolar maintenance relapse prevention and observational suicide-risk reduction.',
+      'Lithium holds the strongest worldwide consensus for bipolar maintenance relapse prevention; observational cohorts and select meta-analyses associate lithium with lower suicide risk, though RCT evidence varies and crisis safety planning remains essential.',
     keyDifferences:
       'NICE prioritizes antipsychotics first in acute mania, while CANMAT and APA place lithium and divalproex as co-equal first-line options; guidelines also show nuanced differences regarding antidepressants in Bipolar II depression.'
   },

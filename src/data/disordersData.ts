@@ -34,9 +34,9 @@ export const DISORDERS_DATA: Disorder[] = [
     ],
     subtypesOrSpecifiers: [
       'Anksiyeteli Sıkıntı ile (With anxious distress)',
-      'Karma Özellikli (With mixed features - hipomanik belirtiler)',
+      'Karma Özellikli (With mixed features — epizodun günlerinin çoğunda ≥3 özgül karşı kutup belirtisi)',
       'Melankolik Özellikli (Sabah kötüleşmesi, erken uyanma, şiddetli psikomotor yavaşlama)',
-      'Atipik Özellikli (Duygudurum tepkiselliği, kurşun felci, hipersomni, aşırı yeme, reddedilme duyarlılığı)',
+      'Atipik Özellikli (Duygudurum tepkiselliği + 4 ölçütten ≥2\'si: kurşun felci, hipersomni, aşırı yeme/kilo artışı, reddedilme duyarlılığı)',
       'Psikotik Özellikli (Duygudurumla uyumlu / uyumsuz hezeyan veya varsanılar)',
       'Peripartum Başlangıçlı (Gebelikte veya doğumdan sonraki 4 hafta içinde)'
     ],
@@ -144,7 +144,7 @@ export const DISORDERS_DATA: Disorder[] = [
     clinicalPearls: [
       'Bipolar depresyonda özellikle Bipolar I olgularında antidepresan monoterapisi manik kayma (switch) ve hızlı döngü riskini artırabilir.',
       'Lityum, özellikle gözlemsel çalışmalar ve meta-analizlerde intihar ve kendine zarar verme riskinde azalma ile en tutarlı ilişki gösteren duygudurum dengeleyicidir (ancak tek başına ilaç, akut güvenlik planı ve klinik izlemin yerini tutmaz).',
-      'Valproat doğurganlık çağındaki kadınlarda yüksek majör konjenital malformasyon ve nörogelişimsel bozukluk riski nedeniyle Gebelik Önleme Programı (PPP) olmadan kontrendikedir; güncel EMA/MHRA/TİTCK güvenlik uyarıları erkek hastalarda da çocuk sahibi olmadan önceki 3 ayda potansiyel risk nedeniyle önlem ve bilgilendirme gerektirir.'
+      'Valproat doğurganlık çağındaki kadınlarda yüksek majör konjenital malformasyon ve nörogelişimsel risk nedeniyle Gebelik Önleme Programı (PPP) olmadan kontrendikedir; EMA ve TİTCK erkek hastalarda da gözlemsel potansiyel baba maruziyeti sinyali (nedensellik kesinleşmemiş olsa da) nedeniyle kesim sonrası ≥3 ay kontrasepsiyon + sperm bağışı yasağı uygular, Birleşik Krallık MHRA ise ek olarak <55 yaş hastalarda iki uzman imzalı onay şartı arar. Hastalar uzmana danışmadan ilacı asla aniden kesmemelidir.'
     ],
     dsm5TrNotes: 'DSM-5-TR Bipolar I için yaşam boyu en az bir manik dönem (≥7 gün veya yatış/psikoz) gerektirir; yüksek enerjili hedefe yönelik etkinlik artışı Kriter A\'nın zorunlu parçasıdır.',
     icd11Notes: 'ICD-11 (6A60/6A61) mani ve hipomani tanımında artmış enerji/aktiviteyi temel eşik sayar; madde/antidepresan ile tetiklenen manik dönemlerin tam sendrom sürüyorsa bipolar tanısına katkısını yapılandırır.',
@@ -704,7 +704,7 @@ export const DISORDERS_DATA: Disorder[] = [
     durationRequired: 'En az 1 ay boyunca süren bir veya daha fazla sanrı.',
     coreCriteria: [
       'En az 1 ay süren bir veya daha fazla sanrının varlığı.',
-      'Şizofreni A ölçütü hiçbir zaman karşılanmamıştır (sanrı konusuna uygun koku/dokunma varsanıları dışında belirgin işitsel/görsel varsanı yoktur).',
+      'Şizofreni A ölçütü hiçbir zaman karşılanmamıştır. Not: Varsanılar varsa bile belirgin değildir ve sanrı temasıyla ilişkilidir (ör. parazit sanrısına eşlik eden böcek gezme hissi; baskın/bağımsız işitsel veya görsel varsanılar beklenmez).',
       'Sanrının veya sonuçlarının doğrudan etkisi dışında işlevsellik belirgin olarak bozulmamıştır ve davranışlar açıkça tuhaf ya da garip değildir.',
       'Varsa duygudurum atakları sanrılı dönemlerin süresine göre kısa sürmüştür.'
     ],

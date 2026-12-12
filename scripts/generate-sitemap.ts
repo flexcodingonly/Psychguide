@@ -1123,6 +1123,7 @@ const routeSpecs: RoutePairSpec[] = [
 // 6. Active Patient Guide Conditions (15 complete TR <-> EN pairs)
 for (const pair of ACTIVE_PATIENT_CONDITION_PAIRS) {
   const enGuide = ENGLISH_DISORDER_GUIDES[pair.guideKey];
+  const regGuide = PATIENT_GUIDE_REGISTRY.find((g) => g.trSlug === pair.tr);
   routeSpecs.push({
     routeBase: { portal: 'patient', targetId: pair.tr },
     cluster: 'patient_condition',
@@ -1130,9 +1131,9 @@ for (const pair of ACTIVE_PATIENT_CONDITION_PAIRS) {
     intent: 'patient_education',
     priority: '0.9',
     changefreq: 'monthly',
-    h1Tr: `${enGuide.name} — Hasta ve Aile Rehberi`,
+    h1Tr: `${regGuide?.trName || enGuide.name} — Hasta ve Aile Rehberi`,
     h1En: enGuide.seoHeading,
-    leadTr: `${pair.tr} belirtileri, tıbbi ayırıcı tanısı, psikoterapi ve ilaç tedavisi seçenekleri ile aileler için pratik yaklaşım rehberi.`,
+    leadTr: regGuide?.trSeoDesc || `${pair.tr} belirtileri, tıbbi ayırıcı tanısı, psikoterapi ve ilaç tedavisi seçenekleri ile aileler için pratik yaklaşım rehberi.`,
     leadEn: enGuide.warmIntro,
     bulletsTr: ['Duygusal, bedensel ve zihinsel belirtiler', 'Kanıta dayalı terapi ve tıbbi tedavi seçenekleri', 'Aileler için iletişim rehberi ve hekime başvuru zamanı'],
     bulletsEn: enGuide.symptomsEmotions.slice(0, 3),
@@ -1687,6 +1688,9 @@ for (const d of DISORDERS_DATA) {
     citations: locEn.references
   };
 
+  const matchingGuide = PATIENT_GUIDE_REGISTRY.find(
+    (g) => g.isIndexable && (g.aliases.includes(d.id.toLowerCase()) || g.key === d.id.toLowerCase())
+  );
   routeSpecs.push({
     routeBase: { portal: 'professional', section: 'disorders', targetId: d.id },
     cluster: 'clinical_disorder',
@@ -1708,11 +1712,22 @@ for (const d of DISORDERS_DATA) {
       'Includes differential diagnosis, red flags, and evidence-based first-line treatment guidance'
     ],
     relatedTr: [
+      ...(matchingGuide
+        ? [{ label: `${matchingGuide.trName} (Hasta ve Aile Rehberi)`, href: `/bireysel/hastalik/${matchingGuide.trSlug}` }]
+        : []),
       { label: `Tüm Psikiyatrik Tanılar (${DISORDERS_DATA.length})`, href: '/klinik/tanilar' },
       { label: 'Psikotrop İlaç Monografları', href: '/klinik/tedaviler' },
       { label: 'Klinik Kılavuzlar', href: '/klinik/kilavuzlar' }
     ],
     relatedEn: [
+      ...(matchingGuide
+        ? [
+            {
+              label: `${ENGLISH_DISORDER_GUIDES[matchingGuide.enGuideKey as keyof typeof ENGLISH_DISORDER_GUIDES]?.name || matchingGuide.trName} (Patient & Family Guide)`,
+              href: `/en/everyone/condition/${matchingGuide.enSlug}`
+            }
+          ]
+        : []),
       { label: `All Psychiatric Disorders (${DISORDERS_DATA.length})`, href: '/en/clinical/disorders' },
       { label: 'Psychotropic Drug Monographs', href: '/en/clinical/medications' },
       { label: 'Clinical Guidelines', href: '/en/clinical/guidelines' }

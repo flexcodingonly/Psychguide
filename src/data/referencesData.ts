@@ -263,7 +263,7 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Kadınlarda Gebelik Önleme Programına (PPP) ek olarak erkek hastalarda tedavi süresince ve kesildikten sonraki en az 3 ay etkili kontrasepsiyon + sperm bağışı yapmama tedbirlerini ve hiçbir hastanın uzmana danışmadan valproatı aniden kesmemesi uyarısını getirir.',
     doiOrLink: 'https://www.ema.europa.eu/en/medicines/human/referrals/valproate-containing-medicines-0',
-    relevance: 'Valproat kadın ve erkek üreme güvenliği, iki uzman onayı ve ani kesim uyarısı.'
+    relevance: 'EMA/TİTCK PPP ve erkek ≥3 ay kontrasepsiyon tedbirleri, Birleşik Krallık MHRA <55 yaş iki uzman onayı ve ani kesim yasağı uyarısı.'
   },
   {
     id: 'va_dod_ptsd_2023',

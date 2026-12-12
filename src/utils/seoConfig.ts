@@ -1569,10 +1569,16 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
 
     const registryGuide = findPatientGuideBySlugOrKey(key);
     if (registryGuide) {
+      const enGuideName = ENGLISH_DISORDER_GUIDES[registryGuide.enGuideKey as keyof typeof ENGLISH_DISORDER_GUIDES]?.name;
       if (registryGuide.isIndexable && trConditionSeoMap[key]) {
         const c = trConditionSeoMap[key];
         return finalize(c.title, c.desc, 'article', c.name, [
-          { '@type': 'MedicalCondition', name: c.name, description: c.desc }
+          {
+            '@type': 'MedicalCondition',
+            name: c.name,
+            ...(enGuideName && enGuideName !== c.name ? { alternateName: enGuideName } : {}),
+            description: c.desc
+          }
         ]);
       }
       return finalize(
@@ -1580,7 +1586,14 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         registryGuide.trSeoDesc,
         'article',
         registryGuide.trName,
-        [{ '@type': 'MedicalCondition', name: registryGuide.trName, description: registryGuide.trSeoDesc }],
+        [
+          {
+            '@type': 'MedicalCondition',
+            name: registryGuide.trName,
+            ...(enGuideName && enGuideName !== registryGuide.trName ? { alternateName: enGuideName } : {}),
+            description: registryGuide.trSeoDesc
+          }
+        ],
         !registryGuide.isIndexable
       );
     }
@@ -1693,6 +1706,24 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (route.targetId) {
       const disorder = DISORDERS_DATA.find(d => d.id === route.targetId);
       if (disorder) {
+        const enCounterpart = ENGLISH_DISORDER_NAMES[disorder.id]?.name;
+        const medicalCodes = [
+          ...(disorder.icd11Code
+            ? [{ '@type': 'MedicalCode', code: disorder.icd11Code, codingSystem: 'ICD-11' }]
+            : []),
+          ...(disorder.dsmCode
+            ? [{ '@type': 'MedicalCode', code: disorder.dsmCode, codingSystem: 'DSM-5-TR' }]
+            : [])
+        ];
+        const possibleTreatment = (disorder.firstLineTreatments || [])
+          .slice(0, 3)
+          .map(t => ({ '@type': 'MedicalTherapy', name: t.recommendation }));
+        const differentialDiagnosis = (disorder.differentialDiagnosis || [])
+          .slice(0, 4)
+          .map(ddx => ({
+            '@type': 'DDxElement',
+            diagnosis: { '@type': 'MedicalCondition', name: ddx.condition }
+          }));
         return finalize(
           `${disorder.name} (DSM-5-TR / ICD-11) Tanı & Tedavi | TRPsikiyatri`,
           `${disorder.summary.slice(0, 155)}`,
@@ -1702,10 +1733,15 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
             {
               '@type': 'MedicalCondition',
               name: disorder.name,
+              ...(enCounterpart && enCounterpart !== disorder.name ? { alternateName: enCounterpart } : {}),
               description: disorder.summary,
-              code: disorder.icd11Code
-                ? { '@type': 'MedicalCode', code: disorder.icd11Code, codingSystem: 'ICD-11' }
-                : undefined
+              ...(medicalCodes.length === 1
+                ? { code: medicalCodes[0] }
+                : medicalCodes.length > 1
+                  ? { code: medicalCodes }
+                  : {}),
+              ...(possibleTreatment.length > 0 ? { possibleTreatment } : {}),
+              ...(differentialDiagnosis.length > 0 ? { differentialDiagnosis } : {})
             }
           ],
           undefined,
@@ -2104,8 +2140,8 @@ function getEnglishSeoMetadata(
     if (registryGuide && !registryGuide.isIndexable) {
       const draftGuide = ENGLISH_DISORDER_GUIDES[patientKey];
       return finalize(
-        draftGuide ? `${draftGuide.seoHeading} | TRPsikiyatri` : `${route.targetId} — Draft Patient Guide | TRPsikiyatri`,
-        draftGuide?.warmIntro ? draftGuide.warmIntro.slice(0, 165) : 'This patient educational overview is currently in editorial preparation.',
+        draftGuide ? `${draftGuide.seoHeading} | TRPsikiyatri` : `${route.targetId} — Patient Guide (Pending Review) | TRPsikiyatri`,
+        draftGuide?.warmIntro ? draftGuide.warmIntro.slice(0, 165) : 'This patient educational overview is pending physician review.',
         'article',
         draftGuide?.name || route.targetId,
         draftGuide ? [{ '@type': 'MedicalCondition', name: draftGuide.name, description: draftGuide.warmIntro }] : [],
@@ -2239,6 +2275,23 @@ function getEnglishSeoMetadata(
         const localized = getLocalizedDisorder(disorder, 'en');
         const enDisorder = getEnglishDisorderSeo(disorder.id, disorder.name);
         const enName = getEnglishDisorderDisplayName(disorder.id, disorder.name);
+        const medicalCodes = [
+          ...(localized.icd11Code
+            ? [{ '@type': 'MedicalCode', code: localized.icd11Code, codingSystem: 'ICD-11' }]
+            : []),
+          ...(localized.dsmCode
+            ? [{ '@type': 'MedicalCode', code: localized.dsmCode, codingSystem: 'DSM-5-TR' }]
+            : [])
+        ];
+        const possibleTreatment = (localized.firstLineTreatments || [])
+          .slice(0, 3)
+          .map(t => ({ '@type': 'MedicalTherapy', name: t.recommendation }));
+        const differentialDiagnosis = (localized.differentialDiagnosis || [])
+          .slice(0, 4)
+          .map(ddx => ({
+            '@type': 'DDxElement',
+            diagnosis: { '@type': 'MedicalCondition', name: ddx.condition }
+          }));
         return finalize(
           enDisorder.title,
           enDisorder.desc,
@@ -2248,10 +2301,15 @@ function getEnglishSeoMetadata(
             {
               '@type': 'MedicalCondition',
               name: enName,
+              ...(disorder.name !== enName ? { alternateName: disorder.name } : {}),
               description: enDisorder.desc,
-              code: localized.icd11Code
-                ? { '@type': 'MedicalCode', code: localized.icd11Code, codingSystem: 'ICD-11' }
-                : undefined
+              ...(medicalCodes.length === 1
+                ? { code: medicalCodes[0] }
+                : medicalCodes.length > 1
+                  ? { code: medicalCodes }
+                  : {}),
+              ...(possibleTreatment.length > 0 ? { possibleTreatment } : {}),
+              ...(differentialDiagnosis.length > 0 ? { differentialDiagnosis } : {})
             }
           ],
           undefined,

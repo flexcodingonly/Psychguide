@@ -275,7 +275,7 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
   },
 
   // -------------------------------------------------------------------------
-  // 15 Populated Draft Guides (TR complete; EN partial; pending clinical review)
+  // 15 Populated Guides (TR & EN complete; pending physician clinical review — remain noindex)
   // -------------------------------------------------------------------------
   {
     key: 'borderline',
@@ -289,9 +289,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['borderline nedir', 'borderline belirtileri', 'sınırda kişilik bozukluğu', 'bipolar borderline farkı', 'terk edilme korkusu'],
     enKeywords: ['borderline personality disorder', 'BPD symptoms', 'BPD vs bipolar', 'emotional dysregulation'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'specific_phobia',
@@ -305,9 +305,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['fobi nedir', 'özgül fobi', 'uçak korkusu', 'yükseklik korkusu', 'iğne korkusu', 'klostrofobi'],
     enKeywords: ['specific phobia', 'fear of flying', 'fear of heights', 'exposure therapy'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'agoraphobia',
@@ -321,9 +321,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['agorafobi nedir', 'evden çıkma korkusu', 'kalabalık korkusu', 'agorafobi panik atak farkı'],
     enKeywords: ['agoraphobia symptoms', 'fear of leaving home', 'agoraphobia treatment'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'postpartum',
@@ -337,9 +337,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['doğum sonrası depresyon', 'lohusa depresyonu', 'postpartum depresyon belirtileri', 'emzirme ve depresyon'],
     enKeywords: ['postpartum depression', 'postnatal depression', 'PPD symptoms', 'breastfeeding and depression'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'pmdd',
@@ -353,9 +353,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['PMDD', 'PMDB', 'PMS', 'adet öncesi depresyon', 'adet öncesi sinirlilik', 'PMS PMDD farkı'],
     enKeywords: ['PMDD symptoms', 'PMS vs PMDD', 'premenstrual depression', 'PMDD treatment'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'dissociative',
@@ -369,9 +369,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['dissosiyasyon nedir', 'kendime yabancılaşıyorum', 'depersonalizasyon', 'derealizasyon', 'dissosiyatif amnezi'],
     enKeywords: ['dissociation symptoms', 'depersonalisation', 'derealisation', 'dissociative disorders'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'bdd',
@@ -385,9 +385,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['beden dismorfik bozukluğu', 'beden algısı bozukluğu', 'dismorfofobi', 'görünüş takıntısı'],
     enKeywords: ['body dysmorphic disorder', 'BDD symptoms', 'appearance obsession', 'dysmorphophobia'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'trichotillomania',
@@ -401,9 +401,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['saç yolma hastalığı', 'trikotillomani nedir', 'kaş yolma', 'kirpik yolma'],
     enKeywords: ['trichotillomania', 'hair pulling disorder', 'eyebrow pulling', 'habit reversal training'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'dementia',
@@ -417,9 +417,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['demans nedir', 'Alzheimer belirtileri', 'unutkanlık', 'demans Alzheimer farkı', 'erken demans'],
     enKeywords: ['dementia symptoms', 'Alzheimer’s disease', 'dementia vs Alzheimer’s', 'cognitive decline'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'autism',
@@ -433,9 +433,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['otizm belirtileri', 'otizm nedir', 'yetişkin otizm', 'erken otizm belirtileri', 'otizm DEHB farkı'],
     enKeywords: ['autism symptoms', 'adult autism', 'autism in women', 'autism assessment', 'autism spectrum disorder'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'childhood_adhd',
@@ -449,9 +449,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['çocuklarda DEHB', 'dikkat eksikliği belirtileri', 'hiperaktivite', 'çocuk DEHB tedavisi'],
     enKeywords: ['ADHD in children', 'childhood ADHD symptoms', 'hyperactivity', 'pediatric ADHD'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'tourette_tic',
@@ -465,9 +465,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['Tourette sendromu', 'tik bozukluğu', 'çocuklarda tik', 'göz kırpma tiki', 'istemsiz hareketler'],
     enKeywords: ['Tourette syndrome', 'motor tics', 'vocal tics', 'tic disorders', 'CBIT'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'excoriation',
@@ -481,9 +481,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['deri yolma hastalığı', 'dermatillomani', 'ekskoriyasyon', 'sürekli cilt yolma'],
     enKeywords: ['skin picking disorder', 'dermatillomania', 'excoriation disorder'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'binge_eating',
@@ -497,9 +497,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['tıkınırcasına yeme', 'binge eating', 'yeme atakları', 'yeme kontrolü kaybı'],
     enKeywords: ['binge eating disorder', 'BED symptoms', 'loss of control eating', 'binge eating vs bulimia'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   },
   {
     key: 'postpartum_psychosis',
@@ -513,9 +513,9 @@ const RAW_PATIENT_GUIDES: RawPatientGuideDefinition[] = [
     trKeywords: ['postpartum psikoz', 'lohusa psikozu', 'doğum sonrası psikoz', 'postpartum depresyon psikoz farkı'],
     enKeywords: ['postpartum psychosis', 'postnatal psychosis', 'postpartum mania', 'psychiatric emergency'],
     contentStatusTr: 'complete',
-    contentStatusEn: 'partial',
+    contentStatusEn: 'complete',
     clinicalReviewStatus: 'pending_review',
-    exclusionReason: 'editorial_draft_pending_clinical_review_and_full_en_expansion'
+    exclusionReason: 'pending_clinical_review'
   }
 ];
 

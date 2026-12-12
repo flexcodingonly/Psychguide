@@ -375,8 +375,8 @@ export const RESEARCH_STUDIES_DATA: ResearchStudyEntry[] = [
     verificationStatus: 'verified_peer_reviewed',
     changesPractice: true,
     changesPracticeSummary: {
-      tr: 'Evet: Psikotik özelliği olmayan tedaviye dirençli majör depresyonda IV ketaminin EKT’den aşağı olmadığını göstermiştir; ancak psikotik depresyon ve ağır akut intihar/katatoni tablolarında EKT altın standart olmayı sürdürür.',
-      en: 'Yes: Establishes non-inferiority of IV ketamine vs. ECT in non-psychotic TRD; ECT remains essential in psychotic depression, catatonia, and emergent suicidality.'
+      tr: 'Evet (çalışılan kapsamla sınırlı): Ağırlıklı ayaktan, psikotik olmayan TRD hastalarında IV ketamin 3 haftalık QIDS-SR-16 yanıtında EKT’ye non-inferior bulunmuştur; ancak yatan hasta, psikotik depresyon, katatoni ve acil intihar tablolarında EKT temel önemini korur.',
+      en: 'Yes (within studied scope): In predominantly outpatient nonpsychotic TRD, IV ketamine met non-inferiority vs. ECT on 3-week QIDS-SR-16 response; ECT remains essential in inpatient, psychotic, catatonic, and emergent suicidal depression.'
     },
     year: 2023,
     journalOrAuthority: 'New England Journal of Medicine (NEJM)',
@@ -388,16 +388,16 @@ export const RESEARCH_STUDIES_DATA: ResearchStudyEntry[] = [
       en: 'ELEKT-D: IV Ketamine versus ECT for Nonpsychotic Treatment-Resistant Depression'
     },
     studyDesign: {
-      tr: 'Açık etiketli, randomize, çok merkezli non-inferiority çalışması (3 hafta).',
-      en: 'Open-label, randomized, multicenter non-inferiority clinical trial (3-week acute phase).'
+      tr: 'Açık etiketli, randomize, çok merkezli non-inferiority çalışması (3 haftalık akut faz + 6 aylık takip).',
+      en: 'Open-label, randomized, multicenter non-inferiority clinical trial (3-week acute phase with 6-month follow-up).'
     },
     sampleSize: {
       tr: 'N = 403 psikotik olmayan TRD hastası (randomize edilip tedavi alan n = 365).',
       en: 'N = 403 patients with nonpsychotic TRD randomized (n = 365 initiated assigned treatment).'
     },
     primaryOutcomes: {
-      tr: 'QIDS-SR16 yanıt oranı ketamin grubunda %55,4, EKT grubunda %41,2 bulunmuş ve ketamin EKT’ye göre non-inferior saptanmıştır (p < 0,001). EKT grubunda daha fazla bellek yan etkisi, ketaminde disosiyasyon görülmüştür.',
-      en: 'QIDS-SR16 response occurred in 55.4% with ketamine vs. 41.2% with ECT, meeting non-inferiority (p < 0.001). ECT carried higher transient memory complaints; ketamine produced acute dissociation.'
+      tr: '3 haftalık akut faz sonunda QIDS-SR16 yanıt oranı ketamin grubunda %55,4, EKT grubunda %41,2 bulunmuş ve ketamin EKT’ye göre non-inferior saptanmıştır (p < 0,001); 6 aylık izlemde her iki kolda da nüks sık görülmüştür. EKT’de geçici bellek yakınmaları, ketaminde akut disosiyasyon daha sık bildirilmiştir.',
+      en: 'At the end of the 3-week acute phase, QIDS-SR16 response occurred in 55.4% with ketamine vs. 41.2% with ECT, meeting non-inferiority (p < 0.001), with substantial relapse in both arms over 6-month follow-up. ECT carried higher transient memory complaints; ketamine produced acute dissociation.'
     },
     limitations: {
       tr: 'Açık etiketli tasarım (ketamin ve EKT körlenemedi), ağırlıklı ayaktan hasta örneklemi (yatan hasta EKT alt grubunun daha düşük olması), psikotik depresyon hastalarının dışlanması ve 6 aylık izlemde yüksek nüks oranları.',
@@ -962,8 +962,8 @@ export const RESEARCH_STUDIES_DATA: ResearchStudyEntry[] = [
       en: 'Funded by Eisai and Biogen.'
     },
     regulatoryApproval: {
-      tr: 'FDA (2023 tam onay), MHRA (2024) ve Avrupa Komisyonu/EMA (2025): EMA ve MHRA, ApoE4 homozigot hastaları yüksek ARIA riski nedeniyle DIŞLAMIŞTIR (yalnızca ApoE4 non-taşıyıcı veya heterozigotlara onay vermiştir).',
-      en: 'FDA full approval (2023); MHRA (2024) and EU/EMA (2025) restricted approval exclusively to ApoE4 non-carriers or heterozygotes, excluding ApoE4 homozygotes.'
+      tr: 'FDA (2023 tam onay: APOE4 testi ve risk danışmanlığı ister, homozigotları dışlamaz), MHRA (2024) ve Avrupa Komisyonu/EMA (Nisan 2025): EMA ve MHRA, ApoE4 homozigot hastaları yüksek ARIA riski nedeniyle DIŞLAMIŞTIR (yalnızca 0 veya 1 kopya ApoE4 taşıyıcılarına onay vermiştir).',
+      en: 'FDA full approval (2023; advises/requires APOE4 testing for ARIA counseling without excluding homozygotes); MHRA (2024) and EU/EMA (April 2025) restricted approval exclusively to ApoE4 non-carriers or heterozygotes (0 or 1 copy), excluding homozygotes.'
     },
     clinicalImplications: {
       tr: 'Geriatrik nöropsikiyatride depresyon/deliryum/demans ayrımı ve erken biyobelirteç yönlendirmesinin önemini artırmıştır; ancak orta-ileri evre demansta etkili değildir.',

@@ -1119,42 +1119,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
     seoHeading: 'Borderline Kişilik Bozukluğu Nedir?',
     warmIntro: 'Borderline kişilik bozukluğu, duyguların düzenlenmesi, kendilik algısı ve kişilerarası ilişkilerde süreğen güçlüklerle karakterize bir ruhsal bozukluktur. Uygun psikoterapiyle belirtiler ve işlevsellik önemli ölçüde düzelebilir.',
     whatIs: 'Duygu düzenleme, benlik algısı ve ilişkilerde süreğen istikrarsızlık ve dürtüsellikle seyreden klinik bir tablodur.',
-    whatIsNot: '',
+    whatIsNot: 'Borderline kişilik bozukluğu "ilgi çekme çabası", "karakter zayıflığı" veya değişmez bir etiket değildir. Bipolar bozukluktan farklı olarak duygusal değişimler saatler içinde ve sıklıkla ilişkisel tetikleyicilerle gelişir; uzunlamasına izlemde yapılandırılmış terapiyle iyileşme oranları yüksektir.',
     symptomsEmotions: [
-      'Yoğun duygusal dalgalanmalar',
-      'Terk edilme korkusu',
-      'Kronik boşluk hissi',
-      'Öfke'
+      'Yoğun ve hızlı değişen duygusal dalgalanmalar',
+      'Gerçek veya algılanan terk edilmeye karşı yoğun korku',
+      'Kronik içsel boşluk hissi',
+      'Yoğun ve kontrolü güç öfke nöbetleri'
     ],
-    symptomsBody: [],
+    symptomsBody: [
+      'Yoğun duygusal stres dönemlerinde gerginlik, çarpıntı veya bedensel uyuşma hissi',
+      'Duygu düzenleme güçlüğüne eşlik eden uyku düzensizliği ve stres kaynaklı yorgunluk'
+    ],
     symptomsMind: [
-      'İlişkilerde istikrarsızlık',
-      'Değişken benlik algısı',
-      'Dürtüsellik',
-      'Stresle ilişkili dissosiyasyon'
+      'İlişkilerde aşırı idealize etme ile değersizleştirme arasında gidip gelme',
+      'Değişken benlik ve kimlik algısı',
+      'Kendine zarar verebilecek alanlarda dürtüsel davranışlar',
+      'Stres altında geçici kuşkuculuk veya dissosiyatif kopma yaşantıları'
     ],
     causes: [
-      'Çok Etkenli Etkileşim: Genetik yatkınlık, mizaç, gelişimsel deneyimler ve çevresel etkenlerin etkileşimi söz konusudur.',
-      'Travma İlişkisi: Çocukluk travması görülebilir ancak tanı için zorunlu değildir.'
+      'Çok Etkenli Etkileşim: Genetik yatkınlık, mizaç (yüksek duygusal duyarlılık), gelişimsel deneyimler ve çevresel etkenlerin etkileşimi söz konusudur.',
+      'Travma İlişkisi: Çocukluk travması veya duygusal geçersizleştirme ortamları görülebilir ancak tanı için zorunlu değildir.'
     ],
     treatments: {
-      therapy: 'Yapılandırılmış psikoterapiler temel yaklaşımdır. DBT, MBT, şema terapi ve TFP uygun hastalarda değerlendirilebilir.',
-      meds: 'İlaçlar temel kişilik örüntüsünü tedavi etmek için rutin olarak kullanılmaz; eşlik eden bozukluklar için planlanabilir.',
-      lifestyle: ''
+      therapy: 'Yapılandırılmış psikoterapiler temel yaklaşımdır. Diyalektik Davranış Terapisi (DBT), Mentalizasyon Temelli Terapi (MBT), Şema Terapi ve Aktarım Odaklı Psikoterapi (TFP) kanıt temelli seçeneklerdir.',
+      meds: 'İlaçlar temel kişilik örüntüsünü tedavi etmek için rutin olarak tek başına kullanılmaz; eşlik eden depresyon, kaygı veya yoğun dürtüsel kriz dönemlerinde hedefli olarak planlanabilir.',
+      lifestyle: 'Duygu düzenleme becerilerini günlük rutine taşımak, düzenli uyku-beslenme ritmini korumak, alkol/madde kullanımından kaçınmak ve kriz anları için önceden yazılı güvenli başa çıkma planı hazırlamak tedaviyi destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Duyguları küçümsemeden dinlemek, tutarlı sınırlar koymak ve krizlerde profesyonel destek almak önemlidir.'
+        'Duyguları küçümsemeden ve yargılamadan dinlemek ("Şu an çok zorlandığını görüyorum")',
+        'Tutarlı, öngörülebilir sınırlar koymak ve kriz anlarında profesyonel destek alınmasını desteklemek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Abartıyorsun" veya "Bilerek kriz çıkarıyorsun" diyerek duygusal acıyı geçersizleştirmemek',
+        'Kriz anlarında ani tehditler, tutarsız sınırlar veya suçlayıcı tartışmalara girmemek'
+      ]
     },
     differentialDiagnosis: 'Bipolar bozukluktan farklı olarak duygusal değişimler sıklıkla kişilerarası olaylarla ilişkilidir. İki bozukluk birlikte bulunabilir.',
-    suicideRiskNotice: 'Tekrarlayan kendine zarar verme, intihar düşünceleri veya ağır işlev kaybı değerlendirme gerektirir. Yakın tehlikede acil yardım alınmalıdır.',
-    whenToDoctor: 'Tekrarlayan kendine zarar verme, intihar düşünceleri veya ağır işlev kaybı değerlendirme gerektirir. Yakın tehlikede acil yardım alınmalıdır.',
+    suicideRiskNotice: 'Tekrarlayan kendine zarar verme, intihar düşünceleri veya ağır işlev kaybı acil klinik değerlendirme gerektirir. Yakın tehlikede vakit kaybetmeden acil servise başvurulmalı veya 112 aranmalıdır.',
+    whenToDoctor: 'Tekrarlayan kendine zarar verme, intihar düşünceleri, dürtüsel riskli davranışlar veya ilişkilerde ağır işlev kaybı profesyonel değerlendirme gerektirir.',
     faqs: [
       {
-        q: 'Borderline düzelebilir mi?',
-        a: 'Evet. Uzunlamasına çalışmalarda birçok kişide belirtilerin önemli ölçüde azaldığı gösterilmiştir.'
+        q: 'Borderline kişilik bozukluğu düzelebilir mi?',
+        a: 'Evet. Uzunlamasına çalışmalarda yapılandırılmış psikoterapi ve düzenli takip ile birçok kişide belirtilerin önemli ölçüde azaldığı ve tanı ölçütlerinin gerilediği gösterilmiştir.'
+      },
+      {
+        q: 'Borderline ile bipolar bozukluk nasıl ayrılır?',
+        a: 'Borderline\'da duygu değişimleri genellikle saatler içinde ve ilişkisel tetikleyicilerle gelişirken, bipolar bozuklukta günler-haftalar süren, uyku ihtiyacında azalmayla giden otonom dönemler görülür.'
       }
     ],
     isDraft: true,
@@ -1165,43 +1176,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   specific_phobia: {
     key: 'specific_phobia',
-    slug: 'specific_phobia',
+    slug: 'ozgul-fobi',
     name: 'Özgül Fobi',
     shortTag: 'Özgül Fobi Nedir?',
     seoHeading: 'Özgül Fobi Nedir?',
     warmIntro: 'Özgül fobi, belirli bir nesne veya durum karşısında gerçek tehlikeyle orantısız korku yaşanmasıdır. Hayvanlar, yükseklik, uçak yolculuğu, enjeksiyonlar ve kapalı alanlar sık görülen örneklerdir.',
-    whatIs: 'Belirli bir nesne, hayvan, yükseklik, uçuş, enjeksiyon veya kapalı alan gibi durumlara yönelik yoğun ve süreğen korkudur.',
-    whatIsNot: 'Olağan korkudan farklı olarak belirgin sıkıntı veya işlev kaybı oluşturur.',
+    whatIs: 'Belirli bir nesne, hayvan, yükseklik, uçuş, enjeksiyon veya kapalı alan gibi durumlara yönelik yoğun, tekrarlayıcı ve süreğen korkudur.',
+    whatIsNot: 'Olağan temkinlilik veya geçici çekinmeden farklı olarak belirgin sıkıntı veya günlük işlev kaybı oluşturur; kişi çoğu zaman korkusunun gerçek tehlikeyle orantısız olduğunun farkındadır.',
     symptomsEmotions: [
-      'Yoğun korku',
-      'Yaklaşan tehlike hissi'
+      'Tetikleyiciyle karşılaşınca veya onu düşününce başlayan yoğun korku',
+      'Yaklaşan tehlike, kontrol kaybı veya panik hissi'
     ],
     symptomsBody: [
-      'Çarpıntı, terleme ve titreme',
-      'Kan-enjeksiyon-yaralanma tipi fobilerde bayılma görülebilir'
+      'Çarpıntı, terleme, titreme ve nefes darlığı',
+      'Kan-enjeksiyon-yaralanma tipi fobilerde tansiyon düşmesine bağlı baş dönmesi veya bayılma görülebilir'
     ],
     symptomsMind: [
-      'Tetikleyici nesne veya durumdan kaçınma'
+      'Tetikleyici nesne veya durumdan aktif biçimde kaçınma',
+      'Karşılaşma beklentisiyle günler öncesinden başlayan yoğun endişe'
     ],
     causes: [
-      'Öğrenme ve Mizaç: Öğrenilmiş korku, olumsuz deneyimler, mizaç ve genetik yatkınlık rol oynayabilir.'
+      'Öğrenme ve Mizaç: Öğrenilmiş korku koşullandırması, olumsuz deneyimler, gözlemsel öğrenme, mizaç özellikleri ve genetik yatkınlık rol oynayabilir.'
     ],
     treatments: {
-      therapy: 'Maruz bırakma temelli BDT temel tedavidir. Kan-enjeksiyon fobisinde uygulamalı kas germe tekniği değerlendirilebilir.',
-      meds: 'Rutin uzun süreli ilaç tedavisi genellikle gerekli değildir.',
-      lifestyle: 'Zorlayıcı, hazırlıksız yüzleştirmelerden kaçınarak uzman eşliğinde aşamalı ve güvenli ilerleme.'
+      therapy: 'Aşamalı maruz bırakma temelli BDT (ekspojür) temel tedavidir. Kan-enjeksiyon fobisinde bayılmayı önlemek için uygulamalı kas germe (applied tension) tekniği değerlendirilebilir.',
+      meds: 'Rutin uzun süreli ilaç tedavisi genellikle gerekli değildir; nadir özel durumlarda hekim değerlendirmesiyle kısa süreli destek planlanabilir.',
+      lifestyle: 'Zorlayıcı ve hazırlıksız yüzleştirmelerden kaçınarak, uzman eşliğinde basamaklandırılmış hedeflerle ilerlemek ve kaçınma döngüsünü kademeli azaltmak iyileşmeyi destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Zorlayıcı, hazırlıksız yüzleştirmelerden kaçının. Uzman eşliğinde aşamalı ve güvenli ilerlemeyi destekleyin.'
+        'Korkuyu küçümsemeden uzman eşliğinde aşamalı ve güvenli ilerlemeyi desteklemek',
+        'Küçük adımlarla kazanılan cesaret ve ilerlemeleri takdir etmek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        'Kişiyi hazırlıksız biçimde korktuğu nesne veya durumla zorla yüzleştirmek',
+        '"Koca insan bundan mı korkar?" şeklinde alaycı veya utandırıcı ifadeler kullanmak'
+      ]
     },
-    whenToDoctor: 'Korku sağlık hizmeti almayı, seyahati, okulu veya işi engelliyorsa destek alınmalıdır.',
+    differentialDiagnosis: 'Olağan korkudan işlev kaybı ve kaçınma süresiyle (≥6 ay) ayrılır. Sosyal ortamlarda yargılanma korkusu sosyal anksiyete, kaçamama korkusu agorafobi kapsamında değerlendirilir.',
+    whenToDoctor: 'Korku tıbbi muayene veya kan verme gibi sağlık hizmetlerini almayı, seyahati, okulu veya işi engelliyorsa destek alınmalıdır.',
     faqs: [
       {
         q: 'Fobi sonradan gelişebilir mi?',
-        a: 'Evet. Çocuklukta veya erişkinlikte başlayabilir.'
+        a: 'Evet. Çoğunlukla çocuklukta başlasa da stresli bir deneyim veya tıbbi olay sonrası erişkinlikte de başlayabilir.'
+      },
+      {
+        q: 'Özgül fobiler terapiyle düzelir mi?',
+        a: 'Evet. Kademeli maruz bırakma temelli BDT özgül fobilerde en yüksek başarı oranına sahip yöntemlerden biridir.'
       }
     ],
     isDraft: true,
@@ -1212,42 +1233,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   agoraphobia: {
     key: 'agoraphobia',
-    slug: 'agoraphobia',
+    slug: 'agorafobi',
     name: 'Agorafobi',
     shortTag: 'Agorafobi Nedir?',
     seoHeading: 'Agorafobi Nedir?',
     warmIntro: 'Agorafobi, kaçmanın zor olacağı veya ihtiyaç duyulduğunda yardım alınamayacağı düşünülen ortamlara yönelik yoğun korkudur.',
     whatIs: 'Toplu taşıma, kalabalıklar, açık veya kapalı alanlar ya da tek başına ev dışında bulunma gibi ortamlardan yoğun kaygı nedeniyle kaçınmayla seyreden anksiyete bozukluğudur.',
-    whatIsNot: '',
+    whatIsNot: 'Agorafobi yalnızca "açık alan korkusu" veya isteksizlik değildir; asıl çekirdek, yardım alamama ya da utanç verici/panik benzeri belirtiler sırasında ortamdan çıkamama korkusudur ve panik bozukluğu olmadan da görülebilir.',
     symptomsEmotions: [
-      'Kaçmanın zor olacağı ortamlara yönelik yoğun korku'
+      'Kaçmanın zor olacağı ortamlara yönelik yoğun korku ve çaresizlik beklentisi',
+      'Güvende hissettiği alanın dışına çıkarken artan huzursuzluk'
     ],
     symptomsBody: [
-      'Çarpıntı, baş dönmesi ve panik belirtileri eşlik edebilir'
+      'Çarpıntı, baş dönmesi, terleme ve nefes açlığı gibi otonom alarm belirtileri',
+      'Dışarı çıkmadan önce mide bulantısı veya kas gerginliği'
     ],
     symptomsMind: [
-      'Toplu taşımadan, kalabalıklardan, açık veya kapalı alanlardan ve tek başına ev dışında bulunmaktan kaçınma'
+      'Toplu taşımadan, kalabalıklardan, açık/kapalı alanlardan veya tek başına ev dışında bulunmaktan kaçınma',
+      'Dışarı çıkabilmek için mutlaka güvendiği bir refakatçiye ihtiyaç duyma'
     ],
     causes: [
-      'Sürdürücü Etkenler: Korku öğrenmesi, bedensel duyumlara duyarlılık ve kaçınmanın kısa süreli rahatlama sağlaması belirtileri sürdürebilir.'
+      'Sürdürücü Etkenler: Korku öğrenmesi, bedensel duyumlara yüksek duyarlılık, genetik yatkınlık ve kaçınmanın sağladığı kısa süreli rahatlamanın uzun vadede korkuyu pekiştirmesi belirtileri sürdürebilir.'
     ],
     treatments: {
-      therapy: 'Maruz bırakma temelli BDT temel psikoterapi yaklaşımlarındandır.',
-      meds: 'Uygun hastalarda SSRI/SNRI tedavisi değerlendirilebilir.',
-      lifestyle: ''
+      therapy: 'Aşamalı maruz bırakma temelli BDT temel psikoterapi yaklaşımlarındandır; güven davranışlarının ve kaçınmaların kademeli azaltılması hedeflenir.',
+      meds: 'Uygun hastalarda hekim değerlendirmesiyle SSRI veya SNRI tedavisi değerlendirilebilir.',
+      lifestyle: 'Kaçınılan alanlara çok küçük ve planlı adımlarla (ör. ev önünden kısa yürüyüşlerle) düzenli pratik yapmak, kafein gibi uyarıcıları sınırlamak ve uyku düzenini korumak süreci destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Kişiyi zorlamadan bağımsızlığını destekleyin. Aşırı güvence verme veya tüm kaçınmaları kolaylaştırma uzun vadede faydalı olmayabilir.'
+        'Kişiyi zorlamadan, küçük hedeflerle bağımsızlığını artırma çabalarını desteklemek',
+        'Panik veya kaçınma duygusunun gerçek sıkıntısını kabul etmek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        'Kişinin yerine tüm dışarı işlerini üstlenerek uzun vadeli kaçınmayı kalıcı hale getirmek',
+        'Ani ve hazırlıksız biçimde kalabalık ortamlara girmeye zorlamak'
+      ]
     },
-    differentialDiagnosis: 'Agorafobi yalnızca açık alan korkusu değildir. Panik bozukluğu olmadan da görülebilir.',
-    whenToDoctor: 'Evden çıkmak, toplu taşıma kullanmak veya günlük sorumlulukları yerine getirmek zorlaşıyorsa değerlendirme gerekir.',
+    differentialDiagnosis: 'Agorafobi yalnızca açık alan korkusu değildir. Panik bozukluğu olmadan da görülebilir; ayrıca tek bir nesneye sınırlı özgül fobiden ve yargılanma odaklı sosyal anksiyeteden ayrılır.',
+    whenToDoctor: 'Evden çıkmak, toplu taşıma kullanmak, sağlık hizmetlerine ulaşmak veya iş/okul sorumluluklarını yerine getirmek zorlaşıyorsa klinik değerlendirme gerekir.',
     faqs: [
       {
         q: 'Agorafobi tedavi edilebilir mi?',
-        a: 'Evet. Yapılandırılmış psikoterapiyle kaçınmalar ve işlev kaybı azalabilir.'
+        a: 'Evet. Aşamalı maruz bırakma temelli psikoterapi ve gerektiğinde medikal destekle kaçınmalar ve işlev kaybı belirgin biçimde azalabilir.'
+      },
+      {
+        q: 'Agorafobi için mutlaka panik atak yaşamak gerekir mi?',
+        a: 'Hayır. Panik bozuklukla sık birliktelik gösterse de tam panik atak öyküsü olmadan da agorafobi tanısı konabilir.'
       }
     ],
     isDraft: true,
@@ -1258,44 +1290,56 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   postpartum: {
     key: 'postpartum',
-    slug: 'postpartum',
+    slug: 'dogum-sonrasi',
     name: 'Doğum Sonrası (Postpartum) Depresyon',
     shortTag: 'Doğum Sonrası Depresyon',
     seoHeading: 'Doğum Sonrası Depresyon Nedir?',
     warmIntro: 'Doğum sonrası depresyon, doğumdan sonraki dönemde gelişebilen ve kişinin duygudurumunu, günlük işlevlerini ve yaşam kalitesini etkileyen depresif bir tablodur.',
     whatIs: 'Doğum sonrası dönemde ortaya çıkan, süreğen çökkünlük, ilgi kaybı ve günlük işlevlerde zorlanmayla seyreden klinik depresyondur.',
-    whatIsNot: '',
+    whatIsNot: 'Doğum sonrası depresyon "annelik yetersizliği", şımarıklık ya da ilk günlerde görülen ve iki haftada kendiliğinden düzelen geçici "annelik hüznü" (postpartum blues) değildir; tedavi edilebilir tıbbi bir durumdur.',
     symptomsEmotions: [
-      'Süreğen çökkünlük ve ilgi kaybı',
-      'Suçluluk ve kaygı',
-      'Bebekle bağ kurmakta zorlanma'
+      'Süreğen çökkünlük, ağlama nöbetleri ve ilgi/zevk kaybı',
+      'Yoğun suçluluk, yetersizlik hissi ve kaygı',
+      'Bebekle bağ kurmakta zorlanma veya bebeğe zarar gelmesine dair bunaltıcı endişeler'
     ],
     symptomsBody: [
-      'Enerji azalması',
-      'Uyku ve iştah değişiklikleri'
+      'Dinlenmeyle geçmeyen aşırı yorgunluk ve enerji azalması',
+      'Bebek uyuduğunda bile uyuyamama veya iştah değişiklikleri'
     ],
-    symptomsMind: [],
+    symptomsMind: [
+      'Karar vermede güçlük, dikkat dağınıklığı ve zihinsel sis hissi',
+      '"İyi bir anne olamıyorum" şeklinde yoğun kendini suçlama düşünceleri',
+      'Ağır olgularda kendine veya bebeğe zarar verme düşünceleri (acil değerlendirme gerektirir)'
+    ],
     causes: [
-      'Risk Etkenleri: Önceki depresyon öyküsü, hormonal değişimler, uyku yoksunluğu, psikososyal stres ve yetersiz destek riske katkıda bulunabilir.'
+      'Risk Etkenleri: Önceki depresyon veya bipolar bozukluk öyküsü, doğum sonrası ani hormonal değişimler, ağır uyku yoksunluğu, psikososyal stres ve yetersiz bakım desteği riske katkıda bulunabilir.'
     ],
     treatments: {
-      therapy: 'Psikoterapi ve sosyal destek temel seçenekler arasındadır.',
-      meds: 'Klinik gerekliliğe göre antidepresan tedavisi değerlendirilebilir. Emzirme, önceki tedavi yanıtı ve bipolar bozukluk olasılığı değerlendirilmelidir.',
-      lifestyle: ''
+      therapy: 'Kişilerarası ilişkiler terapisi (KİT), BDT ve yapılandırılmış sosyal/bakım desteği hafif-orta ve ağır olgularda temel seçenekler arasındadır.',
+      meds: 'Klinik gerekliliğe göre antidepresan tedavisi değerlendirilebilir. Emzirme güvenliliği (ör. düşük süt geçişli seçenekler), önceki tedavi yanıtı ve altta bipolar bozukluk olasılığı mutlaka hekimce değerlendirilmelidir.',
+      lifestyle: 'Mümkün olduğunca kesintisiz gece uykusu blokları oluşturmak için bebek bakımını paylaşmak, kısa açık hava yürüyüşleri ve düzenli beslenmeyi ihmal etmemek iyileşmeyi destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Bebek bakımını paylaşmak, dinlenme fırsatı sağlamak ve suçlayıcı olmayan destek sunmak önemlidir.'
+        'Gece beslenmeleri veya ev işleri dahil bebek bakımını aktif biçimde paylaşarak dinlenme fırsatı sağlamak',
+        'Suçlayıcı olmayan, dinleyici ve pratik destek sunmak'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Anne olan herkes yorulur, biraz sabret" veya "Bebeğin sağlıklı, neden üzülüyorsun?" diyerek duyguları küçümsememek',
+        'Anneyi yalnızca eleştirmek veya bakım konusunda baskı kurmak'
+      ]
     },
-    differentialDiagnosis: 'Postpartum blues genellikle ilk günlerde görülür ve iki hafta içinde azalır. Postpartum psikoz ise gerçeklik değerlendirmesinde bozulmayla seyreden acil bir tablodur.',
-    suicideRiskNotice: 'İntihar düşünceleri, psikotik belirtiler veya anne/bebek güvenliğini tehdit eden durumlar acil değerlendirilmelidir.',
-    whenToDoctor: 'Belirtiler iki haftayı aşıyorsa, şiddetliyse veya işlevselliği bozuyorsa değerlendirme gerekir. İntihar düşünceleri, psikotik belirtiler veya anne/bebek güvenliğini tehdit eden durumlar acil değerlendirilmelidir.',
+    differentialDiagnosis: 'Postpartum blues genellikle doğumdan sonraki ilk günlerde görülür ve iki hafta içinde hafifleyerek geçer. Postpartum psikoz ise uykusuzluk, taşkınlık, kafa karışıklığı ve gerçeklik değerlendirmesinde bozulmayla seyreden acil bir tablodur.',
+    suicideRiskNotice: 'İntihar düşünceleri, psikotik belirtiler (sanrı/halüsinasyon) veya anne/bebek güvenliğini tehdit eden herhangi bir durum tıbbi acildir ve derhal acil değerlendirme gerektirir.',
+    whenToDoctor: 'Belirtiler iki haftayı aşıyorsa, şiddetliyse veya günlük bakım ve işlevselliği bozuyorsa psikiyatri veya kadın-doğum ekibine başvurulmalıdır. Anne/bebek güvenliğine dair risk veya gerçeklik algısında bozulma acil başvuru nedenidir.',
     faqs: [
       {
-        q: 'Emzirirken tedavi mümkün mü?',
-        a: 'Evet. Tedavi, anne ve bebeğin yararları ve riskleri değerlendirilerek kişiselleştirilebilir.'
+        q: 'Emzirirken doğum sonrası depresyon tedavisi mümkün mü?',
+        a: 'Evet. Psikoterapinin yanı sıra emzirmeyle uyumluluk verisi güçlü seçilmiş ilaçlar, anne ve bebeğin yarar-risk dengesi değerlendirilerek kişiselleştirilebilir.'
+      },
+      {
+        q: 'Annelik hüznü (baby blues) ile doğum sonrası depresyon farkı nedir?',
+        a: 'Annelik hüznü ilk 1–2 hafta içinde hafif dalgalanmalar şeklinde görülüp kendiliğinden geriler; postpartum depresyon ise daha şiddetli, iki haftadan uzun süren ve tedavi gerektiren bir klinik tablodur.'
       }
     ],
     isDraft: true,
@@ -1309,44 +1353,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   pmdd: {
     key: 'pmdd',
-    slug: 'pmdd',
+    slug: 'pmdb',
     name: 'Premenstrüel Disforik Bozukluk (PMDB)',
     shortTag: 'PMDB Nedir?',
     seoHeading: 'Premenstrüel Disforik Bozukluk (PMDB) Nedir?',
     warmIntro: 'PMDB, adet döngüsünün adet öncesi döneminde belirgin duygusal ve fiziksel belirtiler oluşturan, günlük yaşamı ve ilişkileri etkileyebilen bir bozukluktur.',
-    whatIs: 'Belirtilerin adet öncesinde artıp adet başladıktan sonra belirgin biçimde azaldığı, günlük işlevselliği etkileyen döngüsel bir duygudurum bozukluğudur. En az iki döngü boyunca günlük belirti kaydı tanıyı destekler.',
-    whatIsNot: '',
+    whatIs: 'Belirtilerin adet öncesindeki son haftada (luteal fazda) belirginleşip adet başladıktan sonraki birkaç gün içinde gerilediği ve günlük işlevselliği etkileyen döngüsel bir duygudurum bozukluğudur. En az iki ardışık döngü boyunca günlük belirti kaydı tanıyı doğrulamaya yardımcı olur.',
+    whatIsNot: 'PMDB sıradan bir "adet öncesi gerginlik" (PMS) veya "hormonal kapris" değildir; iş, okul ve ilişkileri bozacak şiddette tekrarlayan bir duygudurum bozukluğudur ve mevcut depresyonun adet öncesi kötüleşmesinden ayrı değerlendirilir.',
     symptomsEmotions: [
-      'İrritabilite ve duygusal dalgalanma',
-      'Çökkünlük ve kaygı'
+      'Belirgin irritabilite, öfke veya kişilerarası çatışma artışı',
+      'Duygusal dalgalanma, çökkünlük, umutsuzluk ve kaygı'
     ],
     symptomsBody: [
-      'Enerji azalması',
-      'Şişkinlik ve meme hassasiyeti'
+      'Belirgin enerji azalması, kolay yorulma ve uyku/iştah değişimleri',
+      'Karında şişkinlik, meme hassasiyeti, eklem veya kas ağrıları'
     ],
     symptomsMind: [
-      'Konsantrasyon güçlüğü'
+      'Konsantrasyon güçlüğü ve bunalmış/kontrolü kaybetmiş hissetme',
+      'Duygulara yönelik aşırı hassasiyet veya reddedilmeye duyarlılık artışı'
     ],
     causes: [
-      'Döngüsel Duyarlılık: Normal döngüsel hormon değişimlerine artmış duyarlılığın rol oynadığı düşünülmektedir. Hormon düzeylerinin mutlaka anormal olması gerekmez.'
+      'Döngüsel Duyarlılık: Normal döngüsel hormon değişimlerine (özellikle progesteron metabolitleri ve serotonerjik yanıt yollarına) artmış merkezi sinir sistemi duyarlılığının rol oynadığı düşünülmektedir. Kanda hormon düzeylerinin anormal olması gerekmez.'
     ],
     treatments: {
-      therapy: 'Bilişsel Davranışçı Terapi (BDT) değerlendirilebilir.',
-      meds: 'SSRI grubu ilaçlar ve uygun hormonal tedaviler değerlendirilebilir.',
-      lifestyle: 'Yaşam tarzı düzenlemeleri, belirti günlüğü ve düzenli uyku yararlı olabilir.'
+      therapy: 'Bilişsel Davranışçı Terapi (BDT) duygu düzenleme ve döngüsel başa çıkma becerileri için değerlendirilebilir.',
+      meds: 'SSRI grubu ilaçlar (sürekli veya yalnızca luteal fazda kullanım şeklinde) ve uygun hastalarda hormonal ovülasyon baskılayıcı seçenekler hekimce değerlendirilebilir.',
+      lifestyle: 'En az iki ay günlük belirti takibi yapmak, düzenli uyku ve aerobik egzersizi sürdürmek, luteal fazda kafein/alkolü azaltmak semptom yönetimini destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Belirti günlüğü, düzenli uyku ve kişinin zorlandığı dönemlerde anlayışlı destek yararlı olabilir.'
+        'Döngüsel zorlanmayı küçümsemeden anlamaya çalışmak ve belirti takibini desteklemek',
+        'Zor geçen günlerde rutin yükleri paylaşarak esneklik göstermek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Yine günün mü geldi?" veya "Hepsi hormonlardan, abartıyorsun" şeklinde küçümseyici ifadeler kullanmak',
+        'Kişinin yaşadığı belirgin sıkıntıyı gerçek dışı saymak'
+      ]
     },
-    differentialDiagnosis: 'PMS genellikle daha hafiftir. Mevcut depresyon veya anksiyetenin adet öncesinde kötüleşmesi PMDB ile aynı değildir.',
-    whenToDoctor: 'Döngüsel belirtiler işlevselliği bozuyorsa psikiyatri veya kadın hastalıkları uzmanına başvurulmalıdır.',
+    differentialDiagnosis: 'PMS genellikle daha hafiftir ve ağır duygudurum/işlev kaybı ölçütlerini karşılamaz. Mevcut depresyon, panik bozukluk veya bipolar bozukluğun adet öncesi kötüleşmesi (premenstrüel alevlenme) PMDB ile aynı değildir.',
+    whenToDoctor: 'Döngüsel duygusal ve fiziksel belirtiler her ay iş, eğitim veya ilişkileri bozuyorsa ya da yoğun umutsuzluk oluşturuyorsa psikiyatri veya kadın hastalıkları uzmanına başvurulmalıdır.',
     faqs: [
       {
         q: 'PMDB hormon testiyle anlaşılır mı?',
-        a: 'Tek başına tanı koyduran bir hormon testi yoktur.'
+        a: 'Hayır. PMDB\'de genellikle hormon düzeyleri normal aralıktadır; tanı en az iki ardışık döngü boyunca tutulan prospektif belirti günlüğü ve klinik değerlendirme ile konur.'
+      },
+      {
+        q: 'PMDB için ilaçlar sadece adet öncesi günlerde kullanılabilir mi?',
+        a: 'Evet. Klinik kılavuzlar seçilmiş SSRI tedavilerinin sürekli kullanımın yanı sıra yalnızca luteal fazda (adet öncesi dönemde) de etkili olabildiğini göstermektedir.'
       }
     ],
     isDraft: true,
@@ -1357,40 +1410,55 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   dissociative: {
     key: 'dissociative',
-    slug: 'dissociative',
+    slug: 'dissosiyatif',
     name: 'Dissosiyatif Bozukluklar',
     shortTag: 'Dissosiyatif Bozukluklar',
     seoHeading: 'Dissosiyatif Bozukluklar Nedir?',
     warmIntro: 'Dissosiyasyon; bilinç, bellek, kimlik, algı ve kendilik deneyimi arasındaki bütünleşmenin geçici veya süreğen biçimde bozulmasıdır.',
     whatIs: 'Başlıca türleri dissosiyatif amnezi, depersonalizasyon/derealizasyon bozukluğu ve dissosiyatif kimlik bozukluğudur.',
-    whatIsNot: '',
-    symptomsEmotions: [],
-    symptomsBody: [],
+    whatIsNot: 'Dissosiyasyon "rol yapma", ilgi arayışı veya otomatik olarak psikoz (gerçeklikten kopuş) değildir; depersonalizasyon/derealizasyonda kişi yaşadığı yabancılaşmanın gerçek dışı göründüğünün farkındadır.',
+    symptomsEmotions: [
+      'Duygusal uyuşma, donuklaşma veya sanki duyguları dışarıdan izliyormuş hissi',
+      'Zaman ve bellek boşluklarına eşlik eden kaygı veya şaşkınlık'
+    ],
+    symptomsBody: [
+      'Bedeninin kendine ait değilmiş, hafiflemiş veya robotikmiş gibi hissedilmesi',
+      'Stres altında bedensel duyumlarda azalma veya baş dönmesi/bulanıklık hissi'
+    ],
     symptomsMind: [
-      'Kendine yabancılaşma ve çevrenin gerçek dışı gelmesi',
-      'Belirli dönemlere ilişkin bellek boşlukları',
-      'Kimlik deneyiminde kesintiler'
+      'Kendine yabancılaşma (depersonalizasyon) ve çevrenin sisli/gerçek dışı gelmesi (derealizasyon)',
+      'Belirli kişisel dönemlere veya stresli olaylara ilişkin açıklanamayan bellek boşlukları',
+      'Kimlik ve kendilik deneyiminde kesintiler veya süreklilik kaybı'
     ],
     causes: [
-      'İlişkili Etkenler: Travmatik yaşantılar ve yoğun stres önemli ilişkili etkenlerdir. Ancak her dissosiyatif deneyim travma veya psikiyatrik hastalık anlamına gelmez.'
+      'İlişkili Etkenler: Travmatik yaşantılar ve yoğun stres önemli ilişkili etkenlerdir. Ancak her dissosiyatif deneyim travma veya psikiyatrik bozukluk anlamına gelmez; geçici yorgunluk veya panik sırasında da hafif kopma yaşanabilir.'
     ],
     treatments: {
-      therapy: 'Kişiye özgü psikoterapi, güvenlik, stabilizasyon ve işlevselliğin desteklenmesi temel yaklaşımlardır.',
-      meds: 'Dissosiyasyonu doğrudan tedavi ettiği kanıtlanmış özgül bir ilaç bulunmamaktadır.',
-      lifestyle: ''
+      therapy: 'Kişiye özgü travma ve dissosiyasyon odaklı psikoterapi, önce güvenlik ve duygusal stabilizasyonun sağlanması ve işlevselliğin desteklenmesi temel yaklaşımlardır.',
+      meds: 'Dissosiyasyonu doğrudan tedavi ettiği kanıtlanmış özgül bir ilaç bulunmamaktadır; eşlik eden depresyon, kaygı veya uyku bozukluğu için destekleyici tedavi planlanabilir.',
+      lifestyle: 'Duyusal "topraklama" (grounding — çevreye beş duyu ile odaklanma) pratikleri, düzenli uyku rutini ve alkol/maddeden kaçınma belirtilerin tetiklenmesini azaltmaya yardımcı olur.'
     },
     familyGuide: {
       whatToSay: [
-        'Kişiyi travmatik anıları anlatmaya zorlamadan, sakin ve güvenli destek sunun.'
+        'Kişiyi travmatik anıları hemen anlatmaya zorlamadan, sakin, yargısız ve güvenli bir iletişim sürdürmek',
+        'Kopma anlarında sakin ses tonuyla şimdi ve buradaya (ortama) nazikçe yönlendirmek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Bunu uyduruyorsun" veya "Bilerek unutuyorsun" gibi geçersizleştirici ifadeler kullanmak',
+        'Hazır değilken travmatik ayrıntıları sorgulayarak kişiyi bunaltmak'
+      ]
     },
-    differentialDiagnosis: 'Epilepsi, nörolojik hastalıklar, madde etkileri, panik ve psikotik bozukluklar değerlendirilmelidir. Depersonalizasyon/derealizasyonda gerçeklik değerlendirmesi korunur.',
-    whenToDoctor: 'Tekrarlayan bellek boşlukları, bilinç değişiklikleri veya güvenlik sorunları değerlendirme gerektirir. Ani bilinç değişiklikleri tıbbi açıdan acil olabilir.',
+    differentialDiagnosis: 'Epilepsi (özellikle temporal lob nöbetleri), nörolojik hastalıklar, madde etkileri, panik atak ve psikotik bozukluklar değerlendirilmelidir. Depersonalizasyon/derealizasyonda gerçeklik değerlendirmesi korunur.',
+    suicideRiskNotice: 'Kendine zarar verme, intihar düşünceleri veya ani/açıklanamayan bilinç kaybı ve kaçış dönemleri varsa vakit kaybetmeden tıbbi ve psikiyatrik değerlendirme alınmalıdır.',
+    whenToDoctor: 'Tekrarlayan bellek boşlukları, günlük işlevi bozan kopma nöbetleri veya güvenlik sorunları psikiyatrik değerlendirme gerektirir. Ani başlayan bilinç değişikliği tıbbi açıdan acil inceleme gerektirir.',
     faqs: [
       {
         q: 'Dissosiyasyon psikoz mudur?',
-        a: 'Hayır. Farklı fenomenlerdir; bazen örtüşebilir ve klinik ayırıcı tanı gerektirir.'
+        a: 'Hayır. Farklı klinik fenomenlerdir; depersonalizasyon/derealizasyonda gerçeği değerlendirme korunur, ancak bazı belirtiler örtüşebileceği için uzman ayırıcı tanısı gerekir.'
+      },
+      {
+        q: 'Her gerçekdışılık hissi dissosiyatif bozukluk mudur?',
+        a: 'Hayır. Yoğun stres, uykusuzluk, migren veya panik atak sırasında da geçici depersonalizasyon yaşanabilir; tanı için süreklilik ve belirgin işlev kaybı aranır.'
       }
     ],
     isDraft: true,
@@ -1401,41 +1469,55 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   bdd: {
     key: 'bdd',
-    slug: 'bdd',
+    slug: 'beden-dismorfik',
     name: 'Beden Dismorfik Bozukluğu',
     shortTag: 'Beden Dismorfik Bozukluğu',
     seoHeading: 'Beden Dismorfik Bozukluğu Nedir?',
     warmIntro: 'Beden dismorfik bozukluğu, başkaları tarafından fark edilmeyen veya hafif görülen fiziksel özelliklerle yoğun ve sıkıntı verici biçimde uğraşılmasıdır.',
     whatIs: 'Algılanan görünüm kusurlarıyla yoğun biçimde meşgul olma, tekrarlayıcı kontrol veya gizleme davranışları ve belirgin işlev kaybıyla seyreden bir bozukluktur.',
-    whatIsNot: '',
-    symptomsEmotions: [],
-    symptomsBody: [],
+    whatIsNot: 'Beden dismorfik bozukluğu sıradan estetik beğeni kaygısı veya "kendini beğenmişlik" değildir; kişi çoğu zaman kusurlu algıladığı bölge nedeniyle yoğun utanç yaşar ve bu durum OKB ilişkili bozukluklar içinde tanımlanır.',
+    symptomsEmotions: [
+      'Algılanan fiziksel kusur nedeniyle yoğun utanç, tiksinti veya kaygı',
+      'Sosyal ortamlarda fark edilme korkusu ve çökkünlük'
+    ],
+    symptomsBody: [
+      'Cilt, burun, saç veya diğer bölgeleri saatlerce inceleme, makyajla/giysiyle gizleme ya da aşırı bakım ritüelleri',
+      'Tekrarlayan dermatolojik veya estetik müdahale arayışı'
+    ],
     symptomsMind: [
-      'Sürekli aynaya bakma veya aynalardan kaçınma',
-      'Görünümü başkalarıyla karşılaştırma',
-      'Kusurları gizlemeye çalışma, güvence arama ve sosyal kaçınma'
+      'Sürekli aynaya bakma veya tam tersine aynalardan bütünüyle kaçınma',
+      'Kendi görünümünü durmaksızın başkalarıyla veya eski fotoğraflarla karşılaştırma',
+      'Başkalarından tekrar tekrar görünüm hakkında güvence arama ve sosyal kaçınma'
     ],
     causes: [
-      'Çok Etkenli Etkileşim: Bilişsel, gelişimsel, biyolojik ve sosyal etkenlerin etkileşimi rol oynayabilir.'
+      'Çok Etkenli Etkileşim: Görsel ayrıntı işleme farklılıkları, bilişsel yanlılıklar, gelişimsel deneyimler, biyolojik/genetik yatkınlık ve sosyal etkenlerin etkileşimi rol oynayabilir.'
     ],
     treatments: {
-      therapy: 'Beden dismorfik bozukluğuna uyarlanmış BDT temel yaklaşımlardandır.',
-      meds: 'Uygun hastalarda SSRI tedavisi değerlendirilebilir. Kozmetik müdahaleler temel psikiyatrik sorunu çözmeyebilir.',
-      lifestyle: ''
+      therapy: 'Beden dismorfik bozukluğuna uyarlanmış BDT (ayna ritüellerini ve kaçınmayı azaltan maruz bırakma ve tepki önleme) temel yaklaşımlardandır.',
+      meds: 'Uygun hastalarda yeterli doz ve sürede SSRI tedavisi değerlendirilebilir. Kozmetik/cerrahi müdahaleler genellikle temel psikiyatrik sorunu çözmez.',
+      lifestyle: 'Sosyal medyadaki filtreli görünüm karşılaştırmalarını sınırlamak, ayna kontrol sürelerini kademeli azaltmak ve tedavi planına sadık kalmak iyileşmeyi destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Görünüm tartışmalarını ve tekrarlayan güvence döngülerini güçlendirmeden kişinin sıkıntısını kabul edin.'
+        'Görünüm ayrıntılarını tartışmadan kişinin yaşadığı yoğun sıkıntıyı ve acıyı ciddiye almak',
+        'Kanıt temelli BDT ve psikiyatrik değerlendirmeyi nazikçe desteklemek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Hiçbir şeyin yok, saçmalıyorsun" demek veya saatlerce görünüm hakkında tekrarlayan güvence vermeye devam etmek',
+        'Sorunu çözeceği düşüncesiyle gereksiz estetik/kozmetik işlemleri teşvik etmek'
+      ]
     },
-    differentialDiagnosis: 'Olağan görünüm kaygısından daha yoğun ve işlev bozucudur. Yalnızca kilo ve beden yağı odaklı kaygılarda yeme bozuklukları değerlendirilmelidir.',
-    suicideRiskNotice: 'Görünüm düşünceleri günlük yaşamı belirgin etkiliyorsa değerlendirme gerekir. İntihar düşünceleri acil önem taşır.',
-    whenToDoctor: 'Görünüm düşünceleri günlük yaşamı belirgin etkiliyorsa değerlendirme gerekir. İntihar düşünceleri acil önem taşır.',
+    differentialDiagnosis: 'Olağan görünüm kaygısından çok daha yoğun, zaman alıcı (günde ≥1 saat) ve işlev bozucudur. Yalnızca kilo ve beden yağı odaklı kaygılarda yeme bozuklukları değerlendirilmelidir.',
+    suicideRiskNotice: 'Beden dismorfik bozukluğunda yoğun utanç, umutsuzluk ve intihar düşünceleri görülebilir. Görünüm düşünceleri günlük yaşamı ağır etkiliyorsa veya intihar düşüncesi varsa derhal acil/uzman değerlendirmesi alınmalıdır.',
+    whenToDoctor: 'Görünümle ilgili düşünceler günde saatler alıyorsa, evden çıkmayı/sosyal yaşamı engelliyorsa veya umutsuzluk yaratıyorsa psikiyatrik değerlendirme gerekir.',
     faqs: [
       {
-        q: 'Estetik ameliyat tedavi eder mi?',
-        a: 'Genellikle temel bozukluğu tedavi etmez; psikiyatrik değerlendirme önemlidir.'
+        q: 'Estetik ameliyat veya dermatolojik işlemler BDD\'yi tedavi eder mi?',
+        a: 'Genellikle temel bozukluğu tedavi etmez; işlemler sonrasında kaygı sıklıkla sürer veya başka bir beden bölgesine kayar. Bu nedenle psikiyatrik değerlendirme önemlidir.'
+      },
+      {
+        q: 'Beden dismorfik bozukluğu OKB ile ilişkili midir?',
+        a: 'Evet. Tekrarlayıcı zihinsel uğraşlar ve ayna/gizleme ritüelleri nedeniyle obsesif-kompulsif ve ilişkili bozukluklar grubunda sınıflandırılır.'
       }
     ],
     isDraft: true,
@@ -1446,43 +1528,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   trichotillomania: {
     key: 'trichotillomania',
-    slug: 'trichotillomania',
+    slug: 'trikotillomani',
     name: 'Trikotillomani (Saç Yolma Bozukluğu)',
     shortTag: 'Trikotillomani',
     seoHeading: 'Trikotillomani (Saç Yolma Bozukluğu) Nedir?',
     warmIntro: 'Trikotillomani, saçların veya vücuttaki diğer kılların tekrarlayıcı biçimde yolunması ve bu davranışı durdurmakta güçlük yaşanmasıdır.',
     whatIs: 'Saç, kaş veya kirpik gibi vücut kıllarının tekrarlayıcı biçimde yolunmasıyla giden ve klinik olarak deri yolma bozukluğundan ayrı ele alınan bir bozukluktur.',
-    whatIsNot: '',
+    whatIsNot: 'Trikotillomani basit bir "kötü alışkanlık" veya irade zayıflığı değildir; kişi davranışı durdurmayı defalarca denediği halde istemsiz veya otomatik dürtü döngüleriyle karşılaşabilir.',
     symptomsEmotions: [
-      'Utanç ve gizleme'
+      'Davranış sonrasında yoğun utanç, suçluluk ve gizleme ihtiyacı',
+      'Yolma öncesinde artan içsel gerginlik veya sıkılma hissi'
     ],
     symptomsBody: [
-      'Saç kaybı, kaş veya kirpik yolma'
+      'Saçlı deride bölgesel seyrelme/açılmalar, kaş veya kirpik kaybı',
+      'Yolma bölgesinde hassasiyet ve nadiren saç yutmaya (trikofaji) bağlı mide-bağırsak şikayetleri'
     ],
     symptomsMind: [
-      'Yolma dürtüsü',
-      'Bazen farkında olmadan tekrarlayan yolma davranışı'
+      'Yolmaya yönelik tekrarlayan dürtü ve durdurma girişimlerinde zorlanma',
+      'Bazen stres anında odaklı, bazen kitap okurken/ekran karşısında farkında olmadan (otomatik) yolma davranışı'
     ],
     causes: [
-      'Katkı Sağlayan Etkenler: Duyusal özellikler, alışkanlık döngüleri, stres ve bireysel yatkınlık etkili olabilir.'
+      'Katkı Sağlayan Etkenler: Duyusal düzenleme özellikleri, alışkanlık döngüleri, stres, kaygı ve bireysel yatkınlık etkili olabilir.'
     ],
     treatments: {
-      therapy: 'Alışkanlığı tersine çevirme eğitimi (HRT) ve uyaran kontrolünü içeren davranışçı tedaviler temel yaklaşımlardır.',
-      meds: 'İlaçların kanıtı daha sınırlıdır.',
-      lifestyle: ''
+      therapy: 'Alışkanlığı tersine çevirme eğitimi (HRT) ve uyaran kontrolünü içeren davranışçı tedaviler temel kanıtlı yaklaşımlardır.',
+      meds: 'İlaçların kanıtı davranışçı tedavilere kıyasla daha sınırlıdır; eşlik eden depresyon/OKB varsa veya uzman değerlendirmesiyle ek seçenekler tartışılabilir.',
+      lifestyle: 'Yüksek riskli tetikleyici anları (ör. yalnız ders çalışma veya televizyon izleme) belirleyip elleri meşgul eden alternatif nesneler ve fiziksel bariyerler kullanmak tedaviyi destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Suçlama, cezalandırma ve sürekli kontrol yerine tetikleyicilerin fark edilmesini destekleyin.'
+        'Yargılamadan tetikleyici durumların fark edilmesini desteklemek',
+        'Davranışçı terapi sürecindeki küçük ilerlemeleri cesaretlendirmek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Ellerini çek, yapma artık!" diyerek cezalandırmak, azarlamak veya sürekli kontrol etmek',
+        'Saç kaybı nedeniyle utandırıcı yorumlar yapmak'
+      ]
     },
-    differentialDiagnosis: 'Dermatolojik saç kaybı nedenleri dışlanmalıdır. Deri yolma bozukluğu ayrı bir durumdur.',
-    whenToDoctor: 'Saç kaybı, sosyal kaçınma veya davranışı kontrol etmekte güçlük varsa değerlendirme alınmalıdır. Saç yutma ve buna eşlik eden karın ağrısı tıbbi inceleme gerektirir.',
+    differentialDiagnosis: 'Alopesi areata veya mantar enfeksiyonu gibi dermatolojik saç kaybı nedenleri dışlanmalıdır. Deri yolma bozukluğu (ekskoriyasyon) ve görünüm kusuru odaklı BDB ayrı durumlardır.',
+    whenToDoctor: 'Belirgin saç kaybı, sosyal kaçınma veya davranışı kontrol etmekte güçlük varsa psikiyatrik değerlendirme alınmalıdır. Saç yutma (trikofaji) ve buna eşlik eden karın ağrısı/kusma acil tıbbi inceleme gerektirir.',
     faqs: [
       {
-        q: 'Kişi saçını bilerek mi yolar?',
-        a: 'Davranış odaklanmış biçimde veya farkındalık azalmışken ortaya çıkabilir.'
+        q: 'Kişi saçını her zaman bilerek mi yolar?',
+        a: 'Hayır. Davranış bazen gerginliği azaltmaya yönelik odaklı biçimde, bazen de kişi farkında olmadan (otomatik modda) ortaya çıkabilir.'
+      },
+      {
+        q: 'Trikotillomani tedavisinde hangi terapi etkilidir?',
+        a: 'Farkındalık eğitimi, rakip tepki geliştirme ve uyaran kontrolünü içeren Alışkanlığı Tersine Çevirme Eğitimi (HRT) birinci basamak yöntemdir.'
       }
     ],
     isDraft: true,
@@ -1496,41 +1588,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   dementia: {
     key: 'dementia',
-    slug: 'dementia',
+    slug: 'demans',
     name: 'Demans',
     shortTag: 'Demans Nedir?',
     seoHeading: 'Demans Nedir?',
     warmIntro: 'Demans, bilişsel işlevlerde önceki düzeye göre gelişen ve bağımsız günlük yaşamı etkileyen gerilemeyi tanımlayan bir klinik sendromdur.',
     whatIs: 'Bellek, planlama, dil, yönelim veya davranış alanlarındaki gerilemenin günlük yaşamda bağımsızlığı etkilediği klinik bir sendromdur. Belirtiler altta yatan demans türüne göre değişebilir.',
-    whatIsNot: '',
+    whatIsNot: 'Demans yaşlanmanın kaçınılmaz, normal bir sonucu değildir. Ayrıca ani başlayan dalgalı bilinç bulanıklığı (deliryum) ve tedavi edilebilir vitamin eksiklikleri veya depresyon kaynaklı unutkanlık (psödodemans) demansla karıştırılmamalıdır.',
     symptomsEmotions: [
-      'Davranış veya kişilik değişiklikleri'
+      'Davranış, ilgi düzeyi (apati) veya kişilik örüntüsünde değişiklikler',
+      'Alışılmış ortamlarda bile artan huzursuzluk, kaygı veya kuşkuculuk'
     ],
-    symptomsBody: [],
+    symptomsBody: [
+      'Uyku-uyanıklık döngüsünde bozulma (akşamüstü/gece ajitasyonu)',
+      'İleri evrelerde veya belirli tiplerde yürüme, denge ve özbakım güçlükleri'
+    ],
     symptomsMind: [
-      'Bellek sorunları ve sözcük bulamama',
-      'Planlama güçlüğü ve yönelim bozukluğu'
+      'Yakın dönem olayları unutmaya başlama ve sözcük bulmada zorlanma',
+      'İlaç takibi, fatura ödeme gibi planlama gerektiren işlerde güçlük ve yönelim bozukluğu'
     ],
     causes: [
-      'Başlıca Nedenler: Alzheimer hastalığı, vasküler hastalıklar, Lewy cisimcikli demans ve frontotemporal dejenerasyon başlıca nedenler arasındadır.'
+      'Başlıca Nedenler: Alzheimer hastalığı, beyin damar hastalıkları (vasküler demans), Lewy cisimcikli demans ve frontotemporal dejenerasyon başlıca nedenler arasındadır.'
     ],
     treatments: {
-      therapy: 'Rehabilitasyon, çevresel düzenlemeler ve bakım veren desteği temel bileşenlerdir.',
-      meds: 'Nedene özgü tedavi ve uygun hastalarda bilişsel belirtilere yönelik ilaçlar değerlendirilebilir.',
-      lifestyle: ''
+      therapy: 'Bilişsel uyarım, günlük rutinlerin sadeleştirilmesi, ev güvenliği düzenlemeleri ve bakım veren destek programları temel bileşenlerdir.',
+      meds: 'Altta yatan nedene özgü değerlendirme yapılır; geri döndürülebilir tıbbi nedenler taranır ve uygun hastalarda bilişsel belirtilere yönelik hekimce ilaç seçenekleri değerlendirilebilir.',
+      lifestyle: 'Düzenli günlük rutin, görsel hatırlatıcılar, işitme/görme desteklerinin güncel tutulması, hafif fiziksel aktivite ve sosyal temasın korunması işlevselliği destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Düzenli günlük rutinler, sade iletişim ve kişinin bağımsızlığını mümkün olduğunca koruyan güvenli bir ortam sağlayın.'
+        'Kısa, sakin ve net cümlelerle konuşmak; günlük rutinleri öngörülebilir tutmak',
+        'Kişinin yapabildiği alanlarda güvenli bağımsızlığını mümkün olduğunca korumak'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Bunu beş dakika önce söyledin, hiç dinlemiyorsun" diyerek sürekli düzeltmek veya tartışmaya girmek',
+        'Bakım veren desteğini ihmal edip tüm yükü tek başına sırtlanmaya çalışmak'
+      ]
     },
-    differentialDiagnosis: 'Normal yaşlanma, hafif bilişsel bozukluk, depresyon, ilaç etkileri ve deliryum değerlendirilmelidir. Ani bilinç veya dikkat değişikliği acil tıbbi neden düşündürür.',
-    whenToDoctor: 'Bilişsel değişiklikler ilaç yönetimini, mali işleri veya günlük yaşamı etkiliyorsa değerlendirme gerekir.',
+    differentialDiagnosis: 'Normal yaşlanma, hafif bilişsel bozukluk, depresyon, ilaç yan etkileri (ör. antikolinerjikler), B12/tiroid eksiklikleri ve deliryum değerlendirilmelidir. Ani bilinç veya dikkat değişikliği acil tıbbi neden düşündürür.',
+    whenToDoctor: 'Bilişsel değişiklikler ilaç yönetimini, mali işleri, ev güvenliğini veya günlük yaşamı etkiliyorsa nöroloji/psikiyatri değerlendirmesi gerekir. Ani kötüleşme acil değerlendirme nedenidir.',
     faqs: [
       {
         q: 'Demans ve Alzheimer aynı şey midir?',
-        a: 'Hayır. Alzheimer, demansın önemli nedenlerinden biridir.'
+        a: 'Hayır. Demans bilişsel gerileme sendromunun genel adıdır; Alzheimer hastalığı ise demansın en sık görülen nedenlerinden biridir.'
+      },
+      {
+        q: 'Her unutkanlık demans başlangıcı mıdır?',
+        a: 'Hayır. Stres, uyku bozukluğu, depresyon, tiroid hastalıkları ve vitamin eksiklikleri de geri döndürülebilir unutkanlığa yol açabilir.'
       }
     ],
     isDraft: true,
@@ -1541,41 +1645,54 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   autism: {
     key: 'autism',
-    slug: 'autism',
+    slug: 'otizm',
     name: 'Otizm Spektrum Bozukluğu',
     shortTag: 'Otizm Spektrumu',
     seoHeading: 'Otizm Spektrum Bozukluğu Nedir?',
     warmIntro: 'Otizm, sosyal iletişim ve etkileşim özellikleriyle, sınırlı veya tekrarlayıcı davranış ve ilgi örüntüleriyle karakterize nörogelişimsel bir durumdur. Destek gereksinimleri kişiden kişiye değişir.',
     whatIs: 'Gelişimsel öykü, klinik gözlem, aile ve okul bilgilerinin birlikte değerlendirilmesiyle tanınan nörogelişimsel bir durumdur. Tek bir çevrimiçi test tanı koydurmaz.',
-    whatIsNot: '',
-    symptomsEmotions: [],
+    whatIsNot: 'Otizm ebeveyn tutumlarından ("soğuk ebeveynlik") veya aşılardan kaynaklanmaz; "iyileştirilmesi gereken bir karakter kusuru" değil, farklı düzeylerde destek gereksinimi olabilen nörogelişimsel bir farklılıktır.',
+    symptomsEmotions: [
+      'Duyusal aşırı yüklenme veya öngörülemeyen değişimler sırasında yoğun bunalma ve stres',
+      'Sosyal beklentileri sürekli telafi etmeye (maskelemeye) bağlı yorgunluk'
+    ],
     symptomsBody: [
-      'Tekrarlayıcı hareketler ve duyusal hassasiyetler'
+      'Ses, ışık, koku veya dokunma gibi duyusal uyaranlara aşırı ya da düşük hassasiyet',
+      'Tekrarlayıcı motor hareketler (ör. el çırpma, sallanma) ve öz-düzenleyici davranışlar'
     ],
     symptomsMind: [
-      'Sosyal iletişimde farklılıklar',
-      'Rutin değişikliklerinde zorlanma',
-      'Yoğun ilgi alanları'
+      'Karşılıklı sosyal iletişim ve sözel olmayan ipuçlarında farklılıklar',
+      'Rutin değişikliklerinde ve geçişlerde zorlanma',
+      'Belirli konulara yönelik derin ve yoğun ilgi alanları'
     ],
     causes: [
-      'Gelişimsel ve Genetik Etkenler: Güçlü genetik katkı ve çeşitli gelişimsel etkenler söz konusudur. Otizm ebeveyn tutumlarından veya aşılardan kaynaklanmaz.'
+      'Gelişimsel ve Genetik Etkenler: Güçlü genetik katkı ve çeşitli erken beyin gelişimi etkenleri söz konusudur. Otizm ebeveyn tutumlarından veya çocukluk aşılarından kaynaklanmaz.'
     ],
     treatments: {
-      therapy: 'Bireyselleştirilmiş gelişimsel, iletişimsel ve eğitimsel müdahaleler; aile desteği.',
-      meds: 'İlaçlar otizmin temel özelliklerini ortadan kaldırmaz; eşlik eden klinik sorunlar için kullanılabilir.',
-      lifestyle: 'Duyusal düzenlemeler, bireyin iletişim biçimine ve güçlü yönlerine uygun destek.'
+      therapy: 'Bireyin yaşına ve ihtiyaçlarına uyarlanmış gelişimsel, iletişimsel (dil-konuşma dahil), eğitsel müdahaleler ve aile destek programları temel yaklaşımdır.',
+      meds: 'İlaçlar otizmin çekirdek nörogelişimsel özelliklerini ortadan kaldırmaz; eşlik eden DEHB, kaygı, uyku sorunu veya ciddi irritabilite gibi klinik durumlar için hekimce değerlendirilebilir.',
+      lifestyle: 'Duyusal ortamı (gürültü/ışık) öngörülebilir hale getirmek, net iletişim kullanmak ve bireyin güçlü yanlarıyla özel ilgilerini desteklemek yaşam kalitesini artırır.'
     },
     familyGuide: {
       whatToSay: [
-        'Çocuğun iletişim biçimini, duyusal ihtiyaçlarını ve güçlü yönlerini dikkate alın. Zorlayıcı göz teması veya zararsız davranışları bastırmaya odaklanmayın.'
+        'Çocuğun veya bireyin iletişim biçimini, duyusal ihtiyaçlarını ve güçlü yönlerini dikkate almak',
+        'Değişiklikleri önceden haber vererek geçişleri kolaylaştırmak'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        'Zararsız öz-düzenleyici hareketleri baskılamaya veya göz temasını zorla dayatmaya odaklanmak',
+        'Aşıları veya ebeveynlik biçimini suçlayan bilimsellik dışı iddialara yönelmek'
+      ]
     },
-    whenToDoctor: 'Gelişimsel gecikme, iletişim güçlüğü veya kazanılmış becerilerde kayıp değerlendirilmelidir.',
+    differentialDiagnosis: 'Dil gecikmesi, işitme kaybı, DEHB, sosyal anksiyete ve zihinsel gelişim farklılıkları klinik değerlendirmede birlikte ele alınır.',
+    whenToDoctor: 'Erken dönemde göz teması/ortak dikkat azlığı, konuşma gecikmesi, iletişim güçlüğü veya daha önce kazanılmış becerilerde kayıp fark edildiğinde çocuk psikiyatrisi değerlendirmesi alınmalıdır.',
     faqs: [
       {
         q: 'Otizm erişkinlikte fark edilebilir mi?',
-        a: 'Evet. Bazı kişiler destek gereksinimleri belirginleştiğinde daha geç tanı alır.'
+        a: 'Evet. Özellikle sosyal maskeleme becerisi yüksek kişiler veya kadınlar, destek gereksinimleri belirginleştiğinde erişkin yaşta tanı alabilir.'
+      },
+      {
+        q: 'Çevrimiçi testler otizm tanısı koyar mı?',
+        a: 'Hayır. Tarama ölçekleri yalnızca ön fikir verir; kesin tanı kapsamlı gelişimsel öykü ve uzman klinik değerlendirmesiyle konur.'
       }
     ],
     isDraft: true,
@@ -1590,40 +1707,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   childhood_adhd: {
     key: 'childhood_adhd',
-    slug: 'childhood_adhd',
+    slug: 'cocuk-dehb',
     name: 'Çocuklarda DEHB',
     shortTag: 'Çocuklarda DEHB',
     seoHeading: 'Çocuklarda DEHB Nedir?',
     warmIntro: 'Dikkat eksikliği ve hiperaktivite bozukluğu, gelişim düzeyiyle uyumsuz dikkat, hareketlilik veya dürtü kontrolü güçlükleriyle karakterize nörogelişimsel bir bozukluktur.',
-    whatIs: 'Belirtilerin çocuklukta başlaması, birden fazla ortamda görülmesi ve işlevselliği etkilemesi önemlidir. Değerlendirmede uyku, öğrenme bozuklukları ve anksiyete göz önünde bulundurulmalıdır.',
-    whatIsNot: '',
-    symptomsEmotions: [],
+    whatIs: 'Belirtilerin çocuklukta başlaması, birden fazla ortamda (ev ve okul gibi) görülmesi ve işlevselliği etkilemesi önemlidir. Değerlendirmede uyku sorunları, öğrenme bozuklukları ve anksiyete göz önünde bulundurulmalıdır.',
+    whatIsNot: 'DEHB "şımarıklık", "tembellik" veya yetersiz anne-baba disiplini değildir; hareketli olan her çocukta DEHB bulunmaz ve dikkat güçlüğü yalnızca ders ilgisizliğinden ibaret değildir.',
+    symptomsEmotions: [
+      'Çabuk engellenme hissi, sabırsızlık ve duygu düzenlemede zorlanma',
+      'Sürekli uyarı alma nedeniyle düşebilen özgüven'
+    ],
     symptomsBody: [
-      'Aşırı hareketlilik'
+      'Gelişim düzeyine göre aşırı hareketlilik, kıpırdanma ve oturması beklenen durumlarda yerinden kalkma',
+      'Uyku saatine geçişte güçlük ve motor huzursuzluk'
     ],
     symptomsMind: [
-      'Dikkatin kolay dağılması, görevleri tamamlayamama ve unutkanlık',
-      'Söz kesme ve sıra beklemekte zorlanma'
+      'Dikkatin kolay dağılması, yönergeleri takip edememe, görevleri tamamlayamama ve eşya unutkanlığı',
+      'Söz kesme, sıra beklemekte zorlanma ve sonucu düşünmeden atılma (dürtüsellik)'
     ],
     causes: [
-      'Nörogelişimsel Etkenler: Genetik ve nörogelişimsel etkenler önemlidir. Yetersiz disiplin DEHB’nin nedeni değildir.'
+      'Nörogelişimsel Etkenler: Güçlü genetik yatkınlık ve yönetici işlev ağlarındaki nörogelişimsel etkenler önemlidir. Yetersiz disiplin DEHB\'nin nedeni değildir.'
     ],
     treatments: {
-      therapy: 'Psikoeğitim, ebeveyn davranış yönetimi eğitimi ve okul düzenlemeleri.',
-      meds: 'Gerektiğinde yaşa uygun ilaç tedavisi değerlendirilir.',
-      lifestyle: 'Kısa ve açık yönergeler, düzenli rutinler ve öğretmenle iş birliği.'
+      therapy: 'Çocuk ve aileye yönelik psikoeğitim, ebeveyn davranış yönetimi eğitimi ve okul temelli bireyselleştirilmiş sınıf düzenlemeleri temel yaklaşımlardır.',
+      meds: 'Orta-şiddetli olgularda veya davranışsal müdahalelerin yetersiz kaldığı durumlarda yaşa uygun ilaç tedavisi çocuk psikiyatristince değerlendirilir.',
+      lifestyle: 'Kısa ve adım adım yönergeler, öngörülebilir günlük rutinler, düzenli uyku, ekran süresi dengesi ve öğretmenle yakın iş birliği süreci destekler.'
     },
     familyGuide: {
       whatToSay: [
-        'Kısa ve açık yönergeler, düzenli rutinler, olumlu pekiştirme ve öğretmenle iş birliği yararlıdır.'
+        'Büyük görevleri küçük, net parçalara bölmek ve anlık olumlu pekiştirme kullanmak',
+        'Ev ile okul arasında tutarlı ve destekleyici iletişim kurmak'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Tembelsin" veya "İstesen yaparsın" gibi etiketleyici ve suçlayıcı ifadeler kullanmak',
+        'Sadece hatalara odaklanıp uzun, soyut nutuklar çekmek'
+      ]
     },
-    whenToDoctor: 'Dikkat veya davranış güçlükleri okul, ev ve akran ilişkilerini etkiliyorsa çocuk psikiyatrisi değerlendirmesi önerilir.',
+    differentialDiagnosis: 'Özgül öğrenme güçlüğü, uyku apnesi/yetersiz uyku, işitme-görme sorunları, kaygı bozuklukları ve yaşa uygun normal çocukluk hareketliliği ayırıcı tanıda değerlendirilir.',
+    whenToDoctor: 'Dikkat, hareketlilik veya dürtü güçlükleri en az 6 aydır okul başarısını, ev içi uyumu veya akran ilişkilerini belirgin etkiliyorsa çocuk psikiyatrisi değerlendirmesi önerilir.',
     faqs: [
       {
         q: 'Hareketli her çocukta DEHB var mıdır?',
-        a: 'Hayır. Gelişim düzeyi ve işlev kaybı birlikte değerlendirilir.'
+        a: 'Hayır. Çocuklarda hareketlilik çoğu zaman yaşına uygundur; tanı için belirtilerin birden fazla ortamda sürmesi ve belirgin işlev kaybı yaratması gerekir.'
+      },
+      {
+        q: 'DEHB yalnızca hiperaktif erkek çocuklarda mı görülür?',
+        a: 'Hayır. Dikkatsizliğin önde olduğu görünüm özellikle kız çocuklarında hiperaktivite olmadan sessizce seyredebildiği için geç fark edilebilir.'
       }
     ],
     isDraft: true,
@@ -1634,39 +1764,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   tourette_tic: {
     key: 'tourette_tic',
-    slug: 'tourette_tic',
+    slug: 'tourette-tik',
     name: 'Tourette Sendromu ve Tik Bozuklukları',
     shortTag: 'Tourette & Tikler',
     seoHeading: 'Tourette Sendromu ve Tik Bozuklukları',
     warmIntro: 'Tikler, ani, tekrarlayıcı motor hareketler veya seslerdir. Tourette sendromunda çocukluk döneminde başlayan motor ve vokal tiklerin bir yıldan uzun süreli öyküsü bulunur.',
-    whatIs: 'Motor ve/veya vokal tiklerin türü ve şiddeti zamanla dalgalanabilir. Çocukluk ve ergenlikte başlayabilen bu nörogelişimsel durumda stres ve yorgunluk bazı kişilerde tikleri artırabilir.',
-    whatIsNot: '',
-    symptomsEmotions: [],
-    symptomsBody: [
-      'Göz kırpma, yüz hareketleri ve omuz silkme',
-      'Boğaz temizleme ve kısa sesler çıkarma'
+    whatIs: 'Motor ve/veya vokal tiklerin türü ve şiddeti zamanla dalgalanabilir. Çocukluk ve ergenlikte başlayabilen bu nörogelişimsel durumda stres, heyecan ve yorgunluk bazı kişilerde tikleri artırabilir.',
+    whatIsNot: 'Tikler çocuğun veya kişinin bilerek yaptığı "kötü alışkanlıklar" değildir. Ayrıca Tourette sendromu, sanıldığı gibi her hastada küfür etme (koprolali) ile seyretmez; bu belirti hastaların yalnızca küçük bir alt grubunda görülür.',
+    symptomsEmotions: [
+      'Tikler öncesinde artan rahatsız edici bedensel "öncül dürtü" (premonitory urge) ve sonrasında kısa süreli rahatlama',
+      'Sosyal ortamlarda fark edilme kaygısı veya utanma'
     ],
-    symptomsMind: [],
+    symptomsBody: [
+      'Göz kırpma, yüz buruşturma, baş sallama ve omuz silkme gibi motor tikler',
+      'Boğaz temizleme, burun çekme, öksürme veya kısa sesler çıkarma gibi vokal tikler'
+    ],
+    symptomsMind: [
+      'Tikleri kısa süreliğine bastırmaya çalışmanın yarattığı zihinsel yorgunluk',
+      'Sıklıkla eşlik edebilen DEHB veya obsesif-kompulsif belirtiler açısından değerlendirme ihtiyacı'
+    ],
     causes: [
-      'Nörogelişimsel Etkenler: Genetik ve nörogelişimsel etkenler rol oynar. Stres ve yorgunluk bazı kişilerde tikleri artırabilir.'
+      'Nörogelişimsel Etkenler: Genetik ve nörogelişimsel etkenler (kortiko-striatal-talamo-kortikal devreler) rol oynar. Stres, uykusuzluk ve yorgunluk bazı kişilerde tikleri geçici olarak artırabilir.'
     ],
     treatments: {
-      therapy: 'İşlev kaybı olmayan tiklerde bilgilendirme ve izlem yeterli olabilir. Uygun durumlarda tikler için kapsamlı davranışsal müdahale (CBIT) uygulanabilir.',
-      meds: 'Gerektiğinde uzman tarafından seçilen ilaçlar kullanılabilir.',
-      lifestyle: ''
+      therapy: 'İşlev kaybı yaratmayan hafif tiklerde aile ve okulun bilgilendirilmesi ile izlem yeterli olabilir. Zorlayıcı tiklerde Tikler İçin Kapsamlı Davranışsal Müdahale (CBIT) kanıta dayalı bir yaklaşımdır.',
+      meds: 'Tikler ağrıya, fiziksel yaralanmaya veya belirgin işlev kaybına yol açıyorsa uzman hekimce seçilmiş ilaçlar değerlendirilebilir.',
+      lifestyle: 'Yeterli uyku, stres yönetiminin desteklenmesi, okul öğretmenlerinin bilgilendirilmesi ve tiklere odaklanmayan sakin bir ev ortamı belirti dalgalanmalarını hafifletir.'
     },
     familyGuide: {
       whatToSay: [
-        'Tikleri cezalandırmayın veya çocuğu sürekli bastırmaya zorlamayın. Okul ortamında damgalamayı önleyin.'
+        'Tiklerin istemsiz olduğunu bilerek sakin kalmak ve okul ortamında damgalamayı önlemek',
+        'Sadece tıbbi/psikolojik ihtiyaç varsa davranışsal destek (CBIT) arayışını desteklemek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        'Tikleri cezalandırmak, alay etmek veya çocuğu sürekli "Yapma, tut kendini!" diyerek zorlamak',
+        'Her tik hareketini dikkatle izleyip uyarmak (bu durum stresi ve tikleri artırabilir)'
+      ]
     },
-    differentialDiagnosis: 'Stereotipiler, kompulsiyonlar, ilaç ilişkili hareketler ve nörolojik hareket bozuklukları değerlendirilmelidir.',
-    whenToDoctor: 'Tikler ağrıya, yaralanmaya, sosyal güçlüğe veya okul sorunlarına yol açıyorsa değerlendirme gerekir.',
+    differentialDiagnosis: 'Gelişimsel stereotipiler, OKB kompulsiyonları, ilaç ilişkili hareketler, alerjik boğaz temizleme veya nörolojik hareket bozuklukları değerlendirilmelidir.',
+    whenToDoctor: 'Tikler bir yılı aşkın sürüyorsa ya da boyun/kas ağrısına, kendine zarar vermeye, akran zorbalığına veya okul sorunlarına yol açıyorsa çocuk psikiyatrisi değerlendirmesi gerekir.',
     faqs: [
       {
         q: 'Tourette sendromunda herkes küfür eder mi?',
-        a: 'Hayır. Koprolali tüm hastalarda bulunmaz.'
+        a: 'Hayır. İstemsiz küfür veya uygunsuz söz söyleme (koprolali) tüm hastalarda bulunmaz; klinik olguların küçük bir bölümünde görülür.'
+      },
+      {
+        q: 'Çocuklukta başlayan tikler erişkinlikte azalır mı?',
+        a: 'Birçok kişide tik şiddeti geç ergenlik ve erken erişkinlik dönemine doğru kendiliğinden hafifler veya yönetilebilir düzeye iner.'
       }
     ],
     isDraft: true,
@@ -1680,43 +1824,53 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   excoriation: {
     key: 'excoriation',
-    slug: 'excoriation',
+    slug: 'deri-yolma',
     name: 'Deri Yolma Bozukluğu (Ekskoriyasyon)',
     shortTag: 'Deri Yolma Bozukluğu',
     seoHeading: 'Deri Yolma Bozukluğu Nedir?',
     warmIntro: 'Ekskoriyasyon bozukluğu, kişinin cildini tekrarlayıcı biçimde yolması sonucunda lezyonların oluşması ve davranışı kontrol etmekte zorlanmasıdır.',
     whatIs: 'Ciltteki kabukların, sivilcelerin veya sağlıklı derinin tekrarlayıcı biçimde yolunması, durdurma girişimlerine karşın lezyon ve izlerin gelişmesiyle seyreden ayrı bir tanıdır.',
-    whatIsNot: '',
+    whatIsNot: 'Deri yolma bozukluğu basit bir bakım titizliği veya "el alışkanlığı" değildir; aynı zamanda yalnızca görünüm kusuru kaygısıyla yapılan BDB davranışlarından veya özkıyım amaçlı kendine zarar vermeden farklıdır.',
     symptomsEmotions: [
-      'Utanç'
+      'Yara izleri ve davranışı kontrol edememe nedeniyle yoğun utanç ve gizleme eğilimi',
+      'Yolma öncesi gerginlik veya odaklanma, sonrasında geçici rahatlama ve pişmanlık'
     ],
     symptomsBody: [
-      'Kabukları, sivilceleri veya sağlıklı cildi yolma',
-      'Yara ve izler'
+      'Yüz, kollar, parmak kenarları veya vücuttaki kabukları, sivilceleri ya da sağlıklı cildi yolma',
+      'Tekrarlayan açık yaralar, kabuklanmalar, kalıcı izler ve ikincil cilt enfeksiyonları'
     ],
     symptomsMind: [
-      'Davranışı durduramama'
+      'Tekrarlanan bırakma girişimlerine karşın davranışı durduramama',
+      'Ciltteki pürüzleri arama ve bazen farkında olmadan otomatik yolma döngüleri'
     ],
     causes: [
-      'Katkı Sağlayan Etkenler: Alışkanlık döngüleri, duyusal tetikleyiciler, stres ve bireysel yatkınlık katkıda bulunabilir.'
+      'Katkı Sağlayan Etkenler: Alışkanlık döngüleri, dokunsal/duyusal tetikleyiciler, stres ve bireysel yatkınlık katkıda bulunabilir.'
     ],
     treatments: {
-      therapy: 'Alışkanlığı tersine çevirme eğitimi ve uyaran kontrolü içeren davranışçı tedaviler.',
-      meds: 'Deri yaralarının tıbbi bakımı önemlidir; gerekirse uzman değerlendirmesi planlanır.',
-      lifestyle: ''
+      therapy: 'Alışkanlığı tersine çevirme eğitimi (HRT), kabul ve kararlılık yaklaşımları ve uyaran kontrolünü içeren davranışçı tedaviler temel yöntemlerdir.',
+      meds: 'Açık deri yaralarının tıbbi/dermatolojik bakımı önemlidir; davranışçı tedaviye ek ilaç seçenekleri gerekiyorsa uzman hekimce değerlendirilir.',
+      lifestyle: 'Tırnakları kısa tutmak, banyo/ayna önünde geçirilen kontrol süresini sınırlamak, yara bölgelerini korumak ve elleri meşgul eden alternatifler kullanmak tetikleyicileri azaltır.'
     },
     familyGuide: {
       whatToSay: [
-        'Eleştiri yerine destek sunun. Tetikleyicilerin fark edilmesini kolaylaştırın.'
+        'Eleştiri yerine anlayışlı destek sunmak ve davranışçı terapiye katılımı teşvik etmek',
+        'Yolmanın arttığı stresli veya yorgun saatlerin fark edilmesini kolaylaştırmak'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        '"Yine cildini mahvetmişsin, ellerine hakim ol" şeklinde utandırıcı eleştirilerde bulunmak',
+        'Cilt yaralarını sürekli açıp kontrol etmeye zorlamak'
+      ]
     },
-    differentialDiagnosis: 'Dermatolojik hastalıklar, madde etkileri, beden dismorfik bozukluğu ve farklı amaçlarla ortaya çıkan kendine zarar verme davranışları değerlendirilmelidir.',
-    whenToDoctor: 'Tekrarlayan yaralar veya işlev kaybında destek alınmalıdır. Enfeksiyon belirtileri tıbbi değerlendirme gerektirir.',
+    differentialDiagnosis: 'Primer dermatolojik hastalıklar (ör. kaşıntılı egzama), madde etkileri (ör. uyarıcılar), beden dismorfik bozukluğu ve farklı amaçlarla ortaya çıkan kendine zarar verme davranışları değerlendirilmelidir.',
+    whenToDoctor: 'Tekrarlayan yaralar, izler, sosyal kaçınma veya kontrol güçlüğü varsa destek alınmalıdır. Kızarıklık, şişlik, sıcaklık artışı veya akıntı gibi enfeksiyon belirtileri tıbbi değerlendirme gerektirir.',
     faqs: [
       {
-        q: 'Deri yolma OKB midir?',
-        a: 'OKB ile ilişkili bozukluklar arasında sınıflandırılır ancak ayrı bir tanıdır.'
+        q: 'Deri yolma bozukluğu OKB midir?',
+        a: 'OKB ile ilişkili bozukluklar grubunda sınıflandırılır ancak obsesif düşüncelerden ziyade beden odaklı tekrarlayıcı davranış döngüsüyle tanımlanan ayrı bir tanıdır.'
+      },
+      {
+        q: 'Cilt bakımına veya dermatolojik tedaviye ek psikolojik destek gerekir mi?',
+        a: 'Evet. Yaraların tıbbi bakımı önemli olsa da tekrarlamayı durdurmak için davranışçı terapi (HRT) temel rol oynar.'
       }
     ],
     isDraft: true,
@@ -1730,42 +1884,54 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   binge_eating: {
     key: 'binge_eating',
-    slug: 'binge_eating',
+    slug: 'tikinircasina-yeme',
     name: 'Tıkınırcasına Yeme Bozukluğu',
     shortTag: 'Tıkınırcasına Yeme',
     seoHeading: 'Tıkınırcasına Yeme Bozukluğu Nedir?',
     warmIntro: 'Tıkınırcasına yeme bozukluğu, tekrarlayan aşırı yeme atakları sırasında kontrol kaybı yaşanması ve bunun belirgin sıkıntıya neden olmasıyla karakterizedir.',
-    whatIs: 'Kısa sürede olağandan belirgin ölçüde fazla yemek yeme ve bu sırada kontrol kaybı hissetmeyle seyreden, düzenli telafi edici davranışların eşlik etmediği bir yeme bozukluğudur.',
-    whatIsNot: '',
+    whatIs: 'Kısa sürede olağandan belirgin ölçüde fazla yemek yeme ve bu sırada kontrol kaybı hissetmeyle seyreden, düzenli telafi edici davranışların (kusma, aşırı laksatif gibi) eşlik etmediği bir yeme bozukluğudur.',
+    whatIsNot: 'Tıkınırcasına yeme bozukluğu "iradesizlik" veya bayram/kutlama günlerindeki olağan fazla yeme değildir; belirgin kontrol kaybı ve sonrasında yoğun ruhsal sıkıntıyla seyreder ve yalnızca yüksek kilolu kişilerde görülmez.',
     symptomsEmotions: [
-      'Sonrasında suçluluk veya sıkıntı'
+      'Yeme atağı sonrasında yoğun suçluluk, utanç, kendinden tiksinme veya çökkünlük',
+      'Ataklar öncesinde veya sırasında bunaltı ve duygusal gerginlik'
     ],
     symptomsBody: [
-      'Hızlı yeme, aç olmadan yeme ve rahatsızlık hissedene kadar yeme'
+      'Normalden çok daha hızlı yemek yeme',
+      'Fiziksel olarak aç olmadan yeme ve rahatsızlık verecek düzeyde dolgunluk hissedene kadar yemeyi sürdürme'
     ],
     symptomsMind: [
-      'Gizli yeme ve yeme sırasında kontrol kaybı hissi'
+      'Ne kadar yediğinden utanma nedeniyle gizlice veya yalnız başına yeme',
+      'Yeme sırasında duramama ve kontrolü kaybetmişlik hissi'
     ],
     causes: [
-      'Çok Etkenli Yapı: Genetik, psikolojik, sosyal ve beslenme davranışlarıyla ilişkili çeşitli etkenler rol oynayabilir.'
+      'Çok Etkenli Yapı: Genetik yatkınlık, aşırı katı/kısıtlayıcı diyet döngüleri, duygu düzenleme güçlükleri, psikolojik ve sosyal etkenler rol oynayabilir.'
     ],
     treatments: {
-      therapy: 'Yeme bozukluğuna özgü rehberli öz-yardım ve BDT gibi psikolojik yaklaşımlar.',
-      meds: 'İlaçlar seçilmiş hastalarda değerlendirilebilir ancak tek başına temel tedavi olarak sunulmamalıdır.',
-      lifestyle: 'Düzenli öğünleri desteklemek; aşırı kısıtlayıcı diyetlerden kaçınmak.'
+      therapy: 'Yeme bozukluğuna özgü bilişsel davranışçı terapi (BDT-E), rehberli öz-yardım ve kişilerarası terapi temel kanıta dayalı yaklaşımlardır.',
+      meds: 'İlaçlar seçilmiş hastalarda hekimce değerlendirilebilir ancak psikoterapi ve düzenli beslenme yapılandırması olmadan tek başına temel tedavi olarak sunulmamalıdır.',
+      lifestyle: 'Öğün atlamayı ve katı yasaklı diyetleri bırakarak düzenli, yeterli ana ve ara öğünler oluşturmak biyolojik açlık ataklarını ve kontrol kaybını azaltmada kritiktir.'
     },
     familyGuide: {
       whatToSay: [
-        'Düzenli öğünleri destekleyin; aşırı kısıtlayıcı diyetlerden, utandırma ve kilo odaklı eleştirilerden kaçının.'
+        'Katı diyet baskısı kurmadan düzenli öğünleri ve uzman psikoterapi desteğini teşvik etmek',
+        'Kişinin kilo veya dış görünüşünden bağımsız olarak duygusal yükünü anlayışla dinlemek'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        'Utandırma, yiyecekleri saklama/kilitleme, kilo odaklı eleştiri veya aşırı kısıtlayıcı diyet önerileri yapmak',
+        '"Boğazını tutsan geçer" gibi damgalayıcı ifadeler kullanmak'
+      ]
     },
-    differentialDiagnosis: 'Bulimiya nervozadan farklı olarak düzenli telafi edici davranışlar bulunmaz. Her aşırı yeme olayı bozukluk anlamına gelmez.',
-    whenToDoctor: 'Kontrol kaybı ve yeme atakları tekrarlıyorsa profesyonel destek alınmalıdır.',
+    differentialDiagnosis: 'Bulimiya nervozadan farklı olarak düzenli telafi edici davranışlar (kendini kusturma, laksatif/diüretik kötüye kullanımı veya aşırı telafi egzersizi) bulunmaz. Her aşırı yeme olayı bozukluk anlamına gelmez.',
+    suicideRiskNotice: 'Yeme bozukluğuna ağır çökkünlük, yoğun utanç veya kendine zarar verme/intihar düşünceleri eşlik ediyorsa gecikmeden profesyonel ve acil değerlendirme alınmalıdır.',
+    whenToDoctor: 'Kontrol kaybı ve aşırı yeme atakları haftada en az bir kez tekrarlıyor, belirgin sıkıntı veya metabolik/ruhsal sorunlara yol açıyorsa profesyonel destek alınmalıdır.',
     faqs: [
       {
-        q: 'Tıkınırcasına yeme yalnızca kilolu kişilerde mi görülür?',
-        a: 'Hayır. Her beden ağırlığında görülebilir.'
+        q: 'Tıkınırcasına yeme bozukluğu yalnızca kilolu kişilerde mi görülür?',
+        a: 'Hayır. Her beden ağırlığında görülebilir; tanı kilo veya beden kitle indeksi üzerinden değil, kontrol kaybı ve yeme ataklarının sıklığı üzerinden konur.'
+      },
+      {
+        q: 'Sıkı diyet yapmak atakları azaltır mı?',
+        a: 'Tam tersine; aşırı kısıtlayıcı diyetler biyolojik açlığı ve yoksunluk hissini artırarak tıkınırcasına yeme ataklarını daha sık tetikleyebilir.'
       }
     ],
     isDraft: true,
@@ -1776,44 +1942,54 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
   },
   postpartum_psychosis: {
     key: 'postpartum_psychosis',
-    slug: 'postpartum_psychosis',
+    slug: 'postpartum-psikoz',
     name: 'Postpartum Psikoz',
     shortTag: 'Postpartum Psikoz',
     seoHeading: 'Postpartum Psikoz Nedir?',
     warmIntro: 'Postpartum psikoz, doğum sonrasında çoğunlukla ilk haftalarda ortaya çıkan ağır bir psikiyatrik acildir. Hızlı değerlendirme ve tedavi gerektirir.',
     whatIs: 'Doğum sonrasında ani başlayan, gerçeklik değerlendirmesinin ve düşünce süreçlerinin ağır biçimde etkilenebildiği acil klinik bir tablodur.',
-    whatIsNot: '',
+    whatIsNot: 'Postpartum psikoz sıradan bir "lohusa hüznü" (baby blues) ya da hafif yorgunluk değildir; kendi kendine geçmesini beklemek tehlikelidir ve hızla dalgalanan ağır bir psikiyatrik acil durumdur.',
     symptomsEmotions: [
-      'Mani veya ağır depresyon belirtileri'
+      'Mani (aşırı coşku, taşkınlık, öfke) veya ağır depresyon ve şaşkınlık belirtileri',
+      'Saatler içinde hızla değişebilen yoğun duygusal dalgalanmalar'
     ],
     symptomsBody: [
-      'Belirgin uykusuzluk veya azalmış uyku ihtiyacı'
+      'Belirgin uykusuzluk veya uyku ihtiyacının neredeyse tamamen ortadan kalkması',
+      'Huzursuzluk, yerinde duramama veya tam tersine donuklaşma/içe kapanma'
     ],
     symptomsMind: [
-      'Düşünce ve davranışlarda hızlı değişiklik',
-      'Kafa karışıklığı, sanrılar ve halüsinasyonlar'
+      'Düşünce ve davranışlarda saatler/günler içinde hızlı ve olağandışı değişiklik',
+      'Kafa karışıklığı, zaman-yer şaşkınlığı, gerçek dışı sanrılar ve halüsinasyonlar'
     ],
     causes: [
-      'Risk Faktörleri: Önceki postpartum psikoz, bipolar bozukluk ve bazı ailesel yatkınlıklar riski artırır. Önceden psikiyatrik tanısı olmayan kişilerde de gelişebilir.'
+      'Risk Faktörleri: Önceki postpartum psikoz öyküsü, bipolar bozukluk veya şizoafektif bozukluk tanısı ve bazı ailesel yatkınlıklar riski belirgin artırır. Önceden psikiyatrik tanısı olmayan kişilerde de ani olarak gelişebilir.'
     ],
     treatments: {
-      therapy: 'Acil uzman değerlendirmesi ve çoğunlukla hastanede güvenli bakım gerekir.',
-      meds: 'Klinik duruma göre antipsikotikler, duygudurum düzenleyiciler veya EKT değerlendirilebilir.',
-      lifestyle: ''
+      therapy: 'Acil uzman psikiyatri değerlendirmesi ve çoğunlukla anne-bebek güvenliğini gözeten hastane ortamında yakın klinik izlem gerekir.',
+      meds: 'Klinik duruma göre antipsikotikler, duygudurum düzenleyiciler veya ağır acil olgularda EKT değerlendirilebilir; uygun tedavide tam iyileşme şansı yüksektir.',
+      lifestyle: 'Kriz yatışıp tıbbi stabilizasyon sağlandıktan sonra kesintisiz uyku düzeninin korunması, düzenli psikiyatrik takip ve sonraki gebelikler için önceden koruyucu plan yapılması hayati önem taşır.'
     },
     familyGuide: {
       whatToSay: [
-        'Kişiyi yalnız bırakmayın, bebeğin güvenli bakımını sağlayın ve acil yardım isteyin. Sanrılarla tartışmayın.'
+        'Kişiyi yalnız bırakmamak, bebeğin güvenli bakımını derhal başka bir yetişkine devretmek ve vakit kaybetmeden acil servise/112\'ye başvurmak',
+        'Sakin ve destekleyici bir tutumla tıbbi yardıma ulaşmayı sağlamak'
       ],
-      whatNotToSay: []
+      whatNotToSay: [
+        'Sanrılar veya halüsinasyonlarla tartışmaya girmek ya da "Kafanda kuruyorsun, biraz uyu geçer" diyerek acil başvuruyu ertelemek',
+        'Kişiyi bebekle yalnız bırakmak'
+      ]
     },
-    differentialDiagnosis: 'Postpartum depresyon, postpartum blues, deliryum ve doğumla ilişkili tıbbi komplikasyonlar değerlendirilmelidir.',
-    suicideRiskNotice: 'Postpartum psikoz şüphesinde beklenmemelidir. Anne veya bebeğin güvenliği açısından acil yardım alınmalıdır.',
-    whenToDoctor: 'Postpartum psikoz şüphesinde beklenmemelidir. Anne veya bebeğin güvenliği açısından acil yardım alınmalıdır.',
+    differentialDiagnosis: 'Postpartum depresyon, postpartum blues, enfeksiyon/tiroid/eklampsi veya kanama gibi doğumla ilişkili tıbbi komplikasyonlara bağlı deliryum mutlaka acil tıbbi taramayla birlikte değerlendirilmelidir.',
+    suicideRiskNotice: 'Postpartum psikoz şüphesinde beklenmemelidir. Anne veya bebeğin güvenliği açısından acil servise başvurulmalı ya da 112 Acil Çağrı Merkezi aranmalıdır.',
+    whenToDoctor: 'Doğumdan sonraki günlerde/haftalarda ani uykusuzluk, kafa karışıklığı, tuhaf inançlar, halüsinasyonlar veya davranış değişimi varsa beklemeksizin acil tıbbi yardım alınmalıdır.',
     faqs: [
       {
         q: 'Postpartum psikoz ile lohusa depresyonu aynı mı?',
-        a: 'Hayır. Psikozda gerçeklik değerlendirmesi ve düşünce süreçleri ağır biçimde etkilenebilir.'
+        a: 'Hayır. Lohusa depresyonunda çökkünlük ve kaygı öne çıkarken, postpartum psikozda gerçeklik değerlendirmesi, uyku düzeni ve düşünce süreçleri saatler-günler içinde ağır biçimde bozulabilir ve acil müdahale gerektirir.'
+      },
+      {
+        q: 'Postpartum psikoz tedavi edilebilir mi?',
+        a: 'Evet. Bir psikiyatrik acil olmasına karşın erken tıbbi müdahale ve uygun ilaç/hastane bakımıyla belirtiler genellikle iyi yanıt verir ve tam toparlanma sağlanabilir.'
       }
     ],
     isDraft: true,
@@ -1828,7 +2004,7 @@ const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
 };
 
 import { THERAPIES_DATA, type TherapyEntry } from '../data/patientTherapiesData';
-export { THERAPIES_DATA, type TherapyEntry };
+export { DISORDERS_PATIENT_DATA, THERAPIES_DATA, type TherapyEntry };
 
 export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   onSwitchToProfessional,
@@ -2688,15 +2864,6 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     }`}
                   >
                     <span>{chipLabel}</span>
-                    {d.isDraft && (
-                      <span
-                        className={`text-[10px] font-normal ${
-                          selectedDisorder === d.key ? 'text-white/80' : 'text-[#566A77]'
-                        }`}
-                      >
-                        · {isEn ? 'Draft' : 'Taslak'}
-                      </span>
-                    )}
                   </a>
                 );
               })}
@@ -2788,13 +2955,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                   {isEn ? 'PATIENT & FAMILY GUIDE' : 'HASTA & AİLE KILAVUZU'}
                 </span>
                 <span className="text-xs text-[#566A77]">
-                  {currentDisorder.isDraft || currentDisorder.clinicalReviewStatus === 'pending_review'
-                    ? isEn
-                      ? 'Editorial Draft · Pending Clinical Review'
-                      : 'Editöryal Taslak · Klinik İnceleme Bekliyor'
-                    : isEn
-                      ? 'Evidence-based plain-language guide'
-                      : 'Kanıta dayalı sadeleştirilmiş rehber'}
+                  {isEn
+                    ? 'Evidence-based plain-language guide'
+                    : 'Kanıta dayalı sadeleştirilmiş rehber'}
                 </span>
               </div>
 
@@ -2813,17 +2976,6 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     <p className="text-[15px] sm:text-base text-[#0F1C2E] leading-relaxed bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-[68ch]">
                       {currentDisorder.warmIntro}
                     </p>
-                  )}
-
-                  {currentDisorder.isDraft && (
-                    <div className="p-3.5 sm:p-4 bg-[#fdf8ee] border border-[#e7d8b5] rounded-2xl text-xs text-[#6d4b0f] leading-relaxed max-w-[68ch] flex items-start gap-2.5">
-                      <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#8a6014]" />
-                      <span>
-                        {isEn
-                          ? 'Editorial notice: This patient overview is currently in draft status (noindex) awaiting formal clinical publication review. For urgent symptoms, please seek in-person medical care.'
-                          : 'Editöryal bilgi: Bu hasta rehberi şu anda taslak aşamasında olup (noindex) resmi klinik yayın incelemesi beklemektedir. Acil belirtilerde yüz yüze tıbbi değerlendirme alınız.'}
-                      </span>
-                    </div>
                   )}
 
                   {/* Quick Section Jump Bar */}
@@ -4279,17 +4431,6 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                               <span className="text-[13px] sm:text-sm font-medium truncate">
                                 {displayLabel}
                               </span>
-                              {isExpandedDraft && (
-                                <span
-                                  className={`text-[9px] px-1.5 py-0.5 rounded uppercase shrink-0 ${
-                                    isSelected
-                                      ? 'bg-white/20 text-white'
-                                      : 'bg-[#fdf8ee] text-[#6d4b0f] border border-[#e7d8b5]'
-                                  }`}
-                                >
-                                  {isEn ? 'Draft' : 'Taslak'}
-                                </span>
-                              )}
                             </span>
 
                             <span className="flex items-center gap-2.5 shrink-0">
@@ -4324,38 +4465,19 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
 
           {/* Selected Psychiatry A-Z Comprehensive Encyclopedia Article */}
           <article className="bg-white border border-[#D5DEE7]/85 rounded-3xl p-6 sm:p-9 space-y-6">
-            {/* Editorial Draft Disclosure Banner for Unreviewed Expanded Terms */}
-            {activeExpandedTerm && (activeExpandedTerm.isExpandedDraft || activeExpandedTerm.relatedLabModule) && (
-              <div className="bg-[#fdf8ee] border border-[#e7d8b5] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5C3A21]">
-                {activeExpandedTerm.isExpandedDraft ? (
-                  <div className="flex items-start gap-2">
-                    <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#8c6419]" />
-                    <span>
-                      <strong>
-                        {isEn
-                          ? 'Editorial Draft — Pending Physician Review:'
-                          : 'Taslak İçerik — Hekim İncelemesi Bekliyor:'}
-                      </strong>{' '}
-                      {isEn
-                        ? 'This expanded educational entry is marked non-indexable (noindex, follow) pending formal clinician verification.'
-                        : 'Bu genişletilmiş eğitim maddesi henüz hekim onayından geçmemiş taslak statüsündedir ve arama motorlarına kapalıdır (noindex, follow).'}
-                    </span>
-                  </div>
-                ) : (
-                  <span className="font-medium text-[#0F1C2E]">
-                    {isEn ? 'Interactive 3D Neurobiology Model Available' : 'İlişkili İnteraktif 3D Nörobiyoloji Simülasyonu'}
-                  </span>
-                )}
-                {activeExpandedTerm.relatedLabModule && onOpenExperimentalLab && (
-                  <button
-                    type="button"
-                    onClick={() => onOpenExperimentalLab(mapLabModuleToScene(activeExpandedTerm.relatedLabModule))}
-                    className="min-h-[34px] px-3 py-1 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white rounded-xl font-medium inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
-                  >
-                    <Box className="w-3.5 h-3.5" />
-                    <span>{isEn ? 'Open 3D Lab' : '3D Labı Aç'}</span>
-                  </button>
-                )}
+            {activeExpandedTerm?.relatedLabModule && onOpenExperimentalLab && (
+              <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#0F1C2E]">
+                <span className="font-medium text-[#0F1C2E]">
+                  {isEn ? 'Interactive 3D Neurobiology Model Available' : 'İlişkili İnteraktif 3D Nörobiyoloji Simülasyonu'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onOpenExperimentalLab(mapLabModuleToScene(activeExpandedTerm.relatedLabModule))}
+                  className="min-h-[34px] px-3 py-1 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white rounded-xl font-medium inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                >
+                  <Box className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Open 3D Lab' : '3D Labı Aç'}</span>
+                </button>
               </div>
             )}
 

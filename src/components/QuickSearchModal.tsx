@@ -418,10 +418,10 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
             : `${m.genericName} (${m.brandNamesTR.slice(0, 2).join(', ')})`,
           subtitle: isEn
             ? m.isDraft
-              ? `${enClass} · Under editorial review`
+              ? enClass
               : `${enClass} · t1/2: ${m.halfLife} · Start: ${m.startingDose}`
             : m.isDraft
-              ? `${m.drugClass} · Henüz düzenleniyor`
+              ? m.drugClass
               : `${m.drugClass} · Başlangıç: ${m.startingDose} · Hedef: ${m.targetDose}`,
           badge: isEn ? enClass : m.drugClass,
           score,
@@ -1058,7 +1058,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
             : entry.shortAnswerTr.slice(0, 85),
           badge: isReviewed
             ? (isEn ? 'A–Z' : 'A–Z')
-            : (isEn ? 'Draft' : 'Taslak'),
+            : (isEn ? 'A–Z' : 'A–Z'),
           score,
           icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {

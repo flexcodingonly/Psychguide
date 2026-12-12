@@ -21,26 +21,26 @@
     "conversationalQueryGroups": 18,
     "entityKeywordEntries": 2512,
     "internalSearchSynonymKeys": 43,
-    "totalCandidatesGenerated": 41003,
-    "uniqueMappedQueries": 29499,
-    "duplicatesRemoved": 7997,
+    "totalCandidatesGenerated": 41026,
+    "uniqueMappedQueries": 29535,
+    "duplicatesRemoved": 7996,
     "coverageByLanguage": {
       "tr": 14482,
-      "enUsAndCanonical": 15017,
-      "enGbVariants": 590
+      "enUsAndCanonical": 15053,
+      "enGbVariants": 589
     },
     "coverageByCategory": [
       {
         "category": "CLINICAL_DISORDER",
         "entitiesTr": 121,
         "entitiesEn": 121,
-        "uniqueQueries": 5812
+        "uniqueQueries": 5816
       },
       {
         "category": "MEDICATION_MONOGRAPH",
         "entitiesTr": 159,
         "entitiesEn": 159,
-        "uniqueQueries": 6369
+        "uniqueQueries": 6376
       },
       {
         "category": "PSYCHIATRY_AZ",
@@ -112,7 +112,7 @@
         "category": "PATIENT_FAMILY_EDUCATION",
         "entitiesTr": 33,
         "entitiesEn": 34,
-        "uniqueQueries": 839
+        "uniqueQueries": 863
       },
       {
         "category": "ACADEMIC_RESOURCE",
@@ -3881,105 +3881,105 @@
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"borderline\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"borderline\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "specific_phobia",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"specific_phobia\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"specific_phobia\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "agoraphobia",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"agoraphobia\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"agoraphobia\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "postpartum",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"postpartum\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"postpartum\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "pmdd",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"pmdd\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"pmdd\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "dissociative",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"dissociative\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"dissociative\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "bdd",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"bdd\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"bdd\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "trichotillomania",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"trichotillomania\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"trichotillomania\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "dementia",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"dementia\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"dementia\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "autism",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"autism\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"autism\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "childhood_adhd",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"childhood_adhd\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"childhood_adhd\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "tourette_tic",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"tourette_tic\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"tourette_tic\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "excoriation",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"excoriation\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"excoriation\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "binge_eating",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"binge_eating\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"binge_eating\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     },
     {
       "id": "postpartum_psychosis",
       "category": "PATIENT_FAMILY_EDUCATION",
       "gapType": "draft_condition_guide",
       "status": "excluded_noindex",
-      "note": "Patient condition guide \"postpartum_psychosis\" (TR=complete, EN=partial, review=pending_review) is held as noindex, follow."
+      "note": "Patient condition guide \"postpartum_psychosis\" (TR=complete, EN=complete, review=pending_review) is held as noindex, follow."
     }
   ],
   "entityKeywords": [
@@ -4023,7 +4023,7 @@
         "Major Depressive Disorder (MDD)",
         "Major Depressive Disorder",
         "Anksiyeteli Sıkıntı ile (With anxious distress)",
-        "Karma Özellikli (With mixed features - hipomanik belirtiler)",
+        "Karma Özellikli (With mixed features — epizodun günlerinin çoğunda ≥3 özgül karşı kutup belirtisi)",
         "Melankolik Özellikli (Sabah kötüleşmesi, erken uyanma, şiddetli psikomotor yavaşlama)"
       ],
       "regionalVariants": [],
@@ -4076,7 +4076,7 @@
         "Major Depresif Bozukluk",
         "With anxious distress",
         "With melancholic features",
-        "With atypical features (mood reactivity, hypersomnia, hyperphagia, leaden paralysis)"
+        "With atypical features (mood reactivity plus >=2 of 4: hypersomnia, hyperphagia/weight gain, leaden paralysis, interpersonal rejection sensitivity)"
       ],
       "regionalVariants": [
         "major depressive disorder causes and aetiology",
@@ -5288,16 +5288,15 @@
         "Delusional Disorder special populations",
         "297.1 (F22)",
         "6A24",
-        "Related conditions within Psychotic Spectrum differential diagnosis",
-        "Mood, anxiety, trauma-related, and psychotic spectrum comorbidities differential diagnosis",
-        "Substance/medication-induced syndromes and medical/neurological mimics differential diagnosis"
+        "Schizophrenia differential diagnosis",
+        "Obsessive-Compulsive Disorder or Body Dysmorphic Disorder with absent insight/delusional beliefs differential diagnosis",
+        "Major Neurocognitive Disorder (dementia) or Delirium differential diagnosis"
       ],
       "synonyms": [
         "Psychotic Spectrum",
         "Sanrılı (Hezeyanlı) Bozukluk",
         "SanrılıBozukluk",
-        "Severity specifiers (mild, moderate, severe) and course/remission qualifiers per DSM-5-TR & ICD-11.",
-        "Document relevant clinical specifiers (e.g., insight level, anxious distress, psychotic or catatonic features when applicable)."
+        "Erotomanic type / Grandiose type / Jealous type / Persecutory type / Somatic type / Mixed or Unspecified type"
       ],
       "regionalVariants": [
         "delusional disorder causes and aetiology",
@@ -16707,9 +16706,10 @@
         "Olanzapine monitoring requirements",
         "Olanzapine contraindications warnings",
         "Olanzapine comparison",
-        "Olanzapine UGT1A4 (Primary yol)",
-        "Olanzapine Hepatic CYP450 / Renal clearance (verify interaction matrix)",
+        "Olanzapine UGT1A4 (primary)",
+        "Olanzapine CYP1A2 (induced by tobacco smoke PAHs)",
         "Olanzapine FMO3",
+        "Olanzapine CYP2D6 (minor)",
         "Olanzapine weight gain",
         "Olanzapine metabolic effects",
         "Olanzapine sleep effects sedation insomnia",
@@ -16718,16 +16718,17 @@
       ],
       "synonyms": [
         "Olanzapin",
-        "Schizophrenia Spectrum Disorders",
-        "Acute Bipolar Mania / Maintenance (agent-specific)",
-        "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
+        "Schizophrenia",
+        "Bipolar I Acute Manic or Mixed Episodes",
+        "Bipolar I Maintenance",
+        "Acute Agitation (IM formulation only — no IV form exists)"
       ],
       "regionalVariants": [],
       "relatedEntities": [
         "Atipik Antipsikotik (2./3. Kuşak)",
-        "Schizophrenia Spectrum Disorders",
-        "Acute Bipolar Mania / Maintenance (agent-specific)",
-        "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
+        "Schizophrenia",
+        "Bipolar I Acute Manic or Mixed Episodes",
+        "Bipolar I Maintenance"
       ]
     },
     {
@@ -17398,23 +17399,21 @@
         "Lamotrigine monitoring requirements",
         "Lamotrigine contraindications warnings",
         "Lamotrigine comparison",
-        "Lamotrigine Hepatik Glucuronidation (UGT1A4)",
+        "Lamotrigine Hepatic glucuronidation (UGT1A4)",
         "Lamotrigine sleep effects sedation insomnia",
         "Lamotrigine pregnancy safety",
         "Lamotrigine breastfeeding LactMed"
       ],
       "synonyms": [
         "Lamotrijin",
-        "Bipolar I & II Disorder (Acute Mania and Maintenance Prophylaxis)",
-        "Bipolar Depression Relapse Prevention (lamotrigine / lithium)",
-        "Adjunctive Treatment-Resistant Depression (lithium)"
+        "Maintenance / Relapse Prevention of Bipolar I Disorder (particularly depressive episodes)",
+        "Epilepsy"
       ],
       "regionalVariants": [],
       "relatedEntities": [
         "Duygudurum Dengeleyici",
-        "Bipolar I & II Disorder (Acute Mania and Maintenance Prophylaxis)",
-        "Bipolar Depression Relapse Prevention (lamotrigine / lithium)",
-        "Adjunctive Treatment-Resistant Depression (lithium)"
+        "Maintenance / Relapse Prevention of Bipolar I Disorder (particularly depressive episodes)",
+        "Epilepsy"
       ]
     },
     {
@@ -19448,7 +19447,7 @@
         "Ziprasidone monitoring requirements",
         "Ziprasidone contraindications warnings",
         "Ziprasidone comparison",
-        "Ziprasidone Aldehit oksidaz (~2/3)",
+        "Ziprasidone Aldehyde oxidase (~2/3)",
         "Ziprasidone CYP3A4 (~1/3)",
         "Ziprasidone weight gain",
         "Ziprasidone metabolic effects",
@@ -19458,16 +19457,16 @@
       ],
       "synonyms": [
         "Ziprasidon",
-        "Schizophrenia Spectrum Disorders",
-        "Acute Bipolar Mania / Maintenance (agent-specific)",
-        "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
+        "Schizophrenia",
+        "Bipolar I Acute Manic or Mixed Episodes (+ adjunct maintenance to lithium/valproate — FDA)",
+        "Acute Agitation (IM)"
       ],
       "regionalVariants": [],
       "relatedEntities": [
         "Atipik Antipsikotik (2./3. Kuşak)",
-        "Schizophrenia Spectrum Disorders",
-        "Acute Bipolar Mania / Maintenance (agent-specific)",
-        "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
+        "Schizophrenia",
+        "Bipolar I Acute Manic or Mixed Episodes (+ adjunct maintenance to lithium/valproate — FDA)",
+        "Acute Agitation (IM)"
       ]
     },
     {
@@ -76093,14 +76092,14 @@
       "primaryKeyword": "Tardif Diskinezi (TD) yan etki yönetimi",
       "secondaryKeywords": [
         "Tardif Diskinezi (TD)",
-        "Yıllarca süren tipik ve atipik antipsikotik kullanımı (özellikle yaşlı kadın hastalar)",
-        "Antipsikotik dozu KLOZAPİNe veya ketiapine çevrilmelidir. DİKKAT: Antikolinerjikler (Biperiden) tardif diskineziyi DAHA DA KÖTÜLEŞTİRİR!",
+        "Genellikle en az birkaç ay süren tipik ve atipik antipsikotik veya metoklopramid kullanımı (yaşlılarda daha kısa sürede gelişebilir)",
+        "Antipsikotik dozu KLOZAPİNe veya ketiapine çevrilmelidir (ani kesim maskelenmeyi kaldırıp geçici alevlenme yapabilir). DİKKAT: Antikolinerjikler (Biperiden) tardif diskineziyi DAHA DA KÖTÜLEŞTİRİR!",
         "VMAT-2 İnhibitörleri: DEUTETRABENAZİN veya VALBENAZİN (uluslararası kılavuzlarda kanıta dayalı ilk seçenekler; Türkiye'de TİTCK ruhsat ve erişim durumu güncel olarak doğrulanmalıdır). E Vitamini veya Ginkgo Biloba gibi ek seçenekler için kanıt düzeyi sınırlıdır; öncelik neden olan ajanın revizyonudur."
       ],
       "synonyms": [],
       "regionalVariants": [],
       "relatedEntities": [
-        "Yıllarca süren tipik ve atipik antipsikotik kullanımı (özellikle yaşlı kadın hastalar)"
+        "Genellikle en az birkaç ay süren tipik ve atipik antipsikotik veya metoklopramid kullanımı (yaşlılarda daha kısa sürede gelişebilir)"
       ]
     },
     {
@@ -86065,11 +86064,11 @@
         "emotional dysregulation",
         "Borderline Personality Disorder (BPD) symptoms",
         "Borderline Personality Disorder (BPD) family support",
-        "Emotional instability",
-        "Fear of abandonment",
-        "Chronic emptiness and anger",
-        "Unstable relationships and changing self-image",
-        "Impulsivity and stress-related dissociation"
+        "Rapid, intense emotional shifts often triggered by interpersonal events",
+        "Marked fear of real or imagined abandonment",
+        "Chronic feelings of emptiness and difficulty regulating anger",
+        "Unstable, intense relationships and fluctuating self-image",
+        "Impulsive behaviours and brief stress-related dissociation or paranoid ideation"
       ],
       "synonyms": [
         "Borderline Kişilik Bozukluğu",
@@ -86079,7 +86078,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Can BPD improve?"
+        "Can BPD improve over time?",
+        "How do BPD and bipolar disorder differ?"
       ],
       "relatedEntities": [
         "borderline"
@@ -86137,9 +86137,10 @@
         "exposure therapy",
         "Specific Phobias symptoms",
         "Specific Phobias family support",
-        "Intense fear",
-        "Anticipation of danger",
-        "Avoidance of specific feared objects or situations"
+        "Immediate intense fear or panic when encountering or anticipating the trigger",
+        "Anticipatory dread ahead of unavoidable situations",
+        "Recognizing the fear is excessive yet feeling unable to prevent it",
+        "Active avoidance of medical visits, flights, heights, animals, or enclosed spaces"
       ],
       "synonyms": [
         "Özgül Fobi",
@@ -86147,7 +86148,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Can phobias develop in adulthood?"
+        "Can specific phobias start in adulthood?",
+        "Why do needle phobias sometimes cause fainting?"
       ],
       "relatedEntities": [
         "specific_phobia"
@@ -86201,8 +86203,9 @@
         "fear of leaving home",
         "agoraphobia treatment",
         "Agoraphobia family support",
-        "Intense fear of environments where escape feels difficult or help unavailable",
-        "Avoidance of public transportation, crowds, open or enclosed spaces, and leaving home alone"
+        "Intense dread of being trapped or unable to get help in everyday public places",
+        "Helplessness or frustration as mobility narrows",
+        "Mapping escape routes, requiring a trusted companion, or avoiding travel and crowds altogether"
       ],
       "synonyms": [
         "Agorafobi",
@@ -86211,7 +86214,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Can agoraphobia be treated?"
+        "Can agoraphobia occur without panic attacks?",
+        "Is agoraphobia treatable even if someone cannot leave home easily?"
       ],
       "relatedEntities": [
         "agoraphobia"
@@ -86265,8 +86269,9 @@
         "breastfeeding and depression",
         "Postpartum Depression symptoms",
         "Postpartum Depression family support",
-        "Persistent low mood and loss of interest",
-        "Guilt, anxiety, and difficulties bonding with the baby"
+        "Persistent low mood, tearfulness, or loss of interest and pleasure",
+        "Intense guilt, self-blame, severe anxiety, or distress about bonding with the baby",
+        "Difficulty concentrating, intrusive distressing worries about infant safety, or hopelessness"
       ],
       "synonyms": [
         "Doğum Sonrası Depresyon",
@@ -86275,7 +86280,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Is treatment possible while breastfeeding?"
+        "Can postpartum depression be treated while breastfeeding?",
+        "How do baby blues differ from postpartum depression?"
       ],
       "relatedEntities": [
         "postpartum"
@@ -86333,8 +86339,8 @@
         "PMDD treatment",
         "Premenstrual Dysphoric Disorder (PMDD) symptoms",
         "Premenstrual Dysphoric Disorder (PMDD) family support",
-        "Irritability, mood swings, depressed mood, and anxiety",
-        "Poor concentration"
+        "Pronounced mood swings, irritability, anger, depressed mood, or heightened anxiety before menses",
+        "Poor concentration, feeling overwhelmed, and conflict sensitivity during the luteal phase"
       ],
       "synonyms": [
         "Premenstrüel Disforik Bozukluk (PMDB)",
@@ -86343,7 +86349,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Can a hormone test diagnose PMDD?"
+        "Can a hormone test diagnose PMDD?",
+        "Do PMDD treatments have to be taken every day?"
       ],
       "relatedEntities": [
         "pmdd"
@@ -86400,8 +86407,9 @@
         "derealisation",
         "Dissociative Disorders symptoms",
         "Dissociative Disorders family support",
-        "Detachment from oneself and feelings of unreality",
-        "Memory gaps and interruptions in the experience of identity"
+        "Emotional numbing, detachment, or sudden distress when fragmented memories resurface",
+        "Feeling as if oneself or the surroundings are unreal or dreamlike",
+        "Autobiographical memory gaps or disruptions in identity continuity"
       ],
       "synonyms": [
         "Dissosiyatif Bozukluklar",
@@ -86414,7 +86422,8 @@
         "derealization"
       ],
       "naturalLanguageQuestions": [
-        "Is dissociation psychosis?"
+        "Is dissociation the same as psychosis?",
+        "Can cannabis trigger depersonalization symptoms?"
       ],
       "relatedEntities": [
         "dissociative"
@@ -86470,9 +86479,9 @@
         "dysmorphophobia",
         "Body Dysmorphic Disorder (BDD) symptoms",
         "Body Dysmorphic Disorder (BDD) family support",
-        "Distressing preoccupation with perceived appearance flaws",
-        "Repetitive mirror checking or avoidance",
-        "Appearance comparisons, concealment, reassurance seeking, and social withdrawal"
+        "Intense shame, anxiety, distress, or social fear linked to perceived appearance flaws",
+        "Hours daily spent checking or avoiding mirrors and comparing features with others",
+        "Repeated reassurance seeking, concealing perceived defects, or avoiding photos and social settings"
       ],
       "synonyms": [
         "Beden Dismorfik Bozukluğu",
@@ -86481,7 +86490,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Does cosmetic surgery cure BDD?"
+        "Does cosmetic surgery cure BDD?",
+        "How does BDD differ from an eating disorder?"
       ],
       "relatedEntities": [
         "bdd"
@@ -86537,8 +86547,10 @@
         "habit reversal training",
         "Trichotillomania (Hair-Pulling Disorder) symptoms",
         "Trichotillomania (Hair-Pulling Disorder) family support",
-        "Shame and concealment",
-        "Pulling urges and automatic pulling"
+        "Embarrassment, shame, and fear of others noticing bald patches or sparse eyelashes",
+        "Tension or boredom prior to pulling followed by fleeting relief or regret",
+        "Urges to pull or automatic pulling while reading, studying, or watching screens",
+        "Repeated unsuccessful attempts to stop and concealment with hats or makeup"
       ],
       "synonyms": [
         "Trikotillomani (Saç Yolma Bozukluğu)",
@@ -86548,7 +86560,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Is hair pulling always deliberate?"
+        "Is hair pulling always intentional?",
+        "Can swallowed hair cause medical problems?"
       ],
       "relatedEntities": [
         "trichotillomania"
@@ -86606,20 +86619,19 @@
         "cognitive decline",
         "Dementia & Neurocognitive Disorders symptoms",
         "Dementia & Neurocognitive Disorders family support",
-        "Behavioural or personality changes (patterns differ by cause)",
-        "Memory difficulties and impaired planning",
-        "Word-finding problems and disorientation"
+        "Apathy, anxiety, irritability, depression, or personality shifts (patterns vary by subtype)",
+        "Repeating questions, misplacing bills or medications, and difficulty following complex tasks",
+        "Word-finding pauses, disorientation in unfamiliar places, and impaired judgement"
       ],
       "synonyms": [
         "Demans",
         "demans nedir",
         "Alzheimer belirtileri"
       ],
-      "regionalVariants": [
-        "behavioral or personality changes (patterns differ by cause)"
-      ],
+      "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Are dementia and Alzheimer’s the same?"
+        "Are dementia and Alzheimer’s disease the same thing?",
+        "Can memory problems have reversible causes?"
       ],
       "relatedEntities": [
         "dementia"
@@ -86676,8 +86688,9 @@
         "autism assessment",
         "Autism Spectrum Disorder symptoms",
         "Autism Spectrum Disorder family support",
-        "Social communication differences and difficulty with unexpected changes",
-        "Focused interests"
+        "Overwhelm, exhaustion, or meltdowns/shutdowns during sensory overload or unexpected transitions",
+        "Differences in unspoken social cues, direct/literal communication, and need for predictable routines",
+        "Deep, sustained special interests and detail-focused thinking"
       ],
       "synonyms": [
         "Otizm Spektrum Bozukluğu",
@@ -86687,7 +86700,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Can autism be recognized in adulthood?"
+        "Can autism be recognized for the first time in adulthood?",
+        "Do vaccines cause autism?"
       ],
       "relatedEntities": [
         "autism"
@@ -86742,7 +86756,8 @@
         "hyperactivity",
         "pediatric ADHD",
         "Childhood ADHD family support",
-        "Distractibility, unfinished tasks, forgetfulness, and interrupting"
+        "Low frustration tolerance, quick discouragement with lengthy tasks, and rejection sensitivity",
+        "Losing school supplies, skipping instructions, distractibility, and blurting out answers or acting without pausing"
       ],
       "synonyms": [
         "Çocuklarda DEHB",
@@ -86753,7 +86768,8 @@
         "paediatric adhd"
       ],
       "naturalLanguageQuestions": [
-        "Does every active child have ADHD?"
+        "Does every energetic child have ADHD?",
+        "Does ADHD always involve hyperactivity?"
       ],
       "relatedEntities": [
         "childhood_adhd"
@@ -86812,7 +86828,9 @@
         "CBIT",
         "Tourette Syndrome & Tic Disorders symptoms",
         "Tourette Syndrome & Tic Disorders family support",
-        "Tic characteristics and severity may fluctuate over time"
+        "Uncomfortable premonitory bodily urge preceding tics, or social embarrassment around peers",
+        "Mental fatigue from temporarily suppressing tics at school or work",
+        "Frequent co-occurrence with ADHD or obsessive-compulsive symptoms requiring broader screening"
       ],
       "synonyms": [
         "Tourette Sendromu ve Tik Bozuklukları",
@@ -86822,7 +86840,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Does everyone with Tourette syndrome swear involuntarily?"
+        "Does everyone with Tourette syndrome swear involuntarily?",
+        "Do childhood tics often improve later in life?"
       ],
       "relatedEntities": [
         "tourette_tic"
@@ -86878,8 +86897,8 @@
         "excoriation disorder",
         "Excoriation (Skin-Picking) Disorder symptoms",
         "Excoriation (Skin-Picking) Disorder family support",
-        "Shame",
-        "Repeated unsuccessful attempts to stop"
+        "Shame, hiding skin lesions, and relief-followed-by-regret cycles around picking episodes",
+        "Repeated unsuccessful attempts to stop and sensory scanning for uneven skin textures"
       ],
       "synonyms": [
         "Deri Yolma Bozukluğu",
@@ -86889,7 +86908,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Is skin-picking disorder OCD?"
+        "Is skin-picking disorder the same as OCD?",
+        "Can habit reversal therapy help even after years of picking?"
       ],
       "relatedEntities": [
         "excoriation"
@@ -86944,8 +86964,8 @@
         "binge eating vs bulimia",
         "Binge Eating Disorder symptoms",
         "Binge Eating Disorder family support",
-        "Subsequent guilt or distress",
-        "Rapid eating, eating without hunger, and eating in secret with a sense of loss of control"
+        "Intense guilt, self-disgust, shame, and distress following binge episodes",
+        "Feeling unable to stop once eating starts, eating rapidly or when not physically hungry, and hiding food intake"
       ],
       "synonyms": [
         "Tıkınırcasına Yeme Bozukluğu",
@@ -86954,7 +86974,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Does this disorder occur only in people with obesity?"
+        "Does binge eating disorder occur only in people with obesity?",
+        "Does strict dieting cure binge eating?"
       ],
       "relatedEntities": [
         "binge_eating"
@@ -87008,8 +87029,8 @@
         "psychiatric emergency",
         "Postpartum Psychosis symptoms",
         "Postpartum Psychosis family support",
-        "Mania or severe depression",
-        "Confusion, delusions, and hallucinations"
+        "Rapid swings into mania, intense irritability, elation, severe depression, or bewilderment",
+        "Confusion, disorientation, fixed unfounded beliefs (delusions), and hallucinations"
       ],
       "synonyms": [
         "Postpartum Psikoz",
@@ -87017,7 +87038,8 @@
       ],
       "regionalVariants": [],
       "naturalLanguageQuestions": [
-        "Is postpartum psychosis the same as postpartum depression?"
+        "Is postpartum psychosis the same as postpartum depression?",
+        "Can people recover fully from postpartum psychosis?"
       ],
       "relatedEntities": [
         "postpartum_psychosis"
@@ -89231,13 +89253,13 @@
       "searchIntent": "medical_student_education",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
-      "primaryKeyword": "Göreceli Risk Azalması (RRR) vs Mutlak Risk Farkı (ARR) kanıta dayalı tıp",
+      "primaryKeyword": "Göreceli Risk (RRR/RRI) vs Mutlak Risk Farkı (ARR/ARI) kanıta dayalı tıp",
       "secondaryKeywords": [
-        "Göreceli Risk Azalması (RRR) vs Mutlak Risk Farkı (ARR)",
+        "Göreceli Risk (RRR/RRI) vs Mutlak Risk Farkı (ARR/ARI)",
         "CEBM Absolute vs Relative Risk"
       ],
       "synonyms": [
-        "Relative Risk Reduction (RRR) vs Absolute Risk Reduction (ARR)"
+        "Relative Risk (RRR/RRI) vs Absolute Risk Difference (ARR/ARI)"
       ],
       "regionalVariants": [],
       "relatedEntities": [
@@ -89256,13 +89278,13 @@
       "searchIntent": "medical_student_education",
       "indexingStatus": "indexable",
       "canonicalUrl": "https://trpsikiyatri.com/en/research",
-      "primaryKeyword": "Relative Risk Reduction (RRR) vs Absolute Risk Reduction (ARR) evidence-based medicine",
+      "primaryKeyword": "Relative Risk (RRR/RRI) vs Absolute Risk Difference (ARR/ARI) evidence-based medicine",
       "secondaryKeywords": [
-        "Relative Risk Reduction (RRR) vs Absolute Risk Reduction (ARR)",
+        "Relative Risk (RRR/RRI) vs Absolute Risk Difference (ARR/ARI)",
         "CEBM Absolute vs Relative Risk"
       ],
       "synonyms": [
-        "Göreceli Risk Azalması (RRR) vs Mutlak Risk Farkı (ARR)"
+        "Göreceli Risk (RRR/RRI) vs Mutlak Risk Farkı (ARR/ARI)"
       ],
       "regionalVariants": [],
       "relatedEntities": [

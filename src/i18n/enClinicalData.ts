@@ -733,9 +733,9 @@ const CURATED_EN_DISORDERS: Record<string, EnDisorderDetail> = {
     subtypesOrSpecifiers: [
       'With anxious distress',
       'With melancholic features',
-      'With atypical features (mood reactivity, hypersomnia, hyperphagia, leaden paralysis)',
+      'With atypical features (mood reactivity plus >=2 of 4: hypersomnia, hyperphagia/weight gain, leaden paralysis, interpersonal rejection sensitivity)',
       'With psychotic features (mood-congruent or incongruent)',
-      'With peripartum onset / With seasonal pattern / With mixed features'
+      'With peripartum onset / With seasonal pattern / With mixed features (>=3 opposite-pole criteria present majority of days)'
     ],
     differentialDiagnosis: [
       'Bipolar I / II Depression (always screen prior hypomania/mania and family history)',
@@ -784,11 +784,11 @@ const CURATED_EN_DISORDERS: Record<string, EnDisorderDetail> = {
     firstLineTreatments: [
       'Acute Mania: Stop antidepressants immediately; initiate Lithium, Valproate (with strict reproductive safety restrictions), or second-generation antipsychotics (olanzapine, risperidone, quetiapine, aripiprazole); combine mood stabilizer + antipsychotic in severe/psychotic mania (CANMAT/ISBD).',
       'Bipolar I Depression: Quetiapine, lurasidone, cariprazine, or lithium; avoid antidepressant monotherapy due to manic switch and cycle acceleration risk.',
-      'Maintenance: Lithium (gold-standard prophylaxis), quetiapine, lamotrigine (depressive relapse prevention), valproate, or LAI antipsychotics + circadian/social-rhythm psychoeducation.'
+      'Maintenance: Lithium (cornerstone prophylaxis; observational cohorts & select meta-analyses show lower suicide risk, though RCT evidence varies), quetiapine, lamotrigine (depressive relapse prevention; ineffective in acute mania), valproate, or LAI antipsychotics + circadian/social-rhythm psychoeducation.'
     ],
     clinicalPearls: [
       'Sleep deprivation is one of the most potent biological triggers of manic relapse; strict circadian stabilization is essential.',
-      'Valproate is contraindicated in pregnancy without a strict Pregnancy Prevention Program (PPP); EMA/MHRA/TITCK mandate >=3 months male contraception + no sperm donation post-cessation, and patients must NEVER stop valproate abruptly without consulting a specialist.'
+      'Valproate is contraindicated in childbearing potential without a Pregnancy Prevention Program (PPP); EMA and TITCK require >=3-month male contraception + no sperm donation precautions (based on observational paternal exposure signals; causality unestablished), while UK MHRA uniquely requires two-specialist sign-off under age 55. Patients must NEVER stop valproate abruptly without consulting a specialist.'
     ],
     dsm5TrNotes: 'DSM-5-TR requires both mood elevation/irritability AND increased energy/activity as Criterion A.',
     icd11Notes: 'ICD-11 (6A60) classifies Bipolar Type I Disorder by current episode polarity, severity, and psychotic features.'
@@ -906,6 +906,35 @@ const CURATED_EN_DISORDERS: Record<string, EnDisorderDetail> = {
     ],
     dsm5TrNotes: 'DSM-5-TR classifies RLS alongside Sleep-Wake Disorders requiring ≥3x/week for ≥3 months.',
     icd11Notes: 'ICD-11 (7A80) separates chronic RLS from secondary drug-induced or gestational presentations.'
+  },
+  delusional: {
+    summary:
+      'Psychotic disorder characterized by one or more delusions persisting >=1 month where Schizophrenia Criterion A has never been met and overall functioning outside the delusion\'s direct impact remains relatively preserved.',
+    durationRequired: '>=1 consecutive month of one or more delusions',
+    coreCriteria: [
+      'Presence of one (or more) delusions for a duration of 1 month or longer.',
+      'Criterion A for schizophrenia has never been met. Note: Hallucinations, if present, are not prominent and are related to the delusional theme (e.g., sensation of being infested with insects associated with delusions of infestation).',
+      'Apart from the impact of the delusion(s) or its ramifications, functioning is not markedly impaired, and behavior is not obviously bizarre or odd.',
+      'If manic or major depressive episodes have occurred, these have been brief relative to the duration of the delusional periods.'
+    ],
+    exclusions: ['Not attributable to the physiological effects of a substance, medication, or another medical condition, nor better explained by BDD or OCD.'],
+    subtypesOrSpecifiers: [
+      'Erotomanic type / Grandiose type / Jealous type / Persecutory type / Somatic type / Mixed or Unspecified type'
+    ],
+    differentialDiagnosis: [
+      'Schizophrenia (prominent hallucinations, disorganized speech, negative symptoms, or marked functional decline)',
+      'Obsessive-Compulsive Disorder or Body Dysmorphic Disorder with absent insight/delusional beliefs',
+      'Major Neurocognitive Disorder (dementia) or Delirium'
+    ],
+    firstLineTreatments: [
+      'Second-generation antipsychotics (risperidone, paliperidone, aripiprazole, olanzapine) titrated gently while building a non-confrontational therapeutic alliance.',
+      'Supportive/CBT-informed engagement addressing distress rather than directly arguing against fixed beliefs.'
+    ],
+    clinicalPearls: [
+      'Avoid both colluding with the delusion and directly confronting it; validate emotional distress to sustain treatment adherence.'
+    ],
+    dsm5TrNotes: 'DSM-5-TR Criterion B specifies hallucinations, if present, are non-prominent and thematically linked to the delusion rather than restricted by sensory modality.',
+    icd11Notes: 'ICD-11 (6A24) requires >=3 months of culturally unshared delusion without prominent hallucinations or disorganization.'
   },
   schizophrenia: {
     summary:
@@ -1571,16 +1600,82 @@ export const CURATED_EN_MEDICATIONS: Record<string, CuratedEnMedicationOverride>
     ],
     monitoringLabs: [
       'Trough serum valproate, LFTs (AST/ALT), CBC (platelets), pregnancy test in females of reproductive potential, and serum ammonia if lethargy/confusion develops.',
-      'EMA/MHRA/TITCK Male Precautions: Male patients must use effective contraception during treatment and for AT LEAST 3 MONTHS after stopping valproate, and must NOT donate sperm for 3 months after cessation.'
+      'EMA/TITCK/MHRA Male Precautions: Precautionary >=3-month effective contraception during/after cessation and 3-month sperm-donation ban based on retrospective observational paternal exposure signals (causality not established).'
     ],
-    pregnancyLactation: 'HIGH TERATOGEN! Contraindicated in pregnancy for bipolar disorder and migraine. Per EMA/MHRA/TITCK safety measures, male patients also carry precautionary paternal neurodevelopmental warnings requiring effective contraception during treatment and >=3 months post-cessation + 3-month sperm-donation ban. CRITICAL WARNING: Patients must NEVER stop valproate abruptly without consulting a specialist!',
+    pregnancyLactation: 'HIGH TERATOGEN! Contraindicated in pregnancy for bipolar disorder and migraine. Regional safeguards differ: EMA and TITCK mandate female PPP with annual risk acknowledgement plus precautionary >=3-month male contraception/no sperm donation; UK MHRA uniquely mandates two-specialist sign-off for initiating patients <55 years; US FDA emphasizes pregnancy/migraine contraindications and boxed teratogenicity/IQ warnings. CRITICAL WARNING: Patients must NEVER stop valproate abruptly without consulting a specialist!',
     clinicalPearls: [
       'Co-prescribing with lamotrigine halves lamotrigine clearance—always use the strict reduced-dose valproate-lamotrigine starter schedule to prevent SJS/TEN.',
       'Valproate-induced hyperammonemic encephalopathy (lethargy, confusion, ataxia) can occur despite completely normal transaminases.',
       'Counsel both female and male patients never to discontinue valproate abruptly without specialist oversight due to status epilepticus or manic relapse risk.'
     ],
-    regulatoryNotes: 'EMA, MHRA, and TITCK enforce PPP, two-specialist sign-off (<55 years), and >=3-month male contraception + sperm donation restrictions.',
+    regulatoryNotes: 'Regional safeguards differ: EMA & TITCK (PPP + >=3-month male precautionary contraception/sperm-donation ban), UK MHRA (additionally <55y two-specialist sign-off), and US FDA (pregnancy/migraine contraindication & teratogenicity/IQ boxed warnings).',
     references: ['FDA DailyMed: Depakote', 'EMA / MHRA / TITCK Valproate Safety Updates (2023–2024)', 'NIH LactMed: Valproic Acid']
+  },
+  olanzapine: {
+    indications: [
+      'Schizophrenia',
+      'Bipolar I Acute Manic or Mixed Episodes',
+      'Bipolar I Maintenance',
+      'Acute Agitation (IM formulation only — no IV form exists)',
+      'Treatment-Resistant / Bipolar Depression (combined with fluoxetine — FDA)'
+    ],
+    startingDose: '5–10 mg/day oral (acute mania 10–15 mg/day; 2.5–5 mg/day in older/frail patients)',
+    targetDose: '10–20 mg/day',
+    maxDose: '20 mg/day oral label ceiling (EMA/TR IM max 20 mg/day PO+IM; FDA short-acting IM max 30 mg/day)',
+    halfLife: '21–54 hours (mean ~30 hours)',
+    metabolismEnzymes: ['UGT1A4 (primary)', 'CYP1A2 (induced by tobacco smoke PAHs)', 'FMO3', 'CYP2D6 (minor)'],
+    commonSideEffects: ['Marked weight gain', 'Hyperglycemia / type 2 diabetes and dyslipidemia', 'Sedation', 'Orthostatic hypotension', 'Anticholinergic effects'],
+    blackBoxWarnings: [
+      'Increased mortality in elderly patients with dementia-related psychosis (FDA Boxed Warning).',
+      'Post-Injection Delirium/Sedation Syndrome (PDSS) with long-acting olanzapine pamoate (Zypadhera) requiring >=3h medical observation.'
+    ],
+    monitoringLabs: ['Weight/BMI at baseline, weeks 4, 8, 12, then regularly; waist circumference, BP, fasting glucose/HbA1c, and lipids at baseline, 12 weeks, and annually (ADA/APA).'],
+    pregnancyLactation: 'Monitor maternal metabolic status and 3rd-trimester neonatal EPS/withdrawal; low breast-milk transfer with infant monitoring per LactMed.',
+    clinicalPearls: [
+      'Smoking induces CYP1A2 clearance; smoking cessation can sharply raise olanzapine plasma levels.',
+      'IM-only parenteral formulation (no IV olanzapine exists). Co-administering IM olanzapine with parenteral benzodiazepines is NOT recommended (FDA); EMA/TR SmPC requires >=1h separation with close monitoring if unavoidable (many ED protocols enforce >=2h).'
+    ],
+    regulatoryNotes: 'Oral ceiling 20 mg/day; IM combined PO+IM daily cap differs between EMA/TR (20 mg/day) and FDA IM label (30 mg/day).',
+    references: ['FDA DailyMed: Zyprexa / Zyprexa IntraMuscular', 'EMA SmPC: Olanzapine', 'ADA/APA Antipsychotic Monitoring Consensus', 'NIH LactMed']
+  },
+  lamotrigine: {
+    indications: ['Maintenance / Relapse Prevention of Bipolar I Disorder (particularly depressive episodes)', 'Epilepsy'],
+    startingDose: 'Monotherapy: 25 mg/day weeks 1–2 -> 50 mg/day weeks 3–4; with Valproate: 25 mg every other day weeks 1–2; with Carbamazepine: 50 mg/day weeks 1–2',
+    targetDose: '200 mg/day monotherapy (100 mg/day with valproate; 300–400 mg/day with strong UGT inducers)',
+    maxDose: '200 mg/day bipolar maintenance monotherapy (100–200 mg/day with valproate; 400 mg/day with carbamazepine)',
+    halfLife: '25–33 hours (extends to ~60–70h with valproate; ~13–14h with carbamazepine)',
+    metabolismEnzymes: ['Hepatic glucuronidation (UGT1A4)'],
+    commonSideEffects: ['Benign rash', 'Headache', 'Dizziness / diplopia', 'Insomnia', 'Rare aseptic meningitis'],
+    blackBoxWarnings: ['Life-threatening serious skin rashes (Stevens-Johnson Syndrome [SJS], TEN, DRESS) — discontinue immediately if rash occurs; rapid titration or high starting dose with valproate markedly raises risk (FDA Boxed Warning).'],
+    monitoringLabs: ['Skin, mucosal, fever, and lymphadenopathy checks during first 8–12 weeks; adjust dosing when starting/stopping estrogen contraceptives, valproate, or carbamazepine.'],
+    pregnancyLactation: 'Relatively low malformation risk compared with valproate; pregnancy UGT1A4 induction lowers serum levels by 40–60% with rapid postpartum rebound requiring monitoring. Passes into breast milk (LactMed).',
+    clinicalPearls: [
+      'Restart titration from the beginning (25 mg/day) if interrupted >5 half-lives (~5 days on monotherapy) to minimize SJS/TEN risk.',
+      'Effective for preventing bipolar depressive relapses in maintenance; ineffective and unindicated for acute mania, and slow titration limits rapid monotherapy utility in severe acute depression.'
+    ],
+    regulatoryNotes: 'Approved for Bipolar I maintenance; NOT effective or indicated for acute mania.',
+    references: ['FDA DailyMed: Lamictal', 'EMA SmPC: Lamotrigine', 'NIH LactMed: Lamotrigine']
+  },
+  ziprasidone: {
+    indications: ['Schizophrenia', 'Bipolar I Acute Manic or Mixed Episodes (+ adjunct maintenance to lithium/valproate — FDA)', 'Acute Agitation (IM)'],
+    startingDose: 'Oral: 20–40 mg twice daily WITH FOOD; IM: 10–20 mg',
+    targetDose: 'Oral: 40–80 mg twice daily (80–160 mg/day)',
+    maxDose: 'Oral: 160 mg/day (80 mg BID); IM: 40 mg/day',
+    halfLife: '7 hours (oral); 2–5 hours (IM)',
+    metabolismEnzymes: ['Aldehyde oxidase (~2/3)', 'CYP3A4 (~1/3)'],
+    commonSideEffects: ['Somnolence', 'Akathisia / EPS', 'Dizziness / orthostasis', 'QTc prolongation (greater than several other SGAs)', 'DRESS (FDA warning)'],
+    blackBoxWarnings: [
+      'Increased mortality in elderly patients with dementia-related psychosis (FDA Boxed Warning).',
+      'QTc prolongation: CONTRAINDICATED with known QT prolongation, recent acute MI, decompensated heart failure, or QTc-prolonging drugs.'
+    ],
+    monitoringLabs: ['Baseline ECG (avoid/stop if QTc >500 ms), serum K and Mg (correct hypokalemia/hypomagnesemia), skin monitoring for DRESS.'],
+    pregnancyLactation: 'Limited pregnancy/lactation data; monitor 3rd-trimester neonatal adaptation (LactMed).',
+    clinicalPearls: [
+      'MUST be taken with a >=500 kcal meal: fasting reduces oral bioavailability by ~50%, leading to suboptimal exposure rather than complete zero efficacy (total caloric threshold >=500 kcal matters more than fat content).',
+      'Highly favorable metabolic/weight profile, balanced by QTc contraindications, DRESS warning, and BID fed dosing.'
+    ],
+    regulatoryNotes: 'FDA DRESS warning; strict QTc contraindications.',
+    references: ['FDA DailyMed: Geodon', 'EMA SmPC: Zeldox', 'NIH LactMed: Ziprasidone']
   },
   prazosin: {
     indications: [
@@ -1659,7 +1754,7 @@ export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medi
         .replace(/Kanalı/gi, 'Channel')
         .replace(/Reseptörü/gi, 'Receptor'),
       affinity: r.affinity,
-      clinicalEffect: `Pharmacodynamic action at ${r.target.split('(')[0].trim()} (${AFFINITY_EN_MAP[r.affinity] || r.affinity} affinity) — contributes to therapeutic efficacy and/or side-effect profile.`
+      clinicalEffect: `In vitro pharmacodynamic binding at ${r.target.split('(')[0].trim()} (${AFFINITY_EN_MAP[r.affinity] || r.affinity} affinity) — heuristic only; in vivo clinical effects depend on BBB penetration, free plasma concentration, and actual PET target occupancy.`
     })),
     commonSideEffects: curated?.commonSideEffects || profile.sideEffects,
     blackBoxWarnings: curated?.blackBoxWarnings || profile.warnings,

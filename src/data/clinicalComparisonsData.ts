@@ -928,15 +928,15 @@ export const CLINICAL_COMPARISONS_DATA: ClinicalComparisonItem[] = [
     overlapTr: 'Bipolar maniyi yatıştırmak ve relapsları önlemek için sıkça birlikte veya alternatif olarak kullanılırlar.',
     overlapEn: 'Both treat acute bipolar mood episodes and prevent longitudinal relapses.',
     distinctionsTr: [
-      'Lityum antisuicidal etkinliği en güçlü klasik ajandır (tiroid/böbrek izlemi ister); lamotrijin manide değil bipolar depresyon idamesinde parlar.',
-      'Atipik antipsikotikler (olanzapin, ketiapin, risperidon, aripiprazol) akut manide ve psikotik özellikli ataklarda çok hızlı etki gösterir; metabolik/ekstrapiramidal izlem gerektirir.'
+      'Lityum idamede antisuicidal etki yönünden en güçlü gözlemsel ve meta-analitik birikime sahiptir (RKÇ verileri daha değişken olup ilaç güvenlik planının yerini tutmaz; tiroid/böbrek izlemi ister). Lamotrijin akut manide etkisizdir; başlıca bipolar depresif nükslerin önlenmesinde (idame) etkilidir.',
+      'Atipik antipsikotikler (olanzapin, ketiapin, risperidon, aripiprazol) akut manide ve psikotik özellikli ataklarda çok hızlı etki gösterir; bazıları (ketiapin, lurasidon, kariprazin) akut bipolar depresyonda da etkilidir ve metabolik/ekstrapiramidal izlem gerektirir.'
     ],
     distinctionsEn: [
-      'Lithium remains the gold standard anti-suicidal maintenance stabilizer; lamotrigine excels in preventing bipolar depression rather than acute mania.',
-      'SGAs provide rapid antimanic and antipsychotic control and treat bipolar depression (quetiapine, lurasidone), requiring metabolic/EPS monitoring.'
+      'Lithium has the strongest observational and meta-analytic support for reduced suicide risk during maintenance (short-term RCT findings vary, and pharmacotherapy never substitutes for crisis safety planning). Lamotrigine is ineffective in acute mania and used primarily to prevent depressive relapses.',
+      'SGAs provide rapid antimanic and antipsychotic control and treat acute bipolar depression (quetiapine, lurasidone, cariprazine), requiring metabolic/EPS monitoring.'
     ],
-    diagnosticLimitationTr: 'Valproat teratojenite ve nörogelişimsel riskler nedeniyle doğurganlık çağında yalnızca son çare ve sıkı korunma protokolüyle sınırlıdır.',
-    diagnosticLimitationEn: 'Valproate is strictly restricted in reproductive-potential individuals due to severe teratogenicity.',
+    diagnosticLimitationTr: 'Valproat teratojenite ve nörogelişimsel riskler nedeniyle doğurganlık çağında PPP olmaksızın kontrendikedir; bölgesel düzenlemeler (MHRA <55 yaş iki uzman kuralı vs EMA/TİTCK PPP + erkek önlemleri vs FDA) farklılaşır.',
+    diagnosticLimitationEn: 'Valproate is contraindicated in childbearing potential without PPP; regional safeguards differ across MHRA (<55y two-specialist rule), EMA/TITCK (PPP + male precautions), and FDA.',
     canonicalTargetTr: '/bireysel/ilaclar-sss',
     canonicalTargetEn: '/en/everyone/medications-faq',
     references: ['CANMAT/ISBD Bipolar Pharmacotherapy', 'MHRA/EMA Valproate Rules']

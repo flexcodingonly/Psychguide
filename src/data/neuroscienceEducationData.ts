@@ -206,8 +206,8 @@ export const NEUROSCIENCE_CONCEPTS_DATA: NeuroscienceConcept[] = [
     summaryEn: 'Over 14 receptor subtypes explain serotonin’s breadth: 5-HT1A mediates anxiolysis/autoinhibition, whereas 5-HT2A/2C activation underlies sexual side effects, insomnia, and psychedelic signaling.',
     clinicalLinkTr: 'Mirtazapin ve trazodon gibi ajanların 5-HT2A/2C blokajı uyku, iştah ve cinsel tolerabilitede farklı klinik profiller yaratır.',
     clinicalLinkEn: 'Antagonism of 5-HT2A/2C (e.g., mirtazapine, trazodone, atypical antipsychotics) modulates sleep architecture and tolerability.',
-    scientificLimitationTr: 'Reseptör afinite tabloları in vitro bağlanma değerleridir; canlı beyindeki klinik doz-yanıtla her zaman doğrusal değildir.',
-    scientificLimitationEn: 'In vitro Ki affinities provide mechanistic heuristics rather than guaranteed linear clinical predictability.',
+    scientificLimitationTr: 'Reseptör afinite (Ki) tabloları in vitro bağlanma sabitleridir; kan-beyin bariyeri geçişi, aktif metabolitler, serbest plazma düzeyi ve PET ile ölçülen in vivo hedef doluluk oranları (ör. antipsikotikte ~%60–80 D2, SSRI\'da ~%80 SERT doluluğu) olmadan klinik doz-yanıtla doğrudan doğrusal eşlenmez.',
+    scientificLimitationEn: 'In vitro Ki values measure binding affinity under assay conditions and do not linearly equal in vivo target occupancy (e.g., PET-measured D2 ~60–80% or SERT ~80% occupancy), which depends on BBB transport, free drug concentration, and active metabolites.',
     relatedLabModule: 'synapse',
     references: ['Stahl Essential Psychopharmacology', 'Barnes & Sharp 5-HT Classification']
   },
@@ -308,10 +308,10 @@ export const NEUROSCIENCE_CONCEPTS_DATA: NeuroscienceConcept[] = [
     titleEn: 'HPA Axis, Glucocorticoid Feedback & Allostatic Load',
     summaryTr: 'Hipotalamik CRH–hipofizer ACTH–adrenal kortizol ekseni akut tehlikeye uyum sağlar; ancak kronik stres glukokortikoid reseptör duyarlılığını ve allostatik yükü bozar.',
     summaryEn: 'The CRH–ACTH–cortisol axis mobilizes acute stress energy, while chronic unremitting stress drives allostatic overload and altered feedback regulation.',
-    clinicalLinkTr: 'Ağır melankolik depresyonda HPA hiperaktivitesi sık görülürken, klasik TSSB’de tam tersine artmış negatif geri bildirimle düşük bazal kortizol örüntüsü tanımlanmıştır.',
-    clinicalLinkEn: 'Melancholic MDD often exhibits HPA overdrive, whereas chronic PTSD frequently demonstrates heightened GR sensitivity and lower basal cortisol.',
-    scientificLimitationTr: 'Sabah veya tükürük kortizolü yüksek gürültülüdür ve bireysel depresyon/TSSB tanı testi olarak kullanılmaz.',
-    scientificLimitationEn: 'Salivary/serum cortisol displays wide diurnal/situational variance and lacks diagnostic utility.',
+    clinicalLinkTr: 'Grup düzeyindeki gözlemsel çalışmalarda melankolik depresyon alt tiplerinde HPA hiperaktivitesi eğilimi, kronik TSSB\'de ise artmış negatif geri bildirimle düşük bazal kortizol örüntüleri bildirilmiştir; ancak bu bulgular heterojen olup tüm hastalarda görülmez.',
+    clinicalLinkEn: 'Group-level observational studies frequently report HPA overdrive in melancholic depression and heightened negative feedback/lower basal cortisol in chronic PTSD, though substantial inter-individual heterogeneity exists.',
+    scientificLimitationTr: 'Sabah veya tükürük kortizolü yüksek biyolojik/çevresel gürültü içerir; gözlemsel bir grup eğilimi olup bireysel depresyon/TSSB tanı testi veya tekil nedensel mekanizma olarak kullanılmaz.',
+    scientificLimitationEn: 'Salivary/serum cortisol shows wide diurnal/situational variance and group-level overlap; it represents a correlational pattern rather than a standalone diagnostic test or unitary causal mechanism.',
     references: ['McEwen Allostatic Load', 'Yehuda PTSD Cortisol Findings']
   },
   {

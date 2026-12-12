@@ -207,9 +207,9 @@ export const SIDE_EFFECT_MANAGEMENT_DATA: SideEffectManagement[] = [
   },
   {
     syndrome: 'Tardif Diskinezi (TD)',
-    culpritDrugs: ['Yıllarca süren tipik ve atipik antipsikotik kullanımı (özellikle yaşlı kadın hastalar)'],
-    clinicalPresentation: 'Ağız, dil ve dudaklarda istemsiz çiğneme, dudak şapırdatma, dil çıkarma (fly-catcher tongue), parmaklarda piyano çalma hareketleri. Uykuda kaybolur, stresle artar.',
-    firstLineAction: 'Antipsikotik dozu KLOZAPİNe veya ketiapine çevrilmelidir. DİKKAT: Antikolinerjikler (Biperiden) tardif diskineziyi DAHA DA KÖTÜLEŞTİRİR!',
+    culpritDrugs: ['Genellikle en az birkaç ay süren tipik ve atipik antipsikotik veya metoklopramid kullanımı (yaşlılarda daha kısa sürede gelişebilir)'],
+    clinicalPresentation: 'En az birkaç hafta süren istemsiz ağız-dil-dudak çiğneme/şapırdatma, dil çıkarma, parmaklarda piyano çalma hareketleri. Uykuda kaybolur, stresle artar; doz azaltımında maskelenmenin kalkmasına bağlı geçici çekilme diskinezisiyle ve edentülöz oral hareketlerle ayırıcı tanısı yapılmalıdır. Rutin AIMS taraması dalgalanma ve maskelenme nedeniyle tek başına kesin dışlama sağlamaz.',
+    firstLineAction: 'Antipsikotik dozu KLOZAPİNe veya ketiapine çevrilmelidir (ani kesim maskelenmeyi kaldırıp geçici alevlenme yapabilir). DİKKAT: Antikolinerjikler (Biperiden) tardif diskineziyi DAHA DA KÖTÜLEŞTİRİR!',
     pharmacologicalAntidote: 'VMAT-2 İnhibitörleri: DEUTETRABENAZİN veya VALBENAZİN (uluslararası kılavuzlarda kanıta dayalı ilk seçenekler; Türkiye\'de TİTCK ruhsat ve erişim durumu güncel olarak doğrulanmalıdır). E Vitamini veya Ginkgo Biloba gibi ek seçenekler için kanıt düzeyi sınırlıdır; öncelik neden olan ajanın revizyonudur.'
   },
   {

@@ -125,14 +125,14 @@ export const RESEARCH_METHODOLOGY_DATA: ResearchMethodologyConcept[] = [
   {
     id: 'relative-vs-absolute-risk',
     domain: 'effect_measures',
-    titleTr: 'Göreceli Risk Azalması (RRR) vs Mutlak Risk Farkı (ARR)',
-    titleEn: 'Relative Risk Reduction (RRR) vs Absolute Risk Reduction (ARR)',
-    definitionTr: 'RRR oran kıyaslamasıdır ve küçük bazal olayları abartılı gösterebilir; ARR ise gerçek yüzde puanı farkını gösterir.',
-    definitionEn: 'RRR expresses proportional risk change, whereas ARR shows the raw percentage-point difference in actual clinical events.',
-    exampleTr: 'Bir yan etki %0.1’den %0.2’ye çıktığında RRR "%100 artış" der ama ARR yalnızca %0.1 (1000 kişide 1 vaka) artmıştır!',
-    exampleEn: 'A rise from 1% to 2% event rate is a scary 100% relative increase (RR=2.0) yet only 1 percentage point absolute change.',
-    pitfallTr: 'Yalnızca RRR sunan medya haberleri veya ilaç broşürleri klinik gerçekliği abartabilir—mutlak risk mutlaka okunmalıdır.',
-    pitfallEn: 'Reporting RRR without baseline absolute risk routinely exaggerates harms or benefits.',
+    titleTr: 'Göreceli Risk (RRR/RRI) vs Mutlak Risk Farkı (ARR/ARI)',
+    titleEn: 'Relative Risk (RRR/RRI) vs Absolute Risk Difference (ARR/ARI)',
+    definitionTr: 'RRR (Göreceli Risk Azalması) ve ARR (Mutlak Risk Azalması) yarar/risk düşüşünü; RRI (Göreceli Risk Artışı) ve ARI (Mutlak Risk Artışı) ise yan etki veya risk artışını ölçer. Göreceli oranlar düşük bazal olay sıklığında mutlak klinik farkı olduğundan büyük gösterebilir.',
+    definitionEn: 'RRR and ARR measure risk reductions, whereas RRI (Relative Risk Increase) and ARI (Absolute Risk Increase) measure harm or risk increases. Relative metrics can make small baseline absolute changes look dramatic.',
+    exampleTr: 'Zarar örneği: Bir yan etki %0,1’den %0,2’ye çıkarsa RRI %100 artıştır ama ARI yalnızca %0,1 (0,1 yüzde puanı; 1.000 kişide 1 ek vaka) artmıştır. Yarar örneği: Olay %2’den %1’e inerse RRR %50’dir, ancak ARR %1 (1 yüzde puanı; NNT = 100) düzeyindedir.',
+    exampleEn: 'Harm example: An event rising from 0.1% to 0.2% is a 100% RRI (RR = 2.0) yet only a 0.1% ARI (0.1 percentage points; 1 extra event per 1,000). Benefit example: Dropping from 2% to 1% is a 50% RRR yet a 1% ARR (1 percentage point; NNT = 100).',
+    pitfallTr: 'Bazal mutlak riski vermeden yalnızca RRR veya RRI sunan başlıklar yarar veya zararı abartır; mutlaka ARR/ARI ve NNT/NNH birlikte okunmalıdır.',
+    pitfallEn: 'Reporting RRR or RRI without baseline absolute risk exaggerates benefits or harms; always evaluate ARR/ARI alongside NNT/NNH.',
     references: ['CEBM Absolute vs Relative Risk']
   },
   {

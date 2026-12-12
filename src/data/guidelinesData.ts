@@ -169,7 +169,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     lastUpdated: '2024 Güncellemesi',
     evidenceCertainty: 'Yüksek (Düzey 1 Akut Mani ve İdame Kanıtları)',
     recommendationStrength: 'Güçlü Öneri (Lityum / Atipik Antipsikotik / Lamotrijin İdame)',
-    regionalDifferences: 'EMA, MHRA ve TİTCK <55 yaş kadın ve erkeklerde valproat için iki uzman imzalı risk onayı, kadınlarda PPP ve erkeklerde kesim sonrası 3 ay kontrasepsiyon + sperm bağışı yasağı uygular; ABD FDA temel olarak gebelik riskini vurgular.',
+    regionalDifferences: 'Kadınlarda PPP tüm Avrupa ve Türkiye\'de (EMA/MHRA/TİTCK) zorunludur; Birleşik Krallık MHRA ek olarak <55 yaş kadın ve erkek başlangıçlarında iki uzman imzalı onay uygular. EMA, TİTCK ve MHRA erkeklerde gözlemsel potansiyel baba maruziyeti sinyali nedeniyle kesim sonrası ≥3 ay kontrasepsiyon + sperm bağışı yasağı öngörür; ABD FDA temel olarak gebelik teratojenitesi/migren kontrendikasyonunu vurgular.',
     executiveSummary: 'Bipolar I bozuklukta antidepresan monoterapisi manik kayma ve hızlı döngülülük riski nedeniyle kontrendikedir / önerilmez; Bipolar II depresyonunda ise kılavuz yaklaşımları farklılaşabilmekle birlikte yakın klinik izlem ve dikkat gerekir. Akut manide birinci basamak Lityum, Valproat veya Atipik Antipsikotiklerdir. Uzun dönem idamede Lityum temel standart seçeneklerden biridir; intihar riskini azaltmaya yönelik kanıtlar gözlemsel çalışmalarda güçlü olmakla birlikte RKÇ ve meta-analizlerde değişkenlik göstermektedir.',
     diagnosticWorkup: [
       'Serum Lityum Düzeyi (Lityum başlanacaksa başlangıç Kreatinin, GFR, TSH, Kalsiyum, EKG ve Gebelik Testi)',
@@ -201,7 +201,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Sodyum Valproat / Divalproeks',
             classType: 'Antikonvülsan Duygudurum Dengeleyici',
             dosageGuide: '20 mg/kg/gün yükleme dozu; Hedef serum düzeyi: 50 - 100 mcg/mL',
-            clinicalNote: 'Mikst epizodlarda, disforik manide, hızlı döngülü olgularda ve kafa travması/komorbid madde öyküsünde tercih edilen seçenektir. Doğurganlık çağındaki kadınlarda PPP olmadan KONTRENDİKEDİR; erkeklerde tedavi boyunca ve kesildikten sonra EN AZ 3 AY etkili kontrasepsiyon + sperm bağışı yasağı uygulanır. Hastalar uzmana danışmadan valproatı ASLA aniden kesmemelidir.'
+            clinicalNote: 'Mikst epizodlarda, disforik manide, hızlı döngülü olgularda ve kafa travması/komorbid madde öyküsünde tercih edilen seçenektir. Doğurganlık çağındaki kadınlarda PPP olmadan KONTRENDİKEDİR; EMA/TİTCK/MHRA önlemleri çerçevesinde erkeklerde potansiyel gözlemsel riske karşı tedavi boyunca ve kesim sonrası ≥3 ay etkili kontrasepsiyon + sperm bağışı yasağı önerilir (MHRA ayrıca <55 yaşta iki uzman onayı arar). Hastalar uzmana danışmadan valproatı ASLA aniden kesmemelidir.'
           },
           {
             name: 'Olanzapin / Risperidon / Ketiapin',
@@ -278,7 +278,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     specialPopulations: [
       {
         population: 'Üreme Çağındaki Kadın ve Erkek Hastalar',
-        recommendation: 'Valproat doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmaksızın kontrendikedir; güncel EMA/MHRA/TİTCK uyarıları erkek hastalarda da tedavi süresince ve kesim sonrası en az 3 ay etkili kontrasepsiyon ile sperm bağışı yasağı öngörür. Hiçbir hasta uzman hekime danışmadan valproatı ANİDEN KESMEMELİDİR. Gebelikte Lityum/Lamotrijin veya seçilmiş antipsikotikler bireysel yarar-risk ile değerlendirilir.'
+        recommendation: 'Valproat doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmaksızın kontrendikedir; EMA, TİTCK ve MHRA erkek hastalarda da potansiyel nörogelişimsel risk sinyaline (kesin nedensellik kanıtlanmamış olsa da) karşı tedavi süresince ve kesim sonrası en az 3 ay etkili kontrasepsiyon ile sperm bağışı yasağı önerir (Birleşik Krallık MHRA ayrıca <55 yaşta iki uzman onayı uygular). Hiçbir hasta uzman hekime danışmadan valproatı ANİDEN KESMEMELİDİR. Gebelikte Lityum/Lamotrijin veya seçilmiş antipsikotikler bireysel yarar-risk ile değerlendirilir.'
       },
       {
         population: 'Böbrek Yetmezliği Olan Hastalar',
@@ -522,7 +522,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     corePrinciples: [
       'Ajitasyon tedavisinin amacı hastayı "bayıltmak" veya komaya sokmak değil, hastayı sakinleştirip güvenli iletişim kurabilmektir.',
       'Oral tedavi daima IM enjeksiyondan önceliklidir (hasta uyumu ve travmatizasyonu önlemek için).',
-      '⚠️ KRİTİK UYARI: Parenteral İM Olanzapin ile parenteral İM Benzodiazepin (Lorazepam/Midazolam) AYNI ANDA UYGULANMAZ! Şiddetli hipotansiyon ve ölümcül solunum arresti yapabilir; aralarında en az 2 saat olmalıdır.'
+      '⚠️ KRİTİK UYARI: IM Olanzapin ile parenteral Benzodiazepin (Lorazepam/Midazolam) eşzamanlı uygulanması önerilmez (FDA uyarısı; EMA/TR KÜB\'ünde aşırı sedasyon ve kardiyorespiratuar depresyon riski nedeniyle zorunluysa en az 1 saat, birçok acil protokolünde ise ≥2 saat ara öngörülür; olanzapinin IV formu yoktur).'
     ],
     algorithmSteps: [
       {

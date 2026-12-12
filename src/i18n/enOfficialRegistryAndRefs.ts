@@ -195,7 +195,7 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG185 Link',
     firstLineTherapy: 'Acute mania: haloperidol, olanzapine, risperidone, or quetiapine; maintenance: lithium (or olanzapine, quetiapine, or restricted valproate if lithium is unsuitable).',
     scopeAndRecommendations: 'Primary and specialist care assessment, risky-behavior management, and strict valproate prescribing controls in reproductive-age patients.',
-    keyNotes: 'Valproate is prohibited in females of childbearing potential without a Pregnancy Prevention Program (PPP); recent MHRA/EMA/NICE updates also add two-specialist sign-off for patients <55 and male preconception precautions.'
+    keyNotes: 'Valproate is prohibited in females of childbearing potential without a Pregnancy Prevention Program (PPP); UK MHRA/NICE uniquely mandate two-specialist sign-off for initiating <55 years, while EMA and TITCK enforce PPP plus >=3-month male contraception/no sperm donation precautions.'
   },
   {
     id: 'bip-bap-2016',
@@ -1099,7 +1099,7 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Requires Pregnancy Prevention Programme (PPP) in females plus >=3 months effective male contraception and no sperm donation post-cessation, while emphasizing patients must NEVER abruptly discontinue valproate without specialist consultation.',
     doiOrLink: 'https://www.ema.europa.eu/en/medicines/human/referrals/valproate-containing-medicines-0',
-    relevance: 'Valproate female and male reproductive safety, two-specialist sign-off, and non-abrupt cessation.'
+    relevance: 'EMA/TITCK PPP and >=3-month male contraception safeguards, UK MHRA <55 two-specialist sign-off, and non-abrupt cessation.'
   },
   {
     id: 'va_dod_ptsd_2023',

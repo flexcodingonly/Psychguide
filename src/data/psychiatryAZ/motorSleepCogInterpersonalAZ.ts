@@ -174,16 +174,16 @@ export const MOTOR_SLEEP_COG_INTERPERSONAL_AZ: CommonSymptomTerm[] = [
     laySynonyms: ['uzun ilaç kullanımı sonrası yüz dudak oynaması', 'kalıcı istemsiz dil hareketleri'],
     seoTitle: 'Tardif Diskinezi (Geç Diskinezi) Nedir? Önleme ve Tedavi | PSİKİYATRİ',
     seoDescription: 'Tardif diskinezi nedir? Aylar-yıllar süren dopamin blokajı sonrası gelişen istemsiz hareketler ve VMAT2 tedavileri.',
-    shortAnswer: 'Tardif diskinezi; genellikle aylar veya yıllar boyunca D2 dopamin blokajı yapan antipsikotikler (veya metoklopramid) kullanıldıktan sonra ortaya çıkan, en sık ağız-dil-çene bölgesinde (orofasiyal) görülen istemsiz yineleyici hareketlerdir.',
-    keySigns: ['İstemsiz dil çıkarma/yuvarlama, dudak büzme, çene çiğneme hareketleri', 'Kaş çatılması, parmak/ayak bileği kıvrılmaları', 'Antikolinerjik (biperiden) verilmesi tardif diskineziyi İYİLEŞTİRMEZ, aksine KÖTÜLEŞTİREBİLİR!'],
+    shortAnswer: 'Tardif diskinezi; DSM-5-TR\'ye göre tipik olarak en az birkaç ay (yaşlılarda daha kısa olabilir) D2 dopamin blokajı yapan antipsikotik veya metoklopramid kullanımı sonrasında gelişen ve en az birkaç hafta süren, en sık ağız-dil-çene (orofasiyal) veya ekstremitelerde görülen istemsiz koreoatetoid hareketlerdir.',
+    keySigns: ['İstemsiz dil çıkarma/yuvarlama, dudak büzme, çene çiğneme hareketleri', 'Kaş çatılması, parmak/ayak bileği kıvrılmaları (uykuda kaybolur, stres/dikkat dağıtan motor görevlerde belirginleşir)', 'Antikolinerjik (biperiden) verilmesi tardif diskineziyi İYİLEŞTİRMEZ, aksine KÖTÜLEŞTİREBİLİR!'],
     dailyLifeExamples: ['Yıllardır antipsikotik kullanan bir hastada konuşurken ağzının ve dilinin istemsizce sağa sola kayması'],
-    clinicalFeatures: ['D2 reseptör süpersensitivitesiyle ilişkilidir; ilacın aniden kesilmesi "maskelenmeyi kaldırıp" hareketleri geçici olarak alevlendirebilir', 'VMAT2 inhibitörleri (valbenazin, deutetrabenazin) onaylı hedef tedavilerdir'],
+    clinicalFeatures: ['D2 reseptör süpersensitivitesi öne sürülen temel modellerden biridir; doz düşürme veya ilacın aniden kesilmesi "maskelenmeyi kaldırıp" çekilme-ilişkili (withdrawal-emergent) geçici diskineziyi tetikleyebilir (kalıcı TD ile karıştırılmamalıdır)', 'VMAT2 inhibitörleri (valbenazin, deutetrabenazin) onaylı hedef tedavilerdir'],
     associatedConditions: {
       psychiatric: ['Antipsikotik tedavisi altındaki hastalarda risk (1. kuşakta daha yüksek; yaşlılık ve kadın cinsiyet ek risk)'],
-      medicalNeuroDrug: ['Metoklopramid, eski nesil antiemetik/nöroleptikler; dişsiz yaşlılardaki "edentulous orofasiyal diskinezi" ile karıştırılmamalıdır']
+      medicalNeuroDrug: ['Metoklopramid, eski nesil antiemetik/nöroleptikler; dişsiz yaşlılardaki "edentulous orofasiyal diskinezi" veya Huntington/spontan senil diskinezi ile karıştırılmamalıdır']
     },
-    comparisonWithSimilar: 'Akut distoni ve ilaca bağlı parkinsonizm biperidenle düzelirken; tardif diskinezi biperidenle kötüleşebilir!',
-    evaluationProcess: '6–12 ayda bir AIMS muayenesi yapılır; en düşük etkin doza inme, klozapin/ketiapine geçiş veya VMAT2 inhibitörleri değerlendirilir.',
+    comparisonWithSimilar: 'Akut distoni ve ilaca bağlı parkinsonizm biperidenle düzelirken; tardif diskinezi biperidenle kötüleşebilir! İlaç kesimi/azaltımı sonrası 4–8 haftada düzelen çekilme diskinezisi de kalıcı tardif diskineziden ayrılır.',
+    evaluationProcess: '6–12 ayda bir AIMS muayenesi yapılır; ancak AIMS gün içi dalgalanma, istemli baskılama veya yüksek doz antipsikotik maskelemesi nedeniyle hafif olguları gözden kaçırabilir. En düşük etkin doza inme, klozapin/ketiapine geçiş veya VMAT2 inhibitörleri değerlendirilir.',
     whenToSeekHelp: 'Yüzde veya dilde yeni kıpırdanmalar başladığında asla ilacı kendiniz aniden bırakmadan psikiyatriste görünün.',
     relatedSlugs: ['diskinezi-nedir', 'akut-distoni', 'ilac-parkinsonizmi'],
     targetDisorderKey: 'schizophrenia',

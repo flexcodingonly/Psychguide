@@ -50,6 +50,8 @@ import {
 } from '../src/data/journeyData';
 import { PLATFORM_METRICS } from '../src/data/platformMetrics.generated';
 import { AboutStudioView } from '../src/components/AboutStudioView';
+import { DISORDERS_PATIENT_DATA } from '../src/components/PatientGuideView';
+import { ENGLISH_DISORDER_GUIDES } from '../src/i18n/enContentMap';
 import { LanguageProvider } from '../src/i18n/LanguageContext';
 
 const ROOT = process.cwd();
@@ -492,6 +494,88 @@ test('Our Journey chronicle covers Chapters 00-05, preserves archival image asse
   assert.ok(journeyCss.includes('.journey-motion-paused'));
   assert.ok(journeyCss.includes('.journey-zoom-img'));
 });
+
+test('Confirmed scientific corrections, 15 pending_review bilingual patient guides, and disease JSON-LD stay enforced', () => {
+  // 1. Valproate MHRA (<55y two-specialist) vs EMA/TITCK vs FDA
+  const valproate = MEDICATIONS_DATA.find((m) => m.id === 'valproate');
+  assert.ok(valproate);
+  const valproateTr = JSON.stringify(valproate);
+  const valproateEn = JSON.stringify(getLocalizedMedication(valproate, 'en'));
+  assert.ok(valproateTr.includes('MHRA') && valproateTr.includes('55'), 'TR valproate must preserve MHRA <55 rule');
+  assert.ok(valproateEn.includes('MHRA') && valproateEn.includes('55') && valproateEn.includes('EMA'), 'EN valproate must separate MHRA vs EMA vs FDA');
+
+  // 2. IM-only olanzapine & parenteral benzodiazepine spacing distinction
+  const olanzapine = MEDICATIONS_DATA.find((m) => m.id === 'olanzapine');
+  assert.ok(olanzapine);
+  const olzTr = JSON.stringify(olanzapine).toLowerCase();
+  const olzEn = JSON.stringify(getLocalizedMedication(olanzapine, 'en')).toLowerCase();
+  assert.equal(/iv\s+olanzapin|intravenöz\s+olanzapin/.test(olzTr) && !/iv\s+formu\s+yoktur/.test(olzTr), false);
+  assert.ok(olzTr.includes('fda') && olzTr.includes('ema') && olzTr.includes('1 saat'));
+  assert.ok(olzEn.includes('fda') && olzEn.includes('ema') && (olzEn.includes('1h') || olzEn.includes('1 h')));
+
+  // 3. Ziprasidone ~50% fasting bioavailability & >=500 kcal meal
+  const ziprasidone = MEDICATIONS_DATA.find((m) => m.id === 'ziprasidone');
+  assert.ok(ziprasidone);
+  const zipEn = JSON.stringify(getLocalizedMedication(ziprasidone, 'en'));
+  assert.ok(JSON.stringify(ziprasidone).includes('500 kcal') && zipEn.includes('500 kcal'));
+  assert.ok(JSON.stringify(ziprasidone).includes('%50') && zipEn.includes('50%'));
+
+  // 4. Delusional disorder DSM-5-TR Criterion B hallucination wording
+  const delusional = DISORDERS_DATA.find((d) => d.id === 'delusional');
+  assert.ok(delusional);
+  const delTr = JSON.stringify(delusional).toLowerCase();
+  const delEn = JSON.stringify(getLocalizedDisorder(delusional, 'en')).toLowerCase();
+  assert.ok(delTr.includes('belirgin değildir') && delTr.includes('sanrı temasıyla'));
+  assert.ok(delEn.includes('not prominent') && delEn.includes('delusional theme'));
+
+  // 5. Lecanemab Clarity AD accuracy & APOE4 FDA vs EMA/MHRA separation
+  const lecanemab = MEDICATIONS_DATA.find((m) => m.id === 'lecanemab');
+  assert.ok(lecanemab);
+  const lecTr = JSON.stringify(lecanemab);
+  assert.equal(lecTr.includes('4–5 ay'), false, 'Lecanemab must not claim guaranteed 4-5 months gained');
+  assert.ok(lecTr.includes('0.45') || lecTr.includes('0,45'));
+
+  // 6. RRI/ARI vs RRR/ARR and ELEKT-D nonpsychotic outpatient TRD scope
+  const riskEntry = RESEARCH_METHODOLOGY_DATA.find((r) => r.id === 'relative-vs-absolute-risk');
+  assert.ok(riskEntry);
+  assert.ok(JSON.stringify(riskEntry).includes('RRI') && JSON.stringify(riskEntry).includes('ARI'));
+  const elektD = RESEARCH_STUDIES_DATA.find((s) => s.id === 'elekt-d-ketamine-vs-ect');
+  assert.ok(elektD);
+  assert.ok(elektD.changesPracticeSummary.en.toLowerCase().includes('nonpsychotic') && elektD.changesPracticeSummary.en.toLowerCase().includes('outpatient'));
+
+  // 7. All 15 pending_review patient guides complete in TR & EN yet strictly noindex
+  assert.equal(DRAFT_PATIENT_GUIDES.length, 15);
+  for (const g of DRAFT_PATIENT_GUIDES) {
+    assert.equal(g.clinicalReviewStatus, 'pending_review');
+    assert.equal(g.isIndexable, false);
+    assert.equal(g.contentStatusTr, 'complete');
+    assert.equal(g.contentStatusEn, 'complete');
+    const trGuide = DISORDERS_PATIENT_DATA[g.key];
+    const enGuide = ENGLISH_DISORDER_GUIDES[g.enGuideKey];
+    assert.ok(trGuide, `Missing TR patient guide for ${g.key}`);
+    assert.ok(enGuide, `Missing EN patient guide for ${g.enGuideKey}`);
+    assert.ok(trGuide.whatIsNot.trim().length > 15 && enGuide.whatIsNot.trim().length > 15, `Missing whatIsNot for ${g.key}`);
+    assert.ok(trGuide.symptomsEmotions.length > 0 && enGuide.symptomsEmotions.length > 0, `Missing symptomsEmotions for ${g.key}`);
+    assert.ok(trGuide.symptomsBody.length > 0 && enGuide.symptomsBody.length > 0, `Missing symptomsBody for ${g.key}`);
+    assert.ok(trGuide.symptomsMind.length > 0 && enGuide.symptomsMind.length > 0, `Missing symptomsMind for ${g.key}`);
+    assert.ok(trGuide.treatments.lifestyle.trim().length > 15 && enGuide.treatments.lifestyle.trim().length > 15, `Missing lifestyle for ${g.key}`);
+    assert.ok(trGuide.familyGuide.whatNotToSay.length > 0 && enGuide.familyGuide.whatNotToSay.length > 0, `Missing whatNotToSay for ${g.key}`);
+    assert.ok(trGuide.faqs.length >= 2 && enGuide.faqs.length >= 2, `Missing FAQs for ${g.key}`);
+  }
+
+  // 8. Disease-level MedicalCondition JSON-LD enrichment on clinical disorder routes
+  const mddTrSeo = getSeoMetadataForRoute(resolveRouteFromPath('/klinik/tanilar/mdd'));
+  const mddEnSeo = getSeoMetadataForRoute(resolveRouteFromPath('/en/clinical/disorders/mdd'));
+  const getMedConditionNode = (seo: ReturnType<typeof getSeoMetadataForRoute>) =>
+    (seo.jsonLd?.['@graph'] as Array<Record<string, unknown>> | undefined)?.find((n) => n['@type'] === 'MedicalCondition');
+  const mddTrCond = getMedConditionNode(mddTrSeo);
+  const mddEnCond = getMedConditionNode(mddEnSeo);
+  assert.ok(mddTrCond && Array.isArray(mddTrCond.code) && mddTrCond.code.length === 2, 'TR MedicalCondition should expose ICD-11 and DSM-5-TR codes');
+  assert.ok(mddEnCond && Array.isArray(mddEnCond.code) && mddEnCond.code.length === 2, 'EN MedicalCondition should expose ICD-11 and DSM-5-TR codes');
+  assert.ok(Array.isArray(mddEnCond?.possibleTreatment) && mddEnCond.possibleTreatment.length > 0);
+  assert.ok(Array.isArray(mddEnCond?.differentialDiagnosis) && mddEnCond.differentialDiagnosis.length > 0);
+});
+
 
 
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:59:33.676Z",
+  "generatedAt": "2026-12-12T14:58:03.448Z",
   "primaryCanonicalDomain": "https://trpsikiyatri.com",
   "secondaryActiveDomain": "https://psikiyatri.io",
   "indexabilityBoundary": {
@@ -26,7 +26,7 @@
     "indexableEnUrls": 548,
     "noIndexStandaloneRoutesTotal": 662,
     "totalPrerenderedStaticPages": 1758,
-    "uniqueMappedQueries": 29499,
+    "uniqueMappedQueries": 29535,
     "disorders": 120,
     "medications": 159,
     "azCanonicalStandaloneIndexable": 176,
@@ -1463,7 +1463,7 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/clinical/disorders/delusional",
       "destinationKind": "standalone",
-      "keywordCount": 29,
+      "keywordCount": 28,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,
@@ -4683,7 +4683,7 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/clinical/medications/olanzapine",
       "destinationKind": "standalone",
-      "keywordCount": 28,
+      "keywordCount": 30,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,
@@ -4879,7 +4879,7 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/clinical/medications/lamotrigine",
       "destinationKind": "standalone",
-      "keywordCount": 23,
+      "keywordCount": 22,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,
@@ -10499,7 +10499,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-borderline",
@@ -10507,13 +10507,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/borderline",
       "destinationKind": "standalone",
-      "keywordCount": 17,
+      "keywordCount": 18,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-specific_phobia",
@@ -10527,7 +10527,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-specific_phobia",
@@ -10535,13 +10535,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/specific-phobia",
       "destinationKind": "standalone",
-      "keywordCount": 13,
+      "keywordCount": 15,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-agoraphobia",
@@ -10555,7 +10555,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-agoraphobia",
@@ -10563,13 +10563,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/agoraphobia",
       "destinationKind": "standalone",
-      "keywordCount": 11,
+      "keywordCount": 13,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-postpartum",
@@ -10583,7 +10583,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-postpartum",
@@ -10591,13 +10591,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/postpartum",
       "destinationKind": "standalone",
-      "keywordCount": 12,
+      "keywordCount": 14,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-pmdd",
@@ -10611,7 +10611,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-pmdd",
@@ -10619,13 +10619,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/pmdd",
       "destinationKind": "standalone",
-      "keywordCount": 13,
+      "keywordCount": 14,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-dissociative",
@@ -10639,7 +10639,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-dissociative",
@@ -10647,13 +10647,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/dissociative",
       "destinationKind": "standalone",
-      "keywordCount": 15,
+      "keywordCount": 17,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-bdd",
@@ -10667,7 +10667,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-bdd",
@@ -10675,13 +10675,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/bdd",
       "destinationKind": "standalone",
-      "keywordCount": 14,
+      "keywordCount": 15,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-trichotillomania",
@@ -10695,7 +10695,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-trichotillomania",
@@ -10703,13 +10703,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/trichotillomania",
       "destinationKind": "standalone",
-      "keywordCount": 14,
+      "keywordCount": 17,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-dementia",
@@ -10723,7 +10723,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-dementia",
@@ -10737,7 +10737,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-autism",
@@ -10751,7 +10751,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-autism",
@@ -10759,13 +10759,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/autism",
       "destinationKind": "standalone",
-      "keywordCount": 14,
+      "keywordCount": 16,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-childhood_adhd",
@@ -10779,7 +10779,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-childhood_adhd",
@@ -10787,13 +10787,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/childhood-adhd",
       "destinationKind": "standalone",
-      "keywordCount": 12,
+      "keywordCount": 14,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-tourette_tic",
@@ -10807,7 +10807,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-tourette_tic",
@@ -10815,13 +10815,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/tourette-tic",
       "destinationKind": "standalone",
-      "keywordCount": 14,
+      "keywordCount": 17,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-excoriation",
@@ -10835,7 +10835,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-excoriation",
@@ -10843,13 +10843,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/excoriation",
       "destinationKind": "standalone",
-      "keywordCount": 13,
+      "keywordCount": 14,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-binge_eating",
@@ -10863,7 +10863,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-binge_eating",
@@ -10871,13 +10871,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/binge-eating",
       "destinationKind": "standalone",
-      "keywordCount": 12,
+      "keywordCount": 13,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-postpartum_psychosis",
@@ -10891,7 +10891,7 @@
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "patient-guide-postpartum_psychosis",
@@ -10899,13 +10899,13 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/everyone/condition/postpartum-psychosis",
       "destinationKind": "standalone",
-      "keywordCount": 11,
+      "keywordCount": 12,
       "publicationStatus": "editorial_draft_noindex",
       "editorialReviewStatus": "pending_review",
       "httpBuildAvailable": true,
       "sitemapIncluded": false,
       "noIndex": true,
-      "exclusionReason": "editorial_draft_pending_clinical_review_and_full_en_expansion"
+      "exclusionReason": "pending_clinical_review"
     },
     {
       "contentId": "az-canonical-mani-nedir",

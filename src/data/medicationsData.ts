@@ -236,7 +236,7 @@ export const MEDICATIONS_DATA: Medication[] = [
     pregnancyLactation: 'Gebelikte maternal metabolik (gestasyonel diyabet/kilo) ve 3. trimester neonatal ekstrapiramidal/çekilme belirtileri izlenmelidir; majör konjenital malformasyon verileri görece nötre yakındır. LactMed\'e göre süte düşük oranda geçer ancak nadiren bebekte sedasyon/ağırlık izlemi gerekir.',
     clinicalPearls: [
       'Sigara dumanındaki polisiklik aromatik hidrokarbonlar CYP1A2\'yi indükler; sigara içenlerde olanzapin klerensi artar, sigara bırakıldığında düzeyler belirgin yükselerek sedasyon/toksisite yapabilir.',
-      'IM olanzapin ile parenteral benzodiazepin eşzamanlı uygulanmamalıdır (respiratuar depresyon, hipotansiyon, kardiyorespiratuar kollaps riski).'
+      'IM olanzapin ile parenteral benzodiazepin eşzamanlı uygulanması önerilmez (FDA uyarısı; EMA/TR KÜB\'ünde aşırı sedasyon ve kardiyorespiratuar depresyon riski nedeniyle zorunluysa en az 1 saat, birçok acil servis protokolünde ise ≥2 saat ara ve yakın monitörizasyon öngörülür). Olanzapinin IV formu yoktur.'
     ],
     formulationsTR: 'Oral tablet, ağızda dağılan tablet (Zydis), kısa etkili IM ve uzun etkili depo (Zypadhera) formları mevcuttur; TİTCK KÜB güçleri teyit edilmelidir.',
     regulatoryNotes: 'TR/EMA KÜB\'ünde toplam günlük IM+oral maksimum doz genellikle 20 mg/gün iken FDA etiketinde kısa etkili IM için 30 mg/gün belirtilir. >20 mg/gün oral kullanım resmi tavan dışıdır.',
@@ -428,15 +428,15 @@ export const MEDICATIONS_DATA: Medication[] = [
       '2. Fatal hepatotoksisite (özellikle <2 yaş ve mitokondriyal/POLG bozukluğu olanlarda).',
       '3. Hayatı tehdit eden pankreatit.'
     ],
-    monitoringLabs: ['Serum valproat trough düzeyi, KCFT (AST/ALT), Tam Kan Sayımı (trombosit), çocuk doğurma çağında gebelik testi; uyuklama/konfüzyonda serum amonyak; EMA/MHRA/TİTCK erkek üreme tedbirleri uyarınca erkek hastalarda tedavi süresince ve ilaç kesildikten sonra EN AZ 3 AY etkili kontrasepsiyon + 3 ay sperm bağışı yapmama kuralı gözetilmelidir.'],
-    pregnancyLactation: 'YÜKSEK TERATOJEN! Gebelikte bipolar/migren için KONTRENDİKEDİR; yalnızca alternatif tedavilerin yetersiz olduğu dirençli epilepside uzman kurul kararıyla tartışılır. EMA/MHRA/TİTCK erkek hastalarda da baba adayı açısından potansiyel nörogelişimsel risk nedeniyle tedavi süresince ve kesildikten sonraki en az 3 ay etkili kontrasepsiyon + sperm bağışı yasağı öngörmüştür. KRİTİK UYARI: Hastalar hiçbir koşulda bir uzmana danışmadan valproatı ANİDEN KESMEMELİDİR! LactMed\'e göre süte düşük düzeyde geçse de maternal riskler nedeniyle yakın izlem gerekir.',
+    monitoringLabs: ['Serum valproat trough düzeyi, KCFT (AST/ALT), Tam Kan Sayımı (trombosit), çocuk doğurma çağında gebelik testi; uyuklama/konfüzyonda serum amonyak; EMA/MHRA/TİTCK erkek üreme tedbirleri uyarınca erkek hastalarda tedavi süresince ve ilaç kesildikten sonra EN AZ 3 AY etkili kontrasepsiyon + 3 ay sperm bağışı yapmama kuralı gözetilmelidir (gözlemsel baba maruziyeti sinyaline karşı tedbir amaçlıdır; kesin nedensellik kanıtlanmış değildir).'],
+    pregnancyLactation: 'YÜKSEK TERATOJEN! Gebelikte bipolar/migren için KONTRENDİKEDİR; yalnızca alternatif tedavilerin yetersiz olduğu dirençli epilepside uzman kurul kararıyla tartışılır. Güncel EMA (PRAC 2024), TİTCK ve MHRA önlemleri, gebelikten önceki 3 ayda valproata maruz kalan babaların çocuklarında nörogelişimsel bozukluk riskinde olası bir artışa işaret eden retrospektif gözlemsel sinyaller nedeniyle (kesin nedensellik kanıtlanmış olmasa da) erkek hastalarda da tedavi süresince ve kesim sonrası ≥3 ay etkili kontrasepsiyon + sperm bağışı yasağı öngörür. Birleşik Krallık MHRA ayrıca <55 yaş kadın ve erkek başlangıçlarında iki uzman imzalı onay kuralı uygular (bu <55 yaş kuralı MHRA\'ya özgüdür; EMA/TİTCK\'te zorunlu Gebelik Önleme Programı ve yıllık risk bilgilendirme formu esas alınır, ABD FDA ise temel olarak gebelik teratojenitesi/migren kontrendikasyonunu vurgular). KRİTİK UYARI: Hastalar hiçbir koşulda bir uzmana danışmadan valproatı ANİDEN KESMEMELİDİR! LactMed\'e göre süte düşük düzeyde geçse de maternal riskler nedeniyle yakın izlem gerekir.',
     clinicalPearls: [
       'Lamotrijin ile birlikte kullanıldığında lamotrijin metabolizmasını baskılayarak yarılanma ömrünü yaklaşık iki katına çıkarır; mutlaka lamotrijin valproat şemasıyla yarı/düşük dozda başlatılmalıdır.',
       'Karaciğer enzimleri normalken dahi valproat ilişkili hiperamonyemik ensefalopati (letarji, konfüzyon, ataksi) gelişebilir.',
       'Üreme güvenliği uyarılarına rağmen hastalar hekime/uzmana danışmadan ilacı ASLA aniden kesmemelidir (status epileptikus veya akut mani relaps riski).'
     ],
     formulationsTR: 'Enterik kaplı tablet, kronik salımlı (Chrono) ve oral solüsyon/IV formlarının güncel TR güçleri TİTCK KÜB üzerinden doğrulanmalıdır.',
-    regulatoryNotes: 'EMA, MHRA ve TİTCK valproat için sıkı Gebelik Önleme Programı (PPP), iki uzman imzalı risk onayı (<55 yaş) ve erkek hastalarda kesim sonrası 3 ay kontrasepsiyon + sperm bağışı yasağı uygulamaktadır; uzmana danışmadan ani kesim kesinlikle yapılmamalıdır.',
+    regulatoryNotes: 'Bölgesel düzenlemeler farklılaşır: EMA ve TİTCK doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) + yıllık risk onayı ve erkek hastalarda gözlemsel potansiyel riske karşı ≥3 ay kontrasepsiyon/sperm bağışı yasağı uygular; Birleşik Krallık MHRA ek olarak <55 yaş kadın ve erkek başlangıçlarında iki uzman imzalı değerlendirme şartı arar; ABD FDA ise başlıca gebelik/migren kontrendikasyonu ve konjenital/IQ kutu uyarılarını vurgular. Uzmana danışmadan ani kesim kesinlikle yapılmamalıdır.',
     references: ['FDA DailyMed: Depakote (Divalproex)', 'EMA / MHRA / TITCK Valproate Pregnancy Prevention & Male Precaution Updates (2023-2024)', 'NIH LactMed: Valproic Acid']
   },
   {
@@ -460,10 +460,10 @@ export const MEDICATIONS_DATA: Medication[] = [
     pregnancyLactation: 'Gebelikte diğer birçok antikonvülzana kıyasla düşük malformasyon verilerine sahiptir; ancak gebelik sırasında UGT1A4 indüksiyonu nedeniyle lamotrijin düzeyleri %40-60 düşebilir ve doğum sonrası hızla yükselerek toksisite yapabilir (doz izlemi gerekir). LactMed\'e göre süte geçer, bebekte döküntü ve apne/sedasyon açısından izlenmelidir.',
     clinicalPearls: [
       'İlaç 5 yarı ömürden uzun süre (monoterapide genellikle ≥5 gün) kesilirse SJS/TEN riskini önlemek için titrasyon EN BAŞTAN (25 mg/gün vb.) yeniden başlatılmalıdır!',
-      'Bipolar depresyon nüksünün önlenmesinde etkilidir; ancak akut mani tedavisinde etkisizdir ve ağır akut depresyonda çok yavaş titrasyon nedeniyle tek başına hızlı yanıt vermez.'
+      'Bipolar bozuklukta özellikle depresif atakların/nükslerin önlenmesinde (idame) etkilidir; akut manide etkisizdir/endike değildir ve ağır akut depresyonda yavaş titrasyon nedeniyle hızlı monoterapi yanıtı vermez.'
     ],
     formulationsTR: 'Çiğnenebilir/çözünür veya standart tablet güçleri (25/50/100/200 mg vb.) TİTCK KÜB üzerinden doğrulanmalıdır.',
-    regulatoryNotes: 'Bipolar I idame tedavisi onaylıdır; akut bipolar depresyonda monoterapi çoğu kılavuzda yer alsa da akut mani için endike değildir.',
+    regulatoryNotes: 'Bipolar I idame tedavisinde onaylıdır; akut bipolar depresyon monoterapisi bazı kılavuzlarda tartışılmakla birlikte akut manide etkisizdir ve endike değildir.',
     offLabelNotes: ['Unipolar tedaviye dirençli depresyon güçlendirmesi ve borderline kişilik bozukluğundaki afektif labilite kullanımı endikasyon dışıdır.'],
     references: ['FDA DailyMed: Lamictal (Lamotrigine)', 'EMA SmPC: Lamotrigine', 'NIH LactMed: Lamotrigine']
   },
@@ -1062,7 +1062,7 @@ export const MEDICATIONS_DATA: Medication[] = [
     monitoringLabs: ['Bazal EKG (QTc >500 ms\'de kesilir/başlanmaz), serum K ve Mg (hipokalemi/hipomagnezemi düzeltilmelidir), cilt muayenesi (DRESS).'],
     pregnancyLactation: 'Gebelik verileri sınırlıdır; 3. trimester neonatal adaptasyon izlenir. LactMed verileri çok sınırlıdır.',
     clinicalPearls: [
-      'MUTLAKA ≥500 kcal\'lik bir öğünle birlikte alınmalıdır! Aç karnına alındığında biyoyararlanımı %50\'ye yakın düşer ve etkinlik kaybolur.',
+      'MUTLAKA ≥500 kcal\'lik bir öğünle birlikte alınmalıdır! Aç karnına alındığında biyoyararlanımı yaklaşık yarıya (~%50) düşerek suboptimal plazma maruziyetine yol açabilir (yemek içeriğindeki yağ oranından ziyade ≥500 kcal kalori eşiği belirleyicidir).',
       'Metabolik (kilo, diyabet, lipid) açıdan çok avantajlıdır, ancak QTc uzatma ve DRESS uyarıları ile günde 2 kez tok alma zorunluluğu uyumu sınırlayabilir.'
     ],
     formulationsTR: 'Kapsül ve IM flakon mevcudiyeti güncel TİTCK KÜB üzerinden teyit edilmelidir.',
