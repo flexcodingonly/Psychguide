@@ -61,6 +61,10 @@ import {
   ENGLISH_THERAPIES_DATA,
   ENGLISH_MYTHS_DATA,
   ENGLISH_MEDICATION_FAQS,
+  ENGLISH_AZ_CATEGORIES,
+  ENGLISH_SPECIAL_AREA_CATEGORIES,
+  ENGLISH_DEFENSE_DESCRIPTIONS,
+  ENGLISH_INTERACTION_SUMMARIES,
   cleanEnglishBrandList
 } from '../src/i18n/enContentMap';
 import { getLocalizedDisorder, getLocalizedMedication } from '../src/i18n/enClinicalData';
@@ -759,13 +763,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       ])
     });
 
+    const enCategory = ENGLISH_AZ_CATEGORIES[sym.category] || locEn.category;
     searchIndexEn.push({
       id: `az-${sym.slug}`,
       cat: 'concepts',
       catLabel: 'Psychiatry A–Z',
       title: `${locEn.label} (${sym.englishTerm})`,
-      sub: `${locEn.category} · ${locEn.shortAnswer.slice(0, 80)}`,
-      badge: locEn.category,
+      sub: `${enCategory} · ${locEn.shortAnswer.slice(0, 80)}`,
+      badge: enCategory,
       portal: 'patient',
       targetId: `symptoms/${enSlug}`,
       approved: true,
@@ -774,7 +779,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         locEn.label,
         sym.englishTerm,
         sym.medicalTerm,
-        locEn.category,
+        enCategory,
+        sym.category,
         ...locEn.laySynonyms,
         ...(locEn.associatedConditions?.psychiatric || []).slice(0, 4)
       ])
@@ -1267,18 +1273,27 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       reviewStatus: 'approved',
       terms: buildCompactTerms([ix.drugA, ix.drugB, ix.title, ix.mechanism, ix.clinicalRisk])
     });
+    const enInteraction = ENGLISH_INTERACTION_SUMMARIES[idx];
     searchIndexEn.push({
       id: `ix-${idx + 1}`,
       cat: 'medications',
       catLabel: 'Drug Interaction',
-      title: `${ix.drugA} + ${ix.drugB} Interaction`,
-      sub: `${ix.severity.toUpperCase()} · ${ix.evidenceSource}`,
+      title: enInteraction?.title || `${ix.drugA} + ${ix.drugB} Interaction`,
+      sub: enInteraction?.sub || `${ix.severity.toUpperCase()} · ${ix.evidenceSource}`,
       badge: ix.severity,
       portal: 'professional',
       section: 'tables',
       approved: true,
       reviewStatus: 'approved',
-      terms: buildCompactTerms([ix.drugA, ix.drugB, 'drug interaction', ix.title, ix.severity])
+      terms: buildCompactTerms([
+        enInteraction?.title,
+        enInteraction?.sub,
+        ix.drugA,
+        ix.drugB,
+        'drug interaction',
+        ix.title,
+        ix.severity
+      ])
     });
   });
 
@@ -1784,8 +1799,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       id: `def-${def.id}`,
       cat: 'psychodynamic',
       catLabel: 'Defense Mechanism',
-      title: `${def.name} (${def.turkishName})`,
-      sub: def.definition.slice(0, 95),
+      title: def.name,
+      sub: ENGLISH_DEFENSE_DESCRIPTIONS[def.id] || `${def.name} ego defense mechanism`,
       badge: 'Defense',
       portal: 'psychodynamic',
       approved: true,
@@ -2063,19 +2078,20 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       reviewStatus: 'approved',
       terms: buildCompactTerms([sa.title, sa.category, sa.summary, ...sa.clinicalMatrix.map(m => m.label), enTitle])
     });
+    const enSpecialCat = ENGLISH_SPECIAL_AREA_CATEGORIES[enSa?.category || sa.category] || 'Special Area';
     searchIndexEn.push({
       id: `special-${sa.id}`,
       cat: 'disorders',
       catLabel: 'Special Population',
       title: enTitle,
       sub: (enSa?.summary || enMeta?.desc || sa.summary).slice(0, 95),
-      badge: enSa?.category || 'Special Area',
+      badge: enSpecialCat,
       portal: 'professional',
       section: 'special_areas',
       targetId: sa.id,
       approved: true,
       reviewStatus: 'approved',
-      terms: buildCompactTerms([enTitle, enSa?.category, enSa?.summary, ...(enSa?.clinicalMatrix || []).map(m => m.label), sa.title])
+      terms: buildCompactTerms([enTitle, enSpecialCat, enSa?.summary, ...(enSa?.clinicalMatrix || []).map(m => m.label), sa.title])
     });
   });
 

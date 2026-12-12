@@ -18,6 +18,7 @@ import {
   isApprovedSearchIndexEntry,
   type SearchIndexRecord
 } from './src/utils/searchFilter.ts';
+import { SYMPTOM_SLUG_PAIRS } from './src/data/symptomSlugPairs.generated.ts';
 import { INTERNAL_SEARCH_SYNONYM_MAP } from './src/i18n/seoKeywordRegistry.ts';
 import type { AppLanguage, NavSection, UserPortalMode } from './src/types.ts';
 
@@ -35,30 +36,49 @@ const isProduction =
   (hasBuiltDist && !isExplicitDev);
 
 const MAX_STATIC_CACHE_ENTRIES = 600;
+const MAX_STATIC_CACHE_BYTES = 32 * 1024 * 1024;
+const MAX_SINGLE_CACHE_ENTRY_BYTES = 4 * 1024 * 1024;
 const STATIC_ASSET_EXT_RE = /\.(js|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|json|xml|txt|md)$/i;
 
-function resolveServerPort(): number {
+function resolveServerPort(): { port: number; portGuardTriggered: boolean } {
   const args = process.argv.slice(2);
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--port' && args[i + 1]) {
       const parsed = parseInt(args[i + 1], 10);
-      if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) return parsed;
+      if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) {
+        return { port: parsed, portGuardTriggered: false };
+      }
     } else if (args[i].startsWith('--port=')) {
       const parsed = parseInt(args[i].slice('--port='.length), 10);
-      if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) return parsed;
+      if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) {
+        return { port: parsed, portGuardTriggered: false };
+      }
+    }
+  }
+  const appPort = process.env.APP_PORT;
+  if (appPort) {
+    const parsed = parseInt(appPort, 10);
+    if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) {
+      return { port: parsed, portGuardTriggered: false };
     }
   }
   const envPort = process.env.PORT;
   const nginxPort = process.env.NGINX_PORT;
   if (envPort && (!nginxPort || envPort !== nginxPort)) {
     const parsed = parseInt(envPort, 10);
-    if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) return parsed;
+    if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 65535) {
+      return { port: parsed, portGuardTriggered: false };
+    }
   }
+  const portGuardTriggered = Boolean(envPort && nginxPort && envPort === nginxPort);
   const fallback = parseInt(process.env.DEFAULT_APP_PORT || '3000', 10);
-  return Number.isFinite(fallback) && fallback >= 1 && fallback <= 65535 ? fallback : 3000;
+  return {
+    port: Number.isFinite(fallback) && fallback >= 1 && fallback <= 65535 ? fallback : 3000,
+    portGuardTriggered
+  };
 }
 
-const PORT = resolveServerPort();
+const { port: PORT, portGuardTriggered } = resolveServerPort();
 const PRODUCTION_DOMAIN = resolveConfiguredPrimaryDomain();
 const PRIMARY_HOSTNAME = new URL(PRODUCTION_DOMAIN).hostname.toLowerCase();
 
@@ -147,6 +167,22 @@ function normalizePath(rawUrl: string): string {
   return clean;
 }
 
+const CLINICAL_SHORTCUT_PREFIX_RE =
+  /^\/(tablolar|degerlendirme|olcekler|tanilar|tedaviler|acil|ozel-alanlar|kilavuzlar)(\/.*)?$/i;
+
+function resolveLegacyRedirectTarget(reqPathRaw: string): string | null {
+  const normalized = normalizePath(reqPathRaw);
+  const direct = LEGACY_PATH_ALIASES[normalized];
+  if (direct && direct !== normalized) {
+    return direct;
+  }
+  const shortcutMatch = normalized.match(CLINICAL_SHORTCUT_PREFIX_RE);
+  if (shortcutMatch) {
+    return `/klinik/${shortcutMatch[1].toLowerCase()}${shortcutMatch[2] || ''}`;
+  }
+  return null;
+}
+
 function resolveRouteFromCatalog(rawUrl: string): { route: SerializedSeoRoute; is404: boolean } {
   const cleanPath = normalizePath(rawUrl);
   const resolvedAlias = LEGACY_PATH_ALIASES[cleanPath] || cleanPath;
@@ -167,25 +203,49 @@ function resolveRouteFromCatalog(rawUrl: string): { route: SerializedSeoRoute; i
   return { route: notFoundRoute, is404: true };
 }
 
-function setBoundedCache<T>(cache: Map<string, T>, key: string, value: T, maxEntries = MAX_STATIC_CACHE_ENTRIES): void {
-  if (cache.has(key)) {
-    cache.delete(key);
-  } else if (cache.size >= maxEntries) {
-    const oldestKey = cache.keys().next().value;
-    if (oldestKey !== undefined) {
-      cache.delete(oldestKey);
-    }
-  }
-  cache.set(key, value);
-}
+class ByteBoundedStringCache {
+  private readonly store = new Map<string, { value: string; bytes: number }>();
+  private readonly maxEntries: number;
+  private readonly maxBytes: number;
+  private totalBytes = 0;
 
-function getBoundedCache<T>(cache: Map<string, T>, key: string): T | undefined {
-  const val = cache.get(key);
-  if (val !== undefined) {
-    cache.delete(key);
-    cache.set(key, val);
+  constructor(
+    maxEntries = MAX_STATIC_CACHE_ENTRIES,
+    maxBytes = MAX_STATIC_CACHE_BYTES
+  ) {
+    this.maxEntries = maxEntries;
+    this.maxBytes = maxBytes;
   }
-  return val;
+
+  get(key: string): string | undefined {
+    const entry = this.store.get(key);
+    if (!entry) return undefined;
+    this.store.delete(key);
+    this.store.set(key, entry);
+    return entry.value;
+  }
+
+  set(key: string, value: string): void {
+    const bytes = Buffer.byteLength(value, 'utf8');
+    if (bytes > MAX_SINGLE_CACHE_ENTRY_BYTES) return;
+    const prev = this.store.get(key);
+    if (prev) {
+      this.totalBytes -= prev.bytes;
+      this.store.delete(key);
+    }
+    while (
+      this.store.size >= this.maxEntries ||
+      (this.store.size > 0 && this.totalBytes + bytes > this.maxBytes)
+    ) {
+      const oldestKey = this.store.keys().next().value;
+      if (oldestKey === undefined) break;
+      const oldest = this.store.get(oldestKey);
+      if (oldest) this.totalBytes -= oldest.bytes;
+      this.store.delete(oldestKey);
+    }
+    this.store.set(key, { value, bytes });
+    this.totalBytes += bytes;
+  }
 }
 
 function readConfinedFile(baseDir: string, relativePath: string): string | null {
@@ -204,17 +264,39 @@ function readConfinedFile(baseDir: string, relativePath: string): string | null 
   }
 }
 
-const ALLOWED_MCP_HOSTS = new Set<string>([
-  PRIMARY_HOSTNAME,
-  `www.${PRIMARY_HOSTNAME}`,
+const LIVE_CANONICAL_HOSTS = new Set<string>([
   'trpsikiyatri.com',
   'www.trpsikiyatri.com',
   'psikiyatri.io',
-  'www.psikiyatri.io',
+  'www.psikiyatri.io'
+]);
+
+const ALLOWED_MCP_HOSTS = new Set<string>([
+  PRIMARY_HOSTNAME,
+  `www.${PRIMARY_HOSTNAME}`,
+  ...LIVE_CANONICAL_HOSTS,
   'localhost',
   '127.0.0.1',
-  '[::1]'
+  '[::1]',
+  '::1'
 ]);
+
+function extractHostname(rawHeader: string | undefined): string {
+  if (!rawHeader) return '';
+  const trimmed = rawHeader.trim().toLowerCase();
+  if (trimmed.startsWith('[')) {
+    const endBracket = trimmed.indexOf(']');
+    if (endBracket !== -1) {
+      return trimmed.slice(0, endBracket + 1);
+    }
+  }
+  return trimmed.split(':')[0];
+}
+
+function isAllowedMcpHost(req: Request): boolean {
+  const host = extractHostname(typeof req.headers.host === 'string' ? req.headers.host : undefined);
+  return Boolean(host && ALLOWED_MCP_HOSTS.has(host));
+}
 
 function evaluateMcpOrigin(req: Request): { allowed: boolean; originHeader: string | null } {
   const rawOrigin = req.headers.origin;
@@ -227,8 +309,11 @@ function evaluateMcpOrigin(req: Request): { allowed: boolean; originHeader: stri
       return { allowed: false, originHeader: null };
     }
     const originHost = parsed.hostname.toLowerCase();
-    const requestHostHeader = String(req.headers.host || '').split(':')[0].toLowerCase();
-    if (ALLOWED_MCP_HOSTS.has(originHost) || (requestHostHeader && originHost === requestHostHeader)) {
+    const requestHostHeader = extractHostname(typeof req.headers.host === 'string' ? req.headers.host : undefined);
+    if (
+      ALLOWED_MCP_HOSTS.has(originHost) &&
+      (!requestHostHeader || ALLOWED_MCP_HOSTS.has(requestHostHeader))
+    ) {
       return { allowed: true, originHeader: rawOrigin };
     }
     return { allowed: false, originHeader: null };
@@ -237,12 +322,109 @@ function evaluateMcpOrigin(req: Request): { allowed: boolean; originHeader: stri
   }
 }
 
+const VALID_MCP_PORTALS = new Set<UserPortalMode>([
+  'home',
+  'explore',
+  'patient',
+  'professional',
+  'psychodynamic',
+  'child_psychiatry',
+  'resources',
+  'experimental',
+  'research',
+  'about',
+  'journey',
+  'contact',
+  'legal'
+]);
+
+const VALID_MCP_SECTIONS = new Set<NavSection>([
+  'tables',
+  'assessment',
+  'scales',
+  'disorders',
+  'treatments',
+  'emergency',
+  'special_areas',
+  'references'
+]);
+
+const REQUIRED_PRODUCTION_ARTIFACTS = [
+  'sitemap.xml',
+  'sitemap-tr.xml',
+  'sitemap-en.xml',
+  'robots.txt',
+  'llms.txt',
+  'llms-full.txt',
+  '.well-known/mcp/server-card.json',
+  'search-index-tr.json',
+  'search-index-en.json'
+];
+
+function evaluateProductionReadiness(cachedTemplate: string | null): {
+  healthy: boolean;
+  routesLoaded: number;
+  templateReady: boolean;
+  artifactsReady: boolean;
+  bundleAssetsReady: boolean;
+  issues: string[];
+} {
+  const issues: string[] = [];
+  const routesLoaded = Object.keys(SEO_ROUTES_DATA.routes).length;
+  const hasCoreRoutes = Boolean(SEO_ROUTES_DATA.routes['/'] && SEO_ROUTES_DATA.routes['/en']);
+
+  if (routesLoaded === 0) {
+    issues.push('seo_catalog_empty');
+  } else if (isProduction && (routesLoaded < 1000 || !hasCoreRoutes)) {
+    issues.push('seo_catalog_incomplete');
+  }
+
+  const templateReady = !isProduction || Boolean(cachedTemplate && cachedTemplate.includes('<div id="root">'));
+  if (!templateReady) {
+    issues.push('dist_template_missing');
+  }
+
+  let artifactsReady = true;
+  let bundleAssetsReady = true;
+  if (isProduction) {
+    for (const rel of REQUIRED_PRODUCTION_ARTIFACTS) {
+      const distTarget = path.resolve(distDir, rel);
+      const pubTarget = path.resolve(__dirname, 'public', rel);
+      if (!fs.existsSync(distTarget) && !fs.existsSync(pubTarget)) {
+        artifactsReady = false;
+        issues.push(`missing_artifact:${rel}`);
+        break;
+      }
+    }
+    if (cachedTemplate) {
+      const assetRefs = [...cachedTemplate.matchAll(/(?:src|href)=["'](\/assets\/[^"'?#]+)["']/g)].map((m) => m[1]);
+      for (const ref of assetRefs) {
+        const target = path.resolve(distDir, ref.replace(/^\/+/, ''));
+        if (!fs.existsSync(target)) {
+          bundleAssetsReady = false;
+          issues.push(`missing_bundle_asset:${ref}`);
+          break;
+        }
+      }
+    }
+  }
+
+  return {
+    healthy: issues.length === 0,
+    routesLoaded,
+    templateReady,
+    artifactsReady,
+    bundleAssetsReady,
+    issues
+  };
+}
+
 async function startServer() {
   const app = express();
 
-  const textFileCache = new Map<string, string>();
-  const prerenderHtmlCache = new Map<string, string>();
-  const prerenderMdCache = new Map<string, string>();
+  const textFileCache = new ByteBoundedStringCache();
+  const prerenderHtmlCache = new ByteBoundedStringCache();
+  const prerenderMdCache = new ByteBoundedStringCache();
   const searchIndexCache = new Map<AppLanguage, SearchIndexRecord[]>();
 
   let cachedDistTemplate: string | null = null;
@@ -256,14 +438,16 @@ async function startServer() {
     } else {
       console.error('[server] Production mode active but dist/index.html is missing.');
     }
-    if (Object.keys(SEO_ROUTES_DATA.routes).length === 0) {
-      console.error('[server] Production SEO route catalog is empty; run npm run build:cpanel before starting production server.');
-    }
+  }
+
+  const startupReadiness = evaluateProductionReadiness(cachedDistTemplate);
+  if (isProduction && !startupReadiness.healthy) {
+    console.error(`[server] Production readiness degraded: ${startupReadiness.issues.join(', ')}`);
   }
 
   function loadCachedPublicFile(relPath: string): string | null {
     if (isProduction) {
-      const cached = getBoundedCache(textFileCache, relPath);
+      const cached = textFileCache.get(relPath);
       if (cached !== undefined) return cached;
     }
     const candidates = isProduction
@@ -275,7 +459,7 @@ async function startServer() {
         if (fs.existsSync(target) && fs.statSync(target).isFile()) {
           const content = fs.readFileSync(target, 'utf-8');
           if (isProduction) {
-            setBoundedCache(textFileCache, relPath, content);
+            textFileCache.set(relPath, content);
           }
           return content;
         }
@@ -313,12 +497,34 @@ async function startServer() {
     }
   }
 
-  const isIframeSandbox = Boolean(process.env.CSP_HEADER_VALUE || process.env.NGINX_PORT);
-  const cspReportOnly =
+  const isIframeSandbox = Boolean(process.env.CSP_HEADER_VALUE);
+  const productionCsp =
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'";
 
-  // Security & referrer headers (preserve AI Studio iframe preview compatibility)
+  // Security, HTTPS & referrer headers (preserve AI Studio iframe preview compatibility)
   app.use((req: Request, res: Response, next: NextFunction) => {
+    const rawForwardedProto = String(req.headers['x-forwarded-proto'] || '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    const isHttpsRequest = req.secure || rawForwardedProto === 'https';
+
+    if (
+      isProduction &&
+      !isIframeSandbox &&
+      !isHttpsRequest &&
+      rawForwardedProto === 'http' &&
+      (req.method === 'GET' || req.method === 'HEAD') &&
+      req.path !== '/health' &&
+      req.path !== '/healthz'
+    ) {
+      const hostHeader = String(req.headers.host || '').trim();
+      const hostOnly = extractHostname(hostHeader);
+      if (LIVE_CANONICAL_HOSTS.has(hostOnly)) {
+        return res.redirect(301, `https://${hostHeader}${req.originalUrl}`);
+      }
+    }
+
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
@@ -326,7 +532,10 @@ async function startServer() {
     if (isProduction && !isIframeSandbox) {
       res.setHeader('X-Frame-Options', 'SAMEORIGIN');
       res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
-      res.setHeader('Content-Security-Policy-Report-Only', cspReportOnly);
+      res.setHeader('Content-Security-Policy', productionCsp);
+      if (isHttpsRequest) {
+        res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+      }
     }
 
     const reqPath = (req.path || '/').toLowerCase();
@@ -353,19 +562,19 @@ async function startServer() {
     next();
   });
 
-  // 0. Lightweight Health Endpoint
+  // 0. Lightweight Health & Readiness Endpoint
   for (const healthPath of ['/health', '/healthz']) {
     app.get(healthPath, (_req: Request, res: Response) => {
-      const routesLoaded = Object.keys(SEO_ROUTES_DATA.routes).length;
-      const templateReady = !isProduction || Boolean(cachedDistTemplate);
-      const healthy = routesLoaded > 0 && templateReady;
+      const readiness = evaluateProductionReadiness(cachedDistTemplate);
       res.setHeader('Cache-Control', 'no-store');
       res.setHeader('X-Robots-Tag', 'noindex');
-      return res.status(healthy ? 200 : 503).json({
-        status: healthy ? 'ok' : 'degraded',
+      return res.status(readiness.healthy ? 200 : 503).json({
+        status: readiness.healthy ? 'ok' : 'degraded',
         mode: isProduction ? 'production' : 'development',
-        routesLoaded,
-        templateReady
+        routesLoaded: readiness.routesLoaded,
+        templateReady: readiness.templateReady,
+        artifactsReady: readiness.artifactsReady,
+        bundleAssetsReady: readiness.bundleAssetsReady
       });
     });
   }
@@ -449,8 +658,24 @@ async function startServer() {
     return res.status(404).json({ error: 'MCP server card not found' });
   });
 
-  // 2d. Hardened read-only MCP Streamable HTTP endpoint (/mcp) with Origin validation
+  // 2d. Hardened read-only MCP Streamable HTTP endpoint (/mcp) with Host/Origin validation, protocol check & bounded rate limiting
+  const MCP_RATE_WINDOW_MS = 60_000;
+  const MCP_RATE_MAX_REQUESTS = 60;
+  const MCP_RATE_MAX_IPS = 2000;
+  const mcpRateBuckets = new Map<string, { count: number; resetAt: number }>();
+
   app.use('/mcp', (req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Robots-Tag', 'noindex');
+    res.setHeader('Cache-Control', 'no-store');
+
+    if (!isAllowedMcpHost(req)) {
+      return res.status(403).json({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32001, message: 'Forbidden Host header for MCP endpoint' }
+      });
+    }
+
     const originCheck = evaluateMcpOrigin(req);
     if (!originCheck.allowed) {
       return res.status(403).json({
@@ -462,28 +687,87 @@ async function startServer() {
     if (originCheck.originHeader) {
       res.setHeader('Access-Control-Allow-Origin', originCheck.originHeader);
       res.setHeader('Vary', 'Origin');
-      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, MCP-Protocol-Version');
     }
-    res.setHeader('X-Robots-Tag', 'noindex');
     if (req.method === 'OPTIONS') {
       return res.status(204).end();
     }
+
+    const protoVersionHeader = req.headers['mcp-protocol-version'];
+    if (typeof protoVersionHeader === 'string' && protoVersionHeader.trim()) {
+      const cleanProto = protoVersionHeader.trim();
+      if (cleanProto !== '2024-11-05' && cleanProto !== '2025-03-26') {
+        return res.status(400).json({
+          jsonrpc: '2.0',
+          id: null,
+          error: { code: -32600, message: `Unsupported MCP-Protocol-Version: ${cleanProto}` }
+        });
+      }
+    }
+
+    const now = Date.now();
+    const rateKey = req.socket.remoteAddress || req.ip || 'unknown';
+    let bucket = mcpRateBuckets.get(rateKey);
+    if (!bucket || now >= bucket.resetAt) {
+      if (mcpRateBuckets.size >= MCP_RATE_MAX_IPS) {
+        for (const [k, v] of mcpRateBuckets.entries()) {
+          if (now >= v.resetAt) mcpRateBuckets.delete(k);
+          if (mcpRateBuckets.size < MCP_RATE_MAX_IPS) break;
+        }
+        if (mcpRateBuckets.size >= MCP_RATE_MAX_IPS) {
+          const oldestKey = mcpRateBuckets.keys().next().value;
+          if (oldestKey !== undefined) mcpRateBuckets.delete(oldestKey);
+        }
+      }
+      bucket = { count: 0, resetAt: now + MCP_RATE_WINDOW_MS };
+    }
+    bucket.count += 1;
+    mcpRateBuckets.delete(rateKey);
+    mcpRateBuckets.set(rateKey, bucket);
+
+    if (bucket.count > MCP_RATE_MAX_REQUESTS) {
+      const retryAfterSec = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
+      res.setHeader('Retry-After', String(retryAfterSec));
+      return res.status(429).json({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32029, message: 'Rate limit exceeded for MCP endpoint' }
+      });
+    }
+
     return next();
   });
 
-  app.get('/mcp', (_req: Request, res: Response) => {
+  app.get('/mcp', (req: Request, res: Response) => {
+    const accept = String(req.headers.accept || '').toLowerCase();
+    if (accept.includes('text/event-stream') && !accept.includes('application/json') && !accept.includes('*/*')) {
+      return res.status(405).json({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32000, message: 'SSE stream not opened on stateless GET /mcp' }
+      });
+    }
     res.status(200).json({
       name: 'TRPsikiyatri / TRPsych Labs Reference',
       version: '1.0.0',
       protocol: 'mcp',
       transport: 'streamable-http',
+      supportedProtocolVersions: ['2025-03-26', '2024-11-05'],
       serverCard: `${PRODUCTION_DOMAIN}/.well-known/mcp/server-card.json`,
       documentationUrl: `${PRODUCTION_DOMAIN}/llms.txt`
     });
   });
 
-  app.post('/mcp', express.json({ limit: '64kb' }), (req: Request, res: Response) => {
+  app.delete('/mcp', (_req: Request, res: Response) => {
+    res.status(405).json({
+      jsonrpc: '2.0',
+      id: null,
+      error: { code: -32000, message: 'Session termination is unsupported on stateless /mcp endpoint' }
+    });
+  });
+
+  app.post('/mcp', express.json({ limit: '16kb' }), (req: Request, res: Response) => {
     const rawBody = req.body;
     if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
       return res.status(400).json({
@@ -553,8 +837,14 @@ async function startServer() {
                 'Search approved TRPsikiyatri bilingual DSM-5-TR/ICD-11 disorders, psychotropic drug monographs, Psychiatry A-Z symptoms, and validated clinical scales.',
               inputSchema: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
-                  query: { type: 'string', description: 'Search keyword in Turkish or English.' },
+                  query: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 160,
+                    description: 'Search keyword in Turkish or English (1-160 characters).'
+                  },
                   lang: { type: 'string', enum: ['tr', 'en'] }
                 },
                 required: ['query']
@@ -563,13 +853,14 @@ async function startServer() {
             {
               name: 'resolve_psychiatry_route',
               description:
-                'Resolve a TRPsikiyatri portal section or entity identifier to its canonical Turkish or English URL.',
+                'Resolve a validated TRPsikiyatri portal section or entity identifier to its canonical Turkish or English URL.',
               inputSchema: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
-                  portal: { type: 'string' },
-                  section: { type: 'string' },
-                  targetId: { type: 'string' },
+                  portal: { type: 'string', enum: Array.from(VALID_MCP_PORTALS) },
+                  section: { type: 'string', enum: Array.from(VALID_MCP_SECTIONS) },
+                  targetId: { type: 'string', minLength: 1, maxLength: 120 },
                   lang: { type: 'string', enum: ['tr', 'en'] }
                 },
                 required: ['portal']
@@ -581,9 +872,10 @@ async function startServer() {
                 'Calculate Fridericia, Bazett, Framingham, and Hodges corrected QT interval for educational psychopharmacology review.',
               inputSchema: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
-                  qtMs: { type: 'number', description: 'Uncorrected QT interval in ms (200-800).' },
-                  heartRateBpm: { type: 'number', description: 'Heart rate in bpm (30-220).' },
+                  qtMs: { type: 'number', minimum: 200, maximum: 800, description: 'Uncorrected QT interval in ms (200-800).' },
+                  heartRateBpm: { type: 'number', minimum: 30, maximum: 220, description: 'Heart rate in bpm (30-220).' },
                   gender: { type: 'string', enum: ['male', 'female'] }
                 },
                 required: ['qtMs', 'heartRateBpm']
@@ -595,23 +887,41 @@ async function startServer() {
     }
 
     if (method === 'tools/call') {
-      const params = (body.params || {}) as { name?: unknown; arguments?: Record<string, unknown> };
+      const params = (body.params || {}) as { name?: unknown; arguments?: unknown };
       const toolName = typeof params.name === 'string' ? params.name : '';
-      const args = (params.arguments && typeof params.arguments === 'object' ? params.arguments : {}) as Record<
-        string,
-        unknown
-      >;
+      if (params.arguments !== undefined && (!params.arguments || typeof params.arguments !== 'object' || Array.isArray(params.arguments))) {
+        return res.status(200).json({
+          jsonrpc: '2.0',
+          id,
+          error: { code: -32602, message: 'Invalid params: arguments must be an object' }
+        });
+      }
+      const args = (params.arguments || {}) as Record<string, unknown>;
 
       if (toolName === 'search_psychiatry_reference') {
-        const q = String(args.query || '').trim();
-        const lang: AppLanguage = args.lang === 'en' ? 'en' : 'tr';
-        if (!q) {
+        if (typeof args.query !== 'string') {
           return res.status(200).json({
             jsonrpc: '2.0',
             id,
-            error: { code: -32602, message: 'Invalid params: query is required' }
+            error: { code: -32602, message: 'Invalid params: query must be a string' }
           });
         }
+        const q = args.query.trim();
+        if (!q || q.length > 160) {
+          return res.status(200).json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid params: query must be 1-160 characters' }
+          });
+        }
+        if (args.lang !== undefined && args.lang !== 'tr' && args.lang !== 'en') {
+          return res.status(200).json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid params: lang must be "tr" or "en"' }
+          });
+        }
+        const lang: AppLanguage = args.lang === 'en' ? 'en' : 'tr';
         const approvedEntries = loadApprovedSearchIndex(lang);
         const matches = filterAndRankSearchEntries(approvedEntries, q, lang, INTERNAL_SEARCH_SYNONYM_MAP);
         return res.status(200).json({
@@ -642,11 +952,61 @@ async function startServer() {
       }
 
       if (toolName === 'resolve_psychiatry_route') {
-        const portal = String(args.portal || 'home') as UserPortalMode;
-        const section = args.section ? (String(args.section) as NavSection) : undefined;
-        const targetId = args.targetId ? String(args.targetId) : undefined;
+        const portalRaw = typeof args.portal === 'string' ? args.portal.trim() : '';
+        if (!VALID_MCP_PORTALS.has(portalRaw as UserPortalMode)) {
+          return res.status(200).json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid params: unsupported portal identifier' }
+          });
+        }
+        const portal = portalRaw as UserPortalMode;
+
+        let section: NavSection | undefined;
+        if (args.section !== undefined) {
+          const secRaw = typeof args.section === 'string' ? args.section.trim() : '';
+          if (!VALID_MCP_SECTIONS.has(secRaw as NavSection)) {
+            return res.status(200).json({
+              jsonrpc: '2.0',
+              id,
+              error: { code: -32602, message: 'Invalid params: unsupported section identifier' }
+            });
+          }
+          section = secRaw as NavSection;
+        }
+
+        let targetId: string | undefined;
+        if (args.targetId !== undefined) {
+          if (typeof args.targetId !== 'string' || args.targetId.trim().length > 120) {
+            return res.status(200).json({
+              jsonrpc: '2.0',
+              id,
+              error: { code: -32602, message: 'Invalid params: targetId must be a string up to 120 characters' }
+            });
+          }
+          targetId = args.targetId.trim() || undefined;
+        }
+
+        if (args.lang !== undefined && args.lang !== 'tr' && args.lang !== 'en') {
+          return res.status(200).json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid params: lang must be "tr" or "en"' }
+          });
+        }
         const lang: AppLanguage = args.lang === 'en' ? 'en' : 'tr';
-        const routePath = buildStaticRoutePath(portal, section, targetId, lang);
+
+        const routePath = buildStaticRoutePath(portal, section, targetId, lang, SYMPTOM_SLUG_PAIRS);
+        const indexableHit = SEO_ROUTES_DATA.routes[routePath];
+        const noIndexHit = SEO_ROUTES_DATA.noIndexRoutes[routePath];
+        if (!indexableHit && !noIndexHit) {
+          return res.status(200).json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: `Invalid params: route could not be verified (${routePath})` }
+          });
+        }
+
         return res.status(200).json({
           jsonrpc: '2.0',
           id,
@@ -658,6 +1018,8 @@ async function startServer() {
                   {
                     path: routePath,
                     canonicalUrl: `${PRODUCTION_DOMAIN}${routePath === '/' ? '/' : routePath}`,
+                    valid: true,
+                    indexable: Boolean(indexableHit),
                     markdownAcceptHeader: 'Accept: text/markdown'
                   },
                   null,
@@ -670,8 +1032,15 @@ async function startServer() {
       }
 
       if (toolName === 'calculate_qtc_interval') {
-        const qt = Number(args.qtMs);
-        const hr = Number(args.heartRateBpm);
+        const qt = typeof args.qtMs === 'number' ? args.qtMs : Number(args.qtMs);
+        const hr = typeof args.heartRateBpm === 'number' ? args.heartRateBpm : Number(args.heartRateBpm);
+        if (args.gender !== undefined && args.gender !== 'male' && args.gender !== 'female') {
+          return res.status(200).json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid params: gender must be "male" or "female"' }
+          });
+        }
         const gender: QtcGender = args.gender === 'female' ? 'female' : 'male';
         const calc = calculateQtcMetrics(
           Number.isFinite(qt) ? qt : null,
@@ -722,7 +1091,7 @@ async function startServer() {
         });
       }
 
-      return res.status(404).json({
+      return res.status(200).json({
         jsonrpc: '2.0',
         id,
         error: { code: -32601, message: 'Tool not found' }
@@ -796,6 +1165,13 @@ async function startServer() {
   });
 
   app.use('/mcp', (err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (err && typeof err === 'object' && 'type' in err && (err as { type?: unknown }).type === 'entity.too.large') {
+      return res.status(413).json({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32600, message: 'Request payload too large' }
+      });
+    }
     if (err instanceof SyntaxError && 'body' in err) {
       return res.status(400).json({
         jsonrpc: '2.0',
@@ -852,15 +1228,20 @@ async function startServer() {
     );
   }
 
-  // 4. Universal Bilingual SSR-Meta & Semantic Snapshot Handler with True 404 Status
+  // 4. Universal Bilingual SSR-Meta & Semantic Snapshot Handler with True 404 Status & Legacy 301 Redirects
   app.get('*', async (req: Request, res: Response, next: NextFunction) => {
     const url = req.originalUrl;
     const cleanUrlPath = url.split('?')[0];
 
     // Return true HTTP 404 for missing static assets instead of rendering HTML shells
-    if (STATIC_ASSET_EXT_RE.test(cleanUrlPath)) {
+    if (STATIC_ASSET_EXT_RE.test(cleanUrlPath) && cleanUrlPath !== '/index.html') {
       res.setHeader('X-Robots-Tag', 'noindex');
       return res.status(404).type('text/plain; charset=utf-8').send('Not Found');
+    }
+
+    const legacyRedirectTarget = resolveLegacyRedirectTarget(cleanUrlPath);
+    if (legacyRedirectTarget && legacyRedirectTarget !== cleanUrlPath) {
+      return res.redirect(301, legacyRedirectTarget);
     }
 
     if (cleanUrlPath.includes('.') && !cleanUrlPath.endsWith('.html')) {
@@ -893,11 +1274,11 @@ async function startServer() {
         let markdown: string | undefined;
         if (isProduction && !is404) {
           const mdRel = route.path === '/' ? 'index.md' : `${route.path.replace(/^\/+/, '')}/index.md`;
-          markdown = getBoundedCache(prerenderMdCache, mdRel);
+          markdown = prerenderMdCache.get(mdRel);
           if (markdown === undefined) {
             const preMd = readConfinedFile(path.resolve(distDir, 'agent-md'), mdRel);
             if (preMd !== null) {
-              setBoundedCache(prerenderMdCache, mdRel, preMd);
+              prerenderMdCache.set(mdRel, preMd);
               markdown = preMd;
             }
           }
@@ -917,11 +1298,11 @@ async function startServer() {
 
       if (isProduction && !is404) {
         const htmlRel = route.path === '/' ? 'index.html' : `${route.path.replace(/^\/+/, '')}/index.html`;
-        let cachedHtml = getBoundedCache(prerenderHtmlCache, htmlRel);
+        let cachedHtml = prerenderHtmlCache.get(htmlRel);
         if (cachedHtml === undefined) {
           const preHtml = readConfinedFile(distDir, htmlRel);
           if (preHtml !== null) {
-            setBoundedCache(prerenderHtmlCache, htmlRel, preHtml);
+            prerenderHtmlCache.set(htmlRel, preHtml);
             cachedHtml = preHtml;
           }
         }
@@ -996,7 +1377,7 @@ async function startServer() {
 
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(
-      `TRPsikiyatri bilingual SEO server running on http://0.0.0.0:${PORT} [mode: ${isProduction ? 'production' : 'development'}, routes: ${Object.keys(SEO_ROUTES_DATA.routes).length}]`
+      `TRPsikiyatri bilingual SEO server running on http://0.0.0.0:${PORT} [mode: ${isProduction ? 'production' : 'development'}, routes: ${Object.keys(SEO_ROUTES_DATA.routes).length}${portGuardTriggered ? ', portGuard: fallbackFromNgxMatch' : ''}]`
     );
   });
 

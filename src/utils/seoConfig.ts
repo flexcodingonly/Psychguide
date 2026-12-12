@@ -39,6 +39,7 @@ import {
   isDraftPatientGuideTarget
 } from '../data/publicationRegistry';
 import { EXPANDED_AZ_ROUTE_META_LIST } from '../data/psychiatryAZ/expandedAZRouteIndex';
+import { SEO_VERIFIED_DATES } from '../data/seoLastmodDates.generated';
 
 import {
   ALLOWED_ECOSYSTEM_HOSTS,
@@ -1061,6 +1062,9 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     const title = normalizeBrandSuffix(titleRaw);
     const breadcrumbs = buildBreadcrumbs(route, crumbLabel, canonicalUrl);
     const effectiveNoIndex = overrideNoIndex ?? noIndex;
+    const verifiedDateModified = effectiveNoIndex
+      ? undefined
+      : dateModified ?? SEO_VERIFIED_DATES[currentPath];
     return {
       title,
       description,
@@ -1071,11 +1075,20 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       siteName,
       alternateUrls,
       breadcrumbs,
-      dateModified,
+      dateModified: verifiedDateModified,
       noIndex: effectiveNoIndex,
       jsonLd: effectiveNoIndex
         ? undefined
-        : buildRouteJsonLd(route, title, description, canonicalUrl, breadcrumbs, extraNodes, citations, dateModified)
+        : buildRouteJsonLd(
+            route,
+            title,
+            description,
+            canonicalUrl,
+            breadcrumbs,
+            extraNodes,
+            citations,
+            verifiedDateModified
+          )
     };
   };
 

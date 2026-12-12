@@ -1396,12 +1396,28 @@ function normalizeClinicalUnitsToEn(raw: string): string {
     .replace(/mg\/gün/gi, 'mg/day')
     .replace(/mcg\/gün/gi, 'mcg/day')
     .replace(/g\/gün/gi, 'g/day')
+    .replace(/aktif metaboliteler/gi, 'active metabolites')
+    .replace(/aktif metaboliti?/gi, 'active metabolite')
+    .replace(/depo dekanoat formu/gi, 'depot decanoate formulation')
+    .replace(/dekanoat formu/gi, 'decanoate formulation')
+    .replace(/bifazik eliminasyon/gi, 'biphasic elimination')
+    .replace(/uzamış/gi, 'prolonged')
+    .replace(/IM ajitasyonda/gi, 'IM in acute agitation')
+    .replace(/hidroksibupropion/gi, 'hydroxybupropion')
+    .replace(/Norketiapin/gi, 'norquetiapine')
+    .replace(/Dehidroaripiprazol/gi, 'dehydroaripiprazole')
+    .replace(/Ketiapin/gi, 'Quetiapine')
+    .replace(/Klomipramin/gi, 'Clomipramine')
+    .replace(/Desmetilklomipramin/gi, 'desmethylclomipramine')
+    .replace(/Desipramin/gi, 'desipramine')
+    .replace(/Nortriptilin/gi, 'nortriptyline')
+    .replace(/\bvb\./gi, 'etc.')
     .replace(/saat/gi, 'hours')
     .replace(/gün/gi, 'days')
     .replace(/hafta/gi, 'weeks')
     .replace(/ayda bir/gi, 'monthly')
     .replace(/iki haftada bir/gi, 'every 2 weeks')
-    .replace(/aktif metabolit/gi, 'active metabolite')
+    .replace(/yatarken/gi, 'at bedtime')
     .replace(/gece/gi, 'at bedtime')
     .replace(/sabah/gi, 'in the morning')
     .replace(/bölünmüş dozda/gi, 'in divided doses')
@@ -1709,11 +1725,15 @@ export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medi
   const profile = getDrugClassProfileEn(classEn, genericEn);
   const curated = CURATED_EN_MEDICATIONS[med.id];
 
+  const TURKISH_TOKEN_RE =
+    /[çğıöşüÇĞİÖŞÜ]|\b(?:ve|veya|ile|vb|formu|formları|yatarken|dekanoat|ajitasyon|ajitasyonda|metabolit|metabolitler|metaboliteler|bifazik|eliminasyon|aralık|yavaş|hızlı|artış|doz|dozda|bölünmüş|günde|haftada|ayda|dakika|saniye|erişkin|çocuk|ergen|başlangıç|hedef|kas|içi|damar|tok|aç|karnına|önce|sonra|kadar|civarında|ortalama|kişiye|göre|uzamış|yarı|ömrü|yok|bilinmiyor)\b/i;
+
   const safeText = (trStr: string, fallback: string) => {
-    const normalized = normalizeClinicalUnitsToEn(trStr);
-    // If remaining string still contains Turkish-specific characters or long Turkish prose, return crisp English fallback
-    if (/[çğıöşüÇĞİÖŞÜ]/.test(normalized)) {
-      // Extract numeric dose pattern if present so dosing figures stay accurate!
+    const normalized = normalizeClinicalUnitsToEn(trStr)
+      .replace(/(\d+)\s+in divided doses/gi, 'in $1 divided doses')
+      .replace(/at bedtime at bedtime/gi, 'at bedtime');
+    // If remaining string still contains Turkish-specific characters or untranslated Turkish words, extract numeric range or return crisp English fallback
+    if (TURKISH_TOKEN_RE.test(normalized)) {
       const nums = normalized.match(/\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:mg\/day|mg|mcg\/day|mcg|g\/day|g|hours|days|weeks|mEq\/L|ng\/mL)/gi);
       if (nums && nums.length > 0 && fallback.startsWith('RANGE:')) {
         return nums.slice(0, 3).join(' · ');
@@ -1726,7 +1746,7 @@ export function getLocalizedMedication(med: Medication, lang: AppLanguage): Medi
   return {
     ...med,
     genericName: genericEn,
-    drugClass: med.drugClass,
+    drugClass: classEn as Medication['drugClass'],
     indications: curated?.indications || profile.indications,
     startingDose: curated?.startingDose || safeText(med.startingDose, 'RANGE:Individualized per official SmPC / FDA label'),
     targetDose: curated?.targetDose || safeText(med.targetDose, 'RANGE:Titrate to clinical response & tolerability'),

@@ -182,9 +182,12 @@ function httpRequest(options: {
   });
 }
 
-test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV and handles errors safely', async (t) => {
+test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV and enforces security, redirects, and MCP hardening', async (t) => {
   const distIndexPath = path.resolve(ROOT, 'dist/index.html');
   if (!fs.existsSync(distIndexPath)) {
+    if (process.env.CI || process.env.REQUIRE_HTTP_SMOKE === '1') {
+      assert.fail('dist/index.html is missing; production HTTP smoke test cannot be skipped in CI/required mode');
+    }
     t.skip('dist/index.html is not built yet; skipping live server.ts HTTP smoke test');
     return;
   }
@@ -195,10 +198,17 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
     : undefined;
 
   const port = 3997;
-  const childEnv: NodeJS.ProcessEnv = { ...process.env };
+  const childEnv: NodeJS.ProcessEnv = {
+    ...process.env,
+    PORT: '8080',
+    NGINX_PORT: '8080',
+    DEFAULT_APP_PORT: String(port)
+  };
   delete childEnv.NODE_ENV;
+  delete childEnv.APP_PORT;
+  delete childEnv.CSP_HEADER_VALUE;
 
-  const child = spawn(process.execPath, ['server.ts', `--port=${port}`], {
+  const child = spawn(process.execPath, ['server.ts'], {
     cwd: ROOT,
     env: childEnv,
     stdio: ['ignore', 'pipe', 'pipe']
@@ -233,19 +243,58 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
     });
 
     assert.ok(stdout.includes('mode: production'), `Expected production auto-detection, got: ${stdout}`);
+    assert.ok(stdout.includes('portGuard: fallbackFromNgxMatch'), `Expected PORT===NGINX_PORT guard to trigger, got: ${stdout}`);
 
     const homeRes = await httpRequest({ port, path: '/' });
     assert.equal(homeRes.statusCode, 200);
     assert.ok((homeRes.headers['content-type'] ?? '').includes('text/html'));
     assert.ok(homeRes.body.includes('https://trpsikiyatri.com/'));
+    assert.ok(
+      typeof homeRes.headers['content-security-policy'] === 'string' &&
+        homeRes.headers['content-security-policy'].includes("default-src 'self'"),
+      'Production must emit enforced Content-Security-Policy'
+    );
+    assert.equal(homeRes.headers['content-security-policy-report-only'], undefined);
+    assert.equal(
+      homeRes.headers['strict-transport-security'],
+      undefined,
+      'Plain HTTP response must not emit HSTS'
+    );
+
+    const httpsHomeRes = await httpRequest({
+      port,
+      path: '/',
+      headers: { Host: 'trpsikiyatri.com', 'X-Forwarded-Proto': 'https' }
+    });
+    assert.equal(httpsHomeRes.statusCode, 200);
+    assert.equal(httpsHomeRes.headers['strict-transport-security'], 'max-age=31536000');
+
+    const httpRedirectRes = await httpRequest({
+      port,
+      path: '/klinik',
+      headers: { Host: 'psikiyatri.io', 'X-Forwarded-Proto': 'http' }
+    });
+    assert.equal(httpRedirectRes.statusCode, 301);
+    assert.equal(httpRedirectRes.headers.location, 'https://psikiyatri.io/klinik');
+
+    const legacyRedirectRes = await httpRequest({ port, path: '/bireysel/hastalik/depression' });
+    assert.equal(legacyRedirectRes.statusCode, 301);
+    assert.equal(legacyRedirectRes.headers.location, '/bireysel/hastalik/depresyon');
 
     const secondaryRes = await httpRequest({
       port,
       path: '/',
-      headers: { Host: 'psikiyatri.io' }
+      headers: { Host: 'psikiyatri.io', 'X-Forwarded-Proto': 'https' }
     });
     assert.equal(secondaryRes.statusCode, 200);
     assert.ok(!secondaryRes.body.includes('noindex'));
+
+    const googlebotRes = await httpRequest({
+      port,
+      path: '/bireysel',
+      headers: { 'User-Agent': 'Googlebot/2.1 (+http://www.google.com/bot.html)' }
+    });
+    assert.equal(googlebotRes.statusCode, 200);
 
     const badMcpRes = await httpRequest({
       port,
@@ -258,7 +307,30 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
     assert.ok((badMcpRes.headers['content-type'] ?? '').includes('application/json'));
     const parsedMcpErr = JSON.parse(badMcpRes.body);
     assert.equal(parsedMcpErr.error?.code, -32700);
-    assert.equal(stderr.trim(), '', `Expected empty stderr on malformed /mcp JSON, got: ${stderr}`);
+
+    const badHostMcpRes = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Host: 'evil-rebinding.example'
+      },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'ping' })
+    });
+    assert.equal(badHostMcpRes.statusCode, 403);
+
+    const badProtoMcpRes = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'MCP-Protocol-Version': '1999-01-01'
+      },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 10, method: 'ping' })
+    });
+    assert.equal(badProtoMcpRes.statusCode, 400);
 
     const robotsRes = await httpRequest({ port, path: '/robots.txt' });
     assert.equal(robotsRes.statusCode, 200);
@@ -272,10 +344,18 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
 
     const healthRes = await httpRequest({ port, path: '/health' });
     assert.equal(healthRes.statusCode, 200);
-    const healthJson = JSON.parse(healthRes.body) as { status: string; routesLoaded: number; templateReady: boolean };
+    const healthJson = JSON.parse(healthRes.body) as {
+      status: string;
+      routesLoaded: number;
+      templateReady: boolean;
+      artifactsReady: boolean;
+      bundleAssetsReady: boolean;
+    };
     assert.equal(healthJson.status, 'ok');
     assert.ok(healthJson.routesLoaded > 1000);
     assert.equal(healthJson.templateReady, true);
+    assert.equal(healthJson.artifactsReady, true);
+    assert.equal(healthJson.bundleAssetsReady, true);
 
     const mcpCardRes = await httpRequest({ port, path: '/.well-known/mcp/server-card.json' });
     assert.equal(mcpCardRes.statusCode, 200);
@@ -300,7 +380,8 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Origin: 'https://trpsikiyatri.com'
+        Origin: 'https://trpsikiyatri.com',
+        'MCP-Protocol-Version': '2025-03-26'
       },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } })
     });
@@ -318,6 +399,49 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
       body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })
     });
     assert.equal(notifMcpRes.statusCode, 202);
+
+    const resolveValidMcp = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 11,
+        method: 'tools/call',
+        params: {
+          name: 'resolve_psychiatry_route',
+          arguments: { portal: 'patient', targetId: 'belirtiler/what-is-mania', lang: 'tr' }
+        }
+      })
+    });
+    assert.equal(resolveValidMcp.statusCode, 200);
+    const resolvedObj = JSON.parse(JSON.parse(resolveValidMcp.body).result.content[0].text) as {
+      path: string;
+      valid: boolean;
+      indexable: boolean;
+    };
+    assert.equal(resolvedObj.path, '/bireysel/belirtiler/mani-nedir');
+    assert.equal(resolvedObj.valid, true);
+    assert.equal(resolvedObj.indexable, true);
+
+    const resolveInvalidMcp = await httpRequest({
+      port,
+      path: '/mcp',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 12,
+        method: 'tools/call',
+        params: {
+          name: 'resolve_psychiatry_route',
+          arguments: { portal: 'patient', targetId: 'nonexistent-route-xyz', lang: 'en' }
+        }
+      })
+    });
+    assert.equal(resolveInvalidMcp.statusCode, 200);
+    assert.equal(JSON.parse(resolveInvalidMcp.body).error?.code, -32602);
 
     const searchMcpRes = await httpRequest({
       port,
@@ -380,6 +504,33 @@ test('node server.ts runs cleanly in Node v22 production mode without NODE_ENV a
     });
     assert.equal(readRes.statusCode, 200);
     assert.ok(JSON.parse(readRes.body).result?.contents?.[0]?.text?.includes('TRPsikiyatri'));
+
+    // Bounded /mcp rate limiting must trigger 429 cleanly while leaving normal GET Googlebot routes 200
+    let hitRateLimit = false;
+    for (let i = 0; i < 65; i++) {
+      const pingRes = await httpRequest({
+        port,
+        path: '/mcp',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 100 + i, method: 'ping' })
+      });
+      if (pingRes.statusCode === 429) {
+        hitRateLimit = true;
+        assert.ok(Boolean(pingRes.headers['retry-after']));
+        break;
+      }
+    }
+    assert.equal(hitRateLimit, true, 'Expected /mcp rate limiter to return HTTP 429 after burst threshold');
+
+    const googlebotAfterLimit = await httpRequest({
+      port,
+      path: '/',
+      headers: { 'User-Agent': 'Googlebot/2.1 (+http://www.google.com/bot.html)' }
+    });
+    assert.equal(googlebotAfterLimit.statusCode, 200);
+
+    assert.equal(stderr.trim(), '', `Expected empty stderr on client 4xx/429 /mcp responses, got: ${stderr}`);
 
     const missingAssetRes = await httpRequest({ port, path: '/assets/nonexistent-bundle-abc123.js' });
     assert.equal(missingAssetRes.statusCode, 404);

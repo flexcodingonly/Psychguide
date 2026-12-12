@@ -292,7 +292,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                 {activeGuideline.sourceReference}
               </span>
               <span className="px-2 py-0.5 text-[11px] text-[#566A77] bg-white border border-[#D5DEE7] font-mono tabular-nums rounded-lg">
-                {activeGuideline.lastUpdated}
+                {isEn ? 'Guideline Update:' : 'Kılavuz Güncellemesi:'} {activeGuideline.lastUpdated}
               </span>
             </div>
 

@@ -355,6 +355,37 @@ export function renderStaticRouteHtml(templateHtml, route, primaryDomain, is404 
       /<script\s+id=["']static-seo-jsonld["']\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/i,
       () => `<script id="static-seo-jsonld" type="application/ld+json">${safeJsonLd}</script>`
     );
+  } else if (!is404 && !route.noIndex && route.path === '/') {
+    html = html.replace(
+      /<script\s+id=["']static-seo-jsonld["']\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i,
+      (fullMatch, rawJson) => {
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (Array.isArray(parsed['@graph'])) {
+            for (const node of parsed['@graph']) {
+              if (!node || typeof node !== 'object') continue;
+              const typeVal = node['@type'];
+              const isWebPageNode =
+                typeVal === 'WebPage' ||
+                typeVal === 'MedicalWebPage' ||
+                typeVal === 'Article' ||
+                (typeof node['@id'] === 'string' && node['@id'].endsWith('#webpage'));
+              if (isWebPageNode) {
+                if (route.dateModified) {
+                  node.dateModified = route.dateModified;
+                } else {
+                  delete node.dateModified;
+                }
+              }
+            }
+          }
+          const safeJsonLd = JSON.stringify(parsed).replace(/</g, '\\u003c');
+          return `<script id="static-seo-jsonld" type="application/ld+json">${safeJsonLd}</script>`;
+        } catch {
+          return fullMatch;
+        }
+      }
+    );
   } else if (is404 || route.noIndex) {
     html = html.replace(
       /<script\s+id=["']static-seo-jsonld["']\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/i,

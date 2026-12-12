@@ -21,17 +21,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Production dependency audit
-        run: npm audit --omit=dev
+      - name: Full dependency security audit
+        run: npm audit --audit-level=high
 
       - name: TypeScript type-check
         run: npm run lint
 
-      - name: Run unit & regression tests
-        run: npm test
-
       - name: Run production SEO + Vite + prerender release build
         run: npm run build
+
+      - name: Run unit, HTTP smoke & MCP regression tests
+        env:
+          REQUIRE_HTTP_SMOKE: '1'
+        run: npm test
 
       - name: Verify cPanel export & SEO validation suite
         run: npm run build:cpanel && npm run seo:validate

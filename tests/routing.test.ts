@@ -276,7 +276,10 @@ test('AI visibility & production security baseline rules are present', () => {
   const htaccess = fs.readFileSync(path.resolve(ROOT, 'public/.htaccess'), 'utf-8');
   assert.ok(htaccess.includes('Header merge Link "</llms.txt>; rel=\\"describedby\\""'));
   assert.ok(htaccess.includes('Header set X-Robots-Tag "noindex, follow"'));
-  assert.ok(htaccess.includes('Content-Security-Policy-Report-Only'));
+  assert.ok(htaccess.includes('Header always set Content-Security-Policy "'));
+  assert.equal(htaccess.includes('Content-Security-Policy-Report-Only'), false);
+  assert.ok(htaccess.includes('Header always set Strict-Transport-Security "max-age=31536000"'));
+  assert.equal(htaccess.includes('preload'), false, 'HSTS must not emit premature preload');
   assert.ok(htaccess.includes('X-Frame-Options "SAMEORIGIN"'));
   assert.ok(htaccess.includes('Cross-Origin-Opener-Policy "same-origin-allow-popups"'));
   assert.ok(htaccess.includes('(?!well-known(?:/|$))'), '.htaccess should block dotfiles except .well-known/');
@@ -569,7 +572,7 @@ test('dual-domain config, set-domain.ts exact env/robots/HTML idempotency, and h
   assert.equal(fs.existsSync(path.resolve(ROOT, 'public/sitemap-trpsikiyatri.xml')), false, 'competing sitemap-trpsikiyatri.xml must not exist');
 });
 
-test('reconcileSeoLastmodManifest preserves unchanged dates, updates modified routes, omits untracked baselines, and rejects future dates', async () => {
+test('reconcileSeoLastmodManifest preserves unchanged dates, updates modified routes, omits untracked recovery baselines, and rejects future dates', async () => {
   const { reconcileSeoLastmodManifest, computeRouteContentHash, isValidPastOrPresentIsoDate } = await import(
     '../scripts/seoLastmodHelper'
   );
@@ -599,21 +602,18 @@ test('reconcileSeoLastmodManifest preserves unchanged dates, updates modified ro
     path: '/future-scrub',
     canonicalUrl: 'https://trpsikiyatri.com/future-scrub'
   };
-  const baselineUndatedRoute = {
+  const brandNewRoute = {
     ...unchangedRoute,
-    path: '/baseline-undated',
-    canonicalUrl: 'https://trpsikiyatri.com/baseline-undated'
+    path: '/new-route',
+    canonicalUrl: 'https://trpsikiyatri.com/new-route'
   };
 
   const result = reconcileSeoLastmodManifest({
-    currentRoutes: [unchangedRoute, modifiedRoute, futureDateRoute, baselineUndatedRoute],
+    currentRoutes: [unchangedRoute, modifiedRoute, futureDateRoute, brandNewRoute],
     existingManifest: {
       '/unchanged': { hash: computeRouteContentHash(unchangedRoute), lastmod: '2026-11-15' },
       '/modified': { hash: 'old-hash', lastmod: '2026-10-01' },
       '/future-scrub': { hash: computeRouteContentHash(futureDateRoute), lastmod: '2099-05-01' }
-    },
-    baselineHashes: {
-      '/baseline-undated': { hash: computeRouteContentHash(baselineUndatedRoute), dateModified: null }
     },
     todayIso: '2026-12-12'
   });
@@ -621,6 +621,15 @@ test('reconcileSeoLastmodManifest preserves unchanged dates, updates modified ro
   assert.equal(result.manifest['/unchanged']?.lastmod, '2026-11-15');
   assert.equal(result.manifest['/modified']?.lastmod, '2026-12-12');
   assert.equal(result.manifest['/future-scrub']?.lastmod, undefined);
-  assert.equal(result.manifest['/baseline-undated']?.lastmod, undefined);
+  assert.equal(result.manifest['/new-route']?.lastmod, '2026-12-12');
   assert.equal(result.stats.scrubbedInvalid, 1);
+
+  const recovered = reconcileSeoLastmodManifest({
+    currentRoutes: [unchangedRoute, modifiedRoute],
+    existingManifest: {},
+    todayIso: '2026-12-12'
+  });
+  assert.equal(recovered.manifest['/unchanged']?.lastmod, undefined);
+  assert.equal(recovered.manifest['/modified']?.lastmod, undefined);
+  assert.equal(recovered.stats.omittedUndated, 2);
 });

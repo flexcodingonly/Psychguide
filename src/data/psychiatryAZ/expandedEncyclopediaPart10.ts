@@ -205,7 +205,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART10: ExpandedAZEntry[] = [
     entryType: 'syndrome',
     clinicalStatus: 'dsm_icd_construct',
     medicalTermTr: 'Geç Başlangıçlı (Yaşlılık) Depresyonu ve Somatik Maskelenme',
-    englishTerm: 'Late-Life Depression (LLD) & Vasküler Hipotez',
+    englishTerm: 'Late-Life Depression (LLD) & Vascular Hypothesis',
     synonymsTr: ['Yaşlılarda üzüntü yerine ağrı unutkanlık depresyon'],
     synonymsEn: ['Geriatric depression without sadness somatic complaints'],
     shortTr: 'İleri yaş depresyonu çoğu zaman "üzgünüm" demek yerine yaygın bedensel ağrılar, iştahsızlık, kilo kaybı, psikomotor yavaşlama ve unutkanlık yakınmalarıyla kendini gösterir. İlk kez 60 yaş sonrası başlayan depresyonda serebrovasküler yük de araştırılır.',

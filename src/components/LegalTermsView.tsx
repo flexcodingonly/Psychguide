@@ -81,13 +81,13 @@ export const LegalTermsView: React.FC<LegalTermsViewProps> = ({
           </div>
           <p className="text-sm text-[#2D3E4A] leading-relaxed">
             {isEn
-              ? 'TRPsikiyatri operates without user accounts, advertising trackers, or backend storage of clinical inputs. Scale scores, bookmarks, and calculator entries execute locally inside your browser session and are never transmitted to external servers.'
-              : 'TRPsikiyatri kullanıcı hesabı, reklam izleyicisi veya sunucu taraflı klinik veri kaydı olmadan çalışır. Ölçek puanlamaları, yer imleri ve hesaplayıcı girdileri yalnızca kendi tarayıcınızda işlenir; dış sunuculara iletilmez.'}
+              ? 'TRPsikiyatri operates without user accounts, advertising trackers, or backend storage of personal health inputs. Clinical rating scales, bookmarks, and QTc/CrCl/CYP450 calculations execute locally inside your browser session and are never transmitted to external servers. Optional read-only reference lookups via the public /mcp endpoint are processed statelessly without storing user profiles, prompt logs, or personal clinical queries.'
+              : 'TRPsikiyatri kullanıcı hesabı, reklam izleyicisi veya kişisel sağlık verisi kaydı olmadan çalışır. Klinik ölçek puanlamaları, yer imleri ve QTc/CrCl/CYP450 hesaplayıcı girdileri yalnızca kendi tarayıcınızda işlenir; dış sunuculara iletilmez. Herkese açık salt okunur /mcp referans sorguları ise kullanıcı profili, sorgu günlüğü veya kişisel klinik veri saklamadan durumsuz (stateless) biçimde yanıtlanır.'}
           </p>
           <p className="text-xs text-[#4E616E] leading-relaxed">
             {isEn
-              ? 'Do not enter identifiable patient names or private medical records into any browser form or feedback template.'
-              : 'KVKK gereği hiçbir form veya geri bildirim alanına kimlik belirleyici hasta bilgisi ya da özel sağlık verisi girmeyiniz.'}
+              ? 'Do not enter identifiable patient names or private medical records into any browser form, search field, or agent query.'
+              : 'KVKK gereği hiçbir form, arama alanı veya geri bildirim şablonuna kimlik belirleyici hasta bilgisi ya da özel sağlık verisi girmeyiniz.'}
           </p>
         </section>
 

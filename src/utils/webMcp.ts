@@ -1,4 +1,4 @@
-import { getRoutePath, PRODUCTION_DOMAIN } from './seoConfig';
+import { getRoutePath, isNoIndexRoute, PRODUCTION_DOMAIN, resolveRouteFromPath } from './seoConfig';
 import { calculateQtcMetrics, type QtcGender } from './qtcCalculator';
 import {
   expandSearchTermsStructured,
@@ -11,6 +11,33 @@ import type { WebMcpModelContext } from '../types/webmcp';
 import type { AppLanguage, NavSection, UserPortalMode } from '../types';
 
 export { isApprovedSearchIndexEntry, type SearchIndexRecord };
+
+const VALID_PORTALS = new Set<UserPortalMode>([
+  'home',
+  'explore',
+  'patient',
+  'professional',
+  'psychodynamic',
+  'child_psychiatry',
+  'resources',
+  'experimental',
+  'research',
+  'about',
+  'journey',
+  'contact',
+  'legal'
+]);
+
+const VALID_SECTIONS = new Set<NavSection>([
+  'tables',
+  'assessment',
+  'scales',
+  'disorders',
+  'treatments',
+  'emergency',
+  'special_areas',
+  'references'
+]);
 
 const registeredByContext = new WeakMap<WebMcpModelContext, Set<string>>();
 
@@ -101,7 +128,7 @@ export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
         properties: {
           query: {
             type: 'string',
-            description: 'Search keyword (e.g., sertraline, depresyon, panic, QTc, anhedoni).'
+            description: 'Search keyword (1-160 characters, e.g., sertraline, depresyon, panic, QTc, anhedoni).'
           },
           lang: {
             type: 'string',
@@ -112,17 +139,23 @@ export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
         required: ['query']
       },
       execute: async (input: Record<string, unknown>) => {
-        const query = String(input.query || '').trim();
-        const lang: AppLanguage = input.lang === 'en' ? 'en' : 'tr';
-        if (!query) {
-          return { error: 'query parameter is required' };
+        if (typeof input.query !== 'string') {
+          return { error: 'query must be a non-empty string' };
         }
+        const query = input.query.trim();
+        if (!query || query.length > 160) {
+          return { error: 'query must be between 1 and 160 characters' };
+        }
+        if (input.lang !== undefined && input.lang !== 'tr' && input.lang !== 'en') {
+          return { error: 'lang must be "tr" or "en"' };
+        }
+        const lang: AppLanguage = input.lang === 'en' ? 'en' : 'tr';
         return queryLocalSearchIndex(query, lang);
       }
     },
     {
       name: 'resolve_psychiatry_route',
-      description: `Resolve a TRPsikiyatri portal section or topic identifier to its canonical Turkish or English URL on ${new URL(PRODUCTION_DOMAIN).hostname}.`,
+      description: `Resolve a TRPsikiyatri portal section or topic identifier to its validated canonical Turkish or English URL on ${new URL(PRODUCTION_DOMAIN).hostname}.`,
       inputSchema: {
         type: 'object' as const,
         properties: {
@@ -172,14 +205,45 @@ export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
         required: ['portal']
       },
       execute: async (input: Record<string, unknown>) => {
-        const portal = String(input.portal || 'home') as UserPortalMode;
-        const section = input.section ? (String(input.section) as NavSection) : undefined;
-        const targetId = input.targetId ? String(input.targetId) : undefined;
+        const portalRaw = typeof input.portal === 'string' ? input.portal.trim() : '';
+        if (!VALID_PORTALS.has(portalRaw as UserPortalMode)) {
+          return { error: 'Invalid portal identifier' };
+        }
+        const portal = portalRaw as UserPortalMode;
+
+        let section: NavSection | undefined;
+        if (input.section !== undefined) {
+          const secRaw = typeof input.section === 'string' ? input.section.trim() : '';
+          if (!VALID_SECTIONS.has(secRaw as NavSection)) {
+            return { error: 'Invalid section identifier' };
+          }
+          section = secRaw as NavSection;
+        }
+
+        let targetId: string | undefined;
+        if (input.targetId !== undefined) {
+          if (typeof input.targetId !== 'string' || input.targetId.trim().length > 120) {
+            return { error: 'targetId must be a string up to 120 characters' };
+          }
+          targetId = input.targetId.trim() || undefined;
+        }
+
+        if (input.lang !== undefined && input.lang !== 'tr' && input.lang !== 'en') {
+          return { error: 'lang must be "tr" or "en"' };
+        }
         const lang: AppLanguage = input.lang === 'en' ? 'en' : 'tr';
+
         const routePath = getRoutePath(portal, section, targetId, lang);
+        const resolvedState = resolveRouteFromPath(routePath);
+        if (resolvedState.isNotFound) {
+          return { error: `Route target could not be verified in the canonical registry: ${routePath}` };
+        }
+        const indexable = !isNoIndexRoute(resolvedState);
         return {
           path: routePath,
-          canonicalUrl: `${PRODUCTION_DOMAIN}${routePath}`,
+          canonicalUrl: `${PRODUCTION_DOMAIN}${routePath === '/' ? '/' : routePath}`,
+          valid: true,
+          indexable,
           markdownAcceptHeader: 'Accept: text/markdown'
         };
       }
@@ -208,8 +272,11 @@ export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
         required: ['qtMs', 'heartRateBpm']
       },
       execute: async (input: Record<string, unknown>) => {
-        const qt = Number(input.qtMs);
-        const hr = Number(input.heartRateBpm);
+        const qt = typeof input.qtMs === 'number' ? input.qtMs : Number(input.qtMs);
+        const hr = typeof input.heartRateBpm === 'number' ? input.heartRateBpm : Number(input.heartRateBpm);
+        if (input.gender !== undefined && input.gender !== 'male' && input.gender !== 'female') {
+          return { error: 'gender must be "male" or "female"' };
+        }
         const gender: QtcGender = input.gender === 'female' ? 'female' : 'male';
         const result = calculateQtcMetrics(
           Number.isFinite(qt) ? qt : null,

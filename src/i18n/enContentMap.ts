@@ -2604,7 +2604,15 @@ export const ENGLISH_SCALE_TITLES: Record<string, string> = {
 export const ENGLISH_SCALE_CODES: Record<string, string> = {
   edsdo: 'EPDS',
   fnbt: 'FTND',
-  asex: 'ASEX'
+  asex: 'ASEX',
+  hado: 'HADS',
+  mmse: 'MMSE',
+  cybocs: 'CY-BOCS',
+  dbgc: 'DDIS',
+  yso_kf3: 'YSQ-S3',
+  bcsl: 'BCSL',
+  pbq_kf: 'PBQ-SF',
+  dusunce_ozellikleri: 'TAF'
 };
 
 export interface EnglishSymptomDetail {
@@ -2780,3 +2788,119 @@ export function getEnglishMedicationSeo(id: string, drugClass: string, brandName
     desc: `${name}${brands}: ${enClass} monograph covering indications, starting/target dosing, half-life (${cleanHalfLife}), CYP metabolism, and monitoring guidelines.`
   };
 }
+
+export const ENGLISH_SPECIAL_AREA_CATEGORIES: Record<string, string> = {
+  'Konsültasyon-Liyezon (CLP)': 'Consultation-Liaison (CLP)',
+  'Bağımlılık Psikiyatrisi': 'Addiction Psychiatry',
+  'Çocuk ve Ergen': 'Child & Adolescent',
+  'Geriatrik Psikiyatri': 'Geriatric Psychiatry',
+  'Gebelik ve Emzirme': 'Perinatal Psychiatry',
+  'Uyku Bozuklukları': 'Sleep Disorders',
+  'Nöropsikiyatri': 'Neuropsychiatry',
+  'Adli Psikiyatri & Hukuk': 'Forensic Psychiatry'
+};
+
+export const ENGLISH_DEFENSE_DESCRIPTIONS: Record<string, string> = {
+  splitting: 'Separating self and object representations or affects into all-good vs. all-bad extremes when ambivalence cannot be tolerated.',
+  'projective-identification': 'Projecting intolerable affect or self-aspects onto another person and unconsciously evoking congruent responses (Melanie Klein).',
+  denial: 'Unconscious refusal to perceive or acknowledge an unbearable, threatening, or painful aspect of external reality.',
+  projection: 'Unconsciously attributing one’s own unacceptable impulses, desires, or flaws to external people or objects.',
+  'acting-out': 'Discharging unbearable internal tension or conflict through sudden impulsive behavior rather than reflective thought or verbalization.',
+  'passive-aggression': 'Indirectly expressing hostility or resentment toward authority or others via procrastination, forgetfulness, or obstruction.',
+  regression: 'Reverting to earlier, more dependent developmental patterns of behavior under acute emotional stress or conflict.',
+  somatization: 'Converting unresolved intrapsychic conflicts and psychological distress into physical somatic symptoms.',
+  repression: 'Unconsciously pushing unacceptable impulses, memories, or affects out of conscious awareness (distinct from conscious suppression).',
+  'reaction-formation': 'Adopting exaggerated attitudes or behaviors directly opposite to an unacceptable unconscious impulse.',
+  'isolation-of-affect': 'Detaching cognitive thoughts or memories from their emotional charge, recounting painful events in an affectless manner.',
+  displacement: 'Redirecting threatening affect (often anger or fear) from its primary target onto a safer, less threatening substitute.',
+  rationalization: 'Constructing plausible, socially acceptable justifications for unacceptable behaviors, feelings, or failures.',
+  sublimation: 'Channeling unacceptable instinctual drives into socially valued, constructive, creative, or scholarly pursuits.',
+  humor: 'Easing emotional tension by highlighting absurd or comic aspects of painful situations without denying reality.',
+  altruism: 'Transforming internal distress into constructive satisfaction through genuine, helpful service to others.',
+  suppression: 'Consciously and deliberately postponing distressing thoughts or feelings to prioritize immediate tasks (mature ego defense).',
+  anticipation: 'Realistically anticipating future stressors and preparing emotionally and practically ahead of time (George Vaillant).',
+  undoing: 'Attempting to symbolically erase or cancel unacceptable thoughts, impulses, or guilt via magical or overly reparative acts.',
+  intellectualization: 'Retreating into abstract, technical, or theoretical analysis to avoid direct contact with painful emotional experience.',
+  idealization: 'Attributing flawless, omnipotent qualities to an external object to defend against inner helplessness or badness anxiety.',
+  devaluation: 'Exaggeratedly diminishing or condemning others or oneself to protect fragile self-esteem from shame or envy.',
+  omnipotence: 'Maintaining an unrealistic internal stance of total control or superiority to ward off deep helplessness anxiety.',
+  'dissociation-defense': 'Temporarily disrupting integration of consciousness, memory, identity, or perception during overwhelming trauma or fear.'
+};
+
+export const ENGLISH_INTERACTION_SUMMARIES: Array<{
+  title: string;
+  sub: string;
+}> = [
+  {
+    title: 'SSRI / SNRI (Fluoxetine, Sertraline, Paroxetine, Escitalopram, Citalopram, Venlafaxine, Duloxetine) + Irreversible MAOIs (Phenelzine, Tranylcypromine)',
+    sub: 'CONTRAINDICATED · Fatal Serotonin Toxicity Risk · FDA/EMA Labeling · NHS SPS · Maudsley Guidelines'
+  },
+  {
+    title: 'SSRI / SNRI + Reversible MAO-A Inhibitor (Moclobemide) / Linezolid / IV Methylene Blue',
+    sub: 'CONTRAINDICATED · Severe Serotonin Toxicity Risk · NHS SPS · FDA Drug Safety Communication'
+  },
+  {
+    title: 'Lithium + NSAIDs (Ibuprofen, Naproxen, Diclofenac, Meloxicam, Celecoxib)',
+    sub: 'MAJOR · Reduced Lithium Clearance & Toxicity Risk · FDA Lithium PI · Maudsley · BNF'
+  },
+  {
+    title: 'Lithium + ACE Inhibitors & ARBs (Ramipril, Enalapril, Perindopril, Candesartan, Losartan)',
+    sub: 'MAJOR · Delayed Elevation of Serum Lithium (1–4 Weeks) · DailyMed Lithium PI · BNF'
+  },
+  {
+    title: 'Lithium + Thiazide & Thiazide-Like Diuretics (Hydrochlorothiazide, Indapamide, Chlorthalidone)',
+    sub: 'MAJOR · Marked Lithium Retention & High Toxicity Risk · FDA Lithium PI · Maudsley Guidelines'
+  },
+  {
+    title: 'Clozapine + Fluvoxamine',
+    sub: 'CONTRAINDICATED · Potent CYP1A2 Inhibition & Marked Clozapine Elevation · DailyMed · AGNP Consensus'
+  },
+  {
+    title: 'Clozapine + Carbamazepine',
+    sub: 'CONTRAINDICATED · Additive Bone Marrow Suppression (Agranulocytosis) + CYP Induction · DailyMed · Maudsley'
+  },
+  {
+    title: 'Valproate (Sodium Valproate / Divalproex) + Lamotrigine',
+    sub: 'MAJOR · UGT1A4 Inhibition & Serious Cutaneous Reaction (SJS/TEN) Risk · FDA/EMA Lamotrigine PI'
+  },
+  {
+    title: 'Paroxetine / Fluoxetine + Tamoxifen',
+    sub: 'MAJOR · CYP2D6 Inhibition & Reduced Endoxifen Exposure · CPIC CYP2D6/Tamoxifen Guideline · FDA PI'
+  },
+  {
+    title: 'Carbamazepine + Combined Oral Contraceptives',
+    sub: 'MAJOR · Contraceptive Failure Risk via Potent CYP3A4 Induction · WHO MEC · Carbamazepine SmPC'
+  },
+  {
+    title: 'Benzodiazepines (Diazepam, Alprazolam, Lorazepam, Clonazepam) + Opioids / OUD Medications',
+    sub: 'MAJOR · Respiratory Depression & Overdose Risk · FDA Boxed Warning (2016) & 2017 OUD Guidance'
+  },
+  {
+    title: 'Citalopram / Escitalopram / Haloperidol / Quetiapine + Other QTc-Prolonging Agents',
+    sub: 'MAJOR · Additive QTc Prolongation & Torsades de Pointes Risk · CredibleMeds · AHA/ACC Statement'
+  },
+  {
+    title: 'SSRI / SNRI Antidepressants + NSAIDs / Aspirin / Anticoagulants',
+    sub: 'MODERATE · Increased Upper GI & Systemic Bleeding Risk · Cochrane Reviews · Maudsley Guidelines'
+  },
+  {
+    title: 'Clozapine + Ciprofloxacin',
+    sub: 'CONTRAINDICATED · Clozapine Toxicity via Potent CYP1A2 Inhibition · DailyMed Clozapine PI · Maudsley'
+  },
+  {
+    title: 'SSRI / SNRI + Tramadol',
+    sub: 'MAJOR · Serotonin Toxicity & Seizure Threshold Reduction (+ CYP2D6) · FDA Tramadol PI · CPIC'
+  },
+  {
+    title: 'Haloperidol / Antipsychotics + Metoclopramide',
+    sub: 'MAJOR · Additive D2 Blockade — Severe EPS & Tardive Dyskinesia Risk · FDA Boxed Warning · BNF'
+  },
+  {
+    title: 'Carbamazepine + Valproate (Sodium Valproate)',
+    sub: 'MAJOR · Carbamazepine-10,11-Epoxide Accumulation & Lowered Valproate Levels · ILAE · DailyMed'
+  },
+  {
+    title: 'Fluoxetine / Paroxetine / Bupropion + Risperidone / Aripiprazole',
+    sub: 'MAJOR · Potent CYP2D6 Inhibition Raising Antipsychotic Exposure · DailyMed Aripiprazole & Risperidone PI'
+  }
+];

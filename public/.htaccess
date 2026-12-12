@@ -2,6 +2,10 @@ DirectoryIndex index.html
 DirectorySlash Off
 ErrorDocument 404 /404.html
 
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase X-Forwarded-Proto "^https$" IS_HTTPS=1
+</IfModule>
+
 # Security, AI Discovery & Referrer Headers
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
@@ -9,7 +13,9 @@ ErrorDocument 404 /404.html
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000" env=IS_HTTPS
 
   # RFC 8288 AI content discovery header on 2xx/3xx responses (non-duplicating)
   Header merge Link "</llms.txt>; rel=\"describedby\""
@@ -79,10 +85,11 @@ ErrorDocument 404 /404.html
   # Legacy sitemap consolidation onto canonical sitemap.xml
   RewriteRule ^sitemap-trpsikiyatri\.xml$ /sitemap.xml [R=301,L,NC]
 
-  # Enforce HTTPS in production (optional; safe behind reverse proxies)
-  # RewriteCond %{HTTPS} !=on
-  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+  # Same-domain HTTPS enforcement on live hosts (safe behind TLS-terminating reverse proxies)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?(trpsikiyatri\.com|psikiyatri\.io)(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   # Legacy Path Permanent Redirects (301) to Canonical Slugs
   RewriteRule ^hakkimizda/?$ /hakkinda [R=301,L]

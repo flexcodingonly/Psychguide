@@ -21,12 +21,12 @@
     "conversationalQueryGroups": 18,
     "entityKeywordEntries": 2512,
     "internalSearchSynonymKeys": 43,
-    "totalCandidatesGenerated": 41026,
-    "uniqueMappedQueries": 29535,
-    "duplicatesRemoved": 7996,
+    "totalCandidatesGenerated": 41031,
+    "uniqueMappedQueries": 29548,
+    "duplicatesRemoved": 7851,
     "coverageByLanguage": {
-      "tr": 14482,
-      "enUsAndCanonical": 15053,
+      "tr": 14496,
+      "enUsAndCanonical": 15052,
       "enGbVariants": 589
     },
     "coverageByCategory": [
@@ -40,7 +40,7 @@
         "category": "MEDICATION_MONOGRAPH",
         "entitiesTr": 159,
         "entitiesEn": 159,
-        "uniqueQueries": 6376
+        "uniqueQueries": 6392
       },
       {
         "category": "PSYCHIATRY_AZ",
@@ -3258,7 +3258,7 @@
       "category": "PSYCHIATRY_AZ",
       "gapType": "unreviewed_az_draft",
       "status": "excluded_noindex",
-      "note": "Expanded A–Z entry \"Geç Başlangıçlı (Yaşlılık) Depresyonu ve Somatik Maskelenme / Late-Life Depression (LLD) & Vasküler Hipotez\" has standalone URL /bireysel/belirtiler/yaslilarda-depresyon-atipik-gorunum & /en/everyone/symptoms/late-life-depression-atypical-presentation held as noindex, follow pending full physician review."
+      "note": "Expanded A–Z entry \"Geç Başlangıçlı (Yaşlılık) Depresyonu ve Somatik Maskelenme / Late-Life Depression (LLD) & Vascular Hypothesis\" has standalone URL /bireysel/belirtiler/yaslilarda-depresyon-atipik-gorunum & /en/everyone/symptoms/late-life-depression-atypical-presentation held as noindex, follow pending full physician review."
     },
     {
       "id": "yaslilarda-polifarmasi-ve-deprescribing",
@@ -16461,6 +16461,7 @@
         "Bupropion bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Other Antidepressant",
         "Major Depresif Bozukluk",
         "Mevsimsel Duygudurum Bozukluğu (FDA XL)",
         "Sigara Bırakma Tedavisi"
@@ -16488,7 +16489,7 @@
       "primaryKeyword": "Bupropion pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Bupropion",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Wellbutrin XL",
         "Zyban",
         "Bupropion indications",
@@ -16517,7 +16518,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -16563,6 +16564,7 @@
       ],
       "synonyms": [
         "Mirtazapine",
+        "Other Antidepressant",
         "Major Depresif Bozukluk"
       ],
       "regionalVariants": [],
@@ -16586,7 +16588,7 @@
       "primaryKeyword": "Mirtazapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Mirtazapine",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Remeron",
         "Zestat",
         "Redepra",
@@ -16618,7 +16620,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -16664,6 +16666,7 @@
       ],
       "synonyms": [
         "Olanzapine",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni",
         "Bipolar I Akut Manik veya Karma Dönem",
         "Bipolar I İdame Tedavisi",
@@ -16692,7 +16695,7 @@
       "primaryKeyword": "Olanzapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Olanzapine",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Zyprexa",
         "Rexapin",
         "Ozaprin",
@@ -16725,7 +16728,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia",
         "Bipolar I Acute Manic or Mixed Episodes",
         "Bipolar I Maintenance"
@@ -16768,6 +16771,7 @@
       ],
       "synonyms": [
         "Quetiapine",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni",
         "Bipolar I Akut Mani",
         "Bipolar Depresyon",
@@ -16796,7 +16800,7 @@
       "primaryKeyword": "Quetiapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Quetiapine",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Seroquel",
         "Cedrina",
         "Gyrex",
@@ -16825,7 +16829,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -16869,6 +16873,7 @@
       ],
       "synonyms": [
         "Risperidone",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni",
         "Bipolar I Akut Manik veya Karma Dönem",
         "Otizm Spektrum Bozukluğunda İrritabilite (≥5 yaş)",
@@ -16897,7 +16902,7 @@
       "primaryKeyword": "Risperidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Risperidone",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Risperdal",
         "Rizap",
         "Ricus",
@@ -16927,7 +16932,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -16971,6 +16976,7 @@
       ],
       "synonyms": [
         "Aripiprazole",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni",
         "Bipolar I Akut Mani ve İdame",
         "Major Depresif Bozukluk Güçlendirme (FDA)",
@@ -16999,7 +17005,7 @@
       "primaryKeyword": "Aripiprazole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Aripiprazole",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Abilify",
         "Aripa",
         "Abizol",
@@ -17029,7 +17035,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -17073,6 +17079,7 @@
       ],
       "synonyms": [
         "Clozapine",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Tedaviye Dirençli Şizofreni (≥2 yeterli antipsikotiğe yanıtsızlık)",
         "Şizofreni veya Şizoafektif Bozuklukta Tekrarlayan İntihar Davranışı Riskinin Azaltılması (FDA)"
       ],
@@ -17098,7 +17105,7 @@
       "primaryKeyword": "Clozapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Clozapine",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Leponex",
         "Clonex",
         "Clozapine indications",
@@ -17129,7 +17136,7 @@
         "reduction of recurrent suicidal behaviour in schizophrenia or schizoaffective disorder (fda-approved)"
       ],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Treatment-Resistant Schizophrenia (failure of >=2 adequate antipsychotic trials)",
         "Reduction of Recurrent Suicidal Behavior in Schizophrenia or Schizoaffective Disorder (FDA-approved)"
       ]
@@ -17167,6 +17174,7 @@
       ],
       "synonyms": [
         "Lithium Carbonate",
+        "Mood Stabilizer",
         "Bipolar Bozukluk Akut Mani",
         "Bipolar Bozukluk İdame Tedavisi",
         "Tedaviye Dirençli MDB Güçlendirme / Bipolar Depresyon (kılavuz bazlı)"
@@ -17194,7 +17202,7 @@
       "primaryKeyword": "Lithium Carbonate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lithium Carbonate",
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Lithuril",
         "Lithium Carbonate indications",
         "Lithium Carbonate adverse effects side effects",
@@ -17217,9 +17225,11 @@
         "Bipolar Disorder Maintenance Prophylaxis",
         "Adjunctive Treatment-Resistant Depression (guideline-supported)"
       ],
-      "regionalVariants": [],
+      "regionalVariants": [
+        "mood stabiliser"
+      ],
       "relatedEntities": [
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Bipolar Disorder Acute Mania",
         "Bipolar Disorder Maintenance Prophylaxis",
         "Adjunctive Treatment-Resistant Depression (guideline-supported)"
@@ -17263,6 +17273,7 @@
       ],
       "synonyms": [
         "Sodium Valproate / Divalproex",
+        "Mood Stabilizer",
         "Bipolar Bozukluk Akut Manik veya Karma Dönem",
         "Bipolar İdame (alternatif/uygun popülasyonda)",
         "Epilepsi",
@@ -17291,7 +17302,7 @@
       "primaryKeyword": "Sodium Valproate / Divalproex pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Sodium Valproate / Divalproex",
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Depakin",
         "Convulex",
         "Sodium Valproate / Divalproex indications",
@@ -17319,9 +17330,11 @@
         "Epilepsy",
         "Migraine Prophylaxis"
       ],
-      "regionalVariants": [],
+      "regionalVariants": [
+        "mood stabiliser"
+      ],
       "relatedEntities": [
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Bipolar Disorder Acute Manic or Mixed Episodes",
         "Bipolar Maintenance (alternative where non-teratogenic options fail)",
         "Epilepsy"
@@ -17361,6 +17374,7 @@
       ],
       "synonyms": [
         "Lamotrigine",
+        "Mood Stabilizer",
         "Bipolar I Bozuklukta Duygudurum Ataklarının (özellikle depresif atakların) Önlenmesi / İdame",
         "Epilepsi"
       ],
@@ -17386,7 +17400,7 @@
       "primaryKeyword": "Lamotrigine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lamotrigine",
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Lamictal",
         "Lameptil",
         "Hepitec",
@@ -17409,9 +17423,11 @@
         "Maintenance / Relapse Prevention of Bipolar I Disorder (particularly depressive episodes)",
         "Epilepsy"
       ],
-      "regionalVariants": [],
+      "regionalVariants": [
+        "mood stabiliser"
+      ],
       "relatedEntities": [
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Maintenance / Relapse Prevention of Bipolar I Disorder (particularly depressive episodes)",
         "Epilepsy"
       ]
@@ -17449,6 +17465,7 @@
         "Haloperidol emzirme ve LactMed"
       ],
       "synonyms": [
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni ve Akut Psikoz",
         "Akut Ajitasyon / Deliryum (seçilmiş güvenlik riskinde kısa süreli)",
         "Tourette Bozukluğu",
@@ -17477,7 +17494,7 @@
       "primaryKeyword": "Haloperidol pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Haloperidol",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Norodol",
         "Haldol",
         "Haloperidol indications",
@@ -17502,7 +17519,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -17543,6 +17560,7 @@
         "Diazepam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Akut Anksiyete (kısa süreli)",
         "Alkol Yoksunluk Sendromu / Deliryum Tremens",
         "Status Epileptikus",
@@ -17571,7 +17589,7 @@
       "primaryKeyword": "Diazepam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Diazepam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Diazem",
         "Nervium",
         "Valium",
@@ -17600,7 +17618,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -17643,6 +17661,7 @@
       ],
       "synonyms": [
         "Methylphenidate",
+        "ADHD Medication",
         "Dikkat Eksikliği ve Hiperaktivite Bozukluğu (Çocuk ≥6 yaş, Ergen, Erişkin)",
         "Narkolepsi"
       ],
@@ -17668,7 +17687,7 @@
       "primaryKeyword": "Methylphenidate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Methylphenidate",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Concerta",
         "Ritalin",
         "Medikinet",
@@ -17698,7 +17717,7 @@
         "attention-deficit/hyperactivity disorder (adhd — paediatric and adult)"
       ],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Attention-Deficit/Hyperactivity Disorder (ADHD — pediatric and adult)",
         "Narcolepsy / Binge-Eating Disorder (agent-specific)"
       ]
@@ -18216,6 +18235,7 @@
       ],
       "synonyms": [
         "Vortioxetine",
+        "Other Antidepressant",
         "Major Depresif Bozukluk"
       ],
       "regionalVariants": [],
@@ -18239,7 +18259,7 @@
       "primaryKeyword": "Vortioxetine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Vortioxetine",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Brintellix",
         "Fonkea",
         "Vortioxetine indications",
@@ -18266,7 +18286,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -18305,6 +18325,7 @@
       ],
       "synonyms": [
         "Trazodone",
+        "Other Antidepressant",
         "Major Depresif Bozukluk (antidepresan dozları: 150-300+ mg/gün)"
       ],
       "regionalVariants": [],
@@ -18328,7 +18349,7 @@
       "primaryKeyword": "Trazodone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Trazodone",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Desyrel",
         "Trazodone indications",
         "Trazodone adverse effects side effects",
@@ -18353,7 +18374,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -18395,6 +18416,7 @@
       ],
       "synonyms": [
         "Agomelatine",
+        "Other Antidepressant",
         "Major Depresif Bozukluk (EMA/TR onaylı; FDA onayı YOKTUR)"
       ],
       "regionalVariants": [],
@@ -18418,7 +18440,7 @@
       "primaryKeyword": "Agomelatine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Agomelatine",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Valdoxan",
         "Agomelatine indications",
         "Agomelatine adverse effects side effects",
@@ -18446,7 +18468,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -18575,6 +18597,7 @@
       ],
       "synonyms": [
         "Tianeptine",
+        "Other Antidepressant",
         "Major Depresif Bozukluk (EMA/TR ulusal ruhsatları; FDA onayı YOKTUR)"
       ],
       "regionalVariants": [],
@@ -18598,7 +18621,7 @@
       "primaryKeyword": "Tianeptine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Tianeptine",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Stablon",
         "Tianeptine indications",
         "Tianeptine adverse effects side effects",
@@ -18623,7 +18646,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -18662,6 +18685,7 @@
       ],
       "synonyms": [
         "Reboxetine",
+        "Other Antidepressant",
         "Major Depresif Bozukluk (EMA/TR ulusal ruhsatları; FDA onayı YOKTUR)"
       ],
       "regionalVariants": [],
@@ -18685,7 +18709,7 @@
       "primaryKeyword": "Reboxetine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Reboxetine",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Edronax",
         "Reboxetine indications",
         "Reboxetine adverse effects side effects",
@@ -18710,7 +18734,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -18753,6 +18777,7 @@
       ],
       "synonyms": [
         "Amitriptyline",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depresif Bozukluk",
         "Nöropatik Ağrı",
         "Migren Profilaksisi (düşük doz)",
@@ -18781,7 +18806,7 @@
       "primaryKeyword": "Amitriptyline pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Amitriptyline",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Laroxyl",
         "Amitriptyline indications",
         "Amitriptyline adverse effects side effects",
@@ -18810,7 +18835,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -18854,6 +18879,7 @@
       ],
       "synonyms": [
         "Clomipramine",
+        "Tricyclic Antidepressant (TCA)",
         "Obsesif Kompulsif Bozukluk (OKB)",
         "Major Depresif Bozukluk / Panik Bozukluk (EMA/TR)"
       ],
@@ -18879,7 +18905,7 @@
       "primaryKeyword": "Clomipramine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Clomipramine",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Anafranil",
         "Clomipramine indications",
         "Clomipramine adverse effects side effects",
@@ -18909,7 +18935,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -18951,6 +18977,7 @@
       ],
       "synonyms": [
         "Imipramine",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depresif Bozukluk",
         "Çocukluk Çağı Enürezis Nokturna (≥6 yaş)",
         "Panik Bozukluk (EMA/TR veya kılavuz destekli)"
@@ -18978,7 +19005,7 @@
       "primaryKeyword": "Imipramine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Imipramine",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Tofranil",
         "Imipramine indications",
         "Imipramine adverse effects side effects",
@@ -19006,7 +19033,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -19047,6 +19074,7 @@
         "Opipramol emzirme ve LactMed"
       ],
       "synonyms": [
+        "Tricyclic Antidepressant (TCA)",
         "Yaygın Anksiyete Bozukluğu ve Somatoform Bozukluklar (ulusal TR/Almanya KÜB onayları; FDA onayı YOKTUR)"
       ],
       "regionalVariants": [],
@@ -19070,7 +19098,7 @@
       "primaryKeyword": "Opipramol pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Opipramol",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Insidon",
         "Deprenil",
         "Opipramol indications",
@@ -19097,7 +19125,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -19138,6 +19166,7 @@
       ],
       "synonyms": [
         "Paliperidone",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni",
         "Şizoafektif Bozukluk (FDA; bazı EMA/TR formları)"
       ],
@@ -19163,7 +19192,7 @@
       "primaryKeyword": "Paliperidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Paliperidone",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Invega",
         "Xeplion",
         "Trevicta",
@@ -19190,7 +19219,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -19228,6 +19257,7 @@
       ],
       "synonyms": [
         "Amisulpride",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Akut ve Kronik Şizofreni (pozitif ve negatif semptomlar - EMA/TR; FDA onayı şizofrenide YOKTUR)"
       ],
       "regionalVariants": [],
@@ -19251,7 +19281,7 @@
       "primaryKeyword": "Amisulpride pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Amisulpride",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Solian",
         "Amisulpride indications",
         "Amisulpride adverse effects side effects",
@@ -19275,7 +19305,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -19317,6 +19347,7 @@
       ],
       "synonyms": [
         "Sulpiride",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Akut ve Kronik Şizofreni (EMA/TR ulusal ruhsatları; FDA onayı YOKTUR)"
       ],
       "regionalVariants": [],
@@ -19340,7 +19371,7 @@
       "primaryKeyword": "Sulpiride pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Sulpiride",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Dogmatil",
         "Sulpir",
         "Merese",
@@ -19368,7 +19399,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -19409,6 +19440,7 @@
       ],
       "synonyms": [
         "Ziprasidone",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni",
         "Bipolar I Akut Manik veya Karma Dönem (ve lityum/valproata ek idame - FDA)",
         "Akut Ajitasyon (IM form)"
@@ -19436,7 +19468,7 @@
       "primaryKeyword": "Ziprasidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Ziprasidone",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Zeldox",
         "Ziprasidone indications",
         "Ziprasidone adverse effects side effects",
@@ -19463,7 +19495,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia",
         "Bipolar I Acute Manic or Mixed Episodes (+ adjunct maintenance to lithium/valproate — FDA)",
         "Acute Agitation (IM)"
@@ -19504,6 +19536,7 @@
       ],
       "synonyms": [
         "Sertindole",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni (yalnızca başka bir antipsikotiği tolere edemeyen hastalarda 2. basamak - EMA/TR; FDA onayı YOKTUR)"
       ],
       "regionalVariants": [],
@@ -19527,7 +19560,7 @@
       "primaryKeyword": "Sertindole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Sertindole",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Serdolect",
         "Sertindole indications",
         "Sertindole adverse effects side effects",
@@ -19554,7 +19587,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -19594,6 +19627,7 @@
       ],
       "synonyms": [
         "Lurasidone",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni (FDA/EMA)",
         "Bipolar I Depresyon (monoterapi veya lityum/valproata ek - FDA onaylı; EMA/TR ruhsat kapsamı doğrulanmalıdır)"
       ],
@@ -19619,7 +19653,7 @@
       "primaryKeyword": "Lurasidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lurasidone",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Latuda",
         "Lurasidone indications",
         "Lurasidone adverse effects side effects",
@@ -19645,7 +19679,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -19684,6 +19718,7 @@
       ],
       "synonyms": [
         "Cariprazine",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni (negatif semptomlar dahil - EMA/TR/FDA)",
         "Bipolar I Mani/Karma ve Bipolar I Depresyon (FDA)",
         "MDB Güçlendirme (FDA)"
@@ -19711,7 +19746,7 @@
       "primaryKeyword": "Cariprazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Cariprazine",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Reagila",
         "Cariprazine indications",
         "Cariprazine adverse effects side effects",
@@ -19736,7 +19771,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -19777,6 +19812,7 @@
       ],
       "synonyms": [
         "Brexpiprazole",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Şizofreni (FDA/EMA)",
         "Major Depresif Bozukluk Güçlendirme (FDA)",
         "Alzheimer Demansına Bağlı Ajitasyon (FDA - özel onaylı)"
@@ -19804,7 +19840,7 @@
       "primaryKeyword": "Brexpiprazole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Brexpiprazole",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Rexulti",
         "Brexpiprazole indications",
         "Brexpiprazole adverse effects side effects",
@@ -19831,7 +19867,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -19873,6 +19909,7 @@
       ],
       "synonyms": [
         "Chlorpromazine",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni / Akut Psikoz",
         "Akut Mani",
         "Dirençli Hıçkırık",
@@ -19901,7 +19938,7 @@
       "primaryKeyword": "Chlorpromazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Chlorpromazine",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Largactil",
         "Chlorpromazine indications",
         "Chlorpromazine adverse effects side effects",
@@ -19929,7 +19966,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -19968,6 +20005,7 @@
       ],
       "synonyms": [
         "Zuclopenthixol",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni (akut ve idame)",
         "Bipolar Mani / Psikotik Ajitasyon (EMA/TR onaylı; FDA onayı YOKTUR)"
       ],
@@ -19993,7 +20031,7 @@
       "primaryKeyword": "Zuclopenthixol pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Zuclopenthixol",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Clopixol",
         "Zuclopenthixol indications",
         "Zuclopenthixol adverse effects side effects",
@@ -20018,7 +20056,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -20058,6 +20096,7 @@
       ],
       "synonyms": [
         "Flupenthixol",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni ve Diğer Psikozlar (EMA/TR)",
         "Hafif-Orta Depresyon (bazı ülkelerde düşük doz ≤3 mg/gün ruhsatlıdır; FDA onayı YOKTUR)"
       ],
@@ -20083,7 +20122,7 @@
       "primaryKeyword": "Flupenthixol pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Flupenthixol",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Fluanxol",
         "Flupenthixol indications",
         "Flupenthixol adverse effects side effects",
@@ -20109,7 +20148,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -20146,6 +20185,7 @@
       ],
       "synonyms": [
         "Trifluoperazine",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni / Psikotik Bozukluklar",
         "Şiddetli Non-psikotik Anksiyete (yalnızca kısa süreli seçilmiş durumlarda)"
       ],
@@ -20171,7 +20211,7 @@
       "primaryKeyword": "Trifluoperazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Trifluoperazine",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Stilizan",
         "Trifluoperazine indications",
         "Trifluoperazine adverse effects side effects",
@@ -20194,7 +20234,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -20234,6 +20274,7 @@
       ],
       "synonyms": [
         "Pimozide",
+        "Typical Antipsychotic (1st Gen)",
         "Tourette Bozukluğunda Şiddetli Tikler (diğer tedavilere yanıtsız - FDA)",
         "Dirençli Monosemptomatik Hipokondriyak/Parazitoz Psikozu & Şizofreni (EMA/TR ulusal ruhsatları)"
       ],
@@ -20259,7 +20300,7 @@
       "primaryKeyword": "Pimozide pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Pimozide",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Norofren",
         "Pimozide indications",
         "Pimozide adverse effects side effects",
@@ -20285,7 +20326,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -20324,6 +20365,7 @@
         "Alprazolam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Panik Bozukluk (akut/kısa süreli kontrol)",
         "Yaygın Anksiyete Bozukluğu (kısa süreli)"
       ],
@@ -20349,7 +20391,7 @@
       "primaryKeyword": "Alprazolam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Alprazolam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Xanax",
         "Alprazolam indications",
         "Alprazolam adverse effects side effects",
@@ -20375,7 +20417,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -20414,6 +20456,7 @@
         "Lorazepam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Akut Anksiyete ve Ajitasyon",
         "Katatoni (1. basamak test & tedavi)",
         "Alkol Yoksunluğu (özellikle hepatik yetmezlikte)",
@@ -20442,7 +20485,7 @@
       "primaryKeyword": "Lorazepam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lorazepam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Ativan",
         "Lorazepam indications",
         "Lorazepam adverse effects side effects",
@@ -20468,7 +20511,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -20507,6 +20550,7 @@
       ],
       "synonyms": [
         "Clonazepam",
+        "Benzodiazepine",
         "Panik Bozukluk",
         "Nöbet Bozuklukları",
         "REM Uyku Davranış Bozukluğu (RBD — off-label)",
@@ -20535,7 +20579,7 @@
       "primaryKeyword": "Clonazepam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Clonazepam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Rivotril",
         "Clonazepam indications",
         "Clonazepam adverse effects side effects",
@@ -20562,7 +20606,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -20601,6 +20645,7 @@
       ],
       "synonyms": [
         "Oxazepam",
+        "Benzodiazepine",
         "Alkol Yoksunluğu Sendromu (karaciğer hastalığında tercih)",
         "Anksiyete Bozuklukları (kısa süreli)"
       ],
@@ -20626,7 +20671,7 @@
       "primaryKeyword": "Oxazepam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Oxazepam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Serax",
         "Oxazepam indications",
         "Oxazepam adverse effects side effects",
@@ -20653,7 +20698,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -20694,6 +20739,7 @@
         "Midazolam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Prosedürel sedasyon ve EKT öncesi/acil hastane içi akut şiddetli ajitasyon (IM/IV — monitörizasyonla)",
         "Status Epileptikus"
       ],
@@ -20719,7 +20765,7 @@
       "primaryKeyword": "Midazolam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Midazolam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Dormicum",
         "Demizolam",
         "Miloz",
@@ -20748,7 +20794,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -20787,6 +20833,7 @@
       ],
       "synonyms": [
         "Clorazepate",
+        "Benzodiazepine",
         "Anksiyete Bozukluklarının kısa süreli giderilmesi",
         "Akut Alkol Yoksunluğu (ülke/etiket onayına göre)",
         "Parsiyel nöbetlerde yardımcı"
@@ -20814,7 +20861,7 @@
       "primaryKeyword": "Clorazepate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Clorazepate",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Tranxilene",
         "Clorazepate indications",
         "Clorazepate adverse effects side effects",
@@ -20841,7 +20888,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -20878,6 +20925,7 @@
       ],
       "synonyms": [
         "Buspirone",
+        "Anxiolytic / Non-BZD Sedative",
         "Yaygın Anksiyete Bozukluğu (YAB)",
         "SSRI dirençli depresyonda güçlendirme (STAR*D — off-label)",
         "SSRI ilişkili cinsel işlev bozukluğu yönetimi (off-label)"
@@ -20905,7 +20953,7 @@
       "primaryKeyword": "Buspirone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Buspirone",
-        "Anksiyolitik / Sedatif (Non-BZD)",
+        "Anxiolytic / Non-BZD Sedative",
         "Buspon",
         "Buspirone indications",
         "Buspirone adverse effects side effects",
@@ -20930,7 +20978,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Anksiyolitik / Sedatif (Non-BZD)",
+        "Anxiolytic / Non-BZD Sedative",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -20974,6 +21022,7 @@
         "Pregabalin bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Anxiolytic / Non-BZD Sedative",
         "Yaygın Anksiyete Bozukluğu (EMA ve Türkiye’de onaylı; FDA’da YAB endikasyonu yok — off-label!)",
         "Nöropatik ağrı, fibromiyalji, parsiyel epilepsi"
       ],
@@ -20999,7 +21048,7 @@
       "primaryKeyword": "Pregabalin pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Pregabalin",
-        "Anksiyolitik / Sedatif (Non-BZD)",
+        "Anxiolytic / Non-BZD Sedative",
         "Lyrica",
         "Regapen",
         "Alyse",
@@ -21030,7 +21079,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Anksiyolitik / Sedatif (Non-BZD)",
+        "Anxiolytic / Non-BZD Sedative",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -21069,6 +21118,7 @@
       ],
       "synonyms": [
         "Hydroxyzine",
+        "Anxiolytic / Non-BZD Sedative",
         "Anksiyete belirtilerinin kısa süreli semptomatik giderilmesi",
         "Pruritus / ürtiker",
         "İnsomni (kısa süreli — off-label)"
@@ -21096,7 +21146,7 @@
       "primaryKeyword": "Hydroxyzine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Hydroxyzine",
-        "Anksiyolitik / Sedatif (Non-BZD)",
+        "Anxiolytic / Non-BZD Sedative",
         "Atarax",
         "Validol",
         "Hydroxyzine indications",
@@ -21123,7 +21173,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Anksiyolitik / Sedatif (Non-BZD)",
+        "Anxiolytic / Non-BZD Sedative",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -21160,6 +21210,7 @@
         "Zolpidem emzirme ve LactMed"
       ],
       "synonyms": [
+        "Non-Benzodiazepine Hypnotic",
         "Kısa Süreli İnsomni Bozukluğu (özellikle uykuya dalma güçlüğü)"
       ],
       "regionalVariants": [],
@@ -21183,7 +21234,7 @@
       "primaryKeyword": "Zolpidem pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Zolpidem",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Ambien",
         "Stilnox",
         "Zolpidem indications",
@@ -21209,7 +21260,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -21248,6 +21299,7 @@
       ],
       "synonyms": [
         "Zopiclone",
+        "Non-Benzodiazepine Hypnotic",
         "Kısa Süreli Şiddetli İnsomni (uykuya dalma ve sürdürme güçlüğü; ≤2–4 hafta)"
       ],
       "regionalVariants": [],
@@ -21271,7 +21323,7 @@
       "primaryKeyword": "Zopiclone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Zopiclone",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Imovane",
         "Zopiclone indications",
         "Zopiclone adverse effects side effects",
@@ -21298,7 +21350,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -21336,6 +21388,7 @@
       ],
       "synonyms": [
         "Melatonin",
+        "Non-Benzodiazepine Hypnotic",
         "55 yaş ve üzeri Primer İnsomni (uzatılmış salımlı 2 mg — EMA/TR onaylı)",
         "Sirkadiyen Ritim / Gecikmiş Uyku Fazı Bozukluğu",
         "Jet-lag & REM Uyku Davranış Bozukluğu (RBD — off-label)",
@@ -21364,7 +21417,7 @@
       "primaryKeyword": "Melatonin pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Melatonin",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Circadin",
         "Melatonin indications",
         "Melatonin adverse effects side effects",
@@ -21390,7 +21443,7 @@
         "generalised anxiety (buspirone, pregabalin — non-benzodiazepine)"
       ],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Short-term Acute Anxiety, Panic Bridging, or Insomnia (agent-specific)",
         "Acute Agitation, Catatonia, or Alcohol Withdrawal (lorazepam/diazepam)",
         "Generalized Anxiety (buspirone, pregabalin — non-benzodiazepine)"
@@ -21430,6 +21483,7 @@
       ],
       "synonyms": [
         "Carbamazepine",
+        "Mood Stabilizer",
         "Bipolar I Bozukluk (akut mani ve karma dönem — uzatılmış salımlı formülasyonlar / sürdürüm 2. sıra)",
         "Epilepsi",
         "Trigeminal Nevralji"
@@ -21457,7 +21511,7 @@
       "primaryKeyword": "Carbamazepine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Carbamazepine",
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Tegretol",
         "Karazepin",
         "Temporol",
@@ -21481,9 +21535,11 @@
         "Bipolar Depression Relapse Prevention (lamotrigine / lithium)",
         "Adjunctive Treatment-Resistant Depression (lithium)"
       ],
-      "regionalVariants": [],
+      "regionalVariants": [
+        "mood stabiliser"
+      ],
       "relatedEntities": [
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Bipolar I & II Disorder (Acute Mania and Maintenance Prophylaxis)",
         "Bipolar Depression Relapse Prevention (lamotrigine / lithium)",
         "Adjunctive Treatment-Resistant Depression (lithium)"
@@ -21521,6 +21577,7 @@
       ],
       "synonyms": [
         "Oxcarbazepine",
+        "Mood Stabilizer",
         "Parsiyel Epilepsi (onaylı)",
         "Bipolar Bozukluk (off-label — kanıt düzeyi lityum/valproat/karbamazepinden daha sınırlıdır!)"
       ],
@@ -21546,7 +21603,7 @@
       "primaryKeyword": "Oxcarbazepine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Oxcarbazepine",
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Trileptal",
         "Oxcarbazepine indications",
         "Oxcarbazepine adverse effects side effects",
@@ -21568,9 +21625,11 @@
         "Bipolar Depression Relapse Prevention (lamotrigine / lithium)",
         "Adjunctive Treatment-Resistant Depression (lithium)"
       ],
-      "regionalVariants": [],
+      "regionalVariants": [
+        "mood stabiliser"
+      ],
       "relatedEntities": [
-        "Duygudurum Dengeleyici",
+        "Mood Stabilizer",
         "Bipolar I & II Disorder (Acute Mania and Maintenance Prophylaxis)",
         "Bipolar Depression Relapse Prevention (lamotrigine / lithium)",
         "Adjunctive Treatment-Resistant Depression (lithium)"
@@ -21611,6 +21670,7 @@
       ],
       "synonyms": [
         "Atomoxetine",
+        "ADHD Medication",
         "Dikkat Eksikliği ve Hiperaktivite Bozukluğu — Çocuk (≥6 yaş), Ergen ve Erişkin (Non-stimülan 1./2. sıra)"
       ],
       "regionalVariants": [],
@@ -21634,7 +21694,7 @@
       "primaryKeyword": "Atomoxetine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Atomoxetine",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Strattera",
         "Atominex",
         "Atomoksetin jenerikleri",
@@ -21662,7 +21722,7 @@
         "attention-deficit/hyperactivity disorder (adhd — paediatric and adult)"
       ],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Attention-Deficit/Hyperactivity Disorder (ADHD — pediatric and adult)",
         "Narcolepsy / Binge-Eating Disorder (agent-specific)"
       ]
@@ -21700,6 +21760,7 @@
       ],
       "synonyms": [
         "Lisdexamfetamine",
+        "ADHD Medication",
         "Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB — 6 yaş+ ve erişkin)",
         "Orta-Şiddetli Tıkınırcasına Yeme Bozukluğu (TYB — FDA onaylı)"
       ],
@@ -21725,7 +21786,7 @@
       "primaryKeyword": "Lisdexamfetamine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lisdexamfetamine",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Elvanse",
         "Vyvanse",
         "Lisdexamfetamine indications",
@@ -21752,7 +21813,7 @@
         "attention-deficit/hyperactivity disorder (adhd — paediatric and adult)"
       ],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Attention-Deficit/Hyperactivity Disorder (ADHD — pediatric and adult)",
         "Narcolepsy / Binge-Eating Disorder (agent-specific)"
       ]
@@ -21789,6 +21850,7 @@
       ],
       "synonyms": [
         "Guanfacine",
+        "ADHD Medication",
         "6–17 yaş DEHB (monoterapi veya stimülana ekleme — FDA/EMA onaylı)",
         "Tourette / Tik Bozukluğu (AAN kılavuzu 1. sıra)",
         "Erişkin DEHB (off-label)"
@@ -21816,7 +21878,7 @@
       "primaryKeyword": "Guanfacine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Guanfacine",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Intuniv",
         "Guanfacine indications",
         "Guanfacine adverse effects side effects",
@@ -21841,7 +21903,7 @@
         "attention-deficit/hyperactivity disorder (adhd — paediatric and adult)"
       ],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Attention-Deficit/Hyperactivity Disorder (ADHD — pediatric and adult)",
         "Narcolepsy / Binge-Eating Disorder (agent-specific)"
       ]
@@ -21878,6 +21940,7 @@
       ],
       "synonyms": [
         "Clonidine",
+        "ADHD Medication",
         "DEHB (6–17 yaş XR form — FDA onaylı)",
         "Tourette / Tik Bozuklukları (AAN 1. sıra)",
         "Opioid Yoksunluğu otonomik belirtileri (off-label)",
@@ -21906,7 +21969,7 @@
       "primaryKeyword": "Clonidine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Clonidine",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Catapres",
         "Kapvay",
         "Clonidine indications",
@@ -21932,7 +21995,7 @@
         "attention-deficit/hyperactivity disorder (adhd — paediatric and adult)"
       ],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Attention-Deficit/Hyperactivity Disorder (ADHD — pediatric and adult)",
         "Narcolepsy / Binge-Eating Disorder (agent-specific)"
       ]
@@ -21973,6 +22036,7 @@
         "Donepezil emzirme ve LactMed"
       ],
       "synonyms": [
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Hafif, Orta ve Şiddetli Alzheimer Hastalığı Demansı",
         "Lewy Cisimcikli Demans & Parkinson Demansı (uygun kılavuzlarda/off-label)"
       ],
@@ -21998,7 +22062,7 @@
       "primaryKeyword": "Donepezil pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Donepezil",
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Aricept",
         "Doenza",
         "Alzil",
@@ -22025,7 +22089,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Alzheimer’s Disease (Mild–Moderate: ChEIs; Moderate–Severe: Memantine)",
         "Lewy Body / Parkinson’s Disease Dementia (rivastigmine/donepezil)"
       ]
@@ -22065,6 +22129,7 @@
       ],
       "synonyms": [
         "Rivastigmine",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Hafif-Orta Alzheimer Hastalığı Demansı",
         "Parkinson Hastalığına Bağlı Demans (FDA/EMA onaylı!)",
         "Lewy Cisimcikli Demans (NICE 1. basamak)"
@@ -22092,7 +22157,7 @@
       "primaryKeyword": "Rivastigmine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Rivastigmine",
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Exelon",
         "Rivastigmine indications",
         "Rivastigmine adverse effects side effects",
@@ -22117,7 +22182,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Alzheimer’s Disease (Mild–Moderate: ChEIs; Moderate–Severe: Memantine)",
         "Lewy Body / Parkinson’s Disease Dementia (rivastigmine/donepezil)"
       ]
@@ -22156,6 +22221,7 @@
       ],
       "synonyms": [
         "Galantamine",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Hafif ve Orta Şiddette Alzheimer Hastalığı Demansı",
         "Vasküler bileşenli Mikst Demans (klinik kanıt)"
       ],
@@ -22181,7 +22247,7 @@
       "primaryKeyword": "Galantamine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Galantamine",
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Reminyl",
         "Galantamin jenerikleri",
         "Galantamine indications",
@@ -22206,7 +22272,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Alzheimer’s Disease (Mild–Moderate: ChEIs; Moderate–Severe: Memantine)",
         "Lewy Body / Parkinson’s Disease Dementia (rivastigmine/donepezil)"
       ]
@@ -22245,6 +22311,7 @@
       ],
       "synonyms": [
         "Memantine",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Orta ve Şiddetli Alzheimer Hastalığı Demansı (monoterapi veya AChE inhibitörüne ekleme)",
         "Dirençli OKB ekleme tedavisi (off-label glutamaterjik modülasyon)"
       ],
@@ -22270,7 +22337,7 @@
       "primaryKeyword": "Memantine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Memantine",
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Ebixa",
         "Alzant",
         "Demax",
@@ -22295,7 +22362,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Alzheimer’s Disease (Mild–Moderate: ChEIs; Moderate–Severe: Memantine)",
         "Lewy Body / Parkinson’s Disease Dementia (rivastigmine/donepezil)"
       ]
@@ -22332,6 +22399,7 @@
       ],
       "synonyms": [
         "Naltrexone",
+        "Addiction Treatment / Antidote",
         "Alkol Kullanım Bozukluğu (nüks ve yoğun içme günlerini azaltma — 1. basamak)",
         "Opioid Kullanım Bozukluğu (detoks sonrası tam temiz dönemde nüks önleme)",
         "Kumar Bozukluğu (off-label)"
@@ -22359,7 +22427,7 @@
       "primaryKeyword": "Naltrexone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Naltrexone",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Ethylex",
         "Nalorex",
         "Vivitrol",
@@ -22383,7 +22451,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Evidence-based clinical indications under Addiction Treatment / Antidote per FDA / EMA / NICE guidance"
       ]
     },
@@ -22418,6 +22486,7 @@
       ],
       "synonyms": [
         "Acamprosate",
+        "Addiction Treatment / Antidote",
         "Alkol Kullanım Bozukluğu (alkol bırakıldıktan sonra ayıklığın sürdürülmesi — 1. basamak)"
       ],
       "regionalVariants": [],
@@ -22441,7 +22510,7 @@
       "primaryKeyword": "Acamprosate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Acamprosate",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Campral",
         "Acamprosate indications",
         "Acamprosate adverse effects side effects",
@@ -22462,7 +22531,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Evidence-based clinical indications under Addiction Treatment / Antidote per FDA / EMA / NICE guidance"
       ]
     },
@@ -22496,6 +22565,7 @@
         "Disülfiram emzirme ve LactMed"
       ],
       "synonyms": [
+        "Addiction Treatment / Antidote",
         "Seçilmiş motive hastalarda Alkol Kullanım Bozukluğu (tam ayıklıkta caydırıcı 2. sıra tedavi)"
       ],
       "regionalVariants": [],
@@ -22519,7 +22589,7 @@
       "primaryKeyword": "Disulfiram pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Disulfiram",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Antabuse",
         "Esperal",
         "Disulfiram indications",
@@ -22540,7 +22610,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Evidence-based clinical indications under Addiction Treatment / Antidote per FDA / EMA / NICE guidance"
       ]
     },
@@ -22576,6 +22646,7 @@
       ],
       "synonyms": [
         "Buprenorphine / Naloxone",
+        "Addiction Treatment / Antidote",
         "Opioid Kullanım Bozukluğu idame ve detoksifikasyon tedavisi (1. basamak)"
       ],
       "regionalVariants": [],
@@ -22599,7 +22670,7 @@
       "primaryKeyword": "Buprenorphine / Naloxone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Buprenorphine / Naloxone",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Suboxone",
         "Buprenorphine / Naloxone indications",
         "Buprenorphine / Naloxone adverse effects side effects",
@@ -22621,7 +22692,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Evidence-based clinical indications under Addiction Treatment / Antidote per FDA / EMA / NICE guidance"
       ]
     },
@@ -22658,6 +22729,7 @@
       ],
       "synonyms": [
         "Methadone",
+        "Addiction Treatment / Antidote",
         "Opioid Kullanım Bozukluğu İdame Tedavisi (uluslararası kılavuzlarda temel idame seçeneklerindendir — özel lisanslı kliniklerde)",
         "Şiddetli kronik kanser/nöropatik ağrı"
       ],
@@ -22683,7 +22755,7 @@
       "primaryKeyword": "Methadone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Methadone",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Dolophine",
         "Methadose",
         "Methadone indications",
@@ -22707,7 +22779,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Evidence-based clinical indications under Addiction Treatment / Antidote per FDA / EMA / NICE guidance"
       ]
     },
@@ -22743,6 +22815,7 @@
       ],
       "synonyms": [
         "Varenicline",
+        "Addiction Treatment / Antidote",
         "Tütün / Nikotin Bağımlılığı (Sigara Bırakma — monoterapide en yüksek etkinlik!)"
       ],
       "regionalVariants": [],
@@ -22766,7 +22839,7 @@
       "primaryKeyword": "Varenicline pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Varenicline",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Champix",
         "Varenicline indications",
         "Varenicline adverse effects side effects",
@@ -22788,7 +22861,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Evidence-based clinical indications under Addiction Treatment / Antidote per FDA / EMA / NICE guidance"
       ]
     },
@@ -22822,6 +22895,7 @@
       ],
       "synonyms": [
         "Naloxone",
+        "Addiction Treatment / Antidote",
         "Akut Opioid Doz Aşımı (solunum depresyonu/koma acil geri çevirme antidotu)"
       ],
       "regionalVariants": [],
@@ -22845,7 +22919,7 @@
       "primaryKeyword": "Naloxone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Naloxone",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Naloxone indications",
         "Naloxone adverse effects side effects",
         "Naloxone mechanism of action",
@@ -22864,7 +22938,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Evidence-based clinical indications under Addiction Treatment / Antidote per FDA / EMA / NICE guidance"
       ]
     },
@@ -22899,6 +22973,7 @@
         "Biperiden bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Anticholinergic / EPS Agent",
         "İlaçlara Bağlı Akut Distoni (IM/IV acil geri çevirme!)",
         "İlaca Bağlı Parkinsonizm (bradikinezi, rijidite, tremor)",
         "Parkinson Hastalığı (yardımcı)"
@@ -22926,7 +23001,7 @@
       "primaryKeyword": "Biperiden pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Biperiden",
-        "Antikolinerjik / Düzeltici",
+        "Anticholinergic / EPS Agent",
         "Akineton",
         "Biperiden indications",
         "Biperiden adverse effects side effects",
@@ -22947,7 +23022,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Antikolinerjik / Düzeltici",
+        "Anticholinergic / EPS Agent",
         "Evidence-based clinical indications under Anticholinergic / EPS Agent per FDA / EMA / NICE guidance"
       ]
     },
@@ -22983,6 +23058,7 @@
         "Propranolol bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Side-Effect / Movement Disorder Agent",
         "Antipsikotik / SSRI İlişkili AKATİZİ (1. sıra tedavi!)",
         "Lityuma Bağlı İnce Tremor (1. sıra tedavi!)",
         "Performans Tipi Sosyal Anksiyete (topluluk önünde konuşma/sahne — off-label)",
@@ -23011,7 +23087,7 @@
       "primaryKeyword": "Propranolol pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Propranolol",
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Dideral",
         "Propranolol indications",
         "Propranolol adverse effects side effects",
@@ -23033,7 +23109,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Evidence-based clinical indications under Side-Effect / Movement Disorder Agent per FDA / EMA / NICE guidance"
       ]
     },
@@ -23068,6 +23144,7 @@
       ],
       "synonyms": [
         "Trihexyphenidyl",
+        "Anticholinergic / EPS Agent",
         "İlaca Bağlı Ekstrapiramidal Semptomlar (parkinsonizm, distoni)",
         "Parkinson Hastalığı ve Primer Distoniler"
       ],
@@ -23093,7 +23170,7 @@
       "primaryKeyword": "Trihexyphenidyl pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Trihexyphenidyl",
-        "Antikolinerjik / Düzeltici",
+        "Anticholinergic / EPS Agent",
         "Artane",
         "Trihexyphenidyl indications",
         "Trihexyphenidyl adverse effects side effects",
@@ -23114,7 +23191,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Antikolinerjik / Düzeltici",
+        "Anticholinergic / EPS Agent",
         "Evidence-based clinical indications under Anticholinergic / EPS Agent per FDA / EMA / NICE guidance"
       ]
     },
@@ -23150,6 +23227,7 @@
       ],
       "synonyms": [
         "Valbenazine",
+        "Side-Effect / Movement Disorder Agent",
         "Tardif Diskinezi (TD — FDA onaylı 1. sıra VMAT2 inhibitörü)",
         "Huntington Hastalığı ilişkili kore (FDA)"
       ],
@@ -23175,7 +23253,7 @@
       "primaryKeyword": "Valbenazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Valbenazine",
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Ingrezza",
         "Valbenazine indications",
         "Valbenazine adverse effects side effects",
@@ -23197,7 +23275,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Evidence-based clinical indications under Side-Effect / Movement Disorder Agent per FDA / EMA / NICE guidance"
       ]
     },
@@ -23233,6 +23311,7 @@
       ],
       "synonyms": [
         "Deutetrabenazine",
+        "Side-Effect / Movement Disorder Agent",
         "Tardif Diskinezi (TD — FDA onaylı)",
         "Huntington Hastalığına Bağlı Kore (FDA onaylı)"
       ],
@@ -23258,7 +23337,7 @@
       "primaryKeyword": "Deutetrabenazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Deutetrabenazine",
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Austedo",
         "Deutetrabenazine indications",
         "Deutetrabenazine adverse effects side effects",
@@ -23280,7 +23359,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Evidence-based clinical indications under Side-Effect / Movement Disorder Agent per FDA / EMA / NICE guidance"
       ]
     },
@@ -23319,6 +23398,7 @@
         "Modafinil emzirme ve LactMed"
       ],
       "synonyms": [
+        "Special Neuropsychiatric Agent",
         "Narkolepsi (1. basamak)",
         "Vardiyalı Çalışma Uyku Bozukluğu ve CPAP’a rağmen süren Obstrüktif Uyku Apnesi gündüz uykululuğu (ülke onayına göre)",
         "Bipolar Depresyon / MDB dirençli yorgunluk eklemesi (off-label)"
@@ -23346,7 +23426,7 @@
       "primaryKeyword": "Modafinil pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Modafinil",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Modiodal",
         "Modiwake",
         "Sleepvigil",
@@ -23371,7 +23451,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Evidence-based clinical indications under Special Neuropsychiatric Agent per FDA / EMA / NICE guidance"
       ]
     },
@@ -23410,6 +23490,7 @@
       ],
       "synonyms": [
         "Topiramate",
+        "Special Neuropsychiatric Agent",
         "Epilepsi & Migren Profilaksisi (onaylı)",
         "Alkol Kullanım Bozukluğu (APA 2. basamak / off-label)",
         "Antipsikotik/Olanzapin/Klozapine Bağlı Kilo Artışı Yönetimi (off-label)",
@@ -23438,7 +23519,7 @@
       "primaryKeyword": "Topiramate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Topiramate",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Topamax",
         "Xamate",
         "Topiramate jenerikleri",
@@ -23463,7 +23544,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Evidence-based clinical indications under Special Neuropsychiatric Agent per FDA / EMA / NICE guidance"
       ]
     },
@@ -23503,6 +23584,7 @@
         "Gabapentin emzirme ve LactMed"
       ],
       "synonyms": [
+        "Special Neuropsychiatric Agent",
         "Nöropatik ağrı ve fokal epilepsi (onaylı)",
         "Alkol Kullanım Bozukluğu (özellikle hafif alkol yoksunluğu ve nüks önleme — APA 2. sıra off-label)",
         "Huzursuz Bacak Sendromu (AASM 2024 1. sıra — off-label / enakarbil)",
@@ -23531,7 +23613,7 @@
       "primaryKeyword": "Gabapentin pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Gabapentin",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Neurontin",
         "Gabaset",
         "Gabateva",
@@ -23557,7 +23639,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Evidence-based clinical indications under Special Neuropsychiatric Agent per FDA / EMA / NICE guidance"
       ]
     },
@@ -23591,6 +23673,7 @@
         "Prazosin emzirme ve LactMed"
       ],
       "synonyms": [
+        "Special Neuropsychiatric Agent",
         "Hipertansiyon (onaylı)",
         "TSSB İlişkili Kabuslar (VA/DoD 2023: yalnızca kabuslar için \"Weak For\"; genel/global TSSB belirtileri için önerilmez — off-label)"
       ],
@@ -23616,7 +23699,7 @@
       "primaryKeyword": "Prazosin pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Prazosin",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Minipress",
         "Prazosin indications",
         "Prazosin adverse effects side effects",
@@ -23637,7 +23720,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Hypertension (FDA-approved)",
         "PTSD-Associated Nightmares (VA/DoD 2023: conditional \"Weak For\" recommendation SOLELY for nightmares; \"Suggests Against\" for global PTSD symptoms — off-label)"
       ]
@@ -23674,6 +23757,7 @@
       ],
       "synonyms": [
         "Fluphenazine",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni ve kronik psikotik bozukluklar (idame için dekanoat depo formu dahil)"
       ],
       "regionalVariants": [],
@@ -23697,7 +23781,7 @@
       "primaryKeyword": "Fluphenazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Fluphenazine",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Modecate",
         "Prolixin",
         "Fluphenazine indications",
@@ -23722,7 +23806,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -23763,6 +23847,7 @@
       ],
       "synonyms": [
         "Asenapine",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Bipolar I Bozukluk (akut mani/karma dönem ve idame)",
         "Şizofreni (erişkin)"
       ],
@@ -23788,7 +23873,7 @@
       "primaryKeyword": "Asenapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Asenapine",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Sycrest",
         "Saphris",
         "Asenapine indications",
@@ -23816,7 +23901,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -23854,6 +23939,7 @@
       ],
       "synonyms": [
         "Levomepromazine",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni / şiddetli psikomotor ajitasyon (güçlü sedasyon gereken seçilmiş vakalar)",
         "Palyatif bakımda dirençli bulantı/kusma ve terminal ajitasyon/ağrı"
       ],
@@ -23879,7 +23965,7 @@
       "primaryKeyword": "Levomepromazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Levomepromazine",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Nozinan",
         "Levomepromazine indications",
         "Levomepromazine adverse effects side effects",
@@ -23903,7 +23989,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -23943,6 +24029,7 @@
       ],
       "synonyms": [
         "Esketamine (Intranasal)",
+        "Other Antidepressant",
         "Tedaviye Dirençli Majör Depresif Bozukluk (TRD — en az 2 antidepresana yanıtsızlıkta; FDA/EMA onaylı)",
         "Akut İntihar Düşüncesi/Davranışı Eşlik Eden MDB’de hızlı semptomatik etki (FDA)"
       ],
@@ -23968,7 +24055,7 @@
       "primaryKeyword": "Esketamine (Intranasal) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Esketamine (Intranasal)",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Spravato",
         "Esketamine (Intranasal) indications",
         "Esketamine (Intranasal) adverse effects side effects",
@@ -23993,7 +24080,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -24031,6 +24118,7 @@
       ],
       "synonyms": [
         "Ketamine (Racemic IV)",
+        "Other Antidepressant",
         "Genel Anestezi / Prosedürel Sedasyon (onaylı)",
         "Tedaviye Dirençli Depresyon & Akut İntihar Krizi (OFF-LABEL — akademik merkez ve CANMAT 3. sıra/hızlı müdahale protokolleri)"
       ],
@@ -24056,7 +24144,7 @@
       "primaryKeyword": "Ketamine (Racemic IV) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Ketamine (Racemic IV)",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Ketalar",
         "Ketamine (Racemic IV) indications",
         "Ketamine (Racemic IV) adverse effects side effects",
@@ -24080,7 +24168,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -24121,6 +24209,7 @@
       ],
       "synonyms": [
         "Nortriptyline",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depresif Bozukluk (2./3. sıra)",
         "Nöropatik ağrı ve sigara bırakma (off-label 2. sıra)"
       ],
@@ -24146,7 +24235,7 @@
       "primaryKeyword": "Nortriptyline pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Nortriptyline",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Pamelor",
         "Aventyl",
         "Nortriptyline indications",
@@ -24174,7 +24263,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -24215,6 +24304,7 @@
       ],
       "synonyms": [
         "Doxepin",
+        "Tricyclic Antidepressant (TCA)",
         "Düşük Doz (3–6 mg): UYKU SÜRDÜRME GÜÇLÜĞÜ (FDA onaylı; AASM/ESRS kılavuzlarında önerilen)",
         "Yüksek Doz (75–300 mg): Majör Depresyon ve Anksiyete"
       ],
@@ -24240,7 +24330,7 @@
       "primaryKeyword": "Doxepin pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Doxepin",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Silenor",
         "Sinequan",
         "Doxepin indications",
@@ -24268,7 +24358,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -24309,6 +24399,7 @@
       ],
       "synonyms": [
         "Maprotiline",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depresif Bozukluk (2./3. sıra tetrasiklik antidepresan — yüksek nöbet ve kardiyotoksisite riski nedeniyle günümüzde nadiren seçilir!)"
       ],
       "regionalVariants": [],
@@ -24332,7 +24423,7 @@
       "primaryKeyword": "Maprotiline pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Maprotiline",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Ludiomil",
         "Maprotiline indications",
         "Maprotiline adverse effects side effects",
@@ -24359,7 +24450,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (MDD)",
         "Anxiety Disorders (GAD, Panic, Social Anxiety)",
         "OCD / PTSD (agent-specific FDA/EMA approvals)"
@@ -24398,6 +24489,7 @@
       ],
       "synonyms": [
         "Paliperidone Palmitate 1-Month LAI",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Şizofreni idame tedavisi (Türkiye’de ve EMA/FDA’da onaylı; oral paliperidon veya risperidona tolerans doğrulandıktan sonra!)"
       ],
       "regionalVariants": [],
@@ -24421,7 +24513,7 @@
       "primaryKeyword": "Paliperidone Palmitate 1-Month LAI pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Paliperidone Palmitate 1-Month LAI",
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Xeplion",
         "Paliperidone Palmitate 1-Month LAI indications",
         "Paliperidone Palmitate 1-Month LAI adverse effects side effects",
@@ -24446,7 +24538,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24486,6 +24578,7 @@
       ],
       "synonyms": [
         "Paliperidone Palmitate 3-Month LAI",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "En az 4 ay boyunca PP1M (Xeplion) ile klinik olarak stabil tutulmuş Şizofreni hastalarında idame tedavisi (DOĞRUDAN BAŞLANMAZ!)"
       ],
       "regionalVariants": [],
@@ -24509,7 +24602,7 @@
       "primaryKeyword": "Paliperidone Palmitate 3-Month LAI pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Paliperidone Palmitate 3-Month LAI",
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Trevicta",
         "Byannli",
         "Paliperidone Palmitate 3-Month LAI indications",
@@ -24535,7 +24628,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24576,6 +24669,7 @@
       ],
       "synonyms": [
         "Aripiprazole 1-Month LAI",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Şizofreni idame tedavisi",
         "Bipolar I Bozukluk idame monoterapisi (Abilify Maintena — FDA/EMA)"
       ],
@@ -24601,7 +24695,7 @@
       "primaryKeyword": "Aripiprazole 1-Month LAI pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Aripiprazole 1-Month LAI",
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Abilify Maintena",
         "Abilify Asimtufii",
         "Aristada",
@@ -24629,7 +24723,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24669,6 +24763,7 @@
       ],
       "synonyms": [
         "Risperidone Microspheres LAI",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Şizofreni idame tedavisi",
         "Bipolar I Bozukluk idame (monoterapi veya lityum/valproata ekleme — FDA)"
       ],
@@ -24694,7 +24789,7 @@
       "primaryKeyword": "Risperidone Microspheres LAI pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Risperidone Microspheres LAI",
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Risperdal Consta",
         "Perseris",
         "Uzedy",
@@ -24722,7 +24817,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24762,6 +24857,7 @@
       ],
       "synonyms": [
         "Olanzapine Pamoate LAI",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Oral olanzapinle yeterli düzeyde stabilize olmuş erişkin Şizofreni idame tedavisi"
       ],
       "regionalVariants": [],
@@ -24785,7 +24881,7 @@
       "primaryKeyword": "Olanzapine Pamoate LAI pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Olanzapine Pamoate LAI",
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Zypadhera",
         "Olanzapine Pamoate LAI indications",
         "Olanzapine Pamoate LAI adverse effects side effects",
@@ -24811,7 +24907,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24850,6 +24946,7 @@
       ],
       "synonyms": [
         "Zuclopenthixol Decanoate",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Dekanoat: Kronik şizofreni ve psikotik bozuklukların 2–4 haftalık uzun dönem idamesi",
         "Asetat (Acuphase): Akut psikoz ve mani eksitasyonunda 48–72 saatlik kısa köprü enjeksiyonu"
       ],
@@ -24875,7 +24972,7 @@
       "primaryKeyword": "Zuclopenthixol Decanoate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Zuclopenthixol Decanoate",
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Clopixol Depot 200 mg",
         "mL",
         "Clopixol Acuphase 50 mg",
@@ -24901,7 +24998,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -24940,6 +25037,7 @@
       ],
       "synonyms": [
         "Haloperidol Decanoate",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Kronik Şizofreni (oral haloperidolle stabilize olmuş hastalarda 4 haftalık idame)"
       ],
       "regionalVariants": [],
@@ -24963,7 +25061,7 @@
       "primaryKeyword": "Haloperidol Decanoate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Haloperidol Decanoate",
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Haldol Decanoate",
         "Haloperidol Decanoate indications",
         "Haloperidol Decanoate adverse effects side effects",
@@ -24988,7 +25086,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Uzun Etkili Depo Antipsikotik (LAI)",
+        "Long-Acting Injectable Antipsychotic (LAI)",
         "Schizophrenia Spectrum Disorders",
         "Acute Bipolar Mania / Maintenance (agent-specific)",
         "Adjunctive Major Depressive Disorder or Severe Agitation (agent-specific)"
@@ -25027,6 +25125,7 @@
       ],
       "synonyms": [
         "Zuranolone",
+        "Other Antidepressant",
         "Erişkin Postpartum Depresyon (PPD — 14 günlük kısa oral tedavi)"
       ],
       "regionalVariants": [],
@@ -25050,7 +25149,7 @@
       "primaryKeyword": "Zuranolone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Zuranolone",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Zurzuvae",
         "Zuranolone indications",
         "Zuranolone adverse effects side effects",
@@ -25072,7 +25171,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Adult Postpartum Depression (PPD — 14-day oral neuroactive steroid course)"
       ]
     },
@@ -25108,6 +25207,7 @@
       ],
       "synonyms": [
         "Brexanolone (Discontinued US 2025)",
+        "Other Antidepressant",
         "Erişkin Postpartum Depresyon (Tarihsel — 60 saatlik sürekli IV infüzyon; günümüzde oral zuranolon öne geçmiştir)"
       ],
       "regionalVariants": [],
@@ -25131,7 +25231,7 @@
       "primaryKeyword": "Brexanolone (Discontinued US 2025) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Brexanolone (Discontinued US 2025)",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Zulresso",
         "Brexanolone (Discontinued US 2025) indications",
         "Brexanolone (Discontinued US 2025) adverse effects side effects",
@@ -25153,7 +25253,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Adult Postpartum Depression (Historical — 60-hour continuous IV infusion; commercially discontinued US Jan 2025)"
       ]
     },
@@ -25192,6 +25292,7 @@
       ],
       "synonyms": [
         "Dextromethorphan / Bupropion",
+        "Other Antidepressant",
         "Erişkin Major Depresif Bozukluk (MDB)",
         "Alzheimer Hastalığına Bağlı Ajitasyon (FDA — Nisan 2026)"
       ],
@@ -25217,7 +25318,7 @@
       "primaryKeyword": "Dextromethorphan / Bupropion pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Dextromethorphan / Bupropion",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Auvelity",
         "Dextromethorphan / Bupropion indications",
         "Dextromethorphan / Bupropion adverse effects side effects",
@@ -25242,7 +25343,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Adult Major Depressive Disorder (FDA Aug 2022)",
         "Agitation Associated with Dementia Due to Alzheimer’s Disease (FDA Apr 2026)"
       ]
@@ -25281,6 +25382,7 @@
       ],
       "synonyms": [
         "Xanomeline / Trospium",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Erişkin Şizofreni (D2-bağımsız M1/M4 muskarinik agonisti — EMERGENT-1/2/3 faz çalışmaları)"
       ],
       "regionalVariants": [],
@@ -25304,7 +25406,7 @@
       "primaryKeyword": "Xanomeline / Trospium pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Xanomeline / Trospium",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Cobenfy",
         "KarXT",
         "Xanomeline / Trospium indications",
@@ -25327,7 +25429,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Adult Schizophrenia (D2-independent M1/M4 muscarinic agonist — EMERGENT-1/2/3 trials)"
       ]
     },
@@ -25369,6 +25471,7 @@
       ],
       "synonyms": [
         "Lumateperone",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Erişkin Şizofreni",
         "Bipolar I ve II Depresif Epizod (monoterapi veya lityum/valproat eki)",
         "MDB Ek (Adjunctive) Tedavisi"
@@ -25396,7 +25499,7 @@
       "primaryKeyword": "Lumateperone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lumateperone",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Caplyta",
         "Lumateperone indications",
         "Lumateperone adverse effects side effects",
@@ -25425,7 +25528,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Adult Schizophrenia",
         "Bipolar I & II Depressive Episodes (monotherapy or lithium/valproate adjunct)",
         "Adjunctive MDD"
@@ -25465,6 +25568,7 @@
       ],
       "synonyms": [
         "Iloperidone",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Erişkin Şizofreni",
         "Bipolar I Bozukluk Akut Manik veya Karma Epizod (FDA)"
       ],
@@ -25490,7 +25594,7 @@
       "primaryKeyword": "Iloperidone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Iloperidone",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Fanapt",
         "Iloperidone indications",
         "Iloperidone adverse effects side effects",
@@ -25515,7 +25619,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Adult Schizophrenia",
         "Acute Manic/Mixed Episodes of Bipolar I Disorder (FDA)"
       ]
@@ -25552,6 +25656,7 @@
         "Pimavanserin emzirme ve LactMed"
       ],
       "synonyms": [
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Parkinson Hastalığı Psikozuna (PDP) Bağlı Halüsinasyonlar ve Hezeyanlar (motor semptomları kötüleştirmeden)"
       ],
       "regionalVariants": [],
@@ -25575,7 +25680,7 @@
       "primaryKeyword": "Pimavanserin pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Pimavanserin",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Nuplazid",
         "Pimavanserin indications",
         "Pimavanserin adverse effects side effects",
@@ -25596,7 +25701,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Hallucinations and Delusions Associated with Parkinson’s Disease Psychosis (PDP)"
       ]
     },
@@ -25636,6 +25741,7 @@
       ],
       "synonyms": [
         "Gepirone",
+        "Other Antidepressant",
         "Erişkin Major Depresif Bozukluk (MDB — cinsel yan etki riski düşük selektif 5-HT1A agonisti)"
       ],
       "regionalVariants": [],
@@ -25659,7 +25765,7 @@
       "primaryKeyword": "Gepirone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Gepirone",
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Exxua",
         "Gepirone indications",
         "Gepirone adverse effects side effects",
@@ -25684,7 +25790,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Diğer Antidepresan",
+        "Other Antidepressant",
         "Adult Major Depressive Disorder (selective 5-HT1A agonist)"
       ]
     },
@@ -25724,6 +25830,7 @@
       ],
       "synonyms": [
         "Olanzapine / Samidorphan",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Erişkin Şizofreni",
         "Bipolar I Bozukluk (Akut Manik/Karma Epizod ve İdame — monoterapi veya lityum/valproat eki)"
       ],
@@ -25749,7 +25856,7 @@
       "primaryKeyword": "Olanzapine / Samidorphan pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Olanzapine / Samidorphan",
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Lybalvi",
         "Olanzapine / Samidorphan indications",
         "Olanzapine / Samidorphan adverse effects side effects",
@@ -25775,7 +25882,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Atipik Antipsikotik (2./3. Kuşak)",
+        "Atypical Antipsychotic (2nd/3rd Gen)",
         "Adult Schizophrenia",
         "Bipolar I Disorder (Acute Manic/Mixed & Maintenance)"
       ]
@@ -25814,6 +25921,7 @@
       ],
       "synonyms": [
         "Suvorexant",
+        "Non-Benzodiazepine Hypnotic",
         "İnsomni Bozukluğu (Uykuya dalma ve uykuyu sürdürme güçlüğü — Dual Oreksin Reseptör Antagonisti / DORA)"
       ],
       "regionalVariants": [],
@@ -25837,7 +25945,7 @@
       "primaryKeyword": "Suvorexant pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Suvorexant",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Belsomra",
         "Suvorexant indications",
         "Suvorexant adverse effects side effects",
@@ -25860,7 +25968,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Insomnia Disorder (sleep onset and maintenance — DORA)"
       ]
     },
@@ -25896,6 +26004,7 @@
       ],
       "synonyms": [
         "Desipramine",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depresif Bozukluk (MDB)",
         "Nöropatik Ağrı / Dirençli DEHB (off-label 3. sıra)"
       ],
@@ -25921,7 +26030,7 @@
       "primaryKeyword": "Desipramine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Desipramine",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Norpramin",
         "Desipramine indications",
         "Desipramine adverse effects side effects",
@@ -25944,7 +26053,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (2nd/3rd-line TCA)",
         "Neuropathic Pain (off-label)"
       ]
@@ -25982,6 +26091,7 @@
       ],
       "synonyms": [
         "Protriptyline",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depresif Bozukluk (tarihsel / 3. sıra aktive edici TSA)"
       ],
       "regionalVariants": [],
@@ -26005,7 +26115,7 @@
       "primaryKeyword": "Protriptyline pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Protriptyline",
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Vivactil",
         "Protriptyline indications",
         "Protriptyline adverse effects side effects",
@@ -26028,7 +26138,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Trisiklik Antidepresan (TSA)",
+        "Tricyclic Antidepressant (TCA)",
         "Major Depressive Disorder (historical activating 3rd-line TCA)"
       ]
     },
@@ -26323,6 +26433,7 @@
       ],
       "synonyms": [
         "Perphenazine",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni (CATIE çalışması FGA referans kolu)",
         "Psikotik Özellikli Depresyon (tarihsel amitriptilin kombinasyonu)",
         "Şiddetli Bulantı/Kusma"
@@ -26350,7 +26461,7 @@
       "primaryKeyword": "Perphenazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Perphenazine",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Trilafon",
         "Perphenazine indications",
         "Perphenazine adverse effects side effects",
@@ -26373,7 +26484,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia (CATIE mid-potency FGA comparator)",
         "Severe Nausea/Vomiting"
       ]
@@ -26412,6 +26523,7 @@
       ],
       "synonyms": [
         "Loxapine",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni (Oral)",
         "Şizofreni veya Bipolar I İlişkili Akut Ajitasyon (Adasuve İnhale — yalnızca REMS hastane ortamında)"
       ],
@@ -26437,7 +26549,7 @@
       "primaryKeyword": "Loxapine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Loxapine",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Loxitane",
         "Adasuve",
         "Loxapine indications",
@@ -26463,7 +26575,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia (Oral)",
         "Acute Agitation in Schizophrenia or Bipolar I (Adasuve Inhaled — REMS facility use only)"
       ]
@@ -26501,6 +26613,7 @@
       ],
       "synonyms": [
         "Molindone",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni (Tarihsel / kilo nötr FGA alternatifi)"
       ],
       "regionalVariants": [],
@@ -26524,7 +26637,7 @@
       "primaryKeyword": "Molindone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Molindone",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Moban",
         "Molindone indications",
         "Molindone adverse effects side effects",
@@ -26547,7 +26660,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia (historical weight-neutral dihydroindolone FGA)"
       ]
     },
@@ -26581,6 +26694,7 @@
       ],
       "synonyms": [
         "Thiothixene",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni"
       ],
       "regionalVariants": [],
@@ -26604,7 +26718,7 @@
       "primaryKeyword": "Thiothixene pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Thiothixene",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Navane",
         "Thiothixene indications",
         "Thiothixene adverse effects side effects",
@@ -26624,7 +26738,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia (high-potency thioxanthene FGA)"
       ]
     },
@@ -26658,6 +26772,7 @@
       ],
       "synonyms": [
         "Thioridazine (Restricted/Withdrawn)",
+        "Typical Antipsychotic (1st Gen)",
         "TARİHSEL / KISITLI: Yalnızca diğer tüm antipsikotiklere yanıtsız şizofreni (güncel birinci/ikinci basamak kullanımı YASAK/TERK EDİLMİŞTİR!)"
       ],
       "regionalVariants": [],
@@ -26681,7 +26796,7 @@
       "primaryKeyword": "Thioridazine (Restricted/Withdrawn) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Thioridazine (Restricted/Withdrawn)",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Melleril",
         "Mellerettes",
         "Thioridazine (Restricted/Withdrawn) indications",
@@ -26702,7 +26817,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "HISTORICAL / RESTRICTED: Refractory schizophrenia only (globally withdrawn/abandoned due to fatal QTc/Torsades & pigmentary retinopathy)"
       ]
     },
@@ -26738,6 +26853,7 @@
       ],
       "synonyms": [
         "Pericyazine",
+        "Typical Antipsychotic (1st Gen)",
         "Şizofreni ve Psikotik Bozukluklar",
         "Şiddetli İmpulsivite/Agresyonun Kısa Süreli Yönetimi (Kanada/AB klasik ruhsatları — güçlü kanıtı sınırlıdır)"
       ],
@@ -26763,7 +26879,7 @@
       "primaryKeyword": "Pericyazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Pericyazine",
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Neuleptil",
         "Pericyazine indications",
         "Pericyazine adverse effects side effects",
@@ -26786,7 +26902,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Tipik Antipsikotik (1. Kuşak)",
+        "Typical Antipsychotic (1st Gen)",
         "Schizophrenia",
         "Short-Term Adjunctive Management of Severe Impulsivity/Aggression (select EU/Canada labels — low-certainty evidence)"
       ]
@@ -26825,6 +26941,7 @@
       ],
       "synonyms": [
         "Chlordiazepoxide",
+        "Benzodiazepine",
         "Akut Alkol Yoksunluk Sendromu ve Deliryum Tremens Profilaksisi (CIWA-Ar Protokolü)",
         "Kısa Süreli Şiddetli Anksiyete"
       ],
@@ -26850,7 +26967,7 @@
       "primaryKeyword": "Chlordiazepoxide pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Chlordiazepoxide",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Klipaks",
         "Librium",
         "Chlordiazepoxide indications",
@@ -26875,7 +26992,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Acute Alcohol Withdrawal Syndrome & Delirium Tremens Prophylaxis (CIWA-Ar Protocol)",
         "Short-Term Severe Anxiety"
       ]
@@ -26912,6 +27029,7 @@
         "Temazepam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Kısa Süreli İnsomni (7–10 gün sınırlı kullanım)"
       ],
       "regionalVariants": [],
@@ -26935,7 +27053,7 @@
       "primaryKeyword": "Temazepam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Temazepam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Restoril",
         "Temazepam indications",
         "Temazepam adverse effects side effects",
@@ -26957,7 +27075,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-Term Insomnia (7–10 days maximum)"
       ]
     },
@@ -26993,6 +27111,7 @@
         "Triazolam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Aşırı Kısa Süreli Uykuya Dalma İnsomnisi / Tek Doz Dental Anksiyete (yüksek rebound/amnezi riski nedeniyle son seçenek)"
       ],
       "regionalVariants": [],
@@ -27016,7 +27135,7 @@
       "primaryKeyword": "Triazolam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Triazolam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Halcion",
         "Triazolam indications",
         "Triazolam adverse effects side effects",
@@ -27038,7 +27157,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Ultra-Short-Term Sleep-Onset Insomnia / Single-Dose Procedural Anxiety (high amnesia/rebound liability)"
       ]
     },
@@ -27074,6 +27193,7 @@
         "Flurazepam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Tarihsel İnsomni (aşırı uzun aktif metabolit birikimi nedeniyle günümüzde önerilmez)"
       ],
       "regionalVariants": [],
@@ -27097,7 +27217,7 @@
       "primaryKeyword": "Flurazepam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Flurazepam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Dalmane",
         "Flurazepam indications",
         "Flurazepam adverse effects side effects",
@@ -27119,7 +27239,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Historical Insomnia (AVOID in modern practice due to extreme >100-hour metabolite accumulation)"
       ]
     },
@@ -27156,6 +27276,7 @@
         "Bromazepam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Kısa Süreli Şiddetli Anksiyete ve Panik Köprüleme (≤2–4 hafta)"
       ],
       "regionalVariants": [],
@@ -27179,7 +27300,7 @@
       "primaryKeyword": "Bromazepam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Bromazepam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Lexotan",
         "Bromazepam indications",
         "Bromazepam adverse effects side effects",
@@ -27202,7 +27323,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-Term Severe Anxiety / Panic Bridging (≤2–4 weeks)"
       ]
     },
@@ -27239,6 +27360,7 @@
         "Medazepam bırakma ve kesilme belirtileri"
       ],
       "synonyms": [
+        "Benzodiazepine",
         "Kısa Süreli Akut Anksiyete ve Gerginlik (SSRI etkisi başlayana kadar kısa köprüleme)"
       ],
       "regionalVariants": [],
@@ -27262,7 +27384,7 @@
       "primaryKeyword": "Medazepam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Medazepam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Nobrium",
         "Rudotel",
         "Medazepam indications",
@@ -27285,7 +27407,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Short-Term Anxiety Bridging (prodrug converted directly to diazepam!)"
       ]
     },
@@ -27321,6 +27443,7 @@
       ],
       "synonyms": [
         "Clobazam",
+        "Benzodiazepine",
         "Lennox-Gastaut Sendromu ve Dirençli Epilepsi Ek Tedavisi",
         "Kısa Süreli Şiddetli Anksiyete (bazı AB ülkeleri)"
       ],
@@ -27346,7 +27469,7 @@
       "primaryKeyword": "Clobazam pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Clobazam",
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Onfi",
         "Frisium",
         "Clobazam indications",
@@ -27370,7 +27493,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Benzodiazepin",
+        "Benzodiazepine",
         "Lennox-Gastaut Syndrome & Adjunctive Epilepsy (≥2 years)",
         "Short-Term Anxiety (select EU labels)"
       ]
@@ -27408,6 +27531,7 @@
       ],
       "synonyms": [
         "Eszopiclone",
+        "Non-Benzodiazepine Hypnotic",
         "İnsomni Bozukluğu (Uykuya dalma ve sürdürme güçlüğü — S-izomer Z-ilacı)"
       ],
       "regionalVariants": [],
@@ -27431,7 +27555,7 @@
       "primaryKeyword": "Eszopiclone pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Eszopiclone",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Lunesta",
         "Eszopiclone indications",
         "Eszopiclone adverse effects side effects",
@@ -27454,7 +27578,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Insomnia Disorder (sleep onset and maintenance — active S-isomer Z-drug)"
       ]
     },
@@ -27490,6 +27614,7 @@
         "Zaleplon emzirme ve LactMed"
       ],
       "synonyms": [
+        "Non-Benzodiazepine Hypnotic",
         "İzole Uykuya Dalma İnsomnisi (uyku sürdürmede etkisizdir!)"
       ],
       "regionalVariants": [],
@@ -27513,7 +27638,7 @@
       "primaryKeyword": "Zaleplon pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Zaleplon",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Sonata",
         "Zaleplon indications",
         "Zaleplon adverse effects side effects",
@@ -27535,7 +27660,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Isolated Sleep-Onset Insomnia (ineffective for middle-night sleep maintenance!)"
       ]
     },
@@ -27572,6 +27697,7 @@
         "Ramelteon emzirme ve LactMed"
       ],
       "synonyms": [
+        "Non-Benzodiazepine Hypnotic",
         "Uykuya Dalma Güçlüğü Olan İnsomni (bağımlılık/kötüye kullanım riski olan hastalarda melatonin reseptör agonisti)"
       ],
       "regionalVariants": [],
@@ -27595,7 +27721,7 @@
       "primaryKeyword": "Ramelteon pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Ramelteon",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Rozerem",
         "Ramelteon indications",
         "Ramelteon adverse effects side effects",
@@ -27618,7 +27744,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Sleep-Onset Insomnia (non-scheduled MT1/MT2 melatonin receptor agonist)"
       ]
     },
@@ -27656,6 +27782,7 @@
       ],
       "synonyms": [
         "Lemborexant",
+        "Non-Benzodiazepine Hypnotic",
         "İnsomni Bozukluğu (uykuya dalma ve uykuyu sürdürme güçlüğü)"
       ],
       "regionalVariants": [],
@@ -27679,7 +27806,7 @@
       "primaryKeyword": "Lemborexant pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lemborexant",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Dayvigo",
         "Lemborexant indications",
         "Lemborexant adverse effects side effects",
@@ -27702,7 +27829,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Insomnia Disorder (sleep onset and maintenance — DORA)"
       ]
     },
@@ -27739,6 +27866,7 @@
       ],
       "synonyms": [
         "Daridorexant",
+        "Non-Benzodiazepine Hypnotic",
         "Kronik İnsomni Bozukluğu (≥3 aydır süren ve gün içi işlevselliği bozan uykusuzluk — EMA/FDA)"
       ],
       "regionalVariants": [],
@@ -27762,7 +27890,7 @@
       "primaryKeyword": "Daridorexant pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Daridorexant",
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Quviviq",
         "Daridorexant indications",
         "Daridorexant adverse effects side effects",
@@ -27784,7 +27912,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Non-Benzodiazepin Hipnotik",
+        "Non-Benzodiazepine Hypnotic",
         "Chronic Insomnia Disorder (≥3 months with impaired daytime functioning — FDA, EMA, MHRA, NICE TA922)"
       ]
     },
@@ -27823,6 +27951,7 @@
       ],
       "synonyms": [
         "Mixed Amphetamine Salts",
+        "ADHD Medication",
         "Dikkat Eksikliği Hiperaktivite Bozukluğu (DEHB ≥3/6 yaş ve erişkin)",
         "Narkolepsi"
       ],
@@ -27848,7 +27977,7 @@
       "primaryKeyword": "Mixed Amphetamine Salts pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Mixed Amphetamine Salts",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Adderall",
         "Adderall XR",
         "Mixed Amphetamine Salts indications",
@@ -27875,7 +28004,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Attention-Deficit/Hyperactivity Disorder (ADHD)",
         "Narcolepsy"
       ]
@@ -27910,6 +28039,7 @@
       ],
       "synonyms": [
         "Dexmethylphenidate",
+        "ADHD Medication",
         "Dikkat Eksikliği Hiperaktivite Bozukluğu (DEHB ≥6 yaş ve erişkin)"
       ],
       "regionalVariants": [],
@@ -27933,7 +28063,7 @@
       "primaryKeyword": "Dexmethylphenidate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Dexmethylphenidate",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Focalin",
         "Focalin XR",
         "Dexmethylphenidate indications",
@@ -27954,7 +28084,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Attention-Deficit/Hyperactivity Disorder (≥6 years & Adults)"
       ]
     },
@@ -27991,6 +28121,7 @@
       ],
       "synonyms": [
         "Viloxazine",
+        "ADHD Medication",
         "DEHB (≥6 yaş Çocuk, Ergen ve Erişkin — Non-stimülan seçenek)"
       ],
       "regionalVariants": [],
@@ -28014,7 +28145,7 @@
       "primaryKeyword": "Viloxazine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Viloxazine",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Qelbree",
         "Viloxazine indications",
         "Viloxazine adverse effects side effects",
@@ -28036,7 +28167,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "ADHD (ages ≥6 years and Adults — non-stimulant SNRI)"
       ]
     },
@@ -28072,6 +28203,7 @@
         "Solriamfetol emzirme ve LactMed"
       ],
       "synonyms": [
+        "ADHD Medication",
         "Narkolepsi veya Obstrüktif Uyku Apnesine (OUAS) Bağlı Aşırı Gündüz Uykululuğu (EDS)"
       ],
       "regionalVariants": [],
@@ -28095,7 +28227,7 @@
       "primaryKeyword": "Solriamfetol pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Solriamfetol",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Sunosi",
         "Solriamfetol indications",
         "Solriamfetol adverse effects side effects",
@@ -28116,7 +28248,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Excessive Daytime Sleepiness (EDS) in Narcolepsy or Obstructive Sleep Apnea (OSA)"
       ]
     },
@@ -28153,6 +28285,7 @@
         "Pitolisant emzirme ve LactMed"
       ],
       "synonyms": [
+        "ADHD Medication",
         "Narkolepside Aşırı Gündüz Uykululuğu (EDS) ve Katapleksi (FDA/EMA; non-scheduled)"
       ],
       "regionalVariants": [],
@@ -28176,7 +28309,7 @@
       "primaryKeyword": "Pitolisant pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Pitolisant",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Wakix",
         "Pitolisant indications",
         "Pitolisant adverse effects side effects",
@@ -28198,7 +28331,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Excessive Daytime Sleepiness & Cataplexy in Narcolepsy (non-scheduled H3 antagonist/inverse agonist)"
       ]
     },
@@ -28233,6 +28366,7 @@
         "Armodafinil emzirme ve LactMed"
       ],
       "synonyms": [
+        "ADHD Medication",
         "Narkolepsi",
         "OUAS Tedavisine Rağmen Kalıntı Gündüz Uykululuğu",
         "Vardiya Çalışması Uyku Bozukluğu (Shift Work Disorder)"
@@ -28260,7 +28394,7 @@
       "primaryKeyword": "Armodafinil pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Armodafinil",
-        "DEHB İlacı",
+        "ADHD Medication",
         "Nuvigil",
         "Armodafinil indications",
         "Armodafinil adverse effects side effects",
@@ -28283,7 +28417,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "DEHB İlacı",
+        "ADHD Medication",
         "Narcolepsy",
         "Residual EDS in Treated OSA",
         "Shift Work Disorder"
@@ -28320,6 +28454,7 @@
       ],
       "synonyms": [
         "L-Methylfolate",
+        "Special Neuropsychiatric Agent",
         "SSRI/SNRI Yanıtı Yetersiz Major Depresyona Ek Tedavi (özellikle obezite/enflamasyon veya folat eksikliği eşliğinde — Papakostas RCT’leri)"
       ],
       "regionalVariants": [],
@@ -28343,7 +28478,7 @@
       "primaryKeyword": "L-Methylfolate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "L-Methylfolate",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Deplin",
         "L-Methylfolate indications",
         "L-Methylfolate adverse effects side effects",
@@ -28364,7 +28499,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Adjunctive Major Depressive Disorder with inadequate SSRI/SNRI response (medical food / CANMAT adjunctive option)"
       ]
     },
@@ -28400,6 +28535,7 @@
       ],
       "synonyms": [
         "Liothyronine (T3)",
+        "Special Neuropsychiatric Agent",
         "Tedaviye Dirençli Major Depresyonda (TRD) Antidepresan Güçlendirme (STAR*D Seviye 3 — off-label)",
         "Miksedema / Hipotiroidi"
       ],
@@ -28425,7 +28561,7 @@
       "primaryKeyword": "Liothyronine (T3) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Liothyronine (T3)",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Tiromel",
         "Cytomel",
         "Liothyronine (T3) indications",
@@ -28449,7 +28585,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Antidepressant Augmentation in Treatment-Resistant Depression (STAR*D Level 3 — off-label)",
         "Hypothyroidism / Myxedema"
       ]
@@ -28486,6 +28622,7 @@
       ],
       "synonyms": [
         "Levothyroxine (T4)",
+        "Special Neuropsychiatric Agent",
         "Lityuma Bağlı Hipotiroidizm (lityum kesilmeden T4 başlanır!)",
         "Primer/Subklinik Hipotiroidizme Bağlı Depresif Sendrom",
         "Dirençli Hızlı Döngülü Bipolar Bozuklukta Suprafizyolojik T4 (3. basamak off-label — Bauer RCT’leri)"
@@ -28513,7 +28650,7 @@
       "primaryKeyword": "Levothyroxine (T4) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Levothyroxine (T4)",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Levotiron",
         "Euthyrox",
         "Tefor",
@@ -28539,7 +28676,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Lithium-Induced Hypothyroidism (treat thyroid while KEEPING lithium!)",
         "Hypothyroid Mood Syndromes",
         "Refractory Rapid-Cycling Bipolar Depression (supraphysiologic 3rd-line off-label)"
@@ -28577,6 +28714,7 @@
       ],
       "synonyms": [
         "Benztropine",
+        "Anticholinergic / EPS Agent",
         "Antipsikotiğe Bağlı Akut Distoni (PO/IM/IV) ve İlaca Bağlı Parkinsonizm"
       ],
       "regionalVariants": [],
@@ -28600,7 +28738,7 @@
       "primaryKeyword": "Benztropine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Benztropine",
-        "Antikolinerjik / Düzeltici",
+        "Anticholinergic / EPS Agent",
         "Cogentin",
         "Benztropine indications",
         "Benztropine adverse effects side effects",
@@ -28622,7 +28760,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Antikolinerjik / Düzeltici",
+        "Anticholinergic / EPS Agent",
         "Antipsychotic-Induced Acute Dystonia (PO/IM/IV) & Drug-Induced Parkinsonism"
       ]
     },
@@ -28658,6 +28796,7 @@
       ],
       "synonyms": [
         "Amantadine",
+        "Side-Effect / Movement Disorder Agent",
         "Antipsikotiğe Bağlı Parkinsonizm ve Diskinezi (antikolinerjik kontrendikasyonunda/yaşlıda)",
         "Şiddetli Travmatik Beyin Hasarında Bilinç/Uyanıklık Toparlanması (NEJM RCT)",
         "Tardif Diskinezi / Kilo Artışı Ek Stratejisi (off-label 2./3. sıra)"
@@ -28685,7 +28824,7 @@
       "primaryKeyword": "Amantadine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Amantadine",
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "PK-Merz",
         "Amantadin",
         "Amantadine indications",
@@ -28709,7 +28848,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Antipsychotic-Induced Parkinsonism (anticholinergic-free option)",
         "Severe TBI Arousal Recovery (Giacino NEJM RCT)",
         "Tardive Dyskinesia / Weight Gain Adjunct (off-label)"
@@ -28748,6 +28887,7 @@
       ],
       "synonyms": [
         "Pramipexole",
+        "Side-Effect / Movement Disorder Agent",
         "Parkinson Hastalığı",
         "Orta-Ağır Huzursuz Bacaklar Sendromu (yalnızca alfa-2-delta ligand ve demir başarısızlığında — AASM 2025)",
         "Dirençli Bipolar Depresyon / Anhedoni (3. basamak uzman off-label — Goldberg RCT)"
@@ -28775,7 +28915,7 @@
       "primaryKeyword": "Pramipexole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Pramipexole",
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Pexola",
         "Parkyn",
         "Sifrol",
@@ -28802,7 +28942,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Parkinson’s Disease",
         "Moderate-Severe RLS (2nd/3rd-line ONLY after iron & gabapentinoids fail per AASM 2025!)",
         "Refractory Bipolar Depression / Anhedonia (3rd-line specialist off-label)"
@@ -28840,6 +28980,7 @@
       ],
       "synonyms": [
         "Ropinirole",
+        "Side-Effect / Movement Disorder Agent",
         "Parkinson Hastalığı",
         "Huzursuz Bacaklar Sendromu (yalnızca demir ve alfa-2-delta ligandlarına dirençli seçilmiş vakalarda)"
       ],
@@ -28865,7 +29006,7 @@
       "primaryKeyword": "Ropinirole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Ropinirole",
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Requip",
         "Ropirex",
         "Ropinirole indications",
@@ -28889,7 +29030,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Yan Etki Yönetimi / Hareket Bozukluğu Ajanı",
+        "Side-Effect / Movement Disorder Agent",
         "Parkinson’s Disease",
         "RLS (ONLY refractory cases after iron and alpha-2-delta ligands per AASM 2025)"
       ]
@@ -28928,6 +29069,7 @@
       ],
       "synonyms": [
         "Cyproheptadine",
+        "Addiction Treatment / Antidote",
         "Orta-Ağır Serotonin Sendromu (oral/nazogastrik antidot — Boyer & Shannon NEJM)",
         "Alerjik Rinit / İştah Kaybı (onaylı)",
         "SSRI İlişkili Anorgazmi / Kabuslar (düşük kanıtlı off-label; SSRI antidepresan etkisini geri çevirebilir!)"
@@ -28955,7 +29097,7 @@
       "primaryKeyword": "Cyproheptadine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Cyproheptadine",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Sipraktin",
         "Prakten",
         "Cyproheptadine indications",
@@ -28982,7 +29124,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Moderate-to-Severe Serotonin Syndrome (oral/NG 5-HT2A antidote)",
         "Allergic Rhinitis/Appetite (approved)",
         "SSRI Sexual Dysfunction (off-label — risks depressive relapse!)"
@@ -29019,6 +29161,7 @@
       ],
       "synonyms": [
         "N-Acetylcysteine (NAC)",
+        "Addiction Treatment / Antidote",
         "Parasetamol (Asetaminofen) İntihar/Aşırı Doz Antidotu (Hayati Acil!)",
         "Trikotillomani & Ekskoriasyon (Deri Yolma) Bozukluğu (Grant RCT’leri — off-label)",
         "Madde Aşermesi / Şizofreni-Bipolar Ek Çalışmaları (karışık/ikincil kanıt)"
@@ -29046,7 +29189,7 @@
       "primaryKeyword": "N-Acetylcysteine (NAC) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "N-Acetylcysteine (NAC)",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Asist",
         "Mucomyst",
         "NAC 600",
@@ -29074,7 +29217,7 @@
         "acetaminophen / acetaminophen overdose antidote (life-saving emergency!)"
       ],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Acetaminophen / Paracetamol Overdose Antidote (Life-Saving Emergency!)",
         "Trichotillomania & Excoriation Disorder (Grant RCTs — off-label)",
         "Mixed bipolar/schizophrenia adjunct evidence"
@@ -29111,6 +29254,7 @@
       ],
       "synonyms": [
         "Nicotine Replacement Therapy (NRT)",
+        "Addiction Treatment / Antidote",
         "Tütün / Nikotin Kullanım Bozukluğu ve Akut Yatan Hasta Nikotin Yoksunluğu Kontrolü"
       ],
       "regionalVariants": [],
@@ -29134,7 +29278,7 @@
       "primaryKeyword": "Nicotine Replacement Therapy (NRT) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Nicotine Replacement Therapy (NRT)",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Nicorette",
         "Nicotinell",
         "Nicotine Replacement Therapy (NRT) indications",
@@ -29156,7 +29300,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Tobacco / Nicotine Use Disorder & Acute Inpatient Withdrawal Management"
       ]
     },
@@ -29192,6 +29336,7 @@
       ],
       "synonyms": [
         "Cytisine (Cytisinicline)",
+        "Addiction Treatment / Antidote",
         "Erişkin Tütün / Nikotin Bağımlılığı Tedavisi (25 günlük standart kür veya 6-12 haftalık modern ORCA rejimi)"
       ],
       "regionalVariants": [],
@@ -29215,7 +29360,7 @@
       "primaryKeyword": "Cytisine (Cytisinicline) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Cytisine (Cytisinicline)",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Tabex",
         "Desmoxan",
         "Cytisine (Cytisinicline) indications",
@@ -29238,7 +29383,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Adult Tobacco / Nicotine Cessation (25-day standard or 6–12 week ORCA regimen)"
       ]
     },
@@ -29271,6 +29416,7 @@
         "Flumazenil uyku etkileri"
       ],
       "synonyms": [
+        "Addiction Treatment / Antidote",
         "Prosedürel Benzodiazepin Sedasyonunun Geri Çevrilmesi",
         "Seçilmiş İzole İatrojenik/Pediatrik Benzodiazepin Aşırı Dozu"
       ],
@@ -29296,7 +29442,7 @@
       "primaryKeyword": "Flumazenil pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Flumazenil",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Anexate",
         "Flumazenil indications",
         "Flumazenil adverse effects side effects",
@@ -29316,7 +29462,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Reversal of Iatrogenic Procedural Benzodiazepine Sedation",
         "Selected Isolated Acute Non-Habituated BZD Overdose"
       ]
@@ -29350,6 +29496,7 @@
       ],
       "synonyms": [
         "Thiamine (Vitamin B1)",
+        "Addiction Treatment / Antidote",
         "Wernicke Ensefalopatisi (ACİL YÜKSEK DOZ IV!)",
         "Alkol Kullanım Bozukluğu / Malnütrisyon / Hiperemezis Gravidarumda Profilaksi"
       ],
@@ -29375,7 +29522,7 @@
       "primaryKeyword": "Thiamine (Vitamin B1) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Thiamine (Vitamin B1)",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Benerva",
         "Bemiks",
         "Thiamine (Vitamin B1) indications",
@@ -29396,7 +29543,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Wernicke Encephalopathy (URGENT HIGH-DOSE IV!)",
         "Alcohol Use Disorder / Malnutrition / Hyperemesis Gravidarum Prophylaxis"
       ]
@@ -29431,6 +29578,7 @@
       ],
       "synonyms": [
         "Dantrolene",
+        "Addiction Treatment / Antidote",
         "Ağır Nöroleptik Malign Sendrom (NMS — ekstrem hipertermi/rijidite/rabdomiyoliz, off-label kılavuz standartı)",
         "Malign Hipertermi (onaylı)"
       ],
@@ -29456,7 +29604,7 @@
       "primaryKeyword": "Dantrolene pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Dantrolene",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Dantrium",
         "Revonto",
         "Ryanodex",
@@ -29479,7 +29627,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Severe Neuroleptic Malignant Syndrome (NMS — extreme hyperthermia/rigidity/rhabdomyolysis, off-label ICU standard)",
         "Malignant Hyperthermia (approved)"
       ]
@@ -29515,6 +29663,7 @@
       ],
       "synonyms": [
         "Bromocriptine",
+        "Addiction Treatment / Antidote",
         "Orta-Ağır Nöroleptik Malign Sendrom (NMS — oral/NG merkezi D2 restorasyonu)",
         "Prolaktinoma / Akromegali (onaylı)"
       ],
@@ -29540,7 +29689,7 @@
       "primaryKeyword": "Bromocriptine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Bromocriptine",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Parlodel",
         "Bromocriptine indications",
         "Bromocriptine adverse effects side effects",
@@ -29562,7 +29711,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Moderate-to-Severe Neuroleptic Malignant Syndrome (NMS — oral/NG central D2 restoration)",
         "Hyperprolactinemia / Acromegaly"
       ]
@@ -29596,6 +29745,7 @@
       ],
       "synonyms": [
         "Sodium Bicarbonate (IV TCA Antidote)",
+        "Addiction Treatment / Antidote",
         "TSA (ve Diphenhydramine/Bupropion bazı Na+ kanal blokerleri) Aşırı Dozunda QRS > 100 ms, Ventriküler Aritmi veya Dirençli Hipotansiyon"
       ],
       "regionalVariants": [],
@@ -29619,7 +29769,7 @@
       "primaryKeyword": "Sodium Bicarbonate (IV TCA Antidote) pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Sodium Bicarbonate (IV TCA Antidote)",
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "Sodium Bicarbonate (IV TCA Antidote) indications",
         "Sodium Bicarbonate (IV TCA Antidote) adverse effects side effects",
         "Sodium Bicarbonate (IV TCA Antidote) mechanism of action",
@@ -29637,7 +29787,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Bağımlılık Tedavisi / Antidot",
+        "Addiction Treatment / Antidote",
         "TCA (Amitriptyline, Clomipramine, Desipramine, Maprotiline) & Na+-Channel Blocker Overdose with QRS >100 ms, Ventricular Arrhythmia, or Hypotension"
       ]
     },
@@ -29672,6 +29822,7 @@
       ],
       "synonyms": [
         "Dextromethorphan / Quinidine",
+        "Special Neuropsychiatric Agent",
         "Psödobulber Afekt (PBA — ALS, MS, inme veya TBH zemininde patolojik ağlama/gülme)"
       ],
       "regionalVariants": [],
@@ -29695,7 +29846,7 @@
       "primaryKeyword": "Dextromethorphan / Quinidine pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Dextromethorphan / Quinidine",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Nuedexta",
         "Dextromethorphan / Quinidine indications",
         "Dextromethorphan / Quinidine adverse effects side effects",
@@ -29717,7 +29868,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Pseudobulbar Affect (PBA — involuntary pathologic crying/laughing in ALS, MS, stroke, TBI)"
       ]
     },
@@ -29751,6 +29902,7 @@
       ],
       "synonyms": [
         "Lecanemab",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Erken Evre Alzheimer Hastalığı (Hafif Kognitif Bozukluk [MCI] veya Hafif Demans — amiloid pozitifliği PET/BOS ile kanıtlı!)"
       ],
       "regionalVariants": [],
@@ -29774,7 +29926,7 @@
       "primaryKeyword": "Lecanemab pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Lecanemab",
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Leqembi",
         "Lecanemab indications",
         "Lecanemab adverse effects side effects",
@@ -29793,7 +29945,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Early Alzheimer’s Disease (MCI or Mild Dementia with confirmed brain amyloid pathology by PET/CSF)"
       ]
     },
@@ -29826,6 +29978,7 @@
         "Donanemab Monoklonal antikor proteolitik katabolizması"
       ],
       "synonyms": [
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Erken Semptomatik Alzheimer Hastalığı (MCI veya Hafif Demans — amiloid patolojisi doğrulanmış)"
       ],
       "regionalVariants": [],
@@ -29849,7 +30002,7 @@
       "primaryKeyword": "Donanemab pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Donanemab",
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Kisunla",
         "Donanemab indications",
         "Donanemab adverse effects side effects",
@@ -29867,7 +30020,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)",
+        "Dementia / Cognitive Enhancer (ChEI / NMDA)",
         "Early Symptomatic Alzheimer’s Disease (amyloid-positive MCI or Mild Dementia)"
       ]
     },
@@ -29903,6 +30056,7 @@
       ],
       "synonyms": [
         "Sodium Oxybate / Low-Sodium Oxybate",
+        "Special Neuropsychiatric Agent",
         "Narkolepsi Tip 1 Katapleksi ve Aşırı Gündüz Uykululuğu (AASM Güçlü Öneri)",
         "İdiyopatik Hipersomni (Xywav — FDA)"
       ],
@@ -29928,7 +30082,7 @@
       "primaryKeyword": "Sodium Oxybate / Low-Sodium Oxybate pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Sodium Oxybate / Low-Sodium Oxybate",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Xyrem",
         "Xywav",
         "Sodium Oxybate / Low-Sodium Oxybate indications",
@@ -29952,7 +30106,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Narcolepsy Type 1 Cataplexy & Excessive Daytime Sleepiness (AASM Strong Recommendation)",
         "Idiopathic Hypersomnia (Xywav — FDA)"
       ]
@@ -29988,6 +30142,7 @@
       ],
       "synonyms": [
         "Riluzole",
+        "Special Neuropsychiatric Agent",
         "ALS (Onaylı Endikasyon)",
         "Dirençli OKB / TRD Ek Tedavisi (Araştırma / Off-label — düşük-orta ve karmaşık RCT kanıtı; rutin standart değildir)"
       ],
@@ -30013,7 +30168,7 @@
       "primaryKeyword": "Riluzole pharmacology, dosing and side effects",
       "secondaryKeywords": [
         "Riluzole",
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Rilutek",
         "Riluzole indications",
         "Riluzole adverse effects side effects",
@@ -30035,7 +30190,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Özel Klinik Psikotrop / Nöropsikiyatrik Ajan",
+        "Special Neuropsychiatric Agent",
         "Amyotrophic Lateral Sclerosis (ALS — approved)",
         "Refractory OCD / TRD Glutamatergic Adjunct (Investigational / Off-Label — mixed RCT results)"
       ]
@@ -59451,7 +59606,7 @@
       ],
       "synonyms": [
         "Yaşlılarda üzüntü yerine ağrı unutkanlık depresyon",
-        "Late-Life Depression (LLD) & Vasküler Hipotez"
+        "Late-Life Depression (LLD) & Vascular Hypothesis"
       ],
       "regionalVariants": [],
       "relatedEntities": [
@@ -59471,14 +59626,14 @@
       "searchIntent": "patient_education",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/everyone/symptoms/late-life-depression-atypical-presentation",
-      "primaryKeyword": "Late-Life Depression (LLD) & Vasküler Hipotez definition and clinical overview",
+      "primaryKeyword": "Late-Life Depression (LLD) & Vascular Hypothesis definition and clinical overview",
       "secondaryKeywords": [
-        "What is Late-Life Depression (LLD) & Vasküler Hipotez?",
-        "Late-Life Depression (LLD) & Vasküler Hipotez",
-        "Late-Life Depression (LLD) & Vasküler Hipotez clinical features signs",
-        "Late-Life Depression (LLD) & Vasküler Hipotez causes mechanisms",
-        "Late-Life Depression (LLD) & Vasküler Hipotez differential diagnosis",
-        "Late-Life Depression (LLD) & Vasküler Hipotez associated conditions",
+        "What is Late-Life Depression (LLD) & Vascular Hypothesis?",
+        "Late-Life Depression (LLD) & Vascular Hypothesis",
+        "Late-Life Depression (LLD) & Vascular Hypothesis clinical features signs",
+        "Late-Life Depression (LLD) & Vascular Hypothesis causes mechanisms",
+        "Late-Life Depression (LLD) & Vascular Hypothesis differential diagnosis",
+        "Late-Life Depression (LLD) & Vascular Hypothesis associated conditions",
         "late life depression symptoms geriatric presentation"
       ],
       "synonyms": [
@@ -64075,14 +64230,14 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/hado",
-      "primaryKeyword": "HADÖ (Hospital Anxiety and Depression Scale (HADS)) scoring and cutoffs",
+      "primaryKeyword": "HADS (Hospital Anxiety and Depression Scale (HADS)) scoring and cutoffs",
       "secondaryKeywords": [
-        "HADÖ",
+        "HADS",
         "Hospital Anxiety and Depression Scale (HADS)",
-        "HADÖ psychiatric rating scale",
-        "HADÖ validation psychometrics",
-        "HADÖ licensing limitations",
-        "HADÖ cutoff interpretation"
+        "HADS psychiatric rating scale",
+        "HADS validation psychometrics",
+        "HADS licensing limitations",
+        "HADS cutoff interpretation"
       ],
       "synonyms": [
         "Hastane Anksiyete ve Depresyon Ölçeği (HADÖ / HADS)",
@@ -64090,7 +64245,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "HADÖ",
+        "HADS",
         "Çoklu Durum Ölçekleri"
       ]
     },
@@ -64202,15 +64357,15 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/mmse",
-      "primaryKeyword": "SMMT / MMSE (Mini-Mental State Examination (MMSE)) scoring and cutoffs",
+      "primaryKeyword": "MMSE (Mini-Mental State Examination (MMSE)) scoring and cutoffs",
       "secondaryKeywords": [
-        "SMMT / MMSE",
+        "MMSE",
         "Mini-Mental State Examination (MMSE)",
         "Mini-Mental State Examination (MMSE) / Standardize Mini Mental Test",
-        "SMMT / MMSE psychiatric rating scale",
-        "SMMT / MMSE validation psychometrics",
-        "SMMT / MMSE licensing limitations",
-        "SMMT / MMSE cutoff interpretation"
+        "MMSE psychiatric rating scale",
+        "MMSE validation psychometrics",
+        "MMSE licensing limitations",
+        "MMSE cutoff interpretation"
       ],
       "synonyms": [
         "Standardize Mini Mental Test (SMMT / MMSE)",
@@ -64218,7 +64373,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "SMMT / MMSE",
+        "MMSE",
         "Çoklu Durum Ölçekleri"
       ]
     },
@@ -65297,14 +65452,14 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/cybocs",
-      "primaryKeyword": "Ç-YBOCS / CY-BOCS (Children’s Yale-Brown Obsessive Compulsive Scale (CY-BOCS)) scoring and cutoffs",
+      "primaryKeyword": "CY-BOCS (Children’s Yale-Brown Obsessive Compulsive Scale (CY-BOCS)) scoring and cutoffs",
       "secondaryKeywords": [
-        "Ç-YBOCS / CY-BOCS",
+        "CY-BOCS",
         "Children’s Yale-Brown Obsessive Compulsive Scale (CY-BOCS)",
-        "Ç-YBOCS / CY-BOCS psychiatric rating scale",
-        "Ç-YBOCS / CY-BOCS validation psychometrics",
-        "Ç-YBOCS / CY-BOCS licensing limitations",
-        "Ç-YBOCS / CY-BOCS cutoff interpretation"
+        "CY-BOCS psychiatric rating scale",
+        "CY-BOCS validation psychometrics",
+        "CY-BOCS licensing limitations",
+        "CY-BOCS cutoff interpretation"
       ],
       "synonyms": [
         "Çocuklar İçin Yale-Brown Obsesyon Kompülsiyon Ölçeği (CY-BOCS)",
@@ -65312,7 +65467,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "Ç-YBOCS / CY-BOCS",
+        "CY-BOCS",
         "Obsesif Kompulsif Bozukluk (OKB) Ölçekleri"
       ]
     },
@@ -65488,14 +65643,14 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/dbgc",
-      "primaryKeyword": "DBGÇ / DDIS (Dissociative Disorders Interview Schedule (DDIS)) scoring and cutoffs",
+      "primaryKeyword": "DDIS (Dissociative Disorders Interview Schedule (DDIS)) scoring and cutoffs",
       "secondaryKeywords": [
-        "DBGÇ / DDIS",
+        "DDIS",
         "Dissociative Disorders Interview Schedule (DDIS)",
-        "DBGÇ / DDIS psychiatric rating scale",
-        "DBGÇ / DDIS validation psychometrics",
-        "DBGÇ / DDIS licensing limitations",
-        "DBGÇ / DDIS cutoff interpretation"
+        "DDIS psychiatric rating scale",
+        "DDIS validation psychometrics",
+        "DDIS licensing limitations",
+        "DDIS cutoff interpretation"
       ],
       "synonyms": [
         "Dissosiyatif Bozukluklar İçin Görüşme Çizelgesi (DBGÇ / DDIS)",
@@ -65503,7 +65658,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "DBGÇ / DDIS",
+        "DDIS",
         "Travma Ölçekleri"
       ]
     },
@@ -65936,14 +66091,14 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/yso_kf3",
-      "primaryKeyword": "YSÖ-KF3 (Young Schema Questionnaire – Short Form 3 (YSQ-S3)) scoring and cutoffs",
+      "primaryKeyword": "YSQ-S3 (Young Schema Questionnaire – Short Form 3 (YSQ-S3)) scoring and cutoffs",
       "secondaryKeywords": [
-        "YSÖ-KF3",
+        "YSQ-S3",
         "Young Schema Questionnaire – Short Form 3 (YSQ-S3)",
-        "YSÖ-KF3 psychiatric rating scale",
-        "YSÖ-KF3 validation psychometrics",
-        "YSÖ-KF3 licensing limitations",
-        "YSÖ-KF3 cutoff interpretation"
+        "YSQ-S3 psychiatric rating scale",
+        "YSQ-S3 validation psychometrics",
+        "YSQ-S3 licensing limitations",
+        "YSQ-S3 cutoff interpretation"
       ],
       "synonyms": [
         "Young Şema Ölçeği - Kısa Form 3 (YSÖ-KF3)",
@@ -65951,7 +66106,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "YSÖ-KF3",
+        "YSQ-S3",
         "Şema Ölçekleri"
       ]
     },
@@ -66000,15 +66155,15 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/bcsl",
-      "primaryKeyword": "BCSL / BÇÖ (Cognitive Distortions Assessment Overview (BCSL)) scoring and cutoffs",
+      "primaryKeyword": "BCSL (Cognitive Distortions Assessment Overview (BCSL)) scoring and cutoffs",
       "secondaryKeywords": [
-        "BCSL / BÇÖ",
+        "BCSL",
         "Cognitive Distortions Assessment Overview (BCSL)",
         "Cognitive Distortions Scale / Bilişsel Çarpıtmalar Ölçeği Uyarlama Özeti",
-        "BCSL / BÇÖ psychiatric rating scale",
-        "BCSL / BÇÖ validation psychometrics",
-        "BCSL / BÇÖ licensing limitations",
-        "BCSL / BÇÖ cutoff interpretation"
+        "BCSL psychiatric rating scale",
+        "BCSL validation psychometrics",
+        "BCSL licensing limitations",
+        "BCSL cutoff interpretation"
       ],
       "synonyms": [
         "Bilişsel Çarpıtmalar Değerlendirme Özeti (BCSL)",
@@ -66016,7 +66171,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "BCSL / BÇÖ",
+        "BCSL",
         "Şema Ölçekleri"
       ]
     },
@@ -66064,14 +66219,14 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/pbq_kf",
-      "primaryKeyword": "PBQ-KF (Personality Belief Questionnaire – Short Form (PBQ-SF)) scoring and cutoffs",
+      "primaryKeyword": "PBQ-SF (Personality Belief Questionnaire – Short Form (PBQ-SF)) scoring and cutoffs",
       "secondaryKeywords": [
-        "PBQ-KF",
+        "PBQ-SF",
         "Personality Belief Questionnaire – Short Form (PBQ-SF)",
-        "PBQ-KF psychiatric rating scale",
-        "PBQ-KF validation psychometrics",
-        "PBQ-KF licensing limitations",
-        "PBQ-KF cutoff interpretation"
+        "PBQ-SF psychiatric rating scale",
+        "PBQ-SF validation psychometrics",
+        "PBQ-SF licensing limitations",
+        "PBQ-SF cutoff interpretation"
       ],
       "synonyms": [
         "Kişilik İnançları Ölçeği - Kısa Form (PBQ-KF)",
@@ -66079,7 +66234,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "PBQ-KF",
+        "PBQ-SF",
         "Şema Ölçekleri"
       ]
     },
@@ -66128,15 +66283,15 @@
       "searchIntent": "clinical_tool_usage",
       "indexingStatus": "noindex_reference",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/dusunce_ozellikleri",
-      "primaryKeyword": "TAF / DÖÖ (Thought-Action Fusion & Thought Characteristics Overview (TAF)) scoring and cutoffs",
+      "primaryKeyword": "TAF (Thought-Action Fusion & Thought Characteristics Overview (TAF)) scoring and cutoffs",
       "secondaryKeywords": [
-        "TAF / DÖÖ",
+        "TAF",
         "Thought-Action Fusion & Thought Characteristics Overview (TAF)",
         "Thought-Action Fusion Scale (TAFS) — 19 Maddelik Orijinal Ölçek",
-        "TAF / DÖÖ psychiatric rating scale",
-        "TAF / DÖÖ validation psychometrics",
-        "TAF / DÖÖ licensing limitations",
-        "TAF / DÖÖ cutoff interpretation"
+        "TAF psychiatric rating scale",
+        "TAF validation psychometrics",
+        "TAF licensing limitations",
+        "TAF cutoff interpretation"
       ],
       "synonyms": [
         "Düşünce-Eylem Kaynaşması / Düşünce Özellikleri Özeti",
@@ -66144,7 +66299,7 @@
       ],
       "regionalVariants": [],
       "relatedEntities": [
-        "TAF / DÖÖ",
+        "TAF",
         "Bilişsel Değerlendirme Ölçekleri"
       ]
     },

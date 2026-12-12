@@ -58,13 +58,13 @@ export function computeRouteContentHash(route: HashableSeoRoute): string {
 export function reconcileSeoLastmodManifest(params: {
   currentRoutes: HashableSeoRoute[];
   existingManifest?: SeoLastmodManifest;
-  baselineHashes?: Record<string, { hash: string; dateModified?: string | null }>;
   todayIso: string;
 }): {
   manifest: SeoLastmodManifest;
   stats: { preservedDated: number; updatedToday: number; omittedUndated: number; scrubbedInvalid: number };
 } {
-  const { currentRoutes, existingManifest = {}, baselineHashes, todayIso } = params;
+  const { currentRoutes, existingManifest = {}, todayIso } = params;
+  const isManifestRecovery = Object.keys(existingManifest).length === 0;
   const nextManifest: SeoLastmodManifest = {};
   let preservedDated = 0;
   let updatedToday = 0;
@@ -98,19 +98,14 @@ export function reconcileSeoLastmodManifest(params: {
       continue;
     }
 
-    const baseline = baselineHashes?.[route.path];
-    if (baseline) {
-      if (baseline.hash === hash) {
-        nextManifest[route.path] = { hash };
-        omittedUndated++;
-      } else {
-        nextManifest[route.path] = { hash, lastmod: todayIso };
-        updatedToday++;
-      }
+    if (isManifestRecovery) {
+      // Safe recovery when no manifest exists: record content hash without fabricating a bulk lastmod date.
+      nextManifest[route.path] = { hash };
+      omittedUndated++;
       continue;
     }
 
-    // Newly added route not present in prior manifest or baseline snapshot
+    // Newly added route added to an already-tracked manifest
     nextManifest[route.path] = { hash, lastmod: todayIso };
     updatedToday++;
   }

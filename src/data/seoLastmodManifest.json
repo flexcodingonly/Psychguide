@@ -16,7 +16,8 @@
     "hash": "6d259169b410469943735ee1b72b31b88f4bb6f6e2f141fe686374bec88c7fcd"
   },
   "/kullanim-kosullari": {
-    "hash": "e55c1c3e10255dc0ab67ee5018ac7fba76b5c1f196a80a288d33eb08171b7353"
+    "hash": "a8aee779acd95164b66d6bf29b2f5ed8a62c220c7110f2d54c39aab2b7fb8f18",
+    "lastmod": "2026-12-12"
   },
   "/kaynaklar": {
     "hash": "b33b288b22eed1e992a08f83fd9a9117adbfd041a53cfe1ed171bc396794580c"
@@ -1800,7 +1801,8 @@
     "hash": "307ac0b5642d77c1a73a21cc0331d673c7214d1ac8c5450c9bdfb323d97cd8e0"
   },
   "/en/terms": {
-    "hash": "1caf80187e196928c267855d740424f7a82d3d61003b9c030ca74fdd3193da23"
+    "hash": "babacd49d7597e01350de68ffdef2e433d436a10bb1d076b524ab3669eb1e6fb",
+    "lastmod": "2026-12-12"
   },
   "/en/resources": {
     "hash": "2456a3ff80abe45e5af34c087ee1ff21f19b050333d5d1eeec03e1b7e0dd75dd"
@@ -3025,22 +3027,26 @@
     "hash": "57381d07a202dfb80117e5d8e1dd4fe69e5611384d22e2c7339126934334d340"
   },
   "/en/clinical/medications/bupropion": {
-    "hash": "7393b0eb162fac8c6d983c458234c5335b99464b9a2ed918c32f85c027dc7857"
+    "hash": "f623e2707eaadacbb213e874f7abd019f2639b2027bfe0789d515f00f403f4c4",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/mirtazapine": {
-    "hash": "a4060656ae0e1fe28898b5238bcd44639c89e88bf807a3845c5d53e475cf1f9b"
+    "hash": "9a50eb85563cf102a4e6ac07663130413f90e545f19601b3ab3ea3c7a095fc9c",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/olanzapine": {
     "hash": "11d9029aa7895e1ddff2c3bbeb0d20f945dc68b4c9736ed452fbd1ca51a7dc10"
   },
   "/en/clinical/medications/quetiapine": {
-    "hash": "5a579fab23e42f6500f4c411efb4ed46cc78d06722cc60ea7c29df8c5e52e153"
+    "hash": "ddbba70a2f51e0748dd6cc7a4be66733bfca18ad1384c0ca7ad66a89d3b78de2",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/risperidone": {
     "hash": "9b16dafed689a04f299d4d8e72688681537e1fe84e265054c632c9f8be63e81e"
   },
   "/en/clinical/medications/aripiprazole": {
-    "hash": "6931be8c7d52996585c9b6521b4c6e33ec54c8d57c1f47f27f3d76d314b7ec94"
+    "hash": "a83be5e43a47447a1d4b154de34ae370d4f3008beb7bb4aff3620a1834c00fe6",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/clozapine": {
     "hash": "6087007b270241b8c753060880d12d6709e617434d806ed8c0b6e2ffbb3d09e5"
@@ -3055,7 +3061,8 @@
     "hash": "f2c58faf58d18494db3ff06a4ea44ae6fb72ede29bc5e7d2f0e147ca4b8dafa0"
   },
   "/en/clinical/medications/haloperidol": {
-    "hash": "f5e138082f5082299de81d28ea3ce0adc1044b591841b2c8e2998431b2465660"
+    "hash": "6f5c7b5a369bf11cb6c86f3498c82a1ba9e9317ff49396073c947f684d4db3bb",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/diazepam": {
     "hash": "11dead7a00a8f056b03c115f250cc865a80bafd8c325ef847402e47c4edef7a4"
@@ -3082,13 +3089,15 @@
     "hash": "22d748f35161d6215ae044a6af5b40bfbcb0a8057ecc2121ef279ba3ee38fc5d"
   },
   "/en/clinical/medications/trazodone": {
-    "hash": "288a52f3fcd1b2a1c25ef104e512e570e081af9d23aef020755110b04522ff8a"
+    "hash": "4cef51552c050100fb5993be10fb3f59d8b06a4a65e371eeaf709444bdadd7f7",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/agomelatine": {
     "hash": "92a09557ef92b927042cd4445aa6e14ad567daccc26201a47dbdd73adff5f63a"
   },
   "/en/clinical/medications/moclobemide": {
-    "hash": "1964a43d98fe0f67058db632321b008d42c8e2cf1867e2c484ba2669215abd3a"
+    "hash": "df1463dc9abf8469b35b591ed1f81cc0366351883f58380be9b4cab0426eb4f9",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/tianeptine": {
     "hash": "ea618f9b092d534ef6b7cad17b29c3340e4f613535da59ba8d20780ca90f4d69"
@@ -3097,13 +3106,16 @@
     "hash": "6469789da444acd2e1e51c5fe68ad7781b7879dd45edfdca74cabe7d32631553"
   },
   "/en/clinical/medications/amitriptyline": {
-    "hash": "a9a7e2a408accd62042798cc7a8e794c2969ffe98c4409b9f1911973f9060d0d"
+    "hash": "6a5d66d9e04074278a4ec34077d813189311832222e127a1007afe5f00a4a7fd",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/clomipramine": {
-    "hash": "eab3d8f2d2237b7520fde31f9e3c49066628a36fc77da736629cf37a25a33393"
+    "hash": "e6290c0b0cb07bb5dde5b047c6fe5a86034c192ccc989a7fa2d27b7672b0e37a",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/imipramine": {
-    "hash": "54f7d6c8da0f24315afb95dd533cc8e802e4ad65790614022d30862fd10a81a9"
+    "hash": "cee2b89ca5731ce087b63369f44c5dae37c4fb19f674c96e62f6668659cb1f64",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/opipramol": {
     "hash": "8a998cdd6b48e57c88054f4d3978813d35727545093ef14ae71472ffadeafac5"
@@ -3115,7 +3127,8 @@
     "hash": "f085416ca5d4a9964f824190ee9f26018b0f02cceb221da85081f59de8a95bda"
   },
   "/en/clinical/medications/sulpiride": {
-    "hash": "ebb32d21b0f786b525662f1a34a7893e53cb39d485b433e8668f33676fd64cf3"
+    "hash": "e4d04b84dfdf41ea480efd46f52cdc9b2aba09f4efd3d6a300e6381db1bebd23",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/ziprasidone": {
     "hash": "a6bd84b17844d6f0ed1763c4f814ff7dcc8e7e67cbf476c3633727e1d83d9198"
@@ -3136,13 +3149,16 @@
     "hash": "90e3df5f0d1da97b77aaeecfb5cb4e3608dd3c9a525ee66340ed9a59e8ad299f"
   },
   "/en/clinical/medications/zuclopenthixol": {
-    "hash": "1a6d24a288c5180d420369cc7bdf62873d925a86695e274806454789f3b29282"
+    "hash": "40e0008af76d8bbeef1f860029f1aca2c0841a4df021c52d3f27622c9fbd228b",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/flupenthixol": {
-    "hash": "0d97ff4b6d54880c5510d6310e125d128ffdd62f2cc12f8d71c2ea895c02c410"
+    "hash": "3b66d3ecb27b1b7e91aea0b4c3d5b088d0a6cdea0bdf4fbaaed920000044d970",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/trifluoperazine": {
-    "hash": "a67ecacaf589b1c3529a1244ab72f25948b6f3a239134e65c641dc6817337653"
+    "hash": "fe59d308c1eb6f5fb54d4e4e92bf10a7e59392fc789ee1109022753964e1dd38",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/pimozide": {
     "hash": "0c70248c1c84e7b8c10e4a9ba2c74e9435aa97a49ef9100f40dc69c76e514f7c"
@@ -3151,25 +3167,30 @@
     "hash": "e7d1d7945f0c3de5c97d3a16b8c8a097fa45883dde6a12681f65cb09bab06fac"
   },
   "/en/clinical/medications/lorazepam": {
-    "hash": "b4056ca5413c46b3006ac28e70995026e4c2854b8fe3e0eb8913188a14e67dfc"
+    "hash": "162cd0c3f2bd6131d10df15b87193c2951dab8cf15be443758c18eb27e901f70",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/clonazepam": {
     "hash": "3916ebbf17e1814c1b0a4b5abdacccf7cd82a53e34a56e0ffd6273b5e595f9b7"
   },
   "/en/clinical/medications/oxazepam": {
-    "hash": "652943ea2bd4be9414e6dc05eb9f7da15cfd2202d1e6eab47a07098661ac1ac4"
+    "hash": "3d6d4c315115fd22e210b6bc93f3ef4c0dd8c56272adf390817b41c91637ac73",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/midazolam": {
     "hash": "6d4e0849506945a2425cbba48835921975ac96bfc3c627a9e2583066c9401394"
   },
   "/en/clinical/medications/clorazepate": {
-    "hash": "a82fb621c2bcbe2c8e46e89f6f0570da53e789c5a048a906228e36199cfc742d"
+    "hash": "fcd31bc732aec3fa1fc469f966286e8a9af7e9141a98458c164c5a4f0ea5a874",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/buspirone": {
-    "hash": "44daceb9024dc335c8609a80ff5eb1dbfe10c94349450f677bd1e5b8399f845c"
+    "hash": "ae5e9118275b78c73f4eeadb6f0ed3f7c4c5f3efce6c8ed51a72649c5a5f59b8",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/pregabalin": {
-    "hash": "1183a0a9348a6ca3c9e1157922f7273d46fb0779175abab2fc0a20f07ad2bf86"
+    "hash": "9ecb12b98ef20c76973257b1d50cc8530968bbf431b08432dd6e0085e4cd974a",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/hydroxyzine": {
     "hash": "7edf59622bc7948fe964a0c99a921532a21933f167a426778d6aac8b355c0744"
@@ -3199,13 +3220,15 @@
     "hash": "ecceba0cc3bf2c027d07fc84dc92aa91ebe2c2eb227410bdd45270e579428386"
   },
   "/en/clinical/medications/clonidine": {
-    "hash": "f8d3ca1f292a9e24c1441b90dbb25af03f62805c17c0989472f0f2e09ed53346"
+    "hash": "4bc6d7dd97908865b663764ca070cc5c1bec424b6cd68092ada76f0e3a45efea",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/donepezil": {
     "hash": "aa3bc85b6886461ff567a982e3b1a76251abde1145b6a7b58ac1ab33fa740618"
   },
   "/en/clinical/medications/rivastigmine": {
-    "hash": "a38de13d3ce45d1f7d23e626a5497ec203b8e89309c19fad87f70e0df97a9f21"
+    "hash": "1e9b9d1c3a464f88ed42f8ac713a4f970d84cfe7c864bba4bafaff8aa57fbe7f",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/galantamine": {
     "hash": "af92c3a39a89c812977c9969be7d24d8ba9c45408918712986844a8dfc1bb83c"
@@ -3241,7 +3264,8 @@
     "hash": "eb7bfc5125216c8181bd1a0632318d6feccd80aa94ed1f71eeaf2a9bb521283e"
   },
   "/en/clinical/medications/trihexyphenidyl": {
-    "hash": "e6613296f3864dd3f1a5e7be7a8e793ebf0923465e5647e131ec66efe5a287ae"
+    "hash": "b67db6b0c93df768d6b5990fe64205d0cf17dfcd36c4de993fd73addce1b694e",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/valbenazine": {
     "hash": "d2e50db855a0f9f904bd5a35ed2b86ef07b4cfcc2d03a8074dae5ab8f5955d9c"
@@ -3256,19 +3280,22 @@
     "hash": "a5719d2ac8e6487c684816d3ea6a3427d513ae6e7dbf754783cb2b67a97a5ad7"
   },
   "/en/clinical/medications/gabapentin": {
-    "hash": "7c7c0b81fc15119e22b795e83b6317658fd2f9a65b4c5efdd94aa5ddfe5857db"
+    "hash": "f77ba7b289309a8eaa81c79e92ce092fd1d00c021a178447dfe5d68e1dc6a088",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/prazosin": {
     "hash": "8dae21933e207099711751aaf530548602b64010a73ee5b5bf56201090ea9225"
   },
   "/en/clinical/medications/fluphenazine": {
-    "hash": "9a141f8700d20a041fc91a9f266b8ed2b997415c50e447c76e704e1b8ed23844"
+    "hash": "992fdb76b3589a622f955be9db314768b270b08a99bf42619c7441cafb146ba9",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/asenapine": {
     "hash": "dffedf25f7955d31fe33d6160cbcbf44411dce49f6b9a8b6d399ceb38c7a5a66"
   },
   "/en/clinical/medications/levomepromazine": {
-    "hash": "a878f22c64e1688f95f5739e48c86a335119cdcd8743dad45ce2705fded76e24"
+    "hash": "b4a70564a72b02c3295c3c6901068fb7e2e3a570b5d5e070191768373e0aebad",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/esketamine": {
     "hash": "01b57538dc458659ac1e386c2585734488a3ddbb51eab6041782f22e77db54cb"
@@ -3286,7 +3313,8 @@
     "hash": "9f15f6e9665b75ba172b9d0d5f2600c20bfa4e83753f7cc8b44e0f5ebbb554c1"
   },
   "/en/clinical/medications/paliperidone_lai_1m": {
-    "hash": "e55bd37c17a057b4c4925e4a2755282405c70272c9e838c602f72fc099ca4e9d"
+    "hash": "a5a1b2412928b3ee8bdfdb4375a06457ec73eba4749f41ad59241544eabbef52",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/paliperidone_lai_3m": {
     "hash": "b479a870c8b4e57b97a31a8fb8bee74209fe609659865a96f02aec0c29124c5a"
@@ -3298,10 +3326,12 @@
     "hash": "f5019dc06ad9a50363f8f8b0fe6c4a0c0f4f7c0e505a6f1c35f892cbd2edb072"
   },
   "/en/clinical/medications/olanzapine_lai": {
-    "hash": "2671d607cfdfa367ac1575340ac662ea272cea621ae5d865b8f572e5e3f31761"
+    "hash": "db17c02c6509269972bc23a78fed8ccce6d41b5f9d8b17be8dea090e4473de25",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/zuclopenthixol_depo": {
-    "hash": "8b2d13f20e627664eae43399556ad03afa1cf56f3d202102472dd7304466e974"
+    "hash": "2dc68dded93c14895b7e164caca226f23fb85bb4998d2f813e7c71622b4e5755",
+    "lastmod": "2026-12-12"
   },
   "/en/clinical/medications/haloperidol_depo": {
     "hash": "3b82fd34e192e9b17e1a5f42f09f35cb80ba147e32216b54c0c25028966023e5"

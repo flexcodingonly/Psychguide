@@ -11,7 +11,9 @@ import { MEDICATIONS_DATA } from '../src/data/medicationsData';
 import { SCALES_DATA } from '../src/data/scalesData';
 import { COMMON_SYMPTOMS_DATA } from '../src/data/commonSymptomsData';
 import {
+  computeRouteContentHash,
   isValidPastOrPresentIsoDate,
+  type HashableSeoRoute,
   type SeoLastmodManifest
 } from './seoLastmodHelper';
 
@@ -205,26 +207,46 @@ const manifest: SeoLastmodManifest = manifestExists
   : {};
 
 const todayIso = new Date().toISOString().split('T')[0];
-const urlBlockRegex = /<url>\s*<loc>(.*?)<\/loc>(?:\s*<lastmod>(.*?)<\/lastmod>)?/g;
-const sitemapLastmodByUrl = new Map<string, string | undefined>();
-let ubMatch: RegExpExecArray | null;
-while ((ubMatch = urlBlockRegex.exec(sitemapXml)) !== null) {
-  sitemapLastmodByUrl.set(ubMatch[1], ubMatch[2]);
-}
+const parseSitemapLastmods = (xml: string): Map<string, string | undefined> => {
+  const map = new Map<string, string | undefined>();
+  const urlBlockRegex = /<url>\s*<loc>(.*?)<\/loc>(?:\s*<lastmod>(.*?)<\/lastmod>)?/g;
+  let ubMatch: RegExpExecArray | null;
+  while ((ubMatch = urlBlockRegex.exec(xml)) !== null) {
+    map.set(ubMatch[1], ubMatch[2]);
+  }
+  return map;
+};
+
+const sitemapLastmodByUrl = parseSitemapLastmods(sitemapXml);
+const sitemapTrLastmodByUrl = parseSitemapLastmods(sitemapTrXml);
+const sitemapEnLastmodByUrl = parseSitemapLastmods(sitemapEnXml);
 
 let invalidOrFutureDates = 0;
 let manifestMismatchCount = 0;
+let hashMismatchCount = 0;
+let segmentedSitemapDateMismatchCount = 0;
 let jsonLdDateMismatchCount = 0;
 let todayStampedCount = 0;
 let datedCount = 0;
 
 for (const r of routes) {
-  const manifestDate = manifest[r.path]?.lastmod;
+  const manifestEntry = manifest[r.path];
+  const manifestDate = manifestEntry?.lastmod;
+  const expectedHash = computeRouteContentHash(r as unknown as HashableSeoRoute);
+  if (!manifestEntry || manifestEntry.hash !== expectedHash) {
+    hashMismatchCount++;
+  }
+
   const sitemapDate = sitemapLastmodByUrl.get(r.canonicalUrl);
+  const segmentedMap = r.lang === 'en' ? sitemapEnLastmodByUrl : sitemapTrLastmodByUrl;
+  const segmentedDate = segmentedMap.get(r.canonicalUrl);
   const routeDate = r.dateModified;
 
   if (routeDate !== manifestDate || sitemapDate !== manifestDate) {
     manifestMismatchCount++;
+  }
+  if (!segmentedMap.has(r.canonicalUrl) || segmentedDate !== manifestDate) {
+    segmentedSitemapDateMismatchCount++;
   }
   if (manifestDate !== undefined) {
     datedCount++;
@@ -264,12 +286,14 @@ record(
     trLocs.length + enLocs.length === allLocs.length &&
     hasXhtmlLinks &&
     manifestExists &&
+    hashMismatchCount === 0 &&
     manifestMismatchCount === 0 &&
+    segmentedSitemapDateMismatchCount === 0 &&
     jsonLdDateMismatchCount === 0 &&
     invalidOrFutureDates === 0 &&
     !fabricatedBulkToday &&
     !competingSecondarySitemapExists,
-  `sitemap.xml=${allLocs.length} URLs (tr=${trLocs.length}, en=${enLocs.length}), manifest=${manifestExists}, dated=${datedCount}/${routes.length} (omitted=${routes.length - datedCount}, todayUpdates=${todayStampedCount}, mismatches=${manifestMismatchCount}, jsonLdMismatches=${jsonLdDateMismatchCount}, invalidDates=${invalidOrFutureDates}, bulkToday=${fabricatedBulkToday}), competingSitemap=${competingSecondarySitemapExists}, missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
+  `sitemap.xml=${allLocs.length} URLs (tr=${trLocs.length}, en=${enLocs.length}), manifest=${manifestExists}, dated=${datedCount}/${routes.length} (omitted=${routes.length - datedCount}, todayUpdates=${todayStampedCount}, hashMismatches=${hashMismatchCount}, mismatches=${manifestMismatchCount}, segmentedMismatches=${segmentedSitemapDateMismatchCount}, jsonLdMismatches=${jsonLdDateMismatchCount}, invalidDates=${invalidOrFutureDates}, bulkToday=${fabricatedBulkToday}), competingSitemap=${competingSecondarySitemapExists}, missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
 );
 
 record(

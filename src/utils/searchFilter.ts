@@ -1,5 +1,12 @@
 import { generateEnRegionalVariants, normalizeSearchText } from './searchNormalization.ts';
 import { resolveConfiguredPrimaryDomain } from './domainConfig.ts';
+import {
+  SECTION_TO_SLUG_TR,
+  SECTION_TO_SLUG_EN,
+  resolveExperimentalSlugAlias,
+  resolvePatientConditionSlugAlias,
+  resolveSymptomSlugAlias
+} from './routeAliases.ts';
 import type { AppLanguage, NavSection, UserPortalMode } from '../types.ts';
 
 export interface SearchIndexRecord {
@@ -30,33 +37,12 @@ export type RoutePathResolver = (
   lang?: AppLanguage
 ) => string;
 
-const SECTION_TO_SLUG_TR: Record<NavSection, string> = {
-  tables: 'tablolar',
-  assessment: 'degerlendirme',
-  scales: 'olcekler',
-  disorders: 'tanilar',
-  treatments: 'tedaviler',
-  emergency: 'acil',
-  special_areas: 'ozel-alanlar',
-  references: 'kaynakca'
-};
-
-const SECTION_TO_SLUG_EN: Record<NavSection, string> = {
-  tables: 'calculators',
-  assessment: 'assessment',
-  scales: 'scales',
-  disorders: 'disorders',
-  treatments: 'treatments',
-  emergency: 'emergency',
-  special_areas: 'special-areas',
-  references: 'references'
-};
-
 export function buildStaticRoutePath(
   portal: UserPortalMode,
   section?: NavSection,
   targetId?: string,
-  lang: AppLanguage = 'tr'
+  lang: AppLanguage = 'tr',
+  extraSymptomPairs?: ReadonlyArray<[string, string]>
 ): string {
   const isEn = lang === 'en';
   if (portal === 'home') return isEn ? '/en' : '/';
@@ -64,8 +50,9 @@ export function buildStaticRoutePath(
   if (portal === 'resources') return isEn ? '/en/resources' : '/kaynaklar';
   if (portal === 'research') return isEn ? '/en/research' : '/arastirmalar';
   if (portal === 'experimental') {
-    if (isEn) return targetId ? `/en/experimental/${encodeURIComponent(targetId)}` : '/en/experimental';
-    return targetId ? `/deneysel/${encodeURIComponent(targetId)}` : '/deneysel';
+    const expSlug = targetId ? resolveExperimentalSlugAlias(targetId, lang) : '';
+    if (isEn) return expSlug ? `/en/experimental/${encodeURIComponent(expSlug)}` : '/en/experimental';
+    return expSlug ? `/deneysel/${encodeURIComponent(expSlug)}` : '/deneysel';
   }
   if (portal === 'about') return isEn ? '/en/about' : '/hakkinda';
   if (portal === 'journey') return isEn ? '/en/journey' : '/hikayemiz';
@@ -99,16 +86,18 @@ export function buildStaticRoutePath(
       return isEn ? `${base}/symptoms` : `${base}/belirtiler`;
     }
     if (targetId.startsWith('belirtiler/') || targetId.startsWith('symptoms/')) {
-      const slug = targetId.startsWith('belirtiler/')
+      const rawSlug = targetId.startsWith('belirtiler/')
         ? targetId.slice('belirtiler/'.length)
         : targetId.slice('symptoms/'.length);
+      const slug = resolveSymptomSlugAlias(rawSlug, lang, extraSymptomPairs);
       return isEn
         ? `${base}/symptoms/${encodeURIComponent(slug)}`
         : `${base}/belirtiler/${encodeURIComponent(slug)}`;
     }
+    const conditionSlug = resolvePatientConditionSlugAlias(targetId, lang);
     return isEn
-      ? `${base}/condition/${encodeURIComponent(targetId)}`
-      : `${base}/hastalik/${encodeURIComponent(targetId)}`;
+      ? `${base}/condition/${encodeURIComponent(conditionSlug)}`
+      : `${base}/hastalik/${encodeURIComponent(conditionSlug)}`;
   }
 
   if (portal === 'psychodynamic') {
