@@ -45,7 +45,11 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'child-adolescent-psychiatry',
   'child-psychiatry',
   'kesfet',
-  'explore'
+  'explore',
+  'hikayemiz',
+  'hikaye',
+  'journey',
+  'our-journey'
 ];
 
 export function isLegacyHashRoute(hash: string): boolean {

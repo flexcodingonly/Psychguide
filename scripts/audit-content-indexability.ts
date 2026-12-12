@@ -254,6 +254,7 @@ export function generateContentIndexabilityReport() {
     { id: 'portal-resources', trPath: '/kaynaklar', enPath: '/en/resources' },
     { id: 'portal-experimental', trPath: '/deneysel', enPath: '/en/experimental', kwEnId: 'hub-experimental-en' },
     { id: 'authority-about', trPath: '/hakkinda', enPath: '/en/about', kwTrId: 'authority-about-tr', kwEnId: 'authority-about-en' },
+    { id: 'authority-journey', trPath: '/hikayemiz', enPath: '/en/journey', kwTrId: 'authority-journey-tr', kwEnId: 'authority-journey-en' },
     { id: 'authority-contact', trPath: '/iletisim', enPath: '/en/contact', kwTrId: 'authority-contact-tr', kwEnId: 'authority-contact-en' },
     { id: 'authority-terms', trPath: '/kullanim-kosullari', enPath: '/en/terms', kwTrId: 'authority-terms-tr', kwEnId: 'authority-terms-en' }
   ];

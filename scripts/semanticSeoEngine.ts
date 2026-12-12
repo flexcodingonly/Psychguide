@@ -2371,6 +2371,36 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     ),
     buildRecord(
       {
+        id: 'authority-journey-tr',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/hikayemiz`,
+        primaryKeyword: 'TRPsych Labs hikâyemiz ve gelişim kronolojisi',
+        secondaryKeywords: ['Clinical Pearls DS', 'PsikiyatriDB', 'PSYCHDS', 'TRPsikiyatri tarihçe'],
+        relatedEntities: ['TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'authority-journey-en',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'brand_navigation',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/journey`,
+        primaryKeyword: 'TRPsych Labs our journey and origin story',
+        secondaryKeywords: ['Clinical Pearls DS', 'PsikiyatriDB', 'PSYCHDS', 'TRPsikiyatri evolution'],
+        relatedEntities: ['TRPsych Labs']
+      },
+      stats
+    ),
+    buildRecord(
+      {
         id: 'authority-contact-tr',
         category: 'ACADEMIC_RESOURCE',
         language: 'tr',

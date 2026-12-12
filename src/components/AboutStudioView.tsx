@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getRoutePath } from '../utils/seoConfig';
+import { OrbitalGeometryOrnament } from './MedicalThemeDecorations';
 
 interface AboutStudioViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -30,7 +32,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
   onNavigatePortal,
   onNavigateHome
 }) => {
-  const { isEn } = useLanguage();
+  const { lang, isEn } = useLanguage();
 
   return (
     <div className="w-full space-y-7 pb-12">
@@ -202,6 +204,68 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
             </>
           )}
         </div>
+      </section>
+
+      {/* PART 2B: CINEMATIC OUR JOURNEY / HİKÂYEMİZ ENTRY CARD */}
+      <section aria-label={isEn ? 'Our Journey' : 'Hikâyemiz'}>
+        <a
+          href={getRoutePath('journey', undefined, undefined, lang)}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            onNavigatePortal('journey');
+          }}
+          className="group relative block rounded-3xl overflow-hidden bg-black border border-[#292E36] hover:border-[#9AB4CE]/60 p-7 sm:p-9 lg:p-10 text-[#F4F4F5] transition-all duration-300"
+        >
+          {/* Subtle ambient radial light */}
+          <div
+            className="absolute inset-0 pointer-events-none select-none opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+            aria-hidden="true"
+            style={{
+              background:
+                'radial-gradient(ellipse 52% 85% at 88% 50%, rgba(154, 180, 206, 0.14) 0%, rgba(176, 161, 138, 0.04) 48%, rgba(0, 0, 0, 0) 80%)'
+            }}
+          />
+
+          {/* Subtle scientific orbital geometry */}
+          <div
+            className="absolute -right-8 sm:right-6 top-1/2 -translate-y-1/2 pointer-events-none select-none transition-transform duration-700 group-hover:rotate-6"
+            aria-hidden="true"
+          >
+            <OrbitalGeometryOrnament className="w-52 h-52 sm:w-64 sm:h-64 text-[#9AB4CE]/[0.16]" />
+          </div>
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
+                <span className="text-[#9AB4CE]">TRPsych Labs</span>
+                <span className="text-[#292E36]" aria-hidden="true">
+                  /
+                </span>
+                <span className="text-[#B0A18A]">
+                  {isEn ? '2026 — Present' : '2026 — Günümüz'}
+                </span>
+              </div>
+
+              <h2 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-[34px] text-[#F4F4F5] tracking-tight leading-tight">
+                {isEn ? 'Our Journey' : 'Hikâyemiz'}
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#AAB7C4] leading-relaxed">
+                {isEn
+                  ? 'From a clinical pearl to a digital scientific studio.'
+                  : 'Bir klinik nottan dijital bir bilim stüdyosuna.'}
+              </p>
+            </div>
+
+            <div className="shrink-0">
+              <span className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#101218] group-hover:bg-[#17191E] border border-[#292E36] group-hover:border-[#9AB4CE]/60 text-xs sm:text-sm font-medium text-[#9AB4CE] group-hover:text-[#F4F4F5] transition-colors whitespace-nowrap">
+                <span>{isEn ? 'Discover our story' : 'Hikâyemizi keşfet'}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </div>
+          </div>
+        </a>
       </section>
 
       {/* PART 3: EDITORIAL TRANSPARENCY & MEDICAL DISCLAIMER */}

@@ -1,6 +1,6 @@
 # TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing all 1094 approved indexable routes (547 Turkish + 547 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
+> Directory Scope: This file is an expanded bilingual route directory listing all 1096 approved indexable routes (548 Turkish + 548 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
 
 # TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
@@ -12,7 +12,7 @@
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 1094 approved indexable routes (547 TR + 547 EN)
+- Languages: Turkish (default: /) and English (/en) across 1096 approved indexable routes (548 TR + 548 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -50,6 +50,7 @@
 - [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://trpsikiyatri.com/deneysel)
 - [Psikodinamik İçgörüler (20 Makale)](https://trpsikiyatri.com/psikodinamik)
 - [Hakkında · TRPsych Labs ve Dr. Mehmet Doğuş Sönmez](https://trpsikiyatri.com/hakkinda)
+- [Hikâyemiz — TRPsych Labs Gelişim Kronolojisi (TR)](https://trpsikiyatri.com/hikayemiz)
 - [İletişim ve Editöryal Geri Bildirim · TRPsikiyatri](https://trpsikiyatri.com/iletisim)
 - [Kullanım Koşulları, Gizlilik ve Tıbbi Sorumluluk · TRPsikiyatri](https://trpsikiyatri.com/kullanim-kosullari)
 
@@ -74,6 +75,7 @@
 - [Experimental 3D Neurobiology Lab (10)](https://trpsikiyatri.com/en/experimental)
 - [Psychodynamic Insights (20 Articles)](https://trpsikiyatri.com/en/psychodynamic)
 - [About · TRPsych Labs & Dr. Mehmet Doğuş Sönmez](https://trpsikiyatri.com/en/about)
+- [Our Journey — Origin Story of TRPsych Labs (EN)](https://trpsikiyatri.com/en/journey)
 - [Contact & Editorial Feedback · TRPsikiyatri](https://trpsikiyatri.com/en/contact)
 - [Terms of Use, Privacy Policy & Medical Disclaimer · TRPsikiyatri](https://trpsikiyatri.com/en/terms)
 
@@ -90,7 +92,7 @@
 
 ---
 
-## Expanded Directory by Content Cluster (1094 Approved Indexable Routes)
+## Expanded Directory by Content Cluster (1096 Approved Indexable Routes)
 
 ### Patient & Family Condition Guides — Turkish (15)
 - [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://trpsikiyatri.com/bireysel/hastalik/depresyon)

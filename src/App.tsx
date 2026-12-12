@@ -11,6 +11,10 @@ import { LegalTermsView } from './components/LegalTermsView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppLanguage, NavSection, UserPortalMode } from './types';
 
+const JourneyView = React.lazy(() =>
+  import('./components/JourneyView').then((m) => ({ default: m.JourneyView }))
+);
+
 const PatientGuideView = React.lazy(() =>
   import('./components/PatientGuideView').then((m) => ({ default: m.PatientGuideView }))
 );
@@ -407,6 +411,10 @@ export default function App() {
       const routeState: RouteState = { portal: 'about', lang };
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
+    } else if (userMode === 'journey') {
+      const routeState: RouteState = { portal: 'journey', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
     } else if (userMode === 'contact') {
       const routeState: RouteState = { portal: 'contact', lang };
       updateRouteUrl(routeState, useReplace);
@@ -560,7 +568,13 @@ export default function App() {
         />
 
         {/* Main Content */}
-        <main className="flex-1 relative z-10 w-full pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
+        <main
+          className={`flex-1 relative z-10 w-full ${
+            !isNotFound && userMode === 'journey'
+              ? 'pb-0 bg-[#050507]'
+              : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
+          }`}
+        >
           {isNotFound ? (
             <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
               <div className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-10 text-center space-y-5">
@@ -730,6 +744,39 @@ export default function App() {
                 onNavigatePortal={handleNavigatePortal}
                 onNavigateHome={() => handleNavigatePortal('home')}
               />
+            </div>
+          )}
+
+          {userMode === 'journey' && (
+            <div className="w-full bg-[#050507] text-[#F4F4F5]">
+              <ErrorBoundary
+                resetKey={`journey-${lang}`}
+                lang={lang}
+                compact
+                onReturnHome={() => handleNavigatePortal('home')}
+              >
+                <Suspense
+                  fallback={
+                    <div className="min-h-[75vh] bg-[#000000] flex items-center justify-center px-4 text-center">
+                      <div className="space-y-2">
+                        <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#9AB4CE]">
+                          TRPSYCH LABS · {lang === 'en' ? 'OUR JOURNEY' : 'HİKÂYEMİZ'}
+                        </div>
+                        <p className="text-sm font-medium text-[#F4F4F5]">
+                          {lang === 'en'
+                            ? 'Loading origin chronicle...'
+                            : 'Gelişim kronolojisi yükleniyor...'}
+                        </p>
+                      </div>
+                    </div>
+                  }
+                >
+                  <JourneyView
+                    onNavigatePortal={handleNavigatePortal}
+                    onNavigateHome={() => handleNavigatePortal('home')}
+                  />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           )}
 
@@ -967,7 +1014,11 @@ export default function App() {
         </main>
 
         {/* Institutional Pure Black TRPsych Labs Footer */}
-        <footer className="relative z-10 mt-14 bg-black border-t border-white/15 text-[#AAB7C4]">
+        <footer
+          className={`relative z-10 bg-black border-t border-white/15 text-[#AAB7C4] ${
+            !isNotFound && userMode === 'journey' ? 'mt-0' : 'mt-14'
+          }`}
+        >
           <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-8">
             {/* Brand Header */}
             <div className="border-b border-white/15 pb-7">

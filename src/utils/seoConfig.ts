@@ -470,6 +470,13 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'journey') {
+    const aboutUrl = `${PRODUCTION_DOMAIN}${getRoutePath('about', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'About' : 'Hakkında', url: aboutUrl });
+    crumbs.push({ name: isEn ? 'Our Journey' : 'Hikâyemiz', url: canonicalUrl });
+    return crumbs;
+  }
+
   crumbs.push({ name: pageLabel, url: canonicalUrl });
   return crumbs;
 }
@@ -488,7 +495,7 @@ function buildRouteJsonLd(
   const inLanguage = lang === 'en' ? 'en-US' : 'tr-TR';
 
   const pageType =
-    route.portal === 'about'
+    route.portal === 'about' || route.portal === 'journey'
       ? 'AboutPage'
       : route.portal === 'contact'
         ? 'ContactPage'
@@ -632,6 +639,10 @@ export function getRoutePath(
 
   if (portal === 'about') {
     return isEn ? '/en/about' : '/hakkinda';
+  }
+
+  if (portal === 'journey') {
+    return isEn ? '/en/journey' : '/hikayemiz';
   }
 
   if (portal === 'contact') {
@@ -806,6 +817,11 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   if (first === 'hakkinda' || first === 'hakkimizda' || first === 'about') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'about', lang };
+  }
+
+  if (first === 'hikayemiz' || first === 'hikaye' || first === 'journey' || first === 'our-journey') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'journey', lang };
   }
 
   if (first === 'iletisim' || first === 'contact') {
@@ -1134,6 +1150,15 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       `TRPsikiyatri ve TRPsych Labs çatısı altındaki bağımsız, hekim liderliğinde bilimsel psikiyatri platformu (${PRIMARY_DOMAIN_HOST}) ile Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez hakkında.`,
       'website',
       'Hakkında'
+    );
+  }
+
+  if (route.portal === 'journey') {
+    return finalize(
+      'Hikâyemiz · Klinik Nottan TRPsych Labs’a | TRPsikiyatri',
+      'Clinical Pearls DS notlarından PsikiyatriDB, PSYCHDS sürümleri ve bugünkü çift dilli TRPsych Labs bilimsel dijital psikiyatri platformuna uzanan kronolojik yolculuk.',
+      'website',
+      'Hikâyemiz'
     );
   }
 
@@ -1877,6 +1902,15 @@ function getEnglishSeoMetadata(
       `About TRPsikiyatri and TRPsych Labs (${PRIMARY_DOMAIN_HOST}) — an independent physician-led scientific psychiatry initiative founded by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez.`,
       'website',
       'About'
+    );
+  }
+
+  if (route.portal === 'journey') {
+    return finalize(
+      'Our Journey · From Clinical Pearls to TRPsych Labs | TRPsikiyatri',
+      'Chronological origin story of TRPsych Labs: from personal Clinical Pearls DS notes through PsikiyatriDB and PSYCHDS editions to our bilingual scientific digital platform.',
+      'website',
+      'Our Journey'
     );
   }
 

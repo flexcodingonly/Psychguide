@@ -1,0 +1,136 @@
+/* Locally scoped animations and editorial motion utilities for JourneyView */
+
+@keyframes journeyOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes journeyOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes journeyPulseAura {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes journeyFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes journeyScrollCue {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+.journey-orbit-slow {
+  animation: journeyOrbitSlow 32s linear infinite;
+  transform-origin: center;
+}
+
+.journey-orbit-reverse {
+  animation: journeyOrbitReverse 44s linear infinite;
+  transform-origin: center;
+}
+
+.journey-ambient-aura {
+  animation: journeyPulseAura 8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.journey-hero-stagger-1 {
+  animation: journeyFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.journey-hero-stagger-2 {
+  animation: journeyFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.journey-hero-stagger-3 {
+  animation: journeyFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.journey-scroll-cue {
+  animation: journeyScrollCue 1.9s ease-in-out infinite;
+}
+
+.journey-reveal {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.982);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.journey-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.journey-frame-reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.968);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+  will-change: opacity, transform;
+}
+
+.journey-reveal-visible .journey-frame-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-orbit-slow,
+  .journey-orbit-reverse,
+  .journey-ambient-aura,
+  .journey-hero-stagger-1,
+  .journey-hero-stagger-2,
+  .journey-hero-stagger-3,
+  .journey-scroll-cue {
+    animation: none !important;
+  }
+
+  .journey-reveal,
+  .journey-frame-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .journey-parallax-layer {
+    transform: none !important;
+  }
+}

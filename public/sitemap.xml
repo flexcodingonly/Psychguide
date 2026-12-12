@@ -35,6 +35,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/hakkinda" />
   </url>
   <url>
+    <loc>https://trpsikiyatri.com/hikayemiz</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/hikayemiz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/journey" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/hikayemiz" />
+  </url>
+  <url>
     <loc>https://trpsikiyatri.com/iletisim</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -4487,6 +4495,14 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/hakkinda" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/hakkinda" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/journey</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/hikayemiz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/journey" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/hikayemiz" />
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en/contact</loc>

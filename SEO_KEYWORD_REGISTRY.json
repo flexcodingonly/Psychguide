@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-12",
   "engineVersion": "2.0-universal-semantic",
   "brand": {
     "primaryName": "TRPsikiyatri",
@@ -19,14 +19,14 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 20,
     "conversationalQueryGroups": 18,
-    "entityKeywordEntries": 2510,
+    "entityKeywordEntries": 2512,
     "internalSearchSynonymKeys": 43,
-    "totalCandidatesGenerated": 40991,
-    "uniqueMappedQueries": 29489,
-    "duplicatesRemoved": 7995,
+    "totalCandidatesGenerated": 41003,
+    "uniqueMappedQueries": 29499,
+    "duplicatesRemoved": 7997,
     "coverageByLanguage": {
-      "tr": 14477,
-      "enUsAndCanonical": 15012,
+      "tr": 14482,
+      "enUsAndCanonical": 15017,
       "enGbVariants": 590
     },
     "coverageByCategory": [
@@ -116,16 +116,16 @@
       },
       {
         "category": "ACADEMIC_RESOURCE",
-        "entitiesTr": 88,
-        "entitiesEn": 91,
-        "uniqueQueries": 980
+        "entitiesTr": 89,
+        "entitiesEn": 92,
+        "uniqueQueries": 990
       }
     ],
     "contentGapsCount": 331,
     "supplementalSearchIndexEntriesTr": 423,
     "supplementalSearchIndexEntriesEn": 423,
     "destinationAudit": {
-      "published_indexable": 1068,
+      "published_indexable": 1070,
       "shared_canonical": 780,
       "internal_search_alias": 43,
       "unreviewed_draft_noindex": 662,
@@ -134,7 +134,7 @@
   },
   "destinationAudit": {
     "counts": {
-      "published_indexable": 1068,
+      "published_indexable": 1070,
       "shared_canonical": 780,
       "internal_search_alias": 43,
       "unreviewed_draft_noindex": 662,
@@ -91987,6 +91987,55 @@
         "Dr. Mehmet Dogus Sonmez",
         "editorial standards",
         "scientific transparency"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "authority-journey-tr",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/hikayemiz",
+      "primaryKeyword": "TRPsych Labs hikâyemiz ve gelişim kronolojisi",
+      "secondaryKeywords": [
+        "Clinical Pearls DS",
+        "PsikiyatriDB",
+        "PSYCHDS",
+        "TRPsikiyatri tarihçe"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "authority-journey-en",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "brand_navigation",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/journey",
+      "primaryKeyword": "TRPsych Labs our journey and origin story",
+      "secondaryKeywords": [
+        "Clinical Pearls DS",
+        "PsikiyatriDB",
+        "PSYCHDS",
+        "TRPsikiyatri evolution"
       ],
       "synonyms": [],
       "regionalVariants": [],

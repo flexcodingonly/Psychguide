@@ -42,6 +42,13 @@ import {
   ScientificWaveOrnament,
   CoordinateGridOrnament
 } from '../src/components/MedicalThemeDecorations';
+import {
+  JOURNEY_MILESTONES,
+  JOURNEY_OPENING,
+  JOURNEY_CLOSING
+} from '../src/data/journeyData';
+import { AboutStudioView } from '../src/components/AboutStudioView';
+import { LanguageProvider } from '../src/i18n/LanguageContext';
 
 const ROOT = process.cwd();
 
@@ -401,6 +408,59 @@ test('Scientific ornaments render accessible decorative SVGs and editorial A-Z i
     assert.match(ltr, /^[A-ZÇĞİÖŞÜ]$/, `Unexpected non-letter A-Z heading: ${ltr}`);
   }
 });
+
+test('Our Journey chronicle covers Chapters 00-05, preserves archival image assets, and integrates into AboutStudioView', () => {
+  assert.equal(JOURNEY_MILESTONES.length, 6);
+  assert.equal(JOURNEY_MILESTONES[0].chapterCode, 'CHAPTER 00');
+  assert.equal(JOURNEY_MILESTONES[0].artifact?.isHistoricalUnreviewed, true);
+  assert.ok(JOURNEY_OPENING.headline.en.includes('clinical pearl'));
+  assert.ok(JOURNEY_OPENING.headline.tr.includes('klinik notla'));
+  assert.ok(JOURNEY_CLOSING.headline.en.includes('still being written'));
+  assert.ok(JOURNEY_CLOSING.headline.tr.includes('yazılmaya devam ediyor'));
+
+  // Verify Chapter 01-03 historical WebP renders exist on disk
+  for (const milestone of JOURNEY_MILESTONES.slice(1, 4)) {
+    assert.ok(milestone.artifact, `Missing artifact on ${milestone.chapterCode}`);
+    const relPublicPath = milestone.artifact!.src.replace(/^\//, '');
+    assert.ok(
+      fs.existsSync(path.resolve(ROOT, 'public', relPublicPath)),
+      `Missing historical WebP asset at public/${relPublicPath}`
+    );
+  }
+
+  // Verify AboutStudioView renders the Our Journey / Hikayemiz cinematic card in both languages
+  const enHtml = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(
+      LanguageProvider,
+      { lang: 'en', setLanguage: () => {} },
+      React.createElement(AboutStudioView, { onNavigatePortal: () => {} })
+    )
+  );
+  assert.ok(enHtml.includes('/en/journey'));
+  assert.ok(enHtml.includes('Our Journey'));
+  assert.ok(enHtml.includes('Discover our story'));
+
+  const trHtml = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(
+      LanguageProvider,
+      { lang: 'tr', setLanguage: () => {} },
+      React.createElement(AboutStudioView, { onNavigatePortal: () => {} })
+    )
+  );
+  assert.ok(trHtml.includes('/hikayemiz'));
+  assert.ok(trHtml.includes('Hikâyemiz'));
+  assert.ok(trHtml.includes('Hikâyemizi keşfet'));
+
+  // Verify JourneyView & journey.css include IntersectionObserver, Lightbox Escape, and prefers-reduced-motion
+  const journeySrc = fs.readFileSync(path.resolve(ROOT, 'src/components/JourneyView.tsx'), 'utf-8');
+  assert.ok(journeySrc.includes('IntersectionObserver'));
+  assert.ok(journeySrc.includes("e.key === 'Escape'"));
+  assert.ok(journeySrc.includes('prefers-reduced-motion: reduce'));
+
+  const journeyCss = fs.readFileSync(path.resolve(ROOT, 'src/components/journey.css'), 'utf-8');
+  assert.ok(journeyCss.includes('prefers-reduced-motion: reduce'));
+});
+
 
 
 

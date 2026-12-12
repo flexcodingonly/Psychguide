@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-12",
   "primaryDomain": "https://trpsikiyatri.com",
   "summary": {
-    "indexableTotal": 1094,
-    "indexableTr": 547,
-    "indexableEn": 547,
+    "indexableTotal": 1096,
+    "indexableTr": 548,
+    "indexableEn": 548,
     "noIndexTotal": 662,
     "disorders": 120,
     "medications": 159,
@@ -41,8 +41,8 @@
     },
     {
       "cluster": "brand_authority",
-      "trCount": 3,
-      "enCount": 3,
+      "trCount": 4,
+      "enCount": 4,
       "sampleTr": "/hakkinda",
       "sampleEn": "/en/about"
     },
@@ -295,7 +295,20 @@
       "alternateTr": "https://trpsikiyatri.com/hakkinda",
       "alternateEn": "https://trpsikiyatri.com/en/about",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 6
+    },
+    {
+      "path": "/hikayemiz",
+      "lang": "tr",
+      "cluster": "brand_authority",
+      "audience": "both",
+      "intent": "brand_navigation",
+      "title": "Hikâyemiz · Klinik Nottan TRPsych Labs’a | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/hikayemiz",
+      "alternateTr": "https://trpsikiyatri.com/hikayemiz",
+      "alternateEn": "https://trpsikiyatri.com/en/journey",
+      "priority": "0.75",
+      "relatedLinksCount": 3
     },
     {
       "path": "/iletisim",
@@ -7406,7 +7419,20 @@
       "alternateTr": "https://trpsikiyatri.com/hakkinda",
       "alternateEn": "https://trpsikiyatri.com/en/about",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 6
+    },
+    {
+      "path": "/en/journey",
+      "lang": "en",
+      "cluster": "brand_authority",
+      "audience": "both",
+      "intent": "brand_navigation",
+      "title": "Our Journey · From Clinical Pearls to TRPsych Labs | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/journey",
+      "alternateTr": "https://trpsikiyatri.com/hikayemiz",
+      "alternateEn": "https://trpsikiyatri.com/en/journey",
+      "priority": "0.75",
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/contact",

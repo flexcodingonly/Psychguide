@@ -277,11 +277,45 @@ const routeSpecs: RoutePairSpec[] = [
     ],
     relatedTr: [
       { label: 'İletişim & Editöryal Geri Bildirim', href: '/iletisim' },
+      { label: 'Hikâyemiz · TRPsych Labs', href: '/hikayemiz' },
       ...CORE_PILLAR_LINKS_TR.slice(0, 4)
     ],
     relatedEn: [
       { label: 'Contact & Editorial Feedback', href: '/en/contact' },
+      { label: 'Our Journey · TRPsych Labs', href: '/en/journey' },
       ...CORE_PILLAR_LINKS_EN.slice(0, 4)
+    ]
+  },
+  {
+    routeBase: { portal: 'journey' },
+    cluster: 'brand_authority',
+    audience: 'both',
+    intent: 'brand_navigation',
+    priority: '0.75',
+    changefreq: 'monthly',
+    h1Tr: 'Hikâyemiz · Klinik Nottan TRPsych Labs’a',
+    h1En: 'Our Journey · From Clinical Pearls to TRPsych Labs',
+    leadTr: 'TRPsych Labs’ın kişisel klinik başvuru notlarından PsikiyatriDB, PSYCHDS sürümleri ve bugünkü çift dilli bilimsel psikiyatri platformuna uzanan kronolojik gelişim hikâyesi.',
+    leadEn: 'The chronological evolution of TRPsych Labs from personal clinical pearl notes through PsikiyatriDB and PSYCHDS editions to today’s bilingual scientific digital platform.',
+    bulletsTr: [
+      'Clinical Pearls DS arşiv notları, PsikiyatriDB (3 Eylül 2026) ve PSYCHDS sürümleri',
+      'Çift dilli (TR/EN) klinik başvuru, psikofarmakoloji, psikodinamik ve 3D nörobilim mimarisi',
+      'Arşiv belgeleri tarihsel bağlam sunar; güncel klinik kılavuz yerine geçmez'
+    ],
+    bulletsEn: [
+      'Archival Clinical Pearls DS notes, PsikiyatriDB (September 3, 2026), and PSYCHDS editions',
+      'Bilingual (TR/EN) clinical reference, psychopharmacology, psychodynamics, and 3D neurobiology architecture',
+      'Historical artifacts document design evolution and are not published as current clinical guidance'
+    ],
+    relatedTr: [
+      { label: 'Hakkında · TRPsych Labs', href: '/hakkinda' },
+      { label: 'Araştırmalar Merkezi', href: '/arastirmalar' },
+      { label: 'Deneysel 3D Laboratuvar', href: '/deneysel' }
+    ],
+    relatedEn: [
+      { label: 'About · TRPsych Labs', href: '/en/about' },
+      { label: 'Research Hub', href: '/en/research' },
+      { label: 'Experimental 3D Lab', href: '/en/experimental' }
     ]
   },
   {
@@ -2317,6 +2351,7 @@ ${approvedRouteMarkdown('/arastirmalar', `Araştırmalar & Bilimsel Yenilikler M
 ${approvedRouteMarkdown('/deneysel', `Deneysel 3D Nörobiyoloji Laboratuvarı (${counts.experimental3DLabs})`)}
 ${approvedRouteMarkdown('/psikodinamik', `Psikodinamik İçgörüler (${counts.psychodynamicArticles} Makale)`)}
 ${approvedRouteMarkdown('/hakkinda')}
+${approvedRouteMarkdown('/hikayemiz', 'Hikâyemiz — TRPsych Labs Gelişim Kronolojisi (TR)')}
 ${approvedRouteMarkdown('/iletisim')}
 ${approvedRouteMarkdown('/kullanim-kosullari')}
 
@@ -2341,6 +2376,7 @@ ${approvedRouteMarkdown('/en/research', `Research & Scientific Innovation Hub ($
 ${approvedRouteMarkdown('/en/experimental', `Experimental 3D Neurobiology Lab (${counts.experimental3DLabs})`)}
 ${approvedRouteMarkdown('/en/psychodynamic', `Psychodynamic Insights (${counts.psychodynamicArticles} Articles)`)}
 ${approvedRouteMarkdown('/en/about')}
+${approvedRouteMarkdown('/en/journey', 'Our Journey — Origin Story of TRPsych Labs (EN)')}
 ${approvedRouteMarkdown('/en/contact')}
 ${approvedRouteMarkdown('/en/terms')}
 
