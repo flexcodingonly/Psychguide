@@ -288,23 +288,39 @@ export const BENZODIAZEPINE_DATA: BenzodiazepineEquivalence[] = [
 
 export const CLOZAPINE_ANC_PROTOCOL = {
   title: 'Klozapin Mutlak Nötrofil Sayısı (ANC / ANS) İzlem Protokolü',
-  summary: 'ABD FDA 13 Haziran 2025\'te merkezi REMS programını kaldırmıştır; EMA PRAC/CHMP Eylül 2025 DHPC güncellemesi nötropeni gelişmeyen hastalarda uzun dönem sıklığı azaltmıştır (ancak TİTCK/MHRA yerel kuralları bağımsız geçerlidir ve rutin ANC izlemi tüm bölgelerde sürer).',
-  frequency: 'EMA Eylül 2025 DHPC (nötropeni yoksa): İlk 18 hafta haftalık -> 19-52. haftalar 4 haftada bir -> 2. yılda 12 haftada bir -> 2 yıl sonrası yıllık (TİTCK/MHRA yerel KÜB takvimleri ayrıca izlenir); ABD FDA etiketi: ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık. Ara sonrası (DailyMed Böl. 2.6): 1 gün ara %40-50, 2 gün ~%25, >2 gün (>48 saat) 12.5 mg\'dan yeniden titrasyon.',
-  zones: [
+  summary:
+    'ABD FDA 13 Haziran 2025\'te merkezi REMS sistemini kaldırmıştır; ancak kutu uyarısı ve rutin ANC izlemi sürmektedir. EMA PRAC/CHMP Eylül 2025 DHPC güncellemesi nötropeni gelişmeyen hastalarda uzun dönem test sıklığını azaltırken, TİTCK KÜB ve Birleşik Krallık MHRA yerel izlem zorunlulukları bağımsız biçimde geçerliliğini korur (kuralları tek bir evrensel tabloya birleştirmeyiniz).',
+  frequency:
+    'Bölgesel Ayrım — EMA Eylül 2025 DHPC (nötropeni yoksa): İlk 18 hafta haftalık → 19–52. haftalar 4 haftada bir → 2. yılda 12 haftada bir → 2 yıl sonrası yıllık | ABD FDA DailyMed: İlk 6 ay haftalık → 6–12. ay 2 haftada bir → sonra aylık | TİTCK / MHRA: Ulusal KÜB ve ulusal kan izlem kuralları ayrıca izlenir. Ara Sonrası Yeniden Başlama (FDA DailyMed Böl. 2.6): 1 gün ara %40–50, 2 gün ~%25, >2 gün (>48 saat) 12.5 mg\'dan yeniden titrasyon (SmPC nüansları için ulusal KÜB kontrol edilir).',
+  jurisdictionSchedules: [
     {
-      color: 'Yeşil (Normal)',
-      ancRange: 'ANC ≥ 1500 /mm³ (Benign Etnik Nötropeni / Duffy-null fenotipinde ≥ 1000)',
-      action: 'Tedaviye klinik duruma göre devam edilir ve periyodik ANC takibi sürdürülür.'
+      jurisdiction: 'ABD FDA (DailyMed)',
+      schedule: 'Merkezi REMS 13 Haziran 2025\'te kaldırıldı; klinik ANC izlemi sürer: İlk 6 ay haftalık → 6–12. ay 2 haftada bir → sonrası aylık. BEN / Duffy-null için ayrı alt eşik basamakları tanımlıdır.'
     },
     {
-      color: 'Sarı (Hafif-Orta Nötropeni)',
-      ancRange: 'ANC 1000 - 1499 /mm³ (BEN / Duffy-null olanlarda 500 - 999)',
-      action: 'Haftada 3 kez ANC takibi (ANC ≥1500 veya bazale dönene kadar), ateş/boğaz ağrısı/enfeksiyon taraması ve gerekirse hematoloji danışımı uygulanır.'
+      jurisdiction: 'AB EMA (PRAC/CHMP Eylül 2025 DHPC)',
+      schedule: 'Nötropeni öyküsü yoksa: İlk 18 hafta haftalık → 19–52. hafta 4 haftada bir → 2. yılda 12 haftada bir → 2 yıl sonrası yıllık (ancak ulusal otorite/KÜB geçiş takvimi kontrol edilmelidir).'
+    },
+    {
+      jurisdiction: 'Türkiye (TİTCK) & BK (MHRA)',
+      schedule: 'FDA REMS kaldırması veya EMA DHPC geçişiyle otomatik olarak değişmez; yerel TİTCK KÜB / MHRA kan izlem takvimleri ve kesme kuralları bağımsız uygulanır.'
+    }
+  ],
+  zones: [
+    {
+      color: 'Normal Aralık (Bölgesel KÜB/FDA Eşikleri)',
+      ancRange: 'Genel popülasyon: ANC ≥ 1500 /mm³ · Duffy-null / Benign Etnik Nötropeni (BEN) yolağı: ANC ≥ 1000 /mm³ (bazı etiketler baseline doğrulamasıyla ayrı izler)',
+      action: 'Tedaviye bölgesel takvime göre devam edilir; ateş/boğaz ağrısı/enfeksiyon sorgulaması her vizitte sürdürülür.'
+    },
+    {
+      color: 'Sarı (Hafif-Orta Nötropeni — Yakın İzlem / Olası Geçici Ara)',
+      ancRange: 'Genel: ANC 1000–1499 /mm³ · BEN / Duffy-null yolağı (FDA): ANC 500–999 /mm³',
+      action: 'ABD FDA DailyMed altında ANC ≥1500 (veya BEN\'de ≥1000) olana dek haftada 3 kez ANC takibi (1000–1499\'da genellikle devam edilir; ancak bazı TİTCK/MHRA/SmPC protokollerinde lökosit <3000 veya ANC <1500 düzeyinde geçici kesme/hematoloji danışımı öngörülür — yerel KÜB esas alınır).'
     },
     {
       color: 'Kırmızı (Şiddetli Nötropeni / Agranülositoz)',
-      ancRange: 'ANC < 1000 /mm³ (<500 ciddi agranülositoz; BEN olanlarda <500)',
-      action: 'KLOZAPİN DERHAL KESİLİR! Enfeksiyon açısından yakın izlem, hematoloji konsültasyonu ve gereğinde G-CSF değerlendirilir; olası yeniden başlama ancak çok özel yarar/risk ve hematoloji ortak kararıyla değerlendirilir (≥48 saat kesintide baştan titrasyon şarttır).'
+      ancRange: 'Genel: ANC < 1000 /mm³ (<500 ciddi agranülositoz) · BEN / Duffy-null yolağı: ANC < 500 /mm³',
+      action: 'KLOZAPİN DERHAL KESİLİR! Enfeksiyon açısından yakın izlem, hematoloji konsültasyonu ve gereğinde G-CSF değerlendirilir; yeniden başlama ancak çok özel yarar/risk ve hematoloji ortak kararıyla değerlendirilir (>48 saat kesintide DailyMed 2.6 uyarınca baştan titrasyon şarttır).'
     }
   ]
 };

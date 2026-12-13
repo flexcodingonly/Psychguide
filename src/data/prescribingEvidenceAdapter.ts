@@ -24,6 +24,21 @@ export type SafetyFilterId =
   | 'contraindicated_restricted'
   | 'organ_data_available';
 
+export type OrganVerificationStatus =
+  | 'organ_info_available'
+  | 'primary_source_verified'
+  | 'clinical_review_pending'
+  | 'info_unavailable';
+
+export interface SourceMetadata {
+  title: string;
+  sourceType: 'regulatory_label' | 'guideline' | 'monograph' | 'clinical_table' | 'peer_reviewed';
+  jurisdiction?: string;
+  date?: string;
+  url?: string;
+  limitation?: BilingualString;
+}
+
 export interface BilingualString {
   tr: string;
   en: string;
@@ -244,8 +259,8 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'Approximately 59% excreted unchanged in urine; substantially more dependent on renal clearance than risperidone.'
       ),
       renalDoseConsiderations: b(
-        'Oral: CrCl 50–80 mL/dk ise maksimum 6 mg/gün; CrCl 10–50 mL/dk ise maksimum 3 mg/gün; CrCl <10 mL/dk’da önerilmez. Depo (LAI) formlar CrCl <50 mL/dk’da önerilmez.',
-        'Oral: CrCl 50–80 mL/min max 6 mg/day; CrCl 10–50 mL/min max 3 mg/day; avoid if CrCl <10 mL/min. Long-acting injectables are not recommended at CrCl <50 mL/min.'
+        'Oral: CrCl 50–80 mL/dk maks 6 mg/gün; CrCl 10–50 mL/dk maks 3 mg/gün; CrCl <10 mL/dk’da önerilmez. Aylık ve daha uzun aralıklı depo (LAI) enjeksiyon formları farklı renal kısıtlamalara sahiptir (örn. PP1M CrCl <50 mL/dk’da önerilmez); oral doz kuralları doğrudan uzun etkili formlara uygulanmaz.',
+        'Oral: CrCl 50–80 mL/min max 6 mg/day; CrCl 10–50 mL/min max 3 mg/day; avoid if CrCl <10 mL/min. Oral, monthly injectable, and longer-interval injectable formulations carry distinct renal restrictions; never apply oral dosing rules directly to long-acting formulations.'
       ),
       crclEgfrRequirements: b(
         'Doz belirlemesi resmi ürün bilgisinde doğrudan Cockcroft-Gault CrCl eşiklerine (50–80 ve 10–50 mL/dk) göre tanımlanmıştır.',
@@ -319,8 +334,8 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'CYP1A2 and CYP2D6 substrate; moderate CYP2D6 inhibitor. Avoid co-administration with strong CYP1A2 inhibitors (e.g., fluvoxamine, ciprofloxacin).'
       ),
       hepaticDoseRestrictions: b(
-        'Herhangi bir derecedeki kronik karaciğer hastalığı veya hepatik yetmezlikte KULLANILMAMALI / KONTRENDİKEDİR (plazma maruziyeti belirgin artar).',
-        'Avoid / contraindicated in patients with any degree of chronic liver disease or hepatic insufficiency due to markedly increased exposure and hepatotoxicity risk.'
+        'Herhangi bir derecedeki kronik karaciğer hastalığı veya hepatik yetmezlikte KULLANILMAMALI / KONTRENDİKEDİR. Renal ve hepatik kısıtlamalar ilgili bölgesel ürün bilgisine (FDA, EMA SmPC, TİTCK KÜB) göre kontrol edilmeli; FDA kısıtlamaları EMA veya TİTCK kurallarıyla birebir özdeş varsayılmamalıdır.',
+        'Avoid / contraindicated in chronic liver disease or hepatic insufficiency due to markedly increased exposure and hepatotoxicity risk. Renal and hepatic restrictions must follow the applicable regional product label (FDA, EMA SmPC, TİTCK); do not generalize FDA restrictions as identical to EMA or TİTCK.'
       ),
       hepatotoxicity: b(
         'Ağır karaciğer hasarı (transaminaz yüksekliği, kolestatik/mikst hepatit) bildirilmiştir; özellikle yoğun alkol tüketimi olanlarda risk artar.',
@@ -464,8 +479,8 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'No active metabolites.'
       ),
       hepaticDoseRestrictions: b(
-        'Karaciğer yetmezliğinde ve alkol yoksunluğunda görece tercih edilir (BAP / Maudsley); ancak ağır hepatik yetmezlikte yarı ömür iki katına kadar uzayabileceğinden düşük dozla başlanır.',
-        'Preferred benzodiazepine in hepatic impairment and alcohol withdrawal (BAP / Maudsley); initiate at lower doses as half-life may still double in severe cirrhosis.'
+        'Glukuronidasyon ağırlıklı metabolizması evrensel hepatik güvenlik anlamına gelmez; ancak oksidatif benzodiazepinlere göre birikim riski daha düşüktür. Ağır hepatik yetmezlikte yarı ömür iki katına çıkabileceğinden düşük dozla başlanır.',
+        'Predominant glucuronidation does not establish universal safety in hepatic impairment, though accumulation risk is lower than with oxidative benzodiazepines. Initiate at lower doses as half-life may still double in severe cirrhosis.'
       ),
       encephalopathyAndSedation: b(
         'Tüm benzodiazepinler gibi dekompanse sirozda hepatik ensefalopatiyi presipite edebilir; derin sedasyon, asteriksis ve solunum hızı izlenmelidir.',
@@ -1436,8 +1451,8 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'Valproate inhibits UGT1A4 and roughly doubles half-life (~60–70 h), raising SJS/TEN risk; carbamazepine and estrogen oral contraceptives accelerate clearance.'
       ),
       hepaticDoseRestrictions: b(
-        'Orta (Child-Pugh B) hepatik yetmezlikte başlangıç/idame dozları ~%25, ağır yetmezlikte (Child-Pugh C) asit varsa ~%50–75 azaltılarak resmi titrasyon şeması uyarlanır.',
-        'Reduce starting, escalation, and maintenance doses by ~25% in moderate (Child-Pugh B) and ~50% (up to ~75% with ascites) in severe hepatic impairment per label.'
+        'Doz önerileri hepatik yetmezlik derecesine, eşzamanlı ilaç etkileşimlerine ve güncel KÜB/FDA etiketine bağlıdır; tek bir renal veya hepatik doz kuralı tüm endikasyonlara genellenemez. Orta (Child-Pugh B) yetmezlikte ~%25, ağır (Child-Pugh C) yetmezlikte asit varsa ~%50–75 doz azaltımı uygulanır.',
+        'Dose recommendations depend on hepatic impairment severity, interacting medications, and current prescribing information; do not generalize a single renal or hepatic rule to all indications. Typical label guidance reduces doses ~25% in Child-Pugh B and ~50% (up to ~75% with ascites) in Child-Pugh C.'
       ),
       liverFunctionMonitoring: b(
         'İlk 8–12 haftada deri/mukoza/ateş/lenfadenopati muayenesi (DRESS/SJS açısından) ve valproat/karbamazepin değişikliğinde doz revizyonu.',
@@ -1826,6 +1841,80 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
       clinicalReferences: ['FDA DailyMed: Trileptal', 'TRPsikiyatri Monograph: Oxcarbazepine'],
       flags: { doseAdjustment: true, enhancedMonitoring: true, contraindicatedOrRestricted: false }
     }
+  },
+
+  cariprazine: {
+    renal: {
+      renalDoseConsiderations: b(
+        'Hafif-orta böbrek yetmezliğinde (CrCl ≥30 mL/dk) rutin doz ayarı genellikle gerekmez; ağır böbrek yetmezliğinde (CrCl <30 mL/dk) çalışılmamış olduğundan kullanımı önerilmez / kaçınılır (TR/EMA KÜB ve FDA ürün bilgisi kontrol edilmelidir).',
+        'Routine adjustment is generally not required in mild-to-moderate renal impairment (CrCl >=30 mL/min); not recommended / avoid in severe renal impairment (CrCl <30 mL/min) due to lack of pharmacokinetic evaluation.'
+      ),
+      crclEgfrRequirements: b(
+        'Başlangıç öncesi CrCl değerlendirmesi yapılır; CrCl <30 mL/dk altında kaçınılır.',
+        'Assess baseline CrCl; avoid use below CrCl <30 mL/min per prescribing information.'
+      ),
+      clinicalReferences: ['FDA DailyMed: Vraylar (Cariprazine)', 'EMA SmPC: Reagila', 'TRPsikiyatri Monograph: Cariprazine'],
+      flags: { doseAdjustment: false, enhancedMonitoring: true, contraindicatedOrRestricted: true }
+    },
+    hepatic: {
+      hepaticMetabolism: b(
+        'Karaciğerde başlıca CYP3A4 (minör CYP2D6) aracılığıyla aktif metabolitler desmetilkariprazin (DCAR) ve didesmetilkariprazine (DDCAR) metabolize edilir.',
+        'Metabolized hepatically primarily via CYP3A4 (minor CYP2D6) to active desmethylcariprazine (DCAR) and didesmethylcariprazine (DDCAR).'
+      ),
+      cypPathways: b(
+        'CYP3A4 ana substratıdır: Güçlü CYP3A4 inhibitörleri ile doz azaltımı/kısıtlama gerekir; güçlü CYP3A4 indükleyicileri ile birlikte kullanımı önerilmez veya kaçınılır (EMA/TR KÜB kontrol edilmelidir).',
+        'Primary CYP3A4 substrate: requires dose modification or restriction with strong CYP3A4 inhibitors; avoid co-administration with strong CYP3A4 inducers per labeling.'
+      ),
+      activeMetabolites: b(
+        'Didesmetilkariprazin (DDCAR) yarı ömrü 1–3 haftadır; yan etkiler (ör. akatizi) ve plazma değişimleri doz değişiminden haftalar sonra ortaya çıkabilir.',
+        'Didesmethylcariprazine (DDCAR) has a terminal half-life of 1–3 weeks; adverse effects (e.g., akathisia) and exposure shifts may emerge weeks after dose changes.'
+      ),
+      hepaticDoseRestrictions: b(
+        'Hafif-orta hepatik yetmezlikte (Child-Pugh A–B) rutin doz değişikliği genellikle önerilmez; ağır hepatik yetmezlikte (Child-Pugh C) çalışılmadığından kullanımı önerilmez / kaçınılır.',
+        'Generally no adjustment in mild-to-moderate hepatic impairment (Child-Pugh A–B); not recommended / avoid in severe hepatic impairment (Child-Pugh C).'
+      ),
+      liverFunctionMonitoring: b(
+        'Çok uzun DDCAR yarı ömrü nedeniyle doz değişikliği veya kesilme sonrası da birkaç hafta klinik yanıt ve akatizi/EPS izlemi sürdürülür; eşzamanlı CYP3A4 etkileşimleri denetlenir.',
+        'Due to prolonged DDCAR persistence, monitor clinically for delayed akathisia/EPS for several weeks after changes; audit CYP3A4 co-medications.'
+      ),
+      clinicalReferences: ['FDA DailyMed: Vraylar (Cariprazine)', 'EMA SmPC: Reagila', 'TRPsikiyatri Monograph: Cariprazine'],
+      flags: { doseAdjustment: true, enhancedMonitoring: true, contraindicatedOrRestricted: true }
+    }
+  },
+
+  methylphenidate: {
+    hepatic: {
+      hepaticMetabolism: b(
+        'Karaciğer ve dokularda başlıca karboksilesteraz 1 (CES1A1) aracılığıyla inaktif ritalinik aside hidrolize edilir; CYP450 enzimleri üzerinden anlamlı metabolizmaya uğramaz.',
+        'Hydrolyzed primarily by carboxylesterase 1 (CES1A1) to inactive ritalinic acid; minimal CYP450 enzymatic involvement.'
+      ),
+      cypPathways: b(
+        'Klasik CYP450 substratı değildir (CYP450 indüksiyonu veya inhibisyonu beklenmez); ancak alkol bazı uzatılmış salım kapsül formülasyonlarının salım profilini bozabilir.',
+        'Minimal CYP450 involvement; however, ethanol can alter release kinetics of certain modified-release capsule formulations.'
+      ),
+      clinicalReferences: ['FDA DailyMed: Concerta / Ritalin (Methylphenidate)', 'TRPsikiyatri Monograph: Methylphenidate'],
+      flags: { doseAdjustment: false, enhancedMonitoring: false, contraindicatedOrRestricted: false }
+    },
+    cardiac: {
+      heartRateEffects: b(
+        'Sempatomimetik etkiyle kalp hızında ortalama hafif-orta artış (~3–6 atım/dk veya duyarlı bireylerde daha belirgin taşikardi) yapabilir.',
+        'Sympathomimetic stimulation commonly produces mild-to-moderate heart rate increases.'
+      ),
+      bpAndOrthostaticEffects: b(
+        'Kan basıncında artış yapabilir; ağır hipertansiyon, semptomatik kardiyovasküler hastalık, ileri arteriyoskleroz, feokromositoma, hipertiroidi ve son 14 günde MAOI kullanımında KONTRENDİKEDİR.',
+        'Can elevate blood pressure; CONTRAINDICATED in severe hypertension, symptomatic cardiovascular disease, hyperthyroidism, pheochromocytoma, and within 14 days of MAOI therapy.'
+      ),
+      myocarditisCardiomyopathyWarnings: b(
+        'Yapısal kalp anomalisi, kardiyomiyopati veya ciddi ritim bozukluğu olan hastalarda ani ölüm ve ciddi kardiyak olay uyarısı nedeniyle kullanım öncesi kardiyovasküler değerlendirme şarttır.',
+        'Screen for structural cardiac abnormalities, cardiomyopathy, or serious arrhythmias before prescribing due to sudden death and serious cardiovascular event warnings.'
+      ),
+      ecgAndElectrolyteMonitoring: b(
+        'Başlangıçta ayrıntılı kardiyak öykü (ailede ani ölüm, yapısal kalp hastalığı, hipertansiyon), bazal ve periyodik kan basıncı ile nabız ölçümü; risk varsa EKG / kardiyoloji konsültasyonu.',
+        'Obtain baseline cardiovascular history (including family history of sudden death or structural heart disease) and monitor blood pressure and heart rate at baseline and periodically.'
+      ),
+      clinicalReferences: ['FDA DailyMed: Concerta / Ritalin (Methylphenidate)', 'NICE NG87 ADHD Guideline', 'TRPsikiyatri Monograph: Methylphenidate'],
+      flags: { doseAdjustment: false, enhancedMonitoring: true, contraindicatedOrRestricted: true }
+    }
   }
 };
 
@@ -1838,14 +1927,45 @@ export interface VerifiedRegulatoryUpdate {
   affectedMedication: BilingualString;
   medicationId?: string;
   decisionDate: BilingualString;
+  sortDateIso?: string;
   clinicalRelevance: BilingualString;
   source: {
+    label: string;
+    url?: string;
+  };
+  supportingTrial?: {
     label: string;
     url?: string;
   };
 }
 
 export const VERIFIED_REGULATORY_UPDATES: VerifiedRegulatoryUpdate[] = [
+  {
+    id: 'reg-dextromethorphan-bupropion',
+    authority: 'FDA',
+    authorities: ['FDA'],
+    affectedMedication: {
+      tr: 'Dekstrometorfan / Bupropion (AXS-05)',
+      en: 'Dextromethorphan / Bupropion (AXS-05)'
+    },
+    medicationId: 'dextromethorphan_bupropion',
+    decisionDate: {
+      tr: 'Nisan 2026 (Alzheimer Ajitasyonu) · 2022 (MDB FDA Onayı)',
+      en: 'April 2026 (Alzheimer’s Agitation) · 2022 (MDD FDA Approval)'
+    },
+    sortDateIso: '2026-04',
+    clinicalRelevance: {
+      tr: 'NMDA antagonisti + CYP2D6 inhibitör kombinasyonu olarak ABD FDA onaylıdır; EMA ve TİTCK onayı henüz bulunmamaktadır. Nöbet öyküsü, yeme bozukluğu ve MAOI kontrendikasyonları geçerlidir.',
+      en: 'FDA-approved oral NMDA antagonist + CYP2D6 inhibitor combination; currently unapproved by EMA or TİTCK. Contraindicated in seizure history, eating disorders, and recent MAOI use.'
+    },
+    source: {
+      label: 'FDA DailyMed Prescribing Information: Auvelity'
+    },
+    supportingTrial: {
+      label: 'GEMINI Phase 3 Trial (Iosifescu et al., 2022)',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/35649167/'
+    }
+  },
   {
     id: 'reg-clozapine-2025',
     authority: 'FDA',
@@ -1859,77 +1979,13 @@ export const VERIFIED_REGULATORY_UPDATES: VerifiedRegulatoryUpdate[] = [
       tr: '13 Haziran 2025 (FDA) · Eylül 2025 (EMA PRAC/CHMP DHPC)',
       en: 'June 13, 2025 (FDA) · September 2025 (EMA PRAC/CHMP DHPC)'
     },
+    sortDateIso: '2025-09',
     clinicalRelevance: {
       tr: 'ABD FDA merkezi REMS programını sonlandırmıştır; EMA PRAC/CHMP Eylül 2025 DHPC güncellemesi nötropeni gelişmeyen hastalarda uzun dönem ANC sıklığını azaltmıştır. Buna karşın tüm bölgelerde rutin hematolojik izlem ve TİTCK/MHRA yerel kuralları bağımsız geçerliliğini korur.',
       en: 'US FDA retired the centralized REMS registry; EMA PRAC/CHMP September 2025 DHPC reduced long-term ANC frequency in patients without prior neutropenia. Routine ANC surveillance and independent national MHRA/TİTCK schedules remain mandatory.'
     },
     source: {
-      label: 'FDA Clozapine REMS Update (2025) · EMA PRAC/CHMP DHPC (Sept 2025)'
-    }
-  },
-  {
-    id: 'reg-xanomeline-2024',
-    authority: 'FDA',
-    authorities: ['FDA', 'EMA', 'TİTCK'],
-    affectedMedication: {
-      tr: 'Ksanomelin / Trospiyum (KarXT)',
-      en: 'Xanomeline / Trospium (KarXT)'
-    },
-    medicationId: 'xanomeline_trospium',
-    decisionDate: {
-      tr: 'Eylül 2024 (FDA Onayı)',
-      en: 'September 2024 (FDA Approval)'
-    },
-    clinicalRelevance: {
-      tr: 'Erişkin şizofrenide D2 blokajı içermeyen ilk M1/M4 muskarinik agonist olarak FDA onayı aldı (EMERGENT-2 ve EMERGENT-3). EMA ve TİTCK ruhsat süreçleri henüz tamamlanmamıştır; hafif hepatik yetmezlikte dahi önerilmez, orta-ağırda kontrendikedir.',
-      en: 'First FDA-approved non-D2 M1/M4 muscarinic agonist for adult schizophrenia (EMERGENT-2 & EMERGENT-3). Not yet approved by EMA or TİTCK; contraindicated in moderate/severe hepatic impairment and not recommended in mild hepatic impairment.'
-    },
-    source: {
-      label: 'FDA Cobenfy PI (Sept 2024) · Kaul et al. Lancet / JAMA Psychiatry (2024)',
-      url: 'https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-drug-new-mechanism-action-treat-schizophrenia'
-    }
-  },
-  {
-    id: 'reg-zuranolone-2025',
-    authority: 'MHRA',
-    authorities: ['FDA', 'MHRA', 'EMA'],
-    affectedMedication: {
-      tr: 'Zuranolon (Postpartum Depresyon)',
-      en: 'Zuranolone (Postpartum Depression)'
-    },
-    medicationId: 'zuranolone',
-    decisionDate: {
-      tr: '2023 (FDA Schedule IV) · Ağustos 2025 (MHRA) · 2025 (EC/EMA)',
-      en: '2023 (FDA Schedule IV) · August 2025 (MHRA) · 2025 (EC/EMA)'
-    },
-    clinicalRelevance: {
-      tr: '14 günlük oral GABA-A pozitif allosterik modülatör kürü olarak postpartum depresyonda onaylanmıştır (SKYLARK Faz 3). FDA tarafından genel majör depresif bozukluk için onaylanmamıştır; alım sonrası en az 12 saat araç kullanmama kutu uyarısı taşır.',
-      en: 'Approved as a 14-day oral course for postpartum depression (SKYLARK Phase 3). Not approved by FDA for general MDD; carries a 12-hour driving impairment boxed warning.'
-    },
-    source: {
-      label: 'FDA Zurzuvae PI · MHRA Public Assessment (Aug 2025) · Deligiannidis et al. Am J Psychiatry (2023)',
-      url: 'https://pubmed.ncbi.nlm.nih.gov/37491938/'
-    }
-  },
-  {
-    id: 'reg-valproate-ppp',
-    authority: 'EMA',
-    authorities: ['EMA', 'TİTCK', 'MHRA', 'FDA'],
-    affectedMedication: {
-      tr: 'Valproat (Sodyum Valproat / Divalproeks)',
-      en: 'Valproate (Sodium Valproate / Divalproex)'
-    },
-    medicationId: 'valproate',
-    decisionDate: {
-      tr: 'EMA / TİTCK Gebelik Önleme Programı & MHRA 2024 <55 Yaş Kısıtlaması',
-      en: 'EMA / TİTCK Pregnancy Prevention Program & MHRA <55y Two-Specialist Rule'
-    },
-    clinicalRelevance: {
-      tr: 'EMA/TİTCK doğurganlık çağındaki kadınlarda gebelik önleme programını ve erkeklerde güncel paternal risk kapsamında ≥3 ay kontrasepsiyon/sperm bağışı yasağını uygular; MHRA <55 yaş kadın ve erkek başlangıçlarında iki uzman imzası şartı arar.',
-      en: 'EMA and TİTCK enforce strict pregnancy prevention in women of childbearing potential and precautionary ≥3-month male contraception guidance; MHRA requires two-specialist sign-off under age 55. Contraindicated in active hepatic disease.'
-    },
-    source: {
-      label: 'EMA PRAC Valproate Review · MHRA Drug Safety Update · FDA Depakote Boxed Warning'
+      label: 'FDA Clozapine REMS Update (June 2025) · EMA PRAC/CHMP DHPC (Sept 2025)'
     }
   },
   {
@@ -1945,13 +2001,43 @@ export const VERIFIED_REGULATORY_UPDATES: VerifiedRegulatoryUpdate[] = [
       tr: '28 Ağustos 2025 (FDA MRG Güvenlik Güncellemesi) · Nisan 2025 (EMA)',
       en: 'August 28, 2025 (FDA MRI Safety Update) · April 2025 (EMA)'
     },
+    sortDateIso: '2025-08',
     clinicalRelevance: {
       tr: 'FDA 28 Ağustos 2025 etiketi 3. infüzyon öncesi ek MRG izlemini (ARIA-E tespiti için) zorunlu tutmuştur ve APOE4 homozigotlarına danışmanlıkla izin verir; EMA (Nisan 2025) ve MHRA ise APOE4 ≤1 kopya ile sınırlandırmıştır.',
       en: 'FDA August 28, 2025 label update added pre-3rd-infusion MRI monitoring for early ARIA-E detection while allowing APOE4 homozygotes with counseling; EMA (April 2025) and MHRA restrict indication to APOE4 ≤1 allele.'
     },
     source: {
-      label: 'FDA Drug Safety Communication (Aug 28, 2025) · EMA Leqembi Assessment (Apr 2025) · CLARITY AD NEJM (2023)',
+      label: 'FDA Drug Safety Communication (Aug 28, 2025) · EMA Leqembi Assessment (Apr 2025)'
+    },
+    supportingTrial: {
+      label: 'CLARITY AD Phase 3 Trial (van Dyck et al., NEJM 2023)',
       url: 'https://pubmed.ncbi.nlm.nih.gov/36449413/'
+    }
+  },
+  {
+    id: 'reg-zuranolone-2025',
+    authority: 'MHRA',
+    authorities: ['FDA', 'MHRA', 'EMA'],
+    affectedMedication: {
+      tr: 'Zuranolon (Postpartum Depresyon)',
+      en: 'Zuranolone (Postpartum Depression)'
+    },
+    medicationId: 'zuranolone',
+    decisionDate: {
+      tr: 'Ağustos 2025 (MHRA) · 2025 (EC/EMA) · 2023 (FDA Schedule IV)',
+      en: 'August 2025 (MHRA) · 2025 (EC/EMA) · 2023 (FDA Schedule IV)'
+    },
+    sortDateIso: '2025-08',
+    clinicalRelevance: {
+      tr: '14 günlük oral GABA-A pozitif allosterik modülatör kürü olarak postpartum depresyonda onaylanmıştır (SKYLARK Faz 3). FDA tarafından genel majör depresif bozukluk için onaylanmamıştır; alım sonrası en az 12 saat araç kullanmama kutu uyarısı taşır.',
+      en: 'Approved as a 14-day oral course for postpartum depression (SKYLARK Phase 3). Not approved by FDA for general MDD; carries a 12-hour driving impairment boxed warning.'
+    },
+    source: {
+      label: 'FDA Zurzuvae PI · MHRA Public Assessment Report (Aug 2025)'
+    },
+    supportingTrial: {
+      label: 'SKYLARK Phase 3 Trial (Deligiannidis et al., Am J Psychiatry 2023)',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/37491938/'
     }
   },
   {
@@ -1964,16 +2050,68 @@ export const VERIFIED_REGULATORY_UPDATES: VerifiedRegulatoryUpdate[] = [
     },
     medicationId: 'donanemab',
     decisionDate: {
-      tr: '2024 (FDA) · 2025 (EMA / MHRA APOE4 Kısıtlı Onay)',
-      en: '2024 (FDA) · 2025 (EMA / MHRA APOE4-Restricted Approval)'
+      tr: '2025 (EMA / MHRA APOE4 Kısıtlı Onay) · 2024 (FDA)',
+      en: '2025 (EMA / MHRA APOE4-Restricted Approval) · 2024 (FDA)'
     },
+    sortDateIso: '2025-07',
     clinicalRelevance: {
       tr: 'Amiloid plak temizliğine dayalı sınırlı süreli tedavi protokolüyle onaylanmıştır (TRAILBLAZER-ALZ 2). EMA ve MHRA etiketleri ARIA riski nedeniyle APOE4 ≤1 kopya taşıyıcılarıyla sınırlandırılmıştır.',
       en: 'Approved with limited-duration dosing upon amyloid plaque clearance (TRAILBLAZER-ALZ 2). EMA and MHRA approvals restrict use to patients with ≤1 APOE4 copy to mitigate ARIA risk.'
     },
     source: {
-      label: 'TRAILBLAZER-ALZ 2 JAMA (2023) · FDA Kisunla PI · EMA/MHRA (2025)',
+      label: 'FDA Kisunla PI (2024) · EMA / MHRA Assessment (2025)'
+    },
+    supportingTrial: {
+      label: 'TRAILBLAZER-ALZ 2 Phase 3 Trial (Sims et al., JAMA 2023)',
       url: 'https://pubmed.ncbi.nlm.nih.gov/37459141/'
+    }
+  },
+  {
+    id: 'reg-brexanolone-withdrawal-2025',
+    authority: 'FDA',
+    authorities: ['FDA'],
+    affectedMedication: {
+      tr: 'Breksanolon (Zulresso IV)',
+      en: 'Brexanolone (Zulresso IV)'
+    },
+    medicationId: 'brexanolone',
+    decisionDate: {
+      tr: '2025 (Ticari Kullanımdan Çekilme) · 2019 (FDA Onayı)',
+      en: '2025 (Commercial Discontinuation) · 2019 (FDA Approval)'
+    },
+    sortDateIso: '2025-01',
+    clinicalRelevance: {
+      tr: 'Postpartum depresyonda 60 saatlik IV infüzyon ve REMS aşırı sedasyon izlemi gereksinimi nedeniyle yerini pratikte oral zuranolona bırakmış ve 2025’te ticari olarak pazardan çekilmiştir.',
+      en: 'Required 60-hour inpatient IV infusion under REMS sedation monitoring; commercially discontinued in 2025 following transition to oral zuranolone.'
+    },
+    source: {
+      label: 'FDA DailyMed Historical Record · TRPsikiyatri Monograph: Brexanolone'
+    }
+  },
+  {
+    id: 'reg-xanomeline-2024',
+    authority: 'FDA',
+    authorities: ['FDA', 'EMA', 'TİTCK'],
+    affectedMedication: {
+      tr: 'Ksanomelin / Trospiyum (KarXT)',
+      en: 'Xanomeline / Trospium (KarXT)'
+    },
+    medicationId: 'xanomeline_trospium',
+    decisionDate: {
+      tr: 'Eylül 2024 (FDA Onayı)',
+      en: 'September 2024 (FDA Approval)'
+    },
+    sortDateIso: '2024-09',
+    clinicalRelevance: {
+      tr: 'Erişkin şizofrenide D2 blokajı içermeyen ilk M1/M4 muskarinik agonist olarak FDA onayı aldı (EMERGENT-2 ve EMERGENT-3). EMA ve TİTCK ruhsat süreçleri henüz tamamlanmamıştır; hafif hepatik yetmezlikte dahi önerilmez, orta-ağırda kontrendikedir.',
+      en: 'First FDA-approved non-D2 M1/M4 muscarinic agonist for adult schizophrenia (EMERGENT-2 & EMERGENT-3). Not yet approved by EMA or TİTCK; contraindicated in moderate/severe hepatic impairment and not recommended in mild hepatic impairment.'
+    },
+    source: {
+      label: 'FDA Approval Announcement & Cobenfy PI (Sept 2024)',
+      url: 'https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-drug-new-mechanism-action-treat-schizophrenia'
+    },
+    supportingTrial: {
+      label: 'EMERGENT-2 & EMERGENT-3 Phase 3 Trials (Kaul et al., 2024)'
     }
   },
   {
@@ -1984,17 +2122,41 @@ export const VERIFIED_REGULATORY_UPDATES: VerifiedRegulatoryUpdate[] = [
       tr: 'MDMA Yardımlı Psikoterapi (TSSB Başvurusu)',
       en: 'MDMA-Assisted Psychotherapy (PTSD NDA)'
     },
+    medicationId: 'mdma',
     decisionDate: {
       tr: '9 Ağustos 2024 (FDA Tam Yanıt Mektubu — CRL)',
       en: 'August 9, 2024 (FDA Complete Response Letter — CRL)'
     },
+    sortDateIso: '2024-08',
     clinicalRelevance: {
       tr: 'FDA, fonksiyonel körlemenin bozulması, psikoterapi standardizasyonu, kardiyovasküler/suistimal güvenlik verileri ve bir ek Faz 3 çalışması gereksinimi nedeniyle TSSB onayını reddetmiştir; ruhsatlı bir klinik tedavi değildir.',
       en: 'FDA declined approval pending an additional Phase 3 trial, citing functional unblinding, psychotherapy standardization challenges, and cardiovascular/abuse safety gaps; remains unapproved.'
     },
     source: {
-      label: 'FDA Complete Response Letter (Aug 9, 2024) · Psychopharmacologic Drugs Advisory Committee (2024)',
+      label: 'FDA Complete Response Letter & Psychopharmacologic Drugs Advisory Committee (Aug 2024)',
       url: 'https://www.fda.gov/drugs/news-events-human-drugs/fda-advisory-committee-meetings'
+    }
+  },
+  {
+    id: 'reg-valproate-ppp',
+    authority: 'EMA',
+    authorities: ['EMA', 'TİTCK', 'MHRA', 'FDA'],
+    affectedMedication: {
+      tr: 'Valproat (Sodyum Valproat / Divalproeks)',
+      en: 'Valproate (Sodium Valproate / Divalproex)'
+    },
+    medicationId: 'valproate',
+    decisionDate: {
+      tr: 'Ocak 2024 (MHRA <55 Yaş Kısıtlaması) · EMA / TİTCK Gebelik Önleme Programı',
+      en: 'January 2024 (MHRA <55y Two-Specialist Rule) · EMA / TİTCK Pregnancy Prevention Program'
+    },
+    sortDateIso: '2024-01',
+    clinicalRelevance: {
+      tr: 'EMA/TİTCK doğurganlık çağındaki kadınlarda gebelik önleme programını ve erkeklerde güncel paternal risk kapsamında ≥3 ay kontrasepsiyon/sperm bağışı yasağını uygular; MHRA <55 yaş kadın ve erkek başlangıçlarında iki uzman imzası şartı arar.',
+      en: 'EMA and TİTCK enforce strict pregnancy prevention in women of childbearing potential and precautionary ≥3-month male contraception guidance; MHRA requires two-specialist sign-off under age 55. Contraindicated in active hepatic disease.'
+    },
+    source: {
+      label: 'EMA PRAC Valproate Review · MHRA Drug Safety Update (2024) · FDA Depakote Boxed Warning'
     }
   },
   {
@@ -2010,55 +2172,13 @@ export const VERIFIED_REGULATORY_UPDATES: VerifiedRegulatoryUpdate[] = [
       tr: 'FDA/EMA/MHRA/TİTCK Yerleşik Güvenlik Kısıtlaması',
       en: 'Established FDA/EMA/MHRA/TİTCK Safety Restriction'
     },
+    sortDateIso: '2011-10',
     clinicalRelevance: {
       tr: 'Sitalopram >40 mg/gün dozları kontrendikedir (>60 yaş veya CYP2C19 yavaş metabolize edici/hepatik yetmezlikte maks 20 mg/gün). Essitalopramda >65 yaş ve hepatik yetmezlik için EMA/TR tavanı 10 mg/gündür.',
       en: 'Citalopram >40 mg/day is contraindicated (max 20 mg/day in >60 years, hepatic impairment, or CYP2C19 inhibition). Escitalopram EMA/TR ceiling is 10 mg/day in >65 years or hepatic impairment.'
     },
     source: {
       label: 'FDA Celexa Safety Communication · EMA/MHRA Cipralex & Cipramil SmPC'
-    }
-  },
-  {
-    id: 'reg-brexanolone-withdrawal-2025',
-    authority: 'FDA',
-    authorities: ['FDA'],
-    affectedMedication: {
-      tr: 'Breksanolon (Zulresso IV)',
-      en: 'Brexanolone (Zulresso IV)'
-    },
-    medicationId: 'brexanolone',
-    decisionDate: {
-      tr: '2019 (FDA Onayı) · 2025 (Ticari Kullanımdan Çekilme)',
-      en: '2019 (FDA Approval) · 2025 (Commercial Discontinuation)'
-    },
-    clinicalRelevance: {
-      tr: 'Postpartum depresyonda 60 saatlik IV infüzyon ve REMS aşırı sedasyon izlemi gereksinimi nedeniyle yerini pratikte oral zuranolona bırakmış ve 2025’te ticari olarak pazardan çekilmiştir.',
-      en: 'Required 60-hour inpatient IV infusion under REMS sedation monitoring; commercially discontinued in 2025 following transition to oral zuranolone.'
-    },
-    source: {
-      label: 'TRPsikiyatri Monograph: Brexanolone · FDA DailyMed Historical Record'
-    }
-  },
-  {
-    id: 'reg-dextromethorphan-bupropion',
-    authority: 'FDA',
-    authorities: ['FDA'],
-    affectedMedication: {
-      tr: 'Dekstrometorfan / Bupropion (AXS-05)',
-      en: 'Dextromethorphan / Bupropion (AXS-05)'
-    },
-    medicationId: 'dextromethorphan_bupropion',
-    decisionDate: {
-      tr: '2022 (MDB FDA Onayı) · Nisan 2026 (Alzheimer Ajitasyonu)',
-      en: '2022 (MDD FDA Approval) · April 2026 (Alzheimer’s Agitation)'
-    },
-    clinicalRelevance: {
-      tr: 'NMDA antagonisti + CYP2D6 inhibitör kombinasyonu olarak ABD FDA onaylıdır; EMA ve TİTCK onayı henüz bulunmamaktadır. Nöbet öyküsü, yeme bozukluğu ve MAOI kontrendikasyonları geçerlidir.',
-      en: 'FDA-approved oral NMDA antagonist + CYP2D6 inhibitor combination; currently unapproved by EMA or TİTCK. Contraindicated in seizure history, eating disorders, and recent MAOI use.'
-    },
-    source: {
-      label: 'FDA DailyMed: Auvelity · GEMINI Phase 3 Trial (Iosifescu et al., 2022)',
-      url: 'https://pubmed.ncbi.nlm.nih.gov/35649167/'
     }
   }
 ];
@@ -2343,8 +2463,102 @@ export function getMedicationSafetySummary(medId: string): {
   };
 }
 
-export function matchesSafetyFilter(medId: string, filter: SafetyFilterId): boolean {
+export function getMedicationOrganStatus(
+  medId: string,
+  organ: PrescribingOrganTab
+): OrganVerificationStatus {
+  const prof = getOrganPrescribingProfile(medId, organ);
+  if (prof.hasVerifiedData) {
+    const refs = (prof as { clinicalReferences?: string[] }).clinicalReferences || [];
+    const hasPrimaryLabel = refs.some((r) =>
+      /\b(FDA|EMA|MHRA|TİTCK|TITCK|DailyMed|SmPC|KÜB|EXTRIP|CPIC)\b/i.test(r)
+    );
+    return hasPrimaryLabel ? 'primary_source_verified' : 'organ_info_available';
+  }
+  const summary = getMedicationSafetySummary(medId);
+  return summary.hasAnyOrganData ? 'clinical_review_pending' : 'info_unavailable';
+}
+
+export function getMedicationAtcCode(medId: string): string | undefined {
+  const med = MEDICATIONS_DATA.find((m) => m.id === medId) as (Medication & { atcCode?: string }) | undefined;
+  return med?.atcCode;
+}
+
+export function getOrganSourceMetadata(
+  medId: string,
+  organ: PrescribingOrganTab
+): SourceMetadata[] {
+  const prof = getOrganPrescribingProfile(medId, organ);
+  if (!prof.hasVerifiedData) return [];
+  const refs = (prof as { clinicalReferences?: string[] }).clinicalReferences || [];
+  return refs.map((title) => {
+    const isLabel = /\b(FDA|DailyMed|EMA|SmPC|MHRA|TİTCK|TITCK|KÜB)\b/i.test(title);
+    const isGuideline = /\b(Guideline|EXTRIP|CPIC|APA|NICE|CANMAT|ASAM|AGNP|Maudsley|NHS)\b/i.test(title);
+    const isTable = /\b(RENAL_HEPATIC_DATA|QTC_RISK_DATA|CYP_MATRIX_DATA)\b/i.test(title);
+    const sourceType: SourceMetadata['sourceType'] = isLabel
+      ? 'regulatory_label'
+      : isGuideline
+      ? 'guideline'
+      : isTable
+      ? 'clinical_table'
+      : 'monograph';
+    const jurisdiction = /\bFDA|DailyMed\b/i.test(title)
+      ? 'US'
+      : /\bEMA|MHRA\b/i.test(title)
+      ? 'EU/UK'
+      : /\bTİTCK|TITCK|KÜB\b/i.test(title)
+      ? 'TR'
+      : undefined;
+    return {
+      title,
+      sourceType,
+      jurisdiction
+    };
+  });
+}
+
+export function getOrganCoverageCounts(): {
+  totalLibrary: number;
+  anyOrganCount: number;
+  renalCount: number;
+  hepaticCount: number;
+  cardiacCount: number;
+} {
+  let anyOrganCount = 0;
+  let renalCount = 0;
+  let hepaticCount = 0;
+  let cardiacCount = 0;
+  for (const med of MEDICATIONS_DATA) {
+    const summary = getMedicationSafetySummary(med.id);
+    if (summary.hasAnyOrganData) anyOrganCount += 1;
+    if (summary.verifiedOrgans.includes('renal')) renalCount += 1;
+    if (summary.verifiedOrgans.includes('hepatic')) hepaticCount += 1;
+    if (summary.verifiedOrgans.includes('cardiac')) cardiacCount += 1;
+  }
+  return {
+    totalLibrary: MEDICATIONS_DATA.length,
+    anyOrganCount,
+    renalCount,
+    hepaticCount,
+    cardiacCount
+  };
+}
+
+export function matchesSafetyFilter(
+  medId: string,
+  filter: SafetyFilterId,
+  organTabFilter?: PrescribingOrganTab
+): boolean {
   if (filter === 'all') return true;
+  if (organTabFilter) {
+    const prof = getOrganPrescribingProfile(medId, organTabFilter);
+    if (filter === 'organ_data_available') return prof.hasVerifiedData;
+    if (!prof.hasVerifiedData) return false;
+    if (filter === 'dose_adjustment') return prof.flags.doseAdjustment;
+    if (filter === 'enhanced_monitoring') return prof.flags.enhancedMonitoring;
+    if (filter === 'contraindicated_restricted') return prof.flags.contraindicatedOrRestricted;
+    return true;
+  }
   const s = getMedicationSafetySummary(medId);
   if (filter === 'organ_data_available') return s.hasAnyOrganData;
   if (filter === 'dose_adjustment') return s.doseAdjustment;
@@ -2361,7 +2575,7 @@ export function searchPrescribingMedications(
   const qNorm = normalizeSearchText(query);
 
   return MEDICATIONS_DATA.filter((med) => {
-    if (!matchesSafetyFilter(med.id, filter)) return false;
+    if (!matchesSafetyFilter(med.id, filter, organTabFilter)) return false;
 
     if (!qNorm) return true;
 
@@ -2380,12 +2594,9 @@ export function searchPrescribingMedications(
 
     if (haystack.includes(qNorm)) return true;
 
-    // Also allow matching multi-word tokens across TR/EN aliases
     const tokens = qNorm.split(' ').filter(Boolean);
     if (tokens.length > 1 && tokens.every((t) => haystack.includes(t))) return true;
 
-    // Preserve organTabFilter optional hint without breaking search
-    void organTabFilter;
     return false;
   });
 }

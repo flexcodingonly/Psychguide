@@ -643,7 +643,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
       'Exclude reversible cognitive causes: B12, folate, TSH, hepatic/renal panel, electrolytes, Brain MRI',
       'Rule out delirium driving acute agitation: UTI, occult pain, fecal impaction, urinary retention, or new anticholinergic drugs!',
       'Subtyping: Alzheimer vs. Vascular vs. Frontotemporal (FTD) vs. Dementia with Lewy Bodies (DLB—visual hallucinations + fluctuating cognition + RBD + severe neuroleptic sensitivity)',
-      'For early MCI/mild AD anti-amyloid eligibility: amyloid PET/CSF confirmation, APOE genotyping, and baseline Brain MRI'
+      'For early MCI/mild AD anti-amyloid eligibility: amyloid PET/CSF confirmation, APOE genotyping (for FDA pre-treatment ARIA counseling or EMA/MHRA 0–1 allele restriction), and baseline Brain MRI'
     ],
     corePrinciples: [
       '⚠️ ANTIPSYCHOTIC BOXED WARNING (FDA/EMA/NICE NG97): Both typical and atypical antipsychotics raise all-cause mortality (~1.6–1.7×) and stroke risk in dementia.',
@@ -719,7 +719,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
     specialPopulations: [
       {
         population: 'Early AD & Anti-Amyloid Antibodies (Lecanemab / Donanemab)',
-        recommendation: 'Restricted to biomarker-confirmed MCI/mild AD. Requires APOE4 genotyping and serial brain MRI ARIA surveillance; high ICH risk with concurrent anticoagulants.'
+        recommendation: 'Restricted to biomarker-confirmed MCI/mild AD with serial brain MRI ARIA surveillance. APOE4 testing guides pre-treatment risk counseling under US FDA labeling (without an absolute homozygote ban), whereas EMA and MHRA restrict eligibility strictly to APOE4 non-carriers or heterozygotes (<=1 copy); high ICH risk with concurrent anticoagulants.'
       }
     ],
     clinicalPearls: [

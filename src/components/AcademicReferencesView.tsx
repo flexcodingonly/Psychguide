@@ -22,10 +22,16 @@ const EN_REF_CATEGORIES: Record<string, string> = {
   ...REFERENCE_CATEGORY_EN
 };
 
-export const AcademicReferencesView: React.FC = () => {
+interface AcademicReferencesViewProps {
+  initialViewMode?: 'guidelines_matrix' | 'textbooks';
+}
+
+export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
+  initialViewMode = 'guidelines_matrix'
+}) => {
   const { isEn } = useLanguage();
   const references = isEn ? ACADEMIC_REFERENCES_DATA_EN : ACADEMIC_REFERENCES_DATA;
-  const [viewMode, setViewMode] = useState<'guidelines_matrix' | 'textbooks'>('guidelines_matrix');
+  const [viewMode, setViewMode] = useState<'guidelines_matrix' | 'textbooks'>(initialViewMode);
   const [categoryFilter, setCategoryFilter] = useState<string>('Hepsi');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);

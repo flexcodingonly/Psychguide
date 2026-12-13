@@ -126,13 +126,11 @@ export function buildStaticRoutePath(
 }
 
 export function isApprovedSearchIndexEntry(entry: SearchIndexRecord): boolean {
-  if (entry.approved === false) return false;
-  if (entry.approved === true) return true;
   if (entry.reviewStatus === 'draft' || entry.reviewStatus === 'reference_only' || entry.reviewStatus === 'unreviewed') {
     return false;
   }
   if (entry.badge === 'Taslak' || entry.badge === 'Draft') return false;
-  return true;
+  return entry.approved === true;
 }
 
 export function expandSearchTermsStructured(

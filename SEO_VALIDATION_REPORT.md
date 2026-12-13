@@ -1,6 +1,6 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-13T15:41:32.740Z
+- **Generated:** 2026-12-13T19:18:46.701Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **16 PASS** · **0 WARN** · **0 FAIL** (16 total checks)
 
@@ -25,7 +25,7 @@
 | CHK-03 | Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes) | **PASS** | All 1116 indexable titles use TRPsikiyatri branding. |
 | CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 1116 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
 | CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 1116 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
-| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=1116 URLs (tr=558, en=558), manifest=true, dated=332/1116 (omitted=784, todayUpdates=57, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
+| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=1116 URLs (tr=558, en=558), manifest=true, dated=333/1116 (omitted=783, todayUpdates=58, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
 | CHK-07 | Zero Draft Patient Guides or Disabled Scales in Sitemaps | **PASS** | Verified all 792 draft/disabled-scale routes are excluded from sitemaps. |
 | CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 1116 routes resolve to valid paths. |
 | CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 1116 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |

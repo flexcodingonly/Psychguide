@@ -1073,23 +1073,39 @@ export const BENZODIAZEPINE_DATA_EN: BenzodiazepineEquivalence[] = [
 
 export const CLOZAPINE_ANC_PROTOCOL_EN = {
   title: 'Clozapine Absolute Neutrophil Count (ANC) Monitoring Protocol',
-  summary: 'The US FDA eliminated centralized Clozapine REMS on June 13, 2025; the Sept 2025 EMA PRAC/CHMP DHPC reduced long-term European testing frequency for non-neutropenic patients, while national TITCK/MHRA mandates remain independently active.',
-  frequency: 'EMA Sept 2025 DHPC (if no neutropenia): weekly weeks 1–18, every 4 weeks during weeks 19–52, every 12 weeks in year 2, then annually after 2 years (check local TITCK/MHRA schedules); US FDA label: weekly 6 mo, biweekly 6–12 mo, then monthly. Restart (DailyMed 2.6): 1 day missed -> 40–50% dose; 2 days -> ~25%; >2 days (>48h) -> restart at 12.5 mg.',
-  zones: [
+  summary:
+    'The US FDA eliminated centralized Clozapine REMS on June 13, 2025, but the boxed warning and routine clinical ANC monitoring remain active. The Sept 2025 EMA PRAC/CHMP DHPC reduced long-term European testing frequency for non-neutropenic patients, while national TITCK and UK MHRA schedules remain independently mandatory (do not merge jurisdictions into one identical threshold table).',
+  frequency:
+    'Jurisdiction Split — EMA Sept 2025 DHPC (no prior neutropenia): weekly weeks 1–18 → every 4 weeks weeks 19–52 → every 12 weeks year 2 → annually after 2 years | US FDA DailyMed: weekly 6 mo → biweekly 6–12 mo → monthly | TITCK / MHRA: consult active national SmPC registries. Interruption/Restart (FDA DailyMed Sec. 2.6): 1 day missed → 40–50% dose; 2 days → ~25%; >2 days (>48h) → restart at 12.5 mg (verify national SmPC nuances).',
+  jurisdictionSchedules: [
     {
-      color: 'Green (Normal)',
-      ancRange: 'ANC >= 1500 /mm³ (>= 1000 in Benign Ethnic Neutropenia / Duffy-null phenotype)',
-      action: 'Continue clozapine as clinically indicated and maintain scheduled ANC monitoring.'
+      jurisdiction: 'US FDA (DailyMed)',
+      schedule: 'Centralized REMS ended June 13, 2025, while clinical ANC surveillance continues: weekly 6 mo → biweekly 6–12 mo → monthly; dedicated Benign Ethnic Neutropenia (Duffy-null) pathways apply.'
     },
     {
-      color: 'Amber (Mild–Moderate Neutropenia)',
-      ancRange: 'ANC 1000–1499 /mm³ (500–999 in BEN / Duffy-null phenotype)',
-      action: 'Check ANC 3 times weekly until ANC >=1500 (or baseline), screen for fever/sore throat/infection, and consult hematology as needed.'
+      jurisdiction: 'EU EMA (PRAC/CHMP Sept 2025 DHPC)',
+      schedule: 'For patients without neutropenia: weekly weeks 1–18 → every 4 weeks weeks 19–52 → every 12 weeks year 2 → annually after 2 years (confirm local national implementation).'
+    },
+    {
+      jurisdiction: 'Turkey (TITCK) & UK (MHRA)',
+      schedule: 'Neither FDA REMS removal nor EMA DHPC automatically alters local TITCK SmPC or UK MHRA monitoring schedules and interruption cutoffs.'
+    }
+  ],
+  zones: [
+    {
+      color: 'Normal Range (Jurisdiction-Specific Cutoffs)',
+      ancRange: 'General population: ANC >= 1500 /mm³ · Duffy-null / Benign Ethnic Neutropenia (BEN) pathway: ANC >= 1000 /mm³ (per verified baseline)',
+      action: 'Continue clozapine on the applicable regional monitoring schedule and screen for fever/sore throat/infection at every contact.'
+    },
+    {
+      color: 'Amber (Mild–Moderate Neutropenia — Intensified Monitoring or Temporary Hold)',
+      ancRange: 'General: ANC 1000–1499 /mm³ · BEN / Duffy-null pathway (FDA): ANC 500–999 /mm³',
+      action: 'Under US FDA labeling, monitor ANC 3× weekly until >=1500 (or >=1000 in BEN); however, national MHRA/TITCK/SmPC rules may mandate temporary interruption below 1500 /mm³ (or WBC <3000) — follow local SmPC.'
     },
     {
       color: 'Red (Severe Neutropenia / Agranulocytosis)',
-      ancRange: 'ANC < 1000 /mm³ (<500 severe agranulocytosis; <500 in BEN)',
-      action: 'IMMEDIATELY DISCONTINUE CLOZAPINE! Monitor closely for infection, consult hematology, consider G-CSF; any rechallenge requires exceptional risk–benefit and hematology consensus.'
+      ancRange: 'General: ANC < 1000 /mm³ (<500 severe agranulocytosis) · BEN / Duffy-null pathway: ANC < 500 /mm³',
+      action: 'IMMEDIATELY DISCONTINUE CLOZAPINE! Monitor closely for infection, consult hematology, consider G-CSF; any rechallenge requires exceptional risk–benefit and hematology consensus (restart at 12.5 mg if >48h interruption per DailyMed 2.6).'
     }
   ]
 };

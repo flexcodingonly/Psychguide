@@ -8,9 +8,34 @@ import {
   getSeoMetadataForRoute,
   PRODUCTION_DOMAIN
 } from './seoConfig';
+import {
+  parsePrescribingQuery,
+  serializePrescribingQuery,
+  parseEvidenceHubQuery,
+  serializeEvidenceHubQuery,
+  hasFilterOrWorkspaceQuery,
+  PrescribingQueryState,
+  EvidenceHubQueryState,
+  EvidenceHubModuleId
+} from './workspaceQuery';
 
-export type { RouteState };
-export { getRoutePath, resolveRouteFromPath, getSeoMetadataForRoute, PRODUCTION_DOMAIN };
+export type {
+  RouteState,
+  PrescribingQueryState,
+  EvidenceHubQueryState,
+  EvidenceHubModuleId
+};
+export {
+  getRoutePath,
+  resolveRouteFromPath,
+  getSeoMetadataForRoute,
+  PRODUCTION_DOMAIN,
+  parsePrescribingQuery,
+  serializePrescribingQuery,
+  parseEvidenceHubQuery,
+  serializeEvidenceHubQuery,
+  hasFilterOrWorkspaceQuery
+};
 
 const LEGACY_HASH_ROUTE_PREFIXES = [
   'klinik',
@@ -160,9 +185,13 @@ export function parseRouteFromUrl(): RouteState | null {
 }
 
 /**
- * Update the URL pathname using HTML5 history API (pushState/replaceState)
+ * Update the URL pathname (and optional validated query string) using HTML5 history API
  */
-export function updateRouteUrl(route: RouteState, replace: boolean = false): void {
+export function updateRouteUrl(
+  route: RouteState,
+  replace: boolean = false,
+  preserveSearch: string = ''
+): void {
   try {
     if (typeof window === 'undefined') return;
     if (route.isNotFound) return;
@@ -173,13 +202,19 @@ export function updateRouteUrl(route: RouteState, replace: boolean = false): voi
       route.targetId,
       route.lang || 'tr'
     );
-    const currentPath = window.location.pathname;
+    const normalizedSearch = preserveSearch
+      ? preserveSearch.startsWith('?')
+        ? preserveSearch
+        : `?${preserveSearch}`
+      : '';
+    const targetUrl = `${newPath}${normalizedSearch}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}`;
 
-    if (currentPath !== newPath) {
+    if (currentUrl !== targetUrl) {
       if (replace) {
-        window.history.replaceState(null, '', newPath);
+        window.history.replaceState(null, '', targetUrl);
       } else {
-        window.history.pushState(null, '', newPath);
+        window.history.pushState(null, '', targetUrl);
       }
     }
   } catch {
@@ -199,11 +234,26 @@ export function syncDocumentTitle(title: string, _lang: AppLanguage = 'tr'): voi
   }
 }
 
+export function getRobotsDirectiveForRoute(route: RouteState, search: string = ''): string {
+  const seo = getSeoMetadataForRoute(route);
+  const shouldNoIndex = Boolean(
+    seo.is404 || seo.noIndex || hasFilterOrWorkspaceQuery(route.portal, search)
+  );
+  return shouldNoIndex
+    ? 'noindex, follow'
+    : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+}
+
 /**
  * Update complete SEO metadata (html[lang], title, description, robots, canonical,
  * reciprocal hreflang alternates, OpenGraph, Twitter, and route-level JSON-LD).
  */
-export function syncSeoMetadata(route: RouteState, customTitle?: string, customDesc?: string): void {
+export function syncSeoMetadata(
+  route: RouteState,
+  customTitle?: string,
+  customDesc?: string,
+  activeSearch?: string
+): void {
   try {
     if (typeof document === 'undefined') return;
 
@@ -211,7 +261,13 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     const title = customTitle || seo.title;
     const description = customDesc || seo.description;
     const ogImageUrl = `${PRODUCTION_DOMAIN}/og-cover.jpg`;
-    const shouldNoIndex = Boolean(seo.is404 || seo.noIndex);
+    const effectiveSearch =
+      activeSearch !== undefined
+        ? activeSearch
+        : typeof window !== 'undefined'
+        ? window.location.search
+        : '';
+    const robotsDirective = getRobotsDirectiveForRoute(route, effectiveSearch);
 
     // 0. Document lang attribute
     document.documentElement.lang = seo.lang;
@@ -219,15 +275,9 @@ export function syncSeoMetadata(route: RouteState, customTitle?: string, customD
     // 1. Document Title
     document.title = title;
 
-    // 2. Meta Description & Robots
+    // 2. Meta Description & Robots (clean canonicals; noindex on query/filter workspace states)
     upsertMetaTag('name', 'description', description);
-    upsertMetaTag(
-      'name',
-      'robots',
-      shouldNoIndex
-        ? 'noindex, follow'
-        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
-    );
+    upsertMetaTag('name', 'robots', robotsDirective);
 
     // 3. Canonical URL & Bilingual hreflang Alternates (omitted on 404 routes)
     if (seo.is404) {

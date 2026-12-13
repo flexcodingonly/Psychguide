@@ -4,6 +4,7 @@ import {
   Network,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   GitBranch,
   Brain,
   Activity,
@@ -16,6 +17,7 @@ import {
   BookOpen,
   BarChart3,
   LayoutGrid,
+  Layers,
   ExternalLink
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
@@ -25,6 +27,11 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { EN_EXP_BY_KEY } from '../i18n/enContentMap';
 import { ACADEMIC_REFERENCES_DATA } from '../data/referencesData';
 import { ACADEMIC_REFERENCES_DATA_EN } from '../i18n/enOfficialRegistryAndRefs';
+import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
+import { RESEARCH_STUDIES_DATA } from '../data/researchHubData';
+import { COMMON_SYMPTOMS_DATA } from '../data/commonSymptomsData';
+import { EXPANDED_AZ_ROUTE_META_LIST } from '../data/psychiatryAZ/expandedAZRouteIndex';
+import { VERIFIED_REGULATORY_UPDATES } from '../data/prescribingEvidenceAdapter';
 import { LabSchematicPreview } from './experimental/LabSchematics';
 import { LAB_RESEARCH_NOTES } from './experimental/labResearchNotes';
 
@@ -337,195 +344,286 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
     categoryFilter === 'all' ? ['molecular', 'neural', 'psychological'] : [categoryFilter];
 
   return (
-    <div className="space-y-6 text-[#F4F4F5]">
+    <div className="space-y-8 text-[#F5F7FA]">
       {surfaceMode === 'hub' ? (
         <>
-          {/* PART 1: ACADEMIC HUB HERO (MIDNIGHT RESEARCH) */}
-          <section className="relative overflow-hidden rounded-2xl border border-[#293341] bg-[#101820] midnight-research-grid p-6 sm:p-8 lg:p-10">
-            {/* Restrained static scientific neural/orbital motif */}
-            <svg
-              viewBox="0 0 280 280"
-              className="pointer-events-none absolute -right-10 -top-10 w-64 h-64 opacity-25 hidden md:block"
-              aria-hidden="true"
-            >
-              <g fill="none" stroke="#8495AA" strokeWidth="0.9">
-                <circle cx="140" cy="140" r="98" strokeDasharray="3 4" />
-                <circle cx="140" cy="140" r="64" />
-                <circle cx="140" cy="140" r="24" stroke="#9AB4CE" />
-                <line x1="42" y1="140" x2="238" y2="140" strokeDasharray="2 4" />
-                <line x1="140" y1="42" x2="140" y2="238" strokeDasharray="2 4" />
-                <circle cx="204" cy="94" r="4" fill="#182331" stroke="#9AB4CE" />
-                <circle cx="88" cy="192" r="4" fill="#182331" stroke="#9AB4CE" />
-              </g>
-            </svg>
-
-            <div className="relative z-10 space-y-6">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#293341] pb-5">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono tracking-[0.06em] text-[#9AB4CE]">
-                    <span>TRPsych Labs</span>
-                    <span className="text-[#8495AA]" aria-hidden="true">·</span>
-                    <span>{isEn ? 'Academic Hub' : 'Akademik Merkez'}</span>
-                    <span className="text-[#8495AA]" aria-hidden="true">·</span>
-                    <span className="text-[#AAB7C4]">
-                      {isEn ? '10 Models · Research & Literature' : '10 Model · Araştırma & Literatür'}
-                    </span>
-                  </div>
-                  <h1 className="font-serif font-semibold text-3xl sm:text-4xl text-[#F4F4F5] leading-tight [text-wrap:balance]">
-                    {isEn
-                      ? 'Academic Hub & Interactive Neuroscience Laboratory'
-                      : 'Akademik Merkez ve İnteraktif Nörobilim Laboratuvarı'}
-                  </h1>
-                  <p className="text-sm sm:text-[15px] text-[#AAB7C4] leading-relaxed">
-                    {isEn
-                      ? 'A unified scientific environment bringing together 3D neurobiology and psychopharmacology models, translational psychiatric trials, biostatistical appraisal tools, and international guidelines.'
-                      : '3 boyutlu nörobiyoloji ve psikofarmakoloji simülasyonlarını, güncel psikiyatri araştırmalarını, biyoistatistik metodoloji araçlarını ve uluslararası klinik kılavuzları tek çatı altında buluşturan akademik çalışma ortamı.'}
-                  </p>
+          {/* PART 1: ACADEMIX HUB HERO & ASYMMETRIC BENTO ARCHITECTURE */}
+          <section className="relative overflow-hidden rounded-2xl border border-[#303640] bg-[#111318] academix-grid-bg p-6 sm:p-8 lg:p-10 space-y-7">
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-[#303640] pb-6">
+              <div className="space-y-2.5 max-w-2xl">
+                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#AABDD1]">
+                  TRPSYCH LABS / ACADEMIC DIVISION
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => onNavigatePortal('evidence_hub')}
-                    className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 bg-[#182331] hover:bg-[#1B2532] border border-[#343B45] hover:border-[#AABDD1] text-[#F4F4F5] text-xs font-semibold rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer"
-                  >
-                    <BookOpen className="w-4 h-4 text-[#AABDD1]" />
-                    <span>{isEn ? 'Open Evidence Hub' : 'Kanıt Merkezini Aç'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectScene(activeScene)}
-                    className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 bg-[#9AB4CE] hover:bg-[#AAB7C4] text-[#090D13] text-xs font-semibold rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer"
-                  >
-                    <Boxes className="w-4 h-4" />
-                    <span>{isEn ? 'Launch 3D Cockpit' : '3D Laboratuvarı Başlat'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigatePortal('home')}
-                    className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#182331] hover:bg-[#1B2532] border border-[#293341] hover:border-[#8495AA] text-[#F4F4F5] text-xs font-medium rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5 text-[#9AB4CE]" />
-                    <span>{isEn ? 'Platform Home' : 'Ana Sayfa'}</span>
-                  </button>
-                </div>
+                <h1 className="font-serif font-semibold text-3xl sm:text-4xl lg:text-[42px] text-[#F5F7FA] tracking-[-0.015em] leading-[1.12]">
+                  Academix Hub
+                </h1>
+                <p className="text-sm sm:text-base text-[#B5BEC9] leading-relaxed">
+                  {isEn
+                    ? 'Explore the science behind clinical psychiatry.'
+                    : 'Klinik psikiyatrinin bilimsel temellerini keşfedin.'}
+                </p>
               </div>
 
-              {/* 4 Academic Hub Pillars */}
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-[#8995A5]">
+                  <span>
+                    <strong className="text-[#F5F7FA]">{CLINICAL_GUIDELINES_DATA.length}</strong>{' '}
+                    {isEn ? 'guidelines' : 'kılavuz'}
+                  </span>
+                  <span className="text-[#303640]" aria-hidden="true">·</span>
+                  <span>
+                    <strong className="text-[#F5F7FA]">{RESEARCH_STUDIES_DATA.length}</strong>{' '}
+                    {isEn ? 'studies' : 'çalışma'}
+                  </span>
+                  <span className="text-[#303640]" aria-hidden="true">·</span>
+                  <span>
+                    <strong className="text-[#F5F7FA]">
+                      {COMMON_SYMPTOMS_DATA.length + EXPANDED_AZ_ROUTE_META_LIST.length}
+                    </strong>{' '}
+                    {isEn ? 'atlas entries' : 'atlas maddesi'}
+                  </span>
+                  <span className="text-[#303640]" aria-hidden="true">·</span>
+                  <span>
+                    <strong className="text-[#F5F7FA]">10</strong>{' '}
+                    {isEn ? '3D models' : '3D model'}
+                  </span>
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => {
-                    galleryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                  className="text-left p-4 rounded-xl bg-[#182331] hover:bg-[#1B2532] border border-[#293341] hover:border-[#8495AA] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer flex flex-col justify-between gap-3"
+                  onClick={() => onNavigatePortal('home')}
+                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-[#B5BEC9] hover:text-[#F5F7FA] text-xs font-medium rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] cursor-pointer self-start sm:self-auto"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs tabular-nums text-[#9AB4CE]">01</span>
-                    <Boxes className="w-4 h-4 text-[#9AB4CE]" />
-                  </div>
-                  <div className="space-y-1">
-                    <h2 className="font-serif font-semibold text-base text-[#F4F4F5]">
-                      {isEn ? 'Experimental Lab' : 'Deneysel 3D Lab'}
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#AABDD1]" />
+                  <span>{isEn ? 'Platform Home' : 'Ana Sayfa'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Asymmetric Bento Grid: Featured 01 Evidence Hub + Equal 02 Visual Atlas & 03 Experimental Lab */}
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4">
+              {/* 01 Featured Card — Evidence Hub */}
+              <button
+                type="button"
+                onClick={() => onNavigatePortal('evidence_hub')}
+                className="lg:col-span-12 group relative overflow-hidden text-left p-6 sm:p-7 rounded-2xl bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] transition-all duration-200 hover:-translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] cursor-pointer flex flex-col justify-between gap-5"
+              >
+                {/* Restrained document grid SVG motif */}
+                <svg
+                  viewBox="0 0 220 140"
+                  className="pointer-events-none absolute right-4 bottom-2 w-48 h-32 opacity-20 hidden sm:block"
+                  aria-hidden="true"
+                >
+                  <g fill="none" stroke="#7893AD" strokeWidth="1">
+                    <rect x="16" y="16" width="84" height="44" rx="6" />
+                    <rect x="112" y="16" width="92" height="44" rx="6" strokeDasharray="3 3" />
+                    <rect x="16" y="70" width="124" height="52" rx="6" />
+                    <line x1="28" y1="32" x2="72" y2="32" stroke="#AABDD1" />
+                    <line x1="28" y1="44" x2="86" y2="44" />
+                    <line x1="28" y1="88" x2="112" y2="88" stroke="#AABDD1" />
+                    <line x1="28" y1="102" x2="96" y2="102" />
+                    <circle cx="176" cy="96" r="18" stroke="#AABDD1" />
+                  </g>
+                </svg>
+
+                <div className="relative z-10 flex items-start justify-between gap-4">
+                  <div className="space-y-2 max-w-3xl">
+                    <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#AABDD1]">
+                      <BookOpen className="w-4 h-4 text-[#AABDD1]" />
+                      <span>01 / EVIDENCE INTELLIGENCE</span>
+                    </div>
+                    <h2 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#F5F7FA] tracking-[-0.01em] leading-snug">
+                      {isEn ? 'Evidence Hub' : 'Evidence Hub — Bilimsel Kanıt Merkezi'}
                     </h2>
-                    <p className="text-xs text-[#AAB7C4] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#B5BEC9] leading-relaxed max-w-2xl">
                       {isEn
-                        ? 'All 10 interactive 3D molecular, neural, and psychodynamic models.'
-                        : 'Moleküler, nöral ve psikodinamik 10 etkileşimli 3 boyutlu simülasyon.'}
+                        ? 'Treatment guidelines, APA/CANMAT/NICE/TPD comparisons, landmark clinical trials, verified regulatory updates, and structured evidence summaries.'
+                        : 'Tedavi kılavuzları, APA/CANMAT/NICE/TPD karşılaştırmaları, dönüm noktası klinik araştırmalar, düzenleyici otorite kararları ve kanıt özetleri.'}
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#9AB4CE]">
-                    <span>{isEn ? 'Browse 10 Simulations' : '10 Simülasyonu İncele'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </button>
+                  <span className="w-9 h-9 rounded-xl bg-[#111318] border border-[#303640] group-hover:border-[#394758] flex items-center justify-center shrink-0 transition-colors duration-200">
+                    <ArrowUpRight className="w-4 h-4 text-[#AABDD1] group-hover:text-[#F5F7FA]" />
+                  </span>
+                </div>
 
+                <div className="relative z-10 pt-3.5 border-t border-[#303640] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono tabular-nums text-[#8995A5]">
+                    <span>
+                      <strong className="text-[#F5F7FA]">{CLINICAL_GUIDELINES_DATA.length}</strong>{' '}
+                      {isEn ? 'treatment algorithms' : 'tedavi algoritması'}
+                    </span>
+                    <span className="text-[#303640]">·</span>
+                    <span>
+                      <strong className="text-[#F5F7FA]">{RESEARCH_STUDIES_DATA.length}</strong>{' '}
+                      {isEn ? 'landmark & emerging trials' : 'klinik araştırma'}
+                    </span>
+                    <span className="text-[#303640]">·</span>
+                    <span>
+                      <strong className="text-[#F5F7FA]">{VERIFIED_REGULATORY_UPDATES.length}</strong>{' '}
+                      {isEn ? 'regulatory records' : 'düzenleyici karar'}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#AABDD1] group-hover:text-[#F5F7FA]">
+                    <span>{isEn ? 'Open Evidence Hub' : 'Kanıt Merkezini Aç'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </button>
+
+              {/* 02 Secondary Card — Visual Atlas */}
+              <button
+                type="button"
+                onClick={() => onNavigatePortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler')}
+                className="lg:col-span-6 group relative overflow-hidden text-left p-5 sm:p-6 rounded-2xl bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] transition-all duration-200 hover:-translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] cursor-pointer flex flex-col justify-between gap-4"
+              >
+                {/* Lightweight SVG connected neural network motif */}
+                <svg
+                  viewBox="0 0 180 120"
+                  className="pointer-events-none absolute right-3 bottom-2 w-36 h-24 opacity-25"
+                  aria-hidden="true"
+                >
+                  <g fill="none" stroke="#7893AD" strokeWidth="1">
+                    <line x1="28" y1="68" x2="78" y2="34" />
+                    <line x1="28" y1="68" x2="88" y2="86" />
+                    <line x1="78" y1="34" x2="140" y2="46" />
+                    <line x1="88" y1="86" x2="140" y2="46" />
+                    <line x1="78" y1="34" x2="88" y2="86" strokeDasharray="2 3" />
+                    <circle cx="28" cy="68" r="5" fill="#111318" stroke="#AABDD1" />
+                    <circle cx="78" cy="34" r="6" fill="#111318" stroke="#AABDD1" />
+                    <circle cx="88" cy="86" r="5" fill="#111318" stroke="#7893AD" />
+                    <circle cx="140" cy="46" r="7" fill="#111318" stroke="#AABDD1" />
+                  </g>
+                </svg>
+
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#AABDD1]">
+                      <Layers className="w-4 h-4 text-[#AABDD1]" />
+                      <span>02 / VISUAL SCIENCE</span>
+                    </div>
+                    <h2 className="font-serif font-semibold text-xl text-[#F5F7FA]">
+                      {isEn ? 'Visual Atlas' : 'Görsel Atlas · Psikiyatri A–Z'}
+                    </h2>
+                    <p className="text-xs text-[#B5BEC9] leading-relaxed max-w-md">
+                      {isEn
+                        ? 'Psychopathology concepts, symptom phenomenology, defense mechanisms, and bilingual neuropsychiatric terminology.'
+                        : 'Psikopatoloji kavramları, belirti fenomenolojisi, savunma düzenekleri ve iki dilli kavram dizini.'}
+                    </p>
+                  </div>
+                  <span className="w-8 h-8 rounded-xl bg-[#111318] border border-[#303640] group-hover:border-[#394758] flex items-center justify-center shrink-0 transition-colors duration-200">
+                    <ArrowUpRight className="w-4 h-4 text-[#AABDD1] group-hover:text-[#F5F7FA]" />
+                  </span>
+                </div>
+
+                <div className="relative z-10 pt-3 border-t border-[#303640] flex items-center justify-between gap-3 text-[11px] font-mono tabular-nums">
+                  <span className="text-[#8995A5]">
+                    <strong className="text-[#F5F7FA]">
+                      {COMMON_SYMPTOMS_DATA.length + EXPANDED_AZ_ROUTE_META_LIST.length}
+                    </strong>{' '}
+                    {isEn ? 'encyclopedia entries' : 'kavram kaydı'}
+                  </span>
+                  <span className="font-sans text-xs font-medium text-[#AABDD1] group-hover:text-[#F5F7FA]">
+                    {isEn ? 'Open Atlas' : 'Atlası Aç'}
+                  </span>
+                </div>
+              </button>
+
+              {/* 03 Secondary Card — Experimental Lab */}
+              <button
+                type="button"
+                onClick={() => galleryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="lg:col-span-6 group relative overflow-hidden text-left p-5 sm:p-6 rounded-2xl bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] transition-all duration-200 hover:-translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] cursor-pointer flex flex-col justify-between gap-4"
+              >
+                {/* Lightweight SVG orbital/molecular wireframe */}
+                <svg
+                  viewBox="0 0 180 120"
+                  className="pointer-events-none absolute right-3 bottom-2 w-36 h-24 opacity-25"
+                  aria-hidden="true"
+                >
+                  <g fill="none" stroke="#7893AD" strokeWidth="1">
+                    <ellipse cx="105" cy="60" rx="52" ry="20" transform="rotate(-20 105 60)" />
+                    <ellipse cx="105" cy="60" rx="52" ry="20" transform="rotate(25 105 60)" strokeDasharray="3 3" />
+                    <circle cx="105" cy="60" r="10" stroke="#AABDD1" />
+                    <circle cx="58" cy="76" r="3.5" fill="#111318" stroke="#AABDD1" />
+                    <circle cx="150" cy="44" r="3.5" fill="#111318" stroke="#AABDD1" />
+                  </g>
+                </svg>
+
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#AABDD1]">
+                      <Boxes className="w-4 h-4 text-[#AABDD1]" />
+                      <span>03 / SIMULATION</span>
+                    </div>
+                    <h2 className="font-serif font-semibold text-xl text-[#F5F7FA]">
+                      {isEn ? 'Experimental Lab' : 'Experimental Lab · 3D Nörobilim'}
+                    </h2>
+                    <p className="text-xs text-[#B5BEC9] leading-relaxed max-w-md">
+                      {isEn
+                        ? 'Interactive 3D synaptic receptor pharmacology, CYP450 interaction network, pharmacokinetics, sleep hypnogram, and brain circuits.'
+                        : 'Etkileşimli 3D sinaptik reseptör farmakolojisi, CYP450 etkileşim ağı, farmakokinetik, uyku mimarisi ve beyin devreleri.'}
+                    </p>
+                  </div>
+                  <span className="w-8 h-8 rounded-xl bg-[#111318] border border-[#303640] group-hover:border-[#394758] flex items-center justify-center shrink-0 transition-colors duration-200">
+                    <ArrowUpRight className="w-4 h-4 text-[#AABDD1] group-hover:text-[#F5F7FA]" />
+                  </span>
+                </div>
+
+                <div className="relative z-10 pt-3 border-t border-[#303640] flex items-center justify-between gap-3 text-[11px] font-mono tabular-nums">
+                  <span className="text-[#8995A5]">
+                    <strong className="text-[#F5F7FA]">10</strong>{' '}
+                    {isEn ? 'interactive WebGL models' : 'interaktif 3D simülasyon'}
+                  </span>
+                  <span className="font-sans text-xs font-medium text-[#AABDD1] group-hover:text-[#F5F7FA]">
+                    {isEn ? 'Explore 3D Models' : 'Modelleri İncele'}
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            {/* Compact Interconnected Links & Editorial Signature */}
+            <div className="relative z-10 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#303640]">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onNavigatePortal('research')}
-                  className="text-left p-4 rounded-xl bg-[#182331] hover:bg-[#1B2532] border border-[#293341] hover:border-[#8495AA] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer flex flex-col justify-between gap-3"
+                  className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-xs font-medium text-[#B5BEC9] hover:text-[#F5F7FA] transition-colors cursor-pointer"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs tabular-nums text-[#9AB4CE]">02</span>
-                    <FlaskConical className="w-4 h-4 text-[#9AB4CE]" />
-                  </div>
-                  <div className="space-y-1">
-                    <h2 className="font-serif font-semibold text-base text-[#F4F4F5]">
-                      {isEn ? 'Research Hub' : 'Araştırma Merkezi'}
-                    </h2>
-                    <p className="text-xs text-[#AAB7C4] leading-relaxed">
-                      {isEn
-                        ? 'Landmark RCTs, emerging therapeutics, and FDA/EMA/TITCK updates.'
-                        : 'Güncel klinik araştırmalar, dönüm noktası RKÇ’ler ve ruhsat özetleri.'}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#9AB4CE]">
-                    <span>{isEn ? 'Open Research Hub' : 'Araştırmalara Git'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
+                  <FlaskConical className="w-3.5 h-3.5 text-[#AABDD1]" />
+                  <span>{isEn ? 'Research Hub' : 'Araştırma Merkezi'}</span>
                 </button>
-
                 <button
                   type="button"
                   onClick={() => onNavigatePortal('research', undefined, 'methodology')}
-                  className="text-left p-4 rounded-xl bg-[#182331] hover:bg-[#1B2532] border border-[#293341] hover:border-[#8495AA] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer flex flex-col justify-between gap-3"
+                  className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-xs font-medium text-[#B5BEC9] hover:text-[#F5F7FA] transition-colors cursor-pointer"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs tabular-nums text-[#9AB4CE]">03</span>
-                    <BarChart3 className="w-4 h-4 text-[#9AB4CE]" />
-                  </div>
-                  <div className="space-y-1">
-                    <h2 className="font-serif font-semibold text-base text-[#F4F4F5]">
-                      {isEn ? 'Methodology & Biostatistics' : 'Metodoloji & Biyoistatistik'}
-                    </h2>
-                    <p className="text-xs text-[#AAB7C4] leading-relaxed">
-                      {isEn
-                        ? 'Trial architectures, NNT/OR metrics, bias patterns, and GRADE frameworks.'
-                        : 'Çalışma tasarımları, NNT/OR metrikleri, yanlılık ve GRADE okuma rehberi.'}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#9AB4CE]">
-                    <span>{isEn ? 'Open Methodology' : 'Metodolojiyi Aç'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
+                  <BarChart3 className="w-3.5 h-3.5 text-[#AABDD1]" />
+                  <span>{isEn ? 'Methodology & Biostatistics' : 'Metodoloji & Biyoistatistik'}</span>
                 </button>
-
                 <button
                   type="button"
-                  onClick={() => onNavigatePortal('evidence_hub')}
-                  className="text-left p-4 rounded-xl bg-[#182331] hover:bg-[#1B2532] border border-[#293341] hover:border-[#8495AA] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer flex flex-col justify-between gap-3"
+                  onClick={() => handleSelectScene(activeScene)}
+                  className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#AABDD1] hover:bg-[#F5F7FA] text-[#0C0E12] text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs tabular-nums text-[#9AB4CE]">04</span>
-                    <BookOpen className="w-4 h-4 text-[#9AB4CE]" />
-                  </div>
-                  <div className="space-y-1">
-                    <h2 className="font-serif font-semibold text-base text-[#F4F4F5]">
-                      {isEn ? 'Evidence Hub & Library' : 'Kanıt Merkezi & Kütüphane'}
-                    </h2>
-                    <p className="text-xs text-[#AAB7C4] leading-relaxed">
-                      {isEn
-                        ? 'Guidelines, comparisons, FDA/EMA/MHRA/TITCK updates, evidence summaries & references.'
-                        : 'Tedavi kılavuzları, kılavuz karşılaştırmaları, düzenleyici güncellemeler ve kaynakça.'}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#9AB4CE]">
-                    <span>{isEn ? 'Open Evidence Hub' : 'Kanıt Merkezini Aç'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
+                  <Boxes className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Launch 3D Cockpit' : '3D Kokpiti Aç'}</span>
                 </button>
+              </div>
+
+              <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#8995A5]">
+                SCIENTIFIC KNOWLEDGE · CLINICAL APPLICATION
               </div>
             </div>
           </section>
 
           {/* PART 2: LABORATORY GALLERY (3 SCIENTIFIC GROUPS + BENTO SCHEMATICS) */}
           <section ref={galleryRef} className="space-y-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#293341] pb-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#303640] pb-4">
               <div className="space-y-1">
-                <div className="text-[11px] font-mono tracking-[0.06em] text-[#9AB4CE]">
+                <div className="text-[11px] font-mono tracking-[0.06em] text-[#AABDD1]">
                   {isEn ? 'Laboratory Gallery · 10 Interactive Models' : 'Laboratuvar Galerisi · 10 İnteraktif Model'}
                 </div>
-                <h2 className="font-serif font-semibold text-2xl text-[#F4F4F5]">
+                <h2 className="font-serif font-semibold text-2xl text-[#F5F7FA]">
                   {isEn ? 'Select a Simulation Environment' : 'Bilimsel Simülasyon Ortamı Seçin'}
                 </h2>
               </div>
@@ -534,7 +632,7 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
               <div
                 role="group"
                 aria-label={isEn ? 'Filter simulations by system' : 'Simülasyonları sisteme göre filtrele'}
-                className="inline-flex flex-wrap p-1 bg-[#101820] border border-[#293341] rounded-xl gap-1"
+                className="inline-flex flex-wrap p-1 bg-[#111318] border border-[#303640] rounded-xl gap-1"
               >
                 {(
                   [
@@ -549,10 +647,10 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
                     type="button"
                     onClick={() => setCategoryFilter(cat.id)}
                     aria-pressed={categoryFilter === cat.id}
-                    className={`min-h-[36px] px-3 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] ${
+                    className={`min-h-[36px] px-3 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] ${
                       categoryFilter === cat.id
-                        ? 'bg-[#9AB4CE] text-[#090D13] font-semibold'
-                        : 'text-[#AAB7C4] hover:text-[#F4F4F5] hover:bg-[#182331]'
+                        ? 'bg-[#AABDD1] text-[#0C0E12] font-semibold'
+                        : 'text-[#B5BEC9] hover:text-[#F5F7FA] hover:bg-[#171C23]'
                     }`}
                   >
                     {cat.label}
@@ -573,10 +671,10 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
                 return (
                   <div key={groupKey} className="space-y-3.5">
                     <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                      <h3 className="font-serif font-semibold text-lg text-[#F4F4F5]">
+                      <h3 className="font-serif font-semibold text-lg text-[#F5F7FA]">
                         {isEn ? groupInfo.titleEn : groupInfo.titleTr}
                       </h3>
-                      <p className="text-xs text-[#8495AA]">
+                      <p className="text-xs text-[#8995A5]">
                         {isEn ? groupInfo.subtitleEn : groupInfo.subtitleTr}
                       </p>
                     </div>
@@ -594,17 +692,17 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
                             key={exp.id}
                             type="button"
                             onClick={() => handleSelectScene(exp.id)}
-                            className={`group text-left p-4 rounded-xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer flex flex-col justify-between gap-3.5 ${spanClass} ${
+                            className={`group text-left p-4 rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] cursor-pointer flex flex-col justify-between gap-3.5 ${spanClass} ${
                               isSelected
-                                ? 'bg-[#1B2532] border-[#9AB4CE]'
-                                : 'bg-[#101820] border-[#293341] hover:bg-[#182331] hover:border-[#8495AA]'
+                                ? 'bg-[#1B222C] border-[#AABDD1]'
+                                : 'bg-[#171C23] border-[#303640] hover:bg-[#1B222C] hover:border-[#394758]'
                             }`}
                           >
                             <div className="space-y-3">
                               <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums text-[#AAB7C4]">
-                                  <span className="text-[#9AB4CE] font-semibold">{exp.number}</span>
-                                  <span className="text-[#8495AA]" aria-hidden="true">·</span>
+                                <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums text-[#B5BEC9]">
+                                  <span className="text-[#AABDD1] font-semibold">{exp.number}</span>
+                                  <span className="text-[#8995A5]" aria-hidden="true">·</span>
                                   <span>{exp.badge}</span>
                                 </div>
                                 {exp.icon}
@@ -613,17 +711,17 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
                               <LabSchematicPreview sceneId={exp.id} active={isSelected} />
 
                               <div className="space-y-1">
-                                <h4 className="font-serif font-semibold text-base text-[#F4F4F5] leading-snug">
+                                <h4 className="font-serif font-semibold text-base text-[#F5F7FA] leading-snug">
                                   {exp.label}
                                 </h4>
-                                <p className="text-xs text-[#AAB7C4] leading-relaxed line-clamp-2">
+                                <p className="text-xs text-[#B5BEC9] leading-relaxed line-clamp-2">
                                   {exp.caption}
                                 </p>
                               </div>
                             </div>
 
-                            <div className="pt-2 border-t border-[#293341] flex items-center justify-between text-[11px] font-medium">
-                              <span className={isSelected ? 'text-[#9AB4CE]' : 'text-[#AAB7C4] group-hover:text-[#F4F4F5]'}>
+                            <div className="pt-2 border-t border-[#303640] flex items-center justify-between text-[11px] font-medium">
+                              <span className={isSelected ? 'text-[#AABDD1]' : 'text-[#B5BEC9] group-hover:text-[#F5F7FA]'}>
                                 {isSelected
                                   ? isEn
                                     ? 'Selected Model · Open Cockpit'
@@ -632,7 +730,7 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
                                   ? 'Launch 3D Simulation'
                                   : '3D Simülasyonu Aç'}
                               </span>
-                              <ArrowRight className="w-3.5 h-3.5 text-[#9AB4CE]" />
+                              <ArrowRight className="w-3.5 h-3.5 text-[#AABDD1]" />
                             </div>
                           </button>
                         );
@@ -643,7 +741,7 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
               })}
             </div>
 
-            <p className="text-xs text-[#AAB7C4] bg-[#101820] border border-[#293341] rounded-xl px-4 py-3 leading-relaxed">
+            <p className="text-xs text-[#B5BEC9] bg-[#111318] border border-[#303640] rounded-xl px-4 py-3 leading-relaxed">
               {isEn
                 ? 'Conceptual model notice: All 3D laboratories are educational schematic simulations; they do not represent patient-specific biological measurements, plasma drug levels, neuroimaging diagnostics, or clinical predictions.'
                 : 'Kavramsal model uyarısı: Tüm 3 boyutlu laboratuvarlar eğitim amaçlı şematik modellerdir; hastaya özgü biyolojik ölçümü, plazma ilaç düzeyini, tanısal nörogörüntülemeyi veya klinik yanıt tahminini temsil etmez.'}

@@ -245,7 +245,9 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
           ? 'Treatment guidelines, guideline comparisons, research library, FDA/EMA/MHRA/TITCK updates and summaries.'
           : 'Tedavi kılavuzları, kılavuz karşılaştırmaları, araştırma kütüphanesi, düzenleyici güncellemeler ve kanıt özetleri.',
         metric: isEn ? '6 evidence modules' : '6 kanıt modülü',
-        subMetric: isEn ? 'Guidelines · Trials · Regulatory' : 'Kılavuz · RKÇ · Ruhsat',
+        subMetric: isEn
+          ? `${counts.guidelines} guidelines · ${counts.studies} studies`
+          : `${counts.guidelines} kılavuz · ${counts.studies} çalışma`,
         href: getRoutePath('evidence_hub', undefined, undefined, lang),
         icon: <Compass className="w-4 h-4 text-[#AABDD1]" />,
         variant: 'lab',
@@ -458,17 +460,17 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
       {
         id: 'experimental-lab',
         colSpan: 'md:col-span-3 lg:col-span-6',
-        kicker: 'TRPSYCH LABS · 3D',
-        title: isEn ? 'Experimental Lab' : 'TRPsych Labs · 3D Lab',
+        kicker: 'TRPSYCH LABS · ACADEMIX HUB',
+        title: isEn ? 'Academix Hub & 3D Lab' : 'Academix Hub · 3D Lab',
         description: isEn
-          ? 'Interactive 3D synaptic pharmacology, CYP interaction network, pharmacokinetics, sleep hypnogram, and brain circuits.'
-          : 'Etkileşimli 3D sinaps reseptörleri, ilaç etkileşim ağı, farmakokinetik, uyku mimarisi ve beyin devreleri.',
+          ? 'Academic division uniting Evidence Hub, Visual Atlas, and 10 interactive 3D neurobiology & pharmacology simulations.'
+          : 'Bilimsel Kanıt Merkezi, Görsel Atlas ve 10 etkileşimli 3D nörobiyoloji ve farmakoloji simülasyonu tek merkezde.',
         metric: isEn
           ? `${counts.labs} interactive 3D labs`
           : `${counts.labs} interaktif 3D simülasyon`,
-        subMetric: 'WebGL · Three.js',
+        subMetric: 'Evidence · Atlas · WebGL',
         href: getRoutePath('experimental', undefined, undefined, lang),
-        icon: <Boxes className="w-4 h-4 text-[#9AB4CE]" />,
+        icon: <Boxes className="w-4 h-4 text-[#AABDD1]" />,
         variant: 'lab',
         onActivate: () => onNavigatePortal('experimental')
       }

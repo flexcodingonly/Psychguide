@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -43,6 +43,7 @@ export type EvidenceHubModuleId =
 interface EvidenceHubViewProps {
   initialModule?: EvidenceHubModuleId;
   initialTargetId?: string;
+  onSyncState?: (state: { module: EvidenceHubModuleId; id?: string }) => void;
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
   onOpenPrescribingMedication: (medId?: string) => void;
 }
@@ -50,6 +51,7 @@ interface EvidenceHubViewProps {
 export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
   initialModule,
   initialTargetId,
+  onSyncState,
   onNavigatePortal,
   onOpenPrescribingMedication
 }) => {
@@ -63,21 +65,47 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
   const [selectedStudyId, setSelectedStudyId] = useState<string | undefined>(
     initialModule === 'research_library' ? initialTargetId : undefined
   );
+  const [selectedRegulatoryId, setSelectedRegulatoryId] = useState<string | undefined>(
+    initialModule === 'regulatory_updates' ? initialTargetId : undefined
+  );
+  const [selectedSummaryId, setSelectedSummaryId] = useState<string | undefined>(
+    initialModule === 'evidence_summaries' ? initialTargetId : undefined
+  );
   const [authorityFilter, setAuthorityFilter] = useState<'ALL' | 'FDA' | 'EMA' | 'MHRA' | 'TİTCK'>('ALL');
   const [regulatorySearch, setRegulatorySearch] = useState('');
   const [summarySearch, setSummarySearch] = useState('');
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (initialModule) {
       setActiveModule(initialModule);
-      if (initialModule === 'guidelines' && initialTargetId) {
+      if (initialModule === 'guidelines') {
         setSelectedGuidelineId(initialTargetId);
-      }
-      if (initialModule === 'research_library' && initialTargetId) {
+      } else if (initialModule === 'research_library') {
         setSelectedStudyId(initialTargetId);
+      } else if (initialModule === 'regulatory_updates') {
+        setSelectedRegulatoryId(initialTargetId);
+      } else if (initialModule === 'evidence_summaries') {
+        setSelectedSummaryId(initialTargetId);
       }
     }
   }, [initialModule, initialTargetId]);
+
+  const selectModule = (modId: EvidenceHubModuleId, targetId?: string) => {
+    setActiveModule(modId);
+    const nextId =
+      targetId !== undefined
+        ? targetId
+        : modId === 'guidelines'
+        ? selectedGuidelineId
+        : modId === 'research_library'
+        ? selectedStudyId
+        : modId === 'regulatory_updates'
+        ? selectedRegulatoryId
+        : modId === 'evidence_summaries'
+        ? selectedSummaryId
+        : undefined;
+    onSyncState?.({ module: modId, id: nextId });
+  };
 
   const modules = useMemo(
     () => [
@@ -153,16 +181,18 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
 
   const filteredRegulatory = useMemo(() => {
     const q = normalizeSearchText(regulatorySearch);
-    return VERIFIED_REGULATORY_UPDATES.filter((item) => {
-      const matchAuth =
-        authorityFilter === 'ALL' || item.authorities.includes(authorityFilter);
-      if (!matchAuth) return false;
-      if (!q) return true;
-      const blob = normalizeSearchText(
-        `${item.affectedMedication.tr} ${item.affectedMedication.en} ${item.clinicalRelevance.tr} ${item.clinicalRelevance.en} ${item.source.label}`
-      );
-      return blob.includes(q);
-    });
+    return [...VERIFIED_REGULATORY_UPDATES]
+      .sort((a, b) => (b.sortDateIso || '').localeCompare(a.sortDateIso || ''))
+      .filter((item) => {
+        const matchAuth =
+          authorityFilter === 'ALL' || item.authorities.includes(authorityFilter);
+        if (!matchAuth) return false;
+        if (!q) return true;
+        const blob = normalizeSearchText(
+          `${item.affectedMedication.tr} ${item.affectedMedication.en} ${item.clinicalRelevance.tr} ${item.clinicalRelevance.en} ${item.source.label}`
+        );
+        return blob.includes(q);
+      });
   }, [authorityFilter, regulatorySearch]);
 
   const filteredSummaries = useMemo(() => {
@@ -182,24 +212,28 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
     language === 'en' ? b.en : b.tr;
 
   return (
-    <div className="w-full bg-[#111318] text-[#F5F7FA] border-b border-[#343B45]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 space-y-6">
+    <div className="w-full bg-[#0C0E12] text-[#F5F7FA] border-b border-[#303640]">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
         {/* Breadcrumb + Interconnected Workspaces Switcher */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#343B45] pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#303640] pb-4">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#B5BEC9]">
             <button
               type="button"
               onClick={() => onNavigatePortal('home')}
-              className="inline-flex items-center gap-1.5 text-[#AABDD1] hover:text-[#F5F7FA] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#AABDD1] hover:text-[#F5F7FA] transition-colors duration-150 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{isEn ? 'Home' : 'Ana Sayfa'}</span>
             </button>
-            <span className="text-[#343B45]">/</span>
-            <span className="font-mono uppercase tracking-[0.08em] text-[#AABDD1]">
+            <span className="text-[#303640]">/</span>
+            <button
+              type="button"
+              onClick={() => onNavigatePortal('experimental')}
+              className="font-mono uppercase tracking-[0.08em] text-[#AABDD1] hover:text-[#F5F7FA] transition-colors duration-150 cursor-pointer"
+            >
               Academix Hub
-            </span>
-            <span className="text-[#343B45]">/</span>
+            </button>
+            <span className="text-[#303640]">/</span>
             <span className="text-[#F5F7FA] font-medium">
               {isEn ? 'Evidence Hub' : 'Kanıt Merkezi'}
             </span>
@@ -209,7 +243,7 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenPrescribingMedication()}
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1B1F26] hover:bg-[#242830] border border-[#343B45] hover:border-[#AABDD1] text-xs font-medium text-[#F5F7FA] transition-colors cursor-pointer"
+              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-xs font-medium text-[#F5F7FA] transition-colors duration-150 cursor-pointer"
             >
               <Pill className="w-3.5 h-3.5 text-[#AABDD1]" />
               <span>{isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'}</span>
@@ -217,7 +251,7 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigatePortal('professional', undefined)}
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1B1F26] hover:bg-[#242830] border border-[#343B45] hover:border-[#AABDD1] text-xs font-medium text-[#B5BEC9] hover:text-[#F5F7FA] transition-colors cursor-pointer"
+              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-xs font-medium text-[#B5BEC9] hover:text-[#F5F7FA] transition-colors duration-150 cursor-pointer"
             >
               <Stethoscope className="w-3.5 h-3.5 text-[#AABDD1]" />
               <span>{isEn ? 'Clinical Workspace' : 'Klinik Çalışma Alanı'}</span>
@@ -225,7 +259,7 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigatePortal('patient', undefined, isEn ? 'symptoms' : 'belirtiler')}
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1B1F26] hover:bg-[#242830] border border-[#343B45] hover:border-[#AABDD1] text-xs font-medium text-[#B5BEC9] hover:text-[#F5F7FA] transition-colors cursor-pointer"
+              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-xs font-medium text-[#B5BEC9] hover:text-[#F5F7FA] transition-colors duration-150 cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5 text-[#AABDD1]" />
               <span>{isEn ? 'Visual Atlas' : 'Görsel Atlas'}</span>
@@ -233,7 +267,7 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigatePortal('experimental')}
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1B1F26] hover:bg-[#242830] border border-[#343B45] hover:border-[#AABDD1] text-xs font-medium text-[#B5BEC9] hover:text-[#F5F7FA] transition-colors cursor-pointer"
+              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-xs font-medium text-[#B5BEC9] hover:text-[#F5F7FA] transition-colors duration-150 cursor-pointer"
             >
               <Boxes className="w-3.5 h-3.5 text-[#AABDD1]" />
               <span>{isEn ? 'Experimental Lab' : 'Deneysel 3D Lab'}</span>
@@ -241,14 +275,14 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
           </div>
         </div>
 
-        {/* Header Hero */}
-        <section className="rounded-2xl bg-[#1B1F26] border border-[#343B45] p-6 sm:p-8 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        {/* Header Hero & Uniform 6-Card Module Selector */}
+        <section className="rounded-2xl bg-[#111318] border border-[#303640] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#303640] pb-5">
             <div className="space-y-2 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#AABDD1]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#AABDD1]">
                 ACADEMIX HUB / EVIDENCE INTELLIGENCE
               </div>
-              <h1 className="font-serif font-semibold text-2xl sm:text-4xl text-[#F5F7FA] tracking-tight leading-tight">
+              <h1 className="font-serif font-semibold text-2xl sm:text-4xl text-[#F5F7FA] tracking-[-0.015em] leading-tight">
                 Evidence Hub — Bilimsel Kanıt Merkezi
               </h1>
               <p className="text-sm sm:text-base text-[#B5BEC9] leading-relaxed">
@@ -259,22 +293,22 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#B5BEC9] tabular-nums shrink-0 border-t lg:border-t-0 border-[#343B45] pt-3 lg:pt-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#8995A5] tabular-nums shrink-0">
               <span>
                 <strong className="text-[#F5F7FA]">{CLINICAL_GUIDELINES_DATA.length}</strong>{' '}
                 {isEn ? 'algorithms' : 'algoritma'}
               </span>
-              <span className="text-[#343B45]">·</span>
+              <span className="text-[#303640]">·</span>
               <span>
                 <strong className="text-[#F5F7FA]">{OFFICIAL_GUIDELINES_REGISTRY.length}</strong>{' '}
                 {isEn ? 'guidelines' : 'kılavuz'}
               </span>
-              <span className="text-[#343B45]">·</span>
+              <span className="text-[#303640]">·</span>
               <span>
                 <strong className="text-[#F5F7FA]">{RESEARCH_STUDIES_DATA.length}</strong>{' '}
                 {isEn ? 'studies' : 'çalışma'}
               </span>
-              <span className="text-[#343B45]">·</span>
+              <span className="text-[#303640]">·</span>
               <span>
                 <strong className="text-[#F5F7FA]">{ACADEMIC_REFERENCES_DATA.length}</strong>{' '}
                 {isEn ? 'sources' : 'kaynak'}
@@ -282,37 +316,38 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
             </div>
           </div>
 
-          {/* 6-Card Bento Module Selector */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+          {/* Uniform 6-Card Bento Module Selector: 3 cols desktop, 2 cols >=360px mobile, 1 col ultra-narrow */}
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3 gap-3">
             {modules.map((mod) => {
               const isActive = activeModule === mod.id;
               return (
                 <button
                   key={mod.id}
                   type="button"
-                  onClick={() => setActiveModule(mod.id)}
-                  className={`text-left p-4 rounded-xl border transition-all duration-150 cursor-pointer flex flex-col justify-between gap-2.5 ${
+                  aria-pressed={isActive}
+                  onClick={() => selectModule(mod.id)}
+                  className={`text-left p-4 rounded-2xl border transition-all duration-150 cursor-pointer flex flex-col justify-between gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] ${
                     isActive
-                      ? 'bg-[#242830] border-[#AABDD1] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]'
-                      : 'bg-[#1B1F26] border-[#343B45] hover:bg-[#242830] hover:border-[#AABDD1]/60'
+                      ? 'bg-[#1B222C] border-[#7893AD] ring-1 ring-[#AABDD1]/30'
+                      : 'bg-[#171C23] border-[#303640] hover:bg-[#1B222C] hover:border-[#394758] hover:-translate-y-[1px]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs tabular-nums text-[#AABDD1]">
                       {mod.number}
                     </span>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] text-[#B5BEC9] tabular-nums">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono text-[11px] text-[#8995A5] tabular-nums truncate">
                         {mod.count} {mod.countLabel}
                       </span>
-                      {mod.icon}
+                      <span className="shrink-0">{mod.icon}</span>
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <h2 className="font-serif font-semibold text-base text-[#F5F7FA] leading-snug">
+                    <h2 className="font-serif font-semibold text-sm sm:text-base text-[#F5F7FA] leading-snug">
                       {mod.title}
                     </h2>
-                    <p className="text-xs text-[#B5BEC9] leading-relaxed line-clamp-2">
+                    <p className="text-[11.5px] sm:text-xs text-[#B5BEC9] leading-relaxed line-clamp-2">
                       {mod.subtitle}
                     </p>
                   </div>
@@ -327,44 +362,51 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
             <div className="flex items-center gap-2.5">
               <span className="font-mono text-xs text-[#AABDD1]">{activeMeta.number}</span>
-              <span className="text-[#343B45]">—</span>
+              <span className="text-[#303640]">—</span>
               <h2 className="font-serif font-semibold text-xl text-[#F5F7FA]">
                 {activeMeta.title}
               </h2>
             </div>
-            <span className="font-mono text-xs text-[#B5BEC9] tabular-nums">
+            <span className="font-mono text-xs text-[#8995A5] tabular-nums">
               {activeMeta.count} {activeMeta.countLabel}
             </span>
           </div>
 
           {/* 01 — Treatment Guidelines */}
           {activeModule === 'guidelines' && (
-            <div className="bg-[#F7F8F6] text-[#0F1C2E] rounded-2xl border border-[#343B45] p-3 sm:p-5">
-              <GuidelinesView selectedGuidelineId={selectedGuidelineId} />
+            <div className="rounded-2xl bg-[#111318] border border-[#303640] p-3 sm:p-5 academix-dark-scope">
+              <GuidelinesView
+                selectedGuidelineId={selectedGuidelineId}
+                onSelectGuideline={(id) => {
+                  setSelectedGuidelineId(id);
+                  onSyncState?.({ module: 'guidelines', id });
+                }}
+              />
             </div>
           )}
 
           {/* 02 — Guideline Compare */}
           {activeModule === 'guideline_compare' && (
-            <div className="bg-[#F7F8F6] text-[#0F1C2E] rounded-2xl border border-[#343B45] p-3 sm:p-5">
+            <div className="rounded-2xl bg-[#111318] border border-[#303640] p-3 sm:p-5 academix-dark-scope">
               <OfficialGuidelinesMatrix />
             </div>
           )}
 
           {/* 03 — Research Library */}
           {activeModule === 'research_library' && (
-            <div className="bg-[#F7F8F6] text-[#0F1C2E] rounded-2xl border border-[#343B45] p-3 sm:p-5">
+            <div className="rounded-2xl bg-[#111318] border border-[#303640] p-3 sm:p-5 academix-dark-scope">
               <ResearchHubView
                 initialTargetId={selectedStudyId}
+                embedded
                 onNavigatePortal={onNavigatePortal}
               />
             </div>
           )}
 
-          {/* 04 — Regulatory Updates */}
+          {/* 04 — Regulatory Updates (Chronological Timeline) */}
           {activeModule === 'regulatory_updates' && (
             <div className="space-y-4">
-              <div className="rounded-2xl bg-[#1B1F26] border border-[#343B45] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="rounded-2xl bg-[#111318] border border-[#303640] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(['ALL', 'FDA', 'EMA', 'MHRA', 'TİTCK'] as const).map((auth) => {
                     const active = authorityFilter === auth;
@@ -373,20 +415,20 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
                         key={auth}
                         type="button"
                         onClick={() => setAuthorityFilter(auth)}
-                        className={`min-h-[34px] px-3 py-1 rounded-lg font-mono text-xs transition-colors cursor-pointer ${
+                        className={`min-h-[34px] px-3 py-1 rounded-lg font-mono text-xs transition-colors duration-150 cursor-pointer ${
                           active
-                            ? 'bg-[#AABDD1] text-[#111318] font-semibold'
-                            : 'bg-[#242830] text-[#B5BEC9] border border-[#343B45] hover:text-[#F5F7FA]'
+                            ? 'bg-[#AABDD1] text-[#0C0E12] font-semibold'
+                            : 'bg-[#171C23] text-[#B5BEC9] border border-[#303640] hover:bg-[#1B222C] hover:text-[#F5F7FA]'
                         }`}
                       >
-                        {auth === 'ALL' ? (isEn ? 'All Authorities' : 'Tüm Kurumlar') : auth}
+                        {auth === 'ALL' ? (isEn ? 'All Agencies' : 'Tüm Kurumlar') : auth}
                       </button>
                     );
                   })}
                 </div>
 
                 <div className="relative w-full lg:w-72">
-                  <Search className="w-4 h-4 text-[#B5BEC9] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#8995A5] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="search"
                     value={regulatorySearch}
@@ -394,27 +436,58 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
                     placeholder={
                       isEn ? 'Filter medication or agency...' : 'İlaç veya düzenleyici ara...'
                     }
-                    className="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-[#111318] border border-[#343B45] focus:border-[#AABDD1] text-xs text-[#F5F7FA] placeholder:text-[#B5BEC9]/70 outline-none"
+                    className="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-[#0C0E12] border border-[#303640] focus:border-[#AABDD1] text-xs text-[#F5F7FA] placeholder:text-[#8995A5] outline-none"
                   />
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#1B1F26] border border-[#343B45] px-4 py-3 text-xs text-[#B5BEC9]">
+              <div className="rounded-xl bg-[#111318] border border-[#303640] px-4 py-3 text-xs text-[#B5BEC9] leading-relaxed">
                 {isEn
-                  ? 'Static curated record compiled exclusively from verified repository monographs and trial milestones (not a real-time regulatory feed). Always confirm current national SmPC / TİTCK / FDA package inserts.'
-                  : 'Yalnızca mevcut platform monografları ve doğrulanmış çalışma kayıtlarından derlenen statik arşivdir (canlı düzenleyici akış değildir). Reçeteleme öncesi güncel TİTCK KÜB, EMA SmPC ve FDA etiketlerini doğrulayınız.'}
+                  ? 'Static curated record compiled exclusively from verified repository monographs and official agency announcements (not a live regulatory feed). Always confirm current national SmPC / TİTCK / FDA package inserts.'
+                  : 'Yalnızca mevcut platform monografları ve doğrulanmış resmi kurum duyurularından derlenen kronolojik arşivdir (canlı düzenleyici izlem akışı değildir). Reçeteleme öncesi güncel TİTCK KÜB, EMA SmPC ve FDA etiketlerini doğrulayınız.'}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {filteredRegulatory.map((item) => (
-                  <article
-                    key={item.id}
-                    className="rounded-2xl bg-[#242830] border border-[#343B45] p-5 flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#AABDD1]">
-                        <span>{item.authorities.join(' · ')}</span>
-                        <span className="text-[#B5BEC9]">{pick(item.decisionDate, lang)}</span>
+              {/* Chronological Timeline */}
+              <div className="relative pl-5 sm:pl-7 border-l border-[#303640] space-y-4">
+                {filteredRegulatory.map((item) => {
+                  const isFocused = selectedRegulatoryId === item.id;
+                  return (
+                    <article
+                      key={item.id}
+                      onClick={() => {
+                        setSelectedRegulatoryId(item.id);
+                        onSyncState?.({ module: 'regulatory_updates', id: item.id });
+                      }}
+                      className={`relative rounded-2xl border p-5 transition-all duration-150 space-y-3.5 cursor-pointer ${
+                        isFocused
+                          ? 'bg-[#1B222C] border-[#7893AD]'
+                          : 'bg-[#171C23] border-[#303640] hover:bg-[#1B222C] hover:border-[#394758]'
+                      }`}
+                    >
+                      {/* Timeline Node */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -left-[25px] sm:-left-[33px] top-6 w-2.5 h-2.5 rounded-full border ${
+                          isFocused
+                            ? 'bg-[#AABDD1] border-[#F5F7FA]'
+                            : 'bg-[#111318] border-[#7893AD]'
+                        }`}
+                      />
+
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {item.authorities.map((auth) => (
+                            <span
+                              key={auth}
+                              className="px-2 py-0.5 rounded bg-[#111318] border border-[#303640] font-mono text-[10.5px] text-[#AABDD1]"
+                            >
+                              {auth}
+                            </span>
+                          ))}
+                        </div>
+                        <time className="font-mono text-[11px] text-[#8995A5] tabular-nums">
+                          {pick(item.decisionDate, lang)}
+                        </time>
                       </div>
 
                       <h3 className="font-serif font-semibold text-lg text-[#F5F7FA] leading-snug">
@@ -424,55 +497,86 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
                       <p className="text-xs sm:text-[13px] text-[#B5BEC9] leading-relaxed">
                         {pick(item.clinicalRelevance, lang)}
                       </p>
-                    </div>
 
-                    <div className="pt-3 border-t border-[#343B45] flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#B5BEC9] min-w-0">
-                        <FileText className="w-3.5 h-3.5 text-[#AABDD1] shrink-0" />
-                        <span className="truncate">{item.source.label}</span>
-                      </div>
+                      <div className="pt-3 border-t border-[#303640] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#B5BEC9] min-w-0">
+                            <FileText className="w-3.5 h-3.5 text-[#AABDD1] shrink-0" />
+                            <span className="truncate">
+                              {isEn ? 'Official Record: ' : 'Resmi Kayıt: '}
+                              {item.source.label}
+                            </span>
+                          </div>
 
-                      <div className="flex items-center gap-3 shrink-0">
-                        {item.medicationId && (
-                          <button
-                            type="button"
-                            onClick={() => onOpenPrescribingMedication(item.medicationId)}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4 cursor-pointer"
-                          >
-                            <span>{isEn ? 'Prescribing Check' : 'Reçeteleme Kontrolü'}</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                        {item.source.url && (
-                          <a
-                            href={item.source.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#F5F7FA] hover:text-[#AABDD1]"
-                          >
-                            <span>{isEn ? 'Source' : 'Kaynak'}</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        )}
+                          {item.supportingTrial && (
+                            <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#8995A5] min-w-0">
+                              <FlaskConical className="w-3 h-3 text-[#7893AD] shrink-0" />
+                              <span className="truncate">
+                                {isEn ? 'Supporting Trial: ' : 'Destekleyici Çalışma: '}
+                                {item.supportingTrial.url ? (
+                                  <a
+                                    href={item.supportingTrial.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="text-[#AABDD1] hover:text-[#F5F7FA] underline underline-offset-2"
+                                  >
+                                    {item.supportingTrial.label}
+                                  </a>
+                                ) : (
+                                  item.supportingTrial.label
+                                )}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-3 shrink-0">
+                          {item.medicationId && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenPrescribingMedication(item.medicationId);
+                              }}
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4 cursor-pointer"
+                            >
+                              <span>{isEn ? 'Prescribing Check' : 'Reçeteleme Kontrolü'}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                          {item.source.url && (
+                            <a
+                              href={item.source.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#F5F7FA] hover:text-[#AABDD1]"
+                            >
+                              <span>{isEn ? 'Agency Source' : 'Kurum Kaynağı'}</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {/* 05 — Evidence Summaries */}
+          {/* 05 — Evidence Summaries (Question-Based Cards with Clean Hairline Separation) */}
           {activeModule === 'evidence_summaries' && (
             <div className="space-y-4">
-              <div className="rounded-2xl bg-[#1B1F26] border border-[#343B45] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="rounded-2xl bg-[#111318] border border-[#303640] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-[#B5BEC9]">
                   {isEn
-                    ? 'Structured clinical question appraisals synthesized from verified landmark trials and official guidelines in the repository.'
-                    : 'Mevcut dönüm noktası klinik araştırmalar ve uluslararası kılavuzlardan derlenen yapılandırılmış kanıt özetleri.'}
+                    ? 'Structured clinical question appraisals synthesized from verified landmark trials and official guidelines. Findings are strictly separated from limitations and interpretation (no synthetic confidence scores).'
+                    : 'Doğrulanmış klinik araştırmalar ve resmi kılavuzlardan derlenen yapılandırılmış kanıt özetleri. Bulgular, metodolojik sınırlılıklar ve klinik yorum birbirinden ayrılmıştır (yapay yüzde güven skoru içermez).'}
                 </p>
                 <div className="relative w-full sm:w-72 shrink-0">
-                  <Search className="w-4 h-4 text-[#B5BEC9] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#8995A5] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="search"
                     value={summarySearch}
@@ -480,120 +584,147 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
                     placeholder={
                       isEn ? 'Search clinical question...' : 'Klinik soru veya ilaç ara...'
                     }
-                    className="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-[#111318] border border-[#343B45] focus:border-[#AABDD1] text-xs text-[#F5F7FA] placeholder:text-[#B5BEC9]/70 outline-none"
+                    className="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-[#0C0E12] border border-[#303640] focus:border-[#AABDD1] text-xs text-[#F5F7FA] placeholder:text-[#8995A5] outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {filteredSummaries.map((card) => (
-                  <article
-                    key={card.id}
-                    className="rounded-2xl bg-[#242830] border border-[#343B45] p-5 sm:p-6 flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-3.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-                        <span className="text-[#AABDD1]">{pick(card.topicTag, lang)}</span>
-                        <span className="text-[#B5BEC9]">{pick(card.evidenceType, lang)}</span>
-                      </div>
-
-                      <div className="space-y-1">
-                        <div className="text-[11px] font-mono uppercase tracking-[0.06em] text-[#AABDD1]">
-                          {isEn ? 'Clinical Question' : 'Klinik Soru'}
+                {filteredSummaries.map((card) => {
+                  const isFocused = selectedSummaryId === card.id;
+                  return (
+                    <article
+                      key={card.id}
+                      onClick={() => {
+                        setSelectedSummaryId(card.id);
+                        onSyncState?.({ module: 'evidence_summaries', id: card.id });
+                      }}
+                      className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-150 cursor-pointer ${
+                        isFocused
+                          ? 'bg-[#1B222C] border-[#7893AD]'
+                          : 'bg-[#171C23] border-[#303640] hover:bg-[#1B222C] hover:border-[#394758]'
+                      }`}
+                    >
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                          <span className="text-[#AABDD1]">{pick(card.topicTag, lang)}</span>
+                          <span className="text-[#8995A5]">{pick(card.evidenceType, lang)}</span>
                         </div>
-                        <h3 className="font-serif font-semibold text-base sm:text-lg text-[#F5F7FA] leading-snug">
-                          {pick(card.clinicalQuestion, lang)}
-                        </h3>
-                      </div>
 
-                      <div className="grid grid-cols-1 gap-2.5 text-xs leading-relaxed">
-                        <div className="rounded-xl bg-[#1B1F26] border border-[#343B45] p-3 space-y-1">
-                          <div className="font-mono text-[10px] uppercase tracking-wider text-[#AABDD1]">
-                            {isEn ? 'Available Findings' : 'Mevcut Bulgular'}
+                        <div className="space-y-1.5">
+                          <div className="text-[10.5px] font-mono uppercase tracking-[0.08em] text-[#7893AD]">
+                            {isEn ? 'Clinical Question' : 'Klinik Soru'}
                           </div>
-                          <p className="text-[#F5F7FA]">{pick(card.availableFindings, lang)}</p>
+                          <h3 className="font-serif font-semibold text-base sm:text-lg text-[#F5F7FA] leading-snug">
+                            {pick(card.clinicalQuestion, lang)}
+                          </h3>
                         </div>
 
-                        <div className="rounded-xl bg-[#1B1F26] border border-[#343B45] p-3 space-y-1">
-                          <div className="font-mono text-[10px] uppercase tracking-wider text-[#AABDD1]">
-                            {isEn ? 'Important Limitations' : 'Önemli Sınırlılıklar'}
+                        {/* Hairline-separated appraisal rows */}
+                        <div className="divide-y divide-[#303640] border-t border-b border-[#303640] text-xs leading-relaxed">
+                          <div className="py-3 space-y-1">
+                            <div className="font-mono text-[10px] uppercase tracking-wider text-[#AABDD1]">
+                              {isEn ? 'Observed Trial Findings' : 'Mevcut Çalışma Bulguları'}
+                            </div>
+                            <p className="text-[#F5F7FA]">{pick(card.availableFindings, lang)}</p>
                           </div>
-                          <p className="text-[#B5BEC9]">{pick(card.importantLimitations, lang)}</p>
-                        </div>
 
-                        <div className="rounded-xl bg-[#1B1F26] border border-[#343B45] p-3 space-y-1">
-                          <div className="font-mono text-[10px] uppercase tracking-wider text-[#AABDD1]">
-                            {isEn ? 'Clinical Implications' : 'Klinik Çıkarımlar'}
+                          <div className="py-3 space-y-1">
+                            <div className="font-mono text-[10px] uppercase tracking-wider text-[#8995A5]">
+                              {isEn ? 'Methodological Limitations' : 'Metodolojik Sınırlılıklar'}
+                            </div>
+                            <p className="text-[#B5BEC9]">{pick(card.importantLimitations, lang)}</p>
                           </div>
-                          <p className="text-[#F5F7FA]">{pick(card.clinicalImplications, lang)}</p>
+
+                          <div className="py-3 space-y-1">
+                            <div className="font-mono text-[10px] uppercase tracking-wider text-[#AABDD1]">
+                              {isEn ? 'Clinical Interpretation' : 'Klinik Yorum & Çıkarım'}
+                            </div>
+                            <p className="text-[#F5F7FA]">{pick(card.clinicalImplications, lang)}</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="pt-3 border-t border-[#343B45] space-y-2.5">
-                      <div className="text-[11px] font-mono text-[#B5BEC9]">
-                        <span className="text-[#AABDD1]">
-                          {isEn ? 'References: ' : 'Kaynaklar: '}
-                        </span>
-                        {card.references.join(' · ')}
-                      </div>
+                      <div className="space-y-2.5">
+                        <div className="text-[11px] font-mono text-[#8995A5]">
+                          <span className="text-[#AABDD1]">
+                            {isEn ? 'Sources: ' : 'Kaynaklar: '}
+                          </span>
+                          {card.references.join(' · ')}
+                        </div>
 
-                      <div className="flex flex-wrap items-center gap-3 text-xs">
-                        {card.linkedStudyId && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedStudyId(card.linkedStudyId);
-                              setActiveModule('research_library');
-                            }}
-                            className="inline-flex items-center gap-1 text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4 cursor-pointer"
-                          >
-                            <span>{isEn ? 'Open Trial Record' : 'Çalışma Kaydını Aç'}</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                        {card.linkedGuidelineId && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedGuidelineId(card.linkedGuidelineId);
-                              setActiveModule('guidelines');
-                            }}
-                            className="inline-flex items-center gap-1 text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4 cursor-pointer"
-                          >
-                            <span>{isEn ? 'Open Guideline' : 'Kılavuzu Aç'}</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                        {card.linkedMedicationIds && card.linkedMedicationIds[0] && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onOpenPrescribingMedication(card.linkedMedicationIds![0])
-                            }
-                            className="inline-flex items-center gap-1 text-[#F5F7FA] hover:text-[#AABDD1] hover:underline underline-offset-4 cursor-pointer"
-                          >
-                            <span>
-                              {isEn ? 'Review in Prescribing Assistant' : 'Reçeteleme Asistanında İncele'}
-                            </span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        )}
+                        <div className="flex flex-wrap items-center gap-3 text-xs">
+                          {card.linkedStudyId && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedStudyId(card.linkedStudyId);
+                                selectModule('research_library', card.linkedStudyId);
+                              }}
+                              className="inline-flex items-center gap-1 text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4 cursor-pointer"
+                            >
+                              <span>{isEn ? 'Open Trial Record' : 'Çalışma Kaydını Aç'}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                          {card.linkedGuidelineId && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedGuidelineId(card.linkedGuidelineId);
+                                selectModule('guidelines', card.linkedGuidelineId);
+                              }}
+                              className="inline-flex items-center gap-1 text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4 cursor-pointer"
+                            >
+                              <span>{isEn ? 'Open Guideline' : 'Kılavuzu Aç'}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                          {card.linkedMedicationIds && card.linkedMedicationIds[0] && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenPrescribingMedication(card.linkedMedicationIds![0]);
+                              }}
+                              className="inline-flex items-center gap-1 text-[#F5F7FA] hover:text-[#AABDD1] hover:underline underline-offset-4 cursor-pointer"
+                            >
+                              <span>
+                                {isEn ? 'Review in Prescribing Assistant' : 'Reçeteleme Asistanında İncele'}
+                              </span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
               </div>
             </div>
           )}
 
           {/* 06 — Reference Library */}
           {activeModule === 'reference_library' && (
-            <div className="bg-[#F7F8F6] text-[#0F1C2E] rounded-2xl border border-[#343B45] p-3 sm:p-5">
-              <AcademicReferencesView />
+            <div className="rounded-2xl bg-[#111318] border border-[#303640] p-3 sm:p-5 academix-dark-scope">
+              <AcademicReferencesView initialViewMode="textbooks" />
             </div>
           )}
         </section>
+
+        {/* Restrained Academix Editorial Footer Signature */}
+        <div className="pt-4 border-t border-[#303640] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-[#8995A5]">
+          <span className="uppercase tracking-[0.14em]">
+            SCIENTIFIC KNOWLEDGE · CLINICAL APPLICATION
+          </span>
+          <span>
+            {isEn
+              ? 'TRPsych Labs · Evidence Intelligence Workspace'
+              : 'TRPsych Labs · Bilimsel Kanıt Çalışma Alanı'}
+          </span>
+        </div>
       </div>
     </div>
   );

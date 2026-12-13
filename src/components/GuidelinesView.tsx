@@ -28,12 +28,14 @@ interface GuidelinesViewProps {
   selectedGuidelineId?: string;
   bookmarkedIds?: string[];
   onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
+  onSelectGuideline?: (id: string) => void;
 }
 
 export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
   selectedGuidelineId,
   bookmarkedIds = [],
-  onToggleBookmark = (_id: string, _type?: string) => {}
+  onToggleBookmark = (_id: string, _type?: string) => {},
+  onSelectGuideline
 }) => {
   const { isEn } = useLanguage();
   const [activeGuidelineId, setActiveGuidelineId] = useState<string>(
@@ -240,6 +242,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                     key={guideline.id}
                     onClick={() => {
                       setActiveGuidelineId(guideline.id);
+                      onSelectGuideline?.(guideline.id);
                     }}
                     className={`w-full text-left p-3.5 border transition-colors cursor-pointer rounded-xl ${
                       isSelected

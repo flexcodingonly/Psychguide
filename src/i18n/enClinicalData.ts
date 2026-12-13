@@ -1511,8 +1511,8 @@ export const CURATED_EN_MEDICATIONS: Record<string, CuratedEnMedicationOverride>
       '6. Fatal gastrointestinal hypomotility / bowel obstruction.'
     ],
     monitoringLabs: [
-      'ANC Monitoring & REMS Timeline: The US FDA paused REMS enforcement on Feb 24, 2025 and formally eliminated the centralized Clozapine REMS program on June 13, 2025; however, the boxed warning and routine ANC monitoring remain clinically mandatory! US label: weekly 6 mo -> biweekly 6–12 mo -> monthly; EMA/MHRA/TITCK: weekly weeks 1–18 -> biweekly weeks 18–52 -> monthly (adapted thresholds for Benign Ethnic Neutropenia / Duffy-null).',
-      'If interrupted >=48 hours, restart from 12.5 mg with slow re-titration!',
+      'ANC Monitoring (Jurisdiction Split): US FDA paused REMS enforcement Feb 24, 2025 and ended centralized Clozapine REMS June 13, 2025, yet the boxed warning and routine ANC checks continue (US DailyMed: weekly 6 mo → biweekly 6–12 mo → monthly; BEN/Duffy-null thresholds apply). EMA PRAC/CHMP Sept 2025 DHPC (if no neutropenia): weekly weeks 1–18 → every 4 weeks weeks 19–52 → every 12 weeks year 2 → annually after 2 years; national UK MHRA and Turkish TITCK SmPC rules remain independently mandatory.',
+      'Restart after Interruption (FDA DailyMed Sec. 2.6): 1 day missed → 40–50% of previous dose; 2 days → ~25%; >2 days (>48h) → restart at 12.5 mg once/twice daily with close orthostasis/bradycardia monitoring (verify local SmPC nuances).',
       'Weekly vitals, fever check, CRP, and troponin during weeks 1–6; proactive bowel-habit monitoring and metabolic panel.'
     ],
     pregnancyLactation: 'Individualize benefit–risk in pregnancy (screen gestational diabetes and neonatal sedation/CBC). Generally contraindicated/not recommended during breastfeeding due to infant agranulocytosis/sedation risk (NIH LactMed).',
@@ -1520,9 +1520,9 @@ export const CURATED_EN_MEDICATIONS: Record<string, CuratedEnMedicationOverride>
       'Gold-standard agent with strongest efficacy in treatment-resistant schizophrenia and suicidality in schizophrenia/schizoaffective disorder.',
       'Gastrointestinal hypomotility can be fatal—initiate prophylactic bowel regimens early. Sudden smoking cessation or fluvoxamine/ciprofloxacin co-administration sharply raises clozapine levels.'
     ],
-    regulatoryNotes: 'US FDA paused REMS enforcement on Feb 24, 2025 and ended centralized Clozapine REMS on June 13, 2025; EMA/MHRA/TITCK local hematologic surveillance rules remain active.',
+    regulatoryNotes: 'US FDA ended centralized Clozapine REMS on June 13, 2025; EMA PRAC/CHMP Sept 2025 DHPC revised long-term EU frequency for non-neutropenic patients; national MHRA and TITCK hematologic rules remain independently active.',
     offLabelNotes: ['Severe refractory tardive dyskinesia or low-dose Parkinson’s disease psychosis (off-label in some jurisdictions).'],
-    references: ['FDA Clozapine REMS Removal Update (Feb 24 & June 13, 2025)', 'FDA DailyMed: Clozaril', 'EMA SmPC: Leponex', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed']
+    references: ['FDA Clozapine REMS Removal Update (June 13, 2025)', 'FDA DailyMed: Clozaril (Section 2.6)', 'EMA PRAC/CHMP Clozapine DHPC (September 2025)', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed']
   },
   lithium: {
     indications: ['Bipolar Disorder Acute Mania', 'Bipolar Disorder Maintenance Prophylaxis', 'Adjunctive Treatment-Resistant Depression (guideline-supported)'],

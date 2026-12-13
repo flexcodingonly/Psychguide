@@ -72,19 +72,13 @@ export function normalizeOriginUrl(raw?: string | null): string {
 }
 
 export function resolveConfiguredPrimaryDomain(explicitOverride?: string): string {
-  const isProd = isProductionBuildOrRuntime();
-  const fromOverride = normalizeOriginUrl(explicitOverride);
-  if (fromOverride) {
-    if (isProd) {
-      return isAllowedEcosystemOrigin(fromOverride) ? fromOverride : DEFAULT_PRIMARY_DOMAIN;
-    }
-    if (isDevelopmentOrPreviewOrigin(fromOverride)) {
-      return fromOverride;
-    }
+  if (isProductionBuildOrRuntime()) {
+    return DEFAULT_PRIMARY_DOMAIN;
   }
 
-  if (isProd) {
-    return DEFAULT_PRIMARY_DOMAIN;
+  const fromOverride = normalizeOriginUrl(explicitOverride);
+  if (fromOverride && isDevelopmentOrPreviewOrigin(fromOverride)) {
+    return fromOverride;
   }
 
   if (typeof process !== 'undefined' && process?.env) {

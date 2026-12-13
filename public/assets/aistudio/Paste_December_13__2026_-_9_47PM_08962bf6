@@ -1,0 +1,1346 @@
+Bu kez özellikle UI/UX tarafını çok daha güçlü tarif edelim. Prescribing Assistant klasik bir ilaç bilgi tablosu gibi değil, premium bir klinik uygulama gibi hissettirmeli. Academix Hub ise sitenin akademik kimliğini yansıtan, diğer portallardan görsel olarak ayrışan bir bilimsel çalışma merkezi olmalı.
+
+Önceki patch’i, tespit ettiğimiz hataları ve bilimsel güvenlik düzeltmelerini korudum. Tasarım kararlarını da Gemini’nin yorumuna mümkün olduğunca az bırakacak şekilde detaylandırdım.
+
+Hedef tasarımlar
+
+01 — Academix Hub
+
+TRPSYCH LABS
+
+ACADEMIC DIVISION
+
+Academix Hub
+
+Explore the science behind clinical psychiatry.
+
+01 / EVIDENCE INTELLIGENCE
+
+Evidence Hub
+
+Clinical guidelines, landmark research and regulatory intelligence.
+
+25
+
+Algorithms
+
+25
+
+Studies
+
+10
+
+Updates
+
+02 / VISUAL SCIENCE
+
+Visual Atlas
+
+Clinical & neural mapping
+
+03 / SIMULATION
+
+Experimental Lab
+
+Interactive 3D models
+
+SCIENTIFIC KNOWLEDGE · CLINICAL APPLICATION
+
+02 — Prescribing Assistant
+
+TRPSYCH LABS / CLINICAL INTELLIGENCE
+
+Prescribing Assistant
+
+Precision in psychopharmacology.
+
+159
+
+Medication library
+
+59
+
+Organ-specific profiles
+
+Search medication…
+
+Renal
+
+26 profiles
+
+Hepatic
+
+41 profiles
+
+Cardiac
+
+38 profiles
+
+MEDICATION INTELLIGENCE / LI
+
+Lithium
+
+Mood Stabilizer · ATC N05AN01
+
+Dose considerationsMonitoring
+
+Elimination
+
+Renal clearance
+
+Monitoring
+
+Serum lithium
+
+Interactions
+
+NSAIDs · ACEi · ARBs
+
+Evidence
+
+Prescribing references
+
+View clinical evidence
+
+Hedef tasarım referansı. Organ görselleri örnek görsellerdir; sitede anatomik doğruluğu ve kullanım izni kontrol edilmiş yerel görseller kullanılmalı. Sayaçlar son GitHub denetimindeki veri kapsamını gösteriyor.
+
+GÜNCELLENMİŞ TEK PARÇA PROMPT
+
+Aşağıdaki prompt öncekinin yerine geçiyor. Ayrıca eski patch’i göndermene gerek yok.
+
+TRPSYCH LABS — CLINICAL WORKSPACE INTEGRITY & PREMIUM UI REFINEMENT
+
+Implement a focused update combining:
+
+A. Clinical Workspace Integrity Patch B. Academix Hub & Evidence Hub Premium Refinement C. Prescribing Assistant Professional Redesign D. Organ-Specific Clinical Information Improvements
+
+Previous audited commit: ebad13a.
+
+Use the current repository as the source of truth. Preserve all existing functionality and data. Implement directly without repeated repository-wide analysis.
+
+1. DESIGN PHILOSOPHY
+
+The current Prescribing Assistant and Academix interfaces are functional but visually insufficient.
+
+Upgrade them to premium, compact, professional applications inspired by Apple-level design quality, modern scientific publications and clinical software.
+
+The result should feel:
+
+* Sophisticated and editorial.
+* Clinically professional.
+* Information-dense but calm.
+* Visually distinctive.
+* Highly readable.
+* Responsive and intuitive.
+* Consistent with TRPsych Labs.
+
+Avoid generic AI dashboard appearance, oversized cards, excessive rounded boxes, repetitive visual elements, excessive gradients and unnecessarily large empty spaces.
+
+Create a clear hierarchy between page navigation, workspaces, scientific information and secondary details.
+
+Use existing design tokens and typography wherever possible.
+
+Source Serif 4: editorial headings.
+
+Manrope: navigation, labels and body text.
+
+JetBrains Mono: scientific metadata, numerical values, dates and identifiers.
+
+Do not redesign unrelated portals.
+
+PART A — TARGETED INTEGRITY PATCH
+
+2. Fix organ-specific medication filtering
+
+File: src/data/prescribingEvidenceAdapter.ts.
+
+Fix searchPrescribingMedications() and matchesSafetyFilter().
+
+The existing organTabFilter argument is ignored through:
+
+void organTabFilter;
+
+Remove this ineffective behavior.
+
+When an organ tab is active, use that specific organ profile and its explicit flags.
+
+Renal filters must evaluate renal data only.
+
+Hepatic filters must evaluate hepatic data only.
+
+Cardiac filters must evaluate cardiac data only.
+
+For organ_data_available, require information for the currently selected organ.
+
+For dose adjustment, monitoring and contraindication filters, require the corresponding explicit organ-specific flag.
+
+Do not infer negative safety findings from missing data.
+
+Preserve the global medication safety summary for clearly labelled global summaries only.
+
+Ensure search, filters, selected medication and comparison mode remain consistent.
+
+3. URL and state persistence
+
+Relevant files:
+
+* src/App.tsx
+* src/utils/seoConfig.ts
+* src/utils/navigation.ts
+* src/components/EvidenceHubView.tsx
+* src/components/PrescribingAssistantView.tsx
+
+Preserve:
+
+* Selected medication ID.
+* Active organ tab.
+* Comparison mode.
+* Selected comparison medications.
+* Evidence Hub active module.
+* Selected guideline or research record.
+
+Use validated query parameters where appropriate.
+
+Example:
+
+/en/prescribing-assistant?drug=lithium&organ=renal
+
+/en/prescribing-assistant?organ=hepatic&compare=lithium,valproate
+
+/en/evidence-hub?module=guidelines
+
+Validate every parameter against existing entity IDs and allowed values.
+
+Support refresh, language switching, browser back/forward and shared links.
+
+Invalid query parameters must fail safely.
+
+Canonical URLs must remain the clean hub URLs.
+
+Do not index arbitrary filter and comparison states.
+
+Never include laboratory results, patient data or other sensitive information in URLs.
+
+4. Remaining infrastructure corrections
+
+In domainConfig.ts, enforce trpsikiyatri.com as the preferred production canonical without unintended explicit override exceptions.
+
+Preserve legitimate independent access through psikiyatri.io.
+
+In searchFilter.ts, ensure AI-facing search excludes records without explicit publication authorization. Normal user search must retain its intended content coverage.
+
+Reuse the existing QTc calculator helper.
+
+Extract or reuse a shared Cockcroft–Gault calculation utility instead of maintaining inconsistent duplicate formulas.
+
+Do not treat eGFR and CrCl as interchangeable.
+
+State the calculator limitations, input units and applicable population. Do not automatically convert calculator results into individualized medication doses.
+
+PART B — ACADEMIX HUB PREMIUM REDESIGN
+
+5. Overall Academix identity
+
+Polish the existing Academix entry area, Explore Dashboard integration and ExperimentalLabView.tsx where relevant.
+
+Academix must remain a distinct academic environment containing:
+
+* Evidence Hub
+* Visual Atlas
+* Experimental Lab
+
+Do not merge all three into one overwhelming page.
+
+Use one clear academic landing experience and three distinct destinations.
+
+Exact visual palette
+
+* Main background: #0C0E12
+* Primary surface: #111318
+* Elevated surface: #171C23
+* Featured surface: #1B222C
+* Card border: #303640
+* Featured border: #394758
+* Scientific accent: #AABDD1
+* Secondary accent: #7893AD
+* Primary text: #F5F7FA
+* Secondary text: #B5BEC9
+* Muted metadata: #8995A5
+
+No purple neon effects, bright green accents, colorful gradients or gaming aesthetics.
+
+Use subtle depth, restrained contrast and very fine scientific details.
+
+6. Academix header
+
+Create an editorial hero with the following hierarchy:
+
+Small monospaced eyebrow:
+
+TRPSYCH LABS / ACADEMIC DIVISION
+
+Main title:
+
+Academix Hub
+
+Subtitle:
+
+Explore the science behind clinical psychiatry.
+
+TR:
+
+Klinik psikiyatrinin bilimsel temellerini keşfedin.
+
+Include a compact scientific overview showing dynamic existing counts for:
+
+* Guidelines.
+* Research studies.
+* Visual Atlas entries.
+* Interactive models.
+
+Do not create fictional statistics.
+
+Keep the header compact rather than occupying most of the viewport.
+
+7. Academix featured Bento architecture
+
+Evidence Hub must be the main featured card.
+
+Visual Atlas and Experimental Lab must be two secondary equal-sized cards.
+
+Desktop:
+
+Use an asymmetric editorial Bento layout, with Evidence Hub occupying the largest visual area.
+
+Mobile:
+
+Evidence Hub occupies full width. Visual Atlas and Experimental Lab appear side by side where screen width allows.
+
+Evidence Hub featured card
+
+Include:
+
+* Elegant open-book or scientific library symbol.
+* Small module index: 01.
+* Label: EVIDENCE INTELLIGENCE.
+* Large editorial title.
+* Two-line description.
+* Dynamic clinical algorithm count.
+* Dynamic research count.
+* Dynamic regulatory update count.
+* Subtle upper-right arrow.
+
+Do not use an oversized illustration.
+
+Use a refined scientific document motif or restrained abstract reference-grid pattern.
+
+Visual Atlas card
+
+Include:
+
+* Module index: 02.
+* Label: VISUAL SCIENCE.
+* Abstract neural network or scientific mapping visualization.
+* Existing atlas count.
+* Short description.
+* Direct navigation.
+
+Use lightweight SVG visual motifs with subtle connections and nodes.
+
+Experimental Lab card
+
+Include:
+
+* Module index: 03.
+* Label: SIMULATION.
+* Abstract molecular, orbital or wireframe scientific visualization.
+* Existing interactive simulation count.
+* Short description.
+* Direct navigation.
+
+Do not add new animation-heavy dependencies.
+
+All cards must be completely clickable, keyboard accessible and linked to existing functional destinations.
+
+8. Academix scientific micro-details
+
+Add restrained editorial details:
+
+* Small section indices.
+* Monospaced resource counts.
+* Thin separators.
+* Scientific category labels.
+* Minimal directional arrows.
+* Subtle background grid patterns.
+* Consistent icon sizes.
+* Fine hover borders.
+
+Avoid excessive badges.
+
+Avoid unnecessary status pills on every item.
+
+Use short 150–220 ms transitions only.
+
+Honor prefers-reduced-motion.
+
+PART C — EVIDENCE HUB REFINEMENT
+
+9. Evidence Hub layout
+
+File: src/components/EvidenceHubView.tsx.
+
+Preserve all six working modules and existing data.
+
+Create a professional dark editorial workspace with:
+
+* Compact breadcrumb.
+* Evidence Hub header.
+* Dynamic scientific resource counters.
+* Six-module selector.
+* Active scientific workspace.
+* Related clinical navigation.
+
+Do not create separate duplicate guideline or research datasets.
+
+Maintain the Academix palette.
+
+The entire Evidence Hub must feel visually connected. Avoid abrupt transitions between black outer containers and large unrelated ivory panels.
+
+Adapt shared components through narrowly scoped theme properties or CSS variables. Do not globally modify the original guideline or research views.
+
+10. Six-module card redesign
+
+Maintain exactly these six modules:
+
+01 — Treatment Guidelines
+
+02 — Guideline Compare
+
+03 — Research Library
+
+04 — Regulatory Updates
+
+05 — Evidence Summaries
+
+06 — Reference Library
+
+Desktop: three columns.
+
+Tablet: two or three columns depending on available width.
+
+Mobile: two columns from approximately 360 px, with a readable single-column fallback on extremely narrow screens.
+
+Card specifications:
+
+* Consistent height and alignment.
+* Rounded corners around 12–16 px.
+* Fine one-pixel borders.
+* Compact padding.
+* Small module index at upper left.
+* Scientific icon at upper right.
+* Editorial module title.
+* One concise subtitle.
+* Dynamic resource count.
+* Restrained arrow indicator.
+
+Active module:
+
+* Slightly elevated background.
+* Accent border.
+* Clear contrast.
+* No glowing neon effect.
+
+Inactive modules:
+
+* Neutral graphite.
+* Subtle hover lift of at most 1–2 px.
+* No excessive shadow.
+
+Use actual module data rather than hard-coded counts.
+
+11. Active scientific workspace improvements
+
+Treatment Guidelines
+
+Preserve existing clinical algorithms.
+
+Improve visual hierarchy between:
+
+* Diagnosis or condition.
+* Treatment stage.
+* Recommendation.
+* Evidence strength.
+* Monitoring.
+* Regional differences.
+* Original reference.
+
+Use compact numbered clinical steps, rather than oversized repetitive cards.
+
+Keep first-line and subsequent treatment stages clearly distinguishable without implying that every patient follows the same pathway.
+
+Guideline Compare
+
+Create a cleaner comparative editorial table.
+
+Guidelines in columns; clinical attributes in rows.
+
+Show publication year and guideline organization prominently.
+
+Visually distinguish:
+
+* Shared recommendations.
+* Meaningful differences.
+* Population restrictions.
+* Insufficient evidence.
+
+Avoid false universal consensus labels.
+
+Research Library
+
+Use scientific research cards with:
+
+* Study name.
+* Publication year.
+* Study design.
+* Population.
+* Main outcome.
+* Limitations.
+* Clinical relevance.
+
+Keep study findings separate from subsequent clinical recommendations.
+
+Reuse actual researchHubData.ts content.
+
+Regulatory Updates
+
+Use a compact chronological timeline layout.
+
+Each entry should display:
+
+* Actual decision date.
+* Regulatory authority.
+* Medication.
+* Regulatory action.
+* Clinical implications.
+* Original source.
+
+Keep FDA, EMA, MHRA and TİTCK filters.
+
+Do not describe this as a live monitoring service.
+
+Do not label a publication article as an official regulatory source.
+
+Evidence Summaries
+
+Use editorial question-based evidence cards.
+
+Show:
+
+* Clinical question.
+* Concise answer.
+* Evidence type.
+* Important uncertainty.
+* Clinical interpretation.
+* Reference.
+
+Visually distinguish research findings from clinical interpretation using subtle typography and separators.
+
+Do not add artificial evidence scores or confidence percentages.
+
+Reference Library
+
+Improve textbook, guideline and journal grouping.
+
+Provide searchable compact references.
+
+Display publisher, publication year, DOI or authoritative source link where available.
+
+Do not fabricate book details.
+
+PART D — PRESCRIBING ASSISTANT PREMIUM REDESIGN
+
+12. Overall workspace
+
+File: src/components/PrescribingAssistantView.tsx.
+
+Keep all functional features, existing state, clinical data and comparison capabilities.
+
+Improve the layout into a cohesive professional medication intelligence application.
+
+The assistant must not resemble a simple collection of generic tables.
+
+Exact palette
+
+* Page background: #F4F5F7
+* Primary navy: #152438
+* Deep navy: #0F1C2E
+* Secondary navy: #1B2A41
+* Slate: #52677F
+* Accent: #7893AD
+* Border: #D5DEE7
+* Primary surface: #FFFFFF
+* Secondary surface: #E9EEF3
+* Muted surface: #F4F5F7
+
+Use white and ivory for clinical information, dark navy for navigation and selected states.
+
+Reserve amber and red exclusively for meaningful clinical warnings.
+
+No green medication safety indicators.
+
+13. Header and compact clinical overview
+
+Small eyebrow:
+
+TRPSYCH LABS / CLINICAL INTELLIGENCE
+
+Main heading:
+
+Prescribing Assistant
+
+Subtitle:
+
+Precision in psychopharmacology.
+
+TR:
+
+Psikofarmakolojide klinik güvenlik ve organ fonksiyonları.
+
+Use compact horizontal metrics showing:
+
+* Total medication library.
+* Medications with organ-specific information.
+* Renal profile count.
+* Hepatic profile count.
+* Cardiac profile count.
+
+Generate counts dynamically from the actual registry.
+
+Previous baseline: 159 medications, 59 medications with at least one organ profile, 26 renal profiles, 41 hepatic profiles and 38 cardiac profiles.
+
+Do not present profile availability counts as clinically validated coverage.
+
+Keep these metrics secondary to medication search.
+
+14. Anatomical organ artwork — mandatory
+
+Replace plain organ tabs with visually distinctive anatomical selector cards.
+
+Create three matching medical illustrations:
+
+* Human kidneys.
+* Human liver.
+* Human anatomical heart.
+
+Preferred visual style:
+
+Anatomically accurate, premium medical editorial illustrations with subtle realistic depth.
+
+Use consistent orientation, lighting, scale and visual language.
+
+Organ artwork should occupy approximately 50–65% of the card’s visual area.
+
+Renal artwork
+
+Show anatomically recognizable paired kidneys.
+
+Use restrained natural red and dusty rose tones.
+
+Background: #17283C.
+
+Hepatic artwork
+
+Show an anatomically recognizable liver.
+
+Use muted natural burgundy and copper tones.
+
+Background: #223041.
+
+Cardiac artwork
+
+Show a recognizable anatomical heart, not a decorative heart symbol.
+
+Use restrained crimson and natural tissue tones.
+
+Background: #1B2A41.
+
+Avoid graphic surgical imagery, excessive anatomical detail, unrealistic AI-generated anatomical errors and unnecessary labels.
+
+Use original or appropriately licensed images.
+
+Prefer locally stored optimized WebP/AVIF assets or anatomically reviewed original SVG illustrations.
+
+Suggested paths:
+
+public/images/prescribing/renal.webp
+
+public/images/prescribing/hepatic.webp
+
+public/images/prescribing/cardiac.webp
+
+Do not hotlink random external images.
+
+If image generation or properly licensed artwork is unavailable, use accurate local vector illustrations and report the limitation.
+
+Do not fabricate image files or reference nonexistent paths.
+
+Include appropriate alternative text.
+
+Avoid loading heavy 3D models for simple organ tabs.
+
+15. Organ selector card behavior
+
+Display exactly three organ cards:
+
+RENAL — Böbrek
+
+HEPATIC — Karaciğer
+
+CARDIAC — Kalp
+
+Each card contains:
+
+* Anatomical organ illustration.
+* Organ name.
+* Small module identifier.
+* Dynamic available-profile count.
+* Clear selected-state indicator.
+
+Use consistent aspect ratios.
+
+Desktop: three equal-width horizontal cards.
+
+Mobile: three compact equal-width cards with readable labels and no horizontal overflow.
+
+Use localized primary labels and optional secondary translations without truncating both.
+
+Selected card:
+
+* Slightly deeper navy surface.
+* Clear thin accent border.
+* Brighter text.
+* Small selected-state marker.
+
+Inactive cards:
+
+* Restrained graphite or navy.
+* Slightly muted artwork.
+
+Do not use different brightly colored backgrounds for each organ.
+
+All three cards must function as accessible tabs.
+
+Switching organs must preserve the selected medication.
+
+16. Universal medication search redesign
+
+Create a refined unified search bar with:
+
+* Search icon.
+* Search input.
+* Clear button when text is present.
+* Compare control.
+* Filters control.
+
+Search all existing medication records.
+
+Display a compact searchable dropdown with:
+
+* Generic name.
+* Drug class.
+* Relevant brand name where available.
+* Organ-specific information availability.
+
+Use Turkish character normalization and TR/EN aliases.
+
+Support keyboard navigation, Escape and accessible focus states.
+
+Do not create a huge medication list above the clinical profile.
+
+Keep frequently selected medication shortcuts compact and horizontally scrollable.
+
+Avoid showing 18 or more distracting shortcuts simultaneously on desktop.
+
+17. Medication profile header
+
+Create a distinct medication identity card.
+
+Display:
+
+* Generic medication name prominently.
+* Drug class.
+* Existing brand names in a compact secondary line.
+* ATC code only where present in verified metadata.
+* Relevant information status.
+* Organ-specific safety flags.
+* Open full monograph.
+* Add to comparison.
+* Existing bookmark integration where supported.
+
+Do not create new account or favorites infrastructure.
+
+Avoid default medication images, pill photographs or pharmaceutical packaging.
+
+Use a subtle typographic medication identifier or molecular motif.
+
+Keep the selected medication visible when users navigate longer information sections.
+
+18. Clinical content hierarchy
+
+Replace long repetitive rows with structured clinical information blocks.
+
+Use a responsive two-column layout on desktop.
+
+On mobile, use compact stacked sections with essential information visible first.
+
+Primary information
+
+* Dose considerations.
+* Major limitations or restrictions.
+* Monitoring requirements.
+* Clinically important interactions.
+
+Secondary information
+
+* Elimination and metabolism.
+* Pharmacokinetic considerations.
+* Active metabolites.
+* Additional organ-specific details.
+
+Scientific information
+
+* Clinical references.
+* Regulatory applicability.
+* Evidence limitations.
+
+Do not hide clinically important warnings inside collapsed sections.
+
+Secondary explanatory details may use accessible expandable panels.
+
+Every information block should have:
+
+* Small scientific icon.
+* Short heading.
+* Concise clinical explanation.
+* Source indicator where available.
+
+Avoid duplicating the same paragraph in multiple blocks.
+
+19. Renal workspace
+
+Organize information into four main clinical groups.
+
+01 — Renal Pharmacokinetics
+
+* Renal elimination.
+* Active metabolite accumulation.
+* Dependence on renal function.
+
+02 — Dose & Restrictions
+
+* Product-specific renal dose considerations.
+* Required renal function measurement.
+* Relevant formulation restrictions.
+* Dialysis considerations.
+
+03 — Monitoring
+
+* Serum creatinine.
+* Renal function.
+* Relevant electrolytes.
+* Therapeutic drug monitoring where applicable.
+
+04 — Renal Safety
+
+* Nephrotoxicity.
+* Important interactions.
+* Clinical limitations.
+
+Integrate the existing CrCl calculator through a compact expandable calculator drawer.
+
+Do not display default example values as actual patient information.
+
+Do not provide automatic patient-specific medication dosing.
+
+20. Hepatic workspace
+
+Organize information into:
+
+01 — Hepatic Pharmacokinetics
+
+* Hepatic metabolism.
+* CYP pathways.
+* Relevant metabolites.
+
+02 — Dose & Restrictions
+
+* Product-specific hepatic dose recommendations.
+* Child-Pugh restrictions where supported.
+* Contraindications.
+
+03 — Liver Safety
+
+* Hepatotoxicity warnings.
+* Relevant drug-induced liver injury information.
+* Sedation and encephalopathy considerations where applicable.
+
+04 — Monitoring & Interactions
+
+* Liver function monitoring.
+* Relevant CYP interactions.
+* Clinical references.
+
+Never infer safe dosing solely from lack of hepatic metabolism.
+
+Do not calculate unsupported Child-Pugh-based medication doses.
+
+21. Cardiac workspace
+
+Organize information into:
+
+01 — Electrophysiology
+
+* QTc considerations.
+* TdP risk.
+* PR/QRS conduction information where available.
+
+02 — Hemodynamics
+
+* Heart rate.
+* Blood pressure.
+* Orthostatic effects.
+
+03 — Cardiac Safety
+
+* Myocarditis or cardiomyopathy warnings where applicable.
+* Relevant medication combinations.
+* Clinical contraindications.
+
+04 — Monitoring
+
+* ECG.
+* Electrolytes.
+* Other supported cardiac monitoring.
+
+Integrate the existing QTc helper in a compact scientific calculator drawer.
+
+Display the selected correction formula and input units clearly.
+
+Keep QTc limitations and clinically important warning thresholds visible.
+
+No invented cardiovascular risk scores or universal cardiac safety rankings.
+
+PART E — DRUG COMPARISON AND FILTERS
+
+22. Drug Compare redesign
+
+Preserve comparison of two or three medications.
+
+Create a visually distinct comparison workspace within the existing organ module.
+
+Do not add a fourth primary tab.
+
+Comparison header:
+
+MEDICATION COMPARISON / ACTIVE ORGAN
+
+Use medication names as columns.
+
+Use standardized clinical information categories as rows.
+
+Maintain sticky medication headings and attribute labels where practical.
+
+Include:
+
+* Remove medication.
+* Clear all.
+* Close comparison.
+* Add medication when capacity permits.
+
+Do not silently replace an existing medication when a fourth is selected.
+
+On mobile, allow horizontal scrolling only inside the comparison table.
+
+Make meaningful differences easy to identify through restrained typography and borders.
+
+Do not highlight any medication as the safest or best overall option.
+
+Unknown information must display:
+
+Not verified / Doğrulanmadı.
+
+Do not represent unknown values as zero or low risk.
+
+23. Safety filter redesign
+
+Use a compact filter drawer or popover rather than oversized permanent filter cards.
+
+Preserve:
+
+* All medications.
+* Dose adjustment information.
+* Enhanced monitoring.
+* Documented restrictions.
+* Organ-specific information available.
+
+Show active filters as small removable neutral chips.
+
+Display result counts.
+
+Include a clear-all control.
+
+Use accessible text labels rather than relying only on colors.
+
+Colors:
+
+* Slate blue: dose considerations.
+* Muted amber: monitoring.
+* Muted red: documented contraindications.
+* Neutral grey: insufficient information.
+
+Evaluate filters against the currently selected organ only.
+
+Do not automatically suggest an alternative treatment.
+
+PART F — CLINICAL DATA AND SCIENTIFIC CORRECTIONS
+
+24. Existing prescribing data integrity
+
+File: src/data/prescribingEvidenceAdapter.ts.
+
+The existing adapter contains duplicated medical information and approximately 59 medication profiles.
+
+Do not regenerate the entire 2,483-line dataset.
+
+Preserve existing profiles and stable medication IDs.
+
+Where an authoritative existing monograph already contains the same information, reuse its structured field instead of maintaining a conflicting duplicate.
+
+Do not automatically classify repository content as independently verified medical evidence.
+
+Distinguish:
+
+* Organ-specific information available.
+* Primary source verified.
+* Clinical review pending.
+* Information unavailable.
+
+Do not claim a medication profile is fully verified merely because one organ field exists.
+
+Add source-specific metadata only where supported.
+
+25. Prioritize missing medication information
+
+All existing 159 medications must remain searchable.
+
+For profiles with incomplete organ information, prioritize:
+
+Antidepressants:
+
+Fluoxetine, sertraline, paroxetine, fluvoxamine, escitalopram, citalopram, venlafaxine, duloxetine, bupropion, mirtazapine, vortioxetine, clomipramine.
+
+Antipsychotics:
+
+Clozapine, risperidone, paliperidone, olanzapine, quetiapine, aripiprazole, haloperidol, amisulpride, lurasidone, ziprasidone, cariprazine.
+
+Mood stabilizers:
+
+Lithium, valproate, lamotrigine, carbamazepine.
+
+Other clinically relevant medications:
+
+Pregabalin, gabapentin, lorazepam, diazepam, atomoxetine, methylphenidate.
+
+Reuse existing verified monograph information to fill supported missing fields.
+
+Do not invent new dosing rules or attempt to complete every medication profile without sources.
+
+26. Ready-to-use clinical safety clarifications
+
+Integrate these conservative scientific statements into relevant existing records.
+
+Lithium
+
+Renal elimination is clinically central to lithium exposure. Renal impairment, dehydration and changes in sodium balance can increase toxicity risk.
+
+NSAIDs, ACE inhibitors, ARBs and thiazide diuretics can increase lithium exposure. Effects vary by agent and clinical circumstances.
+
+Serum lithium, renal function, electrolytes, thyroid function and calcium monitoring are relevant. Monitoring frequency depends on the treatment phase and individual risk.
+
+Lithium is not hepatically metabolized, but liver disease may indirectly influence its safety through fluid balance, renal dysfunction and associated treatments.
+
+Valproate
+
+Reduced protein binding in hypoalbuminemia or significant renal impairment can increase the free valproate fraction. Total serum concentration may not accurately reflect pharmacologically active exposure.
+
+Hepatic safety restrictions must follow the specific product information. Preserve established hepatotoxicity warnings.
+
+Do not equate normal liver enzymes with absence of hepatic risk.
+
+Lamotrigine
+
+Hepatic glucuronidation is important to lamotrigine metabolism. Dose recommendations depend on hepatic impairment severity, interacting medications and the current prescribing information.
+
+Valproate inhibits lamotrigine metabolism and requires a distinct titration strategy.
+
+Do not generalize a single renal or hepatic dosing rule to all indications.
+
+Paliperidone
+
+Renal function is important to paliperidone clearance.
+
+Oral, monthly injectable and longer-interval injectable formulations have different renal restrictions.
+
+Do not automatically apply oral dosing recommendations to long-acting formulations.
+
+Duloxetine
+
+Renal and hepatic restrictions must be presented according to the relevant regional product information.
+
+Hepatic disease and significant alcohol exposure can be relevant to liver safety assessment.
+
+Do not generalize FDA restrictions as universally identical to EMA or TİTCK requirements.
+
+Gabapentin and pregabalin
+
+Both medications depend substantially on renal elimination. Dose recommendations require drug-specific renal function assessment.
+
+Dialysis recommendations are formulation- and regimen-specific.
+
+Sedation and respiratory depression risks require consideration, particularly with other CNS depressants.
+
+Benzodiazepines
+
+Lorazepam and oxazepam rely predominantly on glucuronidation, but this does not establish universal safety in hepatic impairment.
+
+Sedation, respiratory depression and hepatic encephalopathy risk remain clinically relevant.
+
+QT-prolonging medications
+
+QTc risk depends on medication, dose, concentration, interacting treatments and patient-specific factors.
+
+Electrolyte abnormalities, bradycardia and underlying cardiac disease can increase susceptibility.
+
+Absence of documented QT information must not be interpreted as absence of cardiac risk.
+
+Do not invent CredibleMeds categories.
+
+27. Remaining specific scientific inconsistencies
+
+Clozapine
+
+Files:
+
+clinicalTablesData.ts:289–310
+
+medicationsData.ts
+
+guidelinesData.ts
+
+Corresponding English datasets.
+
+Preserve the already implemented September 2025 EMA monitoring-frequency update.
+
+Separate jurisdiction-specific ANC thresholds, interruption rules and Duffy-null/BEN monitoring pathways.
+
+Do not present a single combined ANC intervention table as universally applicable.
+
+FDA REMS removal does not eliminate hematological monitoring recommendations.
+
+Keep interruption and restart instructions consistent with the applicable current product label.
+
+Anti-amyloid agents
+
+Files:
+
+guidelines/addictionEmergencyNeuropsychGuidelines.ts:647–723
+
+Corresponding English guideline records.
+
+Remove remaining generalized statements claiming all anti-amyloid medications slow progression by 25–35%.
+
+Report treatment-specific outcomes only with their actual study, endpoint and follow-up duration.
+
+Distinguish APOE genotyping recommendations under US labeling from European eligibility restrictions.
+
+Do not present all APOE testing as a universal mandatory eligibility requirement.
+
+Preserve ARIA warnings and product-specific MRI monitoring.
+
+28. Evidence links
+
+Create compact source metadata containing:
+
+* Source title.
+* Source type.
+* Applicable jurisdiction.
+* Publication or decision date.
+* Original URL where verified.
+* Relevant limitation.
+
+Prioritize actual DailyMed product information, EMA SmPC, TİTCK KÜB, EXTRIP, AGNP and applicable clinical guidelines.
+
+General textbook references may supplement but not replace product-specific dosing sources.
+
+Do not invent URLs, citations or clinical review dates.
+
+PART G — FINISHING DETAILS
+
+29. Responsive design and accessibility
+
+Validate layouts at approximately:
+
+* 360 px.
+* 390 px.
+* 768 px.
+* 1024 px.
+* 1440 px.
+
+Ensure:
+
+* No horizontal page overflow.
+* No overlapping navigation.
+* No truncated essential clinical information.
+* Readable organ cards.
+* Balanced Bento proportions.
+* Accessible text contrast.
+* Keyboard navigation.
+* Visible focus indicators.
+* Accessible tooltips.
+* Touch targets of approximately 44 px where practical.
+
+Do not solve mobile issues by hiding essential clinical content.
+
+30. Performance
+
+Use locally optimized anatomical artwork.
+
+Reuse existing components and SVG icons.
+
+Avoid unnecessary animation libraries, heavy chart dependencies, additional 3D engines or remote image services.
+
+Do not repeatedly mount hidden clinical modules.
+
+Keep bundle growth proportionate to the new visual improvements.
+
+Preserve lazy loading where already implemented.
+
+PART H — SEO AND NON-REGRESSION
+
+31. SEO integrity
+
+Preserve all legitimate current content and semantic queries.
+
+Previous audited baseline:
+
+* 120 disorders.
+* 159 medication monographs.
+* 458 A–Z entries.
+* 30 patient guides.
+* 41 scales.
+* 25 guidelines.
+* 25 research studies.
+* 64 sexuality topics.
+* 1,116 indexable URLs.
+* 36,849 semantic queries.
+* 1,053 search records per language.
+
+Use current repository counts if higher.
+
+Preserve all previously valid routes and keyword sets, not merely their numerical totals.
+
+Keep both domains independently accessible.
+
+Preferred production canonical remains trpsikiyatri.com.
+
+Do not index comparison or filter query parameters.
+
+Do not change noindex and publication safeguards for unreviewed medical content.
+
+Preserve verified lastmod dates for unchanged pages.
+
+Do not reopen unauthorized ASEX scoring.
+
+No unrelated keyword stuffing or SEO refactoring.
+
+32. Clinical review and editorial notices
+
+Remove unnecessary repetitive placeholder wording where substantive content exists.
+
+Do not hide genuine clinical review status.
+
+For incomplete articles, retain a concise professional notice inside the article.
+
+Do not automatically approve incomplete, unverified or medically unreviewed content.
+
+33. Targeted testing
+
+Add focused regression tests for:
+
+* Organ-specific filters.
+* Missing organ information.
+* Invalid URL parameters.
+* Selected medication persistence.
+* Organ tab persistence.
+* Evidence Hub module persistence.
+* Language switching.
+* Comparison selection limits.
+* Comparison clearing.
+* Shared calculator behavior.
+* SEO and route preservation.
+
+Run production build, type-check, existing regression tests and SEO validation.
+
+Perform actual browser interaction checks where the environment supports them.
+
+Check desktop and mobile visual layouts.
+
+Static React rendering alone is not a substitute for browser interaction testing.
+
+34. Execution constraints
+
+Modify only relevant files.
+
+Do not regenerate existing medical articles.
+
+Do not conduct another exhaustive repository analysis.
+
+Do not rebuild the entire application.
+
+Do not introduce unnecessary dependencies, databases or backend services.
+
+Prioritize the functional integrity fixes and visual refinement.
+
+Regenerate affected SEO artifacts once.
+
+Return only:
+
+* Implemented changes.
+* Changed files.
+* Clinical corrections.
+* Before/after coverage counts.
+* Actual tests.
+* Remaining blockers.
+
+IMPLEMENT DIRECTLY. PRESERVE EXISTING CONTENT. MINIMIZE TOKEN CONSUMPTION.
+
+PROMPT SONU
+
+Bu sürümde özellikle geliştirdiğim noktalar
+
+Alan	Yeni tasarım yaklaşımı
+Academix Hub	Asimetrik, koyu akademik Bento düzeni
+Evidence Hub	Altı numaralandırılmış bilimsel modül
+Regulatory Updates	Kronolojik bilimsel zaman çizelgesi
+Research Library	Akademik yayın kartları
+Prescribing Assistant	Bağımsız premium klinik çalışma alanı
+Organ sekmeleri	Anatomik medikal görseller
+İlaç profili	Kompakt kimlik kartı ve klinik bilgi grupları
+Karşılaştırma	Aktif organ odaklı profesyonel tablo
+Hesaplayıcılar	Açılır kompakt klinik araç paneli
+Kaynaklar	İlaç ve düzenleyici kurum bazlı şeffaflık
+Mobil tasarım	Beş farklı ekran genişliğinde doğrulama
+
+Özellikle Academix’in koyu akademik kimliği ile Prescribing Assistant’ın açık, klinik ve lacivert ağırlıklı kimliği birbirinden ayrışsın istiyorum. İki bölüm aynı platforma ait olduklarını hissettirsin ama birbirinin kopyası gibi görünmesin.
+
+Bilimsel bölümde genel klinik güvenlik açıklamalarını hazır ekledim; bütün eksik ilaç dozlarını doğrulanmamış bilgilerle doldurmayı ise bilinçli olarak istemedim. Son GitHub denetimindeki bulguları temel aldım; bu cevapta yeni commit, canlı tasarım veya bütün ilaç kaynakları yeniden denetlenmedi. Böylece prompt görsel açıdan kapsamlı kalırken klinik açıdan gereksiz risk yaratmayacak.

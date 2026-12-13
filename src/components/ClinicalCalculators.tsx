@@ -17,6 +17,7 @@ import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 import { calculateLithiumDoseEstimate } from '../utils/lithiumCalculator';
 import { calculateQtcMetrics } from '../utils/qtcCalculator';
+import { calculateCockcroftGaultCrCl } from '../utils/crclCalculator';
 
 interface ClinicalCalculatorsProps {
   requestedCalc?: string;
@@ -125,29 +126,15 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
   const [cgCreatinineRaw, setCgCreatinineRaw] = useState<string>('1.1');
   const [cgGender, setCgGender] = useState<'male' | 'female'>('male');
 
-  const cgAge = parsePositiveOrNumber(cgAgeRaw);
-  const cgWeight = parsePositiveOrNumber(cgWeightRaw);
-  const cgCreatinine = parsePositiveOrNumber(cgCreatinineRaw);
-
-  const crclError =
-    cgAge === null || cgAge < 18 || cgAge > 120
-      ? isEn
-        ? 'Age must be between 18 and 120 years (pediatric Schwartz equation is separate).'
-        : 'Yaş 18–120 aralığında girilmelidir (pediatrik Schwartz denklemi ayrıdır).'
-      : cgWeight === null || cgWeight < 25 || cgWeight > 280
-      ? isEn
-        ? 'Weight must be between 25 and 280 kg.'
-        : 'Ağırlık 25–280 kg arasında olmalıdır.'
-      : cgCreatinine === null || cgCreatinine < 0.2 || cgCreatinine > 15
-      ? isEn
-        ? 'Serum creatinine must be between 0.2 and 15 mg/dL.'
-        : 'Serum kreatinin 0.2–15 mg/dL aralığında olmalıdır.'
-      : null;
-
-  const crcl =
-    !crclError && cgAge !== null && cgWeight !== null && cgCreatinine !== null
-      ? Math.round((((140 - cgAge) * cgWeight) / (72 * cgCreatinine)) * (cgGender === 'female' ? 0.85 : 1))
-      : null;
+  const cgResult = calculateCockcroftGaultCrCl({
+    ageRaw: cgAgeRaw,
+    weightRaw: cgWeightRaw,
+    creatinineRaw: cgCreatinineRaw,
+    sex: cgGender,
+    isEn
+  });
+  const crclError = cgResult.errorMessage;
+  const crcl = cgResult.crclMlMin;
 
   // ==========================================
   // 3. LITHIUM DOSE PREDICTOR (WITH CLINICAL GUARDRAILS)
@@ -797,21 +784,7 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                     : 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
                 }`}
               >
-                {crcl >= 90
-                  ? isEn
-                    ? 'CrCl >= 90 mL/min (Normal range)'
-                    : 'CrCl >= 90 mL/dk (Normal aralık)'
-                  : crcl >= 60
-                  ? isEn
-                    ? 'CrCl 60–89 mL/min (Mildly reduced)'
-                    : 'CrCl 60–89 mL/dk (Hafif azalma)'
-                  : crcl >= 30
-                  ? isEn
-                    ? 'CrCl 30–59 mL/min (Moderately reduced — check labeling)'
-                    : 'CrCl 30–59 mL/dk (Orta azalma — KÜB doz kontrolü)'
-                  : isEn
-                  ? 'CrCl < 30 mL/min (Severely reduced — check renal contraindications)'
-                  : 'CrCl < 30 mL/dk (Ağır azalma — Renal kontrendikasyon/kısıt kontrolü)'}
+                {cgResult.interpretation}
               </div>
             </div>
           )}

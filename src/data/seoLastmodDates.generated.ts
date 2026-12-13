@@ -307,6 +307,7 @@ export const SEO_VERIFIED_DATES: Record<string, string> = {
   "/en/clinical/medications/mirtazapine": "2026-12-12",
   "/en/clinical/medications/quetiapine": "2026-12-12",
   "/en/clinical/medications/aripiprazole": "2026-12-12",
+  "/en/clinical/medications/clozapine": "2026-12-13",
   "/en/clinical/medications/haloperidol": "2026-12-12",
   "/en/clinical/medications/trazodone": "2026-12-12",
   "/en/clinical/medications/moclobemide": "2026-12-12",

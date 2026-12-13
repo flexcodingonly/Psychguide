@@ -33,6 +33,7 @@ const ResearchMethodologyPanel = React.lazy(() =>
 
 interface ResearchHubViewProps {
   initialTargetId?: string;
+  embedded?: boolean;
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
 }
 
@@ -41,6 +42,7 @@ type ResearchHubSection = 'studies' | 'methodology';
 
 export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
   initialTargetId,
+  embedded = false,
   onNavigatePortal
 }) => {
   const { lang, isEn } = useLanguage();
@@ -181,25 +183,27 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
   const verMeta = getVerificationMeta(activeStudy.verificationStatus);
 
   return (
-    <div className="space-y-6 pb-8">
+    <div className={embedded ? 'space-y-6' : 'space-y-6 pb-8'}>
       {/* Breadcrumb */}
-      <nav
-        aria-label={isEn ? 'Breadcrumb' : 'İçerik Yolu'}
-        className="flex items-center gap-1.5 text-xs text-[#4E616E] flex-wrap"
-      >
-        <button
-          type="button"
-          onClick={() => onNavigatePortal('home')}
-          className="inline-flex items-center gap-1 hover:text-[#1B2A41] transition-colors cursor-pointer"
-          aria-label={isEn ? 'Home' : 'Ana Sayfa'}
+      {!embedded && (
+        <nav
+          aria-label={isEn ? 'Breadcrumb' : 'İçerik Yolu'}
+          className="flex items-center gap-1.5 text-xs text-[#4E616E] flex-wrap"
         >
-          <Home className="w-3.5 h-3.5" />
-        </button>
-        <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
-        <span className="font-semibold text-[#0F1C2E]">
-          {isEn ? 'Research & Scientific Innovation' : 'Araştırmalar & Bilimsel Yenilikler'}
-        </span>
-      </nav>
+          <button
+            type="button"
+            onClick={() => onNavigatePortal('home')}
+            className="inline-flex items-center gap-1 hover:text-[#1B2A41] transition-colors cursor-pointer"
+            aria-label={isEn ? 'Home' : 'Ana Sayfa'}
+          >
+            <Home className="w-3.5 h-3.5" />
+          </button>
+          <ChevronRight className="w-3.5 h-3.5 text-[#AAB7C4]" />
+          <span className="font-semibold text-[#0F1C2E]">
+            {isEn ? 'Research & Scientific Innovation' : 'Araştırmalar & Bilimsel Yenilikler'}
+          </span>
+        </nav>
+      )}
 
       {/* Hero Header */}
       <section className="relative overflow-hidden bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 space-y-5">

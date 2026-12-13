@@ -644,13 +644,13 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
       'Geri döndürülebilir nörobilişsel nedenler: B12, folat, TSH, böbrek/karaciğer, elektrolitler, HIV/sifiliz (endikasyon varsa), Beyin MRG',
       'Deliryum ve BPSD dışlaması (akut başlangıçlı ajitasyonda İYE, ağrı, fekal impaksiyon, idrar retansiyonu, yeni başlanan antikolinerjik ilaçlar!)',
       'Demans alt tipi ayrımı: Alzheimer, Vasküler, Frontotemporal (FTD) ve Lewy Cisimcikli Demans (DLB — görsel halüsinasyonlar + dalgalı dikkat + REM uyku davranış bozukluğu + nöroleptik duyarlılık)',
-      'Anti-amyloid antikor adayı erken MCI/hafif AD hastalarında amiloid PET/BOS doğrulaması + APOE genotiplemesi + bazal beyin MRG'
+      'Anti-amyloid antikor adayı erken MCI/hafif AD hastalarında amiloid PET/BOS doğrulaması + APOE genotiplemesi (FDA’da risk danışmanlığı, EMA/MHRA’da 0–1 kopya uygunluk sınırı için) + bazal beyin MRG'
     ],
     corePrinciples: [
       '⚠️ ANTİPSİKOTİK KARA KUTU UYARISI (FDA/EMA/NICE NG97): Demanslı yaşlılarda hem tipik hem atipik antipsikotikler tüm nedenlere bağlı mortaliteyi (~1.6–1.7 kat) ve serebrovasküler olayları artırır!',
       '⚠️ LEWY CİSİMCİKLİ DEMANSTA HAYATİ YASAK: Haloperidol veya risperidon verilmesi ölümcül akinezi, ağır rijidite, otonomik çöküş ve NMS tetikler; mecbur kalınırsa yalnızca düşük doz ketiapin, pimavanserin (PD psikozu — erişime göre) veya klozapin düşünülür.',
       'Bilişsel tedavide hafif-orta Alzheimer ve DLB’de AChE inhibitörleri (donepezil, rivastigmin, galantamin), orta-ağır evrede memantin standarttır; FTD’de kolinesteraz inhibitörleri etkisizdir ve ajitasyonu artırabilir!',
-      'Anti-amyloid monoklonal antikorlar (lekanemab, donanemab): İyileştirme sağlamaz, erken Alzheimer’da progresyonu %25–35 yavaşlatır; APOE4 homozigotlarda şiddetli ARIA-E/ARIA-H riski yüksek olduğundan EMA/MHRA onları kapsam dışı bırakmıştır.'
+      'Anti-amyloid monoklonal antikorlar (lekanemab, donanemab): Demansı iyileştirmez veya durdurmaz; farklı ölçek ve kohortlara genellenebilecek sabit bir yüzde ilerleme yavaşlaması yerine çalışmaya özgü birincil sonlanımlarda mütevazı farklar göstermiştir. ABD FDA tedavi öncesi APOE4 risk danışmanlığı ve seri MRG (lekanemab için 28 Ağustos 2025 etiketiyle 3., 5., 7. ve 14. infüzyonlar öncesi) isterken EMA ve MHRA ağır ARIA-E/ARIA-H riski nedeniyle APOE4 homozigotlarını kapsam dışı bırakmaktadır.'
     ],
     algorithmSteps: [
       {
@@ -720,7 +720,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
     specialPopulations: [
       {
         population: 'Erken Alzheimer & Anti-Amiloid Tedaviler (Lecanemab / Donanemab)',
-        recommendation: 'Yalnızca biyobelirteçle doğrulanmış MCI/hafif AD evresinde uygulanır. Serial MRG ile ARIA izlemi ve APOE4 genotiplemesi zorunludur; antikoagülan kullananlarda intraserebral kanama riski yüksektir.'
+        recommendation: 'Yalnızca biyobelirteçle doğrulanmış MCI/hafif AD evresinde uygulanır. Serial beyin MRG ile ARIA izlemi gereklidir; APOE4 genotiplemesi ABD FDA etiketinde tedavi öncesi ARIA risk danışmanlığı için, EMA ve MHRA etiketlerinde ise APOE4 homozigotlarının dışlanması (≤1 kopya sınırı) için şarttır. Antikoagülan kullananlarda intraserebral kanama riski yüksektir.'
       }
     ],
     clinicalPearls: [

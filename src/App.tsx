@@ -70,11 +70,16 @@ const PrescribingAssistantView = React.lazy(() =>
   import('./components/PrescribingAssistantView').then((m) => ({ default: m.PrescribingAssistantView }))
 );
 import type { EvidenceHubModuleId } from './components/EvidenceHubView';
+import type { PrescribingOrganTab, SafetyFilterId } from './data/prescribingEvidenceAdapter';
 import {
   parseRouteFromUrl,
   resolveRouteFromPath,
   updateRouteUrl,
   syncSeoMetadata,
+  parsePrescribingQuery,
+  serializePrescribingQuery,
+  parseEvidenceHubQuery,
+  serializeEvidenceHubQuery,
   RouteState
 } from './utils/navigation';
 import { getRoutePath } from './utils/seoConfig';
@@ -164,11 +169,61 @@ export default function App() {
     initialRoute?.portal === 'research' ? initialRoute.targetId : undefined
   );
 
+  const [initialEvidenceQuery] = useState(() => {
+    if (initialRoute?.portal === 'evidence_hub' && typeof window !== 'undefined') {
+      return parseEvidenceHubQuery(window.location.search);
+    }
+    return { module: undefined, id: undefined };
+  });
+
+  const [initialPrescribingQuery] = useState(() => {
+    if (initialRoute?.portal === 'prescribing_assistant' && typeof window !== 'undefined') {
+      return parsePrescribingQuery(window.location.search);
+    }
+    return {
+      drug: undefined,
+      organ: undefined as PrescribingOrganTab | undefined,
+      compare: [] as string[],
+      compareMode: false,
+      filter: 'all' as SafetyFilterId
+    };
+  });
+
   // Optional direct tool focus (e.g., jumping straight to QTc, CrCl, or CYP Interactions)
   const [requestedClinicalTool, setRequestedClinicalTool] = useState<string | undefined>(undefined);
-  const [evidenceHubModule, setEvidenceHubModule] = useState<EvidenceHubModuleId | undefined>(undefined);
-  const [evidenceHubTargetId, setEvidenceHubTargetId] = useState<string | undefined>(undefined);
-  const [prescribingMedicationId, setPrescribingMedicationId] = useState<string | undefined>(undefined);
+  const [evidenceHubModule, setEvidenceHubModule] = useState<EvidenceHubModuleId | undefined>(
+    () => initialEvidenceQuery.module
+  );
+  const [evidenceHubTargetId, setEvidenceHubTargetId] = useState<string | undefined>(
+    () => initialEvidenceQuery.id
+  );
+  const [evidenceQueryActive, setEvidenceQueryActive] = useState<boolean>(
+    () => Boolean(initialEvidenceQuery.module || initialEvidenceQuery.id)
+  );
+
+  const [prescribingMedicationId, setPrescribingMedicationId] = useState<string | undefined>(
+    () => initialPrescribingQuery.drug
+  );
+  const [prescribingOrgan, setPrescribingOrgan] = useState<PrescribingOrganTab | undefined>(
+    () => initialPrescribingQuery.organ
+  );
+  const [prescribingFilter, setPrescribingFilter] = useState<SafetyFilterId>(
+    () => initialPrescribingQuery.filter
+  );
+  const [prescribingCompareIds, setPrescribingCompareIds] = useState<string[]>(
+    () => initialPrescribingQuery.compare
+  );
+  const [prescribingCompareMode, setPrescribingCompareMode] = useState<boolean>(
+    () => initialPrescribingQuery.compareMode
+  );
+  const [prescribingQueryActive, setPrescribingQueryActive] = useState<boolean>(() =>
+    Boolean(
+      initialPrescribingQuery.drug ||
+        initialPrescribingQuery.organ ||
+        initialPrescribingQuery.compareMode ||
+        initialPrescribingQuery.filter !== 'all'
+    )
+  );
 
   // Modals state
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -239,11 +294,45 @@ export default function App() {
         );
         setExperimentalTarget(route.portal === 'experimental' ? route.targetId : undefined);
         setResearchTargetId(route.portal === 'research' ? route.targetId : undefined);
-        if (route.portal !== 'evidence_hub') {
+        if (route.portal === 'evidence_hub') {
+          const eq =
+            typeof window !== 'undefined'
+              ? parseEvidenceHubQuery(window.location.search)
+              : { module: undefined, id: undefined };
+          setEvidenceHubModule(eq.module);
+          setEvidenceHubTargetId(eq.id);
+          setEvidenceQueryActive(Boolean(eq.module || eq.id));
+        } else {
+          setEvidenceHubModule(undefined);
           setEvidenceHubTargetId(undefined);
+          setEvidenceQueryActive(false);
         }
-        if (route.portal !== 'prescribing_assistant') {
+        if (route.portal === 'prescribing_assistant') {
+          const pq =
+            typeof window !== 'undefined'
+              ? parsePrescribingQuery(window.location.search)
+              : {
+                  drug: undefined,
+                  organ: undefined,
+                  compare: [],
+                  compareMode: false,
+                  filter: 'all' as SafetyFilterId
+                };
+          setPrescribingMedicationId(pq.drug);
+          setPrescribingOrgan(pq.organ);
+          setPrescribingFilter(pq.filter);
+          setPrescribingCompareIds(pq.compare);
+          setPrescribingCompareMode(pq.compareMode);
+          setPrescribingQueryActive(
+            Boolean(pq.drug || pq.organ || pq.compareMode || pq.filter !== 'all')
+          );
+        } else {
           setPrescribingMedicationId(undefined);
+          setPrescribingOrgan(undefined);
+          setPrescribingFilter('all');
+          setPrescribingCompareIds([]);
+          setPrescribingCompareMode(false);
+          setPrescribingQueryActive(false);
         }
         syncSeoMetadata(route);
       } else {
@@ -263,7 +352,13 @@ export default function App() {
         setResearchTargetId(undefined);
         setEvidenceHubModule(undefined);
         setEvidenceHubTargetId(undefined);
+        setEvidenceQueryActive(false);
         setPrescribingMedicationId(undefined);
+        setPrescribingOrgan(undefined);
+        setPrescribingFilter('all');
+        setPrescribingCompareIds([]);
+        setPrescribingCompareMode(false);
+        setPrescribingQueryActive(false);
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -360,8 +455,28 @@ export default function App() {
     if (portal === 'research') {
       setResearchTargetId(targetId);
     }
-    if (portal === 'prescribing_assistant' && targetId) {
-      setPrescribingMedicationId(targetId);
+    if (portal === 'prescribing_assistant') {
+      if (targetId) {
+        setPrescribingMedicationId(targetId);
+        setPrescribingQueryActive(true);
+      } else if (!options?.preserveSearch) {
+        setPrescribingMedicationId(undefined);
+        setPrescribingOrgan(undefined);
+        setPrescribingFilter('all');
+        setPrescribingCompareIds([]);
+        setPrescribingCompareMode(false);
+        setPrescribingQueryActive(false);
+      }
+    }
+    if (portal === 'evidence_hub' && !options?.preserveSearch) {
+      if (targetId) {
+        setEvidenceHubTargetId(targetId);
+        setEvidenceQueryActive(true);
+      } else {
+        setEvidenceHubModule(undefined);
+        setEvidenceHubTargetId(undefined);
+        setEvidenceQueryActive(false);
+      }
     }
     try {
       localStorage.setItem('psychds_user_mode', portal);
@@ -379,14 +494,19 @@ export default function App() {
   const handleOpenEvidenceHub = (module?: EvidenceHubModuleId, targetId?: string) => {
     setEvidenceHubModule(module || 'guidelines');
     setEvidenceHubTargetId(targetId);
-    handleNavigatePortal('evidence_hub');
+    setEvidenceQueryActive(Boolean(module || targetId));
+    handleNavigatePortal('evidence_hub', undefined, undefined, { preserveSearch: true });
   };
 
-  const handleOpenPrescribingAssistant = (medId?: string) => {
-    if (medId) {
-      setPrescribingMedicationId(medId);
+  const handleOpenPrescribingAssistant = (medId?: string, organ?: PrescribingOrganTab) => {
+    if (medId || organ) {
+      if (medId) setPrescribingMedicationId(medId);
+      if (organ) setPrescribingOrgan(organ);
+      setPrescribingQueryActive(true);
+      handleNavigatePortal('prescribing_assistant', undefined, undefined, { preserveSearch: true });
+    } else {
+      handleNavigatePortal('prescribing_assistant');
     }
-    handleNavigatePortal('prescribing_assistant');
   };
 
   const handleSearchWithQuery = (q: string) => {
@@ -460,8 +580,14 @@ export default function App() {
       syncSeoMetadata(routeState);
     } else if (userMode === 'evidence_hub') {
       const routeState: RouteState = { portal: 'evidence_hub', lang };
-      updateRouteUrl(routeState, useReplace);
-      syncSeoMetadata(routeState);
+      const evidenceSearch = evidenceQueryActive
+        ? serializeEvidenceHubQuery({
+            module: evidenceHubModule,
+            id: evidenceHubTargetId
+          })
+        : '';
+      updateRouteUrl(routeState, useReplace || evidenceQueryActive, evidenceSearch);
+      syncSeoMetadata(routeState, undefined, undefined, evidenceSearch);
       addRecentlyViewed({
         id: 'evidence-hub-portal',
         title: lang === 'en' ? 'Evidence Hub' : 'Bilimsel Kanıt Merkezi',
@@ -474,8 +600,17 @@ export default function App() {
       });
     } else if (userMode === 'prescribing_assistant') {
       const routeState: RouteState = { portal: 'prescribing_assistant', lang };
-      updateRouteUrl(routeState, useReplace);
-      syncSeoMetadata(routeState);
+      const prescribingSearch = prescribingQueryActive
+        ? serializePrescribingQuery({
+            drug: prescribingMedicationId,
+            organ: prescribingOrgan,
+            filter: prescribingFilter,
+            compare: prescribingCompareIds,
+            compareMode: prescribingCompareMode
+          })
+        : '';
+      updateRouteUrl(routeState, useReplace || prescribingQueryActive, prescribingSearch);
+      syncSeoMetadata(routeState, undefined, undefined, prescribingSearch);
       addRecentlyViewed({
         id: 'prescribing-assistant-portal',
         title: lang === 'en' ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
@@ -637,7 +772,17 @@ export default function App() {
     patientTarget,
     sexualHealthTarget,
     selectedPsychArticleId,
-    experimentalTarget
+    experimentalTarget,
+    researchTargetId,
+    evidenceHubModule,
+    evidenceHubTargetId,
+    evidenceQueryActive,
+    prescribingMedicationId,
+    prescribingOrgan,
+    prescribingFilter,
+    prescribingCompareIds,
+    prescribingCompareMode,
+    prescribingQueryActive
   ]);
 
   const clinicalNavSections: NavSection[] = [
@@ -811,15 +956,15 @@ export default function App() {
 
               {userMode === 'evidence_hub' && (
                 <ErrorBoundary
-                  resetKey={`evidence-hub-${lang}-${evidenceHubModule || ''}-${evidenceHubTargetId || ''}`}
+                  resetKey={`evidence-hub-${lang}`}
                   lang={lang}
                   compact
                   onReturnHome={() => handleNavigatePortal('home')}
                 >
                   <Suspense
                     fallback={
-                      <div className="w-full bg-[#111318] text-[#F5F7FA] py-16 px-4">
-                        <div className="max-w-[1280px] mx-auto bg-[#242830] border border-[#343B45] rounded-2xl p-8 text-center space-y-2">
+                      <div className="w-full bg-[#0C0E12] text-[#F5F7FA] py-16 px-4">
+                        <div className="max-w-[1280px] mx-auto bg-[#171C23] border border-[#303640] rounded-2xl p-8 text-center space-y-2">
                           <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#AABDD1]">
                             ACADEMIX HUB · EVIDENCE INTELLIGENCE
                           </div>
@@ -835,6 +980,11 @@ export default function App() {
                     <EvidenceHubView
                       initialModule={evidenceHubModule}
                       initialTargetId={evidenceHubTargetId}
+                      onSyncState={(nextState) => {
+                        setEvidenceHubModule(nextState.module);
+                        setEvidenceHubTargetId(nextState.id);
+                        setEvidenceQueryActive(Boolean(nextState.module || nextState.id));
+                      }}
                       onNavigatePortal={handleNavigatePortal}
                       onOpenPrescribingMedication={handleOpenPrescribingAssistant}
                     />
@@ -843,41 +993,55 @@ export default function App() {
               )}
 
               {userMode === 'prescribing_assistant' && (
-                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-                  <ErrorBoundary
-                    resetKey={`prescribing-${lang}-${prescribingMedicationId || ''}`}
-                    lang={lang}
-                    compact
-                    onReturnHome={() => handleNavigatePortal('home')}
-                  >
-                    <Suspense
-                      fallback={
-                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
-                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
-                            {lang === 'en' ? 'CLINICAL WORKSPACE' : 'KLİNİK ÇALIŞMA ALANI'}
-                          </div>
-                          <p className="text-sm font-medium text-[#0F1C2E]">
-                            {lang === 'en'
-                              ? 'Loading Prescribing Assistant...'
-                              : 'Reçeteleme Asistanı yükleniyor...'}
-                          </p>
-                        </div>
-                      }
+                <div className="w-full bg-[#F4F5F7]">
+                  <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                    <ErrorBoundary
+                      resetKey={`prescribing-${lang}`}
+                      lang={lang}
+                      compact
+                      onReturnHome={() => handleNavigatePortal('home')}
                     >
-                      <PrescribingAssistantView
-                        initialMedicationId={prescribingMedicationId}
-                        onNavigatePortal={handleNavigatePortal}
-                        onOpenClinicalTool={handleOpenClinicalTool}
-                        onOpenEvidenceHub={handleOpenEvidenceHub}
-                      />
-                    </Suspense>
-                  </ErrorBoundary>
+                      <Suspense
+                        fallback={
+                          <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                            <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
+                              {lang === 'en' ? 'CLINICAL WORKSPACE' : 'KLİNİK ÇALIŞMA ALANI'}
+                            </div>
+                            <p className="text-sm font-medium text-[#0F1C2E]">
+                              {lang === 'en'
+                                ? 'Loading Prescribing Assistant...'
+                                : 'Reçeteleme Asistanı yükleniyor...'}
+                            </p>
+                          </div>
+                        }
+                      >
+                        <PrescribingAssistantView
+                          initialMedicationId={prescribingMedicationId}
+                          initialOrgan={prescribingOrgan}
+                          initialFilter={prescribingFilter}
+                          initialCompareIds={prescribingCompareIds}
+                          initialCompareMode={prescribingCompareMode}
+                          onSyncState={(nextState) => {
+                            setPrescribingMedicationId(nextState.drug);
+                            setPrescribingOrgan(nextState.organ);
+                            setPrescribingFilter(nextState.filter);
+                            setPrescribingCompareIds(nextState.compare);
+                            setPrescribingCompareMode(nextState.compareMode);
+                            setPrescribingQueryActive(true);
+                          }}
+                          onNavigatePortal={handleNavigatePortal}
+                          onOpenClinicalTool={handleOpenClinicalTool}
+                          onOpenEvidenceHub={handleOpenEvidenceHub}
+                        />
+                      </Suspense>
+                    </ErrorBoundary>
+                  </div>
                 </div>
               )}
 
               {userMode === 'experimental' && (
-                <div className="w-full bg-[#090D13] text-[#F4F4F5] border-b border-[#293341]">
-                  <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                <div className="w-full bg-[#0C0E12] text-[#F5F7FA] border-b border-[#303640]">
+                  <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
                     <ErrorBoundary
                       resetKey={`exp-${lang}-${experimentalTarget || ''}`}
                       lang={lang}
@@ -886,9 +1050,9 @@ export default function App() {
                     >
                       <Suspense
                         fallback={
-                          <div className="bg-[#101820] border border-[#293341] rounded-2xl p-8 text-center space-y-2">
-                            <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#9AB4CE]">
-                              {lang === 'en' ? 'ACADEMIC HUB · 3D LABORATORY' : 'AKADEMİK MERKEZ · 3D LABORATUVAR'}
+                          <div className="bg-[#171C23] border border-[#303640] rounded-2xl p-8 text-center space-y-2">
+                            <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#AABDD1]">
+                              {lang === 'en' ? 'ACADEMIX HUB · 3D LABORATORY' : 'ACADEMIX HUB · 3D LABORATUVAR'}
                             </div>
                             <p className="text-sm font-medium text-[#F4F4F5]">
                               {lang === 'en'

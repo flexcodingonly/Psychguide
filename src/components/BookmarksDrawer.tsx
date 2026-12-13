@@ -94,12 +94,15 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
     const resolved = resolveRouteFromPath(candidatePath);
 
     if (onNavigatePortal) {
-      if (!resolved.isNotFound) {
+      if (item.portal === 'prescribing_assistant' || item.portal === 'evidence_hub') {
+        onNavigatePortal(item.portal, undefined, item.targetId);
+      } else if (!resolved.isNotFound) {
         onNavigatePortal(resolved.portal, resolved.section, resolved.targetId);
       } else {
         onNavigatePortal(item.portal, safeSection, undefined);
       }
     } else if (safeSection) {
+      onNavigatePortal?.(item.portal, safeSection, item.targetId);
       onNavigate(safeSection, resolved.isNotFound ? undefined : item.targetId);
     }
     onClose();
