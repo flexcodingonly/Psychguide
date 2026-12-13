@@ -105,19 +105,29 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
-              onClick={() => onNavigatePortal('professional', 'tables')}
+              onClick={() => onNavigatePortal('prescribing_assistant')}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-sm font-medium rounded-xl transition-colors cursor-pointer"
             >
-              <span>{isEn ? 'Go to Clinical Tools' : 'Klinik Araçlara Git'}</span>
+              <Pill className="w-4 h-4" />
+              <span>{isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
               type="button"
-              onClick={() => onNavigatePortal('professional', 'references')}
+              onClick={() => onNavigatePortal('professional', 'tables')}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-sm font-medium rounded-xl transition-colors cursor-pointer"
             >
-              <span>{isEn ? 'Browse Guidelines' : 'Rehberleri İncele'}</span>
+              <span>{isEn ? 'Go to Clinical Tools' : 'Klinik Araçlara Git'}</span>
+              <ArrowRight className="w-4 h-4 text-[#1B2A41]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigatePortal('evidence_hub')}
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-sm font-medium rounded-xl transition-colors cursor-pointer"
+            >
+              <span>{isEn ? 'Evidence Hub' : 'Bilimsel Kanıt Merkezi'}</span>
               <ArrowRight className="w-4 h-4 text-[#1B2A41]" />
             </button>
           </div>

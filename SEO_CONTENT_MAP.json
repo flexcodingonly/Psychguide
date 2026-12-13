@@ -2,9 +2,9 @@
   "generatedAt": "2026-12-13",
   "primaryDomain": "https://trpsikiyatri.com",
   "summary": {
-    "indexableTotal": 1112,
-    "indexableTr": 556,
-    "indexableEn": 556,
+    "indexableTotal": 1116,
+    "indexableTr": 558,
+    "indexableEn": 558,
     "noIndexTotal": 792,
     "disorders": 120,
     "medications": 159,
@@ -82,6 +82,20 @@
       "enCount": 1,
       "sampleTr": "/arastirmalar",
       "sampleEn": "/en/research"
+    },
+    {
+      "cluster": "evidence_hub",
+      "trCount": 1,
+      "enCount": 1,
+      "sampleTr": "/kanit-merkezi",
+      "sampleEn": "/en/evidence-hub"
+    },
+    {
+      "cluster": "prescribing_assistant",
+      "trCount": 1,
+      "enCount": 1,
+      "sampleTr": "/receteleme-asistani",
+      "sampleEn": "/en/prescribing-assistant"
     },
     {
       "cluster": "patient_hub",
@@ -507,6 +521,32 @@
       "alternateEn": "https://trpsikiyatri.com/en/research",
       "priority": "0.9",
       "relatedLinksCount": 2
+    },
+    {
+      "path": "/kanit-merkezi",
+      "lang": "tr",
+      "cluster": "evidence_hub",
+      "audience": "clinician",
+      "intent": "academic_research",
+      "title": "Evidence Hub — Bilimsel Kanıt Merkezi | TRPsych Labs | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/kanit-merkezi",
+      "alternateTr": "https://trpsikiyatri.com/kanit-merkezi",
+      "alternateEn": "https://trpsikiyatri.com/en/evidence-hub",
+      "priority": "0.92",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/receteleme-asistani",
+      "lang": "tr",
+      "cluster": "prescribing_assistant",
+      "audience": "clinician",
+      "intent": "clinical_tool_usage",
+      "title": "Reçeteleme Asistanı — Organ Fonksiyonu & İlaç Güvenliği | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/receteleme-asistani",
+      "alternateTr": "https://trpsikiyatri.com/receteleme-asistani",
+      "alternateEn": "https://trpsikiyatri.com/en/prescribing-assistant",
+      "priority": "0.92",
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel",
@@ -7735,6 +7775,32 @@
       "alternateEn": "https://trpsikiyatri.com/en/research",
       "priority": "0.9",
       "relatedLinksCount": 2
+    },
+    {
+      "path": "/en/evidence-hub",
+      "lang": "en",
+      "cluster": "evidence_hub",
+      "audience": "clinician",
+      "intent": "academic_research",
+      "title": "Evidence Hub — Clinical Guidelines, Trials & Regulatory Intelligence | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/evidence-hub",
+      "alternateTr": "https://trpsikiyatri.com/kanit-merkezi",
+      "alternateEn": "https://trpsikiyatri.com/en/evidence-hub",
+      "priority": "0.92",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/prescribing-assistant",
+      "lang": "en",
+      "cluster": "prescribing_assistant",
+      "audience": "clinician",
+      "intent": "clinical_tool_usage",
+      "title": "Prescribing Assistant — Organ Function & Medication Safety | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/prescribing-assistant",
+      "alternateTr": "https://trpsikiyatri.com/receteleme-asistani",
+      "alternateEn": "https://trpsikiyatri.com/en/prescribing-assistant",
+      "priority": "0.92",
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone",

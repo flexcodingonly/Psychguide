@@ -253,6 +253,8 @@ export function generateContentIndexabilityReport() {
     { id: 'portal-sexual-health', trPath: '/cinsellik-ve-psikoloji', enPath: '/en/sexuality-and-psychology', kwTrId: 'portal-sexual-health-tr', kwEnId: 'portal-sexual-health-en' },
     { id: 'portal-psychodynamic', trPath: '/psikodinamik', enPath: '/en/psychodynamic' },
     { id: 'portal-research', trPath: '/arastirmalar', enPath: '/en/research' },
+    { id: 'portal-evidence-hub', trPath: '/kanit-merkezi', enPath: '/en/evidence-hub', kwTrId: 'hub-evidence-tr', kwEnId: 'hub-evidence-en' },
+    { id: 'portal-prescribing-assistant', trPath: '/receteleme-asistani', enPath: '/en/prescribing-assistant', kwTrId: 'hub-prescribing-tr', kwEnId: 'hub-prescribing-en' },
     { id: 'portal-resources', trPath: '/kaynaklar', enPath: '/en/resources' },
     { id: 'portal-experimental', trPath: '/deneysel', enPath: '/en/experimental', kwEnId: 'hub-experimental-en' },
     { id: 'authority-about', trPath: '/hakkinda', enPath: '/en/about', kwTrId: 'authority-about-tr', kwEnId: 'authority-about-en' },

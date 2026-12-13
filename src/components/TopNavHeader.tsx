@@ -183,6 +183,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <Stethoscope className="w-4 h-4 text-[#1B2A41]" />
         },
         {
+          portal: 'prescribing_assistant',
+          label: 'Prescribing Assistant',
+          desc: 'Renal, hepatic, cardiac organ function safety & 2–3 drug comparison',
+          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           section: 'tables',
           label: '1. Clinical Calculators & Matrices',
           desc: 'QTc, CrCl, Lithium dosing, CYP450 interaction radar & equivalence',
@@ -257,6 +263,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <Stethoscope className="w-4 h-4 text-[#1B2A41]" />
         },
         {
+          portal: 'prescribing_assistant',
+          label: 'Reçeteleme Asistanı',
+          desc: 'Böbrek, karaciğer, kalp organ güvenliği ve 2–3 ilaç karşılaştırma',
+          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           section: 'tables',
           label: '1. Klinik Araçlar & Hesaplayıcılar',
           desc: 'QTc, CrCl, Lityum, CYP450, Etkileşim Radarı ve CPZ Geçişi',
@@ -325,10 +337,13 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
       ];
 
   const isPatientActive = userMode === 'patient' || userMode === 'psychodynamic';
-  const isClinicalActive = userMode === 'professional' && activeSection !== 'references';
+  const isClinicalActive =
+    (userMode === 'professional' && activeSection !== 'references') ||
+    userMode === 'prescribing_assistant';
   const isAcademicHubActive =
     userMode === 'experimental' ||
     userMode === 'research' ||
+    userMode === 'evidence_hub' ||
     (userMode === 'professional' && activeSection === 'references');
 
   const academicHubLinks: {
@@ -341,23 +356,29 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   }[] = isEn
     ? [
         {
+          portal: 'evidence_hub',
+          label: 'Evidence Hub · Scientific Intelligence',
+          desc: 'Treatment guidelines, guideline compare, research, regulatory & summaries',
+          icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           portal: 'experimental',
           label: 'Experimental Lab · 3D Simulations',
           desc: 'All 10 interactive 3D molecular, neural & psychological models',
           icon: <Boxes className="w-4 h-4 text-[#1B2A41]" />
         },
         {
+          portal: 'patient',
+          targetId: 'symptoms',
+          label: 'Visual Atlas & Psychiatry A–Z',
+          desc: 'Structured symptom concepts, psychopathology & clinical atlas',
+          icon: <Activity className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           portal: 'research',
           label: 'Research Hub & Innovations',
           desc: 'Landmark trials, regulatory status & translational studies',
           icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
-        },
-        {
-          portal: 'research',
-          targetId: 'methodology',
-          label: 'Research Methodology & Biostatistics',
-          desc: 'Study design, NNT, risk metrics, bias & GRADE appraisal',
-          icon: <Activity className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           portal: 'professional',
@@ -369,23 +390,29 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
       ]
     : [
         {
+          portal: 'evidence_hub',
+          label: 'Evidence Hub · Bilimsel Kanıt Merkezi',
+          desc: 'Tedavi kılavuzları, kılavuz karşılaştırma, araştırma & düzenleyici güncellemeler',
+          icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           portal: 'experimental',
           label: 'Deneysel Lab · 3D Simülasyonlar',
           desc: 'Moleküler, nöral ve psikolojik 10 etkileşimli 3D laboratuvar',
           icon: <Boxes className="w-4 h-4 text-[#1B2A41]" />
         },
         {
+          portal: 'patient',
+          targetId: 'belirtiler',
+          label: 'Görsel Atlas & Psikiyatri A–Z',
+          desc: 'Yapılandırılmış belirti kavramları ve psikopatoloji dizini',
+          icon: <Activity className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           portal: 'research',
           label: 'Araştırma Merkezi & Yenilikler',
           desc: 'Güncel RKÇ’ler, ruhsat durumları ve dönüm noktası çalışmalar',
           icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />
-        },
-        {
-          portal: 'research',
-          targetId: 'methodology',
-          label: 'Araştırma Metodolojisi & Biyoistatistik',
-          desc: 'Çalışma tasarımları, NNT, yanlılık tuzakları ve GRADE ilkeleri',
-          icon: <Activity className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           portal: 'professional',
@@ -400,7 +427,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   const exploreHref = getRoutePath('explore', undefined, undefined, lang);
   const sexualHealthHref = getRoutePath('sexual_health', undefined, undefined, lang);
   const resourcesHref = getRoutePath('resources', undefined, undefined, lang);
-  const expHref = getRoutePath('experimental', undefined, undefined, lang);
+  const evidenceHubHref = getRoutePath('evidence_hub', undefined, undefined, lang);
   const aboutHref = getRoutePath('about', undefined, undefined, lang);
   const contactHref = getRoutePath('contact', undefined, undefined, lang);
 
@@ -594,19 +621,17 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                   {clinicalLinks.map((item) => {
                     const isItemActive =
                       isClinicalActive &&
-                      ((item.isHub && !activeSection) || (!item.isHub && activeSection === item.section));
+                      ((item.portal === 'prescribing_assistant' && userMode === 'prescribing_assistant') ||
+                        (item.isHub && userMode === 'professional' && !activeSection) ||
+                        (!item.isHub && !item.portal && userMode === 'professional' && activeSection === item.section));
                     return (
                       <button
                         key={item.label}
                         type="button"
                         onClick={() => {
                           setOpenDropdown(null);
-                          if (item.portal === 'experimental') {
-                            onNavigatePortal('experimental');
-                          } else if (item.portal === 'research') {
-                            onNavigatePortal('research');
-                          } else if (item.portal === 'child_psychiatry') {
-                            onNavigatePortal('child_psychiatry');
+                          if (item.portal) {
+                            onNavigatePortal(item.portal);
                           } else if (item.isHub) {
                             onNavigatePortal('professional', undefined);
                           } else if (item.section) {
@@ -762,15 +787,15 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                     {isEn ? 'TRPsych Labs · Academic Hub' : 'TRPsych Labs · Akademik Merkez'}
                   </span>
                   <a
-                    href={expHref}
+                    href={evidenceHubHref}
                     onClick={(e) => {
                       e.preventDefault();
                       setOpenDropdown(null);
-                      onNavigatePortal('experimental');
+                      onNavigatePortal('evidence_hub');
                     }}
                     className="text-xs font-semibold text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
                   >
-                    {isEn ? 'Open Hub →' : 'Merkezi Aç →'}
+                    {isEn ? 'Evidence Hub →' : 'Kanıt Merkezi →'}
                   </a>
                 </div>
                 <div className="space-y-0.5">
@@ -1118,12 +1143,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                   type="button"
                   onClick={() => {
                     setIsMobileMenuOpen(false);
-                    if (item.portal === 'experimental') {
-                      onNavigatePortal('experimental');
-                    } else if (item.portal === 'research') {
-                      onNavigatePortal('research');
-                    } else if (item.portal === 'child_psychiatry') {
-                      onNavigatePortal('child_psychiatry');
+                    if (item.portal) {
+                      onNavigatePortal(item.portal);
                     } else if (item.isHub) {
                       onNavigatePortal('professional', undefined);
                     } else if (item.section) {

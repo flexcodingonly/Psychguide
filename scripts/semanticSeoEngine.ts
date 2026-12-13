@@ -2976,6 +2976,82 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         relatedEntities: ['TRPsych Labs']
       },
       stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-evidence-tr',
+        category: 'TREATMENT_GUIDELINE',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'academic_research',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/kanit-merkezi`,
+        primaryKeyword: 'psikiyatri bilimsel kanıt merkezi ve kılavuz karşılaştırma',
+        secondaryKeywords: [
+          'psikiyatri tedavi kılavuzları APA CANMAT NICE TPD',
+          'psikotrop ilaç FDA EMA MHRA TİTCK düzenleyici güncellemeleri',
+          'psikiyatri araştırma kütüphanesi ve kanıt özetleri'
+        ],
+        relatedEntities: ['Evidence Hub', 'CANMAT', 'NICE', 'APA', 'TPD']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-evidence-en',
+        category: 'TREATMENT_GUIDELINE',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'academic_research',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/evidence-hub`,
+        primaryKeyword: 'psychiatry evidence hub and clinical guideline comparison',
+        secondaryKeywords: [
+          'psychiatry treatment guidelines APA CANMAT NICE WFSBP comparison',
+          'psychotropic regulatory updates FDA EMA MHRA TITCK',
+          'psychiatric research library and structured evidence summaries'
+        ],
+        relatedEntities: ['Evidence Hub', 'CANMAT', 'NICE', 'APA', 'WFSBP']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-prescribing-tr',
+        category: 'DRUG_INTERACTION_COMPARISON',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'clinical_tool_usage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/receteleme-asistani`,
+        primaryKeyword: 'psikiyatri reçeteleme asistanı organ fonksiyonu ve ilaç karşılaştırma',
+        secondaryKeywords: [
+          'psikotrop böbrek yetmezliği CrCl doz ayarı',
+          'karaciğer yetmezliği Child-Pugh CYP450 psikiyatri ilaçları',
+          'kardiyak QTc uzaması psikotrop ilaç karşılaştırma'
+        ],
+        relatedEntities: ['Prescribing Assistant', 'QTc', 'CrCl', 'CYP450']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-prescribing-en',
+        category: 'DRUG_INTERACTION_COMPARISON',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'clinical_tool_usage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/prescribing-assistant`,
+        primaryKeyword: 'psychiatry prescribing assistant organ function and drug comparison',
+        secondaryKeywords: [
+          'psychotropic renal dosing CrCl accumulation dialysis',
+          'hepatic impairment Child-Pugh CYP450 psychotropic safety',
+          'cardiac QTc prolongation psychotropic side-by-side comparison'
+        ],
+        relatedEntities: ['Prescribing Assistant', 'QTc', 'CrCl', 'CYP450']
+      },
+      stats
     )
   );
 

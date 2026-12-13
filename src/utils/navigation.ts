@@ -51,7 +51,11 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'journey',
   'our-journey',
   'cinsellik-ve-psikoloji',
-  'sexuality-and-psychology'
+  'sexuality-and-psychology',
+  'kanit-merkezi',
+  'evidence-hub',
+  'receteleme-asistani',
+  'prescribing-assistant'
 ];
 
 export function isLegacyHashRoute(hash: string): boolean {

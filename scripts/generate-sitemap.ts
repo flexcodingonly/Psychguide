@@ -727,6 +727,148 @@ const routeSpecs: RoutePairSpec[] = [
       citations: RESEARCH_STUDIES_DATA.map((st) => st.citation)
     }
   },
+  {
+    routeBase: { portal: 'evidence_hub' },
+    cluster: 'evidence_hub',
+    audience: 'clinician',
+    intent: 'academic_research',
+    priority: '0.92',
+    changefreq: 'weekly',
+    h1Tr: 'Evidence Hub — Bilimsel Kanıt Merkezi | TRPsych Labs',
+    h1En: 'Evidence Hub — Clinical Guidelines, Trials & Regulatory Intelligence',
+    leadTr: `Tedavi kılavuzları (${CLINICAL_GUIDELINES_DATA.length} algoritma), APA/CANMAT/NICE/WFSBP/TPD kılavuz karşılaştırmaları, ${RESEARCH_STUDIES_DATA.length} araştırma kaydı, FDA/EMA/MHRA/TİTCK düzenleyici güncellemeleri, kanıt özetleri ve akademik kaynak kütüphanesi tek merkezde.`,
+    leadEn: `Unified academic intelligence workspace bringing together ${CLINICAL_GUIDELINES_DATA.length} treatment guideline algorithms, APA/CANMAT/NICE/WFSBP guideline comparison, ${RESEARCH_STUDIES_DATA.length} clinical research records, FDA/EMA/MHRA/TITCK regulatory updates, structured evidence summaries, and academic references.`,
+    bulletsTr: [
+      '01 Tedavi Kılavuzları · 02 Kılavuz Karşılaştırmaları · 03 Araştırma Kütüphanesi',
+      '04 Düzenleyici Güncellemeler (FDA/EMA/MHRA/TİTCK) · 05 Bilimsel Kanıt Özetleri · 06 Kaynak Kütüphanesi'
+    ],
+    bulletsEn: [
+      '01 Treatment Guidelines · 02 Guideline Compare · 03 Research Library',
+      '04 Regulatory Updates (FDA/EMA/MHRA/TITCK) · 05 Evidence Summaries · 06 Reference Library'
+    ],
+    relatedTr: [
+      { label: 'Reçeteleme Asistanı', href: '/receteleme-asistani' },
+      { label: 'Araştırmalar & Bilimsel Yenilikler', href: '/arastirmalar' },
+      { label: 'Deneysel 3D Laboratuvar', href: '/deneysel' }
+    ],
+    relatedEn: [
+      { label: 'Prescribing Assistant', href: '/en/prescribing-assistant' },
+      { label: 'Research & Scientific Innovation Hub', href: '/en/research' },
+      { label: 'Experimental 3D Lab', href: '/en/experimental' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Kapsam', value: '6 Modül · Kılavuz, RKÇ, Düzenleyici & Kaynakça' },
+        { label: 'Algoritmalar', value: `${CLINICAL_GUIDELINES_DATA.length} Tedavi Kılavuzu` },
+        { label: 'Çalışmalar', value: `${RESEARCH_STUDIES_DATA.length} Hakemli Araştırma` }
+      ],
+      editorialNote:
+        'Evidence Hub yalnızca mevcut doğrulanmış kılavuzları, araştırma bulgularını ve gerçek karar tarihli FDA/EMA/MHRA/TİTCK duyurularını düzenler; canlı izleme iddiası taşımaz ve doğrulanmamış öneri üretmez.',
+      sections: [
+        {
+          heading: 'Altı İşlevsel Kanıt Modülü',
+          definitionList: [
+            { term: '01 · Tedavi Kılavuzları', description: 'Mevcut psikofarmakoloji, psikoterapi, tedavi direnci ve izlem algoritmaları.' },
+            { term: '02 · Kılavuz Karşılaştırmaları', description: 'APA, CANMAT, NICE, WFSBP ve TPD uzlaşı ile farklılıklarının analizi.' },
+            { term: '03 · Araştırma Kütüphanesi', description: 'Dönüm noktası klinik araştırmalar, sınırlılıklar ve klinik çıkarımlar.' },
+            { term: '04 · Düzenleyici Güncellemeler', description: 'Doğrulanmış FDA, EMA, MHRA ve TİTCK karar tarihleri ve klinik etkileri.' },
+            { term: '05 · Bilimsel Kanıt Özetleri', description: 'Klinik soru, bulgu, kanıt türü, sınırlılıklar ve kaynakça kartları.' },
+            { term: '06 · Kaynak Kütüphanesi', description: 'Temel ders kitapları, kılavuzlar ve düzenleyici birincil kaynaklar.' }
+          ]
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Architecture', value: '6 Modules · Guidelines, Trials, Regulatory & References' },
+        { label: 'Algorithms', value: `${CLINICAL_GUIDELINES_DATA.length} Treatment Guidelines` },
+        { label: 'Trials', value: `${RESEARCH_STUDIES_DATA.length} Curated Clinical Studies` }
+      ],
+      editorialNote:
+        'Evidence Hub organizes verified international guidelines, peer-reviewed studies, and dated FDA/EMA/MHRA/TITCK regulatory updates without claiming live monitoring or fabricating evidence grades.',
+      sections: [
+        {
+          heading: 'Six Functional Evidence Modules',
+          definitionList: [
+            { term: '01 · Treatment Guidelines', description: 'Pharmacotherapy, psychotherapy, treatment resistance, and clinical monitoring pathways.' },
+            { term: '02 · Guideline Compare', description: 'Consensus, conflicts, publication year, and regional scope across APA, CANMAT, NICE, WFSBP, and TPD.' },
+            { term: '03 · Research Library', description: 'Landmark clinical trials, emerging therapeutics, limitations, and clinical implications.' },
+            { term: '04 · Regulatory Updates', description: 'Verified FDA, EMA, MHRA, and TITCK regulatory actions with actual decision dates.' },
+            { term: '05 · Evidence Summaries', description: 'Structured clinical question, available findings, evidence type, limitations, and citations.' },
+            { term: '06 · Reference Library', description: 'Core psychiatry textbooks, official guidelines, and primary regulatory sources.' }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    routeBase: { portal: 'prescribing_assistant' },
+    cluster: 'prescribing_assistant',
+    audience: 'clinician',
+    intent: 'clinical_tool_usage',
+    priority: '0.92',
+    changefreq: 'weekly',
+    h1Tr: 'Reçeteleme Asistanı — Organ Fonksiyonu & İlaç Güvenliği',
+    h1En: 'Prescribing Assistant — Organ Function & Medication Safety',
+    leadTr: `Tüm ${MEDICATIONS_DATA.length} psikotrop ilaç monografında arama yapın; doğrulanmış böbrek (CrCl), karaciğer (Child-Pugh / CYP450) ve kardiyak (QTc) güvenlik verilerini inceleyin, en fazla 3 ilacı yan yana karşılaştırın.`,
+    leadEn: `Search across all ${MEDICATIONS_DATA.length} psychotropic monographs, review verified Renal (CrCl), Hepatic (CYP450 / Child-Pugh), and Cardiac (QTc) prescribing profiles, and compare 2 to 3 medications side by side.`,
+    bulletsTr: [
+      'Üç eşit organ sekmesi: Böbrek (Renal) · Karaciğer (Hepatic) · Kalp (Cardiac)',
+      'Entegre Cockcroft-Gault CrCl ve QTc hesaplayıcıları + Klinik Güvenlik Filtreleri + 2–3 ilaç karşılaştırma'
+    ],
+    bulletsEn: [
+      'Three primary organ tabs: Renal · Hepatic · Cardiac',
+      'Embedded Cockcroft-Gault CrCl and QTc calculators, Clinical Safety Filters, and 2–3 drug side-by-side comparison'
+    ],
+    relatedTr: [
+      { label: 'Evidence Hub — Bilimsel Kanıt Merkezi', href: '/kanit-merkezi' },
+      { label: `Psikofarmakoloji Monografları (${MEDICATIONS_DATA.length})`, href: '/klinik/tedaviler' },
+      { label: 'Klinik Hesaplayıcılar (QTc / CrCl / CYP450)', href: '/klinik/tablolar' }
+    ],
+    relatedEn: [
+      { label: 'Evidence Hub', href: '/en/evidence-hub' },
+      { label: `Psychotropic Monographs (${MEDICATIONS_DATA.length})`, href: '/en/clinical/medications' },
+      { label: 'Clinical Calculators (QTc / CrCl / CYP450)', href: '/en/clinical/calculators' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Aranabilir Monograf', value: `${MEDICATIONS_DATA.length} Psikotrop İlaç` },
+        { label: 'Organ Sekmeleri', value: 'Böbrek · Karaciğer · Kalp' },
+        { label: 'Karşılaştırma', value: '2–3 İlaç Yan Yana Tablo' }
+      ],
+      editorialNote:
+        'Doğrulanmamış organ fonksiyonu verileri normal doz veya risk yokluğu olarak yorumlanmaz; CrCl ve eGFR otomatik olarak birbirinin yerine kullanılmaz.',
+      sections: [
+        {
+          heading: 'Klinik Çalışma Alanı Modülleri',
+          definitionList: [
+            { term: 'Böbrek (Renal)', description: 'Renal eliminasyon, CrCl/eGFR gereksinimleri, aktif metabolit birikimi, diyaliz, nefrotoksisite ve TDM.' },
+            { term: 'Karaciğer (Hepatic)', description: 'Hepatik metabolizma, CYP450 yolakları, Child-Pugh kısıtlamaları, hepatotoksisite ve LFT izlemi.' },
+            { term: 'Kalp (Cardiac)', description: 'QTc uzaması, Torsades de Pointes, PR/QRS iletimi, ortostaz, miyokardit/kardiyomiyopati uyarıları ve EKG izlemi.' }
+          ]
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Searchable Monographs', value: `${MEDICATIONS_DATA.length} Psychotropic Agents` },
+        { label: 'Organ Tabs', value: 'Renal · Hepatic · Cardiac' },
+        { label: 'Drug Compare', value: '2–3 Medications Side by Side' }
+      ],
+      editorialNote:
+        'Unverified organ-specific prescribing data is explicitly flagged and never interpreted as normal dosing or absence of risk; CrCl and eGFR are never automatically interchanged.',
+      sections: [
+        {
+          heading: 'Organ Function & Safety Modules',
+          definitionList: [
+            { term: 'Renal', description: 'Renal elimination, CrCl/eGFR thresholds, active metabolite accumulation, dialysis, nephrotoxicity, and TDM.' },
+            { term: 'Hepatic', description: 'Hepatic metabolism, CYP450 pathways, Child-Pugh considerations, hepatotoxicity, and LFT monitoring.' },
+            { term: 'Cardiac', description: 'QTc prolongation, Torsades de Pointes risk, PR/QRS conduction, orthostasis, myocarditis warnings, and ECG monitoring.' }
+          ]
+        }
+      ]
+    }
+  },
 
   // 2. Patient / Everyone Portal Hubs
   {

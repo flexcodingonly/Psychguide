@@ -63,6 +63,13 @@ const ExperimentalLabView = React.lazy(() =>
 const ResearchHubView = React.lazy(() =>
   import('./components/ResearchHubView').then((m) => ({ default: m.ResearchHubView }))
 );
+const EvidenceHubView = React.lazy(() =>
+  import('./components/EvidenceHubView').then((m) => ({ default: m.EvidenceHubView }))
+);
+const PrescribingAssistantView = React.lazy(() =>
+  import('./components/PrescribingAssistantView').then((m) => ({ default: m.PrescribingAssistantView }))
+);
+import type { EvidenceHubModuleId } from './components/EvidenceHubView';
 import {
   parseRouteFromUrl,
   resolveRouteFromPath,
@@ -159,6 +166,9 @@ export default function App() {
 
   // Optional direct tool focus (e.g., jumping straight to QTc, CrCl, or CYP Interactions)
   const [requestedClinicalTool, setRequestedClinicalTool] = useState<string | undefined>(undefined);
+  const [evidenceHubModule, setEvidenceHubModule] = useState<EvidenceHubModuleId | undefined>(undefined);
+  const [evidenceHubTargetId, setEvidenceHubTargetId] = useState<string | undefined>(undefined);
+  const [prescribingMedicationId, setPrescribingMedicationId] = useState<string | undefined>(undefined);
 
   // Modals state
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -229,6 +239,12 @@ export default function App() {
         );
         setExperimentalTarget(route.portal === 'experimental' ? route.targetId : undefined);
         setResearchTargetId(route.portal === 'research' ? route.targetId : undefined);
+        if (route.portal !== 'evidence_hub') {
+          setEvidenceHubTargetId(undefined);
+        }
+        if (route.portal !== 'prescribing_assistant') {
+          setPrescribingMedicationId(undefined);
+        }
         syncSeoMetadata(route);
       } else {
         setIsNotFound(false);
@@ -245,6 +261,9 @@ export default function App() {
         setSelectedPsychArticleId(undefined);
         setExperimentalTarget(undefined);
         setResearchTargetId(undefined);
+        setEvidenceHubModule(undefined);
+        setEvidenceHubTargetId(undefined);
+        setPrescribingMedicationId(undefined);
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -341,6 +360,9 @@ export default function App() {
     if (portal === 'research') {
       setResearchTargetId(targetId);
     }
+    if (portal === 'prescribing_assistant' && targetId) {
+      setPrescribingMedicationId(targetId);
+    }
     try {
       localStorage.setItem('psychds_user_mode', portal);
     } catch {
@@ -352,6 +374,19 @@ export default function App() {
   const handleOpenClinicalTool = (toolId: string) => {
     setRequestedClinicalTool(`${toolId}:${Date.now()}`);
     handleNavigatePortal('professional', 'tables');
+  };
+
+  const handleOpenEvidenceHub = (module?: EvidenceHubModuleId, targetId?: string) => {
+    setEvidenceHubModule(module || 'guidelines');
+    setEvidenceHubTargetId(targetId);
+    handleNavigatePortal('evidence_hub');
+  };
+
+  const handleOpenPrescribingAssistant = (medId?: string) => {
+    if (medId) {
+      setPrescribingMedicationId(medId);
+    }
+    handleNavigatePortal('prescribing_assistant');
   };
 
   const handleSearchWithQuery = (q: string) => {
@@ -423,6 +458,34 @@ export default function App() {
       const routeState: RouteState = { portal: 'research', lang };
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
+    } else if (userMode === 'evidence_hub') {
+      const routeState: RouteState = { portal: 'evidence_hub', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: 'evidence-hub-portal',
+        title: lang === 'en' ? 'Evidence Hub' : 'Bilimsel Kanıt Merkezi',
+        subtitle:
+          lang === 'en'
+            ? 'Guidelines, Compare, Trials, Regulatory & Summaries'
+            : 'Kılavuzlar, Karşılaştırma, Araştırma & Düzenleyici Güncellemeler',
+        category: 'portal',
+        portal: 'evidence_hub'
+      });
+    } else if (userMode === 'prescribing_assistant') {
+      const routeState: RouteState = { portal: 'prescribing_assistant', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: 'prescribing-assistant-portal',
+        title: lang === 'en' ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
+        subtitle:
+          lang === 'en'
+            ? 'Renal, Hepatic, Cardiac & Side-by-Side Comparison'
+            : 'Böbrek, Karaciğer, Kalp & İlaç Karşılaştırma',
+        category: 'clinical',
+        portal: 'prescribing_assistant'
+      });
     } else if (userMode === 'experimental') {
       const routeState: RouteState = { portal: 'experimental', targetId: experimentalTarget, lang };
       updateRouteUrl(routeState, useReplace);
@@ -612,7 +675,9 @@ export default function App() {
           className={`flex-1 relative z-10 w-full ${
             !isNotFound && userMode === 'journey'
               ? 'pb-0 bg-[#050507]'
-              : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
+              : !isNotFound && userMode === 'evidence_hub'
+                ? 'pb-0 bg-[#111318]'
+                : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
           }`}
         >
           {isNotFound ? (
@@ -738,6 +803,72 @@ export default function App() {
                       <ResearchHubView
                         initialTargetId={researchTargetId}
                         onNavigatePortal={handleNavigatePortal}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
+              )}
+
+              {userMode === 'evidence_hub' && (
+                <ErrorBoundary
+                  resetKey={`evidence-hub-${lang}-${evidenceHubModule || ''}-${evidenceHubTargetId || ''}`}
+                  lang={lang}
+                  compact
+                  onReturnHome={() => handleNavigatePortal('home')}
+                >
+                  <Suspense
+                    fallback={
+                      <div className="w-full bg-[#111318] text-[#F5F7FA] py-16 px-4">
+                        <div className="max-w-[1280px] mx-auto bg-[#242830] border border-[#343B45] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#AABDD1]">
+                            ACADEMIX HUB · EVIDENCE INTELLIGENCE
+                          </div>
+                          <p className="text-sm font-medium text-[#F5F7FA]">
+                            {lang === 'en'
+                              ? 'Loading Evidence Hub...'
+                              : 'Bilimsel Kanıt Merkezi yükleniyor...'}
+                          </p>
+                        </div>
+                      </div>
+                    }
+                  >
+                    <EvidenceHubView
+                      initialModule={evidenceHubModule}
+                      initialTargetId={evidenceHubTargetId}
+                      onNavigatePortal={handleNavigatePortal}
+                      onOpenPrescribingMedication={handleOpenPrescribingAssistant}
+                    />
+                  </Suspense>
+                </ErrorBoundary>
+              )}
+
+              {userMode === 'prescribing_assistant' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                  <ErrorBoundary
+                    resetKey={`prescribing-${lang}-${prescribingMedicationId || ''}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
+                            {lang === 'en' ? 'CLINICAL WORKSPACE' : 'KLİNİK ÇALIŞMA ALANI'}
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en'
+                              ? 'Loading Prescribing Assistant...'
+                              : 'Reçeteleme Asistanı yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <PrescribingAssistantView
+                        initialMedicationId={prescribingMedicationId}
+                        onNavigatePortal={handleNavigatePortal}
+                        onOpenClinicalTool={handleOpenClinicalTool}
+                        onOpenEvidenceHub={handleOpenEvidenceHub}
                       />
                     </Suspense>
                   </ErrorBoundary>
@@ -1090,7 +1221,7 @@ export default function App() {
         {/* Institutional Pure Black TRPsych Labs Footer */}
         <footer
           className={`relative z-10 bg-black border-t border-white/15 text-[#AAB7C4] ${
-            !isNotFound && userMode === 'journey' ? 'mt-0' : 'mt-14'
+            !isNotFound && (userMode === 'journey' || userMode === 'evidence_hub') ? 'mt-0' : 'mt-14'
           }`}
         >
           <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-8">

@@ -221,6 +221,37 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         onActivate: () => onNavigatePortal('professional', undefined)
       },
 
+      // Row 1a — Dedicated Workspaces: Clinical Workspace & Academix Hub (6 + 6)
+      {
+        id: 'prescribing-assistant',
+        colSpan: 'md:col-span-3 lg:col-span-6',
+        kicker: isEn ? 'CLINICAL WORKSPACE · ORGAN SAFETY' : 'KLİNİK ÇALIŞMA ALANI · ORGAN GÜVENLİĞİ',
+        title: isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
+        description: isEn
+          ? 'Renal (CrCl), hepatic (CYP450/Child-Pugh), cardiac (QTc) safety profiles and 2–3 drug comparison.'
+          : 'Böbrek (CrCl), karaciğer (CYP450/Child-Pugh) ve kalp (QTc) ilaç güvenliği ile 2–3 ilaç karşılaştırma.',
+        metric: isEn ? 'Renal · Hepatic · Cardiac' : 'Böbrek · Karaciğer · Kalp',
+        subMetric: isEn ? 'Compare & Safety Filters' : 'Karşılaştırma & Filtreler',
+        href: getRoutePath('prescribing_assistant', undefined, undefined, lang),
+        icon: <Pill className="w-4 h-4 text-[#1B2A41]" />,
+        onActivate: () => onNavigatePortal('prescribing_assistant')
+      },
+      {
+        id: 'evidence-hub',
+        colSpan: 'md:col-span-3 lg:col-span-6',
+        kicker: 'ACADEMIX HUB · EVIDENCE INTELLIGENCE',
+        title: isEn ? 'Evidence Hub' : 'Evidence Hub — Bilimsel Kanıt Merkezi',
+        description: isEn
+          ? 'Treatment guidelines, guideline comparisons, research library, FDA/EMA/MHRA/TITCK updates and summaries.'
+          : 'Tedavi kılavuzları, kılavuz karşılaştırmaları, araştırma kütüphanesi, düzenleyici güncellemeler ve kanıt özetleri.',
+        metric: isEn ? '6 evidence modules' : '6 kanıt modülü',
+        subMetric: isEn ? 'Guidelines · Trials · Regulatory' : 'Kılavuz · RKÇ · Ruhsat',
+        href: getRoutePath('evidence_hub', undefined, undefined, lang),
+        icon: <Compass className="w-4 h-4 text-[#AABDD1]" />,
+        variant: 'lab',
+        onActivate: () => onNavigatePortal('evidence_hub')
+      },
+
       // Row 1b — Sexual Medicine Independent Portal & Special Areas Secondary Hierarchy (6 + 6)
       {
         id: 'sexuality-psychology',
@@ -676,7 +707,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         </div>
       </section>
 
-      {/* Symmetric 13-Card Apple-Style Bento Grid (2 + 3 + 3 + 3 + 2) */}
+      {/* Symmetric 15-Card Apple-Style Bento Grid (2 + 2 + 2 + 3 + 3 + 3 + 2) */}
       <section aria-label={isEn ? 'Platform modules' : 'Platform modülleri'}>
         <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 auto-rows-fr gap-3.5">
           {bentoCards.map((card) => {

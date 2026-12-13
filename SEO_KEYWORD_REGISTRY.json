@@ -19,14 +19,14 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 20,
     "conversationalQueryGroups": 18,
-    "entityKeywordEntries": 2658,
+    "entityKeywordEntries": 2662,
     "internalSearchSynonymKeys": 43,
-    "totalCandidatesGenerated": 50784,
-    "uniqueMappedQueries": 36833,
-    "duplicatesRemoved": 9867,
+    "totalCandidatesGenerated": 50808,
+    "uniqueMappedQueries": 36849,
+    "duplicatesRemoved": 9875,
     "coverageByLanguage": {
-      "tr": 18081,
-      "enUsAndCanonical": 18752,
+      "tr": 18089,
+      "enUsAndCanonical": 18760,
       "enGbVariants": 845
     },
     "coverageByCategory": [
@@ -62,15 +62,15 @@
       },
       {
         "category": "DRUG_INTERACTION_COMPARISON",
-        "entitiesTr": 62,
-        "entitiesEn": 62,
-        "uniqueQueries": 906
+        "entitiesTr": 63,
+        "entitiesEn": 63,
+        "uniqueQueries": 914
       },
       {
         "category": "TREATMENT_GUIDELINE",
-        "entitiesTr": 70,
-        "entitiesEn": 77,
-        "uniqueQueries": 749
+        "entitiesTr": 71,
+        "entitiesEn": 78,
+        "uniqueQueries": 757
       },
       {
         "category": "PSYCHOTHERAPY_APPROACH",
@@ -125,7 +125,7 @@
     "supplementalSearchIndexEntriesTr": 1053,
     "supplementalSearchIndexEntriesEn": 1053,
     "destinationAudit": {
-      "published_indexable": 1086,
+      "published_indexable": 1090,
       "shared_canonical": 780,
       "internal_search_alias": 43,
       "unreviewed_draft_noindex": 792,
@@ -134,7 +134,7 @@
   },
   "destinationAudit": {
     "counts": {
-      "published_indexable": 1086,
+      "published_indexable": 1090,
       "shared_canonical": 780,
       "internal_search_alias": 43,
       "unreviewed_draft_noindex": 792,
@@ -93015,6 +93015,114 @@
       "regionalVariants": [],
       "relatedEntities": [
         "TRPsych Labs"
+      ]
+    },
+    {
+      "id": "hub-evidence-tr",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kanit-merkezi",
+      "primaryKeyword": "psikiyatri bilimsel kanıt merkezi ve kılavuz karşılaştırma",
+      "secondaryKeywords": [
+        "psikiyatri tedavi kılavuzları APA CANMAT NICE TPD",
+        "psikotrop ilaç FDA EMA MHRA TİTCK düzenleyici güncellemeleri",
+        "psikiyatri araştırma kütüphanesi ve kanıt özetleri"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Evidence Hub",
+        "CANMAT",
+        "NICE",
+        "APA",
+        "TPD"
+      ]
+    },
+    {
+      "id": "hub-evidence-en",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/evidence-hub",
+      "primaryKeyword": "psychiatry evidence hub and clinical guideline comparison",
+      "secondaryKeywords": [
+        "psychiatry treatment guidelines APA CANMAT NICE WFSBP comparison",
+        "psychotropic regulatory updates FDA EMA MHRA TITCK",
+        "psychiatric research library and structured evidence summaries"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Evidence Hub",
+        "CANMAT",
+        "NICE",
+        "APA",
+        "WFSBP"
+      ]
+    },
+    {
+      "id": "hub-prescribing-tr",
+      "category": "DRUG_INTERACTION_COMPARISON",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/receteleme-asistani",
+      "primaryKeyword": "psikiyatri reçeteleme asistanı organ fonksiyonu ve ilaç karşılaştırma",
+      "secondaryKeywords": [
+        "psikotrop böbrek yetmezliği CrCl doz ayarı",
+        "karaciğer yetmezliği Child-Pugh CYP450 psikiyatri ilaçları",
+        "kardiyak QTc uzaması psikotrop ilaç karşılaştırma"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Prescribing Assistant",
+        "QTc",
+        "CrCl",
+        "CYP450"
+      ]
+    },
+    {
+      "id": "hub-prescribing-en",
+      "category": "DRUG_INTERACTION_COMPARISON",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/prescribing-assistant",
+      "primaryKeyword": "psychiatry prescribing assistant organ function and drug comparison",
+      "secondaryKeywords": [
+        "psychotropic renal dosing CrCl accumulation dialysis",
+        "hepatic impairment Child-Pugh CYP450 psychotropic safety",
+        "cardiac QTc prolongation psychotropic side-by-side comparison"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Prescribing Assistant",
+        "QTc",
+        "CrCl",
+        "CYP450"
       ]
     },
     {

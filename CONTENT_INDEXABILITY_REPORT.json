@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:21:43.557Z",
+  "generatedAt": "2026-12-13T15:41:31.013Z",
   "primaryCanonicalDomain": "https://trpsikiyatri.com",
   "secondaryActiveDomain": "https://psikiyatri.io",
   "indexabilityBoundary": {
@@ -21,12 +21,12 @@
     "reportedContentGaps": 305
   },
   "afterCounts": {
-    "sitemapUrlsTotal": 1112,
-    "indexableTrUrls": 556,
-    "indexableEnUrls": 556,
+    "sitemapUrlsTotal": 1116,
+    "indexableTrUrls": 558,
+    "indexableEnUrls": 558,
     "noIndexStandaloneRoutesTotal": 792,
-    "totalPrerenderedStaticPages": 1904,
-    "uniqueMappedQueries": 36833,
+    "totalPrerenderedStaticPages": 1908,
+    "uniqueMappedQueries": 36849,
     "disorders": 120,
     "medications": 159,
     "azCanonicalStandaloneIndexable": 176,
@@ -42,11 +42,11 @@
     "sexualHealthModulesIndexable": 8,
     "sexualHealthTopicsPendingReview": 64,
     "distPrerenderVerified": true,
-    "auditedEntityRecords": 2669
+    "auditedEntityRecords": 2673
   },
   "keywordAuditSummary": {
     "counts": {
-      "published_indexable": 1086,
+      "published_indexable": 1090,
       "shared_canonical": 780,
       "internal_search_alias": 43,
       "unreviewed_draft_noindex": 792,
@@ -96,13 +96,13 @@
   },
   "summaryByEntityType": {
     "PORTAL_OR_AUTHORITY_HUB": {
-      "total": 56,
-      "published_indexable": 56,
+      "total": 60,
+      "published_indexable": 60,
       "shared_canonical_hub_entity": 0,
       "editorial_draft_noindex": 0,
       "disabled_licensed_noindex": 0,
-      "sitemapIncluded": 56,
-      "httpBuildAvailable": 56
+      "sitemapIncluded": 60,
+      "httpBuildAvailable": 60
     },
     "CLINICAL_DISORDER": {
       "total": 240,
@@ -985,6 +985,62 @@
       "url": "https://trpsikiyatri.com/en/research",
       "destinationKind": "standalone",
       "keywordCount": 403,
+      "publicationStatus": "published_indexable",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": true,
+      "noIndex": false,
+      "exclusionReason": null
+    },
+    {
+      "contentId": "portal-evidence-hub-tr",
+      "entityType": "PORTAL_OR_AUTHORITY_HUB",
+      "language": "tr",
+      "url": "https://trpsikiyatri.com/kanit-merkezi",
+      "destinationKind": "standalone",
+      "keywordCount": 4,
+      "publicationStatus": "published_indexable",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": true,
+      "noIndex": false,
+      "exclusionReason": null
+    },
+    {
+      "contentId": "portal-evidence-hub-en",
+      "entityType": "PORTAL_OR_AUTHORITY_HUB",
+      "language": "en",
+      "url": "https://trpsikiyatri.com/en/evidence-hub",
+      "destinationKind": "standalone",
+      "keywordCount": 4,
+      "publicationStatus": "published_indexable",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": true,
+      "noIndex": false,
+      "exclusionReason": null
+    },
+    {
+      "contentId": "portal-prescribing-assistant-tr",
+      "entityType": "PORTAL_OR_AUTHORITY_HUB",
+      "language": "tr",
+      "url": "https://trpsikiyatri.com/receteleme-asistani",
+      "destinationKind": "standalone",
+      "keywordCount": 4,
+      "publicationStatus": "published_indexable",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": true,
+      "noIndex": false,
+      "exclusionReason": null
+    },
+    {
+      "contentId": "portal-prescribing-assistant-en",
+      "entityType": "PORTAL_OR_AUTHORITY_HUB",
+      "language": "en",
+      "url": "https://trpsikiyatri.com/en/prescribing-assistant",
+      "destinationKind": "standalone",
+      "keywordCount": 4,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,

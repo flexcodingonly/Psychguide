@@ -386,6 +386,14 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                   <button
                     type="button"
+                    onClick={() => onNavigatePortal('evidence_hub')}
+                    className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 bg-[#182331] hover:bg-[#1B2532] border border-[#343B45] hover:border-[#AABDD1] text-[#F4F4F5] text-xs font-semibold rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer"
+                  >
+                    <BookOpen className="w-4 h-4 text-[#AABDD1]" />
+                    <span>{isEn ? 'Open Evidence Hub' : 'Kanıt Merkezini Aç'}</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => handleSelectScene(activeScene)}
                     className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 bg-[#9AB4CE] hover:bg-[#AAB7C4] text-[#090D13] text-xs font-semibold rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer"
                   >
@@ -484,7 +492,7 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => onNavigatePortal('professional', 'references')}
+                  onClick={() => onNavigatePortal('evidence_hub')}
                   className="text-left p-4 rounded-xl bg-[#182331] hover:bg-[#1B2532] border border-[#293341] hover:border-[#8495AA] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9AB4CE] cursor-pointer flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -493,16 +501,16 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
                   </div>
                   <div className="space-y-1">
                     <h2 className="font-serif font-semibold text-base text-[#F4F4F5]">
-                      {isEn ? 'Scientific Library' : 'Bilimsel Kütüphane'}
+                      {isEn ? 'Evidence Hub & Library' : 'Kanıt Merkezi & Kütüphane'}
                     </h2>
                     <p className="text-xs text-[#AAB7C4] leading-relaxed">
                       {isEn
-                        ? 'APA, NICE, CANMAT, WHO, Maudsley, Stahl, and TPD reference matrix.'
-                        : 'APA, NICE, CANMAT, DSÖ, Maudsley, Stahl ve TPD kılavuz ve kaynakçası.'}
+                        ? 'Guidelines, comparisons, FDA/EMA/MHRA/TITCK updates, evidence summaries & references.'
+                        : 'Tedavi kılavuzları, kılavuz karşılaştırmaları, düzenleyici güncellemeler ve kaynakça.'}
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#9AB4CE]">
-                    <span>{isEn ? 'Open Scientific Library' : 'Kütüphaneyi Aç'}</span>
+                    <span>{isEn ? 'Open Evidence Hub' : 'Kanıt Merkezini Aç'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </button>

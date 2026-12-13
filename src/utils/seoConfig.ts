@@ -477,6 +477,20 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'evidence_hub') {
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('evidence_hub', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Evidence Hub' : 'Bilimsel Kanıt Merkezi', url: base });
+    return crumbs;
+  }
+
+  if (route.portal === 'prescribing_assistant') {
+    const clinUrl = `${PRODUCTION_DOMAIN}${getRoutePath('professional', undefined, undefined, route.lang)}`;
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('prescribing_assistant', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Clinical Portal' : 'Klinik Portal', url: clinUrl });
+    crumbs.push({ name: isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı', url: base });
+    return crumbs;
+  }
+
   if (route.portal === 'child_psychiatry') {
     crumbs.push({ name: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi', url: canonicalUrl });
     return crumbs;
@@ -543,7 +557,11 @@ function buildRouteJsonLd(
           : 'MedicalWebPage';
 
   const includeWebApp =
-    route.portal === 'home' || route.portal === 'professional' || route.portal === 'experimental';
+    route.portal === 'home' ||
+    route.portal === 'professional' ||
+    route.portal === 'prescribing_assistant' ||
+    route.portal === 'evidence_hub' ||
+    route.portal === 'experimental';
 
   const normalizedExtraNodes = extraNodes.map((node) => {
     const nodeType = String(node['@type'] || '');
@@ -594,7 +612,7 @@ function buildRouteJsonLd(
 
   if (pageType === 'MedicalWebPage') {
     webpageNode.medicalAudience =
-      route.portal === 'professional'
+      route.portal === 'professional' || route.portal === 'prescribing_assistant' || route.portal === 'evidence_hub'
         ? [{ '@type': 'MedicalAudience', audienceType: 'Clinician' }]
         : route.portal === 'patient'
           ? [{ '@type': 'MedicalAudience', audienceType: 'Patient' }]
@@ -666,6 +684,14 @@ export function getRoutePath(
 
   if (portal === 'research') {
     return isEn ? '/en/research' : '/arastirmalar';
+  }
+
+  if (portal === 'evidence_hub') {
+    return isEn ? '/en/evidence-hub' : '/kanit-merkezi';
+  }
+
+  if (portal === 'prescribing_assistant') {
+    return isEn ? '/en/prescribing-assistant' : '/receteleme-asistani';
   }
 
   if (portal === 'experimental') {
@@ -849,6 +875,16 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   if (first === 'arastirmalar' || first === 'arastirma' || first === 'research') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'research', lang };
+  }
+
+  if (first === 'kanit-merkezi' || first === 'evidence-hub') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'evidence_hub', lang };
+  }
+
+  if (first === 'receteleme-asistani' || first === 'prescribing-assistant') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'prescribing_assistant', lang };
   }
 
   if (first === 'deneysel' || first === 'experimental') {
@@ -1245,6 +1281,39 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'Anand A, et al. ELEKT-D Ketamine vs ECT. N Engl J Med 2023; DOI: 10.1056/NEJMoa2302399',
         'Hendershot CS, et al. Semaglutide in Alcohol Use Disorder. JAMA Psychiatry 2025; PMID: 39937469',
         'Bousman CA, et al. CPIC Guideline for CYP2D6/CYP2C19 & SSRIs. Clin Pharmacol Ther 2023; PMID: 37032427'
+      ]
+    );
+  }
+
+  if (route.portal === 'evidence_hub') {
+    return finalize(
+      'Evidence Hub — Bilimsel Kanıt Merkezi | TRPsych Labs | TRPsikiyatri',
+      'Tedavi kılavuzları, APA/CANMAT/NICE/TPD kılavuz karşılaştırmaları, araştırma kütüphanesi, FDA/EMA/MHRA/TİTCK düzenleyici güncellemeleri ve kanıt özetleri tek merkezde.',
+      'website',
+      'Bilimsel Kanıt Merkezi',
+      [],
+      undefined,
+      [
+        'CANMAT 2023/2024 Mood Disorder Guidelines',
+        'APA Clinical Practice Guidelines',
+        'NICE Mental Health Guidelines',
+        'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)'
+      ]
+    );
+  }
+
+  if (route.portal === 'prescribing_assistant') {
+    return finalize(
+      'Reçeteleme Asistanı — Organ Fonksiyonu & İlaç Güvenliği | TRPsikiyatri',
+      `Psikofarmakolojide böbrek (CrCl), karaciğer (Child-Pugh / CYP450) ve kardiyak (QTc) ilaç güvenliği, yan yana karşılaştırma ve ${MEDICATIONS_DATA.length} ilaç monografı erişimi.`,
+      'website',
+      'Reçeteleme Asistanı',
+      [],
+      undefined,
+      [
+        'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)',
+        'Stahl SM. Essential Psychopharmacology Prescriber’s Guide.',
+        'FDA / EMA / TITCK Official Prescribing Information'
       ]
     );
   }
@@ -2073,6 +2142,39 @@ function getEnglishSeoMetadata(
         'Anand A, et al. ELEKT-D Ketamine vs ECT. N Engl J Med 2023; DOI: 10.1056/NEJMoa2302399',
         'Hendershot CS, et al. Semaglutide in Alcohol Use Disorder. JAMA Psychiatry 2025; PMID: 39937469',
         'Bousman CA, et al. CPIC Guideline for CYP2D6/CYP2C19 & SSRIs. Clin Pharmacol Ther 2023; PMID: 37032427'
+      ]
+    );
+  }
+
+  if (route.portal === 'evidence_hub') {
+    return finalize(
+      'Evidence Hub — Clinical Guidelines, Trials & Regulatory Intelligence | TRPsikiyatri',
+      'Unified academic workspace integrating treatment guidelines, APA/CANMAT/NICE/WFSBP guideline comparison, research library, FDA/EMA/MHRA updates, and evidence summaries.',
+      'website',
+      'Evidence Hub',
+      [],
+      undefined,
+      [
+        'CANMAT 2023/2024 Mood Disorder Guidelines',
+        'APA Clinical Practice Guidelines',
+        'NICE Mental Health Guidelines',
+        'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)'
+      ]
+    );
+  }
+
+  if (route.portal === 'prescribing_assistant') {
+    return finalize(
+      'Prescribing Assistant — Organ Function & Medication Safety | TRPsikiyatri',
+      `Renal (CrCl), hepatic (CYP450 / Child-Pugh), and cardiac (QTc) psychotropic prescribing safety, side-by-side medication comparison, and ${MEDICATIONS_DATA.length} monographs.`,
+      'website',
+      'Prescribing Assistant',
+      [],
+      undefined,
+      [
+        'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)',
+        'Stahl SM. Essential Psychopharmacology Prescriber Guide.',
+        'FDA / EMA / MHRA / TITCK Official Prescribing Information'
       ]
     );
   }

@@ -59,7 +59,9 @@ test('valid TR and EN routes resolve cleanly and round-trip symmetrically', () =
     ['/iletisim', 'contact', undefined, undefined],
     ['/kullanim-kosullari', 'legal', undefined, undefined],
     ['/cocuk-ergen-psikiyatrisi', 'child_psychiatry', undefined, undefined],
-    ['/kesfet', 'explore', undefined, undefined]
+    ['/kesfet', 'explore', undefined, undefined],
+    ['/kanit-merkezi', 'evidence_hub', undefined, undefined],
+    ['/receteleme-asistani', 'prescribing_assistant', undefined, undefined]
   ];
 
   for (const [pathname, portal, section, targetId] of trCases) {
@@ -88,6 +90,10 @@ test('invalid entity IDs and extra segments return isNotFound: true', () => {
     '/en/unknown-page',
     '/kesfet/extra',
     '/en/explore/extra',
+    '/kanit-merkezi/extra',
+    '/en/evidence-hub/extra',
+    '/receteleme-asistani/extra',
+    '/en/prescribing-assistant/extra',
     '/hakkinda/extra',
     '/hikayemiz/extra',
     '/en/journey/extra',
@@ -707,4 +713,101 @@ test('PatientGuideView renders cleanly in TR and EN across all tabs and all 30 c
     }
   }
 });
+
+test('EvidenceHubView and PrescribingAssistantView render cleanly in TR/EN with verified guardrails and zero green safety pills', async () => {
+  const { EvidenceHubView } = await import('../src/components/EvidenceHubView');
+  const { PrescribingAssistantView } = await import('../src/components/PrescribingAssistantView');
+  const {
+    getOrganPrescribingProfile,
+    searchPrescribingMedications,
+    UNVERIFIED_ORGAN_NOTICE,
+    VERIFIED_REGULATORY_UPDATES,
+    EVIDENCE_SUMMARY_CARDS
+  } = await import('../src/data/prescribingEvidenceAdapter');
+  const { MEDICATIONS_DATA } = await import('../src/data/medicationsData');
+
+  assert.ok(VERIFIED_REGULATORY_UPDATES.length >= 6);
+  assert.ok(EVIDENCE_SUMMARY_CARDS.length >= 6);
+
+  // Search covers all 159 monographs including Turkish normalization
+  assert.equal(searchPrescribingMedications('', 'all').length, MEDICATIONS_DATA.length);
+  assert.ok(searchPrescribingMedications('lityum', 'all').some((m) => m.id === 'lithium'));
+  assert.ok(searchPrescribingMedications('klozapin', 'all').some((m) => m.id === 'clozapine'));
+
+  // Unverified medication organ profile never fabricates data
+  const unverifiedMed = MEDICATIONS_DATA.find((m) => !getOrganPrescribingProfile(m.id, 'renal').hasVerifiedData);
+  assert.ok(unverifiedMed, 'Expected at least one medication without verified renal data to test guardrail');
+
+  const noop = () => {};
+  const evidenceModules = [
+    'guidelines',
+    'guideline_compare',
+    'research_library',
+    'regulatory_updates',
+    'evidence_summaries',
+    'reference_library'
+  ] as const;
+
+  for (const lang of ['tr', 'en'] as const) {
+    for (const mod of evidenceModules) {
+      const evHtml = renderToStaticMarkup(
+        React.createElement(
+          LanguageProvider,
+          { lang, setLanguage: noop, children: null },
+          React.createElement(EvidenceHubView, {
+            initialModule: mod,
+            onNavigatePortal: noop,
+            onOpenPrescribingMedication: noop
+          })
+        )
+      );
+      assert.ok(evHtml.includes('Evidence Hub'), `Expected Evidence Hub header in ${lang}/${mod}`);
+      assert.equal(/emerald|bg-green-|text-green-|#10b981|#16a34a/i.test(evHtml), false);
+    }
+
+    const prescVerifiedHtml = renderToStaticMarkup(
+      React.createElement(
+        LanguageProvider,
+        { lang, setLanguage: noop, children: null },
+        React.createElement(PrescribingAssistantView, {
+          initialMedicationId: 'lithium',
+          onNavigatePortal: noop,
+          onOpenClinicalTool: noop,
+          onOpenEvidenceHub: noop
+        })
+      )
+    );
+    assert.ok(prescVerifiedHtml.includes('Renal'));
+    assert.ok(prescVerifiedHtml.includes('Hepatic'));
+    assert.ok(prescVerifiedHtml.includes('Cardiac'));
+    assert.equal(/emerald|bg-green-|text-green-|#10b981|#16a34a/i.test(prescVerifiedHtml), false);
+
+    if (unverifiedMed) {
+      const prescUnverifiedHtml = renderToStaticMarkup(
+        React.createElement(
+          LanguageProvider,
+          { lang, setLanguage: noop, children: null },
+          React.createElement(PrescribingAssistantView, {
+            initialMedicationId: unverifiedMed.id,
+            onNavigatePortal: noop,
+            onOpenClinicalTool: noop,
+            onOpenEvidenceHub: noop
+          })
+        )
+      );
+      assert.ok(
+        prescUnverifiedHtml.includes(UNVERIFIED_ORGAN_NOTICE[lang]),
+        `Expected unverified organ notice in ${lang} for ${unverifiedMed.id}`
+      );
+    }
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'public/seo-routes.json'), 'utf-8')) as {
+    routes: Record<string, SerializedSeoRoute>;
+  };
+  for (const p of ['/kanit-merkezi', '/en/evidence-hub', '/receteleme-asistani', '/en/prescribing-assistant']) {
+    assert.ok(manifest.routes[p], `Expected ${p} in public/seo-routes.json`);
+  }
+});
+
 

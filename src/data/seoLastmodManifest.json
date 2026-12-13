@@ -65,6 +65,14 @@
   "/arastirmalar": {
     "hash": "cdb347057d27d80ac9e74bd620eff2638b4904528d814b34eaa902410b98a141"
   },
+  "/kanit-merkezi": {
+    "hash": "57635df38b3013da2188ec19081d8a11a4c21a6b2f2b7c4f9baa6e6b369b0686",
+    "lastmod": "2026-12-13"
+  },
+  "/receteleme-asistani": {
+    "hash": "ca47aa5d1c20b5db952a53aee34cc37902d65e25d9baab69f134fcdf02f881fb",
+    "lastmod": "2026-12-13"
+  },
   "/bireysel": {
     "hash": "e7cf1780e323769b9121b0b18d1e639e5c34ddb535b192ea25baa6101eb95c3f"
   },
@@ -1894,6 +1902,14 @@
   },
   "/en/research": {
     "hash": "7bf19b201d0771d6c60e114186f69ff5e227825fea2e74a6d6c8e9d99abcc14e"
+  },
+  "/en/evidence-hub": {
+    "hash": "27aac4e2e14a15e16223aafe62a5ab652a589038005f7457b5665c627a12ecff",
+    "lastmod": "2026-12-13"
+  },
+  "/en/prescribing-assistant": {
+    "hash": "cf5a4accf5c69bcf81116d378f8ab16b56f68ea94698f867377f920c9f9cf5ff",
+    "lastmod": "2026-12-13"
   },
   "/en/everyone": {
     "hash": "d821c15507c55de63ff448689a24089987bc703b3392628e7cf0275a89aef782"
