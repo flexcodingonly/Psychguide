@@ -13,13 +13,13 @@ export const PLATFORM_METRICS = {
   patientGuidesIndexable: 15,
   patientGuidesDraftNoIndex: 15,
   scalesTotal: 41,
-  scalesActiveIndexable: 7,
-  scalesReferenceNoIndex: 34,
+  scalesActiveIndexable: 6,
+  scalesReferenceNoIndex: 35,
   researchStudiesTotal: 25,
   experimental3DLabsTotal: 10,
   psychodynamicArticlesTotal: 20,
-  indexableRoutesTotal: 1096,
-  indexableRoutesTr: 548,
-  indexableRoutesEn: 548,
-  noIndexRoutesTotal: 662
+  indexableRoutesTotal: 1112,
+  indexableRoutesTr: 556,
+  indexableRoutesEn: 556,
+  noIndexRoutesTotal: 792
 } as const;

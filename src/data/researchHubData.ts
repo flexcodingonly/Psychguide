@@ -962,8 +962,8 @@ export const RESEARCH_STUDIES_DATA: ResearchStudyEntry[] = [
       en: 'Funded by Eisai and Biogen.'
     },
     regulatoryApproval: {
-      tr: 'FDA (2023 tam onay: APOE4 testi ve risk danışmanlığı ister, homozigotları dışlamaz), MHRA (2024) ve Avrupa Komisyonu/EMA (Nisan 2025): EMA ve MHRA, ApoE4 homozigot hastaları yüksek ARIA riski nedeniyle DIŞLAMIŞTIR (yalnızca 0 veya 1 kopya ApoE4 taşıyıcılarına onay vermiştir).',
-      en: 'FDA full approval (2023; advises/requires APOE4 testing for ARIA counseling without excluding homozygotes); MHRA (2024) and EU/EMA (April 2025) restricted approval exclusively to ApoE4 non-carriers or heterozygotes (0 or 1 copy), excluding homozygotes.'
+      tr: 'FDA (2023 tam onay: tedavi öncesi APOE4 testi ve risk danışmanlığı önerilir, homozigotları dışlamaz; 28 Ağustos 2025 güncellemesiyle 3. infüzyon öncesi ek MRG önerilmiştir), MHRA (2024) ve Avrupa Komisyonu/EMA (Nisan 2025): EMA ve MHRA, ApoE4 homozigot hastaları yüksek ARIA riski nedeniyle DIŞLAMIŞTIR (yalnızca 0 veya 1 kopya ApoE4 taşıyıcılarına onay vermiştir).',
+      en: 'FDA full approval (2023; recommends pre-treatment APOE4 testing for ARIA risk counseling without excluding homozygotes; Aug 28, 2025 safety update added pre-3rd-infusion MRI); MHRA (2024) and EU/EMA (April 2025) restricted approval exclusively to ApoE4 non-carriers or heterozygotes (0 or 1 copy), excluding homozygotes.'
     },
     clinicalImplications: {
       tr: 'Geriatrik nöropsikiyatride depresyon/deliryum/demans ayrımı ve erken biyobelirteç yönlendirmesinin önemini artırmıştır; ancak orta-ileri evre demansta etkili değildir.',
@@ -1267,8 +1267,8 @@ export const RESEARCH_STUDIES_DATA: ResearchStudyEntry[] = [
       en: 'Core trial informing CANMAT and ISBD guidelines restricting routine antidepressant use in bipolar depression.'
     },
     clinicalImplications: {
-      tr: 'Bipolar depresyonda ilk basamak ketiyapin, lurasidon, kariprazin, lityum veya lamotrijindir; SSRI/bupropion yalnızca seçilmiş Bipolar II/melankolik olmayan dışı olgularda ve daima antimanik koruma altında düşünülmelidir.',
-      en: 'Prioritize quetiapine, lurasidone, cariprazine, lithium, or lamotrigine in bipolar depression rather than routine antidepressant augmentation.'
+      tr: 'Bipolar I depresyonda ilk basamak ketiyapin, lurasidon, kariprazin, lityum veya olanzapin-fluoksetindir (SSRI monoterapisi kontrendikedir). Bipolar II akut depresyonunda CANMAT/ISBD 2023 güncellemesi (PMC11058959) ketiapini tek birinci basamak ajan olarak öne çıkarır; lityum, lamotrijin, EKT, mikst özellik taşımayan seçilmiş olgularda sertralin/venlafaksin, ek bupropion ve lumateperon ikinci basamaktır.',
+      en: 'In Bipolar I depression, prioritize quetiapine, lurasidone, cariprazine, or lithium (never antidepressant monotherapy). In Bipolar II depression, CANMAT/ISBD 2023 (PMC11058959) designates quetiapine as sole first-line, with lithium, lamotrigine, ECT, selected non-mixed sertraline/venlafaxine, adjunctive bupropion, and lumateperone as second-line.'
     },
     tags: ['STEP-BD', 'Bipolar Depression', 'Antidepressants', 'Mood Stabilizers']
   },

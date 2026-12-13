@@ -37,7 +37,7 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
     targetDose: '1998 mg/gün (666 mg 3x1)',
     maxDose: '1998 mg/gün (CrCl <30 mL/dk KONTRENDİKEDİR!)',
     halfLife: '20–33 saat (oral emilimi düşük, %11)',
-    metabolismEnzymes: ['Karaciğerde metabolize OLMAZ (%100 BÖBREKTEN DEĞİŞMEDEN ATILIR — alkol ve karaciğer hastalarında büyük avantaj!)'],
+    metabolismEnzymes: ['Karaciğerde metabolize OLMAZ (büyük ölçüde böbrekten değişmeden atılır — alkol ve karaciğer hastalarında büyük avantaj!)'],
     receptorProfile: [
       { target: 'NMDA Glutamat Modülasyonu / GABAerjik Denge', affinity: 'Orta', clinicalEffect: 'Uzun süreli alkol sonrası gelişen hiperglutamaterjik durumu yatıştırıp ayıklığı korur' }
     ],
@@ -370,7 +370,7 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
     targetDose: '900–1800 mg/gün (günde 3 bölünmüş dozda — absorpsiyonu saturabldır!)',
     maxDose: '3600 mg/gün (böbrek yetmezliğinde CrCl’ye göre ciddi doz düşümü şart)',
     halfLife: '5–7 saat (CrCl düştükçe uzar)',
-    metabolismEnzymes: ['Karaciğerde metabolize OLMAZ (%100 BÖBREKTEN DEĞİŞMEDEN ATILIR — CYP etkileşimi yok!)'],
+    metabolismEnzymes: ['Karaciğerde metabolize OLMAZ (neredeyse tamamen böbrekten değişmeden atılır — CYP etkileşimi yok!)'],
     receptorProfile: [
       { target: 'Voltaj Kapılı Ca2+ Kanalı α2δ Alt Ünitesi Modülatörü', affinity: 'Yüksek', clinicalEffect: 'Glutamat/noradrenalin salınımını azaltır, derin uyku (N3/yavaş dalga) mimarisini bozmaz aksine artırabilir' }
     ],

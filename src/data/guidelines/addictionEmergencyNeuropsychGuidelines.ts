@@ -457,7 +457,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
       '⚠️ TEK BAŞINA ANTİDEPRESAN VEYA "BİRAZ DİNLENSİN" YAKLAŞIMI ÖLÜMCÜLDÜR: Postpartum psikoz saatler içinde deliryum-benzeri şaşkınlık, konfüzyon, hızlı duygu kayması ve hezeyanlı davranışa dönüşebilir.',
       'Postpartum psikozu olan kadınların ~%50’sinde geçmişte bipolar öyküsü vardır; kalan yarısında ise ilk tezahür postpartum dönemdir — uzun dönem bipolar spektrum izlemi gerekir.',
       'Elektrokonvülsif Terapi (EKT) katatoni, beslenme reddi, intihar veya infantisid hezeyanları varsa en hızlı remisyon sağlayan tedavidir.',
-      'Lityum akut dönem ve sonrasındaki profilakside altın standarttır; ancak emzirme planlanıyorsa lityum düzeyi ve bebek izlemi çok sıkı yürütülür (çoğunlukla akut dönemde emzirmeye ara verilmesi/anne güvenliği öncelenir).'
+      'Lityum akut dönem ve sonrasındaki profilakside temel seçenektir; ancak emzirme planlanıyorsa lityum düzeyi ve bebek izlemi çok sıkı yürütülür (çoğunlukla akut dönemde emzirmeye ara verilmesi/anne güvenliği öncelenir).'
     ],
     algorithmSteps: [
       {

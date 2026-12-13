@@ -649,7 +649,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
       '⚠️ ANTIPSYCHOTIC BOXED WARNING (FDA/EMA/NICE NG97): Both typical and atypical antipsychotics raise all-cause mortality (~1.6–1.7×) and stroke risk in dementia.',
       '⚠️ CRITICAL LEWY BODY / PARKINSON BAN: Haloperidol or risperidone in DLB triggers catastrophic akinesia, rigidity, autonomic collapse, and NMS—use only low-dose quetiapine, pimavanserin (PD psychosis where licensed), or clozapine if unavoidable.',
       'For cognition: AChE inhibitors (donepezil, rivastigmine, galantamine) in mild-moderate AD/DLB and memantine in moderate-severe AD; AChEIs are ineffective and may worsen agitation in FTD.',
-      'Anti-amyloid monoclonals (lecanemab, donanemab) slow early AD decline ~25–35% without reversing deficits; serial MRI surveillance for ARIA-E/ARIA-H is mandatory, and EMA/MHRA exclude APOE4 homozygotes.'
+      'Anti-amyloid monoclonals (lecanemab, donanemab) do not reverse or halt dementia, yielding modest trial-specific slowing on primary endpoints without generalizing relative percentages across distinct scales/cohorts; FDA recommends pre-treatment APOE4 counseling (and per Aug 28, 2025 update requires lecanemab MRIs before infusions 3, 5, 7, and 14), whereas EMA/MHRA strictly exclude APOE4 homozygotes.'
     ],
     algorithmSteps: [
       {

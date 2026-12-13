@@ -148,7 +148,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 14,
     title: 'Uyku Hijyeni ve Sirkadiyen Ritim Hayatidir',
-    fact: 'Bipolar atakların en güçlü biyolojik tetikleyicisi uykusuzluktur. Gece uykusundaki tek bir kesinti dahi beyin dopaminerjik duyarlılığını artırarak mani atağını başlatabilir.',
+    fact: 'Bipolar atakların en güçlü biyolojik tetikleyicilerinden biri uyku kaybı ve sirkadiyen ritim bozulmasıdır; belirgin uykusuzluk dopaminerjik duyarlılığı artırarak mani veya hipomani atağını tetikleyebilir.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Council on Research - Circadian Rhythms in Bipolar Illness',
@@ -255,7 +255,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
     orgName: 'Dünya Sağlık Örgütü',
     sourceDoc: 'WHO International Classification of Diseases (ICD-11)',
     category: 'Anksiyete & Panik',
-    implication: 'Sosyal fobi kılavuz tedavileriyle (SSRI + BDT) tamamen gerileyebilen bir tablodur.'
+    implication: 'Sosyal kaygı bozukluğu kılavuz tedavileriyle (BDT ve/veya SSRI/SNRI) yüksek düzelme oranlarına ulaşabilen, iyileşme düzeyi kişiye göre değişen tedavi edilebilir bir tablodur.'
   },
 
   // 25-30: PSİKOZ & ŞİZOFRENİ
@@ -379,7 +379,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 36,
     title: 'Psikoterapi Nöral Devre İşleyişindeki Değişimlerle İlişkilidir',
-    fact: 'Fonksiyonel beyin görüntüleme çalışmalarında, başarılı bir BDT psikoterapi sürecinin prefrontal korteks ve amigdala arasındaki işlevsel bağlantısallık değişimleriyle ilişkili olduğu gözlenmiştir.',
+    fact: 'Fonksiyonel beyin görüntüleme çalışmalarında, yapılandırılmış BDT psikoterapi sürecinin prefrontal korteks ve amigdala arasındaki işlevsel bağlantısallık değişimleriyle ilişkili olduğu gözlenmiştir (ancak etki mekanizması ilaçlarla özdeş değildir ve şiddete göre seçim bireyselleştirilir).',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'American Journal of Psychiatry - Neurobiology of Psychotherapy',
@@ -389,7 +389,7 @@ export const PSYCHIATRIC_FACTS_50: PsychiatricFact[] = [
   {
     id: 37,
     title: 'Bitkisel Çaylar ve Destekler Zararsız Değildir',
-    fact: 'Sarı kantaron (St. John\'s Wort) gibi bitkisel çaylar antidepresanlarla birlikte alındığında ölümcül Serotonin Sendromuna yol açabilir. Karbamazepin veya doğum kontrol haplarının etkisini sıfırlayabilir.',
+    fact: 'Sarı kantaron (St. John\'s Wort) güçlü CYP3A4 ve P-glikoprotein indüksiyonu ile karbamazepin, doğum kontrol hapları ve birçok ilacın kan düzeyini belirgin düşürebilir; ayrıca antidepresanlarla birlikte alındığında ölümcül Serotonin Sendromuna yol açabilir.',
     org: 'WHO',
     orgName: 'Dünya Sağlık Örgütü',
     sourceDoc: 'WHO Monographs on Selected Medicinal Plants & Interactions',

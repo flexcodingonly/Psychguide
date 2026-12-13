@@ -23,7 +23,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART1: ExpandedAZEntry[] = [
     signsEn: ['Mood reactivity', 'Leaden paralysis in limbs', 'Hypersomnia, hyperphagia/weight gain, and rejection sensitivity'],
     exampleTr: 'Sevdiği bir arkadaşını görünce birkaç saat gülümseyebilmek ama sonrasında 12 saat uyuyup yerinden kalkamamak.',
     exampleEn: 'Briefly cheering up during good news yet sleeping 12 hours and feeling physically weighed down.',
-    diffTr: 'Melankolik belirteçte duygudurum tepkiselliği tamamen kaybolur ve iştahsızlık/erken uyanma görülür.',
+    diffTr: 'Melankolik belirteçte duygudurum tepkiselliği belirgin biçimde azalır veya kaybolur; iştahsızlık/kilo kaybı ve erken sabah uyanması daha tipiktir.',
     diffEn: 'Unlike melancholic depression, mood reactivity remains intact and vegetative shifts lean toward hypersomnia/hyperphagia.',
     psychTr: ['Majör Depresif Bozukluk', 'Bipolar II Bozukluk', 'Persistan Depresif Bozukluk'],
     psychEn: ['Major Depressive Disorder', 'Bipolar II Disorder', 'Persistent Depressive Disorder'],

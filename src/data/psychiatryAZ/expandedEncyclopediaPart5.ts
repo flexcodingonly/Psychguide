@@ -844,7 +844,7 @@ export const EXPANDED_ENCYCLOPEDIA_PART5: ExpandedAZEntry[] = [
     shortEn: 'Standard EEG is indispensable for seizures, encephalopathy, and sleep disorders; however, commercial claims that quantitative EEG (qEEG) or SPECT scans can diagnose depression, ADHD, or autism—or reliably pick psychiatric meds alone—lack sufficient specificity in APA/NICE guidelines.',
     profTr: 'FDA bazı cihazları yalnızca klinik değerlendirmeye *yardımcı* (ek) araç olarak onaylamış olsa da tek başına tanısal doğruluk (duyarlılık/özgüllük) klinik muayenenin yerini alamaz.',
     profEn: 'Distinguish legitimate diagnostic EEG (ruling out temporal lobe seizures or delirium) from over-marketed diagnostic qEEG/SPECT packages.',
-    signsTr: ['Klasik EEG: Nöbet, anti-NMDAR, uyku bozukluğu için altın standart', 'Ticari tanı haritalaması: Yüksek yanlış pozitif riski'],
+    signsTr: ['Klasik EEG nöbet ve ensefalopati için temel incelemedir (uyku bozukluklarında polisomnografi, anti-NMDAR’da BOS antikoru esastır)', 'Ticari tanı haritalaması: Yüksek yanlış pozitif riski'],
     signsEn: ['Standard EEG essential for epilepsy/encephalopathy; commercial qEEG lacks standalone diagnostic validity'],
     exampleTr: 'Postiktal psikoz şüphesinde EEG istenirken, sadece DEHB teşhisi için pahalı ticari qEEG zorunlu değildir.',
     exampleEn: 'Ordering EEG for suspected nocturnal seizures vs. counseling families against costly non-diagnostic SPECT screening for routine ADHD.',

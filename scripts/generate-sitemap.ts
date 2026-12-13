@@ -42,6 +42,13 @@ import {
   QTC_RISK_DATA
 } from '../src/data/clinicalTablesData';
 import {
+  SEXUAL_HEALTH_BIBLIOGRAPHY_MAP,
+  SEXUAL_HEALTH_GUIDELINES,
+  SEXUAL_HEALTH_MODULES,
+  SEXUAL_HEALTH_TEXTBOOKS,
+  SEXUAL_HEALTH_TOPICS
+} from '../src/data/sexualHealthData';
+import {
   ENGLISH_EXPERIMENTAL_META,
   ENGLISH_DISORDER_GUIDES,
   ENGLISH_DISORDER_NAMES,
@@ -211,13 +218,13 @@ const routeSpecs: RoutePairSpec[] = [
       'Herkes İçin Psikiyatri: Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve psikoterapi rehberleri',
       `Psikiyatri A–Z Ansiklopedisi: ${TOTAL_ENCYCLOPEDIA_COUNT} belirti, sendrom ve klinik kavram (${COMMON_SYMPTOMS_DATA.length} çekirdek kavram + ${EXPANDED_AZ_ENTRIES.length} genişletilmiş referans)`,
       `Klinik Portal: ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları`,
-      `${activeScales.length} valide edilmiş interaktif klinik ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX)`
+      `${activeScales.length} valide edilmiş interaktif klinik ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND)`
     ],
     bulletsEn: [
       'Psychiatry for Everyone: Plain-language medical guides on depression, anxiety, panic, bipolar, OCD, ADHD, PTSD, and therapies',
       `Psychiatry A–Z Encyclopedia: ${TOTAL_ENCYCLOPEDIA_COUNT} clinical symptoms, phenomena, and syndromes (${COMMON_SYMPTOMS_DATA.length} core concepts + ${EXPANDED_AZ_ENTRIES.length} expanded reference entries)`,
       `Clinical Portal: ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, and QTc/CrCl/CYP450 calculators`,
-      `${activeScales.length} validated interactive psychiatric rating scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX)`
+      `${activeScales.length} validated interactive psychiatric rating scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND)`
     ],
     relatedTr: CORE_PILLAR_LINKS_TR,
     relatedEn: CORE_PILLAR_LINKS_EN
@@ -472,6 +479,164 @@ const routeSpecs: RoutePairSpec[] = [
       ]
     }
   },
+  {
+    routeBase: { portal: 'sexual_health' },
+    cluster: 'sexual_health_portal',
+    audience: 'both',
+    intent: 'patient_education',
+    priority: '0.95',
+    changefreq: 'weekly',
+    includeImageInSitemap: true,
+    h1Tr: 'Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp',
+    h1En: 'Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine',
+    leadTr: `Psikiyatrik bakış açısıyla psikoseksüel sağlık, cinsel işlev bozuklukları, psikiyatri ilaçlarının cinsel etkileri, cinsel terapi ve klinik değerlendirme için ${SEXUAL_HEALTH_MODULES.length} modüllü bilimsel bilgi merkezi.`,
+    leadEn: `Independent physician-led ${SEXUAL_HEALTH_MODULES.length}-module clinical reference integrating psychosexual health, sexual dysfunctions, psychiatric comorbidities, psychotropic sexual side effects, sex therapy, and structured evaluation.`,
+    bulletsTr: [
+      `${SEXUAL_HEALTH_MODULES.length} ana klinik modül ve ${SEXUAL_HEALTH_TOPICS.length} yapılandırılmış konu başlığı`,
+      'Psikiyatri ilaçlarına bağlı cinsel yan etkiler, hiperprolaktinemi ve EMA/NICE/FDA güncellemeleri',
+      'DSM-5-TR, ICD-11, EAU, ISSWSH, ACOG, WFSBP ve WHO kılavuzları ile temel ders kitapları'
+    ],
+    bulletsEn: [
+      `${SEXUAL_HEALTH_MODULES.length} structured clinical modules spanning ${SEXUAL_HEALTH_TOPICS.length} psychosexual topics`,
+      'Psychotropic sexual adverse effects, hyperprolactinemia, and EMA/NICE/FDA regulatory safeguards',
+      'Aligned with DSM-5-TR, ICD-11, EAU, ISSWSH, ACOG, WFSBP, NICE, and WHO guidance'
+    ],
+    relatedTr: [
+      ...SEXUAL_HEALTH_MODULES.map((m) => ({
+        label: `${m.number} · ${m.titleTr}`,
+        href: `/cinsellik-ve-psikoloji/modul/${m.trSlug}`
+      })),
+      { label: 'Klinik Portal: Psikofarmakoloji Monografları', href: '/klinik/tedaviler' },
+      { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' }
+    ],
+    relatedEn: [
+      ...SEXUAL_HEALTH_MODULES.map((m) => ({
+        label: `${m.number} · ${m.titleEn}`,
+        href: `/en/sexuality-and-psychology/module/${m.enSlug}`
+      })),
+      { label: 'Clinical Portal: Psychotropic Monographs', href: '/en/clinical/medications' },
+      { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Alt Başlık', value: 'Psikoseksüel Sağlık ve Cinsel Tıp' },
+        { label: 'Kapsam', value: `${SEXUAL_HEALTH_MODULES.length} Modül · ${SEXUAL_HEALTH_TOPICS.length} Başlık` }
+      ],
+      editorialNote:
+        'Klinik uygulama açısından güncel uluslararası kılavuzlar (DSM-5-TR, ICD-11, EAU, ISSWSH, ACOG, WFSBP, NICE NG222, WHO) ve EMA/FDA/TİTCK düzenleyici uyarıları daha eski ders kitabı ifadelerine göre önceliklidir.',
+      tables: [
+        {
+          caption: `Cinsellik & Psikoloji — ${SEXUAL_HEALTH_MODULES.length} Klinik Modül Dizini`,
+          headers: ['Modül', 'Başlık', 'Özet Kapsam', 'Başlık Sayısı'],
+          rows: SEXUAL_HEALTH_MODULES.map((m) => [
+            m.number,
+            m.titleTr,
+            m.scopeTr,
+            String(SEXUAL_HEALTH_TOPICS.filter((t) => t.moduleId === m.id).length)
+          ])
+        }
+      ],
+      citations: [
+        ...SEXUAL_HEALTH_TEXTBOOKS.map((b) => b.citationTr),
+        ...SEXUAL_HEALTH_GUIDELINES.map((g) => g.citationTr)
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Subtitle', value: 'Psychosexual Health & Clinical Sexual Medicine' },
+        { label: 'Scope', value: `${SEXUAL_HEALTH_MODULES.length} Modules · ${SEXUAL_HEALTH_TOPICS.length} Topics` }
+      ],
+      editorialNote:
+        'For clinical practice, current international clinical guidelines (DSM-5-TR, ICD-11, EAU, ISSWSH, ACOG, WFSBP, NICE NG222, WHO) and FDA/EMA/MHRA/TITCK regulatory notices take precedence over older textbook formulations.',
+      tables: [
+        {
+          caption: `Sexuality & Psychology — ${SEXUAL_HEALTH_MODULES.length}-Module Directory`,
+          headers: ['Module', 'Title', 'Clinical Scope', 'Topics'],
+          rows: SEXUAL_HEALTH_MODULES.map((m) => [
+            m.number,
+            m.titleEn,
+            m.scopeEn,
+            String(SEXUAL_HEALTH_TOPICS.filter((t) => t.moduleId === m.id).length)
+          ])
+        }
+      ],
+      citations: [
+        ...SEXUAL_HEALTH_TEXTBOOKS.map((b) => b.citationEn),
+        ...SEXUAL_HEALTH_GUIDELINES.map((g) => g.citationEn)
+      ]
+    }
+  },
+  ...SEXUAL_HEALTH_MODULES.map((mod): RoutePairSpec => {
+    const modTopics = SEXUAL_HEALTH_TOPICS.filter((t) => t.moduleId === mod.id);
+    const modRefsTr = mod.keyRefs.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr).filter(Boolean);
+    const modRefsEn = mod.keyRefs.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn).filter(Boolean);
+    return {
+      routeBase: { portal: 'sexual_health', targetId: `modul/${mod.trSlug}` },
+      cluster: 'sexual_health_module',
+      audience: 'both',
+      intent: 'patient_education',
+      priority: '0.9',
+      changefreq: 'weekly',
+      h1Tr: `${mod.titleTr} — Cinsellik & Psikoloji`,
+      h1En: `${mod.titleEn} — Sexuality & Psychology`,
+      leadTr: mod.summaryTr,
+      leadEn: mod.summaryEn,
+      bulletsTr: modTopics.map((t) => `${t.number}. ${t.titleTr}`),
+      bulletsEn: modTopics.map((t) => `${t.number}. ${t.titleEn}`),
+      relatedTr: [
+        { label: 'Cinsellik & Psikoloji Ana Sayfası', href: '/cinsellik-ve-psikoloji' },
+        ...modTopics.slice(0, 6).map((t) => ({
+          label: t.titleTr,
+          href: `/cinsellik-ve-psikoloji/${t.trSlug}`
+        }))
+      ],
+      relatedEn: [
+        { label: 'Sexuality & Psychology Overview', href: '/en/sexuality-and-psychology' },
+        ...modTopics.slice(0, 6).map((t) => ({
+          label: t.titleEn,
+          href: `/en/sexuality-and-psychology/${t.enSlug}`
+        }))
+      ],
+      semanticTr: {
+        summaryMeta: [
+          { label: 'Modül', value: `${mod.number} · ${mod.titleTr}` },
+          { label: 'Başlık Sayısı', value: String(modTopics.length) }
+        ],
+        editorialNote: mod.scopeTr,
+        tables: [
+          {
+            caption: `${mod.titleTr} — Modül Konu Başlıkları`,
+            headers: ['No', 'Konu Başlığı', 'Özet Kapsam'],
+            rows: modTopics.map((t) => [
+              String(t.number),
+              t.titleTr,
+              t.paragraphsTr[0] || ''
+            ])
+          }
+        ],
+        citations: modRefsTr
+      },
+      semanticEn: {
+        summaryMeta: [
+          { label: 'Module', value: `${mod.number} · ${mod.titleEn}` },
+          { label: 'Topics Included', value: String(modTopics.length) }
+        ],
+        editorialNote: mod.scopeEn,
+        tables: [
+          {
+            caption: `${mod.titleEn} — Module Topics`,
+            headers: ['No', 'Topic', 'Clinical Overview'],
+            rows: modTopics.map((t) => [
+              String(t.number),
+              t.titleEn,
+              t.paragraphsEn[0] || ''
+            ])
+          }
+        ],
+        citations: modRefsEn
+      }
+    };
+  }),
   {
     routeBase: { portal: 'research' },
     cluster: 'research_hub',
@@ -921,8 +1086,8 @@ const routeSpecs: RoutePairSpec[] = [
     intent: 'clinical_tool_usage',
     priority: '0.9',
     changefreq: 'weekly',
-    h1Tr: 'Klinik Psikiyatri Ölçekleri (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX)',
-    h1En: 'Clinical Psychiatry Rating Scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX)',
+    h1Tr: 'Klinik Psikiyatri Ölçekleri (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND)',
+    h1En: 'Clinical Psychiatry Rating Scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND)',
     leadTr: `${activeScales.length} valide edilmiş interaktif klinik ölçek (otomatik puanlama ve kesme değeri yorumu) ile ${disabledScales.length} telifli/referans ölçeğin klinik kullanım özeti.`,
     leadEn: `${activeScales.length} validated interactive psychiatric rating scales with automated scoring and cutoffs, alongside structured clinical reference summaries for ${disabledScales.length} additional instruments.`,
     bulletsTr: activeScales.map(s => `${s.code} — ${s.name}`),
@@ -1730,9 +1895,7 @@ for (const d of DISORDERS_DATA) {
             ? 'asrs'
             : /tütün|tutun|nikotin|nicotine|tobacco|sigara/.test(clinicalSignalBlob)
               ? 'fnbt'
-              : /cinsel|sexual|erektil|orgazm|libido/.test(clinicalSignalBlob)
-                ? 'asex'
-                : 'cgi';
+              : 'cgi';
   const matchedScale = activeScales.find((s) => s.id === scaleMatchId);
 
   const dedupeLinks = (items: PrerenderLink[]): PrerenderLink[] => {
@@ -2301,6 +2464,125 @@ for (const draft of DRAFT_PATIENT_GUIDES) {
   }
 }
 
+// Sexual Health & Psychology Topics (64 topics held as HTTP 200 with noindex, follow while clinicalReviewStatus === 'pending_review')
+for (const topic of SEXUAL_HEALTH_TOPICS) {
+  const mod = SEXUAL_HEALTH_MODULES.find((m) => m.id === topic.moduleId);
+  const isTopicNoIndex = topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
+  if (!isTopicNoIndex) continue;
+
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? topic.enSlug : topic.trSlug;
+    const state: RouteState = { portal: 'sexual_health', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const modPath = mod
+      ? lang === 'en'
+        ? `/en/sexuality-and-psychology/module/${mod.enSlug}`
+        : `/cinsellik-ve-psikoloji/modul/${mod.trSlug}`
+      : lang === 'en'
+        ? '/en/sexuality-and-psychology'
+        : '/cinsellik-ve-psikoloji';
+
+    const semanticPayload: SemanticRoutePayload =
+      lang === 'en'
+        ? {
+            summaryMeta: [
+              { label: 'Module', value: mod ? `${mod.number} · ${mod.titleEn}` : 'Sexuality & Psychology' },
+              { label: 'Review Status', value: 'Pending Clinical Review (noindex, follow)' }
+            ],
+            editorialNote:
+              topic.contentStatus === 'developing'
+                ? 'This topic is undergoing further evidence-based development.'
+                : 'Educational reference awaiting final physician review sign-off; served as HTTP 200 with noindex, follow.',
+            sections: [
+              {
+                heading: topic.titleEn,
+                paragraphs: topic.paragraphsEn,
+                ...(topic.bulletsEn?.length ? { listType: 'ul' as const, items: topic.bulletsEn } : {})
+              }
+            ],
+            ...(topic.table
+              ? {
+                  tables: [
+                    {
+                      caption: topic.table.captionEn,
+                      headers: topic.table.headersEn,
+                      rows: topic.table.rowsEn
+                    }
+                  ]
+                }
+              : {}),
+            citations: topic.references
+              .map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn)
+              .filter(Boolean)
+          }
+        : {
+            summaryMeta: [
+              { label: 'Modül', value: mod ? `${mod.number} · ${mod.titleTr}` : 'Cinsellik & Psikoloji' },
+              { label: 'İnceleme Durumu', value: 'Klinik İnceleme Bekliyor (noindex, follow)' }
+            ],
+            editorialNote:
+              topic.contentStatus === 'developing'
+                ? 'Bu konu bilimsel kaynaklar doğrultusunda geliştirilmektedir.'
+                : 'Bilimsel başvuru içeriği hekim klinik inceleme onayı beklediğinden HTTP 200 noindex, follow olarak sunulmaktadır.',
+            sections: [
+              {
+                heading: topic.titleTr,
+                paragraphs: topic.paragraphsTr,
+                ...(topic.bulletsTr?.length ? { listType: 'ul' as const, items: topic.bulletsTr } : {})
+              }
+            ],
+            ...(topic.table
+              ? {
+                  tables: [
+                    {
+                      caption: topic.table.captionTr,
+                      headers: topic.table.headersTr,
+                      rows: topic.table.rowsTr
+                    }
+                  ]
+                }
+              : {}),
+            citations: topic.references
+              .map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr)
+              .filter(Boolean)
+          };
+
+    noIndexRoutesByPath[routePath] = {
+      path: routePath,
+      lang,
+      cluster: 'sexual_health_topic_pending',
+      audience: 'both',
+      intent: 'patient_education',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: true,
+      priority: '0.0',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? `${topic.titleEn} — Sexuality & Psychology` : `${topic.titleTr} — Cinsellik & Psikoloji`,
+      lead: (lang === 'en' ? topic.paragraphsEn[0] : topic.paragraphsTr[0]) || seo.description,
+      bullets: (lang === 'en' ? topic.bulletsEn : topic.bulletsTr) || [],
+      ...semanticPayload,
+      relatedLinks:
+        lang === 'en'
+          ? [
+              ...(mod ? [{ label: `${mod.number} · ${mod.titleEn}`, href: modPath }] : []),
+              { label: 'Sexuality & Psychology', href: '/en/sexuality-and-psychology' }
+            ]
+          : [
+              ...(mod ? [{ label: `${mod.number} · ${mod.titleTr}`, href: modPath }] : []),
+              { label: 'Cinsellik & Psikoloji', href: '/cinsellik-ve-psikoloji' }
+            ],
+      breadcrumbs: seo.breadcrumbs || []
+    };
+  }
+}
+
 // Helper: Escape XML
 function escXml(str: string): string {
   return str
@@ -2391,6 +2673,10 @@ const seoRoutesPayload = {
     ).length,
     emergencies: clusterCountsTr.clinical_emergency || 0,
     specialAreas: clusterCountsTr.clinical_special_area || 0,
+    sexualHealthModules: clusterCountsTr.sexual_health_module || 0,
+    sexualHealthTopicsNoIndex: noIndexValues.filter(
+      r => r.lang === 'tr' && r.cluster === 'sexual_health_topic_pending'
+    ).length,
     psychodynamicArticles: clusterCountsTr.psychodynamic_article || 0,
     experimental3DLabs: clusterCountsTr.experimental_3d_lab || 0
   },
@@ -2538,6 +2824,7 @@ ${approvedRouteMarkdown('/klinik/olcekler', `Valide Aktif Klinik Ölçekler (${c
 ${approvedRouteMarkdown('/klinik/acil', `Acil Psikiyatri Protokolleri (${counts.emergencies})`)}
 ${approvedRouteMarkdown('/klinik/ozel-alanlar', `Özel Klinik Alanlar (${counts.specialAreas})`)}
 ${approvedRouteMarkdown('/cocuk-ergen-psikiyatrisi', 'Çocuk ve Ergen Psikiyatrisi Merkezi')}
+${approvedRouteMarkdown('/cinsellik-ve-psikoloji', 'Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp (TR)')}
 ${approvedRouteMarkdown('/kaynaklar')}
 ${approvedRouteMarkdown('/arastirmalar', `Araştırmalar & Bilimsel Yenilikler Merkezi (${RESEARCH_STUDIES_DATA.length} Çalışma)`)}
 ${approvedRouteMarkdown('/deneysel', `Deneysel 3D Nörobiyoloji Laboratuvarı (${counts.experimental3DLabs})`)}
@@ -2563,6 +2850,7 @@ ${approvedRouteMarkdown('/en/clinical/scales', `Validated Active Clinical Scales
 ${approvedRouteMarkdown('/en/clinical/emergency', `Emergency Psychiatry Protocols (${counts.emergencies})`)}
 ${approvedRouteMarkdown('/en/clinical/special-areas', `Special Populations & CLP (${counts.specialAreas})`)}
 ${approvedRouteMarkdown('/en/child-adolescent-psychiatry', 'Child & Adolescent Psychiatry Center')}
+${approvedRouteMarkdown('/en/sexuality-and-psychology', 'Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine (EN)')}
 ${approvedRouteMarkdown('/en/resources')}
 ${approvedRouteMarkdown('/en/research', `Research & Scientific Innovation Hub (${RESEARCH_STUDIES_DATA.length} Entries)`)}
 ${approvedRouteMarkdown('/en/experimental', `Experimental 3D Neurobiology Lab (${counts.experimental3DLabs})`)}
@@ -2610,6 +2898,12 @@ ${getApprovedClusterLinks('tr', 'clinical_special_area').join('\n')}
 
 ### Special Populations & CLP Guides — English (${counts.specialAreas})
 ${getApprovedClusterLinks('en', 'clinical_special_area').join('\n')}
+
+### Sexuality & Psychology Modules — Turkish (${counts.sexualHealthModules})
+${getApprovedClusterLinks('tr', 'sexual_health_module').join('\n')}
+
+### Sexuality & Psychology Modules — English (${counts.sexualHealthModules})
+${getApprovedClusterLinks('en', 'sexual_health_module').join('\n')}
 
 ### Validated Interactive Clinical Scales — Turkish (${counts.activeScales})
 ${getApprovedClusterLinks('tr', 'clinical_scale').join('\n')}

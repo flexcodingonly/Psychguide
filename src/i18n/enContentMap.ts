@@ -2052,25 +2052,25 @@ export const ENGLISH_MYTHS_DATA: EnglishMythItem[] = [
     id: 1,
     category: 'İlaçlar',
     myth: '"Psychiatric medications numb you out, cause addiction, and change who you are."',
-    truth: 'Antidepressants and mood stabilizers do not cause substance-seeking addiction or alter your true personality. By lifting severe depressive fog or overwhelming anxiety, they help restore your natural functioning.',
-    doctorNote: 'Discomfort upon abruptly stopping medication reflects physiological discontinuation adaptation—not addiction—and is minimized with gradual medical tapering.',
-    source: 'Turkish Psychiatric Association (TPD) & Maudsley Prescribing Guidelines (14th Ed.)'
+    truth: 'Antidepressants and mood stabilizers do not cause craving-driven substance addiction or alter your core identity. However, prolonged use produces physiological receptor adaptation, so stopping abruptly can trigger real discontinuation symptoms.',
+    doctorNote: 'Discomfort upon stopping reflects physiological discontinuation adaptation—not substance addiction—and is minimized with gradual, clinician-guided (often hyperbolic) tapering.',
+    source: 'Psychiatric Association of Turkey (PAT) & Maudsley Deprescribing Guidelines'
   },
   {
     id: 2,
     category: 'Hastalıklar & Tanı',
     myth: '"Depression or anxiety is not a real illness—just use willpower or take a vacation."',
-    truth: 'Depression and anxiety involve measurable changes in brain neural networks, neuroplasticity, and stress regulation. Just as willpower cannot mend a fractured bone, clinical mood conditions benefit from evidence-based treatment.',
-    doctorNote: 'Seeking help is an act of informed self-care—not weakness.',
+    truth: 'Depression and anxiety are not a simplistic "chemical imbalance"—they are multifactorial biopsychosocial conditions involving genetics, stress-response (HPA) regulation, neuroplasticity, brain networks, and life stressors.',
+    doctorNote: 'Seeking evidence-based help is an informed health decision—not weakness.',
     source: 'WHO World Mental Health Report & APA Guidelines'
   },
   {
     id: 3,
     category: 'İlaçlar',
     myth: '"The day I feel good again, I should stop my medication right away."',
-    truth: 'Feeling better shows treatment is working, yet stopping immediately raises relapse risk. Clinicians usually recommend continuing maintenance care for 6–9 months after remission before tapering.',
-    doctorNote: 'Always plan dose reductions collaboratively with your prescribing physician.',
-    source: 'TPD Depression Guidelines & CANMAT Guidelines'
+    truth: 'Feeling better shows treatment is helping, yet stopping immediately elevates relapse risk. For a first depressive episode, guidelines (NICE NG222, PAT, CANMAT) recommend continuing maintenance therapy for at least 6 months (commonly 6–9 months) after remission before considering a taper.',
+    doctorNote: 'Always plan dose reductions collaboratively with your prescribing clinician.',
+    source: 'NICE NG222, PAT Depression Guidelines & CANMAT Guidelines'
   },
   {
     id: 4,
@@ -2092,47 +2092,47 @@ export const ENGLISH_MYTHS_DATA: EnglishMythItem[] = [
     id: 6,
     category: 'İlaçlar',
     myth: '"Antidepressants turn everyone into emotionless robots."',
-    truth: 'Treatment aims to relieve debilitating despair, not flatten joy. While a subset of patients experience temporary emotional blunting at certain doses, adjusting the dose or choosing an alternative mechanism resolves this.',
-    doctorNote: 'Tell your clinician promptly if you feel emotionally blunted so therapy can be tailored.',
+    truth: 'Treatment aims to relieve debilitating despair, not flatten joy. While a subset of patients experience emotional blunting—especially at higher SSRI doses—it often improves with dose adjustment or switching mechanisms under clinician guidance.',
+    doctorNote: 'Tell your clinician promptly if you feel emotionally blunted so therapy can be tailored individually.',
     source: 'British Association for Psychopharmacology (BAP) Guidelines'
   },
   {
     id: 7,
     category: 'İlaçlar',
     myth: '"Once you start psychiatric medication, you are stuck on it for life."',
-    truth: 'For most first-episode depressive and anxiety conditions, treatment is time-limited (typically 6–12 months) followed by supervised tapering. Longer-term maintenance applies primarily to recurrent or chronic conditions like bipolar disorder.',
-    doctorNote: 'Think of medication as temporary scaffolding while healing stabilizes.',
-    source: 'NICE Clinical Guidelines'
+    truth: 'For many first-episode depressive and anxiety conditions, treatment is time-limited (commonly 6–9 months post-remission, or ~6–12 months overall) and may be gradually tapered with medical review; longer preventive care applies when relapse risk is high or in chronic conditions like bipolar disorder or schizophrenia.',
+    doctorNote: 'Duration is individualized to diagnosis, episode history, and sustained recovery.',
+    source: 'NICE NG222 & International Clinical Guidelines'
   },
   {
     id: 8,
     category: 'Terapi & Destek',
-    myth: '"Psychotherapy is just venting—talking cannot change the brain."',
-    truth: 'Neuroimaging confirms that evidence-based psychotherapies like CBT and EMDR strengthen prefrontal regulatory circuits and induce measurable neuroplastic change.',
-    doctorNote: 'In mild-to-moderate illness, therapy alone can match medication outcomes.',
+    myth: '"Psychotherapy is just venting—talking cannot affect brain functioning."',
+    truth: 'Neuroimaging studies observe measurable functional connectivity shifts in prefrontal-limbic circuits alongside CBT and EMDR, although therapy mechanisms differ from pharmacotherapy and severity guides standalone vs. combined treatment.',
+    doctorNote: 'In mild-to-moderate illness, evidence-based therapy is a primary first-line option; severe illness often benefits most from combined care.',
     source: 'APA Division 12 & Lancet Psychiatry'
   },
   {
     id: 9,
     category: 'Hastalıklar & Tanı',
     myth: '"Children cannot have ADHD or depression—it is just lack of discipline."',
-    truth: 'ADHD is roughly 70–80% heritable and reflects genuine developmental differences in prefrontal attention regulation, not deliberate misbehavior.',
-    doctorNote: 'Early diagnosis and structured support protect a child’s self-esteem.',
+    truth: 'ADHD shows high population-level heritability (~70–80% variance across twin studies), reflecting neurodevelopmental differences in executive attention networks alongside environmental factors—never individual genetic determinism or deliberate misbehavior.',
+    doctorNote: 'Early diagnosis and structured support protect a child’s self-esteem and growth.',
     source: 'AACAP Practice Parameters & Child Psychiatry Consensus'
   },
   {
     id: 10,
     category: 'Toplum & Ön Yargı',
     myth: '"Someone diagnosed with bipolar disorder or schizophrenia can never work or marry."',
-    truth: 'With modern preventive pharmacotherapy and psychosocial care, many individuals earn degrees, pursue fulfilling careers, and build strong families.',
-    doctorNote: 'Stigma—not consistent treatment—is the greatest barrier to social inclusion.',
+    truth: 'With modern preventive pharmacotherapy and psychosocial care, many individuals complete education, pursue fulfilling careers, and sustain strong relationships.',
+    doctorNote: 'A psychiatric diagnosis neither equals violence nor guarantees zero risk across any clinical group; risk concentrates around untreated substance misuse and acute crises, and consistent treatment substantially lowers risk.',
     source: 'WHO Mental Health Action Plan & APA Guidelines'
   },
   {
     id: 11,
     category: 'Toplum & Ön Yargı',
     myth: '"Mental illness only affects fragile people."',
-    truth: 'Mental health conditions arise from intersecting genetics, neurobiology, and life load—affecting leaders, athletes, clinicians, and everyday people alike.',
+    truth: 'Mental health conditions arise from intersecting genetics, neurobiology, stress-regulation systems, and life load—affecting people across every profession and background.',
     doctorNote: 'Recognizing symptoms and asking for help takes genuine courage.',
     source: 'Harvard Health Publishing'
   },
@@ -2140,7 +2140,7 @@ export const ENGLISH_MYTHS_DATA: EnglishMythItem[] = [
     id: 12,
     category: 'İlaçlar',
     myth: '"Herbal teas and natural supplements have zero side effects and beat prescriptions."',
-    truth: '"Natural" does not mean harmless—supplements like St. John’s Wort can trigger severe drug interactions (including serotonin toxicity) and liver strain. Always disclose supplements to your doctor.',
+    truth: '"Natural" does not mean harmless—St. John’s Wort strongly induces CYP3A4 and P-glycoprotein (reducing levels of birth control pills, anticoagulants, and other drugs) and can trigger serotonin toxicity with SSRIs/SNRIs. Always disclose supplements to your doctor.',
     doctorNote: 'Prescribed treatments undergo rigorous dosing and safety verification.',
     source: 'U.S. FDA & EMA Herbal Safety Guidance'
   }
@@ -2149,7 +2149,7 @@ export const ENGLISH_MYTHS_DATA: EnglishMythItem[] = [
 export const ENGLISH_MEDICATION_FAQS: { q: string; a: string }[] = [
   {
     q: 'Are antidepressants addictive?',
-    a: 'No. Antidepressants, antipsychotics, and mood stabilizers do not cause cravings or euphoria-driven substance addiction. Temporary dizziness or flu-like symptoms if stopped suddenly reflect physiological discontinuation syndrome, which is minimized by gradual clinician-supervised tapering.'
+    a: 'No. Antidepressants, antipsychotics, and mood stabilizers do not cause cravings or euphoria-driven substance addiction. However, physiological receptor adaptation occurs, so stopping abruptly can cause discontinuation symptoms; gradual clinician-guided (often hyperbolic) tapering minimizes this.'
   },
   {
     q: 'How long does it take for psychiatric medications to work?',
@@ -2157,27 +2157,27 @@ export const ENGLISH_MEDICATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can antidepressants cause emotional blunting?',
-    a: 'A subset of patients—particularly on higher SSRI doses—report feeling emotionally dulled. This is reversible and non-permanent; dose adjustment or switching mechanisms with your clinician resolves it.'
+    a: 'A subset of patients—particularly on higher SSRI doses—report feeling emotionally dulled. This often improves with dose adjustment or switching mechanisms under your clinician’s guidance.'
   },
   {
     q: 'What should I do if I miss a dose?',
-    a: 'Take it as soon as you remember unless it is nearly time for your next scheduled dose—in which case skip the missed dose and resume normally. Never double up doses.'
+    a: 'Follow medication-specific instructions: for most daily medicines, take when remembered unless near the next dose (then skip), and NEVER double up. Crucial restart warning: after >48 hours off clozapine or ~5 days off lamotrigine, never resume full dose blindly—contact your clinician first.'
   },
   {
     q: 'What if I experience sexual side effects?',
-    a: 'Decreased libido or delayed orgasm with SSRIs/SNRIs is common and reversible—not permanent organ harm. Discuss it openly with your doctor; dose optimization or alternative agents frequently resolve it.'
+    a: 'Decreased libido or delayed orgasm with SSRIs/SNRIs is common and improves in most patients with dose adjustment, switching, or stopping; however, rare persistent sexual symptoms after discontinuation (PSSD) have been reported, warranting informed consent and discussion with your clinician rather than abrupt self-cessation.'
   },
   {
     q: 'How long does medication treatment usually last?',
-    a: 'For a first depressive or panic episode, maintenance typically runs 6 to 9 months after full recovery. Recurrent episodes or bipolar/psychotic disorders generally warrant longer preventive care.'
+    a: 'Duration depends on diagnosis and recurrence risk. For a first depressive or panic episode, maintenance typically continues for at least 6 months (commonly 6–9 months) after full remission; recurrent episodes or bipolar/psychotic disorders usually warrant longer preventive care.'
   },
   {
     q: 'How is psychiatric medication safely discontinued?',
-    a: 'Never stop abruptly without medical input. Gradual tapering over weeks or months under physician guidance reduces withdrawal discomfort and helps monitor for relapse.'
+    a: 'Never stop abruptly without medical input. Gradual tapering (often hyperbolic over weeks or months) under clinician guidance reduces withdrawal symptoms and supports relapse monitoring.'
   },
   {
     q: 'Do all psychiatric medications cause weight gain?',
-    a: 'No. While certain medications increase appetite or metabolic risk, others are weight-neutral. Share metabolic preferences with your prescriber beforehand.'
+    a: 'No—risk varies substantially by agent. While some drugs heighten appetite or metabolic risk, others carry relatively lower weight-gain risk ("weight-neutral"), though individual weight changes still vary and zero weight shift cannot be guaranteed.'
   },
   {
     q: 'Can I drink alcohol while taking psychiatric medication?',
@@ -2185,7 +2185,7 @@ export const ENGLISH_MEDICATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'For mild-to-moderate illness, is therapy or medication better?',
-    a: 'In mild-to-moderate depression and anxiety, evidence-based CBT matches medication effectiveness and provides durable relapse protection. For severe depression, bipolar disorder, or psychosis, medication is foundational alongside support.'
+    a: 'In mild-to-moderate depression and anxiety, evidence-based CBT is a primary first-line option that offers durable relapse protection. Severe depression, bipolar disorder, or psychosis generally require medication alongside psychosocial support, tailored to clinical severity and preference.'
   }
 ];
 

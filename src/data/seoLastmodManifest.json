@@ -1,10 +1,11 @@
 {
   "/": {
-    "hash": "3f62711055bde37db01991b45daea2aa5d419f19656fe6b75a31245eb7f69350",
-    "lastmod": "2026-12-12"
+    "hash": "c86ecb66b7ef02db331c47dac6ea3d851094965dc471bb26aab9007a27f12d1a",
+    "lastmod": "2026-12-13"
   },
   "/kesfet": {
-    "hash": "19deb7cc1310a16423defbfdcdb6cce855d927044659e9dfee5d1987267bcf4d"
+    "hash": "6251b94ec44e06a6aa01ef4672379426a4a58e12c38d494e9552748dfaceec84",
+    "lastmod": "2026-12-13"
   },
   "/hakkinda": {
     "hash": "022f547cecf9947381aa19fb2bae2e947012dd2c5f29a33ca054fca19f39049e"
@@ -24,6 +25,42 @@
   },
   "/cocuk-ergen-psikiyatrisi": {
     "hash": "88891817674ac18445adc1cc1ae68276f764edf388795ee140e47919f987364a"
+  },
+  "/cinsellik-ve-psikoloji": {
+    "hash": "6dd14b92d498c631912494615983c0ae94ec2536ff23f48d28489a57c67da3a7",
+    "lastmod": "2026-12-13"
+  },
+  "/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller": {
+    "hash": "28078065f725681fa4d20d10c7c213238638a43c511eed6aa8853fa8ddab0e81",
+    "lastmod": "2026-12-13"
+  },
+  "/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari": {
+    "hash": "b7048e5df74f91e3ffbe5a865d881b8532eae5b390bfb491ee2434089380d59e",
+    "lastmod": "2026-12-13"
+  },
+  "/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik": {
+    "hash": "bd323aa35a1a43e6ee01df29272c871c3760320faa92b520b6f9efb92c507eef",
+    "lastmod": "2026-12-13"
+  },
+  "/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik": {
+    "hash": "754c2459159cb2e8d479cd92ee181559fe88dd3d674870556b28b67c6323b9cd",
+    "lastmod": "2026-12-13"
+  },
+  "/cinsellik-ve-psikoloji/modul/cinsel-terapi": {
+    "hash": "5f6c9975a28b8bfd102e03fe3ed965e95d72c9a96b047e68b326e1553757d9d9",
+    "lastmod": "2026-12-13"
+  },
+  "/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik": {
+    "hash": "d6e5292ee4ce2ea9349c8bef85f87211beed81a72b1533d21ca327d07b03956f",
+    "lastmod": "2026-12-13"
+  },
+  "/cinsellik-ve-psikoloji/modul/ozel-klinik-konular": {
+    "hash": "3e82100b9b8a0d66a0f604451e0ec9a667233844c1b64061d70d9d422fca5cb8",
+    "lastmod": "2026-12-13"
+  },
+  "/cinsellik-ve-psikoloji/modul/klinik-degerlendirme": {
+    "hash": "cd244ded1dce36b7fffbf50f07d5af7527222f46074a0af652e50679ce5c367d",
+    "lastmod": "2026-12-13"
   },
   "/arastirmalar": {
     "hash": "cdb347057d27d80ac9e74bd620eff2638b4904528d814b34eaa902410b98a141"
@@ -51,7 +88,8 @@
     "hash": "c07f80f44bb0bd6b728b2ee597c2d1a0fe943f69ceb8705908ce9d81202ba582"
   },
   "/klinik": {
-    "hash": "5076e5b779046f3a9f7ad88e5fcac38fda8d11ad5dd13be5720834edceae102b"
+    "hash": "5811e530f2fec35fdd80e5bfba4738ac212f6e931b1a551e7e0507cbc8d157c9",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tablolar": {
     "hash": "7db6f7361152d59870eb4be8e2fbd1e878c13bb7afa3f0d3929bdeb021397282"
@@ -60,7 +98,8 @@
     "hash": "232b1a3f1c8bb13784380851bdf38f863a5c7fdeee79effa8861d31390ab6a7e"
   },
   "/klinik/olcekler": {
-    "hash": "091db4b702fcedf605b5ee71cee11e3467176b2c4eaaf3d8d3037cf73f04a0ce"
+    "hash": "3923f7b33f9aac295994fef24889e55a70092e1e83ca290d2d16ec13b1bbd0c7",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tanilar": {
     "hash": "7ffc16b6b5261c74ad71d4a626c09bb2e732b057a9730c69a65d4fb0968ceb14"
@@ -75,7 +114,8 @@
     "hash": "21b3ad339e91d3269cbe1cfc33f3dabfceebf0bd5c2430a620db51970e27d3bb"
   },
   "/klinik/kilavuzlar": {
-    "hash": "3fa5887452d23c474fc5b036dfecd0e844c37ccd0ae5c5ac47f3e84e810f3153"
+    "hash": "96615e0af73d341716b724ea732c789994739b7df56730da5e0d7042c032c76a",
+    "lastmod": "2026-12-13"
   },
   "/psikodinamik": {
     "hash": "78fdc04b70f80622ab28a54516254faee73290facfb2f9788d8fa14d873bd96b"
@@ -546,7 +586,8 @@
     "hash": "fc72570217a7af5d1d7b932e7fd75e15c20554945e0e11f3fd8835c6606d41e6"
   },
   "/bireysel/belirtiler/anosognozi-nedir": {
-    "hash": "c5d7920f5739341bc85dc4b6587996f0ffaeef0850f8553ee722da1d4213878f"
+    "hash": "ac7714e7f14d19844c296c817718c14578c84f0a2354b0da3dbb061df896f2a5",
+    "lastmod": "2026-12-13"
   },
   "/bireysel/belirtiler/apati-vs-depresyon": {
     "hash": "49aede1e4f2e61ba37f1f8abc7801c287d741c10507cdac393e172db2cf3f9bc"
@@ -591,7 +632,8 @@
     "hash": "058b187ee55adc1a8b8b425c6ec2879745f47505d44c209836906c4a4273edca"
   },
   "/bireysel/belirtiler/alien-hand-sendromu": {
-    "hash": "6f884b1df7bf9f301937b192e90bb6d640b8f3fbd13fb389bdc0713d73192ad8"
+    "hash": "293b0b4308231a4fe5d12f17240bc5f5ee2db6f726d1d7b20978a72753046641",
+    "lastmod": "2026-12-13"
   },
   "/bireysel/belirtiler/double-bookkeeping": {
     "hash": "5bfec15ed565bb02ba33640ca0c4572ebd6b72ecf1d63276b89094f214528f1c"
@@ -612,7 +654,8 @@
     "hash": "08e5f9e2e7e1dc97080ea5148e85b959756949911d14704086cadd1d5d729d33"
   },
   "/bireysel/belirtiler/remisyon-nedir": {
-    "hash": "2c10bdbfa56fee6d029d9d249bc5525a6bf83b24dc65bce2421be5bd1ca54575"
+    "hash": "e52772c441f0a131e9f7be59658cfae3b75b573a11c7d01b11849e7165d98bd9",
+    "lastmod": "2026-12-13"
   },
   "/bireysel/belirtiler/relaps-vs-rekurrens": {
     "hash": "683910c5e38f3f78d98d83af11a3d67374dad95d344e897a91d195edce3c363e"
@@ -771,8 +814,8 @@
     "lastmod": "2026-12-12"
   },
   "/klinik/tanilar/ptsd": {
-    "hash": "615daf815296b611a4b231b47ca2c28aaa25b230c330fb43123fe85f7695bb66",
-    "lastmod": "2026-12-12"
+    "hash": "1ab617d931d19fc02b9cf3ba3763504a24aa9c427cfc11072309a7f976276618",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tanilar/adhd": {
     "hash": "b3cb01377be6870c1df26a7b8afbd0618b83d1c8a5abf6871483cce329cd3b00",
@@ -883,8 +926,8 @@
     "lastmod": "2026-12-12"
   },
   "/klinik/tanilar/acute_stress": {
-    "hash": "42976e64a00bbac47b79d79430c345947cb20a65d5921e0aac053429753274db",
-    "lastmod": "2026-12-12"
+    "hash": "8cf49733f771cfb172ca027f247196ee4a7493a98721a9b9675037babf70552b",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tanilar/complex_ptsd": {
     "hash": "c21a6d48efe450d5e3d664f6806331370f7f889a0ecc6f280aef29cccdb960f6",
@@ -1207,24 +1250,24 @@
     "lastmod": "2026-12-12"
   },
   "/klinik/tanilar/sexual_dysfunctions_overview": {
-    "hash": "98e48776d338126608037c3421d962d32a23cab2c7314a85e1353aa95a0decaa",
-    "lastmod": "2026-12-12"
+    "hash": "d9877b597296d1b4208d4d0342135112747735c0381360a58ea0ba71ae6df0fd",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tanilar/paraphilic_disorders_overview": {
-    "hash": "9e1b6483e6f93f0abb30797729baa8296c5f09700aa16a5c5dfbc69e4b225e48",
-    "lastmod": "2026-12-12"
+    "hash": "e536e7e878db4078f9ddb081855ef658449cc2d677799049d2a84c74afaef185",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tanilar/gender_incongruence": {
-    "hash": "2f443646df89c36724bd47939c41402bb7e04334f662183e743c380c80075f6d",
-    "lastmod": "2026-12-12"
+    "hash": "d01fa28be7d35efc9e0f6bb0e7fa05fbfc2f37c8cd6abc2e8ef5ec1aad0362fd",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tanilar/peripartum_anxiety_ocd": {
-    "hash": "5ba2c06c7057a0500c044270d673bc08a08800225651467ea9856028920f0d44",
-    "lastmod": "2026-12-12"
+    "hash": "69cd988e507b52f9fe362f0f2104da2ecb65b4d004cd3c1edeacbf4e8d1240d5",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tanilar/hyperprolactinemia_iatrogenic": {
-    "hash": "5d72315e55b195f3c1d29b26e912c076516e3d4376d92d2367cf2e94a79d12a2",
-    "lastmod": "2026-12-12"
+    "hash": "ff9937af1712ce19e92917626b7eb47409ab1280fc0531b56f9b8c66b03a2ed4",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tedaviler/sertraline": {
     "hash": "defdd998da55f622088cb5a963359dd841d86eccf85cc65d02146d61e0cc9523"
@@ -1260,10 +1303,12 @@
     "hash": "670635dc419eb0bb11c551e06421631cdd984bb544ca7270bf7cedba83066a35"
   },
   "/klinik/tedaviler/clozapine": {
-    "hash": "27d6e45b124a987bba55938b96790463bd483d7466ae881c9a96357b0988b853"
+    "hash": "5a1788dc316841b02026c7e38618e576bfada8ec16217a79e50f7091079b263e",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tedaviler/lithium": {
-    "hash": "17f53a8e21a669871e66e7575d9241249a77071b860b02c85994a71217108cf3"
+    "hash": "240114dc90b7e77380966c87fe4bcdad757a7e633f85613498c1e6a75ac83f48",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tedaviler/valproate": {
     "hash": "317de8c30afa0c911ff59c99151a18cab0d70c6f94a44ea9985d4b9c68f04454"
@@ -1434,7 +1479,8 @@
     "hash": "f06edc72187a576f7939ec5eb8b377597d772aaae9210d4756d85a1131f91264"
   },
   "/klinik/tedaviler/acamprosate": {
-    "hash": "ec55ffd45a2c1647bf82f60f6109a8f3459de53ee5a750366bb21bde94007274"
+    "hash": "751b4d00912004011a32181f28a34ebcabb9693cb413cb9446d1a54cc7b123f7",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tedaviler/disulfiram": {
     "hash": "d2142993f15642c0a0b91339890d1e20dafb09fc49277545adefb748042a725b"
@@ -1473,7 +1519,8 @@
     "hash": "66d900fd5f738e6a1441b8110bf3b12298e9f0894d5e452cce178add5ba160ad"
   },
   "/klinik/tedaviler/gabapentin": {
-    "hash": "41863570f858941827b964905b8d653fcee5493d939fe7c23d9a9c79a3cf53d1"
+    "hash": "ef544eea91ea8f185d429a380e30d8185a9d37d34d565d3790b5ae6794b416ce",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tedaviler/prazosin": {
     "hash": "6b7526da753101ebacdba12b8edd31127425712f848a557fec445d5e8c03dee8"
@@ -1677,7 +1724,8 @@
     "hash": "4fef3ae394e3a2521e471839a504b17c0c7085429e16db9217a01ca5b3f25fe6"
   },
   "/klinik/tedaviler/thiamine": {
-    "hash": "8a4216b06010fd458aa330022e2bceea584e8ff1b76b85e12091d3c866d9dfd1"
+    "hash": "8c0045957bb3520f986e5ff65a601a797220234328ec6705d9e1ce9de37532bf",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tedaviler/dantrolene": {
     "hash": "8253b14e3d272fbc99651b2ecf2dd34007c507c8cc962d9d6ba2c91375bc5ba4"
@@ -1692,7 +1740,8 @@
     "hash": "5d4d10c5b5d9af4e7c0763b9010916f725a51c4c1dd2bee898b8c9cc6f2302d8"
   },
   "/klinik/tedaviler/lecanemab": {
-    "hash": "559ef9fab2eed5ab50e6579903aed8e365caf733977cf5c99b8fb2eb558c9d89"
+    "hash": "c18953b58d759286e89d54e81c7e8c5b031e002e5a2dd248bb9a66d5f2ba9646",
+    "lastmod": "2026-12-13"
   },
   "/klinik/tedaviler/donanemab": {
     "hash": "78be62fecde9b66e6a5f75c064c683a0bccdfa32b452b6f01421aacd3c7a146d"
@@ -1725,10 +1774,6 @@
   },
   "/klinik/olcekler/asrs": {
     "hash": "d28e8b59f532e881ebc8f6670a9489586d09fdb46f87819f87c2fe87ddaf6f02",
-    "lastmod": "2026-12-12"
-  },
-  "/klinik/olcekler/asex": {
-    "hash": "123e298a04865e95b9c87d31516f3f908ecb1668fc06051cc0f7d37936aa8c4f",
     "lastmod": "2026-12-12"
   },
   "/klinik/acil/agitation-violence": {
@@ -1785,11 +1830,12 @@
     "lastmod": "2026-12-12"
   },
   "/en": {
-    "hash": "414993d48f3f19e22021adb430666ea5ffdf12570b43549e838bd63d11adb44b",
-    "lastmod": "2026-12-12"
+    "hash": "444f906d94cb176ebdc5b4390faacdac4d08076d22300d006505616717f38c15",
+    "lastmod": "2026-12-13"
   },
   "/en/explore": {
-    "hash": "28cfb6fb34b7b8de15a440fc735f13056b0ec7852aded93fdc1616b1f01d7932"
+    "hash": "16eaf55b2848a14087403095cc2871c5f2867d3001f7c17704ab4001f2fcff36",
+    "lastmod": "2026-12-13"
   },
   "/en/about": {
     "hash": "cd78cae83be20c5c6eead06b208327dcfc8827fd333511e29d44af915714242f"
@@ -1809,6 +1855,42 @@
   },
   "/en/child-adolescent-psychiatry": {
     "hash": "b0c724e75755d21cd3cd81b51f08417e079f30e6e97accb4114b3c2638af59ed"
+  },
+  "/en/sexuality-and-psychology": {
+    "hash": "b1a52609783c9093a470146a391ea4fc2ae8aa545c6142cd522293197f9d7c68",
+    "lastmod": "2026-12-13"
+  },
+  "/en/sexuality-and-psychology/module/psychosexual-foundations": {
+    "hash": "d4d373e79efe9deedd3f606e60fab595241def78ed27423c0bafc8e880266599",
+    "lastmod": "2026-12-13"
+  },
+  "/en/sexuality-and-psychology/module/sexual-dysfunctions": {
+    "hash": "6f7dde1b1fa03859a2910651b46774a77b223eb7d056f6de2308c3ab25e74ca5",
+    "lastmod": "2026-12-13"
+  },
+  "/en/sexuality-and-psychology/module/psychiatry-and-sexuality": {
+    "hash": "e025ac499344fb66c49a2a15eebda48e6cf506e561da4e8a8494323a3e9c4c24",
+    "lastmod": "2026-12-13"
+  },
+  "/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health": {
+    "hash": "8b5f8ab755968b2018a6a2a11721adf7082dfd91273ea0e9d78a979997921f98",
+    "lastmod": "2026-12-13"
+  },
+  "/en/sexuality-and-psychology/module/sex-therapy": {
+    "hash": "3afceaedb0ec4bf751c81756fea11e8186fb1537f140d5be9650e391e3407aff",
+    "lastmod": "2026-12-13"
+  },
+  "/en/sexuality-and-psychology/module/relationships-and-intimacy": {
+    "hash": "2399c3a9276290e87bc2ec67cc0c7176afc03ea00a43992b48419722bf04282e",
+    "lastmod": "2026-12-13"
+  },
+  "/en/sexuality-and-psychology/module/special-clinical-topics": {
+    "hash": "292d0a10e2e85f95c295454ab6efceb3f1f5efeb9310cb75c90808effb2fd908",
+    "lastmod": "2026-12-13"
+  },
+  "/en/sexuality-and-psychology/module/clinical-assessment": {
+    "hash": "9ace51b42a40bd0d2d53d84589dac94b4460c7c90864a89f639b33ff553d0937",
+    "lastmod": "2026-12-13"
   },
   "/en/research": {
     "hash": "7bf19b201d0771d6c60e114186f69ff5e227825fea2e74a6d6c8e9d99abcc14e"
@@ -1836,7 +1918,8 @@
     "hash": "04e9cde297fcfdd9cc7fe529efa9cf9d6d5bab337d09120941362220cd28e917"
   },
   "/en/clinical": {
-    "hash": "cc5dbfef47c89a3b10a4f51e982fdb95ea062b04a1ebf828da8ac5c132cdd3ac"
+    "hash": "eae18cf2bd8037481330e4d051442a8e39df24d2782e93a11005a7788752a850",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/calculators": {
     "hash": "b4f053527ef547e19631c174b73ad871e6381be9ded5023b57957e5fc93ed3fb"
@@ -1845,7 +1928,8 @@
     "hash": "e44a16c830b77694b821046e5dac3560ce79474dd70fb6d9bbe4fe81a74cc53f"
   },
   "/en/clinical/scales": {
-    "hash": "d71b08501b4127e57ea1142f8d154e9d93848522bd7c3ca2d5e7ab6339342d81"
+    "hash": "8db33b0e3d19c1693632b0506e08b21e0a1acc59b94418ee557469a6330a99e9",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/disorders": {
     "hash": "8e714570e5250154382ca72bf3216ba1fddd5065a3d4ac79ebcaf709abf2ae5e"
@@ -1860,7 +1944,8 @@
     "hash": "b8e331e4861d63ccd0bb1f4be043969e03e29a98a841dbec97330c42fa945ae8"
   },
   "/en/clinical/guidelines": {
-    "hash": "777c7730fe0529bf21885e2a879b84ba35f0951a28d23402dd338211c7347ca5"
+    "hash": "ae02cd42d2d6d63c0298130415d75ef2e5b66f27ed525a17cf4394fa4dbd4925",
+    "lastmod": "2026-12-13"
   },
   "/en/psychodynamic": {
     "hash": "aecca02c02a00b35c0e86359bcd9970d4138591830369d5e51c74b2a603c29e1"
@@ -2556,8 +2641,8 @@
     "lastmod": "2026-12-12"
   },
   "/en/clinical/disorders/ptsd": {
-    "hash": "d5ee5393cc9316914ea59bfcf52e44eda55a8be2a30f20b9c3714493cdc14568",
-    "lastmod": "2026-12-12"
+    "hash": "d9dd4e02e781c4eafbc672c5b0ce031c2fc2a3441c3beb4af2cdfcd0bf06109b",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/disorders/adhd": {
     "hash": "b11dd490a46377cf16a73803773c2c73a053e536b620a56cd3439b45b0b7165b",
@@ -2668,8 +2753,8 @@
     "lastmod": "2026-12-12"
   },
   "/en/clinical/disorders/acute_stress": {
-    "hash": "98d98be67f71250412d34188f9b6efc31ffa8800a2fed3a366232e5bcebaa98d",
-    "lastmod": "2026-12-12"
+    "hash": "a71d9fdc63fe864f7cba6c9de06d0464b19208b1044b7bd4110719cb649e0e4d",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/disorders/complex_ptsd": {
     "hash": "77581b5535201a92a2a2859df6af07094c0c59351919aedd928a79a5861c7977",
@@ -2992,24 +3077,24 @@
     "lastmod": "2026-12-12"
   },
   "/en/clinical/disorders/sexual_dysfunctions_overview": {
-    "hash": "41e51501f233e44a40773390f8ea194ff3ee337dba95c3cdc51b0a8e1d06f5c7",
-    "lastmod": "2026-12-12"
+    "hash": "62997959050ad8da5489806ca0ac47bcb8e798ed839c6b3b6c6f8f3a4e424707",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/disorders/paraphilic_disorders_overview": {
-    "hash": "a7e4072f3557b8104c2dc960a5edec93f1a74ec4aa8145a975a73af7cff4c1de",
-    "lastmod": "2026-12-12"
+    "hash": "9c4431e5ee0c3b3ce92692eb0686ed75f7eb79b6ecc58831f3fad4be2c9887f4",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/disorders/gender_incongruence": {
-    "hash": "cfbc0638ccbbd9a7ad505fe85102868003a926c85415fafb420ab02b7e90f73e",
-    "lastmod": "2026-12-12"
+    "hash": "133be03d42aa58f13158f66fddb1568b280ea28cdfdb0a3f801dfcd6b533c972",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/disorders/peripartum_anxiety_ocd": {
-    "hash": "fc3556632f8e7d98d9d853aeb5d75f186b0c31dca19f64ee231ec4e9f0c8abac",
-    "lastmod": "2026-12-12"
+    "hash": "522af37809d180e5100cec8e078112c647f560225360df1c4823adb000665bb4",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/disorders/hyperprolactinemia_iatrogenic": {
-    "hash": "99f0c9cc4ef0b68278e9fc9bb0e2e5ac3c9e7a9114aea969e9ae5b0e2ec78699",
-    "lastmod": "2026-12-12"
+    "hash": "cb0164bb20882ed75003a7c321760af4b9cc8aef4abddbdd0d2c56dd5dd70995",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/medications/sertraline": {
     "hash": "636a53096f1a917c6eddf25d33ae77abbde2049aa0bc703fedb3695074ade83e"
@@ -3490,7 +3575,8 @@
     "hash": "dcb46ae11dfa81ad617a8bda27ae4550e43e1331f5420362bb9bc7a3df822696"
   },
   "/en/clinical/medications/thiamine": {
-    "hash": "61254fc33270dc79bc114c293c6b0251e6f6a04c93dd5e9dfbdb5d942caafc0d"
+    "hash": "d87b07c9d35f7e84436edc262bdfe0e1a2c46fade59c14952cd3fe34083b1824",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/medications/dantrolene": {
     "hash": "60d0b303e8088b9864bb230fe5e031bbc995708326f838dfd505eed3be5aba10"
@@ -3505,7 +3591,8 @@
     "hash": "9e9b3393a1df0ae985f725745cde0f000694b3f8b29289b8cf8b50a3f58b2e63"
   },
   "/en/clinical/medications/lecanemab": {
-    "hash": "19590fa7ed13dd1936c1d6deb38accd119e0984b3cc2308a6465ff375d482932"
+    "hash": "b6468fb7051b5a0a9262d08c53a5550a6a90c7aa6bb70b727714d5fcf7002f76",
+    "lastmod": "2026-12-13"
   },
   "/en/clinical/medications/donanemab": {
     "hash": "3e5d9384009e1de09737e152fd8abdac095a2323fc46bf81485d18127209c4aa"
@@ -3533,9 +3620,6 @@
   },
   "/en/clinical/scales/asrs": {
     "hash": "8c61bc878322b28a4c889418230d52456afcd0d4b1fe432531174508d3bc8cff"
-  },
-  "/en/clinical/scales/asex": {
-    "hash": "fa0cba66ba3ff3f0a98d628eb18a9da77c3dd6a713a49dc3a38ab35046b7508e"
   },
   "/en/clinical/emergency/agitation-violence": {
     "hash": "a8fa613ef453111b02338d94586ecf5bb60a57590a815e021eb4cdef76ca98bc"

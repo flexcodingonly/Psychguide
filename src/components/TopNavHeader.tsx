@@ -30,6 +30,7 @@ import { MedicalBrandLogo } from './MedicalThemeDecorations';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getUiStrings } from '../i18n/uiStrings';
 import { getRoutePath } from '../utils/navigation';
+import { SEXUAL_HEALTH_MODULES } from '../data/sexualHealthData';
 
 interface TopNavHeaderProps {
   userMode: UserPortalMode;
@@ -50,7 +51,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   const { lang, isEn, setLanguage } = useLanguage();
   const ui = getUiStrings(lang);
 
-  const [openDropdown, setOpenDropdown] = useState<'patient' | 'clinical' | 'academic' | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<'patient' | 'clinical' | 'sexual_health' | 'academic' | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -224,6 +225,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <Layers className="w-4 h-4 text-[#1B2A41]" />
         },
         {
+          portal: 'child_psychiatry',
+          label: '7b. Child & Adolescent Psychiatry',
+          desc: 'Secondary specialty directory · age-band parent guides & developmental care',
+          icon: <Heart className="w-4 h-4 text-[#566A77]" />
+        },
+        {
           section: 'references',
           label: '8. Guidelines & Literature',
           desc: 'International matrix of APA, NICE, CANMAT, Maudsley & WHO',
@@ -290,6 +297,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           label: '7. Özel Alanlar & CLP',
           desc: 'Gebelik-emzirme, geriatri, çocuk-ergen, bağımlılık ve adli',
           icon: <Layers className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'child_psychiatry',
+          label: '7b. Çocuk & Ergen Psikiyatrisi',
+          desc: 'İkincil uzmanlık dizini · gelişimsel rehberler ve ebeveyn kaynakları',
+          icon: <Heart className="w-4 h-4 text-[#566A77]" />
         },
         {
           section: 'references',
@@ -385,7 +398,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
 
   const homeHref = getRoutePath('home', undefined, undefined, lang);
   const exploreHref = getRoutePath('explore', undefined, undefined, lang);
-  const childPsychiatryHref = getRoutePath('child_psychiatry', undefined, undefined, lang);
+  const sexualHealthHref = getRoutePath('sexual_health', undefined, undefined, lang);
   const resourcesHref = getRoutePath('resources', undefined, undefined, lang);
   const expHref = getRoutePath('experimental', undefined, undefined, lang);
   const aboutHref = getRoutePath('about', undefined, undefined, lang);
@@ -592,6 +605,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                             onNavigatePortal('experimental');
                           } else if (item.portal === 'research') {
                             onNavigatePortal('research');
+                          } else if (item.portal === 'child_psychiatry') {
+                            onNavigatePortal('child_psychiatry');
                           } else if (item.isHub) {
                             onNavigatePortal('professional', undefined);
                           } else if (item.section) {
@@ -621,27 +636,79 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             )}
           </div>
 
-          {/* 3b. Child & Adolescent Psychiatry */}
-          <a
-            href={childPsychiatryHref}
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              setOpenDropdown(null);
-              onNavigatePortal('child_psychiatry');
-            }}
-            aria-current={userMode === 'child_psychiatry' ? 'page' : undefined}
-            className={`px-1.5 2xl:px-2 h-full inline-flex items-center text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
-              userMode === 'child_psychiatry'
-                ? 'text-[#0F1C2E] font-semibold'
-                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
-            }`}
-          >
-            <span>{ui.nav.childPsychiatry}</span>
-            {userMode === 'child_psychiatry' && (
-              <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
+          {/* 3b. Sexuality & Psychology / Cinsellik & Psikoloji Dropdown */}
+          <div className="relative h-full flex items-center">
+            <button
+              type="button"
+              onClick={() => setOpenDropdown(openDropdown === 'sexual_health' ? null : 'sexual_health')}
+              aria-expanded={openDropdown === 'sexual_health'}
+              aria-current={userMode === 'sexual_health' ? 'page' : undefined}
+              className={`inline-flex items-center gap-1 px-1.5 2xl:px-2 h-full text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
+                userMode === 'sexual_health'
+                  ? 'text-[#292333] font-semibold'
+                  : 'text-[#3B4E5C] font-medium hover:text-[#292333]'
+              }`}
+            >
+              <span>{ui.nav.sexualHealth}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#AAB7C4] transition-transform duration-150 ${
+                  openDropdown === 'sexual_health' ? 'rotate-180 text-[#292333]' : ''
+                }`}
+              />
+              {userMode === 'sexual_health' && (
+                <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#292333]" />
+              )}
+            </button>
+
+            {openDropdown === 'sexual_health' && (
+              <div className="absolute left-0 top-full mt-1.5 w-[380px] bg-white/95 backdrop-blur-xl border border-[#E2D9DF] rounded-xl shadow-[0_14px_34px_-14px_rgba(41,35,51,0.16)] p-2 z-50">
+                <div className="px-3 py-2 border-b border-[#E2D9DF]/80 mb-1 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-[#514156]">
+                    {isEn ? 'Psychosexual Health & Sexual Medicine' : 'Psikoseksüel Sağlık & Cinsel Tıp'}
+                  </span>
+                  <a
+                    href={sexualHealthHref}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      setOpenDropdown(null);
+                      onNavigatePortal('sexual_health');
+                    }}
+                    className="text-xs font-semibold text-[#292333] hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    {isEn ? 'Portal Overview →' : 'Ana Portal →'}
+                  </a>
+                </div>
+                <div className="space-y-0.5 max-h-[65vh] overflow-y-auto">
+                  {SEXUAL_HEALTH_MODULES.map((mod) => (
+                    <button
+                      key={mod.id}
+                      type="button"
+                      onClick={() => {
+                        setOpenDropdown(null);
+                        onNavigatePortal(
+                          'sexual_health',
+                          undefined,
+                          isEn ? `module/${mod.enSlug}` : `modul/${mod.trSlug}`
+                        );
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-lg flex items-start gap-2.5 hover:bg-[#F7F5F2] transition-colors cursor-pointer"
+                    >
+                      <span className="text-[11px] font-mono text-[#80677E] mt-0.5 shrink-0">{mod.number}</span>
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-medium text-[#292333] leading-snug">
+                          {isEn ? mod.titleEn : mod.titleTr}
+                        </div>
+                        <div className="text-[11px] text-[#514156] leading-snug line-clamp-1 mt-0.5">
+                          {isEn ? mod.summaryEn : mod.summaryTr}
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
-          </a>
+          </div>
 
           {/* 4. Resources / Kaynaklar */}
           <a
@@ -968,20 +1035,20 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             type="button"
             onClick={() => {
               setIsMobileMenuOpen(false);
-              onNavigatePortal('child_psychiatry');
+              onNavigatePortal('sexual_health');
             }}
             className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between gap-2 border cursor-pointer transition-colors ${
-              userMode === 'child_psychiatry'
-                ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7]'
+              userMode === 'sexual_health'
+                ? 'bg-[#292333] text-[#F7F5F2] border-[#292333]'
+                : 'bg-[#F7F5F2] text-[#292333] border-[#E2D9DF]'
             }`}
           >
             <span className="inline-flex items-center gap-2">
               <Heart className="w-4 h-4" />
-              <span>{ui.nav.childPsychiatryFull}</span>
+              <span>{ui.nav.sexualHealth}</span>
             </span>
             <span className="text-[11px] opacity-80">
-              {isEn ? 'Parents & Clinicians' : 'Ebeveyn & Hekim'}
+              {isEn ? '8 Modules · 64 Topics' : '8 Modül · 64 Konu'}
             </span>
           </button>
 
@@ -1055,6 +1122,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                       onNavigatePortal('experimental');
                     } else if (item.portal === 'research') {
                       onNavigatePortal('research');
+                    } else if (item.portal === 'child_psychiatry') {
+                      onNavigatePortal('child_psychiatry');
                     } else if (item.isHub) {
                       onNavigatePortal('professional', undefined);
                     } else if (item.section) {

@@ -22,6 +22,7 @@ import { MEDICATIONS_DATA } from '../data/medicationsData';
 import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
 import { EMERGENCY_TOPICS_DATA_EN } from '../i18n/enProtocolsPart1';
 import { COMMON_SYMPTOMS_DATA } from '../data/commonSymptomsData';
+import { SEXUAL_HEALTH_MODULES, SEXUAL_HEALTH_TOPICS } from '../data/sexualHealthData';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
@@ -71,7 +72,8 @@ export type SearchCategory =
   | 'emergency'
   | 'guidelines'
   | 'research'
-  | 'psychodynamic';
+  | 'psychodynamic'
+  | 'sexual_health';
 
 interface SupplementalSearchEntry {
   id: string;
@@ -80,7 +82,7 @@ interface SupplementalSearchEntry {
   title: string;
   sub: string;
   badge?: string;
-  portal: 'patient' | 'professional' | 'psychodynamic' | 'experimental' | 'research' | 'resources' | 'child_psychiatry';
+  portal: 'patient' | 'professional' | 'psychodynamic' | 'sexual_health' | 'experimental' | 'research' | 'resources' | 'child_psychiatry';
   section?: NavSection;
   targetId?: string;
   terms: string;
@@ -763,6 +765,69 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
+    // 9b. Sexuality & Psychology (8 modules + 64 topics)
+    SEXUAL_HEALTH_MODULES.forEach(mod => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [mod.titleTr, mod.titleEn],
+        secondaryFields: ['cinsellik', 'psikoseksuel', 'sexuality', 'sexual medicine', mod.trSlug, mod.enSlug],
+        bodyFields: [mod.summaryTr, mod.summaryEn, mod.scopeTr, mod.scopeEn],
+        authorityBoost: 72
+      });
+      if (score > 0) {
+        const itemId = `sh-mod-${mod.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'sexual_health',
+          categoryLabel: isEn ? 'Sexuality & Psychology' : 'Cinsellik & Psikoloji',
+          title: isEn ? mod.titleEn : mod.titleTr,
+          subtitle: isEn ? mod.summaryEn.slice(0, 95) : mod.summaryTr.slice(0, 90),
+          badge: isEn ? `Module ${mod.number}` : `Modül ${mod.number}`,
+          score,
+          icon: <Brain className="w-4 h-4 text-[#514156]" />,
+          action: () => {
+            if (onSwitchPortal) {
+              onSwitchPortal('sexual_health', undefined, isEn ? `module/${mod.enSlug}` : `modul/${mod.trSlug}`);
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
+    SEXUAL_HEALTH_TOPICS.forEach(topic => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [topic.titleTr, topic.titleEn],
+        secondaryFields: [...(topic.searchAliasesTr || []), ...(topic.searchAliasesEn || []), topic.trSlug, topic.enSlug],
+        bodyFields: [topic.paragraphsTr[0], topic.paragraphsEn[0]],
+        authorityBoost: topic.contentStatus === 'substantive' ? 76 : 52
+      });
+      if (score > 0) {
+        const itemId = `sh-topic-${topic.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'sexual_health',
+          categoryLabel: isEn ? 'Sexuality & Psychology' : 'Cinsellik & Psikoloji',
+          title: isEn ? topic.titleEn : topic.titleTr,
+          subtitle: (isEn ? topic.paragraphsEn[0] : topic.paragraphsTr[0] || '').slice(0, 95),
+          badge: `#${String(topic.number).padStart(2, '0')}`,
+          score,
+          icon: <BookOpen className="w-4 h-4 text-[#514156]" />,
+          action: () => {
+            if (onSwitchPortal) {
+              onSwitchPortal('sexual_health', undefined, isEn ? topic.enSlug : topic.trSlug);
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
     // 10. Experimental 3D Lab exhibits (All 10 scenes)
     const experimentalTrMap: Record<string, { title: string; desc: string }> = {
       interactions: {
@@ -1227,7 +1292,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         { id: 'emergency', label: 'Emergency' },
         { id: 'guidelines', label: 'Guidelines' },
         { id: 'research', label: 'Research' },
-        { id: 'psychodynamic', label: 'Psychodynamic' }
+        { id: 'psychodynamic', label: 'Psychodynamic' },
+        { id: 'sexual_health', label: 'Sexuality & Psychology' }
       ]
     : [
         { id: 'all', label: 'Tümü' },
@@ -1239,7 +1305,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         { id: 'emergency', label: 'Acil' },
         { id: 'guidelines', label: 'Kılavuzlar' },
         { id: 'research', label: 'Araştırmalar' },
-        { id: 'psychodynamic', label: 'Psikodinamik' }
+        { id: 'psychodynamic', label: 'Psikodinamik' },
+        { id: 'sexual_health', label: 'Cinsellik & Psikoloji' }
       ];
 
   const suggestedTags = isEn

@@ -640,7 +640,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
     ],
     clinicalPearls: [
       'Ağır RLS’li bir hastada akşam bulantısı için metoklopramid veya uykusuzluk için difenhidramin verilmesi dakikalar-saatler içinde dayanılmaz bir bacak krizi tetikleyebilir!',
-      'Dopamin agonisti altındaki hastada "ilacı 1 saat geç alınca öğleden sonra kollarımda bile karıncalanma başlıyor" cümlesi augmentasyonun patognomonik ipucudur — dozu artırmayın, azaltıp alfa-2-delta + IV demire geçin.'
+      'Dopamin agonisti altındaki hastada "ilacı 1 saat geç alınca öğleden sonra kollarımda bile karıncalanma başlıyor" cümlesi augmentasyonun tipik klinik ipucudur — dozu artırmayın, azaltıp alfa-2-delta + IV demire geçin.'
     ]
   }
 ];

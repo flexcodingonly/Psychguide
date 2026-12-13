@@ -5,6 +5,7 @@ import {
   SECTION_TO_SLUG_EN,
   resolveExperimentalSlugAlias,
   resolvePatientConditionSlugAlias,
+  resolveSexualHealthSlugAlias,
   resolveSymptomSlugAlias
 } from './routeAliases.ts';
 import type { AppLanguage, NavSection, UserPortalMode } from '../types.ts';
@@ -59,6 +60,19 @@ export function buildStaticRoutePath(
   if (portal === 'contact') return isEn ? '/en/contact' : '/iletisim';
   if (portal === 'legal') return isEn ? '/en/terms' : '/kullanim-kosullari';
   if (portal === 'child_psychiatry') return isEn ? '/en/child-adolescent-psychiatry' : '/cocuk-ergen-psikiyatrisi';
+
+  if (portal === 'sexual_health') {
+    const base = isEn ? '/en/sexuality-and-psychology' : '/cinsellik-ve-psikoloji';
+    if (!targetId) return base;
+    const localized = resolveSexualHealthSlugAlias(targetId, lang);
+    if (localized.startsWith('module/') || localized.startsWith('modul/')) {
+      const idx = localized.indexOf('/');
+      const prefix = localized.slice(0, idx);
+      const modSlug = localized.slice(idx + 1);
+      return `${base}/${prefix}/${encodeURIComponent(modSlug)}`;
+    }
+    return `${base}/${encodeURIComponent(localized)}`;
+  }
 
   if (portal === 'patient') {
     const base = isEn ? '/en/everyone' : '/bireysel';

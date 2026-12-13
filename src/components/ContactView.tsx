@@ -149,7 +149,7 @@ export const ContactView: React.FC<ContactViewProps> = ({
           </a>
           <button
             type="button"
-            onClick={() => onNavigatePortal('patient', undefined, 'acil-durumlar')}
+            onClick={() => onNavigatePortal('patient', undefined, isEn ? 'emergency' : 'acil-durumlar')}
             className="min-h-[40px] px-3.5 py-2 bg-white hover:bg-[#fae9e7] text-[#8c2d29] border border-[#ebcbc7] text-xs font-medium rounded-xl transition-colors cursor-pointer"
           >
             {isEn ? 'All Crisis Helplines' : 'Tüm Destek Hatları'}

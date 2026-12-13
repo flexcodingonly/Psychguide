@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-13",
   "primaryDomain": "https://trpsikiyatri.com",
   "summary": {
-    "indexableTotal": 1096,
-    "indexableTr": 548,
-    "indexableEn": 548,
-    "noIndexTotal": 662,
+    "indexableTotal": 1112,
+    "indexableTr": 556,
+    "indexableEn": 556,
+    "noIndexTotal": 792,
     "disorders": 120,
     "medications": 159,
     "symptoms": 176,
@@ -14,13 +14,15 @@
     "expandedAzIndexable": 0,
     "expandedAzNoIndex": 282,
     "totalAzCatalog": 458,
-    "activeScales": 7,
-    "disabledScales": 34,
+    "activeScales": 6,
+    "disabledScales": 35,
     "patientConditionsTotal": 30,
     "patientConditionsActive": 15,
     "patientConditionsDraft": 15,
     "emergencies": 6,
     "specialAreas": 9,
+    "sexualHealthModules": 8,
+    "sexualHealthTopicsNoIndex": 64,
     "psychodynamicArticles": 20,
     "experimental3DLabs": 10
   },
@@ -59,6 +61,20 @@
       "enCount": 9,
       "sampleTr": "/cocuk-ergen-psikiyatrisi",
       "sampleEn": "/en/child-adolescent-psychiatry"
+    },
+    {
+      "cluster": "sexual_health_portal",
+      "trCount": 1,
+      "enCount": 1,
+      "sampleTr": "/cinsellik-ve-psikoloji",
+      "sampleEn": "/en/sexuality-and-psychology"
+    },
+    {
+      "cluster": "sexual_health_module",
+      "trCount": 8,
+      "enCount": 8,
+      "sampleTr": "/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
+      "sampleEn": "/en/sexuality-and-psychology/module/psychosexual-foundations"
     },
     {
       "cluster": "research_hub",
@@ -244,8 +260,8 @@
     },
     {
       "cluster": "clinical_scale",
-      "trCount": 7,
-      "enCount": 7,
+      "trCount": 6,
+      "enCount": 6,
       "sampleTr": "/klinik/olcekler/cgi",
       "sampleEn": "/en/clinical/scales/cgi"
     },
@@ -361,6 +377,123 @@
       "alternateEn": "https://trpsikiyatri.com/en/child-adolescent-psychiatry",
       "priority": "0.9",
       "relatedLinksCount": 3
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji",
+      "lang": "tr",
+      "cluster": "sexual_health_portal",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology",
+      "priority": "0.95",
+      "relatedLinksCount": 10
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
+      "lang": "tr",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Psikoseksüel Temeller · Cinsellik & Psikoloji | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychosexual-foundations",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
+      "lang": "tr",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Cinsel İşlev Bozuklukları · Cinsellik & Psikoloji | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sexual-dysfunctions",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
+      "lang": "tr",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Psikiyatri ve Cinsellik · Cinsellik & Psikoloji | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
+      "lang": "tr",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Psikofarmakoloji ve Cinsel Sağlık · Cinsellik & Psikoloji | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/cinsel-terapi",
+      "lang": "tr",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Cinsel Terapi · Cinsellik & Psikoloji | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sex-therapy",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik",
+      "lang": "tr",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "İlişkiler ve Yakınlık · Cinsellik & Psikoloji | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/relationships-and-intimacy",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/ozel-klinik-konular",
+      "lang": "tr",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Özel Klinik Konular · Cinsellik & Psikoloji | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/special-clinical-topics",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/modul/klinik-degerlendirme",
+      "lang": "tr",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Klinik Değerlendirme · Cinsellik & Psikoloji | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/klinik-degerlendirme",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/klinik-degerlendirme",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/clinical-assessment",
+      "priority": "0.9",
+      "relatedLinksCount": 6
     },
     {
       "path": "/arastirmalar",
@@ -511,12 +644,12 @@
       "cluster": "clinical_scales_hub",
       "audience": "clinician",
       "intent": "clinical_tool_usage",
-      "title": "Klinik Psikiyatri Ölçekleri (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX) | TRPsikiyatri",
+      "title": "Klinik Psikiyatri Ölçekleri (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) | TRPsikiyatri",
       "canonicalUrl": "https://trpsikiyatri.com/klinik/olcekler",
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar",
@@ -5027,7 +5160,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/peripartum_anxiety_ocd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/peripartum_anxiety_ocd",
       "priority": "0.85",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 6
     },
     {
       "path": "/klinik/tanilar/hyperprolactinemia_iatrogenic",
@@ -7188,19 +7321,6 @@
       "relatedLinksCount": 2
     },
     {
-      "path": "/klinik/olcekler/asex",
-      "lang": "tr",
-      "cluster": "clinical_scale",
-      "audience": "clinician",
-      "intent": "clinical_tool_usage",
-      "title": "ACYÖ / ASEX — Arizona Cinsel Yaşantılar Ölçeği (ACYÖ / ASEX) Skorlama & Klinik Yorumlama | TRPsikiyatri",
-      "canonicalUrl": "https://trpsikiyatri.com/klinik/olcekler/asex",
-      "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/asex",
-      "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/asex",
-      "priority": "0.85",
-      "relatedLinksCount": 2
-    },
-    {
       "path": "/klinik/acil/agitation-violence",
       "lang": "tr",
       "cluster": "clinical_emergency",
@@ -7487,6 +7607,123 @@
       "relatedLinksCount": 3
     },
     {
+      "path": "/en/sexuality-and-psychology",
+      "lang": "en",
+      "cluster": "sexual_health_portal",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology",
+      "priority": "0.95",
+      "relatedLinksCount": 10
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/psychosexual-foundations",
+      "lang": "en",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Psychosexual Foundations · Sexuality & Psychology | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychosexual-foundations",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychosexual-foundations",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/sexual-dysfunctions",
+      "lang": "en",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Sexual Dysfunctions · Sexuality & Psychology | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sexual-dysfunctions",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sexual-dysfunctions",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
+      "lang": "en",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Psychiatry and Sexuality · Sexuality & Psychology | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
+      "lang": "en",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Psychopharmacology and Sexual Health · Sexuality & Psychology | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/sex-therapy",
+      "lang": "en",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Sex Therapy · Sexuality & Psychology | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sex-therapy",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sex-therapy",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/relationships-and-intimacy",
+      "lang": "en",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Relationships and Intimacy · Sexuality & Psychology | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/relationships-and-intimacy",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/relationships-and-intimacy",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/special-clinical-topics",
+      "lang": "en",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Special Clinical Topics · Sexuality & Psychology | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/special-clinical-topics",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/special-clinical-topics",
+      "priority": "0.9",
+      "relatedLinksCount": 7
+    },
+    {
+      "path": "/en/sexuality-and-psychology/module/clinical-assessment",
+      "lang": "en",
+      "cluster": "sexual_health_module",
+      "audience": "both",
+      "intent": "patient_education",
+      "title": "Clinical Assessment · Sexuality & Psychology | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/clinical-assessment",
+      "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/klinik-degerlendirme",
+      "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/clinical-assessment",
+      "priority": "0.9",
+      "relatedLinksCount": 6
+    },
+    {
       "path": "/en/research",
       "lang": "en",
       "cluster": "research_hub",
@@ -7635,12 +7872,12 @@
       "cluster": "clinical_scales_hub",
       "audience": "clinician",
       "intent": "clinical_tool_usage",
-      "title": "Clinical Psychiatry Rating Scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX) | TRPsikiyatri",
+      "title": "Clinical Psychiatry Rating Scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) | TRPsikiyatri",
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales",
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders",
@@ -12151,7 +12388,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar/peripartum_anxiety_ocd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders/peripartum_anxiety_ocd",
       "priority": "0.85",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/clinical/disorders/hyperprolactinemia_iatrogenic",
@@ -14308,19 +14545,6 @@
       "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/asrs",
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/asrs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/asrs",
-      "priority": "0.85",
-      "relatedLinksCount": 2
-    },
-    {
-      "path": "/en/clinical/scales/asex",
-      "lang": "en",
-      "cluster": "clinical_scale",
-      "audience": "clinician",
-      "intent": "clinical_tool_usage",
-      "title": "ASEX — Arizona Sexual Experiences Scale (ASEX) Scoring & Interpretation | TRPsikiyatri",
-      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/scales/asex",
-      "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/asex",
-      "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/asex",
       "priority": "0.85",
       "relatedLinksCount": 2
     },
@@ -18277,6 +18501,18 @@
       "reason": "scoringEnabled === false (reference-only / licensed scale)"
     },
     {
+      "path": "/klinik/olcekler/asex",
+      "lang": "tr",
+      "cluster": "disabled_scale_reference",
+      "reason": "scoringEnabled === false (reference-only / licensed scale)"
+    },
+    {
+      "path": "/en/clinical/scales/asex",
+      "lang": "en",
+      "cluster": "disabled_scale_reference",
+      "reason": "scoringEnabled === false (reference-only / licensed scale)"
+    },
+    {
       "path": "/klinik/olcekler/borderline_best",
       "lang": "tr",
       "cluster": "disabled_scale_reference",
@@ -18478,6 +18714,774 @@
       "path": "/en/everyone/condition/postpartum-psychosis",
       "lang": "en",
       "cluster": "draft_patient_condition",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsellik-ve-ruh-sagligi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexuality-and-mental-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-yanit-dongusu",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-response-cycle",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-istek-ve-libido",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-desire-and-libido",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-uyarilma",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-arousal",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/orgazm-fizyolojisi-ve-psikolojisi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/physiology-and-psychology-of-orgasm",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-yanitin-norobiyolojisi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/neurobiology-of-sexual-response",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/psikoseksuel-gelisim",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/psychosexual-development",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/beden-algisi-ve-cinsellik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/body-image-and-sexuality",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/erektil-disfonksiyon",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/erectile-dysfunction",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/erken-bosalma",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/premature-ejaculation",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/gec-bosalma",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/delayed-ejaculation",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/erkekte-hipoaktif-cinsel-istek",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/male-hypoactive-sexual-desire",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/kadinda-cinsel-ilgi-ve-uyarilma-bozuklugu",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/female-sexual-interest-and-arousal-disorder",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/hipoaktif-cinsel-istek-bozuklugu",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/hypoactive-sexual-desire-disorder",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/kadinda-orgazm-bozuklugu",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/female-orgasmic-disorder",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/anorgazmi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/anorgasmia",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/genito-pelvik-agri-ve-penetrasyon-bozuklugu",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/genito-pelvic-pain-penetration-disorder",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/vajinismus",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/vaginismus",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/disparoni-ve-vulvodini",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/dyspareunia-and-vulvodynia",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/ilac-iliskili-cinsel-islev-bozuklugu",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/medication-induced-sexual-dysfunction",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/depresyon-ve-cinsellik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/depression-and-sexuality",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/anksiyete-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/anxiety-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-performans-anksiyetesi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-performance-anxiety",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/bipolar-bozukluk-ve-cinsellik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/bipolar-disorder-and-sexuality",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/sizofreni-ve-cinsel-saglik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/schizophrenia-and-sexual-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/okb-ve-cinsel-obsesyonlar",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/ocd-and-sexual-obsessions",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/tssb-dissosiyasyon-ve-yakinlik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/ptsd-dissociation-and-intimacy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/ssri-ve-snri-iliskili-cinsel-yan-etkiler",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/ssri-and-snri-sexual-side-effects",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/pssd-ssri-sonrasi-cinsel-islev-bozuklugu",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/post-ssri-sexual-dysfunction-pssd",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/antipsikotikler-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/antipsychotics-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/antipsikotik-iliskili-hiperprolaktinemi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/antipsychotic-induced-hyperprolactinemia",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/duygudurum-dengeleyiciler-ve-cinsellik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/mood-stabilizers-and-sexuality",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/antidepresanlarin-karsilastirmali-cinsel-yan-etki-profilleri",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/comparative-sexual-side-effect-profiles-of-antidepressants",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/ilac-iliskili-cinsel-yan-etkilerin-klinik-yonetimi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/clinical-management-of-medication-sexual-side-effects",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/hormonlar-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/hormones-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/dopamin-agonistleri-ve-durtu-kontrol-sorunlari",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/dopamine-agonists-and-impulse-control",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-terapinin-temel-ilkeleri",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/core-principles-of-sex-therapy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/psikoegitim-ve-cinsel-mitler",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/psychoeducation-and-sexual-myths",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/sensate-focus-yaklasimi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sensate-focus-approach",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/bilissel-davranisci-cinsel-terapi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/cognitive-behavioral-sex-therapy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cift-temelli-cinsel-terapi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/couple-based-sex-therapy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/farkindalik-temelli-cinsel-mudahaleler",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/mindfulness-based-interventions",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/travma-duyarli-cinsel-terapi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/trauma-informed-sex-therapy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/multidisipliner-pelvik-taban-yaklasimi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/multidisciplinary-pelvic-floor-approach",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/baglanma-oruntuleri-ve-cinsel-yakinlik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/attachment-patterns-and-sexual-intimacy",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-istek-farkliliklari",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-desire-discrepancies",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/duygusal-yakinlik-ve-iletisim",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/emotional-intimacy-and-communication",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/reddedilme-hassasiyeti-ve-cinsel-ozsaygi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/rejection-sensitivity-and-sexual-self-esteem",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/iliski-catismasi-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/relationship-conflict-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-doyum-ve-yasam-kalitesi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-satisfaction-and-quality-of-life",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/kompulsif-cinsel-davranis-bozuklugu-csbd",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/compulsive-sexual-behaviour-disorder-csbd",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/parafili-ve-parafilik-bozukluklarin-ayrimi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/paraphilias-and-paraphilic-disorders-distinction",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-yonelim-ve-ruh-sagligi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-orientation-and-mental-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsiyet-kimligi-ve-ruh-sagligi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/gender-identity-and-mental-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-travma-ve-psikolojik-etkileri",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-trauma-and-psychological-effects",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/riza-sinirlar-ve-guvenlik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/consent-boundaries-and-safety",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/menopoz-ve-cinsel-saglik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/menopause-and-sexual-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/perinatal-donem-ve-cinsel-saglik",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/perinatal-period-and-sexual-health",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/kronik-hastaliklar-ve-cinsel-islev",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/chronic-illness-and-sexual-function",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-oyku-alma",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-history-taking",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/biyopsikososyal-psikoseksuel-formulasyon",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/biopsychosocial-psychosexual-formulation",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-islev-bozukluklarinda-ayirici-tani",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/differential-diagnosis-of-sexual-dysfunctions",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/cinsel-islev-degerlendirme-olcekleri",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/sexual-function-assessment-scales",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/cinsellik-ve-psikoloji/multidisipliner-yonlendirme-ve-tedavi-planlamasi",
+      "lang": "tr",
+      "cluster": "sexual_health_topic_pending",
+      "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/en/sexuality-and-psychology/multidisciplinary-referral-and-care-planning",
+      "lang": "en",
+      "cluster": "sexual_health_topic_pending",
       "reason": "editorial_draft_pending_clinical_review"
     }
   ]

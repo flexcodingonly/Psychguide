@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://trpsikiyatri.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/" />
@@ -17,6 +17,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/kesfet</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/kesfet" />
@@ -75,6 +76,91 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cocuk-ergen-psikiyatrisi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/child-adolescent-psychiatry" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cocuk-ergen-psikiyatrisi" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji" />
+    <image:image>
+      <image:loc>https://trpsikiyatri.com/og-cover.jpg</image:loc>
+      <image:title>Cinsellik &amp; Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp | TRPsikiyatri</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychosexual-foundations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology/module/sexual-dysfunctions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychiatry-and-sexuality" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology/module/sex-therapy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology/module/relationships-and-intimacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology/module/special-clinical-topics" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/klinik-degerlendirme</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/klinik-degerlendirme" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/sexuality-and-psychology/module/clinical-assessment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/klinik-degerlendirme" />
   </url>
   <url>
     <loc>https://trpsikiyatri.com/arastirmalar</loc>
@@ -151,6 +237,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik" />
@@ -179,6 +266,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/olcekler</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/olcekler" />
@@ -227,6 +315,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/kilavuzlar</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/kilavuzlar" />
@@ -1499,6 +1588,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/bireysel/belirtiler/anosognozi-nedir</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/bireysel/belirtiler/anosognozi-nedir" />
@@ -1619,6 +1709,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/bireysel/belirtiler/alien-hand-sendromu</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/bireysel/belirtiler/alien-hand-sendromu" />
@@ -1675,6 +1766,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/bireysel/belirtiler/remisyon-nedir</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/bireysel/belirtiler/remisyon-nedir" />
@@ -2089,7 +2181,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tanilar/ptsd</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tanilar/ptsd" />
@@ -2341,7 +2433,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tanilar/acute_stress</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tanilar/acute_stress" />
@@ -3070,7 +3162,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tanilar/sexual_dysfunctions_overview</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tanilar/sexual_dysfunctions_overview" />
@@ -3079,7 +3171,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tanilar/paraphilic_disorders_overview</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tanilar/paraphilic_disorders_overview" />
@@ -3088,7 +3180,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tanilar/gender_incongruence</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tanilar/gender_incongruence" />
@@ -3097,7 +3189,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tanilar/peripartum_anxiety_ocd</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tanilar/peripartum_anxiety_ocd" />
@@ -3106,7 +3198,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tanilar/hyperprolactinemia_iatrogenic</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tanilar/hyperprolactinemia_iatrogenic" />
@@ -3203,6 +3295,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tedaviler/clozapine</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tedaviler/clozapine" />
@@ -3211,6 +3304,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tedaviler/lithium</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tedaviler/lithium" />
@@ -3667,6 +3761,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tedaviler/acamprosate</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tedaviler/acamprosate" />
@@ -3771,6 +3866,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tedaviler/gabapentin</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tedaviler/gabapentin" />
@@ -4315,6 +4411,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tedaviler/thiamine</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tedaviler/thiamine" />
@@ -4355,6 +4452,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/tedaviler/lecanemab</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/tedaviler/lecanemab" />
@@ -4438,15 +4536,6 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/olcekler/asrs" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/clinical/scales/asrs" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/klinik/olcekler/asrs" />
-  </url>
-  <url>
-    <loc>https://trpsikiyatri.com/klinik/olcekler/asex</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/olcekler/asex" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/clinical/scales/asex" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/klinik/olcekler/asex" />
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/acil/agitation-violence</loc>

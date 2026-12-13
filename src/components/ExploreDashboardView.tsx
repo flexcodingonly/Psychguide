@@ -42,6 +42,7 @@ import {
   BENZODIAZEPINE_DATA
 } from '../data/clinicalTablesData';
 import { EN_EXP_BY_KEY } from '../i18n/enContentMap';
+import { SEXUAL_HEALTH_MODULES, SEXUAL_HEALTH_TOPICS } from '../data/sexualHealthData';
 
 interface ExploreDashboardViewProps {
   onNavigatePortal: (
@@ -66,7 +67,7 @@ interface BentoCardSpec {
   subMetric?: string;
   href: string;
   icon: React.ReactNode;
-  variant?: 'default' | 'navy' | 'emergency' | 'lab';
+  variant?: 'default' | 'navy' | 'emergency' | 'lab' | 'plum';
   onActivate: () => void;
 }
 
@@ -175,7 +176,9 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
       cypEnzymes: CYP_ENZYMES_DATA.length,
       apEquiv: ANTIPSYCHOTIC_EQUIVALENCE_DATA.length,
       bzdCount: BENZODIAZEPINE_DATA.length,
-      labs: labCount
+      labs: labCount,
+      sexualHealthModules: SEXUAL_HEALTH_MODULES.length,
+      sexualHealthTopics: SEXUAL_HEALTH_TOPICS.length
     };
   }, []);
 
@@ -216,6 +219,39 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         icon: <Stethoscope className="w-4 h-4 text-white" />,
         variant: 'navy',
         onActivate: () => onNavigatePortal('professional', undefined)
+      },
+
+      // Row 1b — Sexual Medicine Independent Portal & Special Areas Secondary Hierarchy (6 + 6)
+      {
+        id: 'sexuality-psychology',
+        colSpan: 'md:col-span-3 lg:col-span-6',
+        kicker: isEn ? 'PSYCHOSEXUAL HEALTH & SEXUAL MEDICINE' : 'PSİKOSEKSÜEL SAĞLIK VE CİNSEL TIP',
+        title: isEn ? 'Sexuality & Psychology' : 'Cinsellik & Psikoloji',
+        description: isEn
+          ? 'Psychosexual foundations, sexual dysfunctions, psychiatric comorbidities, antidepressant sexual side effects, and sex therapy.'
+          : 'Psikoseksüel temeller, cinsel işlev bozuklukları, psikiyatrik eş tanılar, ilaç yan etkileri ve cinsel terapi.',
+        metric: isEn
+          ? `${counts.sexualHealthModules} modules · ${counts.sexualHealthTopics} topics`
+          : `${counts.sexualHealthModules} modül · ${counts.sexualHealthTopics} başlık`,
+        subMetric: isEn ? 'Clinical & Educational' : 'Klinik & Eğitsel',
+        href: getRoutePath('sexual_health', undefined, undefined, lang),
+        icon: <Heart className="w-4 h-4 text-[#F7F5F2]" />,
+        variant: 'plum',
+        onActivate: () => onNavigatePortal('sexual_health')
+      },
+      {
+        id: 'special-areas-child',
+        colSpan: 'md:col-span-3 lg:col-span-6',
+        kicker: isEn ? 'SPECIAL PSYCHIATRY AREAS' : 'ÖZEL PSİKİYATRİ ALANLARI',
+        title: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi',
+        description: isEn
+          ? 'Secondary specialty center for developmental neuropsychiatry, ADHD, autism, tic disorders, and pediatric parent guides.'
+          : 'Gelişimsel nöropsikiyatri, DEHB, otizm, tik bozuklukları ve ebeveyn eğitimine yönelik ikincil uzmanlık merkezi.',
+        metric: isEn ? 'Special Areas · Pediatric' : 'Özel Alanlar · Pediatrik',
+        subMetric: isEn ? 'Parents & Clinicians' : 'Ebeveyn & Hekim',
+        href: getRoutePath('child_psychiatry', undefined, undefined, lang),
+        icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
+        onActivate: () => onNavigatePortal('child_psychiatry')
       },
 
       // Row 2 — Core Knowledge Libraries (4 + 4 + 4)
@@ -645,56 +681,71 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 auto-rows-fr gap-3.5">
           {bentoCards.map((card) => {
             const isNavy = card.variant === 'navy';
+            const isPlum = card.variant === 'plum';
             const isLab = card.variant === 'lab';
             const isEmergency = card.variant === 'emergency';
 
             const surfaceClass = isLab
               ? 'bg-[#09090B] border-[#27272A] hover:border-[#52677F] text-[#F4F4F5]'
-              : isNavy
-                ? 'bg-[#1B2A41] border-[#0F1C2E] hover:bg-[#0F1C2E] text-white'
-                : isEmergency
-                  ? 'bg-white border-[#D5DEE7] hover:border-[#8c2d29] text-[#0F1C2E]'
-                  : 'bg-white border-[#D5DEE7] hover:border-[#52677F] text-[#0F1C2E]';
+              : isPlum
+                ? 'bg-[#292333] border-[#514156] hover:bg-[#332B40] text-[#F7F5F2]'
+                : isNavy
+                  ? 'bg-[#1B2A41] border-[#0F1C2E] hover:bg-[#0F1C2E] text-white'
+                  : isEmergency
+                    ? 'bg-white border-[#D5DEE7] hover:border-[#8c2d29] text-[#0F1C2E]'
+                    : 'bg-white border-[#D5DEE7] hover:border-[#52677F] text-[#0F1C2E]';
 
             const kickerClass = isLab
               ? 'text-[#9AB4CE]'
-              : isNavy
-                ? 'text-[#CBD5E1]'
-                : isEmergency
-                  ? 'text-[#8c2d29]'
-                  : 'text-[#52677F]';
+              : isPlum
+                ? 'text-[#B1A0AE]'
+                : isNavy
+                  ? 'text-[#CBD5E1]'
+                  : isEmergency
+                    ? 'text-[#8c2d29]'
+                    : 'text-[#52677F]';
 
             const descClass = isLab
               ? 'text-[#A1A1AA]'
-              : isNavy
-                ? 'text-[#D5DEE7]'
-                : 'text-[#3B4E5C]';
+              : isPlum
+                ? 'text-[#E2D9DF]'
+                : isNavy
+                  ? 'text-[#D5DEE7]'
+                  : 'text-[#3B4E5C]';
 
             const metaClass = isLab
               ? 'text-[#E4E4E7]'
-              : isNavy
-                ? 'text-white'
-                : 'text-[#0F1C2E]';
+              : isPlum
+                ? 'text-[#F7F5F2]'
+                : isNavy
+                  ? 'text-white'
+                  : 'text-[#0F1C2E]';
 
             const subMetaClass = isLab
               ? 'text-[#9AB4CE]'
-              : isNavy
-                ? 'text-[#CBD5E1]'
-                : 'text-[#52677F]';
+              : isPlum
+                ? 'text-[#B1A0AE]'
+                : isNavy
+                  ? 'text-[#CBD5E1]'
+                  : 'text-[#52677F]';
 
             const iconBoxClass = isLab
               ? 'bg-[#18181B] border-[#27272A]'
-              : isNavy
-                ? 'bg-[#0F1C2E] border-[#2E425F]'
-                : isEmergency
-                  ? 'bg-[#fdf3f2] border-[#f2d0ce]'
-                  : 'bg-[#F7F8F6] border-[#D5DEE7]';
+              : isPlum
+                ? 'bg-[#362E42] border-[#514156]'
+                : isNavy
+                  ? 'bg-[#0F1C2E] border-[#2E425F]'
+                  : isEmergency
+                    ? 'bg-[#fdf3f2] border-[#f2d0ce]'
+                    : 'bg-[#F7F8F6] border-[#D5DEE7]';
 
             const dividerClass = isLab
               ? 'border-[#27272A]'
-              : isNavy
-                ? 'border-[#2E425F]'
-                : 'border-[#E9EEF3]';
+              : isPlum
+                ? 'border-[#514156]'
+                : isNavy
+                  ? 'border-[#2E425F]'
+                  : 'border-[#E9EEF3]';
 
             return (
               <a

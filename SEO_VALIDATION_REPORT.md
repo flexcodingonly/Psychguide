@@ -1,38 +1,38 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-12T21:04:46.431Z
+- **Generated:** 2026-12-13T15:21:45.345Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **16 PASS** · **0 WARN** · **0 FAIL** (16 total checks)
 
 ## Verified Indexable & Excluded Route Counts
 | Metric | Count |
 | --- | ---: |
-| Total Indexable URLs (`sitemap.xml`) | 1096 |
-| Turkish Indexable URLs (`sitemap-tr.xml`) | 548 |
-| English Indexable URLs (`sitemap-en.xml`) | 548 |
-| Excluded `noindex, follow` Routes (Draft Guides + Reference-Only Scales) | 662 |
+| Total Indexable URLs (`sitemap.xml`) | 1112 |
+| Turkish Indexable URLs (`sitemap-tr.xml`) | 556 |
+| English Indexable URLs (`sitemap-en.xml`) | 556 |
+| Excluded `noindex, follow` Routes (Draft Guides + Reference-Only Scales) | 792 |
 | Clinical Disorders (DSM-5-TR / ICD-11) | 120 |
 | Psychotropic Medication Monographs | 159 |
 | Psychiatry A–Z Entries (incl. 4 Pillar Pages) | 176 |
-| Interactive Validated Scales (Indexable) | 7 |
-| Reference-Only Scales (`scoringEnabled: false`, `noindex`) | 34 |
+| Interactive Validated Scales (Indexable) | 6 |
+| Reference-Only Scales (`scoringEnabled: false`, `noindex`) | 35 |
 
 ## Validation Suite Results
 | Check ID | Verification Check | Status | Measured Result |
 | --- | --- | :---: | --- |
 | CHK-01 | Homepage Exact Titles (TR & EN) | **PASS** | TR="TRPsikiyatri \| Psikiyatri, Ruh Sağlığı ve Klinik Rehber" \| EN="TRPsikiyatri \| Psychiatry & Psychopharmacology Reference" |
-| CHK-02 | Unique Titles & Descriptions Across All Indexable Routes | **PASS** | Checked 1096 routes: empty=0, duplicateTitles=0, duplicateDescriptions=0 |
-| CHK-03 | Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes) | **PASS** | All 1096 indexable titles use TRPsikiyatri branding. |
-| CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 1096 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
-| CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 1096 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
-| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=1096 URLs (tr=548, en=548), manifest=true, dated=292/1096 (omitted=804, todayUpdates=292, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
-| CHK-07 | Zero Draft Patient Guides or Disabled Scales in Sitemaps | **PASS** | Verified all 662 draft/disabled-scale routes are excluded from sitemaps. |
-| CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 1096 routes resolve to valid paths. |
-| CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 1096 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |
+| CHK-02 | Unique Titles & Descriptions Across All Indexable Routes | **PASS** | Checked 1112 routes: empty=0, duplicateTitles=0, duplicateDescriptions=0 |
+| CHK-03 | Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes) | **PASS** | All 1112 indexable titles use TRPsikiyatri branding. |
+| CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 1112 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
+| CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 1112 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
+| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=1112 URLs (tr=556, en=556), manifest=true, dated=328/1112 (omitted=784, todayUpdates=53, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
+| CHK-07 | Zero Draft Patient Guides or Disabled Scales in Sitemaps | **PASS** | Verified all 792 draft/disabled-scale routes are excluded from sitemaps. |
+| CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 1112 routes resolve to valid paths. |
+| CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 1112 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |
 | CHK-10 | Noindex Directives on Draft Guides, Disabled Scales & 404.html | **PASS** | noIndexRouteErrors=0, dist/404.html exists & noindex=true |
 | CHK-11 | 4 Core Psychiatry Pillar Pages Present in Both TR & EN | **PASS** | All 8 bilingual pillar routes present and indexable. |
 | CHK-12 | Deployment Artifact Synchronization (public/ == dist/ == dist-cpanel/) | **PASS** | All 10 SEO & Apache files match byte-for-byte across public/, dist/, and dist-cpanel/. |
-| CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (29548 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=7 (disabled=34) |
+| CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (36833 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=6 (disabled=35) |
 | CHK-14 | GEO Semantic HTML, Schema Hygiene & Validated llms.txt Directory | **PASS** | pipeUrls=false, dirLabel=true, serviceSeparation=true, semanticHtml=true, cleanSchema=true |
 | CHK-15 | Dual-Domain Integrity, Robots.txt Preservation & Markdown Indexing Controls | **PASS** | robotsPreserved=true, crossDomainRedirect=false, markdownNoIndex=true |
 | CHK-16 | Dynamic Count Sync, Registry-Route Parity & Zero Turkish Leakage on EN Routes | **PASS** | staleIndexCounts=false, registryMissingRoutes=0, enTurkishLeaks=0 |

@@ -1073,8 +1073,8 @@ export const BENZODIAZEPINE_DATA_EN: BenzodiazepineEquivalence[] = [
 
 export const CLOZAPINE_ANC_PROTOCOL_EN = {
   title: 'Clozapine Absolute Neutrophil Count (ANC) Monitoring Protocol',
-  summary: 'The US FDA paused REMS enforcement on February 24, 2025 and formally eliminated the centralized Clozapine REMS program on June 13, 2025; however, the boxed warning for severe neutropenia and regular ANC monitoring remain clinically essential across all regions.',
-  frequency: 'EMA/TR practice: weekly for first 18 weeks, biweekly weeks 18–52, monthly after 1 year; US FDA label: weekly first 6 months, biweekly months 6–12, then monthly; restart from 12.5 mg if interrupted >=48 hours.',
+  summary: 'The US FDA eliminated centralized Clozapine REMS on June 13, 2025; the Sept 2025 EMA PRAC/CHMP DHPC reduced long-term European testing frequency for non-neutropenic patients, while national TITCK/MHRA mandates remain independently active.',
+  frequency: 'EMA Sept 2025 DHPC (if no neutropenia): weekly weeks 1–18, every 4 weeks during weeks 19–52, every 12 weeks in year 2, then annually after 2 years (check local TITCK/MHRA schedules); US FDA label: weekly 6 mo, biweekly 6–12 mo, then monthly. Restart (DailyMed 2.6): 1 day missed -> 40–50% dose; 2 days -> ~25%; >2 days (>48h) -> restart at 12.5 mg.',
   zones: [
     {
       color: 'Green (Normal)',

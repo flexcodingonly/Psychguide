@@ -46,6 +46,12 @@ import {
   ORGANIC_WORKUP_DATA,
   SUICIDE_RISK_MATRIX
 } from '../src/data/assessmentData';
+import {
+  SEXUAL_HEALTH_MODULES,
+  SEXUAL_HEALTH_TOPICS,
+  SEXUAL_HEALTH_TEXTBOOKS,
+  SEXUAL_HEALTH_GUIDELINES
+} from '../src/data/sexualHealthData';
 
 import {
   ENGLISH_EXPERIMENTAL_META,
@@ -163,7 +169,15 @@ export interface ClientSearchIndexRecord {
   title: string;
   sub: string;
   badge?: string;
-  portal: 'patient' | 'professional' | 'psychodynamic' | 'experimental' | 'research' | 'resources' | 'child_psychiatry';
+  portal:
+    | 'patient'
+    | 'professional'
+    | 'psychodynamic'
+    | 'experimental'
+    | 'research'
+    | 'resources'
+    | 'child_psychiatry'
+    | 'sexual_health';
   section?: string;
   targetId?: string;
   queryTab?: string;
@@ -341,7 +355,7 @@ function buildRecord(
   };
 }
 
-function buildCompactTerms(parts: Array<string | undefined | null>, maxLen = 560): string {
+function buildCompactTerms(parts: Array<string | undefined | null>, maxLen = 4096): string {
   const tokenSet = new Set<string>();
   for (const p of parts) {
     if (!p) continue;
@@ -349,8 +363,16 @@ function buildCompactTerms(parts: Array<string | undefined | null>, maxLen = 560
     if (!norm) continue;
     tokenSet.add(norm);
   }
-  const joined = Array.from(tokenSet).join(' | ');
-  return joined.length > maxLen ? joined.slice(0, maxLen) : joined;
+  const items = Array.from(tokenSet);
+  const out: string[] = [];
+  let len = 0;
+  for (const item of items) {
+    const nextLen = len === 0 ? item.length : len + 3 + item.length;
+    if (nextLen > maxLen) break;
+    out.push(item);
+    len = nextLen;
+  }
+  return out.join(' | ');
 }
 
 export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: string) {
@@ -1103,7 +1125,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       cat: 'scales',
       catLabel: 'Clinical Scale',
       title: `[${enCode}] ${enTitle}`,
-      sub: `${s.questions.length} Items · Validated Rating Scale`,
+      sub: isActive ? `${s.questions.length} Items · Validated Rating Scale` : 'Reference Summary · Scoring Disabled',
       badge: enCode,
       portal: 'professional',
       section: 'scales',
@@ -2860,7 +2882,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         indexingStatus: 'indexable',
         canonicalUrl: `${primaryDomain}/en/clinical/scales`,
         primaryKeyword: 'validated psychiatric clinical rating scales',
-        secondaryKeywords: ['PHQ-9 GAD-7 EPDS ASRS CGI FTND ASEX scoring tools'],
+        secondaryKeywords: ['PHQ-9 GAD-7 EPDS ASRS CGI FTND scoring tools'],
         relatedEntities: ['Clinical Scales']
       },
       stats
@@ -2956,6 +2978,385 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       stats
     )
   );
+
+  // =========================================================================
+  // 16. SEXUALITY & PSYCHOLOGY (Cinsellik & Psikoloji: Portal + 8 Modules + 64 Topics)
+  // =========================================================================
+  const moduleToSemanticCategory: Record<string, SemanticCategory> = {
+    m1: 'PATIENT_FAMILY_EDUCATION',
+    m2: 'CLINICAL_DISORDER',
+    m3: 'CLINICAL_DISORDER',
+    m4: 'MEDICATION_MONOGRAPH',
+    m5: 'PSYCHOTHERAPY_APPROACH',
+    m6: 'PATIENT_FAMILY_EDUCATION',
+    m7: 'SPECIAL_POPULATION',
+    m8: 'PSYCHOPATHOLOGY_MSE'
+  };
+
+  const portalSexualPriorityTr = [
+    'cinsellik ve psikoloji',
+    'psikoseksüel sağlık',
+    'cinsel tıp',
+    'psikiyatri ve cinsellik',
+    'cinsel işlev bozuklukları',
+    'cinsel isteksizlik neden olur',
+    'antidepresanlar cinselliği etkiler mi',
+    'ssri sonrası cinsel işlev bozukluğu pssd',
+    'psikiyatri ilaçları cinsel yan etki yapar mı',
+    'cinsel performans kaygısı nasıl geçer',
+    'vajinismus tedavisi',
+    'erken boşalma psikolojik nedenleri',
+    'okb cinsel takıntılar',
+    'cinsel terapi nasıl yapılır',
+    'hiperprolaktinemi ve cinsellik',
+    'kompulsif cinsel davranış bozukluğu',
+    'cinsel travma sonrası cinsel yaşam',
+    'depresyon ve cinsel isteksizlik',
+    'cinsel sağlık değerlendirmesi',
+    'psikoseksüel değerlendirme',
+    ...SEXUAL_HEALTH_MODULES.map((m) => m.titleTr),
+    ...SEXUAL_HEALTH_TEXTBOOKS.map((b) => b.code),
+    ...SEXUAL_HEALTH_GUIDELINES.map((g) => g.code)
+  ];
+
+  const portalSexualPriorityEn = [
+    'sexuality and psychology',
+    'psychosexual health',
+    'clinical sexual medicine',
+    'psychiatry and sexuality',
+    'sexual dysfunctions',
+    'do antidepressants cause sexual dysfunction',
+    'post ssri sexual dysfunction pssd',
+    'ssri emotional blunting and sexual dysfunction',
+    'hyperprolactinemia antipsychotic sexual dysfunction',
+    'compulsive sexual behaviour disorder icd 11',
+    'how to manage ssri sexual side effects',
+    'performance anxiety treatment',
+    'vaginismus cognitive behavioral therapy',
+    'premature ejaculation psychological vs organic',
+    'sexual obsessions ocd',
+    'sensate focus therapy',
+    'menopause sexual desire psychiatry',
+    'hypoactive sexual desire disorder hsdd',
+    'psychosexual assessment',
+    'clinical sex therapy',
+    ...SEXUAL_HEALTH_MODULES.map((m) => m.titleEn)
+  ];
+
+  entityKeywords.push(
+    buildRecord(
+      {
+        id: 'portal-sexual-health-tr',
+        category: 'SPECIAL_POPULATION',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'patient_education',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/cinsellik-ve-psikoloji`,
+        primaryKeyword: 'cinsellik ve psikoloji psikoseksüel sağlık ve cinsel tıp',
+        secondaryKeywords: portalSexualPriorityTr,
+        synonyms: [
+          'psikoseksüel sağlık merkezi',
+          'cinsel tıp ve psikiyatri',
+          'cinsel sağlık psikoloji rehberi',
+          'cinsel işlev bozuklukları kliniği',
+          'cinsel terapi portalı'
+        ],
+        naturalLanguageQuestions: [
+          'antidepresanlar cinselliği etkiler mi',
+          'psikiyatri ilaçları cinsel yan etki yapar mı',
+          'cinsel isteksizlik neden olur',
+          'cinsel performans kaygısı nasıl geçer',
+          'cinsel terapi nasıl yapılır'
+        ],
+        relatedEntities: SEXUAL_HEALTH_MODULES.map((m) => m.titleTr)
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'portal-sexual-health-en',
+        category: 'SPECIAL_POPULATION',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'patient_education',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/sexuality-and-psychology`,
+        primaryKeyword: 'sexuality and psychology psychosexual health and clinical sexual medicine',
+        secondaryKeywords: portalSexualPriorityEn,
+        synonyms: [
+          'psychosexual medicine reference',
+          'clinical sexual medicine psychiatry',
+          'evidence based sex therapy',
+          'psychotropic sexual side effects guide',
+          'sexual dysfunction psychiatry'
+        ],
+        naturalLanguageQuestions: [
+          'do antidepressants cause sexual dysfunction',
+          'how to manage ssri sexual side effects',
+          'what is post ssri sexual dysfunction',
+          'how does depression affect libido',
+          'what is sensate focus therapy'
+        ],
+        relatedEntities: SEXUAL_HEALTH_MODULES.map((m) => m.titleEn)
+      },
+      stats
+    )
+  );
+
+  searchIndexTr.push({
+    id: 'portal-sexual-health',
+    cat: 'disorders',
+    catLabel: 'Cinsellik & Psikoloji',
+    title: 'Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp',
+    sub: 'Cinsel işlev bozuklukları, psikiyatri ilaçlarının cinsel etkileri, cinsel terapi ve klinik değerlendirme.',
+    badge: 'Bağımsız Portal',
+    portal: 'sexual_health',
+    approved: true,
+    reviewStatus: 'approved',
+    terms: buildCompactTerms(portalSexualPriorityTr)
+  });
+
+  searchIndexEn.push({
+    id: 'portal-sexual-health',
+    cat: 'disorders',
+    catLabel: 'Sexuality & Psychology',
+    title: 'Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine',
+    sub: 'Sexual dysfunctions, psychiatric comorbidities, psychotropic sexual side effects, sex therapy, and clinical workup.',
+    badge: 'Portal',
+    portal: 'sexual_health',
+    approved: true,
+    reviewStatus: 'approved',
+    terms: buildCompactTerms(portalSexualPriorityEn)
+  });
+
+  const trIntentSuffixes = [
+    'nedir',
+    'belirtileri',
+    'nedenleri',
+    'risk faktörleri',
+    'nasıl anlaşılır',
+    'tanısı',
+    'tanı kriterleri',
+    'ayırıcı tanı',
+    'tedavi seçenekleri',
+    'psikoterapi',
+    'ilaç yan etkileri',
+    'klinik değerlendirme',
+    'hangi doktora gidilmeli',
+    'DSM-5-TR',
+    'ICD-11',
+    'bilimsel araştırmalar',
+    'klinik kılavuzlar'
+  ];
+
+  const enIntentSuffixes = [
+    'definition',
+    'symptoms',
+    'causes',
+    'risk factors',
+    'clinical features',
+    'diagnosis',
+    'diagnostic criteria',
+    'differential diagnosis',
+    'treatment options',
+    'psychotherapy',
+    'medication side effects',
+    'clinical assessment',
+    'which specialist to see',
+    'DSM-5-TR',
+    'ICD-11',
+    'evidence based review',
+    'clinical guidelines'
+  ];
+
+  for (const mod of SEXUAL_HEALTH_MODULES) {
+    const modCategory = moduleToSemanticCategory[mod.id] || 'SPECIAL_POPULATION';
+    const modTopics = SEXUAL_HEALTH_TOPICS.filter((t) => t.moduleId === mod.id);
+
+    const modKeywordsTr = [
+      mod.titleTr,
+      `${mod.titleTr} cinsellik ve psikoloji`,
+      `${mod.titleTr} klinik rehberi`,
+      `${mod.titleTr} psikoseksüel tıp`,
+      `${mod.titleTr} tanı ve değerlendirme`,
+      `${mod.titleTr} ayırıcı tanı`,
+      `${mod.titleTr} tedavi yaklaşımları`,
+      `${mod.titleTr} bilimsel kaynaklar`,
+      ...modTopics.map((t) => t.titleTr),
+      ...modTopics.flatMap((t) => t.searchAliasesTr || [])
+    ];
+    const modKeywordsEn = [
+      mod.titleEn,
+      `${mod.titleEn} sexuality and psychology`,
+      `${mod.titleEn} clinical sexual medicine`,
+      `${mod.titleEn} psychosexual health`,
+      `${mod.titleEn} diagnosis and workup`,
+      `${mod.titleEn} differential diagnosis`,
+      `${mod.titleEn} treatment options`,
+      `${mod.titleEn} evidence based guidelines`,
+      ...modTopics.map((t) => t.titleEn),
+      ...modTopics.flatMap((t) => t.searchAliasesEn || [])
+    ];
+
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `sexual-health-mod-tr-${mod.id}`,
+          category: modCategory,
+          language: 'tr',
+          audience: 'both',
+          searchIntent: 'patient_education',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/cinsellik-ve-psikoloji/modul/${mod.trSlug}`,
+          primaryKeyword: `${mod.titleTr} — Cinsellik ve Psikoloji`,
+          secondaryKeywords: modKeywordsTr,
+          synonyms: [`${mod.titleTr} modülü`, `${mod.titleTr} psikoseksüel sağlık`],
+          relatedEntities: modTopics.map((t) => t.titleTr)
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `sexual-health-mod-en-${mod.id}`,
+          category: modCategory,
+          language: 'en',
+          audience: 'both',
+          searchIntent: 'patient_education',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/sexuality-and-psychology/module/${mod.enSlug}`,
+          primaryKeyword: `${mod.titleEn} — Sexuality and Psychology`,
+          secondaryKeywords: modKeywordsEn,
+          synonyms: [`${mod.titleEn} module`, `${mod.titleEn} psychosexual medicine`],
+          relatedEntities: modTopics.map((t) => t.titleEn)
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `sexual-mod-${mod.id}`,
+      cat: 'disorders',
+      catLabel: 'Cinsellik & Psikoloji',
+      title: `${mod.number} · ${mod.titleTr}`,
+      sub: `${modTopics.length} başlık · ${mod.summaryTr.slice(0, 90)}`,
+      badge: `Modül ${mod.number}`,
+      portal: 'sexual_health',
+      targetId: `modul/${mod.trSlug}`,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(modKeywordsTr)
+    });
+
+    searchIndexEn.push({
+      id: `sexual-mod-${mod.id}`,
+      cat: 'disorders',
+      catLabel: 'Sexuality & Psychology',
+      title: `${mod.number} · ${mod.titleEn}`,
+      sub: `${modTopics.length} topics · ${mod.summaryEn.slice(0, 90)}`,
+      badge: `Module ${mod.number}`,
+      portal: 'sexual_health',
+      targetId: `module/${mod.enSlug}`,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(modKeywordsEn)
+    });
+  }
+
+  for (const topic of SEXUAL_HEALTH_TOPICS) {
+    const modCategory = moduleToSemanticCategory[topic.moduleId] || 'SPECIAL_POPULATION';
+    const isPublished =
+      topic.clinicalReviewStatus === 'physician_reviewed' && topic.contentStatus === 'substantive';
+    const indexingStatus = isPublished ? 'indexable' : 'noindex_reference';
+
+    const aliasesTr = Array.from(new Set([topic.titleTr, ...(topic.searchAliasesTr || [])])).slice(0, 5);
+    const aliasesEn = Array.from(new Set([topic.titleEn, ...(topic.searchAliasesEn || [])])).slice(0, 5);
+
+    const expandedTr: string[] = [topic.titleTr, ...(topic.searchAliasesTr || [])];
+    for (const term of aliasesTr) {
+      for (const suffix of trIntentSuffixes) {
+        expandedTr.push(`${term} ${suffix}`);
+      }
+    }
+
+    const expandedEn: string[] = [topic.titleEn, `what is ${topic.titleEn}`, ...(topic.searchAliasesEn || [])];
+    for (const term of aliasesEn) {
+      for (const suffix of enIntentSuffixes) {
+        expandedEn.push(`${term} ${suffix}`);
+      }
+    }
+
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `sexual-health-topic-tr-${topic.id}`,
+          category: modCategory,
+          language: 'tr',
+          audience: 'both',
+          searchIntent: 'patient_education',
+          indexingStatus,
+          canonicalUrl: `${primaryDomain}/cinsellik-ve-psikoloji/${topic.trSlug}`,
+          primaryKeyword: `${topic.titleTr} — Cinsellik ve Psikoloji`,
+          secondaryKeywords: expandedTr,
+          synonyms: topic.searchAliasesTr || [],
+          relatedEntities: topic.references
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `sexual-health-topic-en-${topic.id}`,
+          category: modCategory,
+          language: 'en',
+          audience: 'both',
+          searchIntent: 'patient_education',
+          indexingStatus,
+          canonicalUrl: `${primaryDomain}/en/sexuality-and-psychology/${topic.enSlug}`,
+          primaryKeyword: `${topic.titleEn} — Sexuality and Psychology`,
+          secondaryKeywords: expandedEn,
+          synonyms: topic.searchAliasesEn || [],
+          relatedEntities: topic.references
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `sexual-topic-${topic.id}`,
+      cat: 'disorders',
+      catLabel: 'Cinsellik & Psikoloji',
+      title: topic.titleTr,
+      sub: (topic.paragraphsTr[0] || '').slice(0, 95),
+      portal: 'sexual_health',
+      targetId: topic.trSlug,
+      approved: isPublished,
+      reviewStatus: topic.clinicalReviewStatus,
+      terms: buildCompactTerms(expandedTr.slice(0, 24))
+    });
+
+    searchIndexEn.push({
+      id: `sexual-topic-${topic.id}`,
+      cat: 'disorders',
+      catLabel: 'Sexuality & Psychology',
+      title: topic.titleEn,
+      sub: (topic.paragraphsEn[0] || '').slice(0, 95),
+      portal: 'sexual_health',
+      targetId: topic.enSlug,
+      approved: isPublished,
+      reviewStatus: topic.clinicalReviewStatus,
+      terms: buildCompactTerms(expandedEn.slice(0, 24))
+    });
+
+    if (!isPublished) {
+      contentGaps.push({
+        id: `sexual-health-${topic.id}`,
+        category: modCategory,
+        gapType: 'draft_condition_guide',
+        status: 'excluded_noindex',
+        note: `Sexuality & Psychology topic #${topic.number} "${topic.titleEn}" (${topic.contentStatus}, review=${topic.clinicalReviewStatus}) renders HTTP 200 with noindex, follow pending clinical review.`
+      });
+    }
+  }
 
   // Check if any disorder/medication lacks EN coverage (completeness audit)
   for (const d of DISORDERS_DATA) {

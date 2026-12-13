@@ -146,7 +146,7 @@ export const PSYCHIATRIC_FACTS_50_EN: PsychiatricFact[] = [
   {
     id: 14,
     title: 'Sleep Hygiene and Circadian Rhythm Are Vital',
-    fact: 'Sleep deprivation is one of the strongest biological triggers of bipolar relapse; even a single disrupted night can heighten dopaminergic sensitivity and precipitate mania.',
+    fact: 'Sleep loss and circadian disruption are among the strongest biological triggers of bipolar relapse; substantial sleep deprivation can heighten dopaminergic vulnerability and precipitate mania or hypomania.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'APA Council on Research - Circadian Rhythms in Bipolar Illness',
@@ -251,7 +251,7 @@ export const PSYCHIATRIC_FACTS_50_EN: PsychiatricFact[] = [
     orgName: 'World Health Organization',
     sourceDoc: 'WHO International Classification of Diseases (ICD-11)',
     category: 'Anksiyete & Panik',
-    implication: 'With guideline-concordant care (individual CBT and/or SSRIs), social anxiety responds remarkably well.'
+    implication: 'With guideline-concordant care (individual CBT and/or SSRIs), social anxiety achieves high improvement rates, though individual recovery varies.'
   },
   {
     id: 25,
@@ -371,7 +371,7 @@ export const PSYCHIATRIC_FACTS_50_EN: PsychiatricFact[] = [
   {
     id: 36,
     title: 'Psychotherapy Produces Measurable Neural Circuit Changes',
-    fact: 'Functional neuroimaging studies demonstrate that effective CBT correlates with measurable shifts in functional connectivity between the prefrontal cortex and amygdala.',
+    fact: 'Functional neuroimaging studies demonstrate that structured CBT correlates with measurable shifts in functional connectivity between the prefrontal cortex and amygdala, though neural mechanisms differ from pharmacotherapy.',
     org: 'APA',
     orgName: 'American Psychiatric Association',
     sourceDoc: 'American Journal of Psychiatry - Neurobiology of Psychotherapy',
@@ -381,7 +381,7 @@ export const PSYCHIATRIC_FACTS_50_EN: PsychiatricFact[] = [
   {
     id: 37,
     title: 'Herbal Teas and Supplements Are Not Automatically Harmless',
-    fact: 'Herbal supplements such as St. John’s Wort can precipitate potentially fatal serotonin syndrome when combined with antidepressants, and can neutralize carbamazepine or oral contraceptives via CYP induction.',
+    fact: 'Herbal supplements such as St. John’s Wort strongly induce CYP3A4 and P-glycoprotein—markedly lowering blood levels and efficacy of oral contraceptives, anticoagulants, and carbamazepine—and can precipitate potentially fatal serotonin syndrome with antidepressants.',
     org: 'WHO',
     orgName: 'World Health Organization',
     sourceDoc: 'WHO Monographs on Selected Medicinal Plants & Interactions',

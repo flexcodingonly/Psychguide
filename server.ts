@@ -329,6 +329,7 @@ const VALID_MCP_PORTALS = new Set<UserPortalMode>([
   'professional',
   'psychodynamic',
   'child_psychiatry',
+  'sexual_health',
   'resources',
   'experimental',
   'research',
@@ -387,10 +388,15 @@ function evaluateProductionReadiness(cachedTemplate: string | null): {
   let artifactsReady = true;
   let bundleAssetsReady = true;
   if (isProduction) {
-    for (const rel of REQUIRED_PRODUCTION_ARTIFACTS) {
+    const requiredDistArtifacts = [...REQUIRED_PRODUCTION_ARTIFACTS, '404.html', 'version.json'];
+    for (const rel of requiredDistArtifacts) {
       const distTarget = path.resolve(distDir, rel);
       const pubTarget = path.resolve(__dirname, 'public', rel);
-      if (!fs.existsSync(distTarget) && !fs.existsSync(pubTarget)) {
+      const mustExistInDist = rel === '404.html' || rel === 'version.json';
+      const exists = mustExistInDist
+        ? fs.existsSync(distTarget)
+        : fs.existsSync(distTarget) || fs.existsSync(pubTarget);
+      if (!exists) {
         artifactsReady = false;
         issues.push(`missing_artifact:${rel}`);
         break;
@@ -400,10 +406,29 @@ function evaluateProductionReadiness(cachedTemplate: string | null): {
       const assetRefs = [...cachedTemplate.matchAll(/(?:src|href)=["'](\/assets\/[^"'?#]+)["']/g)].map((m) => m[1]);
       for (const ref of assetRefs) {
         const target = path.resolve(distDir, ref.replace(/^\/+/, ''));
-        if (!fs.existsSync(target)) {
+        if (!fs.existsSync(target) || fs.statSync(target).size === 0) {
           bundleAssetsReady = false;
           issues.push(`missing_bundle_asset:${ref}`);
           break;
+        }
+        if (ref.endsWith('.js')) {
+          try {
+            const jsBody = fs.readFileSync(target, 'utf-8');
+            const lazyChunkMatches = [...jsBody.matchAll(/["'](assets\/[^"']+\.(?:js|css))["']/g)].map((m) => m[1]);
+            for (const lazyRel of lazyChunkMatches) {
+              const lazyTarget = path.resolve(distDir, lazyRel);
+              if (!fs.existsSync(lazyTarget) || fs.statSync(lazyTarget).size === 0) {
+                bundleAssetsReady = false;
+                issues.push(`missing_lazy_asset:/${lazyRel}`);
+                break;
+              }
+            }
+            if (!bundleAssetsReady) break;
+          } catch {
+            bundleAssetsReady = false;
+            issues.push(`unreadable_bundle_asset:${ref}`);
+            break;
+          }
         }
       }
     }
@@ -1239,9 +1264,10 @@ async function startServer() {
       return res.status(404).type('text/plain; charset=utf-8').send('Not Found');
     }
 
+    const querySuffix = url.includes('?') ? url.slice(url.indexOf('?')) : '';
     const legacyRedirectTarget = resolveLegacyRedirectTarget(cleanUrlPath);
     if (legacyRedirectTarget && legacyRedirectTarget !== cleanUrlPath) {
-      return res.redirect(301, legacyRedirectTarget);
+      return res.redirect(301, `${legacyRedirectTarget}${querySuffix}`);
     }
 
     if (cleanUrlPath.includes('.') && !cleanUrlPath.endsWith('.html')) {

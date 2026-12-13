@@ -440,6 +440,84 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
         </article>
       </section>
 
+      {/* 3b. SEXUALITY & PSYCHOLOGY INDEPENDENT PORTAL SHOWCASE */}
+      <section aria-labelledby="home-sexual-health-heading">
+        <div className="bg-[#292333] text-[#F7F5F2] border border-[#514156] rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#B1A0AE]">
+              {isEn
+                ? 'PSYCHOSEXUAL HEALTH & CLINICAL SEXUAL MEDICINE'
+                : 'PSİKOSEKSÜEL SAĞLIK VE CİNSEL TIP'}
+            </div>
+            <h2
+              id="home-sexual-health-heading"
+              className="font-serif font-semibold text-2xl sm:text-[26px] text-[#F7F5F2] leading-snug"
+            >
+              {isEn ? 'Sexuality & Psychology' : 'Cinsellik & Psikoloji'}
+            </h2>
+            <p className="text-sm text-[#E2D9DF] leading-relaxed">
+              {isEn
+                ? 'Eight structured clinical modules covering sexual response neurobiology, DSM-5-TR/ICD-11 sexual dysfunctions, psychiatric comorbidities, SSRI/antipsychotic sexual side effects, psychosexual therapy, and biopsychosocial assessment.'
+                : 'Cinsel yanıt nörobiyolojisi, DSM-5-TR/ICD-11 cinsel işlev bozuklukları, psikiyatrik eş tanılar, SSRI ve antipsikotik ilişkili cinsel yan etkiler, cinsel terapi ve biyopsikososyal değerlendirmeyi kapsayan 8 modüllü bilimsel portal.'}
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1 text-xs">
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigatePortal(
+                    'sexual_health',
+                    undefined,
+                    isEn ? 'module/sexual-dysfunctions' : 'modul/cinsel-islev-bozukluklari'
+                  )
+                }
+                className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#362E42] hover:bg-[#514156] border border-[#514156] text-[#F7F5F2] transition-colors cursor-pointer"
+              >
+                {isEn ? 'Sexual Dysfunctions' : 'Cinsel İşlev Bozuklukları'}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigatePortal(
+                    'sexual_health',
+                    undefined,
+                    isEn
+                      ? 'module/psychopharmacology-and-sexual-health'
+                      : 'modul/psikofarmakoloji-ve-cinsel-saglik'
+                  )
+                }
+                className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#362E42] hover:bg-[#514156] border border-[#514156] text-[#F7F5F2] transition-colors cursor-pointer"
+              >
+                {isEn ? 'Psychopharmacology & PSSD' : 'Psikofarmakoloji & PSSD'}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigatePortal(
+                    'sexual_health',
+                    undefined,
+                    isEn ? 'module/sex-therapy' : 'modul/cinsel-terapi'
+                  )
+                }
+                className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#362E42] hover:bg-[#514156] border border-[#514156] text-[#F7F5F2] transition-colors cursor-pointer"
+              >
+                {isEn ? 'Sex Therapy' : 'Cinsel Terapi'}
+              </button>
+            </div>
+          </div>
+
+          <div className="shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigatePortal('sexual_health')}
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F7F5F2] hover:bg-[#E2D9DF] text-[#292333] text-xs sm:text-sm font-semibold rounded-xl transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <span>{isEn ? 'Open Sexuality & Psychology' : 'Cinsellik & Psikoloji Portalını Aç'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* 4. CLINICAL TOOLS QUICK STRIP */}
       <section>
         <div className="bg-white border border-[#D5DEE7] rounded-2xl px-5 sm:px-6 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-6">

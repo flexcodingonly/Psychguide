@@ -1,6 +1,6 @@
 # TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing all 1096 approved indexable routes (548 Turkish + 548 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
+> Directory Scope: This file is an expanded bilingual route directory listing all 1112 approved indexable routes (556 Turkish + 556 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
 
 # TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
@@ -12,7 +12,7 @@
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 1096 approved indexable routes (548 TR + 548 EN)
+- Languages: Turkish (default: /) and English (/en) across 1112 approved indexable routes (556 TR + 556 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -41,10 +41,11 @@
 - [DSM-5-TR / ICD-11 Tanı Rehberleri (120)](https://trpsikiyatri.com/klinik/tanilar)
 - [Psikotrop İlaç Monografları (159)](https://trpsikiyatri.com/klinik/tedaviler)
 - [Klinik Hesaplayıcılar (QTc, CrCl, CYP450)](https://trpsikiyatri.com/klinik/tablolar)
-- [Valide Aktif Klinik Ölçekler (7)](https://trpsikiyatri.com/klinik/olcekler)
+- [Valide Aktif Klinik Ölçekler (6)](https://trpsikiyatri.com/klinik/olcekler)
 - [Acil Psikiyatri Protokolleri (6)](https://trpsikiyatri.com/klinik/acil)
 - [Özel Klinik Alanlar (9)](https://trpsikiyatri.com/klinik/ozel-alanlar)
 - [Çocuk ve Ergen Psikiyatrisi Merkezi](https://trpsikiyatri.com/cocuk-ergen-psikiyatrisi)
+- [Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp (TR)](https://trpsikiyatri.com/cinsellik-ve-psikoloji)
 - [Klinik Kaynaklar Merkezi](https://trpsikiyatri.com/kaynaklar)
 - [Araştırmalar & Bilimsel Yenilikler Merkezi (25 Çalışma)](https://trpsikiyatri.com/arastirmalar)
 - [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://trpsikiyatri.com/deneysel)
@@ -66,10 +67,11 @@
 - [DSM-5-TR / ICD-11 Disorder Guides (120)](https://trpsikiyatri.com/en/clinical/disorders)
 - [Psychotropic Medication Monographs (159)](https://trpsikiyatri.com/en/clinical/medications)
 - [Clinical Calculators (QTc, CrCl, CYP450)](https://trpsikiyatri.com/en/clinical/calculators)
-- [Validated Active Clinical Scales (7)](https://trpsikiyatri.com/en/clinical/scales)
+- [Validated Active Clinical Scales (6)](https://trpsikiyatri.com/en/clinical/scales)
 - [Emergency Psychiatry Protocols (6)](https://trpsikiyatri.com/en/clinical/emergency)
 - [Special Populations & CLP (9)](https://trpsikiyatri.com/en/clinical/special-areas)
 - [Child & Adolescent Psychiatry Center](https://trpsikiyatri.com/en/child-adolescent-psychiatry)
+- [Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine (EN)](https://trpsikiyatri.com/en/sexuality-and-psychology)
 - [Clinical Resources Center](https://trpsikiyatri.com/en/resources)
 - [Research & Scientific Innovation Hub (25 Entries)](https://trpsikiyatri.com/en/research)
 - [Experimental 3D Neurobiology Lab (10)](https://trpsikiyatri.com/en/experimental)
@@ -92,7 +94,7 @@
 
 ---
 
-## Expanded Directory by Content Cluster (1096 Approved Indexable Routes)
+## Expanded Directory by Content Cluster (1112 Approved Indexable Routes)
 
 ### Patient & Family Condition Guides — Turkish (15)
 - [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://trpsikiyatri.com/bireysel/hastalik/depresyon)
@@ -166,23 +168,41 @@
 - [Neuropsychiatry & Movement-Brain Interface](https://trpsikiyatri.com/en/clinical/special-areas/neuropsychiatry)
 - [Forensic Psychiatry & Capacity Evaluation](https://trpsikiyatri.com/en/clinical/special-areas/forensic-psychiatry)
 
-### Validated Interactive Clinical Scales — Turkish (7)
+### Sexuality & Psychology Modules — Turkish (8)
+- [Psikoseksüel Temeller — Cinsellik & Psikoloji](https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller)
+- [Cinsel İşlev Bozuklukları — Cinsellik & Psikoloji](https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari)
+- [Psikiyatri ve Cinsellik — Cinsellik & Psikoloji](https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik)
+- [Psikofarmakoloji ve Cinsel Sağlık — Cinsellik & Psikoloji](https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik)
+- [Cinsel Terapi — Cinsellik & Psikoloji](https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi)
+- [İlişkiler ve Yakınlık — Cinsellik & Psikoloji](https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik)
+- [Özel Klinik Konular — Cinsellik & Psikoloji](https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular)
+- [Klinik Değerlendirme — Cinsellik & Psikoloji](https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/klinik-degerlendirme)
+
+### Sexuality & Psychology Modules — English (8)
+- [Psychosexual Foundations — Sexuality & Psychology](https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychosexual-foundations)
+- [Sexual Dysfunctions — Sexuality & Psychology](https://trpsikiyatri.com/en/sexuality-and-psychology/module/sexual-dysfunctions)
+- [Psychiatry and Sexuality — Sexuality & Psychology](https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychiatry-and-sexuality)
+- [Psychopharmacology and Sexual Health — Sexuality & Psychology](https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health)
+- [Sex Therapy — Sexuality & Psychology](https://trpsikiyatri.com/en/sexuality-and-psychology/module/sex-therapy)
+- [Relationships and Intimacy — Sexuality & Psychology](https://trpsikiyatri.com/en/sexuality-and-psychology/module/relationships-and-intimacy)
+- [Special Clinical Topics — Sexuality & Psychology](https://trpsikiyatri.com/en/sexuality-and-psychology/module/special-clinical-topics)
+- [Clinical Assessment — Sexuality & Psychology](https://trpsikiyatri.com/en/sexuality-and-psychology/module/clinical-assessment)
+
+### Validated Interactive Clinical Scales — Turkish (6)
 - [CGI — Klinik Global İzlenim Ölçeği (CGI)](https://trpsikiyatri.com/klinik/olcekler/cgi)
 - [EDSDÖ / EPDS — Edinburgh Doğum Sonrası Depresyon Ölçeği (EDSDÖ / EPDS)](https://trpsikiyatri.com/klinik/olcekler/edsdo)
 - [PHQ-9 — Hasta Sağlığı Anketi-9 (PHQ-9)](https://trpsikiyatri.com/klinik/olcekler/phq9)
 - [GAD-7 — Yaygın Anksiyete Bozukluğu Ölçeği-7 (GAD-7)](https://trpsikiyatri.com/klinik/olcekler/gad7)
 - [FNBT — Fagerström Nikotin Bağımlılık Testi (FNBT)](https://trpsikiyatri.com/klinik/olcekler/fnbt)
 - [ASRS-v1.1 (A) — Erişkin DEHB Öz-Bildirim Ölçeği (ASRS-v1.1 — Bölüm A Tarama)](https://trpsikiyatri.com/klinik/olcekler/asrs)
-- [ACYÖ / ASEX — Arizona Cinsel Yaşantılar Ölçeği (ACYÖ / ASEX)](https://trpsikiyatri.com/klinik/olcekler/asex)
 
-### Validated Interactive Clinical Scales — English (7)
+### Validated Interactive Clinical Scales — English (6)
 - [CGI — Clinical Global Impression (CGI)](https://trpsikiyatri.com/en/clinical/scales/cgi)
 - [EPDS — Edinburgh Postnatal Depression Scale (EPDS)](https://trpsikiyatri.com/en/clinical/scales/edsdo)
 - [PHQ-9 — Patient Health Questionnaire-9 (PHQ-9)](https://trpsikiyatri.com/en/clinical/scales/phq9)
 - [GAD-7 — Generalized Anxiety Disorder-7 (GAD-7)](https://trpsikiyatri.com/en/clinical/scales/gad7)
 - [FTND — Fagerström Test for Nicotine Dependence (FTND)](https://trpsikiyatri.com/en/clinical/scales/fnbt)
 - [ASRS-v1.1 (A) — Adult ADHD Self-Report Scale (ASRS-v1.1 Part A)](https://trpsikiyatri.com/en/clinical/scales/asrs)
-- [ASEX — Arizona Sexual Experiences Scale (ASEX)](https://trpsikiyatri.com/en/clinical/scales/asex)
 
 ### Experimental 3D Neurobiology & Psychopharmacology Labs — Turkish (10)
 - [Deneysel 3D: 3D Drug Interactions](https://trpsikiyatri.com/deneysel/ilac-etkilesimi)
@@ -324,7 +344,7 @@
 - [Anti-NMDA Reseptör Ensefaliti ve Otoimmün Psikoz (293.81 / 293.89 (F06.2 / F06.1 — Tıbbi Duruma Bağlı Psikoz/Katatoni) / 8E4A.0 / 6E61)](https://trpsikiyatri.com/klinik/tanilar/anti_nmdar_encephalitis)
 - [Epilepsi İlişkili Psikoz ve İnteriktal Disforik Bozukluk (293.81 / 293.83 (F06.2 / F06.3) / 6E61 / 6E62)](https://trpsikiyatri.com/klinik/tanilar/epilepsy_neuropsych)
 - [PANS / PANDAS (Pediatrik Akut Başlangıçlı Nöropsikiyatrik Sendrom — Kanıt Durumu) (DSM-5-TR Resmi Bağımsız Tanı Kodu Yok (Araştırma Kriterleri / Tıbbi Duruma Bağlı OKB) / 8E4A / Post-enfeksiyöz İmmün Hipotez)](https://trpsikiyatri.com/klinik/tanilar/pans_pandas_note)
-- [Cinsel İşlev Bozuklukları (Erektil, Arzu/Uyarılma, Orgazm, Ağrı) (F52.x (302.71–302.76) / HA00–HA20 (ICD-11 Bölüm 17 Cinsel Sağlık))](https://trpsikiyatri.com/klinik/tanilar/sexual_dysfunctions_overview)
+- [Cinsel İşlev Bozuklukları (Erektil, Arzu/Uyarılma, Orgazm, Ağrı) (F52.x (302.71–302.76) / HA00–HA40 (ICD-11 Bölüm 17 Cinsel Sağlık))](https://trpsikiyatri.com/klinik/tanilar/sexual_dysfunctions_overview)
 - [Parafilik Bozukluklar (Klinik Değerlendirme ve Hukuki Çerçeve) (302.x (F65.x) / 6D30–6D3Z)](https://trpsikiyatri.com/klinik/tanilar/paraphilic_disorders_overview)
 - [Cinsiyet Hoşnutsuzluğu (DSM-5-TR) / Cinsiyet Uyumsuzluğu (ICD-11) (302.85 (F64.0 Ergen/Erişkin) 302.6 (F64.2 Çocuk) / HA60 (Ergen/Erişkin HA60 Çocukluk HA61 — ICD-11 Bölüm 17))](https://trpsikiyatri.com/klinik/tanilar/gender_incongruence)
 - [Peripartum Anksiyete ve Perinatal OKB (300.02 / 300.3 (F41.x / F42.x — Peripartum Bağlam) / 6E20 (ICD-11 Gebelik/Lohusalık İlişkili Ruhsal Bozukluk, Psikozsuz))](https://trpsikiyatri.com/klinik/tanilar/peripartum_anxiety_ocd)
@@ -446,7 +466,7 @@
 - [Anti-NMDA Receptor Encephalitis & Autoimmune Psychosis (293.81 / 293.89 (F06.2 / F06.1 — Psychosis/Catatonia Due to Medical Condition) / 8E4A.0 / 6E61)](https://trpsikiyatri.com/en/clinical/disorders/anti_nmdar_encephalitis)
 - [Epilepsy-Related Psychosis & Interictal Dysphoric Disorder (293.81 / 293.83 (F06.2 / F06.3) / 6E61 / 6E62)](https://trpsikiyatri.com/en/clinical/disorders/epilepsy_neuropsych)
 - [PANS / PANDAS (Evidence & Clinical Consensus Note) (No standalone DSM-5-TR code (Research Criteria / Secondary OCD) / 8E4A / Post-infectious Immune Hypothesis)](https://trpsikiyatri.com/en/clinical/disorders/pans_pandas_note)
-- [Sexual Dysfunctions (Biopsychosocial Clinical Framework) (F52.x (302.71–302.76) / HA00–HA20 (ICD-11 Chapter 17 Sexual Health))](https://trpsikiyatri.com/en/clinical/disorders/sexual_dysfunctions_overview)
+- [Sexual Dysfunctions (Biopsychosocial Clinical Framework) (F52.x (302.71–302.76) / HA00–HA40 (ICD-11 Chapter 17 Sexual Health))](https://trpsikiyatri.com/en/clinical/disorders/sexual_dysfunctions_overview)
 - [Paraphilic Disorders (Clinical & Forensic Framework) (302.x (F65.x) / 6D30–6D3Z)](https://trpsikiyatri.com/en/clinical/disorders/paraphilic_disorders_overview)
 - [Gender Dysphoria (DSM-5-TR) / Gender Incongruence (ICD-11) (302.85 (F64.0 Adolescent/Adult) 302.6 (F64.2 Childhood) / HA60 (Adolescent/Adult HA60 Childhood HA61 — ICD-11 Ch. 17))](https://trpsikiyatri.com/en/clinical/disorders/gender_incongruence)
 - [Peripartum Anxiety & Perinatal OCD (300.02 / 300.3 (F41.x / F42.x — Peripartum Context) / 6E20 (ICD-11 Peripartum Mental Disorder without Psychotic Symptoms))](https://trpsikiyatri.com/en/clinical/disorders/peripartum_anxiety_ocd)

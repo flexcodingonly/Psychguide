@@ -18,25 +18,84 @@ export const ALLOWED_ECOSYSTEM_HOSTS = [
   '.trpsikiyatri.online'
 ] as const;
 
+export function isAllowedEcosystemOrigin(origin: string): boolean {
+  try {
+    const parsed = new URL(origin);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    return ALLOWED_ECOSYSTEM_HOSTS.some((entry) =>
+      entry.startsWith('.') ? host.endsWith(entry) : host === entry
+    );
+  } catch {
+    return false;
+  }
+}
+
+function isProductionBuildOrRuntime(): boolean {
+  if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'production') {
+    return true;
+  }
+  try {
+    const metaEnv = (import.meta as unknown as { env?: { PROD?: boolean } })?.env;
+    if (metaEnv?.PROD === true) return true;
+  } catch {
+    // ignore outside Vite module evaluation
+  }
+  return false;
+}
+
+function isDevelopmentOrPreviewOrigin(origin: string): boolean {
+  try {
+    const parsed = new URL(origin);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '[::1]' ||
+      host.endsWith('.local') ||
+      host.endsWith('.run.app') ||
+      host.endsWith('.web.app') ||
+      isAllowedEcosystemOrigin(origin)
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function normalizeOriginUrl(raw?: string | null): string {
   if (!raw || typeof raw !== 'string') return '';
   const cleaned = raw.trim().replace(/\/+$/, '');
-  return /^https?:\/\/[^/\s]+\.[^/\s]+/i.test(cleaned) ? cleaned : '';
+  return /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\]|[^/\s]+\.[^/\s]+)(?::\d+)?$/i.test(cleaned)
+    ? cleaned
+    : '';
 }
 
 export function resolveConfiguredPrimaryDomain(explicitOverride?: string): string {
+  const isProd = isProductionBuildOrRuntime();
   const fromOverride = normalizeOriginUrl(explicitOverride);
-  if (fromOverride) return fromOverride;
+  if (fromOverride) {
+    if (isProd) {
+      return isAllowedEcosystemOrigin(fromOverride) ? fromOverride : DEFAULT_PRIMARY_DOMAIN;
+    }
+    if (isDevelopmentOrPreviewOrigin(fromOverride)) {
+      return fromOverride;
+    }
+  }
+
+  if (isProd) {
+    return DEFAULT_PRIMARY_DOMAIN;
+  }
 
   if (typeof process !== 'undefined' && process?.env) {
     const fromNode = normalizeOriginUrl(process.env.SITE_URL || process.env.VITE_SITE_URL);
-    if (fromNode) return fromNode;
+    if (fromNode && isDevelopmentOrPreviewOrigin(fromNode)) return fromNode;
   }
 
   try {
     const metaEnv = (import.meta as unknown as { env?: Record<string, string> })?.env;
     const fromVite = normalizeOriginUrl(metaEnv?.VITE_SITE_URL);
-    if (fromVite) return fromVite;
+    if (fromVite && isDevelopmentOrPreviewOrigin(fromVite)) return fromVite;
   } catch {
     // ignore outside Vite module evaluation
   }

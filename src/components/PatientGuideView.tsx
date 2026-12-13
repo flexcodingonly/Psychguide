@@ -113,7 +113,9 @@ interface PatientGuideViewProps {
   onSwitchToProfessional: () => void;
   onOpenClinicalDisorder?: (id: string) => void;
   onOpenExperimentalLab?: (scene?: string) => void;
+  onOpenPsychodynamic?: () => void;
   onNavigateHome?: () => void;
+  onSyncTarget?: (target: string | undefined) => void;
   initialTarget?: string;
 }
 
@@ -2010,7 +2012,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   onSwitchToProfessional,
   onOpenClinicalDisorder,
   onOpenExperimentalLab,
+  onOpenPsychodynamic,
   onNavigateHome,
+  onSyncTarget,
   initialTarget
 }) => {
   const { lang, isEn } = useLanguage();
@@ -2148,23 +2152,27 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const [therapyCategory, setTherapyCategory] = useState<string>('ALL');
   const [therapySearchQuery, setTherapySearchQuery] = useState<string>('');
 
-  // Lazy-load expanded 282 A-Z catalog when entering symptoms tab or opening an expanded standalone route
-  useEffect(() => {
-    if ((activeTab === 'symptoms' || selectedExpandedSlug) && !expandedTerms) {
-      import('../data/psychiatryAZ/expandedAZCatalog').then((mod) => {
-        setExpandedTerms(mod.getHydratedExpandedTerms(lang));
-      });
-    }
-  }, [activeTab, selectedExpandedSlug, expandedTerms, lang]);
+  const hasExpandedLoaded = expandedTerms !== null;
 
-  // Re-hydrate expanded catalog when language changes if already loaded
+  // Lazy-load and re-hydrate expanded 282 A-Z catalog with cancellation guard across language switches
   useEffect(() => {
-    if (expandedTerms) {
-      import('../data/psychiatryAZ/expandedAZCatalog').then((mod) => {
-        setExpandedTerms(mod.getHydratedExpandedTerms(lang));
-      });
+    if (activeTab !== 'symptoms' && !selectedExpandedSlug && !hasExpandedLoaded) {
+      return;
     }
-  }, [lang]);
+    let cancelled = false;
+    import('../data/psychiatryAZ/expandedAZCatalog')
+      .then((mod) => {
+        if (!cancelled) {
+          setExpandedTerms(mod.getHydratedExpandedTerms(lang));
+        }
+      })
+      .catch(() => {
+        // Keep current canonical catalog active if dynamic chunk load fails
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, selectedExpandedSlug, hasExpandedLoaded, lang]);
 
   useEffect(() => {
     const syncFromUrlOrTarget = () => {
@@ -2233,6 +2241,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     else if (tab === 'emergencies') target = isEn ? 'emergency' : 'acil-durumlar';
 
     const route: RouteState = { portal: 'patient', targetId: target, lang };
+    onSyncTarget?.(target);
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2242,6 +2251,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     setSelectedDisorder(key);
     setSelectedExpandedSlug(null);
     const route: RouteState = { portal: 'patient', targetId: key, lang };
+    onSyncTarget?.(key);
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
   };
@@ -2249,13 +2259,15 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const handleSelectSymptom = (term: CommonSymptomTerm | HydratedEncyclopediaTerm) => {
     if ('enSlug' in term) {
       const localizedSlug = isEn ? term.enSlug : term.slug;
+      const nextTarget = `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`;
       setSelectedExpandedSlug(localizedSlug);
       setExpandedAzFaqIndex(0);
       const route: RouteState = {
         portal: 'patient',
-        targetId: `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`,
+        targetId: nextTarget,
         lang
       };
+      onSyncTarget?.(nextTarget);
       updateRouteUrl(route, true);
       syncSeoMetadata(route);
       return;
@@ -2264,11 +2276,13 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     setSelectedExpandedSlug(null);
     setSelectedSymptomSlug(term.slug);
     setExpandedAzFaqIndex(0);
+    const nextTarget = `${isEn ? 'symptoms' : 'belirtiler'}/${getSymptomSlug(term, lang)}`;
     const route: RouteState = {
       portal: 'patient',
-      targetId: `${isEn ? 'symptoms' : 'belirtiler'}/${getSymptomSlug(term, lang)}`,
+      targetId: nextTarget,
       lang
     };
+    onSyncTarget?.(nextTarget);
     updateRouteUrl(route, true);
     syncSeoMetadata(route);
   };
@@ -2292,19 +2306,21 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   useEffect(() => {
     if (activeTab === 'symptoms' && activeExpandedTerm) {
       const localizedSlug = isEn ? activeExpandedTerm.enSlug : activeExpandedTerm.slug;
+      const nextTarget = `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`;
       const route: RouteState = {
         portal: 'patient',
-        targetId: `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`,
+        targetId: nextTarget,
         lang
       };
       const expectedPath = getRoutePath(route.portal, route.section, route.targetId, lang);
       try {
         if (window.location.pathname !== expectedPath || window.location.search) {
-          updateRouteUrl(route, false);
+          updateRouteUrl(route, true);
         }
       } catch {
         // ignore
       }
+      onSyncTarget?.(nextTarget);
       syncSeoMetadata(route);
     }
   }, [activeTab, activeExpandedTerm, isEn, lang]);
@@ -2416,35 +2432,64 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   ]);
 
   const currentDisorder = useMemo(() => {
-    const base = DISORDERS_PATIENT_DATA[selectedDisorder];
-    const reg = findPatientGuideBySlugOrKey(selectedDisorder);
+    const base = DISORDERS_PATIENT_DATA[selectedDisorder] || DISORDERS_PATIENT_DATA.depression;
+    const reg = findPatientGuideBySlugOrKey(base.key);
     const derivedIsDraft = reg ? !reg.isIndexable : Boolean(base.isDraft);
     const derivedReview = reg ? reg.clinicalReviewStatus : base.clinicalReviewStatus;
+    const safeBase = {
+      ...base,
+      symptomsEmotions: Array.isArray(base.symptomsEmotions) ? base.symptomsEmotions : [],
+      symptomsBody: Array.isArray(base.symptomsBody) ? base.symptomsBody : [],
+      symptomsMind: Array.isArray(base.symptomsMind) ? base.symptomsMind : [],
+      causes: Array.isArray(base.causes) ? base.causes : [],
+      treatments: {
+        therapy: base.treatments?.therapy ?? '',
+        meds: base.treatments?.meds ?? '',
+        lifestyle: base.treatments?.lifestyle ?? ''
+      },
+      familyGuide: {
+        whatToSay: Array.isArray(base.familyGuide?.whatToSay) ? base.familyGuide.whatToSay : [],
+        whatNotToSay: Array.isArray(base.familyGuide?.whatNotToSay) ? base.familyGuide.whatNotToSay : []
+      },
+      faqs: Array.isArray(base.faqs) ? base.faqs : [],
+      isDraft: derivedIsDraft,
+      clinicalReviewStatus: derivedReview
+    };
     if (!isEn) {
-      return {
-        ...base,
-        isDraft: derivedIsDraft,
-        clinicalReviewStatus: derivedReview
-      };
+      return safeBase;
     }
-    const enGuide = ENGLISH_DISORDER_GUIDES[selectedDisorder];
+    const enGuide = ENGLISH_DISORDER_GUIDES[base.key];
     if (!enGuide) {
-      return {
-        ...base,
-        isDraft: derivedIsDraft,
-        clinicalReviewStatus: derivedReview
-      };
+      return safeBase;
     }
     return {
-      ...base,
+      ...safeBase,
       ...enGuide,
-      key: base.key,
-      slug: base.slug,
+      key: safeBase.key,
+      slug: safeBase.slug,
       isDraft: derivedIsDraft,
-      contentStatus: base.contentStatus,
+      contentStatus: safeBase.contentStatus,
       clinicalReviewStatus: derivedReview,
-      clinicalDisorderIds: base.clinicalDisorderIds,
-      sources: base.sources
+      clinicalDisorderIds: safeBase.clinicalDisorderIds,
+      sources: safeBase.sources,
+      symptomsEmotions: Array.isArray(enGuide.symptomsEmotions) ? enGuide.symptomsEmotions : safeBase.symptomsEmotions,
+      symptomsBody: Array.isArray(enGuide.symptomsBody) ? enGuide.symptomsBody : safeBase.symptomsBody,
+      symptomsMind: Array.isArray(enGuide.symptomsMind) ? enGuide.symptomsMind : safeBase.symptomsMind,
+      causes: Array.isArray(enGuide.causes) ? enGuide.causes : safeBase.causes,
+      treatments: {
+        therapy: enGuide.treatments?.therapy ?? safeBase.treatments.therapy,
+        meds: enGuide.treatments?.meds ?? safeBase.treatments.meds,
+        lifestyle: enGuide.treatments?.lifestyle ?? safeBase.treatments.lifestyle
+      },
+      familyGuide: {
+        whatToSay: Array.isArray(enGuide.familyGuide?.whatToSay)
+          ? enGuide.familyGuide.whatToSay
+          : safeBase.familyGuide.whatToSay,
+        whatNotToSay: Array.isArray(enGuide.familyGuide?.whatNotToSay)
+          ? enGuide.familyGuide.whatNotToSay
+          : safeBase.familyGuide.whatNotToSay
+      },
+      faqs: Array.isArray(enGuide.faqs) ? enGuide.faqs : safeBase.faqs
     };
   }, [selectedDisorder, isEn]);
 
@@ -3292,7 +3337,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                       {relatedClinicalRecords.map((rec) => {
                         if (!rec) return null;
                         const label = isEn
-                          ? ENGLISH_DISORDER_NAMES[rec.id] || rec.name
+                          ? ENGLISH_DISORDER_NAMES[rec.id]?.name || rec.name
                           : rec.name;
                         return (
                           <a
@@ -4105,12 +4150,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     setAzSubMode(nextMode);
                     if (nextMode !== 'encyclopedia') {
                       setSelectedExpandedSlug(null);
-                      const base = getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang);
+                      const target = isEn ? 'symptoms' : 'belirtiler';
+                      const base = getRoutePath('patient', undefined, target, lang);
                       try {
                         window.history.replaceState(null, '', `${base}?tab=${nextMode}`);
                       } catch {
                         // ignore
                       }
+                      onSyncTarget?.(target);
                     } else {
                       handleSelectSymptom(rawActiveSymptom);
                     }
@@ -4142,6 +4189,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                     setActiveTab('disorders');
                     handleSelectDisorder(comp.relatedPatientDisorder);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (comp.canonicalTargetTr.startsWith('/psikodinamik') && onOpenPsychodynamic) {
+                    onOpenPsychodynamic();
                   } else if (comp.canonicalTargetTr.includes('terapiler')) {
                     handleSelectTab('therapies');
                   } else if (comp.canonicalTargetTr.includes('ilaclar')) {

@@ -353,15 +353,15 @@ export const MEDICATIONS_DATA: Medication[] = [
     commonSideEffects: ['Şiddetli nötropeni / agranülositoz', 'Kabızlık ve gastrointestinal hipomobilite', 'Gece hipersalivasyonu', 'Sedasyon', 'Kilo alımı ve diyabet/dislipidemi', 'Miyokardit ve kardiyomiyopati', 'Doz bağımlı nöbet riski'],
     blackBoxWarnings: [
       '1. Şiddetli nötropeni / agranülositoz (Zorunlu düzenli ANC izlemi!).',
-      '2. Ortostatik hipotansiyon, bradikardi ve senkop (özellikle hızlı titrasyonda veya ≥48 saat ara sonrası yeniden başlamada).',
+      '2. Ortostatik hipotansiyon, bradikardi ve senkop (özellikle hızlı titrasyonda veya ara sonrası yeniden başlamada).',
       '3. Doz ilişkili nöbet riski.',
       '4. Miyokardit, perikardit ve kardiyomiyopati (ilk 4-8 haftada ateş, taşikardi, göğüs ağrısı, troponin/CRP/EKG izlemi).',
       '5. Demansla ilişkili psikozu olan yaşlı hastalarda mortalite artışı.',
-      '6. Ciddi gastrointestinal hipomobilite (paralitik ileus, barsak obstrüksiyonu) riski.'
+      'Diğer Ciddi Klinik Uyarı (FDA Kutu Dışı Ciddi Uyarı / EMA Ölümcül Risk): Ağır gastrointestinal hipomobilite, paralitik ileus ve barsak obstrüksiyonu (proaktif barsak izlemi şarttır).'
     ],
     monitoringLabs: [
-      'ANC Takibi: ABD FDA, 24 Şubat 2025\'te REMS katılım/dağıtım kilidi yaptırımını durdurmuş ve 13 Haziran 2025\'te merkezi Clozapine REMS programını resmen kaldırmıştır; buna karşın ciddi nötropeni kutu uyarısı ve düzenli ANC (Mutlak Nötrofil Sayısı) izlemi klinikte zorunlu kalmaya devam etmektedir! ABD etiketinde ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık; EMA/MHRA ve Türkiye KÜB uygulamasında ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir, 1 yıldan sonra aylık ANC izlemi (Benign Etnik Nötropeni / Duffy-null fenotipinde uyarlanmış eşikler) uygulanır.',
-      '≥48 saat doz kesintisi olursa yeniden 12.5 mg başlangıç dozundan yavaş titrasyonla başlanmalıdır!',
+      'ANC Takibi (Bölgesel Ayrım): ABD FDA, 24 Şubat 2025\'te REMS dağıtım yaptırımını durdurmuş ve 13 Haziran 2025\'te merkezi Clozapine REMS programını kaldırmıştır; ancak ciddi nötropeni kutu uyarısı ve rutin ANC izlemi klinikte sürmektedir (ABD FDA etiketi: ilk 6 ay haftalık -> 6-12. ay 2 haftada bir -> sonra aylık). EMA PRAC/CHMP Eylül 2025 DHPC güncellemesi ise nötropeni gelişmeyen hastalarda: ilk 18 hafta haftalık -> 19-52. haftalar 4 haftada bir -> 2. yılda 12 haftada bir -> 2 yıl sonrası yıllık ANC izlemi önerir (ancak yerel TİTCK KÜB ve Birleşik Krallık MHRA kuralları otomatik değişmez, ulusal mevzuat izlenmelidir; BEN / Duffy-null fenotipinde uyarlanmış eşikler uygulanır).',
+      'Ara Sonrası Yeniden Başlama (FDA DailyMed Böl. 2.6): 1 gün doz atlandıysa önceki dozun %40-50\'si ile, 2 gün atlandıysa ~%25\'i ile, >2 gün (>48 saat) ara verildiyse ortostatik hipotansiyon/bradikardi/senkop riski nedeniyle 12.5 mg günde 1-2 kez dozundan yakın gözetimle yeniden titre edilir (SmPC nüansları için ulusal KÜB kontrol edilir).',
       'İlk 4-6 haftada haftalık ateş, nabız, CRP ve troponin takibi; düzenli metabolik panel ve barsak alışkanlığı sorgulaması.'
     ],
     pregnancyLactation: 'Gebelikte yarar/risk bireyselleştirilir; gestasyonel diyabet ve yenidoğanda hematolojik/sedasyon takibi gerekir. Anne sütünde nötrofil/sedasyon riski nedeniyle emzirme genellikle KONTRENDİKE veya önerilmez kabul edilir (LactMed).',
@@ -370,9 +370,9 @@ export const MEDICATIONS_DATA: Medication[] = [
       'Ağır gastrointestinal hipomobilite (paralitik ileus) ölümcül olabilmektedir; erken dönemde proaktif barsak takibi ve gereğinde laksatif stratejisi hayati önem taşır. Sigarayı bırakma ve fluvoksamin/siprofloksasin düzeyleri tehlikeli şekilde yükseltir.'
     ],
     formulationsTR: 'Oral tablet formları mevcuttur; kesintisiz izlem için güncel TİTCK KÜB güvenlik takip kuralları uygulanmalıdır.',
-    regulatoryNotes: 'FDA 24 Şubat 2025\'te REMS yaptırımını durdurup 13 Haziran 2025\'te Clozapine REMS programını resmen sonlandırmıştır; ancak Türkiye (TİTCK) ve Avrupa (EMA/MHRA) yerel hematolojik izlem kuralları geçerliliğini korur ve düzenli ANC takibi tüm bölgelerde esastır.',
+    regulatoryNotes: 'ABD FDA 13 Haziran 2025\'te merkezi REMS programını kaldırmıştır; EMA PRAC/CHMP Eylül 2025 DHPC revizyonu nötropenisiz hastalarda 1. yıl sonrası 12 haftalık / 2. yıl sonrası yıllık sıklığa geçişi tanımlamıştır. Türkiye (TİTCK) ve MHRA yerel izlem kuralları bağımsız geçerliliğini korur.',
     offLabelNotes: ['Şiddetli dirençli tardif diskinezi veya Parkinson psikozunda (düşük doz) kullanımı birçok bölgede endikasyon dışıdır.'],
-    references: ['FDA Clozapine Safety & REMS Removal Update (Feb 24 & June 13, 2025)', 'FDA DailyMed: Clozaril (Clozapine)', 'EMA SmPC: Leponex', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed: Clozapine']
+    references: ['FDA Clozapine REMS Removal Update (June 13, 2025)', 'FDA DailyMed: Clozaril (Section 2.6)', 'EMA PRAC/CHMP Clozapine DHPC (September 2025)', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed: Clozapine']
   },
   {
     id: 'lithium',
@@ -397,7 +397,7 @@ export const MEDICATIONS_DATA: Medication[] = [
       'TSH ve serbest T4, serum kalsiyum (başlangıçta ve 6-12 ayda bir).',
       'Kardiyak riskte/40-50 yaş üstünde bazal EKG; gebelik olasılığında gebelik testi.'
     ],
-    pregnancyLactation: 'İlk trimesterde Ebstein anomalisi dahil kardiyak malformasyon riskinde küçük bir mutlak artış bildirilmiştir (~2-3/1000 genel popülasyon vs düşük mutlak risk; eski yüksek tahminlere kıyasla daha düşüktür); kesmenin yüksek relaps riskiyle tartılarak fötal ekokardiyografi ile takip gerekir. LactMed\'e göre anne sütüne belirgin geçer; çoğu kaynak kaçınılmasını, çok seçilmiş tam zamanlı izlenen olgularda ise bebekte serum lityum/TSH/kreatinin takibini tartışır.',
+    pregnancyLactation: 'Patorno ve ark. (NEJM 2017, PMID: 28591541) geniş kohort verisinde ilk trimester lityum maruziyetinde toplam kardiyak malformasyon oranı %2.41 (16/663) vs maruz kalmayanlarda %1.15 (düzeltilmiş RR 1.65); Ebstein anomalisini de içeren sağ ventrikül çıkım yolu (RVOT) obstrüksiyon defektleri ise %0.60 vs %0.18 (RR 2.66) bulunmuştur (tüm kardiyak malformasyonlar yalnızca Ebstein anomalisi ile eşdeğer değildir). Mutlak artış beklenenden mütevazıdır; kesmenin yüksek peripartum relaps riskiyle tartılarak fötal ekokardiyografi ile izlem gerekir. LactMed\'e göre anne sütüne belirgin geçer; çoğu kaynak kaçınılmasını, çok seçilmiş tam zamanlı izlenen olgularda ise bebekte serum lityum/TSH/kreatinin takibini tartışır.',
     clinicalPearls: [
       'Bipolar bozuklukta intihar ve tüm nedenlere bağlı mortalitenin azaltılmasında güçlü gözlemsel ve meta-analitik veriler mevcuttur; ancak kısa süreli RKÇ verileri heterojendir ve akut intihar krizinde güvenlik planlamasının yerini tutmaz.',
       'NSAİİ\'ler (ibuprofen, naproksen, diklofenak vb.), tiyazid diüretikleri, ACE inhibitörleri / ARB\'ler, dehidratasyon ve düşük sodyum alımı lityum toksisitesini tetikleyebilir.'
@@ -405,7 +405,7 @@ export const MEDICATIONS_DATA: Medication[] = [
     formulationsTR: 'Kapsül/tablet formları (Türkiye\'de Lithuril) mevcuttur; güçler TİTCK KÜB üzerinden teyit edilmelidir.',
     regulatoryNotes: 'Bipolar bozukluk akut mani ve idamesi ana resmi endikasyondur; unipolar depresyon güçlendirme ve intihar önleme kullanımı kılavuz destekli olmakla birlikte bazı etiketlerde resmi ruhsat dışıdır.',
     offLabelNotes: ['Tedaviye dirençli MDB güçlendirmesi ve küme baş ağrısı profilaksisi çeşitli yetki alanlarında endikasyon dışıdır.'],
-    references: ['FDA DailyMed: Lithium Carbonate', 'EXTRIP Workgroup Guideline on Lithium Poisoning (Decker et al., CJASN 2015)', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed: Lithium']
+    references: ['FDA DailyMed: Lithium Carbonate', 'Patorno E et al. Lithium Use in Pregnancy and the Risk of Cardiac Malformations. N Engl J Med. 2017 (https://pubmed.ncbi.nlm.nih.gov/28591541/)', 'EXTRIP Workgroup Guideline on Lithium Poisoning (Decker et al., CJASN 2015)', 'Maudsley Prescribing Guidelines 14th Ed.', 'NIH LactMed: Lithium']
   },
   {
     id: 'valproate',

@@ -47,6 +47,6 @@ export const SCALE_CATEGORIES: ScaleCategoryMeta[] = [
   { id: 'Bilişsel Değerlendirme Ölçekleri', name: 'Bilişsel Değerlendirme Ölçekleri', shortLabel: 'Bilişsel Değerlendirme', description: 'TAF / Düşünce Özellikleri Özeti (bilgilendirme)' },
   { id: 'DEHB Ölçekleri', name: 'DEHB Ölçekleri', shortLabel: 'DEHB', description: 'WHO ASRS-v1.1 Bölüm A Tarama (aktif gölgeli kutu kuralı)' },
   { id: 'Mani Ölçekleri', name: 'Mani Ölçekleri', shortLabel: 'Mani / Bipolar', description: 'Young Mani Derecelendirme Ölçeği YMRS-11 (bilgilendirme)' },
-  { id: 'Cinsel İşlev Ölçekleri', name: 'Cinsel İşlev Ölçekleri', shortLabel: 'Cinsel İşlev', description: 'Arizona Cinsel Yaşantılar Ölçeği ACYÖ/ASEX (aktif 3 ölçütlü algoritma)' },
+  { id: 'Cinsel İşlev Ölçekleri', name: 'Cinsel İşlev Ölçekleri', shortLabel: 'Cinsel İşlev', description: 'Arizona Cinsel Yaşantılar Ölçeği ACYÖ/ASEX (bilgilendirme / telif kısıtlı özet)' },
   { id: 'Kişilik Ölçekleri', name: 'Kişilik Ölçekleri', shortLabel: 'Kişilik Bozuklukları', description: 'BEST ve PID-5 (bilgilendirme)' }
 ];

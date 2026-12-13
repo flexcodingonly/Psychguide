@@ -288,8 +288,8 @@ export const BENZODIAZEPINE_DATA: BenzodiazepineEquivalence[] = [
 
 export const CLOZAPINE_ANC_PROTOCOL = {
   title: 'Klozapin Mutlak Nötrofil Sayısı (ANC / ANS) İzlem Protokolü',
-  summary: 'ABD FDA, 24 Şubat 2025\'te REMS katılım/doğrulama yaptırımını durdurmuş ve 13 Haziran 2025\'te merkezi Clozapine REMS programını resmen kaldırmıştır; ancak ciddi nötropeni kutu uyarısı ve düzenli ANC izlemi tüm bölgelerde klinik olarak zorunludur.',
-  frequency: 'EMA / TİTCK (TR) uygulamasında ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir, 1 yıldan sonra aylık; ABD FDA etiketinde ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık; ≥48 saat ara verilirse 12.5 mg\'dan baştan başlanır.',
+  summary: 'ABD FDA 13 Haziran 2025\'te merkezi REMS programını kaldırmıştır; EMA PRAC/CHMP Eylül 2025 DHPC güncellemesi nötropeni gelişmeyen hastalarda uzun dönem sıklığı azaltmıştır (ancak TİTCK/MHRA yerel kuralları bağımsız geçerlidir ve rutin ANC izlemi tüm bölgelerde sürer).',
+  frequency: 'EMA Eylül 2025 DHPC (nötropeni yoksa): İlk 18 hafta haftalık -> 19-52. haftalar 4 haftada bir -> 2. yılda 12 haftada bir -> 2 yıl sonrası yıllık (TİTCK/MHRA yerel KÜB takvimleri ayrıca izlenir); ABD FDA etiketi: ilk 6 ay haftalık, 6-12. ay 2 haftada bir, sonra aylık. Ara sonrası (DailyMed Böl. 2.6): 1 gün ara %40-50, 2 gün ~%25, >2 gün (>48 saat) 12.5 mg\'dan yeniden titrasyon.',
   zones: [
     {
       color: 'Yeşil (Normal)',

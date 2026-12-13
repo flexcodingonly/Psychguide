@@ -968,98 +968,99 @@ export const CURATED_EN_DISORDERS_EXPANSION: Record<string, CuratedEnDisorderDet
   },
   sexual_dysfunctions_overview: {
     summary:
-      'Clinically significant disturbances in sexual desire, subjective/physiological arousal, erectile function, orgasmic latency/capacity, or genito-pelvic pain lasting ≥ 6 months—frequently confounded in psychiatry by depression, trauma, vascular disease, and psychotropic adverse effects.',
-    durationRequired: '≥ 6 months (DSM-5-TR) and persistent/recurrent distressing impairment.',
+      'Clinically distressing disturbances in sexual desire, subjective/physiological arousal, erectile function, orgasmic capacity, or genito-pelvic pain—multifactorial in origin and evaluated under distinct DSM-5-TR and ICD-11 Chapter 17 criteria.',
+    durationRequired: 'DSM-5-TR generally requires >=6 months and persistence across ~75%–100% of occasions (excluding substance/medication-induced cases). ICD-11 Chapter 17 evaluates persistence over several months with distress without imposing a uniform 6-month / 75%–100% threshold across every category.',
     coreCriteria: [
-      'Distressing persistence (≥ 75%–100% of occasions for ≥ 6 months) of reduced desire/arousal, erectile dysfunction, delayed/absent orgasm, premature ejaculation, or genito-pelvic pain/penetration difficulty.'
+      'ICD-11 Chapter 17 codes: Hypoactive sexual desire dysfunction (HA00), Sexual arousal dysfunctions (HA01), Orgasmic dysfunctions (HA02), Ejaculatory dysfunctions (HA03), and Sexual pain-penetration disorder (HA20; etiology extensions HA40).',
+      'DSM-5-TR captures male hypoactive desire, female sexual interest/arousal, erectile, delayed/premature ejaculation, female orgasmic, and genito-pelvic pain/penetration disorders alongside clinically significant distress.'
     ],
-    exclusions: ['MUST exclude severe partner relationship distress, inadequate stimulation, vascular/pelvic neuropathy, endocrine disease (low testosterone, hyperprolactinemia, thyroid, diabetes), and offending medications (SSRIs/SNRIs, risperidone/amisulpride, beta-blockers, thiazides)!'],
-    subtypesOrSpecifiers: ['Lifelong vs. Acquired', 'Generalized vs. Situational', 'Mild / Moderate / Severe'],
+    exclusions: ['Exclude severe relationship distress, partner violence, inadequate stimulation, vascular/pelvic neuropathy, endocrine disease (low testosterone, hyperprolactinemia, thyroid, diabetes), and offending medications (SSRIs/SNRIs, risperidone/amisulpride, beta-blockers, thiazides).'],
+    subtypesOrSpecifiers: ['Lifelong vs. Acquired', 'Generalized vs. Situational', 'Mild / Moderate / Severe (+ ICD-11 HA40 etiological specifiers)'],
     differentialDiagnosis: [
-      'Psychotropic-Induced Sexual Dysfunction (40%–65%+ with SSRIs/SNRIs; hyperprolactinemia from risperidone/paliperidone/amisulpride)',
-      'Atherosclerotic / Diabetic Erectile Dysfunction (check morning erections and cardiovascular lipids/HbA1c!)'
+      'Psychotropic-Induced Sexual Dysfunction (SSRIs/SNRIs; hyperprolactinemia from risperidone/paliperidone/amisulpride)',
+      'Atherosclerotic / Diabetic Erectile Dysfunction (check morning erections and cardiovascular lipids/HbA1c)'
     ],
     firstLineTreatments: [
-      'Biopsychosocial & Sex Therapy: Sensate focus, mindfulness-based CBT, pelvic floor physical therapy (for vaginismus/pain), and relationship communication.',
-      'Pharmacotherapy & Switching: If SSRI-induced -> consider dose adjustment, switching to lower-risk mechanisms (bupropion, vortioxetine, mirtazapine, agomelatine — per patient profile), or adjunctive PDE-5 inhibitors (sildenafil/tadalafil) in SSRI-associated erectile/arousal dysfunction after cardiovascular clearance.'
+      'Biopsychosocial & Multidisciplinary Sex Therapy: Sensate focus, CBT, anxiety reduction, and couples sex therapy. Genito-pelvic pain/penetration care should be individualized and multidisciplinary (gynecologic/urologic evaluation, pelvic-floor physical therapy, pain education, and psychological care—using graduated dilation selectively rather than as a universal protocol).',
+      'Pharmacotherapy & Switching: PDE-5 inhibitors in erectile dysfunction (CONTRAINDICATED with nitrates/riociguat!). If SSRI-induced -> consider dose reduction or switching to lower-risk mechanisms (bupropion, vortioxetine, mirtazapine, agomelatine — lower risk, though not zero risk).'
     ],
     clinicalPearls: [
-      'Preserved nocturnal/morning erections strongly point toward psychological/situational or serotonergic factors rather than pure organic vascular disease.',
-      'Always evaluate serum prolactin and thyroid/metabolic panels before labeling low libido purely "psychogenic."'
+      'Preserved nocturnal/morning erections support psychological/situational or serotonergic factors rather than pure organic vascular disease.',
+      'Compulsive Sexual Behavior Disorder (ICD-11 6C72 under Impulse Control Disorders) explicitly excludes distress driven solely by moral/religious disapproval or high sexual drive alone.'
     ],
-    dsm5TrNotes: 'Maintains separate female and male specific categories plus substance/medication-induced sexual dysfunction.',
-    icd11Notes: 'ICD-11 relocated Sexual Dysfunctions out of Mental Disorders into Chapter 17 (Conditions Related to Sexual Health: HA00–HA20) to integrate biological and psychological care.'
+    dsm5TrNotes: 'Maintains separate female and male specific categories (generally >=6 months) plus substance/medication-induced sexual dysfunction.',
+    icd11Notes: 'ICD-11 relocated Sexual Dysfunctions out of Mental Disorders into Chapter 17 (Conditions Related to Sexual Health: HA00–HA40) and placed CSBD under 6C72.'
   },
   paraphilic_disorders_overview: {
     summary:
-      'Critical clinical and legal distinction between an atypical sexual interest (paraphilia) and a Paraphilic Disorder—defined ONLY when the urge causes personal distress/impairment OR involves harm/non-consenting persons.',
-    durationRequired: 'Recurrent intense urges, fantasies, or behaviors persisting ≥ 6 months.',
+      'Clinical and legal distinction between consensual atypical sexual interests (not a mental disorder) and a Paraphilic Disorder—diagnosed ONLY when persistent arousal patterns involve non-consenting/unable-to-consent individuals (including children) OR cause marked personal distress/harm.',
+    durationRequired: 'DSM-5-TR: recurrent intense urges, fantasies, or behaviors persisting >=6 months; ICD-11: sustained patterns involving non-consenting persons or significant distress/harm.',
     coreCriteria: [
-      'Atypical sexual focus (voyeuristic, exhibitionistic, frotteuristic, sexual masochism/sadism, pedophilic, fetishistic, transvestic) PLUS EITHER clinically significant personal distress/impairment OR acting on urges with a non-consenting person (including ANY sexual involvement with children, which is an absolute forensic/child-protection crime).'
+      'Atypical sexual focus (voyeuristic, exhibitionistic, frotteuristic, sexual masochism/sadism, pedophilic, fetishistic, transvestic) PLUS EITHER clinically significant personal distress/impairment OR acting on urges with a non-consenting person (ANY sexual involvement with children is an absolute forensic/child-protection crime).'
     ],
-    exclusions: ['Rule out frontal-lobe disinhibition (frontotemporal dementia, TBI), severe bipolar mania, dopaminergic agonist impulse-control dysregulation (pramipexole/ropinirole!), and acute psychosis.'],
-    subtypesOrSpecifiers: ['In a controlled environment', 'In full remission (when applicable — note forensic caution regarding non-consenting offenses)'],
+    exclusions: ['Consensual harmless atypical sexual practices among adults do NOT constitute a psychiatric disorder. Rule out frontal-lobe disinhibition (FTD, TBI), severe bipolar mania, dopaminergic agonist dysregulation (pramipexole/ropinirole), and acute psychosis.'],
+    subtypesOrSpecifiers: ['Exhibitionistic (6D30)', 'Voyeuristic (6D31)', 'Pedophilic (6D32)', 'Coercive Sexual Sadism (6D33)', 'Frotteuristic (6D34)', 'Other Paraphilic Disorders (6D35–6D3Z)'],
     differentialDiagnosis: [
-      'Non-pathological consensual atypical interests (NOT a psychiatric disorder if no distress and no non-consenting harm)',
-      'Dopamine Agonist-Induced Hypersexuality (Parkinson’s patients on pramipexole/ropinirole) & Bipolar Mania / FTD'
+      'Consensual non-pathological atypical interests (NOT a psychiatric disorder) vs. Paraphilic Disorder vs. OCD Sexual Intrusions (ego-dystonicity is a helpful supportive indicator in OCD, though behavioral risk still requires direct assessment)',
+      'Dopamine Agonist-Induced Hypersexuality (pramipexole/ropinirole) & Bipolar Mania / FTD'
     ],
     firstLineTreatments: [
-      'Specialized Psychotherapy & Child-Safety Framework: Risk-Need-Responsivity CBT, relapse prevention, empathy/victim-harm accountability, and strict adherence to mandatory child-protection/reporting laws.',
-      'Pharmacotherapy (Specialist/Forensic Indications — WFSBP Guideline): SSRIs for mild-to-moderate hypersexual/compulsive urges; antiandrogens (cyproterone acetate where approved) or GnRH agonists (triptorelin/leuprolide) strictly in high-risk adult disorders with full informed medical monitoring (bone density/metabolic).'
+      'Specialized Psychotherapy & Child-Safety Framework: Risk-Need-Responsivity CBT, relapse prevention, empathy/accountability, and strict adherence to mandatory child-protection/reporting laws.',
+      'Pharmacotherapy (Specialist/Forensic Indications — WFSBP 2020): High-dose SSRIs for compulsive sexual urges; antiandrogens (cyproterone acetate where approved) or GnRH agonists (triptorelin/leuprolide) strictly in high-risk adult disorders under informed endocrine/forensic monitoring.'
     ],
     clinicalPearls: [
-      'Whenever an older adult or Parkinson’s patient presents with abrupt unprecedented paraphilic or hypersexual behavior, immediately inspect neuroimaging for frontal lesions and audit dopamine agonists.'
+      'When an older adult or Parkinson’s patient presents with abrupt unprecedented hypersexual/paraphilic behavior, check neuroimaging for frontal lesions and audit dopamine agonists.'
     ],
-    dsm5TrNotes: 'Explicitly distinguishes atypical paraphilic interests from diagnosable Paraphilic Disorders.',
-    icd11Notes: 'ICD-11 (6D30–6D3Z) restricts paraphilic disorders strictly to patterns involving non-consenting individuals or significant personal distress.'
+    dsm5TrNotes: 'Explicitly distinguishes consensual atypical paraphilic interests from diagnosable Paraphilic Disorders.',
+    icd11Notes: 'ICD-11 (6D30–6D3Z) restricts paraphilic disorders strictly to patterns involving non-consenting persons or personal distress/harm.'
   },
   gender_incongruence: {
     summary:
-      'ICD-11 Chapter 17 non-pathologizing framework (Gender Incongruence) and DSM-5-TR distress framework (Gender Dysphoria) describing marked, persistent incongruence between experienced gender and assigned sex at birth.',
-    durationRequired: 'DSM-5-TR: ≥ 6 months of marked incongruence + clinically significant distress/impairment; ICD-11: persistent incongruence (several months to ~2 years in prepubertal youth) without requiring psychiatric distress.',
+      'ICD-11 Chapter 17 depathologizing classification (Gender Incongruence: HA60/HA61) and DSM-5-TR distress framework (Gender Dysphoria) describing marked, persistent incongruence between experienced gender and assigned sex at birth.',
+    durationRequired: 'DSM-5-TR: >=6 months of marked incongruence + clinically significant distress/impairment; ICD-11: persistent incongruence (several months in adolescents/adults; ~2 years in prepubertal children) without requiring psychiatric distress.',
     coreCriteria: [
-      'Marked and persistent incongruence between a person’s experienced/expressed gender and assigned sex/primary or secondary sex characteristics.',
+      'Marked and persistent incongruence between experienced/expressed gender and assigned sex.',
       'DSM-5-TR requires clinically significant distress or functional impairment (Gender Dysphoria), whereas ICD-11 classifies Gender Incongruence under Chapter 17 Sexual Health to preserve healthcare access while eliminating psychiatric pathologization.'
     ],
-    exclusions: ['Distinguish persistent gender identity incongruence from transient non-conforming gender expression, body dysmorphic focus unrelated to sex traits, or acute psychotic delusions.'],
+    exclusions: ['Distinguish persistent gender identity incongruence from transient non-conforming gender expression, body dysmorphic focus unrelated to sex traits, OCD identity obsessions, or acute psychotic delusions.'],
     subtypesOrSpecifiers: ['Adolescence and adulthood (HA60 / F64.0)', 'Childhood (HA61 / F64.2)', 'Posttransition specifier (DSM-5-TR)'],
     differentialDiagnosis: [
       'Gender non-conforming behavior without identity incongruence',
       'Body Dysmorphic Disorder (fixation on isolated perceived physical flaws without broader gender identity incongruence)'
     ],
     firstLineTreatments: [
-      'Evidence-Based Affirming Multidisciplinary Care (WPATH SOC-8 / Endocrine Society): Supportive, non-judgmental mental health exploration ("conversion/reparative therapies" are ineffective, harmful, and opposed by APA/WPA/WHO); address elevated minority-stress depression/anxiety/suicide risk.',
-      'Medical/Endocrine Options (Where Indicated & Locally Regulated): Multidisciplinary assessment for gender-affirming hormone therapy in adults (and closely regulated adolescent pathways differing across European/UK/Cass Review vs. US/WPATH guidance—always document regional regulatory rules and thorough informed consent).'
+      'Evidence-Based Affirming Multidisciplinary Care (WPATH SOC-8 / Endocrine Society): Supportive, non-judgmental mental health care ("conversion/reparative therapies" are ineffective, harmful, and opposed by APA/WPA/WHO); address minority-stress depression/anxiety/suicide risk.',
+      'Medical/Endocrine Options (Where Indicated & Locally Regulated): Multidisciplinary assessment for gender-affirming hormone therapy in adults (and closely regulated adolescent pathways differing across European/UK/Cass Review vs. US/WPATH guidance—always document long-term evidence uncertainties, regional rules, and thorough informed consent).'
     ],
     clinicalPearls: [
       'ICD-11 deliberately moved Gender Incongruence (HA60/HA61) OUT of Mental and Behavioural Disorders (Chapter 6) and into Chapter 17 (Conditions Related to Sexual Health) so individuals retain healthcare access without psychiatric stigma.',
-      'Note active international policy divergence in pediatric/adolescent endocrine pathways (e.g., NHS/Cass Review restrictions on routine puberty blockers vs. US Endocrine Society frameworks); keep pediatric care multidisciplinary and evidence-transparent.'
+      'Pediatric endocrine pathways vary internationally (e.g., NHS/Cass Review restrictions vs. US Endocrine Society frameworks); keep pediatric care multidisciplinary and evidence-transparent.'
     ],
     dsm5TrNotes: 'Retains Gender Dysphoria (focused on distress rather than identity itself) to enable clinical support.',
     icd11Notes: 'De-pathologized under Chapter 17 (HA60 adolescent/adult; HA61 childhood).'
   },
   peripartum_anxiety_ocd: {
     summary:
-      'Clinically prominent generalized anxiety, panic, or intrusive ego-dystonic perinatal OCD thoughts (frequently terrifying obsessions of accidentally dropping or harming the infant) emerging during pregnancy or postpartum.',
+      'Clinically prominent generalized anxiety, panic, or intrusive ego-dystonic perinatal OCD thoughts (frequently distressing obsessions of accidentally harming the infant) emerging during pregnancy or postpartum.',
     durationRequired: 'Pregnancy or first 12 months postpartum causing marked distress or avoidance.',
     coreCriteria: [
-      'Perinatal Anxiety: Excessive uncontrollable maternal worry, hypervigilance over infant breathing/health, panic surges, autonomic restlessness, and insomnia out of proportion to infant sleep.',
-      'Perinatal OCD: Sudden intrusive, ego-dystonic, horrifying thoughts or images of infant harm accompanied by intense shame, terror, and avoidance rituals (hiding knives, avoiding bathing baby alone) WITH preserved insight!'
+      'Perinatal Anxiety: Excessive uncontrollable maternal worry, hypervigilance, panic surges, and autonomic restlessness.',
+      'Perinatal OCD: Intrusive, distressing thoughts or images of infant harm accompanied by shame, fear, and avoidance rituals, typically with preserved reality testing (ego-dystonicity helps differentiate OCD from psychosis, though direct safety screening remains mandatory!).'
     ],
     exclusions: [
-      'CRITICAL PSYCHIATRIC TRIAGE: Distinguish Ego-Dystonic Perinatal OCD (terrified by thoughts, avoids triggers, zero intent, insight intact!) from Postpartum Psychosis (ego-syntonic bizarre/altruistic delusions, hallucinations, confusion, loss of reality testing — IMMEDIATE EMERGENCY!).'
+      'CRITICAL PSYCHIATRIC TRIAGE: Distinguish Perinatal OCD (typically preserved insight, fear/avoidance) from Postpartum Psychosis (ego-syntonic bizarre/altruistic delusions, hallucinations, confusion, loss of reality testing — IMMEDIATE EMERGENCY!).'
     ],
-    subtypesOrSpecifiers: ['Antepartum vs. Postpartum onset', 'Frequent comorbidity with Perinatal Depression'],
+    subtypesOrSpecifiers: ['Perinatal OCD with Infant-Harm Intrusions', 'Antepartum / Postpartum Panic & GAD'],
     differentialDiagnosis: [
-      'Postpartum Psychosis (psychotic emergency: loss of insight, delusional belief that harming baby is "necessary/saving" vs. OCD horror)',
+      'Postpartum Psychosis (psychotic emergency: loss of insight, delusional beliefs, confusion vs. OCD fear—always conduct direct clinical safety assessment)',
       'Postpartum Thyroiditis (always check TSH/free T4 in new postpartum panic/palpitations!)'
     ],
     firstLineTreatments: [
-      'Psychotherapy (ACOG CPG No. 5): Cognitive Behavioral Therapy (CBT) and Exposure and Response Prevention (ERP) for perinatal OCD — highly effective first-line non-pharmacologic option.',
-      'Pharmacotherapy (Moderate-to-Severe): SSRIs (sertraline widely preferred during lactation per NIH LactMed; avoid paroxetine initiation in early pregnancy if alternatives suit due to modest fetal cardiac caution, though never stop effective SSRIs abruptly without specialist planning). Always screen MDQ/bipolar history.'
+      'Psychotherapy (ACOG CPG No. 5): Cognitive Behavioral Therapy (CBT) and Exposure and Response Prevention (ERP) for perinatal OCD, paired with psychoeducation normalizing intrusive thoughts without intent.',
+      'Pharmacotherapy (Moderate-to-Severe): SSRIs (sertraline widely preferred during lactation per NIH LactMed; individualize benefit–risk in pregnancy without stopping effective meds abruptly). Screen for bipolar spectrum before antidepressants.'
     ],
     clinicalPearls: [
-      'Over 50% of new mothers experience fleeting intrusive thoughts of accidental infant harm; in Perinatal OCD these thoughts become sticky, horrifying, and ego-dystonic. Validating the difference between OCD intrusions and psychosis relieves immense maternal terror while guiding safe ERP care.'
+      'Unwanted intrusive thoughts of accidental infant harm occur commonly in new parents; in Perinatal OCD they become sticky and terrifying. Validating the OCD-vs-psychosis distinction reduces fear while ensuring careful screening for confusion, delusions, and mood switches.'
     ],
     dsm5TrNotes: 'Coded using Generalized Anxiety Disorder, Panic Disorder, or OCD with peripartum clinical context.',
     icd11Notes: 'ICD-11 assigns 6E20 (Mental or behavioural disorders associated with pregnancy, childbirth or the puerperium, without psychotic symptoms).'
@@ -1067,23 +1068,23 @@ export const CURATED_EN_DISORDERS_EXPANSION: Record<string, CuratedEnDisorderDet
   hyperprolactinemia_iatrogenic: {
     summary:
       'Common, under-recognized psychotropic adverse effect—especially with risperidone, paliperidone, amisulpride, sulpiride, and first-generation antipsychotics—causing galactorrhea, amenorrhea, sexual dysfunction, gynecomastia, and long-term osteopenia.',
-    durationRequired: 'Sustained serum prolactin elevation temporally linked to D2-receptor tuberoinfundibular blockade.',
+    durationRequired: 'Sustained serum prolactin elevation temporally linked to D2-receptor blockade (in SSRI/SNRI cases, rare persistent sexual symptoms after discontinuation [PSSD] are reported with uncertain frequency and prognosis).',
     coreCriteria: [
-      'Elevated fasting serum prolactin accompanied by oligomenorrhea/amenorrhea, galactorrhea, decreased libido, erectile dysfunction, infertility, gynecomastia, or reduced bone mineral density.'
+      'Elevated serum prolactin accompanied by oligomenorrhea/amenorrhea, galactorrhea, decreased libido, erectile dysfunction, gynecomastia, or reduced bone mineral density.'
     ],
-    exclusions: ['MANDATORY organic workup if prolactin > 100–200 ng/mL or atypical: rule out pregnancy (beta-hCG!), hypothyroidism (TSH!), pituitary prolactinoma (pituitary MRI!), chronic renal failure, and macroprolactinemia.'],
-    subtypesOrSpecifiers: ['Asymptomatic biochemical elevation vs. Symptomatic hypogonadal/osteopenic hyperprolactinemia'],
+    exclusions: ['Evaluate pregnancy (beta-hCG), primary hypothyroidism (TSH), macroprolactinemia, chronic renal failure, and pituitary adenoma/MRI when hyperprolactinemia is persistent, unexplained by the drug timeline, or accompanied by headaches/visual symptoms (rather than relying on a single rigid ng/mL cutoff alone).'],
+    subtypesOrSpecifiers: ['Asymptomatic biochemical elevation vs. Symptomatic hypogonadal/osteopenic hyperprolactinemia', 'PSSD (Post-SSRI Sexual Dysfunction — uncertain frequency/prognosis)'],
     differentialDiagnosis: [
-      'Pituitary Prolactinoma / Stalk Effect (obtain pituitary MRI if prolactin markedly elevated > 100–150 ng/mL, visual field defects, or headaches)',
-      'Pregnancy, Primary Hypothyroidism, Chronic Kidney Disease'
+      'Pituitary Prolactinoma / Stalk Effect (clinical context + persistent unexplained prolactin elevation, visual field loss, or headaches guide pituitary MRI)',
+      'Pregnancy, Primary Hypothyroidism, Macroprolactinemia, Chronic Kidney Disease'
     ],
     firstLineTreatments: [
-      'Strategy 1 (Preferred — Maudsley / NICE): Reduce antipsychotic dose if clinically safe OR cross-taper/switch to a prolactin-sparing atypical antipsychotic (aripiprazole, brexpiprazole, cariprazine, quetiapine, olanzapine, clozapine).',
-      'Strategy 2 (When Switching Risks Psychotic Relapse): Add low-dose adjunctive Aripiprazole (2.5–5 mg/day — D2 partial agonism lowers prolactin sharply in RCTs; verify non-worsening of psychosis). Reserve dopamine agonists (cabergoline/bromocriptine) strictly for endocrinology-coordinated refractory cases due to psychosis exacerbation risk!'
+      'Strategy 1 (Maudsley / NICE): Reduce dose if clinically safe OR switch to a lower-risk alternative (for antipsychotic hyperprolactinemia: aripiprazole, brexpiprazole, cariprazine, quetiapine, olanzapine; for SSRI sexual side effects: bupropion, vortioxetine, mirtazapine, agomelatine — lower risk, though not zero risk).',
+      'Strategy 2 (Adjunctive): Add low-dose Aripiprazole (2.5–5 mg/day) for persistent antipsychotic hyperprolactinemia under monitoring, or adjunctive bupropion / PDE-5 inhibitor (screen nitrates/riociguat!) for SSRI dysfunction.'
     ],
     clinicalPearls: [
-      'Paliperidone (active 9-OH-risperidone metabolite) has poor blood-brain-barrier efflux and sits primarily in the pituitary outside the BBB—giving it the highest prolactin elevation propensity alongside amisulpride and risperidone.',
-      'Do NOT ignore long-term amenorrhea/hypogonadism: chronic estrogen/testosterone suppression silently causes premature osteoporosis even without overt galactorrhea.'
+      'Do NOT ignore prolonged amenorrhea/hypogonadism: chronic estrogen/testosterone suppression silently drives premature osteoporosis even without galactorrhea.',
+      'EMA PRAC (2019) added warnings regarding rare persistent sexual dysfunction after stopping SSRIs/SNRIs (PSSD); because incidence and long-term prognosis remain uncertain, counsel patients transparently before starting therapy.'
     ],
     dsm5TrNotes: 'Coded as Medication-Induced Sexual Dysfunction / Adverse Effect of Antipsychotics.',
     icd11Notes: 'ICD-11 cross-codes Medication-Induced Sexual Dysfunction (HA00–HA02) with Hyperprolactinemia (5A60.2).'

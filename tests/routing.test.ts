@@ -2,12 +2,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import {
   resolveRouteFromPath,
   getRoutePath,
   getSeoMetadataForRoute,
-  PRODUCTION_DOMAIN
+  PRODUCTION_DOMAIN,
+  ACTIVE_PATIENT_CONDITION_PAIRS
 } from '../src/utils/seoConfig';
+import { CLINICAL_COMPARISONS_DATA } from '../src/data/clinicalComparisonsData';
+import { LanguageProvider } from '../src/i18n/LanguageContext';
+import { PatientGuideView } from '../src/components/PatientGuideView';
 import { isLegacyHashRoute } from '../src/utils/navigation';
 import { SCALES_DATA } from '../src/data/scalesData';
 import {
@@ -633,3 +639,72 @@ test('reconcileSeoLastmodManifest preserves unchanged dates, updates modified ro
   assert.equal(recovered.manifest['/modified']?.lastmod, undefined);
   assert.equal(recovered.stats.omittedUndated, 2);
 });
+
+test('all clinical comparison canonical links resolve cleanly in TR and EN', () => {
+  for (const comp of CLINICAL_COMPARISONS_DATA) {
+    const trResolved = resolveRouteFromPath(comp.canonicalTargetTr);
+    assert.notEqual(
+      trResolved.isNotFound,
+      true,
+      `Broken canonicalTargetTr for ${comp.id}: ${comp.canonicalTargetTr}`
+    );
+    const enResolved = resolveRouteFromPath(comp.canonicalTargetEn);
+    assert.notEqual(
+      enResolved.isNotFound,
+      true,
+      `Broken canonicalTargetEn for ${comp.id}: ${comp.canonicalTargetEn}`
+    );
+    assert.equal(enResolved.lang, 'en');
+  }
+});
+
+test('PatientGuideView renders cleanly in TR and EN across all tabs and all 30 conditions', () => {
+  const noop = () => {};
+  const targets = [
+    undefined,
+    'hastaliklar',
+    'conditions',
+    'belirtiler',
+    'symptoms',
+    'terapiler',
+    'therapies',
+    'ilaclar-sss',
+    'medications-faq',
+    'yaklasimlar-ve-bilgiler',
+    'facts-myths',
+    'acil-durumlar',
+    'emergency',
+    ...ACTIVE_PATIENT_CONDITION_PAIRS.flatMap((pair) => [pair.tr, pair.en])
+  ];
+
+  for (const lang of ['tr', 'en'] as const) {
+    for (const target of targets) {
+      const html = renderToStaticMarkup(
+        React.createElement(
+          LanguageProvider,
+          { lang, setLanguage: noop, children: null },
+          React.createElement(PatientGuideView, {
+            initialTarget: target,
+            onSwitchToProfessional: noop,
+            onOpenClinicalDisorder: noop,
+            onOpenExperimentalLab: noop,
+            onOpenPsychodynamic: noop,
+            onNavigateHome: noop
+          })
+        )
+      );
+      assert.ok(html.length > 200, `Expected non-empty HTML for ${lang} target=${target}`);
+      const hrefs = [...html.matchAll(/href="([^"]+)"/g)]
+        .map((m) => m[1])
+        .filter((h) => h.startsWith('/'));
+      for (const href of hrefs) {
+        assert.notEqual(
+          resolveRouteFromPath(href).isNotFound,
+          true,
+          `Broken internal link in PatientGuideView (${lang}, target=${target}): ${href}`
+        );
+      }
+    }
+  }
+});
+

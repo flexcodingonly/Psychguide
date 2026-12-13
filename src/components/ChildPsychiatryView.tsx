@@ -643,10 +643,10 @@ export const ChildPsychiatryView: React.FC<ChildPsychiatryViewProps> = ({
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <a
-            href={getRoutePath('patient', undefined, 'acil-durumlar', lang)}
+            href={getRoutePath('patient', undefined, isEn ? 'emergency' : 'acil-durumlar', lang)}
             onClick={(e) => {
               e.preventDefault();
-              onNavigatePortal('patient', undefined, 'acil-durumlar');
+              onNavigatePortal('patient', undefined, isEn ? 'emergency' : 'acil-durumlar');
             }}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#8c2d29] hover:bg-[#72221f] text-white text-xs sm:text-sm font-medium transition-colors"
           >

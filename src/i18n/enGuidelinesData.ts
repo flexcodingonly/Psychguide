@@ -192,13 +192,13 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     title: 'Bipolar Disorder Acute Mania & Maintenance Guideline',
     shortTitle: 'Bipolar Disorder Guideline',
     category: 'Duygudurum Bozuklukları',
-    sourceReference: 'CANMAT / ISBD 2018 Guidelines, NICE CG185 & EMA/MHRA/TITCK Valproate Precautions',
+    sourceReference: 'CANMAT / ISBD 2018 & 2023 Bipolar II Update (PMC11058959), NICE CG185 & EMA/MHRA/TITCK Valproate Precautions',
     lastUpdated: '2024 Update',
-    evidenceCertainty: 'High (Level 1 Acute Mania & Maintenance Evidence)',
+    evidenceCertainty: 'High (Level 1 Acute Mania, Bipolar I/II Depression & Maintenance Evidence)',
     recommendationStrength: 'Strong Recommendation (Lithium / Atypical Antipsychotic / Lamotrigine Maintenance)',
     regionalDifferences: 'Female PPP is mandatory across Europe and Turkey (EMA/MHRA/TITCK); UK MHRA uniquely enforces two-specialist sign-off for <55-year-old females and males. EMA, TITCK, and MHRA mandate >=3-month male contraception + no sperm donation post-cessation based on observational paternal signals (causality unestablished); US FDA primarily emphasizes pregnancy/migraine contraindications and boxed teratogenicity warnings.',
     executiveSummary:
-      'In Bipolar I disorder, antidepressant monotherapy is contraindicated/not recommended due to manic switch and rapid-cycling risk; in Bipolar II depression, guidelines vary but require close clinical vigilance. First-line acute mania therapy includes lithium, valproate, or atypical antipsychotics. Lithium remains a cornerstone maintenance agent; observational cohorts and select meta-analyses associate lithium with lower suicide risk, though RCT evidence varies and pharmacotherapy never replaces acute crisis safety planning.',
+      'Bipolar I and Bipolar II require distinct clinical strategies: antidepressant monotherapy is contraindicated in Bipolar I due to manic switch and rapid-cycling risk. For acute Bipolar II depression, the CANMAT/ISBD 2023 update (https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/) establishes quetiapine as the sole first-line monotherapy; second-line options include lithium, lamotrigine, ECT, selected non-mixed sertraline/venlafaxine, adjunctive bupropion, and lumateperone. First-line acute mania therapy includes lithium, valproate, or atypical antipsychotics; maintenance first-line options include lithium, quetiapine, and lamotrigine.',
     diagnosticWorkup: [
       'Baseline Lithium Workup: Serum creatinine, eGFR, TSH, calcium, ECG, and pregnancy test',
       'Baseline Valproate Workup: Hepatic transaminases (AST, ALT), CBC (platelet count), and pregnancy test',
@@ -208,8 +208,8 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     corePrinciples: [
       'Discontinue any antidepressant immediately in a patient presenting with acute mania!',
       'Mild-to-moderate mania may respond to monotherapy (lithium, valproate, or 2nd-generation antipsychotic), whereas severe or psychotic mania warrants combination therapy (lithium/valproate + antipsychotic).',
-      'Avoid SSRI monotherapy in Bipolar I depression! Use evidence-based agents (quetiapine, lurasidone, olanzapine-fluoxetine, cariprazine, or lithium).',
-      'For maintenance, lithium or lamotrigine (particularly for preventing depressive relapse) are first-line options.'
+      'Avoid SSRI monotherapy in Bipolar I depression (prefer quetiapine, lurasidone, cariprazine, olanzapine-fluoxetine, or lithium). In acute Bipolar II depression, CANMAT/ISBD 2023 names quetiapine as the sole first-line option, relegating non-mixed sertraline/venlafaxine to second-line under close switch vigilance.',
+      'For maintenance, CANMAT/ISBD 2023 highlights lithium, quetiapine, and lamotrigine as first-line options (particularly in Bipolar II relapse prevention).'
     ],
     algorithmSteps: [
       {
@@ -278,7 +278,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         ],
         durationBeforeSwitch: '4–6 Weeks',
         decisionPoints: [
-          'Do not prescribe antidepressant monotherapy in Bipolar I depression. If an antidepressant is considered, pair it under a mood stabilizer or antipsychotic umbrella.'
+          'Do not prescribe antidepressant monotherapy in Bipolar I depression. In acute Bipolar II depression, CANMAT/ISBD 2023 recommends quetiapine as the sole first-line option, with lithium, lamotrigine, ECT, non-mixed sertraline/venlafaxine, adjunctive bupropion, and lumateperone as second-line options (monitor closely for affective switching).'
         ]
       },
       {
@@ -335,10 +335,10 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     shortTitle: 'Schizophrenia Guideline',
     category: 'Psikotik Bozukluklar',
     sourceReference: 'APA Schizophrenia Guideline (2020), NICE CG178 & Maudsley 14th Ed.',
-    lastUpdated: '2025 (Including FDA Clozapine REMS Removal)',
+    lastUpdated: '2025 (Including FDA REMS Removal & EMA Sept 2025 DHPC)',
     evidenceCertainty: 'High (Level 1 Antipsychotics / Level 1A Clozapine in TRS)',
     recommendationStrength: 'Strong Recommendation (Low-Dose SGA in FEP / Clozapine in TRS)',
-    regionalDifferences: 'US FDA paused REMS enforcement on Feb 24, 2025 and eliminated the centralized REMS program on June 13, 2025 (US label: weekly 6 mo -> biweekly 6–12 mo -> monthly); EMA/MHRA/TITCK retain weekly weeks 1–18 -> biweekly weeks 18–52 -> monthly ANC schedules.',
+    regionalDifferences: 'US FDA eliminated centralized Clozapine REMS on June 13, 2025 (US label: weekly 6 mo -> biweekly 6–12 mo -> monthly ANC). The Sept 2025 EMA PRAC/CHMP DHPC updates European non-neutropenic monitoring to weekly weeks 1–18 -> every 4 weeks in weeks 19–52 -> every 12 weeks in year 2 -> annually after year 2, while local TITCK and MHRA schedules remain independently binding.',
     executiveSummary:
       'Primary goals in schizophrenia are symptom remission, relapse prevention, and functional preservation. Initiate a low-dose second-generation antipsychotic in first-episode psychosis (FEP). Proactively offer long-acting injectables (LAIs) when adherence is challenged, and initiate CLOZAPINE without delay after 2 failed adequate antipsychotic trials.',
     diagnosticWorkup: [
@@ -427,7 +427,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
             classType: 'Atypical Antipsychotic',
             dosageGuide: 'Start 12.5 mg; slowly titrate to 300–450 mg/day (target trough level typically ≥350 ng/mL)',
             clinicalNote:
-              'Requires ongoing ANC monitoring for agranulocytosis risk: although the US FDA paused REMS enforcement on Feb 24, 2025 and eliminated the centralized Clozapine REMS program on June 13, 2025, routine ANC monitoring (US label: weekly 6 mo -> biweekly 6–12 mo -> monthly; EMA/TR: weekly 18 wks -> biweekly wks 18–52 -> monthly) and re-titration from 12.5 mg after >=48h interruption remain essential.'
+              'Requires ongoing ANC monitoring: US FDA eliminated centralized REMS on June 13, 2025 (US label: weekly 6 mo -> biweekly 6–12 mo -> monthly), and EMA Sept 2025 DHPC outlines weekly weeks 1–18 -> every 4 weeks in weeks 19–52 -> every 12 weeks in year 2 -> annually after 2 years (check local TITCK/MHRA rules). Per DailyMed Section 2.6, resume at 40–50% after 1 missed day, ~25% after 2 days, or restart at 12.5 mg after >2 days (>48h).'
           }
         ],
         durationBeforeSwitch: 'At least 3–6 Months (clozapine response may continue to emerge up to 6 months)',

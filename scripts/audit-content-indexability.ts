@@ -45,6 +45,7 @@ import {
 import { DRUG_INTERACTIONS_DATA, CYP_ENZYMES_DATA } from '../src/data/interactionsData';
 import { ACADEMIC_REFERENCES_DATA } from '../src/data/referencesData';
 import { ENGLISH_EXPERIMENTAL_META } from '../src/i18n/enContentMap';
+import { SEXUAL_HEALTH_MODULES, SEXUAL_HEALTH_TOPICS } from '../src/data/sexualHealthData';
 import { getSymptomEnSlug } from '../src/i18n/enSymptomsData';
 import {
   PSYCHODYNAMIC_TITLES,
@@ -249,6 +250,7 @@ export function generateContentIndexabilityReport() {
     { id: 'portal-emergency-hub', trPath: '/klinik/acil', enPath: '/en/clinical/emergency', kwTrId: 'hub-emergency-tr', kwEnId: 'hub-emergency-en' },
     { id: 'portal-special-hub', trPath: '/klinik/ozel-alanlar', enPath: '/en/clinical/special-areas', kwEnId: 'hub-special-areas-en' },
     { id: 'portal-child-psychiatry', trPath: '/cocuk-ergen-psikiyatrisi', enPath: '/en/child-adolescent-psychiatry', kwTrId: 'child-psychiatry-center-tr', kwEnId: 'child-psychiatry-center-en' },
+    { id: 'portal-sexual-health', trPath: '/cinsellik-ve-psikoloji', enPath: '/en/sexuality-and-psychology', kwTrId: 'portal-sexual-health-tr', kwEnId: 'portal-sexual-health-en' },
     { id: 'portal-psychodynamic', trPath: '/psikodinamik', enPath: '/en/psychodynamic' },
     { id: 'portal-research', trPath: '/arastirmalar', enPath: '/en/research' },
     { id: 'portal-resources', trPath: '/kaynaklar', enPath: '/en/resources' },
@@ -335,7 +337,7 @@ export function generateContentIndexabilityReport() {
     });
   }
 
-  // 4. Clinical Scales (41 TR + 41 EN: 7 active indexable + 34 disabled licensed noindex)
+  // 4. Clinical Scales (41 TR + 41 EN: validated active indexable vs disabled licensed noindex)
   for (const s of SCALES_DATA) {
     const active = s.scoringEnabled !== false;
     pushItem({
@@ -539,6 +541,57 @@ export function generateContentIndexabilityReport() {
       editorialReviewStatus: 'published',
       destinationKind: 'standalone',
       exclusionReason: null
+    });
+  }
+
+  for (const mod of SEXUAL_HEALTH_MODULES) {
+    pushItem({
+      contentId: `sexual-health-module-${mod.id}`,
+      entityType: 'SEXUAL_HEALTH_MODULE',
+      language: 'tr',
+      routePath: `/cinsellik-ve-psikoloji/modul/${mod.trSlug}`,
+      keywordRecordIds: [`sexual-health-mod-tr-${mod.id}`],
+      publicationStatus: 'published_indexable',
+      editorialReviewStatus: 'published',
+      destinationKind: 'standalone',
+      exclusionReason: null
+    });
+    pushItem({
+      contentId: `sexual-health-module-${mod.id}`,
+      entityType: 'SEXUAL_HEALTH_MODULE',
+      language: 'en',
+      routePath: `/en/sexuality-and-psychology/module/${mod.enSlug}`,
+      keywordRecordIds: [`sexual-health-mod-en-${mod.id}`],
+      publicationStatus: 'published_indexable',
+      editorialReviewStatus: 'published',
+      destinationKind: 'standalone',
+      exclusionReason: null
+    });
+  }
+
+  for (const topic of SEXUAL_HEALTH_TOPICS) {
+    const isReviewed = topic.clinicalReviewStatus === 'physician_reviewed' && topic.contentStatus === 'substantive';
+    pushItem({
+      contentId: `sexual-health-topic-${topic.id}`,
+      entityType: 'SEXUAL_HEALTH_TOPIC',
+      language: 'tr',
+      routePath: `/cinsellik-ve-psikoloji/${topic.trSlug}`,
+      keywordRecordIds: [`sexual-health-topic-tr-${topic.id}`],
+      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      editorialReviewStatus: topic.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: isReviewed ? null : 'pending_clinical_review'
+    });
+    pushItem({
+      contentId: `sexual-health-topic-${topic.id}`,
+      entityType: 'SEXUAL_HEALTH_TOPIC',
+      language: 'en',
+      routePath: `/en/sexuality-and-psychology/${topic.enSlug}`,
+      keywordRecordIds: [`sexual-health-topic-en-${topic.id}`],
+      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      editorialReviewStatus: topic.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: isReviewed ? null : 'pending_clinical_review'
     });
   }
 
@@ -1077,6 +1130,8 @@ export function generateContentIndexabilityReport() {
       patientGuidesDraftNoIndex: draftPatientCount,
       scalesActiveIndexable: activeScalesCount,
       scalesDisabledLicensedNoIndex: disabledScalesCount,
+      sexualHealthModulesIndexable: SEXUAL_HEALTH_MODULES.length,
+      sexualHealthTopicsPendingReview: SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus !== 'physician_reviewed').length,
       distPrerenderVerified: distExists,
       auditedEntityRecords: items.length
     },
@@ -1095,6 +1150,11 @@ export function generateContentIndexabilityReport() {
         totalBilingualRoutes: draftPatientCount * 2,
         keys: PATIENT_GUIDE_REGISTRY.filter((g) => !g.isIndexable).map((g) => g.key),
         status: 'HTTP 200 standalone URLs prerendered with noindex, follow; awaiting clinical review and full EN expansion'
+      },
+      sexualHealthTopicsPendingReview: {
+        countPerLanguage: SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus !== 'physician_reviewed').length,
+        totalBilingualRoutes: SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus !== 'physician_reviewed').length * 2,
+        status: 'HTTP 200 standalone URLs prerendered with noindex, follow; awaiting clinical review sign-off'
       },
       disabledLicensedScales: {
         countPerLanguage: disabledScalesCount,

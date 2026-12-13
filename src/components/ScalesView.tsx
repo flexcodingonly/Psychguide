@@ -362,8 +362,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
           </p>
           <p>
             {isEn
-              ? 'These instruments support structured screening and do not establish a clinical diagnosis alone. Open-access complete forms (PHQ-9, GAD-7, EPDS, FTND, WHO ASRS Part A, ASEX, CGI) are scored only when required items are completed; copyrighted or abbreviated reference instruments remain in informational mode with scoring disabled.'
-              : 'Buradaki ölçekler bilgilendirme ve ön değerlendirme desteği sunar; tek başına tanı koymaz. Tam ve açık erişimli formlar (PHQ-9, GAD-7, EDSDÖ/EPDS, FNBT, WHO ASRS Bölüm A, ACYÖ/ASEX, CGI) yalnızca tüm gerekli maddeler tamamlandığında puanlanır; eksik maddeli, özetlenmiş veya telif hakkı korumalı ölçeklerde puan üretimi, kesme önerisi ve epikriz aktarımı klinik güvenlik nedeniyle kapalıdır.'}
+              ? 'These instruments support structured screening and do not establish a clinical diagnosis alone. Open-access complete forms (PHQ-9, GAD-7, EPDS, FTND, WHO ASRS Part A, CGI) are scored only when required items are completed; copyrighted or abbreviated reference instruments remain in informational mode with scoring disabled.'
+              : 'Buradaki ölçekler bilgilendirme ve ön değerlendirme desteği sunar; tek başına tanı koymaz. Tam ve açık erişimli formlar (PHQ-9, GAD-7, EDSDÖ/EPDS, FNBT, WHO ASRS Bölüm A, CGI) yalnızca tüm gerekli maddeler tamamlandığında puanlanır; eksik maddeli, özetlenmiş veya telif hakkı korumalı ölçeklerde puan üretimi, kesme önerisi ve epikriz aktarımı klinik güvenlik nedeniyle kapalıdır.'}
           </p>
         </div>
       </div>
@@ -378,8 +378,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({ selectedScaleId }) => {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={
               isEn
-                ? 'Search scale name or code (e.g., PHQ-9, GAD-7, ASRS, ASEX, CGI, BFCRS, PANSS)...'
-                : 'Ölçek adı, kod (örn: PHQ-9, GAD-7, ASRS, ASEX, CGI, BFCRS, PANSS), hastalık veya anahtar kelime ara...'
+                ? 'Search scale name or code (e.g., PHQ-9, GAD-7, ASRS, CGI, BFCRS, PANSS, ASEX)...'
+                : 'Ölçek adı, kod (örn: PHQ-9, GAD-7, ASRS, CGI, BFCRS, PANSS, ASEX), hastalık veya anahtar kelime ara...'
             }
             className="w-full pl-9 pr-4 py-2.5 bg-[#F7F8F6] border border-[#d6dedb] text-xs sm:text-sm text-[#0F1C2E] placeholder-[#5E6E7E] rounded-xl focus:outline-none focus:border-[#1B2A41] transition-colors"
           />

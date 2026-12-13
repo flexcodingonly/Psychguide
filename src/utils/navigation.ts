@@ -49,7 +49,9 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'hikayemiz',
   'hikaye',
   'journey',
-  'our-journey'
+  'our-journey',
+  'cinsellik-ve-psikoloji',
+  'sexuality-and-psychology'
 ];
 
 export function isLegacyHashRoute(hash: string): boolean {

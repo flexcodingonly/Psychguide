@@ -19,6 +19,7 @@ const VALID_PORTALS = new Set<UserPortalMode>([
   'professional',
   'psychodynamic',
   'child_psychiatry',
+  'sexual_health',
   'resources',
   'experimental',
   'research',
@@ -138,7 +139,8 @@ export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
         },
         required: ['query']
       },
-      execute: async (input: Record<string, unknown>) => {
+      execute: async (rawInput: Record<string, unknown>) => {
+        const input = rawInput && typeof rawInput === 'object' ? rawInput : {};
         if (typeof input.query !== 'string') {
           return { error: 'query must be a non-empty string' };
         }
@@ -168,6 +170,7 @@ export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
               'professional',
               'psychodynamic',
               'child_psychiatry',
+              'sexual_health',
               'resources',
               'experimental',
               'research',
@@ -204,7 +207,8 @@ export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
         },
         required: ['portal']
       },
-      execute: async (input: Record<string, unknown>) => {
+      execute: async (rawInput: Record<string, unknown>) => {
+        const input = rawInput && typeof rawInput === 'object' ? rawInput : {};
         const portalRaw = typeof input.portal === 'string' ? input.portal.trim() : '';
         if (!VALID_PORTALS.has(portalRaw as UserPortalMode)) {
           return { error: 'Invalid portal identifier' };
@@ -271,7 +275,8 @@ export function initWebMcpTools(targetContext?: WebMcpModelContext): void {
         },
         required: ['qtMs', 'heartRateBpm']
       },
-      execute: async (input: Record<string, unknown>) => {
+      execute: async (rawInput: Record<string, unknown>) => {
+        const input = rawInput && typeof rawInput === 'object' ? rawInput : {};
         const qt = typeof input.qtMs === 'number' ? input.qtMs : Number(input.qtMs);
         const hr = typeof input.heartRateBpm === 'number' ? input.heartRateBpm : Number(input.heartRateBpm);
         if (input.gender !== undefined && input.gender !== 'male' && input.gender !== 'female') {

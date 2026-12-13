@@ -165,12 +165,12 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     title: 'Bipolar Bozukluk Akut Mani ve İdame Tedavi Kılavuzu',
     shortTitle: 'Bipolar Bozukluk Kılavuzu',
     category: 'Duygudurum Bozuklukları',
-    sourceReference: 'CANMAT / ISBD 2018 Guidelines, NICE CG185 & EMA/MHRA/TİTCK Valproat Önlemleri',
+    sourceReference: 'CANMAT / ISBD 2018 & 2023 Bipolar II Güncellemesi (PMC11058959), NICE CG185 & EMA/MHRA/TİTCK Valproat Önlemleri',
     lastUpdated: '2024 Güncellemesi',
-    evidenceCertainty: 'Yüksek (Düzey 1 Akut Mani ve İdame Kanıtları)',
+    evidenceCertainty: 'Yüksek (Düzey 1 Akut Mani, Bipolar I/II Depresyon ve İdame Kanıtları)',
     recommendationStrength: 'Güçlü Öneri (Lityum / Atipik Antipsikotik / Lamotrijin İdame)',
     regionalDifferences: 'Kadınlarda PPP tüm Avrupa ve Türkiye\'de (EMA/MHRA/TİTCK) zorunludur; Birleşik Krallık MHRA ek olarak <55 yaş kadın ve erkek başlangıçlarında iki uzman imzalı onay uygular. EMA, TİTCK ve MHRA erkeklerde gözlemsel potansiyel baba maruziyeti sinyali nedeniyle kesim sonrası ≥3 ay kontrasepsiyon + sperm bağışı yasağı öngörür; ABD FDA temel olarak gebelik teratojenitesi/migren kontrendikasyonunu vurgular.',
-    executiveSummary: 'Bipolar I bozuklukta antidepresan monoterapisi manik kayma ve hızlı döngülülük riski nedeniyle kontrendikedir / önerilmez; Bipolar II depresyonunda ise kılavuz yaklaşımları farklılaşabilmekle birlikte yakın klinik izlem ve dikkat gerekir. Akut manide birinci basamak Lityum, Valproat veya Atipik Antipsikotiklerdir. Uzun dönem idamede Lityum temel standart seçeneklerden biridir; intihar riskini azaltmaya yönelik kanıtlar gözlemsel çalışmalarda güçlü olmakla birlikte RKÇ ve meta-analizlerde değişkenlik göstermektedir.',
+    executiveSummary: 'Bipolar I ve Bipolar II ayrı klinik stratejiler gerektirir: Bipolar I bozuklukta antidepresan monoterapisi manik kayma ve hızlı döngülülük riski nedeniyle kontrendikedir; Bipolar II akut depresyonunda ise CANMAT/ISBD 2023 güncellemesine (https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/) göre tek birinci basamak ajan ketiapindir (ikinci basamakta lityum, lamotrijin, EKT, seçilmiş non-mikst sertralin/venlafaksin, ek bupropion ve lumateperon yer alır). Akut manide birinci basamak Lityum, Valproat veya Atipik Antipsikotiklerdir; idamede Lityum, Ketiapin veya Lamotrijin standart seçeneklerdir.',
     diagnosticWorkup: [
       'Serum Lityum Düzeyi (Lityum başlanacaksa başlangıç Kreatinin, GFR, TSH, Kalsiyum, EKG ve Gebelik Testi)',
       'Valproat başlanacaksa: Karaciğer Enzimleri (AST, ALT), Tam Kan Sayımı (Trombosit sayımı) ve Gebelik Testi',
@@ -180,8 +180,8 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     corePrinciples: [
       'Akut manide hasta antidepresan kullanıyorsa derhal kesilmelidir!',
       'Hafif-orta manide monoterapi (Lityum, Valproat veya 2. Kuşak Antipsikotik) yeterli olabilirken, şiddetli veya psikotik manide ikili kombinasyon (Lityum/Valproat + Antipsikotik) başlanmalıdır.',
-      'Bipolar depresyon tedavisinde monoterapi SSRI kullanılmaz! Yalnızca onaylı ajanlar (Ketiapin, Lurasidon, Olanzapin-Fluoksetin kombinasyonu, Kariprazin veya Lityum) tercih edilmelidir.',
-      'İdame fazında monoterapi Lityum veya Lamotrijin (özellikle depresif nükslerin önlenmesinde) birinci basamaktır.'
+      'Bipolar I depresyonda SSRI monoterapisi VERİLMEZ (Ketiapin, Lurasidon, Kariprazin, Lityum veya Olanzapin-Fluoksetin tercih edilir). Bipolar II depresyonunda CANMAT/ISBD 2023 tek birinci basamak ajan olarak ketiapini önerir; sertralin/venlafaksin yalnızca mikst özellik taşımayan seçilmiş olgularda ikinci basamak ve hipomani/manik kayma açısından sıkı izlemle değerlendirilir.',
+      'İdame fazında Bipolar I\'de lityum/ketiapin/aripiprazol/lamotrijin, Bipolar II\'de CANMAT/ISBD 2023 birinci basamak olarak ketiapin, lityum ve lamotrijin öne çıkar.'
     ],
     algorithmSteps: [
       {
@@ -244,7 +244,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         ],
         durationBeforeSwitch: '4 - 6 Hafta',
         decisionPoints: [
-          'Bipolar I depresyonda antidepresan monoterapisi verilmemelidir. Antidepresan düşünülüyorsa duygudurum dengeleyici/antipsikotik şemsiyesi altında değerlendirilmelidir.'
+          'Bipolar I depresyonda antidepresan monoterapisi verilmemelidir. Bipolar II akut depresyonunda CANMAT/ISBD 2023 tek birinci basamak olarak ketiapin önerir; ikinci basamakta lityum, lamotrijin, EKT, seçilmiş non-mikst sertralin/venlafaksin, ek bupropion ve lumateperon yer alır (daima hipomanik kayma riski izlenmelidir).'
         ]
       },
       {
@@ -296,10 +296,10 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     shortTitle: 'Şizofreni Kılavuzu',
     category: 'Psikotik Bozukluklar',
     sourceReference: 'APA Schizophrenia Guideline (2020), NICE CG178 & Maudsley 14th Ed.',
-    lastUpdated: '2025 (FDA Clozapine REMS Kaldırımı Dahil)',
+    lastUpdated: '2025 (FDA REMS Kaldırımı & EMA Eylül 2025 DHPC Dahil)',
     evidenceCertainty: 'Yüksek (Düzey 1 Antipsikotik / Dirençte 1A Klozapin)',
     recommendationStrength: 'Güçlü Öneri (FEP Düşük Doz SGA / TRS Klozapin)',
-    regionalDifferences: 'ABD FDA 24 Şubat 2025\'te yaptırımı durdurup 13 Haziran 2025\'te Clozapine REMS\'i kaldırmıştır (etikette ilk 6 ay haftalık, 6-12 ay 2 haftada bir, sonra aylık ANC); EMA/MHRA ve TİTCK ilk 18 hafta haftalık, 18-52. haftalar 2 haftada bir, sonra aylık ANC izlemini sürdürür.',
+    regionalDifferences: 'ABD FDA 13 Haziran 2025\'te merkezi Clozapine REMS\'i kaldırmıştır (ABD etiketi: ilk 6 ay haftalık, 6-12 ay 2 haftada bir, sonra aylık ANC). EMA PRAC/CHMP Eylül 2025 DHPC ise nötropenisiz hastalarda 18 hafta haftalık -> 19-52. haftalar 4 haftada bir -> 2. yıl 12 haftada bir -> 2 yıl sonrası yıllık izlemi tanımlamıştır; yerel TİTCK ve MHRA kuralları bağımsız geçerlidir.',
     executiveSummary: 'Şizofreni tedavisinde temel amaç semptom remisyonu, nükslerin önlenmesi ve işlevselliğin korunmasıdır. İlk atak psikozda düşük doz 2. Kuşak Antipsikotik başlanır. Uyumsuzluk durumunda Uzun Etkili Enjekte Edilebilirler (LAI) hızla devreye sokulmalı; 2 başarısız antipsikotik denemesinden sonra vakit kaybetmeden KLOZAPİN başlanmalıdır.',
     diagnosticWorkup: [
       'İlk Atak Psikoz (FEP) için Kapsamlı Nörolojik / Organik Tarama',
@@ -384,7 +384,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Klozapin (Leponex)',
             classType: 'Atipik Antipsikotik',
             dosageGuide: '12.5 mg başla; yavaş titre ederek 300 - 450 mg/gün (Hedef vadi düzeyi genellikle ≥ 350 ng/mL)',
-            clinicalNote: 'Agranülositoz riski nedeniyle düzenli ANC (Mutlak Nötrofil Sayısı) takibi zorunludur: ABD FDA 24 Şubat 2025\'te REMS yaptırımını durdurup 13 Haziran 2025\'te merkezi REMS\'i kaldırmış olsa da ABD etiketinde (6 ay haftalık -> 6-12 ay 2 haftada bir -> aylık) ve EMA/TİTCK uygulamasında (18 hafta haftalık -> 18-52 hafta 2 haftada bir -> aylık) ANC izlemi ile ≥48 saat kesintide 12.5 mg\'dan yeniden titrasyon geçerlidir.'
+            clinicalNote: 'Agranülositoz riski nedeniyle rutin ANC izlemi şarttır: ABD FDA 13 Haziran 2025\'te merkezi REMS\'i kaldırsa da ABD etiketinde (6 ay haftalık -> 6-12 ay 2 haftada bir -> aylık) ve EMA Eylül 2025 DHPC\'sinde (18 hafta haftalık -> 19-52. hf 4 haftada bir -> 2. yıl 12 haftada bir -> 2 yıl+ yıllık; TİTCK/MHRA yerel kuralları ayrıdır) ANC takibi sürer. FDA DailyMed Böl. 2.6 uyarınca 1 gün ara %40-50, 2 gün ~%25, >2 gün (>48 saat) ara sonrası 12.5 mg\'dan yeniden titrasyon gerekir.'
           }
         ],
         durationBeforeSwitch: 'En az 3 - 6 Ay (Klozapin yanıtı 6 aya kadar gecikebilir)',

@@ -351,7 +351,7 @@ export const ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS: Medication[] = [
       'HAYATİ HİPOGLİSEMİ KURALI: Alkolik/malnütrisyonlu hastada tiamin verilmesi geciktirilmeden IV/IM uygulanmalıdır; ANCAK hastada hayatı tehdit eden HİPOGLİSEMİ varsa dekstroz infüzyonu tiamin bulunana kadar ASLA DURDURULMAZ/GECİKTİRİLMEZ—glukozla eşzamanlı veya hemen ardından verilir!'
     ],
     monitoringLabs: ['Klinik triad (konfüzyon, ataksi, oftalmopleji/nistagmus — yalnızca %10-20 olguda tamdır!), kan şekeri, magnezyum (hipomagnezemi tiamin kofaktör dönüşümünü bozduğu için mutlaka replase edilmelidir!).'],
-    pregnancyLactation: 'Tamamen güvenlidir (hiperemezis gravidarumda Wernicke\'yi önlemede hayati önem taşır!).',
+    pregnancyLactation: 'Gebelikte ve emzirmede genellikle güvenli ve esastır (özellikle hiperemezis gravidarumda Wernicke ensefalopatisini önlemede hayati önem taşır; nadir IV anafilaksi riskine karşı yavaş infüzyon ve klinik izlem önerilir).',
     clinicalPearls: [
       'Wernicke en sık atlanan acildir; hastada yalnızca açıklanamayan konfüzyon, taşikardi veya dengesizlik olsa bile yüksek doz IV tiamin + Magnezyum sülfat derhal başlanmalıdır.'
     ],
@@ -473,10 +473,10 @@ export const ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS: Medication[] = [
     brandNamesTR: ['Leqembi (FDA, MHRA ve Nisan 2025 EMA onaylı — TR’de rutin SGK/ticari erişim henüz sınırlı/yok)'],
     drugClass: 'Demans / Kognitif İlaç (Kolinesteraz İnhibitörü / NMDA)',
     clinicalStatus: 'standard_approved',
-    regionalApprovals: 'FDA Tam Onay (APOE4 testi/danışmanlık şartlı; homozigotları dışlamaz); Avrupa Komisyonu / EMA (Nisan 2025) ve MHRA tarafından YALNIZCA APOE4 non-carrier (0 kopya) veya heterozigot (1 kopya) erken Alzheimer hastaları için onaylanmıştır (APOE4 homozigotları EMA/MHRA kapsamı dışındadır); TİTCK rutin erişimi henüz tamamlanmamıştır.',
+    regionalApprovals: 'FDA Tam Onay (tedavi öncesi APOE4 testi ve ARIA risk danışmanlığı önerilir; test yokluğu veya APOE4 homozigotluğu ABD etiketinde mutlak yasak değildir); Avrupa Komisyonu / EMA (Nisan 2025) ve MHRA tarafından YALNIZCA APOE4 non-carrier (0 kopya) veya heterozigot (1 kopya) erken Alzheimer hastaları için onaylanmıştır (APOE4 homozigotları EMA/MHRA kapsamı dışındadır); TİTCK rutin erişimi henüz tamamlanmamıştır.',
     indications: ['Erken Evre Alzheimer Hastalığı (Hafif Kognitif Bozukluk [MCI] veya Hafif Demans — amiloid pozitifliği PET/BOS ile kanıtlı!)'],
     startingDose: '10 mg/kg IV infüzyon 2 haftada bir (yaklaşık 1 saatlik infüzyon)',
-    targetDose: '10 mg/kg IV her 2 haftada bir (Clarity AD: 18 ayda CDR-SB değişimi 1,21 vs 1,66; fark −0,45 puan, ~%27 göreceli yavaşlama)',
+    targetDose: '10 mg/kg IV her 2 haftada bir (Clarity AD: 18 ayda CDR-SB değişimi 1,21 vs 1,66; fark −0,45 puan)',
     maxDose: '10 mg/kg her 2 haftada bir',
     halfLife: '~5 - 7 gün',
     metabolismEnzymes: ['Monoklonal IgG1 antikor proteolitik katabolizması (CYP450 etkileşimi yok)'],
@@ -485,16 +485,16 @@ export const ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS: Medication[] = [
     ],
     commonSideEffects: ['İnfüzyon reaksiyonları (~%26)', 'ARIA-E (beyin vazojenik ödemi — ~%12.6)', 'ARIA-H (serebral mikrohemoraji/yüzeysel sideroz — ~%17.3)', 'Baş ağrısı'],
     blackBoxWarnings: [
-      'ARIA (AMİLOİD İLİŞKİLİ GÖRÜNTÜLEME ANORMALLİKLERİ — FDA Kutu Uyarısı): Ölümcül olabilen beyin ödemi (ARIA-E) ve beyin kanaması (ARIA-H)! APOE4 homozigot (2 kopya) hastalarda risk en yüksektir: FDA tedavi öncesi APOE4 testi ve risk danışmanlığı ister (homozigotları dışlamaz); EMA (Nisan 2025) ve MHRA ise homozigotları HARİÇ TUTAR (yalnızca 0 veya 1 kopya)! ANTİKOAGÜLAN kullananlarda veya tPA trombolizi sırasında ağır ölümcül beyin kanaması riski nedeniyle yüksek tedbir/kaçınma şarttır!'
+      'ARIA (AMİLOİD İLİŞKİLİ GÖRÜNTÜLEME ANORMALLİKLERİ — FDA Kutu Uyarısı): Ölümcül olabilen beyin ödemi (ARIA-E) ve beyin kanaması (ARIA-H)! APOE4 homozigot (2 kopya) hastalarda risk en yüksektir: FDA tedavi öncesi APOE4 testi ve risk danışmanlığı önerir (homozigotları otomatik yasaklamaz); EMA (Nisan 2025) ve MHRA ise homozigotları HARİÇ TUTAR (yalnızca 0 veya 1 kopya)! ANTİKOAGÜLAN kullananlarda veya tPA trombolizi sırasında ağır ölümcül beyin kanaması riski nedeniyle yüksek tedbir/kaçınma şarttır!'
     ],
-    monitoringLabs: ['ZORUNLU: Başlangıç APOE4 genotiplemesi, PET/BOS amiloid teyidi, bazal beyin MRG + 5., 7. ve 14. infüzyonlar öncesi (EMA’da 3. infüzyon öncesi dahil) seri beyin MRG takibi!'],
+    monitoringLabs: ['ZORUNLU: Başlangıç APOE4 genotiplemesi, PET/BOS amiloid teyidi, bazal beyin MRG + FDA (28 Ağustos 2025 güncellemesi) ve EMA uyarınca 3., 5., 7. ve 14. infüzyonlar öncesi planlı seri beyin MRG + semptom şüphesinde acil MRG takibi!'],
     pregnancyLactation: 'Geriatrik popülasyon endikasyonudur.',
     clinicalPearls: [
-      'Klinik beklenti dürüstçe yönetilmelidir: Lekanemab hastalığı iyileştirmez veya durdurmaz; Clarity AD çalışmasında 18 ayda 18 puanlık CDR-SB ölçeğinde −0,45 puanlık ortalama fark (1,21 vs 1,66; ~%27 göreceli yavaşlama) sağlamıştır. Göreceli %27 yavaşlama garantili kazanılmış ay süresi olarak yorumlanmamalıdır.'
+      'Klinik beklenti dürüstçe yönetilmelidir: Lekanemab hastalığı iyileştirmez veya durdurmaz; Clarity AD çalışmasında 18 ayda 18 puanlık CDR-SB ölçeğinde −0,45 puanlık ortalama fark (1,21 vs 1,66) sağlamıştır. Çalışmaya özgü göreceli skor farkları farklı kohortlara veya garantili kazanılmış ay süresine genellenmemelidir.'
     ],
     formulationsTR: 'TR\'de henüz yaygın geri ödeme/ticari ruhsatı bulunmamaktadır.',
-    regulatoryNotes: 'FDA (test/danışmanlık şartlı, homozigotlara açık) vs EMA (Nisan 2025) & MHRA (APOE4 ≤1 kopya kısıtlı) düzenlemeleri farklılaşır; NICE NHS maliyet-etkinlik erişim engeli sürmüştür.',
-    references: ['FDA DailyMed: Leqembi', 'EMA Decision on Leqembi (April 2025)', 'Clarity AD Trial (van Dyck et al., NEJM 2023)']
+    regulatoryNotes: 'FDA (28 Ağustos 2025 güncellemesiyle 3. infüzyon öncesi MRG eklendi; homozigotlara danışmanlıkla açık) vs EMA (Nisan 2025) & MHRA (APOE4 ≤1 kopya kısıtlı) düzenlemeleri farklılaşır.',
+    references: ['FDA Safety Update: Leqembi Pre-3rd-Infusion MRI (August 28, 2025)', 'FDA DailyMed: Leqembi', 'EMA Decision on Leqembi (April 2025)', 'Clarity AD Trial (van Dyck et al., NEJM 2023)']
   },
   {
     id: 'donanemab',

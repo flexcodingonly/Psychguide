@@ -420,81 +420,26 @@ const EN_SCALE_DETAILS: Record<string, EnScaleMeta> = {
   },
   asex: {
     description:
-      'Arizona Sexual Experiences Scale (ASEX): 5-item scale quantifying drive, arousal, physiological lubrication/erection, orgasm ability, and satisfaction—particularly useful for SSRI/antipsychotic sexual side effects.',
+      'Arizona Sexual Experiences Scale (ASEX): informational clinical summary of a 5-domain scale assessing drive, arousal, physiological lubrication/erection, orgasm ease, and satisfaction—particularly relevant to SSRI/antipsychotic sexual side effects.',
     timeframe: 'Past week including today',
-    administrationType: 'Self-Report',
-    officialVersion: 'McGahuey et al. (2000) 5-Item Scale',
+    administrationType: 'Self-Report (Reference Summary)',
+    officialVersion: 'McGahuey et al. (2000) 5-Domain Framework (Copyrighted Instrument — Informational Summary Only)',
     targetPopulation: 'Adults on psychotropic medication or with sexual dysfunction concerns',
     ageRange: '≥18 years',
-    turkishFormStatus: 'Validated internationally.',
-    missingItemRule: 'All 5 items required (total 5–30). Positive criteria: total ≥19, OR any single item ≥5, OR ≥3 items ≥4.',
-    licenseNote: 'Clinical reference scoring; respect original copyright for commercial redistribution.',
-    limitations: 'Does not distinguish medication-induced dysfunction from depressive anhedonia, vascular, or endocrine causes without clinical context.',
+    turkishFormStatus: 'Copyrighted reference summary (Turkish validation by Soykan 2004, PMID: 15175639, was conducted in hemodialysis patients rather than general psychiatric outpatients).',
+    missingItemRule: 'Interactive scoring disabled due to copyright. Standard McGahuey (2000) criteria require all 5 items (5–30): total ≥19, OR any single item ≥5, OR ≥3 items ≥4.',
+    licenseNote: '© 1997 Arizona Board of Regents, University of Arizona (McGahuey CA et al., 2000). Verbatim items and interactive scoring are withheld; use an authorized copy for clinical administration.',
+    limitations: 'Does not distinguish medication-induced dysfunction from depressive anhedonia, vascular, or endocrine causes without clinical context; Turkish validation (Soykan 2004, PMID: 15175639) is limited to a hemodialysis cohort.',
     questions: [
-      {
-        id: 1,
-        text: 'How strong is your sex drive?',
-        options: [
-          { label: '1: Extremely strong', value: 1 },
-          { label: '2: Very strong', value: 2 },
-          { label: '3: Somewhat strong', value: 3 },
-          { label: '4: Somewhat weak', value: 4 },
-          { label: '5: Very weak', value: 5 },
-          { label: '6: No sex drive', value: 6 }
-        ]
-      },
-      {
-        id: 2,
-        text: 'How easily are you sexually aroused (turned on)?',
-        options: [
-          { label: '1: Extremely easily', value: 1 },
-          { label: '2: Very easily', value: 2 },
-          { label: '3: Somewhat easily', value: 3 },
-          { label: '4: Somewhat difficult', value: 4 },
-          { label: '5: Very difficult', value: 5 },
-          { label: '6: Never aroused', value: 6 }
-        ]
-      },
-      {
-        id: 3,
-        text: '3A (Male): Can you easily get and keep an erection? / 3B (Female): How easily does your vagina become moist or wet during sex?',
-        options: [
-          { label: '1: Extremely easily', value: 1 },
-          { label: '2: Very easily', value: 2 },
-          { label: '3: Somewhat easily', value: 3 },
-          { label: '4: Somewhat difficult', value: 4 },
-          { label: '5: Very difficult', value: 5 },
-          { label: '6: Never', value: 6 }
-        ]
-      },
-      {
-        id: 4,
-        text: 'How easily can you reach an orgasm?',
-        options: [
-          { label: '1: Extremely easily', value: 1 },
-          { label: '2: Very easily', value: 2 },
-          { label: '3: Somewhat easily', value: 3 },
-          { label: '4: Somewhat difficult', value: 4 },
-          { label: '5: Very difficult', value: 5 },
-          { label: '6: Never reach orgasm', value: 6 }
-        ]
-      },
-      {
-        id: 5,
-        text: 'Are your orgasms satisfying?',
-        options: [
-          { label: '1: Extremely satisfying', value: 1 },
-          { label: '2: Very satisfying', value: 2 },
-          { label: '3: Somewhat satisfying', value: 3 },
-          { label: '4: Somewhat unsatisfying', value: 4 },
-          { label: '5: Very unsatisfying', value: 5 },
-          { label: '6: Can’t reach orgasm', value: 6 }
-        ]
-      }
+      { id: 1, text: 'Domain 1 — Strength of Sex Drive (1–6 scoring range; verbatim item withheld due to copyright)', options: [] },
+      { id: 2, text: 'Domain 2 — Ease of Psychological Sexual Arousal (1–6 scoring range)', options: [] },
+      { id: 3, text: 'Domain 3 (3A Male / 3B Female) — Physiological Response: Penile Erection (3A) or Vaginal Lubrication (3B) (1–6 scoring range)', options: [] },
+      { id: 4, text: 'Domain 4 — Ease of Reaching Orgasm (1–6 scoring range)', options: [] },
+      { id: 5, text: 'Domain 5 — Orgasm Satisfaction (1–6 scoring range)', options: [] }
     ],
     interpretation: [
-      { severity: 'Negative ASEX Screen', actionAdvice: 'Standard threshold criteria for clinical sexual dysfunction are not met.' },
-      { severity: 'Positive ASEX Screen (Probable Sexual Dysfunction)', actionAdvice: 'Review SSRI/SNRI or prolactin-elevating antipsychotics; evaluate endocrine/medical causes and discuss dose adjustment, switching (e.g., bupropion/vortioxetine), or adjunctive strategies.' }
+      { severity: 'Reference Threshold: Negative ASEX Screen', actionAdvice: 'Standard threshold criteria for clinical sexual dysfunction are not met (total <19, no item ≥5, and fewer than 3 items ≥4).' },
+      { severity: 'Reference Threshold: Positive ASEX Screen', actionAdvice: 'Criteria met when total ≥19, OR ≥1 item ≥5, OR ≥3 items ≥4. Review SSRI/SNRI or prolactin-elevating antipsychotics and evaluate endocrine/medical causes.' }
     ]
   },
   bfcrs: {

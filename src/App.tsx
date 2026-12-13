@@ -24,6 +24,9 @@ const ExploreDashboardView = React.lazy(() =>
 const ChildPsychiatryView = React.lazy(() =>
   import('./components/ChildPsychiatryView').then((m) => ({ default: m.ChildPsychiatryView }))
 );
+const SexualHealthView = React.lazy(() =>
+  import('./components/SexualHealthView').then((m) => ({ default: m.SexualHealthView }))
+);
 const PsychodynamicsView = React.lazy(() =>
   import('./components/PsychodynamicsView').then((m) => ({ default: m.PsychodynamicsView }))
 );
@@ -137,6 +140,9 @@ export default function App() {
   const [patientTarget, setPatientTarget] = useState<string | undefined>(() =>
     initialRoute?.portal === 'patient' ? initialRoute.targetId : undefined
   );
+  const [sexualHealthTarget, setSexualHealthTarget] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'sexual_health' ? initialRoute.targetId : undefined
+  );
   const [selectedPsychArticleId, setSelectedPsychArticleId] = useState<number | undefined>(() => {
     if (initialRoute?.portal === 'psychodynamic' && initialRoute.targetId) {
       const num = parseInt(initialRoute.targetId, 10);
@@ -170,14 +176,23 @@ export default function App() {
     }
     try {
       const currentRoute = resolveRouteFromPath(window.location.pathname);
+      if (currentRoute.isNotFound) {
+        setLang(nextLang);
+        return;
+      }
       if (currentRoute.portal === 'patient') {
         setPatientTarget(currentRoute.targetId);
+      } else if (currentRoute.portal === 'sexual_health') {
+        setSexualHealthTarget(currentRoute.targetId);
       } else if (currentRoute.portal === 'psychodynamic' && currentRoute.targetId) {
         const parsed = parseInt(currentRoute.targetId, 10);
         if (!isNaN(parsed)) setSelectedPsychArticleId(parsed);
-      } else if (currentRoute.portal === 'experimental' && currentRoute.targetId) {
+      } else if (currentRoute.portal === 'experimental') {
         setExperimentalTarget(currentRoute.targetId);
+      } else if (currentRoute.portal === 'research') {
+        setResearchTargetId(currentRoute.targetId);
       } else if (currentRoute.portal === 'professional') {
+        setActiveSection(currentRoute.section);
         if (currentRoute.section === 'disorders') setSelectedDisorderId(currentRoute.targetId);
         if (currentRoute.section === 'scales') setSelectedScaleId(currentRoute.targetId);
         if (currentRoute.section === 'treatments') setSelectedMedicationId(currentRoute.targetId);
@@ -206,6 +221,7 @@ export default function App() {
         setSelectedSpecialAreaId(route.section === 'special_areas' ? route.targetId : undefined);
         setRequestedClinicalTool(undefined);
         setPatientTarget(route.portal === 'patient' ? route.targetId : undefined);
+        setSexualHealthTarget(route.portal === 'sexual_health' ? route.targetId : undefined);
         setSelectedPsychArticleId(
           route.portal === 'psychodynamic' && route.targetId
             ? parseInt(route.targetId, 10) || undefined
@@ -225,6 +241,7 @@ export default function App() {
         setSelectedEmergencyId(undefined);
         setSelectedSpecialAreaId(undefined);
         setPatientTarget(undefined);
+        setSexualHealthTarget(undefined);
         setSelectedPsychArticleId(undefined);
         setExperimentalTarget(undefined);
         setResearchTargetId(undefined);
@@ -310,6 +327,9 @@ export default function App() {
     }
     if (portal === 'patient') {
       setPatientTarget(targetId);
+    }
+    if (portal === 'sexual_health') {
+      setSexualHealthTarget(targetId);
     }
     if (portal === 'psychodynamic') {
       const parsed = targetId ? parseInt(targetId, 10) : NaN;
@@ -427,7 +447,11 @@ export default function App() {
       const activeAzQuery =
         typeof window !== 'undefined' &&
         (window.location.search.includes('term=') || window.location.search.includes('tab=')) &&
-        (patientTarget === 'belirtiler' || patientTarget === 'symptoms')
+        (!patientTarget ||
+          patientTarget === 'belirtiler' ||
+          patientTarget === 'symptoms' ||
+          patientTarget.startsWith('belirtiler/') ||
+          patientTarget.startsWith('symptoms/'))
           ? window.location.search
           : '';
       const routeState: RouteState = { portal: 'patient', targetId: patientTarget, lang };
@@ -455,6 +479,21 @@ export default function App() {
             : 'Hastalıklar, Terapiler, İlaçlar SSS & Mitler',
         category: 'portal',
         portal: 'patient'
+      });
+    } else if (userMode === 'sexual_health') {
+      const routeState: RouteState = { portal: 'sexual_health', targetId: sexualHealthTarget, lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: sexualHealthTarget ? `sexual-health-${sexualHealthTarget}` : 'sexual-health-portal',
+        title: lang === 'en' ? 'Sexuality & Psychology' : 'Cinsellik & Psikoloji',
+        subtitle:
+          lang === 'en'
+            ? 'Psychosexual Health & Clinical Sexual Medicine'
+            : 'Psikoseksüel Sağlık ve Cinsel Tıp',
+        category: 'portal',
+        portal: 'sexual_health',
+        targetId: sexualHealthTarget
       });
     } else if (userMode === 'child_psychiatry') {
       const routeState: RouteState = { portal: 'child_psychiatry', lang };
@@ -533,6 +572,7 @@ export default function App() {
     selectedEmergencyId,
     selectedSpecialAreaId,
     patientTarget,
+    sexualHealthTarget,
     selectedPsychArticleId,
     experimentalTarget
   ]);
@@ -822,10 +862,44 @@ export default function App() {
                 >
                   <PatientGuideView
                     initialTarget={patientTarget}
+                    onSyncTarget={(target) => setPatientTarget(target)}
                     onSwitchToProfessional={() => handleNavigatePortal('professional', undefined)}
                     onOpenClinicalDisorder={(id) => handleNavigatePortal('professional', 'disorders', id)}
                     onOpenExperimentalLab={(scene) => handleNavigatePortal('experimental', undefined, scene)}
+                    onOpenPsychodynamic={() => handleNavigatePortal('psychodynamic')}
                     onNavigateHome={() => handleNavigatePortal('home')}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            </div>
+          )}
+
+          {userMode === 'sexual_health' && (
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+              <ErrorBoundary
+                resetKey={`sexual-health-${lang}-${sexualHealthTarget || ''}`}
+                lang={lang}
+                compact
+                onReturnHome={() => handleNavigatePortal('home')}
+              >
+                <Suspense
+                  fallback={
+                    <div className="bg-white border border-[#E2D9DF] rounded-2xl p-8 text-center space-y-2">
+                      <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#80677E]">
+                        {lang === 'en' ? 'SEXUALITY & PSYCHOLOGY' : 'CİNSELLİK & PSİKOLOJİ'}
+                      </div>
+                      <p className="text-sm font-medium text-[#292333]">
+                        {lang === 'en'
+                          ? 'Loading Sexuality & Psychology Center...'
+                          : 'Cinsellik & Psikoloji Merkezi yükleniyor...'}
+                      </p>
+                    </div>
+                  }
+                >
+                  <SexualHealthView
+                    initialTarget={sexualHealthTarget}
+                    onSyncTarget={(target) => setSexualHealthTarget(target)}
+                    onNavigatePortal={handleNavigatePortal}
                   />
                 </Suspense>
               </ErrorBoundary>
@@ -1060,11 +1134,11 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href={getRoutePath('patient', undefined, 'hastaliklar', lang)}
+                      href={getRoutePath('patient', undefined, lang === 'en' ? 'conditions' : 'hastaliklar', lang)}
                       onClick={(e) => {
                         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
-                        handleNavigatePortal('patient', undefined, 'hastaliklar');
+                        handleNavigatePortal('patient', undefined, lang === 'en' ? 'conditions' : 'hastaliklar');
                       }}
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
@@ -1086,15 +1160,41 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href={getRoutePath('patient', undefined, 'belirtiler', lang)}
+                      href={getRoutePath('patient', undefined, lang === 'en' ? 'symptoms' : 'belirtiler', lang)}
                       onClick={(e) => {
                         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
-                        handleNavigatePortal('patient', undefined, 'belirtiler');
+                        handleNavigatePortal('patient', undefined, lang === 'en' ? 'symptoms' : 'belirtiler');
                       }}
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Psychiatry A–Z' : 'Psikiyatri A–Z'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('sexual_health', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('sexual_health');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.footer.sexualHealth}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('child_psychiatry', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('child_psychiatry');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.footer.childPsychiatry}
                     </a>
                   </li>
                   <li>

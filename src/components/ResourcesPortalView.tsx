@@ -137,7 +137,7 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
 
             <button
               type="button"
-              onClick={() => onNavigatePortal('patient', undefined, 'terapiler')}
+              onClick={() => onNavigatePortal('patient', undefined, isEn ? 'therapies' : 'terapiler')}
               className="min-h-[44px] px-3 py-2.5 rounded-xl hover:bg-[#E9EEF3] text-left flex items-center gap-2.5 transition-colors cursor-pointer"
             >
               <Layers className="w-4 h-4 text-[#1B2A41] shrink-0" />

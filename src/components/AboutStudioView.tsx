@@ -93,7 +93,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
-                onClick={() => onNavigatePortal('patient', undefined, 'hastaliklar')}
+                onClick={() => onNavigatePortal('patient', undefined, isEn ? 'conditions' : 'hastaliklar')}
                 className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#E9EEF3] text-[#0F1C2E] text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer"
               >
                 <span>{isEn ? 'Psychiatry for Everyone' : 'Herkes İçin Psikiyatri'}</span>

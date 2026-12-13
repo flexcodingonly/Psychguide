@@ -297,42 +297,44 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
     name: 'Cinsel İşlev Bozuklukları (Erektil, Arzu/Uyarılma, Orgazm, Ağrı)',
     category: 'Cinsel Sağlık ve Perinatal Psikiyatri',
     dsmCode: 'F52.x (302.71–302.76)',
-    icd11Code: 'HA00–HA20 (ICD-11 Bölüm 17 Cinsel Sağlık)',
+    icd11Code: 'HA00–HA40 (ICD-11 Bölüm 17 Cinsel Sağlık)',
     summary:
-      'Cinsel yanıt döngüsünün arzu, uyarılma, orgazm veya cinsel ağrı evrelerinden birinde ≥6 ay süren ve kişide klinik sıkıntı yaratan bozulma (organik, vasküler, endokrin ve psikotrop ilaç yan etkileri dışlandıktan sonra).',
-    durationRequired: '≥6 ay (ilaç/madde ilişkili işlev bozukluğu hariç) ve ilişkilerin neredeyse tamamında (%75-100) görülmesi + klinik sıkıntı.',
+      'Cinsel yanıt döngüsünün arzu, uyarılma, orgazm veya cinsel ağrı evrelerinden birinde ortaya çıkan, çok etkenli (biyopsikososyal) ve kişide klinik sıkıntı yaratan bozulma (DSM-5-TR ile ICD-11 Bölüm 17 süre/sınıflandırma çerçeveleri ayrıştırılarak değerlendirilir).',
+    durationRequired: 'DSM-5-TR\'de genel olarak ≥6 ay ve cinsel deneyimlerin büyük bölümünde (~%75–100) görülmesi + klinik sıkıntı (madde/ilaç ilişkili olgularda bu süre şartı aranmaz). ICD-11 Bölüm 17 ise tüm işlev bozuklukları için tek tip 6 ay/%75–100 kuralı yerine birkaç aylık kalıcılık/yineleyicilik ve klinik sıkıntı odakli yaklaşım izler.',
     coreCriteria: [
-      'Başlıca sendromlar: Erkekte Hipoaktif Cinsel İstek Bozukluğu (F52.0 / HA00), Kadında Cinsel İlgi/Uyarılma Bozukluğu (F52.22 / HA01), Erektil Bozukluk (F52.21 / HA01), Geç Boşalma (F52.32), Erken Boşalma (F52.4 / HA03), Kadında Orgazm Bozukluğu (F52.31), Genitopelvik Ağrı/Penetrasyon Bozukluğu (F52.6 / HA20).',
-      'Klinik açıdan belirgin bireysel sıkıntı (distress) şarttır.'
+      'ICD-11 Bölüm 17 başlıca kodları: Hipoaktif cinsel istek bozukluğu (HA00), Cinsel uyarılma işlev bozuklukları (HA01), Orgazmik işlev bozukluğu (HA02), Ejakülatuvar işlev bozuklukları (HA03), Cinsel ağrı-penetrasyon bozukluğu (HA20; etiyolojik uzantılar HA40 serisi).',
+      'DSM-5-TR karşılıkları arasında Erkekte Hipoaktif Cinsel İstek (F52.0), Kadında Cinsel İlgi/Uyarılma (F52.22), Erektil Bozukluk (F52.21), Geç Boşalma (F52.32), Erken Boşalma (F52.4), Kadında Orgazm (F52.31) ve Genitopelvik Ağrı/Penetrasyon Bozukluğu (F52.6) yer alır.',
+      'Klinik açıdan belirgin bireysel sıkıntı (distress) şarttır; etiyoloji vasküler, endokrin, nörolojik, psikolojik ve ilişkisel etkenlerin etkileşimiyle çok faktörlüdür.'
     ],
     exclusions: [
-      'Ağır ilişki çatışması, partner şiddeti, hipogonadizm/prolaktinoma/diyabet/vasküler hastalık veya SSRI/SNRI/antipsikotik/antihipertansif ilaç yan etkisi doğrudan sorumluysa primer psikojenik tanı konulmaz!'
+      'Ağır ilişki çatışması, partner şiddeti, yetersiz uyarım, hipogonadizm/prolaktinoma/diyabet/vasküler hastalık veya SSRI/SNRI/antipsikotik/antihipertansif ilaç yan etkisi tek başına tabloyu açıklıyorsa primer psikojenik tanı konulmaz.'
     ],
-    subtypesOrSpecifiers: ['Yaşam Boyu vs Edinsel', 'Yaygın vs Durumsal', 'Hafif / Orta / Ağır'],
+    subtypesOrSpecifiers: ['Yaşam Boyu vs Edinsel', 'Yaygın vs Durumsal', 'Hafif / Orta / Ağır (ek olarak ICD-11 HA40 etiyoloji belirteçleri)'],
     differentialDiagnosis: [
       {
         condition: 'Psikotrop İlaç Kaynaklı Cinsel İşlev Bozukluğu vs Vasküler/Endokrin',
-        distinguishingFeatures: 'Sabah ereksiyonlarının korunması ve durumsal performans kaygısı psikojenik/ilaç etiyolojisini; sabah ereksiyonlarının kaybı, diyabet/sigara ve pelvik ağrı organik incelemeyi gerektirir.'
+        distinguishingFeatures: 'Sabah ereksiyonlarının korunması ve durumsal performans kaygısı psikojenik/ilaç bileşenini destekleyebilir; sabah ereksiyonlarının kaybı, diyabet/sigara ve pelvik ağrı organik incelemeyi gerektirir.'
       }
     ],
     firstLineTreatments: [
       {
         category: 'Psikoterapi',
-        recommendation: 'Duyusal Odaklanma (Sensate Focus), BDT, performans kaygısının azaltılması ve çift cinsel terapisi + vajinismusta pelvik taban fizyoterapisi ve dereceli dilatasyon.',
+        recommendation: 'Çok etkenli biyopsikososyal yaklaşım: Duyusal Odaklanma (Sensate Focus), BDT, performans kaygısının azaltılması ve çift cinsel terapisi. Genitopelvik ağrı/penetrasyon bozukluğunda standart tek tip müdahale yerine jinekolojik/ürolojik değerlendirme, pelvik taban fizyoterapisi, ağrı eğitimi ve psikolojik desteği içeren bireyselleştirilmiş multidisipliner bakım (dereceli dilatasyon uygun görülen seçilmiş olgularda) uygulanır.',
         levelOfEvidence: 'Birinci Basamak Terapi (ISSWSH / AUA / EAU)'
       },
       {
         category: 'Farmakoterapi',
-        recommendation: 'Erektil Bozuklukta PDE-5 inhibitörleri (sildenafil, tadalafil — NİTRATLARLA KONTRENDİKE!); Erken Boşalmada dur-başlat/sıkma teknikleri + dapoksetin veya günlük düşük doz SSRI; SSRI kaynaklı cinsel yan etkide bupropion/vortioksetin/mirtazapin değişimi.',
+        recommendation: 'Erektil Bozuklukta PDE-5 inhibitörleri (sildenafil, tadalafil — NİTRATLARLA VE RİOSİGUATLA KONTRENDİKE!); Erken Boşalmada dur-başlat/sıkma teknikleri + dapoksetin veya günlük düşük doz SSRI; SSRI kaynaklı cinsel yan etkide daha düşük cinsel yan etki riskli ajanlara (bupropion, vortioksetin, mirtazapin, agomelatin — sıfır risk olmamakla birlikte görece düşük) geçiş değerlendirilir.',
         levelOfEvidence: 'EAU / AUA / ISSM Kılavuzları'
       }
     ],
     clinicalPearls: [
-      'Psikiyatri pratiğinde cinsel işlev sorgulanmadıkça hastalar antidepresanlarını gizlice bırakır — başlangıçta ve takipte cinsel yan etkiyi doğrudan sormak tedavi uyumunu katlar.'
+      'Psikiyatri pratiğinde cinsel işlev sorgulanmadıkça hastalar antidepresanlarını gizlice bırakabilir — başlangıçta ve takipte cinsel yan etkiyi doğrudan sormak tedavi uyumunu ve ortak karar almayı güçlendirir.',
+      'Kompulsif cinsel davranış bozukluğu (ICD-11 6C72 — dürtü kontrol bozuklukları altında) ahlaki/dini suçluluk veya salt yüksek cinsel dürtü ile karıştırılmamalıdır; yüksek cinsel istek tek başına tanı değildir.'
     ],
-    dsm5TrNotes: 'DSM-5-TR en az 6 ay süre ve klinik sıkıntı koşulunu standartlaştırır.',
-    icd11Notes: 'ICD-11 cinsel işlev bozukluklarını psikiyatrik damgalanmayı önlemek için Bölüm 17 "Cinsel Sağlıkla İlişkili Durumlar" (HA00-HA20) altına taşımıştır.',
-    references: ['ICD-11 Chapter 17 (HA00–HA20)', 'EAU Guidelines on Sexual and Reproductive Health', 'DSM-5-TR']
+    dsm5TrNotes: 'DSM-5-TR genel işlev bozuklukları için ~6 ay süre ve klinik sıkıntı koşulunu kullanır (ilaç/madde ilişkili işlev bozukluğu hariç).',
+    icd11Notes: 'ICD-11 cinsel işlev bozukluklarını Bölüm 17 "Cinsel Sağlıkla İlişkili Durumlar" (HA00–HA40) altına taşımış; Cinsel Ağrı-Penetrasyon Bozukluğunu HA20, kompulsif cinsel davranış bozukluğunu ise dürtü kontrol altında 6C72 olarak kodlamıştır.',
+    references: ['WHO ICD-11 Chapter 17 (HA00–HA40) & 6C72', 'EAU Guidelines on Sexual and Reproductive Health', 'DSM-5-TR']
   },
   {
     id: 'paraphilic_disorders_overview',
@@ -341,20 +343,20 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
     dsmCode: '302.x (F65.x)',
     icd11Code: '6D30–6D3Z',
     summary:
-      'Atipik cinsel ilginin (parafili) tek başına değil, EN AZ 6 AY boyunca kişide yoğun sıkıntı/işlev bozukluğu yaratması VEYA rızası olmayan/zarar görecek kişilere (çocuklar dahil) yönelik eylem ya da zarar riski doğurması halinde tanı konulan bozukluk grubu.',
-    durationRequired: '≥6 ay yineleyici, yoğun cinsel uyarıcı fanteziler, dürtüler veya davranışlar.',
+      'Atipik cinsel ilginin (parafili) tek başına değil, kalıcı biçimde (DSM-5-TR’de ≥6 ay) kişide yoğun sıkıntı/işlev bozukluğu yaratması VEYA rızası olmayan/rıza ehliyeti bulunmayan kişilere (çocuklar dahil) yönelik eylem ya da zarar riski doğurması halinde tanı konulan bozukluk grubu.',
+    durationRequired: 'DSM-5-TR: ≥6 ay yineleyici, yoğun cinsel uyarıcı fanteziler, dürtüler veya davranışlar; ICD-11: rızasız kişileri içeren kalıcı uyarılma örüntüsü (veya ek sıkıntı/eylem kriterleri).',
     coreCriteria: [
-      'Kriter A: ≥6 ay süreyle rızasız kişileri veya zarar görmeyi içeren atipik cinsel uyarılma örüntüsü (röntgencilik, teşhircilik, sürtünmecilik, pedofilik, cinsel mazoşizm/sadizm, frotörlük).',
+      'Kriter A: ≥6 ay süreyle rızasız kişileri veya zarar/sıkıntıyı içeren atipik cinsel uyarılma örüntüsü (röntgencilik, teşhircilik, sürtünmecilik, pedofilik, zorlayıcı cinsel sadizm, frotörlük).',
       'Kriter B: Kişi bu dürtüleri rızası olmayan bir kişiye karşı EYLEME DÖKMÜŞTÜR veya bu dürtüler kişide belirgin sıkıntı/işlev kaybı yaratmaktadır.'
     ],
     exclusions: [
-      'Rıza gösteren erişkinler arasındaki zararsız atipik cinsel ilgi (parafili) tek başına ve sıkıntı/zarar yoksa PSİKİYATRİK BOZUKLUK DEĞİLDİR; manik disinhibisyon, frontal demans veya anti-Parkinson dopamin agonistlerine bağlı hiperseksüalite ekarte edilmelidir.'
+      'Rıza gösteren yetişkinler arasındaki zarar vermeyen atipik cinsel ilgi/davranış tek başına PSİKİYATRİK BOZUKLUK DEĞİLDİR ve tedavi hedeflenmez; manik disinhibisyon, frontal demans veya anti-Parkinson dopamin agonistlerine bağlı hiperseksüalite ekarte edilmelidir.'
     ],
-    subtypesOrSpecifiers: ['Teşhircilik (6D30)', 'Röntgencilik (6D31)', 'Pedofilik Bozukluk (6D32)', 'Zorlayıcı Cinsel Sadizm (6D33)', 'Frotörizm (6D34)'],
+    subtypesOrSpecifiers: ['Teşhircilik (6D30)', 'Röntgencilik (6D31)', 'Pedofilik Bozukluk (6D32)', 'Zorlayıcı Cinsel Sadizm (6D33)', 'Frotörizm (6D34)', 'Diğer Parafilik Bozukluklar (6D35–6D3Z)'],
     differentialDiagnosis: [
       {
-        condition: 'Parafili (Tanı Değil) vs Parafilik Bozukluk vs OKB Saldırgan/Cinsel İntrüzyonları',
-        distinguishingFeatures: 'OKB hastalarındaki istenmeyen pedofilik/cinsel obsesyonlar "ego-distoniktir" (kişiyi dehşete düşürür, kişi tiksinir ve eyleme dökmez); parafilide ise fantezi ego-sintonik cinsel uyarılma kaynağıdır!'
+        condition: 'Rızalı Atipik İlgi (Tanı Değil) vs Parafilik Bozukluk vs OKB Cinsel İntrüzyonları',
+        distinguishingFeatures: 'Rıza veren yetişkinler arasındaki zararsız atipik ilgi hastalık değildir. OKB\'deki istenmeyen pedofilik/cinsel obsesyonlarda ego-distoniklik (kişiyi dehşete düşürme) klinik ayırt etmede destekleyici güçlü bir ipucudur; ancak eyleme dökme/risk öyküsü her vakada ayrıca değerlendirilir.'
       }
     ],
     firstLineTreatments: [
@@ -370,11 +372,11 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'AYIRICI TANI İNCİSİ: Kliniğe "çocuğa ya da bir yakınına zarar verme korkusu"yla ağlayarak başvuran hastaların çok önemli bir kısmı aslında pedofili değil, zarar verme obsesyonlu OKB (POCD) veya postpartum OKB hastasıdır — ikisinin karıştırılması hastaya yıkıcı zarar verir!'
+      'AYIRICI TANI İNCİSİ: Kliniğe "çocuğa ya da bir yakınına zarar verme korkusu"yla ağlayarak başvuran hastaların önemli bir bölümü zarar verme obsesyonlu OKB (POCD) veya postpartum OKB tablosundadır; ego-distonik obsesyonların pedofilik bozuklukla karıştırılması ağır iyatrojenik zarar verirken gerçek güvenlik değerlendirmesi de ihmal edilmez.'
     ],
     dsm5TrNotes: 'Parafili (zararsız atipik ilgi) ile Parafilik Bozukluk (zarar veya sıkıntı) ayrımını netleştirir.',
-    icd11Notes: 'ICD-11 (6D30-6D3Z) rızasız kişileri veya rıza verme ehliyeti olmayanları kapsayan örüntüleri "Parafilik Bozukluklar" olarak sınıflar.',
-    references: ['Thibaut F et al. WFSBP 2020 Guidelines for Biological Treatment of Paraphilic Disorders (World J Biol Psychiatry)']
+    icd11Notes: 'ICD-11 (6D30–6D3Z) rızasız kişileri veya rıza verme ehliyeti olmayanları kapsayan örüntüleri "Parafilik Bozukluklar" olarak sınıflar; rızalı yetişkinler arası zararsız davranışları kapsam dışı bırakır.',
+    references: ['Thibaut F et al. WFSBP 2020 Guidelines for Biological Treatment of Paraphilic Disorders (World J Biol Psychiatry)', 'WHO ICD-11 (6D30–6D3Z)']
   },
   {
     id: 'gender_incongruence',
@@ -383,13 +385,13 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
     dsmCode: '302.85 (F64.0 Ergen/Erişkin) | 302.6 (F64.2 Çocuk)',
     icd11Code: 'HA60 (Ergen/Erişkin HA60 | Çocukluk HA61 — ICD-11 Bölüm 17)',
     summary:
-      'Bireyin deneyimlediği/ifade ettiği cinsiyet ile doğumda atanan cinsiyet arasında en az 6 ay süren belirgin uyumsuzluk (ICD-11\'de bu durum ruhsal bozukluklar bölümünden çıkarılarak Cinsel Sağlık bölümüne taşınmıştır; klinik odak eşlik eden distres/azınlık stresi ve güvenli multidisipliner bakımdır).',
-    durationRequired: '≥6 ay belirgin uyumsuzluk ve (DSM-5-TR için) klinik olarak anlamlı sıkıntı (hoşnutsuzluk/distres).',
+      'Bireyin deneyimlediği/ifade ettiği cinsiyet ile doğumda atanan cinsiyet arasında belirgin uyumsuzluk: DSM-5-TR klinik sıkıntı odaklı "Cinsiyet Hoşnutsuzluğu"nu (≥6 ay) kullanırken, ICD-11 damgalamayı azaltmak amacıyla "Cinsiyet Uyumsuzluğu"nu (HA60/HA61) ruhsal bozukluklar bölümünden çıkararak Bölüm 17 Cinsel Sağlık altına taşımıştır.',
+    durationRequired: 'DSM-5-TR: ≥6 ay belirgin uyumsuzluk + klinik sıkıntı (hoşnutsuzluk/distres). ICD-11: psikiyatrik sıkıntı şartı aramaksızın kalıcı uyumsuzluk (ergen/erişkinlerde en az birkaç ay; prepubertal çocuklukta ~2 yıl).',
     coreCriteria: [
-      'Deneyimlenen/ifade edilen cinsiyet ile atanan cinsiyet arasında belirgin ve sürekli uyumsuzluk (en az 6 ay).',
-      'DSM-5-TR tanı için ek olarak klinik açıdan belirgin sıkıntı (gender dysphoria) veya sosyal/mesleki bozulma arar; ICD-11 ise "Cinsiyet Uyumsuzluğu"nu (HA60) damgalamayı azaltmak için psikiyatrik bozukluk saymaz.'
+      'Deneyimlenen/ifade edilen cinsiyet ile doğumda atanan cinsiyet arasında belirgin ve kalıcı uyumsuzluk.',
+      'DSM-5-TR tanı için klinik açıdan belirgin sıkıntı (gender dysphoria) veya işlevsel bozulma arar; ICD-11 ise "Cinsiyet Uyumsuzluğu"nu (HA60) ruhsal hastalık olarak sınıflamaz, ancak sağlık hizmeti erişimini güvenceye almak için Bölüm 17 altında tanımlar.'
     ],
-    exclusions: ['Psikozdaki geçici kimlik sanrılarından ve yalnızca kültürel cinsiyet rolü uyumsuzluğundan ayırt edilmelidir.'],
+    exclusions: ['Psikozdaki geçici kimlik sanrılarından, beden dismorfik bozukluğundan ve yalnızca kültürel cinsiyet rolü çeşitliliğinden ayırt edilmelidir.'],
     subtypesOrSpecifiers: ['Çocukluk Çağı vs Ergenlik/Erişkinlik', 'Gelişimsel Cinsiyet Farklılığı (DSD) ile / olmaksızın'],
     differentialDiagnosis: [
       {
@@ -405,17 +407,17 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
       },
       {
         category: 'Biyolojik / Diğer',
-        recommendation: 'Tıbbi cinsiyet uyum süreçleri (endokrinoloji/cerrahi) ülke mevzuatına, erişkin/pediatrik yaş düzenlemelerine (Cass Review 2024 İngiltere ve güncel ulusal düzenlemeler uyarınca pediatrik kararlarda uzun dönem kanıt ve multidisipliner kurul değerlendirmesi) ve tam bilgilendirilmiş onama tabidir.',
+        recommendation: 'Tıbbi cinsiyet uyum süreçleri (endokrinoloji/cerrahi) ülke mevzuatına, erişkin/pediatrik yaş düzenlemelerine (Cass Review 2024 İngiltere ve güncel ulusal düzenlemeler uyarınca pediatrik kararlarda uzun dönem kanıt belirsizlikleri ve multidisipliner kurul değerlendirmesi) ve tam bilgilendirilmiş onama tabidir.',
         levelOfEvidence: 'Multidisipliner Bakım / Bölgesel Mevzuata Tabi'
       }
     ],
     clinicalPearls: [
-      'Cinsiyet çeşitliliği kendi başına patoloji değildir; klinik psikiyatrik bakımın amacı yargısız değerlendirme, komorbid depresyon/özkıyım riskini koruma ve bilimsel/yasal çerçevede rehberliktir.'
+      'Cinsiyet çeşitliliği kendi başına patoloji değildir; klinik psikiyatrik bakımın amacı yargısız değerlendirme, eşlik eden depresyon/özkıyım riskini koruma ve bilimsel/yasal çerçevede rehberliktir.'
     ],
-    dsm5TrNotes: 'DSM-5-TR "hoşnutsuzluk/distres" odaklı sınıflandırmayı korur.',
-    icd11Notes: 'ICD-11 HA60/HA61 kodlarıyla Böl. 6 Ruhsal Bozukluklardan çıkarılarak Böl. 17 Cinsel Sağlıkla İlişkili Durumlara aktarılmıştır.',
+    dsm5TrNotes: 'DSM-5-TR "hoşnutsuzluk/distres" odaklı sınıflandırmayı (F64.x) korur.',
+    icd11Notes: 'ICD-11 HA60/HA61 kodlarıyla Bölüm 6 Ruhsal Bozukluklardan çıkarılarak Bölüm 17 Cinsel Sağlıkla İlişkili Durumlara aktarılmıştır (depatolojizasyon).',
     regulatoryStatusNote: 'Ergenlerde tıbbi müdahale erişimi ve endokrin protokolleri (ör. Cass Review sonrası UK NHS düzenlemeleri, TİTCK/ulusal mevzuat) yetki alanına göre değişmektedir.',
-    references: ['WHO ICD-11 HA60', 'APA Guidelines for Psychological Practice with Transgender and Gender Nonconforming People', 'The Cass Review (UK 2024)']
+    references: ['WHO ICD-11 HA60/HA61', 'APA Guidelines for Psychological Practice with Transgender and Gender Nonconforming People', 'The Cass Review (UK 2024)']
   },
   {
     id: 'peripartum_anxiety_ocd',
@@ -428,7 +430,7 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
     durationRequired: 'Gebelikte veya doğum sonrası 12 ay içinde klinik açıdan sıkıntı verici anksiyete veya zaman alıcı/yıkıcı takıntılar.',
     coreCriteria: [
       'Perinatal dönemde aşırı felaketleştirme, bebek güvenliği üzerine kontrol edilemeyen endişe, panik ataklar veya bebeğe kaza/kasıtla zarar verme içerikli istenmeyen zihinsel görüntüler/dürtüler (intruzyonlar).',
-      'KRİTİK AYIRICI ÖZELLİK (Perinatal OKB): Anne bu düşüncelerden DEHŞET ve SUÇLULUK duyar, bebeği korumak için kesici aletleri kaldırır/kaçınır ve düşünceleri EGO-DİSTONİK olup gerçeklik testi TAMDIR!'
+      'AYIRICI ÖZELLİK (Perinatal OKB): Anne bu düşüncelerden sıklıkla dehşet ve suçluluk duyar, bebeği korumak için kaçınır ve gerçeklik değerlendirmesi korunmuştur; ancak ego-distoniklik tek başına yeterli sayılmamalı, güvenlik taraması eksiksiz yapılmalıdır.'
     ],
     exclusions: [
       'MUTLAKA POSTPARTUM PSİKOZDAN AYRILMALIDIR: Postpartum psikozda anne düşünceleri ego-sintonik/sanrısal olarak doğru bulabilir ("bebeği kurtarmam gerek"), konfüzyon/uykusuzluk/mani eşlik eder ve bebeğe gerçek zarar riski acildir!'
@@ -437,13 +439,13 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
     differentialDiagnosis: [
       {
         condition: 'Postpartum Psikoz (6E21 — Psikiyatrik Acil)',
-        distinguishingFeatures: 'OKB\'de: İçgörü SAĞLAM, korku/tiksinme var, zarar verme riski çok düşük, koruyucu kaçınma var. Psikozda: İçgörü BOZUK, sanrı/halüsinasyon ve şaşkınlık/konfüzyon var, anne-bebek ayırımı ve acil yatış gerekir!'
+        distinguishingFeatures: 'OKB\'de tipik olarak içgörü korunur, korku/tiksinme eşlik eder ve koruyucu kaçınma görülür; psikozda ise içgörü kaybı, sanrı/halüsinasyon ve konfüzyon vardır — tüm olgularda somut güvenlik ve konfüzyon taraması şarttır.'
       }
     ],
     firstLineTreatments: [
       {
         category: 'Psikoterapi',
-        recommendation: 'ACOG CPG No. 5 (2023): Psikoeğitim ("istenmeyen intrüzif düşünceler yeni ebeveynlerin %50-80\'inde görülebilir, istek anlamına gelmez") + BDT ve Maruz Bırakma/Tepki Önleme (ERP) tüm hafif-orta olgularda birinci basamaktır.',
+        recommendation: 'ACOG CPG No. 5 (2023): Psikoeğitim ("istenmeyen intrüzif düşünceler yeni ebeveynlerde sık görülür ve tek başına eylem niyeti anlamına gelmez") + BDT ve Maruz Bırakma/Tepki Önleme (ERP) hafif-orta olgularda birinci basamaktır.',
         levelOfEvidence: 'Birinci Basamak Kılavuz Önerisi (ACOG 2023)'
       },
       {
@@ -453,7 +455,7 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'KLINİK ALTIN KURAL: "Bebeğimi düşürmekten ya da bıçakla zarar vermekten çok korkuyorum, ağlıyorum" diyen ve içgörüsü tam bir anne büyük olasılıkla Postpartum Psikoz değil Perinatal OKB\'dir; yanlış yere psikoz damgasıyla anneden bebeği koparmak büyük travma yaratır — yine de konfüzyon, sanrı ve bipolar öyküsü titizlikle dışlanmalıdır!'
+      'KLINİK ALTIN KURAL: "Bebeğimi düşürmekten ya da bıçakla zarar vermekten çok korkuyorum" diyen ve içgörüsü korunmuş bir anne çoğunlukla Perinatal OKB tablosundadır; yanlış psikoz tanısıyla anneden bebeği gereksiz ayırmak zarar verirken, konfüzyon, sanrı, ağır depresyon ve bipolar öyküsü yine de titizlikle dışlanmalıdır.'
     ],
     dsm5TrNotes: 'Perinatal OKB sıklıkla tanı atlanır çünkü anneler "kötü anne" sayılma korkusuyla düşüncelerini gizler; klinisyen normalleştirici açık uçlu sorular sormalıdır.',
     icd11Notes: 'ICD-11 (6E20) psikotik belirtisiz perinatal ruhsal bozukluklar içinde sınıflar.',
@@ -466,34 +468,34 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
     dsmCode: '302.7x / İlaç Yan Etkisi (F52.x / T50.905 / E22.1)',
     icd11Code: 'HA00–HA02 (Madde/İlaç İlişkili) + 5A60.2',
     summary:
-      'SSRI/SNRI (ve klomipramin) kullanımına bağlı yüksek oranlı libido kaybı, erektil güçlük ve anorgazmi/geç boşalma ile D2 reseptör antagonisti antipsikotiklere (risperidon, paliperidon, amisülpirid, 1. kuşak) bağlı hiperprolaktinemi, galaktore, amenore ve uzun vadeli osteoporoz riski.',
-    durationRequired: 'İlaç başlangıcı veya doz artışıyla zamansal ilişki (nadir olgularda SSRI kesimi sonrası da sürebilen PSSD bildirilmektedir).',
+      'SSRI/SNRI (ve klomipramin) kullanımına bağlı libido kaybı, erektil güçlük ve anorgazmi/geç boşalma ile D2 reseptör antagonisti antipsikotiklere (risperidon, paliperidon, amisülpirid, 1. kuşak) bağlı hiperprolaktinemi, galaktore, amenore ve uzun vadeli osteoporoz riski.',
+    durationRequired: 'İlaç başlangıcı veya doz artışıyla zamansal ilişki (nadir olgularda SSRI/SNRI kesimi sonrasında da sürebilen PSSD bildirilmektedir; gerçek sıklığı ve prognozu halen net değildir).',
     coreCriteria: [
       'Serotonerjik antidepresan (5-HT2A/2C uyarısı) veya D2 bloker antipsikotik başlanması sonrası yeni ortaya çıkan libido düşüşü, orgazm/ejakülasyon gecikmesi, erektil disfonksiyon ya da amenore/galaktore/jinekomasti.',
-      'Prolaktin yüksekliği (>25 ng/mL; >100-200 ng/mL ise hipofiz adenomu dışlaması gerekir!).'
+      'Klinik bağlamda anlamlı serum prolaktin yüksekliği (makroprolaktinemi, hipotiroidi, gebelik ve ilaca bağlanamayan belirgin/inatçı yükseklikte endokrinoloji/hipofiz MRG değerlendirmesi).'
     ],
-    exclusions: ['Prolaktinoma (hipofiz mikroadenomu/makroadenomu), gebelik, birincil hipotiroidizm ve kronik böbrek yetmezliği mutlaka ekarte edilmelidir.'],
-    subtypesOrSpecifiers: ['SSRI/SNRI İlişkili Cinsel Disfonksiyon', 'Antipsikotik Hiperprolaktinemisi', 'PSSD (Post-SSRI Sexual Dysfunction — nadir/uzamış bildirimler)'],
+    exclusions: ['Prolaktinoma (hipofiz mikroadenomu/makroadenomu), gebelik, birincil hipotiroidizm, makroprolaktinemi ve kronik böbrek yetmezliği değerlendirilmelidir.'],
+    subtypesOrSpecifiers: ['SSRI/SNRI İlişkili Cinsel Disfonksiyon', 'Antipsikotik Hiperprolaktinemisi', 'PSSD (Post-SSRI Sexual Dysfunction — sıklık ve seyri belirsiz bildirimler)'],
     differentialDiagnosis: [
       {
         condition: 'Depresyonun Kendisine Bağlı Anhedoni vs Prolaktinoma',
-        distinguishingFeatures: 'İlaçla duygudurum düzeldiği halde cinsel işlev bozulmuşsa ilaç etiyolojisi güçlüdür; prolaktin >100-150 ng/mL ve görme alanı daralması varsa hipofiz MR zorunludur.'
+        distinguishingFeatures: 'İlaçla duygudurum düzeldiği halde cinsel işlev bozulmuşsa ilaç etiyolojisi güçlüdür; kesin bir sayısal eşik tek başına yeterli olmayıp ilaca zamansal uyumsuz inatçı yükseklik, görme alanı defisiti veya şiddetli baş ağrısı varsa hipofiz MRG gerekir.'
       }
     ],
     firstLineTreatments: [
       {
         category: 'Farmakoterapi',
-        recommendation: 'SSRI Cinsel Disfonksiyonunda (Maudsley): (1) Doz azaltımı uygunsa denenir; (2) Cinsel yan etkisi düşük antidepresana (Bupropion, Mirtazapin, Vortioksetin, Agomelatin) geçiş; (3) Ek tedavi (Bupropion eklenmesi veya erkekte/seçilmiş olguda PDE-5 inhibitörü). Hiperprolaktinemide: Prolaktin-nötr bir antipsikotiğe geçiş (Aripiprazol, Ketiyapin, Olanzapin) veya uzman kontrolünde düşük doz Aripiprazol (2.5-5 mg/gün) eklenmesi.',
+        recommendation: 'SSRI Cinsel Disfonksiyonunda (Maudsley): (1) Doz azaltımı uygunsa denenir; (2) Cinsel yan etki riski daha düşük antidepresana (Bupropion, Mirtazapin, Vortioksetin, Agomelatin — sıfır risk olmamakla birlikte görece düşük) geçiş; (3) Ek tedavi (Bupropion eklenmesi veya erkekte/seçilmiş olguda nitrat kontrendikasyonu dışlanarak PDE-5 inhibitörü). Hiperprolaktinemide: Prolaktin-nötr bir antipsikotiğe geçiş (Aripiprazol, Ketiyapin, Olanzapin) veya uzman kontrolünde düşük doz Aripiprazol (2.5-5 mg/gün) eklenmesi.',
         levelOfEvidence: 'Maudsley 14. Baskı / APA / NICE CG178'
       }
     ],
     clinicalPearls: [
       'Prolaktin yüksekliği yalnızca cinsel sorun değil, östrojen/testosteronu baskılayarak yıllar içinde sessiz OSTEOPENİ/OSTEOPOROZ ve kemik kırığı riskini artırır.',
-      'EMA PRAC ve bazı düzenleyici kurumlar nadir olmakla birlikte SSRI/SNRI kesildikten sonra da sürebilen kalıcı cinsel disfonksiyon (PSSD) riskini ürün bilgilerine eklemiştir — hastalar tedavi öncesi orantılı biçimde bilgilendirilmelidir.'
+      'EMA PRAC (2019) bazı hastalarda SSRI/SNRI kesildikten sonra da sürebilen cinsel işlev bozukluğu (PSSD) riskini ürün bilgilerine eklemiştir; kesim sonrası seyir ve sıklık kesin bilinmediğinden tedavi öncesi dengeli bilgilendirme yapılmalıdır.'
     ],
     dsm5TrNotes: 'DSM-5-TR Madde/İlaç İlişkili Cinsel İşlev Bozukluğu altında kodlanır.',
-    icd11Notes: 'ICD-11 Bölüm 17 altında ilaç/madde ilişkili cinsel işlev bozukluğu.',
-    regulatoryStatusNote: 'EMA PRAC (2019), SSRI/SNRI ürün bilgilerine nadir "kesim sonrası devam eden cinsel işlev bozukluğu (PSSD)" uyarısının eklenmesini talep etmiştir.',
+    icd11Notes: 'ICD-11 Bölüm 17 altında ilaç/madde ilişkili cinsel işlev bozukluğu (HA00–HA02) ve hiperprolaktinemi (5A60.2).',
+    regulatoryStatusNote: 'EMA PRAC (2019), SSRI/SNRI ürün bilgilerine kesim sonrası devam edebilen cinsel işlev bozukluğu (PSSD) uyarısının eklenmesini talep etmiştir.',
     references: ['Maudsley Prescribing Guidelines 14th Ed.', 'EMA PRAC PSSD Recommendation (2019)', 'Healy D et al. / NICE CG178 Prolactin Guidance']
   }
 ];

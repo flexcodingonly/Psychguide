@@ -104,7 +104,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
       }
     ],
     clinicalPearls: [
-      'OKB’de görülen istenmeyen zarar verme veya dine/cinselliğe yönelik obsesif düşünceler ego-distoniktir; hasta bunlardan dehşete kapılır ve gerçekleştirme isteği taşımaz.',
+      'OKB’de görülen istenmeyen zarar verme veya dine/cinselliğe yönelik obsesif düşünceler ego-distoniktir; hasta bunlardan dehşete kapılır ve genellikle gerçekleştirme isteği taşımaz (yine de eşlik eden ağır depresyon, dürtüsellik veya madde kullanımı açısından bireysel risk değerlendirmesi yapılır).',
       'SSRI + antipsikotik eklemesinde 4–6 hafta sonunda net ek yarar yoksa antipsikotik gereksiz metabolik yük oluşturmamak için kesilmelidir.'
     ]
   },

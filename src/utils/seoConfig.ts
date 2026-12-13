@@ -40,6 +40,16 @@ import {
 } from '../data/publicationRegistry';
 import { EXPANDED_AZ_ROUTE_META_LIST } from '../data/psychiatryAZ/expandedAZRouteIndex';
 import { SEO_VERIFIED_DATES } from '../data/seoLastmodDates.generated';
+import {
+  SEXUAL_HEALTH_MODULES,
+  SEXUAL_HEALTH_TOPICS,
+  SEXUAL_HEALTH_TEXTBOOKS,
+  SEXUAL_HEALTH_GUIDELINES,
+  SEXUAL_HEALTH_BIBLIOGRAPHY_MAP,
+  findSexualHealthModuleBySlug,
+  findSexualHealthTopicBySlug,
+  getLocalizedSexualHealthTargetSlug
+} from '../data/sexualHealthData';
 
 import {
   ALLOWED_ECOSYSTEM_HOSTS,
@@ -360,8 +370,8 @@ function getCanonicalWebAppNode(lang: AppLanguage) {
     inLanguage: ['tr-TR', 'en-US'],
     description:
       lang === 'en'
-        ? `${DISORDERS_DATA.length} psychiatric disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, QTc/CrCl/CYP450 calculators, 7 validated interactive clinical scales, and 10 interactive 3D neurobiology laboratories.`
-        : `${DISORDERS_DATA.length} psikiyatrik tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları, 7 valide edilmiş interaktif klinik ölçek ve 10 interaktif 3D nörobiyoloji laboratuvarı.`,
+        ? `${DISORDERS_DATA.length} psychiatric disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, QTc/CrCl/CYP450 calculators, ${SCALES_DATA.filter((s) => s.scoringEnabled !== false).length} validated interactive clinical scales, and 10 interactive 3D neurobiology laboratories.`
+        : `${DISORDERS_DATA.length} psikiyatrik tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, QTc/CrCl/CYP450 hesaplayıcıları, ${SCALES_DATA.filter((s) => s.scoringEnabled !== false).length} valide edilmiş interaktif klinik ölçek ve 10 interaktif 3D nörobiyoloji laboratuvarı.`,
     author: { '@id': `${PRODUCTION_DOMAIN}/#author` },
     publisher: { '@id': `${PRODUCTION_DOMAIN}/#organization` },
     offers: {
@@ -469,6 +479,33 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
 
   if (route.portal === 'child_psychiatry') {
     crumbs.push({ name: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi', url: canonicalUrl });
+    return crumbs;
+  }
+
+  if (route.portal === 'sexual_health') {
+    const portalUrl = `${PRODUCTION_DOMAIN}${getRoutePath('sexual_health', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Sexuality & Psychology' : 'Cinsellik & Psikoloji', url: portalUrl });
+    if (route.targetId) {
+      if (route.targetId.startsWith('modul/') || route.targetId.startsWith('module/')) {
+        crumbs.push({ name: pageLabel, url: canonicalUrl });
+      } else {
+        const topic = findSexualHealthTopicBySlug(route.targetId);
+        const mod = topic ? SEXUAL_HEALTH_MODULES.find((m) => m.id === topic.moduleId) : undefined;
+        if (mod) {
+          const modPath = getRoutePath(
+            'sexual_health',
+            undefined,
+            isEn ? `module/${mod.enSlug}` : `modul/${mod.trSlug}`,
+            route.lang
+          );
+          crumbs.push({
+            name: isEn ? mod.titleEn : mod.titleTr,
+            url: `${PRODUCTION_DOMAIN}${modPath}`
+          });
+        }
+        crumbs.push({ name: pageLabel, url: canonicalUrl });
+      }
+    }
     return crumbs;
   }
 
@@ -657,6 +694,19 @@ export function getRoutePath(
 
   if (portal === 'child_psychiatry') {
     return isEn ? '/en/child-adolescent-psychiatry' : '/cocuk-ergen-psikiyatrisi';
+  }
+
+  if (portal === 'sexual_health') {
+    const base = isEn ? '/en/sexuality-and-psychology' : '/cinsellik-ve-psikoloji';
+    if (!targetId) return base;
+    const localized = getLocalizedSexualHealthTargetSlug(targetId, lang) || targetId;
+    if (localized.startsWith('modul/') || localized.startsWith('module/')) {
+      const idx = localized.indexOf('/');
+      const prefix = localized.slice(0, idx);
+      const slug = localized.slice(idx + 1);
+      return `${base}/${prefix}/${encodeURIComponent(slug)}`;
+    }
+    return `${base}/${encodeURIComponent(localized)}`;
   }
 
   if (portal === 'patient') {
@@ -853,6 +903,39 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
     return { portal: 'child_psychiatry', lang };
   }
 
+  if (first === 'cinsellik-ve-psikoloji' || first === 'sexuality-and-psychology') {
+    if (segments.length === 1) {
+      return { portal: 'sexual_health', lang };
+    }
+    const second = segments[1]?.toLowerCase();
+    if (second === 'modul' || second === 'module') {
+      if (segments.length !== 3 || !segments[2]) {
+        return { portal: 'sexual_health', lang, isNotFound: true };
+      }
+      const mod = findSexualHealthModuleBySlug(segments[2]);
+      if (!mod) {
+        return { portal: 'sexual_health', targetId: `${second}/${segments[2]}`, lang, isNotFound: true };
+      }
+      return {
+        portal: 'sexual_health',
+        targetId: lang === 'en' ? `module/${mod.enSlug}` : `modul/${mod.trSlug}`,
+        lang
+      };
+    }
+    if (segments.length === 2 && segments[1]) {
+      const topic = findSexualHealthTopicBySlug(segments[1]);
+      if (!topic) {
+        return { portal: 'sexual_health', targetId: segments[1], lang, isNotFound: true };
+      }
+      return {
+        portal: 'sexual_health',
+        targetId: lang === 'en' ? topic.enSlug : topic.trSlug,
+        lang
+      };
+    }
+    return { portal: 'sexual_health', lang, isNotFound: true };
+  }
+
   // 1. Bireysel / Everyone / Patient Portal
   if (first === 'bireysel' || first === 'patient' || first === 'everyone') {
     if (segments.length === 1) {
@@ -992,6 +1075,16 @@ export function isNoIndexRoute(route: RouteState): boolean {
       return false;
     }
     if (isDraftPatientGuideTarget(route.targetId)) return true;
+  }
+  if (route.portal === 'sexual_health' && route.targetId) {
+    if (route.targetId.startsWith('modul/') || route.targetId.startsWith('module/') || findSexualHealthModuleBySlug(route.targetId)) {
+      return false;
+    }
+    const topic = findSexualHealthTopicBySlug(route.targetId);
+    if (topic) {
+      return topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
+    }
+    return true;
   }
   if (route.portal === 'professional' && route.section === 'scales' && route.targetId) {
     const scale = SCALES_DATA.find(s => s.id === route.targetId);
@@ -1208,6 +1301,54 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'https://www.nice.org.uk/guidance/ng134',
         'https://www.nice.org.uk/guidance/ng225'
       ]
+    );
+  }
+
+  if (route.portal === 'sexual_health') {
+    const baseCitations = [
+      ...SEXUAL_HEALTH_TEXTBOOKS.map((b) => b.citationTr),
+      ...SEXUAL_HEALTH_GUIDELINES.slice(0, 4).map((g) => g.citationTr)
+    ];
+    if (route.targetId) {
+      if (route.targetId.startsWith('modul/') || route.targetId.startsWith('module/')) {
+        const rawModSlug = route.targetId.split('/')[1];
+        const mod = findSexualHealthModuleBySlug(rawModSlug);
+        if (mod) {
+          const modCitations = mod.keyRefs.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr).filter(Boolean);
+          return finalize(
+            `${mod.titleTr} · Cinsellik & Psikoloji | TRPsikiyatri`,
+            sliceAtWordBoundary(`${mod.summaryTr} ${mod.scopeTr}`, 158),
+            'article',
+            mod.titleTr,
+            [],
+            false,
+            modCitations.length > 0 ? modCitations : baseCitations
+          );
+        }
+      }
+      const topic = findSexualHealthTopicBySlug(route.targetId);
+      if (topic) {
+        const topicCitations = topic.references.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr).filter(Boolean);
+        const topicNoIndex = topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
+        return finalize(
+          `${topic.titleTr} — Cinsellik & Psikoloji | TRPsikiyatri`,
+          sliceAtWordBoundary(topic.paragraphsTr.join(' '), 158),
+          'article',
+          topic.titleTr,
+          [],
+          topicNoIndex,
+          topicCitations
+        );
+      }
+    }
+    return finalize(
+      'Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp | TRPsikiyatri',
+      `Psikoseksüel sağlık, cinsel işlev bozuklukları, psikiyatrik eş tanılar, antidepresanlara bağlı cinsel yan etkiler ve cinsel terapi için ${SEXUAL_HEALTH_MODULES.length} modüllü, ${SEXUAL_HEALTH_TOPICS.length} başlıklı bilimsel bilgi merkezi.`,
+      'website',
+      'Cinsellik & Psikoloji',
+      [],
+      false,
+      baseCitations
     );
   }
 
@@ -1704,8 +1845,8 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       }
     }
     return finalize(
-      'Klinik Psikiyatri Ölçekleri (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX) | TRPsikiyatri',
-      '7 interaktif valide klinik ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX) ve 34 referans ölçek özeti ile yapılandırılmış klinik puanlama rehberi.',
+      'Klinik Psikiyatri Ölçekleri (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) | TRPsikiyatri',
+      `${SCALES_DATA.filter((s) => s.scoringEnabled !== false).length} interaktif valide klinik ölçek (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) ve ${SCALES_DATA.filter((s) => s.scoringEnabled === false).length} referans ölçek özeti ile yapılandırılmış klinik puanlama rehberi.`,
       'website',
       'Klinik Ölçekler'
     );
@@ -1991,6 +2132,54 @@ function getEnglishSeoMetadata(
     );
   }
 
+  if (route.portal === 'sexual_health') {
+    const baseCitations = [
+      ...SEXUAL_HEALTH_TEXTBOOKS.map((b) => b.citationEn),
+      ...SEXUAL_HEALTH_GUIDELINES.slice(0, 4).map((g) => g.citationEn)
+    ];
+    if (route.targetId) {
+      if (route.targetId.startsWith('modul/') || route.targetId.startsWith('module/')) {
+        const rawModSlug = route.targetId.split('/')[1];
+        const mod = findSexualHealthModuleBySlug(rawModSlug);
+        if (mod) {
+          const modCitations = mod.keyRefs.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn).filter(Boolean);
+          return finalize(
+            `${mod.titleEn} · Sexuality & Psychology | TRPsikiyatri`,
+            sliceAtWordBoundary(`${mod.summaryEn} ${mod.scopeEn}`, 158),
+            'article',
+            mod.titleEn,
+            [],
+            false,
+            modCitations.length > 0 ? modCitations : baseCitations
+          );
+        }
+      }
+      const topic = findSexualHealthTopicBySlug(route.targetId);
+      if (topic) {
+        const topicCitations = topic.references.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn).filter(Boolean);
+        const topicNoIndex = topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
+        return finalize(
+          `${topic.titleEn} — Sexuality & Psychology | TRPsikiyatri`,
+          sliceAtWordBoundary(topic.paragraphsEn.join(' '), 158),
+          'article',
+          topic.titleEn,
+          [],
+          topicNoIndex,
+          topicCitations
+        );
+      }
+    }
+    return finalize(
+      'Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine | TRPsikiyatri',
+      `Evidence-based clinical portal spanning ${SEXUAL_HEALTH_MODULES.length} modules and ${SEXUAL_HEALTH_TOPICS.length} bilingual topics on psychosexual health, sexual dysfunctions, psychiatric comorbidities, SSRI/SNRI sexual side effects, and sex therapy.`,
+      'website',
+      'Sexuality & Psychology',
+      [],
+      false,
+      baseCitations
+    );
+  }
+
   if (route.portal === 'experimental') {
     const enSlug = getExperimentalSlug(route.targetId, 'en');
     const exp = enSlug ? EN_EXP_BY_EN_SLUG[enSlug] : undefined;
@@ -2262,8 +2451,8 @@ function getEnglishSeoMetadata(
       }
     }
     return finalize(
-      'Clinical Psychiatry Rating Scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX) | TRPsikiyatri',
-      '7 interactive validated psychiatric scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND, ASEX) plus reference summaries for standardized clinician assessments.',
+      'Clinical Psychiatry Rating Scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) | TRPsikiyatri',
+      `${SCALES_DATA.filter((s) => s.scoringEnabled !== false).length} interactive validated psychiatric scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND) plus ${SCALES_DATA.filter((s) => s.scoringEnabled === false).length} reference summaries for standardized clinician assessments.`,
       'website',
       'Clinical Scales'
     );
