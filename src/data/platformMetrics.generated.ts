@@ -21,5 +21,5 @@ export const PLATFORM_METRICS = {
   indexableRoutesTotal: 1116,
   indexableRoutesTr: 558,
   indexableRoutesEn: 558,
-  noIndexRoutesTotal: 792
+  noIndexRoutesTotal: 1018
 } as const;

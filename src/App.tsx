@@ -69,6 +69,15 @@ const EvidenceHubView = React.lazy(() =>
 const PrescribingAssistantView = React.lazy(() =>
   import('./components/PrescribingAssistantView').then((m) => ({ default: m.PrescribingAssistantView }))
 );
+const MedCalcHubView = React.lazy(() =>
+  import('./components/MedCalcHubView').then((m) => ({ default: m.MedCalcHubView }))
+);
+const LabAtlasView = React.lazy(() =>
+  import('./components/LabAtlasView').then((m) => ({ default: m.LabAtlasView }))
+);
+const MedPsychNexusView = React.lazy(() =>
+  import('./components/MedPsychNexusView').then((m) => ({ default: m.MedPsychNexusView }))
+);
 import type { EvidenceHubModuleId } from './components/EvidenceHubView';
 import type { PrescribingOrganTab, SafetyFilterId } from './data/prescribingEvidenceAdapter';
 import {
@@ -168,6 +177,15 @@ export default function App() {
   const [researchTargetId, setResearchTargetId] = useState<string | undefined>(() =>
     initialRoute?.portal === 'research' ? initialRoute.targetId : undefined
   );
+  const [medCalcTargetSlug, setMedCalcTargetSlug] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'medcalc_hub' ? initialRoute.targetId : undefined
+  );
+  const [labAtlasTargetSlug, setLabAtlasTargetSlug] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'lab_atlas' ? initialRoute.targetId : undefined
+  );
+  const [medPsychTargetSlug, setMedPsychTargetSlug] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'medpsych_nexus' ? initialRoute.targetId : undefined
+  );
 
   const [initialEvidenceQuery] = useState(() => {
     if (initialRoute?.portal === 'evidence_hub' && typeof window !== 'undefined') {
@@ -256,6 +274,12 @@ export default function App() {
         setExperimentalTarget(currentRoute.targetId);
       } else if (currentRoute.portal === 'research') {
         setResearchTargetId(currentRoute.targetId);
+      } else if (currentRoute.portal === 'medcalc_hub') {
+        setMedCalcTargetSlug(currentRoute.targetId);
+      } else if (currentRoute.portal === 'lab_atlas') {
+        setLabAtlasTargetSlug(currentRoute.targetId);
+      } else if (currentRoute.portal === 'medpsych_nexus') {
+        setMedPsychTargetSlug(currentRoute.targetId);
       } else if (currentRoute.portal === 'professional') {
         setActiveSection(currentRoute.section);
         if (currentRoute.section === 'disorders') setSelectedDisorderId(currentRoute.targetId);
@@ -294,6 +318,9 @@ export default function App() {
         );
         setExperimentalTarget(route.portal === 'experimental' ? route.targetId : undefined);
         setResearchTargetId(route.portal === 'research' ? route.targetId : undefined);
+        setMedCalcTargetSlug(route.portal === 'medcalc_hub' ? route.targetId : undefined);
+        setLabAtlasTargetSlug(route.portal === 'lab_atlas' ? route.targetId : undefined);
+        setMedPsychTargetSlug(route.portal === 'medpsych_nexus' ? route.targetId : undefined);
         if (route.portal === 'evidence_hub') {
           const eq =
             typeof window !== 'undefined'
@@ -350,6 +377,7 @@ export default function App() {
         setSelectedPsychArticleId(undefined);
         setExperimentalTarget(undefined);
         setResearchTargetId(undefined);
+        setMedCalcTargetSlug(undefined);
         setEvidenceHubModule(undefined);
         setEvidenceHubTargetId(undefined);
         setEvidenceQueryActive(false);
@@ -454,6 +482,15 @@ export default function App() {
     }
     if (portal === 'research') {
       setResearchTargetId(targetId);
+    }
+    if (portal === 'medcalc_hub') {
+      setMedCalcTargetSlug(targetId);
+    }
+    if (portal === 'lab_atlas') {
+      setLabAtlasTargetSlug(targetId);
+    }
+    if (portal === 'medpsych_nexus') {
+      setMedPsychTargetSlug(targetId);
     }
     if (portal === 'prescribing_assistant') {
       if (targetId) {
@@ -621,6 +658,51 @@ export default function App() {
         category: 'clinical',
         portal: 'prescribing_assistant'
       });
+    } else if (userMode === 'medcalc_hub') {
+      const routeState: RouteState = { portal: 'medcalc_hub', targetId: medCalcTargetSlug, lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: medCalcTargetSlug ? `medcalc-${medCalcTargetSlug}` : 'medcalc-hub-portal',
+        title: lang === 'en' ? 'MedCalc Hub' : 'MedCalc Hub Hesaplayıcılar',
+        subtitle:
+          lang === 'en'
+            ? 'Multidisciplinary Clinical Calculators'
+            : 'Multidisipliner Klinik Hesaplayıcılar',
+        category: 'clinical',
+        portal: 'medcalc_hub',
+        targetId: medCalcTargetSlug
+      });
+    } else if (userMode === 'lab_atlas') {
+      const routeState: RouteState = { portal: 'lab_atlas', targetId: labAtlasTargetSlug, lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: labAtlasTargetSlug ? `labatlas-${labAtlasTargetSlug}` : 'lab-atlas-portal',
+        title: lang === 'en' ? 'LabAtlas' : 'LabAtlas Laboratuvar',
+        subtitle:
+          lang === 'en'
+            ? 'Multidisciplinary Clinical Laboratory Atlas'
+            : 'Multidisipliner Klinik Laboratuvar Atlası',
+        category: 'clinical',
+        portal: 'lab_atlas',
+        targetId: labAtlasTargetSlug
+      });
+    } else if (userMode === 'medpsych_nexus') {
+      const routeState: RouteState = { portal: 'medpsych_nexus', targetId: medPsychTargetSlug, lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: medPsychTargetSlug ? `medpsych-${medPsychTargetSlug}` : 'medpsych-nexus-portal',
+        title: 'MedPsych Nexus',
+        subtitle:
+          lang === 'en'
+            ? 'Systemic Medicine & Psychiatry Reference'
+            : 'Sistemik Tıp & Psikiyatri Rehberi',
+        category: 'clinical',
+        portal: 'medpsych_nexus',
+        targetId: medPsychTargetSlug
+      });
     } else if (userMode === 'experimental') {
       const routeState: RouteState = { portal: 'experimental', targetId: experimentalTarget, lang };
       updateRouteUrl(routeState, useReplace);
@@ -774,6 +856,7 @@ export default function App() {
     selectedPsychArticleId,
     experimentalTarget,
     researchTargetId,
+    medCalcTargetSlug,
     evidenceHubModule,
     evidenceHubTargetId,
     evidenceQueryActive,
@@ -1036,6 +1119,106 @@ export default function App() {
                       </Suspense>
                     </ErrorBoundary>
                   </div>
+                </div>
+              )}
+
+              {userMode === 'medcalc_hub' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                  <ErrorBoundary
+                    resetKey={`medcalc-${lang}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
+                            TRPSYCH LABS · MEDCALC HUB
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en'
+                              ? 'Loading MedCalc Hub...'
+                              : 'MedCalc Hub yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <MedCalcHubView
+                        initialTargetSlug={medCalcTargetSlug}
+                        onSyncTarget={(slug) => setMedCalcTargetSlug(slug)}
+                        onNavigatePortal={handleNavigatePortal}
+                        onOpenClinicalTool={handleOpenClinicalTool}
+                        onOpenPrescribingMedication={handleOpenPrescribingAssistant}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
+              )}
+
+              {userMode === 'lab_atlas' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                  <ErrorBoundary
+                    resetKey={`labatlas-${lang}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
+                            TRPSYCH LABS · LABATLAS
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en' ? 'Loading LabAtlas...' : 'LabAtlas yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <LabAtlasView
+                        initialTargetSlug={labAtlasTargetSlug}
+                        onSyncTarget={(slug) => setLabAtlasTargetSlug(slug)}
+                        onNavigatePortal={handleNavigatePortal}
+                        onOpenClinicalTool={handleOpenClinicalTool}
+                        onOpenPrescribingMedication={handleOpenPrescribingAssistant}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
+              )}
+
+              {userMode === 'medpsych_nexus' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                  <ErrorBoundary
+                    resetKey={`medpsych-${lang}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
+                            TRPSYCH LABS · MEDPSYCH NEXUS
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en'
+                              ? 'Loading MedPsych Nexus...'
+                              : 'MedPsych Nexus yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <MedPsychNexusView
+                        initialTargetSlug={medPsychTargetSlug}
+                        onSyncTarget={(slug) => setMedPsychTargetSlug(slug)}
+                        onNavigatePortal={handleNavigatePortal}
+                        onOpenClinicalTool={handleOpenClinicalTool}
+                        onOpenPrescribingMedication={handleOpenPrescribingAssistant}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
                 </div>
               )}
 

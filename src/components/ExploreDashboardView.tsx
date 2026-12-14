@@ -10,6 +10,7 @@ import {
   Clock,
   Compass,
   Flame,
+  FlaskConical,
   Heart,
   Library,
   Pill,
@@ -285,6 +286,50 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         href: getRoutePath('child_psychiatry', undefined, undefined, lang),
         icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
         onActivate: () => onNavigatePortal('child_psychiatry')
+      },
+
+      // Row 1c — Clinical Medicine Expansion (4 + 4 + 4)
+      {
+        id: 'medcalc-hub',
+        colSpan: 'md:col-span-2 lg:col-span-4',
+        kicker: isEn ? 'CLINICAL CALCULATORS' : 'KLİNİK HESAPLAYICILAR',
+        title: 'MedCalc Hub',
+        description: isEn
+          ? '20 renal, hepatic, cardiovascular, metabolic, electrolyte & smoking calculators integrated with psychiatry tools.'
+          : 'Renal, hepatoloji, kardiyovasküler, metabolik, elektrolit ve sigara paket-yılı hesaplayıcıları.',
+        metric: isEn ? '20 calculators' : '20 hesaplayıcı',
+        subMetric: 'CKD-EPI · Child-Pugh · FIB-4',
+        href: getRoutePath('medcalc_hub', undefined, undefined, lang),
+        icon: <Calculator className="w-4 h-4 text-[#1B2A41]" />,
+        onActivate: () => onNavigatePortal('medcalc_hub')
+      },
+      {
+        id: 'lab-atlas',
+        colSpan: 'md:col-span-2 lg:col-span-4',
+        kicker: isEn ? 'LABORATORY REFERENCE' : 'LABORATUVAR ATLASI',
+        title: 'LabAtlas',
+        description: isEn
+          ? '50 lab parameters separating reference intervals, diagnostic thresholds, therapeutic targets, and TDM rules.'
+          : '50 laboratuvar parametresi: referans aralığı, tanı eşiği, terapötik hedef, kritik değer ve TDM kuralları.',
+        metric: isEn ? '50 parameters · 9 domains' : '50 parametre · 9 alan',
+        subMetric: 'Lithium · Clozapine · ANC',
+        href: getRoutePath('lab_atlas', undefined, undefined, lang),
+        icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />,
+        onActivate: () => onNavigatePortal('lab_atlas')
+      },
+      {
+        id: 'medpsych-nexus',
+        colSpan: 'md:col-span-2 lg:col-span-4',
+        kicker: isEn ? 'CONSULTATION-LIAISON' : 'SİSTEMİK TIP & PSİKİYATRİ',
+        title: 'MedPsych Nexus',
+        description: isEn
+          ? '40 medical-psychiatric interfaces covering organic differentials, red flags, and drug-disease precautions.'
+          : 'Endokrin, kardiyak, renal, hepatik ve nörolojik durumlarda 40 ayırıcı tanı ve psikotrop güvenlik rehberi.',
+        metric: isEn ? '40 clinical topics' : '40 klinik başlık',
+        subMetric: isEn ? 'Organic DDX · Red Flags' : 'Organik Ayırıcı Tanı',
+        href: getRoutePath('medpsych_nexus', undefined, undefined, lang),
+        icon: <Stethoscope className="w-4 h-4 text-[#1B2A41]" />,
+        onActivate: () => onNavigatePortal('medpsych_nexus')
       },
 
       // Row 2 — Core Knowledge Libraries (4 + 4 + 4)

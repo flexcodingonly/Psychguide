@@ -85,6 +85,9 @@ import {
   getRoutePath,
   getSeoMetadataForRoute
 } from '../src/utils/seoConfig';
+import { MEDCALC_META_ITEMS } from '../src/data/medCalcMeta';
+import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
+import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
 
 import { resolveConfiguredPrimaryDomain, SECONDARY_MAIN_DOMAIN } from '../src/utils/domainConfig';
 
@@ -2725,6 +2728,196 @@ for (const topic of SEXUAL_HEALTH_TOPICS) {
   }
 }
 
+// Clinical Medicine Expansion V1.0 (MedCalc Hub + LabAtlas + MedPsych Nexus)
+// Strictly held as HTTP 200 with noindex, follow while clinicalReviewStatus === 'pending_physician_review'
+const expansionHubConfigs: Array<{
+  portal: 'medcalc_hub' | 'lab_atlas' | 'medpsych_nexus';
+  cluster: string;
+  trTitle: string;
+  enTitle: string;
+  trLead: string;
+  enLead: string;
+}> = [
+  {
+    portal: 'medcalc_hub',
+    cluster: 'clinical_medcalc_pending',
+    trTitle: 'MedCalc Hub — Multidisipliner Klinik Hesaplayıcılar',
+    enTitle: 'MedCalc Hub — Multidisciplinary Clinical Calculators',
+    trLead: 'Nefroloji, hepatoloji, kardiyometabolik tıp, elektrolitler ve önleyici hekimlik için hekim doğrulaması bekleyen klinik hesaplama araçları.',
+    enLead: 'Multidisciplinary renal, hepatic, cardiovascular, metabolic, and electrolyte calculators pending physician review.'
+  },
+  {
+    portal: 'lab_atlas',
+    cluster: 'clinical_lab_atlas_pending',
+    trTitle: 'LabAtlas — Klinik Laboratuvar & TDM Referans Atlası',
+    enTitle: 'LabAtlas — Clinical Laboratory & TDM Reference Atlas',
+    trLead: 'Referans aralıkları, tanısal eşikler, terapötik ilaç izlemi hedefleri ve kritik değerleri ayıran hekim incelemesi bekleyen laboratuvar atlası.',
+    enLead: 'Bilingual laboratory reference separating physiological intervals, diagnostic thresholds, therapeutic targets, and critical alerts (pending physician review).'
+  },
+  {
+    portal: 'medpsych_nexus',
+    cluster: 'clinical_medpsych_nexus_pending',
+    trTitle: 'MedPsych Nexus — Sistemik Tıp & Psikiyatri Kesişimi',
+    enTitle: 'MedPsych Nexus — Systemic Medicine & Psychiatry Nexus',
+    trLead: 'Endokrin, kardiyovasküler, renal/hepatik, nörolojik ve hematolojik durumların psikiyatrik yansımaları ve psikofarmakoloji güvenliği (hekim incelemesi bekliyor).',
+    enLead: 'Clinical interface between systemic medical conditions and psychiatry with evidence-relationship grading (pending physician review).'
+  }
+];
+
+for (const hub of expansionHubConfigs) {
+  for (const lang of ['tr', 'en'] as const) {
+    const state: RouteState = { portal: hub.portal, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    noIndexRoutesByPath[routePath] = {
+      path: routePath,
+      lang,
+      cluster: hub.cluster,
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: true,
+      priority: '0.0',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? hub.enTitle : hub.trTitle,
+      lead: lang === 'en' ? hub.enLead : hub.trLead,
+      bullets: [],
+      editorialNote:
+        lang === 'en'
+          ? 'Pending physician review sign-off; served as HTTP 200 with noindex, follow and excluded from sitemaps.'
+          : 'Hekim klinik inceleme onayı beklemektedir; HTTP 200 noindex, follow olarak sunulmakta ve site haritalarına dahil edilmemektedir.',
+      relatedLinks:
+        lang === 'en'
+          ? [{ label: 'Clinical Portal', href: '/en/clinical' }]
+          : [{ label: 'Klinik Portal', href: '/klinik' }],
+      breadcrumbs: seo.breadcrumbs || []
+    };
+  }
+}
+
+for (const calc of MEDCALC_META_ITEMS) {
+  if (calc.publicationGate.isIndexable) continue;
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? calc.enSlug : calc.trSlug;
+    const state: RouteState = { portal: 'medcalc_hub', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    noIndexRoutesByPath[routePath] = {
+      path: routePath,
+      lang,
+      cluster: 'clinical_medcalc_pending',
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: true,
+      priority: '0.0',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? calc.titleEn : calc.titleTr,
+      lead: lang === 'en' ? calc.shortDescEn : calc.shortDescTr,
+      bullets: lang === 'en' ? calc.keywordsEn : calc.keywordsTr,
+      editorialNote:
+        lang === 'en'
+          ? 'MedCalc Hub calculator awaiting physician review; served with noindex, follow.'
+          : 'Hekim incelemesi bekleyen MedCalc Hub hesaplayıcısı; noindex, follow ile sunulmaktadır.',
+      relatedLinks:
+        lang === 'en'
+          ? [{ label: 'MedCalc Hub', href: '/en/clinical/medcalc' }]
+          : [{ label: 'MedCalc Hub', href: '/klinik/hesaplayicilar' }],
+      breadcrumbs: seo.breadcrumbs || []
+    };
+  }
+}
+
+for (const lab of LAB_ATLAS_META_ITEMS) {
+  if (lab.publicationGate.isIndexable) continue;
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? lab.enSlug : lab.trSlug;
+    const state: RouteState = { portal: 'lab_atlas', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    noIndexRoutesByPath[routePath] = {
+      path: routePath,
+      lang,
+      cluster: 'clinical_lab_atlas_pending',
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: true,
+      priority: '0.0',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? lab.nameEn : lab.nameTr,
+      lead: lang === 'en' ? lab.shortSummaryEn : lab.shortSummaryTr,
+      bullets: lang === 'en' ? lab.aliasesEn : lab.aliasesTr,
+      editorialNote:
+        lang === 'en'
+          ? 'LabAtlas parameter monograph awaiting physician review; served with noindex, follow.'
+          : 'Hekim incelemesi bekleyen LabAtlas parametresi; noindex, follow ile sunulmaktadır.',
+      relatedLinks:
+        lang === 'en'
+          ? [{ label: 'LabAtlas', href: '/en/clinical/laboratory' }]
+          : [{ label: 'LabAtlas', href: '/klinik/laboratuvar' }],
+      breadcrumbs: seo.breadcrumbs || []
+    };
+  }
+}
+
+for (const topic of MEDPSYCH_META_ITEMS) {
+  if (topic.publicationGate.isIndexable) continue;
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? topic.enSlug : topic.trSlug;
+    const state: RouteState = { portal: 'medpsych_nexus', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    noIndexRoutesByPath[routePath] = {
+      path: routePath,
+      lang,
+      cluster: 'clinical_medpsych_nexus_pending',
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: true,
+      priority: '0.0',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? topic.titleEn : topic.titleTr,
+      lead: lang === 'en' ? topic.shortSummaryEn : topic.shortSummaryTr,
+      bullets: lang === 'en' ? topic.keywordsEn : topic.keywordsTr,
+      editorialNote:
+        lang === 'en'
+          ? 'MedPsych Nexus clinical guide awaiting physician review; served with noindex, follow.'
+          : 'Hekim incelemesi bekleyen MedPsych Nexus klinik rehberi; noindex, follow ile sunulmaktadır.',
+      relatedLinks:
+        lang === 'en'
+          ? [{ label: 'MedPsych Nexus', href: '/en/clinical/systemic-medicine' }]
+          : [{ label: 'MedPsych Nexus', href: '/klinik/sistemik-tip' }],
+      breadcrumbs: seo.breadcrumbs || []
+    };
+  }
+}
+
 // Helper: Escape XML
 function escXml(str: string): string {
   return str
@@ -2820,7 +3013,16 @@ const seoRoutesPayload = {
       r => r.lang === 'tr' && r.cluster === 'sexual_health_topic_pending'
     ).length,
     psychodynamicArticles: clusterCountsTr.psychodynamic_article || 0,
-    experimental3DLabs: clusterCountsTr.experimental_3d_lab || 0
+    experimental3DLabs: clusterCountsTr.experimental_3d_lab || 0,
+    medCalcNoIndex: noIndexValues.filter(
+      r => r.lang === 'tr' && r.cluster === 'clinical_medcalc_pending'
+    ).length,
+    labAtlasNoIndex: noIndexValues.filter(
+      r => r.lang === 'tr' && r.cluster === 'clinical_lab_atlas_pending'
+    ).length,
+    medPsychNoIndex: noIndexValues.filter(
+      r => r.lang === 'tr' && r.cluster === 'clinical_medpsych_nexus_pending'
+    ).length
   },
   routes: indexableRoutesByPath,
   noIndexRoutes: noIndexRoutesByPath
@@ -3149,7 +3351,11 @@ const contentMapPayload = {
         ? 'scoringEnabled === false (reference-only / licensed scale)'
         : r.cluster === 'psychiatry_az_expanded'
           ? 'editorialReviewStatus !== physician_reviewed (expanded A–Z draft)'
-          : 'editorial_draft_pending_clinical_review'
+          : r.cluster === 'clinical_medcalc_pending' ||
+              r.cluster === 'clinical_lab_atlas_pending' ||
+              r.cluster === 'clinical_medpsych_nexus_pending'
+            ? 'clinical_expansion_pending_physician_review'
+            : 'editorial_draft_pending_clinical_review'
   }))
 };
 fs.writeFileSync(path.resolve(ROOT_DIR, 'SEO_CONTENT_MAP.json'), JSON.stringify(contentMapPayload, null, 2), 'utf-8');

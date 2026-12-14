@@ -39,6 +39,9 @@ import {
   isDraftPatientGuideTarget
 } from '../data/publicationRegistry';
 import { EXPANDED_AZ_ROUTE_META_LIST } from '../data/psychiatryAZ/expandedAZRouteIndex';
+import { MEDCALC_META_ITEMS, findMedCalcBySlug } from '../data/medCalcMeta';
+import { LAB_ATLAS_META_ITEMS, findLabAtlasMetaBySlug } from '../data/labAtlasMeta';
+import { MEDPSYCH_META_ITEMS, findMedPsychMetaBySlug } from '../data/medPsychNexusMeta';
 import { SEO_VERIFIED_DATES } from '../data/seoLastmodDates.generated';
 import {
   SEXUAL_HEALTH_MODULES,
@@ -491,6 +494,39 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'medcalc_hub') {
+    const clinUrl = `${PRODUCTION_DOMAIN}${getRoutePath('professional', undefined, undefined, route.lang)}`;
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('medcalc_hub', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Clinical Portal' : 'Klinik Portal', url: clinUrl });
+    crumbs.push({ name: 'MedCalc Hub', url: base });
+    if (route.targetId) {
+      crumbs.push({ name: pageLabel, url: canonicalUrl });
+    }
+    return crumbs;
+  }
+
+  if (route.portal === 'lab_atlas') {
+    const clinUrl = `${PRODUCTION_DOMAIN}${getRoutePath('professional', undefined, undefined, route.lang)}`;
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('lab_atlas', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Clinical Portal' : 'Klinik Portal', url: clinUrl });
+    crumbs.push({ name: 'LabAtlas', url: base });
+    if (route.targetId) {
+      crumbs.push({ name: pageLabel, url: canonicalUrl });
+    }
+    return crumbs;
+  }
+
+  if (route.portal === 'medpsych_nexus') {
+    const clinUrl = `${PRODUCTION_DOMAIN}${getRoutePath('professional', undefined, undefined, route.lang)}`;
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('medpsych_nexus', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Clinical Portal' : 'Klinik Portal', url: clinUrl });
+    crumbs.push({ name: 'MedPsych Nexus', url: base });
+    if (route.targetId) {
+      crumbs.push({ name: pageLabel, url: canonicalUrl });
+    }
+    return crumbs;
+  }
+
   if (route.portal === 'child_psychiatry') {
     crumbs.push({ name: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi', url: canonicalUrl });
     return crumbs;
@@ -612,7 +648,12 @@ function buildRouteJsonLd(
 
   if (pageType === 'MedicalWebPage') {
     webpageNode.medicalAudience =
-      route.portal === 'professional' || route.portal === 'prescribing_assistant' || route.portal === 'evidence_hub'
+      route.portal === 'professional' ||
+      route.portal === 'prescribing_assistant' ||
+      route.portal === 'evidence_hub' ||
+      route.portal === 'medcalc_hub' ||
+      route.portal === 'lab_atlas' ||
+      route.portal === 'medpsych_nexus'
         ? [{ '@type': 'MedicalAudience', audienceType: 'Clinician' }]
         : route.portal === 'patient'
           ? [{ '@type': 'MedicalAudience', audienceType: 'Patient' }]
@@ -692,6 +733,30 @@ export function getRoutePath(
 
   if (portal === 'prescribing_assistant') {
     return isEn ? '/en/prescribing-assistant' : '/receteleme-asistani';
+  }
+
+  if (portal === 'medcalc_hub') {
+    const base = isEn ? '/en/clinical/medcalc' : '/klinik/hesaplayicilar';
+    if (!targetId) return base;
+    const matched = findMedCalcBySlug(targetId);
+    const localizedSlug = matched ? (isEn ? matched.enSlug : matched.trSlug) : targetId;
+    return `${base}/${encodeURIComponent(localizedSlug)}`;
+  }
+
+  if (portal === 'lab_atlas') {
+    const base = isEn ? '/en/clinical/laboratory' : '/klinik/laboratuvar';
+    if (!targetId) return base;
+    const matched = findLabAtlasMetaBySlug(targetId);
+    const localizedSlug = matched ? (isEn ? matched.enSlug : matched.trSlug) : targetId;
+    return `${base}/${encodeURIComponent(localizedSlug)}`;
+  }
+
+  if (portal === 'medpsych_nexus') {
+    const base = isEn ? '/en/clinical/systemic-medicine' : '/klinik/sistemik-tip';
+    if (!targetId) return base;
+    const matched = findMedPsychMetaBySlug(targetId);
+    const localizedSlug = matched ? (isEn ? matched.enSlug : matched.trSlug) : targetId;
+    return `${base}/${encodeURIComponent(localizedSlug)}`;
   }
 
   if (portal === 'experimental') {
@@ -1057,6 +1122,48 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
       return { portal: 'professional', lang, isNotFound: true };
     }
     const second = segments[1]?.toLowerCase();
+    if (second === 'hesaplayicilar' || second === 'medcalc') {
+      if (segments.length === 2) {
+        return { portal: 'medcalc_hub', lang };
+      }
+      const matchedCalc = segments[2] ? findMedCalcBySlug(segments[2]) : undefined;
+      if (!matchedCalc) {
+        return { portal: 'medcalc_hub', targetId: segments[2], lang, isNotFound: true };
+      }
+      return {
+        portal: 'medcalc_hub',
+        targetId: lang === 'en' ? matchedCalc.enSlug : matchedCalc.trSlug,
+        lang
+      };
+    }
+    if (second === 'laboratuvar' || second === 'laboratory') {
+      if (segments.length === 2) {
+        return { portal: 'lab_atlas', lang };
+      }
+      const matchedLab = segments[2] ? findLabAtlasMetaBySlug(segments[2]) : undefined;
+      if (!matchedLab) {
+        return { portal: 'lab_atlas', targetId: segments[2], lang, isNotFound: true };
+      }
+      return {
+        portal: 'lab_atlas',
+        targetId: lang === 'en' ? matchedLab.enSlug : matchedLab.trSlug,
+        lang
+      };
+    }
+    if (second === 'sistemik-tip' || second === 'systemic-medicine') {
+      if (segments.length === 2) {
+        return { portal: 'medpsych_nexus', lang };
+      }
+      const matchedTopic = segments[2] ? findMedPsychMetaBySlug(segments[2]) : undefined;
+      if (!matchedTopic) {
+        return { portal: 'medpsych_nexus', targetId: segments[2], lang, isNotFound: true };
+      }
+      return {
+        portal: 'medpsych_nexus',
+        targetId: lang === 'en' ? matchedTopic.enSlug : matchedTopic.trSlug,
+        lang
+      };
+    }
     const section = second ? SLUG_TO_SECTION[second] : undefined;
     if (section) {
       const targetId = segments[2];
@@ -1125,6 +1232,27 @@ export function isNoIndexRoute(route: RouteState): boolean {
   if (route.portal === 'professional' && route.section === 'scales' && route.targetId) {
     const scale = SCALES_DATA.find(s => s.id === route.targetId);
     if (scale && scale.scoringEnabled === false) return true;
+  }
+  if (route.portal === 'medcalc_hub') {
+    if (route.targetId) {
+      const calc = findMedCalcBySlug(route.targetId);
+      return calc ? !calc.publicationGate.isIndexable : true;
+    }
+    return MEDCALC_META_ITEMS.some((m) => !m.publicationGate.isIndexable);
+  }
+  if (route.portal === 'lab_atlas') {
+    if (route.targetId) {
+      const lab = findLabAtlasMetaBySlug(route.targetId);
+      return lab ? !lab.publicationGate.isIndexable : true;
+    }
+    return LAB_ATLAS_META_ITEMS.some((m) => !m.publicationGate.isIndexable);
+  }
+  if (route.portal === 'medpsych_nexus') {
+    if (route.targetId) {
+      const topic = findMedPsychMetaBySlug(route.targetId);
+      return topic ? !topic.publicationGate.isIndexable : true;
+    }
+    return MEDPSYCH_META_ITEMS.some((m) => !m.publicationGate.isIndexable);
   }
   return false;
 }
@@ -1315,6 +1443,78 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'Stahl SM. Essential Psychopharmacology Prescriber’s Guide.',
         'FDA / EMA / TITCK Official Prescribing Information'
       ]
+    );
+  }
+
+  if (route.portal === 'medcalc_hub') {
+    if (route.targetId) {
+      const calc = findMedCalcBySlug(route.targetId);
+      if (calc) {
+        return finalize(
+          `${calc.titleTr} — MedCalc Hub | TRPsikiyatri`,
+          calc.shortDescTr,
+          'article',
+          calc.titleTr,
+          [],
+          !calc.publicationGate.isIndexable
+        );
+      }
+    }
+    return finalize(
+      'MedCalc Hub — Multidisipliner Klinik Hesaplayıcılar | TRPsikiyatri',
+      'Renal (CKD-EPI 2021, VYA, uACR), hepatoloji (Child-Pugh, FIB-4, APRI), kardiyovasküler, endokrin ve elektrolit hesaplayıcıları.',
+      'website',
+      'MedCalc Hub',
+      [],
+      true
+    );
+  }
+
+  if (route.portal === 'lab_atlas') {
+    if (route.targetId) {
+      const lab = findLabAtlasMetaBySlug(route.targetId);
+      if (lab) {
+        return finalize(
+          `${lab.nameTr} — LabAtlas | TRPsikiyatri`,
+          lab.shortSummaryTr,
+          'article',
+          lab.nameTr,
+          [],
+          !lab.publicationGate.isIndexable
+        );
+      }
+    }
+    return finalize(
+      'LabAtlas — Multidisipliner Klinik Laboratuvar Atlası | TRPsikiyatri',
+      '50 klinik laboratuvar parametresi: referans aralıkları, tanısal eşikler, terapötik hedefler, kritik değerler ve psikofarmakoloji TDM izlemi.',
+      'website',
+      'LabAtlas',
+      [],
+      true
+    );
+  }
+
+  if (route.portal === 'medpsych_nexus') {
+    if (route.targetId) {
+      const topic = findMedPsychMetaBySlug(route.targetId);
+      if (topic) {
+        return finalize(
+          `${topic.titleTr} — MedPsych Nexus | TRPsikiyatri`,
+          topic.shortSummaryTr,
+          'article',
+          topic.titleTr,
+          [],
+          !topic.publicationGate.isIndexable
+        );
+      }
+    }
+    return finalize(
+      'MedPsych Nexus — Sistemik Tıp & Psikiyatri Rehberi | TRPsikiyatri',
+      'Endokrin, kardiyovasküler, renal, hepatik, nörolojik ve hematolojik hastalıklar ile psikiyatri/psikofarmakoloji arasındaki 40 klinik etkileşim başlığı.',
+      'website',
+      'MedPsych Nexus',
+      [],
+      true
     );
   }
 
@@ -2176,6 +2376,78 @@ function getEnglishSeoMetadata(
         'Stahl SM. Essential Psychopharmacology Prescriber Guide.',
         'FDA / EMA / MHRA / TITCK Official Prescribing Information'
       ]
+    );
+  }
+
+  if (route.portal === 'medcalc_hub') {
+    if (route.targetId) {
+      const calc = findMedCalcBySlug(route.targetId);
+      if (calc) {
+        return finalize(
+          `${calc.titleEn} — MedCalc Hub | TRPsikiyatri`,
+          calc.shortDescEn,
+          'article',
+          calc.titleEn,
+          [],
+          !calc.publicationGate.isIndexable
+        );
+      }
+    }
+    return finalize(
+      'MedCalc Hub — Multidisciplinary Clinical Calculators | TRPsikiyatri',
+      '20 multidisciplinary renal, hepatic, cardiovascular, metabolic, electrolyte, and preventive medicine calculators integrated with psychiatry tools.',
+      'website',
+      'MedCalc Hub',
+      [],
+      true
+    );
+  }
+
+  if (route.portal === 'lab_atlas') {
+    if (route.targetId) {
+      const lab = findLabAtlasMetaBySlug(route.targetId);
+      if (lab) {
+        return finalize(
+          `${lab.nameEn} — LabAtlas | TRPsikiyatri`,
+          lab.shortSummaryEn,
+          'article',
+          lab.nameEn,
+          [],
+          !lab.publicationGate.isIndexable
+        );
+      }
+    }
+    return finalize(
+      'LabAtlas — Multidisciplinary Clinical Laboratory Atlas | TRPsikiyatri',
+      '50 laboratory parameters across 9 clinical domains separating reference intervals, diagnostic thresholds, therapeutic targets, critical values, and TDM rules.',
+      'website',
+      'LabAtlas',
+      [],
+      true
+    );
+  }
+
+  if (route.portal === 'medpsych_nexus') {
+    if (route.targetId) {
+      const topic = findMedPsychMetaBySlug(route.targetId);
+      if (topic) {
+        return finalize(
+          `${topic.titleEn} — MedPsych Nexus | TRPsikiyatri`,
+          topic.shortSummaryEn,
+          'article',
+          topic.titleEn,
+          [],
+          !topic.publicationGate.isIndexable
+        );
+      }
+    }
+    return finalize(
+      'MedPsych Nexus — Systemic Medicine & Psychiatry Reference | TRPsikiyatri',
+      '40 consultation-liaison and systemic medical topics detailing organic differentials, medical red flags, and psychopharmacology precautions.',
+      'website',
+      'MedPsych Nexus',
+      [],
+      true
     );
   }
 

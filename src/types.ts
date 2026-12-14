@@ -8,7 +8,7 @@ export type NavSection =
   | 'special_areas' // 7. Diğer / Özel Alanlar
   | 'references';   // 8. Kaynakça & Literatür
 
-export type UserPortalMode = 'home' | 'explore' | 'patient' | 'professional' | 'prescribing_assistant' | 'evidence_hub' | 'sexual_health' | 'child_psychiatry' | 'psychodynamic' | 'resources' | 'experimental' | 'research' | 'about' | 'journey' | 'contact' | 'legal';
+export type UserPortalMode = 'home' | 'explore' | 'patient' | 'professional' | 'prescribing_assistant' | 'evidence_hub' | 'medcalc_hub' | 'lab_atlas' | 'medpsych_nexus' | 'sexual_health' | 'child_psychiatry' | 'psychodynamic' | 'resources' | 'experimental' | 'research' | 'about' | 'journey' | 'contact' | 'legal';
 
 export type AppLanguage = 'tr' | 'en';
 
@@ -341,3 +341,55 @@ export interface PsychodynamicSchool {
   }[];
   clinicalRelevanceInPsychiatry: string;
 }
+
+export type ContentCompletenessStatus = 'complete' | 'partial' | 'stub';
+export type ClinicalReviewStatus = 'physician_reviewed' | 'pending_physician_review' | 'draft';
+export type ClinicalLicensingStatus = 'open_academic' | 'standard_clinical' | 'restricted';
+export type ClinicalPublicationStatus = 'published_indexable' | 'awaiting_physician_review_noindex' | 'restricted_noindex';
+
+export interface ClinicalPublicationGateInput {
+  trCompleteness: ContentCompletenessStatus;
+  enCompleteness: ContentCompletenessStatus;
+  sourceVerified: boolean;
+  clinicalReviewStatus: ClinicalReviewStatus;
+  licensingStatus: ClinicalLicensingStatus;
+  formulaValidated?: boolean;
+}
+
+export interface ClinicalPublicationGate extends ClinicalPublicationGateInput {
+  contentCompleteness: ContentCompletenessStatus;
+  publicationStatus: ClinicalPublicationStatus;
+  isIndexable: boolean;
+}
+
+export function deriveClinicalPublicationGate(input: ClinicalPublicationGateInput): ClinicalPublicationGate {
+  const contentCompleteness: ContentCompletenessStatus =
+    input.trCompleteness === 'complete' && input.enCompleteness === 'complete'
+      ? 'complete'
+      : input.trCompleteness === 'stub' || input.enCompleteness === 'stub'
+        ? 'stub'
+        : 'partial';
+
+  const formulaOk = input.formulaValidated !== false;
+  const licensingOk = input.licensingStatus !== 'restricted';
+  const eligible =
+    contentCompleteness === 'complete' &&
+    input.sourceVerified &&
+    input.clinicalReviewStatus === 'physician_reviewed' &&
+    licensingOk &&
+    formulaOk;
+
+  const publicationStatus: ClinicalPublicationStatus = !licensingOk
+    ? 'restricted_noindex'
+    : eligible
+      ? 'published_indexable'
+      : 'awaiting_physician_review_noindex';
+
+  return {
+    ...input,
+    contentCompleteness,
+    publicationStatus,
+    isIndexable: eligible
+  };
+}
+

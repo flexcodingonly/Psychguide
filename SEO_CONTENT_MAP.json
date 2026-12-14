@@ -5,7 +5,7 @@
     "indexableTotal": 1116,
     "indexableTr": 558,
     "indexableEn": 558,
-    "noIndexTotal": 792,
+    "noIndexTotal": 1018,
     "disorders": 120,
     "medications": 159,
     "symptoms": 176,
@@ -24,7 +24,10 @@
     "sexualHealthModules": 8,
     "sexualHealthTopicsNoIndex": 64,
     "psychodynamicArticles": 20,
-    "experimental3DLabs": 10
+    "experimental3DLabs": 10,
+    "medCalcNoIndex": 21,
+    "labAtlasNoIndex": 51,
+    "medPsychNoIndex": 41
   },
   "clusters": [
     {
@@ -19549,6 +19552,1362 @@
       "lang": "en",
       "cluster": "sexual_health_topic_pending",
       "reason": "editorial_draft_pending_clinical_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/ckd-epi-2021-egfr",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/ckd-epi-2021-egfr",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/vucut-yuzey-alani-mosteller",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/body-surface-area-mosteller",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/mutlak-egfr",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/absolute-deindexed-egfr",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/idrar-albumin-kreatinin-orani",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/urine-albumin-creatinine-ratio",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/child-pugh-skoru",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/child-pugh-classification",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/fib-4-indeksi",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/fib-4-index",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/apri-skoru",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/apri-score",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/ast-alt-orani",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/ast-alt-ratio",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/ortalama-arter-basinci",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/mean-arterial-pressure",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/ortostatik-kan-basinci",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/orthostatic-blood-pressure",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/homa-ir",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/homa-ir",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/homa-b",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/homa-b",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/tahmini-ldl-kolesterol",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/estimated-ldl-cholesterol",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/non-hdl-kolesterol",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/non-hdl-cholesterol",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/hba1c-ortalama-glukoz",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/hba1c-estimated-average-glucose",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/duzeltilmis-sodyum",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/corrected-sodium-hyperglycemia",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/duzeltilmis-kalsiyum",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/albumin-corrected-calcium",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/anyon-acigi",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/serum-anion-gap",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/serum-ozmolalitesi",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/calculated-serum-osmolality",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/hesaplayicilar/sigara-paket-yil",
+      "lang": "tr",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/medcalc/smoking-pack-years",
+      "lang": "en",
+      "cluster": "clinical_medcalc_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/hemoglobin",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/hemoglobin",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/hematokrit",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/hematocrit",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/mcv",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/mcv",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/lokosit-wbc",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/white-blood-cell-count",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/mutlak-notrofil-sayisi-anc",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/absolute-neutrophil-count",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/trombosit",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/platelets",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/ferritin",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/ferritin",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/serum-demir",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/serum-iron",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/transferrin-saturasyonu",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/transferrin-saturation",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/b12-vitamini",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/vitamin-b12",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/folat",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/folate",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/tsh",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/tsh",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/serbest-t4",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/free-t4",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/serbest-t3",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/free-t3",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/prolaktin",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/prolactin",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/kortizol",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/cortisol",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/d-vitamini-25-oh",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/25-oh-vitamin-d",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/testosteron",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/testosterone",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/estradiol",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/estradiol",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/glukoz",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/glucose",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/insulin",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/insulin",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/hba1c",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/hba1c",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/ldl-kolesterol",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/ldl-cholesterol",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/hdl-kolesterol",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/hdl-cholesterol",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/trigliseridler",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/triglycerides",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/total-kolesterol",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/total-cholesterol",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/kreatinin",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/creatinine",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/ure-bun",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/urea-bun",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/egfr",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/egfr",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/sistatin-c",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/cystatin-c",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/sodyum",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/sodium",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/potasyum",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/potassium",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/kalsiyum",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/calcium",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/magnezyum",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/magnesium",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/fosfat",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/phosphate",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/klorur",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/chloride",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/bikarbonat",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/bicarbonate",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/ast",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/ast",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/alt",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/alt",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/ggt",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/ggt",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/alp",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/alp",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/bilirubin",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/bilirubin",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/albumin",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/albumin",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/inr",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/inr",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/crp",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/crp",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/sedimentasyon-esr",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/esr",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/lityum-duzeyi",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/lithium-level",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/valproat-duzeyi",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/valproate-level",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/karbamazepin-duzeyi",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/carbamazepine-level",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/laboratuvar/klozapin-duzeyi",
+      "lang": "tr",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/laboratory/clozapine-level",
+      "lang": "en",
+      "cluster": "clinical_lab_atlas_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/hipotiroidi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/hypothyroidism",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/hipertiroidi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/hyperthyroidism",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/diyabetes-mellitus",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/diabetes-mellitus",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/insulin-direnci",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/insulin-resistance",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/hiperprolaktinemi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/hyperprolactinemia",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/cushing-sendromu",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/cushing-syndrome",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/adrenal-yetmezlik",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/adrenal-insufficiency",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/pkos",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/pcos",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/hipertansiyon",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/hypertension",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/aritmiler-carpinti-anksiyete",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/arrhythmias-palpitations-anxiety",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/qt-uzamasi-psikiyatri",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/qt-prolongation-psychiatric-treatment",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/ortostatik-hipotansiyon-psikofarmakoloji",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/orthostatic-hypotension-psychopharmacology",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/kardiyovaskuler-hastalik-depresyon",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/cardiovascular-disease-depression",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/kronik-bobrek-hastaligi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/chronic-kidney-disease",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/uremi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/uremia",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/diyaliz-psikiyatri",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/dialysis-psychiatry",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/kronik-karaciger-hastaligi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/chronic-liver-disease",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/hepatik-ensefalopati",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/hepatic-encephalopathy",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/epilepsi-psikiyatri",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/epilepsy-psychiatry",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/parkinson-hastaligi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/parkinson-disease",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/multipl-skleroz",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/multiple-sclerosis",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/inme-sonrasi-psikiyatrik-bozukluklar",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/post-stroke-psychiatric-disorders",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/travmatik-beyin-hasari",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/traumatic-brain-injury",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/otoimmun-ensefalit",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/autoimmune-encephalitis",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/migren-psikiyatri",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/migraine-psychiatry",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/demir-eksikligi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/iron-deficiency",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/b12-eksikligi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/vitamin-b12-deficiency",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/folat-eksikligi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/folate-deficiency",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/d-vitamini-eksikligi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/vitamin-d-deficiency",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/hiponatremi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/hyponatremia",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/kalsiyum-bozukluklari",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/calcium-disorders",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/magnezyum-bozukluklari",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/magnesium-disorders",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/obstruktif-uyku-apnesi",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/obstructive-sleep-apnea",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/huzursuz-bacak-sendromu",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/restless-legs-syndrome",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/kronik-agri-psikiyatri",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/chronic-pain-psychiatry",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/otoimmun-hastaliklar",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/autoimmune-diseases",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/sistemik-inflamasyon-depresyon",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/systemic-inflammation-depression",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/enfeksiyon-hastaliklari-psikiyatri",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/infectious-diseases-psychiatry",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/onkoloji-psiko-onkoloji",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/oncology-psycho-oncology",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/klinik/sistemik-tip/deliryum-sistemik-ayirici-tani",
+      "lang": "tr",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
+    },
+    {
+      "path": "/en/clinical/systemic-medicine/delirium-systemic-differential-diagnosis",
+      "lang": "en",
+      "cluster": "clinical_medpsych_nexus_pending",
+      "reason": "clinical_expansion_pending_physician_review"
     }
   ]
 }

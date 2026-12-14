@@ -51,6 +51,9 @@ import {
   PSYCHODYNAMIC_TITLES,
   resolveRouteFromPath
 } from '../src/utils/seoConfig';
+import { MEDCALC_META_ITEMS } from '../src/data/medCalcMeta';
+import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
+import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
 import { resolveConfiguredPrimaryDomain, SECONDARY_MAIN_DOMAIN } from '../src/utils/domainConfig';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -594,6 +597,78 @@ export function generateContentIndexabilityReport() {
       editorialReviewStatus: topic.clinicalReviewStatus,
       destinationKind: 'standalone',
       exclusionReason: isReviewed ? null : 'pending_clinical_review'
+    });
+  }
+
+  for (const calc of MEDCALC_META_ITEMS) {
+    const isReviewed = calc.publicationGate.isIndexable;
+    pushItem({
+      contentId: `medcalc-${calc.id}`,
+      entityType: 'MEDCALC_HUB_CALCULATOR',
+      language: 'tr',
+      routePath: `/klinik/hesaplayicilar/${calc.trSlug}`,
+      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      editorialReviewStatus: calc.publicationGate.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: isReviewed ? null : 'pending_physician_review'
+    });
+    pushItem({
+      contentId: `medcalc-${calc.id}`,
+      entityType: 'MEDCALC_HUB_CALCULATOR',
+      language: 'en',
+      routePath: `/en/clinical/medcalc/${calc.enSlug}`,
+      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      editorialReviewStatus: calc.publicationGate.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: isReviewed ? null : 'pending_physician_review'
+    });
+  }
+
+  for (const lab of LAB_ATLAS_META_ITEMS) {
+    const isReviewed = lab.publicationGate.isIndexable;
+    pushItem({
+      contentId: `lab-atlas-${lab.id}`,
+      entityType: 'LAB_ATLAS_PARAMETER',
+      language: 'tr',
+      routePath: `/klinik/laboratuvar/${lab.trSlug}`,
+      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      editorialReviewStatus: lab.publicationGate.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: isReviewed ? null : 'pending_physician_review'
+    });
+    pushItem({
+      contentId: `lab-atlas-${lab.id}`,
+      entityType: 'LAB_ATLAS_PARAMETER',
+      language: 'en',
+      routePath: `/en/clinical/laboratory/${lab.enSlug}`,
+      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      editorialReviewStatus: lab.publicationGate.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: isReviewed ? null : 'pending_physician_review'
+    });
+  }
+
+  for (const topic of MEDPSYCH_META_ITEMS) {
+    const isReviewed = topic.publicationGate.isIndexable;
+    pushItem({
+      contentId: `medpsych-nexus-${topic.id}`,
+      entityType: 'MEDPSYCH_NEXUS_TOPIC',
+      language: 'tr',
+      routePath: `/klinik/sistemik-tip/${topic.trSlug}`,
+      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      editorialReviewStatus: topic.publicationGate.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: isReviewed ? null : 'pending_physician_review'
+    });
+    pushItem({
+      contentId: `medpsych-nexus-${topic.id}`,
+      entityType: 'MEDPSYCH_NEXUS_TOPIC',
+      language: 'en',
+      routePath: `/en/clinical/systemic-medicine/${topic.enSlug}`,
+      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      editorialReviewStatus: topic.publicationGate.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: isReviewed ? null : 'pending_physician_review'
     });
   }
 
@@ -1162,6 +1237,12 @@ export function generateContentIndexabilityReport() {
         countPerLanguage: disabledScalesCount,
         totalBilingualRoutes: disabledScalesCount * 2,
         status: 'scoringEnabled=false preserved; HTTP 200 reference shells with noindex, follow'
+      },
+      clinicalExpansionPendingReview: {
+        medCalcCountPerLanguage: MEDCALC_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
+        labAtlasCountPerLanguage: LAB_ATLAS_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
+        medPsychCountPerLanguage: MEDPSYCH_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
+        status: 'HTTP 200 standalone URLs prerendered with noindex, follow; awaiting physician review sign-off'
       },
       totalStandaloneNoIndexRoutesBilingual: seoRoutesPayload.counts.noIndexTotal
     },

@@ -1,6 +1,6 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-14T11:20:21.395Z
+- **Generated:** 2026-12-14T14:07:38.548Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **16 PASS** · **0 WARN** · **0 FAIL** (16 total checks)
 
@@ -10,7 +10,7 @@
 | Total Indexable URLs (`sitemap.xml`) | 1116 |
 | Turkish Indexable URLs (`sitemap-tr.xml`) | 558 |
 | English Indexable URLs (`sitemap-en.xml`) | 558 |
-| Excluded `noindex, follow` Routes (Draft Guides + Reference-Only Scales) | 792 |
+| Excluded `noindex, follow` Routes (Draft Guides + Reference-Only Scales) | 1018 |
 | Clinical Disorders (DSM-5-TR / ICD-11) | 120 |
 | Psychotropic Medication Monographs | 159 |
 | Psychiatry A–Z Entries (incl. 4 Pillar Pages) | 176 |
@@ -26,7 +26,7 @@
 | CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 1116 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
 | CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 1116 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
 | CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=1116 URLs (tr=558, en=558), manifest=true, dated=333/1116 (omitted=783, todayUpdates=0, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
-| CHK-07 | Zero Draft Patient Guides or Disabled Scales in Sitemaps | **PASS** | Verified all 792 draft/disabled-scale routes are excluded from sitemaps. |
+| CHK-07 | Zero Draft Patient Guides or Disabled Scales in Sitemaps | **PASS** | Verified all 1018 draft/disabled-scale routes are excluded from sitemaps. |
 | CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 1116 routes resolve to valid paths. |
 | CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 1116 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |
 | CHK-10 | Noindex Directives on Draft Guides, Disabled Scales & 404.html | **PASS** | noIndexRouteErrors=0, dist/404.html exists & noindex=true |

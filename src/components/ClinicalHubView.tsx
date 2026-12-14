@@ -12,6 +12,8 @@ import {
   ClipboardCheck,
   Activity,
   Flame,
+  FlaskConical,
+  Stethoscope,
   Compass
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
@@ -317,6 +319,54 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               <div className="text-sm font-medium text-[#0F1C2E]">DSM-5-TR / ICD-11</div>
               <div className="text-xs text-[#566A77] mt-0.5">
                 {isEn ? 'Diagnostic criteria, codes & clinical notes' : 'Tanı ölçütleri, kodlar ve klinik notlar'}
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigatePortal('medcalc_hub')}
+            className="p-4 sm:p-5 text-left hover:bg-[#F7F8F6] transition-colors flex items-start gap-3 cursor-pointer"
+          >
+            <Calculator className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#0F1C2E]">MedCalc Hub</div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn
+                  ? '20 renal, hepatic, endocrine & electrolyte calculators'
+                  : '20 renal, hepatik, endokrin & elektrolit hesaplayıcısı'}
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigatePortal('lab_atlas')}
+            className="p-4 sm:p-5 text-left hover:bg-[#F7F8F6] transition-colors flex items-start gap-3 cursor-pointer"
+          >
+            <FlaskConical className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#0F1C2E]">LabAtlas</div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn
+                  ? '50 lab parameters, critical values & TDM rules'
+                  : '50 laboratuvar parametresi, kritik değerler & TDM'}
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigatePortal('medpsych_nexus')}
+            className="p-4 sm:p-5 text-left hover:bg-[#F7F8F6] transition-colors flex items-start gap-3 cursor-pointer"
+          >
+            <Stethoscope className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#0F1C2E]">MedPsych Nexus</div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn
+                  ? '40 systemic medicine & psychiatry topics'
+                  : '40 sistemik tıp & psikiyatri ayırıcı tanı başlığı'}
               </div>
             </div>
           </button>
