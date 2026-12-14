@@ -271,6 +271,27 @@ export interface ClinicalScale {
   references: string[];
 }
 
+export type SourceVerificationStatus =
+  | 'bibliographic_verified'
+  | 'pending_full_text_review'
+  | 'pending_verification';
+
+export type SourcePublicationStatus =
+  | 'active'
+  | 'historical_archive'
+  | 'superseded';
+
+export type AcademicSourceType =
+  | 'guideline'
+  | 'textbook'
+  | 'psychopharmacology'
+  | 'psychology'
+  | 'psychotherapy'
+  | 'medical_science'
+  | 'regulatory_database'
+  | 'landmark_trial'
+  | 'meta_analysis';
+
 export interface AcademicReference {
   id: string;
   title: string;
@@ -281,6 +302,16 @@ export interface AcademicReference {
   summary: string;
   doiOrLink?: string;
   relevance: string;
+  sourceType?: AcademicSourceType;
+  specialty?: string;
+  organization?: string;
+  editionOrVersion?: string;
+  doi?: string;
+  pmid?: string;
+  isbn?: string;
+  publisherUrl?: string;
+  verificationStatus?: SourceVerificationStatus;
+  publicationStatus?: SourcePublicationStatus;
 }
 
 export interface AntipsychoticEquivalence {

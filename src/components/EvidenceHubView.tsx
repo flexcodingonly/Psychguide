@@ -29,7 +29,9 @@ import {
 import { GuidelinesView } from './GuidelinesView';
 import { OfficialGuidelinesMatrix } from './OfficialGuidelinesMatrix';
 import { ResearchHubView } from './ResearchHubView';
-import { AcademicReferencesView } from './AcademicReferencesView';
+import { AcademicReferencesView, AcademicReferencesViewMode } from './AcademicReferencesView';
+import { SCIENTIFIC_EVIDENCE_DESCRIPTORS } from '../data/evidenceClassification';
+import { RESEARCH_METHODOLOGY_DATA } from '../data/researchMethodologyData';
 import { normalizeSearchText } from '../utils/searchNormalization';
 
 export type EvidenceHubModuleId =
@@ -74,6 +76,8 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
   const [authorityFilter, setAuthorityFilter] = useState<'ALL' | 'FDA' | 'EMA' | 'MHRA' | 'TİTCK'>('ALL');
   const [regulatorySearch, setRegulatorySearch] = useState('');
   const [summarySearch, setSummarySearch] = useState('');
+  const [referenceSubMode, setReferenceSubMode] = useState<AcademicReferencesViewMode>('textbooks');
+  const [showTaxonomyDrawer, setShowTaxonomyDrawer] = useState(false);
 
   useEffect(() => {
     if (initialModule) {
@@ -355,6 +359,57 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
               );
             })}
           </div>
+
+          {/* Direct Academix Hub Quick Access Bar */}
+          <div className="pt-2 border-t border-[#303640] flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+            <span className="font-mono uppercase tracking-[0.1em] text-[#8995A5]">
+              {isEn ? 'Academix Hub Reference Tools:' : 'Academix Hub Referans Araçları:'}
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {([
+                {
+                  mode: 'evidence_classification' as const,
+                  tr: `Kanıt Sınıflandırması (${SCIENTIFIC_EVIDENCE_DESCRIPTORS.length})`,
+                  en: `Evidence Classification (${SCIENTIFIC_EVIDENCE_DESCRIPTORS.length})`
+                },
+                {
+                  mode: 'methodology' as const,
+                  tr: `Araştırma Metodolojisi (${RESEARCH_METHODOLOGY_DATA.length})`,
+                  en: `Research Methodology (${RESEARCH_METHODOLOGY_DATA.length})`
+                },
+                {
+                  mode: 'regulatory' as const,
+                  tr: 'Düzenleyici Kaynaklar',
+                  en: 'Regulatory References'
+                },
+                {
+                  mode: 'source_versions' as const,
+                  tr: 'Sürüm & Doğrulama Denetimi',
+                  en: 'Source Versions & Audit'
+                }
+              ]).map((quick) => {
+                const isQuickActive =
+                  activeModule === 'reference_library' && referenceSubMode === quick.mode;
+                return (
+                  <button
+                    key={quick.mode}
+                    type="button"
+                    onClick={() => {
+                      setReferenceSubMode(quick.mode);
+                      selectModule('reference_library');
+                    }}
+                    className={`min-h-[32px] px-2.5 py-1 rounded-lg border font-mono text-[11px] transition-colors cursor-pointer ${
+                      isQuickActive
+                        ? 'bg-[#AABDD1] text-[#0C0E12] border-[#AABDD1] font-semibold'
+                        : 'bg-[#171C23] text-[#B5BEC9] border-[#303640] hover:bg-[#1B222C] hover:text-[#F5F7FA]'
+                    }`}
+                  >
+                    {isEn ? quick.en : quick.tr}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </section>
 
         {/* Active Module Workspace */}
@@ -569,24 +624,79 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
           {/* 05 — Evidence Summaries (Question-Based Cards with Clean Hairline Separation) */}
           {activeModule === 'evidence_summaries' && (
             <div className="space-y-4">
-              <div className="rounded-2xl bg-[#111318] border border-[#303640] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p className="text-xs text-[#B5BEC9]">
-                  {isEn
-                    ? 'Structured clinical question appraisals synthesized from verified landmark trials and official guidelines. Findings are strictly separated from limitations and interpretation (no synthetic confidence scores).'
-                    : 'Doğrulanmış klinik araştırmalar ve resmi kılavuzlardan derlenen yapılandırılmış kanıt özetleri. Bulgular, metodolojik sınırlılıklar ve klinik yorum birbirinden ayrılmıştır (yapay yüzde güven skoru içermez).'}
-                </p>
-                <div className="relative w-full sm:w-72 shrink-0">
-                  <Search className="w-4 h-4 text-[#8995A5] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="search"
-                    value={summarySearch}
-                    onChange={(e) => setSummarySearch(e.target.value)}
-                    placeholder={
-                      isEn ? 'Search clinical question...' : 'Klinik soru veya ilaç ara...'
-                    }
-                    className="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-[#0C0E12] border border-[#303640] focus:border-[#AABDD1] text-xs text-[#F5F7FA] placeholder:text-[#8995A5] outline-none"
-                  />
+              <div className="rounded-2xl bg-[#111318] border border-[#303640] p-4 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-xs text-[#B5BEC9]">
+                    {isEn
+                      ? 'Structured clinical question appraisals synthesized from verified landmark trials and official guidelines. Findings are strictly separated from limitations and interpretation (no synthetic confidence scores).'
+                      : 'Doğrulanmış klinik araştırmalar ve resmi kılavuzlardan derlenen yapılandırılmış kanıt özetleri. Bulgular, metodolojik sınırlılıklar ve klinik yorum birbirinden ayrılmıştır (yapay yüzde güven skoru içermez).'}
+                  </p>
+                  <div className="relative w-full sm:w-72 shrink-0">
+                    <Search className="w-4 h-4 text-[#8995A5] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="search"
+                      value={summarySearch}
+                      onChange={(e) => setSummarySearch(e.target.value)}
+                      placeholder={
+                        isEn ? 'Search clinical question...' : 'Klinik soru veya ilaç ara...'
+                      }
+                      className="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-[#0C0E12] border border-[#303640] focus:border-[#AABDD1] text-xs text-[#F5F7FA] placeholder:text-[#8995A5] outline-none"
+                    />
+                  </div>
                 </div>
+
+                <div className="pt-2 border-t border-[#303640] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setShowTaxonomyDrawer((v) => !v)}
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#AABDD1] hover:text-[#F5F7FA] cursor-pointer"
+                  >
+                    <Scale className="w-3.5 h-3.5" />
+                    <span>
+                      {showTaxonomyDrawer
+                        ? isEn
+                          ? 'Hide Evidence Descriptors & GRADE Safeguards'
+                          : 'Kanıt Tanımlayıcıları & GRADE Kurallarını Gizle'
+                        : isEn
+                          ? 'Show Evidence Descriptors (9) & GRADE Rules'
+                          : 'Kanıt Tanımlayıcıları (9) & GRADE İlkelerini Göster'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setReferenceSubMode('evidence_classification');
+                      selectModule('reference_library');
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    <span>
+                      {isEn
+                        ? 'Open Full Evidence Classification & Methodology'
+                        : 'Tam Kanıt Sınıflandırması & Metodolojiyi Aç'}
+                    </span>
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                </div>
+
+                {showTaxonomyDrawer && (
+                  <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    {SCIENTIFIC_EVIDENCE_DESCRIPTORS.map((desc) => (
+                      <div
+                        key={desc.id}
+                        className="p-3 rounded-xl bg-[#171C23] border border-[#303640] space-y-1"
+                      >
+                        <div className="text-xs font-semibold text-[#F5F7FA]">
+                          {isEn ? desc.label.en : desc.label.tr}
+                        </div>
+                        <p className="text-[11px] text-[#B5BEC9] leading-relaxed">
+                          {isEn ? desc.clinicalBoundary.en : desc.clinicalBoundary.tr}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -709,7 +819,7 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
           {/* 06 — Reference Library */}
           {activeModule === 'reference_library' && (
             <div className="rounded-2xl bg-[#111318] border border-[#303640] p-3 sm:p-5 academix-dark-scope">
-              <AcademicReferencesView initialViewMode="textbooks" />
+              <AcademicReferencesView initialViewMode={referenceSubMode} />
             </div>
           )}
         </section>

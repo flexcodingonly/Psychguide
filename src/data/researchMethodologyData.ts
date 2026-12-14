@@ -17,6 +17,11 @@ export interface ResearchMethodologyConcept {
   pitfallTr: string;
   pitfallEn: string;
   references: string[];
+  links?: {
+    label: string;
+    url: string;
+    kind?: 'doi' | 'pmid' | 'publisher';
+  }[];
 }
 
 export const METHODOLOGY_DOMAIN_LABELS: Record<
@@ -472,5 +477,167 @@ export const RESEARCH_METHODOLOGY_DATA: ResearchMethodologyConcept[] = [
     pitfallTr: 'Nitel araştırmadan istatistiksel yüzdelik genelleme çıkarılmaz; amacı bağlamsal derinliktir.',
     pitfallEn: 'Qualitative themes illuminate mechanisms and meaning rather than epidemiological prevalence.',
     references: ['COREQ Qualitative Reporting Standards', 'NICE Service User Experience']
+  },
+  {
+    id: 'appraisal-taxonomy-distinction',
+    domain: 'evidence_synthesis',
+    titleTr: 'Raporlama Kalitesi vs Yanlılık Riski vs Metodolojik Kalite vs Kanıt Kesinliği vs Öneri Gücü',
+    titleEn: 'Reporting Quality vs Risk of Bias vs Methodological Quality vs Evidence Certainty vs Recommendation Strength',
+    definitionTr: 'Bu beş kavram sıklıkla karıştırılır: (1) Raporlama kalitesi (PRISMA, CONSORT, STROBE, TRIPOD+AI) yazarların ne yaptığını eksiksiz yazıp yazmadığını ölçer; (2) Yanlılık riski (RoB 2, ROBINS-I, QUADAS-2, PROBAST+AI) bulguların sistematik hata içerme olasılığını değerlendirir; (3) Metodolojik kalite (AMSTAR 2, AGREE II, COSMIN) derleme, kılavuz veya ölçek geliştirme titizliğini inceler; (4) Kanıt kesinliği (GRADE) tüm çalışma gövdesine duyulan güveni puanlar; (5) Öneri gücü ise yarar-zarar, maliyet ve hasta değerlerini birlikte tartar.',
+    definitionEn: 'Five distinct appraisal constructs: (1) Reporting quality (PRISMA, CONSORT, STROBE, TRIPOD+AI) checks disclosure completeness; (2) Risk of bias (RoB 2, ROBINS-I, QUADAS-2, PROBAST+AI) evaluates internal validity distortion; (3) Methodological quality (AMSTAR 2, AGREE II, COSMIN) assesses review/guideline/instrument rigor; (4) Evidence certainty (GRADE) rates confidence across outcomes; (5) Recommendation strength weighs benefits, harms, equity, and patient preferences.',
+    exampleTr: 'Bir RKÇ CONSORT kontrol listesine %100 uygun raporlanmış olsa bile yüksek hasta kaybı veya körleme bozulması nedeniyle RoB 2’de "yüksek yanlılık riski" alabilir; benzer şekilde Yüksek GRADE kesinliğine sahip bir etki dar yarar-zarar farkı nedeniyle yalnızca "koşullu öneri" alabilir.',
+    exampleEn: 'An RCT with 100% CONSORT reporting compliance can still rate High Risk of Bias on RoB 2 due to differential attrition; likewise, High GRADE certainty can still yield a Conditional recommendation when harms closely balance benefits.',
+    pitfallTr: 'Raporlama kontrol listesini (örn. PRISMA veya STROBE puanı) yanlılık riski ya da kanıt kalitesi skoru gibi kullanmak temel metodolojik hatadır.',
+    pitfallEn: 'Never misuse a reporting checklist (PRISMA, CONSORT, STROBE) as a risk-of-bias score or quality scale.',
+    references: ['EQUATOR Network Reporting Standards', 'GRADE Working Group', 'Cochrane Handbook'],
+    links: [
+      { label: 'EQUATOR Network', url: 'https://www.equator-network.org/', kind: 'publisher' },
+      { label: 'GRADE Working Group', url: 'https://www.gradeworkinggroup.org/', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'agree-ii-guidelines',
+    domain: 'evidence_synthesis',
+    titleTr: 'AGREE II (Klinik Uygulama Kılavuzları Değerlendirme Aracı)',
+    titleEn: 'AGREE II (Appraisal of Guidelines for Research & Evaluation II)',
+    definitionTr: 'Klinik uygulama kılavuzlarının geliştirme sürecindeki metodolojik titizlik ve şeffaflığı 6 alan (kapsam ve amaç, paydaş katılımı, geliştirme titizliği, sunum netliği, uygulanabilirlik, editoryal bağımsızlık) ve 23 madde üzerinden değerlendiren uluslararası standart araçtır.',
+    definitionEn: 'International tool assessing clinical practice guideline methodological rigor and transparency across 6 domains (Scope & Purpose, Stakeholder Involvement, Rigour of Development, Clarity, Applicability, Editorial Independence) and 23 items.',
+    exampleTr: 'İki farklı depresyon veya TSSB kılavuzunu kıyaslarken sistematik arama stratejisi, çıkar çatışması beyanı ve güncelleme prosedürünün şeffaflığını AGREE II alan puanlarıyla incelemek.',
+    exampleEn: 'Comparing two mood-disorder guidelines on systematic search rigor, conflict-of-interest governance, and external review transparency using AGREE II.',
+    pitfallTr: 'AGREE II yalnızca kılavuz geliştirme sürecinin kalitesini ve şeffaflığını ölçer; tekil klinik önerilerin bilimsel doğruluğunu doğrudan puanlamaz.',
+    pitfallEn: 'AGREE II appraises guideline development quality and reporting—not the clinical validity of individual clinical recommendations themselves.',
+    references: ['Brouwers MC et al. CMAJ (AGREE II, 2010)'],
+    links: [
+      { label: 'AGREE Trust', url: 'https://www.agreetrust.org/', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'amstar-2-reviews',
+    domain: 'evidence_synthesis',
+    titleTr: 'AMSTAR 2 (Sistematik Derleme Metodolojik Kalite Değerlendirmesi)',
+    titleEn: 'AMSTAR 2 (Critical Appraisal Tool for Systematic Reviews)',
+    definitionTr: 'Hem randomize hem randomize olmayan müdahale çalışmalarını içeren sistematik derlemelerin metodolojik kalitesini 16 madde (protokol ön kaydı, kapsamlı tarama, dışlanan çalışma gerekçesi, RoB değerlendirmesi, yayın yanlılığı dahil 7 kritik alan) üzerinden "Yüksek, Orta, Düşük, Kritik Düşük" olarak sınıflandırır.',
+    definitionEn: '16-item appraisal instrument for systematic reviews of randomized and non-randomized studies, classifying overall confidence in review findings (High, Moderate, Low, Critically Low) based on 7 critical domains.',
+    exampleTr: 'Bir SSRI veya BDT meta-analizinde protokol kaydı (PROSPERO) yapılmamışsa ve yayın yanlılığı incelenmemişse AMSTAR 2 güven derecesi düşürülür.',
+    exampleEn: 'An antidepressant meta-analysis lacking PROSPERO registration, Risk of Bias integration, and publication-bias assessment is downgraded on AMSTAR 2.',
+    pitfallTr: 'AMSTAR 2 sistematik derlemenin yürütülme kalitesini ölçer; derlemeye giren tekil çalışmaların iç geçerliği için RoB 2 / ROBINS-I sonuçlarına ayrıca bakılmalıdır.',
+    pitfallEn: 'AMSTAR 2 evaluates review methodology rather than replacing individual-study Risk of Bias tools.',
+    references: ['Shea BJ et al. BMJ (AMSTAR 2, 2017)'],
+    links: [
+      { label: 'AMSTAR Official Tool', url: 'https://amstar.ca/', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'rob-2-rcts',
+    domain: 'bias_validity',
+    titleTr: 'Cochrane RoB 2 (Randomize Çalışmalar İçin Yanlılık Riski Aracı)',
+    titleEn: 'Cochrane RoB 2 (Risk of Bias 2 for Randomized Trials)',
+    definitionTr: 'Randomize kontrollü çalışmaların iç geçerliğini sonuç bazında 5 alan (randomizasyon süreci, hedeflenen müdahalelerden sapma, kayıp veri, sonuç ölçümü, raporlanan sonucun seçimi) üzerinden "Düşük risk", "Bazı endişeler" veya "Yüksek yanlılık riski" olarak değerlendiren güncel Cochrane standardıdır.',
+    definitionEn: 'Outcome-level Cochrane framework assessing internal validity of RCTs across 5 domains (randomization process, deviations from intended interventions, missing outcome data, outcome measurement, selective reporting) as Low, Some Concerns, or High risk of bias.',
+    exampleTr: 'Körlemenin kolay bozulduğu psikiyatri denemelerinde (örn. belirgin sedasyon/disosiyasyon) değerlendirici körlemesi ve kayıp veri yönetimi RoB 2 puanını doğrudan belirler.',
+    exampleEn: 'In psychiatric trials where side effects risk unblinding, RoB 2 isolates outcome-measurement distortion and differential attrition per endpoint.',
+    pitfallTr: 'RoB 2 çalışmanın tamamına değil, spesifik bir sonlanım noktasına (ör. 8. hafta remisyon vs yan etki bırakma) uygulanır.',
+    pitfallEn: 'RoB 2 assesses specific trial outcomes rather than assigning a single blanket score to an entire paper.',
+    references: ['Sterne JAC et al. BMJ (RoB 2, 2019)'],
+    links: [
+      { label: 'Cochrane Risk of Bias Tools', url: 'https://www.riskofbias.info/', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'robins-i-nonrandomized',
+    domain: 'bias_validity',
+    titleTr: 'ROBINS-I (Randomize Olmayan Müdahale Çalışmalarında Yanlılık Riski)',
+    titleEn: 'ROBINS-I (Risk Of Bias In Non-randomized Studies - of Interventions)',
+    definitionTr: 'Kohort ve kayıt temelli gözlemsel ilaç/müdahale çalışmalarını varsayımsal ideal bir hedef denemeyle (target trial) kıyaslayarak karıştırıcılar (confounding), katılımcı seçimi, müdahale sınıflaması ve ölümsüz zaman yanlılığı (immortal time bias) gibi 7 alanda inceler.',
+    definitionEn: 'Evaluates observational intervention studies against a hypothetical target RCT across 7 domains including baseline/time-varying confounding, participant selection, intervention classification, and immortal-time bias.',
+    exampleTr: 'Ulusal sağlık kayıtlarında antipsikotik veya lityum başlanmasının hastane yatışına etkisini incelerken endikasyonla karıştırma ve takip başlangıcı uyumunu ROBINS-I ile sınamak.',
+    exampleEn: 'Appraising registry cohorts evaluating lithium hospitalization outcomes for confounding by indication and immortal-time bias.',
+    pitfallTr: 'Çok büyük veri tabanı örneklem büyüklüğü (örn. n=500.000) ROBINS-I kapsamındaki ciddi karıştırıcı yanlılığını telafi etmez.',
+    pitfallEn: 'Massive registry sample sizes narrow confidence intervals but never cure systematic confounding identified by ROBINS-I.',
+    references: ['Sterne JA et al. BMJ (ROBINS-I, 2016)'],
+    links: [
+      { label: 'Risk of Bias Info (ROBINS-I)', url: 'https://www.riskofbias.info/', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'quadas-2-diagnostic',
+    domain: 'diagnostic_accuracy',
+    titleTr: 'QUADAS-2 (Tanısal Doğruluk Çalışmaları Kalite Değerlendirmesi)',
+    titleEn: 'QUADAS-2 (Quality Assessment of Diagnostic Accuracy Studies 2)',
+    definitionTr: 'Tarama ölçekleri, biyobelirteçler ve tanı testlerinin duyarlılık/özgüllük çalışmalarını 4 alanda (hasta seçimi, indeks test, referans standart, akış ve zamanlama) hem yanlılık riski hem de klinik uygulanabilirlik yönünden değerlendiren araçtır.',
+    definitionEn: 'Evaluates diagnostic test accuracy studies across 4 domains (patient selection, index test, reference standard, flow and timing) for both risk of bias and clinical applicability concerns.',
+    exampleTr: 'Bir bipolar tarama ölçeğinin (MDQ) yapılandırılmış klinik görüşmeye (SCID) karşı körlenmeden veya seçilmiş hasta-sağlıklı kontrol tasarımıyla sınanmasında spektrum yanlılığını saptamak.',
+    exampleEn: 'Detecting spectrum bias or unblinded index-test thresholds when a screening questionnaire is validated against structured SCID interviews.',
+    pitfallTr: 'Vaka–kontrol ("kesin ağır hasta vs sağlıklı gönüllü") tasarımları tanı doğruluğunu gerçek poliklinik popülasyonuna göre yapay yükseltir.',
+    pitfallEn: 'Two-gate case-control validation inflates sensitivity and specificity compared with real-world clinical cohorts.',
+    references: ['Whiting PF et al. Ann Intern Med (QUADAS-2, 2011)'],
+    links: [
+      { label: 'Bristol QUADAS-2 Portal', url: 'https://www.bristol.ac.uk/population-health-sciences/projects/quadas/quadas-2/', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'oxford-cebm-levels',
+    domain: 'evidence_synthesis',
+    titleTr: 'Oxford CEBM Kanıt Düzeyleri & Yanlılık Kataloğu',
+    titleEn: 'Oxford CEBM Levels of Evidence & Catalogue of Bias',
+    definitionTr: 'Oxford Kanıta Dayalı Tıp Merkezi (CEBM) 2011 sistemi, klinik sorunun türüne göre (tedavi yararı, yaygınlık, tanı doğruluğu, prognoz, nadir zarar) kanıt hiyerarşisini Düzey 1–5 arasında basamaklandırır; ancak basamaklar tek başına kesinlik ve öneri gücü yerine geçmez.',
+    definitionEn: 'Oxford Centre for Evidence-Based Medicine 2011 framework organizing evidence hierarchies (Levels 1–5) by question type (therapy, prevalence, diagnosis, prognosis, harm), highlighting that study design hierarchy is an initial guide rather than a substitute for full risk-of-bias appraisal.',
+    exampleTr: 'Tedavi yararı için RKÇ sistematik derlemesi (Düzey 1), ancak yaygınlık/prevalans sorusu için yerel rastgele örneklem taraması (Düzey 1) ilk sıradadır.',
+    exampleEn: 'Random-sample community surveys rank Level 1 for prevalence questions, whereas RCT syntheses rank Level 1 for intervention benefit.',
+    pitfallTr: 'Eski "piramit" şemalarını mekanik biçimde uygulamak zayıf bir RKÇ’yi güçlü bir doğal deneyden veya zarar farmakovijilansından üstün sayma hatasına yol açabilir.',
+    pitfallEn: 'Mechanical pyramid reading mistakenly ranks a flawed RCT above rigorous pharmacovigilance or natural-experiment harm evidence.',
+    references: ['Oxford CEBM 2011 Levels of Evidence', 'CEBM Catalogue of Bias'],
+    links: [
+      { label: 'Oxford CEBM Levels', url: 'https://www.cebm.ox.ac.uk/resources/levels-of-evidence/ocebm-levels-of-evidence', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'cochrane-handbook-synthesis',
+    domain: 'evidence_synthesis',
+    titleTr: 'Cochrane Handbook for Systematic Reviews of Interventions',
+    titleEn: 'Cochrane Handbook for Systematic Reviews of Interventions',
+    definitionTr: 'Sistematik derleme ve meta-analiz hazırlamada PICO sorusu kurma, gri literatür taraması, veri çıkarımı, heterojenite analizi, RoB 2/ROBINS-I entegrasyonu ve GRADE "Summary of Findings" tabloları için küresel metodoloji başvuru kitabıdır.',
+    definitionEn: 'Global methodological reference detailing PICO question framing, comprehensive searching, effect-size pooling, heterogeneity investigation, RoB 2/ROBINS-I integration, and GRADE Summary of Findings tables.',
+    exampleTr: 'Psikiyatri meta-analizlerinde sürekli ölçek farklarının (SMD) yorumlanması ve yan etki olaylarının mutlak risk farkıyla özetlenmesi.',
+    exampleEn: 'Standardizing continuous scale pooling (SMD) and absolute risk summaries in psychiatric Cochrane reviews.',
+    pitfallTr: 'Yayınlanmamış klinik çalışma kayıtlarını (ClinicalTrials.gov, düzenleyici dosyalar) dışlayan derlemeler seçici raporlama yanlılığına açıktır.',
+    pitfallEn: 'Omitting trial registries and regulatory dossiers leaves meta-analyses vulnerable to unpublished null trial distortion.',
+    references: ['Higgins JPT et al. Cochrane Handbook (Version 6.x)'],
+    links: [
+      { label: 'Cochrane Training Handbook', url: 'https://training.cochrane.org/handbook', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'equator-reporting-prisma-consort-strobe-cosmin',
+    domain: 'evidence_synthesis',
+    titleTr: 'Raporlama & Ölçüm Standartları: PRISMA 2020, CONSORT, STROBE & COSMIN',
+    titleEn: 'Reporting & Measurement Standards: PRISMA 2020, CONSORT, STROBE & COSMIN',
+    definitionTr: 'PRISMA 2020 sistematik derleme raporlamasını, CONSORT randomize klinik denemeleri, STROBE gözlemsel (kohort, vaka–kontrol, kesitsel) çalışmaları şeffaf biçimde raporlar; COSMIN ise hasta bildirimli psikometrik ölçeklerin (PROM) yapısal geçerlik, güvenirlik ve ölçüm kalitesini değerlendirir.',
+    definitionEn: 'PRISMA 2020 governs systematic review reporting, CONSORT covers RCT reporting, and STROBE covers observational study reporting; distinctly, COSMIN appraises measurement properties (structural validity, reliability, responsiveness) of clinical scales and PROMs.',
+    exampleTr: 'Bir depresyon ölçeğinin Türkçe uyarlaması değerlendirilirken STROBE değil COSMIN ölçütleri (doğrulayıcı faktör analizi, test-tekrar test güvenirliği, ölçüm değişmezliği) kullanılır.',
+    exampleEn: 'Appraising a cross-cultural rating scale validation requires COSMIN psychometric criteria rather than STROBE or CONSORT.',
+    pitfallTr: 'Yüksek PRISMA veya CONSORT uyum skoru raporlama şeffaflığını gösterir; çalışmanın klinik yanlılık içermediğini kanıtlamaz.',
+    pitfallEn: 'High PRISMA or CONSORT adherence demonstrates transparent reporting—not freedom from methodological bias.',
+    references: ['PRISMA 2020 Statement (BMJ)', 'CONSORT Statement', 'STROBE Statement', 'COSMIN Guidelines'],
+    links: [
+      { label: 'PRISMA Statement', url: 'https://www.prisma-statement.org/', kind: 'publisher' },
+      { label: 'COSMIN Initiative', url: 'https://www.cosmin.nl/', kind: 'publisher' }
+    ]
+  },
+  {
+    id: 'tripod-ai-probast-ai',
+    domain: 'diagnostic_accuracy',
+    titleTr: 'Klinik Tahmin & Yapay Zeka Modelleri: TRIPOD+AI & PROBAST+AI',
+    titleEn: 'Clinical Prediction & AI Models: TRIPOD+AI (Reporting) & PROBAST+AI (Risk of Bias)',
+    definitionTr: 'TRIPOD+AI regresyon veya makine öğrenmesi temelli tanısal/prognostik tahmin modellerinin nasıl raporlanacağını belirlerken; PROBAST (ve PROBAST+AI güncellemesi) bu modellerde veri sızıntısı, küçük olay-değişken oranı, kalibrasyon eksikliği ve alt grup yanlılık riskini değerlendirir.',
+    definitionEn: 'TRIPOD+AI sets reporting standards for regression and machine-learning clinical prediction models, while PROBAST (and PROBAST+AI updates) evaluates risk of bias and applicability—catching data leakage, inadequate events-per-variable, poor calibration, and domain shift.',
+    exampleTr: 'İntihar veya psikoz relaps riski öngören bir makine öğrenmesi çalışmasının yalnızca ROC-AUC bildirmesi yetersizdir; TRIPOD+AI şeffaflığı ve PROBAST düşük yanlılık riski ile harici doğrulama aranır.',
+    exampleEn: 'An ML suicide-prediction paper reporting only internal cross-validation AUC requires TRIPOD+AI transparency, calibration metrics, and PROBAST external-validation scrutiny.',
+    pitfallTr: 'Dahili çapraz doğrulama (internal cross-validation) gerçek klinik ortamlardaki dış geçerliğin (external validation) yerini tutmaz.',
+    pitfallEn: 'Internal cross-validation cannot substitute for external temporal/geographic cohort validation and decision-curve clinical utility.',
+    references: ['Collins GS et al. BMJ (TRIPOD+AI, 2024)', 'PROBAST / PROBAST+AI Framework'],
+    links: [
+      { label: 'TRIPOD Statement Portal', url: 'https://www.tripod-statement.org/', kind: 'publisher' }
+    ]
   }
 ];

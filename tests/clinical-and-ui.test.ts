@@ -53,6 +53,25 @@ import { AboutStudioView } from '../src/components/AboutStudioView';
 import { DISORDERS_PATIENT_DATA } from '../src/components/PatientGuideView';
 import { ENGLISH_DISORDER_GUIDES } from '../src/i18n/enContentMap';
 import { LanguageProvider } from '../src/i18n/LanguageContext';
+import { OFFICIAL_GUIDELINES_REGISTRY } from '../src/data/officialGuidelinesRegistry';
+import { ACADEMIC_REFERENCES_DATA } from '../src/data/referencesData';
+import {
+  OFFICIAL_GUIDELINES_REGISTRY_EN,
+  ACADEMIC_REFERENCES_DATA_EN,
+  OFFICIAL_GUIDELINE_CATEGORY_EN,
+  REFERENCE_CATEGORY_EN
+} from '../src/i18n/enOfficialRegistryAndRefs';
+import {
+  SCIENTIFIC_EVIDENCE_DESCRIPTORS,
+  GRADE_CERTAINTY_LEVELS,
+  RECOMMENDATION_STRENGTH_LABELS,
+  EVIDENCE_METHODOLOGY_SAFEGUARDS
+} from '../src/data/evidenceClassification';
+import { AcademicCitationLinks, SourceStatusBadges, formatDoiHref, formatPmidHref } from '../src/components/AcademicCitationBadge';
+import { AcademicReferencesView } from '../src/components/AcademicReferencesView';
+import { OfficialGuidelinesMatrix } from '../src/components/OfficialGuidelinesMatrix';
+import { ResearchMethodologyPanel } from '../src/components/ResearchMethodologyPanel';
+import { EvidenceHubView } from '../src/components/EvidenceHubView';
 
 const ROOT = process.cwd();
 
@@ -348,7 +367,7 @@ test('Psychodynamics, psychology, neuroscience, research methodology, and differ
   assert.ok(PSYCHODYNAMIC_SCHOOLS_DATA.length >= 14, `Expected >=14 psychodynamic schools, got ${PSYCHODYNAMIC_SCHOOLS_DATA.length}`);
   assert.equal(PSYCHOLOGY_EXPANDED_CONCEPTS.length, 48);
   assert.equal(NEUROSCIENCE_CONCEPTS_DATA.length, 38);
-  assert.equal(RESEARCH_METHODOLOGY_DATA.length, 34);
+  assert.equal(RESEARCH_METHODOLOGY_DATA.length, 44);
   assert.ok(CLINICAL_COMPARISONS_DATA.length >= 36, `Expected >=36 comparisons, got ${CLINICAL_COMPARISONS_DATA.length}`);
 
   const checkUniqueIds = (items: { id: string }[], label: string) => {
@@ -576,6 +595,113 @@ test('Confirmed scientific corrections, 15 pending_review bilingual patient guid
   assert.ok(Array.isArray(mddEnCond?.possibleTreatment) && mddEnCond.possibleTreatment.length > 0);
   assert.ok(Array.isArray(mddEnCond?.differentialDiagnosis) && mddEnCond.differentialDiagnosis.length > 0);
 });
+
+test('Academix Hub Reference & Evidence Update preserves parity, zero EN leakage, honest verification, and SSR rendering', () => {
+  // 1. Counts & 1:1 TR/EN parity
+  assert.ok(OFFICIAL_GUIDELINES_REGISTRY.length >= 55, `Expected >=55 guidelines, got ${OFFICIAL_GUIDELINES_REGISTRY.length}`);
+  assert.equal(OFFICIAL_GUIDELINES_REGISTRY.length, OFFICIAL_GUIDELINES_REGISTRY_EN.length);
+  assert.ok(ACADEMIC_REFERENCES_DATA.length >= 60, `Expected >=60 references, got ${ACADEMIC_REFERENCES_DATA.length}`);
+  assert.equal(ACADEMIC_REFERENCES_DATA.length, ACADEMIC_REFERENCES_DATA_EN.length);
+  assert.equal(RESEARCH_METHODOLOGY_DATA.length, 44);
+
+  // Deduplication and ID parity
+  const glIdsTr = OFFICIAL_GUIDELINES_REGISTRY.map((g) => g.id);
+  const glIdsEn = OFFICIAL_GUIDELINES_REGISTRY_EN.map((g) => g.id);
+  assert.equal(new Set(glIdsTr).size, glIdsTr.length, 'Duplicate ID in OFFICIAL_GUIDELINES_REGISTRY');
+  assert.deepEqual(glIdsTr, glIdsEn);
+
+  const refIdsTr = ACADEMIC_REFERENCES_DATA.map((r) => r.id);
+  const refIdsEn = ACADEMIC_REFERENCES_DATA_EN.map((r) => r.id);
+  assert.equal(new Set(refIdsTr).size, refIdsTr.length, 'Duplicate ID in ACADEMIC_REFERENCES_DATA');
+  assert.deepEqual(refIdsTr, refIdsEn);
+
+  // Zero Turkish diacritics in EN rendered strings (ignoring internal category keys which map via OFFICIAL_GUIDELINE_CATEGORY_EN / REFERENCE_CATEGORY_EN)
+  const trChars = /[çğıöşüÇĞİÖŞÜ]/;
+  for (const og of OFFICIAL_GUIDELINES_REGISTRY_EN) {
+    assert.ok(OFFICIAL_GUIDELINE_CATEGORY_EN[og.category], `Missing EN category map for ${og.category}`);
+    const textBlob = `${og.guidelineName} ${og.subCategory || ''} ${og.location} ${og.year} ${og.firstLineTherapy} ${og.scopeAndRecommendations} ${og.keyNotes} ${og.specialty || ''} ${og.editionOrVersion || ''}`;
+    assert.equal(trChars.test(textBlob), false, `Turkish diacritics found in EN guideline ${og.id}: ${textBlob}`);
+  }
+  for (const ref of ACADEMIC_REFERENCES_DATA_EN) {
+    assert.ok(REFERENCE_CATEGORY_EN[ref.category], `Missing EN reference category map for ${ref.category}`);
+    const textBlob = `${ref.title} ${ref.summary} ${ref.relevance} ${ref.specialty || ''} ${ref.editionOrVersion || ''}`;
+    assert.equal(trChars.test(textBlob), false, `Turkish diacritics found in EN reference ${ref.id}`);
+  }
+
+  // 2. Scientific Evidence Classification & GRADE separation
+  assert.equal(SCIENTIFIC_EVIDENCE_DESCRIPTORS.length, 9);
+  assert.equal(GRADE_CERTAINTY_LEVELS.length, 5);
+  assert.equal(RECOMMENDATION_STRENGTH_LABELS.length, 5);
+  assert.equal(EVIDENCE_METHODOLOGY_SAFEGUARDS.length, 5);
+  assert.ok(
+    EVIDENCE_METHODOLOGY_SAFEGUARDS.some((s) => s.id === 'no-auto-grade'),
+    'Must retain explicit safeguard against automatic GRADE certainty assignment'
+  );
+
+  // 3. Honest verification status tracking (bibliographic_verified vs pending_full_text_review present)
+  const refPendingCount = ACADEMIC_REFERENCES_DATA.filter((r) => r.verificationStatus === 'pending_full_text_review').length;
+  const glPendingCount = OFFICIAL_GUIDELINES_REGISTRY.filter((g) => g.verificationStatus === 'pending_full_text_review').length;
+  assert.ok(refPendingCount > 0, 'Expected honest pending_full_text_review statuses in expanded textbooks/references');
+  assert.ok(glPendingCount > 0, 'Expected honest pending_full_text_review statuses in expanded guidelines');
+
+  // 4. Citation formatting helpers
+  assert.equal(formatDoiHref('10.1001/jama.2024.0001'), 'https://doi.org/10.1001/jama.2024.0001');
+  assert.equal(formatPmidHref('PMID: 38123456'), 'https://pubmed.ncbi.nlm.nih.gov/38123456/');
+
+  // 5. SSR rendering in TR & EN
+  for (const lang of ['tr', 'en'] as const) {
+    const wrap = (node: React.ReactElement) =>
+      ReactDOMServer.renderToStaticMarkup(
+        React.createElement(LanguageProvider, { lang, setLanguage: () => {} }, node)
+      );
+
+    const badgeHtml = wrap(
+      React.createElement(AcademicCitationLinks, {
+        doi: '10.1001/jama.2024.0001',
+        pmid: '38123456',
+        url: 'https://www.nice.org.uk/guidance/ng222'
+      })
+    );
+    assert.ok(badgeHtml.includes('https://doi.org/10.1001/jama.2024.0001'));
+    assert.ok(badgeHtml.includes('https://pubmed.ncbi.nlm.nih.gov/38123456/'));
+
+    const statusHtml = wrap(
+      React.createElement(SourceStatusBadges, {
+        verificationStatus: 'pending_full_text_review',
+        publicationStatus: 'historical_archive'
+      })
+    );
+    assert.ok(statusHtml.length > 50);
+
+    const glHtml = wrap(React.createElement(OfficialGuidelinesMatrix));
+    assert.ok(glHtml.includes('CANMAT'));
+
+    const methHtml = wrap(React.createElement(ResearchMethodologyPanel));
+    assert.ok(methHtml.includes('AGREE II') && methHtml.includes('TRIPOD+AI'));
+
+    const refHtmlTextbooks = wrap(React.createElement(AcademicReferencesView, { initialViewMode: 'textbooks' }));
+    assert.ok(refHtmlTextbooks.includes('Kaplan') && refHtmlTextbooks.includes('Maudsley'));
+
+    const refHtmlEvidence = wrap(React.createElement(AcademicReferencesView, { initialViewMode: 'evidence_classification' }));
+    assert.ok(refHtmlEvidence.includes('GRADE'));
+
+    const refHtmlVersions = wrap(React.createElement(AcademicReferencesView, { initialViewMode: 'source_versions' }));
+    assert.ok(refHtmlVersions.includes('128') || refHtmlVersions.length > 500);
+
+    const hubHtml = wrap(
+      React.createElement(EvidenceHubView, {
+        initialModule: 'evidence_summaries',
+        onNavigatePortal: () => {},
+        onOpenPrescribingMedication: () => {}
+      })
+    );
+    assert.ok(
+      hubHtml.includes('Evidence Hub') &&
+        hubHtml.includes(lang === 'en' ? 'Evidence Classification' : 'Kanıt Sınıflandırması')
+    );
+  }
+});
+
 
 
 

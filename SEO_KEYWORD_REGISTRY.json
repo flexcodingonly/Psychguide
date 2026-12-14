@@ -19,18 +19,18 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 30,
     "conversationalQueryGroups": 34,
-    "entityKeywordEntries": 2892,
+    "entityKeywordEntries": 3028,
     "internalSearchSynonymKeys": 80,
-    "totalCandidatesGenerated": 53020,
-    "uniqueMappedQueries": 38259,
-    "distinctSearchIntents": 36243,
-    "duplicatesRemoved": 10352,
+    "totalCandidatesGenerated": 53919,
+    "uniqueMappedQueries": 38687,
+    "distinctSearchIntents": 36664,
+    "duplicatesRemoved": 10571,
     "editorialPendingReviewCount": 113,
     "measuredDemandAvailable": false,
     "coverageByLanguage": {
-      "tr": 18800,
-      "enUsAndCanonical": 19459,
-      "enGbVariants": 868
+      "tr": 19010,
+      "enUsAndCanonical": 19677,
+      "enGbVariants": 876
     },
     "coverageByCategory": [
       {
@@ -71,9 +71,9 @@
       },
       {
         "category": "TREATMENT_GUIDELINE",
-        "entitiesTr": 71,
-        "entitiesEn": 78,
-        "uniqueQueries": 757
+        "entitiesTr": 85,
+        "entitiesEn": 92,
+        "uniqueQueries": 873
       },
       {
         "category": "PSYCHOTHERAPY_APPROACH",
@@ -119,17 +119,17 @@
       },
       {
         "category": "ACADEMIC_RESOURCE",
-        "entitiesTr": 90,
-        "entitiesEn": 93,
-        "uniqueQueries": 998
+        "entitiesTr": 144,
+        "entitiesEn": 147,
+        "uniqueQueries": 1316
       }
     ],
     "contentGapsCount": 396,
-    "supplementalSearchIndexEntriesTr": 1168,
-    "supplementalSearchIndexEntriesEn": 1168,
+    "supplementalSearchIndexEntriesTr": 1212,
+    "supplementalSearchIndexEntriesEn": 1212,
     "destinationAudit": {
       "published_indexable": 2104,
-      "shared_canonical": 788,
+      "shared_canonical": 924,
       "internal_search_alias": 80,
       "unreviewed_draft_noindex": 0,
       "missing_or_invalid_destination": 0
@@ -140,7 +140,7 @@
   "destinationAudit": {
     "counts": {
       "published_indexable": 2104,
-      "shared_canonical": 788,
+      "shared_canonical": 924,
       "internal_search_alias": 80,
       "unreviewed_draft_noindex": 0,
       "missing_or_invalid_destination": 0
@@ -75846,6 +75846,723 @@
       ]
     },
     {
+      "id": "official-gl-tr-scz-wfsbp-biological",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "WFSBP Şizofreni resmi kılavuzu (2012–2017 (Güncellenen Bölümler))",
+      "secondaryKeywords": [
+        "WFSBP Guidelines for Biological Treatment of Schizophrenia (Acute, Long-Term & Special Aspects)",
+        "WFSBP",
+        "Şizofreni",
+        "Şizofreninin Biyolojik Tedavisi (Akut & İdame)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "WFSBP",
+        "Şizofreni"
+      ]
+    },
+    {
+      "id": "official-gl-en-scz-wfsbp-biological",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "WFSBP Şizofreni official guideline (2012–2017 (Güncellenen Bölümler))",
+      "secondaryKeywords": [
+        "WFSBP Guidelines for Biological Treatment of Schizophrenia (Acute, Long-Term & Special Aspects)",
+        "WFSBP",
+        "Şizofreni",
+        "Biological Treatment of Schizophrenia (Acute & Maintenance)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "WFSBP",
+        "Şizofreni"
+      ]
+    },
+    {
+      "id": "official-gl-tr-dep-wfsbp-unipolar",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "WFSBP Depresyon resmi kılavuzu (2013–2015 (Seri Güncellemeleri))",
+      "secondaryKeywords": [
+        "WFSBP Guidelines for Biological Treatment of Unipolar Depressive Disorders (Acute & Maintenance)",
+        "WFSBP",
+        "Depresyon",
+        "Unipolar Depresif Bozuklukların Biyolojik Tedavisi"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "WFSBP",
+        "Depresyon"
+      ]
+    },
+    {
+      "id": "official-gl-en-dep-wfsbp-unipolar",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "WFSBP Depresyon official guideline (2013–2015 (Seri Güncellemeleri))",
+      "secondaryKeywords": [
+        "WFSBP Guidelines for Biological Treatment of Unipolar Depressive Disorders (Acute & Maintenance)",
+        "WFSBP",
+        "Depresyon",
+        "Biological Treatment of Unipolar Depressive Disorders"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "WFSBP",
+        "Depresyon"
+      ]
+    },
+    {
+      "id": "official-gl-tr-scz-epa-guidance",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "EPA Şizofreni resmi kılavuzu (2021)",
+      "secondaryKeywords": [
+        "EPA Guidance on Assessment and Treatment of Negative Symptoms and Cognitive Impairment in Schizophrenia",
+        "EPA",
+        "Şizofreni",
+        "Negatif Belirtiler & Bilişsel Bozulma"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "EPA",
+        "Şizofreni"
+      ]
+    },
+    {
+      "id": "official-gl-en-scz-epa-guidance",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "EPA Şizofreni official guideline (2021)",
+      "secondaryKeywords": [
+        "EPA Guidance on Assessment and Treatment of Negative Symptoms and Cognitive Impairment in Schizophrenia",
+        "EPA",
+        "Şizofreni",
+        "Negative Symptoms & Cognitive Impairment"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "EPA",
+        "Şizofreni"
+      ]
+    },
+    {
+      "id": "official-gl-tr-child-aacap-adhd",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "AACAP Çocuk, Ergen & Nörogelişim resmi kılavuzu (2020–2023 (Güncel Seri))",
+      "secondaryKeywords": [
+        "AACAP Clinical Practice Guideline & Practice Parameters for ADHD, Anxiety, and Pediatric Mood Disorders",
+        "AACAP",
+        "Çocuk, Ergen & Nörogelişim",
+        "DEHB & Çocuk-Ergen Psikopatolojisi"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "AACAP",
+        "Çocuk, Ergen & Nörogelişim"
+      ]
+    },
+    {
+      "id": "official-gl-en-child-aacap-adhd",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "AACAP Çocuk, Ergen & Nörogelişim official guideline (2020–2023 (Güncel Seri))",
+      "secondaryKeywords": [
+        "AACAP Clinical Practice Guideline & Practice Parameters for ADHD, Anxiety, and Pediatric Mood Disorders",
+        "AACAP",
+        "Çocuk, Ergen & Nörogelişim",
+        "ADHD & Pediatric Psychopathology"
+      ],
+      "synonyms": [],
+      "regionalVariants": [
+        "aacap clinical practice guideline & practice parameters for adhd, anxiety, and paediatric mood disorders",
+        "adhd & paediatric psychopathology"
+      ],
+      "relatedEntities": [
+        "AACAP",
+        "Çocuk, Ergen & Nörogelişim"
+      ]
+    },
+    {
+      "id": "official-gl-tr-tr-tpd-guidelines",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "TPD Depresyon resmi kılavuzu (2016–2024 (Çalışma Birimi Yayınları))",
+      "secondaryKeywords": [
+        "Türkiye Psikiyatri Derneği (TPD) Ruhsal Bozuklukların Tedavi Kılavuzları",
+        "TPD",
+        "Depresyon",
+        "Türkiye Ulusal Psikiyatri Kılavuzları (MDB, Şizofreni, Bipolar)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TPD",
+        "Depresyon"
+      ]
+    },
+    {
+      "id": "official-gl-en-tr-tpd-guidelines",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "TPD Depresyon official guideline (2016–2024 (Çalışma Birimi Yayınları))",
+      "secondaryKeywords": [
+        "Psychiatric Association of Turkey (PAT / TPD) Clinical Practice Guidelines for Mental Disorders",
+        "TPD",
+        "Depresyon",
+        "Turkish National Psychiatry Guidelines (MDD, Schizophrenia, Bipolar)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "TPD",
+        "Depresyon"
+      ]
+    },
+    {
+      "id": "official-gl-tr-sleep-esrs-insomnia-2023",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "ESRS Uyku & Huzursuz Bacak resmi kılavuzu (2023)",
+      "secondaryKeywords": [
+        "ESRS European Insomnia Guideline: An Update on the Diagnosis and Treatment of Insomnia",
+        "ESRS",
+        "Uyku & Huzursuz Bacak",
+        "Kronik İnsomni Bozukluğu"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ESRS",
+        "Uyku & Huzursuz Bacak"
+      ]
+    },
+    {
+      "id": "official-gl-en-sleep-esrs-insomnia-2023",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "ESRS Uyku & Huzursuz Bacak official guideline (2023)",
+      "secondaryKeywords": [
+        "ESRS European Insomnia Guideline: An Update on the Diagnosis and Treatment of Insomnia",
+        "ESRS",
+        "Uyku & Huzursuz Bacak",
+        "Chronic Insomnia Disorder"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ESRS",
+        "Uyku & Huzursuz Bacak"
+      ]
+    },
+    {
+      "id": "official-gl-tr-ptsd-istss-2018",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "ISTSS Travma & Stres (PTSD) resmi kılavuzu (2018–2019 (Methodology & Position Papers))",
+      "secondaryKeywords": [
+        "ISTSS Posttraumatic Stress Disorder Prevention and Treatment Guidelines",
+        "ISTSS",
+        "Travma & Stres (PTSD)",
+        "Önleme & Travma Odaklı Tedavi"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ISTSS",
+        "Travma & Stres (PTSD)"
+      ]
+    },
+    {
+      "id": "official-gl-en-ptsd-istss-2018",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "ISTSS Travma & Stres (PTSD) official guideline (2018–2019 (Methodology & Position Papers))",
+      "secondaryKeywords": [
+        "ISTSS Posttraumatic Stress Disorder Prevention and Treatment Guidelines",
+        "ISTSS",
+        "Travma & Stres (PTSD)",
+        "Prevention & Trauma-Focused Treatment"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ISTSS",
+        "Travma & Stres (PTSD)"
+      ]
+    },
+    {
+      "id": "official-gl-tr-cl-kdigo-ckd-2024",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "KDIGO Konsültasyon-Liyezon & Tıbbi Kılavuzlar resmi kılavuzu (2024)",
+      "secondaryKeywords": [
+        "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+        "KDIGO",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Kronik Böbrek Hastalığı & Renal Güvenlik"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "KDIGO",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-en-cl-kdigo-ckd-2024",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "KDIGO Konsültasyon-Liyezon & Tıbbi Kılavuzlar official guideline (2024)",
+      "secondaryKeywords": [
+        "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+        "KDIGO",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Chronic Kidney Disease & Renal Safety"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "KDIGO",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-tr-cl-easl-dili-2019",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "EASL Konsültasyon-Liyezon & Tıbbi Kılavuzlar resmi kılavuzu (2019)",
+      "secondaryKeywords": [
+        "EASL Clinical Practice Guidelines: Drug-Induced Liver Injury",
+        "EASL",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "İlaca Bağlı Karaciğer Hasarı (DILI)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "EASL",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-en-cl-easl-dili-2019",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "EASL Konsültasyon-Liyezon & Tıbbi Kılavuzlar official guideline (2019)",
+      "secondaryKeywords": [
+        "EASL Clinical Practice Guidelines: Drug-Induced Liver Injury",
+        "EASL",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Drug-Induced Liver Injury (DILI)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "EASL",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-tr-cl-aasld-dili-2023",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "AASLD Konsültasyon-Liyezon & Tıbbi Kılavuzlar resmi kılavuzu (2023)",
+      "secondaryKeywords": [
+        "AASLD Practice Guidance on Drug, Herbal, and Dietary Supplement-Induced Liver Injury",
+        "AASLD",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "İlaç & Bitkisel Takviye Kaynaklı Karaciğer Hasarı"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "AASLD",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-en-cl-aasld-dili-2023",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "AASLD Konsültasyon-Liyezon & Tıbbi Kılavuzlar official guideline (2023)",
+      "secondaryKeywords": [
+        "AASLD Practice Guidance on Drug, Herbal, and Dietary Supplement-Induced Liver Injury",
+        "AASLD",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Drug & Herbal Supplement-Induced Liver Injury"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "AASLD",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-tr-cl-esc-arrhythmia",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "ESC Konsültasyon-Liyezon & Tıbbi Kılavuzlar resmi kılavuzu (2022)",
+      "secondaryKeywords": [
+        "ESC Guidelines for the Management of Patients with Ventricular Arrhythmias and Prevention of Sudden Cardiac Death",
+        "ESC",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Kardiyovasküler Risk, QTc & Ventriküler Aritmiler"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ESC",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-en-cl-esc-arrhythmia",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "ESC Konsültasyon-Liyezon & Tıbbi Kılavuzlar official guideline (2022)",
+      "secondaryKeywords": [
+        "ESC Guidelines for the Management of Patients with Ventricular Arrhythmias and Prevention of Sudden Cardiac Death",
+        "ESC",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Cardiovascular Risk, QTc & Ventricular Arrhythmias"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ESC",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-tr-cl-ada-diabetes",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "ADA Konsültasyon-Liyezon & Tıbbi Kılavuzlar resmi kılavuzu (2024–2025 (Yıllık Güncelleme))",
+      "secondaryKeywords": [
+        "ADA Standards of Care in Diabetes (Annual Living Standards)",
+        "ADA",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Diyabet & Psikotrop Metabolik İzlem"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ADA",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-en-cl-ada-diabetes",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "ADA Konsültasyon-Liyezon & Tıbbi Kılavuzlar official guideline (2024–2025 (Yıllık Güncelleme))",
+      "secondaryKeywords": [
+        "ADA Standards of Care in Diabetes (Annual Living Standards)",
+        "ADA",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Diabetes & Psychotropic Metabolic Monitoring"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ADA",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-tr-cl-endocrine-prolactin",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "Endocrine Society Konsültasyon-Liyezon & Tıbbi Kılavuzlar resmi kılavuzu (2011–2024 (Uzmanlık Serisi))",
+      "secondaryKeywords": [
+        "Endocrine Society Clinical Practice Guidelines (Hyperprolactinemia & Lipid/Metabolic Screening)",
+        "Endocrine Society",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Hiperprolaktinemi & Endokrin Komorbiditeler"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Endocrine Society",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-en-cl-endocrine-prolactin",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "Endocrine Society Konsültasyon-Liyezon & Tıbbi Kılavuzlar official guideline (2011–2024 (Uzmanlık Serisi))",
+      "secondaryKeywords": [
+        "Endocrine Society Clinical Practice Guidelines (Hyperprolactinemia & Lipid/Metabolic Screening)",
+        "Endocrine Society",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Hyperprolactinemia & Endocrine Comorbidities"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Endocrine Society",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-tr-global-who-mhgap-2023",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "WHO Depresyon resmi kılavuzu (2023 Update)",
+      "secondaryKeywords": [
+        "WHO Mental Health Gap Action Programme (mhGAP) Guideline for Mental, Neurological and Substance Use Disorders",
+        "WHO",
+        "Depresyon",
+        "Küresel Birinci Basamak Ruh Sağlığı (mhGAP)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "WHO",
+        "Depresyon"
+      ]
+    },
+    {
+      "id": "official-gl-en-global-who-mhgap-2023",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "WHO Depresyon official guideline (2023 Update)",
+      "secondaryKeywords": [
+        "WHO Mental Health Gap Action Programme (mhGAP) Guideline for Mental, Neurological and Substance Use Disorders",
+        "WHO",
+        "Depresyon",
+        "Global Primary Mental Health Care (mhGAP)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "WHO",
+        "Depresyon"
+      ]
+    },
+    {
       "id": "gl-compare-en-mdd",
       "category": "TREATMENT_GUIDELINE",
       "language": "en",
@@ -92240,6 +92957,520 @@
       ]
     },
     {
+      "id": "ebm-tr-appraisal-taxonomy-distinction",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "Raporlama Kalitesi vs Yanlılık Riski vs Metodolojik Kalite vs Kanıt Kesinliği vs Öneri Gücü kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "Raporlama Kalitesi vs Yanlılık Riski vs Metodolojik Kalite vs Kanıt Kesinliği vs Öneri Gücü",
+        "EQUATOR Network Reporting Standards",
+        "GRADE Working Group",
+        "Cochrane Handbook"
+      ],
+      "synonyms": [
+        "Reporting Quality vs Risk of Bias vs Methodological Quality vs Evidence Certainty vs Recommendation Strength"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "EQUATOR Network Reporting Standards",
+        "GRADE Working Group",
+        "Cochrane Handbook"
+      ]
+    },
+    {
+      "id": "ebm-en-appraisal-taxonomy-distinction",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "Reporting Quality vs Risk of Bias vs Methodological Quality vs Evidence Certainty vs Recommendation Strength evidence-based medicine",
+      "secondaryKeywords": [
+        "Reporting Quality vs Risk of Bias vs Methodological Quality vs Evidence Certainty vs Recommendation Strength",
+        "EQUATOR Network Reporting Standards",
+        "GRADE Working Group",
+        "Cochrane Handbook"
+      ],
+      "synonyms": [
+        "Raporlama Kalitesi vs Yanlılık Riski vs Metodolojik Kalite vs Kanıt Kesinliği vs Öneri Gücü"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "EQUATOR Network Reporting Standards",
+        "GRADE Working Group",
+        "Cochrane Handbook"
+      ]
+    },
+    {
+      "id": "ebm-tr-agree-ii-guidelines",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "AGREE II (Klinik Uygulama Kılavuzları Değerlendirme Aracı) kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "AGREE II (Klinik Uygulama Kılavuzları Değerlendirme Aracı)",
+        "Brouwers MC et al. CMAJ (AGREE II, 2010)"
+      ],
+      "synonyms": [
+        "AGREE II (Appraisal of Guidelines for Research & Evaluation II)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Brouwers MC et al. CMAJ (AGREE II, 2010)"
+      ]
+    },
+    {
+      "id": "ebm-en-agree-ii-guidelines",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "AGREE II (Appraisal of Guidelines for Research & Evaluation II) evidence-based medicine",
+      "secondaryKeywords": [
+        "AGREE II (Appraisal of Guidelines for Research & Evaluation II)",
+        "Brouwers MC et al. CMAJ (AGREE II, 2010)"
+      ],
+      "synonyms": [
+        "AGREE II (Klinik Uygulama Kılavuzları Değerlendirme Aracı)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Brouwers MC et al. CMAJ (AGREE II, 2010)"
+      ]
+    },
+    {
+      "id": "ebm-tr-amstar-2-reviews",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "AMSTAR 2 (Sistematik Derleme Metodolojik Kalite Değerlendirmesi) kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "AMSTAR 2 (Sistematik Derleme Metodolojik Kalite Değerlendirmesi)",
+        "Shea BJ et al. BMJ (AMSTAR 2, 2017)"
+      ],
+      "synonyms": [
+        "AMSTAR 2 (Critical Appraisal Tool for Systematic Reviews)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Shea BJ et al. BMJ (AMSTAR 2, 2017)"
+      ]
+    },
+    {
+      "id": "ebm-en-amstar-2-reviews",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "AMSTAR 2 (Critical Appraisal Tool for Systematic Reviews) evidence-based medicine",
+      "secondaryKeywords": [
+        "AMSTAR 2 (Critical Appraisal Tool for Systematic Reviews)",
+        "Shea BJ et al. BMJ (AMSTAR 2, 2017)"
+      ],
+      "synonyms": [
+        "AMSTAR 2 (Sistematik Derleme Metodolojik Kalite Değerlendirmesi)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Shea BJ et al. BMJ (AMSTAR 2, 2017)"
+      ]
+    },
+    {
+      "id": "ebm-tr-rob-2-rcts",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "Cochrane RoB 2 (Randomize Çalışmalar İçin Yanlılık Riski Aracı) kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "Cochrane RoB 2 (Randomize Çalışmalar İçin Yanlılık Riski Aracı)",
+        "Sterne JAC et al. BMJ (RoB 2, 2019)"
+      ],
+      "synonyms": [
+        "Cochrane RoB 2 (Risk of Bias 2 for Randomized Trials)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Sterne JAC et al. BMJ (RoB 2, 2019)"
+      ]
+    },
+    {
+      "id": "ebm-en-rob-2-rcts",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "Cochrane RoB 2 (Risk of Bias 2 for Randomized Trials) evidence-based medicine",
+      "secondaryKeywords": [
+        "Cochrane RoB 2 (Risk of Bias 2 for Randomized Trials)",
+        "Sterne JAC et al. BMJ (RoB 2, 2019)"
+      ],
+      "synonyms": [
+        "Cochrane RoB 2 (Randomize Çalışmalar İçin Yanlılık Riski Aracı)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Sterne JAC et al. BMJ (RoB 2, 2019)"
+      ]
+    },
+    {
+      "id": "ebm-tr-robins-i-nonrandomized",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "ROBINS-I (Randomize Olmayan Müdahale Çalışmalarında Yanlılık Riski) kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "ROBINS-I (Randomize Olmayan Müdahale Çalışmalarında Yanlılık Riski)",
+        "Sterne JA et al. BMJ (ROBINS-I, 2016)"
+      ],
+      "synonyms": [
+        "ROBINS-I (Risk Of Bias In Non-randomized Studies - of Interventions)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Sterne JA et al. BMJ (ROBINS-I, 2016)"
+      ]
+    },
+    {
+      "id": "ebm-en-robins-i-nonrandomized",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "ROBINS-I (Risk Of Bias In Non-randomized Studies - of Interventions) evidence-based medicine",
+      "secondaryKeywords": [
+        "ROBINS-I (Risk Of Bias In Non-randomized Studies - of Interventions)",
+        "Sterne JA et al. BMJ (ROBINS-I, 2016)"
+      ],
+      "synonyms": [
+        "ROBINS-I (Randomize Olmayan Müdahale Çalışmalarında Yanlılık Riski)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Sterne JA et al. BMJ (ROBINS-I, 2016)"
+      ]
+    },
+    {
+      "id": "ebm-tr-quadas-2-diagnostic",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "QUADAS-2 (Tanısal Doğruluk Çalışmaları Kalite Değerlendirmesi) kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "QUADAS-2 (Tanısal Doğruluk Çalışmaları Kalite Değerlendirmesi)",
+        "Whiting PF et al. Ann Intern Med (QUADAS-2, 2011)"
+      ],
+      "synonyms": [
+        "QUADAS-2 (Quality Assessment of Diagnostic Accuracy Studies 2)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Whiting PF et al. Ann Intern Med (QUADAS-2, 2011)"
+      ]
+    },
+    {
+      "id": "ebm-en-quadas-2-diagnostic",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "QUADAS-2 (Quality Assessment of Diagnostic Accuracy Studies 2) evidence-based medicine",
+      "secondaryKeywords": [
+        "QUADAS-2 (Quality Assessment of Diagnostic Accuracy Studies 2)",
+        "Whiting PF et al. Ann Intern Med (QUADAS-2, 2011)"
+      ],
+      "synonyms": [
+        "QUADAS-2 (Tanısal Doğruluk Çalışmaları Kalite Değerlendirmesi)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Whiting PF et al. Ann Intern Med (QUADAS-2, 2011)"
+      ]
+    },
+    {
+      "id": "ebm-tr-oxford-cebm-levels",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "Oxford CEBM Kanıt Düzeyleri & Yanlılık Kataloğu kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "Oxford CEBM Kanıt Düzeyleri & Yanlılık Kataloğu",
+        "Oxford CEBM 2011 Levels of Evidence",
+        "CEBM Catalogue of Bias"
+      ],
+      "synonyms": [
+        "Oxford CEBM Levels of Evidence & Catalogue of Bias"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Oxford CEBM 2011 Levels of Evidence",
+        "CEBM Catalogue of Bias"
+      ]
+    },
+    {
+      "id": "ebm-en-oxford-cebm-levels",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "Oxford CEBM Levels of Evidence & Catalogue of Bias evidence-based medicine",
+      "secondaryKeywords": [
+        "Oxford CEBM Levels of Evidence & Catalogue of Bias",
+        "Oxford CEBM 2011 Levels of Evidence",
+        "CEBM Catalogue of Bias"
+      ],
+      "synonyms": [
+        "Oxford CEBM Kanıt Düzeyleri & Yanlılık Kataloğu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Oxford CEBM 2011 Levels of Evidence",
+        "CEBM Catalogue of Bias"
+      ]
+    },
+    {
+      "id": "ebm-tr-cochrane-handbook-synthesis",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "Cochrane Handbook for Systematic Reviews of Interventions kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "Cochrane Handbook for Systematic Reviews of Interventions",
+        "Higgins JPT et al. Cochrane Handbook (Version 6.x)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Higgins JPT et al. Cochrane Handbook (Version 6.x)"
+      ]
+    },
+    {
+      "id": "ebm-en-cochrane-handbook-synthesis",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "Cochrane Handbook for Systematic Reviews of Interventions evidence-based medicine",
+      "secondaryKeywords": [
+        "Cochrane Handbook for Systematic Reviews of Interventions",
+        "Higgins JPT et al. Cochrane Handbook (Version 6.x)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Higgins JPT et al. Cochrane Handbook (Version 6.x)"
+      ]
+    },
+    {
+      "id": "ebm-tr-equator-reporting-prisma-consort-strobe-cosmin",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "Raporlama & Ölçüm Standartları: PRISMA 2020, CONSORT, STROBE & COSMIN kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "Raporlama & Ölçüm Standartları: PRISMA 2020, CONSORT, STROBE & COSMIN",
+        "PRISMA 2020 Statement (BMJ)",
+        "CONSORT Statement",
+        "STROBE Statement",
+        "COSMIN Guidelines"
+      ],
+      "synonyms": [
+        "Reporting & Measurement Standards: PRISMA 2020, CONSORT, STROBE & COSMIN"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "PRISMA 2020 Statement (BMJ)",
+        "CONSORT Statement",
+        "STROBE Statement",
+        "COSMIN Guidelines"
+      ]
+    },
+    {
+      "id": "ebm-en-equator-reporting-prisma-consort-strobe-cosmin",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "Reporting & Measurement Standards: PRISMA 2020, CONSORT, STROBE & COSMIN evidence-based medicine",
+      "secondaryKeywords": [
+        "Reporting & Measurement Standards: PRISMA 2020, CONSORT, STROBE & COSMIN",
+        "PRISMA 2020 Statement (BMJ)",
+        "CONSORT Statement",
+        "STROBE Statement",
+        "COSMIN Guidelines"
+      ],
+      "synonyms": [
+        "Raporlama & Ölçüm Standartları: PRISMA 2020, CONSORT, STROBE & COSMIN"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "PRISMA 2020 Statement (BMJ)",
+        "CONSORT Statement",
+        "STROBE Statement",
+        "COSMIN Guidelines"
+      ]
+    },
+    {
+      "id": "ebm-tr-tripod-ai-probast-ai",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/arastirmalar",
+      "primaryKeyword": "Klinik Tahmin & Yapay Zeka Modelleri: TRIPOD+AI & PROBAST+AI kanıta dayalı tıp",
+      "secondaryKeywords": [
+        "Klinik Tahmin & Yapay Zeka Modelleri: TRIPOD+AI & PROBAST+AI",
+        "Collins GS et al. BMJ (TRIPOD+AI, 2024)",
+        "PROBAST / PROBAST+AI Framework"
+      ],
+      "synonyms": [
+        "Clinical Prediction & AI Models: TRIPOD+AI (Reporting) & PROBAST+AI (Risk of Bias)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Collins GS et al. BMJ (TRIPOD+AI, 2024)",
+        "PROBAST / PROBAST+AI Framework"
+      ]
+    },
+    {
+      "id": "ebm-en-tripod-ai-probast-ai",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "medical_student_education",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/research",
+      "primaryKeyword": "Clinical Prediction & AI Models: TRIPOD+AI (Reporting) & PROBAST+AI (Risk of Bias) evidence-based medicine",
+      "secondaryKeywords": [
+        "Clinical Prediction & AI Models: TRIPOD+AI (Reporting) & PROBAST+AI (Risk of Bias)",
+        "Collins GS et al. BMJ (TRIPOD+AI, 2024)",
+        "PROBAST / PROBAST+AI Framework"
+      ],
+      "synonyms": [
+        "Klinik Tahmin & Yapay Zeka Modelleri: TRIPOD+AI & PROBAST+AI"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Collins GS et al. BMJ (TRIPOD+AI, 2024)",
+        "PROBAST / PROBAST+AI Framework"
+      ]
+    },
+    {
       "id": "ref-tr-maudsley",
       "category": "ACADEMIC_RESOURCE",
       "language": "tr",
@@ -93462,6 +94693,2173 @@
         "U.S. Department of Veterans Affairs & Department of Defense (VA/DoD)",
         "VA/DoD Evidence-Based Practice Guideline",
         "2023",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-kaplan_sadock_synopsis",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Kaplan & Sadock's Synopsis of Psychiatry: Behavioral Sciences / Clinical Psychiatry (12th Edition)",
+      "secondaryKeywords": [
+        "Robert Boland, Marcia L. Verduin, Pedro Ruiz",
+        "Wolters Kluwer, Philadelphia",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-kaplan_sadock_synopsis",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Kaplan & Sadock's Synopsis of Psychiatry: Behavioral Sciences / Clinical Psychiatry (12th Edition)",
+      "secondaryKeywords": [
+        "Robert Boland, Marcia L. Verduin, Pedro Ruiz",
+        "Wolters Kluwer, Philadelphia",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [
+        "kaplan & sadock's synopsis of psychiatry: behavioural sciences / clinical psychiatry (12th edition)"
+      ],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-shorter_oxford_psychiatry",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Shorter Oxford Textbook of Psychiatry (7th Edition)",
+      "secondaryKeywords": [
+        "Paul Harrison, Philip Cowen, Tom Burns, Mina Fazel",
+        "Oxford University Press, Oxford",
+        "2017",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-shorter_oxford_psychiatry",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Shorter Oxford Textbook of Psychiatry (7th Edition)",
+      "secondaryKeywords": [
+        "Paul Harrison, Philip Cowen, Tom Burns, Mina Fazel",
+        "Oxford University Press, Oxford",
+        "2017",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-apa_textbook_psychiatry",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "The American Psychiatric Association Publishing Textbook of Psychiatry (7th Edition)",
+      "secondaryKeywords": [
+        "Laura Weiss Roberts (Ed.)",
+        "American Psychiatric Association Publishing, Washington, DC",
+        "2019",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-apa_textbook_psychiatry",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "The American Psychiatric Association Publishing Textbook of Psychiatry (7th Edition)",
+      "secondaryKeywords": [
+        "Laura Weiss Roberts (Ed.)",
+        "American Psychiatric Association Publishing, Washington, DC",
+        "2019",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-sims_symptoms",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Sims' Symptoms in the Mind: Textbook of Descriptive Psychopathology (7th Edition)",
+      "secondaryKeywords": [
+        "Femi Oyebode",
+        "Elsevier, Edinburgh",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-sims_symptoms",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Sims' Symptoms in the Mind: Textbook of Descriptive Psychopathology (7th Edition)",
+      "secondaryKeywords": [
+        "Femi Oyebode",
+        "Elsevier, Edinburgh",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-fish_psychopathology",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Fish's Clinical Psychopathology: Signs and Symptoms in Psychiatry",
+      "secondaryKeywords": [
+        "Patricia Casey, Brendan Kelly",
+        "Cambridge University Press, Cambridge",
+        "2019",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-fish_psychopathology",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Fish's Clinical Psychopathology: Signs and Symptoms in Psychiatry",
+      "secondaryKeywords": [
+        "Patricia Casey, Brendan Kelly",
+        "Cambridge University Press, Cambridge",
+        "2019",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-dulcan_child_psychiatry",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Dulcan's Textbook of Child and Adolescent Psychiatry (3rd Edition)",
+      "secondaryKeywords": [
+        "Mina K. Dulcan (Ed.)",
+        "American Psychiatric Association Publishing, Washington, DC",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-dulcan_child_psychiatry",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Dulcan's Textbook of Child and Adolescent Psychiatry (3rd Edition)",
+      "secondaryKeywords": [
+        "Mina K. Dulcan (Ed.)",
+        "American Psychiatric Association Publishing, Washington, DC",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-rutter_child_psychiatry",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Rutter's Child and Adolescent Psychiatry (6th Edition)",
+      "secondaryKeywords": [
+        "Anita Thapar, Daniel S. Pine, James F. Leckman, Stephen Scott, Margaret J. Snowling, Eric Taylor",
+        "Wiley-Blackwell, Oxford",
+        "2015",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-rutter_child_psychiatry",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Rutter's Child and Adolescent Psychiatry (6th Edition)",
+      "secondaryKeywords": [
+        "Anita Thapar, Daniel S. Pine, James F. Leckman, Stephen Scott, Margaret J. Snowling, Eric Taylor",
+        "Wiley-Blackwell, Oxford",
+        "2015",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-stahl_prescribers_guide",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Stahl's Essential Psychopharmacology: Prescriber's Guide",
+      "secondaryKeywords": [
+        "Stephen M. Stahl",
+        "Cambridge University Press, Cambridge",
+        "2024",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-stahl_prescribers_guide",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Stahl's Essential Psychopharmacology: Prescriber's Guide",
+      "secondaryKeywords": [
+        "Stephen M. Stahl",
+        "Cambridge University Press, Cambridge",
+        "2024",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-goodman_gilman",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Goodman & Gilman's: The Pharmacological Basis of Therapeutics (14th Edition)",
+      "secondaryKeywords": [
+        "Laurence L. Brunton, Björn C. Knollmann (Eds.)",
+        "McGraw Hill, New York",
+        "2023",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-goodman_gilman",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Goodman & Gilman's: The Pharmacological Basis of Therapeutics (14th Edition)",
+      "secondaryKeywords": [
+        "Laurence L. Brunton, Bjorn C. Knollmann (Eds.)",
+        "McGraw Hill, New York",
+        "2023",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-schatzberg_psychopharm",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "The American Psychiatric Association Publishing Textbook of Psychopharmacology (5th Edition)",
+      "secondaryKeywords": [
+        "Alan F. Schatzberg, Charles B. Nemeroff (Eds.)",
+        "American Psychiatric Association Publishing, Washington, DC",
+        "2017",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-schatzberg_psychopharm",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "The American Psychiatric Association Publishing Textbook of Psychopharmacology (5th Edition)",
+      "secondaryKeywords": [
+        "Alan F. Schatzberg, Charles B. Nemeroff (Eds.)",
+        "American Psychiatric Association Publishing, Washington, DC",
+        "2017",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-katzung_pharmacology",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Basic & Clinical Pharmacology",
+      "secondaryKeywords": [
+        "Bertram G. Katzung, Todd W. Vanderah (Eds.)",
+        "McGraw Hill / Lange Medical, New York",
+        "2024",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-katzung_pharmacology",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Basic & Clinical Pharmacology",
+      "secondaryKeywords": [
+        "Bertram G. Katzung, Todd W. Vanderah (Eds.)",
+        "McGraw Hill / Lange Medical, New York",
+        "2024",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-stockleys_interactions",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Stockley's Drug Interactions",
+      "secondaryKeywords": [
+        "Claire L. Preston (Ed.)",
+        "Pharmaceutical Press, London",
+        "2024",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-stockleys_interactions",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Stockley's Drug Interactions",
+      "secondaryKeywords": [
+        "Claire L. Preston (Ed.)",
+        "Pharmaceutical Press, London",
+        "2024",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-bnf_prescribing",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "British National Formulary (BNF) & BNF for Children (BNFC)",
+      "secondaryKeywords": [
+        "Joint Formulary Committee",
+        "BMJ Group & Pharmaceutical Press, London",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-bnf_prescribing",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "British National Formulary (BNF) & BNF for Children (BNFC)",
+      "secondaryKeywords": [
+        "Joint Formulary Committee",
+        "BMJ Group & Pharmaceutical Press, London",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-agnp_tdm_consensus",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Consensus Guidelines for Therapeutic Drug Monitoring in Neuropsychopharmacology: Update 2017 (AGNP)",
+      "secondaryKeywords": [
+        "Christoph Hiemke, Niels Bergemann, Hans Willi Clement, et al.",
+        "Pharmacopsychiatry, 51(1–02), 9–62",
+        "2018",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-agnp_tdm_consensus",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Consensus Guidelines for Therapeutic Drug Monitoring in Neuropsychopharmacology: Update 2017 (AGNP)",
+      "secondaryKeywords": [
+        "Christoph Hiemke, Niels Bergemann, Hans Willi Clement, et al.",
+        "Pharmacopsychiatry, 51(1–02), 9–62",
+        "2018",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-cpic_guidelines",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines for Psychotropics (CYP2C19, CYP2D6, HLA-B*15:02)",
+      "secondaryKeywords": [
+        "Clinical Pharmacogenetics Implementation Consortium (CPIC)",
+        "CPIC / PharmGKB Peer-Reviewed Guidelines",
+        "2024",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-cpic_guidelines",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guidelines for Psychotropics (CYP2C19, CYP2D6, HLA-B*15:02)",
+      "secondaryKeywords": [
+        "Clinical Pharmacogenetics Implementation Consortium (CPIC)",
+        "CPIC / PharmGKB Peer-Reviewed Guidelines",
+        "2024",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-apa_handbooks_psychology",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "APA Handbooks in Psychology® Series (Clinical Psychology, Psychopathology, Neuropsychology)",
+      "secondaryKeywords": [
+        "American Psychological Association (APA)",
+        "American Psychological Association, Washington, DC",
+        "2023",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-apa_handbooks_psychology",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "APA Handbooks in Psychology Series (Clinical Psychology, Psychopathology, Neuropsychology)",
+      "secondaryKeywords": [
+        "American Psychological Association (APA)",
+        "American Psychological Association, Washington, DC",
+        "2023",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-handbook_of_attachment",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Handbook of Attachment: Theory, Research, and Clinical Applications (3rd Edition)",
+      "secondaryKeywords": [
+        "Jude Cassidy, Phillip R. Shaver (Eds.)",
+        "The Guilford Press, New York",
+        "2016",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-handbook_of_attachment",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Handbook of Attachment: Theory, Research, and Clinical Applications (3rd Edition)",
+      "secondaryKeywords": [
+        "Jude Cassidy, Phillip R. Shaver (Eds.)",
+        "The Guilford Press, New York",
+        "2016",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-handbook_emotion_regulation",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Handbook of Emotion Regulation",
+      "secondaryKeywords": [
+        "James J. Gross (Ed.)",
+        "The Guilford Press, New York",
+        "2024",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-handbook_emotion_regulation",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Handbook of Emotion Regulation",
+      "secondaryKeywords": [
+        "James J. Gross (Ed.)",
+        "The Guilford Press, New York",
+        "2024",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-handbook_of_personality",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Handbook of Personality: Theory and Research (4th Edition)",
+      "secondaryKeywords": [
+        "Oliver P. John, Richard W. Robins (Eds.)",
+        "The Guilford Press, New York",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-handbook_of_personality",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Handbook of Personality: Theory and Research (4th Edition)",
+      "secondaryKeywords": [
+        "Oliver P. John, Richard W. Robins (Eds.)",
+        "The Guilford Press, New York",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-handbook_social_psychology",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Handbook of Social Psychology",
+      "secondaryKeywords": [
+        "Susan T. Fiske, Daniel T. Gilbert, Gardner Lindzey (Eds.)",
+        "John Wiley & Sons, Hoboken, NJ",
+        "2010",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-handbook_social_psychology",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Handbook of Social Psychology",
+      "secondaryKeywords": [
+        "Susan T. Fiske, Daniel T. Gilbert, Gardner Lindzey (Eds.)",
+        "John Wiley & Sons, Hoboken, NJ",
+        "2010",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-beck_cognitive_therapy",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Cognitive Therapy of Depression & Cognitive Behavior Therapy: Basics and Beyond",
+      "secondaryKeywords": [
+        "Aaron T. Beck, A. John Rush, Brian F. Shaw, Gary Emery; Judith S. Beck",
+        "The Guilford Press, New York",
+        "2020",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-beck_cognitive_therapy",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Cognitive Therapy of Depression & Cognitive Behavior Therapy: Basics and Beyond",
+      "secondaryKeywords": [
+        "Aaron T. Beck, A. John Rush, Brian F. Shaw, Gary Emery; Judith S. Beck",
+        "The Guilford Press, New York",
+        "2020",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [
+        "cognitive therapy of depression & cognitive behaviour therapy: basics and beyond"
+      ],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-wells_metacognitive",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Metacognitive Therapy for Anxiety and Depression",
+      "secondaryKeywords": [
+        "Adrian Wells",
+        "The Guilford Press, New York",
+        "2009",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-wells_metacognitive",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Metacognitive Therapy for Anxiety and Depression",
+      "secondaryKeywords": [
+        "Adrian Wells",
+        "The Guilford Press, New York",
+        "2009",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-linehan_dbt",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Cognitive-Behavioral Treatment of Borderline Personality Disorder & DBT® Skills Training Manual",
+      "secondaryKeywords": [
+        "Marsha M. Linehan",
+        "The Guilford Press, New York",
+        "2015",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-linehan_dbt",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Cognitive-Behavioral Treatment of Borderline Personality Disorder & DBT Skills Training Manual",
+      "secondaryKeywords": [
+        "Marsha M. Linehan",
+        "The Guilford Press, New York",
+        "2015",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [
+        "cognitive-behavioural treatment of borderline personality disorder & dbt skills training manual"
+      ],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-hayes_act",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Acceptance and Commitment Therapy: The Process and Practice of Mindful Change (2nd Edition)",
+      "secondaryKeywords": [
+        "Steven C. Hayes, Kirk D. Strosahl, Kelly G. Wilson",
+        "The Guilford Press, New York",
+        "2012",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-hayes_act",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Acceptance and Commitment Therapy: The Process and Practice of Mindful Change (2nd Edition)",
+      "secondaryKeywords": [
+        "Steven C. Hayes, Kirk D. Strosahl, Kelly G. Wilson",
+        "The Guilford Press, New York",
+        "2012",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-young_schema_therapy",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Schema Therapy: A Practitioner’s Guide",
+      "secondaryKeywords": [
+        "Jeffrey E. Young, Janet S. Klosko, Marjorie E. Weishaar",
+        "The Guilford Press, New York",
+        "2003",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-young_schema_therapy",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Schema Therapy: A Practitioner's Guide",
+      "secondaryKeywords": [
+        "Jeffrey E. Young, Janet S. Klosko, Marjorie E. Weishaar",
+        "The Guilford Press, New York",
+        "2003",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-shapiro_emdr",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Eye Movement Desensitization and Reprocessing (EMDR) Therapy: Basic Principles, Protocols, and Procedures (3rd Edition)",
+      "secondaryKeywords": [
+        "Francine Shapiro",
+        "The Guilford Press, New York",
+        "2018",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-shapiro_emdr",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Eye Movement Desensitization and Reprocessing (EMDR) Therapy: Basic Principles, Protocols, and Procedures (3rd Edition)",
+      "secondaryKeywords": [
+        "Francine Shapiro",
+        "The Guilford Press, New York",
+        "2018",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-bateman_fonagy_mbt",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Mentalization-Based Treatment for Personality Disorders: A Practical Guide",
+      "secondaryKeywords": [
+        "Anthony Bateman, Peter Fonagy",
+        "Oxford University Press, Oxford",
+        "2016",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-bateman_fonagy_mbt",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Mentalization-Based Treatment for Personality Disorders: A Practical Guide",
+      "secondaryKeywords": [
+        "Anthony Bateman, Peter Fonagy",
+        "Oxford University Press, Oxford",
+        "2016",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-gabbard_psychodynamic",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Psychodynamic Psychiatry in Clinical Practice (5th Edition)",
+      "secondaryKeywords": [
+        "Glen O. Gabbard",
+        "American Psychiatric Association Publishing, Washington, DC",
+        "2014",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-gabbard_psychodynamic",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Psychodynamic Psychiatry in Clinical Practice (5th Edition)",
+      "secondaryKeywords": [
+        "Glen O. Gabbard",
+        "American Psychiatric Association Publishing, Washington, DC",
+        "2014",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-mcwilliams_diagnosis",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Psychoanalytic Diagnosis: Understanding Personality Structure in the Clinical Process (2nd Edition)",
+      "secondaryKeywords": [
+        "Nancy McWilliams",
+        "The Guilford Press, New York",
+        "2011",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-mcwilliams_diagnosis",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Psychoanalytic Diagnosis: Understanding Personality Structure in the Clinical Process (2nd Edition)",
+      "secondaryKeywords": [
+        "Nancy McWilliams",
+        "The Guilford Press, New York",
+        "2011",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-yalom_group_existential",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "The Theory and Practice of Group Psychotherapy & Existential Psychotherapy",
+      "secondaryKeywords": [
+        "Irvin D. Yalom, Molyn Leszcz",
+        "Basic Books, New York",
+        "2020",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-yalom_group_existential",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "The Theory and Practice of Group Psychotherapy & Existential Psychotherapy",
+      "secondaryKeywords": [
+        "Irvin D. Yalom, Molyn Leszcz",
+        "Basic Books, New York",
+        "2020",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [
+        "the theory and practice of group talking therapies & existential talking therapies"
+      ],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-miller_rollnick_mi",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Motivational Interviewing: Helping People Change and Grow (4th Edition)",
+      "secondaryKeywords": [
+        "William R. Miller, Stephen Rollnick",
+        "The Guilford Press, New York",
+        "2023",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-miller_rollnick_mi",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Motivational Interviewing: Helping People Change and Grow (4th Edition)",
+      "secondaryKeywords": [
+        "William R. Miller, Stephen Rollnick",
+        "The Guilford Press, New York",
+        "2023",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-bergin_garfield_psychotherapy",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Bergin and Garfield's Handbook of Psychotherapy and Behavior Change (7th Edition)",
+      "secondaryKeywords": [
+        "Michael Barkham, Wolfgang Lutz, Louis G. Castonguay (Eds.)",
+        "John Wiley & Sons, Hoboken, NJ",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-bergin_garfield_psychotherapy",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Bergin and Garfield's Handbook of Psychotherapy and Behavior Change (7th Edition)",
+      "secondaryKeywords": [
+        "Michael Barkham, Wolfgang Lutz, Louis G. Castonguay (Eds.)",
+        "John Wiley & Sons, Hoboken, NJ",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [
+        "bergin and garfield's handbook of psychotherapy and behaviour change (7th edition)",
+        "bergin and garfield's handbook of talking therapies and behavior change (7th edition)"
+      ],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-harrison_internal_med",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Harrison's Principles of Internal Medicine (21st Edition)",
+      "secondaryKeywords": [
+        "Joseph Loscalzo, Anthony S. Fauci, Dennis L. Kasper, Stephen L. Hauser, Dan L. Longo, J. Larry Jameson (Eds.)",
+        "McGraw Hill, New York",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-harrison_internal_med",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Harrison's Principles of Internal Medicine (21st Edition)",
+      "secondaryKeywords": [
+        "Joseph Loscalzo, Anthony S. Fauci, Dennis L. Kasper, Stephen L. Hauser, Dan L. Longo, J. Larry Jameson (Eds.)",
+        "McGraw Hill, New York",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-tietz_clinical_chem",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Tietz Textbook of Laboratory Medicine (7th Edition)",
+      "secondaryKeywords": [
+        "Nader Rifai (Ed.)",
+        "Elsevier, St. Louis",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-tietz_clinical_chem",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Tietz Textbook of Laboratory Medicine (7th Edition)",
+      "secondaryKeywords": [
+        "Nader Rifai (Ed.)",
+        "Elsevier, St. Louis",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-henrys_clinical_diag",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Henry's Clinical Diagnosis and Management by Laboratory Methods (24th Edition)",
+      "secondaryKeywords": [
+        "Richard A. McPherson, Matthew R. Pincus (Eds.)",
+        "Elsevier, Philadelphia",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-henrys_clinical_diag",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Henry's Clinical Diagnosis and Management by Laboratory Methods (24th Edition)",
+      "secondaryKeywords": [
+        "Richard A. McPherson, Matthew R. Pincus (Eds.)",
+        "Elsevier, Philadelphia",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-kandel_neural_science",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Principles of Neural Science (6th Edition)",
+      "secondaryKeywords": [
+        "Eric R. Kandel, John D. Koester, Sarah H. Mack, Steven A. Siegelbaum (Eds.)",
+        "McGraw Hill, New York",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-kandel_neural_science",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Principles of Neural Science (6th Edition)",
+      "secondaryKeywords": [
+        "Eric R. Kandel, John D. Koester, Sarah H. Mack, Steven A. Siegelbaum (Eds.)",
+        "McGraw Hill, New York",
+        "2021",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-kryger_sleep_medicine",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Principles and Practice of Sleep Medicine (7th Edition)",
+      "secondaryKeywords": [
+        "Meir Kryger, Thomas Roth, Cathy A. Goldstein, William C. Dement (Eds.)",
+        "Elsevier, Philadelphia",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-en-kryger_sleep_medicine",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Principles and Practice of Sleep Medicine (7th Edition)",
+      "secondaryKeywords": [
+        "Meir Kryger, Thomas Roth, Cathy A. Goldstein, William C. Dement (Eds.)",
+        "Elsevier, Philadelphia",
+        "2022",
+        "Temel Kitap"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Temel Kitap"
+      ]
+    },
+    {
+      "id": "ref-tr-fda_drugs_labeling",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "U.S. FDA Drug Safety Communications & Drugs@FDA Approved Product Labels",
+      "secondaryKeywords": [
+        "U.S. Food and Drug Administration (FDA)",
+        "FDA Center for Drug Evaluation and Research (CDER)",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-fda_drugs_labeling",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "U.S. FDA Drug Safety Communications & Drugs@FDA Approved Product Labels",
+      "secondaryKeywords": [
+        "U.S. Food and Drug Administration (FDA)",
+        "FDA Center for Drug Evaluation and Research (CDER)",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-ema_medicines_smpc",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "European Medicines Agency (EMA) EPAR, SmPC & PRAC Pharmacovigilance Decisions",
+      "secondaryKeywords": [
+        "European Medicines Agency (EMA)",
+        "EMA, Amsterdam",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-ema_medicines_smpc",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "European Medicines Agency (EMA) EPAR, SmPC & PRAC Pharmacovigilance Decisions",
+      "secondaryKeywords": [
+        "European Medicines Agency (EMA)",
+        "EMA, Amsterdam",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-titck_kub_kt",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "Türkiye İlaç ve Tıbbi Cihaz Kurumu (TİTCK) Resmi KÜB/KT & Farmakovijilans Duyuruları",
+      "secondaryKeywords": [
+        "T.C. Sağlık Bakanlığı — TİTCK",
+        "TİTCK, Ankara",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-titck_kub_kt",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "Turkish Medicines and Medical Devices Agency (TITCK) Official SmPC/PIL & Pharmacovigilance Notices",
+      "secondaryKeywords": [
+        "Republic of Turkey Ministry of Health — TITCK",
+        "TITCK, Ankara",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-nlm_dailymed",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "NIH / National Library of Medicine DailyMed Official Prescribing Information",
+      "secondaryKeywords": [
+        "U.S. National Library of Medicine (NLM)",
+        "National Institutes of Health, Bethesda, MD",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-nlm_dailymed",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "NIH / National Library of Medicine DailyMed Official Prescribing Information",
+      "secondaryKeywords": [
+        "U.S. National Library of Medicine (NLM)",
+        "National Institutes of Health, Bethesda, MD",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-uk_mhra_safety",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "UK MHRA Drug Safety Update & Pharmacovigilance Guidance",
+      "secondaryKeywords": [
+        "Medicines and Healthcare products Regulatory Agency (MHRA)",
+        "UK Government / MHRA, London",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-uk_mhra_safety",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "UK MHRA Drug Safety Update & Pharmacovigilance Guidance",
+      "secondaryKeywords": [
+        "Medicines and Healthcare products Regulatory Agency (MHRA)",
+        "UK Government / MHRA, London",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-nih_livertox",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "NIH / NIDDK LiverTox®: Clinical and Research Information on Drug-Induced Liver Injury",
+      "secondaryKeywords": [
+        "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK / NLM)",
+        "NCBI Bookshelf, Bethesda, MD",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-nih_livertox",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "NIH / NIDDK LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+      "secondaryKeywords": [
+        "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK / NLM)",
+        "NCBI Bookshelf, Bethesda, MD",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-tr-crediblemeds_qt",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kaynaklar",
+      "primaryKeyword": "CredibleMeds® QTdrugs Lists & Torsades de Pointes (TdP) Risk Stratification",
+      "secondaryKeywords": [
+        "AZCERT / CredibleMeds Scientific Review Committee",
+        "AZCERT, Oro Valley, AZ",
+        "2025",
+        "Kılavuz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Kılavuz"
+      ]
+    },
+    {
+      "id": "ref-en-crediblemeds_qt",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/resources",
+      "primaryKeyword": "CredibleMeds QTdrugs Lists & Torsades de Pointes (TdP) Risk Stratification",
+      "secondaryKeywords": [
+        "AZCERT / CredibleMeds Scientific Review Committee",
+        "AZCERT, Oro Valley, AZ",
+        "2025",
         "Kılavuz"
       ],
       "synonyms": [],

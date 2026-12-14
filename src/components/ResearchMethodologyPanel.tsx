@@ -11,6 +11,7 @@ import {
   METHODOLOGY_DOMAIN_LABELS,
   MethodologyDomain
 } from '../data/researchMethodologyData';
+import { AcademicCitationLinks } from './AcademicCitationBadge';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const ResearchMethodologyPanel: React.FC = () => {
@@ -57,8 +58,8 @@ export const ResearchMethodologyPanel: React.FC = () => {
             </h2>
             <p className="text-xs sm:text-sm text-[#4E616E] leading-relaxed">
               {isEn
-                ? 'Core study designs, risk metrics, statistical fallacies, diagnostic test accuracy, and GRADE frameworks needed to evaluate psychiatric evidence without falling for statistical spin.'
-                : 'Klinik çalışmaları, ilaç oranlarını ve tanı testlerini bilimsel eleştirellikle okuyabilmek için temel çalışma tasarımları, etki büyüklükleri, yanlılık tuzakları ve GRADE ilkeleri.'}
+                ? 'Core study designs, risk metrics, statistical fallacies, diagnostic test accuracy, reporting checklists (PRISMA/CONSORT/STROBE/COSMIN/TRIPOD+AI), and bias/certainty appraisal tools (RoB 2, ROBINS-I, QUADAS-2, AMSTAR 2, AGREE II, GRADE, Oxford CEBM).'
+                : 'Klinik çalışmaları ve ölçekleri bilimsel eleştirellikle okuyabilmek için çalışma tasarımları, etki büyüklükleri, raporlama standartları (PRISMA/CONSORT/STROBE/COSMIN/TRIPOD+AI) ile yanlılık ve kesinlik araçları (RoB 2, ROBINS-I, QUADAS-2, AMSTAR 2, AGREE II, GRADE, Oxford CEBM).'}
             </p>
           </div>
 
@@ -70,8 +71,8 @@ export const ResearchMethodologyPanel: React.FC = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 isEn
-                  ? 'Search RCT, NNT, OR, GRADE, bias...'
-                  : 'RKÇ, NNT, OR, GRADE, yanlılık ara...'
+                  ? 'Search GRADE, RoB 2, AGREE II, PRISMA...'
+                  : 'GRADE, RoB 2, AGREE II, PRISMA ara...'
               }
               className="w-full min-h-[40px] pl-8 pr-8 py-2 bg-[#F7F8F6] border border-[#D5DEE7] text-[#0F1C2E] placeholder-[#566A77] rounded-xl text-xs focus:outline-none focus:border-[#1B2A41] focus:bg-white transition-colors"
             />
@@ -168,8 +169,13 @@ export const ResearchMethodologyPanel: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-2.5 border-t border-[#E9EEF3] text-[11px] text-[#566A77]">
-              {item.references.join(' · ')}
+            <div className="pt-2.5 border-t border-[#E9EEF3] space-y-2">
+              <div className="text-[11px] text-[#566A77]">
+                {item.references.join(' · ')}
+              </div>
+              {item.links && item.links.length > 0 && (
+                <AcademicCitationLinks extraLinks={item.links} />
+              )}
             </div>
           </article>
         ))}
