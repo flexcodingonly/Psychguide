@@ -19,7 +19,9 @@ import {
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getClinicalSectionMeta } from '../i18n/uiStrings';
-import heroClinicalBooks from '../assets/images/hero_clinical_books_1794669479336.jpg';
+import heroClinicalBooksWebp from '../assets/images/hero_clinical_books_1794669479336.webp';
+import heroClinicalBooks800 from '../assets/images/hero_clinical_books_1794669479336-800w.webp';
+import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 
 interface ClinicalHubViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -71,25 +73,37 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           aria-hidden="true"
           className="hidden md:block absolute inset-y-0 right-0 w-[56%] pointer-events-none select-none"
         >
-          <img
-            src={heroClinicalBooks}
-            alt={
-              isEn
-                ? 'Psychiatry and psychopharmacology clinical reference library'
-                : 'Psikiyatri ve psikofarmakoloji başvuru kitapları'
-            }
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center opacity-90"
-          />
+          <picture className="block w-full h-full">
+            <source
+              type="image/webp"
+              srcSet={`${heroClinicalBooks800} 800w, ${heroClinicalBooksWebp} 1376w`}
+              sizes="(min-width: 1280px) 720px, 56vw"
+            />
+            <img
+              src={heroClinicalBooksWebp}
+              alt={
+                isEn
+                  ? 'Psychiatry and psychopharmacology clinical reference library'
+                  : 'Psikiyatri ve psikofarmakoloji başvuru kitapları'
+              }
+              width={1376}
+              height={768}
+              fetchPriority="high"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center opacity-90"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-r from-[#E9EEF3] via-[#E9EEF3]/95 via-42% to-transparent" />
         </div>
 
         <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-10 sm:py-14 max-w-2xl space-y-5">
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="w-5 h-px bg-[#1B2A41]" />
             <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#1B2A41]">
               {isEn ? 'FOR CLINICIANS' : 'PROFESYONELLER İÇİN'}
             </span>
+            <VerifiedFreshnessTag portal="professional" />
           </div>
 
           <h1 className="font-serif font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.15] text-[#0F1C2E]">

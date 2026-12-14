@@ -9,8 +9,11 @@ import {
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
-import heroWarmStudy from '../assets/images/hero_warm_study_1794669477320.jpg';
-import cardOpenBook from '../assets/images/card_open_book_1794669478620.jpg';
+import heroWarmStudyWebp from '../assets/images/hero_warm_study_1794669477320.webp';
+import heroWarmStudy800 from '../assets/images/hero_warm_study_1794669477320-800w.webp';
+import cardOpenBookWebp from '../assets/images/card_open_book_1794669478620.webp';
+import cardOpenBook600 from '../assets/images/card_open_book_1794669478620-600w.webp';
+import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 
 interface ResourcesPortalViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -37,20 +40,34 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
           aria-hidden="true"
           className="hidden md:block absolute inset-y-0 right-0 w-[56%] pointer-events-none select-none"
         >
-          <img
-            src={heroWarmStudy}
-            alt={isEn ? 'Clinical resources study backdrop' : 'Klinik kaynaklar kitaplık arka planı'}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center opacity-90"
-          />
+          <picture className="block w-full h-full">
+            <source
+              type="image/webp"
+              srcSet={`${heroWarmStudy800} 800w, ${heroWarmStudyWebp} 1376w`}
+              sizes="(min-width: 1280px) 720px, 56vw"
+            />
+            <img
+              src={heroWarmStudyWebp}
+              alt={isEn ? 'Clinical resources study backdrop' : 'Klinik kaynaklar kitaplık arka planı'}
+              width={1376}
+              height={768}
+              fetchPriority="high"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center opacity-90"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-r from-[#E9EEF3] via-[#E9EEF3]/90 via-35% to-transparent" />
         </div>
 
         <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-10 sm:py-12 max-w-2xl space-y-5">
           <div className="space-y-2.5">
-            <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
-              {isEn ? 'PROFESSIONAL RESOURCE CENTER' : 'PROFESYONEL KAYNAK MERKEZİ'}
-            </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
+                {isEn ? 'PROFESSIONAL RESOURCE CENTER' : 'PROFESYONEL KAYNAK MERKEZİ'}
+              </span>
+              <VerifiedFreshnessTag portal="resources" />
+            </div>
             <h1 className="font-serif font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.15] text-[#0F1C2E]">
               {isEn ? 'Clinical Resources' : 'Klinik Kaynaklar'}
             </h1>
@@ -331,12 +348,23 @@ export const ResourcesPortalView: React.FC<ResourcesPortalViewProps> = ({
             aria-hidden="true"
             className="hidden xl:block absolute right-0 inset-y-0 w-72 pointer-events-none select-none"
           >
-            <img
-              src={cardOpenBook}
-              alt={isEn ? 'Clinical reference textbook' : 'Klinik referans kitabı'}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center opacity-90"
-            />
+            <picture className="block w-full h-full">
+              <source
+                type="image/webp"
+                srcSet={`${cardOpenBook600} 600w, ${cardOpenBookWebp} 1200w`}
+                sizes="288px"
+              />
+              <img
+                src={cardOpenBookWebp}
+                alt={isEn ? 'Clinical reference textbook' : 'Klinik referans kitabı'}
+                width={1200}
+                height={896}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center opacity-90"
+              />
+            </picture>
             <div className="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-transparent" />
           </div>
         </div>

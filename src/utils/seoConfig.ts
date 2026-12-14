@@ -1308,7 +1308,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'home') {
     return finalize(
       'TRPsikiyatri | Psikiyatri, Ruh Sağlığı ve Klinik Rehber',
-      `TRPsikiyatri (${PRIMARY_DOMAIN_HOST}): Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel psikiyatri, ruh sağlığı ve psikofarmakoloji platformu.`,
+      'Hekim liderliğinde bilimsel psikiyatri, ruh sağlığı ve psikofarmakoloji platformu. Klinik rehberler, ilaç bilgileri ve hesaplayıcılar.',
       'website',
       'TRPsikiyatri Ana Sayfa',
       [],
@@ -2226,7 +2226,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'home') {
     return finalize(
       'TRPsikiyatri | Psychiatry & Psychopharmacology Reference',
-      'Independent physician-led scientific psychiatry, mental health, and psychopharmacology knowledge platform curated by Dr. Mehmet Doğuş Sönmez (TRPsych Labs).',
+      'Physician-led psychiatry, mental health and psychopharmacology resource with clinical guidelines, medication references and calculators.',
       'website',
       'TRPsikiyatri Home',
       [],

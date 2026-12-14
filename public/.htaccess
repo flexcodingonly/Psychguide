@@ -85,10 +85,14 @@ ErrorDocument 404 /404.html
   # Legacy sitemap consolidation onto canonical sitemap.xml
   RewriteRule ^sitemap-trpsikiyatri\.xml$ /sitemap.xml [R=301,L,NC]
 
+  # Single-hop permanent canonical apex redirect (www.trpsikiyatri.com -> https://trpsikiyatri.com)
+  RewriteCond %{HTTP_HOST} ^www\.trpsikiyatri\.com(:\d+)?$ [NC]
+  RewriteRule ^ https://trpsikiyatri.com%{REQUEST_URI} [R=301,L]
+
   # Same-domain HTTPS enforcement on live hosts (safe behind TLS-terminating reverse proxies)
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
-  RewriteCond %{HTTP_HOST} ^(www\.)?(trpsikiyatri\.com|psikiyatri\.io)(:\d+)?$ [NC]
+  RewriteCond %{HTTP_HOST} ^(trpsikiyatri\.com|(www\.)?psikiyatri\.io)(:\d+)?$ [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   # Legacy Path Permanent Redirects (301) to Canonical Slugs

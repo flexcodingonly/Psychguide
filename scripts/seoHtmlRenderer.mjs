@@ -248,9 +248,12 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
         </article>
         <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #D5DEE7;font-size:13px;color:#4E616E;">
           <p>${escapeHtmlText(disclaimer)}</p>
+          ${!is404 && route.dateModified ? `<p style="margin-top:6px;">${isEn ? 'Last Verified Content Update:' : 'Son Doğrulanan İçerik Güncellemesi:'} <time datetime="${escapeHtmlAttr(route.dateModified)}">${escapeHtmlText(route.dateModified)}</time></p>` : ''}
           <nav aria-label="${isEn ? 'Footer Links' : 'Alt Bilgi Bağlantıları'}" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
             <a href="${isEn ? '/en/about' : '/hakkinda'}">${isEn ? 'About' : 'Hakkımızda'}</a>
+            <a href="${isEn ? '/en/evidence-hub' : '/kanit-merkezi'}">${isEn ? 'Academix Hub' : 'Academix Hub'}</a>
             <a href="${isEn ? '/en/resources' : '/kaynaklar'}">${isEn ? 'Academic references' : 'Akademik kaynaklar'}</a>
+            <a href="${isEn ? '/en/research' : '/arastirmalar'}">${isEn ? 'Editorial methodology' : 'Editoryal metodoloji'}</a>
             <a href="${isEn ? '/en/terms' : '/kullanim-kosullari'}">${isEn ? 'Terms and Privacy' : 'Kullanım Koşulları ve Gizlilik'}</a>
             <a href="${isEn ? '/en/contact' : '/iletisim'}">${isEn ? 'Contact' : 'İletişim'}</a>
             <a href="mailto:dogussonmez@trpsikiyatri.com">dogussonmez@trpsikiyatri.com</a>

@@ -33,6 +33,7 @@ import { AcademicReferencesView, AcademicReferencesViewMode } from './AcademicRe
 import { SCIENTIFIC_EVIDENCE_DESCRIPTORS } from '../data/evidenceClassification';
 import { RESEARCH_METHODOLOGY_DATA } from '../data/researchMethodologyData';
 import { normalizeSearchText } from '../utils/searchNormalization';
+import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 
 export type EvidenceHubModuleId =
   | 'guidelines'
@@ -829,11 +830,14 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
           <span className="uppercase tracking-[0.14em]">
             SCIENTIFIC KNOWLEDGE · CLINICAL APPLICATION
           </span>
-          <span>
-            {isEn
-              ? 'TRPsych Labs · Evidence Intelligence Workspace'
-              : 'TRPsych Labs · Bilimsel Kanıt Çalışma Alanı'}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <VerifiedFreshnessTag portal="evidence_hub" tone="dark" />
+            <span>
+              {isEn
+                ? 'TRPsych Labs · Evidence Intelligence Workspace'
+                : 'TRPsych Labs · Bilimsel Kanıt Çalışma Alanı'}
+            </span>
+          </div>
         </div>
       </div>
     </div>

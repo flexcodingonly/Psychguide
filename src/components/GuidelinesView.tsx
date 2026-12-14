@@ -23,6 +23,9 @@ import { ClinicalGuideline } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { GeometricDiamondCornerOrnament } from './MedicalThemeDecorations';
 import { useLanguage } from '../i18n/LanguageContext';
+import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
+import { AcademicCitationLinks } from './AcademicCitationBadge';
+import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
 
 interface GuidelinesViewProps {
   selectedGuidelineId?: string;
@@ -297,11 +300,20 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
               <span className="px-2 py-0.5 text-[11px] text-[#566A77] bg-white border border-[#D5DEE7] font-mono tabular-nums rounded-lg">
                 {isEn ? 'Guideline Update:' : 'Kılavuz Güncellemesi:'} {activeGuideline.lastUpdated}
               </span>
+              <VerifiedFreshnessTag portal="professional" section="references" />
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#0F1C2E] tracking-tight">
               {activeGuideline.title}
             </h2>
+            {(() => {
+              const verifiedLinks = extractVerifiedAcademicLinks([activeGuideline.sourceReference, activeGuideline.title], isEn);
+              return verifiedLinks.length > 0 ? (
+                <div className="mt-2.5">
+                  <AcademicCitationLinks extraLinks={verifiedLinks} />
+                </div>
+              ) : null;
+            })()}
 
             {(activeGuideline.evidenceCertainty || activeGuideline.recommendationStrength || activeGuideline.regionalDifferences) && (
               <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">

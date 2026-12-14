@@ -26,6 +26,9 @@ import { MedicationClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVi
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContentMap';
 import { getLocalizedMedication, AFFINITY_EN_MAP } from '../i18n/enClinicalData';
+import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
+import { AcademicCitationLinks } from './AcademicCitationBadge';
+import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
 
 const getClinicalStatusMeta = (status: MedicationClinicalStatus | undefined, isEn: boolean) => {
   switch (status) {
@@ -514,6 +517,11 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                     {isEn ? 'Half-Life (t½):' : 'Yarılanma Ömrü (t½):'} {activeMed.halfLife}
                   </span>
                 )}
+                <VerifiedFreshnessTag
+                  portal="professional"
+                  section="treatments"
+                  targetId={activeMed.id}
+                />
               </div>
 
               <div className="flex items-center gap-2">
@@ -820,20 +828,29 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                   </div>
                 )}
 
-                {activeMed.references && activeMed.references.length > 0 && (
-                  <div className="p-4 rounded-xl border border-[#D5DEE7] bg-white text-xs">
-                    <span className="font-bold text-[#1B2A41] uppercase font-mono text-[11px] tracking-wider block mb-1.5">
-                      {isEn ? 'Primary References' : 'Birincil Kaynaklar'}
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeMed.references.map((ref, idx) => (
-                        <span key={idx} className="px-2.5 py-1 rounded bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C]">
-                          {ref}
-                        </span>
-                      ))}
+                {activeMed.references && activeMed.references.length > 0 && (() => {
+                  const verifiedLinks = extractVerifiedAcademicLinks(
+                    [...activeMed.references, activeMed.regionalApprovals || '', activeMed.regulatoryNotes || ''],
+                    isEn
+                  );
+                  return (
+                    <div className="p-4 rounded-xl border border-[#D5DEE7] bg-white text-xs space-y-2.5">
+                      <span className="font-bold text-[#1B2A41] uppercase font-mono text-[11px] tracking-wider block">
+                        {isEn ? 'Primary References' : 'Birincil Kaynaklar'}
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeMed.references.map((ref, idx) => (
+                          <span key={idx} className="px-2.5 py-1 rounded bg-[#F7F8F6] border border-[#D5DEE7] text-[#3B4E5C]">
+                            {ref}
+                          </span>
+                        ))}
+                      </div>
+                      {verifiedLinks.length > 0 && (
+                        <AcademicCitationLinks extraLinks={verifiedLinks} />
+                      )}
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
               </div>
             )}
 

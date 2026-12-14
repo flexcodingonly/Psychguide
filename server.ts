@@ -537,15 +537,16 @@ async function startServer() {
     if (
       isProduction &&
       !isIframeSandbox &&
-      !isHttpsRequest &&
-      rawForwardedProto === 'http' &&
       (req.method === 'GET' || req.method === 'HEAD') &&
       req.path !== '/health' &&
       req.path !== '/healthz'
     ) {
       const hostHeader = String(req.headers.host || '').trim();
       const hostOnly = extractHostname(hostHeader);
-      if (LIVE_CANONICAL_HOSTS.has(hostOnly)) {
+      if (hostOnly === 'www.trpsikiyatri.com') {
+        return res.redirect(301, `https://trpsikiyatri.com${req.originalUrl}`);
+      }
+      if (!isHttpsRequest && rawForwardedProto === 'http' && LIVE_CANONICAL_HOSTS.has(hostOnly)) {
         return res.redirect(301, `https://${hostHeader}${req.originalUrl}`);
       }
     }

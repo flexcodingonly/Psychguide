@@ -1699,7 +1699,12 @@ export default function App() {
                 <h2 className="text-sm font-semibold text-[#F4F4F5] tracking-tight">
                   {lang === 'en' ? 'Scientific Transparency' : 'Bilimsel Şeffaflık'}
                 </h2>
-                <ul className="space-y-2.5 text-sm text-[#AAB7C4]">
+                <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                  {lang === 'en'
+                    ? 'Dr. Mehmet Doğuş Sönmez — Founder and Scientific Editor'
+                    : 'Dr. Mehmet Doğuş Sönmez — Kurucu ve Bilimsel Editör'}
+                </p>
+                <ul className="space-y-2 text-sm text-[#AAB7C4]">
                   <li>
                     <a
                       href={getRoutePath('about', undefined, undefined, lang)}
@@ -1715,6 +1720,19 @@ export default function App() {
                   </li>
                   <li>
                     <a
+                      href={getRoutePath('evidence_hub', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('evidence_hub');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {lang === 'en' ? 'Academix Hub (Evidence Hub)' : 'Academix Hub (Bilimsel Kanıt Merkezi)'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
                       href={getRoutePath('resources', undefined, undefined, lang)}
                       onClick={(e) => {
                         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -1723,7 +1741,20 @@ export default function App() {
                       }}
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
-                      {lang === 'en' ? 'Academic references' : 'Akademik kaynaklar'}
+                      {lang === 'en' ? 'Academic guideline & textbook library' : 'Akademik kılavuz ve ders kitabı kütüphanesi'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('research', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('research', undefined, 'methodology');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {lang === 'en' ? 'Editorial methodology & evidence classification' : 'Editoryal metodoloji ve kanıt sınıflandırması'}
                     </a>
                   </li>
                   <li>

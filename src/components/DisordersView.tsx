@@ -24,6 +24,9 @@ import { DisorderClinicalGlyph } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
 import { getLocalizedDisorder } from '../i18n/enClinicalData';
+import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
+import { AcademicCitationLinks } from './AcademicCitationBadge';
+import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
 
 const EN_DISORDER_CATEGORIES: Record<string, string> = {
   Tümü: 'All',
@@ -512,6 +515,11 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                 <span className="px-2.5 py-1 bg-[#F7F8F6] text-[#3B4E5C] border border-[#D5DEE7] font-medium rounded-lg">
                   {getDisorderCategory(activeDisorder)}
                 </span>
+                <VerifiedFreshnessTag
+                  portal="professional"
+                  section="disorders"
+                  targetId={activeDisorder.id}
+                />
                 {activeDisorder.isSyndromeOrSpecifier && (
                   <span className="px-2.5 py-1 bg-[#f6ecd6] text-[#724e10] border border-[#e2cf9e] font-semibold rounded-lg">
                     {isEn
@@ -702,14 +710,22 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                   </div>
                 )}
 
-                {activeDisorder.references && activeDisorder.references.length > 0 && (
-                  <div className="p-3.5 bg-[#E9EEF3]/50 border border-[#D5DEE7] rounded-xl text-xs text-[#3B4E5C]">
-                    <strong className="text-[#1B2A41] font-mono uppercase text-[11px] mr-2">
-                      {isEn ? 'References:' : 'Kaynaklar:'}
-                    </strong>
-                    <span>{activeDisorder.references.join(' · ')}</span>
-                  </div>
-                )}
+                {activeDisorder.references && activeDisorder.references.length > 0 && (() => {
+                  const verifiedLinks = extractVerifiedAcademicLinks(activeDisorder.references, isEn);
+                  return (
+                    <div className="p-3.5 bg-[#E9EEF3]/50 border border-[#D5DEE7] rounded-xl text-xs text-[#3B4E5C] space-y-2">
+                      <div>
+                        <strong className="text-[#1B2A41] font-mono uppercase text-[11px] mr-2">
+                          {isEn ? 'References:' : 'Kaynaklar:'}
+                        </strong>
+                        <span>{activeDisorder.references.join(' · ')}</span>
+                      </div>
+                      {verifiedLinks.length > 0 && (
+                        <AcademicCitationLinks extraLinks={verifiedLinks} />
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             )}
 

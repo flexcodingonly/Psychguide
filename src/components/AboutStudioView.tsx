@@ -13,6 +13,7 @@ import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getRoutePath } from '../utils/seoConfig';
 import { OrbitalGeometryOrnament } from './MedicalThemeDecorations';
+import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 
 interface AboutStudioViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -171,9 +172,12 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] shrink-0">
-            <Stethoscope className="w-4 h-4" />
-            <span>{isEn ? 'Clinical Psychiatry & Psychotherapy' : 'Klinik Psikiyatri & Psikoterapi'}</span>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <VerifiedFreshnessTag portal="about" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41]">
+              <Stethoscope className="w-4 h-4" />
+              <span>{isEn ? 'Clinical Psychiatry & Psychotherapy' : 'Klinik Psikiyatri & Psikoterapi'}</span>
+            </div>
           </div>
         </div>
 

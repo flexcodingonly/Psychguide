@@ -577,12 +577,17 @@ const robotsPreservedOk =
   robotsTxtContent.includes('Disallow: /*?*search=') &&
   robotsTxtContent.includes(`Sitemap: ${payload.primaryDomain}/sitemap.xml`);
 
-const hasActiveCrossDomainRedirect = htaccessContent
-  .split('\n')
-  .some(line => {
-    const t = line.trim();
-    return t && !t.startsWith('#') && /RewriteRule.*\b(psikiyatri\.io|trpsikiyatri\.com)\b.*R=301/i.test(t);
-  });
+const htaccessLines = htaccessContent.split('\n');
+const hasActiveCrossDomainRedirect = htaccessLines.some((line, idx) => {
+  const t = line.trim();
+  if (!t || t.startsWith('#')) return false;
+  if (!/RewriteRule.*\b(psikiyatri\.io|trpsikiyatri\.com)\b.*R=301/i.test(t)) return false;
+  const prevCond = (htaccessLines[idx - 1] || '').trim();
+  const isSameDomainWwwCanon =
+    /^RewriteCond\s+%\{HTTP_HOST\}\s+\^www\\\.trpsikiyatri\\\.com/i.test(prevCond) &&
+    /https:\/\/trpsikiyatri\.com%\{REQUEST_URI\}/i.test(t);
+  return !isSameDomainWwwCanon;
+});
 
 const markdownNoIndexOk =
   htaccessContent.includes('Header set X-Robots-Tag "noindex, follow"') &&

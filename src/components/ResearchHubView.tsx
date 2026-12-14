@@ -26,6 +26,8 @@ import { NavSection, UserPortalMode } from '../types';
 import { copyToClipboard } from '../utils/clipboard';
 import { normalizeSearchText } from '../utils/searchNormalization';
 import { OrbitalGeometryOrnament } from './MedicalThemeDecorations';
+import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
+import { AcademicCitationLinks } from './AcademicCitationBadge';
 
 const ResearchMethodologyPanel = React.lazy(() =>
   import('./ResearchMethodologyPanel').then((m) => ({ default: m.ResearchMethodologyPanel }))
@@ -210,13 +212,16 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
         <OrbitalGeometryOrnament className="absolute -right-8 -top-8 w-52 h-52 text-[#1B2A41]/[0.07]" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
           <div className="space-y-2.5 max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.11em] text-[#1B2A41]">
-              <FlaskConical className="w-4 h-4" />
-              <span>
-                {isEn
-                  ? 'RESEARCH & SCIENTIFIC INNOVATION HUB · CRITICAL APPRAISAL'
-                  : 'ARAŞTIRMA & BİLİMSEL YENİLİKLER MERKEZİ · ELEŞTİREL DEĞERLENDİRME'}
-              </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.11em] text-[#1B2A41]">
+                <FlaskConical className="w-4 h-4" />
+                <span>
+                  {isEn
+                    ? 'RESEARCH & SCIENTIFIC INNOVATION HUB · CRITICAL APPRAISAL'
+                    : 'ARAŞTIRMA & BİLİMSEL YENİLİKLER MERKEZİ · ELEŞTİREL DEĞERLENDİRME'}
+                </span>
+              </div>
+              <VerifiedFreshnessTag portal="research" />
             </div>
             <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] leading-tight">
               {isEn
@@ -613,9 +618,16 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
                 </p>
               </div>
 
-              <div className="text-xs font-mono text-[#4E616E] pt-3 border-t border-[#E9EEF3] leading-relaxed">
-                <strong className="text-[#0F1C2E]">{isEn ? 'Full Citation:' : 'Tam Kaynak:'}</strong>{' '}
-                {activeStudy.citation}
+              <div className="text-xs font-mono text-[#4E616E] pt-3 border-t border-[#E9EEF3] leading-relaxed space-y-2">
+                <div>
+                  <strong className="text-[#0F1C2E]">{isEn ? 'Full Citation:' : 'Tam Kaynak:'}</strong>{' '}
+                  {activeStudy.citation}
+                </div>
+                <AcademicCitationLinks
+                  doi={activeStudy.doi}
+                  pmid={activeStudy.pmid}
+                  url={activeStudy.officialUrl}
+                />
               </div>
             </div>
 
