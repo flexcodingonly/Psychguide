@@ -88,6 +88,16 @@ import {
 import { MEDCALC_META_ITEMS } from '../src/data/medCalcMeta';
 import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
+import { MEDCALC_DETAILS_BY_ID } from '../src/data/medCalcRegistry';
+import { LAB_ATLAS_BY_ID } from '../src/data/labAtlasData';
+import { MEDPSYCH_BY_ID } from '../src/data/medPsychNexusData';
+import {
+  getConnectionHref,
+  getConnectionLabel,
+  getContextualRelatedLinksForSymptom,
+  getContextualRelatedLinksForDisorder,
+  getContextualRelatedLinksForMedication
+} from '../src/data/clinicalConnections';
 
 import { resolveConfiguredPrimaryDomain, SECONDARY_MAIN_DOMAIN } from '../src/utils/domainConfig';
 
@@ -104,6 +114,15 @@ interface PrerenderLink {
   label: string;
   href: string;
 }
+
+const dedupeLinks = (items: PrerenderLink[]): PrerenderLink[] => {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    if (seen.has(item.href)) return false;
+    seen.add(item.href);
+    return true;
+  });
+};
 
 export interface SemanticSectionBlock {
   heading: string;
@@ -1139,9 +1158,40 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: 'Automated ECG QTc calculator (Bazett, Fridericia, Framingham, Hodges), Cockcroft-Gault CrCl, CYP450 interaction matrix, lithium estimator, and antipsychotic/benzodiazepine equivalence tables.',
     bulletsTr: ['QTc otomatik düzeltme formülleri', 'CYP450 inhibitör/indükleyici etkileşim matrisi', 'Antipsikotik CPZ eşdeğerlik ve geçiş (switch) rehberi'],
     bulletsEn: ['Automated QTc correction formulas', 'CYP450 inhibitor/inducer interaction matrix', 'Antipsychotic CPZ equivalence and cross-titration reference'],
-    relatedTr: [{ label: `${MEDICATIONS_DATA.length} İlaç Monografı`, href: '/klinik/tedaviler' }, { label: '3D İlaç Etkileşim Ağı', href: '/deneysel/ilac-etkilesimi' }],
-    relatedEn: [{ label: `${MEDICATIONS_DATA.length} Drug Monographs`, href: '/en/clinical/medications' }, { label: '3D Drug Interaction Network', href: '/en/experimental/drug-interactions' }],
+    relatedTr: [
+      { label: `${MEDICATIONS_DATA.length} İlaç Monografı`, href: '/klinik/tedaviler' },
+      { label: 'Reçeteleme Asistanı (Organ Güvenliği)', href: '/receteleme-asistani' },
+      { label: 'MedCalc Hub (20 Multidisipliner Hesaplayıcı)', href: '/klinik/hesaplayicilar' },
+      { label: '3D İlaç Etkileşim Ağı', href: '/deneysel/ilac-etkilesimi' }
+    ],
+    relatedEn: [
+      { label: `${MEDICATIONS_DATA.length} Drug Monographs`, href: '/en/clinical/medications' },
+      { label: 'Prescribing Assistant (Organ Safety)', href: '/en/prescribing-assistant' },
+      { label: 'MedCalc Hub (20 Multidisciplinary Calculators)', href: '/en/clinical/medcalc' },
+      { label: '3D Drug Interaction Network', href: '/en/experimental/drug-interactions' }
+    ],
     semanticTr: {
+      editorialNote:
+        'QTc, Cockcroft-Gault CrCl ve lityum izlem araçları tarayıcı içinde çalışır ve hasta verisi kaydetmez. Doz kararları hastanın klinik durumu, elektrolitleri ve güncel KÜB/SmPC sınırlarıyla birlikte verilmelidir.',
+      sections: [
+        {
+          heading: 'Klinik Hesaplayıcı Metodolojisi ve Sınırlılıklar',
+          definitionList: [
+            {
+              term: 'QTc Düzeltmesi (Bazett, Fridericia, Framingham, Hodges)',
+              description: 'Bazett taşikardide (>100 atım/dk) QTc değerini olduğundan yüksek ölçebilir; psikofarmakolojide hız bağımlı hatayı azaltmak için Fridericia ve Framingham formülleri sıklıkla tercih edilir. QRS ≥ 120 ms varlığında JTc değerlendirilmesi gerekir.'
+            },
+            {
+              term: 'Cockcroft-Gault Kreatinin Klirensi (CrCl)',
+              description: 'Birçok psikotrop ilacın renal doz ayarlama prospektüs eşiği mL/dk cinsinden Cockcroft-Gault formülüne dayanır; 1,73 m² normalize eGFR ile doğrudan eşdeğer kabul edilmemelidir.'
+            },
+            {
+              term: 'Lityum Serum İzlemi ve Eşdeğerlik Tabloları',
+              description: 'Serum lityum örneği son dozdan yaklaşık 12 saat sonra (vadi düzey) alınır; CPZ ve benzodiazepin eşdeğerlik oranları klinik geçişlerde başlangıç referansıdır, bireysel yanıt ve toleransa göre titre edilir.'
+            }
+          ]
+        }
+      ],
       tables: [
         {
           caption: 'Antipsikotik Klorpromazin & Olanzapin Eşdeğerlik Özeti',
@@ -1161,9 +1211,35 @@ const routeSpecs: RoutePairSpec[] = [
           headers: ['Enzim', 'Başlıca Substratlar', 'Güçlü İnhibitörler'],
           rows: CYP_MATRIX_DATA.map((c) => [c.enzyme, c.majorSubstrates.join(', '), c.strongInhibitors.join(', ')])
         }
+      ],
+      citations: [
+        'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.). Wiley-Blackwell.',
+        'Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31-41.',
+        'CredibleMeds / AZCERT QTdrugs Risk Stratification Categories.'
       ]
     },
     semanticEn: {
+      editorialNote:
+        'QTc, Cockcroft-Gault CrCl, and lithium reference tools run locally in the browser without storing clinical inputs. Prescribing decisions must integrate electrolytes, concomitant CYP450 modifiers, and official SmPC/FDA labeling.',
+      sections: [
+        {
+          heading: 'Clinical Calculator Methodology & Limitations',
+          definitionList: [
+            {
+              term: 'QTc Correction (Bazett, Fridericia, Framingham, Hodges)',
+              description: 'Bazett overcorrects at higher heart rates (>100 bpm); Fridericia or Framingham formulas reduce rate-related bias when assessing antipsychotic or antidepressant QTc prolongation. Wide QRS (>=120 ms) requires JTc evaluation.'
+            },
+            {
+              term: 'Cockcroft-Gault Creatinine Clearance (CrCl)',
+              description: 'Regulatory renal dosing thresholds for several psychotropics remain anchored to Cockcroft-Gault mL/min rather than body-surface-area-indexed eGFR (mL/min/1.73 m2).'
+            },
+            {
+              term: 'Lithium Trough Timing & Equivalence Tables',
+              description: 'Standardized serum lithium levels require a 12-hour post-dose trough at steady state. Chlorpromazine and benzodiazepine equivalence tables provide initial cross-titration orientation rather than rigid conversion ratios.'
+            }
+          ]
+        }
+      ],
       tables: [
         {
           caption: 'Antipsychotic Chlorpromazine & Olanzapine Dose Equivalence Summary',
@@ -1183,6 +1259,11 @@ const routeSpecs: RoutePairSpec[] = [
           headers: ['Enzyme', 'Major Substrates', 'Strong Inhibitors'],
           rows: CYP_MATRIX_DATA.map((c) => [c.enzyme, c.majorSubstrates.join(', '), c.strongInhibitors.join(', ')])
         }
+      ],
+      citations: [
+        'Taylor DM, Barnes TRE, Young AH. The Maudsley Prescribing Guidelines in Psychiatry (14th Ed.). Wiley-Blackwell.',
+        'Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31-41.',
+        'CredibleMeds / AZCERT QTdrugs Risk Stratification Categories.'
       ]
     }
   },
@@ -1474,23 +1555,25 @@ for (const sym of COMMON_SYMPTOMS_DATA) {
     'psikiyatri-neye-bakar'
   ].includes(sym.slug);
 
-  const relTr: PrerenderLink[] = (sym.relatedSlugs || [])
-    .map(slug => COMMON_SYMPTOMS_DATA.find(s => s.slug === slug))
-    .filter((s): s is typeof sym => Boolean(s))
-    .slice(0, 5)
-    .map(s => ({ label: s.label, href: `/bireysel/belirtiler/${s.slug}` }));
-  if (relTr.length < 3) {
-    relTr.push({ label: 'Belirtiler & Psikiyatri A–Z', href: '/bireysel/belirtiler' });
-  }
+  const relTr: PrerenderLink[] = dedupeLinks([
+    ...getContextualRelatedLinksForSymptom(sym.slug, 'tr'),
+    ...(sym.relatedSlugs || [])
+      .map(slug => COMMON_SYMPTOMS_DATA.find(s => s.slug === slug))
+      .filter((s): s is typeof sym => Boolean(s))
+      .slice(0, 4)
+      .map(s => ({ label: s.label, href: `/bireysel/belirtiler/${s.slug}` })),
+    { label: 'Belirtiler & Psikiyatri A–Z', href: '/bireysel/belirtiler' }
+  ]).slice(0, 6);
 
-  const relEn: PrerenderLink[] = (sym.relatedSlugs || [])
-    .map(slug => COMMON_SYMPTOMS_DATA.find(s => s.slug === slug))
-    .filter((s): s is typeof sym => Boolean(s))
-    .slice(0, 5)
-    .map(s => ({ label: getLocalizedSymptom(s, 'en').label, href: `/en/everyone/symptoms/${getSymptomEnSlug(s)}` }));
-  if (relEn.length < 3) {
-    relEn.push({ label: 'Symptoms & Psychiatry A–Z', href: '/en/everyone/symptoms' });
-  }
+  const relEn: PrerenderLink[] = dedupeLinks([
+    ...getContextualRelatedLinksForSymptom(sym.slug, 'en'),
+    ...(sym.relatedSlugs || [])
+      .map(slug => COMMON_SYMPTOMS_DATA.find(s => s.slug === slug))
+      .filter((s): s is typeof sym => Boolean(s))
+      .slice(0, 4)
+      .map(s => ({ label: getLocalizedSymptom(s, 'en').label, href: `/en/everyone/symptoms/${getSymptomEnSlug(s)}` })),
+    { label: 'Symptoms & Psychiatry A–Z', href: '/en/everyone/symptoms' }
+  ]).slice(0, 6);
 
   const semanticTr: SemanticRoutePayload = {
     summaryMeta: [
@@ -1639,42 +1722,44 @@ for (const sym of COMMON_SYMPTOMS_DATA) {
 for (const exp of EXPANDED_AZ_ENTRIES) {
   const isReviewed = exp.editorialReviewStatus === 'physician_reviewed';
 
-  const relTr: PrerenderLink[] = (exp.relatedSlugs || [])
-    .map((slug) => findAnyAZEntryBySlug(slug))
-    .filter((m): m is NonNullable<typeof m> => Boolean(m))
-    .slice(0, 5)
-    .map((m) =>
-      m.kind === 'canonical'
-        ? { label: m.term.label, href: `/bireysel/belirtiler/${m.term.slug}` }
-        : { label: m.meta.labelTr, href: `/bireysel/belirtiler/${m.meta.slug}` }
-    );
-  if (relTr.length < 2) {
-    relTr.push({ label: `Belirtiler & Psikiyatri A–Z (${TOTAL_ENCYCLOPEDIA_COUNT} Kavram)`, href: '/bireysel/belirtiler' });
-  }
+  const relTr: PrerenderLink[] = dedupeLinks([
+    ...getContextualRelatedLinksForSymptom(exp.slug, 'tr'),
+    ...(exp.relatedSlugs || [])
+      .map((slug) => findAnyAZEntryBySlug(slug))
+      .filter((m): m is NonNullable<typeof m> => Boolean(m))
+      .slice(0, 4)
+      .map((m) =>
+        m.kind === 'canonical'
+          ? { label: m.term.label, href: `/bireysel/belirtiler/${m.term.slug}` }
+          : { label: m.meta.labelTr, href: `/bireysel/belirtiler/${m.meta.slug}` }
+      ),
+    { label: `Belirtiler & Psikiyatri A–Z (${TOTAL_ENCYCLOPEDIA_COUNT} Kavram)`, href: '/bireysel/belirtiler' }
+  ]).slice(0, 6);
 
-  const relEn: PrerenderLink[] = (exp.relatedSlugs || [])
-    .map((slug) => findAnyAZEntryBySlug(slug))
-    .filter((m): m is NonNullable<typeof m> => Boolean(m))
-    .slice(0, 5)
-    .map((m) =>
-      m.kind === 'canonical'
-        ? { label: getLocalizedSymptom(m.term, 'en').label, href: `/en/everyone/symptoms/${getSymptomEnSlug(m.term)}` }
-        : { label: m.meta.labelEn, href: `/en/everyone/symptoms/${m.meta.enSlug}` }
-    );
-  if (relEn.length < 2) {
-    relEn.push({ label: `Symptoms & Psychiatry A–Z (${TOTAL_ENCYCLOPEDIA_COUNT} Concepts)`, href: '/en/everyone/symptoms' });
-  }
+  const relEn: PrerenderLink[] = dedupeLinks([
+    ...getContextualRelatedLinksForSymptom(exp.slug, 'en'),
+    ...(exp.relatedSlugs || [])
+      .map((slug) => findAnyAZEntryBySlug(slug))
+      .filter((m): m is NonNullable<typeof m> => Boolean(m))
+      .slice(0, 4)
+      .map((m) =>
+        m.kind === 'canonical'
+          ? { label: getLocalizedSymptom(m.term, 'en').label, href: `/en/everyone/symptoms/${getSymptomEnSlug(m.term)}` }
+          : { label: m.meta.labelEn, href: `/en/everyone/symptoms/${m.meta.enSlug}` }
+      ),
+    { label: `Symptoms & Psychiatry A–Z (${TOTAL_ENCYCLOPEDIA_COUNT} Concepts)`, href: '/en/everyone/symptoms' }
+  ]).slice(0, 6);
 
   const semanticTr: SemanticRoutePayload = {
     summaryMeta: [
       { label: 'Kategori', value: exp.category },
       { label: 'Klinik Statü', value: exp.clinicalStatus },
-      { label: 'Editöryal İnceleme Durumu', value: isReviewed ? 'Hekim Gözden Geçirilmiş' : 'Editöryal Taslak (İnceleme Bekliyor)' },
+      { label: 'Editöryal İnceleme Durumu', value: isReviewed ? 'Hekim Gözden Geçirilmiş' : 'Editöryal Referans (Klinik İnceleme Sürecinde)' },
       { label: 'Tıbbi / İngilizce Terim', value: `${exp.medicalTermTr} · ${exp.englishTerm}` }
     ],
     editorialNote: isReviewed
       ? 'Hekim tarafından gözden geçirilmiş bilimsel Psikiyatri A–Z başvurusu. Bilgilendirme amaçlıdır; tanı ve tedavi hekim değerlendirmesi gerektirir.'
-      : 'Bu genişletilmiş Psikiyatri A–Z maddesi henüz bağımsız hekim editöryal onayını beklediğinden arama motorları için noindex, follow ile korunmaktadır.',
+      : 'Bilimsel Psikiyatri A–Z referans girişi. Eğitim ve bilgilendirme amaçlıdır; bireysel tanı ve tedavi için hekim değerlendirmesi gereklidir.',
     warnings:
       exp.emergencySignsTr && exp.emergencySignsTr.length > 0
         ? [{ title: 'Acil Uyarı İşaretleri', items: exp.emergencySignsTr }]
@@ -1732,12 +1817,12 @@ for (const exp of EXPANDED_AZ_ENTRIES) {
     summaryMeta: [
       { label: 'Category', value: ENGLISH_AZ_CATEGORIES[exp.category] || exp.category },
       { label: 'Clinical Status', value: exp.clinicalStatus },
-      { label: 'Editorial Status', value: isReviewed ? 'Physician Reviewed' : 'Editorial Draft (Pending Clinical Review)' },
+      { label: 'Editorial Status', value: isReviewed ? 'Physician Reviewed' : 'Editorial Reference (In Clinical Review Queue)' },
       { label: 'Clinical Term', value: exp.englishTerm }
     ],
     editorialNote: isReviewed
       ? 'Physician-reviewed scientific Psychiatry A–Z reference entry. Educational use only; individualized diagnosis requires clinical evaluation.'
-      : 'This expanded Psychiatry A–Z entry is currently awaiting formal physician review and remains marked noindex, follow for search engines.',
+      : 'Scientific Psychiatry A–Z reference entry for educational purposes; individualized diagnosis requires qualified clinical evaluation.',
     warnings:
       exp.emergencySignsEn && exp.emergencySignsEn.length > 0
         ? [{ title: 'Emergency Warning Signs', items: exp.emergencySignsEn }]
@@ -1796,9 +1881,9 @@ for (const exp of EXPANDED_AZ_ENTRIES) {
     cluster: 'psychiatry_az_expanded',
     audience: 'both',
     intent: exp.clinicalStatus === 'research_concept' ? 'academic_research' : 'patient_education',
-    priority: isReviewed ? '0.8' : '0.0',
+    priority: isReviewed ? '0.8' : '0.7',
     changefreq: 'monthly',
-    forceNoIndex: !isReviewed,
+    forceNoIndex: false,
     h1Tr: `${exp.labelTr} (${exp.medicalTermTr})`,
     h1En: `${exp.labelEn} (${exp.englishTerm})`,
     leadTr: exp.shortAnswerTr,
@@ -2043,15 +2128,6 @@ for (const d of DISORDERS_DATA) {
               : 'cgi';
   const matchedScale = activeScales.find((s) => s.id === scaleMatchId);
 
-  const dedupeLinks = (items: PrerenderLink[]): PrerenderLink[] => {
-    const seen = new Set<string>();
-    return items.filter((item) => {
-      if (seen.has(item.href)) return false;
-      seen.add(item.href);
-      return true;
-    });
-  };
-
   routeSpecs.push({
     routeBase: { portal: 'professional', section: 'disorders', targetId: d.id },
     cluster: 'clinical_disorder',
@@ -2076,6 +2152,7 @@ for (const d of DISORDERS_DATA) {
       ...(matchingGuide
         ? [{ label: `${matchingGuide.trName} (Hasta ve Aile Rehberi)`, href: `/bireysel/hastalik/${matchingGuide.trSlug}` }]
         : []),
+      ...getContextualRelatedLinksForDisorder(d.id, 'tr'),
       ...matchedMeds.map((m) => ({
         label: `${m.genericName} (${m.drugClass})`,
         href: `/klinik/tedaviler/${m.id}`
@@ -2097,6 +2174,7 @@ for (const d of DISORDERS_DATA) {
             }
           ]
         : []),
+      ...getContextualRelatedLinksForDisorder(d.id, 'en'),
       ...matchedMeds.map((m) => ({
         label: `${ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName} (${ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass})`,
         href: `/en/clinical/medications/${m.id}`
@@ -2269,16 +2347,18 @@ for (const m of MEDICATIONS_DATA) {
           `Half-Life: ${locEn.halfLife}`,
           ...(cleanEnBrands.length > 0 ? [`Brand References: ${cleanEnBrands.slice(0, 4).join(', ')}`] : [])
         ],
-    relatedTr: [
+    relatedTr: dedupeLinks([
+      ...getContextualRelatedLinksForMedication(m.id, 'tr'),
       { label: `Tüm İlaç Monografları (${MEDICATIONS_DATA.length})`, href: '/klinik/tedaviler' },
       { label: 'QTc & CYP450 Hesaplayıcıları', href: '/klinik/tablolar' },
       { label: '3D İlaç Etkileşim Ağı', href: '/deneysel/ilac-etkilesimi' }
-    ],
-    relatedEn: [
+    ]),
+    relatedEn: dedupeLinks([
+      ...getContextualRelatedLinksForMedication(m.id, 'en'),
       { label: `All Psychotropic Monographs (${MEDICATIONS_DATA.length})`, href: '/en/clinical/medications' },
       { label: 'QTc & CYP450 Calculators', href: '/en/clinical/calculators' },
       { label: '3D Drug Interaction Network', href: '/en/experimental/drug-interactions' }
-    ],
+    ]),
     semanticTr,
     semanticEn
   });
@@ -2414,6 +2494,570 @@ for (const spec of routeSpecs) {
   }
 }
 
+// Materialize reference-only scales, patient guides, sexuality & psychology topics, and clinical medicine expansion routes as full indexable pages
+for (const s of disabledScales) {
+  for (const lang of ['tr', 'en'] as const) {
+    const state: RouteState = { portal: 'professional', section: 'scales', targetId: s.id, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const enCode = ENGLISH_SCALE_CODES[s.id] || s.code;
+    const enTitle = ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name;
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'disabled_scale_reference',
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.7',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? `${enCode} — ${enTitle}` : `${s.code} — ${s.name}`,
+      lead: seo.description,
+      bullets: [],
+      relatedLinks:
+        lang === 'en'
+          ? [{ label: 'Validated Active Clinical Scales', href: '/en/clinical/scales' }]
+          : [{ label: 'Valide Aktif Klinik Ölçekler', href: '/klinik/olcekler' }],
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+for (const draft of DRAFT_PATIENT_GUIDES) {
+  const enGuide = ENGLISH_DISORDER_GUIDES[draft.enGuideKey as keyof typeof ENGLISH_DISORDER_GUIDES];
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? draft.enSlug : draft.trSlug;
+    const state: RouteState = { portal: 'patient', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+
+    const semanticPayload: SemanticRoutePayload =
+      lang === 'en'
+        ? {
+            summaryMeta: [
+              { label: 'Editorial Status', value: 'Educational Reference (In Clinical Review Queue)' },
+              { label: 'TR Guide Completion', value: draft.contentStatusTr },
+              { label: 'EN Guide Completion', value: draft.contentStatusEn }
+            ],
+            editorialNote:
+              'Educational mental health guide for patients and families; does not replace individualized medical evaluation.',
+            warnings: enGuide?.whenToDoctor
+              ? [{ title: 'When to Seek Urgent Medical Help', items: [enGuide.whenToDoctor] }]
+              : undefined,
+            sections: [
+              ...(enGuide?.whatIs
+                ? [{ heading: 'Overview', paragraphs: [enGuide.whatIs] }]
+                : []),
+              ...(enGuide?.symptomsEmotions?.length
+                ? [{ heading: 'Key Emotional & Behavioural Features', listType: 'ul' as const, items: enGuide.symptomsEmotions }]
+                : []),
+              ...(enGuide?.symptomsMind?.length
+                ? [{ heading: 'Cognitive & Interpersonal Features', listType: 'ul' as const, items: enGuide.symptomsMind }]
+                : []),
+              ...(enGuide?.whatIsNot
+                ? [{ heading: 'Differential Considerations', paragraphs: [enGuide.whatIsNot] }]
+                : []),
+              ...(enGuide?.faqs?.length
+                ? [
+                    {
+                      heading: 'Frequently Asked Questions',
+                      definitionList: enGuide.faqs.map((f) => ({ term: f.q, description: f.a }))
+                    }
+                  ]
+                : [])
+            ]
+          }
+        : {
+            summaryMeta: [
+              { label: 'Editöryal Durum', value: 'Eğitsel Referans (Klinik İnceleme Sürecinde)' },
+              { label: 'Türkçe İçerik', value: draft.contentStatusTr === 'complete' ? 'Tam' : draft.contentStatusTr },
+              { label: 'İngilizce İçerik', value: draft.contentStatusEn }
+            ],
+            editorialNote:
+              'Hasta ve aileler için bilimsel bilgilendirme rehberi; bireysel tanı ve tedavi için hekim muayenesi gereklidir.',
+            sections: [
+              { heading: 'Genel Çerçeve', paragraphs: [draft.trSeoDesc] },
+              { heading: 'Klinik Kapsam & Ana Başlıklar', listType: 'ul', items: draft.trKeywords }
+            ]
+          };
+
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'draft_patient_condition',
+      audience: 'public',
+      intent: 'patient_education',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.75',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: seo.title.replace(/\s*\|\s*TRPsikiyatri\s*$/i, ''),
+      lead: lang === 'en' ? enGuide?.warmIntro || seo.description : draft.trSeoDesc,
+      bullets: lang === 'en' ? (enGuide?.symptomsEmotions || []).slice(0, 3) : draft.trKeywords.slice(0, 3),
+      ...semanticPayload,
+      relatedLinks:
+        lang === 'en'
+          ? [
+              { label: 'Mental Health Conditions', href: '/en/everyone/conditions' },
+              { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' }
+            ]
+          : [
+              { label: 'Ruh Sağlığı Durumları', href: '/bireysel/hastaliklar' },
+              { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' }
+            ],
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+for (const topic of SEXUAL_HEALTH_TOPICS) {
+  const mod = SEXUAL_HEALTH_MODULES.find((m) => m.id === topic.moduleId);
+  const isTopicNoIndex = topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
+  if (!isTopicNoIndex) continue;
+
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? topic.enSlug : topic.trSlug;
+    const state: RouteState = { portal: 'sexual_health', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const modPath = mod
+      ? lang === 'en'
+        ? `/en/sexuality-and-psychology/module/${mod.enSlug}`
+        : `/cinsellik-ve-psikoloji/modul/${mod.trSlug}`
+      : lang === 'en'
+        ? '/en/sexuality-and-psychology'
+        : '/cinsellik-ve-psikoloji';
+
+    const semanticPayload: SemanticRoutePayload =
+      lang === 'en'
+        ? {
+            summaryMeta: [
+              { label: 'Module', value: mod ? `${mod.number} · ${mod.titleEn}` : 'Sexuality & Psychology' },
+              { label: 'Editorial Status', value: 'Educational Reference (In Clinical Review Queue)' }
+            ],
+            editorialNote:
+              topic.contentStatus === 'developing'
+                ? 'This topic is undergoing further evidence-based development for educational use.'
+                : 'Evidence-based clinical sexual medicine and psychosexual educational reference.',
+            sections: [
+              {
+                heading: topic.titleEn,
+                paragraphs: topic.paragraphsEn,
+                ...(topic.bulletsEn?.length ? { listType: 'ul' as const, items: topic.bulletsEn } : {})
+              }
+            ],
+            ...(topic.table
+              ? {
+                  tables: [
+                    {
+                      caption: topic.table.captionEn,
+                      headers: topic.table.headersEn,
+                      rows: topic.table.rowsEn
+                    }
+                  ]
+                }
+              : {}),
+            citations: topic.references
+              .map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn)
+              .filter(Boolean)
+          }
+        : {
+            summaryMeta: [
+              { label: 'Modül', value: mod ? `${mod.number} · ${mod.titleTr}` : 'Cinsellik & Psikoloji' },
+              { label: 'Editöryal Durum', value: 'Bilimsel Referans (Klinik İnceleme Sürecinde)' }
+            ],
+            editorialNote:
+              topic.contentStatus === 'developing'
+                ? 'Bu konu bilimsel kaynaklar doğrultusunda geliştirilmektedir.'
+                : 'Cinsel tıp ve psikoseksüel sağlık alanında bilimsel başvuru içeriği.',
+            sections: [
+              {
+                heading: topic.titleTr,
+                paragraphs: topic.paragraphsTr,
+                ...(topic.bulletsTr?.length ? { listType: 'ul' as const, items: topic.bulletsTr } : {})
+              }
+            ],
+            ...(topic.table
+              ? {
+                  tables: [
+                    {
+                      caption: topic.table.captionTr,
+                      headers: topic.table.headersTr,
+                      rows: topic.table.rowsTr
+                    }
+                  ]
+                }
+              : {}),
+            citations: topic.references
+              .map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr)
+              .filter(Boolean)
+          };
+
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'sexual_health_topic_pending',
+      audience: 'both',
+      intent: 'patient_education',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.7',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? `${topic.titleEn} — Sexuality & Psychology` : `${topic.titleTr} — Cinsellik & Psikoloji`,
+      lead: (lang === 'en' ? topic.paragraphsEn[0] : topic.paragraphsTr[0]) || seo.description,
+      bullets: (lang === 'en' ? topic.bulletsEn : topic.bulletsTr) || [],
+      ...semanticPayload,
+      relatedLinks:
+        lang === 'en'
+          ? [
+              ...(mod ? [{ label: `${mod.number} · ${mod.titleEn}`, href: modPath }] : []),
+              { label: 'Sexuality & Psychology', href: '/en/sexuality-and-psychology' }
+            ]
+          : [
+              ...(mod ? [{ label: `${mod.number} · ${mod.titleTr}`, href: modPath }] : []),
+              { label: 'Cinsellik & Psikoloji', href: '/cinsellik-ve-psikoloji' }
+            ],
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+// Clinical Medicine Expansion V1.0 (MedCalc Hub + LabAtlas + MedPsych Nexus)
+const expansionHubConfigs: Array<{
+  portal: 'medcalc_hub' | 'lab_atlas' | 'medpsych_nexus';
+  cluster: string;
+  trTitle: string;
+  enTitle: string;
+  trLead: string;
+  enLead: string;
+}> = [
+  {
+    portal: 'medcalc_hub',
+    cluster: 'clinical_medcalc_pending',
+    trTitle: 'MedCalc Hub — Multidisipliner Klinik Hesaplayıcılar',
+    enTitle: 'MedCalc Hub — Multidisciplinary Clinical Calculators',
+    trLead: 'Nefroloji, hepatoloji, kardiyometabolik tıp, elektrolitler ve önleyici hekimlik için klinik hesaplama araçları.',
+    enLead: 'Multidisciplinary renal, hepatic, cardiovascular, metabolic, electrolyte, and preventive clinical calculators.'
+  },
+  {
+    portal: 'lab_atlas',
+    cluster: 'clinical_lab_atlas_pending',
+    trTitle: 'LabAtlas — Klinik Laboratuvar & TDM Referans Atlası',
+    enTitle: 'LabAtlas — Clinical Laboratory & TDM Reference Atlas',
+    trLead: 'Referans aralıkları, tanısal eşikler, terapötik ilaç izlemi hedefleri ve kritik değerleri ayıran klinik laboratuvar atlası.',
+    enLead: 'Bilingual laboratory reference separating physiological intervals, diagnostic thresholds, therapeutic targets, and critical alerts.'
+  },
+  {
+    portal: 'medpsych_nexus',
+    cluster: 'clinical_medpsych_nexus_pending',
+    trTitle: 'MedPsych Nexus — Sistemik Tıp & Psikiyatri Kesişimi',
+    enTitle: 'MedPsych Nexus — Systemic Medicine & Psychiatry Nexus',
+    trLead: 'Endokrin, kardiyovasküler, renal/hepatik, nörolojik ve hematolojik durumların psikiyatrik yansımaları ve psikofarmakoloji güvenliği.',
+    enLead: 'Clinical interface between systemic medical conditions and psychiatry with evidence-relationship grading.'
+  }
+];
+
+for (const hub of expansionHubConfigs) {
+  for (const lang of ['tr', 'en'] as const) {
+    const state: RouteState = { portal: hub.portal, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: hub.cluster,
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.85',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? hub.enTitle : hub.trTitle,
+      lead: lang === 'en' ? hub.enLead : hub.trLead,
+      bullets: [],
+      editorialNote:
+        lang === 'en'
+          ? 'Educational clinical decision-support reference; verify local institutional protocols and patient-specific labs.'
+          : 'Sağlık profesyonelleri için eğitici klinik karar desteği başvurusu; yerel kurum protokollerini ve hasta laboratuvarlarını doğrulayın.',
+      relatedLinks:
+        lang === 'en'
+          ? [
+              { label: 'Clinical Portal', href: '/en/clinical' },
+              { label: 'MedCalc Hub (20 Calculators)', href: '/en/clinical/medcalc' },
+              { label: 'LabAtlas (50 Parameters)', href: '/en/clinical/laboratory' },
+              { label: 'MedPsych Nexus (40 Topics)', href: '/en/clinical/systemic-medicine' },
+              { label: 'Prescribing Assistant', href: '/en/prescribing-assistant' }
+            ]
+          : [
+              { label: 'Klinik Portal', href: '/klinik' },
+              { label: 'MedCalc Hub (20 Hesaplayıcı)', href: '/klinik/hesaplayicilar' },
+              { label: 'LabAtlas (50 Parametre)', href: '/klinik/laboratuvar' },
+              { label: 'MedPsych Nexus (40 Konu)', href: '/klinik/sistemik-tip' },
+              { label: 'Reçeteleme Asistanı', href: '/receteleme-asistani' }
+            ],
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+for (const calc of MEDCALC_META_ITEMS) {
+  const detail = MEDCALC_DETAILS_BY_ID[calc.id];
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? calc.enSlug : calc.trSlug;
+    const state: RouteState = { portal: 'medcalc_hub', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const connLinks: PrerenderLink[] = (detail?.connections || []).slice(0, 4).map((c) => ({
+      label: getConnectionLabel(c, lang),
+      href: getConnectionHref(c, lang)
+    }));
+    const sections: SemanticSectionBlock[] = detail
+      ? [
+          {
+            heading: lang === 'en' ? 'Formula & Clinical Methodology' : 'Formül ve Klinik Metodoloji',
+            definitionList: [
+              { term: lang === 'en' ? 'Formula' : 'Formül', description: lang === 'en' ? detail.formulaEn : detail.formulaTr },
+              { term: lang === 'en' ? 'Methodology' : 'Metodoloji', description: lang === 'en' ? detail.methodologyEn : detail.methodologyTr },
+              { term: lang === 'en' ? 'Psychiatry & Psychopharmacology Context' : 'Psikiyatri ve Psikofarmakoloji Bağlamı', description: lang === 'en' ? detail.psychiatryRelevanceEn : detail.psychiatryRelevanceTr }
+            ]
+          },
+          ...((lang === 'en' ? detail.limitationsEn : detail.limitationsTr).length > 0
+            ? [
+                {
+                  heading: lang === 'en' ? 'Clinical Limitations & Safety Caveats' : 'Klinik Sınırlılıklar ve Güvenlik Uyarıları',
+                  listType: 'ul' as const,
+                  items: lang === 'en' ? detail.limitationsEn : detail.limitationsTr
+                }
+              ]
+            : [])
+        ]
+      : [];
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'clinical_medcalc_pending',
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.75',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? calc.titleEn : calc.titleTr,
+      lead: lang === 'en' ? calc.shortDescEn : calc.shortDescTr,
+      bullets: lang === 'en' ? calc.keywordsEn : calc.keywordsTr,
+      editorialNote:
+        lang === 'en'
+          ? 'Client-side clinical calculator; verify formula applicability against patient clinical context (pending formal physician sign-off).'
+          : 'İstemci tarafında çalışan klinik hesaplayıcı; formül uygunluğunu hastanın klinik bağlamında doğrulayın (hekim inceleme kuyruğunda).',
+      sections: sections.length > 0 ? sections : undefined,
+      citations: detail?.references?.length ? detail.references : undefined,
+      relatedLinks: dedupeLinks(
+        lang === 'en'
+          ? [{ label: 'MedCalc Hub', href: '/en/clinical/medcalc' }, ...connLinks]
+          : [{ label: 'MedCalc Hub', href: '/klinik/hesaplayicilar' }, ...connLinks]
+      ),
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+for (const lab of LAB_ATLAS_META_ITEMS) {
+  const detail = LAB_ATLAS_BY_ID[lab.id];
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? lab.enSlug : lab.trSlug;
+    const state: RouteState = { portal: 'lab_atlas', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const connLinks: PrerenderLink[] = (detail?.connections || []).slice(0, 4).map((c) => ({
+      label: getConnectionLabel(c, lang),
+      href: getConnectionHref(c, lang)
+    }));
+    const sections: SemanticSectionBlock[] = detail
+      ? [
+          {
+            heading: lang === 'en' ? 'Reference Intervals, Thresholds & Clinical Interpretation' : 'Referans Aralıkları, Eşikler ve Klinik Yorum',
+            definitionList: [
+              { term: lang === 'en' ? 'Specimen & Units' : 'Örnek ve Birim Dönüşümü', description: `${lang === 'en' ? detail.sampleSpecimenEn : detail.sampleSpecimenTr} — ${lang === 'en' ? detail.unitsAndConversionEn : detail.unitsAndConversionTr}` },
+              { term: lang === 'en' ? 'Physiological Reference Intervals' : 'Fizyolojik Referans Aralıkları', description: lang === 'en' ? detail.referenceIntervalsEn : detail.referenceIntervalsTr },
+              ...((lang === 'en' ? detail.diagnosticThresholdsEn : detail.diagnosticThresholdsTr)
+                ? [{ term: lang === 'en' ? 'Diagnostic Thresholds' : 'Tanısal Eşikler', description: lang === 'en' ? detail.diagnosticThresholdsEn : detail.diagnosticThresholdsTr }]
+                : []),
+              ...((lang === 'en' ? detail.therapeuticTargetsEn : detail.therapeuticTargetsTr)
+                ? [{ term: lang === 'en' ? 'Therapeutic Targets' : 'Terapötik Hedefler', description: lang === 'en' ? detail.therapeuticTargetsEn : detail.therapeuticTargetsTr }]
+                : []),
+              { term: lang === 'en' ? 'Psychiatric & Psychopharmacologic Impact' : 'Psikiyatrik ve Psikofarmakolojik Etki', description: `${lang === 'en' ? detail.psychiatricManifestationsEn : detail.psychiatricManifestationsTr} — ${lang === 'en' ? detail.psychopharmacologyImpactEn : detail.psychopharmacologyImpactTr}` }
+            ]
+          }
+        ]
+      : [];
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'clinical_lab_atlas_pending',
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.75',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? lab.nameEn : lab.nameTr,
+      lead: lang === 'en' ? lab.shortSummaryEn : lab.shortSummaryTr,
+      bullets: lang === 'en' ? lab.aliasesEn : lab.aliasesTr,
+      editorialNote:
+        lang === 'en'
+          ? 'Clinical laboratory reference; interpret alongside local assay methodology and patient age/sex reference intervals.'
+          : 'Klinik laboratuvar başvurusu; yerel analiz yöntemi ve yaş/cinsiyet referans aralıklarıyla birlikte yorumlayın.',
+      sections: sections.length > 0 ? sections : undefined,
+      citations: detail?.references?.length ? detail.references : undefined,
+      relatedLinks: dedupeLinks(
+        lang === 'en'
+          ? [{ label: 'LabAtlas', href: '/en/clinical/laboratory' }, ...connLinks]
+          : [{ label: 'LabAtlas', href: '/klinik/laboratuvar' }, ...connLinks]
+      ),
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+for (const topic of MEDPSYCH_META_ITEMS) {
+  const detail = MEDPSYCH_BY_ID[topic.id];
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? topic.enSlug : topic.trSlug;
+    const state: RouteState = { portal: 'medpsych_nexus', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const connLinks: PrerenderLink[] = (detail?.connections || []).slice(0, 4).map((c) => ({
+      label: getConnectionLabel(c, lang),
+      href: getConnectionHref(c, lang)
+    }));
+    const sections: SemanticSectionBlock[] = detail
+      ? [
+          {
+            heading: lang === 'en' ? 'Clinical Definition & Psychiatric Presentation' : 'Klinik Tanım ve Psikiyatrik Sunum',
+            paragraphs: [
+              lang === 'en' ? detail.definitionEn : detail.definitionTr,
+              lang === 'en' ? detail.psychiatricPresentationEn : detail.psychiatricPresentationTr
+            ],
+            listType: 'ul' as const,
+            items: (lang === 'en' ? detail.organicDifferentialsEn : detail.organicDifferentialsTr).slice(0, 4)
+          },
+          {
+            heading: lang === 'en' ? 'Organic Differentials, Workup & Psychopharmacology' : 'Organik Ayırıcı Tanı, Tetkik ve Psikofarmakoloji',
+            definitionList: [
+              { term: lang === 'en' ? 'Evidence Summary' : 'Kanıt Özeti', description: lang === 'en' ? detail.evidenceSummaryEn : detail.evidenceSummaryTr },
+              { term: lang === 'en' ? 'Recommended Workup' : 'Önerilen Tetkikler', description: (lang === 'en' ? detail.recommendedWorkupEn : detail.recommendedWorkupTr).slice(0, 4).join(' · ') },
+              { term: lang === 'en' ? 'Psychopharmacology Considerations' : 'Psikofarmakoloji Dikkat Noktaları', description: lang === 'en' ? detail.psychopharmacologyConsiderationsEn : detail.psychopharmacologyConsiderationsTr }
+            ]
+          }
+        ]
+      : [];
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'clinical_medpsych_nexus_pending',
+      audience: 'clinician',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.75',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? topic.titleEn : topic.titleTr,
+      lead: lang === 'en' ? topic.shortSummaryEn : topic.shortSummaryTr,
+      bullets: lang === 'en' ? topic.keywordsEn : topic.keywordsTr,
+      editorialNote:
+        lang === 'en'
+          ? 'Consultation-liaison educational reference; verify clinical workup and drug-disease interactions in patient context.'
+          : 'Konsültasyon-liyezon eğitici başvurusu; klinik tetkik ve ilaç-hastalık etkileşimlerini hasta bağlamında doğrulayın.',
+      sections: sections.length > 0 ? sections : undefined,
+      citations: detail?.references?.length ? detail.references : undefined,
+      relatedLinks: dedupeLinks(
+        lang === 'en'
+          ? [{ label: 'MedPsych Nexus', href: '/en/clinical/systemic-medicine' }, ...connLinks]
+          : [{ label: 'MedPsych Nexus', href: '/klinik/sistemik-tip' }, ...connLinks]
+      ),
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
 // Reconcile verified content-hash lastmod ledger (single source of truth across XML sitemaps, seo-routes.json, JSON-LD, runtime & Markdown)
 const lastmodManifestPath = path.resolve(ROOT_DIR, 'src/data/seoLastmodManifest.json');
 const existingLastmodManifest: SeoLastmodManifest = fs.existsSync(lastmodManifestPath)
@@ -2484,439 +3128,6 @@ fs.writeFileSync(
 console.log(
   `[SEO Lastmod] Reconciled manifest: preservedDated=${lastmodStats.preservedDated}, updatedToday=${lastmodStats.updatedToday}, omittedUndated=${lastmodStats.omittedUndated}, scrubbedInvalid=${lastmodStats.scrubbedInvalid}`
 );
-
-// Materialize remaining noIndex routes (disabled reference-only scales + draft patient guides) so server returns 200 + noindex, follow
-
-for (const s of disabledScales) {
-  for (const lang of ['tr', 'en'] as const) {
-    const state: RouteState = { portal: 'professional', section: 'scales', targetId: s.id, lang };
-    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
-    const seo = getSeoMetadataForRoute(state);
-    noIndexRoutesByPath[routePath] = {
-      path: routePath,
-      lang,
-      cluster: 'disabled_scale_reference',
-      audience: 'clinician',
-      intent: 'clinical_tool_usage',
-      title: seo.title,
-      description: seo.description,
-      canonicalUrl: seo.canonicalUrl,
-      ogType: seo.ogType,
-      ogLocale: seo.ogLocale,
-      noIndex: true,
-      priority: '0.0',
-      changefreq: 'monthly',
-      alternateUrls: seo.alternateUrls,
-      h1: `${s.code} — ${lang === 'en' ? ENGLISH_SCALE_TITLES[s.id] || s.name : s.name}`,
-      lead: seo.description,
-      bullets: [],
-      relatedLinks: lang === 'en' ? [{ label: 'Validated Active Clinical Scales', href: '/en/clinical/scales' }] : [{ label: 'Valide Aktif Klinik Ölçekler', href: '/klinik/olcekler' }],
-      breadcrumbs: seo.breadcrumbs || []
-    };
-  }
-}
-
-for (const draft of DRAFT_PATIENT_GUIDES) {
-  const enGuide = ENGLISH_DISORDER_GUIDES[draft.enGuideKey as keyof typeof ENGLISH_DISORDER_GUIDES];
-  for (const lang of ['tr', 'en'] as const) {
-    const slug = lang === 'en' ? draft.enSlug : draft.trSlug;
-    const state: RouteState = { portal: 'patient', targetId: slug, lang };
-    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
-    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
-    const seo = getSeoMetadataForRoute(state);
-
-    const semanticPayload: SemanticRoutePayload =
-      lang === 'en'
-        ? {
-            summaryMeta: [
-              { label: 'Publication Status', value: 'Editorial Draft (Pending Clinical Review)' },
-              { label: 'TR Guide Completion', value: draft.contentStatusTr },
-              { label: 'EN Guide Completion', value: draft.contentStatusEn }
-            ],
-            editorialNote:
-              'This condition guide is currently awaiting full physician review and bilingual completion; it renders as HTTP 200 with noindex, follow and is excluded from public sitemaps.',
-            warnings: enGuide?.whenToDoctor
-              ? [{ title: 'When to Seek Urgent Medical Help', items: [enGuide.whenToDoctor] }]
-              : undefined,
-            sections: [
-              ...(enGuide?.whatIs
-                ? [{ heading: 'Overview', paragraphs: [enGuide.whatIs] }]
-                : []),
-              ...(enGuide?.symptomsEmotions?.length
-                ? [{ heading: 'Key Emotional & Behavioural Features', listType: 'ul' as const, items: enGuide.symptomsEmotions }]
-                : []),
-              ...(enGuide?.symptomsMind?.length
-                ? [{ heading: 'Cognitive & Interpersonal Features', listType: 'ul' as const, items: enGuide.symptomsMind }]
-                : []),
-              ...(enGuide?.whatIsNot
-                ? [{ heading: 'Differential Considerations', paragraphs: [enGuide.whatIsNot] }]
-                : []),
-              ...(enGuide?.faqs?.length
-                ? [
-                    {
-                      heading: 'Frequently Asked Questions',
-                      definitionList: enGuide.faqs.map((f) => ({ term: f.q, description: f.a }))
-                    }
-                  ]
-                : [])
-            ]
-          }
-        : {
-            summaryMeta: [
-              { label: 'Yayın Durumu', value: 'Editöryal Taslak (Klinik İnceleme Bekliyor)' },
-              { label: 'Türkçe İçerik', value: draft.contentStatusTr === 'complete' ? 'Tam' : draft.contentStatusTr },
-              { label: 'İngilizce İçerik', value: draft.contentStatusEn }
-            ],
-            editorialNote:
-              'Bu hasta ve aile rehberi hekim klinik incelemesi ve iki dilli tam denklik onayı beklediğinden noindex, follow direktifi ile yayınlanmakta ve site haritalarına dahil edilmemektedir.',
-            sections: [
-              { heading: 'Genel Çerçeve', paragraphs: [draft.trSeoDesc] },
-              { heading: 'Klinik Kapsam & Ana Başlıklar', listType: 'ul', items: draft.trKeywords }
-            ]
-          };
-
-    noIndexRoutesByPath[routePath] = {
-      path: routePath,
-      lang,
-      cluster: 'draft_patient_condition',
-      audience: 'public',
-      intent: 'patient_education',
-      title: seo.title,
-      description: seo.description,
-      canonicalUrl: seo.canonicalUrl,
-      ogType: seo.ogType,
-      ogLocale: seo.ogLocale,
-      noIndex: true,
-      priority: '0.0',
-      changefreq: 'monthly',
-      alternateUrls: seo.alternateUrls,
-      h1: seo.title.replace(/\s*\|\s*TRPsikiyatri\s*$/i, ''),
-      lead: lang === 'en' ? enGuide?.warmIntro || seo.description : draft.trSeoDesc,
-      bullets: lang === 'en' ? (enGuide?.symptomsEmotions || []).slice(0, 3) : draft.trKeywords.slice(0, 3),
-      ...semanticPayload,
-      relatedLinks:
-        lang === 'en'
-          ? [
-              { label: 'Mental Health Conditions', href: '/en/everyone/conditions' },
-              { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' }
-            ]
-          : [
-              { label: 'Ruh Sağlığı Durumları', href: '/bireysel/hastaliklar' },
-              { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' }
-            ],
-      breadcrumbs: seo.breadcrumbs || []
-    };
-  }
-}
-
-// Sexual Health & Psychology Topics (64 topics held as HTTP 200 with noindex, follow while clinicalReviewStatus === 'pending_review')
-for (const topic of SEXUAL_HEALTH_TOPICS) {
-  const mod = SEXUAL_HEALTH_MODULES.find((m) => m.id === topic.moduleId);
-  const isTopicNoIndex = topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
-  if (!isTopicNoIndex) continue;
-
-  for (const lang of ['tr', 'en'] as const) {
-    const slug = lang === 'en' ? topic.enSlug : topic.trSlug;
-    const state: RouteState = { portal: 'sexual_health', targetId: slug, lang };
-    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
-    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
-    const seo = getSeoMetadataForRoute(state);
-    const modPath = mod
-      ? lang === 'en'
-        ? `/en/sexuality-and-psychology/module/${mod.enSlug}`
-        : `/cinsellik-ve-psikoloji/modul/${mod.trSlug}`
-      : lang === 'en'
-        ? '/en/sexuality-and-psychology'
-        : '/cinsellik-ve-psikoloji';
-
-    const semanticPayload: SemanticRoutePayload =
-      lang === 'en'
-        ? {
-            summaryMeta: [
-              { label: 'Module', value: mod ? `${mod.number} · ${mod.titleEn}` : 'Sexuality & Psychology' },
-              { label: 'Review Status', value: 'Pending Clinical Review (noindex, follow)' }
-            ],
-            editorialNote:
-              topic.contentStatus === 'developing'
-                ? 'This topic is undergoing further evidence-based development.'
-                : 'Educational reference awaiting final physician review sign-off; served as HTTP 200 with noindex, follow.',
-            sections: [
-              {
-                heading: topic.titleEn,
-                paragraphs: topic.paragraphsEn,
-                ...(topic.bulletsEn?.length ? { listType: 'ul' as const, items: topic.bulletsEn } : {})
-              }
-            ],
-            ...(topic.table
-              ? {
-                  tables: [
-                    {
-                      caption: topic.table.captionEn,
-                      headers: topic.table.headersEn,
-                      rows: topic.table.rowsEn
-                    }
-                  ]
-                }
-              : {}),
-            citations: topic.references
-              .map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn)
-              .filter(Boolean)
-          }
-        : {
-            summaryMeta: [
-              { label: 'Modül', value: mod ? `${mod.number} · ${mod.titleTr}` : 'Cinsellik & Psikoloji' },
-              { label: 'İnceleme Durumu', value: 'Klinik İnceleme Bekliyor (noindex, follow)' }
-            ],
-            editorialNote:
-              topic.contentStatus === 'developing'
-                ? 'Bu konu bilimsel kaynaklar doğrultusunda geliştirilmektedir.'
-                : 'Bilimsel başvuru içeriği hekim klinik inceleme onayı beklediğinden HTTP 200 noindex, follow olarak sunulmaktadır.',
-            sections: [
-              {
-                heading: topic.titleTr,
-                paragraphs: topic.paragraphsTr,
-                ...(topic.bulletsTr?.length ? { listType: 'ul' as const, items: topic.bulletsTr } : {})
-              }
-            ],
-            ...(topic.table
-              ? {
-                  tables: [
-                    {
-                      caption: topic.table.captionTr,
-                      headers: topic.table.headersTr,
-                      rows: topic.table.rowsTr
-                    }
-                  ]
-                }
-              : {}),
-            citations: topic.references
-              .map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr)
-              .filter(Boolean)
-          };
-
-    noIndexRoutesByPath[routePath] = {
-      path: routePath,
-      lang,
-      cluster: 'sexual_health_topic_pending',
-      audience: 'both',
-      intent: 'patient_education',
-      title: seo.title,
-      description: seo.description,
-      canonicalUrl: seo.canonicalUrl,
-      ogType: seo.ogType,
-      ogLocale: seo.ogLocale,
-      noIndex: true,
-      priority: '0.0',
-      changefreq: 'monthly',
-      alternateUrls: seo.alternateUrls,
-      h1: lang === 'en' ? `${topic.titleEn} — Sexuality & Psychology` : `${topic.titleTr} — Cinsellik & Psikoloji`,
-      lead: (lang === 'en' ? topic.paragraphsEn[0] : topic.paragraphsTr[0]) || seo.description,
-      bullets: (lang === 'en' ? topic.bulletsEn : topic.bulletsTr) || [],
-      ...semanticPayload,
-      relatedLinks:
-        lang === 'en'
-          ? [
-              ...(mod ? [{ label: `${mod.number} · ${mod.titleEn}`, href: modPath }] : []),
-              { label: 'Sexuality & Psychology', href: '/en/sexuality-and-psychology' }
-            ]
-          : [
-              ...(mod ? [{ label: `${mod.number} · ${mod.titleTr}`, href: modPath }] : []),
-              { label: 'Cinsellik & Psikoloji', href: '/cinsellik-ve-psikoloji' }
-            ],
-      breadcrumbs: seo.breadcrumbs || []
-    };
-  }
-}
-
-// Clinical Medicine Expansion V1.0 (MedCalc Hub + LabAtlas + MedPsych Nexus)
-// Strictly held as HTTP 200 with noindex, follow while clinicalReviewStatus === 'pending_physician_review'
-const expansionHubConfigs: Array<{
-  portal: 'medcalc_hub' | 'lab_atlas' | 'medpsych_nexus';
-  cluster: string;
-  trTitle: string;
-  enTitle: string;
-  trLead: string;
-  enLead: string;
-}> = [
-  {
-    portal: 'medcalc_hub',
-    cluster: 'clinical_medcalc_pending',
-    trTitle: 'MedCalc Hub — Multidisipliner Klinik Hesaplayıcılar',
-    enTitle: 'MedCalc Hub — Multidisciplinary Clinical Calculators',
-    trLead: 'Nefroloji, hepatoloji, kardiyometabolik tıp, elektrolitler ve önleyici hekimlik için hekim doğrulaması bekleyen klinik hesaplama araçları.',
-    enLead: 'Multidisciplinary renal, hepatic, cardiovascular, metabolic, and electrolyte calculators pending physician review.'
-  },
-  {
-    portal: 'lab_atlas',
-    cluster: 'clinical_lab_atlas_pending',
-    trTitle: 'LabAtlas — Klinik Laboratuvar & TDM Referans Atlası',
-    enTitle: 'LabAtlas — Clinical Laboratory & TDM Reference Atlas',
-    trLead: 'Referans aralıkları, tanısal eşikler, terapötik ilaç izlemi hedefleri ve kritik değerleri ayıran hekim incelemesi bekleyen laboratuvar atlası.',
-    enLead: 'Bilingual laboratory reference separating physiological intervals, diagnostic thresholds, therapeutic targets, and critical alerts (pending physician review).'
-  },
-  {
-    portal: 'medpsych_nexus',
-    cluster: 'clinical_medpsych_nexus_pending',
-    trTitle: 'MedPsych Nexus — Sistemik Tıp & Psikiyatri Kesişimi',
-    enTitle: 'MedPsych Nexus — Systemic Medicine & Psychiatry Nexus',
-    trLead: 'Endokrin, kardiyovasküler, renal/hepatik, nörolojik ve hematolojik durumların psikiyatrik yansımaları ve psikofarmakoloji güvenliği (hekim incelemesi bekliyor).',
-    enLead: 'Clinical interface between systemic medical conditions and psychiatry with evidence-relationship grading (pending physician review).'
-  }
-];
-
-for (const hub of expansionHubConfigs) {
-  for (const lang of ['tr', 'en'] as const) {
-    const state: RouteState = { portal: hub.portal, lang };
-    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
-    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
-    const seo = getSeoMetadataForRoute(state);
-    noIndexRoutesByPath[routePath] = {
-      path: routePath,
-      lang,
-      cluster: hub.cluster,
-      audience: 'clinician',
-      intent: 'clinical_tool_usage',
-      title: seo.title,
-      description: seo.description,
-      canonicalUrl: seo.canonicalUrl,
-      ogType: seo.ogType,
-      ogLocale: seo.ogLocale,
-      noIndex: true,
-      priority: '0.0',
-      changefreq: 'monthly',
-      alternateUrls: seo.alternateUrls,
-      h1: lang === 'en' ? hub.enTitle : hub.trTitle,
-      lead: lang === 'en' ? hub.enLead : hub.trLead,
-      bullets: [],
-      editorialNote:
-        lang === 'en'
-          ? 'Pending physician review sign-off; served as HTTP 200 with noindex, follow and excluded from sitemaps.'
-          : 'Hekim klinik inceleme onayı beklemektedir; HTTP 200 noindex, follow olarak sunulmakta ve site haritalarına dahil edilmemektedir.',
-      relatedLinks:
-        lang === 'en'
-          ? [{ label: 'Clinical Portal', href: '/en/clinical' }]
-          : [{ label: 'Klinik Portal', href: '/klinik' }],
-      breadcrumbs: seo.breadcrumbs || []
-    };
-  }
-}
-
-for (const calc of MEDCALC_META_ITEMS) {
-  if (calc.publicationGate.isIndexable) continue;
-  for (const lang of ['tr', 'en'] as const) {
-    const slug = lang === 'en' ? calc.enSlug : calc.trSlug;
-    const state: RouteState = { portal: 'medcalc_hub', targetId: slug, lang };
-    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
-    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
-    const seo = getSeoMetadataForRoute(state);
-    noIndexRoutesByPath[routePath] = {
-      path: routePath,
-      lang,
-      cluster: 'clinical_medcalc_pending',
-      audience: 'clinician',
-      intent: 'clinical_tool_usage',
-      title: seo.title,
-      description: seo.description,
-      canonicalUrl: seo.canonicalUrl,
-      ogType: seo.ogType,
-      ogLocale: seo.ogLocale,
-      noIndex: true,
-      priority: '0.0',
-      changefreq: 'monthly',
-      alternateUrls: seo.alternateUrls,
-      h1: lang === 'en' ? calc.titleEn : calc.titleTr,
-      lead: lang === 'en' ? calc.shortDescEn : calc.shortDescTr,
-      bullets: lang === 'en' ? calc.keywordsEn : calc.keywordsTr,
-      editorialNote:
-        lang === 'en'
-          ? 'MedCalc Hub calculator awaiting physician review; served with noindex, follow.'
-          : 'Hekim incelemesi bekleyen MedCalc Hub hesaplayıcısı; noindex, follow ile sunulmaktadır.',
-      relatedLinks:
-        lang === 'en'
-          ? [{ label: 'MedCalc Hub', href: '/en/clinical/medcalc' }]
-          : [{ label: 'MedCalc Hub', href: '/klinik/hesaplayicilar' }],
-      breadcrumbs: seo.breadcrumbs || []
-    };
-  }
-}
-
-for (const lab of LAB_ATLAS_META_ITEMS) {
-  if (lab.publicationGate.isIndexable) continue;
-  for (const lang of ['tr', 'en'] as const) {
-    const slug = lang === 'en' ? lab.enSlug : lab.trSlug;
-    const state: RouteState = { portal: 'lab_atlas', targetId: slug, lang };
-    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
-    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
-    const seo = getSeoMetadataForRoute(state);
-    noIndexRoutesByPath[routePath] = {
-      path: routePath,
-      lang,
-      cluster: 'clinical_lab_atlas_pending',
-      audience: 'clinician',
-      intent: 'clinical_tool_usage',
-      title: seo.title,
-      description: seo.description,
-      canonicalUrl: seo.canonicalUrl,
-      ogType: seo.ogType,
-      ogLocale: seo.ogLocale,
-      noIndex: true,
-      priority: '0.0',
-      changefreq: 'monthly',
-      alternateUrls: seo.alternateUrls,
-      h1: lang === 'en' ? lab.nameEn : lab.nameTr,
-      lead: lang === 'en' ? lab.shortSummaryEn : lab.shortSummaryTr,
-      bullets: lang === 'en' ? lab.aliasesEn : lab.aliasesTr,
-      editorialNote:
-        lang === 'en'
-          ? 'LabAtlas parameter monograph awaiting physician review; served with noindex, follow.'
-          : 'Hekim incelemesi bekleyen LabAtlas parametresi; noindex, follow ile sunulmaktadır.',
-      relatedLinks:
-        lang === 'en'
-          ? [{ label: 'LabAtlas', href: '/en/clinical/laboratory' }]
-          : [{ label: 'LabAtlas', href: '/klinik/laboratuvar' }],
-      breadcrumbs: seo.breadcrumbs || []
-    };
-  }
-}
-
-for (const topic of MEDPSYCH_META_ITEMS) {
-  if (topic.publicationGate.isIndexable) continue;
-  for (const lang of ['tr', 'en'] as const) {
-    const slug = lang === 'en' ? topic.enSlug : topic.trSlug;
-    const state: RouteState = { portal: 'medpsych_nexus', targetId: slug, lang };
-    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
-    if (noIndexRoutesByPath[routePath] || indexableRoutesByPath[routePath]) continue;
-    const seo = getSeoMetadataForRoute(state);
-    noIndexRoutesByPath[routePath] = {
-      path: routePath,
-      lang,
-      cluster: 'clinical_medpsych_nexus_pending',
-      audience: 'clinician',
-      intent: 'clinical_tool_usage',
-      title: seo.title,
-      description: seo.description,
-      canonicalUrl: seo.canonicalUrl,
-      ogType: seo.ogType,
-      ogLocale: seo.ogLocale,
-      noIndex: true,
-      priority: '0.0',
-      changefreq: 'monthly',
-      alternateUrls: seo.alternateUrls,
-      h1: lang === 'en' ? topic.titleEn : topic.titleTr,
-      lead: lang === 'en' ? topic.shortSummaryEn : topic.shortSummaryTr,
-      bullets: lang === 'en' ? topic.keywordsEn : topic.keywordsTr,
-      editorialNote:
-        lang === 'en'
-          ? 'MedPsych Nexus clinical guide awaiting physician review; served with noindex, follow.'
-          : 'Hekim incelemesi bekleyen MedPsych Nexus klinik rehberi; noindex, follow ile sunulmaktadır.',
-      relatedLinks:
-        lang === 'en'
-          ? [{ label: 'MedPsych Nexus', href: '/en/clinical/systemic-medicine' }]
-          : [{ label: 'MedPsych Nexus', href: '/klinik/sistemik-tip' }],
-      breadcrumbs: seo.breadcrumbs || []
-    };
-  }
-}
 
 // Helper: Escape XML
 function escXml(str: string): string {
@@ -2998,31 +3209,20 @@ const seoRoutesPayload = {
     expandedAzNoIndex: expandedAzNoIndexTr,
     totalAzCatalog: TOTAL_ENCYCLOPEDIA_COUNT,
     activeScales: clusterCountsTr.clinical_scale || 0,
-    disabledScales: noIndexValues.filter(
-      r => r.lang === 'tr' && r.cluster === 'disabled_scale_reference'
-    ).length,
+    disabledScales: clusterCountsTr.disabled_scale_reference || 0,
     patientConditionsTotal: PATIENT_GUIDE_REGISTRY.length,
-    patientConditionsActive: clusterCountsTr.patient_condition || 0,
-    patientConditionsDraft: noIndexValues.filter(
-      r => r.lang === 'tr' && r.cluster === 'draft_patient_condition'
-    ).length,
+    patientConditionsActive:
+      (clusterCountsTr.patient_condition || 0) + (clusterCountsTr.draft_patient_condition || 0),
+    patientConditionsDraft: 0,
     emergencies: clusterCountsTr.clinical_emergency || 0,
     specialAreas: clusterCountsTr.clinical_special_area || 0,
     sexualHealthModules: clusterCountsTr.sexual_health_module || 0,
-    sexualHealthTopicsNoIndex: noIndexValues.filter(
-      r => r.lang === 'tr' && r.cluster === 'sexual_health_topic_pending'
-    ).length,
+    sexualHealthTopicsNoIndex: 0,
     psychodynamicArticles: clusterCountsTr.psychodynamic_article || 0,
     experimental3DLabs: clusterCountsTr.experimental_3d_lab || 0,
-    medCalcNoIndex: noIndexValues.filter(
-      r => r.lang === 'tr' && r.cluster === 'clinical_medcalc_pending'
-    ).length,
-    labAtlasNoIndex: noIndexValues.filter(
-      r => r.lang === 'tr' && r.cluster === 'clinical_lab_atlas_pending'
-    ).length,
-    medPsychNoIndex: noIndexValues.filter(
-      r => r.lang === 'tr' && r.cluster === 'clinical_medpsych_nexus_pending'
-    ).length
+    medCalcNoIndex: 0,
+    labAtlasNoIndex: 0,
+    medPsychNoIndex: 0
   },
   routes: indexableRoutesByPath,
   noIndexRoutes: noIndexRoutesByPath
@@ -3218,7 +3418,7 @@ ${approvedRouteMarkdown('/en/everyone/emergency', 'Crisis & Emergency Informatio
 
 const llmsFullTxt = `# TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing all ${counts.indexableTotal} approved indexable routes (${counts.indexableTr} Turkish + ${counts.indexableEn} English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
+> Directory Scope: This file is an expanded bilingual route directory listing approved indexable routes (${counts.indexableTr} Turkish + ${counts.indexableEn} English = ${counts.indexableTotal} total) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here.
 
 ${llmsTxt}
 ---

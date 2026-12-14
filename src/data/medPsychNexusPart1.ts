@@ -328,7 +328,7 @@ export const MEDPSYCH_PART1: MedPsychEntry[] = [
     connections: [
       buildLabAtlasLink('hba1c', 'hba1c', 'hba1c', 'LabAtlas: HbA1c', 'LabAtlas: HbA1c'),
       buildLabAtlasLink('glucose', 'glukoz', 'glucose', 'LabAtlas: Glukoz', 'LabAtlas: Glucose'),
-      buildMedCalcLink('corrected-sodium', 'duzeltilmis-sodyum', 'corrected-sodium', 'MedCalc: Düzeltilmiş Na+', 'MedCalc: Corrected Na+'),
+      buildMedCalcLink('corrected-sodium', 'duzeltilmis-sodyum', 'corrected-sodium-hyperglycemia', 'MedCalc: Düzeltilmiş Na+', 'MedCalc: Corrected Na+'),
       buildPrescribingLink('olanzapine', 'Reçeteleme Asistanı: Olanzapin', 'Prescribing Assistant: Olanzapine')
     ],
     references: [
@@ -720,7 +720,7 @@ export const MEDPSYCH_PART1: MedPsychEntry[] = [
     connections: [
       buildLabAtlasLink('cortisol', 'kortizol', 'cortisol', 'LabAtlas: Kortizol', 'LabAtlas: Cortisol'),
       buildLabAtlasLink('sodium', 'sodyum', 'sodium', 'LabAtlas: Sodyum', 'LabAtlas: Sodium'),
-      buildMedCalcLink('orthostatic-bp', 'ortostatik-kan-basinci', 'orthostatic-bp', 'MedCalc: Ortostatik KB', 'MedCalc: Orthostatic BP')
+      buildMedCalcLink('orthostatic-bp', 'ortostatik-kan-basinci', 'orthostatic-blood-pressure', 'MedCalc: Ortostatik KB', 'MedCalc: Orthostatic BP')
     ],
     references: [
       'Endocrine Society Clinical Practice Guideline. Diagnosis and Treatment of Primary Adrenal Insufficiency.',
@@ -1013,7 +1013,7 @@ export const MEDPSYCH_PART1: MedPsychEntry[] = [
     ],
     connections: [
       buildExistingCalcLink('qtc', 'Mevcut Araç: QTc Hesaplayıcı', 'Existing Tool: QTc Calculator'),
-      buildLabAtlasLink('potassium', 'potassium', 'potassium', 'LabAtlas: Potasyum', 'LabAtlas: Potassium'),
+      buildLabAtlasLink('potassium', 'potasyum', 'potassium', 'LabAtlas: Potasyum', 'LabAtlas: Potassium'),
       buildLabAtlasLink('tsh', 'tsh', 'tsh', 'LabAtlas: TSH', 'LabAtlas: TSH')
     ],
     references: [
@@ -1110,7 +1110,7 @@ export const MEDPSYCH_PART1: MedPsychEntry[] = [
     ],
     connections: [
       buildExistingCalcLink('qtc', 'Mevcut Araç: QTc Hesaplayıcı', 'Existing Tool: QTc Calculator'),
-      buildLabAtlasLink('potassium', 'potassium', 'potassium', 'LabAtlas: Potasyum', 'LabAtlas: Potassium'),
+      buildLabAtlasLink('potassium', 'potasyum', 'potassium', 'LabAtlas: Potasyum', 'LabAtlas: Potassium'),
       buildLabAtlasLink('magnesium', 'magnezyum', 'magnesium', 'LabAtlas: Magnezyum', 'LabAtlas: Magnesium'),
       buildPrescribingLink('haloperidol', 'Reçeteleme Asistanı: Haloperidol', 'Prescribing Assistant: Haloperidol')
     ],
@@ -1208,7 +1208,7 @@ export const MEDPSYCH_PART1: MedPsychEntry[] = [
       'A 48-hour lapse in clozapine requires restarting at 12.5 mg to prevent severe orthostatic collapse.'
     ],
     connections: [
-      buildMedCalcLink('orthostatic-bp', 'ortostatik-kan-basinci', 'orthostatic-bp', 'MedCalc: Ortostatik KB', 'MedCalc: Orthostatic BP'),
+      buildMedCalcLink('orthostatic-bp', 'ortostatik-kan-basinci', 'orthostatic-blood-pressure', 'MedCalc: Ortostatik KB', 'MedCalc: Orthostatic BP'),
       buildPrescribingLink('clozapine', 'Reçeteleme Asistanı: Klozapin', 'Prescribing Assistant: Clozapine'),
       buildPrescribingLink('quetiapine', 'Reçeteleme Asistanı: Ketiapin', 'Prescribing Assistant: Quetiapine')
     ],
@@ -1404,7 +1404,7 @@ export const MEDPSYCH_PART1: MedPsychEntry[] = [
     ],
     connections: [
       buildMedCalcLink('ckd-epi-2021', 'ckd-epi-2021-egfr', 'ckd-epi-2021-egfr', 'MedCalc: CKD-EPI 2021 eGFR', 'MedCalc: CKD-EPI 2021 eGFR'),
-      buildMedCalcLink('absolute-egfr', 'mutlak-egfr', 'absolute-egfr', 'MedCalc: Mutlak eGFR', 'MedCalc: Absolute eGFR'),
+      buildMedCalcLink('absolute-egfr', 'mutlak-egfr', 'absolute-deindexed-egfr', 'MedCalc: Mutlak eGFR', 'MedCalc: Absolute eGFR'),
       buildLabAtlasLink('creatinine', 'kreatinin', 'creatinine', 'LabAtlas: Kreatinin', 'LabAtlas: Creatinine'),
       buildPrescribingLink('lithium', 'Reçeteleme Asistanı: Lityum', 'Prescribing Assistant: Lithium')
     ],

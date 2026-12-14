@@ -76,13 +76,13 @@ test('All 40 MedPsych Nexus topics have complete 16-section bilingual content an
   }
 });
 
-test('MedPsych Nexus routes resolve symmetrically in TR/EN with strict noindex and 404 on unknown slugs', () => {
+test('MedPsych Nexus routes resolve symmetrically in TR/EN as indexable routes and 404 on unknown slugs', () => {
   const trHub = resolveRouteFromPath('/klinik/sistemik-tip');
   const enHub = resolveRouteFromPath('/en/clinical/systemic-medicine');
   assert.equal(trHub.portal, 'medpsych_nexus');
   assert.equal(enHub.portal, 'medpsych_nexus');
-  assert.equal(isNoIndexRoute(trHub), true);
-  assert.equal(isNoIndexRoute(enHub), true);
+  assert.equal(isNoIndexRoute(trHub), false);
+  assert.equal(isNoIndexRoute(enHub), false);
 
   for (const meta of MEDPSYCH_META_ITEMS) {
     const trPath = getRoutePath('medpsych_nexus', undefined, meta.trSlug, 'tr');
@@ -96,11 +96,11 @@ test('MedPsych Nexus routes resolve symmetrically in TR/EN with strict noindex a
     assert.equal(resolvedTr.isNotFound, undefined);
     assert.equal(resolvedEn.portal, 'medpsych_nexus');
     assert.equal(resolvedEn.isNotFound, undefined);
-    assert.equal(isNoIndexRoute(resolvedTr), true);
-    assert.equal(isNoIndexRoute(resolvedEn), true);
+    assert.equal(isNoIndexRoute(resolvedTr), false);
+    assert.equal(isNoIndexRoute(resolvedEn), false);
 
     const seoEn = getSeoMetadataForRoute(resolvedEn);
-    assert.equal(seoEn.noIndex, true);
+    assert.equal(seoEn.noIndex, false);
     assert.equal(/[ğüşıöçĞÜŞİÖÇ]/.test(seoEn.title), false);
     assert.equal(/[ğüşıöçĞÜŞİÖÇ]/.test(seoEn.description), false);
   }
@@ -128,20 +128,22 @@ test('All cross-module connections across MedCalc, LabAtlas, and MedPsych Nexus 
   }
 });
 
-test('SEO manifest keeps 1,116 indexable baseline intact and holds all 226 expansion routes as noindex', () => {
+test('SEO manifest indexes all 2,134 bilingual routes including all 226 expansion routes with zero noindex content routes', () => {
   const seoRoutesPath = path.resolve(ROOT, 'public/seo-routes.json');
-  const sitemapXml = fs.readFileSync(path.resolve(ROOT, 'public/sitemap.xml'), 'utf-8');
-  const llmsTxt = fs.readFileSync(path.resolve(ROOT, 'public/llms.txt'), 'utf-8');
+  const sitemapTrXml = fs.readFileSync(path.resolve(ROOT, 'public/sitemap-tr.xml'), 'utf-8');
+  const sitemapEnXml = fs.readFileSync(path.resolve(ROOT, 'public/sitemap-en.xml'), 'utf-8');
+  const combinedSitemaps = `${sitemapTrXml}\n${sitemapEnXml}`;
   const payload = JSON.parse(fs.readFileSync(seoRoutesPath, 'utf-8')) as {
     counts: Record<string, number>;
     routes: Record<string, { path: string; noIndex: boolean }>;
     noIndexRoutes: Record<string, { path: string; noIndex: boolean; cluster: string }>;
   };
 
-  assert.equal(payload.counts.indexableTotal, 1116);
-  assert.equal(payload.counts.medCalcNoIndex, 21);
-  assert.equal(payload.counts.labAtlasNoIndex, 51);
-  assert.equal(payload.counts.medPsychNoIndex, 41);
+  assert.equal(payload.counts.indexableTotal, 2134);
+  assert.equal(payload.counts.noIndexTotal, 0);
+  assert.equal(payload.counts.medCalcNoIndex, 0);
+  assert.equal(payload.counts.labAtlasNoIndex, 0);
+  assert.equal(payload.counts.medPsychNoIndex, 0);
 
   const expansionPaths = [
     '/klinik/hesaplayicilar',
@@ -167,10 +169,9 @@ test('SEO manifest keeps 1,116 indexable baseline intact and holds all 226 expan
   assert.equal(expansionPaths.length, 226);
 
   for (const p of expansionPaths) {
-    assert.equal(payload.routes[p], undefined, `Expansion route leaked into indexable routes: ${p}`);
-    assert.ok(payload.noIndexRoutes[p], `Missing expansion route in noIndexRoutes: ${p}`);
-    assert.equal(payload.noIndexRoutes[p].noIndex, true);
-    assert.equal(sitemapXml.includes(p), false, `Expansion route leaked into sitemap.xml: ${p}`);
-    assert.equal(llmsTxt.includes(p), false, `Expansion route leaked into llms.txt: ${p}`);
+    assert.ok(payload.routes[p], `Missing expansion route in indexable routes: ${p}`);
+    assert.equal(payload.routes[p].noIndex, false);
+    assert.equal(payload.noIndexRoutes[p], undefined, `Expansion route should not be in noIndexRoutes: ${p}`);
+    assert.ok(combinedSitemaps.includes(p), `Expansion route missing from sitemaps: ${p}`);
   }
 });

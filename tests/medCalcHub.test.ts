@@ -226,7 +226,7 @@ test('16-20 Electrolytes & Pack-Years calculators compute corrected Na/Ca, AG, o
   if (py.ok) assert.equal(py.packYears, 12);
 });
 
-test('MedCalc Hub registry contains 20 calculators, strict noindex publication gate, and symmetric routing', () => {
+test('MedCalc Hub registry contains 20 calculators, honest review status metadata, and indexable symmetric routing', () => {
   assert.equal(MEDCALC_META_ITEMS.length, 20);
   for (const item of MEDCALC_META_ITEMS) {
     assert.equal(item.publicationGate.clinicalReviewStatus, 'pending_physician_review');
@@ -243,7 +243,8 @@ test('MedCalc Hub registry contains 20 calculators, strict noindex publication g
     assert.equal(resolvedTr.isNotFound, undefined);
     assert.equal(resolvedEn.portal, 'medcalc_hub');
     assert.equal(resolvedEn.isNotFound, undefined);
-    assert.equal(isNoIndexRoute(resolvedTr), true);
+    assert.equal(isNoIndexRoute(resolvedTr), false);
+    assert.equal(isNoIndexRoute(resolvedEn), false);
   }
 
   // Unknown MedCalc slug returns 404, existing /en/clinical/calculators remains intact

@@ -60,6 +60,23 @@ export function buildStaticRoutePath(
   if (portal === 'contact') return isEn ? '/en/contact' : '/iletisim';
   if (portal === 'legal') return isEn ? '/en/terms' : '/kullanim-kosullari';
   if (portal === 'child_psychiatry') return isEn ? '/en/child-adolescent-psychiatry' : '/cocuk-ergen-psikiyatrisi';
+  if (portal === 'evidence_hub') return isEn ? '/en/evidence-hub' : '/kanit-merkezi';
+  if (portal === 'prescribing_assistant') {
+    const base = isEn ? '/en/prescribing-assistant' : '/receteleme-asistani';
+    return targetId ? `${base}?drug=${encodeURIComponent(targetId)}` : base;
+  }
+  if (portal === 'medcalc_hub') {
+    const base = isEn ? '/en/clinical/medcalc' : '/klinik/hesaplayicilar';
+    return targetId ? `${base}/${encodeURIComponent(targetId)}` : base;
+  }
+  if (portal === 'lab_atlas') {
+    const base = isEn ? '/en/clinical/laboratory' : '/klinik/laboratuvar';
+    return targetId ? `${base}/${encodeURIComponent(targetId)}` : base;
+  }
+  if (portal === 'medpsych_nexus') {
+    const base = isEn ? '/en/clinical/systemic-medicine' : '/klinik/sistemik-tip';
+    return targetId ? `${base}/${encodeURIComponent(targetId)}` : base;
+  }
 
   if (portal === 'sexual_health') {
     const base = isEn ? '/en/sexuality-and-psychology' : '/cinsellik-ve-psikoloji';
@@ -126,7 +143,12 @@ export function buildStaticRoutePath(
 }
 
 export function isApprovedSearchIndexEntry(entry: SearchIndexRecord): boolean {
-  if (entry.reviewStatus === 'draft' || entry.reviewStatus === 'reference_only' || entry.reviewStatus === 'unreviewed') {
+  if (
+    entry.reviewStatus === 'draft' ||
+    entry.reviewStatus === 'reference_only' ||
+    entry.reviewStatus === 'unreviewed' ||
+    entry.reviewStatus === 'pending_physician_review'
+  ) {
     return false;
   }
   if (entry.badge === 'Taslak' || entry.badge === 'Draft') return false;

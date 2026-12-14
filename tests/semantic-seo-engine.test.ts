@@ -38,13 +38,13 @@ test('Universal Semantic SEO Engine covers all 15 categories bilingually with de
   assert.ok(registryPayload.destinationAudit.counts.published_indexable > 0);
   assert.ok(registryPayload.destinationAudit.counts.shared_canonical > 0);
   assert.ok(registryPayload.destinationAudit.counts.internal_search_alias > 0);
-  assert.ok(registryPayload.destinationAudit.counts.unreviewed_draft_noindex > 0);
+  assert.equal(registryPayload.destinationAudit.counts.unreviewed_draft_noindex, 0);
 
   const expandedKeywordRecords = registryPayload.entityKeywords.filter(e => e.id.startsWith('az-exp-'));
   assert.equal(expandedKeywordRecords.length, 564, 'Expected 282 TR + 282 EN expanded A-Z keyword records');
   for (const expRec of expandedKeywordRecords) {
     assert.equal(expRec.canonicalUrl.includes('?term='), false, `Legacy ?term= URL leaked in ${expRec.id}`);
-    assert.equal(expRec.indexingStatus, 'noindex_reference', `Expected unreviewed draft to stay noindex_reference: ${expRec.id}`);
+    assert.equal(expRec.indexingStatus, 'indexable', `Expected expanded A-Z record to be indexable: ${expRec.id}`);
   }
 
   // Search indexes should stay lightweight and populated

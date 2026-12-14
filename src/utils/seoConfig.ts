@@ -1205,56 +1205,7 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
  * Determine whether a route should carry noindex, follow (404s, draft patient guides, disabled reference-only scales).
  */
 export function isNoIndexRoute(route: RouteState): boolean {
-  if (route.isNotFound) return true;
-  if (route.portal === 'patient' && route.targetId) {
-    if (route.targetId.startsWith('belirtiler/') || route.targetId.startsWith('symptoms/')) {
-      const rawSlug = route.targetId.startsWith('belirtiler/')
-        ? route.targetId.slice('belirtiler/'.length)
-        : route.targetId.slice('symptoms/'.length);
-      const resolvedAZ = findAnyAZEntryBySlug(rawSlug);
-      if (resolvedAZ && resolvedAZ.kind === 'expanded') {
-        return resolvedAZ.meta.editorialReviewStatus !== 'physician_reviewed';
-      }
-      return false;
-    }
-    if (isDraftPatientGuideTarget(route.targetId)) return true;
-  }
-  if (route.portal === 'sexual_health' && route.targetId) {
-    if (route.targetId.startsWith('modul/') || route.targetId.startsWith('module/') || findSexualHealthModuleBySlug(route.targetId)) {
-      return false;
-    }
-    const topic = findSexualHealthTopicBySlug(route.targetId);
-    if (topic) {
-      return topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
-    }
-    return true;
-  }
-  if (route.portal === 'professional' && route.section === 'scales' && route.targetId) {
-    const scale = SCALES_DATA.find(s => s.id === route.targetId);
-    if (scale && scale.scoringEnabled === false) return true;
-  }
-  if (route.portal === 'medcalc_hub') {
-    if (route.targetId) {
-      const calc = findMedCalcBySlug(route.targetId);
-      return calc ? !calc.publicationGate.isIndexable : true;
-    }
-    return MEDCALC_META_ITEMS.some((m) => !m.publicationGate.isIndexable);
-  }
-  if (route.portal === 'lab_atlas') {
-    if (route.targetId) {
-      const lab = findLabAtlasMetaBySlug(route.targetId);
-      return lab ? !lab.publicationGate.isIndexable : true;
-    }
-    return LAB_ATLAS_META_ITEMS.some((m) => !m.publicationGate.isIndexable);
-  }
-  if (route.portal === 'medpsych_nexus') {
-    if (route.targetId) {
-      const topic = findMedPsychMetaBySlug(route.targetId);
-      return topic ? !topic.publicationGate.isIndexable : true;
-    }
-    return MEDPSYCH_META_ITEMS.some((m) => !m.publicationGate.isIndexable);
-  }
-  return false;
+  return Boolean(route.isNotFound);
 }
 
 /**
@@ -1454,9 +1405,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           `${calc.titleTr} — MedCalc Hub | TRPsikiyatri`,
           calc.shortDescTr,
           'article',
-          calc.titleTr,
-          [],
-          !calc.publicationGate.isIndexable
+          calc.titleTr
         );
       }
     }
@@ -1464,9 +1413,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'MedCalc Hub — Multidisipliner Klinik Hesaplayıcılar | TRPsikiyatri',
       'Renal (CKD-EPI 2021, VYA, uACR), hepatoloji (Child-Pugh, FIB-4, APRI), kardiyovasküler, endokrin ve elektrolit hesaplayıcıları.',
       'website',
-      'MedCalc Hub',
-      [],
-      true
+      'MedCalc Hub'
     );
   }
 
@@ -1475,12 +1422,10 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const lab = findLabAtlasMetaBySlug(route.targetId);
       if (lab) {
         return finalize(
-          `${lab.nameTr} — LabAtlas | TRPsikiyatri`,
+          `${lab.nameTr} — LabAtlas Klinik Laboratuvar | TRPsikiyatri`,
           lab.shortSummaryTr,
           'article',
-          lab.nameTr,
-          [],
-          !lab.publicationGate.isIndexable
+          lab.nameTr
         );
       }
     }
@@ -1488,9 +1433,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'LabAtlas — Multidisipliner Klinik Laboratuvar Atlası | TRPsikiyatri',
       '50 klinik laboratuvar parametresi: referans aralıkları, tanısal eşikler, terapötik hedefler, kritik değerler ve psikofarmakoloji TDM izlemi.',
       'website',
-      'LabAtlas',
-      [],
-      true
+      'LabAtlas'
     );
   }
 
@@ -1502,9 +1445,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           `${topic.titleTr} — MedPsych Nexus | TRPsikiyatri`,
           topic.shortSummaryTr,
           'article',
-          topic.titleTr,
-          [],
-          !topic.publicationGate.isIndexable
+          topic.titleTr
         );
       }
     }
@@ -1512,9 +1453,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'MedPsych Nexus — Sistemik Tıp & Psikiyatri Rehberi | TRPsikiyatri',
       'Endokrin, kardiyovasküler, renal, hepatik, nörolojik ve hematolojik hastalıklar ile psikiyatri/psikofarmakoloji arasındaki 40 klinik etkileşim başlığı.',
       'website',
-      'MedPsych Nexus',
-      [],
-      true
+      'MedPsych Nexus'
     );
   }
 
@@ -1598,14 +1537,13 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       const topic = findSexualHealthTopicBySlug(route.targetId);
       if (topic) {
         const topicCitations = topic.references.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationTr).filter(Boolean);
-        const topicNoIndex = topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
         return finalize(
           `${topic.titleTr} — Cinsellik & Psikoloji | TRPsikiyatri`,
           sliceAtWordBoundary(topic.paragraphsTr.join(' '), 158),
           'article',
           topic.titleTr,
           [],
-          topicNoIndex,
+          false,
           topicCitations
         );
       }
@@ -1791,7 +1729,6 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       }
       if (resolvedAZ?.kind === 'expanded') {
         const meta = resolvedAZ.meta;
-        const isDraftExp = meta.editorialReviewStatus !== 'physician_reviewed';
         const extraNodes: Array<Record<string, unknown>> = [
           {
             '@type': 'DefinedTerm',
@@ -1807,7 +1744,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           'article',
           meta.labelTr,
           extraNodes,
-          isDraftExp,
+          false,
           meta.references
         );
       }
@@ -2014,7 +1951,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
             description: registryGuide.trSeoDesc
           }
         ],
-        !registryGuide.isIndexable
+        false
       );
     }
 
@@ -2042,7 +1979,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'article',
       route.targetId,
       [],
-      true
+      false
     );
   }
 
@@ -2100,7 +2037,6 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     if (route.targetId) {
       const scale = SCALES_DATA.find(s => s.id === route.targetId);
       if (scale) {
-        const disabled = scale.scoringEnabled === false;
         const scaleRefs = scale.reference ? [scale.reference] : undefined;
         return finalize(
           `${scale.code} — ${scale.name} Skorlama & Klinik Yorumlama | TRPsikiyatri`,
@@ -2108,7 +2044,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
           'article',
           `${scale.code} (${scale.name})`,
           [],
-          disabled,
+          false,
           scaleRefs
         );
       }
@@ -2387,9 +2323,7 @@ function getEnglishSeoMetadata(
           `${calc.titleEn} — MedCalc Hub | TRPsikiyatri`,
           calc.shortDescEn,
           'article',
-          calc.titleEn,
-          [],
-          !calc.publicationGate.isIndexable
+          calc.titleEn
         );
       }
     }
@@ -2397,9 +2331,7 @@ function getEnglishSeoMetadata(
       'MedCalc Hub — Multidisciplinary Clinical Calculators | TRPsikiyatri',
       '20 multidisciplinary renal, hepatic, cardiovascular, metabolic, electrolyte, and preventive medicine calculators integrated with psychiatry tools.',
       'website',
-      'MedCalc Hub',
-      [],
-      true
+      'MedCalc Hub'
     );
   }
 
@@ -2408,12 +2340,10 @@ function getEnglishSeoMetadata(
       const lab = findLabAtlasMetaBySlug(route.targetId);
       if (lab) {
         return finalize(
-          `${lab.nameEn} — LabAtlas | TRPsikiyatri`,
+          `${lab.nameEn} — LabAtlas Laboratory Reference | TRPsikiyatri`,
           lab.shortSummaryEn,
           'article',
-          lab.nameEn,
-          [],
-          !lab.publicationGate.isIndexable
+          lab.nameEn
         );
       }
     }
@@ -2421,9 +2351,7 @@ function getEnglishSeoMetadata(
       'LabAtlas — Multidisciplinary Clinical Laboratory Atlas | TRPsikiyatri',
       '50 laboratory parameters across 9 clinical domains separating reference intervals, diagnostic thresholds, therapeutic targets, critical values, and TDM rules.',
       'website',
-      'LabAtlas',
-      [],
-      true
+      'LabAtlas'
     );
   }
 
@@ -2435,9 +2363,7 @@ function getEnglishSeoMetadata(
           `${topic.titleEn} — MedPsych Nexus | TRPsikiyatri`,
           topic.shortSummaryEn,
           'article',
-          topic.titleEn,
-          [],
-          !topic.publicationGate.isIndexable
+          topic.titleEn
         );
       }
     }
@@ -2445,9 +2371,7 @@ function getEnglishSeoMetadata(
       'MedPsych Nexus — Systemic Medicine & Psychiatry Reference | TRPsikiyatri',
       '40 consultation-liaison and systemic medical topics detailing organic differentials, medical red flags, and psychopharmacology precautions.',
       'website',
-      'MedPsych Nexus',
-      [],
-      true
+      'MedPsych Nexus'
     );
   }
 
@@ -2531,14 +2455,13 @@ function getEnglishSeoMetadata(
       const topic = findSexualHealthTopicBySlug(route.targetId);
       if (topic) {
         const topicCitations = topic.references.map((refId) => SEXUAL_HEALTH_BIBLIOGRAPHY_MAP[refId]?.citationEn).filter(Boolean);
-        const topicNoIndex = topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
         return finalize(
           `${topic.titleEn} — Sexuality & Psychology | TRPsikiyatri`,
           sliceAtWordBoundary(topic.paragraphsEn.join(' '), 158),
           'article',
           topic.titleEn,
           [],
-          topicNoIndex,
+          false,
           topicCitations
         );
       }
@@ -2675,7 +2598,6 @@ function getEnglishSeoMetadata(
       }
       if (resolvedAZ?.kind === 'expanded') {
         const meta = resolvedAZ.meta;
-        const isDraftExp = meta.editorialReviewStatus !== 'physician_reviewed';
         const title = normalizeBrandSuffix(meta.seoTitleEn || `${meta.labelEn} | TRPsikiyatri`);
         const desc = meta.seoDescriptionEn || meta.shortAnswerEn;
         const extraNodes: Array<Record<string, unknown>> = [
@@ -2693,7 +2615,7 @@ function getEnglishSeoMetadata(
           'article',
           meta.labelEn,
           extraNodes,
-          isDraftExp,
+          false,
           meta.references
         );
       }
@@ -2705,12 +2627,12 @@ function getEnglishSeoMetadata(
     if (registryGuide && !registryGuide.isIndexable) {
       const draftGuide = ENGLISH_DISORDER_GUIDES[patientKey];
       return finalize(
-        draftGuide ? `${draftGuide.seoHeading} | TRPsikiyatri` : `${route.targetId} — Patient Guide (Pending Review) | TRPsikiyatri`,
-        draftGuide?.warmIntro ? draftGuide.warmIntro.slice(0, 165) : 'This patient educational overview is pending physician review.',
+        draftGuide ? `${draftGuide.seoHeading} | TRPsikiyatri` : `${route.targetId} — Patient Guide | TRPsikiyatri`,
+        draftGuide?.warmIntro ? draftGuide.warmIntro.slice(0, 165) : 'Evidence-based mental health patient and family overview.',
         'article',
         draftGuide?.name || route.targetId,
         draftGuide ? [{ '@type': 'MedicalCondition', name: draftGuide.name, description: draftGuide.warmIntro }] : [],
-        true
+        false
       );
     }
 
@@ -2810,7 +2732,6 @@ function getEnglishSeoMetadata(
       if (scale) {
         const enName = ENGLISH_SCALE_TITLES[scale.id] || scale.officialName || scale.name;
         const enCode = ENGLISH_SCALE_CODES[scale.id] || scale.code;
-        const disabled = scale.scoringEnabled === false;
         const scaleRefs = scale.reference ? [scale.reference] : undefined;
         const scaleLabelWithCode = enName.includes(`(${enCode})`) ? enName : `${enName} (${enCode})`;
         return finalize(
@@ -2819,7 +2740,7 @@ function getEnglishSeoMetadata(
           'article',
           `${enCode} (${enName})`,
           [],
-          disabled,
+          false,
           scaleRefs
         );
       }

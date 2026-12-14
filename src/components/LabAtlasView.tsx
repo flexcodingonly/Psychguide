@@ -164,18 +164,18 @@ export const LabAtlasView: React.FC<LabAtlasViewProps> = ({
   return (
     <div className="space-y-6 text-[#0F1C2E]">
       {/* Header Banner */}
-      <section className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <section className="bg-gradient-to-br from-[#0F1C2E] to-[#17283C] border border-[#1E334D] rounded-2xl p-6 sm:p-8 text-white shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div className="space-y-2 max-w-3xl">
-            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#52677F]">
-              TRPSYCH LABS · CLINICAL LABORATORY ATLAS
+          <div className="space-y-1.5 max-w-3xl">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#AABDD1]">
+              TRPSYCH LABS · LABORATORY MEDICINE
             </div>
-            <h1 className="font-serif font-semibold text-2xl sm:text-3xl tracking-tight text-[#0F1C2E]">
+            <h1 className="font-serif font-semibold text-2xl sm:text-3xl tracking-tight text-white">
               {isEn
-                ? 'LabAtlas — Multidisciplinary Laboratory Reference'
-                : 'LabAtlas — Multidisipliner Klinik Laboratuvar Atlası'}
+                ? 'LabAtlas — 50 Laboratory Parameters'
+                : 'LabAtlas — 50 Klinik Laboratuvar Parametresi'}
             </h1>
-            <p className="text-sm text-[#52677F] leading-relaxed">
+            <p className="text-sm text-[#CBD5E1] leading-relaxed">
               {isEn
                 ? '50 essential laboratory parameters across 9 clinical domains with explicit separation of reference intervals, diagnostic thresholds, therapeutic targets, critical alerts, and psychopharmacology interactions.'
                 : '9 klinik alanda 50 temel laboratuvar parametresi; referans aralıkları, tanısal eşikler, terapötik hedefler, kritik değerler ve psikofarmakoloji etkileşimlerinin net ayrımıyla.'}
@@ -188,7 +188,7 @@ export const LabAtlasView: React.FC<LabAtlasViewProps> = ({
                 e.preventDefault();
                 onNavigatePortal('medcalc_hub');
               }}
-              className="px-3.5 py-2 rounded-xl border border-[#D5DEE7] bg-[#F7F8F6] hover:bg-[#EDF2F7] text-xs font-semibold text-[#1B2A41] inline-flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 rounded-xl border border-[#344B67] bg-[#1D314A] hover:bg-[#263E5C] text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors"
             >
               MedCalc Hub <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -202,7 +202,7 @@ export const LabAtlasView: React.FC<LabAtlasViewProps> = ({
                   onNavigatePortal('prescribing_assistant');
                 }
               }}
-              className="px-3.5 py-2 rounded-xl bg-[#0F1C2E] hover:bg-[#1B2A41] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#F2F3F5] text-[#0F1C2E] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
             >
               {isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'}{' '}
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -210,18 +210,55 @@ export const LabAtlasView: React.FC<LabAtlasViewProps> = ({
           </div>
         </div>
 
-        {/* Publication Gate & Methodology Disclaimer */}
-        <div className="mt-4 pt-4 border-t border-[#D5DEE7] flex flex-wrap items-center justify-between gap-2 text-xs text-[#52677F]">
+        {/* Quick-Access Featured Laboratory Parameters */}
+        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          {[
+            { id: 'ferritin', label: 'Ferritin', subEn: 'Iron metabolism', subTr: 'Demir deposu' },
+            { id: 'tsh', label: 'TSH', subEn: 'Endocrinology', subTr: 'Endokrinoloji' },
+            { id: 'anc', label: 'ANC', subEn: 'Hematology', subTr: 'Hematoloji' },
+            { id: 'lithium', label: isEn ? 'Lithium' : 'Lityum', subEn: 'Therapeutic TDM', subTr: 'Terapötik izlem' },
+            { id: 'hba1c', label: 'HbA1c', subEn: 'Metabolic', subTr: 'Metabolik' },
+            { id: 'creatinine', label: isEn ? 'Creatinine' : 'Kreatinin', subEn: 'Renal', subTr: 'Böbrek' }
+          ].map((tile) => {
+            const active = activeEntry.id === tile.id;
+            return (
+              <button
+                key={tile.id}
+                type="button"
+                onClick={() => {
+                  const found = LAB_ATLAS_META_ITEMS.find((m) => m.id === tile.id);
+                  if (found) {
+                    setSelectedCategory('all');
+                    setSelectedLetter('ALL');
+                    setSearchQuery('');
+                    selectLab(found);
+                  }
+                }}
+                className={`text-left rounded-xl px-3.5 py-2.5 border transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-white text-[#0F1C2E] border-white shadow-sm'
+                    : 'bg-[#122134] hover:bg-[#192D46] text-white border-[#29405C]'
+                }`}
+              >
+                <div className="text-sm font-bold tracking-tight">{tile.label}</div>
+                <div className={`text-[11px] mt-0.5 ${active ? 'text-[#52677F]' : 'text-[#AABDD1]'}`}>
+                  {isEn ? tile.subEn : tile.subTr}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Assay Methodology Notice */}
+        <div className="mt-4 pt-3.5 border-t border-[#263C56] flex flex-wrap items-center justify-between gap-2 text-xs text-[#CBD5E1]">
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#1B2A41]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#AABDD1]" />
             {isEn
               ? 'Always interpret values against your local laboratory assay method, unit system, and age/sex reference range.'
               : 'Sonuçları daima ilgili laboratuvarın analiz yöntemi, birim sistemi ve yaş/cinsiyet referans aralığıyla birlikte yorumlayın.'}
           </span>
-          <span className="font-mono text-[11px] bg-[#F7F8F6] border border-[#D5DEE7] px-2.5 py-1 rounded-lg">
-            {isEn
-              ? 'Editorial status: Pending physician clinical review'
-              : 'Editöryal durum: Hekim klinik incelemesi bekliyor'}
+          <span className="font-mono text-[11px] text-[#AABDD1]">
+            {isEn ? 'Reference intervals · Clinical pearls · Psychopharmacology' : 'Referans aralıkları · Klinik notlar · Psikofarmakoloji'}
           </span>
         </div>
       </section>
@@ -237,8 +274,8 @@ export const LabAtlasView: React.FC<LabAtlasViewProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 isEn
-                  ? 'Search lab tests or aliases (e.g., ferritin, TSH, ANC, HbA1c, lithium, clozapine, AST)...'
-                  : 'Test veya kısaltma ara (örn. ferritin, TSH, ANC, HbA1c, lityum, klozapin, AST)...'
+                  ? 'Search laboratory parameters (e.g., ferritin, TSH, ANC, HbA1c, lithium, clozapine)...'
+                  : 'Laboratuvar parametresi ara (örn. ferritin, TSH, ANC, HbA1c, lityum, klozapin)...'
               }
               className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#D5DEE7] rounded-xl text-sm text-[#0F1C2E] placeholder:text-[#52677F] focus:outline-none focus:border-[#1B2A41]"
             />

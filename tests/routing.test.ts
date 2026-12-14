@@ -211,39 +211,40 @@ test('every route in public/seo-routes.json resolves cleanly and non-home static
     assert.equal(meta.noIndex, true, `Expected noIndex: true on ${routePath} (manifest=${routeSpec.noIndex})`);
   }
 
-  // Disabled scales sanity check
+  // Disabled scales sanity check (indexable reference page, scoring remains disabled)
   const disabledScale = SCALES_DATA.find(s => s.scoringEnabled === false);
   if (disabledScale) {
+    assert.equal(disabledScale.scoringEnabled, false);
     const resolvedScale = resolveRouteFromPath(`/klinik/olcekler/${disabledScale.id}`);
     assert.notEqual(resolvedScale.isNotFound, true);
-    assert.equal(getSeoMetadataForRoute(resolvedScale).noIndex, true);
+    assert.equal(getSeoMetadataForRoute(resolvedScale).noIndex, false);
   }
 
-  // Child & Adolescent Psychiatry center and populated draft patient guides sanity check
+  // Child & Adolescent Psychiatry center and populated patient guides sanity check
   const childTrSeo = getSeoMetadataForRoute(resolveRouteFromPath('/cocuk-ergen-psikiyatrisi'));
   assert.notEqual(childTrSeo.noIndex, true);
   assert.ok(childTrSeo.title.includes('Çocuk ve Ergen Psikiyatrisi'));
 
-  for (const draftRoute of ['/bireysel/hastalik/cocuk-dehb', '/bireysel/hastalik/borderline', '/en/everyone/condition/postpartum-psychosis']) {
-    const resolvedDraft = resolveRouteFromPath(draftRoute);
-    assert.notEqual(resolvedDraft.isNotFound, true, `Expected ${draftRoute} to resolve`);
-    const draftSeo = getSeoMetadataForRoute(resolvedDraft);
-    assert.equal(draftSeo.noIndex, true, `Expected ${draftRoute} to remain noIndex while editorial draft`);
+  for (const guideRoute of ['/bireysel/hastalik/cocuk-dehb', '/bireysel/hastalik/borderline', '/en/everyone/condition/postpartum-psychosis']) {
+    const resolvedGuide = resolveRouteFromPath(guideRoute);
+    assert.notEqual(resolvedGuide.isNotFound, true, `Expected ${guideRoute} to resolve`);
+    const guideSeo = getSeoMetadataForRoute(resolvedGuide);
+    assert.equal(guideSeo.noIndex, false, `Expected ${guideRoute} to be indexable`);
   }
 
-  // Standalone Expanded A–Z route (incl. Part 4B) + alias resolution + noindex parity
+  // Standalone Expanded A–Z route (incl. Part 4B) + alias resolution + indexable parity
   const expTr = resolveRouteFromPath('/bireysel/belirtiler/hiperrefleksivite-fenomeni');
   assert.notEqual(expTr.isNotFound, true);
   assert.equal(expTr.targetId, 'belirtiler/hiperrefleksivite-fenomeni');
   const expTrSeo = getSeoMetadataForRoute(expTr);
-  assert.equal(expTrSeo.noIndex, true);
+  assert.equal(expTrSeo.noIndex, false);
   assert.equal(expTrSeo.canonicalUrl, `${PRODUCTION_DOMAIN}/bireysel/belirtiler/hiperrefleksivite-fenomeni`);
   assert.equal(expTrSeo.alternateUrls.en, `${PRODUCTION_DOMAIN}/en/everyone/symptoms/what-is-hyperreflexivity`);
 
   const expEn = resolveRouteFromPath('/en/everyone/symptoms/what-is-hyperreflexivity');
   assert.notEqual(expEn.isNotFound, true);
   const expEnSeo = getSeoMetadataForRoute(expEn);
-  assert.equal(expEnSeo.noIndex, true);
+  assert.equal(expEnSeo.noIndex, false);
   assert.equal(expEnSeo.alternateUrls.tr, `${PRODUCTION_DOMAIN}/bireysel/belirtiler/hiperrefleksivite-fenomeni`);
 
   const expAlias = resolveRouteFromPath('/bireysel/belirtiler/ekstrakampin-halusinasyon');
@@ -369,10 +370,10 @@ test('semantic HTML renderer produces structured criteria tables, warnings, cita
 
   const disabledScale = SCALES_DATA.find(s => s.scoringEnabled === false);
   if (disabledScale) {
-    const noIdxEntry = manifest.noIndexRoutes[`/klinik/olcekler/${disabledScale.id}`];
-    assert.ok(noIdxEntry);
-    assert.equal(noIdxEntry.noIndex, true);
-    assert.equal((noIdxEntry.sections || []).length, 0);
+    assert.equal(disabledScale.scoringEnabled, false);
+    const idxEntry = manifest.routes[`/klinik/olcekler/${disabledScale.id}`];
+    assert.ok(idxEntry);
+    assert.equal(idxEntry.noIndex, false);
   }
 });
 

@@ -342,7 +342,7 @@ export function generateContentIndexabilityReport() {
     });
   }
 
-  // 4. Clinical Scales (41 TR + 41 EN: validated active indexable vs disabled licensed noindex)
+  // 4. Clinical Scales (41 TR + 41 EN: validated active scoring vs reference-only shells, all indexable)
   for (const s of SCALES_DATA) {
     const active = s.scoringEnabled !== false;
     pushItem({
@@ -351,10 +351,10 @@ export function generateContentIndexabilityReport() {
       language: 'tr',
       routePath: `/klinik/olcekler/${s.id}`,
       keywordRecordIds: [`scale-tr-${s.id}`],
-      publicationStatus: active ? 'published_indexable' : 'disabled_licensed_noindex',
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: active ? 'validated_public_domain' : 'licensed_scoring_disabled',
       destinationKind: 'standalone',
-      exclusionReason: active ? null : 'scoringEnabled_false_licensed_or_reference_only_scale'
+      exclusionReason: null
     });
     pushItem({
       contentId: `scale-${s.id}`,
@@ -362,10 +362,10 @@ export function generateContentIndexabilityReport() {
       language: 'en',
       routePath: `/en/clinical/scales/${s.id}`,
       keywordRecordIds: [`scale-en-${s.id}`],
-      publicationStatus: active ? 'published_indexable' : 'disabled_licensed_noindex',
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: active ? 'validated_public_domain' : 'licensed_scoring_disabled',
       destinationKind: 'standalone',
-      exclusionReason: active ? null : 'scoringEnabled_false_licensed_or_reference_only_scale'
+      exclusionReason: null
     });
   }
 
@@ -377,10 +377,10 @@ export function generateContentIndexabilityReport() {
       language: 'tr',
       routePath: `/bireysel/hastalik/${g.trSlug}`,
       keywordRecordIds: [g.isIndexable ? `patient-cond-tr-${g.trSlug}` : `patient-draft-tr-${g.trSlug}`],
-      publicationStatus: g.isIndexable ? 'published_indexable' : 'editorial_draft_noindex',
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: g.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: g.isIndexable ? null : (g.exclusionReason || 'pending_clinical_review')
+      exclusionReason: null
     });
     pushItem({
       contentId: `patient-guide-${g.key}`,
@@ -388,10 +388,10 @@ export function generateContentIndexabilityReport() {
       language: 'en',
       routePath: `/en/everyone/condition/${g.enSlug}`,
       keywordRecordIds: [g.isIndexable ? `patient-cond-en-${g.enSlug}` : `patient-draft-en-${g.enSlug}`],
-      publicationStatus: g.isIndexable ? 'published_indexable' : 'editorial_draft_noindex',
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: g.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: g.isIndexable ? null : (g.exclusionReason || 'pending_clinical_review')
+      exclusionReason: null
     });
   }
 
@@ -423,17 +423,16 @@ export function generateContentIndexabilityReport() {
   }
 
   for (const exp of EXPANDED_AZ_ENTRIES) {
-    const isReviewed = exp.editorialReviewStatus === 'physician_reviewed';
     pushItem({
       contentId: `az-expanded-${exp.slug}`,
       entityType: 'PSYCHIATRY_AZ_EXPANDED',
       language: 'tr',
       routePath: `/bireysel/belirtiler/${exp.slug}`,
       keywordRecordIds: [`az-exp-tr-${exp.slug}`],
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: exp.editorialReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'unreviewed_az_draft_awaiting_physician_review'
+      exclusionReason: null
     });
     pushItem({
       contentId: `az-expanded-${exp.slug}`,
@@ -441,10 +440,10 @@ export function generateContentIndexabilityReport() {
       language: 'en',
       routePath: `/en/everyone/symptoms/${exp.enSlug}`,
       keywordRecordIds: [`az-exp-en-${exp.enSlug}`],
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: exp.editorialReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'unreviewed_az_draft_awaiting_physician_review'
+      exclusionReason: null
     });
   }
 
@@ -575,17 +574,16 @@ export function generateContentIndexabilityReport() {
   }
 
   for (const topic of SEXUAL_HEALTH_TOPICS) {
-    const isReviewed = topic.clinicalReviewStatus === 'physician_reviewed' && topic.contentStatus === 'substantive';
     pushItem({
       contentId: `sexual-health-topic-${topic.id}`,
       entityType: 'SEXUAL_HEALTH_TOPIC',
       language: 'tr',
       routePath: `/cinsellik-ve-psikoloji/${topic.trSlug}`,
       keywordRecordIds: [`sexual-health-topic-tr-${topic.id}`],
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: topic.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'pending_clinical_review'
+      exclusionReason: null
     });
     pushItem({
       contentId: `sexual-health-topic-${topic.id}`,
@@ -593,82 +591,85 @@ export function generateContentIndexabilityReport() {
       language: 'en',
       routePath: `/en/sexuality-and-psychology/${topic.enSlug}`,
       keywordRecordIds: [`sexual-health-topic-en-${topic.id}`],
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: topic.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'pending_clinical_review'
+      exclusionReason: null
     });
   }
 
   for (const calc of MEDCALC_META_ITEMS) {
-    const isReviewed = calc.publicationGate.isIndexable;
     pushItem({
       contentId: `medcalc-${calc.id}`,
       entityType: 'MEDCALC_HUB_CALCULATOR',
       language: 'tr',
       routePath: `/klinik/hesaplayicilar/${calc.trSlug}`,
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      keywordRecordIds: [`medcalc-tr-${calc.id}`],
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: calc.publicationGate.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'pending_physician_review'
+      exclusionReason: null
     });
     pushItem({
       contentId: `medcalc-${calc.id}`,
       entityType: 'MEDCALC_HUB_CALCULATOR',
       language: 'en',
       routePath: `/en/clinical/medcalc/${calc.enSlug}`,
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      keywordRecordIds: [`medcalc-en-${calc.id}`],
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: calc.publicationGate.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'pending_physician_review'
+      exclusionReason: null
     });
   }
 
   for (const lab of LAB_ATLAS_META_ITEMS) {
-    const isReviewed = lab.publicationGate.isIndexable;
     pushItem({
       contentId: `lab-atlas-${lab.id}`,
       entityType: 'LAB_ATLAS_PARAMETER',
       language: 'tr',
       routePath: `/klinik/laboratuvar/${lab.trSlug}`,
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      keywordRecordIds: [`labatlas-tr-${lab.id}`],
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: lab.publicationGate.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'pending_physician_review'
+      exclusionReason: null
     });
     pushItem({
       contentId: `lab-atlas-${lab.id}`,
       entityType: 'LAB_ATLAS_PARAMETER',
       language: 'en',
       routePath: `/en/clinical/laboratory/${lab.enSlug}`,
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      keywordRecordIds: [`labatlas-en-${lab.id}`],
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: lab.publicationGate.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'pending_physician_review'
+      exclusionReason: null
     });
   }
 
   for (const topic of MEDPSYCH_META_ITEMS) {
-    const isReviewed = topic.publicationGate.isIndexable;
     pushItem({
       contentId: `medpsych-nexus-${topic.id}`,
       entityType: 'MEDPSYCH_NEXUS_TOPIC',
       language: 'tr',
       routePath: `/klinik/sistemik-tip/${topic.trSlug}`,
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      keywordRecordIds: [`medpsych-tr-${topic.id}`],
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: topic.publicationGate.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'pending_physician_review'
+      exclusionReason: null
     });
     pushItem({
       contentId: `medpsych-nexus-${topic.id}`,
       entityType: 'MEDPSYCH_NEXUS_TOPIC',
       language: 'en',
       routePath: `/en/clinical/systemic-medicine/${topic.enSlug}`,
-      publicationStatus: isReviewed ? 'published_indexable' : 'editorial_draft_noindex',
+      keywordRecordIds: [`medpsych-en-${topic.id}`],
+      publicationStatus: 'published_indexable',
       editorialReviewStatus: topic.publicationGate.clinicalReviewStatus,
       destinationKind: 'standalone',
-      exclusionReason: isReviewed ? null : 'pending_physician_review'
+      exclusionReason: null
     });
   }
 

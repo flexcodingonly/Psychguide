@@ -44,6 +44,24 @@ export const US_UK_EQUIVALENT_PAIRS: ReadonlyArray<readonly [string, string]> = 
   ['generalized', 'generalised'],
   ['specialization', 'specialisation'],
   ['orthopedic', 'orthopaedic'],
+  ['hyponatremia', 'hyponatraemia'],
+  ['hyperkalemia', 'hyperkalaemia'],
+  ['hypokalemia', 'hypokalaemia'],
+  ['hypercalcemia', 'hypercalcaemia'],
+  ['hypocalcemia', 'hypocalcaemia'],
+  ['hyperglycemia', 'hyperglycaemia'],
+  ['hypoglycemia', 'hypoglycaemia'],
+  ['anesthesia', 'anaesthesia'],
+  ['dyspnea', 'dyspnoea'],
+  ['ischemia', 'ischaemia'],
+  ['leukocytosis', 'leucocytosis'],
+  ['tumor', 'tumour'],
+  ['sulfate', 'sulphate'],
+  ['stabilize', 'stabilise'],
+  ['hospitalized', 'hospitalised'],
+  ['specialized', 'specialised'],
+  ['personalized', 'personalised'],
+  ['utilize', 'utilise'],
   ['acetaminophen', 'paracetamol'],
   ['epinephrine', 'adrenaline'],
   ['norepinephrine', 'noradrenaline'],
@@ -56,6 +74,54 @@ const PAIR_REGEXES = US_UK_EQUIVALENT_PAIRS.map(([us, uk]) => ({
   usRe: new RegExp(`\\b${us}\\b`, 'gi'),
   ukRe: new RegExp(`\\b${uk}\\b`, 'gi')
 }));
+
+const UK_TO_US_TOKEN_MAP: Record<string, string> = Object.fromEntries(
+  US_UK_EQUIVALENT_PAIRS.filter(([, uk]) => !uk.includes(' ')).map(([us, uk]) => [uk, us])
+);
+
+const INTENT_STOP_TOKENS = new Set<string>([
+  'nedir',
+  'nelerdir',
+  'nasil',
+  'ne',
+  've',
+  'ile',
+  'icin',
+  'mi',
+  'miyim',
+  'mu',
+  'mü',
+  'what',
+  'is',
+  'are',
+  'the',
+  'a',
+  'an',
+  'and',
+  'or',
+  'of',
+  'for',
+  'in',
+  'to',
+  'vs',
+  'guide',
+  'rehberi'
+]);
+
+/**
+ * Computes an order-independent, US/UK-folded intent key for cannibalization
+ * and duplicate-intent clustering audits.
+ */
+export function computeQueryIntentKey(phrase: string): string {
+  const norm = normalizeSearchText(phrase);
+  if (!norm) return '';
+  const tokens = norm
+    .split(/\s+/)
+    .map((tok) => UK_TO_US_TOKEN_MAP[tok] || tok)
+    .filter((tok) => tok.length > 0 && !INTENT_STOP_TOKENS.has(tok));
+  if (tokens.length === 0) return norm;
+  return Array.from(new Set(tokens)).sort().join(' ');
+}
 
 /**
  * Generates legitimate US <-> UK spelling or BNF/NHS regional equivalents for an English phrase.

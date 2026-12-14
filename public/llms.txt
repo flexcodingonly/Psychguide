@@ -8,7 +8,7 @@
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 1116 approved indexable routes (558 TR + 558 EN)
+- Languages: Turkish (default: /) and English (/en) across 2134 approved indexable routes (1067 TR + 1067 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -28,8 +28,8 @@
 ## Major Portals & Sections (Turkish)
 - [Keşfet Panosu — Tüm Modüller ve Klinik Araçlar (TR)](https://trpsikiyatri.com/kesfet)
 - [Herkes İçin Psikiyatri (TR)](https://trpsikiyatri.com/bireysel)
-- [Ruh Sağlığı Hastalık Rehberleri (15)](https://trpsikiyatri.com/bireysel/hastaliklar)
-- [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://trpsikiyatri.com/bireysel/belirtiler)
+- [Ruh Sağlığı Hastalık Rehberleri (30)](https://trpsikiyatri.com/bireysel/hastaliklar)
+- [Belirtiler & Psikiyatri A–Z (458 Kavram)](https://trpsikiyatri.com/bireysel/belirtiler)
 - [Psikoterapi Rehberi: BDT, EMDR, Şema Terapi, ACT ve Dinamik Terapi](https://trpsikiyatri.com/bireysel/terapiler)
 - [Psikiyatri İlaçları Hakkında Sıkça Sorulan Sorular](https://trpsikiyatri.com/bireysel/ilaclar-sss)
 - [50 Önemli Ruh Sağlığı Gerçeği ve Doğru Bilinen Yanlışlar](https://trpsikiyatri.com/bireysel/yaklasimlar-ve-bilgiler)
@@ -54,8 +54,8 @@
 ## Major Portals & Sections (English)
 - [Explore Dashboard — All Modules & Clinical Tools (EN)](https://trpsikiyatri.com/en/explore)
 - [Psychiatry for Everyone (EN)](https://trpsikiyatri.com/en/everyone)
-- [Mental Health Condition Guides (15)](https://trpsikiyatri.com/en/everyone/conditions)
-- [Symptoms & Psychiatry A–Z (176 Concepts)](https://trpsikiyatri.com/en/everyone/symptoms)
+- [Mental Health Condition Guides (30)](https://trpsikiyatri.com/en/everyone/conditions)
+- [Symptoms & Psychiatry A–Z (458 Concepts)](https://trpsikiyatri.com/en/everyone/symptoms)
 - [Psychotherapy Guide: CBT, EMDR, Schema Therapy, ACT & Psychodynamic Care](https://trpsikiyatri.com/en/everyone/therapies)
 - [Psychiatric Medications: Frequently Asked Questions](https://trpsikiyatri.com/en/everyone/medications-faq)
 - [50 Key Mental Health Facts & Common Myths](https://trpsikiyatri.com/en/everyone/facts-myths)

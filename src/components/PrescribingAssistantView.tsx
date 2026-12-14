@@ -778,16 +778,16 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
       }`}
     >
       <div className="max-w-4xl mx-auto space-y-3.5">
-        {/* Optional Standalone Breadcrumb Strip (hidden when embedded inside Clinical Tools) */}
+        {/* Optional Compact Breadcrumb Strip (hidden when embedded inside Clinical Tools) */}
         {!embedded && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#D5DEE7]">
-            <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#52677F]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[#D5DEE7]/75">
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#52677F]">
               <button
                 type="button"
                 onClick={() => onNavigatePortal('home')}
                 className="inline-flex items-center gap-1 text-[#152438] hover:underline cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3 h-3" />
                 <span>{isEn ? 'Home' : 'Ana Sayfa'}</span>
               </button>
               <span aria-hidden="true">/</span>
@@ -804,21 +804,21 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => onOpenEvidenceHub('guidelines')}
-                className="min-h-[32px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#152438] transition-colors duration-150 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/90 hover:bg-white border border-[#D5DEE7] text-[11px] font-medium text-[#152438] transition-colors duration-150 cursor-pointer"
               >
                 <span>{isEn ? 'Evidence Hub' : 'Kanıt Merkezi'}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#52677F]" />
+                <ArrowRight className="w-3 h-3 text-[#52677F]" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigatePortal('professional', 'tables')}
-                className="min-h-[32px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#152438] transition-colors duration-150 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/90 hover:bg-white border border-[#D5DEE7] text-[11px] font-medium text-[#152438] transition-colors duration-150 cursor-pointer"
               >
-                <Stethoscope className="w-3.5 h-3.5 text-[#52677F]" />
+                <Stethoscope className="w-3 h-3 text-[#52677F]" />
                 <span>{isEn ? 'Clinical Tools' : 'Klinik Araçlar'}</span>
               </button>
             </div>
@@ -831,10 +831,10 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
         </p>
 
         {/* 2. SELECTED MEDICATION IDENTITY CARD (MATCHING SCREENSHOT LAYOUT) */}
-        <section className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(21,36,56,0.03)] space-y-3">
+        <section className="bg-white border border-[#D5DEE7] rounded-2xl px-4 py-4 sm:px-5 sm:py-5 shadow-[0_1px_3px_rgba(21,36,56,0.04)] space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 space-y-1">
-              <h1 className="font-sans font-bold text-3xl sm:text-[34px] text-[#152438] tracking-tight leading-tight break-words">
+              <h1 className="font-sans font-bold text-3xl sm:text-[36px] text-[#152438] tracking-tight leading-[1.12] break-words">
                 {getMedName(selectedMedication)}
               </h1>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-[#52677F]">
@@ -1176,24 +1176,24 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                 }}
                 className={`group rounded-2xl p-2 sm:p-2.5 transition-all duration-150 cursor-pointer flex flex-col items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#152438] ${
                   isSelected
-                    ? 'bg-[#17283C] text-white shadow-sm ring-1 ring-[#7893AD]'
+                    ? 'bg-[#17283C] text-white shadow-sm ring-1 ring-[#AABDD1]/80'
                     : 'bg-[#263344] text-white/85 hover:bg-[#1E2B3D]'
                 }`}
               >
-                {/* Cohesive Dark Navy Anatomical Illustration Canvas */}
-                <div className="relative w-full h-14 sm:h-20 md:h-24 rounded-xl overflow-hidden bg-[#0D1826] flex items-center justify-center p-1">
+                {/* Cohesive Dark Navy Anatomical Illustration Canvas (seamless edge blending) */}
+                <div className="relative w-full h-16 sm:h-20 md:h-24 rounded-xl overflow-hidden bg-[#152940] flex items-center justify-center">
                   <img
                     src={card.image}
                     alt={`${card.title} anatomy`}
                     referrerPolicy="no-referrer"
                     className={`w-full h-full object-contain select-none transition-transform duration-200 ${
-                      isSelected ? 'scale-[1.03]' : 'opacity-90 group-hover:opacity-100'
+                      isSelected ? 'scale-[1.05]' : 'opacity-90 group-hover:opacity-100'
                     }`}
                     loading="eager"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(13,24,38,0.6)_100%)]"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_48%,rgba(16,30,48,0.68)_100%)]"
                   />
                 </div>
 

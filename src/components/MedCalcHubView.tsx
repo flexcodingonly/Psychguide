@@ -12,7 +12,12 @@ import {
   BookOpen,
   ChevronRight,
   Info,
-  Activity
+  Activity,
+  Droplets,
+  HeartPulse,
+  FlaskConical,
+  TestTubes,
+  Pill
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { NavSection, UserPortalMode } from '../types';
@@ -998,16 +1003,16 @@ export const MedCalcHubView: React.FC<MedCalcHubViewProps> = ({
   return (
     <div className="space-y-6 pb-8">
       {/* Header Bento Card */}
-      <section className="bg-white border border-[#D5DEE7] rounded-2xl p-6 sm:p-7">
+      <section className="bg-gradient-to-br from-[#0F1C2E] to-[#17283C] border border-[#1E334D] rounded-2xl p-6 sm:p-7 text-white shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div className="space-y-2">
-            <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#52677F]">
-              TRPSYCH LABS · MEDCALC HUB
+          <div className="space-y-1.5">
+            <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#AABDD1]">
+              TRPSYCH LABS · CLINICAL WORKSPACE
             </div>
-            <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] tracking-tight">
-              {isEn ? 'MedCalc Hub — Multidisciplinary Clinical Calculators' : 'MedCalc Hub — Multidisipliner Klinik Hesaplayıcılar'}
+            <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-white tracking-tight">
+              {isEn ? 'MedCalc Hub — Multidisciplinary Calculators' : 'MedCalc Hub — Multidisipliner Hesaplayıcılar'}
             </h1>
-            <p className="text-sm text-[#52677F] max-w-3xl leading-relaxed">
+            <p className="text-sm text-[#CBD5E1] max-w-3xl leading-relaxed">
               {isEn
                 ? '20 validated multidisciplinary calculators across renal, hepatic, cardiovascular, metabolic, electrolyte, and preventive medicine integrated alongside psychiatry prescribing and rating tools.'
                 : 'Böbrek, karaciğer, kardiyovasküler, endokrin, elektrolit ve koruyucu tıp alanlarında 20 klinik hesaplayıcı; mevcut psikiyatri araçlarıyla bütüncül bir çalışma alanında.'}
@@ -1020,7 +1025,7 @@ export const MedCalcHubView: React.FC<MedCalcHubViewProps> = ({
                 e.preventDefault();
                 onNavigatePortal('lab_atlas');
               }}
-              className="px-3.5 py-2 bg-[#F7F8F6] hover:bg-[#EDF2F7] border border-[#D5DEE7] rounded-xl text-xs font-semibold text-[#1B2A41] inline-flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 bg-[#1D314A] hover:bg-[#263E5C] border border-[#344B67] rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors"
             >
               LabAtlas <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -1030,7 +1035,7 @@ export const MedCalcHubView: React.FC<MedCalcHubViewProps> = ({
                 e.preventDefault();
                 onNavigatePortal('medpsych_nexus');
               }}
-              className="px-3.5 py-2 bg-[#F7F8F6] hover:bg-[#EDF2F7] border border-[#D5DEE7] rounded-xl text-xs font-semibold text-[#1B2A41] inline-flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 bg-[#1D314A] hover:bg-[#263E5C] border border-[#344B67] rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors"
             >
               MedPsych Nexus <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -1040,23 +1045,61 @@ export const MedCalcHubView: React.FC<MedCalcHubViewProps> = ({
                 e.preventDefault();
                 onOpenClinicalTool('qtc');
               }}
-              className="px-3.5 py-2 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 bg-white hover:bg-[#F2F3F5] text-[#0F1C2E] rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
             >
               {isEn ? 'QTc & Psych Tools' : 'QTc & Psikiyatri Araçları'} <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
 
-        {/* Review status & privacy notice */}
-        <div className="mt-4 pt-4 border-t border-[#D5DEE7] flex flex-wrap items-center justify-between gap-2 text-xs text-[#52677F]">
+        {/* Quick Specialty Icon Grid */}
+        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          {[
+            { id: 'renal' as MedCalcCategoryId, labelEn: 'Renal', labelTr: 'Böbrek', icon: Droplets },
+            { id: 'cardiovascular' as MedCalcCategoryId, labelEn: 'Cardiac', labelTr: 'Kardiyak', icon: HeartPulse },
+            { id: 'hepatic' as MedCalcCategoryId, labelEn: 'Hepatic', labelTr: 'Karaciğer', icon: Activity },
+            { id: 'endocrinology' as MedCalcCategoryId, labelEn: 'Metabolic', labelTr: 'Metabolik', icon: FlaskConical },
+            { id: 'electrolytes' as MedCalcCategoryId, labelEn: 'Electrolytes', labelTr: 'Elektrolit', icon: TestTubes },
+            { id: 'psychiatry_existing' as MedCalcCategoryId, labelEn: 'Psychiatry', labelTr: 'Psikiyatri', icon: Pill }
+          ].map((tile) => {
+            const Icon = tile.icon;
+            const active = selectedCategory === tile.id;
+            return (
+              <button
+                key={tile.id}
+                type="button"
+                onClick={() => {
+                  setSelectedCategory(active ? 'all' : tile.id);
+                  if (!active && tile.id !== 'psychiatry_existing') {
+                    const first = MEDCALC_META_ITEMS.find((m) => m.category === tile.id);
+                    if (first) selectCalc(first);
+                  }
+                }}
+                className={`flex flex-col items-center justify-center gap-1.5 rounded-xl px-3 py-3 border text-center transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-white text-[#0F1C2E] border-white shadow-sm'
+                    : 'bg-[#122134] hover:bg-[#192D46] text-white border-[#29405C]'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${active ? 'text-[#0F1C2E]' : 'text-[#AABDD1]'}`} />
+                <span className="text-xs font-semibold tracking-tight">
+                  {isEn ? tile.labelEn : tile.labelTr}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Local execution & formula notice */}
+        <div className="mt-4 pt-3.5 border-t border-[#263C56] flex flex-wrap items-center justify-between gap-2 text-xs text-[#CBD5E1]">
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#1B2A41]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#AABDD1]" />
             {isEn
               ? 'All calculations execute locally in your browser; zero patient inputs are stored or transmitted.'
               : 'Tüm hesaplamalar tarayıcınızda yerel olarak yapılır; hiçbir hasta verisi kaydedilmez veya iletilmez.'}
           </span>
-          <span className="font-mono text-[11px] bg-[#F7F8F6] border border-[#D5DEE7] px-2.5 py-1 rounded-lg">
-            {isEn ? 'Editorial status: Pending physician clinical review' : 'Editöryal durum: Hekim klinik incelemesi bekliyor'}
+          <span className="font-mono text-[11px] text-[#AABDD1]">
+            {isEn ? 'Formula · Interpretation · References' : 'Formül · Yorum · Kaynaklar'}
           </span>
         </div>
       </section>

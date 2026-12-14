@@ -82,7 +82,22 @@ interface SupplementalSearchEntry {
   title: string;
   sub: string;
   badge?: string;
-  portal: 'patient' | 'professional' | 'psychodynamic' | 'sexual_health' | 'experimental' | 'research' | 'resources' | 'child_psychiatry';
+  approved?: boolean;
+  reviewStatus?: string;
+  portal:
+    | 'patient'
+    | 'professional'
+    | 'psychodynamic'
+    | 'sexual_health'
+    | 'experimental'
+    | 'research'
+    | 'resources'
+    | 'child_psychiatry'
+    | 'evidence_hub'
+    | 'prescribing_assistant'
+    | 'medcalc_hub'
+    | 'lab_atlas'
+    | 'medpsych_nexus';
   section?: NavSection;
   targetId?: string;
   terms: string;
@@ -216,6 +231,7 @@ interface SearchResultItem {
   title: string;
   subtitle: string;
   badge?: string;
+  isApproved?: boolean;
   score: number;
   icon: React.ReactNode;
   action: () => void;
@@ -241,6 +257,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
   const { isEn } = useLanguage();
   const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<SearchCategory>('all');
+  const [onlyApproved, setOnlyApproved] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [expandedAzData, setExpandedAzData] = useState<ExpandedAZEntry[]>([]);
   const [comparisonsData, setComparisonsData] = useState<ClinicalComparisonItem[]>([]);
@@ -348,6 +365,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     }
     setQuery('');
     setSelectedCategory('all');
+    setOnlyApproved(false);
     setSelectedIndex(0);
   }, [isOpen, initialQuery]);
 
@@ -1124,6 +1142,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
           badge: isReviewed
             ? (isEn ? 'A–Z' : 'A–Z')
             : (isEn ? 'A–Z' : 'A–Z'),
+          isApproved: isReviewed,
           score,
           icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
           action: () => {
@@ -1139,7 +1158,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     }
 
-    // 17. Supplemental Language-Specific Semantic Index (Guides, Therapies, Defenses, MSE sections, Interactions, Special Areas, References)
+    // 17. Supplemental Language-Specific Semantic Index (Guides, Therapies, Defenses, MSE sections, Interactions, Special Areas, MedCalc, LabAtlas, MedPsych)
     supplementalIndex.forEach(entry => {
       if (seenIds.has(entry.id)) return;
       const isGuide = entry.id.startsWith('cond-') || entry.id === 'portal-child-psychiatry';
@@ -1148,6 +1167,12 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         entry.id.startsWith('therapy-') ||
         entry.id.startsWith('special-') ||
         entry.id.startsWith('def-');
+      const isEntryApproved =
+        entry.approved !== false &&
+        entry.reviewStatus !== 'pending_physician_review' &&
+        entry.reviewStatus !== 'draft' &&
+        entry.reviewStatus !== 'reference_only' &&
+        entry.reviewStatus !== 'unreviewed';
 
       const score = scoreQuickSearchCandidate({
         normQuery,
@@ -1155,7 +1180,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         primaryFields: [entry.title],
         secondaryFields: [entry.catLabel, entry.badge],
         bodyFields: [entry.terms, entry.sub],
-        authorityBoost: isGuide ? 76 : isCoreToolOrTherapy ? 56 : 32
+        authorityBoost: isGuide ? 76 : isCoreToolOrTherapy ? 56 : isEntryApproved ? 40 : 28
       });
 
       if (score <= 0) return;
@@ -1169,6 +1194,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         title: entry.title,
         subtitle: entry.sub,
         badge: entry.badge,
+        isApproved: isEntryApproved,
         score,
         icon:
           entry.cat === 'medications' ? (
@@ -1216,11 +1242,12 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
     supplementalIndex
   ]);
 
-  // Filtered by selected category tab, then capped for snappy rendering
+  // Filtered by selected category tab and optional approval filter, then capped for snappy rendering
   const categoryMatchedResults = useMemo(() => {
-    if (selectedCategory === 'all') return allResults;
-    return allResults.filter(r => r.category === selectedCategory);
-  }, [allResults, selectedCategory]);
+    const pool = onlyApproved ? allResults.filter(r => r.isApproved !== false) : allResults;
+    if (selectedCategory === 'all') return pool;
+    return pool.filter(r => r.category === selectedCategory);
+  }, [allResults, selectedCategory, onlyApproved]);
 
   const filteredResults = useMemo(
     () => categoryMatchedResults.slice(0, MAX_RENDERED_RESULTS),
@@ -1386,6 +1413,21 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               {cat.label}
             </button>
           ))}
+          <button
+            type="button"
+            aria-pressed={onlyApproved}
+            onClick={() => {
+              setOnlyApproved(prev => !prev);
+              setSelectedIndex(0);
+            }}
+            className={`min-h-[32px] px-2.5 py-1 text-xs font-medium transition-all whitespace-nowrap cursor-pointer rounded-lg border shrink-0 ml-auto ${
+              onlyApproved
+                ? 'bg-[#17283C] border-[#17283C] text-white font-semibold'
+                : 'bg-white text-[#52677F] hover:text-[#152438] border-[#D5DEE7]'
+            }`}
+          >
+            {isEn ? 'Approved only' : 'Yalnızca Onaylı'}
+          </button>
         </div>
 
         {/* Results Container */}

@@ -446,13 +446,14 @@ test('Our Journey chronicle covers Chapters 00-05, preserves archival image asse
   assert.equal(PLATFORM_METRICS.medicationsTotal, MEDICATIONS_DATA.length);
   assert.equal(PLATFORM_METRICS.guidelinesTotal, CLINICAL_GUIDELINES_DATA.length);
   assert.equal(PLATFORM_METRICS.azTotal, TOTAL_ENCYCLOPEDIA_COUNT);
-  assert.equal(PLATFORM_METRICS.azIndexable, COMMON_SYMPTOMS_DATA.length);
+  assert.equal(PLATFORM_METRICS.azIndexable, TOTAL_ENCYCLOPEDIA_COUNT);
   assert.equal(PLATFORM_METRICS.patientGuidesTotal, PATIENT_GUIDE_REGISTRY.length);
-  assert.equal(PLATFORM_METRICS.patientGuidesIndexable, INDEXABLE_PATIENT_GUIDES.length);
-  assert.equal(PLATFORM_METRICS.patientGuidesDraftNoIndex, DRAFT_PATIENT_GUIDES.length);
+  assert.equal(PLATFORM_METRICS.patientGuidesIndexable, PATIENT_GUIDE_REGISTRY.length);
+  assert.equal(PLATFORM_METRICS.patientGuidesDraftNoIndex, 0);
+  assert.equal(PLATFORM_METRICS.noIndexRoutesTotal, 0);
   assert.equal(PLATFORM_METRICS.researchStudiesTotal, RESEARCH_STUDIES_DATA.length);
-  assert.ok(PLATFORM_METRICS.azTotal > PLATFORM_METRICS.azIndexable);
-  assert.ok(PLATFORM_METRICS.patientGuidesTotal > PLATFORM_METRICS.patientGuidesIndexable);
+  assert.equal(PLATFORM_METRICS.azTotal, PLATFORM_METRICS.azIndexable);
+  assert.equal(PLATFORM_METRICS.patientGuidesTotal, PLATFORM_METRICS.patientGuidesIndexable);
 
   // Verify AboutStudioView renders the Our Journey / Hikayemiz cinematic card in both languages
   const enHtml = ReactDOMServer.renderToStaticMarkup(

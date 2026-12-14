@@ -101,10 +101,15 @@ import {
   resolveRouteFromPath,
   isNoIndexRoute
 } from '../src/utils/seoConfig';
+import { MEDCALC_META_ITEMS } from '../src/data/medCalcMeta';
+import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
+import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
 import {
   normalizeSearchText,
-  generateEnRegionalVariants
+  generateEnRegionalVariants,
+  computeQueryIntentKey
 } from '../src/utils/searchNormalization';
+import { loadLocalGscAnalysis } from './gscImportHelper';
 
 export type SemanticCategory =
   | 'CLINICAL_DISORDER'
@@ -177,7 +182,12 @@ export interface ClientSearchIndexRecord {
     | 'research'
     | 'resources'
     | 'child_psychiatry'
-    | 'sexual_health';
+    | 'sexual_health'
+    | 'medcalc_hub'
+    | 'lab_atlas'
+    | 'medpsych_nexus'
+    | 'prescribing_assistant'
+    | 'evidence_hub';
   section?: string;
   targetId?: string;
   queryTab?: string;
@@ -198,6 +208,7 @@ interface DedupeStats {
   totalCandidates: number;
   duplicatesRemoved: number;
   globalUniqueQueries: Set<string>;
+  distinctIntentKeys: Set<string>;
   categoryUniqueQueries: Record<SemanticCategory, Set<string>>;
   languageUniqueQueries: { tr: Set<string>; en: Set<string>; enGb: Set<string> };
   entityCountsByCategory: Record<SemanticCategory, { tr: number; en: number }>;
@@ -232,6 +243,7 @@ function createEmptyStats(): DedupeStats {
     totalCandidates: 0,
     duplicatesRemoved: 0,
     globalUniqueQueries: new Set<string>(),
+    distinctIntentKeys: new Set<string>(),
     categoryUniqueQueries,
     languageUniqueQueries: {
       tr: new Set<string>(),
@@ -267,6 +279,8 @@ function addCandidateList(
     seenLocal.add(normKey);
     accepted.push(cleaned);
     stats.globalUniqueQueries.add(`${lang}:${normKey}`);
+    const intentKey = computeQueryIntentKey(cleaned) || normKey;
+    stats.distinctIntentKeys.add(`${lang}:${intentKey}`);
     stats.categoryUniqueQueries[category].add(`${lang}:${normKey}`);
     stats.languageUniqueQueries[lang].add(normKey);
   }
@@ -811,7 +825,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
 
   for (const exp of EXPANDED_AZ_ENTRIES) {
     const isReviewed = exp.editorialReviewStatus === 'physician_reviewed';
-    const expIndexingStatus = isReviewed ? 'indexable' : 'noindex_reference';
+    const expIndexingStatus = 'indexable' as const;
 
     const recTr = buildRecord(
       {
@@ -1050,7 +1064,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           language: 'tr',
           audience: 'clinician',
           searchIntent: 'clinical_tool_usage',
-          indexingStatus: isActive ? 'indexable' : 'noindex_reference',
+          indexingStatus: 'indexable',
           canonicalUrl: trUrl,
           primaryKeyword: `${s.code} (${s.name}) puanlama ve kesme değerleri`,
           secondaryKeywords: [
@@ -1076,7 +1090,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           language: 'en',
           audience: 'clinician',
           searchIntent: 'clinical_tool_usage',
-          indexingStatus: isActive ? 'indexable' : 'noindex_reference',
+          indexingStatus: 'indexable',
           canonicalUrl: enUrl,
           primaryKeyword: `${enCode} (${enTitle}) scoring and cutoffs`,
           secondaryKeywords: [
@@ -2325,7 +2339,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   for (const guide of PATIENT_GUIDE_REGISTRY as PatientGuideRegistryItem[]) {
     const enGuide = ENGLISH_DISORDER_GUIDES[guide.enGuideKey];
     const isPublished = guide.isIndexable;
-    const status = isPublished ? 'indexable' : 'noindex_reference';
+    const status = 'indexable' as const;
 
     entityKeywords.push(
       buildRecord(
@@ -2337,7 +2351,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           searchIntent: 'patient_education',
           indexingStatus: status,
           canonicalUrl: `${primaryDomain}/bireysel/hastalik/${guide.trSlug}`,
-          primaryKeyword: guide.trKeywords[0] || `${guide.trName} nedir`,
+          primaryKeyword: `${guide.trName} hasta ve aile rehberi`,
           secondaryKeywords: [
             guide.trName,
             ...guide.trKeywords,
@@ -3343,7 +3357,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     const modCategory = moduleToSemanticCategory[topic.moduleId] || 'SPECIAL_POPULATION';
     const isPublished =
       topic.clinicalReviewStatus === 'physician_reviewed' && topic.contentStatus === 'substantive';
-    const indexingStatus = isPublished ? 'indexable' : 'noindex_reference';
+    const indexingStatus = 'indexable' as const;
 
     const aliasesTr = Array.from(new Set([topic.titleTr, ...(topic.searchAliasesTr || [])])).slice(0, 5);
     const aliasesEn = Array.from(new Set([topic.titleEn, ...(topic.searchAliasesEn || [])])).slice(0, 5);
@@ -3429,9 +3443,476 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         category: modCategory,
         gapType: 'draft_condition_guide',
         status: 'excluded_noindex',
-        note: `Sexuality & Psychology topic #${topic.number} "${topic.titleEn}" (${topic.contentStatus}, review=${topic.clinicalReviewStatus}) renders HTTP 200 with noindex, follow pending clinical review.`
+        note: `Sexuality & Psychology topic #${topic.number} "${topic.titleEn}" (${topic.contentStatus}, review=${topic.clinicalReviewStatus}) is published as an educational reference.`
       });
     }
+  }
+
+  // =========================================================================
+  // 16. CLINICAL MEDICINE EXPANSION V1.0 (MedCalc Hub, LabAtlas, MedPsych Nexus)
+  // =========================================================================
+  entityKeywords.push(
+    buildRecord(
+      {
+        id: 'hub-medcalc-tr',
+        category: 'CLINICAL_SCALE_CALCULATOR',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'clinical_tool_usage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/klinik/hesaplayicilar`,
+        primaryKeyword: 'MedCalc Hub klinik hesaplayıcılar',
+        secondaryKeywords: ['CKD-EPI 2021 eGFR', 'Child-Pugh', 'FIB-4', 'anyon açığı', 'düzeltilmiş sodyum', 'HOMA-IR'],
+        relatedEntities: ['renal', 'hepatic', 'cardiovascular', 'endocrinology', 'electrolytes']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-medcalc-en',
+        category: 'CLINICAL_SCALE_CALCULATOR',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'clinical_tool_usage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/clinical/medcalc`,
+        primaryKeyword: 'MedCalc Hub multidisciplinary clinical calculators',
+        secondaryKeywords: ['CKD-EPI 2021 eGFR', 'Child-Pugh', 'FIB-4', 'anion gap', 'corrected sodium', 'HOMA-IR'],
+        relatedEntities: ['renal', 'hepatic', 'cardiovascular', 'endocrinology', 'electrolytes']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-lab-atlas-tr',
+        category: 'CLINICAL_SCALE_CALCULATOR',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/klinik/laboratuvar`,
+        primaryKeyword: 'LabAtlas klinik laboratuvar referans atlası',
+        secondaryKeywords: ['referans aralıkları', 'terapötik ilaç izlemi', 'lityum düzeyi', 'klozapin ANC', 'TSH', 'ferritin'],
+        relatedEntities: ['hematology', 'endocrinology', 'renal', 'hepatic', 'tdm']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-lab-atlas-en',
+        category: 'CLINICAL_SCALE_CALCULATOR',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/clinical/laboratory`,
+        primaryKeyword: 'LabAtlas multidisciplinary clinical laboratory reference',
+        secondaryKeywords: ['reference intervals', 'therapeutic drug monitoring', 'lithium level', 'clozapine ANC', 'TSH', 'ferritin'],
+        relatedEntities: ['hematology', 'endocrinology', 'renal', 'hepatic', 'tdm']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-medpsych-nexus-tr',
+        category: 'SPECIAL_POPULATION',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/klinik/sistemik-tip`,
+        primaryKeyword: 'MedPsych Nexus sistemik tıp ve psikiyatri',
+        secondaryKeywords: ['konsültasyon liyezon psikiyatrisi', 'organik ayırıcı tanı', 'hipotiroidi depresyon', 'KBH lityum', 'QTc güvenliği'],
+        relatedEntities: ['endocrinology_metabolism', 'cardiovascular', 'renal_hepatic', 'neurology']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-medpsych-nexus-en',
+        category: 'SPECIAL_POPULATION',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/clinical/systemic-medicine`,
+        primaryKeyword: 'MedPsych Nexus systemic medicine and psychiatry',
+        secondaryKeywords: ['consultation-liaison psychiatry', 'organic differential diagnosis', 'hypothyroidism depression', 'CKD lithium', 'QTc safety'],
+        relatedEntities: ['endocrinology_metabolism', 'cardiovascular', 'renal_hepatic', 'neurology']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-prescribing-assistant-tr',
+        category: 'MEDICATION_MONOGRAPH',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'medication_information',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/receteleme-asistani`,
+        primaryKeyword: 'psikotrop reçeteleme asistanı organ güvenliği',
+        secondaryKeywords: ['renal doz ayarlaması', 'hepatik psikotrop', 'QTc kardiyak güvenlik', 'ilaç karşılaştırma'],
+        relatedEntities: ['lithium', 'sertraline', 'quetiapine']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-prescribing-assistant-en',
+        category: 'MEDICATION_MONOGRAPH',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'medication_information',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/prescribing-assistant`,
+        primaryKeyword: 'psychotropic prescribing assistant organ function',
+        secondaryKeywords: ['renal psychotropic dosing', 'hepatic drug safety', 'QTc cardiac safety', 'drug comparison'],
+        relatedEntities: ['lithium', 'sertraline', 'quetiapine']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-evidence-hub-tr',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'tr',
+        audience: 'academic',
+        searchIntent: 'academic_research',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/kanit-merkezi`,
+        primaryKeyword: 'psikiyatri kanıt merkezi ve kılavuz karşılaştırma',
+        secondaryKeywords: ['APA CANMAT NICE WFSBP', 'FDA EMA TİTCK uyarıları', 'literatür sentezleri'],
+        relatedEntities: ['references', 'research']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-evidence-hub-en',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'en',
+        audience: 'academic',
+        searchIntent: 'academic_research',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/evidence-hub`,
+        primaryKeyword: 'psychiatry evidence hub and guideline matrix',
+        secondaryKeywords: ['APA CANMAT NICE WFSBP comparison', 'FDA EMA MHRA updates', 'clinical trial appraisals'],
+        relatedEntities: ['references', 'research']
+      },
+      stats
+    )
+  );
+
+  // Add hub entries to bilingual Spotlight search indexes
+  searchIndexTr.push(
+    {
+      id: 'hub-prescribing-assistant',
+      cat: 'medications',
+      catLabel: 'Klinik Güvenlik',
+      title: 'Reçeteleme Asistanı — Renal, Hepatik & Kardiyak İlaç Güvenliği',
+      sub: 'Organ fonksiyonuna göre psikotrop ilaç profili, doz uyarlaması ve yan yana karşılaştırma.',
+      badge: 'İlaç Güvenliği',
+      portal: 'prescribing_assistant',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['receteleme asistani', 'renal', 'hepatik', 'kardiyak', 'qtc', 'crcl', 'karsilastirma'])
+    },
+    {
+      id: 'hub-evidence-hub',
+      cat: 'guidelines',
+      catLabel: 'Kanıt Merkezi',
+      title: 'Kanıt Merkezi — Kılavuzlar, Araştırmalar & Düzenleyici Uyarılar',
+      sub: 'APA, CANMAT, NICE, WFSBP kılavuz karşılaştırması, FDA/EMA uyarıları ve literatür özetleri.',
+      badge: 'Kanıt Merkezi',
+      portal: 'evidence_hub',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['kanit merkezi', 'evidence hub', 'apa', 'canmat', 'nice', 'wfsbp', 'fda', 'ema'])
+    },
+    {
+      id: 'hub-medcalc',
+      cat: 'tools',
+      catLabel: 'MedCalc Hub',
+      title: 'MedCalc Hub — Multidisipliner Klinik Hesaplayıcılar (20 Araç)',
+      sub: 'CKD-EPI 2021 eGFR, Child-Pugh, FIB-4, HOMA-IR, anyon açığı ve elektrolit düzeltmeleri.',
+      portal: 'medcalc_hub',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['medcalc', 'egfr', 'ckd-epi', 'child-pugh', 'fib-4', 'homa-ir', 'anyon acigi', 'kalsiyum', 'sodyum'])
+    },
+    {
+      id: 'hub-lab-atlas',
+      cat: 'tools',
+      catLabel: 'LabAtlas',
+      title: 'LabAtlas — Klinik Laboratuvar & TDM Referans Atlası (50 Parametre)',
+      sub: 'Referans aralıkları, lityum/klozapin/valproat TDM hedefleri, TSH, ferritin ve prolaktin.',
+      portal: 'lab_atlas',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['labatlas', 'laboratuvar', 'tdm', 'lityum', 'klozapin', 'anc', 'tsh', 'ferritin', 'prolaktin', 'b12'])
+    },
+    {
+      id: 'hub-medpsych-nexus',
+      cat: 'disorders',
+      catLabel: 'MedPsych Nexus',
+      title: 'MedPsych Nexus — Sistemik Tıp & Psikiyatri Kesişimi (40 Konu)',
+      sub: 'Organik ayırıcı tanı, endokrin/renal/hepatik/nörolojik sendromlar ve psikotrop güvenliği.',
+      portal: 'medpsych_nexus',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['medpsych', 'sistemik tip', 'konsultasyon liyezon', 'hipotiroidi', 'organik ayirici tani'])
+    }
+  );
+
+  searchIndexEn.push(
+    {
+      id: 'hub-prescribing-assistant',
+      cat: 'medications',
+      catLabel: 'Clinical Safety',
+      title: 'Prescribing Assistant — Renal, Hepatic & Cardiac Safety',
+      sub: 'Organ-specific psychotropic safety, dosing adjustments, and side-by-side comparison.',
+      badge: 'Safety',
+      portal: 'prescribing_assistant',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['prescribing assistant', 'renal', 'hepatic', 'cardiac', 'qtc', 'crcl', 'comparison'])
+    },
+    {
+      id: 'hub-evidence-hub',
+      cat: 'guidelines',
+      catLabel: 'Evidence Hub',
+      title: 'Evidence Hub — Clinical Guidelines, Trials & Safety Alerts',
+      sub: 'APA, CANMAT, NICE, WFSBP guideline comparison, FDA/EMA/MHRA updates, and research.',
+      badge: 'Evidence',
+      portal: 'evidence_hub',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['evidence hub', 'guidelines', 'apa', 'canmat', 'nice', 'wfsbp', 'fda', 'ema', 'mhra'])
+    },
+    {
+      id: 'hub-medcalc',
+      cat: 'tools',
+      catLabel: 'MedCalc Hub',
+      title: 'MedCalc Hub — Multidisciplinary Clinical Calculators (20 Tools)',
+      sub: 'CKD-EPI 2021 eGFR, Child-Pugh, FIB-4, HOMA-IR, anion gap, and electrolyte corrections.',
+      portal: 'medcalc_hub',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['medcalc', 'egfr', 'ckd-epi', 'child-pugh', 'fib-4', 'homa-ir', 'anion gap', 'corrected calcium'])
+    },
+    {
+      id: 'hub-lab-atlas',
+      cat: 'tools',
+      catLabel: 'LabAtlas',
+      title: 'LabAtlas — Clinical Laboratory & TDM Reference Atlas (50 Markers)',
+      sub: 'Reference ranges, lithium/clozapine/valproate TDM targets, TSH, ferritin, and prolactin.',
+      portal: 'lab_atlas',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['labatlas', 'laboratory', 'tdm', 'lithium', 'clozapine', 'anc', 'tsh', 'ferritin', 'prolactin', 'b12'])
+    },
+    {
+      id: 'hub-medpsych-nexus',
+      cat: 'disorders',
+      catLabel: 'MedPsych Nexus',
+      title: 'MedPsych Nexus — Systemic Medicine & Psychiatry Reference (40 Topics)',
+      sub: 'Organic psychiatric differentials across endocrine, renal, hepatic, cardiac, and neurology.',
+      portal: 'medpsych_nexus',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['medpsych', 'systemic medicine', 'consultation liaison', 'hypothyroidism', 'organic differential'])
+    }
+  );
+
+  for (const calc of MEDCALC_META_ITEMS) {
+    const isReviewed = calc.publicationGate.clinicalReviewStatus === 'physician_reviewed';
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `medcalc-tr-${calc.id}`,
+          category: 'CLINICAL_SCALE_CALCULATOR',
+          language: 'tr',
+          audience: 'clinician',
+          searchIntent: 'clinical_tool_usage',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/klinik/hesaplayicilar/${calc.trSlug}`,
+          primaryKeyword: calc.titleTr,
+          secondaryKeywords: calc.keywordsTr,
+          synonyms: [calc.titleEn, ...calc.keywordsEn.slice(0, 2)],
+          relatedEntities: [calc.category]
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `medcalc-en-${calc.id}`,
+          category: 'CLINICAL_SCALE_CALCULATOR',
+          language: 'en',
+          audience: 'clinician',
+          searchIntent: 'clinical_tool_usage',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/clinical/medcalc/${calc.enSlug}`,
+          primaryKeyword: calc.titleEn,
+          secondaryKeywords: calc.keywordsEn,
+          synonyms: [calc.titleTr, ...calc.keywordsTr.slice(0, 2)],
+          relatedEntities: [calc.category]
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `medcalc-${calc.id}`,
+      cat: 'tools',
+      catLabel: 'MedCalc Hesaplayıcı',
+      title: calc.titleTr,
+      sub: calc.shortDescTr.slice(0, 95),
+      portal: 'medcalc_hub',
+      targetId: calc.trSlug,
+      approved: isReviewed,
+      reviewStatus: calc.publicationGate.clinicalReviewStatus,
+      terms: buildCompactTerms([calc.titleTr, calc.titleEn, ...calc.keywordsTr, ...calc.keywordsEn, calc.shortDescTr])
+    });
+    searchIndexEn.push({
+      id: `medcalc-${calc.id}`,
+      cat: 'tools',
+      catLabel: 'MedCalc Calculator',
+      title: calc.titleEn,
+      sub: calc.shortDescEn.slice(0, 95),
+      portal: 'medcalc_hub',
+      targetId: calc.enSlug,
+      approved: isReviewed,
+      reviewStatus: calc.publicationGate.clinicalReviewStatus,
+      terms: buildCompactTerms([calc.titleEn, ...calc.keywordsEn, calc.shortDescEn, calc.titleTr])
+    });
+  }
+
+  for (const lab of LAB_ATLAS_META_ITEMS) {
+    const isReviewed = lab.publicationGate.clinicalReviewStatus === 'physician_reviewed';
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `labatlas-tr-${lab.id}`,
+          category: 'CLINICAL_SCALE_CALCULATOR',
+          language: 'tr',
+          audience: 'clinician',
+          searchIntent: 'physician_clinical_reference',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/klinik/laboratuvar/${lab.trSlug}`,
+          primaryKeyword: `${lab.nameTr} referans aralığı ve klinik yorumu`,
+          secondaryKeywords: [lab.abbreviation, lab.nameTr, ...lab.aliasesTr],
+          synonyms: [lab.nameEn, ...lab.aliasesEn.slice(0, 2)],
+          relatedEntities: [lab.category]
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `labatlas-en-${lab.id}`,
+          category: 'CLINICAL_SCALE_CALCULATOR',
+          language: 'en',
+          audience: 'clinician',
+          searchIntent: 'physician_clinical_reference',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/clinical/laboratory/${lab.enSlug}`,
+          primaryKeyword: `${lab.nameEn} reference range and clinical interpretation`,
+          secondaryKeywords: [lab.abbreviation, lab.nameEn, ...lab.aliasesEn],
+          synonyms: [lab.nameTr, ...lab.aliasesTr.slice(0, 2)],
+          relatedEntities: [lab.category]
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `labatlas-${lab.id}`,
+      cat: 'tools',
+      catLabel: 'LabAtlas',
+      title: `${lab.nameTr} (${lab.abbreviation})`,
+      sub: lab.shortSummaryTr.slice(0, 95),
+      portal: 'lab_atlas',
+      targetId: lab.trSlug,
+      approved: isReviewed,
+      reviewStatus: lab.publicationGate.clinicalReviewStatus,
+      terms: buildCompactTerms([lab.nameTr, lab.abbreviation, ...lab.aliasesTr, lab.nameEn, ...lab.aliasesEn, lab.shortSummaryTr])
+    });
+    const enAbbr = /[çğıöşüÇĞİÖŞÜ]/.test(lab.abbreviation) ? '' : lab.abbreviation;
+    searchIndexEn.push({
+      id: `labatlas-${lab.id}`,
+      cat: 'tools',
+      catLabel: 'LabAtlas',
+      title: enAbbr ? `${lab.nameEn} (${enAbbr})` : lab.nameEn,
+      sub: lab.shortSummaryEn.slice(0, 95),
+      portal: 'lab_atlas',
+      targetId: lab.enSlug,
+      approved: isReviewed,
+      reviewStatus: lab.publicationGate.clinicalReviewStatus,
+      terms: buildCompactTerms([lab.nameEn, lab.abbreviation, ...lab.aliasesEn, lab.shortSummaryEn, lab.nameTr])
+    });
+  }
+
+  for (const topic of MEDPSYCH_META_ITEMS) {
+    const isReviewed = topic.publicationGate.clinicalReviewStatus === 'physician_reviewed';
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `medpsych-tr-${topic.id}`,
+          category: 'SPECIAL_POPULATION',
+          language: 'tr',
+          audience: 'clinician',
+          searchIntent: 'physician_clinical_reference',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/klinik/sistemik-tip/${topic.trSlug}`,
+          primaryKeyword: topic.titleTr,
+          secondaryKeywords: topic.keywordsTr,
+          synonyms: [topic.titleEn, ...topic.keywordsEn.slice(0, 2)],
+          relatedEntities: [topic.category, topic.evidenceClass]
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `medpsych-en-${topic.id}`,
+          category: 'SPECIAL_POPULATION',
+          language: 'en',
+          audience: 'clinician',
+          searchIntent: 'physician_clinical_reference',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/clinical/systemic-medicine/${topic.enSlug}`,
+          primaryKeyword: topic.titleEn,
+          secondaryKeywords: topic.keywordsEn,
+          synonyms: [topic.titleTr, ...topic.keywordsTr.slice(0, 2)],
+          relatedEntities: [topic.category, topic.evidenceClass]
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `medpsych-${topic.id}`,
+      cat: 'disorders',
+      catLabel: 'MedPsych Nexus',
+      title: topic.titleTr,
+      sub: topic.shortSummaryTr.slice(0, 95),
+      portal: 'medpsych_nexus',
+      targetId: topic.trSlug,
+      approved: isReviewed,
+      reviewStatus: topic.publicationGate.clinicalReviewStatus,
+      terms: buildCompactTerms([topic.titleTr, topic.titleEn, ...topic.keywordsTr, ...topic.keywordsEn, topic.shortSummaryTr])
+    });
+    searchIndexEn.push({
+      id: `medpsych-${topic.id}`,
+      cat: 'disorders',
+      catLabel: 'MedPsych Nexus',
+      title: topic.titleEn,
+      sub: topic.shortSummaryEn.slice(0, 95),
+      portal: 'medpsych_nexus',
+      targetId: topic.enSlug,
+      approved: isReviewed,
+      reviewStatus: topic.publicationGate.clinicalReviewStatus,
+      terms: buildCompactTerms([topic.titleEn, ...topic.keywordsEn, topic.shortSummaryEn, topic.titleTr])
+    });
   }
 
   // Check if any disorder/medication lacks EN coverage (completeness audit)
@@ -3510,6 +3991,85 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     missingDestinations
   };
 
+  // Build-time Keyword Cannibalization, Intent Collision & Mapping Integrity Audit
+  const primaryIntentBuckets = new Map<
+    string,
+    { language: 'tr' | 'en'; primaryNorm: string; urls: Set<string>; ids: string[] }
+  >();
+  for (const entity of entityKeywords) {
+    if (entity.indexingStatus !== 'indexable') continue;
+    const pNorm = normalizeSearchText(entity.primaryKeyword);
+    if (!pNorm) continue;
+    const cleanUrl = entity.canonicalUrl.split('?')[0];
+    const bucketKey = `${entity.language}:${pNorm}`;
+    const existing = primaryIntentBuckets.get(bucketKey) || {
+      language: entity.language,
+      primaryNorm: pNorm,
+      urls: new Set<string>(),
+      ids: []
+    };
+    existing.urls.add(cleanUrl);
+    existing.ids.push(entity.id);
+    primaryIntentBuckets.set(bucketKey, existing);
+  }
+
+  const primaryKeywordCollisions: Array<{
+    language: 'tr' | 'en';
+    primaryKeywordNorm: string;
+    canonicalUrls: string[];
+    entityIds: string[];
+  }> = [];
+  for (const bucket of primaryIntentBuckets.values()) {
+    if (bucket.urls.size > 1) {
+      primaryKeywordCollisions.push({
+        language: bucket.language,
+        primaryKeywordNorm: bucket.primaryNorm,
+        canonicalUrls: Array.from(bucket.urls),
+        entityIds: bucket.ids
+      });
+    }
+  }
+
+  const invalidClusterPaths: string[] = [];
+  for (const cluster of CORE_SEO_KEYWORD_CLUSTERS) {
+    const resolved = resolveRouteFromPath(cluster.canonicalPath);
+    if (!resolved || resolved.isNotFound) {
+      invalidClusterPaths.push(`${cluster.id}:${cluster.canonicalPath}`);
+    }
+  }
+
+  const invalidConversationalPaths: string[] = [];
+  for (const conv of CONVERSATIONAL_QUERY_MAPPINGS) {
+    const rTr = resolveRouteFromPath(conv.canonicalTr.split('?')[0]);
+    const rEn = resolveRouteFromPath(conv.canonicalEn.split('?')[0]);
+    if (!rTr || rTr.isNotFound) invalidConversationalPaths.push(`${conv.id}:tr:${conv.canonicalTr}`);
+    if (!rEn || rEn.isNotFound) invalidConversationalPaths.push(`${conv.id}:en:${conv.canonicalEn}`);
+  }
+
+  const allNormalizedQueriesSet = new Set<string>([
+    ...stats.languageUniqueQueries.tr,
+    ...stats.languageUniqueQueries.en,
+    ...stats.languageUniqueQueries.enGb
+  ]);
+  const searchConsoleOpportunities = loadLocalGscAnalysis(process.cwd(), allNormalizedQueriesSet);
+
+  const editorialPendingReviewCount = [...searchIndexTr, ...searchIndexEn].filter(
+    (entry) => entry.reviewStatus === 'pending_physician_review'
+  ).length / 2;
+
+  const cannibalizationAudit = {
+    status:
+      primaryKeywordCollisions.length === 0 &&
+      invalidClusterPaths.length === 0 &&
+      invalidConversationalPaths.length === 0
+        ? 'PASS'
+        : 'WARN',
+    primaryKeywordCollisionCount: primaryKeywordCollisions.length,
+    primaryKeywordCollisions: primaryKeywordCollisions.slice(0, 25),
+    invalidClusterPaths,
+    invalidConversationalPaths
+  };
+
   const summary = {
     categoriesCovered: coverageByCategory.filter(c => c.entitiesTr + c.entitiesEn > 0).length,
     totalCategoriesTarget: 15,
@@ -3519,7 +4079,10 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     internalSearchSynonymKeys: Object.keys(INTERNAL_SEARCH_SYNONYM_MAP).length,
     totalCandidatesGenerated: stats.totalCandidates,
     uniqueMappedQueries: stats.globalUniqueQueries.size,
+    distinctSearchIntents: stats.distinctIntentKeys.size,
     duplicatesRemoved: stats.duplicatesRemoved,
+    editorialPendingReviewCount,
+    measuredDemandAvailable: searchConsoleOpportunities.measuredDemandAvailable,
     coverageByLanguage: {
       tr: stats.languageUniqueQueries.tr.size,
       enUsAndCanonical: stats.languageUniqueQueries.en.size,
@@ -3529,12 +4092,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     contentGapsCount: contentGaps.length,
     supplementalSearchIndexEntriesTr: searchIndexTr.length,
     supplementalSearchIndexEntriesEn: searchIndexEn.length,
-    destinationAudit: destinationCounts
+    destinationAudit: destinationCounts,
+    cannibalizationAuditStatus: cannibalizationAudit.status,
+    primaryKeywordCollisionCount: cannibalizationAudit.primaryKeywordCollisionCount
   };
 
   const registryPayload = {
     generatedAt,
-    engineVersion: '2.0-universal-semantic',
+    engineVersion: '4.0-global-intelligence',
     brand: {
       primaryName: 'TRPsikiyatri',
       canonicalDomain: primaryDomain,
@@ -3545,6 +4110,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     },
     summary,
     destinationAudit,
+    cannibalizationAudit,
+    searchConsoleOpportunities,
     coreStrategicClusters: CORE_SEO_KEYWORD_CLUSTERS.map(c => ({
       ...c,
       canonicalUrl: `${primaryDomain}${c.canonicalPath === '/' ? '/' : c.canonicalPath}`

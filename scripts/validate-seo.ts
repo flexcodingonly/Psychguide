@@ -637,6 +637,113 @@ record(
   `staleIndexCounts=${hasStaleCounts}, registryMissingRoutes=${registryMissingRoutes}, enTurkishLeaks=${enMetaLeaks.length}`
 );
 
+// 13. Engine 4.0 Google Safe SEO Protection Shield & Cannibalization Guard
+let engine4RegistryOk = false;
+let cannibalizationClean = false;
+let engine4SummaryDetail = 'missing SEO_KEYWORD_REGISTRY.json';
+const registryFilePath = path.resolve(ROOT, 'SEO_KEYWORD_REGISTRY.json');
+if (fs.existsSync(registryFilePath)) {
+  try {
+    const reg = JSON.parse(fs.readFileSync(registryFilePath, 'utf-8'));
+    engine4RegistryOk = reg?.engineVersion === '4.0-global-intelligence';
+    const audit = reg?.cannibalizationAudit;
+    cannibalizationClean =
+      audit?.status === 'PASS' &&
+      audit?.primaryKeywordCollisionCount === 0 &&
+      Array.isArray(audit?.invalidClusterPaths) &&
+      audit.invalidClusterPaths.length === 0 &&
+      Array.isArray(audit?.invalidConversationalPaths) &&
+      audit.invalidConversationalPaths.length === 0;
+    engine4SummaryDetail = `engine=${reg?.engineVersion}, audit=${audit?.status}, collisions=${audit?.primaryKeywordCollisionCount}, invalidClusters=${audit?.invalidClusterPaths?.length ?? -1}, invalidConv=${audit?.invalidConversationalPaths?.length ?? -1}, intents=${reg?.summary?.distinctSearchIntents ?? 0}`;
+  } catch {
+    engine4RegistryOk = false;
+  }
+}
+
+const kwMetaMatch = indexHtmlContent.match(/<meta[^>]+name=["']keywords["'][^>]+content=["']([^"']*)["']/i);
+const noHiddenKeywordDumps =
+  (!kwMetaMatch || kwMetaMatch[1].length < 400) &&
+  !indexHtmlContent.includes('CLINICAL_DISORDER') &&
+  !indexHtmlContent.includes('"AggregateRating"');
+
+record(
+  'CHK-17',
+  'Google Safe SEO Protection Shield & Cannibalization Guard',
+  engine4RegistryOk &&
+    cannibalizationClean &&
+    noHiddenKeywordDumps &&
+    routes.length >= 2134 &&
+    noIndexRoutes.length === 0,
+  `${engine4SummaryDetail}; noHiddenKeywordDumps=${noHiddenKeywordDumps}; indexable=${routes.length}; noIndex=${noIndexRoutes.length}`
+);
+
+// 14. Expansion Modules Search Index Honesty & Semantic Link Integrity
+let expansionSearchOk = false;
+let enSearchClean = true;
+let expansionDetails = 'missing search-index files';
+const trSearchPath = path.resolve(PUBLIC_DIR, 'search-index-tr.json');
+const enSearchPath = path.resolve(PUBLIC_DIR, 'search-index-en.json');
+if (fs.existsSync(trSearchPath) && fs.existsSync(enSearchPath)) {
+  try {
+    const trSearch = JSON.parse(fs.readFileSync(trSearchPath, 'utf-8')) as Array<{
+      id?: string;
+      title?: string;
+      catLabel?: string;
+      sub?: string;
+      badge?: string;
+      approved?: boolean;
+      reviewStatus?: string;
+    }>;
+    const enSearch = JSON.parse(fs.readFileSync(enSearchPath, 'utf-8')) as Array<{
+      id?: string;
+      title?: string;
+      catLabel?: string;
+      sub?: string;
+      badge?: string;
+      approved?: boolean;
+      reviewStatus?: string;
+    }>;
+    const trExp = trSearch.filter(
+      e => e.id?.startsWith('medcalc-') || e.id?.startsWith('labatlas-') || e.id?.startsWith('medpsych-')
+    );
+    const enExp = enSearch.filter(
+      e => e.id?.startsWith('medcalc-') || e.id?.startsWith('labatlas-') || e.id?.startsWith('medpsych-')
+    );
+    const allPendingHonest = [...trExp, ...enExp].every(
+      e => e.approved === false && e.reviewStatus === 'pending_physician_review'
+    );
+    for (const item of enSearch) {
+      const hay = stripAllowedProperNouns(`${item.title || ''} ${item.catLabel || ''} ${item.sub || ''} ${item.badge || ''}`);
+      if (trCharRe.test(hay)) {
+        enSearchClean = false;
+        break;
+      }
+    }
+    const expRouteLinksOk = routes
+      .filter(
+        r =>
+          (r.path.startsWith('/klinik/hesaplayicilar/') ||
+            r.path.startsWith('/en/clinical/medcalc/') ||
+            r.path.startsWith('/klinik/laboratuvar/') ||
+            r.path.startsWith('/en/clinical/laboratory/') ||
+            r.path.startsWith('/klinik/sistemik-tip/') ||
+            r.path.startsWith('/en/clinical/systemic-medicine/'))
+      )
+      .every(r => Array.isArray(r.relatedLinks) && r.relatedLinks.length >= 2);
+    expansionSearchOk = trExp.length === 110 && enExp.length === 110 && allPendingHonest && expRouteLinksOk;
+    expansionDetails = `trExpansion=${trExp.length}/110, enExpansion=${enExp.length}/110, honestPendingStatus=${allPendingHonest}, enSearchClean=${enSearchClean}, expRouteLinksOk=${expRouteLinksOk}`;
+  } catch {
+    expansionSearchOk = false;
+  }
+}
+
+record(
+  'CHK-18',
+  'Clinical Expansion Search Integrity, Review Status Honesty & Cross-Links',
+  expansionSearchOk && enSearchClean,
+  expansionDetails
+);
+
 // Write SEO_VALIDATION_REPORT.md
 const passedCount = results.filter(r => r.status === 'PASS').length;
 const failedCount = results.filter(r => r.status === 'FAIL').length;

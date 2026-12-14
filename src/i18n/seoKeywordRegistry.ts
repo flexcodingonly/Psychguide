@@ -33,7 +33,19 @@ export interface ConversationalQueryMapping {
   id: string;
   language: 'tr' | 'en';
   expressions: string[];
-  targetPortal: 'patient' | 'professional' | 'psychodynamic' | 'about' | 'contact' | 'experimental';
+  targetPortal:
+    | 'patient'
+    | 'professional'
+    | 'psychodynamic'
+    | 'about'
+    | 'contact'
+    | 'experimental'
+    | 'medcalc_hub'
+    | 'lab_atlas'
+    | 'medpsych_nexus'
+    | 'sexual_health'
+    | 'prescribing_assistant'
+    | 'evidence_hub';
   targetSection?: 'tables' | 'assessment' | 'scales' | 'disorders' | 'treatments' | 'emergency' | 'special_areas' | 'references';
   targetId?: string;
   titleTr: string;
@@ -93,7 +105,44 @@ export const INTERNAL_SEARCH_SYNONYM_MAP: Record<string, string[]> = {
   esketamin: ['esketamin', 'esketamine', 'spravato', 'ketamin', 'trd'],
   katatoni: ['katatoni', 'catatonia', 'lorazepam', 'bfcrs', 'malign katatoni'],
   deliryum: ['deliryum', 'delirium', 'akut konfuzyon', 'drsr98'],
-  perinatal: ['perinatal', 'gebelik', 'emzirme', 'postpartum', 'lactmed', 'epds']
+  perinatal: ['perinatal', 'gebelik', 'emzirme', 'postpartum', 'lactmed', 'epds'],
+  'beyin sisi': ['beyin sisi', 'brain fog', 'bilissel sis', 'odaklanma'],
+  'brain fog': ['brain fog', 'beyin sisi', 'cognitive fog', 'fatigue'],
+  intruzif: ['intruzif dusunce', 'intrusive thoughts', 'obsesyon', 'okb'],
+  'intrusive thoughts': ['intrusive thoughts', 'intruzif dusunce', 'obsession', 'ocd'],
+  'duygu duzenleme': ['duygu duzenleme', 'emotional dysregulation', 'borderline'],
+  'emotional dysregulation': ['emotional dysregulation', 'duygu duzenleme', 'affective lability'],
+  anhedoni: ['anhedoni', 'anhedonia', 'zevk alamama', 'isteksizlik'],
+  anhedonia: ['anhedonia', 'anhedoni', 'loss of pleasure', 'depression'],
+  ferritin: ['ferritin', 'demir deposu', 'anemi', 'akatizi', 'huzursuz bacak'],
+  b12: ['vitamin b12', 'kobalamin', 'cobalamin', 'folat', 'mcv'],
+  tsh: ['tsh', 'tiroid', 'hipotiroidi', 'hipertiroidi', 'lityum', 'serbest t4'],
+  prolaktin: ['prolaktin', 'prolactin', 'hiperprolaktinemi', 'risperidon', 'amisulpirid'],
+  prolactin: ['prolactin', 'prolaktin', 'hyperprolactinemia', 'risperidone', 'galactorrhea'],
+  kortizol: ['kortizol', 'cortisol', 'hpa', 'cushing', 'addison'],
+  cortisol: ['cortisol', 'kortizol', 'hpa axis', 'cushing'],
+  hba1c: ['hba1c', 'eag', 'diyabet', 'olanzapin', 'klozapin', 'metabolik'],
+  egfr: ['egfr', 'ckd-epi', 'bobek fonksiyonu', 'kreatinin', 'mutlak egfr'],
+  'homa-ir': ['homa-ir', 'insulin direnci', 'insulin resistance', 'homa-b'],
+  'child-pugh': ['child-pugh', 'siroz', 'karaciger yetmezligi', 'bilirubin', 'albumin'],
+  'fib-4': ['fib-4', 'karaciger fibrozis', 'apri', 'ast alt'],
+  'anyon acigi': ['anyon acigi', 'anion gap', 'metabolik asidoz', 'bikarbonat'],
+  'anion gap': ['anion gap', 'anyon acigi', 'metabolic acidosis', 'figge'],
+  'duzeltilmis sodyum': ['duzeltilmis sodyum', 'corrected sodium', 'hiperglisemi', 'hiponatremi'],
+  'corrected sodium': ['corrected sodium', 'duzeltilmis sodyum', 'katz', 'hillier'],
+  'duzeltilmis kalsiyum': ['duzeltilmis kalsiyum', 'corrected calcium', 'payne', 'albumin'],
+  'corrected calcium': ['corrected calcium', 'duzeltilmis kalsiyum', 'payne', 'lithium'],
+  klozapin: ['klozapin', 'clozapine', 'anc', 'miyokardit', 'crp', 'cyp1a2'],
+  clozapine: ['clozapine', 'klozapin', 'anc', 'agranulocytosis', 'myocarditis', 'crp'],
+  fluoksetin: ['fluoksetin', 'fluoxetine', 'prozac', 'ssri'],
+  essitalopram: ['essitalopram', 'escitalopram', 'cipralex', 'ssri', 'qtc'],
+  sertralin: ['sertralin', 'sertraline', 'lustral', 'zoloft', 'ssri'],
+  venlafaksin: ['venlafaksin', 'venlafaxine', 'efexor', 'snri'],
+  duloksetin: ['duloksetin', 'duloxetine', 'cymbalta', 'snri'],
+  olanzapin: ['olanzapin', 'olanzapine', 'zyprexa', 'metabolik'],
+  valproat: ['valproat', 'valproate', 'depakin', 'depakote', 'trombosit'],
+  libido: ['cinsel istek', 'libido', 'hipoaktif cinsel istek', 'cinsellik', 'ssri cinsel'],
+  sirkadiyen: ['sirkadiyen ritim', 'circadian rhythm', 'uykusuzluk', 'uyku mimarisi']
 };
 
 /**
@@ -655,6 +704,231 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
       'What does akathisia feel like?'
     ],
     relatedEntities: ['calculators', 'scales', 'disorders', 'medications', 'emergency', 'guidelines']
+  },
+  // 17. CLINICAL EXPANSION & DECISION SUPPORT CLUSTERS (TR + EN)
+  {
+    id: 'medcalc-hub-tr',
+    category: 'CLINICAL_SCALE_CALCULATOR',
+    language: 'tr',
+    audience: 'clinician',
+    searchIntent: 'clinical_tool_usage',
+    canonicalPath: '/klinik/hesaplayicilar',
+    primaryKeyword: 'MedCalc Hub klinik hesaplayıcılar',
+    secondaryKeywords: [
+      'eGFR CKD-EPI 2021 hesaplama',
+      'Child-Pugh skorlaması',
+      'FIB-4 karaciğer fibrozis indeksi',
+      'anyon açığı hesaplama',
+      'düzeltilmiş sodyum ve kalsiyum',
+      'HOMA-IR insülin direnci hesaplama',
+      'ortostatik kan basıncı değerlendirmesi',
+      'HbA1c ortalama glukoz çevirici'
+    ],
+    abbreviations: ['eGFR', 'CKD-EPI', 'uACR', 'BSA', 'MAP', 'HOMA-IR', 'HbA1c'],
+    synonyms: ['tıbbi klinik hesaplayıcılar', 'nefrolog ve hepatoloji hesaplayıcıları'],
+    naturalLanguageQuestions: [
+      'Irksız CKD-EPI 2021 eGFR nasıl hesaplanır?',
+      'Hiperglisemide düzeltilmiş sodyum formülü nedir?'
+    ],
+    relatedEntities: ['ckd-epi-2021', 'child-pugh', 'fib-4', 'homa-ir', 'anion-gap', 'corrected-calcium']
+  },
+  {
+    id: 'medcalc-hub-en',
+    category: 'CLINICAL_SCALE_CALCULATOR',
+    language: 'en',
+    audience: 'clinician',
+    searchIntent: 'clinical_tool_usage',
+    canonicalPath: '/en/clinical/medcalc',
+    primaryKeyword: 'MedCalc Hub multidisciplinary medical calculators',
+    secondaryKeywords: [
+      'race-free CKD-EPI 2021 eGFR calculator',
+      'Child-Pugh classification calculator',
+      'FIB-4 and APRI hepatic fibrosis score',
+      'albumin-corrected calcium Payne formula',
+      'hyperglycemia-corrected sodium calculator',
+      'anion gap with albumin correction',
+      'HOMA-IR insulin resistance index',
+      'Sampson NIH 2020 estimated LDL cholesterol'
+    ],
+    abbreviations: ['eGFR', 'CKD-EPI', 'uACR', 'MAP', 'HOMA-IR', 'HbA1c', 'eAG'],
+    synonyms: ['evidence-based clinical medicine calculators', 'de-indexed eGFR calculator'],
+    naturalLanguageQuestions: [
+      'How do you calculate race-free eGFR with CKD-EPI 2021?',
+      'When should albumin-corrected calcium and anion gap be used?'
+    ],
+    relatedEntities: ['ckd-epi-2021', 'child-pugh', 'fib-4', 'homa-ir', 'anion-gap', 'corrected-calcium']
+  },
+  {
+    id: 'lab-atlas-tr',
+    category: 'CLINICAL_SCALE_CALCULATOR',
+    language: 'tr',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/klinik/laboratuvar',
+    primaryKeyword: 'LabAtlas klinik laboratuvar referans aralıkları',
+    secondaryKeywords: [
+      'lityum serum düzeyi 12 saat çukur',
+      'klozapin ANC mutlak nötrofil izlemi',
+      'TSH ve serbest T4 klinik yorumu',
+      'ferritin ve B12 nöropsikiyatrik eksikliği',
+      'prolaktin yüksekliği ve antipsikotikler',
+      'sodyum SIADH ve hiponatremi takibi',
+      'HbA1c ve lipid metabolik izlem'
+    ],
+    abbreviations: ['TSH', 'fT4', 'ANC', 'TDM', 'CRP', 'HbA1c', 'MCV'],
+    synonyms: ['terapötik ilaç izlemi referans atlası', 'psikiyatride laboratuvar tetkikleri'],
+    naturalLanguageQuestions: [
+      'Lityum kan düzeyi kaç olmalı ve ne zaman alınır?',
+      'Psikiyatrik hastalarda ferritin, B12 ve TSH neden istenir?'
+    ],
+    relatedEntities: ['tsh', 'ferritin', 'vitamin-b12', 'prolactin', 'lithium', 'clozapine', 'anc']
+  },
+  {
+    id: 'lab-atlas-en',
+    category: 'CLINICAL_SCALE_CALCULATOR',
+    language: 'en',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/en/clinical/laboratory',
+    primaryKeyword: 'LabAtlas clinical laboratory reference intervals and TDM',
+    secondaryKeywords: [
+      'lithium 12-hour trough therapeutic drug monitoring',
+      'clozapine ANC hematologic safety thresholds',
+      'prolactin elevation from D2 antagonist antipsychotics',
+      'TSH and free T4 psychiatric workup',
+      'ferritin deficiency in akathisia and RLS',
+      'serum sodium SIADH monitoring on SSRIs',
+      'phosphate refeeding syndrome biomarker'
+    ],
+    abbreviations: ['TDM', 'ANC', 'TSH', 'fT4', 'HbA1c', 'eGFR', 'CRP'],
+    synonyms: ['psychiatric laboratory workup reference', 'therapeutic drug monitoring ranges'],
+    naturalLanguageQuestions: [
+      'What is the therapeutic target range for serum lithium 12h trough?',
+      'Why check prolactin, TSH, and ferritin in psychiatric evaluations?'
+    ],
+    relatedEntities: ['tsh', 'ferritin', 'vitamin-b12', 'prolactin', 'lithium', 'clozapine', 'anc']
+  },
+  {
+    id: 'medpsych-nexus-tr',
+    category: 'SPECIAL_POPULATION',
+    language: 'tr',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/klinik/sistemik-tip',
+    primaryKeyword: 'MedPsych Nexus sistemik tıp ve organik ayırıcı tanı',
+    secondaryKeywords: [
+      'hipotiroidi ve depresyon ilişkisi',
+      'hipertiroidi panik ve mani taklidi',
+      'kronik böbrek hastalığında lityum kullanımı',
+      'karaciğer yetmezliğinde psikotrop dozajı',
+      'QTc uzaması ve torsades de pointes riski',
+      'B12 eksikliği bilişsel bozukluk ve psikoz'
+    ],
+    abbreviations: ['CLP', 'KBH', 'QTc', 'SIADH', 'HPA'],
+    synonyms: ['tıbbi hastalıkların psikiyatrik yansımaları', 'konsültasyon liyezon klinik kılavuzu'],
+    naturalLanguageQuestions: [
+      'Hangi tıbbi hastalıklar depresyon veya anksiyeteyi taklit eder?',
+      'Böbrek veya karaciğer yetmezliğinde psikotrop seçimi nasıl yapılır?'
+    ],
+    relatedEntities: ['hypothyroidism', 'hyperthyroidism', 'chronic-kidney-disease', 'hepatic-impairment']
+  },
+  {
+    id: 'medpsych-nexus-en',
+    category: 'SPECIAL_POPULATION',
+    language: 'en',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/en/clinical/systemic-medicine',
+    primaryKeyword: 'MedPsych Nexus systemic medicine and psychiatric differentials',
+    secondaryKeywords: [
+      'hypothyroidism mimicking major depression',
+      'hyperthyroidism panic and mania differential',
+      'psychotropic dosing in chronic kidney disease',
+      'hepatic encephalopathy and liver impairment psychopharmacology',
+      'B12 deficiency neuropsychiatric syndromes',
+      'QTc prolongation cardiac safety in psychiatry'
+    ],
+    abbreviations: ['CLP', 'CKD', 'DILI', 'SIADH', 'QTc'],
+    synonyms: ['consultation-liaison medical psychiatry', 'organic causes of psychiatric symptoms'],
+    naturalLanguageQuestions: [
+      'Which systemic medical conditions mimic psychiatric disorders?',
+      'How are psychotropic medications adjusted in renal or hepatic impairment?'
+    ],
+    relatedEntities: ['hypothyroidism', 'hyperthyroidism', 'chronic-kidney-disease', 'hepatic-impairment']
+  },
+  {
+    id: 'prescribing-assistant-tr',
+    category: 'PSYCHOPHARMACOLOGY_MEDICATION',
+    language: 'tr',
+    audience: 'clinician',
+    searchIntent: 'medication_information',
+    canonicalPath: '/receteleme-asistani',
+    primaryKeyword: 'psikotrop reçeteleme asistanı ve organ güvenliği',
+    secondaryKeywords: [
+      'renal yetmezlikte psikiyatri ilaçları',
+      'hepatik yetmezlikte antidepresan seçimi',
+      'kardiyak QTc güvenliği ve psikotroplar',
+      'psikiyatri ilaçları yan yana karşılaştırma'
+    ],
+    abbreviations: ['CrCl', 'Child-Pugh', 'QTc', 'CYP450'],
+    synonyms: ['organ fonksiyonuna göre psikotrop seçimi'],
+    naturalLanguageQuestions: ['Böbrek, karaciğer ve kalp hastalıklarında psikotrop ilaç güvenliği nasıl değerlendirilir?'],
+    relatedEntities: ['lithium', 'sertraline', 'quetiapine', 'paliperidone']
+  },
+  {
+    id: 'prescribing-assistant-en',
+    category: 'PSYCHOPHARMACOLOGY_MEDICATION',
+    language: 'en',
+    audience: 'clinician',
+    searchIntent: 'medication_information',
+    canonicalPath: '/en/prescribing-assistant',
+    primaryKeyword: 'psychotropic prescribing assistant organ safety',
+    secondaryKeywords: [
+      'psychotropic prescribing in renal impairment',
+      'antidepressants and antipsychotics in hepatic disease',
+      'cardiac QTc monitoring psychopharmacology',
+      'side-by-side psychotropic medication comparison'
+    ],
+    abbreviations: ['CrCl', 'Child-Pugh', 'QTc', 'CYP450'],
+    synonyms: ['organ-guided psychiatric prescribing tool'],
+    naturalLanguageQuestions: ['How do renal, hepatic, and cardiac profiles guide psychotropic prescribing?'],
+    relatedEntities: ['lithium', 'sertraline', 'quetiapine', 'paliperidone']
+  },
+  {
+    id: 'evidence-hub-tr',
+    category: 'RESEARCH_TRIALS',
+    language: 'tr',
+    audience: 'academic',
+    searchIntent: 'academic_research',
+    canonicalPath: '/kanit-merkezi',
+    primaryKeyword: 'psikiyatri kanıt merkezi ve kılavuz karşılaştırma',
+    secondaryKeywords: [
+      'APA CANMAT NICE WFSBP kılavuz karşılaştırması',
+      'FDA EMA TİTCK psikotrop güvenlik güncellemeleri',
+      'psikiyatri klinik araştırma özetleri'
+    ],
+    abbreviations: ['APA', 'CANMAT', 'NICE', 'WFSBP', 'FDA', 'EMA'],
+    synonyms: ['kanıta dayalı psikiyatri merkezi'],
+    naturalLanguageQuestions: ['APA, CANMAT ve NICE psikiyatri kılavuzları arasındaki temel farklar nelerdir?'],
+    relatedEntities: ['references', 'research']
+  },
+  {
+    id: 'evidence-hub-en',
+    category: 'RESEARCH_TRIALS',
+    language: 'en',
+    audience: 'academic',
+    searchIntent: 'academic_research',
+    canonicalPath: '/en/evidence-hub',
+    primaryKeyword: 'psychiatry evidence hub and guideline comparison',
+    secondaryKeywords: [
+      'APA CANMAT NICE WFSBP guideline comparison',
+      'FDA EMA MHRA psychiatric medication safety alerts',
+      'clinical trial synthesis psychiatry'
+    ],
+    abbreviations: ['APA', 'CANMAT', 'NICE', 'WFSBP', 'FDA', 'EMA', 'MHRA'],
+    synonyms: ['evidence-based psychiatry synthesis hub'],
+    naturalLanguageQuestions: ['How do APA, CANMAT, NICE, and WFSBP clinical guidelines compare?'],
+    relatedEntities: ['references', 'research']
   }
 ];
 
@@ -977,5 +1251,256 @@ export const CONVERSATIONAL_QUERY_MAPPINGS: ConversationalQueryMapping[] = [
     clinicalCautionEn: 'Never discontinue psychiatric medications abruptly without consulting your prescribing clinician.',
     canonicalTr: '/bireysel/ilaclar-sss',
     canonicalEn: '/en/everyone/medications-faq'
+  },
+  {
+    id: 'conv-dehb-belirtileri',
+    language: 'tr',
+    expressions: ['dehb belirtileri nelerdir', 'dehb nedir yetişkinlerde', 'adhd symptoms in adults', 'what are adhd symptoms'],
+    targetPortal: 'patient',
+    targetId: 'dehb',
+    titleTr: 'DEHB (Dikkat Eksikliği ve Hiperaktivite Bozukluğu) Belirtileri & Rehber',
+    titleEn: 'Adult & Childhood ADHD Symptoms, Criteria & Assessment Guide',
+    subtitleTr: 'Dikkatsizlik, yürütücü işlev güçlüğü, dürtüsellik, tıbbi ayırıcılar ve kanıta dayalı değerlendirme.',
+    subtitleEn: 'Inattention, executive dysfunction, impulsivity, developmental criteria, and medical rule-outs.',
+    clinicalCautionTr: 'Kısa tarama testleri tek başına tanı koymaz; gelişimsel öyküyle uzman hekim değerlendirmesi gerekir.',
+    clinicalCautionEn: 'Screening checklists alone do not establish ADHD; structured clinical evaluation is required.',
+    canonicalTr: '/bireysel/hastalik/dehb',
+    canonicalEn: '/en/everyone/condition/adhd'
+  },
+  {
+    id: 'conv-brain-fog',
+    language: 'en',
+    expressions: ['beyin sisi neden olur', 'why do i have brain fog', 'brain fog causes', 'zihin bulanıklığı', 'mental fog'],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/beyin-sisi',
+    titleTr: 'Beyin Sisi (Bilişsel Sis) Nedir? Nedenleri ve Klinik Yaklaşım',
+    titleEn: 'Brain Fog (Cognitive Clouding): Medical & Psychiatric Causes',
+    subtitleTr: 'Zihinsel yavaşlama, odaklanma ve bellek bulanıklığının uyku, tiroid, demir/B12, stres ve duygudurumla ilişkisi.',
+    subtitleEn: 'Cognitive sluggishness linked to sleep disruption, thyroid/ferritin/B12 deficiencies, post-viral states, and mood.',
+    clinicalCautionTr: 'Yeni başlayan veya ani ilerleyen bilişsel değişimlerde tıbbi/nörolojik inceleme önceliklidir.',
+    clinicalCautionEn: 'New or rapidly worsening cognitive decline requires prompt medical and neurological workup.',
+    canonicalTr: '/bireysel/belirtiler/beyin-sisi',
+    canonicalEn: '/en/everyone/symptoms/brain-fog'
+  },
+  {
+    id: 'conv-emotional-dysregulation',
+    language: 'en',
+    expressions: [
+      'duygu düzenleme güçlüğü nedir',
+      'duygularımı kontrol edemiyorum',
+      'what is emotional dysregulation',
+      'why do my emotions feel so intense'
+    ],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/duygu-duzenleme-guclugu',
+    titleTr: 'Duygu Düzenleme Güçlüğü Nedir? — Psikiyatri A–Z',
+    titleEn: 'What Is Emotional Dysregulation? — Psychiatry A–Z',
+    subtitleTr: 'Yoğun ve hızlı değişen duygusal tepkilerin DEHB, travma, duygudurum spektrumu ve DBT becerileriyle ilişkisi.',
+    subtitleEn: 'Understanding intense emotional reactivity across mood, trauma, ADHD, and evidence-based DBT skills.',
+    clinicalCautionTr: 'Duygusal dalgalanmalar tanısal bir etiket değil, klinik değerlendirmede ele alınan bir süreçtir.',
+    clinicalCautionEn: 'Emotional dysregulation is a transdiagnostic feature, not a standalone diagnosis.',
+    canonicalTr: '/bireysel/belirtiler/duygu-duzenleme-guclugu',
+    canonicalEn: '/en/everyone/symptoms/emotional-dysregulation'
+  },
+  {
+    id: 'conv-hypervigilance',
+    language: 'en',
+    expressions: ['sürekli tetikte hissediyorum', 'surekli tetikte hissediyorum', 'what is hypervigilance', 'always on edge'],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/hipervijilans-nedir',
+    titleTr: 'Hipervijilans (Aşırı Tetikte Olma) Nedir?',
+    titleEn: 'What Is Hypervigilance? — Trauma & Anxiety Response',
+    subtitleTr: 'Sürekli tehdit taraması, irkilme tepkisi, uyku bölünmesi ve TSSB/anksiyete ile ilişkisi.',
+    subtitleEn: 'Chronic threat scanning, heightened startle, autonomic hyperarousal, and trauma recovery.',
+    clinicalCautionTr: 'Fiziksel nedenler (tiroid, kafein/stimülanlar) ve uyku bozuklukları birlikte gözden geçirilir.',
+    clinicalCautionEn: 'Autonomic arousal warrants reviewing medical mimics such as hyperthyroidism or stimulants.',
+    canonicalTr: '/bireysel/belirtiler/hipervijilans-nedir',
+    canonicalEn: '/en/everyone/symptoms/hypervigilance'
+  },
+  {
+    id: 'conv-rejection-sensitivity',
+    language: 'en',
+    expressions: ['reddedilmeye aşırı hassasiyet', 'what is rejection sensitivity', 'rejection sensitive dysphoria'],
+    targetPortal: 'patient',
+    targetId: 'belirtiler/reddedilme-duyarliligi',
+    titleTr: 'Reddedilme Duyarlılığı & Sosyal Hassasiyet Rehberi',
+    titleEn: 'Rejection Sensitivity & Interpersonal Distress Guide',
+    subtitleTr: 'İlişkisel reddedilme beklentisi, yoğun duygusal incinme ve klinik ayırıcı değerlendirme.',
+    subtitleEn: 'Heightened emotional sensitivity to perceived rejection in mood, anxiety, ADHD, and attachment contexts.',
+    clinicalCautionTr: 'Belirtiler bağlanma, kaygı ve duygudurum örüntüleriyle birlikte hekimce değerlendirilir.',
+    clinicalCautionEn: 'Interpreted within overall developmental, mood, and interpersonal clinical history.',
+    canonicalTr: '/bireysel/belirtiler/reddedilme-duyarliligi',
+    canonicalEn: '/en/everyone/symptoms/rejection-sensitivity'
+  },
+  {
+    id: 'conv-ssri-sexual-effects',
+    language: 'tr',
+    expressions: [
+      'antidepresanlar cinsel isteği azaltır mı',
+      'ssri cinsel yan etkiler',
+      'do ssris cause sexual side effects',
+      'antidepressant low libido'
+    ],
+    targetPortal: 'sexual_health',
+    targetId: 'ssri-ve-snri-iliskili-cinsel-yan-etkiler',
+    titleTr: 'SSRI ve SNRI İlişkili Cinsel Yan Etkiler — Bilimsel Rehber',
+    titleEn: 'SSRI & SNRI Sexual Side Effects — Evidence-Based Guide',
+    subtitleTr: 'Serotonerjik ilaçlara bağlı libido azalması, orgazm gecikmesi ve hekim eşliğinde yönetim seçenekleri.',
+    subtitleEn: 'Mechanisms, clinical prevalence, and physician-guided management of antidepressant sexual side effects.',
+    clinicalCautionTr: 'Cinsel yan etkiler nedeniyle ilacınızı hekime danışmadan aniden bırakmayınız.',
+    clinicalCautionEn: 'Do not stop antidepressant therapy abruptly because of sexual side effects; discuss options with your prescriber.',
+    canonicalTr: '/cinsellik-ve-psikoloji/ssri-ve-snri-iliskili-cinsel-yan-etkiler',
+    canonicalEn: '/en/sexuality-and-psychology/ssri-and-snri-sexual-side-effects'
+  },
+  {
+    id: 'conv-lab-ferritin',
+    language: 'en',
+    expressions: ['what is normal ferritin level', 'low ferritin anxiety fatigue', 'ferritin düşüklüğü belirtileri', 'ferritin kaç olmalı'],
+    targetPortal: 'lab_atlas',
+    targetId: 'ferritin',
+    titleTr: 'Ferritin Referans Aralığı, Demir Deposu & Nöropsikiyatrik Etki',
+    titleEn: 'Ferritin Reference Range, Iron Stores & Psychiatric Correlation',
+    subtitleTr: 'Anemi olmadan demir eksikliği, yorgunluk, huzursuz bacak sendromu ve akatizi değerlendirmesi.',
+    subtitleEn: 'Interpreting low ferritin in fatigue, RLS, akathisia, and acute-phase confounding.',
+    clinicalCautionTr: 'Ferritin bir akut faz reaktanı olduğundan inflamasyon varlığında CRP ve TSAT ile yorumlanır.',
+    clinicalCautionEn: 'Because ferritin is an acute-phase reactant, interpret alongside CRP and transferrin saturation.',
+    canonicalTr: '/klinik/laboratuvar/ferritin',
+    canonicalEn: '/en/clinical/laboratory/ferritin'
+  },
+  {
+    id: 'conv-lab-tsh',
+    language: 'en',
+    expressions: ['tsh yüksekliği belirtileri', 'what does high tsh mean', 'tsh test depression lithium', 'tiroid tsh normal değerleri'],
+    targetPortal: 'lab_atlas',
+    targetId: 'tsh',
+    titleTr: 'TSH Referans Değerleri & Psikiyatride Tiroid İzlemi',
+    titleEn: 'TSH Reference Range & Thyroid Monitoring in Psychiatry',
+    subtitleTr: 'Depresyon, anksiyete ve mani ayırıcı tanısı ile lityum/ketiapin tiroid izlem kuralları.',
+    subtitleEn: 'First-line thyroid screening in mood differential diagnosis and lithium/quetiapine monitoring.',
+    clinicalCautionTr: 'İzole TSH tek başına yeterli olmadığında serbest T4 (fT4) ile birlikte değerlendirilir.',
+    clinicalCautionEn: 'Abnormal TSH values are interpreted alongside free T4 and clinical thyroid status.',
+    canonicalTr: '/klinik/laboratuvar/tsh',
+    canonicalEn: '/en/clinical/laboratory/tsh'
+  },
+  {
+    id: 'conv-lab-prolactin',
+    language: 'en',
+    expressions: ['prolaktin yüksekliği neden olur', 'antipsychotic high prolactin', 'risperidone prolactin test'],
+    targetPortal: 'lab_atlas',
+    targetId: 'prolactin',
+    titleTr: 'Prolaktin Düzeyi & Antipsikotik İlişkili Hiperprolaktinemi',
+    titleEn: 'Serum Prolactin & Antipsychotic-Induced Hyperprolactinemia',
+    subtitleTr: 'D2 antagonisti antipsikotiklerde prolaktin artışı, amenore, galaktore ve ayırıcı tanı.',
+    subtitleEn: 'Monitoring D2-antagonist prolactin elevation and differentiating pituitary causes.',
+    clinicalCautionTr: 'Belirgin veya persistan yüksekliklerde ilaç değişikliği kadar hipofiz değerlendirmesi de gerekir.',
+    clinicalCautionEn: 'Marked or persistent hyperprolactinemia warrants ruling out non-drug pituitary etiologies.',
+    canonicalTr: '/klinik/laboratuvar/prolaktin',
+    canonicalEn: '/en/clinical/laboratory/prolactin'
+  },
+  {
+    id: 'conv-medcalc-egfr',
+    language: 'en',
+    expressions: ['how to calculate egfr ckd epi 2021', 'ckd epi 2021 hesaplama', 'race free egfr formula'],
+    targetPortal: 'medcalc_hub',
+    targetId: 'ckd-epi-2021-egfr',
+    titleTr: 'Yetişkin Irksız eGFR (CKD-EPI 2021) Hesaplayıcısı',
+    titleEn: 'Adult Race-Free eGFR (CKD-EPI 2021) Calculator',
+    subtitleTr: '2021 kreatinin bazlı ırksız denklem ile KBH evrelemesi ve lityum renal güvenliği değerlendirmesi.',
+    subtitleEn: 'CKD-EPI 2021 creatinine-based glomerular filtration rate estimation for KDIGO staging and lithium safety.',
+    clinicalCautionTr: 'Aşırı kas kütlesi, amputasyon veya akut böbrek hasarında tek başına eGFR yanıltıcı olabilir.',
+    clinicalCautionEn: 'Do not rely on eGFR equations in acute kidney injury or extreme muscle mass without clinical correlation.',
+    canonicalTr: '/klinik/hesaplayicilar/ckd-epi-2021-egfr',
+    canonicalEn: '/en/clinical/medcalc/ckd-epi-2021-egfr'
+  },
+  {
+    id: 'conv-medcalc-homair',
+    language: 'en',
+    expressions: ['what is homa ir normal range', 'homa ir insülin direnci hesaplama', 'homa ir formula'],
+    targetPortal: 'medcalc_hub',
+    targetId: 'homa-ir',
+    titleTr: 'HOMA-IR İnsülin Direnci Hesaplayıcısı',
+    titleEn: 'HOMA-IR Insulin Resistance Index Calculator',
+    subtitleTr: 'Açlık glukozu ve insülininden insülin direnci hesabı ve antipsikotik metabolik izlem yorumu.',
+    subtitleEn: 'Homeostatic model assessment of insulin resistance during metabolic monitoring.',
+    clinicalCautionTr: 'HOMA-IR yalnızca açlık örneklerinde ve klinik metabolik bağlamla birlikte yorumlanmalıdır.',
+    clinicalCautionEn: 'Requires verified fasting blood draw and clinical correlation; not a standalone diabetes diagnostic.',
+    canonicalTr: '/klinik/hesaplayicilar/homa-ir',
+    canonicalEn: '/en/clinical/medcalc/homa-ir'
+  },
+  {
+    id: 'conv-medcalc-childpugh',
+    language: 'en',
+    expressions: ['child pugh score calculation', 'child pugh skoru hesaplama', 'hepatic psychotropic dosing child pugh'],
+    targetPortal: 'medcalc_hub',
+    targetId: 'child-pugh-skoru',
+    titleTr: 'Child-Pugh Sınıflaması & Hepatik Doz Güvenliği',
+    titleEn: 'Child-Pugh Cirrhosis Classification Calculator',
+    subtitleTr: 'Bilirubin, albümin, INR, asit ve ensefalopati ile siroz evrelemesi ve hepatik psikotrop uyarlaması.',
+    subtitleEn: 'Class A–C hepatic reserve scoring guiding psychotropic dose adjustments in liver disease.',
+    clinicalCautionTr: 'Akut hepatitte değil, kronik karaciğer hastalığı/siroz değerlendirmesinde valide edilmiştir.',
+    clinicalCautionEn: 'Validated for chronic liver disease/cirrhosis staging rather than acute liver injury.',
+    canonicalTr: '/klinik/hesaplayicilar/child-pugh-skoru',
+    canonicalEn: '/en/clinical/medcalc/child-pugh-classification'
+  },
+  {
+    id: 'conv-medcalc-calcium',
+    language: 'en',
+    expressions: ['corrected calcium formula albumin', 'düzeltilmiş kalsiyum hesaplama', 'payne corrected calcium'],
+    targetPortal: 'medcalc_hub',
+    targetId: 'duzeltilmis-kalsiyum',
+    titleTr: 'Albümin-Düzeltilmiş Kalsiyum (Payne) Hesaplayıcısı',
+    titleEn: 'Albumin-Corrected Calcium (Payne) Calculator',
+    subtitleTr: 'Hipoalbüminemi varlığında düzeltilmiş total kalsiyum tahmini ve lityum/paratiroid izlemi.',
+    subtitleEn: 'Estimating corrected total calcium when serum albumin is low; check ionized calcium when critical.',
+    clinicalCautionTr: 'Asit-baz bozukluğu veya kritik hipoalbüminemide iyonize kalsiyum ölçümü esastır.',
+    clinicalCautionEn: 'Direct ionized calcium measurement is preferred in acid-base disturbances or critical illness.',
+    canonicalTr: '/klinik/hesaplayicilar/duzeltilmis-kalsiyum',
+    canonicalEn: '/en/clinical/medcalc/albumin-corrected-calcium'
+  },
+  {
+    id: 'conv-medcalc-aniongap',
+    language: 'en',
+    expressions: ['anion gap calculation albumin', 'anyon açığı hesaplama', 'high anion gap metabolic acidosis'],
+    targetPortal: 'medcalc_hub',
+    targetId: 'anyon-acigi',
+    titleTr: 'Anyon Açığı & Figge Albümin Düzeltmesi Hesaplayıcısı',
+    titleEn: 'Serum Anion Gap (+ Albumin Correction) Calculator',
+    subtitleTr: 'Metabolik asidoz ve toksikolojik aşırı doz taramasında standart ve albümin düzeltmeli anyon açığı.',
+    subtitleEn: 'Standard and Figge albumin-corrected anion gap for metabolic acidosis and toxicology triage.',
+    clinicalCautionTr: 'Hipoalbüminemi yüksek anyon açıklı asidozu maskeleyebileceğinden albümin düzeltmesi gerekir.',
+    clinicalCautionEn: 'Severe hypoalbuminemia can mask high-anion-gap acidosis without Figge albumin correction.',
+    canonicalTr: '/klinik/hesaplayicilar/anyon-acigi',
+    canonicalEn: '/en/clinical/medcalc/serum-anion-gap'
+  },
+  {
+    id: 'conv-medpsych-hypothyroid',
+    language: 'en',
+    expressions: ['can hypothyroidism cause depression', 'hipotiroidi depresyon yapar mı', 'thyroid and mood disorders'],
+    targetPortal: 'medpsych_nexus',
+    targetId: 'hipotiroidi',
+    titleTr: 'Hipotiroidi ve Duygudurum / Bilişsel Sendromlar',
+    titleEn: 'Hypothyroidism & Mood / Cognitive Syndromes',
+    subtitleTr: 'Depresyon, psikomotor yavaşlama ve lityum/ketiapin ilişkili tiroid hipofonksiyonunun organik ayrımı.',
+    subtitleEn: 'Differentiating primary mood disorders from hypothyroidism and lithium-induced thyroid dysfunction.',
+    clinicalCautionTr: 'Tiroksin replasmanına rağmen süren depresif belirtiler ayrı bir psikiyatrik değerlendirme gerektirir.',
+    clinicalCautionEn: 'Persistent depressive symptoms after euthyroidism is restored require dedicated mood evaluation.',
+    canonicalTr: '/klinik/sistemik-tip/hipotiroidi',
+    canonicalEn: '/en/clinical/systemic-medicine/hypothyroidism'
+  },
+  {
+    id: 'conv-phq9-scale',
+    language: 'en',
+    expressions: ['phq 9 depresyon testi', 'phq-9 scoring', 'depression severity screening scale'],
+    targetPortal: 'professional',
+    targetSection: 'scales',
+    targetId: 'phq9',
+    titleTr: 'PHQ-9 Hasta Sağlık Anketi — Depresyon Tarama Ölçeği',
+    titleEn: 'PHQ-9 Patient Health Questionnaire — Depression Screening Scale',
+    subtitleTr: '9 maddelik valide depresyon şiddet ölçeği, kesme puanları ve klinik yorumlama rehberi.',
+    subtitleEn: '9-item validated depression severity scale with score interpretation and clinical guidance.',
+    clinicalCautionTr: 'PHQ-9 bir tarama ve izlem aracıdır; tek başına tanı koymaz.',
+    clinicalCautionEn: 'PHQ-9 is a screening and severity-tracking tool, not a standalone diagnostic substitute.',
+    canonicalTr: '/klinik/olcekler/phq9',
+    canonicalEn: '/en/clinical/scales/phq9'
   }
 ];

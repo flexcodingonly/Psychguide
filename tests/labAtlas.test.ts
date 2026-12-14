@@ -78,13 +78,13 @@ test('All 50 LabAtlas parameters have complete 17-point bilingual datasets and T
   }
 });
 
-test('LabAtlas routes resolve symmetrically in TR/EN with strict noindex and 404 on unknown slugs', () => {
+test('LabAtlas routes resolve symmetrically in TR/EN as indexable routes and 404 on unknown slugs', () => {
   const trHub = resolveRouteFromPath('/klinik/laboratuvar');
   const enHub = resolveRouteFromPath('/en/clinical/laboratory');
   assert.equal(trHub.portal, 'lab_atlas');
   assert.equal(enHub.portal, 'lab_atlas');
-  assert.equal(isNoIndexRoute(trHub), true);
-  assert.equal(isNoIndexRoute(enHub), true);
+  assert.equal(isNoIndexRoute(trHub), false);
+  assert.equal(isNoIndexRoute(enHub), false);
 
   for (const meta of LAB_ATLAS_META_ITEMS) {
     const trPath = getRoutePath('lab_atlas', undefined, meta.trSlug, 'tr');
@@ -98,11 +98,11 @@ test('LabAtlas routes resolve symmetrically in TR/EN with strict noindex and 404
     assert.equal(resolvedTr.isNotFound, undefined);
     assert.equal(resolvedEn.portal, 'lab_atlas');
     assert.equal(resolvedEn.isNotFound, undefined);
-    assert.equal(isNoIndexRoute(resolvedTr), true);
-    assert.equal(isNoIndexRoute(resolvedEn), true);
+    assert.equal(isNoIndexRoute(resolvedTr), false);
+    assert.equal(isNoIndexRoute(resolvedEn), false);
 
     const seoEn = getSeoMetadataForRoute(resolvedEn);
-    assert.equal(seoEn.noIndex, true);
+    assert.equal(seoEn.noIndex, false);
     assert.equal(/[ğüşıöçĞÜŞİÖÇ]/.test(seoEn.title), false);
     assert.equal(/[ğüşıöçĞÜŞİÖÇ]/.test(seoEn.description), false);
   }

@@ -1,0 +1,958 @@
+TRPSIKIYATRI — GLOBAL SEO INTELLIGENCE ENGINE 4.0
+
+IMPLEMENTATION UPDATE — NOT AN AUDIT OR REPORT
+
+Implement a comprehensive, additive and functional SEO system upgrade directly in the existing Psychguide application.
+
+This is a CODE IMPLEMENTATION task.
+
+Do not stop after analyzing the repository, generating recommendations, writing documentation or creating SEO reports. Actually modify the relevant source files, integrate the functionality into the existing build pipeline, regenerate necessary assets and run all regression tests.
+
+Primary goals:
+
+* Maximize meaningful organic search discoverability in Türkiye and the United States.
+* Expand existing semantic SEO coverage.
+* Reuse all existing clinical and academic content.
+* Improve actual crawlable page content and internal linking.
+* Integrate recently added medical modules.
+* Preserve existing organic search eligibility.
+* Comply with Google Search Essentials and spam policies.
+* Minimize implementation complexity, token consumption and runtime overhead.
+
+⸻
+
+1. STRICT REPOSITORY PROTECTION
+
+Inspect the latest repository state before implementation.
+
+Last verified reference baseline:
+
+* 36,849 unique generated search queries
+* 1,116 indexable canonical URLs
+* 1,018 noindex URLs
+* 2,134 total route entries
+* 120 psychiatric disorders
+* 159 medication monographs
+* 458 psychiatry A–Z concepts
+* 41 clinical scales
+* 25 guideline records
+* 20 new MedCalc calculators
+* 50 LabAtlas parameters
+* 40 MedPsych Nexus topics
+* 226 new clinical expansion routes pending physician review
+
+Recalculate current values automatically.
+
+Preserve ALL existing valid content, functionality, clinical datasets, navigation, designs, tools, pages, metadata and established routes.
+
+Do not:
+
+* Rewrite the application.
+* Create a parallel SEO framework.
+* Upgrade TypeScript, Express, React or other dependencies.
+* Delete existing clinical content.
+* Remove valid URLs.
+* Redesign existing pages.
+* Introduce paid APIs.
+* Add unnecessary packages.
+* Add runtime AI requests.
+* Automatically deploy or merge.
+
+Maintain trpsikiyatri.com as the primary canonical domain.
+
+Maintain psikiyatri.io as an independently accessible secondary domain.
+
+No global redirects or domain-wide noindex.
+
+⸻
+
+2. EXTEND THE EXISTING SEMANTIC SEO ENGINE
+
+The repository already contains a substantial semantic SEO implementation.
+
+Inspect and extend:
+
+* scripts/semanticSeoEngine.ts
+* src/i18n/seoKeywordRegistry.ts
+* scripts/generate-sitemap.ts
+* src/utils/seoConfig.ts
+* src/utils/searchNormalization.ts
+* src/utils/searchFilter.ts
+* src/components/QuickSearchModal.tsx
+* scripts/validate-seo.ts
+* scripts/audit-content-indexability.ts
+* scripts/seoHtmlRenderer.mjs
+* scripts/prerender-dist.mjs
+
+Reuse existing interfaces and functions, including:
+
+* buildUniversalSemanticSeo()
+* SemanticEntityKeywordRecord
+* ClientSearchIndexRecord
+* KeywordCluster
+* normalizeSearchText()
+* getRoutePath()
+* resolveRouteFromPath()
+* isNoIndexRoute()
+* getSeoMetadataForRoute()
+* Existing deduplication and query normalization utilities.
+
+Do not replace working SEO architecture.
+
+Extend existing semantic categories without breaking current category validation.
+
+⸻
+
+3. GLOBAL KEYWORD EXPANSION ENGINE
+
+Implement a reusable, deterministic, content-aware keyword expansion mechanism.
+
+Generate relevant search mappings from existing approved content and stable clinical entity IDs.
+
+Cover:
+
+* Medical terminology
+* Patient-friendly terminology
+* Clinical abbreviations
+* Legitimate synonyms
+* Common search expressions
+* Natural-language questions
+* Long-tail queries
+* Clinical assessment terminology
+* Differential diagnosis terminology
+* Treatment and monitoring terminology
+* Academic search intent
+* Relevant regional spelling variants
+* Turkish character and keyboard variants for internal search
+
+Avoid uncontrolled combinatorial generation.
+
+Generate only queries that correspond to information genuinely available on the destination page.
+
+Never use arbitrary keyword-count targets as a success requirement.
+
+Expand the current 36,849-query inventory where meaningful, while distinguishing:
+
+* Raw generated queries
+* Normalized unique queries
+* Distinct search intents
+* Indexable destinations
+* Noindex editorial destinations
+* Internal-search-only aliases
+* Measured search demand
+
+Deduplicate normalized queries and detect substantially redundant search intents.
+
+Do not inject generated query lists into visible or hidden HTML.
+
+⸻
+
+4. TÜRKİYE & UNITED STATES SEARCH INTELLIGENCE
+
+Implement country-specific search intent support.
+
+Prioritize Turkish search behavior and American English terminology while preserving existing UK English compatibility.
+
+Cover these important search-demand candidate clusters:
+
+Psychiatry
+
+* Psychiatry
+* Psychiatrist
+* Mental health
+* Psikiyatri
+* Psikiyatrist
+* Ruh sağlığı
+
+Psychiatric disorders
+
+* Depression
+* Anxiety
+* Panic attacks
+* ADHD
+* Autism
+* Bipolar disorder
+* OCD
+* Borderline personality disorder
+* Narcissistic personality disorder
+* Schizophrenia
+* Psychosis
+* PTSD
+* Dissociative disorders
+* Eating disorders
+* Sleep disorders
+* Social anxiety
+* Postpartum depression
+
+Symptoms and psychology
+
+* Brain fog
+* Intrusive thoughts
+* Rumination
+* Anhedonia
+* Irritability
+* Emotional dysregulation
+* Depersonalization
+* Derealization
+* Dissociation
+* Attachment styles
+* Childhood trauma
+* Defense mechanisms
+* Fear of abandonment
+* Emotional dependency
+* Gaslighting
+* Overthinking
+* Executive dysfunction
+* Attention difficulties
+
+Psychopharmacology
+
+* Antidepressants
+* SSRIs
+* SNRIs
+* Antipsychotics
+* Mood stabilizers
+* Lithium
+* Clozapine
+* Medication onset
+* Medication monitoring
+* Drug interactions
+* Psychiatric medication safety
+
+Medical and laboratory searches
+
+* Ferritin
+* Vitamin B12
+* Vitamin D
+* TSH
+* Prolactin
+* Cortisol
+* Creatinine
+* HbA1c
+* Insulin resistance
+* HOMA-IR
+* eGFR
+* QTc
+* Creatinine clearance
+* Child-Pugh
+* FIB-4
+* Anion gap
+* Corrected sodium
+* Corrected calcium
+* Metabolic syndrome
+
+Sexual health and neuroscience
+
+* Libido
+* Sexual dysfunction
+* Performance anxiety
+* Psychosexual development
+* Dopamine
+* Serotonin
+* Neuroplasticity
+* REM sleep
+* Sleep paralysis
+* Circadian rhythm
+
+These are candidate search clusters, not verified volume rankings.
+
+Map them to existing relevant canonical pages.
+
+Create a lightweight optional CSV/JSON import mechanism for legitimate Google Search Console, Google Trends and Keyword Planner exports.
+
+Use imported country-specific evidence to prioritize relevant content improvements.
+
+If external demand data is unavailable, complete the implementation using clearly identified unmeasured seed terms.
+
+Never fabricate search volumes, keyword difficulty, trend scores or rankings.
+
+Do not perform unauthorized Google scraping.
+
+⸻
+
+5. LONG-TAIL & CONVERSATIONAL SEO
+
+Extend the existing conversational query mapping system.
+
+For each eligible clinical entity, derive supported search intents such as:
+
+* What is this condition?
+* What are its symptoms?
+* How is it diagnosed?
+* What causes it?
+* How is it distinguished from related disorders?
+* What are established treatment approaches?
+* What monitoring is required?
+* When should medical help be sought?
+* What are relevant clinical limitations?
+* What does the laboratory result mean?
+* How is the calculator result obtained?
+
+Examples:
+
+TR:
+
+* DEHB belirtileri nelerdir?
+* Erişkinlerde DEHB nasıl anlaşılır?
+* Depresyon ve bipolar bozukluk arasındaki fark nedir?
+* Antidepresanlar ne zaman etki eder?
+* Ferritin düşüklüğü ne anlama gelir?
+* HOMA-IR nasıl hesaplanır?
+* TSH yüksekliği ve psikiyatrik belirtiler
+* Lityum kan düzeyi nasıl değerlendirilir?
+
+EN:
+
+* What are the signs of adult ADHD?
+* What is the difference between depression and bipolar disorder?
+* How long do antidepressants take to work?
+* What are intrusive thoughts?
+* What does low ferritin mean?
+* How is eGFR calculated?
+* What causes elevated prolactin?
+* What is the relationship between hypothyroidism and depression?
+
+Map queries to existing substantive answers.
+
+Implement actual relevant content improvements where the answer is missing and reliable source-supported content is available.
+
+Do not generate repetitive FAQ blocks on every page.
+
+Only add visible question-and-answer sections when they provide genuine additional user value.
+
+⸻
+
+6. SYMPTOM-TO-CONDITION DISCOVERY ENGINE
+
+Extend existing symptom, disorder and A–Z relationships.
+
+Connect medically relevant:
+
+* Symptoms to differential diagnoses
+* Disorders to associated symptoms
+* Symptoms to patient education
+* Symptoms to relevant clinical scales
+* Disorders to established guidelines
+* Symptoms to appropriate medical differential considerations
+
+Examples:
+
+* Anhedonia → depressive disorders
+* Intrusive thoughts → OCD and other differential considerations
+* Inattention → ADHD, sleep and other differential considerations
+* Brain fog → sleep, cognitive and medical causes
+* Palpitations → anxiety and relevant medical differential considerations
+* Depersonalization → dissociative phenomena and relevant differential diagnoses
+
+Render meaningful contextual links and short visible explanations.
+
+Do not imply that isolated symptoms establish a psychiatric diagnosis.
+
+Do not generate unsupported symptom-condition combinations.
+
+⸻
+
+7. SMART SEMANTIC INTERNAL LINKING
+
+Implement a reusable lightweight clinical entity relationship engine using existing datasets and clinicalConnections.ts.
+
+Connect:
+
+* Psychiatric disorders
+* Symptoms
+* Medication monographs
+* Clinical scales
+* Guidelines
+* Patient guides
+* A–Z encyclopedia
+* Psychodynamic concepts
+* Neuroscience
+* Research Hub
+* Academix Hub
+* Evidence Hub
+* Prescribing Assistant
+* MedCalc Hub
+* LabAtlas
+* MedPsych Nexus
+* Sexual Health
+* Child and Adolescent Psychiatry
+
+Use stable entity IDs and explicit medically supported relationships.
+
+Distinguish:
+
+* Associated condition
+* Differential diagnosis
+* Clinical monitoring
+* Educational relevance
+* Treatment relationship
+* Drug safety
+* Established causal relationship
+
+Add approximately 3–6 highly relevant contextual links where appropriate.
+
+Examples:
+
+Lithium → serum lithium → creatinine → renal prescribing safety.
+
+Antipsychotics → metabolic monitoring → HbA1c → metabolic syndrome.
+
+TSH → free T4 → thyroid disorders → mood symptoms.
+
+Ferritin → iron deficiency → relevant psychiatric manifestations.
+
+QTc → cardiac prescribing safety → existing QTc calculator.
+
+Use actual crawlable anchor elements with valid href attributes.
+
+Preserve SPA navigation behavior.
+
+Render equivalent meaningful links in prerendered HTML.
+
+Avoid excessive links, keyword-stuffed anchor text, irrelevant relationships and orphan routes.
+
+Do not promote unreviewed medical pages as clinically validated resources.
+
+⸻
+
+8. MEDCALC, LABATLAS & MEDPSYCH SEO INTEGRATION
+
+Fully integrate all recently added clinical expansion modules into the existing semantic SEO architecture.
+
+Use existing:
+
+* src/data/medCalcMeta.ts
+* src/data/medCalcRegistry.ts
+* src/data/labAtlasMeta.ts
+* src/data/labAtlasData.ts
+* src/data/medPsychNexusMeta.ts
+* src/data/medPsychNexusData.ts
+* src/data/clinicalConnections.ts
+
+Generate bilingual entity keyword records from all 110 content entries.
+
+Use existing canonical route functions instead of hardcoded alternative paths.
+
+Preserve current route families:
+
+* /klinik/hesaplayicilar
+* /en/clinical/medcalc
+* /klinik/laboratuvar
+* /en/clinical/laboratory
+* /klinik/sistemik-tip
+* /en/clinical/systemic-medicine
+
+Preserve the existing /en/clinical/calculators route.
+
+Implement actual integration with:
+
+* Semantic SEO registry
+* Language-specific search indexes
+* Contextual related-content components
+* Existing route validation
+* Metadata generation
+* Publication-aware sitemap generation
+* Editorial eligibility controls
+
+Do not classify all new entries as indexable automatically.
+
+Maintain separate SEO inventory records for noindex entries.
+
+Do not include unapproved entries in approved clinical search results, public sitemaps or indexable directories.
+
+Allow publication eligibility to be evaluated individually.
+
+Fix the current architectural limitation where approved expansion entries may be skipped by the noindex generator without being added to the indexable generation pipeline.
+
+Ensure that genuinely approved entries can transition correctly from noindex to indexable status using the existing authoritative registry.
+
+Never automatically set physician_reviewed.
+
+⸻
+
+9. EXISTING CLINICAL TOOL SEO
+
+Inspect existing functional calculators and clinical tools.
+
+Prioritize:
+
+* QTc calculator
+* Cockcroft-Gault creatinine clearance
+* Lithium monitoring
+* BMI
+* Metabolic syndrome
+* Benzodiazepine equivalence
+* Treatment response
+* Medication interaction tools
+* Mental status examination
+* Relevant clinical scales
+
+Where a tool lacks a dedicated suitable canonical URL, implement an independent landing page only when it provides distinct clinical utility and substantive reviewed content.
+
+Reuse existing functional components and calculation logic.
+
+Do not duplicate existing calculators.
+
+Include:
+
+* Meaningful title and H1
+* Actual functional tool
+* Methodology
+* Relevant clinical limitations
+* Verified references
+* Related clinical resources
+
+Do not create separate pages for different spellings of the same calculator.
+
+⸻
+
+10. SEARCH INTENT & CONTENT ENRICHMENT ENGINE
+
+Implement a content-aware mapping system that selects the most suitable canonical destination for each relevant search-intent cluster.
+
+Prioritize improving existing pages over creating new pages.
+
+Make actual safe improvements to existing content where supported:
+
+* Clear introductory definitions
+* Descriptive section headings
+* Patient-friendly explanations
+* Natural clinical synonyms
+* Concise answers to common questions
+* Relevant methodology explanations
+* Meaningful contextual references
+* Useful internal links
+
+Preserve existing clinical information and detailed academic content.
+
+Do not replace complete articles with shortened SEO-generated versions.
+
+Do not add unsupported medical claims.
+
+Do not change medical treatment guidance without appropriate evidence.
+
+Flag medically uncertain content for review.
+
+Where a page already satisfies an intent, preserve it rather than rewriting it unnecessarily.
+
+⸻
+
+11. KEYWORD CANNIBALIZATION PROTECTION
+
+Implement automated detection of:
+
+* Duplicate canonical paths
+* Duplicate page titles
+* Duplicate metadata
+* Substantially identical search-intent destinations
+* Near-duplicate landing pages
+* Invalid keyword mappings
+* Language mismatches
+
+Use deterministic text normalization and existing route/entity metadata.
+
+Prefer a single appropriate canonical target for identical search intents.
+
+Preserve distinct pages serving genuinely different audiences or clinical purposes.
+
+Automatically correct clearly invalid internal query mappings when the correct existing destination is unambiguous.
+
+Do not automatically delete, merge, redirect or deindex existing pages.
+
+⸻
+
+12. MEDICAL E-E-A-T & ACADEMIC SEO
+
+Improve actual visible trust and evidence components throughout the existing application.
+
+Use truthful available information:
+
+* Author identity
+* Professional qualifications
+* Actual clinical reviewers
+* Verified source links
+* Publication details
+* Clinical review status
+* Accurate content modification dates
+* Evidence limitations
+* Intended clinical audience
+
+Improve existing reference components to support DOI, PMID and official guideline links when independently verified.
+
+Never invent references, credentials or medical review dates.
+
+Do not treat E-E-A-T as a numeric Google ranking score.
+
+Preserve existing medical disclaimers.
+
+Distinguish educational resources from individualized clinical recommendations.
+
+Require genuine medical review before new high-stakes content becomes indexable.
+
+Do not expose unverified calculator tools as validated clinical decision support.
+
+⸻
+
+13. SAFE PUBLICATION & INDEXABILITY ENGINE
+
+Extend the existing ClinicalPublicationGate architecture.
+
+Support independent per-entry review and publication eligibility.
+
+Require:
+
+* Substantive content
+* Turkish and English completeness
+* Verified references
+* Genuine physician review
+* Licensing eligibility
+* Formula validation when applicable
+* Valid canonical routes
+
+Preserve existing 226 clinical expansion noindex routes until their individual approval requirements are fulfilled.
+
+Review existing noindex categories, including:
+
+* 282 expanded A–Z entries
+* 35 reference-only scales
+* 15 draft patient guides
+* Pending sexual health content
+* New medical expansion content
+
+Do not globally remove noindex.
+
+Do not publish restricted scale questions or copyrighted scoring systems.
+
+Implement safe support for independently approved hub landing pages, without requiring every child entry to be indexable.
+
+An approved hub must provide genuine standalone value and must not promote unreviewed tools as validated.
+
+Ensure all newly eligible entries are correctly integrated into sitemap generation, prerendering, canonical metadata and related-content discovery.
+
+Keep actual clinical availability separate from search indexability.
+
+⸻
+
+14. TECHNICAL SEO AUTOMATION
+
+Extend the existing SEO build pipeline.
+
+Automatically maintain:
+
+* Unique localized page titles
+* Descriptive meta descriptions
+* Meaningful H1
+* Correct HTML language
+* Canonical URLs
+* Reciprocal TR/EN hreflang
+* Existing x-default policy
+* Open Graph metadata
+* Breadcrumb navigation
+* Appropriate structured data
+* Valid sitemap inventories
+* Accurate lastmod dates
+* Genuine 404 responses
+* Existing redirects and aliases
+* Meaningful initial HTML
+* Mobile accessibility
+* Internal link integrity
+
+Use the existing content-hash lastmod manifest.
+
+Do not update lastmod solely because keyword mappings changed.
+
+Preserve existing valid canonical metadata unless an actual improvement is necessary.
+
+Generate indexable assets from authoritative approved content.
+
+Do not include duplicate, redirected, unavailable or noindex pages in sitemaps.
+
+Preserve robots.txt and sensitive-file protection.
+
+Maintain identical domain behavior and appropriate language-specific canonical URLs.
+
+Do not introduce new domains, country doorway pages or separate duplicate US and UK versions.
+
+⸻
+
+15. STRUCTURED DATA & AI SEARCH READINESS
+
+Improve existing machine-readable content and semantic HTML.
+
+Use appropriate existing schema types:
+
+* WebPage
+* MedicalWebPage
+* BreadcrumbList
+* Organization
+* WebSite
+* Other supported types only when applicable
+
+Avoid duplicate JSON-LD entities.
+
+Ensure structured data matches visible page content.
+
+Do not fabricate reviews, ratings or medical authority.
+
+Do not add FAQ schema indiscriminately.
+
+Preserve existing llms.txt, llms-full.txt, Markdown and MCP functionality.
+
+Improve readable definitions, headings, source citations and semantic content structure.
+
+Maintain the same substantive content for users and search crawlers.
+
+Do not implement cloaking, crawler-specific keyword pages or artificial AI mentions.
+
+Do not claim llms.txt or special GEO markup guarantees Google or AI search visibility.
+
+⸻
+
+16. INTERNAL SEARCH IMPROVEMENT
+
+Improve existing QuickSearchModal and searchFilter functionality.
+
+Integrate approved clinical expansion entities into the existing language-specific search pipeline.
+
+Support:
+
+* Turkish diacritics
+* Common abbreviations
+* Natural synonyms
+* American English terminology
+* Existing UK spelling compatibility
+* Relevant conversational queries
+* Correct deep-link navigation
+* Exact clinical entity matches
+* Appropriate ranking of search results
+
+Prefer precise title and entity matches over weak semantic matches.
+
+Ensure query expansion does not introduce irrelevant results.
+
+Maintain clear distinction between approved resources and content awaiting clinical review.
+
+Do not expose clinical drafts through approved-content search filters.
+
+Do not add unnecessary search menus or redesign the search interface.
+
+⸻
+
+17. GOOGLE SAFE SEO PROTECTION SHIELD
+
+Implement functional build-time SEO safeguards against:
+
+* Hidden keyword text
+* Keyword stuffing
+* Doorway page generation
+* Artificial query permutations
+* Scaled low-value content
+* Duplicate landing pages
+* Misleading structured data
+* Fake medical authority
+* Unapproved indexation
+* Incorrect canonical references
+* Broken hreflang
+* Artificial date updates
+* Irrelevant automated links
+
+Use Google’s official Search Essentials, spam policies and people-first content guidance as implementation principles.
+
+No automated backlink creation.
+
+No ranking manipulation.
+
+No unauthorized scraping.
+
+No hidden keyword dumps.
+
+Do not use meta keywords as a Google ranking strategy.
+
+Automated checks should prevent identifiable technical risks, while acknowledging that editorial judgment remains necessary.
+
+⸻
+
+18. SEO REGRESSION PROTECTION ENGINE
+
+Capture an actual baseline before editing.
+
+Record:
+
+* All valid existing indexable routes
+* All existing noindex routes
+* Stable clinical entity IDs
+* Canonical mappings
+* Language mappings
+* Existing content and feature inventory
+* Current search index coverage
+* Relevant page metadata
+
+Add regression tests that prevent:
+
+* Existing valid URL loss
+* Clinical data deletion
+* Unintended noindex changes
+* Broken route resolution
+* Duplicate canonical URLs
+* Invalid hreflang pairs
+* Incorrect search destinations
+* Missing generated HTML
+* Broken existing functionality
+
+Replace brittle hardcoded route-count assertions with dynamic publication-aware validation.
+
+Do not weaken existing test coverage.
+
+Maintain historical baseline protection.
+
+Do not allow existing valid indexable routes to disappear merely because total route counts increase.
+
+Check the actual route sets.
+
+Preserve existing clinical datasets and calculation engines.
+
+⸻
+
+19. LIGHTWEIGHT SEARCH CONSOLE INTEGRATION
+
+Implement an optional offline import mechanism for legitimate Search Console exports.
+
+Support:
+
+* Query
+* Page
+* Country
+* Device
+* Clicks
+* Impressions
+* CTR
+* Average position
+* Measurement period
+
+Use these datasets to prioritize:
+
+* High-impression low-CTR pages
+* Relevant uncovered search intents
+* Existing strong-performing pages
+* TR versus US coverage
+* Potential query-to-page conflicts
+
+Integrate verified opportunities into the existing content mapping and editorial workflow.
+
+Do not automatically rewrite successful pages based on short-term fluctuations.
+
+No paid APIs, public analytics dashboards or runtime tracking requirements.
+
+If data is unavailable, keep the functionality import-ready and continue implementing all other requested features.
+
+⸻
+
+20. PERFORMANCE & TOKEN EFFICIENCY
+
+Implement the easy and medium-complexity improvements using existing architecture.
+
+* Reuse current datasets.
+* Reuse existing UI components.
+* Generate semantic query records at build time.
+* Deduplicate efficiently using maps and sets.
+* Avoid loading large SEO datasets into the initial client bundle.
+* Preserve lazy loading.
+* Avoid external runtime APIs.
+* Avoid new dependencies.
+* Avoid unnecessary regeneration of unchanged clinical content.
+* Avoid global refactoring.
+
+Do not create dozens of new source files when existing modules can be extended safely.
+
+Prioritize actual implementation over explanatory output.
+
+⸻
+
+21. IMPLEMENTATION ORDER
+
+Stage A:
+Extend the existing semantic SEO engine and integrate all new clinical entities.
+
+Stage B:
+Implement TR/US query expansion, long-tail mapping and conversational search.
+
+Stage C:
+Implement clinically supported internal linking and safe content enrichment.
+
+Stage D:
+Complete publication-aware technical SEO integration, search integration and structured data improvements.
+
+Stage E:
+Implement Google policy safeguards and SEO regression protection.
+
+Stage F:
+Regenerate existing SEO assets and run complete validation.
+
+Run targeted regression checks after each stage.
+
+Do not stop after an audit.
+
+⸻
+
+22. VALIDATION
+
+Run the existing repository commands:
+
+npm ci
+npm run lint
+npm test
+npm run build
+npm run seo:validate
+npm run seo:audit
+npm run build:cpanel
+
+Run existing HTTP smoke tests and MCP regression tests.
+
+Add tests covering:
+
+* New clinical expansion keyword records
+* Turkish and English mapping integrity
+* Exact and semantic duplicate detection
+* Canonical destination validity
+* Noindex publication protection
+* Existing URL preservation
+* Internal link integrity
+* Search result navigation
+* Approved content transitions
+* Sitemap eligibility
+* Structured data consistency
+
+Preserve all existing passing tests.
+
+Do not suppress errors using unsafe casts, disabled checks or blanket ts-ignore directives.
+
+⸻
+
+23. DEFINITION OF DONE
+
+This task is complete only when:
+
+* Actual source code has been updated.
+* The existing SEO engine has been functionally extended.
+* All three new medical modules are integrated.
+* Turkish and American English search mappings are expanded.
+* Existing relevant pages receive meaningful SEO improvements.
+* Semantic internal linking works.
+* Publication-aware SEO generation works.
+* Internal search integration works.
+* Existing canonical routes remain intact.
+* Google policy safeguards are implemented.
+* Generated SEO assets are regenerated.
+* Regression tests pass.
+
+Return only a concise completion summary containing changed files, implemented functionality, actual before/after metrics, test results and unresolved limitations.
+
+Do not spend tokens producing a large SEO strategy report.
+
+Do not fabricate implementation results, search volumes, Google indexing or traffic gains.
+
+FINAL REQUIREMENT:
+
+IMPLEMENT THE SEO UPDATE IN THE APPLICATION. DO NOT MERELY ANALYZE, REPORT, SUGGEST OR DOCUMENT IT.
+
+Maximize meaningful organic discoverability in Türkiye and the United States while preserving existing functionality, clinical integrity, Google compliance, canonical architecture and current search eligibility.

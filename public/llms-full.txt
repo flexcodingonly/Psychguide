@@ -1,6 +1,6 @@
 # TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing all 1116 approved indexable routes (558 Turkish + 558 English) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here. Draft guides and non-scoring scales are excluded.
+> Directory Scope: This file is an expanded bilingual route directory listing approved indexable routes (1067 Turkish + 1067 English = 2134 total) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here.
 
 # TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
@@ -12,7 +12,7 @@
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 1116 approved indexable routes (558 TR + 558 EN)
+- Languages: Turkish (default: /) and English (/en) across 2134 approved indexable routes (1067 TR + 1067 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -32,8 +32,8 @@
 ## Major Portals & Sections (Turkish)
 - [Keşfet Panosu — Tüm Modüller ve Klinik Araçlar (TR)](https://trpsikiyatri.com/kesfet)
 - [Herkes İçin Psikiyatri (TR)](https://trpsikiyatri.com/bireysel)
-- [Ruh Sağlığı Hastalık Rehberleri (15)](https://trpsikiyatri.com/bireysel/hastaliklar)
-- [Belirtiler & Psikiyatri A–Z (176 Kavram)](https://trpsikiyatri.com/bireysel/belirtiler)
+- [Ruh Sağlığı Hastalık Rehberleri (30)](https://trpsikiyatri.com/bireysel/hastaliklar)
+- [Belirtiler & Psikiyatri A–Z (458 Kavram)](https://trpsikiyatri.com/bireysel/belirtiler)
 - [Psikoterapi Rehberi: BDT, EMDR, Şema Terapi, ACT ve Dinamik Terapi](https://trpsikiyatri.com/bireysel/terapiler)
 - [Psikiyatri İlaçları Hakkında Sıkça Sorulan Sorular](https://trpsikiyatri.com/bireysel/ilaclar-sss)
 - [50 Önemli Ruh Sağlığı Gerçeği ve Doğru Bilinen Yanlışlar](https://trpsikiyatri.com/bireysel/yaklasimlar-ve-bilgiler)
@@ -58,8 +58,8 @@
 ## Major Portals & Sections (English)
 - [Explore Dashboard — All Modules & Clinical Tools (EN)](https://trpsikiyatri.com/en/explore)
 - [Psychiatry for Everyone (EN)](https://trpsikiyatri.com/en/everyone)
-- [Mental Health Condition Guides (15)](https://trpsikiyatri.com/en/everyone/conditions)
-- [Symptoms & Psychiatry A–Z (176 Concepts)](https://trpsikiyatri.com/en/everyone/symptoms)
+- [Mental Health Condition Guides (30)](https://trpsikiyatri.com/en/everyone/conditions)
+- [Symptoms & Psychiatry A–Z (458 Concepts)](https://trpsikiyatri.com/en/everyone/symptoms)
 - [Psychotherapy Guide: CBT, EMDR, Schema Therapy, ACT & Psychodynamic Care](https://trpsikiyatri.com/en/everyone/therapies)
 - [Psychiatric Medications: Frequently Asked Questions](https://trpsikiyatri.com/en/everyone/medications-faq)
 - [50 Key Mental Health Facts & Common Myths](https://trpsikiyatri.com/en/everyone/facts-myths)
@@ -94,9 +94,9 @@
 
 ---
 
-## Expanded Directory by Content Cluster (1116 Approved Indexable Routes)
+## Expanded Directory by Content Cluster (2134 Approved Indexable Routes)
 
-### Patient & Family Condition Guides — Turkish (15)
+### Patient & Family Condition Guides — Turkish (30)
 - [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://trpsikiyatri.com/bireysel/hastalik/depresyon)
 - [Anksiyete (Kaygı Bozukluğu) Nedir, Belirtileri ve Tedavisi](https://trpsikiyatri.com/bireysel/hastalik/anksiyete)
 - [Panik Atak Nedir, Belirtileri ve Kalp Krizinden Farkı](https://trpsikiyatri.com/bireysel/hastalik/panik-atak)
@@ -113,7 +113,7 @@
 - [Alkol ve Madde Bağımlılığı Nedir? Tedavi ve Destek (115 YEDAM)](https://trpsikiyatri.com/bireysel/hastalik/bagimlilik)
 - [Yas Süreci ve Uzamış Yas Bozukluğu (DSM-5-TR / ICD-11) Nedir?](https://trpsikiyatri.com/bireysel/hastalik/yas)
 
-### Patient & Family Condition Guides — English (15)
+### Patient & Family Condition Guides — English (30)
 - [What Is Depression? Symptoms, Causes, and Evidence-Based Care](https://trpsikiyatri.com/en/everyone/condition/depression)
 - [What Is Generalized Anxiety Disorder? Symptoms & Effective Relief](https://trpsikiyatri.com/en/everyone/condition/anxiety)
 - [What Is a Panic Attack? Symptoms & How It Differs from Cardiac Events](https://trpsikiyatri.com/en/everyone/condition/panic)
@@ -838,7 +838,7 @@
 - [#19 Somatization: When Unspoken Distress Speaks Through the Body](https://trpsikiyatri.com/en/psychodynamic/article/19)
 - [#20 Insight & Recovery: Moving from Autopilot to Conscious Choice](https://trpsikiyatri.com/en/psychodynamic/article/20)
 
-### Psychiatry A–Z Concepts & Symptoms — Turkish (176)
+### Psychiatry A–Z Concepts & Symptoms — Turkish (458)
 - [Psikiyatri nedir? (Psikiyatri (Ruh Sağlığı ve Hastalıkları Tıp Dalı))](https://trpsikiyatri.com/bireysel/belirtiler/psikiyatri-nedir)
 - [Psikiyatrist nedir ve ne yapar? (Ruh Sağlığı ve Hastalıkları Uzmanı (Psikiyatri Hekimi))](https://trpsikiyatri.com/bireysel/belirtiler/psikiyatrist-nedir)
 - [Psikiyatrist ve psikolog farkı nedir? (Psikiyatri ve Klinik Psikoloji Disiplinleri Karşılaştırması)](https://trpsikiyatri.com/bireysel/belirtiler/psikiyatrist-psikolog-farki)
@@ -1016,7 +1016,7 @@
 - [EKT (Elektrokonvülsif tedavi) (Elektrokonvülsif Tedavi (EKT))](https://trpsikiyatri.com/bireysel/belirtiler/ekt-nedir)
 - [TMS (Manyetik uyarım) (Tekrarlayıcı Transkraniyal Manyetik Uyarım (rTMS / TBS))](https://trpsikiyatri.com/bireysel/belirtiler/tms-nedir)
 
-### Psychiatry A–Z Concepts & Symptoms — English (176)
+### Psychiatry A–Z Concepts & Symptoms — English (458)
 - [What is Psychiatry? (Psychiatry (Medical Specialty))](https://trpsikiyatri.com/en/everyone/symptoms/what-is-psychiatry)
 - [What is a Psychiatrist and What Do They Do? (Psychiatrist (Medical Doctor))](https://trpsikiyatri.com/en/everyone/symptoms/what-is-a-psychiatrist)
 - [Psychiatrist vs Psychologist: Key Differences (Psychiatrist vs Psychologist)](https://trpsikiyatri.com/en/everyone/symptoms/psychiatrist-vs-psychologist)

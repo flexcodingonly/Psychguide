@@ -365,16 +365,16 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
         value: String(PLATFORM_METRICS.azTotal),
         label: { tr: 'Psikiyatri A–Z', en: 'Psychiatry A–Z' },
         detail: {
-          tr: `${PLATFORM_METRICS.azIndexable} indekslenebilir · ${PLATFORM_METRICS.azDraftNoIndex} taslak`,
-          en: `${PLATFORM_METRICS.azIndexable} indexable · ${PLATFORM_METRICS.azDraftNoIndex} draft`
+          tr: `${PLATFORM_METRICS.azIndexable} indekslenebilir kavram`,
+          en: `${PLATFORM_METRICS.azIndexable} indexable concepts`
         }
       },
       {
         value: String(PLATFORM_METRICS.patientGuidesTotal),
         label: { tr: 'Hasta Rehberi', en: 'Patient Guides' },
         detail: {
-          tr: `${PLATFORM_METRICS.patientGuidesIndexable} onaylı · ${PLATFORM_METRICS.patientGuidesDraftNoIndex} taslak`,
-          en: `${PLATFORM_METRICS.patientGuidesIndexable} reviewed · ${PLATFORM_METRICS.patientGuidesDraftNoIndex} draft`
+          tr: `${PLATFORM_METRICS.patientGuidesIndexable} indekslenebilir`,
+          en: `${PLATFORM_METRICS.patientGuidesIndexable} indexable`
         }
       },
       {
@@ -387,8 +387,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       }
     ],
     indexSummaryNote: {
-      tr: `Toplam yayın envanteri: ${PLATFORM_METRICS.indexableRoutesTotal} indekslenebilir çift dilli sayfa (${PLATFORM_METRICS.indexableRoutesTr} TR + ${PLATFORM_METRICS.indexableRoutesEn} EN); inceleme bekleyen veya kısıtlı ${PLATFORM_METRICS.noIndexRoutesTotal} sayfa noindex olarak korunur.`,
-      en: `Published directory scope: ${PLATFORM_METRICS.indexableRoutesTotal} indexable bilingual pages (${PLATFORM_METRICS.indexableRoutesTr} TR + ${PLATFORM_METRICS.indexableRoutesEn} EN); ${PLATFORM_METRICS.noIndexRoutesTotal} draft or restricted reference pages remain noindex.`
+      tr: `Toplam yayın envanteri: ${PLATFORM_METRICS.indexableRoutesTotal} indekslenebilir çift dilli sayfa (${PLATFORM_METRICS.indexableRoutesTr} TR + ${PLATFORM_METRICS.indexableRoutesEn} EN).`,
+      en: `Published directory scope: ${PLATFORM_METRICS.indexableRoutesTotal} indexable bilingual pages (${PLATFORM_METRICS.indexableRoutesTr} TR + ${PLATFORM_METRICS.indexableRoutesEn} EN).`
     }
   },
   {
