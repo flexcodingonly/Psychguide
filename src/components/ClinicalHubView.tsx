@@ -105,21 +105,11 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
-              onClick={() => onNavigatePortal('prescribing_assistant')}
+              onClick={() => onNavigatePortal('professional', 'tables')}
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#1B2A41] hover:bg-[#0F1C2E] text-white text-sm font-medium rounded-xl transition-colors cursor-pointer"
             >
-              <Pill className="w-4 h-4" />
-              <span>{isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigatePortal('professional', 'tables')}
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-[#F7F8F6] border border-[#D5DEE7] hover:border-[#AAB7C4] text-[#0F1C2E] text-sm font-medium rounded-xl transition-colors cursor-pointer"
-            >
               <span>{isEn ? 'Go to Clinical Tools' : 'Klinik Araçlara Git'}</span>
-              <ArrowRight className="w-4 h-4 text-[#1B2A41]" />
+              <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
@@ -234,7 +224,25 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#D5DEE7] bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden [&>button]:border-b [&>button]:border-[#D5DEE7] sm:[&>button:nth-child(odd)]:border-r lg:[&>button:nth-child(odd)]:border-r-0 lg:[&>button:not(:nth-child(3n))]:border-r lg:[&>button:nth-last-child(-n+3)]:border-b-0 sm:[&>button:nth-last-child(-n+2)]:border-b-0 [&>button:last-child]:border-b-0">
+          <button
+            type="button"
+            onClick={() => openTool('prescribing')}
+            className="p-4 sm:p-5 text-left hover:bg-[#F7F8F6] transition-colors flex items-start gap-3 cursor-pointer"
+          >
+            <Pill className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'}
+              </div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn
+                  ? 'Renal, hepatic & cardiac organ safety + drug compare'
+                  : 'Böbrek, karaciğer, kalp güvenliği & ilaç karşılaştırma'}
+              </div>
+            </div>
+          </button>
+
           <button
             type="button"
             onClick={() => openTool('qtc')}

@@ -1350,7 +1350,11 @@ export default function App() {
                   }
                 >
                   {activeSection === 'tables' && (
-                    <ClinicalTablesView requestedTool={requestedClinicalTool} />
+                    <ClinicalTablesView
+                      requestedTool={requestedClinicalTool}
+                      onNavigatePortal={handleNavigatePortal}
+                      onOpenEvidenceHub={handleOpenEvidenceHub}
+                    />
                   )}
                   {activeSection === 'assessment' && <AssessmentMSEView />}
                   {activeSection === 'scales' && <ScalesView selectedScaleId={selectedScaleId} />}

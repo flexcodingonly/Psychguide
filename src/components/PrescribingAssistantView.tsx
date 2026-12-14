@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Bookmark,
   BookmarkCheck,
+  BookOpen,
   Calculator,
   ChevronDown,
   Columns3,
@@ -62,10 +63,17 @@ interface PrescribingAssistantViewProps {
   initialFilter?: SafetyFilterId;
   initialCompareIds?: string[];
   initialCompareMode?: boolean;
+  embedded?: boolean;
   onSyncState?: (state: PrescribingSyncPayload) => void;
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
   onOpenClinicalTool: (toolId: string) => void;
   onOpenEvidenceHub: (module?: EvidenceHubModuleId, targetId?: string) => void;
+}
+
+interface FieldSectionDef {
+  id: string;
+  title: string;
+  fields: { key: string; label: string }[];
 }
 
 const PRIORITY_QUICK_IDS = [
@@ -87,6 +95,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
   initialFilter,
   initialCompareIds,
   initialCompareMode,
+  embedded = false,
   onSyncState,
   onNavigatePortal,
   onOpenClinicalTool,
@@ -137,10 +146,13 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
   const [hrBpmRaw, setHrBpmRaw] = useState('');
   const [qtcSex, setQtcSex] = useState<'male' | 'female'>('male');
 
+  // Secondary clinical details disclosure
+  const [showSecondaryDetails, setShowSecondaryDetails] = useState(false);
+
   const hasUserInteractedRef = useRef(false);
   const searchBoxRef = useRef<HTMLDivElement>(null);
+  const filterBoxRef = useRef<HTMLDivElement>(null);
 
-  // Sync external prop changes (e.g. popstate / deep link / bookmarks)
   useEffect(() => {
     if (initialMedicationId && MEDICATIONS_DATA.some((m) => m.id === initialMedicationId)) {
       setSelectedMedId(initialMedicationId);
@@ -168,6 +180,10 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
   }, [initialCompareMode]);
 
   useEffect(() => {
+    setShowSecondaryDetails(false);
+  }, [selectedMedId, activeTab]);
+
+  useEffect(() => {
     setBookmarked(isFavorite(`prescribing-${selectedMedId}`));
     const handleFavUpdate = () => setBookmarked(isFavorite(`prescribing-${selectedMedId}`));
     window.addEventListener('psychds_favorites_updated', handleFavUpdate);
@@ -178,6 +194,9 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
     const handleOutsideClick = (e: MouseEvent) => {
       if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
         setIsSearchDropdownOpen(false);
+      }
+      if (filterBoxRef.current && !filterBoxRef.current.contains(e.target as Node)) {
+        setIsFilterOpen(false);
       }
     };
     document.addEventListener('mousedown', handleOutsideClick);
@@ -224,11 +243,6 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
   const selectedMedication = useMemo(
     () => MEDICATIONS_DATA.find((m) => m.id === selectedMedId) || MEDICATIONS_DATA[0],
     [selectedMedId]
-  );
-
-  const selectedSummary = useMemo(
-    () => getMedicationSafetySummary(selectedMedication.id),
-    [selectedMedication.id]
   );
 
   const activeOrganStatus = useMemo(
@@ -346,30 +360,21 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
     () => [
       {
         id: 'renal' as const,
-        title: isEn ? 'RENAL' : 'BÖBREK',
-        secondary: isEn ? 'Böbrek' : 'Renal',
-        image: '/images/prescribing/renal.webp',
-        canvasClass: 'bg-[#17283C]',
-        count: coverageCounts.renalCount
+        title: isEn ? 'Renal' : 'Böbrek',
+        image: '/images/prescribing/renal.webp'
       },
       {
         id: 'hepatic' as const,
-        title: isEn ? 'HEPATIC' : 'KARACİĞER',
-        secondary: isEn ? 'Karaciğer' : 'Hepatic',
-        image: '/images/prescribing/hepatic.webp',
-        canvasClass: 'bg-[#223041]',
-        count: coverageCounts.hepaticCount
+        title: isEn ? 'Hepatic' : 'Karaciğer',
+        image: '/images/prescribing/hepatic.webp'
       },
       {
         id: 'cardiac' as const,
-        title: isEn ? 'CARDIAC' : 'KALP',
-        secondary: isEn ? 'Kalp' : 'Cardiac',
-        image: '/images/prescribing/cardiac.webp',
-        canvasClass: 'bg-[#1B2A41]',
-        count: coverageCounts.cardiacCount
+        title: isEn ? 'Cardiac' : 'Kalp',
+        image: '/images/prescribing/cardiac.webp'
       }
     ],
-    [isEn, coverageCounts]
+    [isEn]
   );
 
   const filterOptions: { id: SafetyFilterId; label: string }[] = useMemo(
@@ -475,157 +480,156 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
     ];
   }, [activeTab, isEn]);
 
-  // 4 Structured Clinical Card Groups per Active Organ
-  const structuredOrganGroups = useMemo(() => {
+  // Primary high-yield 2-column grid + secondary expandable fields per organ
+  const { primaryOrganGroups, secondaryOrganFields } = useMemo<{
+    primaryOrganGroups: FieldSectionDef[];
+    secondaryOrganFields: { key: string; label: string }[];
+  }>(() => {
     if (activeTab === 'renal') {
-      return [
-        {
-          num: '01',
-          title: isEn ? 'Renal Pharmacokinetics' : 'Renal Farmakokinetik',
-          fields: [
-            { key: 'renalElimination', label: isEn ? 'Renal elimination' : 'Renal eliminasyon' },
-            {
-              key: 'activeMetaboliteAccumulation',
-              label: isEn ? 'Active metabolite accumulation' : 'Aktif metabolit birikimi'
-            }
-          ]
-        },
-        {
-          num: '02',
-          title: isEn ? 'Dose & Restrictions' : 'Doz & Kısıtlamalar',
-          fields: [
-            {
-              key: 'renalDoseConsiderations',
-              label: isEn ? 'Renal dose considerations' : 'Böbrek doz değerlendirmesi'
-            },
-            {
-              key: 'crclEgfrRequirements',
-              label: isEn ? 'CrCl / eGFR requirements' : 'CrCl / eGFR gereksinimleri'
-            },
-            {
-              key: 'dialysisConsiderations',
-              label: isEn ? 'Dialysis considerations' : 'Diyaliz değerlendirmesi'
-            }
-          ]
-        },
-        {
-          num: '03',
-          title: isEn ? 'Monitoring' : 'İzlem',
-          fields: [
-            { key: 'tdm', label: isEn ? 'Therapeutic drug monitoring' : 'Terapötik ilaç izlemi (TDM)' },
-            { key: 'labMonitoring', label: isEn ? 'Laboratory monitoring' : 'Laboratuvar izlemi' }
-          ]
-        },
-        {
-          num: '04',
-          title: isEn ? 'Renal Safety' : 'Renal Güvenlik',
-          fields: [
-            { key: 'nephrotoxicity', label: isEn ? 'Nephrotoxicity' : 'Nefrotoksisite' },
-            {
-              key: 'relevantInteractions',
-              label: isEn ? 'Relevant interactions' : 'İlgili renal etkileşimler'
-            }
-          ]
-        }
-      ];
-    }
-    if (activeTab === 'hepatic') {
-      return [
-        {
-          num: '01',
-          title: isEn ? 'Hepatic Pharmacokinetics' : 'Hepatik Farmakokinetik',
-          fields: [
-            { key: 'hepaticMetabolism', label: isEn ? 'Hepatic metabolism' : 'Hepatik metabolizma' },
-            { key: 'cypPathways', label: isEn ? 'CYP pathways' : 'CYP yolakları' },
-            { key: 'activeMetabolites', label: isEn ? 'Active metabolites' : 'Aktif metabolitler' }
-          ]
-        },
-        {
-          num: '02',
-          title: isEn ? 'Dose & Restrictions' : 'Doz & Kısıtlamalar',
-          fields: [
-            {
-              key: 'childPughConsiderations',
-              label: isEn ? 'Child-Pugh considerations' : 'Child-Pugh değerlendirmesi'
-            },
-            {
-              key: 'hepaticDoseRestrictions',
-              label: isEn ? 'Hepatic dose restrictions' : 'Hepatik doz kısıtlamaları'
-            }
-          ]
-        },
-        {
-          num: '03',
-          title: isEn ? 'Liver Safety' : 'Karaciğer Güvenliği',
-          fields: [
-            { key: 'hepatotoxicity', label: isEn ? 'Hepatotoxicity' : 'Hepatotoksisite' },
-            {
-              key: 'encephalopathyAndSedation',
-              label: isEn ? 'Encephalopathy and sedation' : 'Ensefalopati ve sedasyon'
-            },
-            { key: 'contraindications', label: isEn ? 'Contraindications' : 'Kontrendikasyonlar' }
-          ]
-        },
-        {
-          num: '04',
-          title: isEn ? 'Monitoring & Interactions' : 'İzlem & Etkileşimler',
-          fields: [
-            {
-              key: 'liverFunctionMonitoring',
-              label: isEn ? 'Liver function monitoring' : 'Karaciğer fonksiyon izlemi'
-            }
-          ]
-        }
-      ];
-    }
-    return [
-      {
-        num: '01',
-        title: isEn ? 'Electrophysiology' : 'Elektrofizyoloji',
-        fields: [
-          { key: 'qtcProlongation', label: isEn ? 'QTc prolongation' : 'QTc uzaması' },
-          { key: 'tdpRisk', label: isEn ? 'Torsades de Pointes risk' : 'Torsades de Pointes riski' },
+      return {
+        primaryOrganGroups: [
           {
-            key: 'prQrsConductionEffects',
-            label: isEn ? 'PR / QRS conduction effects' : 'PR / QRS iletim etkileri'
-          }
-        ]
-      },
-      {
-        num: '02',
-        title: isEn ? 'Hemodynamics' : 'Hemodinami',
-        fields: [
-          { key: 'heartRateEffects', label: isEn ? 'Heart rate effects' : 'Kalp hızı etkileri' },
-          {
-            key: 'bpAndOrthostaticEffects',
-            label: isEn ? 'Blood pressure and orthostatic effects' : 'Kan basıncı ve ortostatik etkiler'
-          }
-        ]
-      },
-      {
-        num: '03',
-        title: isEn ? 'Cardiac Safety' : 'Kardiyak Güvenlik',
-        fields: [
-          {
-            key: 'myocarditisCardiomyopathyWarnings',
-            label: isEn
-              ? 'Myocarditis and cardiomyopathy warnings'
-              : 'Miyokardit ve kardiyomiyopati uyarıları'
+            id: 'dose',
+            title: isEn ? 'Dose & Restrictions' : 'Doz ve Kısıtlamalar',
+            fields: [
+              {
+                key: 'renalDoseConsiderations',
+                label: isEn ? 'Dose considerations' : 'Doz değerlendirmesi'
+              },
+              {
+                key: 'crclEgfrRequirements',
+                label: isEn ? 'CrCl / eGFR thresholds' : 'CrCl / eGFR eşikleri'
+              }
+            ]
           },
-          { key: 'cardiacInteractions', label: isEn ? 'Cardiac interactions' : 'Kardiyak etkileşimler' }
-        ]
-      },
-      {
-        num: '04',
-        title: isEn ? 'Monitoring' : 'İzlem',
-        fields: [
           {
-            key: 'ecgAndElectrolyteMonitoring',
-            label: isEn ? 'ECG and electrolyte monitoring' : 'EKG ve elektrolit izlemi'
+            id: 'monitoring',
+            title: isEn ? 'Monitoring & Safety' : 'İzlem ve Güvenlik',
+            fields: [
+              { key: 'tdm', label: isEn ? 'Therapeutic drug monitoring' : 'Serum düzey izlemi (TDM)' },
+              { key: 'labMonitoring', label: isEn ? 'Laboratory monitoring' : 'Laboratuvar izlemi' },
+              { key: 'nephrotoxicity', label: isEn ? 'Nephrotoxicity warning' : 'Nefrotoksisite uyarısı' }
+            ]
+          },
+          {
+            id: 'elimination',
+            title: isEn ? 'Elimination & Interactions' : 'Eliminasyon ve Etkileşimler',
+            fields: [
+              { key: 'renalElimination', label: isEn ? 'Renal elimination' : 'Renal eliminasyon' },
+              { key: 'relevantInteractions', label: isEn ? 'Relevant interactions' : 'Renal etkileşimler' }
+            ]
+          }
+        ],
+        secondaryOrganFields: [
+          {
+            key: 'activeMetaboliteAccumulation',
+            label: isEn ? 'Active metabolite accumulation' : 'Aktif metabolit birikimi'
+          },
+          {
+            key: 'dialysisConsiderations',
+            label: isEn ? 'Dialysis considerations' : 'Diyaliz değerlendirmesi'
           }
         ]
-      }
-    ];
+      };
+    }
+
+    if (activeTab === 'hepatic') {
+      return {
+        primaryOrganGroups: [
+          {
+            id: 'dose',
+            title: isEn ? 'Restrictions & Contraindications' : 'Kısıtlamalar ve Kontrendikasyonlar',
+            fields: [
+              {
+                key: 'hepaticDoseRestrictions',
+                label: isEn ? 'Dose restrictions' : 'Doz kısıtlamaları'
+              },
+              {
+                key: 'childPughConsiderations',
+                label: isEn ? 'Child-Pugh considerations' : 'Child-Pugh değerlendirmesi'
+              },
+              {
+                key: 'contraindications',
+                label: isEn ? 'Contraindications' : 'Kontrendikasyonlar'
+              }
+            ]
+          },
+          {
+            id: 'safety',
+            title: isEn ? 'Monitoring & Hepatic Warnings' : 'İzlem ve Hepatik Uyarılar',
+            fields: [
+              {
+                key: 'liverFunctionMonitoring',
+                label: isEn ? 'Liver function monitoring' : 'Karaciğer fonksiyon izlemi'
+              },
+              { key: 'hepatotoxicity', label: isEn ? 'Hepatotoxicity risk' : 'Hepatotoksisite riski' },
+              {
+                key: 'encephalopathyAndSedation',
+                label: isEn ? 'Encephalopathy & sedation' : 'Ensefalopati ve sedasyon'
+              }
+            ]
+          },
+          {
+            id: 'metabolism',
+            title: isEn ? 'Metabolism & CYP Interactions' : 'Metabolizma ve CYP Etkileşimleri',
+            fields: [
+              { key: 'hepaticMetabolism', label: isEn ? 'Hepatic metabolism' : 'Hepatik metabolizma' },
+              { key: 'cypPathways', label: isEn ? 'CYP pathways' : 'CYP yolakları' }
+            ]
+          }
+        ],
+        secondaryOrganFields: [
+          { key: 'activeMetabolites', label: isEn ? 'Active metabolites' : 'Aktif metabolitler' }
+        ]
+      };
+    }
+
+    return {
+      primaryOrganGroups: [
+        {
+          id: 'arrhythmia',
+          title: isEn ? 'QTc & Arrhythmia Warnings' : 'QTc ve Aritmi Uyarıları',
+          fields: [
+            { key: 'qtcProlongation', label: isEn ? 'QTc prolongation' : 'QTc uzaması' },
+            { key: 'tdpRisk', label: isEn ? 'Torsades de Pointes risk' : 'Torsades de Pointes riski' },
+            {
+              key: 'myocarditisCardiomyopathyWarnings',
+              label: isEn
+                ? 'Myocarditis & cardiomyopathy'
+                : 'Miyokardit ve kardiyomiyopati'
+            }
+          ]
+        },
+        {
+          id: 'monitoring',
+          title: isEn ? 'Monitoring & Interactions' : 'İzlem ve Etkileşimler',
+          fields: [
+            {
+              key: 'ecgAndElectrolyteMonitoring',
+              label: isEn ? 'ECG & electrolyte monitoring' : 'EKG ve elektrolit izlemi'
+            },
+            {
+              key: 'cardiacInteractions',
+              label: isEn ? 'Cardiac interactions' : 'Kardiyak etkileşimler'
+            },
+            {
+              key: 'bpAndOrthostaticEffects',
+              label: isEn ? 'Blood pressure & orthostasis' : 'Kan basıncı ve ortostaz'
+            }
+          ]
+        }
+      ],
+      secondaryOrganFields: [
+        {
+          key: 'prQrsConductionEffects',
+          label: isEn ? 'PR / QRS conduction effects' : 'PR / QRS iletim etkileri'
+        },
+        {
+          key: 'heartRateEffects',
+          label: isEn ? 'Heart rate effects' : 'Kalp hızı etkileri'
+        }
+      ]
+    };
   }, [activeTab, isEn]);
 
   const readFieldText = (
@@ -641,36 +645,36 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
     return pick(value as BilingualString, lang);
   };
 
-  const renderVerificationBadge = (status: OrganVerificationStatus) => {
+  const renderVerificationStatusText = (status: OrganVerificationStatus) => {
     if (status === 'primary_source_verified') {
       return (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#152438] text-white">
+        <span className="font-mono text-[11px] font-semibold text-[#152438]">
           {isEn ? 'Primary Source Verified' : 'Birincil Kaynak Doğrulandı'}
         </span>
       );
     }
     if (status === 'organ_info_available') {
       return (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#E9EEF3] text-[#152438] border border-[#D5DEE7]">
+        <span className="font-mono text-[11px] font-medium text-[#152438]">
           {isEn ? 'Organ Profile Available' : 'Organ Profili Mevcut'}
         </span>
       );
     }
     if (status === 'clinical_review_pending') {
       return (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#fdf8ee] text-[#724e10] border border-[#e6d5ad]">
+        <span className="font-mono text-[11px] font-medium text-[#724e10]">
           {isEn ? 'Active Organ Unverified' : 'Bu Organ Doğrulanmadı'}
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#F4F5F7] text-[#52677F] border border-[#D5DEE7]">
+      <span className="font-mono text-[11px] text-[#52677F]">
         {isEn ? 'Info Unavailable' : 'Organ Verisi Yok'}
       </span>
     );
   };
 
-  // Strictly NO green safety badges anywhere
+  // Strictly NO green safety flags anywhere; concise text-first clinical warnings
   const renderSafetyFlags = (medId: string, organScope?: PrescribingOrganTab) => {
     const prof = organScope ? getOrganPrescribingProfile(medId, organScope) : null;
     const summary = getMedicationSafetySummary(medId);
@@ -678,30 +682,46 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
     const hasData = prof ? prof.hasVerifiedData : summary.hasAnyOrganData;
     if (!hasData) {
       return (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#F4F5F7] text-[#52677F] border border-[#D5DEE7]">
-          {isEn ? 'Organ data unverified' : 'Organ verisi doğrulanmadı'}
+        <span className="inline-flex items-center gap-1.5 text-xs text-[#52677F]">
+          <Info className="w-3.5 h-3.5 shrink-0" />
+          <span>{isEn ? 'Organ data unverified' : 'Organ verisi doğrulanmadı'}</span>
         </span>
       );
     }
 
     const flags = prof ? prof.flags : summary;
+    const items: { label: string; toneClass: string }[] = [];
+    if (flags.contraindicatedOrRestricted) {
+      items.push({
+        label: isEn ? 'Contraindication / restriction' : 'Kontrendikasyon / kısıtlama',
+        toneClass: 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
+      });
+    }
+    if (flags.doseAdjustment) {
+      items.push({
+        label: isEn ? 'Dose considerations' : 'Doz değerlendirmesi',
+        toneClass: 'bg-[#E9EEF3] text-[#152438] border-[#D5DEE7]'
+      });
+    }
+    if (flags.enhancedMonitoring) {
+      items.push({
+        label: isEn ? 'Monitoring' : 'İzlem',
+        toneClass: 'bg-[#f6ecd6] text-[#724e10] border-[#e6d5ad]'
+      });
+    }
+
+    if (items.length === 0) return null;
+
     return (
       <div className="flex flex-wrap items-center gap-1.5">
-        {flags.doseAdjustment && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7]">
-            {isEn ? 'Dose adjustment' : 'Doz ayarı'}
+        {items.map((item) => (
+          <span
+            key={item.label}
+            className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-[11px] font-medium ${item.toneClass}`}
+          >
+            {item.label}
           </span>
-        )}
-        {flags.enhancedMonitoring && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#f6ecd6] text-[#724e10] border border-[#e6d5ad]">
-            {isEn ? 'Enhanced monitoring' : 'Yakın izlem'}
-          </span>
-        )}
-        {flags.contraindicatedOrRestricted && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#fdf3f2] text-[#8c2d29] border border-[#ebcbc7]">
-            {isEn ? 'Contraindication / restriction' : 'Kontrendikasyon / kısıtlama'}
-          </span>
-        )}
+        ))}
       </div>
     );
   };
@@ -715,166 +735,207 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
 
   const visibleSearchResults = filteredMedications.slice(0, 14);
 
+  const activeOrganTitle = organCards.find((c) => c.id === activeTab)?.title || '';
+
+  const populatedSecondaryFields = secondaryOrganFields
+    .map((f) => ({ ...f, value: readFieldText(activeOrganProfile, f.key) }))
+    .filter((f): f is { key: string; label: string; value: string } => Boolean(f.value));
+
+  const hasConnectedEvidence =
+    activeSourceMetadata.length > 0 ||
+    sharedEvidence.regulatoryUpdates.length > 0 ||
+    sharedEvidence.guidelines.length > 0 ||
+    sharedEvidence.studies.length > 0 ||
+    sharedEvidence.interactionsCount > 0;
+
   return (
-    <div className="space-y-5 text-[#0F1C2E]">
-      {/* Breadcrumb & Workspace Navigation */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#D5DEE7] pb-3.5">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#52677F]">
-          <button
-            type="button"
-            onClick={() => onNavigatePortal('home')}
-            className="inline-flex items-center gap-1 text-[#152438] hover:underline cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{isEn ? 'Home' : 'Ana Sayfa'}</span>
-          </button>
-          <span>/</span>
-          <button
-            type="button"
-            onClick={() => onNavigatePortal('professional', undefined)}
-            className="hover:text-[#152438] cursor-pointer"
-          >
-            {isEn ? 'Clinical Workspace' : 'Klinik Çalışma Alanı'}
-          </button>
-          <span>/</span>
-          <span className="font-semibold text-[#0F1C2E]">
-            {isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onOpenEvidenceHub('guidelines')}
-            className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#152438] transition-colors duration-150 cursor-pointer"
-          >
-            <span>{isEn ? 'Evidence Hub' : 'Kanıt Merkezi'}</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#7893AD]" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigatePortal('professional', 'tables')}
-            className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#152438] transition-colors duration-150 cursor-pointer"
-          >
-            <Stethoscope className="w-3.5 h-3.5 text-[#52677F]" />
-            <span>{isEn ? 'Clinical Tools' : 'Klinik Araçlar'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Compact Header */}
-      <header className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#52677F]">
-              TRPSYCH LABS / CLINICAL INTELLIGENCE
-            </div>
-            <h1 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E] tracking-tight">
-              {isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'}
-            </h1>
-            <p className="text-xs sm:text-sm text-[#52677F]">
-              {isEn
-                ? 'Precision in psychopharmacology · Organ function, drug comparison & prescribing safety'
-                : 'Psikofarmakolojide klinik güvenlik, organ fonksiyonları ve ilaç karşılaştırma'}
-            </p>
-          </div>
-
-          <div className="space-y-1 text-left lg:text-right">
-            <div className="flex flex-wrap lg:justify-end items-center gap-x-3 gap-y-1 text-[11px] font-mono tabular-nums text-[#52677F]">
-              <span>
-                <strong className="text-[#0F1C2E]">{coverageCounts.totalLibrary}</strong>{' '}
-                {isEn ? 'searchable monographs' : 'aranabilir monograf'}
-              </span>
-              <span className="text-[#D5DEE7]">·</span>
-              <span>
-                <strong className="text-[#0F1C2E]">{coverageCounts.anyOrganCount}</strong>{' '}
-                {isEn ? 'organ profiles in repository' : 'mevcut organ profili'}
-              </span>
-            </div>
-            <p className="text-[10.5px] font-mono text-[#52677F]">
-              {isEn
-                ? `Repository counts (Renal ${coverageCounts.renalCount} · Hepatic ${coverageCounts.hepaticCount} · Cardiac ${coverageCounts.cardiacCount}) reflect structured entries, not exhaustive label validation.`
-                : `Sayılar (Böbrek ${coverageCounts.renalCount} · Karaciğer ${coverageCounts.hepaticCount} · Kalp ${coverageCounts.cardiacCount}) mevcut yapılandırılmış kayıtları gösterir; tam ruhsat onayı yerine geçmez.`}
-            </p>
-          </div>
-        </div>
-
-        {/* Three Equal-Width Anatomical Selector Cards */}
-        <div
-          role="tablist"
-          aria-label={isEn ? 'Organ system selector' : 'Organ sistemi seçici'}
-          className="grid grid-cols-3 gap-2 sm:gap-3.5 pt-1"
-        >
-          {organCards.map((card, idx) => {
-            const isSelected = activeTab === card.id;
-            return (
+    <div
+      className={`bg-[#F2F3F5] text-[#152438] ${
+        embedded ? 'rounded-2xl border border-[#D5DEE7] p-3.5 sm:p-5' : 'rounded-2xl p-3 sm:p-5'
+      }`}
+    >
+      <div className="max-w-5xl mx-auto space-y-4">
+        {/* Optional Standalone Breadcrumb Strip (hidden when embedded inside Clinical Tools) */}
+        {!embedded && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#D5DEE7]">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#52677F]">
               <button
-                key={card.id}
-                role="tab"
-                aria-selected={isSelected}
                 type="button"
-                onClick={() => handleSelectOrgan(card.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowRight') {
-                    e.preventDefault();
-                    handleSelectOrgan(organCards[(idx + 1) % organCards.length].id);
-                  } else if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    handleSelectOrgan(
-                      organCards[(idx - 1 + organCards.length) % organCards.length].id
-                    );
-                  }
-                }}
-                className={`group text-left rounded-2xl border p-2 sm:p-3 transition-all duration-150 cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#152438] ${
-                  isSelected
-                    ? 'bg-[#152438] border-[#152438] text-white'
-                    : 'bg-[#E9EEF3]/70 border-[#D5DEE7] text-[#0F1C2E] hover:bg-[#E9EEF3] hover:border-[#7893AD]'
+                onClick={() => onNavigatePortal('home')}
+                className="inline-flex items-center gap-1 text-[#152438] hover:underline cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Home' : 'Ana Sayfa'}</span>
+              </button>
+              <span aria-hidden="true">/</span>
+              <button
+                type="button"
+                onClick={() => onNavigatePortal('professional', undefined)}
+                className="hover:text-[#152438] cursor-pointer"
+              >
+                {isEn ? 'Clinical Workspace' : 'Klinik Çalışma Alanı'}
+              </button>
+              <span aria-hidden="true">/</span>
+              <span className="font-semibold text-[#152438]">
+                {isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onOpenEvidenceHub('guidelines')}
+                className="min-h-[32px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#152438] transition-colors duration-150 cursor-pointer"
+              >
+                <span>{isEn ? 'Evidence Hub' : 'Kanıt Merkezi'}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#52677F]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigatePortal('professional', 'tables')}
+                className="min-h-[32px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#152438] transition-colors duration-150 cursor-pointer"
+              >
+                <Stethoscope className="w-3.5 h-3.5 text-[#52677F]" />
+                <span>{isEn ? 'Clinical Tools' : 'Klinik Araçlar'}</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 1. SMALL TRPSYCH LABS / PRESCRIBING ASSISTANT LABEL */}
+        <div className="flex items-center justify-between gap-2 px-0.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.11em] text-[#52677F]">
+            {isEn
+              ? 'TRPsych Labs · Prescribing Assistant'
+              : 'TRPsych Labs · Reçeteleme Asistanı'}
+          </p>
+        </div>
+
+        {/* 2. SELECTED MEDICATION IDENTITY CARD (LARGEST, MOST PROMINENT TITLE) */}
+        <section className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-6 shadow-[0_1px_2px_rgba(21,36,56,0.04)] space-y-3.5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 space-y-1.5">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#52677F]">
+                {isEn ? 'Medication Profile' : 'İlaç Profili'} ·{' '}
+                {selectedMedication.genericName.slice(0, 2).toUpperCase()}
+              </div>
+              <h1 className="font-sans font-bold text-3xl sm:text-4xl text-[#152438] tracking-tight leading-[1.1] break-words">
+                {getMedName(selectedMedication)}
+              </h1>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#52677F]">
+                <span className="font-medium text-[#152438]">{getMedClass(selectedMedication)}</span>
+                {selectedAtcCode && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono text-xs tabular-nums">ATC {selectedAtcCode}</span>
+                  </>
+                )}
+                {selectedMedication.brandNamesTR.length > 0 && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="truncate max-w-full sm:max-w-md">
+                      {selectedMedication.brandNamesTR.slice(0, 4).join(', ')}
+                    </span>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Bookmark action */}
+            <button
+              type="button"
+              onClick={handleToggleBookmark}
+              aria-pressed={bookmarked}
+              aria-label={isEn ? 'Bookmark medication' : 'İlacı sabitle'}
+              className={`min-h-[38px] shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                bookmarked
+                  ? 'bg-[#17283C] text-white border-[#17283C]'
+                  : 'bg-[#F2F3F5] hover:bg-[#E9EEF3] text-[#152438] border-[#D5DEE7]'
+              }`}
+            >
+              {bookmarked ? (
+                <BookmarkCheck className="w-4 h-4" />
+              ) : (
+                <Bookmark className="w-4 h-4" />
+              )}
+              <span className="hidden sm:inline">
+                {bookmarked ? (isEn ? 'Saved' : 'Kayıtlı') : isEn ? 'Save' : 'Sabitle'}
+              </span>
+            </button>
+          </div>
+
+          {/* Organ-specific clinical warnings + Compact Compare & Full Monograph actions */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#E6ECF2]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              {renderVerificationStatusText(activeOrganStatus)}
+              {renderSafetyFlags(selectedMedication.id, activeTab)}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleToggleCompareDrug(selectedMedication.id)}
+                className={`min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                  compareIds.includes(selectedMedication.id)
+                    ? 'bg-[#17283C] text-white border-[#17283C]'
+                    : 'bg-[#F2F3F5] hover:bg-[#E9EEF3] text-[#152438] border-[#D5DEE7]'
                 }`}
               >
-                {/* Anatomical Illustration Canvas (~55-62% card height) */}
-                <div
-                  className={`w-full h-20 sm:h-28 md:h-32 rounded-xl overflow-hidden flex items-center justify-center p-1.5 ${card.canvasClass}`}
-                >
-                  <img
-                    src={card.image}
-                    alt={`${card.title} anatomy`}
-                    className="w-full h-full object-contain select-none"
-                    loading="eager"
-                  />
-                </div>
-
-                {/* Label & Repository Count */}
-                <div className="flex items-end justify-between gap-1 px-0.5">
-                  <div className="min-w-0">
-                    <div className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.06em] truncate">
-                      {card.title}
-                    </div>
-                    <div
-                      className={`text-[10px] truncate hidden sm:block ${
-                        isSelected ? 'text-[#AABDD1]' : 'text-[#52677F]'
-                      }`}
-                    >
-                      {card.secondary}
-                    </div>
-                  </div>
-                  <span
-                    className={`font-mono text-[10px] sm:text-[11px] tabular-nums shrink-0 ${
-                      isSelected ? 'text-[#AABDD1]' : 'text-[#52677F]'
-                    }`}
-                  >
-                    {card.count}
-                  </span>
-                </div>
+                <Columns3 className="w-3.5 h-3.5" />
+                <span>
+                  {compareIds.includes(selectedMedication.id)
+                    ? isEn
+                      ? 'In Compare'
+                      : 'Karşılaştırmada'
+                    : isEn
+                    ? '+ Compare'
+                    : '+ Karşılaştır'}
+                </span>
               </button>
-            );
-          })}
-        </div>
 
-        {/* Unified Medication Search + Quick Chips + Filter Drawer Toggle + Compare Toggle */}
-        <div className="space-y-3 pt-1">
-          <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
+              <a
+                href={fullMonographHref}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigatePortal('professional', 'treatments', selectedMedication.id);
+                }}
+                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2F3F5] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-[#152438] text-xs font-semibold transition-colors duration-150 whitespace-nowrap"
+              >
+                <Pill className="w-3.5 h-3.5 text-[#52677F]" />
+                <span>{isEn ? 'Full Monograph' : 'Tam Monograf'}</span>
+                <ExternalLink className="w-3 h-3 text-[#52677F]" />
+              </a>
+            </div>
+          </div>
+
+          {compareLimitWarning && !compareMode && (
+            <div className="rounded-xl bg-[#fdf8ee] border border-[#e6d5ad] px-3.5 py-2 text-xs text-[#724e10] flex items-center justify-between gap-2">
+              <span>
+                {isEn
+                  ? 'Compare already has 3 medications. Open Compare to remove one before adding another.'
+                  : 'Karşılaştırma listesinde zaten 3 ilaç var. Yeni eklemek için Karşılaştır ekranından birini çıkarın.'}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setCompareMode(true);
+                  setCompareLimitWarning(false);
+                  emitSync({ compareMode: true });
+                }}
+                className="font-semibold underline cursor-pointer shrink-0"
+              >
+                {isEn ? 'Open Compare' : 'Aç'}
+              </button>
+            </div>
+          )}
+        </section>
+
+        {/* 3. COMPACT MEDICATION SEARCH + FILTER POPOVER + COMPARE CONTROL */}
+        <section className="space-y-2.5">
+          <div className="bg-white border border-[#D5DEE7] rounded-2xl p-2 sm:p-2.5 shadow-[0_1px_2px_rgba(21,36,56,0.03)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <div ref={searchBoxRef} className="relative flex-1 min-w-0">
-              <Search className="w-4 h-4 text-[#52677F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#52677F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 role="combobox"
@@ -903,17 +964,21 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                         ? (i - 1 + visibleSearchResults.length) % visibleSearchResults.length
                         : 0
                     );
-                  } else if (e.key === 'Enter' && isSearchDropdownOpen && visibleSearchResults[highlightedSearchIdx]) {
+                  } else if (
+                    e.key === 'Enter' &&
+                    isSearchDropdownOpen &&
+                    visibleSearchResults[highlightedSearchIdx]
+                  ) {
                     e.preventDefault();
                     handleSelectMedication(visibleSearchResults[highlightedSearchIdx].id);
                   }
                 }}
                 placeholder={
                   isEn
-                    ? 'Search generic, brand (e.g. Lithuril, Cipralex), or class...'
-                    : 'Etken madde, ticari ad (örn. Lithuril, Cipralex) veya ilaç sınıfı ara...'
+                    ? 'Search medication, brand, or class...'
+                    : 'Etken madde, ticari ad veya sınıf ara...'
                 }
-                className="w-full min-h-[42px] pl-10 pr-9 rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] focus:bg-white focus:border-[#152438] text-sm text-[#0F1C2E] placeholder:text-[#52677F] outline-none transition-colors duration-150"
+                className="w-full min-h-[40px] pl-9 pr-8 rounded-xl bg-[#F2F3F5]/75 border border-transparent focus:bg-white focus:border-[#17283C] text-sm text-[#152438] placeholder:text-[#52677F] outline-none transition-colors duration-150"
               />
               {searchQuery && (
                 <button
@@ -923,7 +988,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                     setHighlightedSearchIdx(0);
                   }}
                   aria-label={isEn ? 'Clear search' : 'Aramayı temizle'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#52677F] hover:text-[#0F1C2E] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#52677F] hover:text-[#152438] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -931,7 +996,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
 
               {/* Keyboard-navigable search dropdown */}
               {isSearchDropdownOpen && (
-                <div className="absolute z-30 left-0 right-0 mt-1.5 bg-white border border-[#D5DEE7] rounded-xl shadow-lg max-h-72 overflow-y-auto divide-y divide-[#E9EEF3]">
+                <div className="absolute z-30 left-0 right-0 mt-2 bg-white border border-[#D5DEE7] rounded-xl shadow-lg max-h-72 overflow-y-auto divide-y divide-[#E9EEF3]">
                   {visibleSearchResults.length === 0 ? (
                     <div className="p-4 text-xs text-[#52677F] text-center">
                       {isEn
@@ -949,11 +1014,11 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                           type="button"
                           onClick={() => handleSelectMedication(med.id)}
                           className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                            isSel || isHighlighted ? 'bg-[#E9EEF3]' : 'hover:bg-[#F4F5F7]'
+                            isSel || isHighlighted ? 'bg-[#E9EEF3]' : 'hover:bg-[#F2F3F5]'
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-xs sm:text-sm font-semibold text-[#0F1C2E] truncate">
+                            <div className="text-xs sm:text-sm font-semibold text-[#152438] truncate">
                               {getMedName(med)}
                             </div>
                             <div className="text-[11px] text-[#52677F] truncate">
@@ -963,10 +1028,10 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                                 : ''}
                             </div>
                           </div>
-                          <span className="shrink-0 font-mono text-[10px] px-2 py-0.5 rounded bg-[#F4F5F7] border border-[#D5DEE7] text-[#52677F]">
+                          <span className="shrink-0 font-mono text-[10px] text-[#52677F]">
                             {status === 'primary_source_verified' || status === 'organ_info_available'
                               ? isEn
-                                ? `${activeTab.toUpperCase()} verified`
+                                ? `${activeTab.toUpperCase()} available`
                                 : `${activeTab.toUpperCase()} mevcut`
                               : isEn
                               ? 'Unverified'
@@ -980,31 +1045,54 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
               )}
             </div>
 
-            {/* Compact Filters Button + Popover + Compare Toggle */}
-            <div className="flex items-center gap-2 shrink-0 relative">
-              <div className="relative">
+            {/* Compact Compare & Filter Controls */}
+            <div className="flex items-center justify-end gap-2 shrink-0">
+              <button
+                type="button"
+                aria-pressed={compareMode}
+                onClick={() => {
+                  const nextMode = !compareMode;
+                  setCompareMode(nextMode);
+                  setCompareLimitWarning(false);
+                  emitSync({ compareMode: nextMode });
+                }}
+                className={`min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                  compareMode
+                    ? 'bg-[#17283C] text-white border-[#17283C]'
+                    : 'bg-[#F2F3F5] text-[#152438] border-[#D5DEE7] hover:bg-[#E9EEF3]'
+                }`}
+              >
+                <Columns3 className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Compare' : 'Karşılaştır'}</span>
+                <span className="font-mono text-[11px] tabular-nums opacity-85">
+                  ({compareIds.length}/3)
+                </span>
+              </button>
+
+              <div ref={filterBoxRef} className="relative">
                 <button
                   type="button"
                   aria-expanded={isFilterOpen}
+                  aria-label={isEn ? 'Filter medications' : 'İlaçları filtrele'}
                   onClick={() => setIsFilterOpen((p) => !p)}
-                  className={`min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors duration-150 cursor-pointer ${
+                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                     safetyFilter !== 'all'
-                      ? 'bg-[#152438] text-white border-[#152438]'
-                      : 'bg-[#E9EEF3] text-[#152438] border-[#D5DEE7] hover:bg-[#D5DEE7]/70'
+                      ? 'bg-[#17283C] text-white border-[#17283C]'
+                      : 'bg-[#F2F3F5] text-[#152438] border-[#D5DEE7] hover:bg-[#E9EEF3]'
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                   <span>{isEn ? 'Filters' : 'Filtreler'}</span>
                   {safetyFilter !== 'all' && (
-                    <span className="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] tabular-nums">
-                      {filteredMedications.length}
+                    <span className="font-mono text-[10px] tabular-nums">
+                      ({filteredMedications.length})
                     </span>
                   )}
                   <ChevronDown className="w-3.5 h-3.5 opacity-80" />
                 </button>
 
                 {isFilterOpen && (
-                  <div className="absolute right-0 mt-1.5 z-30 w-72 bg-white border border-[#D5DEE7] rounded-xl shadow-lg p-3 space-y-2">
+                  <div className="absolute right-0 mt-2 z-30 w-72 bg-white border border-[#D5DEE7] rounded-xl shadow-lg p-3 space-y-2">
                     <div className="flex items-center justify-between text-[10.5px] font-mono uppercase tracking-wider text-[#52677F] px-1">
                       <span>
                         {isEn
@@ -1025,8 +1113,8 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                             onClick={() => handleSelectFilter(opt.id)}
                             className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between ${
                               active
-                                ? 'bg-[#152438] text-white font-semibold'
-                                : 'text-[#0F1C2E] hover:bg-[#F4F5F7]'
+                                ? 'bg-[#17283C] text-white font-semibold'
+                                : 'text-[#152438] hover:bg-[#F2F3F5]'
                             }`}
                           >
                             <span>{opt.label}</span>
@@ -1038,34 +1126,12 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                   </div>
                 )}
               </div>
-
-              <button
-                type="button"
-                aria-pressed={compareMode}
-                onClick={() => {
-                  const nextMode = !compareMode;
-                  setCompareMode(nextMode);
-                  setCompareLimitWarning(false);
-                  emitSync({ compareMode: nextMode });
-                }}
-                className={`min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold transition-colors duration-150 cursor-pointer ${
-                  compareMode
-                    ? 'bg-[#152438] text-white border-[#152438]'
-                    : 'bg-[#E9EEF3] text-[#152438] border-[#D5DEE7] hover:bg-[#D5DEE7]/70'
-                }`}
-              >
-                <Columns3 className="w-4 h-4" />
-                <span>{isEn ? 'Compare' : 'Karşılaştır'}</span>
-                <span className="font-mono text-[11px] tabular-nums opacity-85">
-                  ({compareIds.length}/3)
-                </span>
-              </button>
             </div>
           </div>
 
-          {/* Active Organ-Scoped Filter Chip + Result Count */}
+          {/* Active Organ-Scoped Filter Strip */}
           {safetyFilter !== 'all' && (
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#D5DEE7] text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-[10.5px] uppercase text-[#52677F]">
                   {isEn ? `${activeTab.toUpperCase()} Filter:` : `${activeTab.toUpperCase()} Filtresi:`}
@@ -1073,7 +1139,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                 <button
                   type="button"
                   onClick={() => handleSelectFilter('all')}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-[#D5DEE7] text-[#0F1C2E] font-medium hover:border-[#152438] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F2F3F5] border border-[#D5DEE7] text-[#152438] font-medium hover:border-[#17283C] cursor-pointer"
                 >
                   <span>{activeFilterLabel}</span>
                   <X className="w-3 h-3 text-[#52677F]" />
@@ -1087,16 +1153,13 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                 onClick={() => handleSelectFilter('all')}
                 className="text-xs font-semibold text-[#152438] hover:underline cursor-pointer"
               >
-                {isEn ? 'Clear All' : 'Tümünü Temizle'}
+                {isEn ? 'Clear' : 'Temizle'}
               </button>
             </div>
           )}
 
-          {/* Compact Horizontally Scrollable Quick-Select Priority Agents (<=10) */}
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#52677F] shrink-0 pr-1">
-              {isEn ? 'Quick:' : 'Hızlı:'}
-            </span>
+          {/* Compact Quick-Select Priority Agents */}
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none px-0.5">
             {quickPriorityMeds.map((med) => {
               const active = med.id === selectedMedId;
               return (
@@ -1106,8 +1169,8 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                   onClick={() => handleSelectMedication(med.id)}
                   className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap border transition-colors duration-150 cursor-pointer shrink-0 ${
                     active
-                      ? 'bg-[#152438] text-white border-[#152438]'
-                      : 'bg-white text-[#52677F] border-[#D5DEE7] hover:bg-[#E9EEF3] hover:text-[#0F1C2E]'
+                      ? 'bg-[#17283C] text-white border-[#17283C]'
+                      : 'bg-white text-[#52677F] border-[#D5DEE7] hover:bg-[#E9EEF3] hover:text-[#152438]'
                   }`}
                 >
                   {getMedName(med)}
@@ -1115,342 +1178,311 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
               );
             })}
           </div>
-        </div>
-      </header>
+        </section>
 
-      {/* DISTINCT SIDE-BY-SIDE COMPARISON WORKSPACE (2–3 DRUGS, ORGAN-SCOPED) */}
-      {compareMode && (
-        <section className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D5DEE7] pb-3.5">
-            <div className="space-y-1">
-              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#52677F]">
-                {isEn
-                  ? `MEDICATION COMPARISON / ${activeTab.toUpperCase()}`
-                  : `İLAÇ KARŞILAŞTIRMA / ${activeTab.toUpperCase()}`}
-              </div>
-              <h2 className="font-serif font-semibold text-lg sm:text-xl text-[#0F1C2E]">
-                {isEn
-                  ? 'Side-by-Side Verified Organ Profile Comparison'
-                  : 'Yan Yana Doğrulanmış Organ Profili Karşılaştırması'}
-              </h2>
-            </div>
+        {/* 4. THREE EQUAL-WIDTH COMPACT ANATOMICAL ORGAN SELECTOR CARDS */}
+        <section
+          role="tablist"
+          aria-label={isEn ? 'Organ system selector' : 'Organ sistemi seçici'}
+          className="grid grid-cols-3 gap-2 sm:gap-3"
+        >
+          {organCards.map((card, idx) => {
+            const isSelected = activeTab === card.id;
+            const medOrganStatus = getMedicationOrganStatus(selectedMedication.id, card.id);
+            const hasMedOrganData =
+              medOrganStatus === 'primary_source_verified' ||
+              medOrganStatus === 'organ_info_available';
 
-            <div className="flex flex-wrap items-center gap-2">
-              {compareMedications.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handleClearCompare}
-                  className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#D5DEE7] hover:bg-[#F4F5F7] text-xs font-medium text-[#52677F] hover:text-[#0F1C2E] cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Clear All' : 'Tümünü Temizle'}</span>
-                </button>
-              )}
+            return (
               <button
+                key={card.id}
+                role="tab"
+                aria-selected={isSelected}
                 type="button"
-                onClick={() => {
-                  setCompareMode(false);
-                  emitSync({ compareMode: false });
+                onClick={() => handleSelectOrgan(card.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    handleSelectOrgan(organCards[(idx + 1) % organCards.length].id);
+                  } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    handleSelectOrgan(
+                      organCards[(idx - 1 + organCards.length) % organCards.length].id
+                    );
+                  }
                 }}
-                className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#E9EEF3] hover:bg-[#D5DEE7] text-xs font-semibold text-[#152438] cursor-pointer"
+                className={`group text-left rounded-2xl border p-2 sm:p-2.5 transition-all duration-150 cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#152438] ${
+                  isSelected
+                    ? 'bg-[#17283C] border-[#17283C] ring-2 ring-[#7893AD] text-white shadow-sm'
+                    : 'bg-[#263344] border-[#263344] text-white/90 hover:bg-[#1E2B3D]'
+                }`}
               >
-                <X className="w-3.5 h-3.5" />
-                <span>{isEn ? 'Close Compare' : 'Karşılaştırmayı Kapat'}</span>
-              </button>
-            </div>
-          </div>
+                {/* Compact Cohesive Dark Navy Anatomical Artwork Frame */}
+                <div className="relative w-full h-14 sm:h-20 md:h-24 rounded-xl overflow-hidden bg-[#101C2B] flex items-center justify-center p-1">
+                  <img
+                    src={card.image}
+                    alt={`${card.title} anatomy`}
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full object-contain select-none transition-transform duration-200 ${
+                      isSelected ? 'scale-[1.03]' : 'opacity-90 group-hover:opacity-100'
+                    }`}
+                    loading="eager"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(16,28,43,0.55)_100%)]"
+                  />
+                </div>
 
-          {/* Non-overwriting 3-drug limit warning */}
-          {compareLimitWarning && (
-            <div className="rounded-xl bg-[#fdf8ee] border border-[#e6d5ad] px-3.5 py-2.5 text-xs text-[#724e10] flex items-center justify-between gap-2">
-              <span>
-                {isEn
-                  ? 'Maximum 3 medications can be compared side-by-side. Remove one medication before adding another.'
-                  : 'Yan yana en fazla 3 ilaç karşılaştırılabilir. Yeni ilaç eklemek için mevcutlardan birini çıkarın.'}
-              </span>
-              <button
-                type="button"
-                onClick={() => setCompareLimitWarning(false)}
-                className="p-1 text-[#724e10] hover:text-[#0F1C2E] cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
+                {/* Organ Name + Subtle Active Indicator + Cross-Organ Medication Availability */}
+                <div className="px-0.5 space-y-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="font-sans font-bold text-xs sm:text-sm text-white truncate">
+                      {card.title}
+                    </span>
+                    <span
+                      className={`font-mono text-[9.5px] sm:text-[10px] shrink-0 ${
+                        hasMedOrganData ? 'text-[#C8D6E5]' : 'text-[#8FA2B7]'
+                      }`}
+                    >
+                      {hasMedOrganData
+                        ? isEn
+                          ? 'Available'
+                          : 'Mevcut'
+                        : isEn
+                        ? 'Unverified'
+                        : 'Yok'}
+                    </span>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className={`h-0.5 w-full rounded-full transition-colors ${
+                      isSelected ? 'bg-[#AABDD1]' : 'bg-white/10'
+                    }`}
+                  />
+                </div>
               </button>
-            </div>
-          )}
+            );
+          })}
+        </section>
 
-          {/* Selected medication chips + quick add control */}
-          <div className="flex flex-wrap items-center gap-2">
-            {compareMedications.map((med) => (
-              <div
-                key={med.id}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-semibold text-[#0F1C2E]"
-              >
-                <span>{getMedName(med)}</span>
+        {/* OPTIONAL COMPARISON WORKSPACE (WHEN COMPARE MODE IS TOGGLED ON) */}
+        {compareMode && (
+          <section className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-6 shadow-[0_1px_2px_rgba(21,36,56,0.04)] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6ECF2] pb-3.5">
+              <div className="space-y-0.5">
+                <div className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#52677F]">
+                  {isEn
+                    ? `Medication Comparison · ${activeOrganTitle}`
+                    : `İlaç Karşılaştırma · ${activeOrganTitle}`}
+                </div>
+                <h2 className="font-sans font-bold text-lg sm:text-xl text-[#152438]">
+                  {isEn
+                    ? 'Side-by-Side Verified Organ Comparison'
+                    : 'Yan Yana Doğrulanmış Organ Profili Karşılaştırması'}
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {compareMedications.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleClearCompare}
+                    className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#D5DEE7] hover:bg-[#F2F3F5] text-xs font-medium text-[#52677F] hover:text-[#152438] cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>{isEn ? 'Clear All' : 'Tümünü Temizle'}</span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => handleToggleCompareDrug(med.id)}
-                  aria-label={`${isEn ? 'Remove' : 'Çıkar'} ${getMedName(med)}`}
-                  className="text-[#52677F] hover:text-[#8c2d29] cursor-pointer"
+                  onClick={() => {
+                    setCompareMode(false);
+                    emitSync({ compareMode: false });
+                  }}
+                  className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#E9EEF3] hover:bg-[#D5DEE7] text-xs font-semibold text-[#152438] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Close' : 'Kapat'}</span>
+                </button>
+              </div>
+            </div>
+
+            {compareLimitWarning && (
+              <div className="rounded-xl bg-[#fdf8ee] border border-[#e6d5ad] px-3.5 py-2.5 text-xs text-[#724e10] flex items-center justify-between gap-2">
+                <span>
+                  {isEn
+                    ? 'Maximum 3 medications can be compared side-by-side. Remove one medication before adding another.'
+                    : 'Yan yana en fazla 3 ilaç karşılaştırılabilir. Yeni ilaç eklemek için mevcutlardan birini çıkarın.'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCompareLimitWarning(false)}
+                  className="p-1 text-[#724e10] hover:text-[#152438] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-            ))}
-
-            {!compareIds.includes(selectedMedication.id) && (
-              <button
-                type="button"
-                onClick={() => handleToggleCompareDrug(selectedMedication.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#152438] hover:bg-[#0F1C2E] text-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>
-                  {isEn
-                    ? `Add ${getMedName(selectedMedication)}`
-                    : `${getMedName(selectedMedication)} Ekle`}
-                </span>
-              </button>
             )}
 
-            <select
-              aria-label={isEn ? 'Add medication to compare' : 'Karşılaştırmaya ilaç ekle'}
-              value=""
-              onChange={(e) => {
-                if (e.target.value) handleToggleCompareDrug(e.target.value);
-              }}
-              className="min-h-[34px] px-2.5 py-1 rounded-xl border border-[#D5DEE7] bg-[#F4F5F7] text-xs text-[#0F1C2E] cursor-pointer"
-            >
-              <option value="">
-                {isEn ? '+ Add medication...' : '+ Listeden ilaç ekle...'}
-              </option>
-              {MEDICATIONS_DATA.filter((m) => !compareIds.includes(m.id)).map((m) => (
-                <option key={m.id} value={m.id}>
-                  {getMedName(m)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {compareMedications.length < 2 ? (
-            <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] p-4 text-xs text-[#52677F]">
-              {isEn
-                ? 'Select 2 or 3 medications to view side-by-side verified organ function profiles.'
-                : 'Yan yana doğrulanmış organ profili karşılaştırması için 2 veya 3 ilaç seçiniz.'}
-            </div>
-          ) : (
-            <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
-              <table className="w-full min-w-[680px] text-left border-collapse text-xs">
-                <thead className="sticky top-0 z-20">
-                  <tr className="bg-[#152438] text-white">
-                    <th className="sticky left-0 z-30 bg-[#152438] px-4 py-3 font-mono uppercase tracking-wider text-[10.5px] w-48 border-r border-[#2E425F]">
-                      {isEn
-                        ? `${activeTab.toUpperCase()} ATTRIBUTE`
-                        : `${activeTab.toUpperCase()} ÖZELLİĞİ`}
-                    </th>
-                    {compareMedications.map((med) => (
-                      <th
-                        key={med.id}
-                        className="px-4 py-3 font-serif font-semibold text-sm border-r last:border-r-0 border-[#2E425F]"
-                      >
-                        <div>{getMedName(med)}</div>
-                        <div className="font-mono font-normal text-[10.5px] text-[#AABDD1] mt-0.5">
-                          {getMedClass(med)}
-                        </div>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#D5DEE7]">
-                  <tr className="bg-[#F4F5F7]">
-                    <td className="sticky left-0 z-10 bg-[#F4F5F7] px-4 py-2.5 font-semibold text-[#0F1C2E] border-r border-[#D5DEE7]">
-                      {isEn ? 'Active organ flags' : 'Aktif organ işaretleri'}
-                    </td>
-                    {compareMedications.map((med) => (
-                      <td
-                        key={med.id}
-                        className="px-4 py-2.5 border-r last:border-r-0 border-[#D5DEE7]"
-                      >
-                        {renderSafetyFlags(med.id, activeTab)}
-                      </td>
-                    ))}
-                  </tr>
-
-                  {organAttributeRows.map((row) => (
-                    <tr key={row.key} className="bg-white hover:bg-[#F4F5F7]/60">
-                      <td className="sticky left-0 z-10 bg-white px-4 py-3 font-medium text-[#0F1C2E] align-top border-r border-[#D5DEE7]">
-                        {row.label}
-                      </td>
-                      {compareMedications.map((med) => {
-                        const prof = getOrganPrescribingProfile(med.id, activeTab);
-                        const cellVal = readFieldText(prof, row.key);
-                        return (
-                          <td
-                            key={med.id}
-                            className="px-4 py-3 align-top text-[#0F1C2E] leading-relaxed border-r last:border-r-0 border-[#D5DEE7]"
-                          >
-                            {cellVal ? (
-                              <span>{cellVal}</span>
-                            ) : (
-                              <span className="text-[#52677F] italic">
-                                {isEn ? NOT_VERIFIED_CELL_LABEL.en : NOT_VERIFIED_CELL_LABEL.tr}
-                              </span>
-                            )}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* MAIN CLINICAL WORKSPACE GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Main Column (8 cols): Identity Card + 4-Group Organ Workspace + Calculators */}
-        <div className="lg:col-span-8 space-y-5">
-          {/* Medication Identity Card */}
-          <section className="bg-white border border-[#D5DEE7] rounded-2xl p-5 sm:p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div className="flex items-start gap-3.5 min-w-0">
-                {/* 2-Letter Monogram */}
+            <div className="flex flex-wrap items-center gap-2">
+              {compareMedications.map((med) => (
                 <div
-                  aria-hidden="true"
-                  className="w-11 h-11 rounded-xl bg-[#152438] text-white font-mono text-sm font-semibold flex items-center justify-center shrink-0"
+                  key={med.id}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] text-xs font-semibold text-[#152438]"
                 >
-                  {selectedMedication.genericName.slice(0, 2).toUpperCase()}
+                  <span>{getMedName(med)}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleCompareDrug(med.id)}
+                    aria-label={`${isEn ? 'Remove' : 'Çıkar'} ${getMedName(med)}`}
+                    className="text-[#52677F] hover:text-[#8c2d29] cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
                 </div>
+              ))}
 
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#52677F]">
-                    <span>{getMedClass(selectedMedication)}</span>
-                    {selectedAtcCode && (
-                      <>
-                        <span>·</span>
-                        <span>ATC: {selectedAtcCode}</span>
-                      </>
-                    )}
-                    {selectedMedication.brandNamesTR.length > 0 && (
-                      <>
-                        <span>·</span>
-                        <span className="truncate max-w-xs">
-                          {selectedMedication.brandNamesTR.slice(0, 4).join(', ')}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <h2 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#0F1C2E] leading-tight">
-                    {getMedName(selectedMedication)}
-                  </h2>
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    {renderVerificationBadge(activeOrganStatus)}
-                    {renderSafetyFlags(selectedMedication.id, activeTab)}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleToggleBookmark}
-                  aria-pressed={bookmarked}
-                  aria-label={isEn ? 'Bookmark medication' : 'İlacı sabitle'}
-                  className={`min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors duration-150 cursor-pointer ${
-                    bookmarked
-                      ? 'bg-[#152438] text-white border-[#152438]'
-                      : 'bg-[#F4F5F7] hover:bg-[#E9EEF3] text-[#152438] border-[#D5DEE7]'
-                  }`}
-                >
-                  {bookmarked ? (
-                    <BookmarkCheck className="w-3.5 h-3.5" />
-                  ) : (
-                    <Bookmark className="w-3.5 h-3.5" />
-                  )}
-                  <span className="hidden sm:inline">
-                    {bookmarked ? (isEn ? 'Saved' : 'Kayıtlı') : isEn ? 'Save' : 'Sabitle'}
-                  </span>
-                </button>
-
+              {!compareIds.includes(selectedMedication.id) && (
                 <button
                   type="button"
                   onClick={() => handleToggleCompareDrug(selectedMedication.id)}
-                  className={`min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors duration-150 cursor-pointer ${
-                    compareIds.includes(selectedMedication.id)
-                      ? 'bg-[#152438] text-white border-[#152438]'
-                      : 'bg-[#F4F5F7] hover:bg-[#E9EEF3] text-[#152438] border-[#D5DEE7]'
-                  }`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#17283C] hover:bg-[#263344] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <Columns3 className="w-3.5 h-3.5" />
+                  <Plus className="w-3.5 h-3.5" />
                   <span>
-                    {compareIds.includes(selectedMedication.id)
-                      ? isEn
-                        ? 'In Compare'
-                        : 'Karşılaştırmada'
-                      : isEn
-                      ? '+ Compare'
-                      : '+ Karşılaştır'}
+                    {isEn
+                      ? `Add ${getMedName(selectedMedication)}`
+                      : `${getMedName(selectedMedication)} Ekle`}
                   </span>
                 </button>
+              )}
 
-                <a
-                  href={fullMonographHref}
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    e.preventDefault();
-                    onNavigatePortal('professional', 'treatments', selectedMedication.id);
-                  }}
-                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#E9EEF3] hover:bg-[#D5DEE7] text-[#0F1C2E] text-xs font-semibold transition-colors duration-150"
-                >
-                  <Pill className="w-3.5 h-3.5 text-[#152438]" />
-                  <span>{isEn ? 'Full Monograph' : 'Tam Monograf'}</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
+              <select
+                aria-label={isEn ? 'Add medication to compare' : 'Karşılaştırmaya ilaç ekle'}
+                value=""
+                onChange={(e) => {
+                  if (e.target.value) handleToggleCompareDrug(e.target.value);
+                }}
+                className="min-h-[34px] px-2.5 py-1 rounded-xl border border-[#D5DEE7] bg-[#F2F3F5] text-xs text-[#152438] cursor-pointer"
+              >
+                <option value="">
+                  {isEn ? '+ Add medication...' : '+ Listeden ilaç ekle...'}
+                </option>
+                {MEDICATIONS_DATA.filter((m) => !compareIds.includes(m.id)).map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {getMedName(m)}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            {compareLimitWarning && !compareMode && (
-              <div className="rounded-xl bg-[#fdf8ee] border border-[#e6d5ad] px-3.5 py-2 text-xs text-[#724e10] flex items-center justify-between gap-2">
-                <span>
-                  {isEn
-                    ? 'Compare already has 3 medications. Open Compare to remove one before adding another.'
-                    : 'Karşılaştırma listesinde zaten 3 ilaç var. Yeni eklemek için Karşılaştır ekranından birini çıkarın.'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCompareMode(true);
-                    setCompareLimitWarning(false);
-                    emitSync({ compareMode: true });
-                  }}
-                  className="font-semibold underline cursor-pointer shrink-0"
-                >
-                  {isEn ? 'Open Compare' : 'Aç'}
-                </button>
-              </div>
-            )}
-
-            {/* Active Organ Module Details: 4-Group Responsive 2-Column Workspace or Verified Unavailable Notice */}
-            {!activeOrganProfile.hasVerifiedData ? (
-              <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] p-5 space-y-2.5">
-                <div className="flex items-start gap-2.5">
-                  <Info className="w-4 h-4 text-[#52677F] shrink-0 mt-0.5" />
-                  <div className="space-y-1.5">
-                    <p className="text-sm font-medium text-[#0F1C2E]">
-                      {isEn ? UNVERIFIED_ORGAN_NOTICE.en : UNVERIFIED_ORGAN_NOTICE.tr}
-                    </p>
-                    <p className="text-xs text-[#52677F] leading-relaxed">
-                      {isEn
-                        ? 'Absence of verified organ-specific data must NEVER be interpreted as normal dosing or absence of risk. Consult official TİTCK SmPC, EMA, or FDA prescribing information and the full monograph.'
-                        : 'Doğrulanmış organ fonksiyonu verisinin bulunmaması kesinlikle normal doz veya risksizlik anlamına gelmez. Güncel TİTCK KÜB, EMA SmPC, FDA ürün bilgisi ve tam ilaç monografını kontrol ediniz.'}
-                    </p>
-                  </div>
-                </div>
+            {compareMedications.length < 2 ? (
+              <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] p-4 text-xs text-[#52677F]">
+                {isEn
+                  ? 'Select 2 or 3 medications to view side-by-side verified organ function profiles.'
+                  : 'Yan yana doğrulanmış organ profili karşılaştırması için 2 veya 3 ilaç seçiniz.'}
               </div>
             ) : (
+              <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
+                <table className="w-full min-w-[660px] text-left border-collapse text-xs">
+                  <thead className="sticky top-0 z-20">
+                    <tr className="bg-[#17283C] text-white">
+                      <th className="sticky left-0 z-30 bg-[#17283C] px-4 py-3 font-mono uppercase tracking-wider text-[10.5px] w-48 border-r border-[#2E425F]">
+                        {isEn
+                          ? `${activeTab.toUpperCase()} ATTRIBUTE`
+                          : `${activeTab.toUpperCase()} ÖZELLİĞİ`}
+                      </th>
+                      {compareMedications.map((med) => (
+                        <th
+                          key={med.id}
+                          className="px-4 py-3 font-sans font-bold text-sm border-r last:border-r-0 border-[#2E425F]"
+                        >
+                          <div>{getMedName(med)}</div>
+                          <div className="font-mono font-normal text-[10.5px] text-[#AABDD1] mt-0.5">
+                            {getMedClass(med)}
+                          </div>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#D5DEE7]">
+                    <tr className="bg-[#F2F3F5]">
+                      <td className="sticky left-0 z-10 bg-[#F2F3F5] px-4 py-2.5 font-semibold text-[#152438] border-r border-[#D5DEE7]">
+                        {isEn ? 'Active organ flags' : 'Aktif organ işaretleri'}
+                      </td>
+                      {compareMedications.map((med) => (
+                        <td
+                          key={med.id}
+                          className="px-4 py-2.5 border-r last:border-r-0 border-[#D5DEE7]"
+                        >
+                          {renderSafetyFlags(med.id, activeTab)}
+                        </td>
+                      ))}
+                    </tr>
+
+                    {organAttributeRows.map((row) => (
+                      <tr key={row.key} className="bg-white hover:bg-[#F2F3F5]/60">
+                        <td className="sticky left-0 z-10 bg-white px-4 py-3 font-medium text-[#152438] align-top border-r border-[#D5DEE7]">
+                          {row.label}
+                        </td>
+                        {compareMedications.map((med) => {
+                          const prof = getOrganPrescribingProfile(med.id, activeTab);
+                          const cellVal = readFieldText(prof, row.key);
+                          return (
+                            <td
+                              key={med.id}
+                              className="px-4 py-3 align-top text-[#152438] leading-relaxed border-r last:border-r-0 border-[#D5DEE7]"
+                            >
+                              {cellVal ? (
+                                <span>{cellVal}</span>
+                              ) : (
+                                <span className="text-[#52677F] italic">
+                                  {isEn ? NOT_VERIFIED_CELL_LABEL.en : NOT_VERIFIED_CELL_LABEL.tr}
+                                </span>
+                              )}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* 5. SELECTED ORGAN'S CLINICAL INFORMATION */}
+        <section className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-6 shadow-[0_1px_2px_rgba(21,36,56,0.04)] space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6ECF2] pb-3">
+            <h2 className="font-sans font-bold text-lg sm:text-xl text-[#152438]">
+              {activeOrganTitle} · {getMedName(selectedMedication)}
+            </h2>
+            {renderVerificationStatusText(activeOrganStatus)}
+          </div>
+
+          {!activeOrganProfile.hasVerifiedData ? (
+            <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] p-4 sm:p-5 space-y-2">
+              <div className="flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-[#52677F] shrink-0 mt-0.5" />
+                <div className="space-y-1.5">
+                  <p className="text-sm font-semibold text-[#152438]">
+                    {isEn ? UNVERIFIED_ORGAN_NOTICE.en : UNVERIFIED_ORGAN_NOTICE.tr}
+                  </p>
+                  <p className="text-xs text-[#52677F] leading-relaxed">
+                    {isEn
+                      ? 'Absence of verified organ-specific data must NEVER be interpreted as normal dosing or absence of risk. Consult official TİTCK SmPC, EMA, or FDA prescribing information and the full monograph.'
+                      : 'Doğrulanmış organ fonksiyonu verisinin bulunmaması kesinlikle normal doz veya risksizlik anlamına gelmez. Güncel TİTCK KÜB, EMA SmPC, FDA ürün bilgisi ve tam ilaç monografını kontrol ediniz.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3.5">
+              {/* Compact Two-Column Clinical Card Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {structuredOrganGroups.map((grp) => {
+                {primaryOrganGroups.map((grp) => {
                   const populatedFields = grp.fields
                     .map((f) => ({ ...f, value: readFieldText(activeOrganProfile, f.key) }))
                     .filter((f): f is { key: string; label: string; value: string } =>
@@ -1458,18 +1490,13 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                     );
                   if (populatedFields.length === 0) return null;
                   return (
-                    <section
-                      key={grp.num}
-                      className="rounded-xl bg-[#F4F5F7]/70 border border-[#D5DEE7] p-4 space-y-3"
+                    <div
+                      key={grp.id}
+                      className="rounded-xl bg-[#F8F9FA] border border-[#D5DEE7] p-4 space-y-3"
                     >
-                      <div className="flex items-center gap-2 border-b border-[#D5DEE7] pb-2">
-                        <span className="font-mono text-[11px] font-semibold text-[#52677F]">
-                          {grp.num}
-                        </span>
-                        <h3 className="font-serif font-semibold text-sm text-[#0F1C2E]">
-                          {grp.title}
-                        </h3>
-                      </div>
+                      <h3 className="font-sans font-bold text-sm text-[#152438] border-b border-[#E6ECF2] pb-2">
+                        {grp.title}
+                      </h3>
 
                       <dl className="space-y-2.5">
                         {populatedFields.map((field) => (
@@ -1477,465 +1504,509 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                             <dt className="text-[11px] font-semibold text-[#52677F]">
                               {field.label}
                             </dt>
-                            <dd className="text-xs sm:text-[13px] text-[#0F1C2E] leading-relaxed">
+                            <dd className="text-xs sm:text-[13px] text-[#152438] leading-relaxed">
                               {field.value}
                             </dd>
                           </div>
                         ))}
                       </dl>
-                    </section>
+                    </div>
                   );
                 })}
               </div>
-            )}
 
-            {/* Compact Source Attribution Metadata */}
-            {activeSourceMetadata.length > 0 && (
-              <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] px-4 py-3 space-y-1.5">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#52677F]">
-                  {isEn ? 'Source Attribution' : 'Kaynak Atfı'}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {activeSourceMetadata.map((src) => (
-                    <span
-                      key={src.title}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#D5DEE7] text-[11px] font-mono text-[#0F1C2E]"
-                    >
-                      {src.jurisdiction && (
-                        <span className="text-[#52677F] font-semibold">{src.jurisdiction}</span>
-                      )}
-                      <span>{src.title}</span>
+              {/* Accessible Expandable Secondary Clinical Details */}
+              {populatedSecondaryFields.length > 0 && (
+                <div className="rounded-xl border border-[#D5DEE7] bg-[#F8F9FA] overflow-hidden">
+                  <button
+                    type="button"
+                    aria-expanded={showSecondaryDetails}
+                    onClick={() => setShowSecondaryDetails((prev) => !prev)}
+                    className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left text-xs font-semibold text-[#152438] hover:bg-[#E9EEF3]/60 transition-colors cursor-pointer"
+                  >
+                    <span>
+                      {isEn
+                        ? `Secondary ${activeOrganTitle} Details (${populatedSecondaryFields.map((f) => f.label).join(' · ')})`
+                        : `Ek ${activeOrganTitle} Ayrıntıları (${populatedSecondaryFields.map((f) => f.label).join(' · ')})`}
                     </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Organ-Specific Scientific Guardrails */}
-            {activeTab === 'renal' && (
-              <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] px-4 py-3 text-xs text-[#52677F] flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#724e10] shrink-0 mt-0.5" />
-                <span>
-                  {isEn
-                    ? 'Unit distinction: Cockcroft-Gault CrCl (mL/min) and indexed eGFR (mL/min/1.73 m²) are NOT automatically interchangeable. Follow the specific metric cited by each drug’s prescribing label.'
-                    : 'Birim ayrımı: Cockcroft-Gault CrCl (mL/dk) ile vücut yüzey alanına göre normalize eGFR (mL/dk/1.73 m²) otomatik olarak birbirinin yerine kullanılmaz; ilaç KÜB/FDA etiketindeki ölçüte göre değerlendirilir.'}
-                </span>
-              </div>
-            )}
-
-            {activeTab === 'hepatic' && (
-              <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] px-4 py-3 text-xs text-[#52677F] flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#724e10] shrink-0 mt-0.5" />
-                <span>
-                  {isEn
-                    ? 'Pharmacokinetic guardrail: Hepatic CYP450 substrate pathways alone never justify inferring unverified Child-Pugh dosing rules.'
-                    : 'Farmakokinetik uyarı: Yalnızca CYP450 metabolizma yolağına bakılarak doğrulanmamış Child-Pugh veya karaciğer doz kuralı çıkarımı yapılmaz.'}
-                </span>
-              </div>
-            )}
-
-            {activeTab === 'cardiac' && (
-              <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] px-4 py-3 text-xs text-[#52677F] flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#724e10] shrink-0 mt-0.5" />
-                <span>
-                  {isEn
-                    ? 'Cardiac guardrail: QTc risk and CredibleMeds classes are displayed strictly where documented in verified repository tables; no synthetic risk score is generated.'
-                    : 'Kardiyak uyarı: QTc riski ve CredibleMeds sınıflandırmaları yalnızca doğrulanmış platform tablolarında yer aldığında gösterilir; yapay risk skoru üretilmez.'}
-                </span>
-              </div>
-            )}
-          </section>
-
-          {/* Expandable Point-of-Care Calculators (Renal -> CrCl; Cardiac -> QTc) */}
-          {activeTab === 'renal' && (
-            <section className="bg-white border border-[#D5DEE7] rounded-2xl p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <Calculator className="w-4 h-4 text-[#152438]" />
-                  <div>
-                    <h3 className="text-sm font-semibold text-[#0F1C2E]">
-                      {isEn
-                        ? 'Cockcroft-Gault Creatinine Clearance (CrCl)'
-                        : 'Cockcroft-Gault Kreatinin Klerensi (CrCl)'}
-                    </h3>
-                    <p className="text-[11px] text-[#52677F]">
-                      {isEn
-                        ? 'Adult formula (mL/min) — never auto-substituted for lab eGFR'
-                        : 'Erişkin formülü (mL/dk) — laboratuvar eGFR değeriyle otomatik değiştirilmez'}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowCrclTool((p) => !p)}
-                    className="min-h-[34px] px-3 py-1 rounded-lg bg-[#E9EEF3] hover:bg-[#D5DEE7] text-xs font-semibold text-[#152438] cursor-pointer"
-                  >
-                    {showCrclTool
-                      ? isEn
-                        ? 'Hide Calculator'
-                        : 'Hesaplayıcıyı Gizle'
-                      : isEn
-                      ? 'Open Calculator'
-                      : 'Hesaplayıcıyı Aç'}
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#52677F] shrink-0 transition-transform duration-150 ${
+                        showSecondaryDetails ? 'rotate-180' : ''
+                      }`}
+                    />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenClinicalTool('crcl')}
-                    className="min-h-[34px] px-3 py-1 rounded-lg border border-[#D5DEE7] hover:bg-[#F4F5F7] text-xs font-medium text-[#52677F] hover:text-[#0F1C2E] cursor-pointer"
-                  >
-                    {isEn ? 'Full Suite →' : 'Tam Araç →'}
-                  </button>
-                </div>
-              </div>
 
-              {showCrclTool && (
-                <div className="space-y-3 pt-3 border-t border-[#D5DEE7]">
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end">
-                    <label className="space-y-1 text-xs">
-                      <span className="text-[#52677F] font-medium block">
-                        {isEn ? 'Age (18–120)' : 'Yaş (18–120)'}
-                      </span>
-                      <input
-                        type="number"
-                        placeholder="e.g. 64"
-                        value={cgAge}
-                        onChange={(e) => setCgAge(e.target.value)}
-                        className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F4F5F7] text-sm text-[#0F1C2E]"
-                      />
-                    </label>
-                    <label className="space-y-1 text-xs">
-                      <span className="text-[#52677F] font-medium block">
-                        {isEn ? 'Weight (kg)' : 'Kilo (kg)'}
-                      </span>
-                      <input
-                        type="number"
-                        placeholder="e.g. 70"
-                        value={cgWeight}
-                        onChange={(e) => setCgWeight(e.target.value)}
-                        className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F4F5F7] text-sm text-[#0F1C2E]"
-                      />
-                    </label>
-                    <label className="space-y-1 text-xs">
-                      <span className="text-[#52677F] font-medium block">
-                        {isEn ? 'SCr (mg/dL)' : 'Kreatinin (mg/dL)'}
-                      </span>
-                      <input
-                        type="number"
-                        step="0.1"
-                        placeholder="e.g. 1.2"
-                        value={cgScr}
-                        onChange={(e) => setCgScr(e.target.value)}
-                        className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F4F5F7] text-sm text-[#0F1C2E]"
-                      />
-                    </label>
-                    <label className="space-y-1 text-xs">
-                      <span className="text-[#52677F] font-medium block">
-                        {isEn ? 'Sex' : 'Cinsiyet'}
-                      </span>
-                      <select
-                        value={cgSex}
-                        onChange={(e) => setCgSex(e.target.value as 'male' | 'female')}
-                        className="w-full min-h-[38px] px-2 rounded-lg border border-[#D5DEE7] bg-[#F4F5F7] text-sm text-[#0F1C2E]"
-                      >
-                        <option value="male">{isEn ? 'Male' : 'Erkek'}</option>
-                        <option value="female">{isEn ? 'Female (×0.85)' : 'Kadın (×0.85)'}</option>
-                      </select>
-                    </label>
-                    <div className="col-span-2 sm:col-span-1 rounded-xl bg-[#152438] text-white px-3 py-2 text-center">
-                      <div className="text-[10px] font-mono uppercase text-[#AABDD1]">CrCl</div>
-                      <div className="text-base font-mono font-semibold tabular-nums">
-                        {crclResult?.valid && crclResult.crclMlMin !== null
-                          ? `${crclResult.crclMlMin} ${crclResult.unitLabel}`
-                          : '—'}
-                      </div>
-                    </div>
-                  </div>
-
-                  {crclResult && !crclResult.valid && crclResult.errorMessage && (
-                    <div className="rounded-xl bg-[#fdf3f2] border border-[#e6c8c5] px-3.5 py-2.5 text-xs text-[#8c2d29]">
-                      {crclResult.errorMessage}
-                    </div>
-                  )}
-
-                  {crclResult && crclResult.valid && crclResult.crclMlMin !== null && (
-                    <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] px-3.5 py-2.5 text-xs text-[#0F1C2E] space-y-1">
-                      <div className="font-semibold">{crclResult.interpretation}</div>
-                      <div className="text-[11px] text-[#52677F]">{crclResult.limitationsNote}</div>
-                    </div>
+                  {showSecondaryDetails && (
+                    <dl className="px-4 pb-4 pt-2 border-t border-[#E6ECF2] grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                      {populatedSecondaryFields.map((field) => (
+                        <div key={field.key} className="space-y-0.5">
+                          <dt className="text-[11px] font-semibold text-[#52677F]">
+                            {field.label}
+                          </dt>
+                          <dd className="text-xs sm:text-[13px] text-[#152438] leading-relaxed">
+                            {field.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   )}
                 </div>
               )}
-            </section>
+            </div>
+          )}
+
+          {/* Organ-Specific Scientific Guardrails (Always Visible) */}
+          {activeTab === 'renal' && (
+            <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] px-4 py-3 text-xs text-[#52677F] flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#724e10] shrink-0 mt-0.5" />
+              <span>
+                {isEn
+                  ? 'Unit distinction: Cockcroft-Gault CrCl (mL/min) and indexed eGFR (mL/min/1.73 m²) are NOT automatically interchangeable. Follow the specific metric cited by each drug’s prescribing label.'
+                  : 'Birim ayrımı: Cockcroft-Gault CrCl (mL/dk) ile vücut yüzey alanına göre normalize eGFR (mL/dk/1.73 m²) otomatik olarak birbirinin yerine kullanılmaz; ilaç KÜB/FDA etiketindeki ölçüte göre değerlendirilir.'}
+              </span>
+            </div>
+          )}
+
+          {activeTab === 'hepatic' && (
+            <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] px-4 py-3 text-xs text-[#52677F] flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#724e10] shrink-0 mt-0.5" />
+              <span>
+                {isEn
+                  ? 'Pharmacokinetic guardrail: Hepatic CYP450 substrate pathways alone never justify inferring unverified Child-Pugh dosing rules.'
+                  : 'Farmakokinetik uyarı: Yalnızca CYP450 metabolizma yolağına bakılarak doğrulanmamış Child-Pugh veya karaciğer doz kuralı çıkarımı yapılmaz.'}
+              </span>
+            </div>
           )}
 
           {activeTab === 'cardiac' && (
-            <section className="bg-white border border-[#D5DEE7] rounded-2xl p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <Activity className="w-4 h-4 text-[#152438]" />
-                  <div>
-                    <h3 className="text-sm font-semibold text-[#0F1C2E]">
-                      {isEn ? 'QTc Interval Calculator' : 'QTc Aralık Hesaplayıcısı'}
-                    </h3>
-                    <p className="text-[11px] text-[#52677F]">
-                      {isEn
-                        ? 'Fridericia (preferred in tachycardia/bradycardia), Bazett, Framingham & Hodges'
-                        : 'Fridericia (taşikardi/bradikardide tercih edilir), Bazett, Framingham ve Hodges'}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowQtcTool((p) => !p)}
-                    className="min-h-[34px] px-3 py-1 rounded-lg bg-[#E9EEF3] hover:bg-[#D5DEE7] text-xs font-semibold text-[#152438] cursor-pointer"
-                  >
-                    {showQtcTool
-                      ? isEn
-                        ? 'Hide Calculator'
-                        : 'Hesaplayıcıyı Gizle'
-                      : isEn
-                      ? 'Open Calculator'
-                      : 'Hesaplayıcıyı Aç'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenClinicalTool('qtc')}
-                    className="min-h-[34px] px-3 py-1 rounded-lg border border-[#D5DEE7] hover:bg-[#F4F5F7] text-xs font-medium text-[#52677F] hover:text-[#0F1C2E] cursor-pointer"
-                  >
-                    {isEn ? 'Full Suite →' : 'Tam Araç →'}
-                  </button>
+            <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] px-4 py-3 text-xs text-[#52677F] flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#724e10] shrink-0 mt-0.5" />
+              <span>
+                {isEn
+                  ? 'Cardiac guardrail: QTc risk and CredibleMeds classes are displayed strictly where documented in verified repository tables; no synthetic risk score is generated.'
+                  : 'Kardiyak uyarı: QTc riski ve CredibleMeds sınıflandırmaları yalnızca doğrulanmış platform tablolarında yer aldığında gösterilir; yapay risk skoru üretilmez.'}
+              </span>
+            </div>
+          )}
+        </section>
+
+        {/* 6. RELEVANT EXPANDABLE CALCULATOR (RENAL -> CrCl, CARDIAC -> QTc) */}
+        {activeTab === 'renal' && (
+          <section className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(21,36,56,0.04)] space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Calculator className="w-4 h-4 text-[#152438]" />
+                <div>
+                  <h3 className="font-sans font-bold text-sm text-[#152438]">
+                    {isEn
+                      ? 'Cockcroft-Gault Creatinine Clearance (CrCl)'
+                      : 'Cockcroft-Gault Kreatinin Klerensi (CrCl)'}
+                  </h3>
+                  <p className="text-[11px] text-[#52677F]">
+                    {isEn
+                      ? 'Adult formula (mL/min) — never auto-substituted for lab eGFR'
+                      : 'Erişkin formülü (mL/dk) — laboratuvar eGFR değeriyle otomatik değiştirilmez'}
+                  </p>
                 </div>
               </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-expanded={showCrclTool}
+                  onClick={() => setShowCrclTool((p) => !p)}
+                  className="min-h-[34px] px-3 py-1 rounded-lg bg-[#E9EEF3] hover:bg-[#D5DEE7] text-xs font-semibold text-[#152438] cursor-pointer"
+                >
+                  {showCrclTool
+                    ? isEn
+                      ? 'Hide Calculator'
+                      : 'Hesaplayıcıyı Gizle'
+                    : isEn
+                    ? 'Open Calculator'
+                    : 'Hesaplayıcıyı Aç'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenClinicalTool('crcl')}
+                  className="min-h-[34px] px-3 py-1 rounded-lg border border-[#D5DEE7] hover:bg-[#F2F3F5] text-xs font-medium text-[#52677F] hover:text-[#152438] cursor-pointer"
+                >
+                  {isEn ? 'Full Suite →' : 'Tam Araç →'}
+                </button>
+              </div>
+            </div>
 
-              {showQtcTool && (
-                <div className="space-y-3 pt-3 border-t border-[#D5DEE7]">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <label className="space-y-1 text-xs">
-                      <span className="text-[#52677F] font-medium block">
-                        {isEn ? 'QT (ms)' : 'QT Süresi (ms)'}
-                      </span>
-                      <input
-                        type="number"
-                        placeholder="e.g. 420"
-                        value={qtMsRaw}
-                        onChange={(e) => setQtMsRaw(e.target.value)}
-                        className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F4F5F7] text-sm text-[#0F1C2E]"
-                      />
-                    </label>
-                    <label className="space-y-1 text-xs">
-                      <span className="text-[#52677F] font-medium block">
-                        {isEn ? 'Heart Rate (bpm)' : 'Kalp Hızı (atım/dk)'}
-                      </span>
-                      <input
-                        type="number"
-                        placeholder="e.g. 76"
-                        value={hrBpmRaw}
-                        onChange={(e) => setHrBpmRaw(e.target.value)}
-                        className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F4F5F7] text-sm text-[#0F1C2E]"
-                      />
-                    </label>
-                    <label className="space-y-1 text-xs">
-                      <span className="text-[#52677F] font-medium block">
-                        {isEn ? 'Sex Reference' : 'Cinsiyet Eşiği'}
-                      </span>
-                      <select
-                        value={qtcSex}
-                        onChange={(e) => setQtcSex(e.target.value as 'male' | 'female')}
-                        className="w-full min-h-[38px] px-2 rounded-lg border border-[#D5DEE7] bg-[#F4F5F7] text-sm text-[#0F1C2E]"
-                      >
-                        <option value="male">{isEn ? 'Male (<430–450 ms)' : 'Erkek (<430–450 ms)'}</option>
-                        <option value="female">{isEn ? 'Female (<450–470 ms)' : 'Kadın (<450–470 ms)'}</option>
-                      </select>
-                    </label>
+            {showCrclTool && (
+              <div className="space-y-3 pt-3 border-t border-[#E6ECF2]">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end">
+                  <label className="space-y-1 text-xs">
+                    <span className="text-[#52677F] font-medium block">
+                      {isEn ? 'Age (18–120)' : 'Yaş (18–120)'}
+                    </span>
+                    <input
+                      type="number"
+                      placeholder="e.g. 64"
+                      value={cgAge}
+                      onChange={(e) => setCgAge(e.target.value)}
+                      className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F2F3F5] text-sm text-[#152438]"
+                    />
+                  </label>
+                  <label className="space-y-1 text-xs">
+                    <span className="text-[#52677F] font-medium block">
+                      {isEn ? 'Weight (kg)' : 'Kilo (kg)'}
+                    </span>
+                    <input
+                      type="number"
+                      placeholder="e.g. 70"
+                      value={cgWeight}
+                      onChange={(e) => setCgWeight(e.target.value)}
+                      className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F2F3F5] text-sm text-[#152438]"
+                    />
+                  </label>
+                  <label className="space-y-1 text-xs">
+                    <span className="text-[#52677F] font-medium block">
+                      {isEn ? 'SCr (mg/dL)' : 'Kreatinin (mg/dL)'}
+                    </span>
+                    <input
+                      type="number"
+                      step="0.1"
+                      placeholder="e.g. 1.2"
+                      value={cgScr}
+                      onChange={(e) => setCgScr(e.target.value)}
+                      className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F2F3F5] text-sm text-[#152438]"
+                    />
+                  </label>
+                  <label className="space-y-1 text-xs">
+                    <span className="text-[#52677F] font-medium block">
+                      {isEn ? 'Sex' : 'Cinsiyet'}
+                    </span>
+                    <select
+                      value={cgSex}
+                      onChange={(e) => setCgSex(e.target.value as 'male' | 'female')}
+                      className="w-full min-h-[38px] px-2 rounded-lg border border-[#D5DEE7] bg-[#F2F3F5] text-sm text-[#152438]"
+                    >
+                      <option value="male">{isEn ? 'Male' : 'Erkek'}</option>
+                      <option value="female">{isEn ? 'Female (×0.85)' : 'Kadın (×0.85)'}</option>
+                    </select>
+                  </label>
+                  <div className="col-span-2 sm:col-span-1 rounded-xl bg-[#17283C] text-white px-3 py-2 text-center">
+                    <div className="text-[10px] font-mono uppercase text-[#AABDD1]">CrCl</div>
+                    <div className="text-base font-mono font-semibold tabular-nums">
+                      {crclResult?.valid && crclResult.crclMlMin !== null
+                        ? `${crclResult.crclMlMin} ${crclResult.unitLabel}`
+                        : '—'}
+                    </div>
                   </div>
+                </div>
 
-                  {qtcResult?.valid && (
-                    <div className="space-y-2.5">
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-                        <div className="rounded-xl bg-[#152438] text-white p-2.5">
-                          <div className="text-[10px] font-mono uppercase text-[#AABDD1]">Fridericia</div>
-                          <div className="text-base font-mono font-semibold tabular-nums">
-                            {qtcResult.fridericia} ms
-                          </div>
-                        </div>
-                        <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] p-2.5">
-                          <div className="text-[10px] font-mono uppercase text-[#52677F]">Bazett</div>
-                          <div className="text-base font-mono font-semibold text-[#0F1C2E] tabular-nums">
-                            {qtcResult.bazett} ms
-                          </div>
-                        </div>
-                        <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] p-2.5">
-                          <div className="text-[10px] font-mono uppercase text-[#52677F]">Framingham</div>
-                          <div className="text-base font-mono font-semibold text-[#0F1C2E] tabular-nums">
-                            {qtcResult.framingham} ms
-                          </div>
-                        </div>
-                        <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] p-2.5">
-                          <div className="text-[10px] font-mono uppercase text-[#52677F]">Hodges</div>
-                          <div className="text-base font-mono font-semibold text-[#0F1C2E] tabular-nums">
-                            {qtcResult.hodges} ms
-                          </div>
+                {crclResult && !crclResult.valid && crclResult.errorMessage && (
+                  <div className="rounded-xl bg-[#fdf3f2] border border-[#e6c8c5] px-3.5 py-2.5 text-xs text-[#8c2d29]">
+                    {crclResult.errorMessage}
+                  </div>
+                )}
+
+                {crclResult && crclResult.valid && crclResult.crclMlMin !== null && (
+                  <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] px-3.5 py-2.5 text-xs text-[#152438] space-y-1">
+                    <div className="font-semibold">{crclResult.interpretation}</div>
+                    <div className="text-[11px] text-[#52677F]">{crclResult.limitationsNote}</div>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        )}
+
+        {activeTab === 'cardiac' && (
+          <section className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(21,36,56,0.04)] space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Activity className="w-4 h-4 text-[#152438]" />
+                <div>
+                  <h3 className="font-sans font-bold text-sm text-[#152438]">
+                    {isEn ? 'QTc Interval Calculator' : 'QTc Aralık Hesaplayıcısı'}
+                  </h3>
+                  <p className="text-[11px] text-[#52677F]">
+                    {isEn
+                      ? 'Fridericia (preferred in tachycardia/bradycardia), Bazett, Framingham & Hodges'
+                      : 'Fridericia (taşikardi/bradikardide tercih edilir), Bazett, Framingham ve Hodges'}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-expanded={showQtcTool}
+                  onClick={() => setShowQtcTool((p) => !p)}
+                  className="min-h-[34px] px-3 py-1 rounded-lg bg-[#E9EEF3] hover:bg-[#D5DEE7] text-xs font-semibold text-[#152438] cursor-pointer"
+                >
+                  {showQtcTool
+                    ? isEn
+                      ? 'Hide Calculator'
+                      : 'Hesaplayıcıyı Gizle'
+                    : isEn
+                    ? 'Open Calculator'
+                    : 'Hesaplayıcıyı Aç'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenClinicalTool('qtc')}
+                  className="min-h-[34px] px-3 py-1 rounded-lg border border-[#D5DEE7] hover:bg-[#F2F3F5] text-xs font-medium text-[#52677F] hover:text-[#152438] cursor-pointer"
+                >
+                  {isEn ? 'Full Suite →' : 'Tam Araç →'}
+                </button>
+              </div>
+            </div>
+
+            {showQtcTool && (
+              <div className="space-y-3 pt-3 border-t border-[#E6ECF2]">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label className="space-y-1 text-xs">
+                    <span className="text-[#52677F] font-medium block">
+                      {isEn ? 'QT (ms)' : 'QT Süresi (ms)'}
+                    </span>
+                    <input
+                      type="number"
+                      placeholder="e.g. 420"
+                      value={qtMsRaw}
+                      onChange={(e) => setQtMsRaw(e.target.value)}
+                      className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F2F3F5] text-sm text-[#152438]"
+                    />
+                  </label>
+                  <label className="space-y-1 text-xs">
+                    <span className="text-[#52677F] font-medium block">
+                      {isEn ? 'Heart Rate (bpm)' : 'Kalp Hızı (atım/dk)'}
+                    </span>
+                    <input
+                      type="number"
+                      placeholder="e.g. 76"
+                      value={hrBpmRaw}
+                      onChange={(e) => setHrBpmRaw(e.target.value)}
+                      className="w-full min-h-[38px] px-2.5 rounded-lg border border-[#D5DEE7] bg-[#F2F3F5] text-sm text-[#152438]"
+                    />
+                  </label>
+                  <label className="space-y-1 text-xs">
+                    <span className="text-[#52677F] font-medium block">
+                      {isEn ? 'Sex Reference' : 'Cinsiyet Eşiği'}
+                    </span>
+                    <select
+                      value={qtcSex}
+                      onChange={(e) => setQtcSex(e.target.value as 'male' | 'female')}
+                      className="w-full min-h-[38px] px-2 rounded-lg border border-[#D5DEE7] bg-[#F2F3F5] text-sm text-[#152438]"
+                    >
+                      <option value="male">{isEn ? 'Male (<430–450 ms)' : 'Erkek (<430–450 ms)'}</option>
+                      <option value="female">{isEn ? 'Female (<450–470 ms)' : 'Kadın (<450–470 ms)'}</option>
+                    </select>
+                  </label>
+                </div>
+
+                {qtcResult?.valid && (
+                  <div className="space-y-2.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                      <div className="rounded-xl bg-[#17283C] text-white p-2.5">
+                        <div className="text-[10px] font-mono uppercase text-[#AABDD1]">Fridericia</div>
+                        <div className="text-base font-mono font-semibold tabular-nums">
+                          {qtcResult.fridericia} ms
                         </div>
                       </div>
-                      {qtcResult.riskTier !== 'unknown' && (
-                        <div className="rounded-xl bg-[#F4F5F7] border border-[#D5DEE7] px-3.5 py-2 text-[11px] text-[#52677F]">
-                          {isEn
-                            ? `Selected tier (${qtcResult.riskTier.toUpperCase()}): QTc ≥500 ms or ΔQTc ≥60 ms carries elevated Torsades de Pointes risk; verify QRS width & electrolytes.`
-                            : `Değerlendirme (${qtcResult.riskTier.toUpperCase()}): QTc ≥500 ms veya ΔQTc ≥60 ms TdP riskini artırır; QRS süresi ve K⁺/Mg²⁺ düzeylerini doğrulayın.`}
+                      <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] p-2.5">
+                        <div className="text-[10px] font-mono uppercase text-[#52677F]">Bazett</div>
+                        <div className="text-base font-mono font-semibold text-[#152438] tabular-nums">
+                          {qtcResult.bazett} ms
                         </div>
-                      )}
+                      </div>
+                      <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] p-2.5">
+                        <div className="text-[10px] font-mono uppercase text-[#52677F]">Framingham</div>
+                        <div className="text-base font-mono font-semibold text-[#152438] tabular-nums">
+                          {qtcResult.framingham} ms
+                        </div>
+                      </div>
+                      <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] p-2.5">
+                        <div className="text-[10px] font-mono uppercase text-[#52677F]">Hodges</div>
+                        <div className="text-base font-mono font-semibold text-[#152438] tabular-nums">
+                          {qtcResult.hodges} ms
+                        </div>
+                      </div>
+                    </div>
+                    {qtcResult.riskTier !== 'unknown' && (
+                      <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] px-3.5 py-2 text-[11px] text-[#52677F]">
+                        {isEn
+                          ? `Selected tier (${qtcResult.riskTier.toUpperCase()}): QTc ≥500 ms or ΔQTc ≥60 ms carries elevated Torsades de Pointes risk; verify QRS width & electrolytes.`
+                          : `Değerlendirme (${qtcResult.riskTier.toUpperCase()}): QTc ≥500 ms veya ΔQTc ≥60 ms TdP riskini artırır; QRS süresi ve K⁺/Mg²⁺ düzeylerini doğrulayın.`}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* 7. CLINICAL REFERENCES (SINGLE ORGANIZED SOURCE & EVIDENCE AREA) */}
+        <section className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-6 shadow-[0_1px_2px_rgba(21,36,56,0.04)] space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6ECF2] pb-3">
+            <div className="flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#152438]" />
+              <h2 className="font-sans font-bold text-base sm:text-lg text-[#152438]">
+                {isEn ? 'Clinical References & Evidence' : 'Klinik Kaynaklar ve Kanıtlar'}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenEvidenceHub('guidelines')}
+              className="text-xs font-semibold text-[#152438] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>{isEn ? 'Open Evidence Hub' : 'Kanıt Merkezini Aç'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {!hasConnectedEvidence ? (
+            <p className="text-xs text-[#52677F]">
+              {isEn
+                ? 'No organ-specific primary references have been linked to this active medication tab yet. Review the full monograph and official SmPC/FDA prescribing information.'
+                : 'Bu aktif organ sekmesi için henüz ilaç düzeyinde birincil kaynak bağlantısı eklenmemiştir. Tam ilaç monografını ve güncel KÜB/FDA ürün bilgisini inceleyiniz.'}
+            </p>
+          ) : (
+            <div className="space-y-4">
+              {activeSourceMetadata.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-semibold text-[#52677F]">
+                    {isEn ? 'Organ Profile Sources' : 'Organ Profili Kaynakları'}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {activeSourceMetadata.map((src) => (
+                      <span
+                        key={src.title}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F2F3F5] border border-[#D5DEE7] text-[11px] font-mono text-[#152438]"
+                      >
+                        {src.jurisdiction && (
+                          <span className="text-[#52677F] font-semibold">{src.jurisdiction}</span>
+                        )}
+                        <span>{src.title}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {(sharedEvidence.regulatoryUpdates.length > 0 ||
+                sharedEvidence.guidelines.length > 0 ||
+                sharedEvidence.studies.length > 0) && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  {sharedEvidence.regulatoryUpdates.length > 0 && (
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-semibold text-[#8c2d29]">
+                        {isEn ? 'Regulatory Decisions' : 'Düzenleyici Kararlar'}
+                      </div>
+                      <div className="space-y-1.5">
+                        {sharedEvidence.regulatoryUpdates.map((u) => (
+                          <button
+                            key={u.id}
+                            type="button"
+                            onClick={() => onOpenEvidenceHub('regulatory_updates', u.id)}
+                            className="w-full text-left p-2.5 rounded-xl bg-[#fdf3f2] border border-[#ebcbc7] text-xs text-[#4a2b2a] hover:border-[#8c2d29] transition-colors cursor-pointer"
+                          >
+                            <div className="font-mono text-[10px] text-[#8c2d29]">
+                              {u.authorities.join(' · ')} · {pick(u.decisionDate, lang)}
+                            </div>
+                            <div className="font-medium mt-0.5 line-clamp-2">
+                              {pick(u.affectedMedication, lang)}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {sharedEvidence.guidelines.length > 0 && (
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-semibold text-[#152438]">
+                        {isEn ? 'Treatment Guidelines' : 'Tedavi Kılavuzları'}
+                      </div>
+                      <div className="space-y-1.5">
+                        {sharedEvidence.guidelines.map((g) => (
+                          <button
+                            key={g.id}
+                            type="button"
+                            onClick={() => onOpenEvidenceHub('guidelines', g.id)}
+                            className="w-full text-left px-3 py-2 rounded-xl bg-[#F2F3F5] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs text-[#152438] flex items-center justify-between gap-2 cursor-pointer"
+                          >
+                            <span className="truncate">{g.title}</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#52677F] shrink-0" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {sharedEvidence.studies.length > 0 && (
+                    <div className="space-y-1.5 md:col-span-2">
+                      <div className="text-[11px] font-semibold text-[#152438]">
+                        {isEn ? 'Research Library' : 'Araştırma Kütüphanesi'}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {sharedEvidence.studies.map((s) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => onOpenEvidenceHub('research_library', s.id)}
+                            className="w-full text-left px-3 py-2 rounded-xl bg-[#F2F3F5] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs text-[#152438] space-y-0.5 cursor-pointer"
+                          >
+                            <div className="font-medium line-clamp-2">{s.title}</div>
+                            <div className="text-[10px] font-mono text-[#52677F]">
+                              {s.journalOrAuthority} · {s.year}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
               )}
-            </section>
-          )}
-        </div>
 
-        {/* Right Sidebar (4 cols): Organ Profile Status & Connected Evidence Hub */}
-        <aside className="lg:col-span-4 space-y-4">
-          {/* Cross-Organ Status Matrix */}
-          <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 space-y-3">
-            <div className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#52677F]">
-              {isEn ? 'MEDICATION ORGAN PROFILES' : 'İLACIN ORGAN PROFİLLERİ'}
-            </div>
-            <div className="space-y-2">
-              {organCards.map((card) => {
-                const status = getMedicationOrganStatus(selectedMedication.id, card.id);
-                const hasData =
-                  status === 'primary_source_verified' || status === 'organ_info_available';
-                return (
+              {sharedEvidence.interactionsCount > 0 && (
+                <div className="pt-1">
                   <button
-                    key={card.id}
                     type="button"
-                    onClick={() => handleSelectOrgan(card.id)}
-                    className={`w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 text-xs transition-colors duration-150 cursor-pointer ${
-                      activeTab === card.id
-                        ? 'bg-[#E9EEF3] border-[#152438] text-[#0F1C2E] font-semibold'
-                        : 'bg-[#F4F5F7] border-[#D5DEE7] text-[#52677F] hover:text-[#0F1C2E]'
-                    }`}
+                    onClick={() => onOpenClinicalTool('interactions')}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#E9EEF3] hover:bg-[#D5DEE7] text-xs font-semibold text-[#152438] cursor-pointer"
                   >
-                    <span className="font-mono text-[11px]">{card.title}</span>
-                    <span className="font-mono text-[11px]">
-                      {hasData
-                        ? isEn
-                          ? 'Available'
-                          : 'Mevcut'
-                        : isEn
-                        ? 'Unverified'
-                        : 'Doğrulanmadı'}
+                    <span>
+                      {isEn
+                        ? `View ${sharedEvidence.interactionsCount} Verified Interaction Pairs`
+                        : `${sharedEvidence.interactionsCount} Doğrulanmış Etkileşimi Aç`}
                     </span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-                );
-              })}
+                </div>
+              )}
             </div>
-            <p className="text-[11px] text-[#52677F] leading-relaxed">
-              {selectedSummary.hasAnyOrganData
-                ? isEn
-                  ? 'Showing only attributes verified against repository protocols and official monograph records.'
-                  : 'Yalnızca platform protokolleri ve monograflarda doğrulanmış alanlar gösterilir.'
-                : isEn
-                ? 'No organ-specific dosing profile has been verified for this agent yet.'
-                : 'Bu ajan için doğrulanmış organ odaklı reçeteleme profili henüz eklenmemiştir.'}
-            </p>
+          )}
+        </section>
+
+        {/* 8. COMPACT FOOTER COVERAGE METADATA */}
+        <footer className="border-t border-[#D5DEE7] pt-3.5 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-[#52677F]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
+            <span>
+              <strong className="text-[#152438]">{coverageCounts.totalLibrary}</strong>{' '}
+              {isEn ? 'monographs' : 'monograf'}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              <strong className="text-[#152438]">{coverageCounts.anyOrganCount}</strong>{' '}
+              {isEn ? 'organ profiles' : 'organ profili'}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              {isEn
+                ? `Renal ${coverageCounts.renalCount} · Hepatic ${coverageCounts.hepaticCount} · Cardiac ${coverageCounts.cardiacCount}`
+                : `Böbrek ${coverageCounts.renalCount} · Karaciğer ${coverageCounts.hepaticCount} · Kalp ${coverageCounts.cardiacCount}`}
+            </span>
           </div>
-
-          {/* Connected Evidence Hub Links */}
-          <div className="bg-white border border-[#D5DEE7] rounded-2xl p-5 space-y-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#52677F]">
-                {isEn ? 'CONNECTED EVIDENCE HUB' : 'BAĞLANTILI KANIT MERKEZİ'}
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenEvidenceHub('guidelines')}
-                className="text-[11px] font-semibold text-[#152438] hover:underline cursor-pointer"
-              >
-                {isEn ? 'Open Hub →' : 'Merkezi Aç →'}
-              </button>
-            </div>
-
-            {sharedEvidence.regulatoryUpdates.length > 0 && (
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-semibold text-[#8c2d29]">
-                  {isEn ? 'Regulatory Decisions' : 'Düzenleyici Kararlar'}
-                </div>
-                {sharedEvidence.regulatoryUpdates.map((u) => (
-                  <button
-                    key={u.id}
-                    type="button"
-                    onClick={() => onOpenEvidenceHub('regulatory_updates', u.id)}
-                    className="w-full text-left p-2.5 rounded-xl bg-[#fdf3f2] border border-[#ebcbc7] text-xs text-[#4a2b2a] hover:border-[#8c2d29] transition-colors cursor-pointer"
-                  >
-                    <div className="font-mono text-[10px] text-[#8c2d29]">
-                      {u.authorities.join(' · ')} · {pick(u.decisionDate, lang)}
-                    </div>
-                    <div className="font-medium mt-0.5 line-clamp-2">
-                      {pick(u.affectedMedication, lang)}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {sharedEvidence.guidelines.length > 0 && (
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-semibold text-[#0F1C2E]">
-                  {isEn ? 'Treatment Guidelines' : 'Tedavi Kılavuzları'}
-                </div>
-                {sharedEvidence.guidelines.map((g) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => onOpenEvidenceHub('guidelines', g.id)}
-                    className="w-full text-left px-3 py-2 rounded-xl bg-[#F4F5F7] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs text-[#0F1C2E] flex items-center justify-between gap-2 cursor-pointer"
-                  >
-                    <span className="truncate">{g.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#52677F] shrink-0" />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {sharedEvidence.studies.length > 0 && (
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-semibold text-[#0F1C2E]">
-                  {isEn ? 'Research Library' : 'Araştırma Kütüphanesi'}
-                </div>
-                {sharedEvidence.studies.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => onOpenEvidenceHub('research_library', s.id)}
-                    className="w-full text-left px-3 py-2 rounded-xl bg-[#F4F5F7] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs text-[#0F1C2E] space-y-0.5 cursor-pointer"
-                  >
-                    <div className="font-medium line-clamp-2">{s.title}</div>
-                    <div className="text-[10px] font-mono text-[#52677F]">
-                      {s.journalOrAuthority} · {s.year}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {sharedEvidence.interactionsCount > 0 && (
-              <button
-                type="button"
-                onClick={() => onOpenClinicalTool('interactions')}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#E9EEF3] hover:bg-[#D5DEE7] text-xs font-semibold text-[#152438] flex items-center justify-between cursor-pointer"
-              >
-                <span>
-                  {isEn
-                    ? `View ${sharedEvidence.interactionsCount} Verified Interaction Pairs`
-                    : `${sharedEvidence.interactionsCount} Doğrulanmış Etkileşimi Aç`}
-                </span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-        </aside>
+          <p className="text-[10.5px]">
+            {isEn
+              ? 'Counts reflect structured repository entries, not exhaustive label validation.'
+              : 'Sayılar yapılandırılmış kayıtları gösterir; tam ruhsat onayı yerine geçmez.'}
+          </p>
+        </footer>
       </div>
     </div>
   );

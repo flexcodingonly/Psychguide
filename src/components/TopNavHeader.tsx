@@ -183,16 +183,16 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <Stethoscope className="w-4 h-4 text-[#1B2A41]" />
         },
         {
-          portal: 'prescribing_assistant',
-          label: 'Prescribing Assistant',
-          desc: 'Renal, hepatic, cardiac organ function safety & 2–3 drug comparison',
-          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
-        },
-        {
           section: 'tables',
-          label: '1. Clinical Calculators & Matrices',
+          label: '1. Clinical Calculators & Tools',
           desc: 'QTc, CrCl, Lithium dosing, CYP450 interaction radar & equivalence',
           icon: <Calculator className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'prescribing_assistant',
+          label: '1b. Prescribing Assistant (Clinical Tool)',
+          desc: 'Renal, hepatic, cardiac organ function safety & 2–3 drug comparison',
+          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           section: 'assessment',
@@ -263,16 +263,16 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <Stethoscope className="w-4 h-4 text-[#1B2A41]" />
         },
         {
-          portal: 'prescribing_assistant',
-          label: 'Reçeteleme Asistanı',
-          desc: 'Böbrek, karaciğer, kalp organ güvenliği ve 2–3 ilaç karşılaştırma',
-          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
-        },
-        {
           section: 'tables',
           label: '1. Klinik Araçlar & Hesaplayıcılar',
           desc: 'QTc, CrCl, Lityum, CYP450, Etkileşim Radarı ve CPZ Geçişi',
           icon: <Calculator className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'prescribing_assistant',
+          label: '1b. Reçeteleme Asistanı (Klinik Araç)',
+          desc: 'Böbrek, karaciğer, kalp organ güvenliği ve 2–3 ilaç karşılaştırma',
+          icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           section: 'assessment',

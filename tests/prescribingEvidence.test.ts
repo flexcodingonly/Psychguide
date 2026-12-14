@@ -8,6 +8,7 @@ import { LanguageProvider } from '../src/i18n/LanguageContext';
 import { EvidenceHubView } from '../src/components/EvidenceHubView';
 import { PrescribingAssistantView } from '../src/components/PrescribingAssistantView';
 import { ExperimentalLabView } from '../src/components/ExperimentalLabView';
+import { ClinicalTablesView } from '../src/components/ClinicalTablesView';
 import {
   EVIDENCE_SUMMARY_CARDS,
   NOT_VERIFIED_CELL_LABEL,
@@ -380,3 +381,84 @@ test('EvidenceHubView, PrescribingAssistantView, and ExperimentalLabView render 
     assert.equal(greenPattern.test(unverifiedHtml), false);
   }
 });
+
+test('Prescribing Assistant is nested inside Clinical Tools and absent from initial HomePortalView and ClinicalHubView hero CTA', () => {
+  const noop = () => {};
+
+  const homeSrc = fs.readFileSync(path.resolve(ROOT, 'src/components/HomePortalView.tsx'), 'utf8');
+  assert.equal(homeSrc.includes('Reçeteleme Asistanı'), false);
+  assert.equal(homeSrc.includes('Prescribing Assistant'), false);
+  assert.equal(homeSrc.includes('prescribing_assistant'), false);
+
+  const hubSrc = fs.readFileSync(path.resolve(ROOT, 'src/components/ClinicalHubView.tsx'), 'utf8');
+  assert.equal(hubSrc.includes("onNavigatePortal('prescribing_assistant')"), false);
+  const goToToolsIdx = hubSrc.indexOf("onNavigatePortal('professional', 'tables')");
+  const prescToolIdx = hubSrc.indexOf("openTool('prescribing')");
+  assert.ok(
+    goToToolsIdx > 0 && prescToolIdx > goToToolsIdx,
+    'Prescribing Assistant must appear inside Featured Clinical Tools after hero CTA'
+  );
+
+  const navSrc = fs.readFileSync(path.resolve(ROOT, 'src/components/TopNavHeader.tsx'), 'utf8');
+  const toolsNavIdx = navSrc.indexOf('1. Klinik Araçlar');
+  const prescNavIdx = navSrc.indexOf('1b. Reçeteleme Asistanı');
+  assert.ok(
+    toolsNavIdx > 0 && prescNavIdx > toolsNavIdx,
+    'TopNavHeader must list 1. Klinik Araçlar before 1b. Reçeteleme Asistanı'
+  );
+
+  for (const lang of ['tr', 'en'] as const) {
+    const tablesHtml = renderToStaticMarkup(
+      React.createElement(
+        LanguageProvider,
+        { lang, setLanguage: noop, children: null },
+        React.createElement(ClinicalTablesView, {
+          onNavigatePortal: noop,
+          onOpenEvidenceHub: noop
+        })
+      )
+    );
+    assert.ok(tablesHtml.includes(lang === 'en' ? 'Prescribing Assistant' : 'Reçeteleme Asistanı'));
+
+    const embeddedHtml = renderToStaticMarkup(
+      React.createElement(
+        LanguageProvider,
+        { lang, setLanguage: noop, children: null },
+        React.createElement(PrescribingAssistantView, {
+          embedded: true,
+          initialMedicationId: 'lithium',
+          onNavigatePortal: noop,
+          onOpenClinicalTool: noop,
+          onOpenEvidenceHub: noop
+        })
+      )
+    );
+    assert.equal(embeddedHtml.includes('Ana Sayfa</a>') || embeddedHtml.includes('<span>Ana Sayfa</span>'), false);
+    assert.ok(embeddedHtml.includes('#F2F3F5'));
+    assert.ok(embeddedHtml.includes('#17283C'));
+    assert.ok(embeddedHtml.includes('#263344'));
+
+    // Verify mandatory medication-first hierarchy order:
+    // Label -> <h1> Medication Name -> Search input -> Organ tablist -> Organ clinical info -> Calculator -> Clinical References -> Footer counters
+    const labelIdx = embeddedHtml.indexOf('TRPsych Labs');
+    const medH1Idx = embeddedHtml.indexOf('<h1');
+    const searchIdx = embeddedHtml.indexOf('role="combobox"');
+    const tablistIdx = embeddedHtml.indexOf('role="tablist"');
+    const clinicalIdx = embeddedHtml.indexOf(lang === 'en' ? 'Dose &amp; Restrictions' : 'Doz ve Kısıtlamalar');
+    const calcIdx = embeddedHtml.indexOf('Cockcroft-Gault');
+    const refsIdx = embeddedHtml.indexOf(lang === 'en' ? 'Clinical References &amp; Evidence' : 'Klinik Kaynaklar ve Kanıtlar');
+    const footerIdx = embeddedHtml.indexOf('<footer');
+    assert.ok(
+      labelIdx >= 0 &&
+        medH1Idx > labelIdx &&
+        searchIdx > medH1Idx &&
+        tablistIdx > searchIdx &&
+        clinicalIdx > tablistIdx &&
+        calcIdx > clinicalIdx &&
+        refsIdx > calcIdx &&
+        footerIdx > refsIdx,
+      `Unexpected PrescribingAssistantView section ordering (${lang})`
+    );
+  }
+});
+

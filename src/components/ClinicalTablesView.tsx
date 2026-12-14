@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import {
   Activity,
   Clock,
@@ -10,7 +10,8 @@ import {
   Repeat,
   Award,
   Brain,
-  ChevronRight
+  ChevronRight,
+  Pill
 } from 'lucide-react';
 import {
   BENZODIAZEPINE_DATA,
@@ -32,13 +33,20 @@ import { DrugInteractionChecker } from './DrugInteractionChecker';
 import { PsychotropicSwitchSimulator } from './PsychotropicSwitchSimulator';
 import { ClinicalCaseSimulator } from './ClinicalCaseSimulator';
 import { useLanguage } from '../i18n/LanguageContext';
+import type { NavSection, UserPortalMode } from '../types';
+import type { EvidenceHubModuleId } from './EvidenceHubView';
+
+const PrescribingAssistantView = React.lazy(() =>
+  import('./PrescribingAssistantView').then((m) => ({ default: m.PrescribingAssistantView }))
+);
 
 type ToolCluster =
   | 'calculators'
   | 'interactions'
   | 'treatments'
   | 'assessment'
-  | 'monitoring';
+  | 'monitoring'
+  | 'prescribing';
 
 type ToolId =
   | 'calculators'
@@ -50,13 +58,20 @@ type ToolId =
   | 'cases'
   | 'neuropsych'
   | 'renal_hepatic'
-  | 'monitoring';
+  | 'monitoring'
+  | 'prescribing';
 
 interface ClinicalTablesViewProps {
   requestedTool?: string;
+  onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
+  onOpenEvidenceHub?: (module?: EvidenceHubModuleId, targetId?: string) => void;
 }
 
-export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requestedTool }) => {
+export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
+  requestedTool,
+  onNavigatePortal,
+  onOpenEvidenceHub
+}) => {
   const { isEn } = useLanguage();
   const [activeCluster, setActiveCluster] = useState<ToolCluster>('calculators');
   const [activeTool, setActiveTool] = useState<ToolId>('calculators');
@@ -99,6 +114,9 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
     } else if (base === 'monitoring') {
       setActiveCluster('monitoring');
       setActiveTool('monitoring');
+    } else if (base === 'prescribing') {
+      setActiveCluster('prescribing');
+      setActiveTool('prescribing');
     }
   }, [requestedTool]);
 
@@ -223,6 +241,22 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
           icon: <Activity className="w-3.5 h-3.5" />
         }
       ]
+    },
+    {
+      id: 'prescribing',
+      name: isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
+      description: isEn
+        ? 'Renal (CrCl), hepatic (CYP450/Child-Pugh), cardiac (QTc) organ safety and 2–3 drug comparison'
+        : 'Böbrek (CrCl), karaciğer (CYP450/Child-Pugh) ve kalp (QTc) organ güvenliği ile 2–3 ilaç karşılaştırma',
+      icon: <Pill className="w-4 h-4" />,
+      tools: [
+        {
+          id: 'prescribing',
+          name: isEn ? 'Organ Function & Drug Compare' : 'Organ Güvenliği & İlaç Karşılaştırma',
+          desc: isEn ? 'Renal, hepatic, cardiac prescribing safety across 159 monographs' : '159 monografta böbrek, karaciğer ve kalp reçeteleme güvenliği',
+          icon: <Pill className="w-3.5 h-3.5" />
+        }
+      ]
     }
   ];
 
@@ -312,6 +346,33 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({ requeste
         {/* Tool 5: Neuropsychiatry Tools */}
         {activeTool === 'neuropsych' && (
           <NeuropsychCalculators />
+        )}
+
+        {/* Tool 5b: Prescribing Assistant (Embedded inside Clinical Tools) */}
+        {activeTool === 'prescribing' && (
+          <Suspense
+            fallback={
+              <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center text-sm text-[#52677F]">
+                {isEn ? 'Loading Prescribing Assistant...' : 'Reçeteleme Asistanı yükleniyor...'}
+              </div>
+            }
+          >
+            <PrescribingAssistantView
+              embedded
+              onNavigatePortal={onNavigatePortal || (() => {})}
+              onOpenClinicalTool={(toolId) => {
+                if (toolId === 'crcl' || toolId === 'qtc') {
+                  setActiveCluster('calculators');
+                  setActiveTool('calculators');
+                  setRequestedCalc(`${toolId}:${Date.now()}`);
+                } else if (toolId === 'interactions') {
+                  setActiveCluster('interactions');
+                  setActiveTool('interactions');
+                }
+              }}
+              onOpenEvidenceHub={onOpenEvidenceHub || (() => {})}
+            />
+          </Suspense>
         )}
 
         {/* Tool 6: QTc Risk Table */}

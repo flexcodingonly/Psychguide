@@ -225,7 +225,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
       {
         id: 'prescribing-assistant',
         colSpan: 'md:col-span-3 lg:col-span-6',
-        kicker: isEn ? 'CLINICAL WORKSPACE · ORGAN SAFETY' : 'KLİNİK ÇALIŞMA ALANI · ORGAN GÜVENLİĞİ',
+        kicker: isEn ? 'CLINICAL TOOLS · ORGAN SAFETY' : 'KLİNİK ARAÇLAR · ORGAN GÜVENLİĞİ',
         title: isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
         description: isEn
           ? 'Renal (CrCl), hepatic (CYP450/Child-Pugh), cardiac (QTc) safety profiles and 2–3 drug comparison.'
