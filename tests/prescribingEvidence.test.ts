@@ -438,14 +438,18 @@ test('Prescribing Assistant is nested inside Clinical Tools and absent from init
     assert.ok(embeddedHtml.includes('#17283C'));
     assert.ok(embeddedHtml.includes('#263344'));
 
+    assert.ok(embeddedHtml.includes('Renal'));
+    assert.ok(embeddedHtml.includes('Hepatic'));
+    assert.ok(embeddedHtml.includes('Cardiac'));
+
     // Verify mandatory medication-first hierarchy order:
     // Label -> <h1> Medication Name -> Search input -> Organ tablist -> Organ clinical info -> Calculator -> Clinical References -> Footer counters
-    const labelIdx = embeddedHtml.indexOf('TRPsych Labs');
+    const labelIdx = embeddedHtml.indexOf('TRPSYCH LABS');
     const medH1Idx = embeddedHtml.indexOf('<h1');
     const searchIdx = embeddedHtml.indexOf('role="combobox"');
     const tablistIdx = embeddedHtml.indexOf('role="tablist"');
     const clinicalIdx = embeddedHtml.indexOf(lang === 'en' ? 'Dose &amp; Restrictions' : 'Doz ve Kısıtlamalar');
-    const calcIdx = embeddedHtml.indexOf('Cockcroft-Gault');
+    const calcIdx = embeddedHtml.indexOf(lang === 'en' ? 'CrCl Calculator' : 'CrCl Hesaplayıcı');
     const refsIdx = embeddedHtml.indexOf(lang === 'en' ? 'Clinical References &amp; Evidence' : 'Klinik Kaynaklar ve Kanıtlar');
     const footerIdx = embeddedHtml.indexOf('<footer');
     assert.ok(

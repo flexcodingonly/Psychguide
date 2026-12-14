@@ -777,9 +777,9 @@ test('EvidenceHubView and PrescribingAssistantView render cleanly in TR/EN with 
         })
       )
     );
-    assert.ok(prescVerifiedHtml.includes(lang === 'en' ? 'Renal' : 'Böbrek'));
-    assert.ok(prescVerifiedHtml.includes(lang === 'en' ? 'Hepatic' : 'Karaciğer'));
-    assert.ok(prescVerifiedHtml.includes(lang === 'en' ? 'Cardiac' : 'Kalp'));
+    assert.ok(prescVerifiedHtml.includes('Renal'));
+    assert.ok(prescVerifiedHtml.includes('Hepatic'));
+    assert.ok(prescVerifiedHtml.includes('Cardiac'));
     assert.equal(/emerald|bg-green-|text-green-|#10b981|#16a34a/i.test(prescVerifiedHtml), false);
 
     if (unverifiedMed) {
