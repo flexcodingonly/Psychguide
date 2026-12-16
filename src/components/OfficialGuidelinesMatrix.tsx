@@ -21,6 +21,12 @@ import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { SourcePublicationStatus, SourceVerificationStatus } from '../types';
 
+function resolveGuidelineVerificationStatus(item: OfficialDiseaseGuideline): SourceVerificationStatus {
+  if (item.verificationStatus) return item.verificationStatus;
+  if (item.doi || item.pmid) return 'pending_full_text_review';
+  return 'pending_verification';
+}
+
 function inferGuidelinePubStatus(item: OfficialDiseaseGuideline): SourcePublicationStatus {
   if (item.publicationStatus) return item.publicationStatus;
   if (
@@ -61,7 +67,7 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
         selectedLocation === 'Hepsi' ||
         item.location.includes(selectedLocation) ||
         (selectedLocation === 'Turkey' && item.location.includes('Türkiye'));
-      const itemVerStatus: SourceVerificationStatus = item.verificationStatus || 'bibliographic_verified';
+      const itemVerStatus: SourceVerificationStatus = resolveGuidelineVerificationStatus(item);
       const matchVer = selectedVerification === 'ALL' || itemVerStatus === selectedVerification;
       const q = searchQuery.toLowerCase().trim();
       const catEn = OFFICIAL_GUIDELINE_CATEGORY_EN[item.category] || item.category;
@@ -217,7 +223,8 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                 {([
                   { id: 'ALL', tr: 'Tüm Durumlar', en: 'All Statuses' },
                   { id: 'bibliographic_verified', tr: 'Doğrulanmış', en: 'Verified' },
-                  { id: 'pending_full_text_review', tr: 'Tam Metin Bekleyen', en: 'Pending Full-Text' }
+                  { id: 'pending_full_text_review', tr: 'Tam Metin Bekleyen', en: 'Pending Full-Text' },
+                  { id: 'pending_verification', tr: 'Doğrulama Beklemede', en: 'Pending Verification' }
                 ] as const).map((st) => (
                   <button
                     key={st.id}
@@ -245,7 +252,7 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
           {/* Guidelines Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredGuidelines.map((item) => {
-              const verStatus: SourceVerificationStatus = item.verificationStatus || 'bibliographic_verified';
+              const verStatus: SourceVerificationStatus = resolveGuidelineVerificationStatus(item);
               const pubStatus = inferGuidelinePubStatus(item);
               const isExpanded = Boolean(expandedIds[item.id]);
 

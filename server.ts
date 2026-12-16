@@ -330,6 +330,7 @@ const VALID_MCP_PORTALS = new Set<UserPortalMode>([
   'psychodynamic',
   'child_psychiatry',
   'sexual_health',
+  'neuropsychiatry',
   'resources',
   'experimental',
   'research',

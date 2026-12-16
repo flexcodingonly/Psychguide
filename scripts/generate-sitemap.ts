@@ -60,6 +60,13 @@ import {
   getMerakSourcesForEntry
 } from '../src/data/merakData';
 import {
+  NEUROPSYCHIATRY_CATEGORIES,
+  NEUROPSYCHIATRY_CATEGORY_MAP,
+  NEUROPSYCHIATRY_TOPICS,
+  NEUROPSYCHIATRY_TOPICS_BY_CATEGORY,
+  resolveNeuropsychTopicRef
+} from '../src/data/neuropsychiatry';
+import {
   ENGLISH_EXPERIMENTAL_META,
   ENGLISH_DISORDER_GUIDES,
   ENGLISH_DISORDER_NAMES,
@@ -78,10 +85,12 @@ import {
 import { CLINICAL_GUIDELINES_DATA_EN } from '../src/i18n/enGuidelinesData';
 import { OFFICIAL_GUIDELINES_REGISTRY_EN } from '../src/i18n/enOfficialRegistryAndRefs';
 import { MSE_DATA_EN } from '../src/i18n/enMseGroups';
+import { DISORDERS_PATIENT_DATA, type DisorderKey } from '../src/data/patientGuidesData';
 import {
   AFFINITY_EN_MAP,
   getLocalizedDisorder,
-  getLocalizedMedication
+  getLocalizedMedication,
+  getLocalizedScale
 } from '../src/i18n/enClinicalData';
 import { findAnyAZEntryBySlug, getLocalizedSymptom, getSymptomEnSlug } from '../src/i18n/enSymptomsData';
 import { buildUniversalSemanticSeo } from './semanticSeoEngine';
@@ -1526,10 +1535,259 @@ const routeSpecs: RoutePairSpec[] = [
   }
 ];
 
+const buildScaleSemanticPayload = (
+  s: (typeof SCALES_DATA)[number],
+  lang: 'tr' | 'en'
+): SemanticRoutePayload => {
+  const loc = getLocalizedScale(s, lang);
+  const isDisabled = s.scoringEnabled === false;
+  const citationList = Array.from(
+    new Set([s.reference, ...(s.references || []), s.turkishValidationRef].filter((x): x is string => Boolean(x && x.trim())))
+  );
+
+  if (lang === 'en') {
+    const enCode = ENGLISH_SCALE_CODES[s.id] || s.code;
+    return {
+      summaryMeta: [
+        { label: 'Instrument Code', value: enCode },
+        { label: 'Category', value: loc.category },
+        { label: 'Administration', value: loc.administrationType },
+        { label: 'Target Population', value: loc.targetPopulation },
+        { label: 'Interactive Scoring', value: isDisabled ? 'Reference-Only (Copyright / Manual Required)' : 'Active Validated Scoring' }
+      ],
+      editorialNote: isDisabled
+        ? loc.disabledReason ||
+          'Clinical metadata and cutoff interpretation reference only; proprietary item wording is omitted to respect copyright and psychometric validity.'
+        : 'Validated psychiatric assessment reference. Scores support clinical decision-making and never replace a diagnostic interview.',
+      warnings: loc.safetyAlertMessage
+        ? [{ title: 'Clinical Safety Warning', items: [loc.safetyAlertMessage] }]
+        : undefined,
+      sections: [
+        {
+          heading: 'Clinical Purpose & Scope',
+          paragraphs: [loc.description, `Assessment Timeframe: ${loc.timeframe}. Official Version: ${loc.officialVersion} (${s.officialItemCount} items).`]
+        },
+        ...(loc.interpretation?.length
+          ? [
+              {
+                heading: 'Cutoff & Interpretation Framework',
+                definitionList: loc.interpretation.map((band) => ({
+                  term: `${band.minScore}–${band.maxScore}: ${band.severity}`,
+                  description: band.actionAdvice
+                }))
+              }
+            ]
+          : []),
+        {
+          heading: 'Methodological Limitations & Licensing',
+          listType: 'ul' as const,
+          items: [
+            ...(loc.limitations || []),
+            loc.missingItemRule,
+            loc.licenseNote
+          ].filter(Boolean)
+        }
+      ],
+      citations: citationList
+    };
+  }
+
+  return {
+    summaryMeta: [
+      { label: 'Ölçek Kodu', value: s.code },
+      { label: 'Kategori', value: s.category },
+      { label: 'Uygulama Biçimi', value: s.administrationType },
+      { label: 'Hedef Popülasyon', value: s.targetPopulation },
+      { label: 'Etkileşimli Puanlama', value: isDisabled ? 'Yalnızca Klinik Referans (Telif / Tam Form Kısıtı)' : 'Aktif Valide Puanlama' }
+    ],
+    editorialNote: isDisabled
+      ? s.disabledReason ||
+        'Bu sayfada yalnızca klinik kapsam, kesme değerleri ve psikometrik referans özeti yer alır; telifli veya tam geçerleme gerektiren ölçek maddeleri korunmuştur.'
+      : 'Valide edilmiş klinik değerlendirme aracıdır; elde edilen puan klinik görüşmenin yerini almaz.',
+    warnings: s.safetyAlertMessage
+      ? [{ title: 'Klinik Güvenlik Uyarısı', items: [s.safetyAlertMessage] }]
+      : undefined,
+    sections: [
+      {
+        heading: 'Klinik Kapsam & Kullanım Amacı',
+        paragraphs: [s.description, `Değerlendirme Zaman Dilimi: ${s.timeframe}. Resmî Sürüm: ${s.officialVersion} (${s.officialItemCount} madde).`]
+      },
+      ...(s.interpretation?.length
+        ? [
+            {
+              heading: 'Kesme Değerleri ve Yorumlama Çerçevesi',
+              definitionList: s.interpretation.map((band) => ({
+                term: `${band.minScore}–${band.maxScore} Puan: ${band.severity}`,
+                description: band.actionAdvice
+              }))
+            }
+          ]
+        : []),
+      {
+        heading: 'Psikometrik Sınırlılıklar, Türkçe Geçerlik ve Telif Notu',
+        listType: 'ul' as const,
+        items: [
+          ...(s.limitations || []),
+          `Eksik Madde Kuralı: ${s.missingItemRule}`,
+          `Türkçe Form Durumu: ${s.turkishFormStatus}`,
+          `Telif / Lisans Notu: ${s.licenseNote}`
+        ].filter(Boolean)
+      }
+    ],
+    citations: citationList
+  };
+};
+
+const buildPatientGuideSemanticPayload = (
+  guideKey: string,
+  lang: 'tr' | 'en',
+  fallbackDesc = '',
+  fallbackKeywords: string[] = []
+): SemanticRoutePayload => {
+  if (lang === 'en') {
+    const enGuide = ENGLISH_DISORDER_GUIDES[guideKey as keyof typeof ENGLISH_DISORDER_GUIDES];
+    const trSource = DISORDERS_PATIENT_DATA[guideKey as DisorderKey];
+    if (!enGuide) {
+      return {
+        summaryMeta: [{ label: 'Editorial Status', value: 'Educational Reference' }],
+        sections: fallbackDesc ? [{ heading: 'Overview', paragraphs: [fallbackDesc] }] : undefined
+      };
+    }
+    return {
+      summaryMeta: [
+        { label: 'Audience', value: 'Patients, Families & Caregivers' },
+        { label: 'Editorial Status', value: trSource?.clinicalReviewStatus === 'reviewed' ? 'Physician-Reviewed Educational Guide' : 'Educational Reference (In Clinical Review Queue)' },
+        { label: 'Clinical Basis', value: 'DSM-5-TR / ICD-11 / NICE / NHS Consensus' }
+      ],
+      editorialNote:
+        'Evidence-based mental health information for public education. It does not establish a medical diagnosis or replace physician consultation.',
+      warnings: [
+        ...(enGuide.whenToDoctor ? [{ title: 'When to Seek Medical Care', items: [enGuide.whenToDoctor] }] : []),
+        ...(enGuide.suicideRiskNotice ? [{ title: 'Urgent Safety Warning', items: [enGuide.suicideRiskNotice] }] : [])
+      ],
+      sections: [
+        { heading: 'What Is It & What Is It Not?', paragraphs: [enGuide.whatIs, enGuide.whatIsNot].filter(Boolean) },
+        ...(enGuide.symptomsEmotions?.length
+          ? [{ heading: 'Emotional & Mood Symptoms', listType: 'ul' as const, items: enGuide.symptomsEmotions }]
+          : []),
+        ...(enGuide.symptomsBody?.length
+          ? [{ heading: 'Physical & Somatic Symptoms', listType: 'ul' as const, items: enGuide.symptomsBody }]
+          : []),
+        ...(enGuide.symptomsMind?.length
+          ? [{ heading: 'Cognitive & Behavioural Signs', listType: 'ul' as const, items: enGuide.symptomsMind }]
+          : []),
+        ...(enGuide.causes?.length
+          ? [{ heading: 'Biological & Psychosocial Factors', listType: 'ul' as const, items: enGuide.causes }]
+          : []),
+        {
+          heading: 'Evidence-Based Treatment Approaches',
+          definitionList: [
+            { term: 'Psychotherapy', description: enGuide.treatments.therapy },
+            { term: 'Pharmacotherapy', description: enGuide.treatments.meds },
+            { term: 'Lifestyle & Daily Support', description: enGuide.treatments.lifestyle }
+          ]
+        },
+        ...(enGuide.differentialDiagnosis
+          ? [{ heading: 'Differential Considerations', paragraphs: [enGuide.differentialDiagnosis] }]
+          : []),
+        {
+          heading: 'Support Guide for Family & Loved Ones',
+          listType: 'ul' as const,
+          items: [
+            ...enGuide.familyGuide.whatToSay.map((s) => `Helpful approach: ${s}`),
+            ...enGuide.familyGuide.whatNotToSay.map((s) => `Avoid saying: ${s}`)
+          ]
+        },
+        ...(enGuide.faqs?.length
+          ? [
+              {
+                heading: 'Frequently Asked Questions',
+                definitionList: enGuide.faqs.map((f) => ({ term: f.q, description: f.a }))
+              }
+            ]
+          : [])
+      ],
+      citations: trSource?.sources
+    };
+  }
+
+  const trGuide = DISORDERS_PATIENT_DATA[guideKey as DisorderKey];
+  if (!trGuide) {
+    return {
+      summaryMeta: [{ label: 'Editöryal Durum', value: 'Eğitsel Referans' }],
+      sections: [
+        ...(fallbackDesc ? [{ heading: 'Genel Çerçeve', paragraphs: [fallbackDesc] }] : []),
+        ...(fallbackKeywords.length ? [{ heading: 'Klinik Kapsam', listType: 'ul' as const, items: fallbackKeywords }] : [])
+      ]
+    };
+  }
+
+  return {
+    summaryMeta: [
+      { label: 'Hedef Kitle', value: 'Hasta, Aile ve Yakınlar İçin Rehber' },
+      {
+        label: 'Editöryal Durum',
+        value: trGuide.clinicalReviewStatus === 'reviewed' ? 'Hekim Gözden Geçirmeli Bilimsel Rehber' : 'Eğitsel Referans (Klinik İnceleme Sürecinde)'
+      },
+      { label: 'Bilimsel Dayanak', value: 'DSM-5-TR / ICD-11 / NICE / NHS İlkeleri' }
+    ],
+    editorialNote:
+      'Bu rehber hasta ve aileler için bilimsel bilgilendirme amacıyla hazırlanmıştır; bireysel tanı koymaz ve hekim muayenesinin yerine geçmez.',
+    warnings: [
+      ...(trGuide.whenToDoctor ? [{ title: 'Ne Zaman Hekime Başvurulmalı?', items: [trGuide.whenToDoctor] }] : []),
+      ...(trGuide.suicideRiskNotice ? [{ title: 'Acil Güvenlik Uyarısı (112)', items: [trGuide.suicideRiskNotice] }] : [])
+    ],
+    sections: [
+      { heading: 'Nedir ve Ne Değildir?', paragraphs: [trGuide.whatIs, trGuide.whatIsNot].filter(Boolean) },
+      ...(trGuide.symptomsEmotions?.length
+        ? [{ heading: 'Duygusal Belirtiler', listType: 'ul' as const, items: trGuide.symptomsEmotions }]
+        : []),
+      ...(trGuide.symptomsBody?.length
+        ? [{ heading: 'Bedensel (Fiziksel) Belirtiler', listType: 'ul' as const, items: trGuide.symptomsBody }]
+        : []),
+      ...(trGuide.symptomsMind?.length
+        ? [{ heading: 'Zihinsel ve Davranışsal Belirtiler', listType: 'ul' as const, items: trGuide.symptomsMind }]
+        : []),
+      ...(trGuide.causes?.length
+        ? [{ heading: 'Olası Nedenler ve Risk Etkenleri', listType: 'ul' as const, items: trGuide.causes }]
+        : []),
+      {
+        heading: 'Kanıta Dayalı Tedavi Yaklaşımları',
+        definitionList: [
+          { term: 'Psikoterapi', description: trGuide.treatments.therapy },
+          { term: 'İlaç Tedavisi', description: trGuide.treatments.meds },
+          { term: 'Günlük Yaşam & Özbakım', description: trGuide.treatments.lifestyle }
+        ]
+      },
+      ...(trGuide.differentialDiagnosis
+        ? [{ heading: 'Ayırıcı Tanı ve Tıbbi Değerlendirme', paragraphs: [trGuide.differentialDiagnosis] }]
+        : []),
+      {
+        heading: 'Aile ve Yakınlar İçin İletişim Rehberi',
+        listType: 'ul' as const,
+        items: [
+          ...trGuide.familyGuide.whatToSay.map((s) => `Destekleyici yaklaşım: ${s}`),
+          ...trGuide.familyGuide.whatNotToSay.map((s) => `Kaçınılması gereken tutum: ${s}`)
+        ]
+      },
+      ...(trGuide.faqs?.length
+        ? [
+            {
+              heading: 'Sıkça Sorulan Sorular',
+              definitionList: trGuide.faqs.map((f) => ({ term: f.q, description: f.a }))
+            }
+          ]
+        : [])
+    ],
+    citations: trGuide.sources
+  };
+};
+
 // 6. Active Patient Guide Conditions (15 complete TR <-> EN pairs)
 for (const pair of ACTIVE_PATIENT_CONDITION_PAIRS) {
   const enGuide = ENGLISH_DISORDER_GUIDES[pair.guideKey];
   const regGuide = PATIENT_GUIDE_REGISTRY.find((g) => g.trSlug === pair.tr);
+  const trGuide = DISORDERS_PATIENT_DATA[pair.guideKey as DisorderKey];
   routeSpecs.push({
     routeBase: { portal: 'patient', targetId: pair.tr },
     cluster: 'patient_condition',
@@ -1539,10 +1797,12 @@ for (const pair of ACTIVE_PATIENT_CONDITION_PAIRS) {
     changefreq: 'monthly',
     h1Tr: `${regGuide?.trName || enGuide.name} — Hasta ve Aile Rehberi`,
     h1En: enGuide.seoHeading,
-    leadTr: regGuide?.trSeoDesc || `${pair.tr} belirtileri, tıbbi ayırıcı tanısı, psikoterapi ve ilaç tedavisi seçenekleri ile aileler için pratik yaklaşım rehberi.`,
+    leadTr: trGuide?.warmIntro || regGuide?.trSeoDesc || `${pair.tr} belirtileri, tıbbi ayırıcı tanısı, psikoterapi ve ilaç tedavisi seçenekleri ile aileler için pratik yaklaşım rehberi.`,
     leadEn: enGuide.warmIntro,
-    bulletsTr: ['Duygusal, bedensel ve zihinsel belirtiler', 'Kanıta dayalı terapi ve tıbbi tedavi seçenekleri', 'Aileler için iletişim rehberi ve hekime başvuru zamanı'],
+    bulletsTr: trGuide?.symptomsEmotions?.slice(0, 3) || ['Duygusal, bedensel ve zihinsel belirtiler', 'Kanıta dayalı terapi ve tıbbi tedavi seçenekleri', 'Aileler için iletişim rehberi ve hekime başvuru zamanı'],
     bulletsEn: enGuide.symptomsEmotions.slice(0, 3),
+    semanticTr: buildPatientGuideSemanticPayload(pair.guideKey, 'tr', regGuide?.trSeoDesc, regGuide?.trKeywords),
+    semanticEn: buildPatientGuideSemanticPayload(pair.guideKey, 'en'),
     relatedTr: [
       { label: 'Tüm Ruh Sağlığı Durumları', href: '/bireysel/hastaliklar' },
       { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' },
@@ -2400,6 +2660,8 @@ for (const s of activeScales) {
       `Item Count: ${s.questions.length}`,
       'Educational & clinical decision-support scoring tool (does not replace diagnostic clinical interviewing)'
     ],
+    semanticTr: buildScaleSemanticPayload(s, 'tr'),
+    semanticEn: buildScaleSemanticPayload(s, 'en'),
     relatedTr: [{ label: 'Tüm Klinik Ölçekler', href: '/klinik/olcekler' }, { label: 'Klinik Değerlendirme (MSE)', href: '/klinik/degerlendirme' }],
     relatedEn: [{ label: 'All Clinical Scales', href: '/en/clinical/scales' }, { label: 'Clinical Assessment (MSE)', href: '/en/clinical/assessment' }]
   });
@@ -2512,8 +2774,10 @@ for (const s of disabledScales) {
     const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
     if (indexableRoutesByPath[routePath]) continue;
     const seo = getSeoMetadataForRoute(state);
+    const loc = getLocalizedScale(s, lang);
     const enCode = ENGLISH_SCALE_CODES[s.id] || s.code;
     const enTitle = ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name;
+    const semanticPayload = buildScaleSemanticPayload(s, lang);
     const entry: SerializedSeoRoute = {
       path: routePath,
       lang,
@@ -2530,12 +2794,30 @@ for (const s of disabledScales) {
       changefreq: 'monthly',
       alternateUrls: seo.alternateUrls,
       h1: lang === 'en' ? `${enCode} — ${enTitle}` : `${s.code} — ${s.name}`,
-      lead: seo.description,
-      bullets: [],
+      lead: loc.description || seo.description,
+      bullets:
+        lang === 'en'
+          ? [
+              `Category: ${loc.category}`,
+              `Administration: ${loc.administrationType} (${s.officialItemCount} official items)`,
+              'Reference metadata & cutoff guide (scoring disabled to protect copyright/psychometric integrity)'
+            ]
+          : [
+              `Kategori: ${s.category}`,
+              `Uygulama: ${s.administrationType} (${s.officialItemCount} resmî madde)`,
+              'Klinik referans & kesme değeri özeti (telif/tam form koruması nedeniyle puanlama kapalıdır)'
+            ],
+      ...semanticPayload,
       relatedLinks:
         lang === 'en'
-          ? [{ label: 'Validated Active Clinical Scales', href: '/en/clinical/scales' }]
-          : [{ label: 'Valide Aktif Klinik Ölçekler', href: '/klinik/olcekler' }],
+          ? [
+              { label: 'Validated Active Clinical Scales', href: '/en/clinical/scales' },
+              { label: 'Clinical Assessment (MSE)', href: '/en/clinical/assessment' }
+            ]
+          : [
+              { label: 'Valide Aktif Klinik Ölçekler', href: '/klinik/olcekler' },
+              { label: 'Klinik Değerlendirme (MSE)', href: '/klinik/degerlendirme' }
+            ],
       breadcrumbs: seo.breadcrumbs || [],
       dateModified: seo.dateModified,
       jsonLd: seo.jsonLd
@@ -2548,6 +2830,7 @@ for (const s of disabledScales) {
 
 for (const draft of DRAFT_PATIENT_GUIDES) {
   const enGuide = ENGLISH_DISORDER_GUIDES[draft.enGuideKey as keyof typeof ENGLISH_DISORDER_GUIDES];
+  const trGuide = DISORDERS_PATIENT_DATA[draft.enGuideKey as DisorderKey];
   for (const lang of ['tr', 'en'] as const) {
     const slug = lang === 'en' ? draft.enSlug : draft.trSlug;
     const state: RouteState = { portal: 'patient', targetId: slug, lang };
@@ -2555,55 +2838,12 @@ for (const draft of DRAFT_PATIENT_GUIDES) {
     if (indexableRoutesByPath[routePath]) continue;
     const seo = getSeoMetadataForRoute(state);
 
-    const semanticPayload: SemanticRoutePayload =
-      lang === 'en'
-        ? {
-            summaryMeta: [
-              { label: 'Editorial Status', value: 'Educational Reference (In Clinical Review Queue)' },
-              { label: 'TR Guide Completion', value: draft.contentStatusTr },
-              { label: 'EN Guide Completion', value: draft.contentStatusEn }
-            ],
-            editorialNote:
-              'Educational mental health guide for patients and families; does not replace individualized medical evaluation.',
-            warnings: enGuide?.whenToDoctor
-              ? [{ title: 'When to Seek Urgent Medical Help', items: [enGuide.whenToDoctor] }]
-              : undefined,
-            sections: [
-              ...(enGuide?.whatIs
-                ? [{ heading: 'Overview', paragraphs: [enGuide.whatIs] }]
-                : []),
-              ...(enGuide?.symptomsEmotions?.length
-                ? [{ heading: 'Key Emotional & Behavioural Features', listType: 'ul' as const, items: enGuide.symptomsEmotions }]
-                : []),
-              ...(enGuide?.symptomsMind?.length
-                ? [{ heading: 'Cognitive & Interpersonal Features', listType: 'ul' as const, items: enGuide.symptomsMind }]
-                : []),
-              ...(enGuide?.whatIsNot
-                ? [{ heading: 'Differential Considerations', paragraphs: [enGuide.whatIsNot] }]
-                : []),
-              ...(enGuide?.faqs?.length
-                ? [
-                    {
-                      heading: 'Frequently Asked Questions',
-                      definitionList: enGuide.faqs.map((f) => ({ term: f.q, description: f.a }))
-                    }
-                  ]
-                : [])
-            ]
-          }
-        : {
-            summaryMeta: [
-              { label: 'Editöryal Durum', value: 'Eğitsel Referans (Klinik İnceleme Sürecinde)' },
-              { label: 'Türkçe İçerik', value: draft.contentStatusTr === 'complete' ? 'Tam' : draft.contentStatusTr },
-              { label: 'İngilizce İçerik', value: draft.contentStatusEn }
-            ],
-            editorialNote:
-              'Hasta ve aileler için bilimsel bilgilendirme rehberi; bireysel tanı ve tedavi için hekim muayenesi gereklidir.',
-            sections: [
-              { heading: 'Genel Çerçeve', paragraphs: [draft.trSeoDesc] },
-              { heading: 'Klinik Kapsam & Ana Başlıklar', listType: 'ul', items: draft.trKeywords }
-            ]
-          };
+    const semanticPayload = buildPatientGuideSemanticPayload(
+      draft.enGuideKey,
+      lang,
+      draft.trSeoDesc,
+      draft.trKeywords
+    );
 
     const entry: SerializedSeoRoute = {
       path: routePath,
@@ -2621,18 +2861,23 @@ for (const draft of DRAFT_PATIENT_GUIDES) {
       changefreq: 'monthly',
       alternateUrls: seo.alternateUrls,
       h1: seo.title.replace(/\s*\|\s*TRPsikiyatri\s*$/i, ''),
-      lead: lang === 'en' ? enGuide?.warmIntro || seo.description : draft.trSeoDesc,
-      bullets: lang === 'en' ? (enGuide?.symptomsEmotions || []).slice(0, 3) : draft.trKeywords.slice(0, 3),
+      lead: lang === 'en' ? enGuide?.warmIntro || seo.description : trGuide?.warmIntro || draft.trSeoDesc,
+      bullets:
+        lang === 'en'
+          ? (enGuide?.symptomsEmotions || []).slice(0, 3)
+          : (trGuide?.symptomsEmotions || draft.trKeywords).slice(0, 3),
       ...semanticPayload,
       relatedLinks:
         lang === 'en'
           ? [
               { label: 'Mental Health Conditions', href: '/en/everyone/conditions' },
-              { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' }
+              { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' },
+              { label: 'Medications FAQ', href: '/en/everyone/medications-faq' }
             ]
           : [
               { label: 'Ruh Sağlığı Durumları', href: '/bireysel/hastaliklar' },
-              { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' }
+              { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' },
+              { label: 'Psikiyatri İlaçları SSS', href: '/bireysel/ilaclar-sss' }
             ],
       breadcrumbs: seo.breadcrumbs || [],
       dateModified: seo.dateModified,
@@ -3284,6 +3529,269 @@ for (let i = 0; i < MERAK_ENTRIES.length; i++) {
   }
 }
 
+// Neuropsychiatry Hub (TR & EN) + 96 Clinical Topic Dossiers (A-L)
+for (const lang of ['tr', 'en'] as const) {
+  const hubState: RouteState = { portal: 'neuropsychiatry', lang };
+  const hubPath = getRoutePath('neuropsychiatry', undefined, undefined, lang);
+  if (!indexableRoutesByPath[hubPath]) {
+    const hubSeo = getSeoMetadataForRoute(hubState);
+    const domainLeadLinks: PrerenderLink[] = NEUROPSYCHIATRY_CATEGORIES.map((cat) => {
+      const firstTopic = (NEUROPSYCHIATRY_TOPICS_BY_CATEGORY[cat.id] || [])[0];
+      return {
+        label: `${cat.code} · ${lang === 'en' ? cat.nameEn : cat.nameTr}`,
+        href: firstTopic
+          ? getRoutePath('neuropsychiatry', undefined, lang === 'en' ? firstTopic.enSlug : firstTopic.trSlug, lang)
+          : hubPath
+      };
+    });
+
+    const hubEntry: SerializedSeoRoute = {
+      path: hubPath,
+      lang,
+      cluster: 'neuropsychiatry_hub',
+      audience: 'clinician',
+      intent: 'physician_clinical_reference',
+      title: hubSeo.title,
+      description: hubSeo.description,
+      canonicalUrl: hubSeo.canonicalUrl,
+      ogType: hubSeo.ogType,
+      ogLocale: hubSeo.ogLocale,
+      noIndex: false,
+      priority: '0.95',
+      changefreq: 'weekly',
+      alternateUrls: hubSeo.alternateUrls,
+      h1: lang === 'en' ? 'Clinical Neuropsychiatry' : 'Klinik Nöropsikiyatri',
+      lead:
+        lang === 'en'
+          ? 'Clinical sciences at the intersection of neurology and psychiatry.'
+          : 'Nöroloji ve psikiyatrinin kesişiminde klinik bilimler.',
+      bullets:
+        lang === 'en'
+          ? [
+              `${NEUROPSYCHIATRY_CATEGORIES.length} core domains (A–L) and ${NEUROPSYCHIATRY_TOPICS.length} clinical dossiers`,
+              'Neurodegeneration, vascular, movement, epilepsy, TBI, autoimmune, FND, circadian, neuroimaging & CNS toxicity',
+              'Copyright-compliant bedside cognitive assessment guidance (principles only, zero restricted test items)'
+            ]
+          : [
+              `${NEUROPSYCHIATRY_CATEGORIES.length} klinik alan (A–L) ve ${NEUROPSYCHIATRY_TOPICS.length} uzmanlık başlığı`,
+              'Nörodejenerasyon, inme, hareket, epilepsi, TBH, otoimmün, FND, uyku, nörogörüntüleme ve SSS toksisitesi',
+              'Telifli ölçek metni ihlali olmadan yatakbaşı bilişsel değerlendirme ve yorumlama ilkeleri'
+            ],
+      summaryMeta:
+        lang === 'en'
+          ? [
+              { label: 'Domains', value: '12 Domains (A–L)' },
+              { label: 'Scope', value: `${NEUROPSYCHIATRY_TOPICS.length} Clinical Dossiers` }
+            ]
+          : [
+              { label: 'Alanlar', value: '12 Ana Alan (A–L)' },
+              { label: 'Kapsam', value: `${NEUROPSYCHIATRY_TOPICS.length} Klinik Başlık` }
+            ],
+      editorialNote:
+        lang === 'en'
+          ? 'Structured around DSM-5-TR, ICD-11, AAN, MDS, ILAE, EFNS/EAN, and neuropsychiatry consensus references.'
+          : 'DSM-5-TR, ICD-11, AAN, MDS, ILAE, EAN ve nöropsikiyatri uzlaşı kaynakları temel alınarak hazırlanmıştır.',
+      tables: [
+        lang === 'en'
+          ? {
+              caption: 'Clinical Neuropsychiatry — 12 Domains (A–L)',
+              headers: ['Code', 'Domain', 'Core Focus', 'Topics'],
+              rows: NEUROPSYCHIATRY_CATEGORIES.map((c) => [
+                c.code,
+                c.nameEn,
+                c.shortEn,
+                String((NEUROPSYCHIATRY_TOPICS_BY_CATEGORY[c.id] || []).length)
+              ])
+            }
+          : {
+              caption: 'Klinik Nöropsikiyatri — 12 Ana Alan (A–L)',
+              headers: ['Kod', 'Alan', 'Temel Odak', 'Başlık'],
+              rows: NEUROPSYCHIATRY_CATEGORIES.map((c) => [
+                c.code,
+                c.nameTr,
+                c.shortTr,
+                String((NEUROPSYCHIATRY_TOPICS_BY_CATEGORY[c.id] || []).length)
+              ])
+            }
+      ],
+      relatedLinks: dedupeLinks([
+        ...domainLeadLinks,
+        {
+          label: lang === 'en' ? 'Clinical Psychiatry Portal' : 'Klinik Psikiyatri Portalı',
+          href: getRoutePath('professional', undefined, undefined, lang)
+        },
+        {
+          label: lang === 'en' ? 'MedPsych Nexus (Systemic Medicine)' : 'MedPsych Nexus (Sistemik Tıp)',
+          href: getRoutePath('medpsych_nexus', undefined, undefined, lang)
+        }
+      ]),
+      breadcrumbs: hubSeo.breadcrumbs || [],
+      dateModified: hubSeo.dateModified,
+      jsonLd: hubSeo.jsonLd
+    };
+    indexableRoutesByPath[hubPath] = hubEntry;
+    if (lang === 'tr') trIndexableList.push(hubEntry);
+    else enIndexableList.push(hubEntry);
+  }
+}
+
+for (let i = 0; i < NEUROPSYCHIATRY_TOPICS.length; i++) {
+  const topic = NEUROPSYCHIATRY_TOPICS[i];
+  const prevTopic = NEUROPSYCHIATRY_TOPICS[(i - 1 + NEUROPSYCHIATRY_TOPICS.length) % NEUROPSYCHIATRY_TOPICS.length];
+  const nextTopic = NEUROPSYCHIATRY_TOPICS[(i + 1) % NEUROPSYCHIATRY_TOPICS.length];
+  const cat = NEUROPSYCHIATRY_CATEGORY_MAP[topic.categoryId];
+
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? topic.enSlug : topic.trSlug;
+    const state: RouteState = { portal: 'neuropsychiatry', targetId: slug, lang };
+    const routePath = getRoutePath('neuropsychiatry', undefined, slug, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+
+    const crossModuleLinks: PrerenderLink[] = topic.crossLinks.map((cl) => {
+      if (cl.portal === 'neuropsychiatry' && cl.targetId) {
+        const resolved = resolveNeuropsychTopicRef(cl.targetId);
+        const resolvedSlug = resolved ? (lang === 'en' ? resolved.enSlug : resolved.trSlug) : cl.targetId;
+        return {
+          label: lang === 'en' ? cl.labelEn : cl.labelTr,
+          href: getRoutePath('neuropsychiatry', undefined, resolvedSlug, lang)
+        };
+      }
+      return {
+        label: lang === 'en' ? cl.labelEn : cl.labelTr,
+        href: getRoutePath(cl.portal, cl.section, cl.targetId, lang)
+      };
+    });
+
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'neuropsychiatry_topic',
+      audience: 'clinician',
+      intent: 'physician_clinical_reference',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.78',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? topic.titleEn : topic.titleTr,
+      lead: lang === 'en' ? topic.summaryEn : topic.summaryTr,
+      bullets: (lang === 'en' ? topic.clinicalFeaturesEn : topic.clinicalFeaturesTr).slice(0, 3),
+      summaryMeta:
+        lang === 'en'
+          ? [
+              { label: 'Code', value: topic.code },
+              { label: 'Domain', value: cat ? `${cat.code} · ${cat.nameEn}` : 'Neuropsychiatry' },
+              { label: 'Classification', value: topic.icdDsmFramingEn }
+            ]
+          : [
+              { label: 'Kod', value: topic.code },
+              { label: 'Alan', value: cat ? `${cat.code} · ${cat.nameTr}` : 'Nöropsikiyatri' },
+              { label: 'Sınıflandırma', value: topic.icdDsmFramingTr }
+            ],
+      warnings: [
+        {
+          title:
+            lang === 'en'
+              ? 'Red Flags & Urgent Neuropsychiatric Assessment'
+              : 'Kırmızı Bayraklar ve Acil Nöropsikiyatrik Değerlendirme',
+          items: lang === 'en' ? topic.redFlagsEn : topic.redFlagsTr
+        }
+      ],
+      sections:
+        lang === 'en'
+          ? [
+              {
+                heading: 'Neurobiology & Circuit Localization',
+                paragraphs: [topic.neurobiologyEn]
+              },
+              {
+                heading: 'Clinical Phenotype & Features',
+                listType: 'ul',
+                items: topic.clinicalFeaturesEn
+              },
+              {
+                heading: 'Differential Diagnosis',
+                listType: 'ul',
+                items: topic.differentialDiagnosisEn
+              },
+              {
+                heading: 'Diagnostic Workup & Biomarkers',
+                listType: 'ul',
+                items: topic.workupAndBiomarkersEn
+              },
+              {
+                heading: 'Management Hierarchy',
+                listType: 'ul',
+                items: topic.managementHierarchyEn
+              },
+              {
+                heading: 'High-Yield Clinical Pearls',
+                listType: 'ul',
+                items: topic.clinicalPearlsEn
+              }
+            ]
+          : [
+              {
+                heading: 'Nörobiyoloji ve Devre Lokalizasyonu',
+                paragraphs: [topic.neurobiologyTr]
+              },
+              {
+                heading: 'Klinik Özellikler ve Fenotip',
+                listType: 'ul',
+                items: topic.clinicalFeaturesTr
+              },
+              {
+                heading: 'Ayırıcı Tanı',
+                listType: 'ul',
+                items: topic.differentialDiagnosisTr
+              },
+              {
+                heading: 'Tanısal İnceleme ve Biyobelirteçler',
+                listType: 'ul',
+                items: topic.workupAndBiomarkersTr
+              },
+              {
+                heading: 'Tedavi ve Yönetim Hiyerarşisi',
+                listType: 'ul',
+                items: topic.managementHierarchyTr
+              },
+              {
+                heading: 'Yüksek Verimli Klinik İnciler',
+                listType: 'ul',
+                items: topic.clinicalPearlsTr
+              }
+            ],
+      citations: topic.references,
+      relatedLinks: dedupeLinks([
+        {
+          label: lang === 'en' ? 'Clinical Neuropsychiatry Hub' : 'Klinik Nöropsikiyatri Merkezi',
+          href: getRoutePath('neuropsychiatry', undefined, undefined, lang)
+        },
+        ...crossModuleLinks,
+        {
+          label: `${prevTopic.code} · ${lang === 'en' ? prevTopic.titleEn : prevTopic.titleTr}`,
+          href: getRoutePath('neuropsychiatry', undefined, lang === 'en' ? prevTopic.enSlug : prevTopic.trSlug, lang)
+        },
+        {
+          label: `${nextTopic.code} · ${lang === 'en' ? nextTopic.titleEn : nextTopic.titleTr}`,
+          href: getRoutePath('neuropsychiatry', undefined, lang === 'en' ? nextTopic.enSlug : nextTopic.trSlug, lang)
+        }
+      ]),
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
 // Reconcile verified content-hash lastmod ledger (single source of truth across XML sitemaps, seo-routes.json, JSON-LD, runtime & Markdown)
 const lastmodManifestPath = path.resolve(ROOT_DIR, 'src/data/seoLastmodManifest.json');
 const existingLastmodManifest: SeoLastmodManifest = fs.existsSync(lastmodManifestPath)
@@ -3444,6 +3952,7 @@ const seoRoutesPayload = {
     specialAreas: clusterCountsTr.clinical_special_area || 0,
     sexualHealthModules: clusterCountsTr.sexual_health_module || 0,
     sexualHealthTopicsNoIndex: 0,
+    neuropsychiatryTopics: clusterCountsTr.neuropsychiatry_topic || 0,
     psychodynamicArticles: clusterCountsTr.psychodynamic_article || 0,
     experimental3DLabs: clusterCountsTr.experimental_3d_lab || 0,
     medCalcNoIndex: 0,
@@ -3595,6 +4104,7 @@ ${approvedRouteMarkdown('/klinik/acil', `Acil Psikiyatri Protokolleri (${counts.
 ${approvedRouteMarkdown('/klinik/ozel-alanlar', `Özel Klinik Alanlar (${counts.specialAreas})`)}
 ${approvedRouteMarkdown('/cocuk-ergen-psikiyatrisi', 'Çocuk ve Ergen Psikiyatrisi Merkezi')}
 ${approvedRouteMarkdown('/cinsellik-ve-psikoloji', 'Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp (TR)')}
+${approvedRouteMarkdown('/noropsikiyatri', `Klinik Nöropsikiyatri — 12 Alan & ${counts.neuropsychiatryTopics} Başlık (TR)`)}
 ${approvedRouteMarkdown('/kaynaklar')}
 ${approvedRouteMarkdown('/arastirmalar', `Araştırmalar & Bilimsel Yenilikler Merkezi (${RESEARCH_STUDIES_DATA.length} Çalışma)`)}
 ${approvedRouteMarkdown('/deneysel', `Deneysel 3D Nörobiyoloji Laboratuvarı (${counts.experimental3DLabs})`)}
@@ -3621,6 +4131,7 @@ ${approvedRouteMarkdown('/en/clinical/emergency', `Emergency Psychiatry Protocol
 ${approvedRouteMarkdown('/en/clinical/special-areas', `Special Populations & CLP (${counts.specialAreas})`)}
 ${approvedRouteMarkdown('/en/child-adolescent-psychiatry', 'Child & Adolescent Psychiatry Center')}
 ${approvedRouteMarkdown('/en/sexuality-and-psychology', 'Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine (EN)')}
+${approvedRouteMarkdown('/en/neuropsychiatry', `Clinical Neuropsychiatry — 12 Domains & ${counts.neuropsychiatryTopics} Topics (EN)`)}
 ${approvedRouteMarkdown('/en/resources')}
 ${approvedRouteMarkdown('/en/research', `Research & Scientific Innovation Hub (${RESEARCH_STUDIES_DATA.length} Entries)`)}
 ${approvedRouteMarkdown('/en/experimental', `Experimental 3D Neurobiology Lab (${counts.experimental3DLabs})`)}
@@ -3674,6 +4185,12 @@ ${getApprovedClusterLinks('tr', 'sexual_health_module').join('\n')}
 
 ### Sexuality & Psychology Modules — English (${counts.sexualHealthModules})
 ${getApprovedClusterLinks('en', 'sexual_health_module').join('\n')}
+
+### Clinical Neuropsychiatry Dossiers — Turkish (${counts.neuropsychiatryTopics})
+${getApprovedClusterLinks('tr', 'neuropsychiatry_topic').join('\n')}
+
+### Clinical Neuropsychiatry Dossiers — English (${counts.neuropsychiatryTopics})
+${getApprovedClusterLinks('en', 'neuropsychiatry_topic').join('\n')}
 
 ### Validated Interactive Clinical Scales — Turkish (${counts.activeScales})
 ${getApprovedClusterLinks('tr', 'clinical_scale').join('\n')}

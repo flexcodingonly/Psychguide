@@ -5,14 +5,15 @@ import type {
   NeuromodulationProcedure,
   SideEffectManagement
 } from '../data/treatmentsData';
-import type {
-  AntipsychoticEquivalence,
-  EmergencyDifferentialRow,
-  AntidepressantSwitchStrategy,
-  BenzodiazepineEquivalence,
-  QtcRiskItem,
-  RenalHepaticAdjustment,
-  CypMatrixRow
+import {
+  ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID,
+  type AntipsychoticEquivalence,
+  type EmergencyDifferentialRow,
+  type AntidepressantSwitchStrategy,
+  type BenzodiazepineEquivalence,
+  type QtcRiskItem,
+  type RenalHepaticAdjustment,
+  type CypMatrixRow
 } from '../data/clinicalTablesData';
 import type {
   InterviewGuideline,
@@ -899,16 +900,16 @@ export const CLINICAL_TABLES_SEVERITY_EN: Record<string, string> = {
 };
 
 export const ANTIPSYCHOTIC_EQUIVALENCE_DATA_EN: AntipsychoticEquivalence[] = [
-  { genericName: 'Chlorpromazine (Reference)', chlorpromazineEq: 100, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Orta', metabolicRisk: 'Yüksek', prolactinElevation: 'Orta' },
-  { genericName: 'Haloperidol', chlorpromazineEq: 2, olanzapineEq: 2.5, sedation: 'Düşük', epsRisk: 'Çok Yüksek', metabolicRisk: 'Düşük', prolactinElevation: 'Yüksek' },
-  { genericName: 'Olanzapine', chlorpromazineEq: 3.3, olanzapineEq: 5, sedation: 'Yüksek', epsRisk: 'Düşük', metabolicRisk: 'Çok Yüksek', prolactinElevation: 'Düşük' },
-  { genericName: 'Risperidone', chlorpromazineEq: 1.5, olanzapineEq: 2, sedation: 'Orta', epsRisk: 'Yüksek', metabolicRisk: 'Orta', prolactinElevation: 'Çok Yüksek' },
-  { genericName: 'Quetiapine', chlorpromazineEq: 100, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Çok Düşük', metabolicRisk: 'Yüksek', prolactinElevation: 'Çok Düşük' },
-  { genericName: 'Aripiprazole', chlorpromazineEq: 5, olanzapineEq: 7.5, sedation: 'Düşük', epsRisk: 'Düşük', metabolicRisk: 'Düşük', prolactinElevation: 'Düşürür (Agonist)' },
-  { genericName: 'Clozapine', chlorpromazineEq: 75, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Çok Düşük', metabolicRisk: 'Çok Yüksek', prolactinElevation: 'Çok Düşük' },
-  { genericName: 'Paliperidone', chlorpromazineEq: 2, olanzapineEq: 3, sedation: 'Düşük', epsRisk: 'Orta', metabolicRisk: 'Orta', prolactinElevation: 'Çok Yüksek' },
-  { genericName: 'Ziprasidone', chlorpromazineEq: 40, olanzapineEq: 60, sedation: 'Orta', epsRisk: 'Orta', metabolicRisk: 'Düşük', prolactinElevation: 'Orta' },
-  { genericName: 'Amisulpride', chlorpromazineEq: 100, olanzapineEq: 200, sedation: 'Düşük', epsRisk: 'Orta', metabolicRisk: 'Düşük', prolactinElevation: 'Çok Yüksek' }
+  { genericName: 'Chlorpromazine (Reference)', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.cpz, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Orta', metabolicRisk: 'Yüksek', prolactinElevation: 'Orta' },
+  { genericName: 'Haloperidol', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.haloperidol, olanzapineEq: 2.5, sedation: 'Düşük', epsRisk: 'Çok Yüksek', metabolicRisk: 'Düşük', prolactinElevation: 'Yüksek' },
+  { genericName: 'Olanzapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.olanzapine, olanzapineEq: 5, sedation: 'Yüksek', epsRisk: 'Düşük', metabolicRisk: 'Çok Yüksek', prolactinElevation: 'Düşük' },
+  { genericName: 'Risperidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.risperidone, olanzapineEq: 2, sedation: 'Orta', epsRisk: 'Yüksek', metabolicRisk: 'Orta', prolactinElevation: 'Çok Yüksek' },
+  { genericName: 'Quetiapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.quetiapine, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Çok Düşük', metabolicRisk: 'Yüksek', prolactinElevation: 'Çok Düşük' },
+  { genericName: 'Aripiprazole', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.aripiprazole, olanzapineEq: 7.5, sedation: 'Düşük', epsRisk: 'Düşük', metabolicRisk: 'Düşük', prolactinElevation: 'Düşürür (Agonist)' },
+  { genericName: 'Clozapine', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.clozapine, olanzapineEq: 150, sedation: 'Çok Yüksek', epsRisk: 'Çok Düşük', metabolicRisk: 'Çok Yüksek', prolactinElevation: 'Çok Düşük' },
+  { genericName: 'Paliperidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.paliperidone, olanzapineEq: 3, sedation: 'Düşük', epsRisk: 'Orta', metabolicRisk: 'Orta', prolactinElevation: 'Çok Yüksek' },
+  { genericName: 'Ziprasidone', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.ziprasidone, olanzapineEq: 60, sedation: 'Orta', epsRisk: 'Orta', metabolicRisk: 'Düşük', prolactinElevation: 'Orta' },
+  { genericName: 'Amisulpride', chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.amisulpride, olanzapineEq: 200, sedation: 'Düşük', epsRisk: 'Orta', metabolicRisk: 'Düşük', prolactinElevation: 'Çok Yüksek' }
 ];
 
 export const EMERGENCY_DIFFERENTIAL_DATA_EN: EmergencyDifferentialRow[] = [

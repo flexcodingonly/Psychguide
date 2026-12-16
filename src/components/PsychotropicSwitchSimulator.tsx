@@ -8,6 +8,7 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID } from '../data/clinicalTablesData';
 
 interface AntidepressantSwitchRule {
   fromId: string;
@@ -39,12 +40,12 @@ interface AntipsychoticEquivalent {
   switchCaution: string;
 }
 
-const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
+export const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
   {
     id: 'cpz',
     name: 'Klorpromazin (Referans)',
     genericName: 'Klorpromazin',
-    ratioToCpz: 1.0,
+    ratioToCpz: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.cpz / 100,
     standardDoseRange: '200–600 mg/gün',
     sedationLevel: 'Yüksek',
     epsRisk: 'Orta',
@@ -55,7 +56,7 @@ const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
     id: 'haloperidol',
     name: 'Haloperidol',
     genericName: 'Haloperidol',
-    ratioToCpz: 0.02,
+    ratioToCpz: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.haloperidol / 100,
     standardDoseRange: '2–10 mg/gün (Endikasyona göre değişir)',
     sedationLevel: 'Düşük',
     epsRisk: 'Yüksek',
@@ -66,7 +67,7 @@ const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
     id: 'olanzapine',
     name: 'Olanzapin',
     genericName: 'Olanzapin',
-    ratioToCpz: 0.05,
+    ratioToCpz: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.olanzapine / 100,
     standardDoseRange: '10–20 mg/gün',
     sedationLevel: 'Yüksek',
     epsRisk: 'Çok Düşük',
@@ -77,7 +78,7 @@ const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
     id: 'risperidone',
     name: 'Risperidon',
     genericName: 'Risperidon',
-    ratioToCpz: 0.02,
+    ratioToCpz: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.risperidone / 100,
     standardDoseRange: '2–6 mg/gün',
     sedationLevel: 'Düşük',
     epsRisk: 'Orta',
@@ -88,7 +89,7 @@ const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
     id: 'quetiapine',
     name: 'Ketiapin',
     genericName: 'Ketiapin',
-    ratioToCpz: 0.75,
+    ratioToCpz: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.quetiapine / 100,
     standardDoseRange: '300–800 mg/gün (Endikasyona göre)',
     sedationLevel: 'Yüksek',
     epsRisk: 'Çok Düşük',
@@ -99,7 +100,7 @@ const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
     id: 'aripiprazole',
     name: 'Aripiprazol',
     genericName: 'Aripiprazol',
-    ratioToCpz: 0.075,
+    ratioToCpz: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.aripiprazole / 100,
     standardDoseRange: '10–30 mg/gün',
     sedationLevel: 'Düşük',
     epsRisk: 'Düşük',
@@ -110,7 +111,7 @@ const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
     id: 'clozapine',
     name: 'Klozapin (Tedaviye Dirençli)',
     genericName: 'Klozapin',
-    ratioToCpz: 0.5,
+    ratioToCpz: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.clozapine / 100,
     standardDoseRange: '200–600 mg/gün (TDM ve yanıt odaklı)',
     sedationLevel: 'Yüksek',
     epsRisk: 'Çok Düşük',
@@ -121,7 +122,7 @@ const ANTIPSYCHOTIC_EQUIVALENTS: AntipsychoticEquivalent[] = [
     id: 'amisulpride',
     name: 'Amisülprid',
     genericName: 'Amisülprid',
-    ratioToCpz: 0.8,
+    ratioToCpz: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.amisulpride / 100,
     standardDoseRange: '400–800 mg/gün (Negatif semptom dozu farklıdır)',
     sedationLevel: 'Düşük',
     epsRisk: 'Düşük',
@@ -1423,8 +1424,8 @@ export const PsychotropicSwitchSimulator: React.FC = () => {
                 </p>
                 <p>
                   {isEn
-                    ? 'Equivalence tables vary depending on method (minimum effective dose, DDD, consensus) and do not capture individual CYP, smoking, or age factors. Switches involving clozapine, D2 partial agonists (aripiprazole), or QTc-prolonging combinations require close ECG and symptom monitoring during overlap.'
-                    : 'Eşdeğerlik tabloları kullanılan yönteme (minimum etkin doz, DDDR, konsensüs) göre değişir ve bireysel CYP/sigara/yaş faktörlerini kapsamaz. Klozapin, D2 parsiyel agonistleri (aripiprazol) ve QTc uzatan kombinasyonlarda çakışma dönemi yakın EKG ve semptom izlemi gerektirir.'}
+                    ? 'Equivalence values above use the Woods (2003) / Gardner et al. (2010) 100 mg chlorpromazine consensus (e.g., 100 mg CPZ ≈ 5 mg olanzapine); WHO DDD / Leucht (2016) olanzapine-5 mg methods may yield slightly different ratios and never capture individual CYP, smoking, or age factors. Switches involving clozapine, D2 partial agonists (aripiprazole), or QTc-prolonging combinations require close ECG and symptom monitoring during overlap.'
+                    : 'Yukarıdaki değerler Woods (2003) / Gardner ve ark. (2010) 100 mg klorpromazin konsensüsünü temel alır (ör. 100 mg CPZ ≈ 5 mg olanzapin); DSÖ DDD / Leucht (2016) olanzapin-5 mg yöntemleri farklı oranlar verebilir ve bireysel CYP/sigara/yaş faktörlerini kapsamaz. Klozapin, D2 parsiyel agonistleri (aripiprazol) ve QTc uzatan kombinasyonlarda çakışma dönemi yakın EKG ve semptom izlemi gerektirir.'}
                 </p>
               </div>
             </>

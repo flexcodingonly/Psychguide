@@ -59,6 +59,11 @@ import {
   MERAK_SOURCES,
   getMerakArchiveTargetId
 } from '../src/data/merakData';
+import {
+  NEUROPSYCHIATRY_CATEGORIES,
+  NEUROPSYCHIATRY_CATEGORY_MAP,
+  NEUROPSYCHIATRY_TOPICS
+} from '../src/data/neuropsychiatry';
 
 import {
   ENGLISH_EXPERIMENTAL_META,
@@ -195,7 +200,8 @@ export interface ClientSearchIndexRecord {
     | 'medpsych_nexus'
     | 'prescribing_assistant'
     | 'evidence_hub'
-    | 'merak';
+    | 'merak'
+    | 'neuropsychiatry';
   section?: string;
   targetId?: string;
   queryTab?: string;
@@ -4108,6 +4114,181 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       approved: isReviewed,
       reviewStatus: entry.clinicalReviewStatus,
       terms: buildCompactTerms([entry.name.en, entry.name.tr, entry.clinicalStatus.en, cat?.en || '', entry.slugEn])
+    });
+  }
+
+  // Neuropsychiatry Hub & 96 Clinical Dossiers (12 Domains A-L)
+  entityKeywords.push(
+    buildRecord(
+      {
+        id: 'hub-neuropsychiatry-tr',
+        category: 'NEUROSCIENCE_PHARMACOLOGY',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/noropsikiyatri`,
+        primaryKeyword: 'nöropsikiyatri nöroloji ve psikiyatrinin kesişiminde klinik bilimler',
+        secondaryKeywords: [
+          'klinik nöropsikiyatri',
+          'nörodejeneratif psikiyatri',
+          'otoimmün ensefalit psikoz',
+          'fonksiyonel nörolojik bozukluk',
+          'nörogörüntüleme biyobelirteçleri',
+          ...NEUROPSYCHIATRY_CATEGORIES.map((c) => c.nameTr)
+        ],
+        synonyms: ['noropsikiyatri merkezi', 'beyin davranis klinigi'],
+        relatedEntities: NEUROPSYCHIATRY_CATEGORIES.map((c) => c.nameTr)
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-neuropsychiatry-en',
+        category: 'NEUROSCIENCE_PHARMACOLOGY',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'physician_clinical_reference',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/neuropsychiatry`,
+        primaryKeyword: 'clinical neuropsychiatry intersection of neurology and psychiatry',
+        secondaryKeywords: [
+          'clinical neuropsychiatry',
+          'neurodegenerative neuropsychiatry',
+          'autoimmune encephalitis psychosis',
+          'functional neurological disorder',
+          'neuroimaging biomarkers psychiatry',
+          ...NEUROPSYCHIATRY_CATEGORIES.map((c) => c.nameEn)
+        ],
+        synonyms: ['neuropsychiatry hub', 'brain behavior clinical atlas'],
+        relatedEntities: NEUROPSYCHIATRY_CATEGORIES.map((c) => c.nameEn)
+      },
+      stats
+    )
+  );
+
+  searchIndexTr.push({
+    id: 'portal-neuropsychiatry',
+    cat: 'disorders',
+    catLabel: 'Nöropsikiyatri',
+    title: 'Klinik Nöropsikiyatri — 12 Alan & 96 Başlık',
+    sub: 'Nöroloji ve psikiyatrinin kesişiminde klinik bilimler: nörodejenerasyon, otoimmün, hareket, nöbet, FND ve biyobelirteçler.',
+    badge: 'Uzmanlık Portalı',
+    portal: 'neuropsychiatry',
+    approved: true,
+    reviewStatus: 'approved',
+    terms: buildCompactTerms([
+      'noropsikiyatri',
+      'neuropsychiatry',
+      'demans',
+      'epilepsi',
+      'parkinson',
+      'otoimmun ensefalit',
+      'fnd',
+      'eeg',
+      'mri',
+      'pet',
+      ...NEUROPSYCHIATRY_CATEGORIES.map((c) => c.nameTr)
+    ])
+  });
+
+  searchIndexEn.push({
+    id: 'portal-neuropsychiatry',
+    cat: 'disorders',
+    catLabel: 'Neuropsychiatry',
+    title: 'Clinical Neuropsychiatry — 12 Domains & 96 Topics',
+    sub: 'Clinical sciences at the intersection of neurology and psychiatry: neurodegeneration, stroke, seizures, FND, and biomarkers.',
+    badge: 'Portal',
+    portal: 'neuropsychiatry',
+    approved: true,
+    reviewStatus: 'approved',
+    terms: buildCompactTerms([
+      'neuropsychiatry',
+      'neurodegeneration',
+      'autoimmune encephalitis',
+      'functional neurological disorder',
+      'epilepsy psychiatry',
+      'neuroimaging biomarkers',
+      ...NEUROPSYCHIATRY_CATEGORIES.map((c) => c.nameEn)
+    ])
+  });
+
+  for (const topic of NEUROPSYCHIATRY_TOPICS) {
+    const cat = NEUROPSYCHIATRY_CATEGORY_MAP[topic.categoryId];
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `neuropsych-tr-${topic.id}`,
+          category: 'NEUROSCIENCE_PHARMACOLOGY',
+          language: 'tr',
+          audience: 'clinician',
+          searchIntent: 'physician_clinical_reference',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/noropsikiyatri/${topic.trSlug}`,
+          primaryKeyword: `${topic.titleTr} — Nöropsikiyatri`,
+          secondaryKeywords: [topic.code, cat?.nameTr || 'Nöropsikiyatri', topic.subtitleTr, topic.icdDsmFramingTr],
+          synonyms: [topic.titleEn, topic.trSlug.replace(/-/g, ' ')],
+          relatedEntities: [cat?.nameTr || 'Nöropsikiyatri', ...topic.references.slice(0, 2)]
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `neuropsych-en-${topic.id}`,
+          category: 'NEUROSCIENCE_PHARMACOLOGY',
+          language: 'en',
+          audience: 'clinician',
+          searchIntent: 'physician_clinical_reference',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/neuropsychiatry/${topic.enSlug}`,
+          primaryKeyword: `${topic.titleEn} — Neuropsychiatry`,
+          secondaryKeywords: [topic.code, cat?.nameEn || 'Neuropsychiatry', topic.subtitleEn, topic.icdDsmFramingEn],
+          synonyms: [topic.enSlug.replace(/-/g, ' ')],
+          relatedEntities: [cat?.nameEn || 'Neuropsychiatry', ...topic.references.slice(0, 2)]
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `neuropsych-${topic.id}`,
+      cat: 'disorders',
+      catLabel: 'Nöropsikiyatri',
+      title: topic.titleTr,
+      sub: topic.subtitleTr.slice(0, 95),
+      badge: topic.code,
+      portal: 'neuropsychiatry',
+      targetId: topic.trSlug,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([
+        topic.code,
+        topic.titleTr,
+        topic.titleEn,
+        topic.subtitleTr,
+        topic.icdDsmFramingTr,
+        cat?.nameTr || ''
+      ])
+    });
+
+    searchIndexEn.push({
+      id: `neuropsych-${topic.id}`,
+      cat: 'disorders',
+      catLabel: 'Neuropsychiatry',
+      title: topic.titleEn,
+      sub: topic.subtitleEn.slice(0, 95),
+      badge: topic.code,
+      portal: 'neuropsychiatry',
+      targetId: topic.enSlug,
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms([
+        topic.code,
+        topic.titleEn,
+        topic.subtitleEn,
+        topic.icdDsmFramingEn,
+        cat?.nameEn || ''
+      ])
     });
   }
 

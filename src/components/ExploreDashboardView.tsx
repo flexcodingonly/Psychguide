@@ -44,6 +44,7 @@ import {
 } from '../data/clinicalTablesData';
 import { EN_EXP_BY_KEY } from '../i18n/enContentMap';
 import { SEXUAL_HEALTH_MODULES, SEXUAL_HEALTH_TOPICS } from '../data/sexualHealthData';
+import { NEUROPSYCHIATRY_CATEGORIES, NEUROPSYCHIATRY_TOPICS } from '../data/neuropsychiatry';
 import { MERAK_ENTRIES, MERAK_SOURCES } from '../data/merakData';
 
 interface ExploreDashboardViewProps {
@@ -181,6 +182,8 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
       labs: labCount,
       sexualHealthModules: SEXUAL_HEALTH_MODULES.length,
       sexualHealthTopics: SEXUAL_HEALTH_TOPICS.length,
+      neuropsychCategories: NEUROPSYCHIATRY_CATEGORIES.length,
+      neuropsychTopics: NEUROPSYCHIATRY_TOPICS.length,
       merakEntries: MERAK_ENTRIES.length,
       merakSources: MERAK_SOURCES.length
     };
@@ -258,7 +261,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         onActivate: () => onNavigatePortal('evidence_hub')
       },
 
-      // Row 1b — Sexual Medicine Independent Portal & Special Areas Secondary Hierarchy (6 + 6)
+      // Row 1b — Sexual Medicine & Neuropsychiatry Independent Portals (6 + 6)
       {
         id: 'sexuality-psychology',
         colSpan: 'md:col-span-3 lg:col-span-6',
@@ -277,18 +280,21 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         onActivate: () => onNavigatePortal('sexual_health')
       },
       {
-        id: 'special-areas-child',
+        id: 'neuropsychiatry',
         colSpan: 'md:col-span-3 lg:col-span-6',
-        kicker: isEn ? 'SPECIAL PSYCHIATRY AREAS' : 'ÖZEL PSİKİYATRİ ALANLARI',
-        title: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi',
+        kicker: isEn ? 'NEUROLOGY & PSYCHIATRY INTERSECTION' : 'NÖROLOJİ & PSİKİYATRİ KESİŞİMİ',
+        title: isEn ? 'Neuropsychiatry' : 'Nöropsikiyatri',
         description: isEn
-          ? 'Secondary specialty center for developmental neuropsychiatry, ADHD, autism, tic disorders, and pediatric parent guides.'
-          : 'Gelişimsel nöropsikiyatri, DEHB, otizm, tik bozuklukları ve ebeveyn eğitimine yönelik ikincil uzmanlık merkezi.',
-        metric: isEn ? 'Special Areas · Pediatric' : 'Özel Alanlar · Pediatrik',
-        subMetric: isEn ? 'Parents & Clinicians' : 'Ebeveyn & Hekim',
-        href: getRoutePath('child_psychiatry', undefined, undefined, lang),
-        icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
-        onActivate: () => onNavigatePortal('child_psychiatry')
+          ? 'Clinical sciences at the intersection of neurology and psychiatry: neurodegeneration, stroke, movement, seizures, FND, and imaging.'
+          : 'Nöroloji ve psikiyatrinin kesişiminde klinik bilimler: nörodejenerasyon, inme, hareket, nöbet, FND ve biyobelirteçler.',
+        metric: isEn
+          ? `${counts.neuropsychCategories} domains · ${counts.neuropsychTopics} topics`
+          : `${counts.neuropsychCategories} alan · ${counts.neuropsychTopics} başlık`,
+        subMetric: isEn ? 'Brain–Behavior Atlas' : 'Beyin–Davranış Atlası',
+        href: getRoutePath('neuropsychiatry', undefined, undefined, lang),
+        icon: <Brain className="w-4 h-4 text-[#22D3EE]" />,
+        variant: 'navy',
+        onActivate: () => onNavigatePortal('neuropsychiatry')
       },
 
       // Row 1c — Clinical Medicine Expansion (4 + 4 + 4)
@@ -523,8 +529,22 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         onActivate: () => onNavigatePortal('experimental')
       },
       {
+        id: 'special-areas-child',
+        colSpan: 'md:col-span-3 lg:col-span-6',
+        kicker: isEn ? 'SPECIAL PSYCHIATRY AREAS' : 'ÖZEL PSİKİYATRİ ALANLARI',
+        title: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi',
+        description: isEn
+          ? 'Secondary specialty center for developmental neuropsychiatry, ADHD, autism, tic disorders, and pediatric parent guides.'
+          : 'Gelişimsel nöropsikiyatri, DEHB, otizm, tik bozuklukları ve ebeveyn eğitimine yönelik ikincil uzmanlık merkezi.',
+        metric: isEn ? 'Special Areas · Pediatric' : 'Özel Alanlar · Pediatrik',
+        subMetric: isEn ? 'Parents & Clinicians' : 'Ebeveyn & Hekim',
+        href: getRoutePath('child_psychiatry', undefined, undefined, lang),
+        icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
+        onActivate: () => onNavigatePortal('child_psychiatry')
+      },
+      {
         id: 'merak-lab',
-        colSpan: 'md:col-span-6 lg:col-span-12',
+        colSpan: 'md:col-span-3 lg:col-span-6',
         kicker: isEn ? 'MIDNIGHT PSYCHOLOGY · CURIOSITY ARCHIVE' : 'GECE PSİKOLOJİSİ · MERAK ARŞİVİ',
         title: isEn ? 'Merak · The Curiosity Lab' : 'Merak · Kavram Keşfi',
         description: isEn

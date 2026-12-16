@@ -101,8 +101,8 @@
     "lastmod": "2026-12-13"
   },
   "/klinik/tablolar": {
-    "hash": "3b8bda43f0fe094739bfdd6dd8496aad77bc44faf1cf1a252be624dfeebd0143",
-    "lastmod": "2026-12-14"
+    "hash": "2a1cf1336668f8fcb5faee3a387d1b5db40515c20335a345635dd67deba1e064",
+    "lastmod": "2026-12-16"
   },
   "/klinik/degerlendirme": {
     "hash": "232b1a3f1c8bb13784380851bdf38f863a5c7fdeee79effa8861d31390ab6a7e"
@@ -134,49 +134,64 @@
     "hash": "b0e1e9be4a77891b1a855ec17d3ad7cb0b7b5fb897c3e892a43c01fc0e81352d"
   },
   "/bireysel/hastalik/depresyon": {
-    "hash": "5ebae7f395489d09c54939f8b4fe8147dcc7509ff9cc447dca2c5ce3072ed07f"
+    "hash": "387e7112d81a3abd01ed6b651429e17b296c0e7c7c7025214dd99d8e5497e2c2",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/anksiyete": {
-    "hash": "cdfd51b1fecc5a22efc0d6fa9721d649929f2dd956ca434cbf4e1753a6edc7d2"
+    "hash": "d1b7cfaedf8003e906272479ff9535fe38a89dce7c4e171bd22c4bc68b70ca5b",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/panik-atak": {
-    "hash": "41275190a8b528afbe0bef9211cec9704c6c0bbb6de033784bbb908db9d0d6e2"
+    "hash": "3d7c1409fc69705575815ffa6aaa3f0163d7bd5cfdae196f6e0d507213102a7e",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/bipolar": {
-    "hash": "5f13cd181e15cd88ad260a2b986df7b78f7812206c0076f83f17765c9f285a25"
+    "hash": "81ec36f1a3cb29db805c8851cfbef0b6a098d41671d09e5c6170b73fbbe36567",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/okb": {
-    "hash": "75504d2cfe820746d620f86b0f1acfd9951dfc8048cb25aee3df4e74117b1367"
+    "hash": "d6615adbff31cdfe9bc40efa8422528f435561ac8445ccd785ea0358fb25f520",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/dehb": {
-    "hash": "f6c6d486c51bc6457577f5efc3051b67cb8c08e0334553a67005d862858056c6"
+    "hash": "48302bd858d6bf31c40f7daeae78e97c93588738e5f5006222f7de887a929f03",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/tssb": {
-    "hash": "865e6aaaf34933fc5b2865f4a9dde9b24b0cc8e046cb4bfd95ba40c5159f3ba1"
+    "hash": "885a4012f0349b591f01bd1989c2188a0b81626474ca5851bd5418f75f95a926",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/sosyal-kaygi": {
-    "hash": "dd9e216c04bee0ee69cb9f6776a23f81b0ed594643e06ff1c03367bb02a772d8"
+    "hash": "bfc87a56570c43c72789b400f41bf4b5e1d9333efd258228545bca7d98c69462",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/uykusuzluk": {
-    "hash": "8be550e8102cb6bbfa2ecec324985b460be4011fcbdeab1bbdf7b2b63ba86c46"
+    "hash": "5f1e4161d6a2aaab316ab417f3dd7822ed40ccc6df99d25aed08f24f0f10d069",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/bedensellestirme": {
-    "hash": "9afa635a75803ef881fcf38fe9d158918d19b56ba4747887c4127bf9fd01c3a5"
+    "hash": "77516cc829d1d68193bf92e7f5cc79233b995048dd8d80c97abbf25990648fac",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/sizofreni": {
-    "hash": "0e7da4dfbb7540846440c6997c07a8e9f69be8edf338b72441af0be4bdce55e6"
+    "hash": "79e92d1af1b742589b0cb7da6003a70a9137d1168d378e621b87515ee9772648",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/yeme-bozuklugu": {
-    "hash": "c4b7d1e2bc6021dc5ea94e2806ab72bcf5ebc8e42fd62c35281905e68f4114e8"
+    "hash": "7999269b9f88ebb187c95c555a3d841f5acba2b1f3e36b72e5a1301fcd3174fc",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/tukenmislik": {
-    "hash": "5aec45d75b92cfaf279ca7748e0ee30cbd0137da74e390350cc63cad14c64999"
+    "hash": "4928a6c955335c7a6f70fc12e411b157c6a5767453a740682dab6fad05f80abe",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/bagimlilik": {
-    "hash": "bd9ecf9b660b58df5e33518afb87edd6f735d628f5f817e5b92ee21cfcad3e58"
+    "hash": "0b703181dc311122c9dc7986d9cc36c2b938871d1b3b620a3304d1a2377f1561",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/yas": {
-    "hash": "744f060a43efc749e783f39c8896eabb47c0dcde385886758ce9eb966c701269"
+    "hash": "c94bafbf4a94bb9be221de16f930e5dd5bd89491f48c2ae7121117a6ed9b01b1",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/belirtiler/mani-nedir": {
     "hash": "c7d8a3d000c15aa860f686934a09f502824685942cbd254360697eafa282845d",
@@ -3074,28 +3089,28 @@
     "hash": "05ab4cbfe3a4d41c307f972ae153956d9059ffbdaf47140b525f9ecedb35090f"
   },
   "/klinik/olcekler/cgi": {
-    "hash": "b2da23b83085c3faf994ec12441de11748b7ed11bd50dd334dc5a092d143b56e",
-    "lastmod": "2026-12-12"
+    "hash": "d5e6974a11c3618802f9d1eec7862eaade07cf9daec786c6422691122bbeb64c",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/edsdo": {
-    "hash": "5de2e71df3b90824628debd55f7124b7aac002dbba0be84ea0ced244b3d90716",
-    "lastmod": "2026-12-12"
+    "hash": "2e34caef4bf30dfe75cd4a399ddfd9ae7d017b96823fbeb66ac3a80cdb141461",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/phq9": {
-    "hash": "542a5c02e03efba124c0512d21f0542183731bd803633c0e2b5e2383698e2af8",
-    "lastmod": "2026-12-12"
+    "hash": "30408eb4e79e604a9db56b6e8b060a342250c8b5d27fa4d716fcb3fef6beb71e",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/gad7": {
-    "hash": "13aca2a1e9a9637d79c41a9483b6fc205b54b5c9977d7d5e6a8fbb16483664c3",
-    "lastmod": "2026-12-12"
+    "hash": "45527c3e20b0e57bf8909a74d4b317abed5a766b4a3c7036c407197465191cad",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/fnbt": {
-    "hash": "a120607936da840c7b26efadcc7c0a8052c51d9c59fb7cdcf646ea45878992ae",
-    "lastmod": "2026-12-12"
+    "hash": "31da4c6f2aa3280da4109dc5b35e6ba98ad7a905e75c448a0a8289af7e6596f8",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/asrs": {
-    "hash": "d28e8b59f532e881ebc8f6670a9489586d09fdb46f87819f87c2fe87ddaf6f02",
-    "lastmod": "2026-12-12"
+    "hash": "2a9812e7c80fa29bc21aeebd59f796e34441b8bab8e590bd054a5f593872efbf",
+    "lastmod": "2026-12-16"
   },
   "/klinik/acil/agitation-violence": {
     "hash": "b7645ae6c2b4b9a63efbd460ed4a581c2445c5f472887235befffd0a3b1dad0c",
@@ -3151,204 +3166,204 @@
     "lastmod": "2026-12-12"
   },
   "/klinik/olcekler/bfcrs": {
-    "hash": "d1f42bdf0055a7b66f81c12851252c99d678e841c5c88ab688b86d1557ab00df",
-    "lastmod": "2026-12-14"
+    "hash": "f14e1695f7bc7dd0ff31ed73d8af9f872fdbe58354e32b996290444bf83bea13",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/ddo": {
-    "hash": "f3fb9f8bbc1e49989962c54acc1c39a5c1377dcec3bdd7bd72655daca7060782",
-    "lastmod": "2026-12-14"
+    "hash": "6d5815dff64be5e2f7e062cf45aac07a4aa0b7a0de51ba49015a30df72184dcd",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/hado": {
-    "hash": "bdc2f5c22ca5fe4a15478eabded50ec63886adf333d347476e8dc3189b264cdb",
-    "lastmod": "2026-12-14"
+    "hash": "378b30c4bfc5f1d4299bdbbff20260a6ad324de41a91bde7d7770b07cee599c1",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/scl90": {
-    "hash": "5cfe50f462942a5ca31facd82afc9992aa92b6aa0acaa40275367da3e8dbf255",
-    "lastmod": "2026-12-14"
+    "hash": "f32abebd97468ec086735b7d8447d2c6199272480becec340387b22180a7ceb6",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/mmse": {
-    "hash": "9055871a52b92cbc504e72353d09d7c18b7a0dcd45882573ecc95e1d859ff6cd",
-    "lastmod": "2026-12-14"
+    "hash": "7dedd6e670073be6d88deb8bd02cb91fd6bd51abb3425c0cfaf2319d6af152f4",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/bss": {
-    "hash": "a0ea9851aa946014181b2bac85b23afbdfb933da7a88995d28587783c31a2cda",
-    "lastmod": "2026-12-14"
+    "hash": "928eaba7cf52453a5f40808cc9037b90b23e6937d318828899ba9170f1fa1c52",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/gds30": {
-    "hash": "026525b009a4e67bd59c9eb4ba115d750915b11396541fed90864bf10ec8f21a",
-    "lastmod": "2026-12-14"
+    "hash": "c6d384fa3ab870d10a466ba2cdd9ac3dd74d2f0a8b9bcca127e0d6ce6ed25d7a",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/hamd": {
-    "hash": "21f335b9c1a34fad8e95dc72b4b2fb9b263942100ab294fa9e1445319f1250e1",
-    "lastmod": "2026-12-14"
+    "hash": "aa8a3869e1d5e592f82dc19458803927e2378242d16a4cc16363fa1940c56d04",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/madrs": {
-    "hash": "8df36f3adeb6aef10a10e0188c76c3af6aca0f53e13c0c60f94f8c0c3fbe0c8f",
-    "lastmod": "2026-12-14"
+    "hash": "7839666a0248fabd5fce05cf632f06470d1e4e3eb6a9301f677c47c3f3989b08",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/bai": {
-    "hash": "c674b6e2649a5d17f13295090145024f45428b9fdb57cce6867434621542e413",
-    "lastmod": "2026-12-14"
+    "hash": "0ece9d0cceee7686880fee3d68744d37b326f52d6b2c65b0e9bfabd7794c0197",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/hama": {
-    "hash": "755da8cd48fc01e68d6552a715ba3ff2fafc14dd7eafb48ada7ba1d40b7a0733",
-    "lastmod": "2026-12-14"
+    "hash": "d5ef6a9ae2d894efc92629cafb5d168fa65de7f0800f60c9715b1df8d7f4fa25",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/pdss": {
-    "hash": "c334cb7d9a2b7153d135effea9650a3db3a7d786d74f8356b3aa1fa82133f01b",
-    "lastmod": "2026-12-14"
+    "hash": "5c50922ceb538a57fcb0f20da9bb2f69deaf787109d2d79bcb1960fd27f96c47",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/phq15": {
-    "hash": "c2472d0b3fa7b6bd871e0d8c892daae881dda314e42673180afe38dae6b22df1",
-    "lastmod": "2026-12-14"
+    "hash": "472928d630d29f12150eb85b7a5c8ce564559fbe613bc48e1352292cf9dbf40e",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/sascr": {
-    "hash": "0c68e714252a1ca5bf45fecc80119cfdd0c9a99a830fb7f53d7a6e4593012665",
-    "lastmod": "2026-12-14"
+    "hash": "4a5f7ee7928b49f10ab2b1fe18a9dcab23250dda8d2a47f3a53a9dfe458c7429",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/icgoru": {
-    "hash": "8511d42188593196af9fdd65b4253a9b4e3944e08bedba8884faaa0c131fb454",
-    "lastmod": "2026-12-14"
+    "hash": "2a2249b2bba3a4bb4f6b069f91a88646dea60d153671fd03c77522953313a8d4",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/bprs": {
-    "hash": "3423b5b826e6d6537a28149ff14d4c070cf1d350c4729e7bd9bc5fb7dc808e8f",
-    "lastmod": "2026-12-14"
+    "hash": "8898500a6babd829cfb35e3de6029b5435a6c8c651a4aaf89fec963f592a3169",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/panss": {
-    "hash": "6e0a69ea57e9466f1903a27d5b9ded326a5ff7d3f667117c83f654f7ff316521",
-    "lastmod": "2026-12-14"
+    "hash": "3bb03bde1c95e57977d4b1cedfe580d1612cc9e4cff70ef045f388442e11de8e",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/ybocs": {
-    "hash": "dd41628ade0498dff6bdd4e3ff0d884d4941f4314ba6e0f7ea8be46b4cc34efc",
-    "lastmod": "2026-12-14"
+    "hash": "9a70f7ae47af450a139d3414e5392c69979796b0f5c8962701cba17f5ccd980e",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/cybocs": {
-    "hash": "a6ca56ac89fae259722dff8748dfd0d3747deb608728fc6807d50e3f9d927329",
-    "lastmod": "2026-12-14"
+    "hash": "75a9c7c840e0ec40d4fa174f7fd0be23e8f711dd1ce6748b56a7a2928a5b38e3",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/caps": {
-    "hash": "f884983461e26c038e7163d3f24e4d608a5b6c4a5197d48b439a4611a1c27684",
-    "lastmod": "2026-12-14"
+    "hash": "02a82fe0831c762672ecae5e0d788bc620ae18e389a4ecc9a4997833cf4ed0b8",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/ctq28": {
-    "hash": "74b7e14199bac345df123d40d2f4dbddc0343154a985400fc32f9adf59277d2c",
-    "lastmod": "2026-12-14"
+    "hash": "371fb5aa24d5ca8d6850c2fd2d5c532b0d6c85a047eaa2acd8f4efc8212cadbe",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/dbgc": {
-    "hash": "6fe66fa4fb831e42c662e9eafd4b332b1033f8ae3057b578d8d7b47b9bac809c",
-    "lastmod": "2026-12-14"
+    "hash": "4ea697be8e21c277cf3316cf721d924937eb8205c3f861a983dcb70a989f7135",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/icg_yas": {
-    "hash": "334abeb0d132a8b59d4215b10782d881fc2727dc5592f4aeed94ca245d411ba9",
-    "lastmod": "2026-12-14"
+    "hash": "8fe746a412c937fb23fbcae4df9871a4d09fedbf76aa0e8618c885afd2dfc53c",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/lec5": {
-    "hash": "b93e1d7d81aeb360735dce1608a4aa7dadfc3dbf45725c16ec6517f5a86ec3d5",
-    "lastmod": "2026-12-14"
+    "hash": "28f9a440126e0458e198a0ca8acad0f718e3fcea509a5927ed6f5b379bbc065e",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/audit": {
-    "hash": "301dc9933aeaeecfe49387aba5c8275950b5e964bbde1f34779413e6c21e888e",
-    "lastmod": "2026-12-14"
+    "hash": "b74833bb29dd77f699fd3df94cddd260d00b910cec75e49cc5420c25259aa757",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/ciwa": {
-    "hash": "ce4537136259620b221024754facc67b4f1a04436f40577896a7eccbe1cf2c0d",
-    "lastmod": "2026-12-14"
+    "hash": "5c8e5e92c61bdbc1f4501c6d4bd2b4e0b6587cf9149fd40932df4cf6a7cf9348",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/dast10": {
-    "hash": "bbd6ba30b591aa3796803bcf3e41181b7ff9af5cdb76bbb67563ed551f683191",
-    "lastmod": "2026-12-14"
+    "hash": "b858ecce8bbeb7ca3c8a0c2fb4237b4ffe60a2323722e38ef71be728c772f1a4",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/yso_kf3": {
-    "hash": "ae5b3613e7cf47eaa4dc4fb753f84816ce2421a5a0bb135b6f5810f8ead6264d",
-    "lastmod": "2026-12-14"
+    "hash": "4f2e3eba5d3450c532119e0665e5aa5479015e8d8ca8ece2355f2f44b44b7707",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/bcsl": {
-    "hash": "14613073c12aa0b937fae435671ede848300ccc28206110b815ac7cb4748d705",
-    "lastmod": "2026-12-14"
+    "hash": "55e5db71d293998fabee005e74c094317b5f1de657ca1646c10cfa34920917fd",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/pbq_kf": {
-    "hash": "9d698caf860c4144b491fb4140c4b6dfd7c90daac3d7d7a0621c3ab31a9cabd8",
-    "lastmod": "2026-12-14"
+    "hash": "af7e1340c1e7f77f82485d820c1973edb40b9e76450417355c040f157127ae00",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/dusunce_ozellikleri": {
-    "hash": "11b719bccaf16f1bf57f26ffe85b81e386bdf3732583d9542cc4a6adc1b6dcd4",
-    "lastmod": "2026-12-14"
+    "hash": "9301f415222ec3d548c135e7216c456438923c033716da0cabd75189f741975e",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/ymrs": {
-    "hash": "3985bfc80178778ed8f76de3650cb1a24114d279a27d31d5b121de69ca3b1ea3",
-    "lastmod": "2026-12-14"
+    "hash": "29cc25af181a86bef89b44951d9b411918d414f85d46fc048c260ead6b18d171",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/asex": {
-    "hash": "1d6f403662b6ec25669acf4b01a0606a0b0f6b13950083c3b42e52d438c05820",
-    "lastmod": "2026-12-14"
+    "hash": "d441a7e62c9e6148d50a87736ff73e8984606727e93d3e1171f37e7a2a4b8a3d",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/borderline_best": {
-    "hash": "be0e61343a956f6b76320a23f12cd437a46f702c1d274a5795596267b02c3462",
-    "lastmod": "2026-12-14"
+    "hash": "a3b78398be3868bf14554f3c764ef2ba9d777318315c188ea1326acafb8086c3",
+    "lastmod": "2026-12-16"
   },
   "/klinik/olcekler/pid5": {
-    "hash": "49788bc3f1297506a93ed76f3b8c075ffb6ff46cfbb713491ea58f0fede9bf0f",
-    "lastmod": "2026-12-14"
+    "hash": "5e87299e1757b85b3f157d2643c1b2edc5d1632c1b175dadab960210783b6790",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/borderline": {
-    "hash": "e14db9fd3988eab89477e91956d113446fb7be3a442089fcb1609e46ef50f975",
-    "lastmod": "2026-12-14"
+    "hash": "a1269f4bb4456dd6e2fee5f143522378ce8ca005248cde6b0068d499ec2cb644",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/ozgul-fobi": {
-    "hash": "1c120483ce4a2da90cedef1a731e9d55704c3f607b69312f68eba27f65377de1",
-    "lastmod": "2026-12-14"
+    "hash": "9add6e49e302baafb30cad34ca36a895b8f54a937904c6f4173d43d6ffcf7f07",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/agorafobi": {
-    "hash": "4a1cc4d4ce6b7ae919d3b2960ea1b1829d6bc5e37468c55434baa702cdc4b0b8",
-    "lastmod": "2026-12-14"
+    "hash": "c03d0c9e4907e273b719f34030f37a4bf3a5c190aca4a7aaede35a5ef42b906a",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/dogum-sonrasi": {
-    "hash": "6052d435bb66aa70d16ad75f53e1164040e31c325a9566bc7f75a28068595920",
-    "lastmod": "2026-12-14"
+    "hash": "c91ae1bce4c94116a5c2483f14991f3662735d09e1797c65233b00429541964e",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/pmdb": {
-    "hash": "46a2a09482617485352924f0e543ecfd57e759f7bc04b4d37ba30fec676c3dcb",
-    "lastmod": "2026-12-14"
+    "hash": "eac8426c4969a759bd182be687af7abe505486b5d3423454356115977ac8d329",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/dissosiyatif": {
-    "hash": "b459dc635e2282432a793105205b345bb7d8eb439aca9f336963ba21ec959c73",
-    "lastmod": "2026-12-14"
+    "hash": "287a14503ebb092d17814b3fce9ef6264833b7e10183b09964f85ed646b6d01a",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/beden-dismorfik": {
-    "hash": "f6c068b4de3e32bd08c76287d1c6a1f5d75e7d148598f368ec729c0db309b4d4",
-    "lastmod": "2026-12-14"
+    "hash": "1118f9e21da8c6e21ebfb99fee5525cb42a328715bb94eb1ac43ee911412cf80",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/trikotillomani": {
-    "hash": "0445d21dccf788fe65db97f6020d79a967b063e83216fd19b14b9efcce0ceab8",
-    "lastmod": "2026-12-14"
+    "hash": "22ad263e12d4918ab0cfa6ecd7b20f24eeba3f4aa987b384772f6f01b6112671",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/demans": {
-    "hash": "9bba2fa9f228f36df8fc327a83bf8c968004e775ba3cbd556f9f336782af308e",
-    "lastmod": "2026-12-14"
+    "hash": "4d6da100165b721b9079c54f06dceedeabe57fd90fef1d634cee60a1ef48b5ec",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/otizm": {
-    "hash": "31f508659d63e877ff3f74d12c79397b47099647d82694df53adca826ff890c2",
-    "lastmod": "2026-12-14"
+    "hash": "649a31722a8b8465905a5e4debb067b01a4363a7840a40bd27bed7321f76622b",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/cocuk-dehb": {
-    "hash": "580680e7ac08cf8eaba813a18fb4ba9cb75f6fe09dc389aa1b58e6495ed44709",
-    "lastmod": "2026-12-14"
+    "hash": "6ae0a72024d2ebd43a919b1f3722493ef5359a8a8245507ad6e16c01f860d14d",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/tourette-tik": {
-    "hash": "074d71cc931e85116edf28f45e9785e133e30f2c2fc0eb134a273368aa6a0955",
-    "lastmod": "2026-12-14"
+    "hash": "5559ba60141c363e0571bd925c7050376323647133b5bef1a2311f5f86d95f21",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/deri-yolma": {
-    "hash": "669618377b209ca552d3b51a39e8585d1366dc41b874125c7ef93cdeccf032e7",
-    "lastmod": "2026-12-14"
+    "hash": "fff07bb45dba7d1c924f9ec70284c791e412158b511be3436c4154c12b0da23e",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/tikinircasina-yeme": {
-    "hash": "f0644e0f3d03a89b6b160a02318626b7e7e7ae1ad4c7aef574f7501b539af6fa",
-    "lastmod": "2026-12-14"
+    "hash": "7a1ddf1d1ceebec2b339a89a0a4778fd2fb0b13a8da1cba265410da2758de5fb",
+    "lastmod": "2026-12-16"
   },
   "/bireysel/hastalik/postpartum-psikoz": {
-    "hash": "96c9e1fb6fa6340c4e76b98b78ff25846a83b6ca22ffe41b6abe7463bb2b46ea",
-    "lastmod": "2026-12-14"
+    "hash": "8f7f9df6d303bb22b25552debf064ff842b6f0d853b5e05f4dc058d589ea1577",
+    "lastmod": "2026-12-16"
   },
   "/cinsellik-ve-psikoloji/cinsellik-ve-ruh-sagligi": {
     "hash": "00335b6538884e7424723d611b86d3663d77f3168648734007f67f18ae466e38",
@@ -4498,6 +4513,394 @@
     "hash": "cf7bc6b494f1eb914e763d741794743c5a5e8b3d3664b1721ec557540df30351",
     "lastmod": "2026-12-16"
   },
+  "/noropsikiyatri": {
+    "hash": "ad212321ee7b91294de9f003ecc477e0cce94da3751384242d102056e3cdbb9e",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/alzheimer-hastaligi-noropsikiyatrik-belirtiler": {
+    "hash": "a95bab0aa4c52b2eecf74b4d8f31d41c9e944d1f735eae15f414feef08e699d8",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/frontotemporal-demans-psikiyatrik-taklit": {
+    "hash": "306e6204ab36c79763c2bafe8932db422b1bc05a9ab1b57e7ad28eb8ba433a55",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/lewy-cisimcikli-demans-ve-noroleptik-duyarlilik": {
+    "hash": "781dfff71493cb73e1a033f09a6f83d897826e8802eb51f8a844a96e41c9cdef",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/vaskuler-bilissel-bozukluk-ve-demans": {
+    "hash": "8598daeae7b66efe3716bb6c8ace6f5d63043d16c1e5e75ed706201f3376d7e3",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/parkinson-hastaligi-demansi": {
+    "hash": "03cdf54e5658e65123ecbdff6cac4c469b17d9942cf21db039befd809c5030d4",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/huntington-hastaligi-noropsikiyatri": {
+    "hash": "6e847599dd201175f819d6b54974dfcacaca4e96cfe2093c6541ce8ccb7f4d7e",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/prion-hastaliklari-creutzfeldt-jakob": {
+    "hash": "483499239eb29ba103997b385d34cfe228bb426fbe4037e796aa26957dbe373f",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/posterior-kortikal-atrofi-ve-mci-ayirici-tani": {
+    "hash": "8fd918d4a5eb7f9484ac14e08052a797fac46118ab203d6ce08a94e174db478d",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/inme-sonrasi-depresyon": {
+    "hash": "e441f085787342c83c5824abb39b818839edfa31244b2f84b8d55407074b5a7d",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/inme-sonrasi-apati-ve-abuli": {
+    "hash": "34bb4276eb5bf06242239c03ed7c621b626e8b0d7e272ea911111bf8a76d6d37",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/vaskuler-depresyon-hipotezi": {
+    "hash": "2e87a1f395fb32c826d6cf77f52f9218b5455d79b917078cb2388420ef856568",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/inme-sonrasi-mani-ve-sekonder-psikoz": {
+    "hash": "96a4676d106f8b0c645bbb62c7ef69fc32bc58d74b474e53816595bb8ca5b16c",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/psodobulber-duygulanim-pba": {
+    "hash": "c1183bd08c047637593cafa37079d67bc1ebd0d019fdc7edd1665566458ce515",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/cadasil-ve-kucuk-damar-hastaligi": {
+    "hash": "82031c5ffd32aacb400517ada5bfd5b0b74883de20da44b9e73ba2eacea13fbf",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/talamik-ve-frontal-subkortikal-inme-sendromlari": {
+    "hash": "ff234866291aeddb01c8192b10b91bb243b46d48bbc356eca184dded4a4bd7a0",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/subdural-hematom-ve-sessiz-vaskuler-taklitler": {
+    "hash": "a3c663200c12771af891ab19a81ce1c8c75e15f90e9bd57093c8432a663cfac9",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/parkinson-hastaligi-psikozu": {
+    "hash": "c18f83da01a1cd947551e363f51b1b6c8d153525422792997513e04d3ab27b1d",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/durtu-kontrol-bozukluklari-ve-dds": {
+    "hash": "4b90805dceabef42d790eabfcfd5deb97c8d5aa2353b4c4aa195817b9f3e77c0",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/tourette-sendromu-ve-tik-bozukluklari": {
+    "hash": "030a3dea05884f079c0ac04f257d4745eae6534bb2df50799bec4d6f78b285cf",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/tardif-diskinezi-ve-vmat2-inhibisyonu": {
+    "hash": "fa685d41c854ff0086e84d346f45ab8b71ba1043c1c81952011477244b742209",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/ilac-kaynakli-akatizi": {
+    "hash": "49674b00e47f9eb5afb21228e52cbffc2e38c8716e96df816481e701bfedf60d",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/akut-distoni-ve-ilaca-bagli-parkinsonizm": {
+    "hash": "3634ab2c875b979fa66c717454b383adcdc066b2ec1f91d2d53d1b8bd8a871bd",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/wilson-hastaligi-noropsikiyatri": {
+    "hash": "be3a54261efcde24952b1982dbf35438f292f524e1fa5e0b58cdf17b80465788",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/fonksiyonel-ve-organik-hareket-bozukluklari": {
+    "hash": "59b2a2c802a00ca59a6fdb747b9cd348d58a3b6a20e9b766fa852a0d0538ff01",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/interiktal-disforik-bozukluk-ve-epilepsi-depresyonu": {
+    "hash": "d1bafbe00daf53f4d98fe5ccb0bcd5d1051b67b0cbd0739bb7a223ba9c396193",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/postiktal-psikoz": {
+    "hash": "9b50e62a6cfc6ec963117b63ff700ebbeb5a6f3c3f9909e746eb184063772393",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/zorlanmis-normalizasyon-landolt": {
+    "hash": "5acebf9db4745f60b50f4e725588ae5304103b8b8f5de4aa29771481938bae5f",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/temporal-lob-epilepsisi-fenotipleri": {
+    "hash": "cbd08d584727262f08c418f5fd4d4c2943335eceeea4fdadb9bf89bf60ea92ae",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/nonkonvulzif-status-epileptikus-taklit": {
+    "hash": "3cb909c6dc6108a6a4f9b4f8ddd8f204e1263020591568c1136a89ecea34f402",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/fonksiyonel-disosiyatif-nobetler-pnes": {
+    "hash": "5fe23fa789b36fbe852aa87908b1a0ef694c620722be716396b43e1e9c852fa1",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/antiseizure-ilaclar-ve-psikotrop-nobet-esigi": {
+    "hash": "b6c4038b7e8095eec98d67552bf799ff2816aac69d5be9587e2e24f791d9ebf7",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/epilepsi-cerrahisi-sonrasi-noropsikiyatri": {
+    "hash": "0516524f38435ba957a9d750e6823b4ab3b46197ca0a860b19ada8bd1b55b6dc",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/hafif-tbh-ve-uzamis-post-konkuzyon-belirtileri": {
+    "hash": "751ace0f9697c8d56b1608fd7b84acfaf01a9690705b7240c90916ca3991c34f",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/orta-agir-tbh-noropsikiyatrik-sekeller": {
+    "hash": "b4b98b5bcedf9cbb66a7f2fc5c2cc5b1dfd51b402afa39a4ff856db255c7b0bb",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/tbh-sonrasi-ajitasyon-agresyon-ve-disinhibisyon": {
+    "hash": "dedbf6978128378e26d87af766faed1af1fd7c36f688011c2ca97fa721206017",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/tbh-sonrasi-depresyon-ve-tssb-ortusmesi": {
+    "hash": "c7327fbcd3fa6ea4773f5258ae9f4f275299446cf6097a629746521e6ab649cf",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/kronik-travmatik-ensefalopati-cte-kanit-sinirlari": {
+    "hash": "083d627704e3c4926d3ec79b34ae179e2f631e76162a3fc0f46bf45b21216b86",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/tbh-sonrasi-anosognozi-ve-diseksekutif-sendrom": {
+    "hash": "a93a8c2977d83ed96af93943451225326e9c22ba9efccab5ea6967eb80eb7106",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/tbh-sonrasi-uyku-uyaniklik-bozukluklari": {
+    "hash": "0ea2a9d61aa9d72985f5a44aca4ace3316f8054781e4e529d8ebd131b5309954",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/tbh-sonrasi-psikoz-ve-nobet-profilaksisi": {
+    "hash": "34fae6fd70c3cbcddac5b8a76b036fea5dd0ed5dc7ec1132b77cf21805897c38",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/anti-nmdar-ensefaliti-kirmizi-bayraklar": {
+    "hash": "fa73bd49d48b33e350f3106b296946905130558dfafca35f00841a37bb6e9d66",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/lgi1-ve-caspr2-otoimmun-limbik-ensefalit": {
+    "hash": "00a597c5cff990ef8e7eb78997a8ecd2b97291007165ee01846326bff3b68d1b",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/sreat-hashimoto-ensefalopatisi-tanisal-ihtiyat": {
+    "hash": "6866630236f36ecf800ac5904bc09b4b3c174bb81ecf68d78808d7a31b999a46",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/pans-pandas-kanit-ve-tartisma-sinirlari": {
+    "hash": "3e1fe25186ecb9cc489161c3032c4c1e5fbc6de8e50272f8cb5a100804ede6cc",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/noropsikiyatrik-lupus-npsle": {
+    "hash": "60f42b441b82e35ba750ac5094baeecf8eafb9de16864df564b3b93a302bfeb1",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/multipl-skleroz-duygudurum-yorgunluk-ve-bilis": {
+    "hash": "7fd4445757ff211becb431a5aee6ee9c4d6e1003160c0ca21fd848e14fc8fac1",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/norosarkoidoz-ve-sss-vaskuliti": {
+    "hash": "4434a563b75ae7c97d611ce2e3af7add1aef8a9e66eb9593cb7e5dbd4d8d8349",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/norosifiliz-ve-hiv-iliskili-norobilissel-bozukluk": {
+    "hash": "83af06cb0dc1f5488edaa2debf29c7b34770f2356caa33bbc92e45f8c096828d",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/fonksiyonel-motor-gucsuzluk-ve-hoover-bulgusu": {
+    "hash": "a4a6fcc54885ce821d26fbaf39964149387fd0a1ae00b2b3940c0412450ab3c5",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/fonksiyonel-tremor-yuruyus-ve-duyu-bozukluklari": {
+    "hash": "a33c24c9771307d257ef6f106a4b3b2e1f2e06283781a0528b387475982cff0a",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/fonksiyonel-nobetler-tani-iletisimi-ve-psikoterapi": {
+    "hash": "66f205363c63c5986b3b1239b40139fc2c249fcfdae1795abcd640ac38dbeff5",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/persistan-postural-algisal-bas-donmesi-pppd": {
+    "hash": "f263ed8df5959a509f3a10d08e32a747c5c3f4421fee6d8f3d7641a92874f31e",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/fonksiyonel-bilissel-bozukluk-ve-erken-norodejenerasyon": {
+    "hash": "1c9948bdc2ce0bbfe047b44eee48a6ef32b29efcb613211563d19e387f110b2b",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/multidisipliner-fnd-rehabilitasyonu-ve-stigma-azaltma": {
+    "hash": "4223d7826e776afaa224524a7839d50f631da2eaf64daa74b843c3ae78274ae5",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/somatik-amplifikasyon-ve-ongorucu-isleme-modelleri": {
+    "hash": "8ba4a9d7aa78b218e83ed6bf9ed6199ce5106c54554238f7e324f13b48431b83",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/yapay-bozukluk-temaruz-ve-fnd-sinirlari": {
+    "hash": "0b1266f90b7d5ed788a3d7476e58ba9159734366cfdc9b9fa62c97cfdb6147e3",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/22q11-2-delesyon-sendromu-psikoz-riski": {
+    "hash": "f7cbccbd2fda637ec5c6fc24cb6d447fc527fbf38f49a46e790b78a15f19a169",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/frajil-x-ve-fxtas-noropsikiyatri": {
+    "hash": "d4a2896147c9a7dadbdfbdfe54d6671bd9c0a99bdd3dd8ac1c5dd0e71b4026ef",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/rett-angelman-ve-prader-willi-sendromlari": {
+    "hash": "aa4dfcc43c8707ef6292a59dfe5e471c34cb1986b6fb4b630b51f63e20563ec8",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/otizm-spektrum-bozuklugu-norobiyoloji-ve-epilepsi": {
+    "hash": "2300c7442b8da2b0d06ed01bbfffc2452d280d987c40dd2a26625f256a317c02",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/eriskin-dehb-frontostriatal-serebellar-aglar": {
+    "hash": "5f0aa10eb77fa5f3bbf54b7924d5451de1b5e67d8e3b2d10efd595de7ab9f532",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/tuberoskleroz-tand-ve-norofibromatozis-tip-1": {
+    "hash": "fe9bf323333e699a38ae570190e641f42bd09d416dc63751007faeb336710b6b",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/klinefelter-ve-turner-cinsiyet-kromozomu-anoploidileri": {
+    "hash": "26880cd889efdbc615974be585f6c8c87227a6aa35add47e450a8b374c7f5477",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/psikiyatride-klinik-genetik-ve-cma-endikasyonlari": {
+    "hash": "f6c48bdde9acd89308b8e79a037eede7001d4797a8517d25898b19f8f7642e3c",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/rem-uyku-davranis-bozuklugu-rbd": {
+    "hash": "aeb36767a2f6bf15ad910221dea9425bc78e682c112d709904fe4c34d0dba392",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/narkolepsi-ve-hipokretin-oreksin-norobiyolojisi": {
+    "hash": "304eb90237200e724ea0761b95fcf8dc876a7c699595268b84acf72db513545c",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/kleine-levin-sendromu-tekrarlayan-hipersomni": {
+    "hash": "024adfec383d14ff83771a7df7a9fc5657e46fc3831ae40b0a9889c37e76fedd",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/sirkadiyen-ritim-uyku-uyaniklik-bozukluklari": {
+    "hash": "9bc002eebf87930fc48edfe05fd1698bdd11e9a85d811303d2850ab4d813865a",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/obstruktif-uyku-apnesi-norokognitif-ve-depresif-taklit": {
+    "hash": "4519bed535001af48a9aaf37839a6b039a68d5085cbeb0abe1c0ef1333ccdaa8",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/huzursuz-bacak-sendromu-ve-augmentasyon": {
+    "hash": "f14e7e816975eaf69fe6933abf1e9094e50a23416b7264a23a18bd1edbde4152",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/olumcul-ailesel-insomni-ve-prion-uyku-sendromlari": {
+    "hash": "c2bc8f86b087975b08cb48d732be154d3291020b6f62f57cb9ad0a55018474e9",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/polisomnografi-ve-aktigrafi-endikasyonlari": {
+    "hash": "2c1b2a5b09fab87488694f0c138d816424995d25433de4e8ad803edf740682a4",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/bes-frontal-subkortikal-devre-anatomik-lokalizasyon": {
+    "hash": "1f11d22fbfde4d946bc0c9ac17fc4e2a1288e824e726ff4e15e4ebc4893f5d8f",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/yatakbasi-yurutucu-islev-muayene-ilkeleri": {
+    "hash": "e0632ac9484c0ea6943ae918a2618bc7f476d1d7bc920161c97f7873f4ba4a1c",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/afazi-apraksi-ve-agnozi-kortikal-lokalizasyon": {
+    "hash": "7330e55091cb8ae9fcc9d714a55d88c890637fff6a619a1065d38ead1a13edec",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/sag-hemisfer-sendromlari-ihmal-anosognozi-aprozodi": {
+    "hash": "ac853c4a37843cbac47362f2b54b199ba9650a50b69bc86dc4eb175410959524",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/bilissel-tarama-araclari-yorum-ve-lisans-sinirlari": {
+    "hash": "49ab7eee19495c7ccd7a002ca9062fe8dedbd6c6d2d2b0c07712bd0e44779417",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/deliryum-yatakbasi-dikkat-muayenesi-ilkeleri": {
+    "hash": "83bbfc03f558af9ac464d10ee08944a1ed468a2bd7d596b501004c8134b0f151",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/katatoni-sistematik-motor-ve-konusma-muayenesi": {
+    "hash": "b7955bae47db60068a1ac5e2bf921fa70fbf7f9d879ec1f7d2f7d4c29891ee40",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/performans-ve-semptom-gecerliligi-ilkeleri": {
+    "hash": "be48343e04bd188dba61a88b9793817d72b0b9c6bbc02862766e85751bf80312",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/rutin-ve-uyku-yoksunluklu-eeg-tuzaklari": {
+    "hash": "609667953d7877ca7d5ed60e3eee9570beb1b14e382b6579f546dc73e040c3f0",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/yapisal-mri-atrofi-ve-beyaz-madde-paternleri": {
+    "hash": "7e9610feec83ad7ea86d01ea0566b830af6a213d98ba540b75cef47fd908716b",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/fdg-amiloid-ve-tau-pet-biyobelirtecleri": {
+    "hash": "56ece5feee5cdf0e43aba04659fc1bd22ea466d1ff77e2f15440c8e41ce77d4a",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/lomber-ponksiyon-bos-ve-otoantikor-panelleri": {
+    "hash": "ac1b16a49d909060e5918d73e90345d0f8c410d6d02a3117f96b6dd8acc30bd8",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/anti-amiloid-immunterapi-ve-aria-izlemi": {
+    "hash": "ee15ebc891d4f75c654925fa2a8b36cb5425f87e3722ffb693c03ecc876e1d6c",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/apoe-genotipleme-danismanligi-ve-sinirlari": {
+    "hash": "9f9ecbb40ae05a172ec8a4b1a5c1206e2d2c12a5254a3f001c0b014a512952e9",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/normal-basincli-hidrosefali-nph-ve-bos-testi": {
+    "hash": "7d5dfefa1a43f275defa647d5d6cb9835ead50c02eda28cff35eaf8cbe24f0f0",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/geri-dondurulebilir-demans-laboratuvar-taramasi": {
+    "hash": "e8e5805fe646a6ab781c822c128ecb5acef675fa77cfad45964f823e63bc4819",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/kortikosteroid-duygudurum-mani-ve-psikoz-sendromlari": {
+    "hash": "66c2c5706ca63c64d62ea53145701900103601d6f319c7704b40e288088459de",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/dopamin-agonisti-yoksunluk-sendromu-daws": {
+    "hash": "05935588277b2695dfd918917e9d39247b6e3d2f5e40b5e642a46338dc0e6930",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum": {
+    "hash": "e5468232d711a5af5c590cbb7c17904c377bdd5a71bc6509694a8054ff8062a8",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/valproat-hiperamonyemik-ensefalopati-ve-parkinsonizm": {
+    "hash": "36324bb71870357e69b6ebf6e1ff3420fa01e067532e93018b26b8bc81f0acd2",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/lityum-serebellar-toksisite-silent-sendromu": {
+    "hash": "ba54529663a642b90286707f1864c2abdf1cc35baed307b662092ded89cecc0d",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/serotonin-sendromu-nms-ve-malign-katatoni-ayirimi": {
+    "hash": "2a1434a3595b307e0e57d8cb35d58592a28580fba2fcc7ce7728dd749ab3274a",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/immun-kontrol-noktasi-ve-car-t-norotoksisitesi-icans": {
+    "hash": "f5f71361fa0e7b0966db1e28277b1433aede86ee36ec14ea2276941aab38e30d",
+    "lastmod": "2026-12-16"
+  },
+  "/noropsikiyatri/psikotrop-ve-antiepileptik-hiponatremi-siadh": {
+    "hash": "5b8807b05c07db9f4cdbd5e7d252f52212fca84b22a19b85a3926565c032ff15",
+    "lastmod": "2026-12-16"
+  },
   "/en": {
     "hash": "ed565b1cdd7a9a6ca896a2a0cb5f73370ce1d70a4586cefdd521b6d3b37aace9",
     "lastmod": "2026-12-14"
@@ -4600,8 +5003,8 @@
     "lastmod": "2026-12-13"
   },
   "/en/clinical/calculators": {
-    "hash": "d99db07758703e2533d27c80dc35eecf379cb13ada523732bd867906ad5328c3",
-    "lastmod": "2026-12-14"
+    "hash": "efdb03c39aa6d8ae0263692c280c24c80fc06a15caed3d967c0170fdc38a0ec0",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/assessment": {
     "hash": "e44a16c830b77694b821046e5dac3560ce79474dd70fb6d9bbe4fe81a74cc53f"
@@ -4633,49 +5036,64 @@
     "hash": "0bfbcc3b89f0f79c020730cda7dcad0878e75c7def7bdfa82277872cbd4946e2"
   },
   "/en/everyone/condition/depression": {
-    "hash": "84fa88de80aec99c0d7675a9cb415d3592f3f78509013115c64872a89c1b0e87"
+    "hash": "8d78546326390a8a0f6c4b96823169ed23cb5ea36b8e5435a647b8861dca5bd9",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/anxiety": {
-    "hash": "4f0709712ed2a3c7d19ec58daecd466056f1972a2d182c65ceb2aad1b7c8bd01"
+    "hash": "d102da9adbddfd1fc2b8a16f56098c34407d6f7f4bbe01580ab5c4a8623ae014",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/panic": {
-    "hash": "d67d8c11fe867e2318fc6a4066b71a54f714d9bfef2dbdfd5e72e49f65c8138d"
+    "hash": "1c17d09853a83c4665d69736028ac65540f6927f3978e1bd6035715d8691f347",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/bipolar": {
-    "hash": "c510d6e27c54fb23f5d80f9068484a278d810ab33efa09b09fc68cbb1cc71b4e"
+    "hash": "2106ce855aa56ba63a472263b020e7c9ad58926b3a7f48b1e2a0dca1bd2c4b6d",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/ocd": {
-    "hash": "7f282d185ad11aee3314ad213a1d50b7121f3d29d809745438770903d9e6f54f"
+    "hash": "f064f9f0e726fc97f0d6f82b486b6b7d96b7ef6784f92b2d7e827043b3acc920",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/adhd": {
-    "hash": "76fd243e77006a8b1beb7351eed6da232d118b4dc107fbf20749c58b903712d8"
+    "hash": "c78ef36993bf65a541df8658b9f459393625819151551e47fd106054d95a17b1",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/ptsd": {
-    "hash": "43d6d06d5c1ab19adc649723580ca6e155349548af92fce24c4514d7eba3f584"
+    "hash": "50d6137645d98cde164795d3bc5ab3a6ba10b212b303af8ce2730874a5df239b",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/social-anxiety": {
-    "hash": "4f7e9a7c21d54c5ee2578d7729b2f404a2cd7e65bc6674bacc29a8499c16010c"
+    "hash": "9c2fbe2fd30c50e9330f1c9966f1fc60236db4f10e82bb01108034ab24024f36",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/insomnia": {
-    "hash": "d4acdf8d8a0068bb4d061ecd9542f806f70c00bd4d907dc477425d368ff6fdde"
+    "hash": "c1101805c7e27d34cffa3e3188854a9a7ad6d621d7c51f06d15ec8c2ae85bfeb",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/somatization": {
-    "hash": "200934bfdfd70ce8897740afea57bc20f610623de89328716921086663256af1"
+    "hash": "bc67337e0d2d408c8ea3d7bb6310394209a9492f7a34e96ac4a06b8e34ec19e6",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/schizophrenia": {
-    "hash": "8abc6f04abe48379efbbfa675124ff6ac05af2e6e710681c76e53d034048213b"
+    "hash": "8bf7486f0ae7e46d0e69f608e0fc51a6d6f0c4f4fb2996a3f6a5f75dcf9bacae",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/eating-disorders": {
-    "hash": "321430852b0458e818f50ad12ec11a71af4f61a3619cea2b55fa87e607994b48"
+    "hash": "ebdd6e41eb69c4b0ca80f1628b0f2b42c0f01568504cac558110e452f4b7dc27",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/burnout": {
-    "hash": "463bce3f507c4c83351d53e67eddc9a8414896e4babac91499019433661794d2"
+    "hash": "455c3ba115ad3cae9aa23f73168dd7b46756c3c172874dad5516b3135586c7c2",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/addiction": {
-    "hash": "1932c7a2abc44cc37b52d03ace52f19ebc4b2995418e995a6709d17f1389dee3"
+    "hash": "9f2e381f99ec62b67b25cce62bcfdecb89614e8195fa8f734d1beae653fe0c6c",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/grief": {
-    "hash": "cc85c9dc958a935bd6c9c413ba2d632228ba09fbd13c1fd78519989bae8ac199"
+    "hash": "3f90736e714cf6669d271235c3391a5ca740c84bef97680dff4e3d4c10962a9a",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/symptoms/what-is-mania": {
     "hash": "f83c0f28e34c6e9bb2526111578599122d8c8dfecd03c9e615eca9363e2bd3f2",
@@ -7597,22 +8015,28 @@
     "hash": "1d0ec70f837f64837f9a7743b791d5959ce233aca81c8bca1ab95796055e4ec8"
   },
   "/en/clinical/scales/cgi": {
-    "hash": "ca0f9b01d0c7300ebe74eb26d5df023f441033d119d9a4f50b88921aa7ad7376"
+    "hash": "71c299754f221613a66815aa5684c47669b8a1566ac76f7893b51a3f64873285",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/edsdo": {
-    "hash": "145866b2ccb31ffc61199e5112847f1f8f056f94af4eebe7e3d8c93e4bbdf821"
+    "hash": "8557f3305c032ca1cdbe2011d73a66e4abbb5962e4b3cc7d287ee404a37adbd1",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/phq9": {
-    "hash": "2be1831b1d94de6a0992b619e5e937f0275a12014e12df69eec750bf01425e3a"
+    "hash": "8e49fcbd780ec2d4e53c879d77692907624de1e2230a7f23cac7f121aa730fde",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/gad7": {
-    "hash": "97db4005104d60b2faeb690e1de7602361fc5402457f8572524e495cf5e79a75"
+    "hash": "37de34ad9d618879cc0b64ab160c553dc93bd7c79b915d972eff2c6536720f46",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/fnbt": {
-    "hash": "d2ee1c0c481bc21a5106919eedf3be35b885cdaa41fcf5254111d1612eb8d11a"
+    "hash": "7c60ac83323b97c88546b2503122171dc151abfe9d66f796aebb2621e1ed7795",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/asrs": {
-    "hash": "8c61bc878322b28a4c889418230d52456afcd0d4b1fe432531174508d3bc8cff"
+    "hash": "3be9f798578179f8e57d966054085d927b7aba500e9ddd84c5fd77ca175feee7",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/emergency/agitation-violence": {
     "hash": "a8fa613ef453111b02338d94586ecf5bb60a57590a815e021eb4cdef76ca98bc"
@@ -7657,204 +8081,204 @@
     "hash": "787626179e92678a06918182b3cf3d3f595061e44e51ebff11f86692940a5450"
   },
   "/en/clinical/scales/bfcrs": {
-    "hash": "df1d2a9c20458456fe82c3518a6b15857caae281d738747abfe6d7c79cb87cc6",
-    "lastmod": "2026-12-14"
+    "hash": "f67d464d72ba43591267de9163c41c39e82cfba4baa3512135ed011d9b781262",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/ddo": {
-    "hash": "f2d404f51ef8642c5137b74ab64aa4858fd3ec29489841b51bb5095f1998a84e",
-    "lastmod": "2026-12-14"
+    "hash": "b92b6a86c82e8a45af1c360b8602eeb06163cabafb7f72154616ef4ac1fa3e93",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/hado": {
-    "hash": "7d18cb7c39ef28b167c345c9ee2bc7ec803e1b6caffeae00ac73563d6e4e95d9",
-    "lastmod": "2026-12-14"
+    "hash": "c5b0caee9f17f128ecc4f4627b0e741aed6fe2f31875953d92d274bfbac4f6ff",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/scl90": {
-    "hash": "cdb2378d096bc8b8983763dcc79f70d7b41e08f8858900350300a5c2c264eb5b",
-    "lastmod": "2026-12-14"
+    "hash": "f7f4feb87556a6db750abf8b6b9f95969b3b4297ed31df32fcebe3a0e33368d2",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/mmse": {
-    "hash": "7cf99402b0291ab7811fd74e3d8829266bc29cd527d587a729ddcbc9a80c1618",
-    "lastmod": "2026-12-14"
+    "hash": "df4f6ce845c0cc26464d8650d47e589737ed2d8c8fd8fd256b30505edf22926f",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/bss": {
-    "hash": "75fb94792f7fdc7a9f31a1278999a6392746ea69c5a2515321a3171bd9599280",
-    "lastmod": "2026-12-14"
+    "hash": "c6a57e6bc41842523301b5dee6fcf754ec2bf32f523e33b30400d91b6c5aeddd",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/gds30": {
-    "hash": "72c3e882706fd0c876c25c077a1a40d7fd063e9d01baa4c4f0a5af4a38251df3",
-    "lastmod": "2026-12-14"
+    "hash": "2ac23f570e9cee5886e9463fc6293016de8d5e1b80e6dede24b662147fbb410d",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/hamd": {
-    "hash": "d27c1ad4b8e98fafaa0beaf5afbe8acf1acf52720100db9eb5fdd83acf46aff4",
-    "lastmod": "2026-12-14"
+    "hash": "9adb59a3dd16418c5fd4c3cf20396573b5487c321aa6e71d7ca20dd52535af29",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/madrs": {
-    "hash": "6cd97ce6267cc241eb56dd8cfff9842d7e4120c88b94ab5d8a8ed4d9544cd2dc",
-    "lastmod": "2026-12-14"
+    "hash": "a58c652a350f4129215ca91565ea79c6c3dcf21d8a6b63f403c0495196d98ebc",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/bai": {
-    "hash": "801610b21c6e4d0efd5bdb6464fa3fa2a7196d7d8679b583297df4aa5cd6c668",
-    "lastmod": "2026-12-14"
+    "hash": "c0f00227ade933f0a22e108e20572a74813045faabd982cde7d22f50272a9d62",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/hama": {
-    "hash": "c657a87f88390110c6a73d8ee858e179e4741a355698de2b429774998aa2c8f0",
-    "lastmod": "2026-12-14"
+    "hash": "9cacf1d1d820dd544c585e54b20550ea5e3c4c30de39ba2efda3af4ba64108d8",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/pdss": {
-    "hash": "57d97862eb88910bf1dfa6a7a66b57d0155cde67b0b6d4eaf8bc9ce414d7d5a5",
-    "lastmod": "2026-12-14"
+    "hash": "d99845a3eb9c0e55735f1d7fdbe983f93dc157eab95fdfb6eeab960872c03afe",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/phq15": {
-    "hash": "7acf22649bc86f9cbd8e303c4a6610058f1ee7f2cf578a5d7eb6e65dafcaf769",
-    "lastmod": "2026-12-14"
+    "hash": "0da4a9c822eb59bc668f42602c8f2b0ceadbfdce4af26b56870f198dd2f350db",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/sascr": {
-    "hash": "7a202560038d7807181beaadf768c529329253d6a1462aa3a680fbbd9733510b",
-    "lastmod": "2026-12-14"
+    "hash": "e1041bd562fc05cd22149e83e9a19565802a68dfaacf71e7e19f9286d15bfdf7",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/icgoru": {
-    "hash": "4390ee8264b3785a35b9f7e0d0e46cf7537073f85c1be25dc00906594bc24708",
-    "lastmod": "2026-12-14"
+    "hash": "e3b25a4d8a3b19e51eb8a75e7525763cae19d08342aa374eafdc6be36ccfeba6",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/bprs": {
-    "hash": "e70198c34fa81735f6d25b9ea018af471ff9b2b7813d53f605449638cd33e483",
-    "lastmod": "2026-12-14"
+    "hash": "85220c2acda3e2575ad9f760c04310f4de0d67619fbc3c9d031ddae161cfd521",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/panss": {
-    "hash": "43631b333e00e0ee099d9cc2c043ac56ab8b10a730b311626311fdb260828cf6",
-    "lastmod": "2026-12-14"
+    "hash": "bb8910aeb62db0d960b99965aaea3cc1aa723d237356a9f53fd904f9d0f984e6",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/ybocs": {
-    "hash": "798ffe5b21a63563df52bab44860364796014aaa257b59fff048bb6c3d38d4cb",
-    "lastmod": "2026-12-14"
+    "hash": "97f7bd69c908124c5a43fffdc1f67bf650fd9e8d5955d1ff3fc50f69a607e4dc",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/cybocs": {
-    "hash": "69e4867490903b3725ccdd0a90f29ff977bd187abc2a1e88d80eca3353a08de5",
-    "lastmod": "2026-12-14"
+    "hash": "6e438009c41c8cfcafc439b32093ae3a1c32b44e8773bcc7ece1080d6ee489cb",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/caps": {
-    "hash": "f28e53e666ac45e3306a24379606a07c379abcca2378bd59718a963540f35feb",
-    "lastmod": "2026-12-14"
+    "hash": "7778dbb16e05edced97734e01257886297fbce1e394b92a1586ff1f51b18febe",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/ctq28": {
-    "hash": "d25cc28c083a6511ad5ba0a074006da520ccfe3c54a11a7ae0d6ac1f18c72c9e",
-    "lastmod": "2026-12-14"
+    "hash": "3a008323a9a2fb1ff4ddf14207100b706e60cfe34c714cbea3fbd7221b636196",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/dbgc": {
-    "hash": "5286c04bd122dcecc9068c29b5bdde521f6961eb96dbc14175036d604c5c3fe6",
-    "lastmod": "2026-12-14"
+    "hash": "6f731777986b54b8b600132be6d88e3ba5f866a327c63b4b19a958c86414e6ef",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/icg_yas": {
-    "hash": "43a82c86a43e1aa6606119eda72c810060dab1a080442d50895698b38a6a934e",
-    "lastmod": "2026-12-14"
+    "hash": "d6743ddabe89db1fe85c122f4451a5a45ae86ae02bdf7f7f3390678b1a1b1620",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/lec5": {
-    "hash": "03b4fecd4ea776d75d9bdd076e36781c484d8a18f8033e864818f5f47905bcb7",
-    "lastmod": "2026-12-14"
+    "hash": "cf20a06934c6dc59ed474a335565589ae21982ec921a94b494d00b39f78a8f44",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/audit": {
-    "hash": "a772f82b6112604daf97e911fa6fb7112381b55bf53fb52a93b5b09f83f256d9",
-    "lastmod": "2026-12-14"
+    "hash": "79f41a42961a187968f97b2b462adb38a20abc24e2842f3a337db74dd0ff5f6a",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/ciwa": {
-    "hash": "40a48b0b611ce129a84cf7810763108f903d0c1aef7a9d1d26a97bb0bd0f5246",
-    "lastmod": "2026-12-14"
+    "hash": "e3dd6e328d7cd35e7d6d38bc35518b024cf546be414f180e5b1ddcb7eb361404",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/dast10": {
-    "hash": "a46dbe0b34f29833a7d1baae80fd3e337069c74f6b94c70332db6a4f38d72c9a",
-    "lastmod": "2026-12-14"
+    "hash": "f4c85e3143b2ca234853c30c3796c7699257267f63a232b9ced54551f6a84a16",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/yso_kf3": {
-    "hash": "c9ee62fb810ccec5af7a578709525205bbc979871bed2a38c06c3a724fa98dcd",
-    "lastmod": "2026-12-14"
+    "hash": "48fd2770a0780709d50bb42f97901995cf584895629cc6010813fae71249d879",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/bcsl": {
-    "hash": "37692ca5d135dd25ad200f63b5416ce6ed41b86a360baad5d16bb435f76686e9",
-    "lastmod": "2026-12-14"
+    "hash": "b74f853eaf08028baf2e276a8a8aee292630fba7e9c0ebf91f65e1c5a9be434e",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/pbq_kf": {
-    "hash": "ded6f18624d73ea3c80fcee3ae62f6c8df67dfef5bc853e8f9f8364eb8b564be",
-    "lastmod": "2026-12-14"
+    "hash": "e467df2520c34d08339bb33e802f4b0898dceb0a8a8b03a27edde2962f041e6a",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/dusunce_ozellikleri": {
-    "hash": "05d2f4d5388be536ed8b99a3a72630538a6ca82ebd5dce965f43adfa70e642b2",
-    "lastmod": "2026-12-14"
+    "hash": "9e379acfd5d9f47664b1d45926dc193acd35f23b3e9166155f5eef5c62446b21",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/ymrs": {
-    "hash": "92b7eca3061419e981cc76af4584d7045f18466707ae18a02d52a324a3ff42f4",
-    "lastmod": "2026-12-14"
+    "hash": "e831340f38bc27a131e0c361e393ae4b5dcf367f9f1cfe01f228f4f5be100f52",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/asex": {
-    "hash": "6c3cba1943534131b8f97465cad0d4e613c30f6e61b4ce43104bf0cfd280318c",
-    "lastmod": "2026-12-14"
+    "hash": "fe2cac79d112c5be38b39d86c81240d69dccaa9c57a0b1a4c3e537a64dacba20",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/borderline_best": {
-    "hash": "3ae020ca57bc17628a59a1ed22402847ef40aecb2a8b4f415056adaa217aca89",
-    "lastmod": "2026-12-14"
+    "hash": "e925d64587de6009402999c84ad0fe16fc881d709568bb436bfc0e588257cf2c",
+    "lastmod": "2026-12-16"
   },
   "/en/clinical/scales/pid5": {
-    "hash": "ad172f074d510910d2b8bf49aee0e17e158fda22d40b87591b1f2a566f60dacb",
-    "lastmod": "2026-12-14"
+    "hash": "f196eec4440816c9c3c0be0f15f39cb16ae288cc1bba3db6f1a92a7a93aac5bd",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/borderline": {
-    "hash": "869e003c31d6e9a67589118ddc1b56984d907db3fcea6792d58d1f7c6833216e",
-    "lastmod": "2026-12-14"
+    "hash": "b05f937fa35ce02245a40bfe977d47190a835e8577063892301d0b521e6731dd",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/specific-phobia": {
-    "hash": "8b9279e12d1be94886937cdb86cbf7654defb875d7ab1f7859a0d4e70e2ce22b",
-    "lastmod": "2026-12-14"
+    "hash": "887c9060b2aea5336e8b1b64ddc4b4a212f2f2c36e50788a8ad80817751f4f2d",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/agoraphobia": {
-    "hash": "b6baddfe0fdb86568ae16887b5f9be137679249a3878803b0689f11d503d06d5",
-    "lastmod": "2026-12-14"
+    "hash": "fecbf8641b187db5f51a7149078cc9b1a2bd366326e208e65db52cb90914a1a9",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/postpartum": {
-    "hash": "d95cf95337978d0f3bb8e0a98b50bd0b099b92f1bbb23b0427472ef70becbeb7",
-    "lastmod": "2026-12-14"
+    "hash": "de0db0176cceb73ec092a1d124053834c1897462b1d4fc9db103c37b20b2110d",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/pmdd": {
-    "hash": "18ee8186d9d626bb33dab3db2ee4efb3cd88d6c0c411cbfc8274a67be24061af",
-    "lastmod": "2026-12-14"
+    "hash": "8a75bca9594099f5667739edfc643b993927fe9cf150f13e87d5c81c6d04100f",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/dissociative": {
-    "hash": "2cfd772c91996d955fd9f52f05e75f2d2ef156e488b98be2a3d91c64595b270d",
-    "lastmod": "2026-12-14"
+    "hash": "70acddf921180136b662dee450f781d6badbedd54e543fcac41cf68be5e49758",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/bdd": {
-    "hash": "d3f84c76aae614a9af5768e617b75be287439ffe0d46d6aa3eed5b18083df4a1",
-    "lastmod": "2026-12-14"
+    "hash": "0d12c60f2bea25db93bcf5eef93678004177710efb454a196d53d905d6fd6359",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/trichotillomania": {
-    "hash": "7d080f775791995cc8d8a5e5cd2460a8110e6d3bc86082f471367c82e2393931",
-    "lastmod": "2026-12-14"
+    "hash": "564c4e16e9527476e33acf22e61996b69599d186399e82d75a05e1f43f9300a4",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/dementia": {
-    "hash": "2658e43d169fe177442255fa9a05f188c437b7d2ce386d329f225bb6a9980f1d",
-    "lastmod": "2026-12-14"
+    "hash": "260fb24d5e42977ba2abb9556baaf0ed6c9b97edf5c9d46f05e0220ef64b4e66",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/autism": {
-    "hash": "7cdfe706039b6134a8471a5118f2cb6ad4501e1ccc6a479ae9d926d7819302fc",
-    "lastmod": "2026-12-14"
+    "hash": "992d709c57054a41c49b22620126c453e973652ac63c9481d4d7546638926c88",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/childhood-adhd": {
-    "hash": "496252d15e0ef20e1bd2bcbd53229e092a37b698618e68542a0edacf1f1b1702",
-    "lastmod": "2026-12-14"
+    "hash": "26fdbc5621531cfe64541ff0f296d6a7d8438454f2a1f41b441fd3c9528437c0",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/tourette-tic": {
-    "hash": "17527bebb367520ad3bae8b33417f4b664ce4956b593c25c3d40779ed1804f24",
-    "lastmod": "2026-12-14"
+    "hash": "fcfd5e271753568f5dbc2b1ff7c732771060e26f41b59ef2793e01efe9069273",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/excoriation": {
-    "hash": "6498258c554a3ba96779e486606109f80dda0c069b45e5bc7d746fb64c292d54",
-    "lastmod": "2026-12-14"
+    "hash": "5bb266ed6c81c233373021dc5ca7ed1d91c9fe87fd32970bb7109566b9592cd4",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/binge-eating": {
-    "hash": "9cc5f80ab031fe6a02032b057175b618e4974abb288349586cd7bdbeadb2f642",
-    "lastmod": "2026-12-14"
+    "hash": "a649533d4702abc184e1b980ee3bab634b9a560e8d2ba4ae884a81da035e0a8e",
+    "lastmod": "2026-12-16"
   },
   "/en/everyone/condition/postpartum-psychosis": {
-    "hash": "086e60abfc2d8ddeb6d97b694c2690f83287b7fb61d212135d06c36e20caa9cc",
-    "lastmod": "2026-12-14"
+    "hash": "d3852ba94f4a42832d415e9d3a750bd8ba5d48492c4e1a405cc517c011be99a6",
+    "lastmod": "2026-12-16"
   },
   "/en/sexuality-and-psychology/sexuality-and-mental-health": {
     "hash": "cb5081091575ef057c26743c844c9bd38fab1f565e2684fd0034b0415b3fb076",
@@ -9002,6 +9426,394 @@
   },
   "/en/curiosity/misophonia": {
     "hash": "cc358c8540e98d72fedbe2520cbab6b018d099ef61a96d7de8158ac35d3166ea",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry": {
+    "hash": "de3437db2b753d9d0fe8f642bb9e7666dc32b8deb5cf7ca65814bf16aeae2de9",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/neuropsychiatric-symptoms-alzheimer-disease": {
+    "hash": "28d102c644dfa8b0634dbe49d6cb39a78b30d4f638f03224c0b86d326fa6182e",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/frontotemporal-dementia-psychiatric-mimic": {
+    "hash": "0a05caaa6bd2a22f58369473d4fc5983fbf5e0e125dc8be9af7cf3ac83ea5bdd",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/dementia-with-lewy-bodies-neuroleptic-sensitivity": {
+    "hash": "20f6bd78f429865f4b40483d49ab894fa30f815d830a8466f97028cb666f362b",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/vascular-cognitive-impairment-and-dementia": {
+    "hash": "8a11c5c22c8c23800cc34d75d8bcd6b3bf79e9e522a3dc38de135e318fc733d9",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/parkinson-disease-dementia": {
+    "hash": "2187dabcd6b8eae8fa0ab6c5f844f1bcb346945c2642963ecf40d6dfb043dc4c",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/huntington-disease-neuropsychiatry": {
+    "hash": "d50fed3882f374ace3837453b0cca218ba7155021cc5b6615a2f095c8e719824",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/prion-diseases-creutzfeldt-jakob": {
+    "hash": "b5b69b1fa47012759160dcc59952879fbc6c6c2337e0e7b16b3a27ec28405284",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/posterior-cortical-atrophy-and-mci-differentiation": {
+    "hash": "4db70242dd16d0d22f04f8d2398168d76606527d873e3ccba33c4a15c3d8b9a2",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-stroke-depression": {
+    "hash": "7a59e5e1211ac54b9adf56c8c4471c00ef7af7f6abd1d95915a6113f1c0c4dcf",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-stroke-apathy-and-abulia": {
+    "hash": "0e0db4113a2a88a60ec78a87c58b39d05e5eb90bae9709174ca5312b5c696774",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/vascular-depression-hypothesis": {
+    "hash": "f75b51b5ba071f9805dfa725f0f58100e74ec62b463aabbc94218fc6cb2fdd49",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-stroke-mania-and-secondary-psychosis": {
+    "hash": "04399f7d81be1e153ec11abb36cd5d9e5198c35a08426e95976fc35e3ece6ca4",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/pseudobulbar-affect": {
+    "hash": "3b319e34a4e4d27fc867a72dd6ff08f46b9c6905c6cef04c705fc40d12e51cbd",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/cadasil-and-small-vessel-white-matter-disease": {
+    "hash": "8cc4499da808d3847204a40ecc5612b5b055da7906e843fa71a8f83179dbfe5b",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/thalamic-and-frontal-subcortical-stroke-syndromes": {
+    "hash": "6bfe63f74f6f6e37f072179643900d7c5d35e4e3e5fd6dc19cfcba9ace46c688",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/subdural-hematoma-and-silent-cerebrovascular-mimics": {
+    "hash": "92232027aee13f1f1987d31178d2af53f70a2ad5164cec2e64965346111cbaea",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/parkinson-disease-psychosis": {
+    "hash": "6b32319c8381756e445f5e90fbcf96638d2c007141b7a218d936138320a02632",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/impulse-control-disorders-dopamine-dysregulation": {
+    "hash": "5e4a38534a372ef7e6a08aa472a8e8eec17f29c2d319ffb6201743d41c56882b",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/tourette-syndrome-and-tic-disorders": {
+    "hash": "2d0c327f85b22e1cee2d1417f4374c610bd88cf7a0861aba87712f404106a24d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/tardive-dyskinesia-and-vmat2-inhibition": {
+    "hash": "a5030e73b94d05f7aad3fb0e22f1f9fdfd0d6b562b1a30b863226bb2d2e7fbed",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/drug-induced-akathisia": {
+    "hash": "ea15cadc638f38552b0d2c5a6ff19e52c2704ff303d1a6a7df25d249430c384d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/acute-dystonia-and-drug-induced-parkinsonism": {
+    "hash": "432a26d5cb74c8622a7b0cd3b4d14c24c6fb464325bc842679f8c64c7ad4286e",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/wilson-disease-neuropsychiatric-presentation": {
+    "hash": "d11d067512665a47f552439d286556b5c8639a012a122e308b95422bcaa99735",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/functional-vs-organic-hyperkinetic-disorders": {
+    "hash": "46a32005e69043e6cf488baad76b375a56ae3347c9d171cbd72f19a7d463290e",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/interictal-dysphoric-disorder-epilepsy-depression": {
+    "hash": "74ec217513f65bf6f22779c696e88682fb1ee57fc4622e543ec7278e37c67376",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/postictal-psychosis": {
+    "hash": "81103a036b0d3c85fbdb5765f818f11bcb34717f82554c5957230160f62fc37e",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/forced-normalization-landolt-phenomenon": {
+    "hash": "ef16c69c9d77a0948191016cb57f513e9ecfb9962a4356e1a7f424b489557291",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/temporal-lobe-epilepsy-affective-behavioral-phenotypes": {
+    "hash": "bb695ba74746ad93eb0c192c810841928443c029bb5bb51555858a85a0cad425",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/nonconvulsive-status-epilepticus-psychiatric-mimic": {
+    "hash": "45f5929e4ac048ea54d41493c44c31410c6de69efdc9685bc1152b54d01f85a6",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/functional-dissociative-seizures-pnes": {
+    "hash": "dcc0112234440aa9d70b3fc7474f7c856f17998f51b2f17bc47beccd24d8620e",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/antiseizure-medication-behavioral-effects-seizure-thresholds": {
+    "hash": "2717e137728abaa69b9207cd62cbdd6086d96e7026592f4ad531e935fc72238a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-epilepsy-surgery-neuropsychiatry": {
+    "hash": "f1e2d9ee3b9d6f350be3a23cd36d88f54f1961c36e1edca30a8bd60517b7081a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/mild-tbi-and-persisting-post-concussion-symptoms": {
+    "hash": "086e0eb9d77f119e3f019db1201573af08171d27d3bdcb792914b5473525c45d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/moderate-severe-tbi-neuropsychiatric-sequelae": {
+    "hash": "68f901d8ffb4122b801e7ac2426ce0be203a3b958867d1669ed1b6740ae902a5",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-tbi-agitation-aggression-disinhibition": {
+    "hash": "5711c1be475a3744c740003f35749e7729e141ad8f0258ebb65486baab83aec3",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-tbi-depression-and-ptsd-overlap": {
+    "hash": "835e842c9537d1d2214c82034cefe85cdaa1fb311a6eee96a0bba34b062e3200",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/chronic-traumatic-encephalopathy-evidence-boundaries": {
+    "hash": "e81bdc4280bb7665a1a03a0d5262ccc8bc0f46c6b0d164a69e4ab43222c3c9c1",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-tbi-anosognosia-and-dysexecutive-syndrome": {
+    "hash": "f59f5cfd6a71163e6717c773ffd2dc567f238dc822ae3dd2e6ac62cd4d3726b3",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-tbi-sleep-wake-disturbances": {
+    "hash": "e7125e6627c4b7a213ebf2f3fa50f649ed03912222112fe1a8f61290a9af184c",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/post-tbi-psychosis-and-seizure-prophylaxis-caveats": {
+    "hash": "0ef62bcc6a4436b93d732466cc3a5b4c9df78018cec2dc7a00b2513498fd14e9",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/anti-nmdar-encephalitis-psychiatric-red-flags": {
+    "hash": "9bed17c2b7caa56135ed4f0a8cb9d834660e1cf64315bc68d3b808e06ac3977f",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/lgi1-caspr2-autoimmune-limbic-encephalitis": {
+    "hash": "4715f5222e701d232a1920c81c5d866fd07ed1e932286c33c9c8fb7437fd5a00",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/sreat-hashimoto-encephalopathy-diagnostic-caveats": {
+    "hash": "4e4abbcafe79d77379c9773535579b3d9b7a299e28cb73a9a81fa1d0d3a76c44",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/pans-pandas-evidence-and-controversy-boundaries": {
+    "hash": "e98f938c9e98d8c89875f14ea9671647ca19d20d9071bae40c7057f39c3970e0",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/neuropsychiatric-sle-npsle": {
+    "hash": "57137934c7d36364f11c03203880d7278feb7aca7c57d0dfc369edd792acaae5",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/multiple-sclerosis-mood-fatigue-cognition": {
+    "hash": "b7d6b85e024d6bcfc0d507fb645f05dc4454780b8b410657bd54e97940d12312",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/neurosarcoidosis-and-cns-vasculitis": {
+    "hash": "35bd9cc54f8a1ab86a6053f156332e69487fb52c269b6c0c0ec4c09750e09e62",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/neurosyphilis-and-hiv-associated-neurocognitive-disorder": {
+    "hash": "721ed332b518c34460f8ce099cc9eab160c941c0ee86647a2ef35c9482e36797",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/functional-motor-weakness-and-positive-signs": {
+    "hash": "0aa095560323f852a4110474fceaefd168bcbac5dd639d726b9aadaae2712892",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/functional-tremor-gait-and-sensory-disorders": {
+    "hash": "78240c7280bd8310333221f9f50c0aff2146e340e137522dfbe01ad7660c5ceb",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/functional-seizures-diagnostic-communication-psychotherapy": {
+    "hash": "6a3eb723ffd38982362adbfae5f7b0ef8450f506d586484b2c650560780f35fe",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/persistent-postural-perceptual-dizziness-pppd": {
+    "hash": "f9f4e619e8b80b222d6a23b96407943c970a1d3c183558a75bd23829992d2bc9",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/functional-cognitive-disorder-vs-early-neurodegeneration": {
+    "hash": "638fa677ca101bfc9d0cc80a1c58a9d83300a6b13999667fd557942e3fea047f",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/multidisciplinary-fnd-rehabilitation-stigma-reduction": {
+    "hash": "d0463cd5ccc7c33c70b64a6b51e926a49e250d91a5abf33ec00c78e0611ecfe9",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/somatosensory-amplification-and-predictive-processing": {
+    "hash": "7c4156a026dd7a85e1a7fa9e6d5cf9a73f67d8a0f6304531314e20cf0df1c60d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/factitious-vs-malingering-vs-fnd-clinical-boundaries": {
+    "hash": "3cb8b6852f9f943263a63bfa02db501ad397e6a8437007ba783260b953181b63",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/22q11-2-deletion-syndrome-psychosis-risk": {
+    "hash": "06ae89885d640fb26d84e1972f0cbb09402fbd503a5348e7270d1b2e755d0a77",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/fragile-x-and-fxtas-neuropsychiatric-phenotypes": {
+    "hash": "fcc730ba2bd3b9349bcdd094678fff18e732fa8d06788cddb17a1ebae00c8929",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/rett-angelman-and-prader-willi-behavioral-profiles": {
+    "hash": "824b753dcdf8a27bf2ee215942d9be0a5692393a81f2cb1a1a328dac850c1654",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/autism-spectrum-disorder-neurobiology-epilepsy-comorbidity": {
+    "hash": "38eb958ae9c781ab0a5717fda530195be493aa4b4a7b5535689a46a4bb7365d3",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/adult-adhd-frontostriatal-cerebellar-networks": {
+    "hash": "28b3121f7ce46fed46f5f20481192d9b1613d2f0ad57391fee2b187be954af83",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/tuberous-sclerosis-tand-and-nf1-neuropsychiatry": {
+    "hash": "ddb188a1dc17208f5de28cbfed396745e06a0648856810deb0363e6817e8fafa",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/klinefelter-turner-sex-chromosome-aneuploidy-profiles": {
+    "hash": "1c18b9c5eda25f5a22fdb6370c803531b5b98b80c3a8d59cc6585285c2787355",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/clinical-genetics-and-chromosomal-microarray-in-psychiatry": {
+    "hash": "ee9df664b7dbadb9cbe9640b092a816def611e8de32462bfa405979e403bfd97",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/rem-sleep-behavior-disorder-synucleinopathy-prodrome": {
+    "hash": "d1af1064fc72513eb4c7252702d7561fd5c413eb08e4ca43879079afcc1121e5",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/narcolepsy-and-hypocretin-orexin-neurobiology": {
+    "hash": "ea3921418c38d1c7a5daf48944216968d481456a5c0bdcc2d7d2f9025a68241c",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/kleine-levin-syndrome-recurrent-hypersomnia": {
+    "hash": "19ce5589d19b60aa486e0dd27d3b3f5948aacc955c6280a8ee3867d193e5ab44",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/circadian-rhythm-sleep-wake-disorders": {
+    "hash": "8036a080b9074833bb176cb0a83e4127e22952d7f03e530b84f7a909fb6a8217",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/obstructive-sleep-apnea-neurocognitive-depressive-mimicry": {
+    "hash": "c41450247222f7137320ca2b156304caa17b5cb778a3aad9956451d1be045c63",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/restless-legs-syndrome-augmentation-and-psychotropics": {
+    "hash": "bebf7fdf13abeba21b03d42e78b619a2b835a4f1b73e1e4532c37f6c443b8118",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/fatal-familial-insomnia-and-prion-sleep-disorders": {
+    "hash": "ec88ff011f478717494f2f210c95e659dae54c13ac28311a606d923839b2c760",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/polysomnography-and-actigraphy-clinical-indications": {
+    "hash": "e16fc353da249c53d869411c89e18b09900396d73b23b9de0fd94fb39f5fb236",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/five-frontal-subcortical-circuits-localization": {
+    "hash": "53af3ae46361b7569ba05de2773d1bf7b04be1fed76eca35358c734c3c9284e4",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/bedside-executive-function-examination-principles": {
+    "hash": "e82cf0668dd34147699f4093d92e93b4b2b57183097fd54addba7415318ce13a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/aphasia-apraxia-and-agnosia-cortical-localization": {
+    "hash": "8ec52bde8293c208ab6bf9d29980a3624dd51e44b56a1b3c037654cffa5dd6a4",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/right-hemisphere-syndromes-neglect-anosognosia-aprosodia": {
+    "hash": "2056544b139ffd3bc9c5a06c7605926efe4bb9c775e4a9101986108f9f17173b",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/cognitive-screening-tools-interpretation-and-licensing": {
+    "hash": "6569ff70f1c9da7c80d766761559a40aed804072dc9b37a0c9d7a69ff134f27c",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/delirium-bedside-attention-assessment-principles": {
+    "hash": "3b54414e1fc611ad29ee50f093ce0e068ee3e180b7eca08e272c154d30493a2f",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/catatonia-systematic-motor-speech-exam-principles": {
+    "hash": "bd05d54453ab73c6a39a14a7711ee2587d414a659b355509e102c677d6f36ff4",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/performance-and-symptom-validity-caveats": {
+    "hash": "7c0f1bab2d53cd4ee1fdc71cac5b091d218d26039817febcacf17f7b37dd2df5",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/eeg-indications-and-incidental-variant-pitfalls": {
+    "hash": "0b506958bc328a43f7c9defd03d35c73378f511967a2fe3e3179cc950bb94db8",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/structural-mri-atrophy-and-white-matter-patterns": {
+    "hash": "c3341adec774a02815d30382cb32046e8400e4cd9e4d9f1d71c211930e207652",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/fdg-amyloid-and-tau-pet-biomarkers": {
+    "hash": "47e4ff7c870db348a5ce8e7e16ae40084bc75542b7cea842737b0bcbed740e50",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/csf-panels-and-autoimmune-antibody-cautions": {
+    "hash": "7b75291a9aa98bd9625f72ef4f7b3ca5f382c3f8202be289bad75c7d24f4acb0",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/anti-amyloid-immunotherapy-and-aria-monitoring": {
+    "hash": "b01c8c55973ea1fb1531d6aa81939283aad3e297dbd381a916f2fa86720a1725",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/apoe-genotyping-counseling-and-limits": {
+    "hash": "7ea297e21329e83227ae3d795e233e5d3b82c8742315ee0f53dcc0ea035e6162",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/normal-pressure-hydrocephalus-hakim-triad": {
+    "hash": "1ffc0b2bf2f6b1d77d18387fbd2fabd06985c9905f17dd313f7b06007e56ed70",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/reversible-dementia-laboratory-workup": {
+    "hash": "4ebb8a937b70e094aeb47844de12243fc1587664ed271aa1206ed99c3e518906",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/corticosteroid-induced-psychiatric-syndromes": {
+    "hash": "7bce7fc98d364429a0d3b86301c9324673cd33044d54a400685df8c8067f1381",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/dopamine-agonist-withdrawal-syndrome-daws": {
+    "hash": "c1afd9cd724f4b0662f32acc4951d49d8c3a5acf5576cde4b5477d79161732ef",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/anticholinergic-cognitive-burden-and-delirium": {
+    "hash": "a5962a1e5ac566bd0e766da366340710d077e63581599b22acb3cbcc7316a1b2",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/valproate-hyperammonemia-and-parkinsonism": {
+    "hash": "be98535d2120312d40e9d268e0d35ed41524f16786beabe1d8b2f1ab89dd6b46",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/lithium-neurotoxicity-silent-syndrome": {
+    "hash": "51b88708b75e1e12cbc4262fb63c39904abb2e46ba005c54ca8387f6f6a5616d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/serotonin-syndrome-nms-malignant-catatonia-triage": {
+    "hash": "61e72ae9736ebbe74a75219d8670ce6f9276c31d662b4fee41bf906759a852ff",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/checkpoint-inhibitor-and-cart-icans-toxicity": {
+    "hash": "4abc7876672a1530fba8f27fb95f1baf1b9490817534de51510ed64c6bde7bbf",
+    "lastmod": "2026-12-16"
+  },
+  "/en/neuropsychiatry/psychotropic-and-asm-hyponatremia-siadh": {
+    "hash": "1e55bb7cd6ab15b7b5a56f5bac1af5f248d618521bf2cbc3fd897ce5524a8663",
     "lastmod": "2026-12-16"
   }
 }

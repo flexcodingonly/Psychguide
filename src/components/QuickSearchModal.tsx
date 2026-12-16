@@ -23,6 +23,7 @@ import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
 import { EMERGENCY_TOPICS_DATA_EN } from '../i18n/enProtocolsPart1';
 import { COMMON_SYMPTOMS_DATA } from '../data/commonSymptomsData';
 import { SEXUAL_HEALTH_MODULES, SEXUAL_HEALTH_TOPICS } from '../data/sexualHealthData';
+import { NEUROPSYCHIATRY_CATEGORIES, NEUROPSYCHIATRY_TOPICS } from '../data/neuropsychiatry';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
@@ -73,7 +74,8 @@ export type SearchCategory =
   | 'guidelines'
   | 'research'
   | 'psychodynamic'
-  | 'sexual_health';
+  | 'sexual_health'
+  | 'neuropsychiatry';
 
 interface SupplementalSearchEntry {
   id: string;
@@ -89,6 +91,7 @@ interface SupplementalSearchEntry {
     | 'professional'
     | 'psychodynamic'
     | 'sexual_health'
+    | 'neuropsychiatry'
     | 'experimental'
     | 'research'
     | 'resources'
@@ -846,6 +849,69 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
       }
     });
 
+    // 9c. Neuropsychiatry (12 domains + 96 topics)
+    NEUROPSYCHIATRY_CATEGORIES.forEach(cat => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [cat.nameTr, cat.nameEn, cat.shortTr, cat.shortEn],
+        secondaryFields: ['noropsikiyatri', 'neuropsychiatry', cat.trSlug, cat.enSlug, cat.anatomicalFocusTr, cat.anatomicalFocusEn],
+        bodyFields: [cat.descriptionTr, cat.descriptionEn],
+        authorityBoost: 74
+      });
+      if (score > 0) {
+        const itemId = `np-cat-${cat.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'neuropsychiatry',
+          categoryLabel: isEn ? 'Neuropsychiatry' : 'Nöropsikiyatri',
+          title: isEn ? cat.nameEn : cat.nameTr,
+          subtitle: (isEn ? cat.descriptionEn : cat.descriptionTr).slice(0, 95),
+          badge: `${isEn ? 'Domain' : 'Alan'} ${cat.code}`,
+          score,
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (onSwitchPortal) {
+              onSwitchPortal('neuropsychiatry', undefined, `cat:${cat.id}`);
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
+    NEUROPSYCHIATRY_TOPICS.forEach(topic => {
+      const score = scoreQuickSearchCandidate({
+        normQuery,
+        expandedQueries,
+        primaryFields: [topic.titleTr, topic.titleEn, topic.code],
+        secondaryFields: [topic.subtitleTr, topic.subtitleEn, topic.trSlug, topic.enSlug, topic.icdDsmFramingTr, topic.icdDsmFramingEn],
+        bodyFields: [topic.summaryTr, topic.summaryEn, topic.neurobiologyTr, topic.neurobiologyEn],
+        authorityBoost: 78
+      });
+      if (score > 0) {
+        const itemId = `np-topic-${topic.id}`;
+        seenIds.add(itemId);
+        items.push({
+          id: itemId,
+          category: 'neuropsychiatry',
+          categoryLabel: isEn ? 'Neuropsychiatry' : 'Nöropsikiyatri',
+          title: isEn ? topic.titleEn : topic.titleTr,
+          subtitle: (isEn ? topic.subtitleEn : topic.subtitleTr).slice(0, 95),
+          badge: topic.code,
+          score,
+          icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
+          action: () => {
+            if (onSwitchPortal) {
+              onSwitchPortal('neuropsychiatry', undefined, isEn ? topic.enSlug : topic.trSlug);
+            }
+            onClose();
+          }
+        });
+      }
+    });
+
     // 10. Experimental 3D Lab exhibits (All 10 scenes)
     const experimentalTrMap: Record<string, { title: string; desc: string }> = {
       interactions: {
@@ -1320,7 +1386,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         { id: 'guidelines', label: 'Guidelines' },
         { id: 'research', label: 'Research' },
         { id: 'psychodynamic', label: 'Psychodynamic' },
-        { id: 'sexual_health', label: 'Sexuality & Psychology' }
+        { id: 'sexual_health', label: 'Sexuality & Psychology' },
+        { id: 'neuropsychiatry', label: 'Neuropsychiatry' }
       ]
     : [
         { id: 'all', label: 'Tümü' },
@@ -1333,7 +1400,8 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         { id: 'guidelines', label: 'Kılavuzlar' },
         { id: 'research', label: 'Araştırmalar' },
         { id: 'psychodynamic', label: 'Psikodinamik' },
-        { id: 'sexual_health', label: 'Cinsellik & Psikoloji' }
+        { id: 'sexual_health', label: 'Cinsellik & Psikoloji' },
+        { id: 'neuropsychiatry', label: 'Nöropsikiyatri' }
       ];
 
   const suggestedTags = isEn

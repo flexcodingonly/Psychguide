@@ -8,10 +8,23 @@ export interface AntipsychoticEquivalence {
   prolactinElevation: 'Çok Yüksek' | 'Yüksek' | 'Orta' | 'Düşük' | 'Çok Düşük' | 'Düşürür (Agonist)';
 }
 
+export const ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID = {
+  cpz: 100,
+  haloperidol: 2,
+  olanzapine: 5,
+  risperidone: 2,
+  quetiapine: 75,
+  aripiprazole: 7.5,
+  clozapine: 50,
+  paliperidone: 2,
+  ziprasidone: 60,
+  amisulpride: 100
+} as const;
+
 export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   {
     genericName: 'Klorpromazin (Referans)',
-    chlorpromazineEq: 100,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.cpz,
     olanzapineEq: 150,
     sedation: 'Çok Yüksek',
     epsRisk: 'Orta',
@@ -20,7 +33,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Haloperidol',
-    chlorpromazineEq: 2,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.haloperidol,
     olanzapineEq: 2.5,
     sedation: 'Düşük',
     epsRisk: 'Çok Yüksek',
@@ -29,7 +42,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Olanzapin',
-    chlorpromazineEq: 3.3,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.olanzapine,
     olanzapineEq: 5,
     sedation: 'Yüksek',
     epsRisk: 'Düşük',
@@ -38,7 +51,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Risperidon',
-    chlorpromazineEq: 1.5,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.risperidone,
     olanzapineEq: 2,
     sedation: 'Orta',
     epsRisk: 'Yüksek',
@@ -47,7 +60,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Ketiapin',
-    chlorpromazineEq: 100,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.quetiapine,
     olanzapineEq: 150,
     sedation: 'Çok Yüksek',
     epsRisk: 'Çok Düşük',
@@ -56,7 +69,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Aripiprazol',
-    chlorpromazineEq: 5,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.aripiprazole,
     olanzapineEq: 7.5,
     sedation: 'Düşük',
     epsRisk: 'Düşük',
@@ -65,7 +78,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Klozapin',
-    chlorpromazineEq: 75,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.clozapine,
     olanzapineEq: 150,
     sedation: 'Çok Yüksek',
     epsRisk: 'Çok Düşük',
@@ -74,7 +87,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Paliperidon',
-    chlorpromazineEq: 2,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.paliperidone,
     olanzapineEq: 3,
     sedation: 'Düşük',
     epsRisk: 'Orta',
@@ -83,7 +96,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Ziprasidon',
-    chlorpromazineEq: 40,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.ziprasidone,
     olanzapineEq: 60,
     sedation: 'Orta',
     epsRisk: 'Orta',
@@ -92,7 +105,7 @@ export const ANTIPSYCHOTIC_EQUIVALENCE_DATA: AntipsychoticEquivalence[] = [
   },
   {
     genericName: 'Amisülprid',
-    chlorpromazineEq: 100,
+    chlorpromazineEq: ANTIPSYCHOTIC_CPZ_EQUIVALENCE_BY_ID.amisulpride,
     olanzapineEq: 200,
     sedation: 'Düşük',
     epsRisk: 'Orta',

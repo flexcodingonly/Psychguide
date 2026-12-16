@@ -104,6 +104,17 @@ export function buildStaticRoutePath(
     return `${base}/${encodeURIComponent(localized)}`;
   }
 
+  if (portal === 'neuropsychiatry') {
+    const base = isEn ? '/en/neuropsychiatry' : '/noropsikiyatri';
+    if (!targetId) return base;
+    const clean = targetId.trim().replace(/^\/+|\/+$/g, '');
+    if (clean.startsWith('cat:')) {
+      const catCode = clean.slice(4).trim().toUpperCase();
+      return catCode ? `${base}?cat=${encodeURIComponent(catCode)}` : base;
+    }
+    return `${base}/${encodeURIComponent(clean)}`;
+  }
+
   if (portal === 'patient') {
     const base = isEn ? '/en/everyone' : '/bireysel';
     if (!targetId) return base;

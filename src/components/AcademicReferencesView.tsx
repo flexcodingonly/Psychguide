@@ -100,11 +100,25 @@ function inferRefSourceType(ref: AcademicReference): AcademicSourceType {
   return 'guideline';
 }
 
+function resolveGuidelineVerificationStatus(item: OfficialDiseaseGuideline): SourceVerificationStatus {
+  if (item.verificationStatus) return item.verificationStatus;
+  if (item.doi || item.pmid) return 'pending_full_text_review';
+  return 'pending_verification';
+}
+
+function resolveReferenceVerificationStatus(ref: AcademicReference): SourceVerificationStatus {
+  if (ref.verificationStatus) return ref.verificationStatus;
+  if (ref.doi || ref.pmid || (ref.doiOrLink && /doi\.org\//i.test(ref.doiOrLink))) {
+    return 'pending_full_text_review';
+  }
+  return 'pending_verification';
+}
+
 function inferGuidelineStatus(item: OfficialDiseaseGuideline): {
   verificationStatus: SourceVerificationStatus;
   publicationStatus: SourcePublicationStatus;
 } {
-  const verificationStatus: SourceVerificationStatus = item.verificationStatus || 'bibliographic_verified';
+  const verificationStatus: SourceVerificationStatus = resolveGuidelineVerificationStatus(item);
   const publicationStatus: SourcePublicationStatus =
     item.publicationStatus ||
     (item.year.includes('Arşiv') ||
@@ -170,7 +184,7 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
       const matchesCategory = categoryFilter === 'Hepsi' || ref.category === categoryFilter;
       const inferredType = inferRefSourceType(ref);
       const matchesType = sourceTypeFilter === 'ALL' || inferredType === sourceTypeFilter;
-      const verStatus: SourceVerificationStatus = ref.verificationStatus || 'bibliographic_verified';
+      const verStatus: SourceVerificationStatus = resolveReferenceVerificationStatus(ref);
       const matchesVerification = verificationFilter === 'ALL' || verStatus === verificationFilter;
       const letter = cleanRefInitialLetter(ref.title, isEn);
       const matchesLetter = letterFilter === 'ALL' || letter === letterFilter;
@@ -225,7 +239,7 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
         pmid: r.pmid,
         isbn: r.isbn,
         url: r.publisherUrl || r.doiOrLink,
-        verificationStatus: (r.verificationStatus || 'bibliographic_verified') as SourceVerificationStatus,
+        verificationStatus: resolveReferenceVerificationStatus(r),
         publicationStatus: (r.publicationStatus || 'active') as SourcePublicationStatus
       };
     });
@@ -467,7 +481,8 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
                 {([
                   { id: 'ALL', tr: 'Tüm Doğrulama', en: 'All Statuses' },
                   { id: 'bibliographic_verified', tr: 'Bibliyografik Doğrulanmış', en: 'Bibliographic Verified' },
-                  { id: 'pending_full_text_review', tr: 'Tam Metin Bekleyen', en: 'Pending Full-Text' }
+                  { id: 'pending_full_text_review', tr: 'Tam Metin Bekleyen', en: 'Pending Full-Text' },
+                  { id: 'pending_verification', tr: 'Doğrulama Beklemede', en: 'Pending Verification' }
                 ] as const).map((st) => (
                   <button
                     key={st.id}
@@ -571,7 +586,7 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
             )}
 
             {filteredReferences.map((ref, idx) => {
-              const verStatus: SourceVerificationStatus = ref.verificationStatus || 'bibliographic_verified';
+              const verStatus: SourceVerificationStatus = resolveReferenceVerificationStatus(ref);
               const pubStatus: SourcePublicationStatus = ref.publicationStatus || 'active';
               const isExpanded = Boolean(expandedRefIds[ref.id]);
 
@@ -920,6 +935,7 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
                 { id: 'ALL', tr: 'Tüm Durumlar', en: 'All Statuses' },
                 { id: 'bibliographic_verified', tr: 'Bibliyografik Doğrulanmış', en: 'Bibliographic Verified' },
                 { id: 'pending_full_text_review', tr: 'Tam Metin Bekleyen', en: 'Pending Full-Text Review' },
+                { id: 'pending_verification', tr: 'Doğrulama Beklemede', en: 'Pending Verification' },
                 { id: 'historical_archive', tr: 'Tarihsel Arşiv', en: 'Historical Archive' }
               ] as const).map((st) => (
                 <button

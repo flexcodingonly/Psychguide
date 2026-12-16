@@ -63,6 +63,13 @@ import {
   findSexualHealthTopicBySlug,
   getLocalizedSexualHealthTargetSlug
 } from '../data/sexualHealthData';
+import {
+  NEUROPSYCHIATRY_CATEGORIES,
+  NEUROPSYCHIATRY_CATEGORY_MAP,
+  NEUROPSYCHIATRY_TOPICS,
+  findNeuropsychTopicBySlug,
+  getLocalizedNeuropsychSlug
+} from '../data/neuropsychiatry';
 
 import {
   ALLOWED_ECOSYSTEM_HOSTS,
@@ -583,6 +590,23 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'neuropsychiatry') {
+    const portalUrl = `${PRODUCTION_DOMAIN}${getRoutePath('neuropsychiatry', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Neuropsychiatry' : 'Nöropsikiyatri', url: portalUrl });
+    if (route.targetId && !route.targetId.startsWith('cat:')) {
+      const topic = findNeuropsychTopicBySlug(route.targetId);
+      const cat = topic ? NEUROPSYCHIATRY_CATEGORY_MAP[topic.categoryId] : undefined;
+      if (cat) {
+        crumbs.push({
+          name: `${cat.code} · ${isEn ? cat.nameEn : cat.nameTr}`,
+          url: `${portalUrl}?cat=${cat.code}`
+        });
+      }
+      crumbs.push({ name: pageLabel, url: canonicalUrl });
+    }
+    return crumbs;
+  }
+
   if (route.portal === 'journey') {
     const aboutUrl = `${PRODUCTION_DOMAIN}${getRoutePath('about', undefined, undefined, route.lang)}`;
     crumbs.push({ name: isEn ? 'About' : 'Hakkında', url: aboutUrl });
@@ -837,6 +861,18 @@ export function getRoutePath(
       const slug = localized.slice(idx + 1);
       return `${base}/${prefix}/${encodeURIComponent(slug)}`;
     }
+    return `${base}/${encodeURIComponent(localized)}`;
+  }
+
+  if (portal === 'neuropsychiatry') {
+    const base = isEn ? '/en/neuropsychiatry' : '/noropsikiyatri';
+    if (!targetId) return base;
+    const clean = targetId.trim().replace(/^\/+|\/+$/g, '');
+    if (clean.startsWith('cat:')) {
+      const catCode = clean.slice(4).trim().toUpperCase();
+      return catCode ? `${base}?cat=${encodeURIComponent(catCode)}` : base;
+    }
+    const localized = getLocalizedNeuropsychSlug(clean, lang) || clean;
     return `${base}/${encodeURIComponent(localized)}`;
   }
 
@@ -1103,6 +1139,24 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
       };
     }
     return { portal: 'sexual_health', lang, isNotFound: true };
+  }
+
+  if (first === 'noropsikiyatri' || first === 'neuropsychiatry') {
+    if (segments.length === 1) {
+      return { portal: 'neuropsychiatry', lang };
+    }
+    if (segments.length === 2 && segments[1]) {
+      const topic = findNeuropsychTopicBySlug(segments[1]);
+      if (!topic) {
+        return { portal: 'neuropsychiatry', targetId: segments[1], lang, isNotFound: true };
+      }
+      return {
+        portal: 'neuropsychiatry',
+        targetId: lang === 'en' ? topic.enSlug : topic.trSlug,
+        lang
+      };
+    }
+    return { portal: 'neuropsychiatry', lang, isNotFound: true };
   }
 
   // 1. Bireysel / Everyone / Patient Portal
@@ -1669,6 +1723,38 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       `Psikoseksüel sağlık, cinsel işlev bozuklukları, psikiyatrik eş tanılar, antidepresanlara bağlı cinsel yan etkiler ve cinsel terapi için ${SEXUAL_HEALTH_MODULES.length} modüllü, ${SEXUAL_HEALTH_TOPICS.length} başlıklı bilimsel bilgi merkezi.`,
       'website',
       'Cinsellik & Psikoloji',
+      [],
+      false,
+      baseCitations
+    );
+  }
+
+  if (route.portal === 'neuropsychiatry') {
+    const baseCitations = [
+      'DSM-5-TR — American Psychiatric Association (2022)',
+      'WHO ICD-11 — International Classification of Diseases 11th Revision',
+      'Kaufman DM, Milstein MJ — Kaufman’s Clinical Neurology for Psychiatrists',
+      'Arciniegas DB, Yudofsky SC, Hales RE — The American Psychiatric Association Publishing Textbook of Neuropsychiatry and Clinical Neurosciences'
+    ];
+    if (route.targetId && !route.targetId.startsWith('cat:')) {
+      const topic = findNeuropsychTopicBySlug(route.targetId);
+      if (topic) {
+        return finalize(
+          `${topic.titleTr} — Nöropsikiyatri | TRPsikiyatri`,
+          sliceAtWordBoundary(`${topic.summaryTr}`, 158),
+          'article',
+          topic.titleTr,
+          [],
+          false,
+          topic.references.length > 0 ? topic.references : baseCitations
+        );
+      }
+    }
+    return finalize(
+      'Klinik Nöropsikiyatri — Nöroloji ve Psikiyatrinin Kesişimi | TRPsikiyatri',
+      `Nöroloji ve psikiyatrinin kesişiminde klinik bilimler: ${NEUROPSYCHIATRY_CATEGORIES.length} ana alan (A–L) ve ${NEUROPSYCHIATRY_TOPICS.length} uzmanlık başlığı.`,
+      'website',
+      'Klinik Nöropsikiyatri',
       [],
       false,
       baseCitations
@@ -2635,6 +2721,38 @@ function getEnglishSeoMetadata(
       `Evidence-based clinical portal spanning ${SEXUAL_HEALTH_MODULES.length} modules and ${SEXUAL_HEALTH_TOPICS.length} bilingual topics on psychosexual health, sexual dysfunctions, psychiatric comorbidities, SSRI/SNRI sexual side effects, and sex therapy.`,
       'website',
       'Sexuality & Psychology',
+      [],
+      false,
+      baseCitations
+    );
+  }
+
+  if (route.portal === 'neuropsychiatry') {
+    const baseCitations = [
+      'DSM-5-TR — American Psychiatric Association (2022)',
+      'WHO ICD-11 — International Classification of Diseases 11th Revision',
+      'Kaufman DM, Milstein MJ — Clinical Neurology for Psychiatrists',
+      'Arciniegas DB, Yudofsky SC, Hales RE — Textbook of Neuropsychiatry and Clinical Neurosciences'
+    ];
+    if (route.targetId && !route.targetId.startsWith('cat:')) {
+      const topic = findNeuropsychTopicBySlug(route.targetId);
+      if (topic) {
+        return finalize(
+          `${topic.titleEn} — Neuropsychiatry | TRPsikiyatri`,
+          sliceAtWordBoundary(`${topic.summaryEn}`, 158),
+          'article',
+          topic.titleEn,
+          [],
+          false,
+          topic.references.length > 0 ? topic.references : baseCitations
+        );
+      }
+    }
+    return finalize(
+      'Clinical Neuropsychiatry — Neurology & Psychiatry Intersection | TRPsikiyatri',
+      `Clinical sciences at the intersection of neurology and psychiatry: ${NEUROPSYCHIATRY_CATEGORIES.length} core domains (A–L) and ${NEUROPSYCHIATRY_TOPICS.length} clinical dossiers.`,
+      'website',
+      'Clinical Neuropsychiatry',
       [],
       false,
       baseCitations

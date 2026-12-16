@@ -27,6 +27,9 @@ const ChildPsychiatryView = React.lazy(() =>
 const SexualHealthView = React.lazy(() =>
   import('./components/SexualHealthView').then((m) => ({ default: m.SexualHealthView }))
 );
+const NeuropsychiatryView = React.lazy(() =>
+  import('./components/NeuropsychiatryView').then((m) => ({ default: m.NeuropsychiatryView }))
+);
 const PsychodynamicsView = React.lazy(() =>
   import('./components/PsychodynamicsView').then((m) => ({ default: m.PsychodynamicsView }))
 );
@@ -167,6 +170,9 @@ export default function App() {
   const [sexualHealthTarget, setSexualHealthTarget] = useState<string | undefined>(() =>
     initialRoute?.portal === 'sexual_health' ? initialRoute.targetId : undefined
   );
+  const [neuropsychiatryTarget, setNeuropsychiatryTarget] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'neuropsychiatry' ? initialRoute.targetId : undefined
+  );
   const [selectedPsychArticleId, setSelectedPsychArticleId] = useState<number | undefined>(() => {
     if (initialRoute?.portal === 'psychodynamic' && initialRoute.targetId) {
       const num = parseInt(initialRoute.targetId, 10);
@@ -273,6 +279,8 @@ export default function App() {
         setPatientTarget(currentRoute.targetId);
       } else if (currentRoute.portal === 'sexual_health') {
         setSexualHealthTarget(currentRoute.targetId);
+      } else if (currentRoute.portal === 'neuropsychiatry') {
+        setNeuropsychiatryTarget(currentRoute.targetId);
       } else if (currentRoute.portal === 'psychodynamic' && currentRoute.targetId) {
         const parsed = parseInt(currentRoute.targetId, 10);
         if (!isNaN(parsed)) setSelectedPsychArticleId(parsed);
@@ -319,6 +327,7 @@ export default function App() {
         setRequestedClinicalTool(undefined);
         setPatientTarget(route.portal === 'patient' ? route.targetId : undefined);
         setSexualHealthTarget(route.portal === 'sexual_health' ? route.targetId : undefined);
+        setNeuropsychiatryTarget(route.portal === 'neuropsychiatry' ? route.targetId : undefined);
         setSelectedPsychArticleId(
           route.portal === 'psychodynamic' && route.targetId
             ? parseInt(route.targetId, 10) || undefined
@@ -484,6 +493,9 @@ export default function App() {
     }
     if (portal === 'sexual_health') {
       setSexualHealthTarget(targetId);
+    }
+    if (portal === 'neuropsychiatry') {
+      setNeuropsychiatryTarget(targetId);
     }
     if (portal === 'psychodynamic') {
       const parsed = targetId ? parseInt(targetId, 10) : NaN;
@@ -804,6 +816,25 @@ export default function App() {
         category: 'portal',
         portal: 'sexual_health',
         targetId: sexualHealthTarget
+      });
+    } else if (userMode === 'neuropsychiatry') {
+      const cleanTarget =
+        neuropsychiatryTarget && neuropsychiatryTarget.startsWith('cat:')
+          ? undefined
+          : neuropsychiatryTarget;
+      const routeState: RouteState = { portal: 'neuropsychiatry', targetId: cleanTarget, lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: cleanTarget ? `neuropsychiatry-${cleanTarget}` : 'neuropsychiatry-portal',
+        title: lang === 'en' ? 'Neuropsychiatry' : 'Nöropsikiyatri',
+        subtitle:
+          lang === 'en'
+            ? 'Clinical Sciences at the Intersection of Neurology & Psychiatry'
+            : 'Nöroloji ve Psikiyatrinin Kesişiminde Klinik Bilimler',
+        category: 'portal',
+        portal: 'neuropsychiatry',
+        targetId: cleanTarget
       });
     } else if (userMode === 'child_psychiatry') {
       const routeState: RouteState = { portal: 'child_psychiatry', lang };
@@ -1449,6 +1480,38 @@ export default function App() {
             </div>
           )}
 
+          {userMode === 'neuropsychiatry' && (
+            <ErrorBoundary
+              resetKey={`neuropsychiatry-${lang}-${neuropsychiatryTarget || ''}`}
+              lang={lang}
+              compact
+              onReturnHome={() => handleNavigatePortal('home')}
+            >
+              <Suspense
+                fallback={
+                  <div className="min-h-screen bg-[#0B1221] flex items-center justify-center p-8 text-center">
+                    <div className="space-y-2">
+                      <div className="text-xs font-mono uppercase tracking-[0.12em] text-[#22D3EE]">
+                        {lang === 'en' ? 'NEUROPSYCHIATRY HUB' : 'NÖROPSİKİYATRİ MERKEZİ'}
+                      </div>
+                      <p className="text-sm font-medium text-[#E2E8F0]">
+                        {lang === 'en'
+                          ? 'Loading Clinical Neuropsychiatry Dossiers...'
+                          : 'Klinik Nöropsikiyatri Başlıkları Yükleniyor...'}
+                      </p>
+                    </div>
+                  </div>
+                }
+              >
+                <NeuropsychiatryView
+                  initialTarget={neuropsychiatryTarget}
+                  onSyncTarget={(target) => setNeuropsychiatryTarget(target)}
+                  onNavigatePortal={handleNavigatePortal}
+                />
+              </Suspense>
+            </ErrorBoundary>
+          )}
+
           {userMode === 'child_psychiatry' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
               <ErrorBoundary
@@ -1729,6 +1792,19 @@ export default function App() {
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.sexualHealth}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('neuropsychiatry', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('neuropsychiatry');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.footer.neuropsychiatry}
                     </a>
                   </li>
                   <li>

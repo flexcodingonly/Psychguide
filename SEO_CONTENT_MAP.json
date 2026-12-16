@@ -2,9 +2,9 @@
   "generatedAt": "2026-12-16",
   "primaryDomain": "https://trpsikiyatri.com",
   "summary": {
-    "indexableTotal": 2354,
-    "indexableTr": 1177,
-    "indexableEn": 1177,
+    "indexableTotal": 2548,
+    "indexableTr": 1274,
+    "indexableEn": 1274,
     "noIndexTotal": 0,
     "disorders": 120,
     "medications": 159,
@@ -23,6 +23,7 @@
     "specialAreas": 9,
     "sexualHealthModules": 8,
     "sexualHealthTopicsNoIndex": 0,
+    "neuropsychiatryTopics": 96,
     "psychodynamicArticles": 20,
     "experimental3DLabs": 10,
     "medCalcNoIndex": 0,
@@ -344,6 +345,20 @@
       "enCount": 110,
       "sampleTr": "/merak",
       "sampleEn": "/en/curiosity"
+    },
+    {
+      "cluster": "neuropsychiatry_hub",
+      "trCount": 1,
+      "enCount": 1,
+      "sampleTr": "/noropsikiyatri",
+      "sampleEn": "/en/neuropsychiatry"
+    },
+    {
+      "cluster": "neuropsychiatry_topic",
+      "trCount": 96,
+      "enCount": 96,
+      "sampleTr": "/noropsikiyatri/alzheimer-hastaligi-noropsikiyatrik-belirtiler",
+      "sampleEn": "/en/neuropsychiatry/neuropsychiatric-symptoms-alzheimer-disease"
     }
   ],
   "routes": [
@@ -11278,7 +11293,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bfcrs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bfcrs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/ddo",
@@ -11291,7 +11306,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ddo",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ddo",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/hado",
@@ -11304,7 +11319,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/hado",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/hado",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/scl90",
@@ -11317,7 +11332,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/scl90",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/scl90",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/mmse",
@@ -11330,7 +11345,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/mmse",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/mmse",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/bss",
@@ -11343,7 +11358,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bss",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bss",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/gds30",
@@ -11356,7 +11371,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/gds30",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/gds30",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/hamd",
@@ -11369,7 +11384,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/hamd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/hamd",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/madrs",
@@ -11382,7 +11397,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/madrs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/madrs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/bai",
@@ -11395,7 +11410,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bai",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bai",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/hama",
@@ -11408,7 +11423,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/hama",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/hama",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/pdss",
@@ -11421,7 +11436,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/pdss",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/pdss",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/phq15",
@@ -11434,7 +11449,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/phq15",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/phq15",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/sascr",
@@ -11447,7 +11462,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/sascr",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/sascr",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/icgoru",
@@ -11460,7 +11475,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/icgoru",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/icgoru",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/bprs",
@@ -11473,7 +11488,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bprs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bprs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/panss",
@@ -11486,7 +11501,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/panss",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/panss",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/ybocs",
@@ -11499,7 +11514,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ybocs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ybocs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/cybocs",
@@ -11512,7 +11527,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/cybocs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/cybocs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/caps",
@@ -11525,7 +11540,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/caps",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/caps",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/ctq28",
@@ -11538,7 +11553,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ctq28",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ctq28",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/dbgc",
@@ -11551,7 +11566,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/dbgc",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/dbgc",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/icg_yas",
@@ -11564,7 +11579,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/icg_yas",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/icg_yas",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/lec5",
@@ -11577,7 +11592,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/lec5",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/lec5",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/audit",
@@ -11590,7 +11605,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/audit",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/audit",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/ciwa",
@@ -11603,7 +11618,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ciwa",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ciwa",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/dast10",
@@ -11616,7 +11631,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/dast10",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/dast10",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/yso_kf3",
@@ -11629,7 +11644,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/yso_kf3",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/yso_kf3",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/bcsl",
@@ -11642,7 +11657,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bcsl",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bcsl",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/pbq_kf",
@@ -11655,7 +11670,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/pbq_kf",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/pbq_kf",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/dusunce_ozellikleri",
@@ -11668,7 +11683,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/dusunce_ozellikleri",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/dusunce_ozellikleri",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/ymrs",
@@ -11681,7 +11696,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ymrs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ymrs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/asex",
@@ -11694,7 +11709,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/asex",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/asex",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/borderline_best",
@@ -11707,7 +11722,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/borderline_best",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/borderline_best",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/klinik/olcekler/pid5",
@@ -11720,7 +11735,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/pid5",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/pid5",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/bireysel/hastalik/borderline",
@@ -11733,7 +11748,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/borderline",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/borderline",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/ozgul-fobi",
@@ -11746,7 +11761,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/ozgul-fobi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/specific-phobia",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/agorafobi",
@@ -11759,7 +11774,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/agorafobi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/agoraphobia",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/dogum-sonrasi",
@@ -11772,7 +11787,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dogum-sonrasi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/postpartum",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/pmdb",
@@ -11785,7 +11800,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/pmdb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/pmdd",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/dissosiyatif",
@@ -11798,7 +11813,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dissosiyatif",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/dissociative",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/beden-dismorfik",
@@ -11811,7 +11826,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/beden-dismorfik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/bdd",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/trikotillomani",
@@ -11824,7 +11839,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/trikotillomani",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/trichotillomania",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/demans",
@@ -11837,7 +11852,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/demans",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/dementia",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/otizm",
@@ -11850,7 +11865,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/otizm",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/autism",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/cocuk-dehb",
@@ -11863,7 +11878,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/cocuk-dehb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/childhood-adhd",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/tourette-tik",
@@ -11876,7 +11891,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tourette-tik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/tourette-tic",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/deri-yolma",
@@ -11889,7 +11904,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/deri-yolma",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/excoriation",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/tikinircasina-yeme",
@@ -11902,7 +11917,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tikinircasina-yeme",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/binge-eating",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/hastalik/postpartum-psikoz",
@@ -11915,7 +11930,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/postpartum-psikoz",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/postpartum-psychosis",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/cinsellik-ve-psikoloji/cinsellik-ve-ruh-sagligi",
@@ -15647,6 +15662,1267 @@
       "alternateEn": "https://trpsikiyatri.com/en/curiosity/misophonia",
       "priority": "0.66",
       "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_hub",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Klinik Nöropsikiyatri — Nöroloji ve Psikiyatrinin Kesişimi | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry",
+      "priority": "0.95",
+      "relatedLinksCount": 14
+    },
+    {
+      "path": "/noropsikiyatri/alzheimer-hastaligi-noropsikiyatrik-belirtiler",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Alzheimer Hastalığında Nöropsikiyatrik Belirtiler (BPSD) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/alzheimer-hastaligi-noropsikiyatrik-belirtiler",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/alzheimer-hastaligi-noropsikiyatrik-belirtiler",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/neuropsychiatric-symptoms-alzheimer-disease",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/frontotemporal-demans-psikiyatrik-taklit",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Frontotemporal Demans (bvFTD / PPA) ve Psikiyatrik Taklitler — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/frontotemporal-demans-psikiyatrik-taklit",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/frontotemporal-demans-psikiyatrik-taklit",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/frontotemporal-dementia-psychiatric-mimic",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/lewy-cisimcikli-demans-ve-noroleptik-duyarlilik",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Lewy Cisimcikli Demans (DLB), Görsel Halüsinasyonlar ve Nöroleptik Duyarlılık — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/lewy-cisimcikli-demans-ve-noroleptik-duyarlilik",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/lewy-cisimcikli-demans-ve-noroleptik-duyarlilik",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/dementia-with-lewy-bodies-neuroleptic-sensitivity",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/vaskuler-bilissel-bozukluk-ve-demans",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Vasküler Bilişsel Bozukluk ve Subkortikal Vasküler Demans — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/vaskuler-bilissel-bozukluk-ve-demans",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/vaskuler-bilissel-bozukluk-ve-demans",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/vascular-cognitive-impairment-and-dementia",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/parkinson-hastaligi-demansi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Parkinson Hastalığı Demansı (PDD) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/parkinson-hastaligi-demansi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/parkinson-hastaligi-demansi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/parkinson-disease-dementia",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/huntington-hastaligi-noropsikiyatri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Huntington Hastalığının Nöropsikiyatrik Seyri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/huntington-hastaligi-noropsikiyatri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/huntington-hastaligi-noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/huntington-disease-neuropsychiatry",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/prion-hastaliklari-creutzfeldt-jakob",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Prion Hastalıkları ve Creutzfeldt-Jakob Hastalığının Psikiyatrik Başlangıcı — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/prion-hastaliklari-creutzfeldt-jakob",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/prion-hastaliklari-creutzfeldt-jakob",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/prion-diseases-creutzfeldt-jakob",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/posterior-kortikal-atrofi-ve-mci-ayirici-tani",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Posterior Kortikal Atrofi (PCA) ve Hafif Bilişsel Bozukluk Ayırımı — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/posterior-kortikal-atrofi-ve-mci-ayirici-tani",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/posterior-kortikal-atrofi-ve-mci-ayirici-tani",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/posterior-cortical-atrophy-and-mci-differentiation",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/inme-sonrasi-depresyon",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "İnme Sonrası Depresyon (PSD) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-depresyon",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-depresyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-depression",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/inme-sonrasi-apati-ve-abuli",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "İnme Sonrası Apati, Abuli ve Akinetik Mutizm Spektrumu — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-apati-ve-abuli",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-apati-ve-abuli",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-apathy-and-abulia",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/vaskuler-depresyon-hipotezi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Vasküler Depresyon Hipotezi ve Geç Başlangıçlı İnatçı Depresyon — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/vaskuler-depresyon-hipotezi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/vaskuler-depresyon-hipotezi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/vascular-depression-hypothesis",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/inme-sonrasi-mani-ve-sekonder-psikoz",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "İnme Sonrası Mani ve Sekonder Psikoz — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-mani-ve-sekonder-psikoz",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-mani-ve-sekonder-psikoz",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-mania-and-secondary-psychosis",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/psodobulber-duygulanim-pba",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Psödobulber Duygulanım (PBA / İstemdışı Duygulanım İfadesi) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/psodobulber-duygulanim-pba",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/psodobulber-duygulanim-pba",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/pseudobulbar-affect",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/cadasil-ve-kucuk-damar-hastaligi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "CADASIL ve Genetik Küçük Damar Beyin Hastalıkları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/cadasil-ve-kucuk-damar-hastaligi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/cadasil-ve-kucuk-damar-hastaligi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/cadasil-and-small-vessel-white-matter-disease",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/talamik-ve-frontal-subkortikal-inme-sendromlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Talamik ve Frontal-Subkortikal İnme Davranışsal Sendromları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/talamik-ve-frontal-subkortikal-inme-sendromlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/talamik-ve-frontal-subkortikal-inme-sendromlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/thalamic-and-frontal-subcortical-stroke-syndromes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/subdural-hematom-ve-sessiz-vaskuler-taklitler",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Kronik Subdural Hematom ve Sessiz Serebrovasküler Taklitler — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/subdural-hematom-ve-sessiz-vaskuler-taklitler",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/subdural-hematom-ve-sessiz-vaskuler-taklitler",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/subdural-hematoma-and-silent-cerebrovascular-mimics",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/parkinson-hastaligi-psikozu",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Parkinson Hastalığı Psikozu (PDP) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/parkinson-hastaligi-psikozu",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/parkinson-hastaligi-psikozu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/parkinson-disease-psychosis",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/durtu-kontrol-bozukluklari-ve-dds",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Dürtü Kontrol Bozuklukları ve Dopamin Disregülasyon Sendromu — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/durtu-kontrol-bozukluklari-ve-dds",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/durtu-kontrol-bozukluklari-ve-dds",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/impulse-control-disorders-dopamine-dysregulation",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/tourette-sendromu-ve-tik-bozukluklari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Tourette Sendromu ve Kronik Tik Bozuklukları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/tourette-sendromu-ve-tik-bozukluklari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tourette-sendromu-ve-tik-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/tourette-syndrome-and-tic-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/tardif-diskinezi-ve-vmat2-inhibisyonu",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Tardif Diskinezi (TD) ve VMAT2 İnhibisyonu — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/tardif-diskinezi-ve-vmat2-inhibisyonu",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tardif-diskinezi-ve-vmat2-inhibisyonu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/tardive-dyskinesia-and-vmat2-inhibition",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/ilac-kaynakli-akatizi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "İlaç Kaynaklı Akatizi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/ilac-kaynakli-akatizi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/ilac-kaynakli-akatizi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/drug-induced-akathisia",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/akut-distoni-ve-ilaca-bagli-parkinsonizm",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Akut/Tardif Distoni ve İlaca Bağlı Parkinsonizm — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/akut-distoni-ve-ilaca-bagli-parkinsonizm",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/akut-distoni-ve-ilaca-bagli-parkinsonizm",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/acute-dystonia-and-drug-induced-parkinsonism",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/wilson-hastaligi-noropsikiyatri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Wilson Hastalığının Nöropsikiyatrik Prezentasyonu — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/wilson-hastaligi-noropsikiyatri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/wilson-hastaligi-noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/wilson-disease-neuropsychiatric-presentation",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/fonksiyonel-ve-organik-hareket-bozukluklari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fonksiyonel ve Organik Hiperkinetik Hareket Bozukluklarının Ayırımı — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-ve-organik-hareket-bozukluklari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-ve-organik-hareket-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-vs-organic-hyperkinetic-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/interiktal-disforik-bozukluk-ve-epilepsi-depresyonu",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "İnteriktal Disforik Bozukluk ve Epilepsi–Depresyon İki Yönlülüğü — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/interiktal-disforik-bozukluk-ve-epilepsi-depresyonu",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/interiktal-disforik-bozukluk-ve-epilepsi-depresyonu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/interictal-dysphoric-disorder-epilepsy-depression",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/postiktal-psikoz",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Postiktal Psikoz (PIP) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/postiktal-psikoz",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/postiktal-psikoz",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/postictal-psychosis",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/zorlanmis-normalizasyon-landolt",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Zorlanmış Normalizasyon (Landolt Fenomeni / Alternatif Psikoz) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/zorlanmis-normalizasyon-landolt",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/zorlanmis-normalizasyon-landolt",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/forced-normalization-landolt-phenomenon",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/temporal-lob-epilepsisi-fenotipleri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Temporal Lob Epilepsisinin Afektif, Algısal ve Davranışsal Fenotipleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/temporal-lob-epilepsisi-fenotipleri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/temporal-lob-epilepsisi-fenotipleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/temporal-lobe-epilepsy-affective-behavioral-phenotypes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/nonkonvulzif-status-epileptikus-taklit",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Nonkonvülzif Status Epileptikus (NCSE) — Psikiyatrik Acil Taklidi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/nonkonvulzif-status-epileptikus-taklit",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/nonkonvulzif-status-epileptikus-taklit",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/nonconvulsive-status-epilepticus-psychiatric-mimic",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/fonksiyonel-disosiyatif-nobetler-pnes",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fonksiyonel / Disosiyatif Nöbetler (PNES) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-disosiyatif-nobetler-pnes",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-disosiyatif-nobetler-pnes",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-dissociative-seizures-pnes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/antiseizure-ilaclar-ve-psikotrop-nobet-esigi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Antiseizure İlaçların Davranışsal Etkileri ve Psikotrop Nöbet Eşikleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/antiseizure-ilaclar-ve-psikotrop-nobet-esigi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/antiseizure-ilaclar-ve-psikotrop-nobet-esigi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/antiseizure-medication-behavioral-effects-seizure-thresholds",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/epilepsi-cerrahisi-sonrasi-noropsikiyatri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Epilepsi Cerrahisi Sonrası Nöropsikiyatrik Seyir ve Bellek Dengesi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/epilepsi-cerrahisi-sonrasi-noropsikiyatri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/epilepsi-cerrahisi-sonrasi-noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-epilepsy-surgery-neuropsychiatry",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/hafif-tbh-ve-uzamis-post-konkuzyon-belirtileri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Hafif TBH (Konküzyon) ve Uzamış Post-Konküzyon Belirtileri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/hafif-tbh-ve-uzamis-post-konkuzyon-belirtileri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/hafif-tbh-ve-uzamis-post-konkuzyon-belirtileri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/mild-tbi-and-persisting-post-concussion-symptoms",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/orta-agir-tbh-noropsikiyatrik-sekeller",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Orta-Ağır Travmatik Beyin Hasarının Nöropsikiyatrik Sekelleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/orta-agir-tbh-noropsikiyatrik-sekeller",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/orta-agir-tbh-noropsikiyatrik-sekeller",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/moderate-severe-tbi-neuropsychiatric-sequelae",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/tbh-sonrasi-ajitasyon-agresyon-ve-disinhibisyon",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "TBH Sonrası Ajitasyon, Agresyon ve Davranışsal Disinhibisyon — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-ajitasyon-agresyon-ve-disinhibisyon",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-ajitasyon-agresyon-ve-disinhibisyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-agitation-aggression-disinhibition",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/tbh-sonrasi-depresyon-ve-tssb-ortusmesi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "TBH Sonrası Depresyon ve TSSB Örtüşmesi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-depresyon-ve-tssb-ortusmesi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-depresyon-ve-tssb-ortusmesi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-depression-and-ptsd-overlap",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/kronik-travmatik-ensefalopati-cte-kanit-sinirlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Kronik Travmatik Ensefalopati (CTE) ve Kanıt Sınırları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/kronik-travmatik-ensefalopati-cte-kanit-sinirlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/kronik-travmatik-ensefalopati-cte-kanit-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/chronic-traumatic-encephalopathy-evidence-boundaries",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/tbh-sonrasi-anosognozi-ve-diseksekutif-sendrom",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "TBH Sonrası Anosognozi (İçgörü Kaybı) ve Diseksekütif Sendrom — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-anosognozi-ve-diseksekutif-sendrom",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-anosognozi-ve-diseksekutif-sendrom",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-anosognosia-and-dysexecutive-syndrome",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/tbh-sonrasi-uyku-uyaniklik-bozukluklari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "TBH Sonrası Uyku-Uyanıklık Bozuklukları ve Nöroyorgunluk — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-uyku-uyaniklik-bozukluklari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-uyku-uyaniklik-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-sleep-wake-disturbances",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/tbh-sonrasi-psikoz-ve-nobet-profilaksisi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "TBH Sonrası Psikoz ve Nöbet Profilaksisi Sınırları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-psikoz-ve-nobet-profilaksisi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-psikoz-ve-nobet-profilaksisi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-psychosis-and-seizure-prophylaxis-caveats",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/anti-nmdar-ensefaliti-kirmizi-bayraklar",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Anti-NMDAR Ensefaliti: Psikiyatrik Başlangıç ve Kırmızı Bayraklar — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/anti-nmdar-ensefaliti-kirmizi-bayraklar",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/anti-nmdar-ensefaliti-kirmizi-bayraklar",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/anti-nmdar-encephalitis-psychiatric-red-flags",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/lgi1-ve-caspr2-otoimmun-limbik-ensefalit",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "LGI1 ve CASPR2 Otoimmün Limbik Ensefalitleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/lgi1-ve-caspr2-otoimmun-limbik-ensefalit",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/lgi1-ve-caspr2-otoimmun-limbik-ensefalit",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/lgi1-caspr2-autoimmune-limbic-encephalitis",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/sreat-hashimoto-ensefalopatisi-tanisal-ihtiyat",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "SREAT / \"Hashimoto Ensefalopatisi\" ve Tanısal İhtiyat Sınırları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/sreat-hashimoto-ensefalopatisi-tanisal-ihtiyat",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/sreat-hashimoto-ensefalopatisi-tanisal-ihtiyat",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/sreat-hashimoto-encephalopathy-diagnostic-caveats",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/pans-pandas-kanit-ve-tartisma-sinirlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "PANS / PANDAS: Güncel Kanıt Düzeyi ve Tartışma Sınırları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/pans-pandas-kanit-ve-tartisma-sinirlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/pans-pandas-kanit-ve-tartisma-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/pans-pandas-evidence-and-controversy-boundaries",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/noropsikiyatrik-lupus-npsle",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Nöropsikiyatrik Sistemik Lupus Eritematozus (NPSLE) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/noropsikiyatrik-lupus-npsle",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/noropsikiyatrik-lupus-npsle",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/neuropsychiatric-sle-npsle",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/multipl-skleroz-duygudurum-yorgunluk-ve-bilis",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Multipl Sklerozda Duygudurum, Yorgunluk ve Bilişsel Etkilenme — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/multipl-skleroz-duygudurum-yorgunluk-ve-bilis",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/multipl-skleroz-duygudurum-yorgunluk-ve-bilis",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/multiple-sclerosis-mood-fatigue-cognition",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/norosarkoidoz-ve-sss-vaskuliti",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Nörosarkoidoz ve Primer/Sekonder SSS Vaskülitleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/norosarkoidoz-ve-sss-vaskuliti",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/norosarkoidoz-ve-sss-vaskuliti",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/neurosarcoidosis-and-cns-vasculitis",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/norosifiliz-ve-hiv-iliskili-norobilissel-bozukluk",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Nörosifiliz (\"Büyük Taklitçi\") ve HIV İlişkili Nörobilişsel Bozukluk (HAND) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/norosifiliz-ve-hiv-iliskili-norobilissel-bozukluk",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/norosifiliz-ve-hiv-iliskili-norobilissel-bozukluk",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/neurosyphilis-and-hiv-associated-neurocognitive-disorder",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/fonksiyonel-motor-gucsuzluk-ve-hoover-bulgusu",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fonksiyonel Motor Güçsüzlük ve Pozitif Yatakbaşı Bulgular (Hoover İşareti) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-motor-gucsuzluk-ve-hoover-bulgusu",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-motor-gucsuzluk-ve-hoover-bulgusu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-motor-weakness-and-positive-signs",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/fonksiyonel-tremor-yuruyus-ve-duyu-bozukluklari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fonksiyonel Tremor, Yürüyüş ve Duyu Bozuklukları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-tremor-yuruyus-ve-duyu-bozukluklari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-tremor-yuruyus-ve-duyu-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-tremor-gait-and-sensory-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/fonksiyonel-nobetler-tani-iletisimi-ve-psikoterapi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fonksiyonel Nöbetlerde Tanı İletişimi ve Psikoterapi İlkeleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-nobetler-tani-iletisimi-ve-psikoterapi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-nobetler-tani-iletisimi-ve-psikoterapi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-seizures-diagnostic-communication-psychotherapy",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/persistan-postural-algisal-bas-donmesi-pppd",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Persistan Postüral-Algısal Baş Dönmesi (PPPD) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/persistan-postural-algisal-bas-donmesi-pppd",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/persistan-postural-algisal-bas-donmesi-pppd",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/persistent-postural-perceptual-dizziness-pppd",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/fonksiyonel-bilissel-bozukluk-ve-erken-norodejenerasyon",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fonksiyonel Bilişsel Bozukluk (FCD) ve Erken Nörodejenerasyon Ayırımı — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-bilissel-bozukluk-ve-erken-norodejenerasyon",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-bilissel-bozukluk-ve-erken-norodejenerasyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-cognitive-disorder-vs-early-neurodegeneration",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/multidisipliner-fnd-rehabilitasyonu-ve-stigma-azaltma",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Multidisipliner FND Rehabilitasyonu ve Damgalanmayı Azaltma — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/multidisipliner-fnd-rehabilitasyonu-ve-stigma-azaltma",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/multidisipliner-fnd-rehabilitasyonu-ve-stigma-azaltma",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/multidisciplinary-fnd-rehabilitation-stigma-reduction",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/somatik-amplifikasyon-ve-ongorucu-isleme-modelleri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Somatosensöriyel Amplifikasyon ve Öngörücü İşleme (Predictive Processing) Modelleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/somatik-amplifikasyon-ve-ongorucu-isleme-modelleri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/somatik-amplifikasyon-ve-ongorucu-isleme-modelleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/somatosensory-amplification-and-predictive-processing",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/yapay-bozukluk-temaruz-ve-fnd-sinirlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Yapay Bozukluk, Temaruz (Simülasyon) ve FND Klinik Sınırları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/yapay-bozukluk-temaruz-ve-fnd-sinirlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/yapay-bozukluk-temaruz-ve-fnd-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/factitious-vs-malingering-vs-fnd-clinical-boundaries",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/22q11-2-delesyon-sendromu-psikoz-riski",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "22q11.2 Delesyon Sendromu (DiGeorge / Velokardiyofasiyal) ve Psikoz Riski — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/22q11-2-delesyon-sendromu-psikoz-riski",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/22q11-2-delesyon-sendromu-psikoz-riski",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/22q11-2-deletion-syndrome-psychosis-risk",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/frajil-x-ve-fxtas-noropsikiyatri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Frajil X Sendromu ve FXTAS (Frajil X İlişkili Tremor/Ataksi Sendromu) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/frajil-x-ve-fxtas-noropsikiyatri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/frajil-x-ve-fxtas-noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/fragile-x-and-fxtas-neuropsychiatric-phenotypes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/rett-angelman-ve-prader-willi-sendromlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Rett, Angelman ve Prader-Willi Sendromlarının Nöropsikiyatrik Profilleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/rett-angelman-ve-prader-willi-sendromlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/rett-angelman-ve-prader-willi-sendromlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/rett-angelman-and-prader-willi-behavioral-profiles",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/otizm-spektrum-bozuklugu-norobiyoloji-ve-epilepsi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Otizm Spektrum Bozukluğunda Nörobiyoloji, Epilepsi ve Katatoni Riski — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/otizm-spektrum-bozuklugu-norobiyoloji-ve-epilepsi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/otizm-spektrum-bozuklugu-norobiyoloji-ve-epilepsi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/autism-spectrum-disorder-neurobiology-epilepsy-comorbidity",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/eriskin-dehb-frontostriatal-serebellar-aglar",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Erişkin DEHB’de Frontostriatal-Serebellar Ağlar ve Ayırıcı Nöropsikiyatri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/eriskin-dehb-frontostriatal-serebellar-aglar",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/eriskin-dehb-frontostriatal-serebellar-aglar",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/adult-adhd-frontostriatal-cerebellar-networks",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/tuberoskleroz-tand-ve-norofibromatozis-tip-1",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Tuberoskleroz Kompleksi (TAND) ve Nörofibromatozis Tip 1 (NF1) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/tuberoskleroz-tand-ve-norofibromatozis-tip-1",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tuberoskleroz-tand-ve-norofibromatozis-tip-1",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/tuberous-sclerosis-tand-and-nf1-neuropsychiatry",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/klinefelter-ve-turner-cinsiyet-kromozomu-anoploidileri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Klinefelter (47,XXY) ve Turner (45,X) Sendromlarının Nörokognitif Profilleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/klinefelter-ve-turner-cinsiyet-kromozomu-anoploidileri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/klinefelter-ve-turner-cinsiyet-kromozomu-anoploidileri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/klinefelter-turner-sex-chromosome-aneuploidy-profiles",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/psikiyatride-klinik-genetik-ve-cma-endikasyonlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Psikiyatride Klinik Genetik ve Kromozomal Mikroarray (CMA) Endikasyonları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/psikiyatride-klinik-genetik-ve-cma-endikasyonlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/psikiyatride-klinik-genetik-ve-cma-endikasyonlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/clinical-genetics-and-chromosomal-microarray-in-psychiatry",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/rem-uyku-davranis-bozuklugu-rbd",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "REM Uyku Davranış Bozukluğu (RBD) ve Alfa-Sinükleinopati Prodromu — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/rem-uyku-davranis-bozuklugu-rbd",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/rem-uyku-davranis-bozuklugu-rbd",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/rem-sleep-behavior-disorder-synucleinopathy-prodrome",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/narkolepsi-ve-hipokretin-oreksin-norobiyolojisi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Narkolepsi Tip 1/2 ve Hipokretin (Oreksin) Nörobiyolojisi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/narkolepsi-ve-hipokretin-oreksin-norobiyolojisi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/narkolepsi-ve-hipokretin-oreksin-norobiyolojisi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/narcolepsy-and-hypocretin-orexin-neurobiology",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/kleine-levin-sendromu-tekrarlayan-hipersomni",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Kleine-Levin Sendromu (Tekrarlayan Hipersomni) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/kleine-levin-sendromu-tekrarlayan-hipersomni",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/kleine-levin-sendromu-tekrarlayan-hipersomni",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/kleine-levin-syndrome-recurrent-hypersomnia",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/sirkadiyen-ritim-uyku-uyaniklik-bozukluklari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Sirkadiyen Ritim Uyku-Uyanıklık Bozuklukları (DSWPD, ASWPD, Non-24) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/sirkadiyen-ritim-uyku-uyaniklik-bozukluklari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/sirkadiyen-ritim-uyku-uyaniklik-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/circadian-rhythm-sleep-wake-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/obstruktif-uyku-apnesi-norokognitif-ve-depresif-taklit",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Obstrüktif Uyku Apnesi (OSA): Nörokognitif ve Depresif Taklit — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/obstruktif-uyku-apnesi-norokognitif-ve-depresif-taklit",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/obstruktif-uyku-apnesi-norokognitif-ve-depresif-taklit",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/obstructive-sleep-apnea-neurocognitive-depressive-mimicry",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/huzursuz-bacak-sendromu-ve-augmentasyon",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Huzursuz Bacak Sendromu (RLS): Dopaminerjik Augmentasyon ve Antidepresan Etkileşimi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/huzursuz-bacak-sendromu-ve-augmentasyon",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/huzursuz-bacak-sendromu-ve-augmentasyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/restless-legs-syndrome-augmentation-and-psychotropics",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/olumcul-ailesel-insomni-ve-prion-uyku-sendromlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fatal Ailesel İnsomni (FFI) ve Talamik Prion Uyku Sendromları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/olumcul-ailesel-insomni-ve-prion-uyku-sendromlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/olumcul-ailesel-insomni-ve-prion-uyku-sendromlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/fatal-familial-insomnia-and-prion-sleep-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/polisomnografi-ve-aktigrafi-endikasyonlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Polisomnografi (PSG), MSLT ve Aktigrafinin Nöropsikiyatrik Endikasyonları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/polisomnografi-ve-aktigrafi-endikasyonlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/polisomnografi-ve-aktigrafi-endikasyonlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/polysomnography-and-actigraphy-clinical-indications",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/bes-frontal-subkortikal-devre-anatomik-lokalizasyon",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Beş Frontal-Subkortikal Devre ve Davranışsal Lokalizasyon İlkeleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/bes-frontal-subkortikal-devre-anatomik-lokalizasyon",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/bes-frontal-subkortikal-devre-anatomik-lokalizasyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/five-frontal-subcortical-circuits-localization",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/yatakbasi-yurutucu-islev-muayene-ilkeleri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Yatakbaşı Yürütücü İşlev Muayene İlkeleri (Telifsiz Kavramsal Çerçeve) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/yatakbasi-yurutucu-islev-muayene-ilkeleri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/yatakbasi-yurutucu-islev-muayene-ilkeleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/bedside-executive-function-examination-principles",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/afazi-apraksi-ve-agnozi-kortikal-lokalizasyon",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Afazi, Apraksi ve Agnozide Kortikal Lokalizasyon İlkeleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/afazi-apraksi-ve-agnozi-kortikal-lokalizasyon",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/afazi-apraksi-ve-agnozi-kortikal-lokalizasyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/aphasia-apraxia-and-agnosia-cortical-localization",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/sag-hemisfer-sendromlari-ihmal-anosognozi-aprozodi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Sağ Hemisfer Sendromları: Hemispasyal İhmal, Anosognozi ve Aprozodi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/sag-hemisfer-sendromlari-ihmal-anosognozi-aprozodi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/sag-hemisfer-sendromlari-ihmal-anosognozi-aprozodi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/right-hemisphere-syndromes-neglect-anosognosia-aprosodia",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/bilissel-tarama-araclari-yorum-ve-lisans-sinirlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Bilişsel Tarama Araçları (MoCA, MMSE, FAB): Klinik Yorum, Hata Payları ve Telif İlkeleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/bilissel-tarama-araclari-yorum-ve-lisans-sinirlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/bilissel-tarama-araclari-yorum-ve-lisans-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/cognitive-screening-tools-interpretation-and-licensing",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/deliryum-yatakbasi-dikkat-muayenesi-ilkeleri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Deliryumda Yatakbaşı Dikkat Değerlendirmesi ve Hipoaktif Alt Tip Tuzakları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/deliryum-yatakbasi-dikkat-muayenesi-ilkeleri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/deliryum-yatakbasi-dikkat-muayenesi-ilkeleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/delirium-bedside-attention-assessment-principles",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/katatoni-sistematik-motor-ve-konusma-muayenesi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Katatonide Sistematik Motor ve Konuşma Muayene İlkeleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/katatoni-sistematik-motor-ve-konusma-muayenesi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/katatoni-sistematik-motor-ve-konusma-muayenesi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/catatonia-systematic-motor-speech-exam-principles",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/performans-ve-semptom-gecerliligi-ilkeleri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Nöropsikolojik Testlerde Performans ve Semptom Geçerliliği İlkeleri — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/performans-ve-semptom-gecerliligi-ilkeleri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/performans-ve-semptom-gecerliligi-ilkeleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/performance-and-symptom-validity-caveats",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/rutin-ve-uyku-yoksunluklu-eeg-tuzaklari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Rutin ve Uyku Yoksunluklu EEG: Psikiyatrik Endikasyonlar ve Normal Varyant Tuzakları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/rutin-ve-uyku-yoksunluklu-eeg-tuzaklari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/rutin-ve-uyku-yoksunluklu-eeg-tuzaklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/eeg-indications-and-incidental-variant-pitfalls",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/yapisal-mri-atrofi-ve-beyaz-madde-paternleri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Yapısal Beyin MRI: Lobar Atrofi Paternleri, MTA Skoru ve Beyaz Madde Yükü — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/yapisal-mri-atrofi-ve-beyaz-madde-paternleri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/yapisal-mri-atrofi-ve-beyaz-madde-paternleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/structural-mri-atrophy-and-white-matter-patterns",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/fdg-amiloid-ve-tau-pet-biyobelirtecleri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "FDG-PET, Amiloid-PET ve Tau-PET: Moleküler Biyobelirteçlerin Klinik Sınırları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/fdg-amiloid-ve-tau-pet-biyobelirtecleri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fdg-amiloid-ve-tau-pet-biyobelirtecleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/fdg-amyloid-and-tau-pet-biomarkers",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/lomber-ponksiyon-bos-ve-otoantikor-panelleri",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Lomber Ponksiyon, BOS Panelleri ve Otoimmün Antikor Yorumlama Tuzakları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/lomber-ponksiyon-bos-ve-otoantikor-panelleri",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/lomber-ponksiyon-bos-ve-otoantikor-panelleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/csf-panels-and-autoimmune-antibody-cautions",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/anti-amiloid-immunterapi-ve-aria-izlemi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Anti-Amiloid İmmünoterapi (Lecanemab/Donanemab) ve ARIA Güvenlik İzlemi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/anti-amiloid-immunterapi-ve-aria-izlemi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/anti-amiloid-immunterapi-ve-aria-izlemi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/anti-amyloid-immunotherapy-and-aria-monitoring",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/apoe-genotipleme-danismanligi-ve-sinirlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "APOE Genotipleme: Klinik Danışmanlık, ε4 Risk Profili ve Prediktif Sınırlar — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/apoe-genotipleme-danismanligi-ve-sinirlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/apoe-genotipleme-danismanligi-ve-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/apoe-genotyping-counseling-and-limits",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/noropsikiyatri/normal-basincli-hidrosefali-nph-ve-bos-testi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Normal Basınçlı Hidrosefali (NPH): Hakim Triadı, Nöropsikiyatri ve BOS Boşaltma Testi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/normal-basincli-hidrosefali-nph-ve-bos-testi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/normal-basincli-hidrosefali-nph-ve-bos-testi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/normal-pressure-hydrocephalus-hakim-triad",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/geri-dondurulebilir-demans-laboratuvar-taramasi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Geri Döndürülebilir Demans ve Subakut Bilişsel Yıkımda Laboratuvar Taraması — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/geri-dondurulebilir-demans-laboratuvar-taramasi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/geri-dondurulebilir-demans-laboratuvar-taramasi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/reversible-dementia-laboratory-workup",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/kortikosteroid-duygudurum-mani-ve-psikoz-sendromlari",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Kortikosteroidlerin İndüklediği Duygudurum, Mani, Psikoz ve Deliryum Sendromları — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/kortikosteroid-duygudurum-mani-ve-psikoz-sendromlari",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/kortikosteroid-duygudurum-mani-ve-psikoz-sendromlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/corticosteroid-induced-psychiatric-syndromes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/dopamin-agonisti-yoksunluk-sendromu-daws",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Dopamin Agonisti Yoksunluk Sendromu (DAWS) ve Dopamin Disregülasyonu — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/dopamin-agonisti-yoksunluk-sendromu-daws",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/dopamin-agonisti-yoksunluk-sendromu-daws",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/dopamine-agonist-withdrawal-syndrome-daws",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Antikolinerjik Bilişsel Yük (ACB) ve İyatrojenik Deliryum Riski — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/anticholinergic-cognitive-burden-and-delirium",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/valproat-hiperamonyemik-ensefalopati-ve-parkinsonizm",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Valproat İlişkili Hiperamonyemik Ensefalopati (VHE) ve Geri Döndürülebilir Parkinsonizm — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/valproat-hiperamonyemik-ensefalopati-ve-parkinsonizm",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/valproat-hiperamonyemik-ensefalopati-ve-parkinsonizm",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/valproate-hyperammonemia-and-parkinsonism",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/lityum-serebellar-toksisite-silent-sendromu",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Lityum Nörotoksisitesi ve Kalıcı Serebellar Hasar (SILENT Sendromu) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/lityum-serebellar-toksisite-silent-sendromu",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/lityum-serebellar-toksisite-silent-sendromu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/lithium-neurotoxicity-silent-syndrome",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/serotonin-sendromu-nms-ve-malign-katatoni-ayirimi",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Serotonin Sendromu, Nöroleptik Malign Sendrom (NMS) ve Malign Katatoni Ayırıcı Triyajı — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/serotonin-sendromu-nms-ve-malign-katatoni-ayirimi",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/serotonin-sendromu-nms-ve-malign-katatoni-ayirimi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/serotonin-syndrome-nms-malignant-catatonia-triage",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/immun-kontrol-noktasi-ve-car-t-norotoksisitesi-icans",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "İmmün Kontrol Noktası İnhibitörleri ve CAR-T Nörotoksisitesi (ICANS) — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/immun-kontrol-noktasi-ve-car-t-norotoksisitesi-icans",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/immun-kontrol-noktasi-ve-car-t-norotoksisitesi-icans",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/checkpoint-inhibitor-and-cart-icans-toxicity",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/noropsikiyatri/psikotrop-ve-antiepileptik-hiponatremi-siadh",
+      "lang": "tr",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Psikotrop ve Antiepileptik İlaçlara Bağlı Hiponatremi ve SIADH Yönetimi — Nöropsikiyatri | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/noropsikiyatri/psikotrop-ve-antiepileptik-hiponatremi-siadh",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/psikotrop-ve-antiepileptik-hiponatremi-siadh",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/psychotropic-and-asm-hyponatremia-siadh",
+      "priority": "0.78",
+      "relatedLinksCount": 5
     },
     {
       "path": "/en",
@@ -26579,7 +27855,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bfcrs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bfcrs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/ddo",
@@ -26592,7 +27868,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ddo",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ddo",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/hado",
@@ -26605,7 +27881,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/hado",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/hado",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/scl90",
@@ -26618,7 +27894,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/scl90",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/scl90",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/mmse",
@@ -26631,7 +27907,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/mmse",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/mmse",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/bss",
@@ -26644,7 +27920,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bss",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bss",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/gds30",
@@ -26657,7 +27933,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/gds30",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/gds30",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/hamd",
@@ -26670,7 +27946,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/hamd",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/hamd",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/madrs",
@@ -26683,7 +27959,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/madrs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/madrs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/bai",
@@ -26696,7 +27972,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bai",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bai",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/hama",
@@ -26709,7 +27985,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/hama",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/hama",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/pdss",
@@ -26722,7 +27998,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/pdss",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/pdss",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/phq15",
@@ -26735,7 +28011,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/phq15",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/phq15",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/sascr",
@@ -26748,7 +28024,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/sascr",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/sascr",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/icgoru",
@@ -26761,7 +28037,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/icgoru",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/icgoru",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/bprs",
@@ -26774,7 +28050,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bprs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bprs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/panss",
@@ -26787,7 +28063,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/panss",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/panss",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/ybocs",
@@ -26800,7 +28076,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ybocs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ybocs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/cybocs",
@@ -26813,7 +28089,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/cybocs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/cybocs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/caps",
@@ -26826,7 +28102,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/caps",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/caps",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/ctq28",
@@ -26839,7 +28115,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ctq28",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ctq28",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/dbgc",
@@ -26852,7 +28128,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/dbgc",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/dbgc",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/icg_yas",
@@ -26865,7 +28141,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/icg_yas",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/icg_yas",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/lec5",
@@ -26878,7 +28154,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/lec5",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/lec5",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/audit",
@@ -26891,7 +28167,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/audit",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/audit",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/ciwa",
@@ -26904,7 +28180,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ciwa",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ciwa",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/dast10",
@@ -26917,7 +28193,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/dast10",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/dast10",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/yso_kf3",
@@ -26930,7 +28206,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/yso_kf3",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/yso_kf3",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/bcsl",
@@ -26943,7 +28219,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/bcsl",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/bcsl",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/pbq_kf",
@@ -26956,7 +28232,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/pbq_kf",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/pbq_kf",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/dusunce_ozellikleri",
@@ -26969,7 +28245,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/dusunce_ozellikleri",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/dusunce_ozellikleri",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/ymrs",
@@ -26982,7 +28258,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/ymrs",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/ymrs",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/asex",
@@ -26995,7 +28271,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/asex",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/asex",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/borderline_best",
@@ -27008,7 +28284,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/borderline_best",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/borderline_best",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/clinical/scales/pid5",
@@ -27021,7 +28297,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler/pid5",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales/pid5",
       "priority": "0.7",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 2
     },
     {
       "path": "/en/everyone/condition/borderline",
@@ -27034,7 +28310,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/borderline",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/borderline",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/specific-phobia",
@@ -27047,7 +28323,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/ozgul-fobi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/specific-phobia",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/agoraphobia",
@@ -27060,7 +28336,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/agorafobi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/agoraphobia",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/postpartum",
@@ -27073,7 +28349,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dogum-sonrasi",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/postpartum",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/pmdd",
@@ -27086,7 +28362,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/pmdb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/pmdd",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/dissociative",
@@ -27099,7 +28375,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/dissosiyatif",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/dissociative",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/bdd",
@@ -27112,7 +28388,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/beden-dismorfik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/bdd",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/trichotillomania",
@@ -27125,7 +28401,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/trikotillomani",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/trichotillomania",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/dementia",
@@ -27138,7 +28414,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/demans",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/dementia",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/autism",
@@ -27151,7 +28427,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/otizm",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/autism",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/childhood-adhd",
@@ -27164,7 +28440,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/cocuk-dehb",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/childhood-adhd",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/tourette-tic",
@@ -27177,7 +28453,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tourette-tik",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/tourette-tic",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/excoriation",
@@ -27190,7 +28466,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/deri-yolma",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/excoriation",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/binge-eating",
@@ -27203,7 +28479,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/tikinircasina-yeme",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/binge-eating",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/condition/postpartum-psychosis",
@@ -27216,7 +28492,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastalik/postpartum-psikoz",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/condition/postpartum-psychosis",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/sexuality-and-psychology/sexuality-and-mental-health",
@@ -30948,6 +32224,1267 @@
       "alternateEn": "https://trpsikiyatri.com/en/curiosity/misophonia",
       "priority": "0.66",
       "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry",
+      "lang": "en",
+      "cluster": "neuropsychiatry_hub",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Clinical Neuropsychiatry — Neurology & Psychiatry Intersection | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry",
+      "priority": "0.95",
+      "relatedLinksCount": 14
+    },
+    {
+      "path": "/en/neuropsychiatry/neuropsychiatric-symptoms-alzheimer-disease",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Neuropsychiatric Symptoms in Alzheimer Disease (BPSD) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/neuropsychiatric-symptoms-alzheimer-disease",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/alzheimer-hastaligi-noropsikiyatrik-belirtiler",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/neuropsychiatric-symptoms-alzheimer-disease",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/frontotemporal-dementia-psychiatric-mimic",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Frontotemporal Dementia (bvFTD / PPA) & Psychiatric Mimics — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/frontotemporal-dementia-psychiatric-mimic",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/frontotemporal-demans-psikiyatrik-taklit",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/frontotemporal-dementia-psychiatric-mimic",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/dementia-with-lewy-bodies-neuroleptic-sensitivity",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Dementia with Lewy Bodies: Hallucinations & Neuroleptic Sensitivity — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/dementia-with-lewy-bodies-neuroleptic-sensitivity",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/lewy-cisimcikli-demans-ve-noroleptik-duyarlilik",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/dementia-with-lewy-bodies-neuroleptic-sensitivity",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/vascular-cognitive-impairment-and-dementia",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Vascular Cognitive Impairment & Subcortical Vascular Dementia — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/vascular-cognitive-impairment-and-dementia",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/vaskuler-bilissel-bozukluk-ve-demans",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/vascular-cognitive-impairment-and-dementia",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/parkinson-disease-dementia",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Parkinson Disease Dementia (PDD) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/parkinson-disease-dementia",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/parkinson-hastaligi-demansi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/parkinson-disease-dementia",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/huntington-disease-neuropsychiatry",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Neuropsychiatric Course of Huntington Disease — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/huntington-disease-neuropsychiatry",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/huntington-hastaligi-noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/huntington-disease-neuropsychiatry",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/prion-diseases-creutzfeldt-jakob",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Prion Diseases & Psychiatric Onset of Creutzfeldt-Jakob Disease — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/prion-diseases-creutzfeldt-jakob",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/prion-hastaliklari-creutzfeldt-jakob",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/prion-diseases-creutzfeldt-jakob",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/posterior-cortical-atrophy-and-mci-differentiation",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Posterior Kortikal Atrophy & Mild Cognitive Impairment Differentiation — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/posterior-cortical-atrophy-and-mci-differentiation",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/posterior-kortikal-atrofi-ve-mci-ayirici-tani",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/posterior-cortical-atrophy-and-mci-differentiation",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/post-stroke-depression",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Post-Stroke Depression (PSD) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-depression",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-depresyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-depression",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/post-stroke-apathy-and-abulia",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Post-Stroke Apathy, Abulia & Akinetic Mutism Spectrum — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-apathy-and-abulia",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-apati-ve-abuli",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-apathy-and-abulia",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/vascular-depression-hypothesis",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Vascular Depression Hypothesis & Late-Onset Refractory Depression — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/vascular-depression-hypothesis",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/vaskuler-depresyon-hipotezi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/vascular-depression-hypothesis",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/post-stroke-mania-and-secondary-psychosis",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Post-Stroke Mania & Secondary Vascular Psychosis — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-mania-and-secondary-psychosis",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/inme-sonrasi-mani-ve-sekonder-psikoz",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-stroke-mania-and-secondary-psychosis",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/pseudobulbar-affect",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Pseudobulbar Affect (PBA / Involuntary Emotional Expression) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/pseudobulbar-affect",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/psodobulber-duygulanim-pba",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/pseudobulbar-affect",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/cadasil-and-small-vessel-white-matter-disease",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "CADASIL & Genetic Cerebral Small Vessel Disease — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/cadasil-and-small-vessel-white-matter-disease",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/cadasil-ve-kucuk-damar-hastaligi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/cadasil-and-small-vessel-white-matter-disease",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/thalamic-and-frontal-subcortical-stroke-syndromes",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Thalamic & Frontal-Subcortical Stroke Behavioral Syndromes — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/thalamic-and-frontal-subcortical-stroke-syndromes",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/talamik-ve-frontal-subkortikal-inme-sendromlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/thalamic-and-frontal-subcortical-stroke-syndromes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/subdural-hematoma-and-silent-cerebrovascular-mimics",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Chronic Subdural Hematoma & Silent Cerebrovascular Mimics — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/subdural-hematoma-and-silent-cerebrovascular-mimics",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/subdural-hematom-ve-sessiz-vaskuler-taklitler",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/subdural-hematoma-and-silent-cerebrovascular-mimics",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/parkinson-disease-psychosis",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Parkinson Disease Psychosis (PDP) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/parkinson-disease-psychosis",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/parkinson-hastaligi-psikozu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/parkinson-disease-psychosis",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/impulse-control-disorders-dopamine-dysregulation",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Impulse Control Disorders & Dopamine Dysregulation Syndrome — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/impulse-control-disorders-dopamine-dysregulation",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/durtu-kontrol-bozukluklari-ve-dds",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/impulse-control-disorders-dopamine-dysregulation",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/tourette-syndrome-and-tic-disorders",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Tourette Syndrome & Chronic Tic Disorders — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/tourette-syndrome-and-tic-disorders",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tourette-sendromu-ve-tik-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/tourette-syndrome-and-tic-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/tardive-dyskinesia-and-vmat2-inhibition",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Tardive Dyskinesia (TD) & VMAT2 Inhibition — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/tardive-dyskinesia-and-vmat2-inhibition",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tardif-diskinezi-ve-vmat2-inhibisyonu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/tardive-dyskinesia-and-vmat2-inhibition",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/drug-induced-akathisia",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Drug-Induced Akathisia — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/drug-induced-akathisia",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/ilac-kaynakli-akatizi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/drug-induced-akathisia",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/acute-dystonia-and-drug-induced-parkinsonism",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Acute/Tardive Dystonia & Drug-Induced Parkinsonism — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/acute-dystonia-and-drug-induced-parkinsonism",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/akut-distoni-ve-ilaca-bagli-parkinsonizm",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/acute-dystonia-and-drug-induced-parkinsonism",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/wilson-disease-neuropsychiatric-presentation",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Neuropsychiatric Presentation of Wilson Disease — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/wilson-disease-neuropsychiatric-presentation",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/wilson-hastaligi-noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/wilson-disease-neuropsychiatric-presentation",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/functional-vs-organic-hyperkinetic-disorders",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Functional vs. Organic Hyperkinetic Movement Disorders — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/functional-vs-organic-hyperkinetic-disorders",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-ve-organik-hareket-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-vs-organic-hyperkinetic-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/interictal-dysphoric-disorder-epilepsy-depression",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Interictal Dysphoric Disorder & Bidirectional Epilepsy–Depression Link — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/interictal-dysphoric-disorder-epilepsy-depression",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/interiktal-disforik-bozukluk-ve-epilepsi-depresyonu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/interictal-dysphoric-disorder-epilepsy-depression",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/postictal-psychosis",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Postictal Psychosis (PIP) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/postictal-psychosis",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/postiktal-psikoz",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/postictal-psychosis",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/forced-normalization-landolt-phenomenon",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Forced Normalization (Landolt Phenomenon / Alternative Psychosis) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/forced-normalization-landolt-phenomenon",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/zorlanmis-normalizasyon-landolt",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/forced-normalization-landolt-phenomenon",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/temporal-lobe-epilepsy-affective-behavioral-phenotypes",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Temporal Lobe Epilepsy: Affective, Perceptual & Behavioral Phenotypes — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/temporal-lobe-epilepsy-affective-behavioral-phenotypes",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/temporal-lob-epilepsisi-fenotipleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/temporal-lobe-epilepsy-affective-behavioral-phenotypes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/nonconvulsive-status-epilepticus-psychiatric-mimic",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Nonconvulsive Status Epilepticus (NCSE): The Psychiatric Mimic — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/nonconvulsive-status-epilepticus-psychiatric-mimic",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/nonkonvulzif-status-epileptikus-taklit",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/nonconvulsive-status-epilepticus-psychiatric-mimic",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/functional-dissociative-seizures-pnes",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Functional / Dissociative Seizures (PNES) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/functional-dissociative-seizures-pnes",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-disosiyatif-nobetler-pnes",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-dissociative-seizures-pnes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/antiseizure-medication-behavioral-effects-seizure-thresholds",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Antiseizure Drug Behavioral Effects & Psychotropic Seizure Thresholds — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/antiseizure-medication-behavioral-effects-seizure-thresholds",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/antiseizure-ilaclar-ve-psikotrop-nobet-esigi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/antiseizure-medication-behavioral-effects-seizure-thresholds",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/post-epilepsy-surgery-neuropsychiatry",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Neuropsychiatric Outcomes & Memory Trade-Offs After Epilepsy Surgery — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-epilepsy-surgery-neuropsychiatry",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/epilepsi-cerrahisi-sonrasi-noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-epilepsy-surgery-neuropsychiatry",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/mild-tbi-and-persisting-post-concussion-symptoms",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Mild TBI & Persisting Post-Concussion Symptoms (PPCS) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/mild-tbi-and-persisting-post-concussion-symptoms",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/hafif-tbh-ve-uzamis-post-konkuzyon-belirtileri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/mild-tbi-and-persisting-post-concussion-symptoms",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/moderate-severe-tbi-neuropsychiatric-sequelae",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Neuropsychiatric Sequelae of Moderate-to-Severe TBI — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/moderate-severe-tbi-neuropsychiatric-sequelae",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/orta-agir-tbh-noropsikiyatrik-sekeller",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/moderate-severe-tbi-neuropsychiatric-sequelae",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/post-tbi-agitation-aggression-disinhibition",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Post-TBI Agitation, Aggression & Disinhibition — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-agitation-aggression-disinhibition",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-ajitasyon-agresyon-ve-disinhibisyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-agitation-aggression-disinhibition",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/post-tbi-depression-and-ptsd-overlap",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Post-TBI Depression & PTSD Overlap — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-depression-and-ptsd-overlap",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-depresyon-ve-tssb-ortusmesi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-depression-and-ptsd-overlap",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/chronic-traumatic-encephalopathy-evidence-boundaries",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Chronic Traumatic Encephalopathy (CTE) & Neuropathological Evidence Boundaries — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/chronic-traumatic-encephalopathy-evidence-boundaries",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/kronik-travmatik-ensefalopati-cte-kanit-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/chronic-traumatic-encephalopathy-evidence-boundaries",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/post-tbi-anosognosia-and-dysexecutive-syndrome",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Post-TBI Anosognosia & Dysexecutive Syndrome — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-anosognosia-and-dysexecutive-syndrome",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-anosognozi-ve-diseksekutif-sendrom",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-anosognosia-and-dysexecutive-syndrome",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/post-tbi-sleep-wake-disturbances",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Post-TBI Sleep-Wake Disturbances & Neurofatigue — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-sleep-wake-disturbances",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-uyku-uyaniklik-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-sleep-wake-disturbances",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/post-tbi-psychosis-and-seizure-prophylaxis-caveats",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Post-TBI Psychosis & Seizure Prophylaxis Caveats — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-psychosis-and-seizure-prophylaxis-caveats",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tbh-sonrasi-psikoz-ve-nobet-profilaksisi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/post-tbi-psychosis-and-seizure-prophylaxis-caveats",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/anti-nmdar-encephalitis-psychiatric-red-flags",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Anti-NMDAR Encephalitis: Psychiatric Onset & Red Flags — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/anti-nmdar-encephalitis-psychiatric-red-flags",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/anti-nmdar-ensefaliti-kirmizi-bayraklar",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/anti-nmdar-encephalitis-psychiatric-red-flags",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/lgi1-caspr2-autoimmune-limbic-encephalitis",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "LGI1 & CASPR2 Autoimmune Limbic Encephalitis — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/lgi1-caspr2-autoimmune-limbic-encephalitis",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/lgi1-ve-caspr2-otoimmun-limbik-ensefalit",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/lgi1-caspr2-autoimmune-limbic-encephalitis",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/sreat-hashimoto-encephalopathy-diagnostic-caveats",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "SREAT / \"Hashimoto Encephalopathy\": Diagnostic Caveats & Misuse — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/sreat-hashimoto-encephalopathy-diagnostic-caveats",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/sreat-hashimoto-ensefalopatisi-tanisal-ihtiyat",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/sreat-hashimoto-encephalopathy-diagnostic-caveats",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/pans-pandas-evidence-and-controversy-boundaries",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "PANS & PANDAS: Evidence Boundaries & Clinical Controversy — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/pans-pandas-evidence-and-controversy-boundaries",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/pans-pandas-kanit-ve-tartisma-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/pans-pandas-evidence-and-controversy-boundaries",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/neuropsychiatric-sle-npsle",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Neuropsychiatric Systemic Lupus Erythematosus (NPSLE) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/neuropsychiatric-sle-npsle",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/noropsikiyatrik-lupus-npsle",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/neuropsychiatric-sle-npsle",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/multiple-sclerosis-mood-fatigue-cognition",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Multiple Sclerosis: Mood, Fatigue & Cognitive Dysfunction — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/multiple-sclerosis-mood-fatigue-cognition",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/multipl-skleroz-duygudurum-yorgunluk-ve-bilis",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/multiple-sclerosis-mood-fatigue-cognition",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/neurosarcoidosis-and-cns-vasculitis",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Neurosarcoidosis & CNS Vasculitis Behavioral Syndromes — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/neurosarcoidosis-and-cns-vasculitis",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/norosarkoidoz-ve-sss-vaskuliti",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/neurosarcoidosis-and-cns-vasculitis",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/neurosyphilis-and-hiv-associated-neurocognitive-disorder",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Neurosyphilis & HIV-Associated Neurocognitive Disorder (HAND) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/neurosyphilis-and-hiv-associated-neurocognitive-disorder",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/norosifiliz-ve-hiv-iliskili-norobilissel-bozukluk",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/neurosyphilis-and-hiv-associated-neurocognitive-disorder",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/functional-motor-weakness-and-positive-signs",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Functional Motor Weakness & Positive Bedside Signs (Hoover Sign) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/functional-motor-weakness-and-positive-signs",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-motor-gucsuzluk-ve-hoover-bulgusu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-motor-weakness-and-positive-signs",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/functional-tremor-gait-and-sensory-disorders",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Functional Tremor, Gait & Sensory Disorders — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/functional-tremor-gait-and-sensory-disorders",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-tremor-yuruyus-ve-duyu-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-tremor-gait-and-sensory-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/functional-seizures-diagnostic-communication-psychotherapy",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Functional Seizures: Diagnostic Communication & Psychotherapy — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/functional-seizures-diagnostic-communication-psychotherapy",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-nobetler-tani-iletisimi-ve-psikoterapi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-seizures-diagnostic-communication-psychotherapy",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/persistent-postural-perceptual-dizziness-pppd",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Persistent Postural-Perceptual Dizziness (PPPD) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/persistent-postural-perceptual-dizziness-pppd",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/persistan-postural-algisal-bas-donmesi-pppd",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/persistent-postural-perceptual-dizziness-pppd",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/functional-cognitive-disorder-vs-early-neurodegeneration",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Functional Cognitive Disorder (FCD) vs. Early Neurodegeneration — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/functional-cognitive-disorder-vs-early-neurodegeneration",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fonksiyonel-bilissel-bozukluk-ve-erken-norodejenerasyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/functional-cognitive-disorder-vs-early-neurodegeneration",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/multidisciplinary-fnd-rehabilitation-stigma-reduction",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Multidisciplinary FND Rehabilitation & Stigma Reduction — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/multidisciplinary-fnd-rehabilitation-stigma-reduction",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/multidisipliner-fnd-rehabilitasyonu-ve-stigma-azaltma",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/multidisciplinary-fnd-rehabilitation-stigma-reduction",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/somatosensory-amplification-and-predictive-processing",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Somatosensory Amplification & Predictive Processing Models in Neuropsychiatry — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/somatosensory-amplification-and-predictive-processing",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/somatik-amplifikasyon-ve-ongorucu-isleme-modelleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/somatosensory-amplification-and-predictive-processing",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/factitious-vs-malingering-vs-fnd-clinical-boundaries",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Factitious Disorder vs. Malingering vs. FND: Clinical & Ethical Boundaries — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/factitious-vs-malingering-vs-fnd-clinical-boundaries",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/yapay-bozukluk-temaruz-ve-fnd-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/factitious-vs-malingering-vs-fnd-clinical-boundaries",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/22q11-2-deletion-syndrome-psychosis-risk",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "22q11.2 Deletion Syndrome: Psychosis, Anxiety & Calcium Precautions — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/22q11-2-deletion-syndrome-psychosis-risk",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/22q11-2-delesyon-sendromu-psikoz-riski",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/22q11-2-deletion-syndrome-psychosis-risk",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/fragile-x-and-fxtas-neuropsychiatric-phenotypes",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fragile X Syndrome & FXTAS: Premutation Neuropsychiatric Spectrum — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/fragile-x-and-fxtas-neuropsychiatric-phenotypes",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/frajil-x-ve-fxtas-noropsikiyatri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/fragile-x-and-fxtas-neuropsychiatric-phenotypes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/rett-angelman-and-prader-willi-behavioral-profiles",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Rett, Angelman & Prader-Willi Syndromes: Neurobehavioral Profiles — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/rett-angelman-and-prader-willi-behavioral-profiles",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/rett-angelman-ve-prader-willi-sendromlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/rett-angelman-and-prader-willi-behavioral-profiles",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/autism-spectrum-disorder-neurobiology-epilepsy-comorbidity",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Autism Spectrum Disorder: Neural Connectivity, Epilepsy & Catatonia Risk — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/autism-spectrum-disorder-neurobiology-epilepsy-comorbidity",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/otizm-spektrum-bozuklugu-norobiyoloji-ve-epilepsi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/autism-spectrum-disorder-neurobiology-epilepsy-comorbidity",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/adult-adhd-frontostriatal-cerebellar-networks",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Adult ADHD: Frontostriatal-Cerebellar Networks & Differential Diagnosis — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/adult-adhd-frontostriatal-cerebellar-networks",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/eriskin-dehb-frontostriatal-serebellar-aglar",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/adult-adhd-frontostriatal-cerebellar-networks",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/tuberous-sclerosis-tand-and-nf1-neuropsychiatry",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Tuberous Sclerosis Complex (TAND) & Neurofibromatosis Type 1 (NF1) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/tuberous-sclerosis-tand-and-nf1-neuropsychiatry",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/tuberoskleroz-tand-ve-norofibromatozis-tip-1",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/tuberous-sclerosis-tand-and-nf1-neuropsychiatry",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/klinefelter-turner-sex-chromosome-aneuploidy-profiles",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Klinefelter (47,XXY) & Turner (45,X) Sex-Chromosome Aneuploidy Profiles — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/klinefelter-turner-sex-chromosome-aneuploidy-profiles",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/klinefelter-ve-turner-cinsiyet-kromozomu-anoploidileri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/klinefelter-turner-sex-chromosome-aneuploidy-profiles",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/clinical-genetics-and-chromosomal-microarray-in-psychiatry",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Clinical Genetics & Chromosomal Microarray Indications in Psychiatry — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/clinical-genetics-and-chromosomal-microarray-in-psychiatry",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/psikiyatride-klinik-genetik-ve-cma-endikasyonlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/clinical-genetics-and-chromosomal-microarray-in-psychiatry",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/rem-sleep-behavior-disorder-synucleinopathy-prodrome",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "REM Sleep Behavior Disorder (RBD) & Alpha-Synucleinopathy Prodrome — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/rem-sleep-behavior-disorder-synucleinopathy-prodrome",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/rem-uyku-davranis-bozuklugu-rbd",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/rem-sleep-behavior-disorder-synucleinopathy-prodrome",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/narcolepsy-and-hypocretin-orexin-neurobiology",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Narcolepsy Type 1 & Type 2: Hypocretin/Orexin Neurobiology — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/narcolepsy-and-hypocretin-orexin-neurobiology",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/narkolepsi-ve-hipokretin-oreksin-norobiyolojisi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/narcolepsy-and-hypocretin-orexin-neurobiology",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/kleine-levin-syndrome-recurrent-hypersomnia",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Kleine-Levin Syndrome (Recurrent Hypersomnia) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/kleine-levin-syndrome-recurrent-hypersomnia",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/kleine-levin-sendromu-tekrarlayan-hipersomni",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/kleine-levin-syndrome-recurrent-hypersomnia",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/circadian-rhythm-sleep-wake-disorders",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Circadian Rhythm Sleep-Wake Disorders: DSWPD, ASWPD & Non-24 — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/circadian-rhythm-sleep-wake-disorders",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/sirkadiyen-ritim-uyku-uyaniklik-bozukluklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/circadian-rhythm-sleep-wake-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/obstructive-sleep-apnea-neurocognitive-depressive-mimicry",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Obstructive Sleep Apnea (OSA): Neurocognitive & Depressive Mimicry — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/obstructive-sleep-apnea-neurocognitive-depressive-mimicry",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/obstruktif-uyku-apnesi-norokognitif-ve-depresif-taklit",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/obstructive-sleep-apnea-neurocognitive-depressive-mimicry",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/restless-legs-syndrome-augmentation-and-psychotropics",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Restless Legs Syndrome: Dopaminergic Augmentation & Antidepressant Exacerbation — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/restless-legs-syndrome-augmentation-and-psychotropics",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/huzursuz-bacak-sendromu-ve-augmentasyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/restless-legs-syndrome-augmentation-and-psychotropics",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/fatal-familial-insomnia-and-prion-sleep-disorders",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Fatal Familial Insomnia (FFI) & Thalamic Prion Sleep Syndromes — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/fatal-familial-insomnia-and-prion-sleep-disorders",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/olumcul-ailesel-insomni-ve-prion-uyku-sendromlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/fatal-familial-insomnia-and-prion-sleep-disorders",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/polysomnography-and-actigraphy-clinical-indications",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Polysomnography (PSG), MSLT & Actigraphy: Clinical Indications in Psychiatry — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/polysomnography-and-actigraphy-clinical-indications",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/polisomnografi-ve-aktigrafi-endikasyonlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/polysomnography-and-actigraphy-clinical-indications",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/five-frontal-subcortical-circuits-localization",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "The Five Frontal-Subcortical Circuits: Bedside Behavioral Localization — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/five-frontal-subcortical-circuits-localization",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/bes-frontal-subkortikal-devre-anatomik-lokalizasyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/five-frontal-subcortical-circuits-localization",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/bedside-executive-function-examination-principles",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Bedside Executive Function Examination Principles (Non-Proprietary Framework) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/bedside-executive-function-examination-principles",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/yatakbasi-yurutucu-islev-muayene-ilkeleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/bedside-executive-function-examination-principles",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/aphasia-apraxia-and-agnosia-cortical-localization",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Aphasia, Apraxia & Agnosia: Cortical Localization Principles — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/aphasia-apraxia-and-agnosia-cortical-localization",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/afazi-apraksi-ve-agnozi-kortikal-lokalizasyon",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/aphasia-apraxia-and-agnosia-cortical-localization",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/right-hemisphere-syndromes-neglect-anosognosia-aprosodia",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Right-Hemisphere Syndromes: Hemispatial Neglect, Anosognosia & Aprosodia — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/right-hemisphere-syndromes-neglect-anosognosia-aprosodia",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/sag-hemisfer-sendromlari-ihmal-anosognozi-aprozodi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/right-hemisphere-syndromes-neglect-anosognosia-aprosodia",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/cognitive-screening-tools-interpretation-and-licensing",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Cognitive Screening Instruments (MoCA, MMSE, FAB): Clinical Caveats & Licensing Notice — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/cognitive-screening-tools-interpretation-and-licensing",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/bilissel-tarama-araclari-yorum-ve-lisans-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/cognitive-screening-tools-interpretation-and-licensing",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/delirium-bedside-attention-assessment-principles",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Delirium Bedside Attention Assessment & Hypoactive Subtype Pitfalls — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/delirium-bedside-attention-assessment-principles",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/deliryum-yatakbasi-dikkat-muayenesi-ilkeleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/delirium-bedside-attention-assessment-principles",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/catatonia-systematic-motor-speech-exam-principles",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Catatonia: Systematic Motor/Speech Exam & Lorazepam Challenge Principles — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/catatonia-systematic-motor-speech-exam-principles",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/katatoni-sistematik-motor-ve-konusma-muayenesi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/catatonia-systematic-motor-speech-exam-principles",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/performance-and-symptom-validity-caveats",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Performance & Symptom Validity in Neuropsychological Assessment: Clinical Caveats — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/performance-and-symptom-validity-caveats",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/performans-ve-semptom-gecerliligi-ilkeleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/performance-and-symptom-validity-caveats",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/eeg-indications-and-incidental-variant-pitfalls",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Routine & Sleep-Deprived EEG: Psychiatric Indications & Normal Variant Pitfalls — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/eeg-indications-and-incidental-variant-pitfalls",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/rutin-ve-uyku-yoksunluklu-eeg-tuzaklari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/eeg-indications-and-incidental-variant-pitfalls",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/structural-mri-atrophy-and-white-matter-patterns",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Structural Brain MRI: Lobar Atrophy Signatures, MTA & White Matter Hyperintensities — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/structural-mri-atrophy-and-white-matter-patterns",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/yapisal-mri-atrofi-ve-beyaz-madde-paternleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/structural-mri-atrophy-and-white-matter-patterns",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/fdg-amyloid-and-tau-pet-biomarkers",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "FDG-PET, Amyloid-PET & Tau-PET: Biomarker Signatures & Clinical Boundaries — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/fdg-amyloid-and-tau-pet-biomarkers",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/fdg-amiloid-ve-tau-pet-biyobelirtecleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/fdg-amyloid-and-tau-pet-biomarkers",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/csf-panels-and-autoimmune-antibody-cautions",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Lumbar Puncture, CSF Profiles & Autoimmune Antibody Testing Pitfalls — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/csf-panels-and-autoimmune-antibody-cautions",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/lomber-ponksiyon-bos-ve-otoantikor-panelleri",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/csf-panels-and-autoimmune-antibody-cautions",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/anti-amyloid-immunotherapy-and-aria-monitoring",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Anti-Amyloid Immunotherapy & ARIA-E / ARIA-H Safety Monitoring — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/anti-amyloid-immunotherapy-and-aria-monitoring",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/anti-amiloid-immunterapi-ve-aria-izlemi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/anti-amyloid-immunotherapy-and-aria-monitoring",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/apoe-genotyping-counseling-and-limits",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "APOE Genotyping: Clinical Counseling, ε4 Risk Stratification & Predictive Limits — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/apoe-genotyping-counseling-and-limits",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/apoe-genotipleme-danismanligi-ve-sinirlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/apoe-genotyping-counseling-and-limits",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/neuropsychiatry/normal-pressure-hydrocephalus-hakim-triad",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Normal Pressure Hydrocephalus (NPH): Hakim Triad, Gait & CSF Tap-Test Evaluation — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/normal-pressure-hydrocephalus-hakim-triad",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/normal-basincli-hidrosefali-nph-ve-bos-testi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/normal-pressure-hydrocephalus-hakim-triad",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/reversible-dementia-laboratory-workup",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Reversible Dementia & Subacute Cognitive Decline: Structured Laboratory Workup — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/reversible-dementia-laboratory-workup",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/geri-dondurulebilir-demans-laboratuvar-taramasi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/reversible-dementia-laboratory-workup",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/corticosteroid-induced-psychiatric-syndromes",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Corticosteroid-Induced Mood, Manic, Psychotic & Delirium Syndromes — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/corticosteroid-induced-psychiatric-syndromes",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/kortikosteroid-duygudurum-mani-ve-psikoz-sendromlari",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/corticosteroid-induced-psychiatric-syndromes",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/dopamine-agonist-withdrawal-syndrome-daws",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Dopamine Agonist Withdrawal Syndrome (DAWS) & Dopamine Dysregulation Syndrome — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/dopamine-agonist-withdrawal-syndrome-daws",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/dopamin-agonisti-yoksunluk-sendromu-daws",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/dopamine-agonist-withdrawal-syndrome-daws",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/anticholinergic-cognitive-burden-and-delirium",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Anticholinergic Cognitive Burden (ACB) & Iatrogenic Delirium in Older Adults — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/anticholinergic-cognitive-burden-and-delirium",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/antikolinerjik-bilissel-yuk-ve-deliryum",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/anticholinergic-cognitive-burden-and-delirium",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/valproate-hyperammonemia-and-parkinsonism",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Valproate-Induced Hyperammonemic Encephalopathy (VHE) & Reversible Parkinsonism — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/valproate-hyperammonemia-and-parkinsonism",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/valproat-hiperamonyemik-ensefalopati-ve-parkinsonizm",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/valproate-hyperammonemia-and-parkinsonism",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/lithium-neurotoxicity-silent-syndrome",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Lithium Neurotoxicity & Persistent Cerebellar Sequelae (SILENT Syndrome) — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/lithium-neurotoxicity-silent-syndrome",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/lityum-serebellar-toksisite-silent-sendromu",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/lithium-neurotoxicity-silent-syndrome",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/serotonin-syndrome-nms-malignant-catatonia-triage",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Serotonin Syndrome vs Neuroleptic Malignant Syndrome vs Malignant Catatonia Triage — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/serotonin-syndrome-nms-malignant-catatonia-triage",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/serotonin-sendromu-nms-ve-malign-katatoni-ayirimi",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/serotonin-syndrome-nms-malignant-catatonia-triage",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/checkpoint-inhibitor-and-cart-icans-toxicity",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Immune Checkpoint Inhibitor Neurotoxicity & CAR-T Associated ICANS — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/checkpoint-inhibitor-and-cart-icans-toxicity",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/immun-kontrol-noktasi-ve-car-t-norotoksisitesi-icans",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/checkpoint-inhibitor-and-cart-icans-toxicity",
+      "priority": "0.78",
+      "relatedLinksCount": 5
+    },
+    {
+      "path": "/en/neuropsychiatry/psychotropic-and-asm-hyponatremia-siadh",
+      "lang": "en",
+      "cluster": "neuropsychiatry_topic",
+      "audience": "clinician",
+      "intent": "physician_clinical_reference",
+      "title": "Psychotropic & Antiseizure Hyponatremia / SIADH: Risk, Triage & Safe Switching — Neuropsychiatry | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/neuropsychiatry/psychotropic-and-asm-hyponatremia-siadh",
+      "alternateTr": "https://trpsikiyatri.com/noropsikiyatri/psikotrop-ve-antiepileptik-hiponatremi-siadh",
+      "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry/psychotropic-and-asm-hyponatremia-siadh",
+      "priority": "0.78",
+      "relatedLinksCount": 5
     }
   ],
   "excludedNoIndexRoutes": []

@@ -8,7 +8,7 @@
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 2354 approved indexable routes (1177 TR + 1177 EN)
+- Languages: Turkish (default: /) and English (/en) across 2548 approved indexable routes (1274 TR + 1274 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -42,6 +42,7 @@
 - [Özel Klinik Alanlar (9)](https://trpsikiyatri.com/klinik/ozel-alanlar)
 - [Çocuk ve Ergen Psikiyatrisi Merkezi](https://trpsikiyatri.com/cocuk-ergen-psikiyatrisi)
 - [Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp (TR)](https://trpsikiyatri.com/cinsellik-ve-psikoloji)
+- [Klinik Nöropsikiyatri — 12 Alan & 96 Başlık (TR)](https://trpsikiyatri.com/noropsikiyatri)
 - [Klinik Kaynaklar Merkezi](https://trpsikiyatri.com/kaynaklar)
 - [Araştırmalar & Bilimsel Yenilikler Merkezi (25 Çalışma)](https://trpsikiyatri.com/arastirmalar)
 - [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://trpsikiyatri.com/deneysel)
@@ -68,6 +69,7 @@
 - [Special Populations & CLP (9)](https://trpsikiyatri.com/en/clinical/special-areas)
 - [Child & Adolescent Psychiatry Center](https://trpsikiyatri.com/en/child-adolescent-psychiatry)
 - [Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine (EN)](https://trpsikiyatri.com/en/sexuality-and-psychology)
+- [Clinical Neuropsychiatry — 12 Domains & 96 Topics (EN)](https://trpsikiyatri.com/en/neuropsychiatry)
 - [Clinical Resources Center](https://trpsikiyatri.com/en/resources)
 - [Research & Scientific Innovation Hub (25 Entries)](https://trpsikiyatri.com/en/research)
 - [Experimental 3D Neurobiology Lab (10)](https://trpsikiyatri.com/en/experimental)

@@ -12,7 +12,12 @@ export interface AcademicCitationLinksProps {
   isbn?: string;
   url?: string;
   urlLabel?: string;
-  extraLinks?: { label: string; url: string; kind?: 'doi' | 'pmid' | 'publisher' }[];
+  extraLinks?: {
+    label: string;
+    url: string;
+    kind?: 'doi' | 'pmid' | 'publisher';
+    sourceKind?: 'guideline' | 'textbook' | 'trial_review' | 'regulatory_portal' | 'portal';
+  }[];
 }
 
 export function formatDoiHref(doiOrUrl: string): string {
@@ -39,76 +44,107 @@ export const AcademicCitationLinks: React.FC<AcademicCitationLinksProps> = ({
   const doiHref = doi ? formatDoiHref(doi) : undefined;
   const pmidHref = pmid ? formatPmidHref(pmid) : undefined;
 
+  const specificExtras = (extraLinks || []).filter(
+    (lnk) => lnk.sourceKind !== 'portal' && lnk.sourceKind !== 'regulatory_portal'
+  );
+  const portalExtras = (extraLinks || []).filter(
+    (lnk) => lnk.sourceKind === 'portal' || lnk.sourceKind === 'regulatory_portal'
+  );
+
   const hasExplicitLinks = Boolean(
-    doiHref || pmidHref || normalizedUrl || (extraLinks && extraLinks.length > 0) || isbn
+    doiHref || pmidHref || normalizedUrl || specificExtras.length > 0 || portalExtras.length > 0 || isbn
   );
 
   if (!hasExplicitLinks) {
     return (
       <span className="text-[11px] text-[#566A77]">
-        {isEn ? 'Official Publication Record' : 'Resmi Yayın Kaydı'}
+        {isEn ? 'Official Publication Record' : 'Resmî Yayın Kaydı'}
       </span>
     );
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 text-[11px]">
-      {doiHref && (
-        <a
-          href={doiHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono transition-colors"
-        >
-          <ExternalLink className="w-3 h-3 shrink-0" />
-          <span>DOI{doi && !/^https?:/i.test(doi) ? `: ${doi}` : ''}</span>
-        </a>
+    <div className="space-y-1.5 text-[11px]">
+      {(doiHref || pmidHref || (normalizedUrl && normalizedUrl !== doiHref) || specificExtras.length > 0 || isbn) && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          {doiHref && (
+            <a
+              href={doiHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 min-h-[28px] px-2 py-0.5 rounded bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40"
+            >
+              <ExternalLink className="w-3 h-3 shrink-0" />
+              <span>DOI{doi && !/^https?:/i.test(doi) ? `: ${doi}` : ''}</span>
+            </a>
+          )}
+
+          {pmidHref && pmid && (
+            <a
+              href={pmidHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 min-h-[28px] px-2 py-0.5 rounded bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40"
+            >
+              <ExternalLink className="w-3 h-3 shrink-0" />
+              <span>PMID: {pmid.replace(/[^0-9]/g, '')}</span>
+            </a>
+          )}
+
+          {normalizedUrl && normalizedUrl !== doiHref && (
+            <a
+              href={normalizedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 min-h-[28px] text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40 rounded"
+            >
+              <ExternalLink className="w-3 h-3 shrink-0" />
+              <span>
+                {urlLabel ||
+                  (isEn ? 'Open Publisher / Official Source' : 'Resmî Yayıncı / Kurum Kaynağı')}
+              </span>
+            </a>
+          )}
+
+          {specificExtras.map((lnk) => (
+            <a
+              key={`${lnk.label}-${lnk.url}`}
+              href={lnk.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 min-h-[28px] text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40 rounded"
+            >
+              <ExternalLink className="w-3 h-3 shrink-0" />
+              <span>{lnk.label}</span>
+            </a>
+          ))}
+
+          {isbn && (
+            <span className="text-[#3B4E5C] font-mono">
+              ISBN: {isbn}
+            </span>
+          )}
+        </div>
       )}
 
-      {pmidHref && pmid && (
-        <a
-          href={pmidHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono transition-colors"
-        >
-          <ExternalLink className="w-3 h-3 shrink-0" />
-          <span>PMID: {pmid.replace(/[^0-9]/g, '')}</span>
-        </a>
-      )}
-
-      {normalizedUrl && normalizedUrl !== doiHref && (
-        <a
-          href={normalizedUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors"
-        >
-          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-          <span>
-            {urlLabel ||
-              (isEn ? 'Open Publisher / Official Source' : 'Resmi Yayıncı / Kurum Kaynağı')}
+      {portalExtras.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#566A77]">
+          <span className="font-mono uppercase tracking-wider text-[10px] text-[#566A77]">
+            {isEn ? 'Official Portals:' : 'Resmî Portallar:'}
           </span>
-        </a>
-      )}
-
-      {extraLinks?.map((lnk) => (
-        <a
-          key={`${lnk.label}-${lnk.url}`}
-          href={lnk.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-medium transition-colors"
-        >
-          <ExternalLink className="w-3 h-3 shrink-0" />
-          <span>{lnk.label}</span>
-        </a>
-      ))}
-
-      {isbn && (
-        <span className="px-2 py-0.5 rounded bg-[#E9EEF3] text-[#3B4E5C] font-mono">
-          ISBN: {isbn}
-        </span>
+          {portalExtras.map((lnk) => (
+            <a
+              key={`${lnk.label}-${lnk.url}`}
+              href={lnk.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 min-h-[28px] text-[#3B4E5C] hover:text-[#1B2A41] hover:underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40 rounded"
+            >
+              <ExternalLink className="w-3 h-3 shrink-0" />
+              <span>{lnk.label}</span>
+            </a>
+          ))}
+        </div>
       )}
     </div>
   );
@@ -117,7 +153,7 @@ export const AcademicCitationLinks: React.FC<AcademicCitationLinksProps> = ({
 export const SourceStatusBadges: React.FC<{
   verificationStatus?: SourceVerificationStatus;
   publicationStatus?: SourcePublicationStatus;
-}> = ({ verificationStatus = 'bibliographic_verified', publicationStatus = 'active' }) => {
+}> = ({ verificationStatus = 'pending_verification', publicationStatus = 'active' }) => {
   const { isEn } = useLanguage();
 
   const verificationLabel =
@@ -154,7 +190,7 @@ export const SourceStatusBadges: React.FC<{
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
       <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border font-medium ${verificationStyle}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border font-medium ${verificationStyle}`}
       >
         {verificationStatus === 'bibliographic_verified' ? (
           <ShieldCheck className="w-3 h-3 shrink-0" />
@@ -167,7 +203,7 @@ export const SourceStatusBadges: React.FC<{
       </span>
 
       {pubLabel && (
-        <span className="inline-flex items-center px-2 py-0.5 rounded-md border border-[#e7d8b5] bg-[#fdf8ee] text-[#6d4b0f] font-medium">
+        <span className="inline-flex items-center px-2 py-0.5 rounded border border-[#e7d8b5] bg-[#fdf8ee] text-[#6d4b0f] font-medium">
           {pubLabel}
         </span>
       )}
