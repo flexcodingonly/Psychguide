@@ -4058,6 +4058,446 @@
     "hash": "d750443262e02ab8054bf5fd687d0916c3b87e3b45d6e159e964e4c56f8f3331",
     "lastmod": "2026-12-14"
   },
+  "/merak": {
+    "hash": "8bd983c1cc1b8fcab5c0ceb5fe493ee8e1ab56ed39c19aca07bc78e203fb370b",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv": {
+    "hash": "0dca52772981c3e5dd36e1260c42bfedfd5bf3f37f63baedbb0659fbe1a61b96",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv/sayfa/2": {
+    "hash": "f4181c458144150d94325564bffaf199b0dec2fb09c6b20f1262c03a8114a021",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv/sayfa/3": {
+    "hash": "e7d8eab0d2f5276df600773d013a0ad46fdb2c34149d60aaccda2f2ee434144c",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv/sayfa/4": {
+    "hash": "bd562105ce83f08a957fb453b75a6a42fcf684d1824d398b294ec084e06c892a",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv/sayfa/5": {
+    "hash": "95e4325f198a775ad26dead2372457af76675d8a3e32d6f7c602acb4081bd120",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv/sayfa/6": {
+    "hash": "5d590f6512c74f93f310ea43e1cacef20769045c3518f48d1c22251c7d5d3dd7",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv/sayfa/7": {
+    "hash": "31dc7cb8a9851cfed5a8a75d08a6abbff9a74246cbc84455bee0b629a3b40d3a",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv/sayfa/8": {
+    "hash": "238ccfdad8b034f9c67b188b98b1ca71a5ace177a546f36b714b4fc098314da8",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/arsiv/sayfa/9": {
+    "hash": "985f5ef46395ae564173029f7a0f50723f1bbd399dd7fa5c8a0e02e35e190b50",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/mitomani": {
+    "hash": "0ba1a69173cc21936d88677f7077c39147f69f88c5805200ca633feec758a41f",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/piromani": {
+    "hash": "c179c8273d377f11d829617fc1150b2379351b425b1dd5a3c0682f1d1f8c4da3",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/kleptomani": {
+    "hash": "45d739436f60e8612972e6b34d390d487598a16a833a1798f1c7562e8a04c3ed",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/trikotillomani": {
+    "hash": "77b4724dd3ca8a42f720df4f078d3bd459700171073b6cf96d41bd56b44564aa",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/deri-yolma-bozuklugu": {
+    "hash": "5476678289272e3e890dc626e12a4baa1082c8d579af79b1e96ee54a413ce38a",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/onikofaji": {
+    "hash": "bfe14e4b4b110541b6b94181771196372d73ccb679e44caf7c614ae5b03e38ee",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/dermatofaji": {
+    "hash": "3b084e902bf6820d63d8a71f7787970e3bcf241a56420696ea297c54d6e118b4",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/dudak-ve-yanak-isirma": {
+    "hash": "ac6c3c86f680c43a91784324e9f7e9b8d757caa9cff07e8157af01ad5783ed75",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/pika": {
+    "hash": "19912b523854596f01f4cf0c9502373daea7f2f3968803498690ca6d2ac373aa",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/yapay-bozukluk": {
+    "hash": "367806270c61a5805f57bb3d2e88f2d76f08ef6b992596cfdbf16d11168ec315",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/capgras-sendromu": {
+    "hash": "7e6d4c352723e053e2911e79ea66f20a06c91dccce04e465330c01af0fcd6f26",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/fregoli-sendromu": {
+    "hash": "47d7eb12e1eac2e13d947fae9d5da2fee044ee7e8715699c3a5c46605c275416",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/intermetamorfoz": {
+    "hash": "0085dadc82790c12aa6b25437a93c141122cfddd5f47b30a6989ed345c11e6d2",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/subjektif-ciftler-sendromu": {
+    "hash": "bcf8434db298e3ea6aed21e19660e64a1b220e1c80c3de85df41b60d3ba7cfcc",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/reduplikatif-paramnezi": {
+    "hash": "e425f0cf9cea2552205a71f8f1a20232a7bbabc1bfe683bb17575892022f0a9f",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/aynada-kendini-yanlis-tanima": {
+    "hash": "900a6fd52db4f543a539d8974dd43c6976894fee54ad98b12dce73d441b73260",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/hayali-ev-sakini-sendromu": {
+    "hash": "f8d8266894bc23c595b4012970aef9b6d0c0f45ecc859415932a31d4ca861688",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/televizyon-yanlis-tanima-fenomeni": {
+    "hash": "e49848fa6ac3eef57391986e858d7c18f5199975a680b4f9ad057f719c09efc0",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/benligin-klonal-cogalmasi": {
+    "hash": "46602a8c615141b715338a1733dbcdc345b4d782cc94ff3422be745a3ddc9154",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/cotard-sendromu": {
+    "hash": "b10c5ec0acf6b6753404f24465f73ae9200c5495b4384b4927afe87bd12d2f32",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/othello-sendromu": {
+    "hash": "f9d4431949489ce9043f195ce9320c8502d30cd79f6b36100b82260fb89c0153",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/de-clerambault-sendromu": {
+    "hash": "9d689b4fd576d8fbf6b0ecc1dc594dbc596d5526e6029776c7c5c32e1782c998",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/folie-a-deux": {
+    "hash": "58367eacd1db934dbea2d356d20cd24c0b861c69d245d3b2c7ec3c12ad400b2b",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/klinik-likantropi": {
+    "hash": "e9e4a9dc3695749229b2b20ceacd27523e2ecdbc29cc2de6e039052768bf0da0",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/klinik-teriantropi": {
+    "hash": "e351c7b5743a6cdd5c28a5293e5228dca93156b88cc5933e2268bc3443134990",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/sanrisal-enfestasyon": {
+    "hash": "1a0f6a9de5ef849f8cdf55f5cc0b24e93eed5937e79ab6d23ddd6e05a1fe1b0b",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/gebelik-sanrisi": {
+    "hash": "3556f5ccc5217fbd9924b918a46bc5ecb3e2d13b357eeac2db25a5dfa770bec0",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/dusunce-sokulmasi": {
+    "hash": "35478a7e9171715be131b16554bf566acb0a12b54d29df5944e9bdc849c069aa",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/dusunce-cekilmesi": {
+    "hash": "9f131747d6555461e7b90b2d5b52fd82abb735626ef74efb4b8659acbe4f0b31",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/dusunce-yayinlanmasi": {
+    "hash": "46e7745da56454a64b8c5f2895f3f37773a6931b873320bfa75e1ccf0a702958",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/kriptomnezi": {
+    "hash": "3e6e577e7d2a319575d0e3a3bb6886a7713647687f060cccd6c2fb0dde3531b3",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/konfabulasyon": {
+    "hash": "eb1e1720aa92ab93fd5d1a9f28568acc70a010fa0193360b1914c184e5b271c9",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/jamais-vu": {
+    "hash": "28a49b8edc4d07a88838bd083303f51e4a0f4639d71327c65de43d5e5083a438",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/deja-vu": {
+    "hash": "14b9c90b624fa53779f0b1b6ddd7ab066d5cd8077641b6e8993ea1b409281883",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/deja-vecu": {
+    "hash": "a1a6692883358d1907ff3a9dcad44548fba8d5952f0ffe11a35f6024bdf06434",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/deja-reve": {
+    "hash": "11db26a070464d8a052d9d87c07c6b3e7ab84180d0396787d85295295dbab165",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/hipermnezi": {
+    "hash": "52ede80beb94fca2bd77770a4868f8c148219f2d92aafc5b63aac0f0f9e508bf",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/dilimin-ucunda-fenomeni": {
+    "hash": "017b8f9effbb12cf41eb15eb00088b06b9bee8fbe0aed5ac22a4cd2fc35c5e33",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/kaynak-amnezisi": {
+    "hash": "e3fc204e933d045f4a0f21b5a87bc4b9dd9e347266914f622dbf560356018de8",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/yanlis-ani": {
+    "hash": "5ea3fed863b1b6065467923bdee33ecb9fbcbe46b5188dd4441919709ec3bada",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/alice-harikalar-diyarinda-sendromu": {
+    "hash": "5d529594bda417517be7fb5de64c3e24c10e4b0cdf737622b5fc04ff0367b5e3",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/mikropsi": {
+    "hash": "2a9966ef74fa4595da2fbf61f5b4db412a7d079bd13c22d011c4833bc9f0cb76",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/makropsi": {
+    "hash": "d5acb7f06f19223e967e7a52b6d128deea309b0320a5eaa4dc496fa6ccadd275",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/teleopsi": {
+    "hash": "152f00a6e1ab163f4d07242082bacd3700af3197f6c5351ba8f29bda5aa539cb",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/pelopsi": {
+    "hash": "12a0d1d8676be781085d6c1874693f1430ce8cc5e256970fd311c269f8b1e8f1",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/metamorfopsi": {
+    "hash": "7bff714d6c100e263db696eb88e5259a921718c4a1d2d7ce231831dac0fc5f74",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/palinopsi": {
+    "hash": "fdf8847b4f692f0d75db7e2a66fde94ae624446b73d055c6ef6145b3e943be05",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/pareidoli": {
+    "hash": "2a7aa757c51ce2e37b73ecff3620da62d7abaadeae29db5a3a00c094ac7e26b9",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/afantazi": {
+    "hash": "75d82d6de64fbaf19ce340597c88b5a040eabb2c837fe76882f250ed51f3bb51",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/hiperfantazi": {
+    "hash": "019783059e38a7f67b725e95ea3c7b0b5d47d512c54e25fbe86060e9930ed33d",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/otoskopik-halusinasyon": {
+    "hash": "388e4eccbfaa8c1653de57db0460a6964ec674e36600cba080870b0f3a1a5aa6",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/heotoskopi": {
+    "hash": "1d9660cc94e131312359c5424b6afed6111a6c8309e3a8e6cb01c3c7bd817b70",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/beden-disi-deneyim": {
+    "hash": "db3c438eab6e1888225bba6c9bde5e3870a6584476e056409708cb95c2fc24fd",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/varlik-hissi": {
+    "hash": "ce32c9c13963f25cc0d4c2b5062e3afa7b6b81070c6b2fc0f9dc530d22b72bf0",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/somatoparafreni": {
+    "hash": "188fb1117da49b264dff5e7fca72def36b98af9335018f4cf0a4dbcc1a11c66f",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/yabanci-el-sendromu": {
+    "hash": "9ff7de6dbf4c9453eb57b9ef54f3fbc951d43807f94697bf5fa3e2069c5cea74",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/anosognozi": {
+    "hash": "3a4e14be7b56c05c3180cd77d92f95157c46c329dfad939c4c9630f38951b1f7",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/prosopagnozi": {
+    "hash": "df230a61f6cdaabb5201dce093f7daace11c4c3e310fd5d2030e8d5273e625b7",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/akinetopsi": {
+    "hash": "5b5233823aaf1c010c056255d740be4c9d466b319e23a089196b302ba207785e",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/ototopagnozi": {
+    "hash": "4956ce5621cfd931b349b52dfcdb2d5986166d26d7df41a5508f74c48209c8d8",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/palilali": {
+    "hash": "6ed7242f17f9d9c7f8b1b4ba1cedcfefe43a3d4c615ed0255b9989a6f0337ad5",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/ekolali": {
+    "hash": "4663376f2690e3ce093d6d6c101fd828e1179656f588f827822a95db136be833",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/verbigerasyon": {
+    "hash": "b427cefeb2a1bc26870d6336118d6d698718798144e21cafd85a96d1e5492e8b",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/neolojizm": {
+    "hash": "049bd255e553ee44aa3f2dd53a9afe0a6b424543f32ce5456dff1042bc50e058",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/klang-cagrisimi": {
+    "hash": "f65201225e59e0454e3debfa7160d6f452cb03ce9331abffbd8889f8c3a8ea02",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/derayman": {
+    "hash": "e0f39325225cd9f68946b0a8a3ea752787eeadc4747b96ebba90273e9dfae1e4",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/tanjansiyalite": {
+    "hash": "dd6094fc5cdb9641a57929ffe43003d1c2922bb8a345b4627392f76ad5b6d4d6",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/cevresellik": {
+    "hash": "74e972e23b35311c1d8c3110b5b5ae85150788ef608f1005546df727a866f580",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/dusunce-blokaji": {
+    "hash": "48cf5e5c7487c03b12c70cc558ef1465c895b64917aebce615cd6419de9299e2",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/perseverasyon": {
+    "hash": "b0914d39abeb8b559595f32fd9e8230a4eeba01ff837e41942245eecd43affdd",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/ekopraksi": {
+    "hash": "85bc8a3f8660cf6497765aa1f8bfb029c55a3a56654694a861de56c34139beb0",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/katalepsi": {
+    "hash": "ed7b883d273bf685eaddc29a39d69de413f31e7b2bf749b65565bcebf8b32089",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/balmumu-esnekligi": {
+    "hash": "160bff4d30e550be2cd573a6f85dcae2f995aac93cdb44a46b7c521f46250eab",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/postur-alma": {
+    "hash": "f28a531153fd1788a8294086312860ab57dcf04abc211ef2afe3e1f0d5e2e216",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/negativizm": {
+    "hash": "ea7765594dce564de37e53dd761e426e48e640b36433b2dfea6054f233e67654",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/manyerizm": {
+    "hash": "8a2992adc53e4a14d5e6b774840432fe6c0cd901297dcde17613ae09dcba3be7",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/stereotipi": {
+    "hash": "9d3bfff4e2e38e3742ea04912f325600f75355f4e3f9fd1fc79613987a727ef6",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/mutizm": {
+    "hash": "a2f20463fd0ed4d5372ff8087f4b54e39866efcf55799a09a64dff2385795cd7",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/otomatik-itaat": {
+    "hash": "5cbe434baf881840edf0966c2f8609b7bddfd95f5095f75bb11b374c6c9de997",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/mitgehen": {
+    "hash": "7f7afa85fa3aa0970f65b3c44dafa1d0c4a226cd6c31671a6ae5cff38229c2c8",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/patlayan-kafa-sendromu": {
+    "hash": "08e32451f527da77dce189f61862111c92d8f4cb709fa6be125687f2471189ed",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/uyku-paralizisi": {
+    "hash": "0c0eb434870238a78b4d99c2727da16e72cbe1fa28260fa46fe99c1b28191e54",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/hipnagojik-halusinasyon": {
+    "hash": "4c2a744c498d4a1b7be08d4a9ee392cc38384dfebfe46315311b47a64ce1c26d",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/hipnopompik-halusinasyon": {
+    "hash": "2f1a1d54f475e3369d7c1c5d8dc2269f6071debbcc657764c9708121f6cf38a1",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/konfuzyonel-uyanma": {
+    "hash": "20de5aae4f12feafd81f6ee5505c725d91e1a87c5ad766f63c6954bc8f208459",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/seksomni": {
+    "hash": "899757803d735a1c66082433316b201cebd633949c342bbc1d879427b42c51ac",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/uykuyla-iliskili-yeme-bozuklugu": {
+    "hash": "b9a44bd5f6098f1d5ca5928b19d2062a3800e95690718d4bc6bd876b95df4772",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/uyku-teroru": {
+    "hash": "b8f1f09b01f13ff0539fe3af9ad27e35e2232fd9f95dacdf7fb813a850ebaaad",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/somnambulizm": {
+    "hash": "1f114a16bd9cdef32017286ddd8c560798059ebd712f61ad26b2b106eef85cdb",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/rem-uykusu-davranis-bozuklugu": {
+    "hash": "12cef047dbf2b11c7b969274a2a594848e6103a5b90f28ea474a760b4b7e18aa",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/koro": {
+    "hash": "86823c91b0b247edcc035ce1e8d1fa393aa3f459a4eda840ef21c4d5375556bf",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/dhat-sendromu": {
+    "hash": "4c709e1a5b0f672a7536171435da3a1805e3b5519961ddbdd7e717d5a5ac2342",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/latah": {
+    "hash": "f3253521534accd24a0cea3852c4bf2d4ca040dd2b45e3874a19a4991a25e2e4",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/ataque-de-nervios": {
+    "hash": "5090d4f9e35e4682c10dcb43e567fc5217701827fd1e8e4a090f6490bb75c9bf",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/taijin-kyofusho": {
+    "hash": "3652708df88800574cfedb1c998d9979a60d785b37c7821485c767aeacc94abf",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/khyal-cap": {
+    "hash": "fa1f0b66747dcdb5179a61489311fc5e87b1dc7215b44fece41339c72dbd82d2",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/susto": {
+    "hash": "c8043879a9eb41ec7cc5ca101270dc0cfdca38bcd97ce932e406e07bbc65f1dc",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/amok": {
+    "hash": "e802d645d2ff74097687059ae87ba8ac9202b05578e1a1d22ff0e833b5a32cad",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/islev-bozucu-hayal-kurma": {
+    "hash": "37d5d4cd5800b08cf3d4e0bfc8a2a5ee9e3492ca786434fe0705c0b205badaa6",
+    "lastmod": "2026-12-16"
+  },
+  "/merak/mizofoni": {
+    "hash": "cf7bc6b494f1eb914e763d741794743c5a5e8b3d3664b1721ec557540df30351",
+    "lastmod": "2026-12-16"
+  },
   "/en": {
     "hash": "ed565b1cdd7a9a6ca896a2a0cb5f73370ce1d70a4586cefdd521b6d3b37aace9",
     "lastmod": "2026-12-14"
@@ -8123,5 +8563,445 @@
   "/en/clinical/systemic-medicine/delirium-systemic-differential-diagnosis": {
     "hash": "adf629939ebc4cbd32058868689eebdb6330c255add62c454ea81ef3642d134b",
     "lastmod": "2026-12-14"
+  },
+  "/en/curiosity": {
+    "hash": "211b9a29d2d0a5837e66941a41b8a1b1d2468f9a395b65d5513626ae951f9ca4",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive": {
+    "hash": "bfd2a5aaceef2d12b0a368cf0bb9f896416c54dfa3ba627fd95d45140ccc848d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive/page/2": {
+    "hash": "37097b85879e57a64262159c06928d116dd62abc4568f76407f05471a7ed42a0",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive/page/3": {
+    "hash": "0acdedfe5398e25e4d34f77802c821a0e7048f82fa025e089fe1cb5266d565ab",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive/page/4": {
+    "hash": "cb1dae20e49a0c95578503ab64bfa019527509f94f1c15a42e309c97e50ac3da",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive/page/5": {
+    "hash": "0b18f3687089dd850303af11740bd1892979cb7d84b655f6800afcf938a6342d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive/page/6": {
+    "hash": "e2980d921c2563ddc5dd0edce454308cdf9d2f8d042e59c7f7ee138af72d49fd",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive/page/7": {
+    "hash": "0327cec2536c3fbc5a33a59bcfdcc3966a41ba4d74a2998e2b4f98fa5c57a7f6",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive/page/8": {
+    "hash": "f7693feda4f74abce24a3b264665a9060592172f89b4fcab983db66d4c557d08",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/archive/page/9": {
+    "hash": "ba119a6b112f0fc634adaecb035c66fd1d6172817dcadebabacb13944e8eddfe",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/mythomania": {
+    "hash": "9d5bfb459a4ef2a38e7c74e1a90dd9a9c9139bbfc78c3da196d47f721b7d4b44",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/pyromania": {
+    "hash": "7bf7a05db8f4847c048a777833a6d557e03f9625708d06bbe58658c096f6d087",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/kleptomania": {
+    "hash": "db69fa4d4429d4e2c8f1409c29036830eb3710ac5679a33c940cceba6369c4a3",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/trichotillomania": {
+    "hash": "9c4f53d0dc15b9a4df080a3663f0f8efe2350477e717c90ecf94a8838b9c4fc0",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/excoriation": {
+    "hash": "18d9e8a04e7301c502cde493e19b4f178a36f7b652ecc20ae012c40e73a69d6f",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/onychophagia": {
+    "hash": "cc7b2ede2fba7b8626cfd4d59519f7efe92c6b3814f210bd71976c8ed81b4bbf",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/dermatophagia": {
+    "hash": "652795d66978fa45cae2490472b3f79f30e7fde61615362fc8367a16c172b370",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/lip-cheek-biting": {
+    "hash": "d25f609a4c2475525d75181edfa233dd12da5251ca3d07584abf4478cd0aa810",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/pica": {
+    "hash": "0f08f9da7255571aca62353cb184f4105654e899abc9dad7920f71bbf4737d64",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/factitious-disorder": {
+    "hash": "49dd51c7da588cf1447f32baa4acf56db550404c329b049a525586ea8ad34867",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/capgras": {
+    "hash": "a5ecc5e597d98d048986e50b80c5290649fafa6facc1a6d60c678ab2a5d89f47",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/fregoli": {
+    "hash": "4c5330deda50151e2e1250df9b8ea0fb38f603bbede333be394cb10f82d0edb8",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/intermetamorphosis": {
+    "hash": "869096fca44cd3e08ea29ba4bd317aee3f04f5fe16be4b9695c4a705682178e3",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/subjective-doubles": {
+    "hash": "192ed6013dd239cac73cf58d39dc1213d22de0bc2ce197799f382728fbdd87b2",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/reduplicative-paramnesia": {
+    "hash": "990f2862833ced842938b39237f7bf548863132ae644c7ee3faf17a4478a7660",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/mirror-sign": {
+    "hash": "9d5c7421bb6cc7e12a5f490033dadb31fc6686f009dddce26b5fe78acaf223b6",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/phantom-boarder": {
+    "hash": "376a4f97d419eb63c4a22e803c06c17376f99504dd4a88aa49057e3806ab449a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/television-sign": {
+    "hash": "255a7a690b43d70e504448bd0269cba557c3c8083fc0ae6258f82e2cd0873758",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/clonal-pluralization": {
+    "hash": "f793cdf588f74c00a25123ca6d15cced9ecf1becff255f8c952894900b238bf7",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/cotard": {
+    "hash": "0c33fa911bdadcf2f2d367c555ecec1536d04afaebb766c74a4783221aeb923c",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/othello": {
+    "hash": "909391fb49d9403e68e0fb5855a6f313709ce77acddc6174b176176dfd1b10bd",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/clerambault": {
+    "hash": "370c07e14fdf9add542b85a024a55b96d9a2c8408cdf7d4e5990a6492f0d0866",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/folie-a-deux": {
+    "hash": "5110b5721356ccf093f29b2904fb985de14ff35fc4e49e2b39d762f1be2b8776",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/clinical-lycanthropy": {
+    "hash": "0b0f874b18b0d20f0b0b7dac9d8cffb2ffa57e108fc655a13828f84cd1c8b2c1",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/clinical-therianthropy": {
+    "hash": "253050b206d1383308abd82907409434943f338d22776bd144526143b2112fb0",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/delusional-infestation": {
+    "hash": "dd1eb5bdf0035d840ba59e0b86a9011ff8b97b2310b3618c09f47d914c84909a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/delusion-of-pregnancy": {
+    "hash": "5a4cd20696e6db7edae52bd84cec495b54f296aae1a7c0174e3d848992a8332c",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/thought-insertion": {
+    "hash": "8556de31304091bf2d817102dd371d1a59991891af68ab4d6067e0a403fecbb8",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/thought-withdrawal": {
+    "hash": "980b988a8b7ae6935a00689a7fa1113b355accb3ab14f7acccca21543940e686",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/thought-broadcasting": {
+    "hash": "86e52b373a9b88c6cf6c80992d0f24177d7dbd3fc135967afd3c5be96f96cb59",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/cryptomnesia": {
+    "hash": "0b5de99fe5a227a2f47e06c2cb18930df9221863618edf070bd1bf6a875400dc",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/confabulation": {
+    "hash": "b8509af6b92797bc280277f941807d85db2bbc0bd7d536194e73eeefbfe13c3b",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/jamais-vu": {
+    "hash": "49b2f9ad9c92b5ce5066cba903bc0a8096178f411035ae47578f58328761fdfd",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/deja-vu": {
+    "hash": "309bb3cd888943d5e8c31d5fcaa4fef345fc2d3a9f03fb5cf737c724baae3aaa",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/deja-vecu": {
+    "hash": "a470c7d7c1fb01ab9e8d589d6722ed1108b2c2ae5ed32f47fc1f4dc4c71c29c8",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/deja-reve": {
+    "hash": "fb10d80546399f1c791af70711d99eea68fb439ee5ebd80d3d9663cff82d7c27",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/hypermnesia": {
+    "hash": "fb3c07d0f3d6d402c7f27beeed49374a5c9cb0845788fbde0dd558fbbeb6b6e8",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/tip-of-tongue": {
+    "hash": "9c0e288cbd81e396cc9f0f5852ab193c65e4432ee7d64c71b97281e82484532a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/source-amnesia": {
+    "hash": "91f82f1891d0988e4c23358e90139d96b6ac16fe6c07bbdbc3a4fa86282c76fa",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/false-memory": {
+    "hash": "5bb526ab722cfbece3ed1a17fa026eb751d74f47d72c65bcec9dd9831c924217",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/alice-in-wonderland": {
+    "hash": "16be6a4c5a6d9ba519136fe398b1704ce574b82aa9537cf59ae6720f5f094536",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/micropsia": {
+    "hash": "4ff6765e02d37b6267447b269317798e361a54c47502a37329bca863a0c7bbac",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/macropsia": {
+    "hash": "1345d104652e93e1fe5008af52e06c24814f360ed522954a29c2ab2041b5ede0",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/teleopsia": {
+    "hash": "808eca868db441b3dee7249a30e59f9a62d06f7304524ed6013b05acdcabbfc0",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/pelopsia": {
+    "hash": "6c75e8c6cc5f8f1a0a09b098e25838ea3bea0c99e3ccd47d3ede90b73707a6d9",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/metamorphopsia": {
+    "hash": "26ee43ef71c5c3c4d2d6099dd8aee875ef892a681e82c7c0e0db6451098abd69",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/palinopsia": {
+    "hash": "1d800a19629fb6a98fae0bbc12d5d7501fee84c650a156f2148036362636b543",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/pareidolia": {
+    "hash": "74c3ec4a2d1f94cb5db0362b9818152ef5df86f2e0ef266c57138090d9b283bd",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/aphantasia": {
+    "hash": "7c62534deb37180f1f9ade6757fa3e21c5fc13636621851fd70e6c0d44dea264",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/hyperphantasia": {
+    "hash": "33401b718eabafb89f6ef547284b67cd901120e8465b83634f4d8939848bf9b9",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/autoscopic-hallucination": {
+    "hash": "e28ac2a95ab65557350c1e9e059a3f09f53ef767c69c4ae9f014d0d5f9b25a0c",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/heautoscopy": {
+    "hash": "bc1ce31f23417222beea6d157655125681c89ba2f1947e84a54f327cb8dd03b3",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/out-of-body": {
+    "hash": "7652581acf73127870a2c661680daa5554a3a265577aa9d1d46c873dc8aa99cf",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/felt-presence": {
+    "hash": "f1c230e233774db01d2cba00d08333a0692e9d37e98431826719ca4af124300f",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/somatoparaphrenia": {
+    "hash": "cfa6a9ffd7afa763dcb488c3d1ac114e1fd45a144abcd96a3d48bcbc77648d38",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/alien-hand": {
+    "hash": "cfe534490dd7108e0180a80bf2f65c533d144caa4e449128534043e298da922e",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/anosognosia": {
+    "hash": "af17e4f8178532c04fc17b25b23c2ba7e72a259efbdd25206de84348af393c3d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/prosopagnosia": {
+    "hash": "98573f78be3199100bf89be98eaebe539c2a833ee3b3d39269b16643f4e101f6",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/akinetopsia": {
+    "hash": "311fd6843bf34be15936625443d0b021bb81ba30076cf46f8c72c3ac05574f7c",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/autotopagnosia": {
+    "hash": "33959b0733ff9453753d1d5d96f9888e4436738f21bc29e41026886adda5734a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/palilalia": {
+    "hash": "e7fec9a7d656a3a782acb211becc3261845389b0a5fc8725945a0b09a4c494e7",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/echolalia": {
+    "hash": "a018d45991bb4c32270530705a9d914195c449a51e8a4b61f362b89f825c1c50",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/verbigeration": {
+    "hash": "876dbbce3f10a200a641500b7875de9242dc4260bc546cbd7bdef69096fc3d6a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/neologism": {
+    "hash": "61ad2c329cf292cf8539fa18d752f9f842f970e01bd1f261b5594fa22bcb17a0",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/clang-association": {
+    "hash": "f3547b23994aea6c96afc88471581ec92bab1d8045c59f79db94b4d26ca6d78f",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/derailment": {
+    "hash": "839e5378ce6f4c3aa60b903cceb6d76e277da404dbcc1ff98ee6ee62287c72a8",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/tangentiality": {
+    "hash": "6462e8b267c581386449bf177f57c79a8a41eb744b9f7b09a7e6132e22d75fed",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/circumstantiality": {
+    "hash": "b78b73e85b8d2fd0ec9a6b76ec2dfc5dfee1d33fb6595893ee6ee3d4e7982d2f",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/thought-blocking": {
+    "hash": "4a6afba507e3dc5743afcc5fbadca122d48d00d3580078395b35b569b3769b2d",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/perseveration": {
+    "hash": "8800fa1497de1b15da35e5315c0825379a7bd40c9ac8bd290c5e11bf0e07da82",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/echopraxia": {
+    "hash": "bc997ab99f5e173a992030efa924062c7f94a3648661a0a7ca6692b6eb570ed2",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/catalepsy": {
+    "hash": "e8f3a2022e31fbc3fae5aad79cbe771237043de2b273a040b16d0d1f7e90d998",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/waxy-flexibility": {
+    "hash": "ebced1695c354d97277648f5da8c2b452f3334be873fe4d79ca3dc805b967a2b",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/posturing": {
+    "hash": "d101a61d59d94288c971c672283c95eab9905d27efc82d32aafd6b1bb5e5b2c6",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/negativism": {
+    "hash": "d2aa6d80676e08f3908059e7c192921cff72dbb5625495755dcd51ea75a27507",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/mannerism": {
+    "hash": "6b8f98afc739e296e8e8adab15d0f5c38e816e247144e4f948747d1ec3858175",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/stereotypy": {
+    "hash": "7bad9b996fef27a95b089433690767ac09665db9664e33018ab3cd65549d68c3",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/mutism": {
+    "hash": "81d42cbbaf66dd56f601e43d4a8d2555c00950c7d1fff0a05edd389f86aee9bd",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/automatic-obedience": {
+    "hash": "399419fc0e61cdb8218855eb69ddd1e83994bbba23baa584ed06094662d27b42",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/mitgehen": {
+    "hash": "120ec5753c9034d14ec0db7e6ae1ddce74333eb569312d9caa0512d6e37048bd",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/exploding-head": {
+    "hash": "6a45d20e67caf19a2f8517b745bb698dc2731794b6308d6973f866d019e68810",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/sleep-paralysis": {
+    "hash": "6a07aaead776fcf5ea959a672fbb1bff846fd190655a6b34a0a32f99f2de472b",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/hypnagogic-hallucination": {
+    "hash": "781910d3fb90290d5a798602edb6738cd1d978e7e20da6c0861fba06f4bcd484",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/hypnopompic-hallucination": {
+    "hash": "85dd77ce99fe6d17f9af30a7dc7af05780b6494b6c9a63ee21bc6d478036a220",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/confusional-arousal": {
+    "hash": "aa24d61332502bf8e297c51fe3b4fe4921cd90d56f6a60e6dd6adf83bb450742",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/sexsomnia": {
+    "hash": "0b36b60f4ce1e7ff3cd87251f8bb66eb4e333be98fe3e0631b07301ac1b3e324",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/sleep-related-eating": {
+    "hash": "dc93ab7769fffd654e508e0945e1b63496699b6be0b9e9f782fa570850c7d52f",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/sleep-terror": {
+    "hash": "8135f07da3b07f743c3b65e639a58b90d14b14058b42e8c6cdca4010ccef1ed8",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/sleepwalking": {
+    "hash": "8adff25ebb6542cb0fe4d44056c3c1381f57d46ab5c1f93abf88a39f582b5a91",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/rem-behavior-disorder": {
+    "hash": "137b7ccfc43e20029cbc79d26fa0731392a3779f9706d94427beaadcfca0b4e4",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/koro": {
+    "hash": "4e7e6651b8981de549137bb480b3a1cb8eb9470d9728bc528d164cb86d6bca57",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/dhat": {
+    "hash": "5d34a940b5dee06feea6d68a74f7a296feb8bfb2a84eabb07025c0edf960475a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/latah": {
+    "hash": "5027f42d2629432792afbffe3829273b0a1d63b93e90217fb4c92ca649b077b9",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/ataque-de-nervios": {
+    "hash": "fed65aef89d22212527380c3f6bb43dc7b581fdaa456dba192965c6722c1325a",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/taijin-kyofusho": {
+    "hash": "ad65e4415593b37e197694d9cf4676593efe84f26f73f38ea69c2e7e811ad212",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/khyal-cap": {
+    "hash": "47b6300d6bc897e33fb026dc7f119efa42b40535988eca4dccb2e4ac64c2329e",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/susto": {
+    "hash": "55e686d330098d439dfd0283290a2b75cd98166e6c8fd06671a69cadf42cb5d7",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/amok": {
+    "hash": "eaddbb2f66339d79f076509954ca24dc91cf6454d8c9679d664aca179ab49529",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/maladaptive-daydreaming": {
+    "hash": "fe77ee25e6537a6c04ee0c7bf1620206d3a00c9cdbdc3bdeab9b6b8a8692d660",
+    "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/misophonia": {
+    "hash": "cc358c8540e98d72fedbe2520cbab6b018d099ef61a96d7de8158ac35d3166ea",
+    "lastmod": "2026-12-16"
   }
 }

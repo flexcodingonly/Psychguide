@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-16",
   "engineVersion": "4.0-global-intelligence",
   "brand": {
     "primaryName": "TRPsikiyatri",
@@ -19,18 +19,18 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 30,
     "conversationalQueryGroups": 34,
-    "entityKeywordEntries": 3028,
+    "entityKeywordEntries": 3248,
     "internalSearchSynonymKeys": 80,
-    "totalCandidatesGenerated": 53919,
-    "uniqueMappedQueries": 38687,
-    "distinctSearchIntents": 36664,
-    "duplicatesRemoved": 10571,
-    "editorialPendingReviewCount": 113,
+    "totalCandidatesGenerated": 55261,
+    "uniqueMappedQueries": 39265,
+    "distinctSearchIntents": 37213,
+    "duplicatesRemoved": 10857,
+    "editorialPendingReviewCount": 214,
     "measuredDemandAvailable": false,
     "coverageByLanguage": {
-      "tr": 19010,
-      "enUsAndCanonical": 19677,
-      "enGbVariants": 876
+      "tr": 19299,
+      "enUsAndCanonical": 19966,
+      "enGbVariants": 879
     },
     "coverageByCategory": [
       {
@@ -47,9 +47,9 @@
       },
       {
         "category": "PSYCHIATRY_AZ",
-        "entitiesTr": 458,
-        "entitiesEn": 459,
-        "uniqueQueries": 10994
+        "entitiesTr": 568,
+        "entitiesEn": 569,
+        "uniqueQueries": 11592
       },
       {
         "category": "PSYCHOPATHOLOGY_MSE",
@@ -125,10 +125,10 @@
       }
     ],
     "contentGapsCount": 396,
-    "supplementalSearchIndexEntriesTr": 1212,
-    "supplementalSearchIndexEntriesEn": 1212,
+    "supplementalSearchIndexEntriesTr": 1313,
+    "supplementalSearchIndexEntriesEn": 1313,
     "destinationAudit": {
-      "published_indexable": 2104,
+      "published_indexable": 2324,
       "shared_canonical": 924,
       "internal_search_alias": 80,
       "unreviewed_draft_noindex": 0,
@@ -139,7 +139,7 @@
   },
   "destinationAudit": {
     "counts": {
-      "published_indexable": 2104,
+      "published_indexable": 2324,
       "shared_canonical": 924,
       "internal_search_alias": 80,
       "unreviewed_draft_noindex": 0,
@@ -115019,6 +115019,5543 @@
       "relatedEntities": [
         "sleep_immuno_other",
         "direct_causal_organic"
+      ]
+    },
+    {
+      "id": "hub-merak-tr",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak",
+      "primaryKeyword": "merak psikiyatri fenomenoloji kavram keşif alanı",
+      "secondaryKeywords": [
+        "psikiyatri fenomenolojisi",
+        "nadir psikiyatrik sendromlar",
+        "bilişsel anomaliler",
+        "merak laboratuvarı"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "belirtiler",
+        "psikodinamik"
+      ]
+    },
+    {
+      "id": "hub-merak-en",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity",
+      "primaryKeyword": "the curiosity lab psychiatric phenomenology discovery",
+      "secondaryKeywords": [
+        "psychiatric phenomenology",
+        "rare neuropsychiatric syndromes",
+        "cognitive anomalies",
+        "curiosity lab"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "symptoms",
+        "psychodynamic"
+      ]
+    },
+    {
+      "id": "hub-merak-archive-tr",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv",
+      "primaryKeyword": "merak kavram arşivi alfabetik dizin 100 kavram",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "alfabetik psikiyatri kavramları",
+        "fenomenoloji dizini"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak"
+      ]
+    },
+    {
+      "id": "hub-merak-archive-en",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive",
+      "primaryKeyword": "curiosity lab concept archive alphabetical index 100 concepts",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "alphabetical psychiatric phenomena",
+        "phenomenology index"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "merak-archive-page-tr-2",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv/sayfa/2",
+      "primaryKeyword": "merak kavram arşivi sayfa 2",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "sayfa 2"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak-arsiv"
+      ]
+    },
+    {
+      "id": "merak-archive-page-en-2",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive/page/2",
+      "primaryKeyword": "curiosity lab concept archive page 2",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "page 2"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity-archive"
+      ]
+    },
+    {
+      "id": "merak-archive-page-tr-3",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv/sayfa/3",
+      "primaryKeyword": "merak kavram arşivi sayfa 3",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "sayfa 3"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak-arsiv"
+      ]
+    },
+    {
+      "id": "merak-archive-page-en-3",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive/page/3",
+      "primaryKeyword": "curiosity lab concept archive page 3",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "page 3"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity-archive"
+      ]
+    },
+    {
+      "id": "merak-archive-page-tr-4",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv/sayfa/4",
+      "primaryKeyword": "merak kavram arşivi sayfa 4",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "sayfa 4"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak-arsiv"
+      ]
+    },
+    {
+      "id": "merak-archive-page-en-4",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive/page/4",
+      "primaryKeyword": "curiosity lab concept archive page 4",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "page 4"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity-archive"
+      ]
+    },
+    {
+      "id": "merak-archive-page-tr-5",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv/sayfa/5",
+      "primaryKeyword": "merak kavram arşivi sayfa 5",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "sayfa 5"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak-arsiv"
+      ]
+    },
+    {
+      "id": "merak-archive-page-en-5",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive/page/5",
+      "primaryKeyword": "curiosity lab concept archive page 5",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "page 5"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity-archive"
+      ]
+    },
+    {
+      "id": "merak-archive-page-tr-6",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv/sayfa/6",
+      "primaryKeyword": "merak kavram arşivi sayfa 6",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "sayfa 6"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak-arsiv"
+      ]
+    },
+    {
+      "id": "merak-archive-page-en-6",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive/page/6",
+      "primaryKeyword": "curiosity lab concept archive page 6",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "page 6"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity-archive"
+      ]
+    },
+    {
+      "id": "merak-archive-page-tr-7",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv/sayfa/7",
+      "primaryKeyword": "merak kavram arşivi sayfa 7",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "sayfa 7"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak-arsiv"
+      ]
+    },
+    {
+      "id": "merak-archive-page-en-7",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive/page/7",
+      "primaryKeyword": "curiosity lab concept archive page 7",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "page 7"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity-archive"
+      ]
+    },
+    {
+      "id": "merak-archive-page-tr-8",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv/sayfa/8",
+      "primaryKeyword": "merak kavram arşivi sayfa 8",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "sayfa 8"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak-arsiv"
+      ]
+    },
+    {
+      "id": "merak-archive-page-en-8",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive/page/8",
+      "primaryKeyword": "curiosity lab concept archive page 8",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "page 8"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity-archive"
+      ]
+    },
+    {
+      "id": "merak-archive-page-tr-9",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/arsiv/sayfa/9",
+      "primaryKeyword": "merak kavram arşivi sayfa 9",
+      "secondaryKeywords": [
+        "merak arşivi",
+        "sayfa 9"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "merak-arsiv"
+      ]
+    },
+    {
+      "id": "merak-archive-page-en-9",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/archive/page/9",
+      "primaryKeyword": "curiosity lab concept archive page 9",
+      "secondaryKeywords": [
+        "curiosity archive",
+        "page 9"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "curiosity-archive"
+      ]
+    },
+    {
+      "id": "merak-tr-mythomania",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/mitomani",
+      "primaryKeyword": "Mitomani fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Mitomani",
+        "Fenomen",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Mythomania / pseudologia fantastica"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-mythomania",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/mythomania",
+      "primaryKeyword": "Mythomania / pseudologia fantastica phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Mythomania / pseudologia fantastica",
+        "Phenomenon",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Mitomani"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-pyromania",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/piromani",
+      "primaryKeyword": "Piromani fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Piromani",
+        "Tanınmış tanı",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Pyromania"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-pyromania",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/pyromania",
+      "primaryKeyword": "Pyromania phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Pyromania",
+        "Recognized diagnosis",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Piromani"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-kleptomania",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/kleptomani",
+      "primaryKeyword": "Kleptomani fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Kleptomani",
+        "Tanınmış tanı",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Kleptomania"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-kleptomania",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/kleptomania",
+      "primaryKeyword": "Kleptomania phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Kleptomania",
+        "Recognized diagnosis",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Kleptomani"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-trichotillomania",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/trikotillomani",
+      "primaryKeyword": "Trikotillomani fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Trikotillomani",
+        "Tanınmış tanı",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Trichotillomania"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-trichotillomania",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/trichotillomania",
+      "primaryKeyword": "Trichotillomania phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Trichotillomania",
+        "Recognized diagnosis",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Trikotillomani"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-excoriation",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/deri-yolma-bozuklugu",
+      "primaryKeyword": "Deri yolma bozukluğu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Deri yolma bozukluğu",
+        "Tanınmış tanı",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Excoriation disorder / dermatillomania"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-excoriation",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/excoriation",
+      "primaryKeyword": "Excoriation disorder / dermatillomania phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Excoriation disorder / dermatillomania",
+        "Recognized diagnosis",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Deri yolma bozukluğu"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-onychophagia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/onikofaji",
+      "primaryKeyword": "Onikofaji fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Onikofaji",
+        "Fenomen",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Onychophagia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-onychophagia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/onychophagia",
+      "primaryKeyword": "Onychophagia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Onychophagia",
+        "Phenomenon",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Onikofaji"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-dermatophagia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/dermatofaji",
+      "primaryKeyword": "Dermatofaji fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Dermatofaji",
+        "Fenomen",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Dermatophagia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-dermatophagia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/dermatophagia",
+      "primaryKeyword": "Dermatophagia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Dermatophagia",
+        "Phenomenon",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Dermatofaji"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-lip-cheek-biting",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/dudak-ve-yanak-isirma",
+      "primaryKeyword": "Dudak ve yanak ısırma fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Dudak ve yanak ısırma",
+        "Fenomen",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Lip and cheek biting"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-lip-cheek-biting",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/lip-cheek-biting",
+      "primaryKeyword": "Lip and cheek biting phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Lip and cheek biting",
+        "Phenomenon",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Dudak ve yanak ısırma"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-pica",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/pika",
+      "primaryKeyword": "Pika fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Pika",
+        "Tanınmış tanı",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Pica"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-pica",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/pica",
+      "primaryKeyword": "Pica phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Pica",
+        "Recognized diagnosis",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Pika"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-factitious-disorder",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/yapay-bozukluk",
+      "primaryKeyword": "Yapay bozukluk fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Yapay bozukluk",
+        "Tanınmış tanı",
+        "Dürtüler ve davranış"
+      ],
+      "synonyms": [
+        "Factitious disorder"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-en-factitious-disorder",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/factitious-disorder",
+      "primaryKeyword": "Factitious disorder phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Factitious disorder",
+        "Recognized diagnosis",
+        "Impulses and behavior"
+      ],
+      "synonyms": [
+        "Yapay bozukluk"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "merak-tr-capgras",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/capgras-sendromu",
+      "primaryKeyword": "Capgras sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Capgras sendromu",
+        "Betimleyici sendrom",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Capgras syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-capgras",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/capgras",
+      "primaryKeyword": "Capgras syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Capgras syndrome",
+        "Descriptive syndrome",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Capgras sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-fregoli",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/fregoli-sendromu",
+      "primaryKeyword": "Fregoli sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Fregoli sendromu",
+        "Betimleyici sendrom",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Frégoli syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-fregoli",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/fregoli",
+      "primaryKeyword": "Frégoli syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Frégoli syndrome",
+        "Descriptive syndrome",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Fregoli sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-intermetamorphosis",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/intermetamorfoz",
+      "primaryKeyword": "İntermetamorfoz fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "İntermetamorfoz",
+        "Betimleyici sendrom",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Intermetamorphosis"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-intermetamorphosis",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/intermetamorphosis",
+      "primaryKeyword": "Intermetamorphosis phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Intermetamorphosis",
+        "Descriptive syndrome",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "İntermetamorfoz"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-subjective-doubles",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/subjektif-ciftler-sendromu",
+      "primaryKeyword": "Subjektif çiftler sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Subjektif çiftler sendromu",
+        "Betimleyici sendrom",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Syndrome of subjective doubles"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-subjective-doubles",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/subjective-doubles",
+      "primaryKeyword": "Syndrome of subjective doubles phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Syndrome of subjective doubles",
+        "Descriptive syndrome",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Subjektif çiftler sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-reduplicative-paramnesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/reduplikatif-paramnezi",
+      "primaryKeyword": "Reduplikatif paramnezi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Reduplikatif paramnezi",
+        "Betimleyici sendrom",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Reduplicative paramnesia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-reduplicative-paramnesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/reduplicative-paramnesia",
+      "primaryKeyword": "Reduplicative paramnesia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Reduplicative paramnesia",
+        "Descriptive syndrome",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Reduplikatif paramnezi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-mirror-sign",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/aynada-kendini-yanlis-tanima",
+      "primaryKeyword": "Aynada kendini yanlış tanıma fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Aynada kendini yanlış tanıma",
+        "Fenomen",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Mirrored self-misidentification"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-mirror-sign",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/mirror-sign",
+      "primaryKeyword": "Mirrored self-misidentification phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Mirrored self-misidentification",
+        "Phenomenon",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Aynada kendini yanlış tanıma"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-phantom-boarder",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/hayali-ev-sakini-sendromu",
+      "primaryKeyword": "Hayali ev sakini sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Hayali ev sakini sendromu",
+        "Betimleyici sendrom",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Phantom boarder syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-phantom-boarder",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/phantom-boarder",
+      "primaryKeyword": "Phantom boarder syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Phantom boarder syndrome",
+        "Descriptive syndrome",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Hayali ev sakini sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-television-sign",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/televizyon-yanlis-tanima-fenomeni",
+      "primaryKeyword": "Televizyon yanlış tanıma fenomeni fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Televizyon yanlış tanıma fenomeni",
+        "Fenomen",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Television sign / TV misidentification"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-television-sign",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/television-sign",
+      "primaryKeyword": "Television sign / TV misidentification phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Television sign / TV misidentification",
+        "Phenomenon",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Televizyon yanlış tanıma fenomeni"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-clonal-pluralization",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/benligin-klonal-cogalmasi",
+      "primaryKeyword": "Benliğin klonal çoğalması fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Benliğin klonal çoğalması",
+        "Fenomen",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Clonal pluralization of self"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-clonal-pluralization",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/clonal-pluralization",
+      "primaryKeyword": "Clonal pluralization of self phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Clonal pluralization of self",
+        "Phenomenon",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Benliğin klonal çoğalması"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-cotard",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/cotard-sendromu",
+      "primaryKeyword": "Cotard sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Cotard sendromu",
+        "Betimleyici sendrom",
+        "Yanlış tanıma sanrıları"
+      ],
+      "synonyms": [
+        "Cotard syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-en-cotard",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/cotard",
+      "primaryKeyword": "Cotard syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Cotard syndrome",
+        "Descriptive syndrome",
+        "Delusional misidentification"
+      ],
+      "synonyms": [
+        "Cotard sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "02"
+      ]
+    },
+    {
+      "id": "merak-tr-othello",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/othello-sendromu",
+      "primaryKeyword": "Othello sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Othello sendromu",
+        "Betimleyici sendrom",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Othello syndrome / delusional jealousy"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-othello",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/othello",
+      "primaryKeyword": "Othello syndrome / delusional jealousy phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Othello syndrome / delusional jealousy",
+        "Descriptive syndrome",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Othello sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-clerambault",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/de-clerambault-sendromu",
+      "primaryKeyword": "De Clérambault sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "De Clérambault sendromu",
+        "Betimleyici sendrom",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "De Clérambault syndrome / erotomania"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-clerambault",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/clerambault",
+      "primaryKeyword": "De Clérambault syndrome / erotomania phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "De Clérambault syndrome / erotomania",
+        "Descriptive syndrome",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "De Clérambault sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-folie-a-deux",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/folie-a-deux",
+      "primaryKeyword": "Folie à deux fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Folie à deux",
+        "Tarihsel kavram",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Shared delusional beliefs"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-folie-a-deux",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/folie-a-deux",
+      "primaryKeyword": "Shared delusional beliefs phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Shared delusional beliefs",
+        "Historical concept",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Folie à deux"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-clinical-lycanthropy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/klinik-likantropi",
+      "primaryKeyword": "Klinik likantropi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Klinik likantropi",
+        "Betimleyici sendrom",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Clinical lycanthropy"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-clinical-lycanthropy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/clinical-lycanthropy",
+      "primaryKeyword": "Clinical lycanthropy phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Clinical lycanthropy",
+        "Descriptive syndrome",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Klinik likantropi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-clinical-therianthropy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/klinik-teriantropi",
+      "primaryKeyword": "Klinik teriantropi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Klinik teriantropi",
+        "Betimleyici sendrom",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Clinical therianthropy"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-clinical-therianthropy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/clinical-therianthropy",
+      "primaryKeyword": "Clinical therianthropy phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Clinical therianthropy",
+        "Descriptive syndrome",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Klinik teriantropi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-delusional-infestation",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/sanrisal-enfestasyon",
+      "primaryKeyword": "Sanrısal enfestasyon fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Sanrısal enfestasyon",
+        "Betimleyici sendrom",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Delusional infestation / Ekbom syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-delusional-infestation",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/delusional-infestation",
+      "primaryKeyword": "Delusional infestation / Ekbom syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Delusional infestation / Ekbom syndrome",
+        "Descriptive syndrome",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Sanrısal enfestasyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-delusion-of-pregnancy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/gebelik-sanrisi",
+      "primaryKeyword": "Gebelik sanrısı fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Gebelik sanrısı",
+        "Klinik belirti",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Delusion of pregnancy"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-delusion-of-pregnancy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/delusion-of-pregnancy",
+      "primaryKeyword": "Delusion of pregnancy phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Delusion of pregnancy",
+        "Clinical sign / symptom",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Gebelik sanrısı"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-thought-insertion",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/dusunce-sokulmasi",
+      "primaryKeyword": "Düşünce sokulması fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Düşünce sokulması",
+        "Klinik belirti",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Thought insertion"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-thought-insertion",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/thought-insertion",
+      "primaryKeyword": "Thought insertion phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Thought insertion",
+        "Clinical sign / symptom",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Düşünce sokulması"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-thought-withdrawal",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/dusunce-cekilmesi",
+      "primaryKeyword": "Düşünce çekilmesi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Düşünce çekilmesi",
+        "Klinik belirti",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Thought withdrawal"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-thought-withdrawal",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/thought-withdrawal",
+      "primaryKeyword": "Thought withdrawal phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Thought withdrawal",
+        "Clinical sign / symptom",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Düşünce çekilmesi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-thought-broadcasting",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/dusunce-yayinlanmasi",
+      "primaryKeyword": "Düşünce yayınlanması fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Düşünce yayınlanması",
+        "Klinik belirti",
+        "Sanrılar ve sıra dışı deneyimler"
+      ],
+      "synonyms": [
+        "Thought broadcasting"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-en-thought-broadcasting",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/thought-broadcasting",
+      "primaryKeyword": "Thought broadcasting phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Thought broadcasting",
+        "Clinical sign / symptom",
+        "Delusions and unusual experiences"
+      ],
+      "synonyms": [
+        "Düşünce yayınlanması"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "03"
+      ]
+    },
+    {
+      "id": "merak-tr-cryptomnesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/kriptomnezi",
+      "primaryKeyword": "Kriptomnezi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Kriptomnezi",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [
+        "Cryptomnesia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-cryptomnesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/cryptomnesia",
+      "primaryKeyword": "Cryptomnesia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Cryptomnesia",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [
+        "Kriptomnezi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-confabulation",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/konfabulasyon",
+      "primaryKeyword": "Konfabulasyon fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Konfabulasyon",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [
+        "Confabulation"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-confabulation",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/confabulation",
+      "primaryKeyword": "Confabulation phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Confabulation",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [
+        "Konfabulasyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-jamais-vu",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/jamais-vu",
+      "primaryKeyword": "Jamais vu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Jamais vu",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-jamais-vu",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/jamais-vu",
+      "primaryKeyword": "Jamais vu phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Jamais vu",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-deja-vu",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/deja-vu",
+      "primaryKeyword": "Déjà vu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Déjà vu",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-deja-vu",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/deja-vu",
+      "primaryKeyword": "Déjà vu phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Déjà vu",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-deja-vecu",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/deja-vecu",
+      "primaryKeyword": "Déjà vécu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Déjà vécu",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-deja-vecu",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/deja-vecu",
+      "primaryKeyword": "Déjà vécu phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Déjà vécu",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-deja-reve",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/deja-reve",
+      "primaryKeyword": "Déjà rêvé fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Déjà rêvé",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-deja-reve",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/deja-reve",
+      "primaryKeyword": "Déjà rêvé phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Déjà rêvé",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-hypermnesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/hipermnezi",
+      "primaryKeyword": "Hipermnezi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Hipermnezi",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [
+        "Hypermnesia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-hypermnesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/hypermnesia",
+      "primaryKeyword": "Hypermnesia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Hypermnesia",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [
+        "Hipermnezi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-tip-of-tongue",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/dilimin-ucunda-fenomeni",
+      "primaryKeyword": "Dilimin ucunda fenomeni fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Dilimin ucunda fenomeni",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [
+        "Tip-of-the-tongue phenomenon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-tip-of-tongue",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/tip-of-tongue",
+      "primaryKeyword": "Tip-of-the-tongue phenomenon phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Tip-of-the-tongue phenomenon",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [
+        "Dilimin ucunda fenomeni"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-source-amnesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/kaynak-amnezisi",
+      "primaryKeyword": "Kaynak amnezisi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Kaynak amnezisi",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [
+        "Source amnesia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-source-amnesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/source-amnesia",
+      "primaryKeyword": "Source amnesia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Source amnesia",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [
+        "Kaynak amnezisi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-false-memory",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/yanlis-ani",
+      "primaryKeyword": "Yanlış anı fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Yanlış anı",
+        "Fenomen",
+        "Bellek ve tanıdıklık"
+      ],
+      "synonyms": [
+        "False memory"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-en-false-memory",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/false-memory",
+      "primaryKeyword": "False memory phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "False memory",
+        "Phenomenon",
+        "Memory and familiarity"
+      ],
+      "synonyms": [
+        "Yanlış anı"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "04"
+      ]
+    },
+    {
+      "id": "merak-tr-alice-in-wonderland",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/alice-harikalar-diyarinda-sendromu",
+      "primaryKeyword": "Alice Harikalar Diyarında sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Alice Harikalar Diyarında sendromu",
+        "Betimleyici sendrom",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Alice in Wonderland syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-alice-in-wonderland",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/alice-in-wonderland",
+      "primaryKeyword": "Alice in Wonderland syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Alice in Wonderland syndrome",
+        "Descriptive syndrome",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Alice Harikalar Diyarında sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-micropsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/mikropsi",
+      "primaryKeyword": "Mikropsi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Mikropsi",
+        "Klinik belirti",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Micropsia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-micropsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/micropsia",
+      "primaryKeyword": "Micropsia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Micropsia",
+        "Clinical sign / symptom",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Mikropsi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-macropsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/makropsi",
+      "primaryKeyword": "Makropsi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Makropsi",
+        "Klinik belirti",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Macropsia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-macropsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/macropsia",
+      "primaryKeyword": "Macropsia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Macropsia",
+        "Clinical sign / symptom",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Makropsi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-teleopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/teleopsi",
+      "primaryKeyword": "Teleopsi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Teleopsi",
+        "Klinik belirti",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Teleopsia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-teleopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/teleopsia",
+      "primaryKeyword": "Teleopsia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Teleopsia",
+        "Clinical sign / symptom",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Teleopsi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-pelopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/pelopsi",
+      "primaryKeyword": "Pelopsi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Pelopsi",
+        "Klinik belirti",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Pelopsia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-pelopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/pelopsia",
+      "primaryKeyword": "Pelopsia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Pelopsia",
+        "Clinical sign / symptom",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Pelopsi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-metamorphopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/metamorfopsi",
+      "primaryKeyword": "Metamorfopsi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Metamorfopsi",
+        "Klinik belirti",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Metamorphopsia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-metamorphopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/metamorphopsia",
+      "primaryKeyword": "Metamorphopsia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Metamorphopsia",
+        "Clinical sign / symptom",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Metamorfopsi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-palinopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/palinopsi",
+      "primaryKeyword": "Palinopsi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Palinopsi",
+        "Klinik belirti",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Palinopsia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-palinopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/palinopsia",
+      "primaryKeyword": "Palinopsia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Palinopsia",
+        "Clinical sign / symptom",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Palinopsi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-pareidolia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/pareidoli",
+      "primaryKeyword": "Pareidoli fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Pareidoli",
+        "Fenomen",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Pareidolia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-pareidolia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/pareidolia",
+      "primaryKeyword": "Pareidolia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Pareidolia",
+        "Phenomenon",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Pareidoli"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-aphantasia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/afantazi",
+      "primaryKeyword": "Afantazi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Afantazi",
+        "Fenomen",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Aphantasia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-aphantasia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/aphantasia",
+      "primaryKeyword": "Aphantasia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Aphantasia",
+        "Phenomenon",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Afantazi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-hyperphantasia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/hiperfantazi",
+      "primaryKeyword": "Hiperfantazi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Hiperfantazi",
+        "Fenomen",
+        "Algı ve imgeleme"
+      ],
+      "synonyms": [
+        "Hyperphantasia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-en-hyperphantasia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/hyperphantasia",
+      "primaryKeyword": "Hyperphantasia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Hyperphantasia",
+        "Phenomenon",
+        "Perception and imagery"
+      ],
+      "synonyms": [
+        "Hiperfantazi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "merak-tr-autoscopic-hallucination",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/otoskopik-halusinasyon",
+      "primaryKeyword": "Otoskopik halüsinasyon fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Otoskopik halüsinasyon",
+        "Fenomen",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Autoscopic hallucination"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-autoscopic-hallucination",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/autoscopic-hallucination",
+      "primaryKeyword": "Autoscopic hallucination phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Autoscopic hallucination",
+        "Phenomenon",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Otoskopik halüsinasyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-heautoscopy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/heotoskopi",
+      "primaryKeyword": "Heotoskopi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Heotoskopi",
+        "Fenomen",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Heautoscopy"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-heautoscopy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/heautoscopy",
+      "primaryKeyword": "Heautoscopy phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Heautoscopy",
+        "Phenomenon",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Heotoskopi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-out-of-body",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/beden-disi-deneyim",
+      "primaryKeyword": "Beden dışı deneyim fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Beden dışı deneyim",
+        "Fenomen",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Out-of-body experience"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-out-of-body",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/out-of-body",
+      "primaryKeyword": "Out-of-body experience phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Out-of-body experience",
+        "Phenomenon",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Beden dışı deneyim"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-felt-presence",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/varlik-hissi",
+      "primaryKeyword": "Varlık hissi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Varlık hissi",
+        "Fenomen",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Feeling of a presence"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-felt-presence",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/felt-presence",
+      "primaryKeyword": "Feeling of a presence phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Feeling of a presence",
+        "Phenomenon",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Varlık hissi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-somatoparaphrenia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/somatoparafreni",
+      "primaryKeyword": "Somatoparafreni fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Somatoparafreni",
+        "Betimleyici sendrom",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Somatoparaphrenia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-somatoparaphrenia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/somatoparaphrenia",
+      "primaryKeyword": "Somatoparaphrenia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Somatoparaphrenia",
+        "Descriptive syndrome",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Somatoparafreni"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-alien-hand",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/yabanci-el-sendromu",
+      "primaryKeyword": "Yabancı el sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Yabancı el sendromu",
+        "Betimleyici sendrom",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Alien hand syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-alien-hand",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/alien-hand",
+      "primaryKeyword": "Alien hand syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Alien hand syndrome",
+        "Descriptive syndrome",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Yabancı el sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-anosognosia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/anosognozi",
+      "primaryKeyword": "Anosognozi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Anosognozi",
+        "Klinik belirti",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Anosognosia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-anosognosia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/anosognosia",
+      "primaryKeyword": "Anosognosia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Anosognosia",
+        "Clinical sign / symptom",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Anosognozi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-prosopagnosia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/prosopagnozi",
+      "primaryKeyword": "Prosopagnozi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Prosopagnozi",
+        "Betimleyici sendrom",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Prosopagnosia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-prosopagnosia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/prosopagnosia",
+      "primaryKeyword": "Prosopagnosia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Prosopagnosia",
+        "Descriptive syndrome",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Prosopagnozi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-akinetopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/akinetopsi",
+      "primaryKeyword": "Akinetopsi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Akinetopsi",
+        "Betimleyici sendrom",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Akinetopsia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-akinetopsia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/akinetopsia",
+      "primaryKeyword": "Akinetopsia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Akinetopsia",
+        "Descriptive syndrome",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Akinetopsi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-autotopagnosia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/ototopagnozi",
+      "primaryKeyword": "Ototopagnozi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Ototopagnozi",
+        "Betimleyici sendrom",
+        "Beden, benlik ve nöropsikiyatri"
+      ],
+      "synonyms": [
+        "Autotopagnosia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-en-autotopagnosia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/autotopagnosia",
+      "primaryKeyword": "Autotopagnosia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Autotopagnosia",
+        "Descriptive syndrome",
+        "Body, self and neuropsychiatry"
+      ],
+      "synonyms": [
+        "Ototopagnozi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "merak-tr-palilalia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/palilali",
+      "primaryKeyword": "Palilali fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Palilali",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Palilalia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-palilalia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/palilalia",
+      "primaryKeyword": "Palilalia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Palilalia",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Palilali"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-echolalia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/ekolali",
+      "primaryKeyword": "Ekolali fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Ekolali",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Echolalia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-echolalia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/echolalia",
+      "primaryKeyword": "Echolalia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Echolalia",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Ekolali"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-verbigeration",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/verbigerasyon",
+      "primaryKeyword": "Verbigerasyon fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Verbigerasyon",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Verbigeration"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-verbigeration",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/verbigeration",
+      "primaryKeyword": "Verbigeration phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Verbigeration",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Verbigerasyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-neologism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/neolojizm",
+      "primaryKeyword": "Neolojizm fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Neolojizm",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Neologism"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-neologism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/neologism",
+      "primaryKeyword": "Neologism phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Neologism",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Neolojizm"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-clang-association",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/klang-cagrisimi",
+      "primaryKeyword": "Klang çağrışımı fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Klang çağrışımı",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Clang association"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-clang-association",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/clang-association",
+      "primaryKeyword": "Clang association phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Clang association",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Klang çağrışımı"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-derailment",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/derayman",
+      "primaryKeyword": "Derayman fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Derayman",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Derailment / loosening of associations"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-derailment",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/derailment",
+      "primaryKeyword": "Derailment / loosening of associations phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Derailment / loosening of associations",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Derayman"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-tangentiality",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/tanjansiyalite",
+      "primaryKeyword": "Tanjansiyalite fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Tanjansiyalite",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Tangentiality"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-tangentiality",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/tangentiality",
+      "primaryKeyword": "Tangentiality phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Tangentiality",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Tanjansiyalite"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-circumstantiality",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/cevresellik",
+      "primaryKeyword": "Çevresellik fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Çevresellik",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Circumstantiality"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-circumstantiality",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/circumstantiality",
+      "primaryKeyword": "Circumstantiality phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Circumstantiality",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Çevresellik"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-thought-blocking",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/dusunce-blokaji",
+      "primaryKeyword": "Düşünce blokajı fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Düşünce blokajı",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Thought blocking"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-thought-blocking",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/thought-blocking",
+      "primaryKeyword": "Thought blocking phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Thought blocking",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Düşünce blokajı"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-perseveration",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/perseverasyon",
+      "primaryKeyword": "Perseverasyon fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Perseverasyon",
+        "Klinik belirti",
+        "Düşünce ve konuşma fenomenleri"
+      ],
+      "synonyms": [
+        "Perseveration"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-en-perseveration",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/perseveration",
+      "primaryKeyword": "Perseveration phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Perseveration",
+        "Clinical sign / symptom",
+        "Thought and speech phenomena"
+      ],
+      "synonyms": [
+        "Perseverasyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "07"
+      ]
+    },
+    {
+      "id": "merak-tr-echopraxia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/ekopraksi",
+      "primaryKeyword": "Ekopraksi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Ekopraksi",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Echopraxia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-echopraxia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/echopraxia",
+      "primaryKeyword": "Echopraxia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Echopraxia",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Ekopraksi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-catalepsy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/katalepsi",
+      "primaryKeyword": "Katalepsi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Katalepsi",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Catalepsy"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-catalepsy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/catalepsy",
+      "primaryKeyword": "Catalepsy phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Catalepsy",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Katalepsi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-waxy-flexibility",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/balmumu-esnekligi",
+      "primaryKeyword": "Balmumu esnekliği fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Balmumu esnekliği",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Waxy flexibility"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-waxy-flexibility",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/waxy-flexibility",
+      "primaryKeyword": "Waxy flexibility phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Waxy flexibility",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Balmumu esnekliği"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-posturing",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/postur-alma",
+      "primaryKeyword": "Postür alma fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Postür alma",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Posturing"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-posturing",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/posturing",
+      "primaryKeyword": "Posturing phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Posturing",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Postür alma"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-negativism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/negativizm",
+      "primaryKeyword": "Negativizm fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Negativizm",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Negativism"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-negativism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/negativism",
+      "primaryKeyword": "Negativism phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Negativism",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Negativizm"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-mannerism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/manyerizm",
+      "primaryKeyword": "Manyerizm fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Manyerizm",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Mannerism"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-mannerism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/mannerism",
+      "primaryKeyword": "Mannerism phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Mannerism",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Manyerizm"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-stereotypy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/stereotipi",
+      "primaryKeyword": "Stereotipi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Stereotipi",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Stereotypy"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-stereotypy",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/stereotypy",
+      "primaryKeyword": "Stereotypy phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Stereotypy",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Stereotipi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-mutism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/mutizm",
+      "primaryKeyword": "Mutizm fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Mutizm",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Mutism"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-mutism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/mutism",
+      "primaryKeyword": "Mutism phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Mutism",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Mutizm"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-automatic-obedience",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/otomatik-itaat",
+      "primaryKeyword": "Otomatik itaat fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Otomatik itaat",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [
+        "Automatic obedience"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-automatic-obedience",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/automatic-obedience",
+      "primaryKeyword": "Automatic obedience phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Automatic obedience",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [
+        "Otomatik itaat"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-mitgehen",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/mitgehen",
+      "primaryKeyword": "Mitgehen fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Mitgehen",
+        "Klinik belirti",
+        "Motor fenomenler ve katatoni"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-en-mitgehen",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/mitgehen",
+      "primaryKeyword": "Mitgehen phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Mitgehen",
+        "Clinical sign / symptom",
+        "Motor phenomena and catatonia"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "08"
+      ]
+    },
+    {
+      "id": "merak-tr-exploding-head",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/patlayan-kafa-sendromu",
+      "primaryKeyword": "Patlayan kafa sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Patlayan kafa sendromu",
+        "Betimleyici sendrom",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Exploding head syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-exploding-head",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/exploding-head",
+      "primaryKeyword": "Exploding head syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Exploding head syndrome",
+        "Descriptive syndrome",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Patlayan kafa sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-sleep-paralysis",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/uyku-paralizisi",
+      "primaryKeyword": "Uyku paralizisi fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Uyku paralizisi",
+        "Fenomen",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Sleep paralysis"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-sleep-paralysis",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/sleep-paralysis",
+      "primaryKeyword": "Sleep paralysis phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Sleep paralysis",
+        "Phenomenon",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Uyku paralizisi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-hypnagogic-hallucination",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/hipnagojik-halusinasyon",
+      "primaryKeyword": "Hipnagojik halüsinasyon fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Hipnagojik halüsinasyon",
+        "Fenomen",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Hypnagogic hallucination"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-hypnagogic-hallucination",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/hypnagogic-hallucination",
+      "primaryKeyword": "Hypnagogic hallucination phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Hypnagogic hallucination",
+        "Phenomenon",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Hipnagojik halüsinasyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-hypnopompic-hallucination",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/hipnopompik-halusinasyon",
+      "primaryKeyword": "Hipnopompik halüsinasyon fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Hipnopompik halüsinasyon",
+        "Fenomen",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Hypnopompic hallucination"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-hypnopompic-hallucination",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/hypnopompic-hallucination",
+      "primaryKeyword": "Hypnopompic hallucination phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Hypnopompic hallucination",
+        "Phenomenon",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Hipnopompik halüsinasyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-confusional-arousal",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/konfuzyonel-uyanma",
+      "primaryKeyword": "Konfüzyonel uyanma fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Konfüzyonel uyanma",
+        "Fenomen",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Confusional arousal"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-confusional-arousal",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/confusional-arousal",
+      "primaryKeyword": "Confusional arousal phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Confusional arousal",
+        "Phenomenon",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Konfüzyonel uyanma"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-sexsomnia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/seksomni",
+      "primaryKeyword": "Seksomni fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Seksomni",
+        "Betimleyici sendrom",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Sexsomnia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-sexsomnia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/sexsomnia",
+      "primaryKeyword": "Sexsomnia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Sexsomnia",
+        "Descriptive syndrome",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Seksomni"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-sleep-related-eating",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/uykuyla-iliskili-yeme-bozuklugu",
+      "primaryKeyword": "Uykuyla ilişkili yeme bozukluğu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Uykuyla ilişkili yeme bozukluğu",
+        "Tanınmış tanı",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Sleep-related eating disorder"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-sleep-related-eating",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/sleep-related-eating",
+      "primaryKeyword": "Sleep-related eating disorder phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Sleep-related eating disorder",
+        "Recognized diagnosis",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Uykuyla ilişkili yeme bozukluğu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-sleep-terror",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/uyku-teroru",
+      "primaryKeyword": "Uyku terörü fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Uyku terörü",
+        "Fenomen",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Sleep terror"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-sleep-terror",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/sleep-terror",
+      "primaryKeyword": "Sleep terror phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Sleep terror",
+        "Phenomenon",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Uyku terörü"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-sleepwalking",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/somnambulizm",
+      "primaryKeyword": "Somnambulizm fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Somnambulizm",
+        "Fenomen",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "Somnambulism / sleepwalking"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-sleepwalking",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/sleepwalking",
+      "primaryKeyword": "Somnambulism / sleepwalking phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Somnambulism / sleepwalking",
+        "Phenomenon",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "Somnambulizm"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-rem-behavior-disorder",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/rem-uykusu-davranis-bozuklugu",
+      "primaryKeyword": "REM uykusu davranış bozukluğu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "REM uykusu davranış bozukluğu",
+        "Tanınmış tanı",
+        "Uyku ve bilinç geçişleri"
+      ],
+      "synonyms": [
+        "REM sleep behavior disorder"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-en-rem-behavior-disorder",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/rem-behavior-disorder",
+      "primaryKeyword": "REM sleep behavior disorder phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "REM sleep behavior disorder",
+        "Recognized diagnosis",
+        "Sleep and consciousness transitions"
+      ],
+      "synonyms": [
+        "REM uykusu davranış bozukluğu"
+      ],
+      "regionalVariants": [
+        "rem sleep behaviour disorder phenomenology curiosity archive",
+        "rem sleep behaviour disorder"
+      ],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "merak-tr-koro",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/koro",
+      "primaryKeyword": "Koro fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Koro",
+        "Kültürel sıkıntı kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-koro",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/koro",
+      "primaryKeyword": "Koro phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Koro",
+        "Cultural concept of distress",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-dhat",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/dhat-sendromu",
+      "primaryKeyword": "Dhat sendromu fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Dhat sendromu",
+        "Kültürel sıkıntı kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [
+        "Dhat syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-dhat",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/dhat",
+      "primaryKeyword": "Dhat syndrome phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Dhat syndrome",
+        "Cultural concept of distress",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [
+        "Dhat sendromu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-latah",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/latah",
+      "primaryKeyword": "Latah fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Latah",
+        "Kültürel sıkıntı kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-latah",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/latah",
+      "primaryKeyword": "Latah phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Latah",
+        "Cultural concept of distress",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-ataque-de-nervios",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/ataque-de-nervios",
+      "primaryKeyword": "Ataque de nervios fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Ataque de nervios",
+        "Kültürel sıkıntı kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-ataque-de-nervios",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/ataque-de-nervios",
+      "primaryKeyword": "Ataque de nervios phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Ataque de nervios",
+        "Cultural concept of distress",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-taijin-kyofusho",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/taijin-kyofusho",
+      "primaryKeyword": "Taijin kyofusho fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Taijin kyofusho",
+        "Kültürel sıkıntı kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-taijin-kyofusho",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/taijin-kyofusho",
+      "primaryKeyword": "Taijin kyofusho phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Taijin kyofusho",
+        "Cultural concept of distress",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-khyal-cap",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/khyal-cap",
+      "primaryKeyword": "Khyâl cap fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Khyâl cap",
+        "Kültürel sıkıntı kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [
+        "Khyâl cap / wind attacks"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-khyal-cap",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/khyal-cap",
+      "primaryKeyword": "Khyâl cap / wind attacks phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Khyâl cap / wind attacks",
+        "Cultural concept of distress",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [
+        "Khyâl cap"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-susto",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/susto",
+      "primaryKeyword": "Susto fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Susto",
+        "Kültürel sıkıntı kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-susto",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/susto",
+      "primaryKeyword": "Susto phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Susto",
+        "Cultural concept of distress",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-amok",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/amok",
+      "primaryKeyword": "Amok fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Amok",
+        "Tarihsel kavram",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-amok",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/amok",
+      "primaryKeyword": "Amok phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Amok",
+        "Historical concept",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-maladaptive-daydreaming",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/islev-bozucu-hayal-kurma",
+      "primaryKeyword": "İşlev bozucu hayal kurma fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "İşlev bozucu hayal kurma",
+        "Araştırma kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [
+        "Maladaptive daydreaming"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-maladaptive-daydreaming",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/maladaptive-daydreaming",
+      "primaryKeyword": "Maladaptive daydreaming phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Maladaptive daydreaming",
+        "Research construct",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [
+        "İşlev bozucu hayal kurma"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-tr-misophonia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/mizofoni",
+      "primaryKeyword": "Mizofoni fenomenoloji ve merak arşivi",
+      "secondaryKeywords": [
+        "Mizofoni",
+        "Araştırma kavramı",
+        "Kültür, tarih ve araştırma kavramları"
+      ],
+      "synonyms": [
+        "Misophonia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "merak-en-misophonia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/misophonia",
+      "primaryKeyword": "Misophonia phenomenology curiosity archive",
+      "secondaryKeywords": [
+        "Misophonia",
+        "Research construct",
+        "Culture, history and research constructs"
+      ],
+      "synonyms": [
+        "Mizofoni"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
       ]
     }
   ]

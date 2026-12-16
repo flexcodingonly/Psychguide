@@ -42,6 +42,16 @@ import { EXPANDED_AZ_ROUTE_META_LIST } from '../data/psychiatryAZ/expandedAZRout
 import { MEDCALC_META_ITEMS, findMedCalcBySlug } from '../data/medCalcMeta';
 import { LAB_ATLAS_META_ITEMS, findLabAtlasMetaBySlug } from '../data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS, findMedPsychMetaBySlug } from '../data/medPsychNexusMeta';
+import {
+  MERAK_ARCHIVE_TOTAL_PAGES,
+  MERAK_CATEGORIES_MAP,
+  MERAK_EDITORIAL_NOTE,
+  MERAK_ENTRIES,
+  MERAK_SOURCES,
+  getMerakArchiveTargetId,
+  getMerakSourcesForEntry,
+  parseMerakTarget
+} from '../data/merakData';
 import { SEO_VERIFIED_DATES } from '../data/seoLastmodDates.generated';
 import {
   SEXUAL_HEALTH_MODULES,
@@ -527,6 +537,20 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'merak') {
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('merak', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'The Curiosity Lab' : 'Merak Keşif Alanı', url: base });
+    if (route.targetId) {
+      const parsed = parseMerakTarget(route.targetId);
+      if (parsed?.kind === 'archive' && parsed.page > 1) {
+        const archiveBase = `${PRODUCTION_DOMAIN}${getRoutePath('merak', undefined, 'archive', route.lang)}`;
+        crumbs.push({ name: isEn ? 'Archive' : 'Arşiv', url: archiveBase });
+      }
+      crumbs.push({ name: pageLabel, url: canonicalUrl });
+    }
+    return crumbs;
+  }
+
   if (route.portal === 'child_psychiatry') {
     crumbs.push({ name: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi', url: canonicalUrl });
     return crumbs;
@@ -757,6 +781,22 @@ export function getRoutePath(
     const matched = findMedPsychMetaBySlug(targetId);
     const localizedSlug = matched ? (isEn ? matched.enSlug : matched.trSlug) : targetId;
     return `${base}/${encodeURIComponent(localizedSlug)}`;
+  }
+
+  if (portal === 'merak') {
+    const base = isEn ? '/en/curiosity' : '/merak';
+    if (!targetId) return base;
+    const parsed = parseMerakTarget(targetId);
+    if (parsed?.kind === 'archive') {
+      if (parsed.page <= 1) {
+        return isEn ? `${base}/archive` : `${base}/arsiv`;
+      }
+      return isEn ? `${base}/archive/page/${parsed.page}` : `${base}/arsiv/sayfa/${parsed.page}`;
+    }
+    if (parsed?.kind === 'concept') {
+      return `${base}/${encodeURIComponent(isEn ? parsed.entry.slugEn : parsed.entry.slugTr)}`;
+    }
+    return `${base}/${encodeURIComponent(targetId)}`;
   }
 
   if (portal === 'experimental') {
@@ -995,13 +1035,41 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
     return { portal: 'legal', lang };
   }
 
-  if (
-    first === 'cocuk-ergen-psikiyatrisi' ||
-    first === 'child-adolescent-psychiatry' ||
-    first === 'child-psychiatry'
-  ) {
+  if (first === 'cocuk-ergen-psikiyatrisi' || first === 'child-adolescent-psychiatry' || first === 'child-psychiatry') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'child_psychiatry', lang };
+  }
+
+  if (first === 'merak' || first === 'curiosity') {
+    if (segments.length === 1) {
+      return { portal: 'merak', lang };
+    }
+    const second = segments[1]?.toLowerCase();
+    if (second === 'arsiv' || second === 'archive') {
+      if (segments.length === 2) {
+        return { portal: 'merak', targetId: 'archive', lang };
+      }
+      const third = segments[2]?.toLowerCase();
+      if ((third === 'sayfa' || third === 'page') && segments.length === 4 && /^\d+$/.test(segments[3])) {
+        const pageNum = Number(segments[3]);
+        if (pageNum >= 1 && pageNum <= MERAK_ARCHIVE_TOTAL_PAGES) {
+          return { portal: 'merak', targetId: getMerakArchiveTargetId(pageNum), lang };
+        }
+      }
+      return { portal: 'merak', targetId: segments.slice(1).join('/'), lang, isNotFound: true };
+    }
+    if (segments.length === 2 && segments[1]) {
+      const parsedConcept = parseMerakTarget(segments[1]);
+      if (parsedConcept?.kind === 'concept') {
+        return {
+          portal: 'merak',
+          targetId: lang === 'en' ? parsedConcept.entry.slugEn : parsedConcept.entry.slugTr,
+          lang
+        };
+      }
+      return { portal: 'merak', targetId: segments[1], lang, isNotFound: true };
+    }
+    return { portal: 'merak', targetId: segments.slice(1).join('/'), lang, isNotFound: true };
   }
 
   if (first === 'cinsellik-ve-psikoloji' || first === 'sexuality-and-psychology') {
@@ -1454,6 +1522,54 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'Endokrin, kardiyovasküler, renal, hepatik, nörolojik ve hematolojik hastalıklar ile psikiyatri/psikofarmakoloji arasındaki 40 klinik etkileşim başlığı.',
       'website',
       'MedPsych Nexus'
+    );
+  }
+
+  if (route.portal === 'merak') {
+    const parsed = parseMerakTarget(route.targetId);
+    if (parsed?.kind === 'archive') {
+      if (parsed.page <= 1) {
+        return finalize(
+          'Merak Arşivi — 100 Psikiyatri ve Fenomenoloji Kavramı | TRPsikiyatri',
+          `Merak keşif alanının ${MERAK_ENTRIES.length} çift dilli psikiyatri fenomeni, nöropsikiyatri sendromu ve kültür kavramını kapsayan alfabetik arşivi (${MERAK_SOURCES.length} kaynak bağlantılı).`,
+          'website',
+          'Merak Arşivi'
+        );
+      }
+      return finalize(
+        `Merak Arşivi · Sayfa ${parsed.page} / ${MERAK_ARCHIVE_TOTAL_PAGES} | TRPsikiyatri`,
+        `Merak alfabetik arşivinin ${parsed.page}. sayfası (sayfa başına 12 kavram): kaynak bağlantılı psikiyatri ve fenomenoloji terimleri.`,
+        'website',
+        `Sayfa ${parsed.page}`
+      );
+    }
+    if (parsed?.kind === 'concept') {
+      const entry = parsed.entry;
+      const cat = MERAK_CATEGORIES_MAP[entry.categoryId];
+      const citations = getMerakSourcesForEntry(entry).map((s) => s.title);
+      return finalize(
+        `${entry.name.tr} (${entry.clinicalStatus.tr}) — Merak | TRPsikiyatri`,
+        `${cat ? `${cat.tr} · ` : ''}${entry.clinicalStatus.tr} (#${entry.indexNumber}): ${entry.definition.tr}`,
+        'article',
+        entry.name.tr,
+        [
+          {
+            '@type': 'DefinedTerm',
+            name: entry.name.tr,
+            alternateName: entry.name.en,
+            description: entry.definition.tr,
+            inDefinedTermSet: `${PRODUCTION_DOMAIN}/merak/arsiv`
+          }
+        ],
+        undefined,
+        citations
+      );
+    }
+    return finalize(
+      'MERAK — Psikiyatri ve Zihin Bilimi Keşif Alanı | TRPsikiyatri',
+      `Midnight Psychology keşif alanı: hekim incelemesi bekleyen ${MERAK_ENTRIES.length} psikopatoloji fenomeni, nöropsikiyatri sendromu ve ${MERAK_SOURCES.length} kaynak bağlantılı eğitsel kavram. ${MERAK_EDITORIAL_NOTE.tr}`,
+      'website',
+      'Merak'
     );
   }
 
@@ -2372,6 +2488,54 @@ function getEnglishSeoMetadata(
       '40 consultation-liaison and systemic medical topics detailing organic differentials, medical red flags, and psychopharmacology precautions.',
       'website',
       'MedPsych Nexus'
+    );
+  }
+
+  if (route.portal === 'merak') {
+    const parsed = parseMerakTarget(route.targetId);
+    if (parsed?.kind === 'archive') {
+      if (parsed.page <= 1) {
+        return finalize(
+          'The Curiosity Archive — 100 Psychiatry & Mind Concepts | TRPsikiyatri',
+          `Alphabetical archive of ${MERAK_ENTRIES.length} bilingual psychiatric phenomena, neuropsychiatric syndromes, and cultural constructs linked to ${MERAK_SOURCES.length} academic sources.`,
+          'website',
+          'Curiosity Archive'
+        );
+      }
+      return finalize(
+        `The Curiosity Archive · Page ${parsed.page} of ${MERAK_ARCHIVE_TOTAL_PAGES} | TRPsikiyatri`,
+        `Page ${parsed.page} of ${MERAK_ARCHIVE_TOTAL_PAGES} in the alphabetical Curiosity Lab archive (12 concepts per page), linking source-backed mental phenomena.`,
+        'website',
+        `Page ${parsed.page}`
+      );
+    }
+    if (parsed?.kind === 'concept') {
+      const entry = parsed.entry;
+      const cat = MERAK_CATEGORIES_MAP[entry.categoryId];
+      const citations = getMerakSourcesForEntry(entry).map((s) => s.title);
+      return finalize(
+        `${entry.name.en} (${entry.clinicalStatus.en}) — Curiosity Lab | TRPsikiyatri`,
+        `${cat ? `${cat.en} · ` : ''}${entry.clinicalStatus.en} (#${entry.indexNumber}): ${entry.definition.en}`,
+        'article',
+        entry.name.en,
+        [
+          {
+            '@type': 'DefinedTerm',
+            name: entry.name.en,
+            alternateName: entry.name.tr,
+            description: entry.definition.en,
+            inDefinedTermSet: `${PRODUCTION_DOMAIN}/en/curiosity/archive`
+          }
+        ],
+        undefined,
+        citations
+      );
+    }
+    return finalize(
+      'The Curiosity Lab — Psychiatry & Mind Phenomena Discovery | TRPsikiyatri',
+      `Midnight Psychology discovery workspace featuring ${MERAK_ENTRIES.length} source-linked psychopathology phenomena and neuropsychiatric constructs awaiting physician review. ${MERAK_EDITORIAL_NOTE.en}`,
+      'website',
+      'The Curiosity Lab'
     );
   }
 

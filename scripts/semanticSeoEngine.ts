@@ -52,6 +52,13 @@ import {
   SEXUAL_HEALTH_TEXTBOOKS,
   SEXUAL_HEALTH_GUIDELINES
 } from '../src/data/sexualHealthData';
+import {
+  MERAK_ARCHIVE_TOTAL_PAGES,
+  MERAK_CATEGORIES_MAP,
+  MERAK_ENTRIES,
+  MERAK_SOURCES,
+  getMerakArchiveTargetId
+} from '../src/data/merakData';
 
 import {
   ENGLISH_EXPERIMENTAL_META,
@@ -187,7 +194,8 @@ export interface ClientSearchIndexRecord {
     | 'lab_atlas'
     | 'medpsych_nexus'
     | 'prescribing_assistant'
-    | 'evidence_hub';
+    | 'evidence_hub'
+    | 'merak';
   section?: string;
   targetId?: string;
   queryTab?: string;
@@ -3912,6 +3920,194 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       approved: isReviewed,
       reviewStatus: topic.publicationGate.clinicalReviewStatus,
       terms: buildCompactTerms([topic.titleEn, ...topic.keywordsEn, topic.shortSummaryEn, topic.titleTr])
+    });
+  }
+
+  // Merak — The Curiosity Lab (Discovery, Archive Pagination & 100 Concepts — strictly pending_physician_review)
+  entityKeywords.push(
+    buildRecord(
+      {
+        id: 'hub-merak-tr',
+        category: 'PSYCHIATRY_AZ',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/merak`,
+        primaryKeyword: 'merak psikiyatri fenomenoloji kavram keşif alanı',
+        secondaryKeywords: ['psikiyatri fenomenolojisi', 'nadir psikiyatrik sendromlar', 'bilişsel anomaliler', 'merak laboratuvarı'],
+        relatedEntities: ['belirtiler', 'psikodinamik']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-merak-en',
+        category: 'PSYCHIATRY_AZ',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/curiosity`,
+        primaryKeyword: 'the curiosity lab psychiatric phenomenology discovery',
+        secondaryKeywords: ['psychiatric phenomenology', 'rare neuropsychiatric syndromes', 'cognitive anomalies', 'curiosity lab'],
+        relatedEntities: ['symptoms', 'psychodynamic']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-merak-archive-tr',
+        category: 'PSYCHIATRY_AZ',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/merak/arsiv`,
+        primaryKeyword: 'merak kavram arşivi alfabetik dizin 100 kavram',
+        secondaryKeywords: ['merak arşivi', 'alfabetik psikiyatri kavramları', 'fenomenoloji dizini'],
+        relatedEntities: ['merak']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-merak-archive-en',
+        category: 'PSYCHIATRY_AZ',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/curiosity/archive`,
+        primaryKeyword: 'curiosity lab concept archive alphabetical index 100 concepts',
+        secondaryKeywords: ['curiosity archive', 'alphabetical psychiatric phenomena', 'phenomenology index'],
+        relatedEntities: ['curiosity']
+      },
+      stats
+    )
+  );
+
+  for (let p = 2; p <= MERAK_ARCHIVE_TOTAL_PAGES; p++) {
+    const trTarget = `arsiv/sayfa/${p}`;
+    const enTarget = getMerakArchiveTargetId(p);
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `merak-archive-page-tr-${p}`,
+          category: 'PSYCHIATRY_AZ',
+          language: 'tr',
+          audience: 'both',
+          searchIntent: 'general_informational',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/merak/${trTarget}`,
+          primaryKeyword: `merak kavram arşivi sayfa ${p}`,
+          secondaryKeywords: ['merak arşivi', `sayfa ${p}`],
+          relatedEntities: ['merak-arsiv']
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `merak-archive-page-en-${p}`,
+          category: 'PSYCHIATRY_AZ',
+          language: 'en',
+          audience: 'both',
+          searchIntent: 'general_informational',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/curiosity/${enTarget}`,
+          primaryKeyword: `curiosity lab concept archive page ${p}`,
+          secondaryKeywords: ['curiosity archive', `page ${p}`],
+          relatedEntities: ['curiosity-archive']
+        },
+        stats
+      )
+    );
+  }
+
+  searchIndexTr.push({
+    id: 'hub-merak',
+    cat: 'concepts',
+    catLabel: 'Merak Arşivi',
+    title: `Merak · Psikoloji & Bilim Merakı (${MERAK_ENTRIES.length} Kavram)`,
+    sub: `Nadir psikiyatrik sendromlar, fenomenoloji, bilişsel anomaliler ve ${MERAK_SOURCES.length} akademik kaynak.`,
+    portal: 'merak',
+    approved: false,
+    reviewStatus: 'pending_physician_review',
+    terms: buildCompactTerms(['merak', 'kavram kesfi', 'arsiv', 'fenomenoloji', 'nadir sendromlar', 'noropsikiyatri'])
+  });
+  searchIndexEn.push({
+    id: 'hub-merak',
+    cat: 'concepts',
+    catLabel: 'Curiosity Lab',
+    title: `The Curiosity Lab (${MERAK_ENTRIES.length} Concepts)`,
+    sub: `Rare psychiatric syndromes, phenomenology, cognitive anomalies, and ${MERAK_SOURCES.length} sources.`,
+    portal: 'merak',
+    approved: false,
+    reviewStatus: 'pending_physician_review',
+    terms: buildCompactTerms(['curiosity lab', 'merak', 'archive', 'phenomenology', 'rare syndromes', 'neuropsychiatry'])
+  });
+
+  for (const entry of MERAK_ENTRIES) {
+    const cat = MERAK_CATEGORIES_MAP[entry.categoryId];
+    const isReviewed = entry.clinicalReviewStatus === 'physician_reviewed';
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `merak-tr-${entry.id}`,
+          category: 'PSYCHIATRY_AZ',
+          language: 'tr',
+          audience: 'both',
+          searchIntent: 'general_informational',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/merak/${entry.slugTr}`,
+          primaryKeyword: `${entry.name.tr} fenomenoloji ve merak arşivi`,
+          secondaryKeywords: [entry.name.tr, entry.clinicalStatus.tr, cat?.tr || 'Merak'],
+          synonyms: [entry.name.en],
+          relatedEntities: [entry.categoryId]
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `merak-en-${entry.id}`,
+          category: 'PSYCHIATRY_AZ',
+          language: 'en',
+          audience: 'both',
+          searchIntent: 'general_informational',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/curiosity/${entry.slugEn}`,
+          primaryKeyword: `${entry.name.en} phenomenology curiosity archive`,
+          secondaryKeywords: [entry.name.en, entry.clinicalStatus.en, cat?.en || 'Curiosity Lab'],
+          synonyms: [entry.name.tr],
+          relatedEntities: [entry.categoryId]
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `merak-${entry.id}`,
+      cat: 'concepts',
+      catLabel: 'Merak Arşivi',
+      title: entry.name.tr,
+      sub: entry.definition.tr.slice(0, 95),
+      portal: 'merak',
+      targetId: entry.slugTr,
+      approved: isReviewed,
+      reviewStatus: entry.clinicalReviewStatus,
+      terms: buildCompactTerms([entry.name.tr, entry.name.en, entry.clinicalStatus.tr, cat?.tr || '', entry.slugTr])
+    });
+    searchIndexEn.push({
+      id: `merak-${entry.id}`,
+      cat: 'concepts',
+      catLabel: 'Curiosity Lab',
+      title: entry.name.en,
+      sub: entry.definition.en.slice(0, 95),
+      portal: 'merak',
+      targetId: entry.slugEn,
+      approved: isReviewed,
+      reviewStatus: entry.clinicalReviewStatus,
+      terms: buildCompactTerms([entry.name.en, entry.name.tr, entry.clinicalStatus.en, cat?.en || '', entry.slugEn])
     });
   }
 

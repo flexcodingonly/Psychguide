@@ -49,6 +49,17 @@ import {
   SEXUAL_HEALTH_TOPICS
 } from '../src/data/sexualHealthData';
 import {
+  MERAK_ARCHIVE_PAGE_SIZE,
+  MERAK_ARCHIVE_TOTAL_PAGES,
+  MERAK_CATEGORIES_MAP,
+  MERAK_EDITORIAL_NOTE,
+  MERAK_ENTRIES,
+  MERAK_SOURCES,
+  filterMerakArchiveEntries,
+  getMerakArchiveTargetId,
+  getMerakSourcesForEntry
+} from '../src/data/merakData';
+import {
   ENGLISH_EXPERIMENTAL_META,
   ENGLISH_DISORDER_GUIDES,
   ENGLISH_DISORDER_NAMES,
@@ -3048,6 +3059,221 @@ for (const topic of MEDPSYCH_META_ITEMS) {
           ? [{ label: 'MedPsych Nexus', href: '/en/clinical/systemic-medicine' }, ...connLinks]
           : [{ label: 'MedPsych Nexus', href: '/klinik/sistemik-tip' }, ...connLinks]
       ),
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+// Merak — The Curiosity Lab (Discovery, Crawlable Paginated Archive & 100 Concepts)
+for (const lang of ['tr', 'en'] as const) {
+  const discoveryState: RouteState = { portal: 'merak', lang };
+  const discoveryPath = getRoutePath(discoveryState.portal, discoveryState.section, discoveryState.targetId, lang);
+  if (!indexableRoutesByPath[discoveryPath]) {
+    const discoverySeo = getSeoMetadataForRoute(discoveryState);
+    const spotlightLinks: PrerenderLink[] = MERAK_ENTRIES.slice(0, 6).map((c) => ({
+      label: c.name[lang],
+      href: getRoutePath('merak', undefined, lang === 'en' ? c.slugEn : c.slugTr, lang)
+    }));
+    const discoveryEntry: SerializedSeoRoute = {
+      path: discoveryPath,
+      lang,
+      cluster: 'curiosity_merak_pending',
+      audience: 'both',
+      intent: 'general_informational',
+      title: discoverySeo.title,
+      description: discoverySeo.description,
+      canonicalUrl: discoverySeo.canonicalUrl,
+      ogType: discoverySeo.ogType,
+      ogLocale: discoverySeo.ogLocale,
+      noIndex: false,
+      priority: '0.72',
+      changefreq: 'monthly',
+      alternateUrls: discoverySeo.alternateUrls,
+      h1: lang === 'en' ? 'Merak · The Curiosity Lab' : 'Merak · Psikoloji ve Bilim Merakı',
+      lead:
+        lang === 'en'
+          ? `Curated bilingual discovery hub of ${MERAK_ENTRIES.length} rare psychiatric phenomena, cognitive anomalies, and neuropsychiatric constructs linked to ${MERAK_SOURCES.length} academic sources.`
+          : `${MERAK_ENTRIES.length} nadir psikiyatrik fenomen, bilişsel anomali ve nöropsikiyatrik kavramı ${MERAK_SOURCES.length} akademik kaynakla sunan keşif alanı.`,
+      bullets:
+        lang === 'en'
+          ? ['100 curated concepts across 10 domains', '62 mapped academic sources', 'Alphabetical bilingual archive (12 per page)']
+          : ['10 alanda 100 kavram', '62 eşleştirilmiş akademik kaynak', 'Sayfa başına 12 kavramlı alfabetik arşiv'],
+      editorialNote: MERAK_EDITORIAL_NOTE[lang],
+      relatedLinks: dedupeLinks([
+        {
+          label: lang === 'en' ? 'Open Full Archive (100 Concepts)' : 'Tam Arşivi Aç (100 Kavram)',
+          href: getRoutePath('merak', undefined, 'archive', lang)
+        },
+        ...spotlightLinks
+      ]),
+      breadcrumbs: discoverySeo.breadcrumbs || [],
+      dateModified: discoverySeo.dateModified,
+      jsonLd: discoverySeo.jsonLd
+    };
+    indexableRoutesByPath[discoveryPath] = discoveryEntry;
+    if (lang === 'tr') trIndexableList.push(discoveryEntry);
+    else enIndexableList.push(discoveryEntry);
+  }
+
+  const sortedEntries = filterMerakArchiveEntries({ lang });
+  for (let page = 1; page <= MERAK_ARCHIVE_TOTAL_PAGES; page++) {
+    const archiveTarget = getMerakArchiveTargetId(page);
+    const archiveState: RouteState = { portal: 'merak', targetId: archiveTarget, lang };
+    const archivePath = getRoutePath(archiveState.portal, archiveState.section, archiveState.targetId, lang);
+    if (indexableRoutesByPath[archivePath]) continue;
+    const archiveSeo = getSeoMetadataForRoute(archiveState);
+    const startIdx = (page - 1) * MERAK_ARCHIVE_PAGE_SIZE;
+    const pageEntries = sortedEntries.slice(startIdx, startIdx + MERAK_ARCHIVE_PAGE_SIZE);
+    const pageConceptLinks: PrerenderLink[] = pageEntries.map((c) => ({
+      label: `${c.name[lang]} (${c.clinicalStatus[lang]})`,
+      href: getRoutePath('merak', undefined, lang === 'en' ? c.slugEn : c.slugTr, lang)
+    }));
+    const paginationLinks: PrerenderLink[] = [
+      {
+        label: lang === 'en' ? 'Return to Curiosity Discovery' : 'Merak Keşif Alanına Dön',
+        href: getRoutePath('merak', undefined, undefined, lang)
+      }
+    ];
+    if (page > 1) {
+      paginationLinks.push({
+        label: lang === 'en' ? `Previous Archive Page (${page - 1})` : `Önceki Arşiv Sayfası (${page - 1})`,
+        href: getRoutePath('merak', undefined, getMerakArchiveTargetId(page - 1), lang)
+      });
+    }
+    if (page < MERAK_ARCHIVE_TOTAL_PAGES) {
+      paginationLinks.push({
+        label: lang === 'en' ? `Next Archive Page (${page + 1})` : `Sonraki Arşiv Sayfası (${page + 1})`,
+        href: getRoutePath('merak', undefined, getMerakArchiveTargetId(page + 1), lang)
+      });
+    }
+    const archiveEntry: SerializedSeoRoute = {
+      path: archivePath,
+      lang,
+      cluster: 'curiosity_merak_pending',
+      audience: 'both',
+      intent: 'general_informational',
+      title: archiveSeo.title,
+      description: archiveSeo.description,
+      canonicalUrl: archiveSeo.canonicalUrl,
+      ogType: archiveSeo.ogType,
+      ogLocale: archiveSeo.ogLocale,
+      noIndex: false,
+      priority: page === 1 ? '0.70' : '0.62',
+      changefreq: 'monthly',
+      alternateUrls: archiveSeo.alternateUrls,
+      h1:
+        lang === 'en'
+          ? `Curiosity Lab Archive — Page ${page} of ${MERAK_ARCHIVE_TOTAL_PAGES}`
+          : `Merak Kavram Arşivi — Sayfa ${page} / ${MERAK_ARCHIVE_TOTAL_PAGES}`,
+      lead:
+        lang === 'en'
+          ? `Showing concepts ${startIdx + 1}–${startIdx + pageEntries.length} of ${sortedEntries.length} in alphabetical bilingual order.`
+          : `Alfabetik dizinde ${sortedEntries.length} kavramdan ${startIdx + 1}–${startIdx + pageEntries.length} arası gösteriliyor.`,
+      bullets: pageEntries.map((c) => `${c.name[lang]} — ${c.clinicalStatus[lang]}`),
+      editorialNote: MERAK_EDITORIAL_NOTE[lang],
+      sections: [
+        {
+          heading: lang === 'en' ? `Concepts on Page ${page}` : `Sayfa ${page} Kavramları`,
+          definitionList: pageEntries.map((c) => ({
+            term: `${c.name[lang]} (${c.clinicalStatus[lang]})`,
+            description: c.definition[lang]
+          }))
+        }
+      ],
+      relatedLinks: dedupeLinks([...pageConceptLinks, ...paginationLinks]),
+      breadcrumbs: archiveSeo.breadcrumbs || [],
+      dateModified: archiveSeo.dateModified,
+      jsonLd: archiveSeo.jsonLd
+    };
+    indexableRoutesByPath[archivePath] = archiveEntry;
+    if (lang === 'tr') trIndexableList.push(archiveEntry);
+    else enIndexableList.push(archiveEntry);
+  }
+}
+
+for (let i = 0; i < MERAK_ENTRIES.length; i++) {
+  const concept = MERAK_ENTRIES[i];
+  const prevConcept = MERAK_ENTRIES[(i - 1 + MERAK_ENTRIES.length) % MERAK_ENTRIES.length];
+  const nextConcept = MERAK_ENTRIES[(i + 1) % MERAK_ENTRIES.length];
+  const cat = MERAK_CATEGORIES_MAP[concept.categoryId];
+  const sources = getMerakSourcesForEntry(concept);
+
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? concept.slugEn : concept.slugTr;
+    const state: RouteState = { portal: 'merak', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const prevSlug = lang === 'en' ? prevConcept.slugEn : prevConcept.slugTr;
+    const nextSlug = lang === 'en' ? nextConcept.slugEn : nextConcept.slugTr;
+
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'curiosity_merak_pending',
+      audience: 'both',
+      intent: 'general_informational',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.66',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: concept.name[lang],
+      lead: concept.definition[lang],
+      bullets: [
+        cat ? cat[lang] : 'Merak',
+        concept.clinicalStatus[lang],
+        `${concept.name.tr} / ${concept.name.en}`
+      ],
+      editorialNote: MERAK_EDITORIAL_NOTE[lang],
+      sections: [
+        {
+          heading: lang === 'en' ? 'Concept Overview & Phenomenological Classification' : 'Kavram Özeti ve Fenomenolojik Sınıflandırma',
+          definitionList: [
+            { term: lang === 'en' ? 'Domain' : 'Alan', description: cat ? cat[lang] : 'Merak' },
+            { term: lang === 'en' ? 'Clinical Status' : 'Klinik Durum', description: concept.clinicalStatus[lang] },
+            {
+              term: lang === 'en' ? 'Bilingual Counterpart' : 'İki Dilli Karşılık',
+              description: lang === 'en' ? concept.name.tr : concept.name.en
+            },
+            {
+              term: lang === 'en' ? 'Review Status' : 'İnceleme Durumu',
+              description:
+                lang === 'en'
+                  ? 'Pending physician review (bibliographic records linked, not auto-approved)'
+                  : 'Hekim incelemesi bekliyor (bibliyografik kayıtlar bağlıdır, otomatik onaylı değildir)'
+            }
+          ]
+        }
+      ],
+      citations: sources.map((s) => `${s.title} (${s.url})`),
+      relatedLinks: dedupeLinks([
+        {
+          label: lang === 'en' ? 'Curiosity Lab Discovery' : 'Merak Keşif Alanı',
+          href: getRoutePath('merak', undefined, undefined, lang)
+        },
+        {
+          label: lang === 'en' ? 'Curiosity Lab Archive' : 'Merak Kavram Arşivi',
+          href: getRoutePath('merak', undefined, 'archive', lang)
+        },
+        {
+          label: prevConcept.name[lang],
+          href: getRoutePath('merak', undefined, prevSlug, lang)
+        },
+        {
+          label: nextConcept.name[lang],
+          href: getRoutePath('merak', undefined, nextSlug, lang)
+        }
+      ]),
       breadcrumbs: seo.breadcrumbs || [],
       dateModified: seo.dateModified,
       jsonLd: seo.jsonLd

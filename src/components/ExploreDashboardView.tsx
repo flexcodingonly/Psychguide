@@ -44,6 +44,7 @@ import {
 } from '../data/clinicalTablesData';
 import { EN_EXP_BY_KEY } from '../i18n/enContentMap';
 import { SEXUAL_HEALTH_MODULES, SEXUAL_HEALTH_TOPICS } from '../data/sexualHealthData';
+import { MERAK_ENTRIES, MERAK_SOURCES } from '../data/merakData';
 
 interface ExploreDashboardViewProps {
   onNavigatePortal: (
@@ -179,7 +180,9 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
       bzdCount: BENZODIAZEPINE_DATA.length,
       labs: labCount,
       sexualHealthModules: SEXUAL_HEALTH_MODULES.length,
-      sexualHealthTopics: SEXUAL_HEALTH_TOPICS.length
+      sexualHealthTopics: SEXUAL_HEALTH_TOPICS.length,
+      merakEntries: MERAK_ENTRIES.length,
+      merakSources: MERAK_SOURCES.length
     };
   }, []);
 
@@ -518,6 +521,23 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         icon: <Boxes className="w-4 h-4 text-[#AABDD1]" />,
         variant: 'lab',
         onActivate: () => onNavigatePortal('experimental')
+      },
+      {
+        id: 'merak-lab',
+        colSpan: 'md:col-span-6 lg:col-span-12',
+        kicker: isEn ? 'MIDNIGHT PSYCHOLOGY · CURIOSITY ARCHIVE' : 'GECE PSİKOLOJİSİ · MERAK ARŞİVİ',
+        title: isEn ? 'Merak · The Curiosity Lab' : 'Merak · Kavram Keşfi',
+        description: isEn
+          ? 'Curated phenomenology, rare psychiatric syndromes, cognitive anomalies, and historical neuroscience concepts with alphabetical archive.'
+          : 'Nadir psikiyatrik sendromlar, fenomenoloji, bilişsel anomaliler ve tarihsel sinirbilim kavramlarını alfabetik arşivle keşfedin.',
+        metric: isEn
+          ? `${counts.merakEntries} concepts · ${counts.merakSources} sources`
+          : `${counts.merakEntries} kavram · ${counts.merakSources} kaynak`,
+        subMetric: isEn ? 'Discovery & Archive' : 'Keşif & Arşiv',
+        href: getRoutePath('merak', undefined, undefined, lang),
+        icon: <Sparkles className="w-4 h-4 text-[#D4AF63]" />,
+        variant: 'plum',
+        onActivate: () => onNavigatePortal('merak')
       }
     ];
   }, [counts, isEn, lang, onNavigatePortal, onOpenClinicalTool]);

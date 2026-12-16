@@ -1,6 +1,6 @@
 # TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing approved indexable routes (1067 Turkish + 1067 English = 2134 total) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here.
+> Directory Scope: This file is an expanded bilingual route directory listing approved indexable routes (1177 Turkish + 1177 English = 2354 total) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here.
 
 # TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
@@ -12,7 +12,7 @@
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 2134 approved indexable routes (1067 TR + 1067 EN)
+- Languages: Turkish (default: /) and English (/en) across 2354 approved indexable routes (1177 TR + 1177 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -94,7 +94,7 @@
 
 ---
 
-## Expanded Directory by Content Cluster (2134 Approved Indexable Routes)
+## Expanded Directory by Content Cluster (2354 Approved Indexable Routes)
 
 ### Patient & Family Condition Guides — Turkish (30)
 - [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://trpsikiyatri.com/bireysel/hastalik/depresyon)

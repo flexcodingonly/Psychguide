@@ -77,6 +77,19 @@ export function buildStaticRoutePath(
     const base = isEn ? '/en/clinical/systemic-medicine' : '/klinik/sistemik-tip';
     return targetId ? `${base}/${encodeURIComponent(targetId)}` : base;
   }
+  if (portal === 'merak') {
+    const base = isEn ? '/en/curiosity' : '/merak';
+    if (!targetId) return base;
+    const clean = targetId.trim().replace(/^\/+|\/+$/g, '');
+    if (clean === 'archive' || clean === 'arsiv' || clean === 'archive/page/1' || clean === 'arsiv/sayfa/1') {
+      return isEn ? `${base}/archive` : `${base}/arsiv`;
+    }
+    const pageMatch = clean.match(/^(?:archive|arsiv)\/(?:page|sayfa)\/(\d+)$/i);
+    if (pageMatch) {
+      return isEn ? `${base}/archive/page/${pageMatch[1]}` : `${base}/arsiv/sayfa/${pageMatch[1]}`;
+    }
+    return `${base}/${encodeURIComponent(clean)}`;
+  }
 
   if (portal === 'sexual_health') {
     const base = isEn ? '/en/sexuality-and-psychology' : '/cinsellik-ve-psikoloji';

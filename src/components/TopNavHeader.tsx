@@ -114,6 +114,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <Heart className="w-4 h-4 text-[#1B2A41]" />
         },
         {
+          label: 'Merak · The Curiosity Lab',
+          desc: '100 rare clinical, neuropsychiatric & phenomenological concepts',
+          portal: 'merak' as UserPortalMode,
+          icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           label: 'Crisis Helplines (988 / 112)',
           desc: '24/7 emergency mental health support and urgent intervention paths',
           targetId: 'emergency',
@@ -157,6 +163,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           desc: 'Savunma mekanizmaları, aktarım ve günlük yaşamda psikanaliz',
           portal: 'psychodynamic' as UserPortalMode,
           icon: <Heart className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          label: 'Merak · Kavram Keşfi',
+          desc: '100 nadir klinik, nöropsikiyatrik ve fenomenolojik kavram',
+          portal: 'merak' as UserPortalMode,
+          icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           label: 'Acil Destek Hatları (112)',
@@ -336,7 +348,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         }
       ];
 
-  const isPatientActive = userMode === 'patient' || userMode === 'psychodynamic';
+  const isPatientActive = userMode === 'patient' || userMode === 'psychodynamic' || userMode === 'merak';
   const isClinicalActive =
     (userMode === 'professional' && activeSection !== 'references') ||
     userMode === 'prescribing_assistant';
@@ -545,8 +557,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                       type="button"
                       onClick={() => {
                         setOpenDropdown(null);
-                        if (item.portal === 'psychodynamic') {
-                          onNavigatePortal('psychodynamic');
+                        if (item.portal) {
+                          onNavigatePortal(item.portal);
                         } else {
                           onNavigatePortal('patient', undefined, item.targetId);
                         }
@@ -1112,8 +1124,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                   type="button"
                   onClick={() => {
                     setIsMobileMenuOpen(false);
-                    if (item.portal === 'psychodynamic') {
-                      onNavigatePortal('psychodynamic');
+                    if (item.portal) {
+                      onNavigatePortal(item.portal);
                     } else {
                       onNavigatePortal('patient', undefined, item.targetId);
                     }

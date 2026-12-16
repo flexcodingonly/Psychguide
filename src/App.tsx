@@ -78,6 +78,9 @@ const LabAtlasView = React.lazy(() =>
 const MedPsychNexusView = React.lazy(() =>
   import('./components/MedPsychNexusView').then((m) => ({ default: m.MedPsychNexusView }))
 );
+const MerakPortalView = React.lazy(() =>
+  import('./components/MerakPortalView').then((m) => ({ default: m.MerakPortalView }))
+);
 import type { EvidenceHubModuleId } from './components/EvidenceHubView';
 import type { PrescribingOrganTab, SafetyFilterId } from './data/prescribingEvidenceAdapter';
 import {
@@ -186,6 +189,9 @@ export default function App() {
   const [medPsychTargetSlug, setMedPsychTargetSlug] = useState<string | undefined>(() =>
     initialRoute?.portal === 'medpsych_nexus' ? initialRoute.targetId : undefined
   );
+  const [merakTarget, setMerakTarget] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'merak' ? initialRoute.targetId : undefined
+  );
 
   const [initialEvidenceQuery] = useState(() => {
     if (initialRoute?.portal === 'evidence_hub' && typeof window !== 'undefined') {
@@ -280,6 +286,8 @@ export default function App() {
         setLabAtlasTargetSlug(currentRoute.targetId);
       } else if (currentRoute.portal === 'medpsych_nexus') {
         setMedPsychTargetSlug(currentRoute.targetId);
+      } else if (currentRoute.portal === 'merak') {
+        setMerakTarget(currentRoute.targetId);
       } else if (currentRoute.portal === 'professional') {
         setActiveSection(currentRoute.section);
         if (currentRoute.section === 'disorders') setSelectedDisorderId(currentRoute.targetId);
@@ -321,6 +329,7 @@ export default function App() {
         setMedCalcTargetSlug(route.portal === 'medcalc_hub' ? route.targetId : undefined);
         setLabAtlasTargetSlug(route.portal === 'lab_atlas' ? route.targetId : undefined);
         setMedPsychTargetSlug(route.portal === 'medpsych_nexus' ? route.targetId : undefined);
+        setMerakTarget(route.portal === 'merak' ? route.targetId : undefined);
         if (route.portal === 'evidence_hub') {
           const eq =
             typeof window !== 'undefined'
@@ -378,6 +387,9 @@ export default function App() {
         setExperimentalTarget(undefined);
         setResearchTargetId(undefined);
         setMedCalcTargetSlug(undefined);
+        setLabAtlasTargetSlug(undefined);
+        setMedPsychTargetSlug(undefined);
+        setMerakTarget(undefined);
         setEvidenceHubModule(undefined);
         setEvidenceHubTargetId(undefined);
         setEvidenceQueryActive(false);
@@ -491,6 +503,9 @@ export default function App() {
     }
     if (portal === 'medpsych_nexus') {
       setMedPsychTargetSlug(targetId);
+    }
+    if (portal === 'merak') {
+      setMerakTarget(targetId);
     }
     if (portal === 'prescribing_assistant') {
       if (targetId) {
@@ -703,6 +718,21 @@ export default function App() {
         portal: 'medpsych_nexus',
         targetId: medPsychTargetSlug
       });
+    } else if (userMode === 'merak') {
+      const routeState: RouteState = { portal: 'merak', targetId: merakTarget, lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: merakTarget ? `merak-${merakTarget}` : 'merak-portal',
+        title: lang === 'en' ? 'Merak · The Curiosity Lab' : 'Merak · Bilim & Psikoloji Merakı',
+        subtitle:
+          lang === 'en'
+            ? '100 Psychiatric Concepts & 62 Sources'
+            : '100 Psikiyatrik Kavram ve 62 Kaynak',
+        category: 'portal',
+        portal: 'merak',
+        targetId: merakTarget
+      });
     } else if (userMode === 'experimental') {
       const routeState: RouteState = { portal: 'experimental', targetId: experimentalTarget, lang };
       updateRouteUrl(routeState, useReplace);
@@ -857,6 +887,9 @@ export default function App() {
     experimentalTarget,
     researchTargetId,
     medCalcTargetSlug,
+    labAtlasTargetSlug,
+    medPsychTargetSlug,
+    merakTarget,
     evidenceHubModule,
     evidenceHubTargetId,
     evidenceQueryActive,
@@ -1216,6 +1249,38 @@ export default function App() {
                         onNavigatePortal={handleNavigatePortal}
                         onOpenClinicalTool={handleOpenClinicalTool}
                         onOpenPrescribingMedication={handleOpenPrescribingAssistant}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
+              )}
+
+              {userMode === 'merak' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                  <ErrorBoundary
+                    resetKey={`merak-${lang}-${merakTarget || ''}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-[#120B18] border border-[#3B264D] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#D4AF63]">
+                            TRPSYCH LABS · MERAK
+                          </div>
+                          <p className="text-sm font-medium text-[#F6F1EB]">
+                            {lang === 'en'
+                              ? 'Loading Curiosity Lab...'
+                              : 'Merak yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <MerakPortalView
+                        initialTarget={merakTarget}
+                        onSyncTarget={(target) => setMerakTarget(target)}
+                        onNavigatePortal={handleNavigatePortal}
                       />
                     </Suspense>
                   </ErrorBoundary>
@@ -1690,6 +1755,19 @@ export default function App() {
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
                       Experimental Lab
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('merak', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('merak');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {lang === 'en' ? 'Merak · The Curiosity Lab' : 'Merak · Kavram Keşfi'}
                     </a>
                   </li>
                 </ul>

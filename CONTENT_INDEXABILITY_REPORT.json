@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:21:57.947Z",
+  "generatedAt": "2026-12-16T11:49:50.532Z",
   "primaryCanonicalDomain": "https://trpsikiyatri.com",
   "secondaryActiveDomain": "https://psikiyatri.io",
   "indexabilityBoundary": {
@@ -21,12 +21,12 @@
     "reportedContentGaps": 305
   },
   "afterCounts": {
-    "sitemapUrlsTotal": 2134,
-    "indexableTrUrls": 1067,
-    "indexableEnUrls": 1067,
+    "sitemapUrlsTotal": 2354,
+    "indexableTrUrls": 1177,
+    "indexableEnUrls": 1177,
     "noIndexStandaloneRoutesTotal": 0,
-    "totalPrerenderedStaticPages": 2134,
-    "uniqueMappedQueries": 38687,
+    "totalPrerenderedStaticPages": 2354,
+    "uniqueMappedQueries": 39265,
     "disorders": 120,
     "medications": 159,
     "azCanonicalStandaloneIndexable": 176,
@@ -46,7 +46,7 @@
   },
   "keywordAuditSummary": {
     "counts": {
-      "published_indexable": 2104,
+      "published_indexable": 2324,
       "shared_canonical": 924,
       "internal_search_alias": 80,
       "unreviewed_draft_noindex": 0,

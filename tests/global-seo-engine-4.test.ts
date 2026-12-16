@@ -33,7 +33,7 @@ test('SEO Engine 4.0 integrates MedCalc, LabAtlas, MedPsych, Prescribing Assista
   assert.deepEqual(registryPayload.cannibalizationAudit.invalidClusterPaths, []);
   assert.deepEqual(registryPayload.cannibalizationAudit.invalidConversationalPaths, []);
   assert.ok(summary.distinctSearchIntents > 1000);
-  assert.equal(summary.editorialPendingReviewCount, 113);
+  assert.equal(summary.editorialPendingReviewCount, 214);
 
   const expansionEntityIds = new Set(registryPayload.entityKeywords.map(e => e.id));
   assert.ok(expansionEntityIds.has('medcalc-tr-ckd-epi-2021'));
@@ -44,14 +44,24 @@ test('SEO Engine 4.0 integrates MedCalc, LabAtlas, MedPsych, Prescribing Assista
   assert.ok(expansionEntityIds.has('medpsych-en-hypothyroidism'));
   assert.ok(expansionEntityIds.has('hub-prescribing-assistant-tr'));
   assert.ok(expansionEntityIds.has('hub-evidence-hub-en'));
+  assert.ok(expansionEntityIds.has('hub-merak-tr'));
+  assert.ok(expansionEntityIds.has('hub-merak-archive-en'));
 
-  // All 110 expansion search items exist in both languages and stay honestly flagged as pending_physician_review
+  // All 110 expansion search items + 100 Merak concepts exist in both languages and stay honestly flagged as pending_physician_review
   for (const idxList of [searchIndexTr, searchIndexEn]) {
     const expItems = idxList.filter(
       e => e.id.startsWith('medcalc-') || e.id.startsWith('labatlas-') || e.id.startsWith('medpsych-')
     );
     assert.equal(expItems.length, 110);
     for (const item of expItems) {
+      assert.equal(item.approved, false);
+      assert.equal(item.reviewStatus, 'pending_physician_review');
+      assert.equal(isApprovedSearchIndexEntry(item as SearchIndexRecord), false);
+    }
+
+    const merakItems = idxList.filter(e => e.id.startsWith('merak-') && !e.id.startsWith('merak-archive'));
+    assert.equal(merakItems.length, 100);
+    for (const item of merakItems) {
       assert.equal(item.approved, false);
       assert.equal(item.reviewStatus, 'pending_physician_review');
       assert.equal(isApprovedSearchIndexEntry(item as SearchIndexRecord), false);

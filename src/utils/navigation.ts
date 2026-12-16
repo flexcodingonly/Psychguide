@@ -80,7 +80,9 @@ const LEGACY_HASH_ROUTE_PREFIXES = [
   'kanit-merkezi',
   'evidence-hub',
   'receteleme-asistani',
-  'prescribing-assistant'
+  'prescribing-assistant',
+  'merak',
+  'curiosity'
 ];
 
 export function isLegacyHashRoute(hash: string): boolean {
