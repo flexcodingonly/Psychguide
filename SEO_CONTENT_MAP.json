@@ -373,7 +373,7 @@
       "alternateTr": "https://trpsikiyatri.com/",
       "alternateEn": "https://trpsikiyatri.com/en",
       "priority": "1.0",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 28
     },
     {
       "path": "/kesfet",
@@ -451,7 +451,7 @@
       "alternateTr": "https://trpsikiyatri.com/kaynaklar",
       "alternateEn": "https://trpsikiyatri.com/en/resources",
       "priority": "0.85",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 5
     },
     {
       "path": "/cocuk-ergen-psikiyatrisi",
@@ -490,7 +490,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychosexual-foundations",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 9
     },
     {
       "path": "/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
@@ -503,7 +503,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sexual-dysfunctions",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 13
     },
     {
       "path": "/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
@@ -516,7 +516,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 8
     },
     {
       "path": "/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
@@ -529,7 +529,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 10
     },
     {
       "path": "/cinsellik-ve-psikoloji/modul/cinsel-terapi",
@@ -542,7 +542,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sex-therapy",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 9
     },
     {
       "path": "/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik",
@@ -568,7 +568,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/special-clinical-topics",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 10
     },
     {
       "path": "/cinsellik-ve-psikoloji/modul/klinik-degerlendirme",
@@ -646,7 +646,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel",
       "alternateEn": "https://trpsikiyatri.com/en/everyone",
       "priority": "0.95",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 12
     },
     {
       "path": "/bireysel/hastaliklar",
@@ -659,7 +659,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastaliklar",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/conditions",
       "priority": "0.9",
-      "relatedLinksCount": 8
+      "relatedLinksCount": 32
     },
     {
       "path": "/bireysel/belirtiler",
@@ -672,7 +672,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms",
       "priority": "0.95",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 460
     },
     {
       "path": "/bireysel/terapiler",
@@ -698,7 +698,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/ilaclar-sss",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/medications-faq",
       "priority": "0.85",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/bireysel/yaklasimlar-ve-bilgiler",
@@ -711,7 +711,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/yaklasimlar-ve-bilgiler",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/facts-myths",
       "priority": "0.8",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/bireysel/acil-durumlar",
@@ -737,7 +737,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik",
       "alternateEn": "https://trpsikiyatri.com/en/clinical",
       "priority": "0.95",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 16
     },
     {
       "path": "/klinik/tablolar",
@@ -776,7 +776,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales",
       "priority": "0.9",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 41
     },
     {
       "path": "/klinik/tanilar",
@@ -789,7 +789,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders",
       "priority": "0.95",
-      "relatedLinksCount": 8
+      "relatedLinksCount": 120
     },
     {
       "path": "/klinik/tedaviler",
@@ -802,7 +802,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tedaviler",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/medications",
       "priority": "0.95",
-      "relatedLinksCount": 8
+      "relatedLinksCount": 159
     },
     {
       "path": "/klinik/acil",
@@ -854,7 +854,7 @@
       "alternateTr": "https://trpsikiyatri.com/psikodinamik",
       "alternateEn": "https://trpsikiyatri.com/en/psychodynamic",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 20
     },
     {
       "path": "/deneysel",
@@ -867,7 +867,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel",
       "alternateEn": "https://trpsikiyatri.com/en/experimental",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 10
     },
     {
       "path": "/bireysel/hastalik/depresyon",
@@ -7289,7 +7289,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/ilac-etkilesimi",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/drug-interactions",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/sinaps",
@@ -7302,7 +7302,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/sinaps",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/synapse",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/farmakokinetik",
@@ -7315,7 +7315,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/farmakokinetik",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/pharmacokinetics",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/beyin-devreleri",
@@ -7328,7 +7328,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/beyin-devreleri",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/brain-circuits",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/uyku-mimarisi",
@@ -7341,7 +7341,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/uyku-mimarisi",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/sleep-architecture",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/hpa-stres",
@@ -7354,7 +7354,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/hpa-stres",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/hpa-stress",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/otonom-vagus",
@@ -7367,7 +7367,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/otonom-vagus",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/autonomic-vagus",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/noromodulasyon",
@@ -7380,7 +7380,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/noromodulasyon",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/neuromodulation",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/zihin-haritasi",
@@ -7393,7 +7393,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/zihin-haritasi",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/mind-map",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/deneysel/savunma-mekanizmalari",
@@ -7406,7 +7406,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/savunma-mekanizmalari",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/defense-mechanisms",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/tanilar/mdd",
@@ -11124,7 +11124,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/agitation-violence",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/agitation-violence",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/acil/catatonia-emergency",
@@ -11137,7 +11137,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/catatonia-emergency",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/catatonia-emergency",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/acil/delirium-acute",
@@ -11150,7 +11150,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/delirium-acute",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/delirium-acute",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/acil/suicide-crisis",
@@ -11163,7 +11163,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/suicide-crisis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/suicide-crisis",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/acil/withdrawal-syndromes",
@@ -11176,7 +11176,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/withdrawal-syndromes",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/withdrawal-syndromes",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/acil/toxicities-poisoning",
@@ -11189,7 +11189,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/toxicities-poisoning",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/toxicities-poisoning",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/ozel-alanlar/clp-medicine",
@@ -11202,7 +11202,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/clp-medicine",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/clp-medicine",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/ozel-alanlar/addiction-psychiatry",
@@ -11215,7 +11215,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/addiction-psychiatry",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/addiction-psychiatry",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/ozel-alanlar/child-adolescent",
@@ -11228,7 +11228,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/child-adolescent",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/child-adolescent",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/ozel-alanlar/geriatric-psychiatry",
@@ -11241,7 +11241,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/geriatric-psychiatry",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/geriatric-psychiatry",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/ozel-alanlar/perinatal-pregnancy",
@@ -11254,7 +11254,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/perinatal-pregnancy",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/perinatal-pregnancy",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/ozel-alanlar/sleep-disorders",
@@ -11267,7 +11267,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/sleep-disorders",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/sleep-disorders",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/ozel-alanlar/neuropsychiatry",
@@ -11280,7 +11280,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/neuropsychiatry",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/neuropsychiatry",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/ozel-alanlar/forensic-psychiatry",
@@ -11293,7 +11293,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/forensic-psychiatry",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/forensic-psychiatry",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/klinik/olcekler/bfcrs",
@@ -12788,7 +12788,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/hesaplayicilar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/medcalc",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 25
     },
     {
       "path": "/klinik/laboratuvar",
@@ -12801,7 +12801,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/laboratuvar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/laboratory",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 55
     },
     {
       "path": "/klinik/sistemik-tip",
@@ -12814,7 +12814,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/sistemik-tip",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/systemic-medicine",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 45
     },
     {
       "path": "/klinik/hesaplayicilar/ckd-epi-2021-egfr",
@@ -14257,7 +14257,7 @@
       "alternateTr": "https://trpsikiyatri.com/merak",
       "alternateEn": "https://trpsikiyatri.com/en/curiosity",
       "priority": "0.72",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 15
     },
     {
       "path": "/merak/arsiv",
@@ -15687,7 +15687,7 @@
       "alternateTr": "https://trpsikiyatri.com/noropsikiyatri",
       "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry",
       "priority": "0.95",
-      "relatedLinksCount": 14
+      "relatedLinksCount": 98
     },
     {
       "path": "/noropsikiyatri/alzheimer-hastaligi-noropsikiyatrik-belirtiler",
@@ -16948,7 +16948,7 @@
       "alternateTr": "https://trpsikiyatri.com/",
       "alternateEn": "https://trpsikiyatri.com/en",
       "priority": "1.0",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 28
     },
     {
       "path": "/en/explore",
@@ -17026,7 +17026,7 @@
       "alternateTr": "https://trpsikiyatri.com/kaynaklar",
       "alternateEn": "https://trpsikiyatri.com/en/resources",
       "priority": "0.85",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/child-adolescent-psychiatry",
@@ -17065,7 +17065,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychosexual-foundations",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/sexuality-and-psychology/module/sexual-dysfunctions",
@@ -17078,7 +17078,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sexual-dysfunctions",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 13
     },
     {
       "path": "/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
@@ -17091,7 +17091,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychiatry-and-sexuality",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 8
     },
     {
       "path": "/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
@@ -17104,7 +17104,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 10
     },
     {
       "path": "/en/sexuality-and-psychology/module/sex-therapy",
@@ -17117,7 +17117,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/cinsel-terapi",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/sex-therapy",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 9
     },
     {
       "path": "/en/sexuality-and-psychology/module/relationships-and-intimacy",
@@ -17143,7 +17143,7 @@
       "alternateTr": "https://trpsikiyatri.com/cinsellik-ve-psikoloji/modul/ozel-klinik-konular",
       "alternateEn": "https://trpsikiyatri.com/en/sexuality-and-psychology/module/special-clinical-topics",
       "priority": "0.9",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 10
     },
     {
       "path": "/en/sexuality-and-psychology/module/clinical-assessment",
@@ -17221,7 +17221,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel",
       "alternateEn": "https://trpsikiyatri.com/en/everyone",
       "priority": "0.95",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 12
     },
     {
       "path": "/en/everyone/conditions",
@@ -17234,7 +17234,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/hastaliklar",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/conditions",
       "priority": "0.9",
-      "relatedLinksCount": 8
+      "relatedLinksCount": 32
     },
     {
       "path": "/en/everyone/symptoms",
@@ -17247,7 +17247,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/belirtiler",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/symptoms",
       "priority": "0.95",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 460
     },
     {
       "path": "/en/everyone/therapies",
@@ -17273,7 +17273,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/ilaclar-sss",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/medications-faq",
       "priority": "0.85",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/everyone/facts-myths",
@@ -17286,7 +17286,7 @@
       "alternateTr": "https://trpsikiyatri.com/bireysel/yaklasimlar-ve-bilgiler",
       "alternateEn": "https://trpsikiyatri.com/en/everyone/facts-myths",
       "priority": "0.8",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 6
     },
     {
       "path": "/en/everyone/emergency",
@@ -17312,7 +17312,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik",
       "alternateEn": "https://trpsikiyatri.com/en/clinical",
       "priority": "0.95",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 16
     },
     {
       "path": "/en/clinical/calculators",
@@ -17351,7 +17351,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/olcekler",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/scales",
       "priority": "0.9",
-      "relatedLinksCount": 6
+      "relatedLinksCount": 41
     },
     {
       "path": "/en/clinical/disorders",
@@ -17364,7 +17364,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tanilar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/disorders",
       "priority": "0.95",
-      "relatedLinksCount": 8
+      "relatedLinksCount": 120
     },
     {
       "path": "/en/clinical/medications",
@@ -17377,7 +17377,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/tedaviler",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/medications",
       "priority": "0.95",
-      "relatedLinksCount": 8
+      "relatedLinksCount": 159
     },
     {
       "path": "/en/clinical/emergency",
@@ -17429,7 +17429,7 @@
       "alternateTr": "https://trpsikiyatri.com/psikodinamik",
       "alternateEn": "https://trpsikiyatri.com/en/psychodynamic",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 20
     },
     {
       "path": "/en/experimental",
@@ -17442,7 +17442,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel",
       "alternateEn": "https://trpsikiyatri.com/en/experimental",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 10
     },
     {
       "path": "/en/everyone/condition/depression",
@@ -23864,7 +23864,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/ilac-etkilesimi",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/drug-interactions",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/synapse",
@@ -23877,7 +23877,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/sinaps",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/synapse",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/pharmacokinetics",
@@ -23890,7 +23890,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/farmakokinetik",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/pharmacokinetics",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/brain-circuits",
@@ -23903,7 +23903,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/beyin-devreleri",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/brain-circuits",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/sleep-architecture",
@@ -23916,7 +23916,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/uyku-mimarisi",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/sleep-architecture",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/hpa-stress",
@@ -23929,7 +23929,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/hpa-stres",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/hpa-stress",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/autonomic-vagus",
@@ -23942,7 +23942,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/otonom-vagus",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/autonomic-vagus",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/neuromodulation",
@@ -23955,7 +23955,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/noromodulasyon",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/neuromodulation",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/mind-map",
@@ -23968,7 +23968,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/zihin-haritasi",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/mind-map",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/experimental/defense-mechanisms",
@@ -23981,7 +23981,7 @@
       "alternateTr": "https://trpsikiyatri.com/deneysel/savunma-mekanizmalari",
       "alternateEn": "https://trpsikiyatri.com/en/experimental/defense-mechanisms",
       "priority": "0.75",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/disorders/mdd",
@@ -27699,7 +27699,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/agitation-violence",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/agitation-violence",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/emergency/catatonia-emergency",
@@ -27712,7 +27712,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/catatonia-emergency",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/catatonia-emergency",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/emergency/delirium-acute",
@@ -27725,7 +27725,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/delirium-acute",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/delirium-acute",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/emergency/suicide-crisis",
@@ -27738,7 +27738,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/suicide-crisis",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/suicide-crisis",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/emergency/withdrawal-syndromes",
@@ -27751,7 +27751,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/withdrawal-syndromes",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/withdrawal-syndromes",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/emergency/toxicities-poisoning",
@@ -27764,7 +27764,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/acil/toxicities-poisoning",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/emergency/toxicities-poisoning",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/special-areas/clp-medicine",
@@ -27777,7 +27777,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/clp-medicine",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/clp-medicine",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/special-areas/addiction-psychiatry",
@@ -27790,7 +27790,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/addiction-psychiatry",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/addiction-psychiatry",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/special-areas/child-adolescent",
@@ -27803,7 +27803,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/child-adolescent",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/child-adolescent",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/special-areas/geriatric-psychiatry",
@@ -27816,7 +27816,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/geriatric-psychiatry",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/geriatric-psychiatry",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/special-areas/perinatal-pregnancy",
@@ -27829,7 +27829,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/perinatal-pregnancy",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/perinatal-pregnancy",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/special-areas/sleep-disorders",
@@ -27842,7 +27842,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/sleep-disorders",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/sleep-disorders",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/special-areas/neuropsychiatry",
@@ -27855,7 +27855,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/neuropsychiatry",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/neuropsychiatry",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/special-areas/forensic-psychiatry",
@@ -27868,7 +27868,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/ozel-alanlar/forensic-psychiatry",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/special-areas/forensic-psychiatry",
       "priority": "0.8",
-      "relatedLinksCount": 1
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/clinical/scales/bfcrs",
@@ -29363,7 +29363,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/hesaplayicilar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/medcalc",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 25
     },
     {
       "path": "/en/clinical/laboratory",
@@ -29376,7 +29376,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/laboratuvar",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/laboratory",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 55
     },
     {
       "path": "/en/clinical/systemic-medicine",
@@ -29389,7 +29389,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik/sistemik-tip",
       "alternateEn": "https://trpsikiyatri.com/en/clinical/systemic-medicine",
       "priority": "0.85",
-      "relatedLinksCount": 5
+      "relatedLinksCount": 45
     },
     {
       "path": "/en/clinical/medcalc/ckd-epi-2021-egfr",
@@ -30832,7 +30832,7 @@
       "alternateTr": "https://trpsikiyatri.com/merak",
       "alternateEn": "https://trpsikiyatri.com/en/curiosity",
       "priority": "0.72",
-      "relatedLinksCount": 7
+      "relatedLinksCount": 15
     },
     {
       "path": "/en/curiosity/archive",
@@ -32262,7 +32262,7 @@
       "alternateTr": "https://trpsikiyatri.com/noropsikiyatri",
       "alternateEn": "https://trpsikiyatri.com/en/neuropsychiatry",
       "priority": "0.95",
-      "relatedLinksCount": 14
+      "relatedLinksCount": 98
     },
     {
       "path": "/en/neuropsychiatry/neuropsychiatric-symptoms-alzheimer-disease",

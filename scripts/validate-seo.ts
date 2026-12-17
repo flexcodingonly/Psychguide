@@ -584,8 +584,10 @@ const hasActiveCrossDomainRedirect = htaccessLines.some((line, idx) => {
   if (!/RewriteRule.*\b(psikiyatri\.io|trpsikiyatri\.com)\b.*R=301/i.test(t)) return false;
   const prevCond = (htaccessLines[idx - 1] || '').trim();
   const isSameDomainWwwCanon =
-    /^RewriteCond\s+%\{HTTP_HOST\}\s+\^www\\\.trpsikiyatri\\\.com/i.test(prevCond) &&
-    /https:\/\/trpsikiyatri\.com%\{REQUEST_URI\}/i.test(t);
+    (/^RewriteCond\s+%\{HTTP_HOST\}\s+\^www\\\.trpsikiyatri\\\.com/i.test(prevCond) &&
+      /https:\/\/trpsikiyatri\.com%\{REQUEST_URI\}/i.test(t)) ||
+    (/^RewriteCond\s+%\{HTTP_HOST\}\s+\^www\\\.psikiyatri\\\.io/i.test(prevCond) &&
+      /https:\/\/psikiyatri\.io%\{REQUEST_URI\}/i.test(t));
   return !isSameDomainWwwCanon;
 });
 

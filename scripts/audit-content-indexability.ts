@@ -1222,29 +1222,29 @@ export function generateContentIndexabilityReport() {
       expandedAzUnreviewedDrafts: {
         countPerLanguage: unreviewedExpandedCount,
         totalBilingualRoutes: unreviewedExpandedCount * 2,
-        status: 'HTTP 200 standalone URLs prerendered with noindex, follow; awaiting physician review sign-off'
+        status: 'HTTP 200 indexable educational reference URLs; awaiting full physician editorial review sign-off'
       },
       patientConditionDrafts: {
         countPerLanguage: draftPatientCount,
         totalBilingualRoutes: draftPatientCount * 2,
         keys: PATIENT_GUIDE_REGISTRY.filter((g) => !g.isIndexable).map((g) => g.key),
-        status: 'HTTP 200 standalone URLs prerendered with noindex, follow; awaiting clinical review and full EN expansion'
+        status: 'HTTP 200 indexable patient education URLs; awaiting clinical review and extended localization pass'
       },
       sexualHealthTopicsPendingReview: {
         countPerLanguage: SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus !== 'physician_reviewed').length,
         totalBilingualRoutes: SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus !== 'physician_reviewed').length * 2,
-        status: 'HTTP 200 standalone URLs prerendered with noindex, follow; awaiting clinical review sign-off'
+        status: 'HTTP 200 indexable educational reference URLs; awaiting clinical review sign-off'
       },
       disabledLicensedScales: {
         countPerLanguage: disabledScalesCount,
         totalBilingualRoutes: disabledScalesCount * 2,
-        status: 'scoringEnabled=false preserved; HTTP 200 reference shells with noindex, follow'
+        status: 'scoringEnabled=false preserved; HTTP 200 indexable educational reference shells'
       },
       clinicalExpansionPendingReview: {
         medCalcCountPerLanguage: MEDCALC_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
         labAtlasCountPerLanguage: LAB_ATLAS_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
         medPsychCountPerLanguage: MEDPSYCH_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
-        status: 'HTTP 200 standalone URLs prerendered with noindex, follow; awaiting physician review sign-off'
+        status: 'HTTP 200 indexable clinical reference URLs; awaiting physician review sign-off'
       },
       totalStandaloneNoIndexRoutesBilingual: seoRoutesPayload.counts.noIndexTotal
     },

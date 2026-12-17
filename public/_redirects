@@ -1,9 +1,21 @@
 # Legacy 301 Redirects
 /hakkimizda /hakkinda 301
 /en/hakkimizda /en/about 301
+/hikaye /hikayemiz 301
+/en/our-journey /en/journey 301
+/arastirma /arastirmalar 301
+/en/child-psychiatry /en/child-adolescent-psychiatry 301
+/kanit-takimyildizi /kanit-agi 301
 /bireysel/yaygin-sikayetler /bireysel/belirtiler 301
+/bireysel/belirtiler/avolisyon-nedir /bireysel/belirtiler/avolisiyon-nedir 301
 /bireysel/disorders /bireysel/hastaliklar 301
 /en/everyone/disorders /en/everyone/conditions 301
+/bireysel/hastalik/social-anxiety /bireysel/hastalik/sosyal-kaygi 301
+/bireysel/hastalik/eating-disorders /bireysel/hastalik/yeme-bozuklugu 301
+/en/clinical/tables/* /en/clinical/calculators/:splat 301
+/en/clinical/treatments/* /en/clinical/medications/:splat 301
+/en/clinical/special_areas/* /en/clinical/special-areas/:splat 301
+/en/clinical/references /en/clinical/guidelines 301
 
 # Unknown routes return genuine 404 instead of 200 soft-404
 /* /404.html 404

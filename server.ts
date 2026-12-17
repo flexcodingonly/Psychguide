@@ -117,26 +117,67 @@ const LEGACY_PATH_ALIASES: Record<string, string> = {
   '/index.html': '/',
   '/hakkimizda': '/hakkinda',
   '/en/hakkimizda': '/en/about',
+  '/hikaye': '/hikayemiz',
+  '/en/our-journey': '/en/journey',
+  '/arastirma': '/arastirmalar',
+  '/en/child-psychiatry': '/en/child-adolescent-psychiatry',
   '/kanit-takimyildizi': '/kanit-agi',
+  '/bireysel/belirtiler/avolisyon-nedir': '/bireysel/belirtiler/avolisiyon-nedir',
   '/bireysel/yaygin-sikayetler': '/bireysel/belirtiler',
   '/bireysel/disorders': '/bireysel/hastaliklar',
   '/en/everyone/disorders': '/en/everyone/conditions',
   '/bireysel/hastalik/depression': '/bireysel/hastalik/depresyon',
   '/bireysel/hastalik/anxiety': '/bireysel/hastalik/anksiyete',
+  '/bireysel/hastalik/yab': '/bireysel/hastalik/anksiyete',
   '/bireysel/hastalik/panic': '/bireysel/hastalik/panik-atak',
+  '/bireysel/hastalik/panik': '/bireysel/hastalik/panik-atak',
   '/bireysel/hastalik/ocd': '/bireysel/hastalik/okb',
   '/bireysel/hastalik/adhd': '/bireysel/hastalik/dehb',
   '/bireysel/hastalik/ptsd': '/bireysel/hastalik/tssb',
+  '/bireysel/hastalik/travma': '/bireysel/hastalik/tssb',
   '/bireysel/hastalik/social_anxiety': '/bireysel/hastalik/sosyal-kaygi',
+  '/bireysel/hastalik/social-anxiety': '/bireysel/hastalik/sosyal-kaygi',
+  '/bireysel/hastalik/sosyal-fobi': '/bireysel/hastalik/sosyal-kaygi',
+  '/bireysel/hastalik/sosyal_fobi': '/bireysel/hastalik/sosyal-kaygi',
+  '/bireysel/hastalik/sosyalfobi': '/bireysel/hastalik/sosyal-kaygi',
   '/bireysel/hastalik/insomnia': '/bireysel/hastalik/uykusuzluk',
+  '/bireysel/hastalik/uyku': '/bireysel/hastalik/uykusuzluk',
+  '/bireysel/hastalik/insomni': '/bireysel/hastalik/uykusuzluk',
   '/bireysel/hastalik/somatization': '/bireysel/hastalik/bedensellestirme',
+  '/bireysel/hastalik/hipokondriazis': '/bireysel/hastalik/bedensellestirme',
+  '/bireysel/hastalik/hastalik-kaygisi': '/bireysel/hastalik/bedensellestirme',
+  '/bireysel/hastalik/somatic': '/bireysel/hastalik/bedensellestirme',
+  '/bireysel/hastalik/illness_anxiety': '/bireysel/hastalik/bedensellestirme',
   '/bireysel/hastalik/schizophrenia': '/bireysel/hastalik/sizofreni',
+  '/bireysel/hastalik/psikoz': '/bireysel/hastalik/sizofreni',
   '/bireysel/hastalik/eating_disorders': '/bireysel/hastalik/yeme-bozuklugu',
+  '/bireysel/hastalik/eating-disorders': '/bireysel/hastalik/yeme-bozuklugu',
+  '/bireysel/hastalik/yeme_bozukluklari': '/bireysel/hastalik/yeme-bozuklugu',
+  '/bireysel/hastalik/anoreksiya': '/bireysel/hastalik/yeme-bozuklugu',
+  '/bireysel/hastalik/bulimiya': '/bireysel/hastalik/yeme-bozuklugu',
   '/bireysel/hastalik/burnout': '/bireysel/hastalik/tukenmislik',
+  '/bireysel/hastalik/tukenmislik-sendromu': '/bireysel/hastalik/tukenmislik',
   '/bireysel/hastalik/addiction': '/bireysel/hastalik/bagimlilik',
+  '/bireysel/hastalik/alkol-bagimliligi': '/bireysel/hastalik/bagimlilik',
   '/bireysel/hastalik/grief': '/bireysel/hastalik/yas',
+  '/bireysel/hastalik/komplike-yas': '/bireysel/hastalik/yas',
+  '/bireysel/hastalik/uzamis-yas': '/bireysel/hastalik/yas',
+  '/bireysel/hastalik/prolonged_grief': '/bireysel/hastalik/yas',
+  '/bireysel/hastalik/sinir-kisilik': '/bireysel/hastalik/borderline',
+  '/bireysel/hastalik/specific_phobia': '/bireysel/hastalik/ozgul-fobi',
+  '/bireysel/hastalik/childhood_adhd': '/bireysel/hastalik/cocuk-dehb',
+  '/bireysel/hastalik/tourette_tic': '/bireysel/hastalik/tourette-tik',
+  '/bireysel/hastalik/binge_eating': '/bireysel/hastalik/tikinircasina-yeme',
+  '/bireysel/hastalik/postpartum_psychosis': '/bireysel/hastalik/postpartum-psikoz',
   '/en/everyone/condition/social_anxiety': '/en/everyone/condition/social-anxiety',
   '/en/everyone/condition/eating_disorders': '/en/everyone/condition/eating-disorders',
+  '/en/everyone/condition/specific_phobia': '/en/everyone/condition/specific-phobia',
+  '/en/everyone/condition/childhood_adhd': '/en/everyone/condition/childhood-adhd',
+  '/en/everyone/condition/tourette_tic': '/en/everyone/condition/tourette-tic',
+  '/en/everyone/condition/binge_eating': '/en/everyone/condition/binge-eating',
+  '/en/everyone/condition/postpartum_psychosis': '/en/everyone/condition/postpartum-psychosis',
+  '/en/clinical/references': '/en/clinical/guidelines',
+  '/klinik/references': '/klinik/kilavuzlar',
   '/yasal': '/kullanim-kosullari',
   '/yasal-uyari': '/kullanim-kosullari',
   '/gizlilik': '/kullanim-kosullari',
@@ -176,6 +217,30 @@ function resolveLegacyRedirectTarget(reqPathRaw: string): string | null {
   const direct = LEGACY_PATH_ALIASES[normalized];
   if (direct && direct !== normalized) {
     return direct;
+  }
+  const psychTrMatch = normalized.match(/^\/psikodinamik\/([0-9]+)$/i);
+  if (psychTrMatch) {
+    return `/psikodinamik/makale/${psychTrMatch[1]}`;
+  }
+  const psychEnMatch = normalized.match(/^\/en\/psychodynamic\/([0-9]+)$/i);
+  if (psychEnMatch) {
+    return `/en/psychodynamic/article/${psychEnMatch[1]}`;
+  }
+  const enClinicalTables = normalized.match(/^\/en\/clinical\/tables(\/.*)?$/i);
+  if (enClinicalTables) {
+    return `/en/clinical/calculators${enClinicalTables[1] || ''}`;
+  }
+  const enClinicalTreatments = normalized.match(/^\/en\/clinical\/treatments(\/.*)?$/i);
+  if (enClinicalTreatments) {
+    return `/en/clinical/medications${enClinicalTreatments[1] || ''}`;
+  }
+  const enClinicalSpecial = normalized.match(/^\/en\/clinical\/special_areas(\/.*)?$/i);
+  if (enClinicalSpecial) {
+    return `/en/clinical/special-areas${enClinicalSpecial[1] || ''}`;
+  }
+  const trClinicalSpecial = normalized.match(/^\/klinik\/special_areas(\/.*)?$/i);
+  if (trClinicalSpecial) {
+    return `/klinik/ozel-alanlar${trClinicalSpecial[1] || ''}`;
   }
   const shortcutMatch = normalized.match(CLINICAL_SHORTCUT_PREFIX_RE);
   if (shortcutMatch) {
@@ -550,6 +615,9 @@ async function startServer() {
       const hostOnly = extractHostname(hostHeader);
       if (hostOnly === 'www.trpsikiyatri.com') {
         return res.redirect(301, `https://trpsikiyatri.com${req.originalUrl}`);
+      }
+      if (hostOnly === 'www.psikiyatri.io') {
+        return res.redirect(301, `https://psikiyatri.io${req.originalUrl}`);
       }
       if (!isHttpsRequest && rawForwardedProto === 'http' && LIVE_CANONICAL_HOSTS.has(hostOnly)) {
         return res.redirect(301, `https://${hostHeader}${req.originalUrl}`);
@@ -1277,7 +1345,8 @@ async function startServer() {
     }
 
     if (cleanUrlPath.includes('.') && !cleanUrlPath.endsWith('.html')) {
-      return next();
+      res.setHeader('X-Robots-Tag', 'noindex, follow');
+      return res.status(404).type('text/plain; charset=utf-8').send('Not Found');
     }
 
     // Reload SEO route catalog in dev if regenerated during session
@@ -1291,6 +1360,8 @@ async function startServer() {
 
       if (!is404) {
         res.setHeader('Link', '</llms.txt>; rel="describedby"');
+      } else {
+        res.setHeader('X-Robots-Tag', 'noindex, follow');
       }
       res.setHeader('Vary', 'Accept');
 

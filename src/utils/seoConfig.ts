@@ -3009,7 +3009,7 @@ function getEnglishSeoMetadata(
       'article',
       route.targetId,
       [],
-      true
+      false
     );
   }
 

@@ -215,7 +215,12 @@ export interface ContentGapItem {
   id: string;
   category: SemanticCategory;
   gapType: 'draft_condition_guide' | 'disabled_licensed_scale' | 'unreviewed_az_draft' | 'missing_english_equivalent';
-  status: 'excluded_noindex' | 'in_app_draft' | 'needs_localization';
+  status:
+    | 'editorial_review_pending'
+    | 'published_reference_indexable'
+    | 'excluded_noindex'
+    | 'in_app_draft'
+    | 'needs_localization';
   note: string;
 }
 
@@ -939,8 +944,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         id: exp.slug,
         category: 'PSYCHIATRY_AZ',
         gapType: 'unreviewed_az_draft',
-        status: 'excluded_noindex',
-        note: `Expanded A–Z entry "${exp.medicalTermTr} / ${exp.englishTerm}" has standalone URL /bireysel/belirtiler/${exp.slug} & /en/everyone/symptoms/${exp.enSlug} held as noindex, follow pending full physician review.`
+        status: 'editorial_review_pending',
+        note: `Expanded A–Z entry "${exp.medicalTermTr} / ${exp.englishTerm}" has indexable HTTP 200 standalone URLs /bireysel/belirtiler/${exp.slug} & /en/everyone/symptoms/${exp.enSlug} pending full physician editorial sign-off.`
       });
     }
   }
@@ -1129,8 +1134,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         id: s.id,
         category: 'CLINICAL_SCALE_CALCULATOR',
         gapType: 'disabled_licensed_scale',
-        status: 'excluded_noindex',
-        note: `Scale [${s.code}] ${enTitle} has scoringEnabled=false (${s.disabledReason || s.licenseNote}); preserved as noindex reference-only.`
+        status: 'published_reference_indexable',
+        note: `Scale [${s.code}] ${enTitle} has scoringEnabled=false (${s.disabledReason || s.licenseNote}); published as an indexable HTTP 200 educational reference shell without automated scoring.`
       });
     }
 
@@ -2012,6 +2017,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
   // 11. EXPERIMENTAL LAB & INTERACTIVE 3D EDUCATION (10 Scenes TR + EN)
   // =========================================================================
   ENGLISH_EXPERIMENTAL_META.forEach(exp => {
+    const trLabelClean = exp.trSlug.replace(/-/g, ' ');
     entityKeywords.push(
       buildRecord(
         {
@@ -2022,8 +2028,16 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           searchIntent: 'medical_student_education',
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/deneysel/${exp.trSlug}`,
-          primaryKeyword: `Deneysel 3D Nörobiyoloji: ${exp.trSlug.replace(/-/g, ' ')}`,
-          secondaryKeywords: [`3D ${exp.trSlug}`, 'interaktif 3D psikiyatri laboratuvarı', exp.label, exp.caption],
+          primaryKeyword: `Deneysel 3D Nörobiyoloji: ${trLabelClean}`,
+          secondaryKeywords: [
+            `3D ${exp.trSlug}`,
+            `3D ${trLabelClean}`,
+            `${trLabelClean} simülasyonu`,
+            'interaktif 3D psikiyatri laboratuvarı',
+            'nörobilim ve psikofarmakoloji 3D model',
+            exp.label,
+            exp.caption
+          ],
           relatedEntities: ['TRPsych Labs', '3D Nörobiyoloji']
         },
         stats
@@ -2038,7 +2052,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/experimental/${exp.enSlug}`,
           primaryKeyword: `Interactive 3D Neurobiology Lab: ${exp.label}`,
-          secondaryKeywords: [exp.label, exp.caption, `3D ${exp.label} simulation`, 'TRPsych Labs 3D'],
+          secondaryKeywords: [
+            exp.label,
+            exp.caption,
+            `3D ${exp.label} simulation`,
+            `${exp.label} interactive neuroscience model`,
+            'psychiatry medical student 3D laboratory',
+            'TRPsych Labs 3D'
+          ],
           relatedEntities: ['TRPsych Labs', 'Interactive 3D Neuroscience']
         },
         stats
@@ -2444,8 +2465,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         id: guide.key,
         category: 'PATIENT_FAMILY_EDUCATION',
         gapType: 'draft_condition_guide',
-        status: 'excluded_noindex',
-        note: `Patient condition guide "${guide.key}" (TR=${guide.contentStatusTr}, EN=${guide.contentStatusEn}, review=${guide.clinicalReviewStatus}) is held as noindex, follow.`
+        status: 'editorial_review_pending',
+        note: `Patient condition guide "${guide.key}" (TR=${guide.contentStatusTr}, EN=${guide.contentStatusEn}, review=${guide.clinicalReviewStatus}) is published as an HTTP 200 indexable educational guide awaiting final editorial review sign-off.`
       });
     }
   }
@@ -3457,8 +3478,8 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         id: `sexual-health-${topic.id}`,
         category: modCategory,
         gapType: 'draft_condition_guide',
-        status: 'excluded_noindex',
-        note: `Sexuality & Psychology topic #${topic.number} "${topic.titleEn}" (${topic.contentStatus}, review=${topic.clinicalReviewStatus}) is published as an educational reference.`
+        status: 'published_reference_indexable',
+        note: `Sexuality & Psychology topic #${topic.number} "${topic.titleEn}" (${topic.contentStatus}, review=${topic.clinicalReviewStatus}) is published as an indexable HTTP 200 educational reference.`
       });
     }
   }
@@ -3829,7 +3850,11 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/klinik/hesaplayicilar/${calc.trSlug}`,
           primaryKeyword: calc.titleTr,
-          secondaryKeywords: calc.keywordsTr,
+          secondaryKeywords: [
+            ...calc.keywordsTr,
+            `${calc.titleTr} hesaplama formülü`,
+            `${calc.titleTr} klinik yorum`
+          ],
           synonyms: [calc.titleEn, ...calc.keywordsEn.slice(0, 2)],
           relatedEntities: [calc.category]
         },
@@ -3845,7 +3870,11 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/clinical/medcalc/${calc.enSlug}`,
           primaryKeyword: calc.titleEn,
-          secondaryKeywords: calc.keywordsEn,
+          secondaryKeywords: [
+            ...calc.keywordsEn,
+            `${calc.titleEn} clinical calculator`,
+            `${calc.titleEn} formula interpretation`
+          ],
           synonyms: [calc.titleTr, ...calc.keywordsTr.slice(0, 2)],
           relatedEntities: [calc.category]
         },
@@ -3892,7 +3921,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/klinik/laboratuvar/${lab.trSlug}`,
           primaryKeyword: `${lab.nameTr} referans aralığı ve klinik yorumu`,
-          secondaryKeywords: [lab.abbreviation, lab.nameTr, ...lab.aliasesTr],
+          secondaryKeywords: [
+            lab.abbreviation,
+            lab.nameTr,
+            ...lab.aliasesTr,
+            `${lab.nameTr} psikotrop ilaç takibi`,
+            `${lab.abbreviation} laboratuvar değeri`
+          ],
           synonyms: [lab.nameEn, ...lab.aliasesEn.slice(0, 2)],
           relatedEntities: [lab.category]
         },
@@ -3908,7 +3943,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/clinical/laboratory/${lab.enSlug}`,
           primaryKeyword: `${lab.nameEn} reference range and clinical interpretation`,
-          secondaryKeywords: [lab.abbreviation, lab.nameEn, ...lab.aliasesEn],
+          secondaryKeywords: [
+            lab.abbreviation,
+            lab.nameEn,
+            ...lab.aliasesEn,
+            `${lab.nameEn} reference interval`,
+            `${lab.abbreviation} psychiatric monitoring`
+          ],
           synonyms: [lab.nameTr, ...lab.aliasesTr.slice(0, 2)],
           relatedEntities: [lab.category]
         },
@@ -3956,7 +3997,11 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/klinik/sistemik-tip/${topic.trSlug}`,
           primaryKeyword: topic.titleTr,
-          secondaryKeywords: topic.keywordsTr,
+          secondaryKeywords: [
+            ...topic.keywordsTr,
+            `${topic.titleTr} organik ayırıcı tanı`,
+            `${topic.titleTr} konsültasyon liyezon`
+          ],
           synonyms: [topic.titleEn, ...topic.keywordsEn.slice(0, 2)],
           relatedEntities: [topic.category, topic.evidenceClass]
         },
@@ -3972,7 +4017,11 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/clinical/systemic-medicine/${topic.enSlug}`,
           primaryKeyword: topic.titleEn,
-          secondaryKeywords: topic.keywordsEn,
+          secondaryKeywords: [
+            ...topic.keywordsEn,
+            `${topic.titleEn} organic differential diagnosis`,
+            `${topic.titleEn} consultation liaison psychiatry`
+          ],
           synonyms: [topic.titleTr, ...topic.keywordsTr.slice(0, 2)],
           relatedEntities: [topic.category, topic.evidenceClass]
         },
@@ -4168,8 +4217,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/merak/${entry.slugTr}`,
           primaryKeyword: `${entry.name.tr} fenomenoloji ve merak arşivi`,
-          secondaryKeywords: [entry.name.tr, entry.clinicalStatus.tr, cat?.tr || 'Merak'],
-          synonyms: [entry.name.en],
+          secondaryKeywords: [
+            entry.name.tr,
+            entry.clinicalStatus.tr,
+            cat?.tr || 'Merak',
+            `${entry.name.tr} nedir`,
+            `${entry.name.tr} psikopatoloji ayırıcı tanı`
+          ],
+          synonyms: [entry.name.en, entry.slugTr.replace(/-/g, ' ')],
           relatedEntities: [entry.categoryId]
         },
         stats
@@ -4184,8 +4239,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/curiosity/${entry.slugEn}`,
           primaryKeyword: `${entry.name.en} phenomenology curiosity archive`,
-          secondaryKeywords: [entry.name.en, entry.clinicalStatus.en, cat?.en || 'Curiosity Lab'],
-          synonyms: [entry.name.tr],
+          secondaryKeywords: [
+            entry.name.en,
+            entry.clinicalStatus.en,
+            cat?.en || 'Curiosity Lab',
+            `what is ${entry.name.en}`,
+            `${entry.name.en} psychopathology differential`
+          ],
+          synonyms: [entry.name.tr, entry.slugEn.replace(/-/g, ' ')],
           relatedEntities: [entry.categoryId]
         },
         stats
@@ -4327,7 +4388,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/noropsikiyatri/${topic.trSlug}`,
           primaryKeyword: `${topic.titleTr} — Nöropsikiyatri`,
-          secondaryKeywords: [topic.code, cat?.nameTr || 'Nöropsikiyatri', topic.subtitleTr, topic.icdDsmFramingTr],
+          secondaryKeywords: [
+            topic.code,
+            cat?.nameTr || 'Nöropsikiyatri',
+            topic.subtitleTr,
+            topic.icdDsmFramingTr,
+            `${topic.titleTr} nöropsikiyatrik değerlendirme`,
+            `${topic.titleTr} MRI EEG biyobelirteç`
+          ],
           synonyms: [topic.titleEn, topic.trSlug.replace(/-/g, ' ')],
           relatedEntities: [cat?.nameTr || 'Nöropsikiyatri', ...topic.references.slice(0, 2)]
         },
@@ -4343,7 +4411,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
           indexingStatus: 'indexable',
           canonicalUrl: `${primaryDomain}/en/neuropsychiatry/${topic.enSlug}`,
           primaryKeyword: `${topic.titleEn} — Neuropsychiatry`,
-          secondaryKeywords: [topic.code, cat?.nameEn || 'Neuropsychiatry', topic.subtitleEn, topic.icdDsmFramingEn],
+          secondaryKeywords: [
+            topic.code,
+            cat?.nameEn || 'Neuropsychiatry',
+            topic.subtitleEn,
+            topic.icdDsmFramingEn,
+            `${topic.titleEn} neuropsychiatric evaluation`,
+            `${topic.titleEn} neuroimaging EEG workup`
+          ],
           synonyms: [topic.enSlug.replace(/-/g, ' ')],
           relatedEntities: [cat?.nameEn || 'Neuropsychiatry', ...topic.references.slice(0, 2)]
         },

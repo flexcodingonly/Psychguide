@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "95d506190dfe8bb73e0aea87052f6285627365c46d2544cf46d8f6f222869a88",
-    "lastmod": "2026-12-14"
+    "hash": "04f49e8a64c60e3ceb4d361ff39e5498d22085761b9277772860010bdc4177d3",
+    "lastmod": "2026-12-17"
   },
   "/kesfet": {
     "hash": "6251b94ec44e06a6aa01ef4672379426a4a58e12c38d494e9552748dfaceec84",
@@ -21,7 +21,8 @@
     "lastmod": "2026-12-12"
   },
   "/kaynaklar": {
-    "hash": "b33b288b22eed1e992a08f83fd9a9117adbfd041a53cfe1ed171bc396794580c"
+    "hash": "92ec9d6d3d32d96fa1745b6aa04b68448093507145d8e31cd735b65299df1ae1",
+    "lastmod": "2026-12-17"
   },
   "/cocuk-ergen-psikiyatrisi": {
     "hash": "88891817674ac18445adc1cc1ae68276f764edf388795ee140e47919f987364a"
@@ -31,32 +32,32 @@
     "lastmod": "2026-12-13"
   },
   "/cinsellik-ve-psikoloji/modul/psikoseksuel-temeller": {
-    "hash": "28078065f725681fa4d20d10c7c213238638a43c511eed6aa8853fa8ddab0e81",
-    "lastmod": "2026-12-13"
+    "hash": "d1150863772eba26b08451e9a7f776d2be5c80eef7bded7690e6703e7bcd3dde",
+    "lastmod": "2026-12-17"
   },
   "/cinsellik-ve-psikoloji/modul/cinsel-islev-bozukluklari": {
-    "hash": "b7048e5df74f91e3ffbe5a865d881b8532eae5b390bfb491ee2434089380d59e",
-    "lastmod": "2026-12-13"
+    "hash": "f8f061c21a2007f2fffad30dd87c967908fd1a870326f36bc5a4cf3a1e8509b0",
+    "lastmod": "2026-12-17"
   },
   "/cinsellik-ve-psikoloji/modul/psikiyatri-ve-cinsellik": {
-    "hash": "bd323aa35a1a43e6ee01df29272c871c3760320faa92b520b6f9efb92c507eef",
-    "lastmod": "2026-12-13"
+    "hash": "df1078732d72b68abb3ae71c6207bd9257b25823bceeda45f32d3c094e868e22",
+    "lastmod": "2026-12-17"
   },
   "/cinsellik-ve-psikoloji/modul/psikofarmakoloji-ve-cinsel-saglik": {
-    "hash": "754c2459159cb2e8d479cd92ee181559fe88dd3d674870556b28b67c6323b9cd",
-    "lastmod": "2026-12-13"
+    "hash": "003e62885d3ef07555fbc0feabfe8a68c18374982f0f01c5e22e4cfa00c3ff18",
+    "lastmod": "2026-12-17"
   },
   "/cinsellik-ve-psikoloji/modul/cinsel-terapi": {
-    "hash": "5f6c9975a28b8bfd102e03fe3ed965e95d72c9a96b047e68b326e1553757d9d9",
-    "lastmod": "2026-12-13"
+    "hash": "c9e83bbbcdf34f4710d7ee64752e77cdcd637fce14689d8f95aa2addb5dff448",
+    "lastmod": "2026-12-17"
   },
   "/cinsellik-ve-psikoloji/modul/iliskiler-ve-yakinlik": {
     "hash": "d6e5292ee4ce2ea9349c8bef85f87211beed81a72b1533d21ca327d07b03956f",
     "lastmod": "2026-12-13"
   },
   "/cinsellik-ve-psikoloji/modul/ozel-klinik-konular": {
-    "hash": "3e82100b9b8a0d66a0f604451e0ec9a667233844c1b64061d70d9d422fca5cb8",
-    "lastmod": "2026-12-13"
+    "hash": "951ee0be5cbbb64d2a2eebd29fa625bdbec40cc101efefa5da0d13da3d67bfd4",
+    "lastmod": "2026-12-17"
   },
   "/cinsellik-ve-psikoloji/modul/klinik-degerlendirme": {
     "hash": "cd244ded1dce36b7fffbf50f07d5af7527222f46074a0af652e50679ce5c367d",
@@ -79,47 +80,54 @@
     "lastmod": "2026-12-13"
   },
   "/bireysel": {
-    "hash": "e7cf1780e323769b9121b0b18d1e639e5c34ddb535b192ea25baa6101eb95c3f"
+    "hash": "3d84fd2d267928dc4c49257f8108b80906fcd70c2e1e9c48de46858060594683",
+    "lastmod": "2026-12-17"
   },
   "/bireysel/hastaliklar": {
-    "hash": "4742bb5406662269ebe0d31d6a1494be6d7f7f2ab80f86056638daf093b418a5"
+    "hash": "82a5be7fac9a29934980370e68a9e95f01159cb0f7a0b21830c6d782bdcdafe9",
+    "lastmod": "2026-12-17"
   },
   "/bireysel/belirtiler": {
-    "hash": "a25e5fd01d2a20aff2b4d957740effeda66f592d1252f290ba5ef64c86382548",
-    "lastmod": "2026-12-12"
+    "hash": "85d5b41d639c78ba7f1c9086b4d63ca7af7e6bdcfc36ab5ce1e8eecc1fe59746",
+    "lastmod": "2026-12-17"
   },
   "/bireysel/terapiler": {
     "hash": "fbe2dfc284cfa502487c1b06c48dfdc448de43c3e3acda0f3505dd38983ce9e7"
   },
   "/bireysel/ilaclar-sss": {
-    "hash": "013038c19289b71484da6212f6819433c408ee6f332f3a8c91e86ee38bfad087"
+    "hash": "5ff7ad2e3f69ebcbaa89dec6e9e043f616327a6fb5b451586234dad39792a129",
+    "lastmod": "2026-12-17"
   },
   "/bireysel/yaklasimlar-ve-bilgiler": {
-    "hash": "2e9b528482aa54abb2fc3dcfc8169ba51fdd6de7cf8192178d3b77baad1ad01b"
+    "hash": "74e2183da5e4e2a26c01e35c42f41991e2caedc95ee9977184e238466d1c76bc",
+    "lastmod": "2026-12-17"
   },
   "/bireysel/acil-durumlar": {
     "hash": "c07f80f44bb0bd6b728b2ee597c2d1a0fe943f69ceb8705908ce9d81202ba582"
   },
   "/klinik": {
-    "hash": "5811e530f2fec35fdd80e5bfba4738ac212f6e931b1a551e7e0507cbc8d157c9",
-    "lastmod": "2026-12-13"
+    "hash": "f2faa3a624c261c45e29f2262ee67b4b41a8229bc74d83f5e14f7dee1b3651a1",
+    "lastmod": "2026-12-17"
   },
   "/klinik/tablolar": {
     "hash": "2a1cf1336668f8fcb5faee3a387d1b5db40515c20335a345635dd67deba1e064",
     "lastmod": "2026-12-16"
   },
   "/klinik/degerlendirme": {
-    "hash": "232b1a3f1c8bb13784380851bdf38f863a5c7fdeee79effa8861d31390ab6a7e"
+    "hash": "4ce64e347a18fb9651613415ec5fa552b55225e6c33f78ac385f577fdaa61f0f",
+    "lastmod": "2026-12-17"
   },
   "/klinik/olcekler": {
-    "hash": "3923f7b33f9aac295994fef24889e55a70092e1e83ca290d2d16ec13b1bbd0c7",
-    "lastmod": "2026-12-13"
+    "hash": "dd9be89212b2635dc653a4c71dc2addf66b85834b84b63038cb5745606f8fb0e",
+    "lastmod": "2026-12-17"
   },
   "/klinik/tanilar": {
-    "hash": "7ffc16b6b5261c74ad71d4a626c09bb2e732b057a9730c69a65d4fb0968ceb14"
+    "hash": "4182b761d74af5e365dd7b0d6eeb9a6a2f36c1b6567913e5100f1ce72b9ee66e",
+    "lastmod": "2026-12-17"
   },
   "/klinik/tedaviler": {
-    "hash": "bd21dcfe65f3abad400fe520e9ea7274e387201225499ceeba32fba2f509541d"
+    "hash": "9869c7322f8ada7ff00abd879cfa39a291b662a3fd2e76355caba2e8b9c62e01",
+    "lastmod": "2026-12-17"
   },
   "/klinik/acil": {
     "hash": "84972391d0c95191bf67ef27c59ec7451ee7321395b03714b500e6be669b6766"
@@ -132,10 +140,12 @@
     "lastmod": "2026-12-14"
   },
   "/psikodinamik": {
-    "hash": "78fdc04b70f80622ab28a54516254faee73290facfb2f9788d8fa14d873bd96b"
+    "hash": "422b8fe7a5a885238d48e284c4ca0192ee8f38d877b9590ece8ed49bb545d4f7",
+    "lastmod": "2026-12-17"
   },
   "/deneysel": {
-    "hash": "b0e1e9be4a77891b1a855ec17d3ad7cb0b7b5fb897c3e892a43c01fc0e81352d"
+    "hash": "b6357037e1581bca38df0d71047a84130abf203a6cc2e4e98734571aca3ab9b5",
+    "lastmod": "2026-12-17"
   },
   "/bireysel/hastalik/depresyon": {
     "hash": "387e7112d81a3abd01ed6b651429e17b296c0e7c7c7025214dd99d8e5497e2c2",
@@ -2088,34 +2098,44 @@
     "hash": "f59beb401eba42a7df19b952d90b26ef2fd16723c4d40a4bd6ef7fe0eb3076cc"
   },
   "/deneysel/ilac-etkilesimi": {
-    "hash": "7bb28a14fe291e9d7cc1ce988d74c589939654dca5c86b79baec7c2b945072cc"
+    "hash": "dc99e8fec99cf4344cbd4ca04ecafaee2d5c7b351354fb96f26fff6a70f8b326",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/sinaps": {
-    "hash": "d373cf022e2b8b540825801d9019e29873baf80e6b3a5f8c901323be3f8b1f60"
+    "hash": "74ab6e16f19a19c1a9ed6907403a1a7a3d7cf479ef63e2060d8463c2a1cc3898",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/farmakokinetik": {
-    "hash": "4c78ad4cfbccc22f0dc30a7134b9ec7eaf0e184d7ae1c67678632b46dacd23aa"
+    "hash": "976049f387ba48f9e2dff830be8e2184358589886434b7c85b63657defa3329e",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/beyin-devreleri": {
-    "hash": "e5436a09b5224bc96fbc1ca91e6e36865798dfdc26543b4828858e76eacbf03c"
+    "hash": "7a68d05ae3d2d87a26c2fc50ece8269b58b802f7f171cad16e78081356ad71d3",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/uyku-mimarisi": {
-    "hash": "3b82f8ac5daaac8afff38ad7de3adf0a1803e2fa916c6102da08e6e42417f5bb"
+    "hash": "af4f6c8a36129b0b3dddf052e25b7a550647420e050c743eb1d102c258615331",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/hpa-stres": {
-    "hash": "e380f8e11815702567018c524a0a6c4d339999ee9472aa33a11b1f806c434abd"
+    "hash": "3900598af93208bc0afc1baf98a237cbf44175c706e94aa21c7144f58390e8a1",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/otonom-vagus": {
-    "hash": "d57798ed6685acd40351f75fcf73174f77c03010921a0332b2ede3f850f3db98"
+    "hash": "a3580a3fb4551eb7952470ad7351d5898f0c48a582f22a76535563781eabfbb1",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/noromodulasyon": {
-    "hash": "46ab3810d69c234277c254c262e68742d6b3a75d085d892ecc096840266bf3f0"
+    "hash": "74fb4b3735f542171c1d1e04211ae21a3a2ed9e52bc4b04bed6e5a238cfdc70c",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/zihin-haritasi": {
-    "hash": "4d2a3d55d4eea08e8951b0ceb03387a78f271a960f106cef6d9393d8cf756d18"
+    "hash": "01c94ffa8272f2e9c59ac8afc01e1565c1b5746fdcff7e7953ff2f35fdb047a0",
+    "lastmod": "2026-12-17"
   },
   "/deneysel/savunma-mekanizmalari": {
-    "hash": "9f341ae7218910637c4bfcce32da6a054b3ee693dd0c38730afd436ed1e0b82b"
+    "hash": "9d972777ef4efa126ff6525896ae234f0dd249bd21ddfa88bbe8556f1d3693a4",
+    "lastmod": "2026-12-17"
   },
   "/klinik/tanilar/mdd": {
     "hash": "81845cbd44b6b8bd4a8e59f4c7fc057da4ba659d251d67f2a6e3dc65e998ba60",
@@ -3117,57 +3137,60 @@
     "lastmod": "2026-12-16"
   },
   "/klinik/acil/agitation-violence": {
-    "hash": "b7645ae6c2b4b9a63efbd460ed4a581c2445c5f472887235befffd0a3b1dad0c",
-    "lastmod": "2026-12-12"
+    "hash": "db4b2bd2b0e5e74024059b0f166141a64131e8c026b860217ff94333ef93ec2e",
+    "lastmod": "2026-12-17"
   },
   "/klinik/acil/catatonia-emergency": {
-    "hash": "d40729bc3872fc9dc22a00c1ffe2f75618eb07d574e0223bd223bbc4af15148b",
-    "lastmod": "2026-12-12"
+    "hash": "f2b4c5920452feb4ddd8393a45ed9be4b4478b16b8a230c8e090358548273e0e",
+    "lastmod": "2026-12-17"
   },
   "/klinik/acil/delirium-acute": {
-    "hash": "c752ca5e45f61b868c11ef8f86feecadb21b1faece95694bdaf8d6ffbd294825",
-    "lastmod": "2026-12-12"
+    "hash": "62c6dc0e6a5a35dbf0377b05a3166049cfa3c51a93db5bf37ad08f47d921425c",
+    "lastmod": "2026-12-17"
   },
   "/klinik/acil/suicide-crisis": {
-    "hash": "a2df135376a72fcb78da89fcbb66142bd65dc2677ad65f9e94261ce698e932e8",
-    "lastmod": "2026-12-12"
+    "hash": "a5086320cfa4f627a74e66778d6698922ac0e9aecb1fea5efbed5acec307309c",
+    "lastmod": "2026-12-17"
   },
   "/klinik/acil/withdrawal-syndromes": {
-    "hash": "5d633b9102251c198c4c91055b4aef8883a5bad1ac8513f4d436a15c0745b399",
-    "lastmod": "2026-12-12"
+    "hash": "5b2e6dfd7bcaf44df007a2f578538f4bb06a95ab490bf8fa8f9e3eaee3321ec1",
+    "lastmod": "2026-12-17"
   },
   "/klinik/acil/toxicities-poisoning": {
-    "hash": "75b687bf9ff514fad70799e391a18b7a68397afea503a6956eb7e9df1f65fb62",
-    "lastmod": "2026-12-12"
+    "hash": "6d536870f2ec787f7c1c2570f708ce0b8cc26cd29afa27f54a19a088bc723648",
+    "lastmod": "2026-12-17"
   },
   "/klinik/ozel-alanlar/clp-medicine": {
-    "hash": "e4fae487147c05d0fde957fcdc92781c278008d19c53e09c42acb89c4f1f0f2a",
-    "lastmod": "2026-12-12"
+    "hash": "a5cf68d23194b09a3f7556a9fd00a64b22a0e32af0b9623a96be89b3a0f0ffa4",
+    "lastmod": "2026-12-17"
   },
   "/klinik/ozel-alanlar/addiction-psychiatry": {
-    "hash": "6f7a68a4b8d663df3ab78a8eaa77d50f08b15e15e967ee7b7ccc2cdaa566ef57",
-    "lastmod": "2026-12-12"
+    "hash": "896aab4412ad7400d383a7054ef82c2903954a6decd535960ae8a3b7be08ceea",
+    "lastmod": "2026-12-17"
   },
   "/klinik/ozel-alanlar/child-adolescent": {
-    "hash": "4a9677a8735d07c48702dfc0b18eb169f2b4699dea0044d65facfdbcc4b684d1",
-    "lastmod": "2026-12-12"
+    "hash": "dac87b5634461881c507a936b18e9ac329236d818b26ea3c415d73e65edf44f4",
+    "lastmod": "2026-12-17"
   },
   "/klinik/ozel-alanlar/geriatric-psychiatry": {
-    "hash": "d75eb404ce9d7ed60ed79fa751fe13fb5af23217b2792c404cc5c4d5f1a29af1",
-    "lastmod": "2026-12-12"
+    "hash": "1043e6e63b8c4c42148fd8daf52971f756becc85c31649345fdc47944d3a3ad5",
+    "lastmod": "2026-12-17"
   },
   "/klinik/ozel-alanlar/perinatal-pregnancy": {
-    "hash": "d999eacb4890c1d26e73e56cd732934c8bd52d5b53a237f419dda892726860a1"
+    "hash": "c044a62e10f936bf47555b4980b3078a8a645c0ab642215ce35481d7d5ed6d46",
+    "lastmod": "2026-12-17"
   },
   "/klinik/ozel-alanlar/sleep-disorders": {
-    "hash": "9f3c972ebe6c0d5c0081f7483df3fcdb9363da698eec4bb21534ac89957b9e85"
+    "hash": "a22620de1cd277003e898b22d60b57d41f16c5775872a463291dd1e0bfb292d1",
+    "lastmod": "2026-12-17"
   },
   "/klinik/ozel-alanlar/neuropsychiatry": {
-    "hash": "0165ad6792b91a33eb81fb5993869788c3542005c7b78efbf413ced750fdcd0e"
+    "hash": "75f7a90b0dda2dc11da856219287ab4f2d426e210b9ab2079ce956fe56b0ed85",
+    "lastmod": "2026-12-17"
   },
   "/klinik/ozel-alanlar/forensic-psychiatry": {
-    "hash": "f58ab5af9e58db21087f1b3b6fc7b58681e75fed5550e1a642c5ffa28b4a93ec",
-    "lastmod": "2026-12-12"
+    "hash": "0a22d03861883abe115b14a34f895ef81362334569da1527568bb57b977e5a13",
+    "lastmod": "2026-12-17"
   },
   "/klinik/olcekler/bfcrs": {
     "hash": "f14e1695f7bc7dd0ff31ed73d8af9f872fdbe58354e32b996290444bf83bea13",
@@ -3626,16 +3649,16 @@
     "lastmod": "2026-12-14"
   },
   "/klinik/hesaplayicilar": {
-    "hash": "37cff49a71e483f776bb90e229547c106e1c5fc2deefdaa8efd8262b72e65e0b",
-    "lastmod": "2026-12-14"
+    "hash": "4a05d26a793003c501e0ccd635508435c540d519b8da2756e4381349e2e9c1b1",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar": {
-    "hash": "bb5efbe399502bd90595cfd028be1e179457ddc7a1494fa4d01c19c21a00d424",
-    "lastmod": "2026-12-14"
+    "hash": "9f152929fb8408251a840bbbf8cd231ba41affda2e8b84557d04381e2b3dd752",
+    "lastmod": "2026-12-17"
   },
   "/klinik/sistemik-tip": {
-    "hash": "ab6c64f5b64674e0bed9bc03452463f84cff04995ad816f77e0a91508e86e107",
-    "lastmod": "2026-12-14"
+    "hash": "61baafb93ebe9071ed1efd93f360b5f62076a3137cd206cf599d626d4d7d894f",
+    "lastmod": "2026-12-17"
   },
   "/klinik/hesaplayicilar/ckd-epi-2021-egfr": {
     "hash": "23974e7bccdb40d72c47d5a750a22977d575010b8155f26a4c406d59dc3a0d72",
@@ -3718,204 +3741,204 @@
     "lastmod": "2026-12-14"
   },
   "/klinik/laboratuvar/hemoglobin": {
-    "hash": "cb95b1fbc2dc33348ea17840d19fc0d925a58c6030c64b77c3133540e86cecef",
-    "lastmod": "2026-12-14"
+    "hash": "b71cb4bfbf71b0add198f46ecc71a7c8e3c783720a29074fbbd62e051793d113",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/hematokrit": {
-    "hash": "1ee343c07a00ccb16be362998102fc81040671da4082e3f0a551795ec144af8f",
-    "lastmod": "2026-12-14"
+    "hash": "9aa51acb51607cd8363d59546c78780c47bceee6f939eaf2206d3ea3d366afda",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/mcv": {
-    "hash": "9745fd4a7b17e87fe77881c94726d50353e98226807056329f90a71864a714a3",
-    "lastmod": "2026-12-14"
+    "hash": "557269933b551d135bb154132616790ee151483d7869b81e39bb01ed083e5fb2",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/lokosit-wbc": {
-    "hash": "6b27ebecaf0ea9c636d5b8fa45683fa29a4d11ab5b880d6370dcacd4c5e0e698",
-    "lastmod": "2026-12-14"
+    "hash": "133364ccb779e4b2a19bb1b792c68d5830fce4e62b0a7a63d262a9a6c3b4d8ff",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/mutlak-notrofil-sayisi-anc": {
-    "hash": "f88afba3788ff19e5314e8e53b19c1c52f6ed817e63b7e5dd752af33745b3c50",
-    "lastmod": "2026-12-14"
+    "hash": "6442da9544d7632acbdd41cc9bc31f27bc6ca73f301c7bcf9cff37c2b7ef9154",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/trombosit": {
-    "hash": "80f62b46b9d8eb309fd04c560192bcfd92c5981f636f8c9a1cff00ae6fc079e6",
-    "lastmod": "2026-12-14"
+    "hash": "053f9c8f55b8c4bfc21c21370f32096ce8e54b50c886977095c9a77c5d32c10f",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/ferritin": {
-    "hash": "73d116d1061e8191fa6d794d251e75d495615f576e3de55374bbdfabea4064af",
-    "lastmod": "2026-12-14"
+    "hash": "7839278a07be934e803749f5a312b62e23f09aeafb773557fe8843e481bff1b4",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/serum-demir": {
-    "hash": "4409678c156af3140fc5c7543914c74af2e13ea5274ba8a957dba2fe3c75128e",
-    "lastmod": "2026-12-14"
+    "hash": "b0765a71f27a73f9410fdf3d1969784f3d9d82dbe0a47abfe77acec4a97ba7fa",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/transferrin-saturasyonu": {
-    "hash": "cfe189831a77cd135b66885f8a107c123ecf1216590dd858034776797e7b8e67",
-    "lastmod": "2026-12-14"
+    "hash": "0f3b442f8158145c6279ad4efb0832c17003d4a9190064f582d84576729707d5",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/b12-vitamini": {
-    "hash": "ad9a77c56efea3fdcd2245930895937085e4b7bbc6c81cb6c6eb5b5874c430d7",
-    "lastmod": "2026-12-14"
+    "hash": "c711c13964096b2d56b87ec83e67ada354cc8fb3ee22cdb8e6704b1a2ab64851",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/folat": {
-    "hash": "52b54b25e7d4969ef1c013e4b13390ae9876b9e4a09b0a51be6460a7b3795e14",
-    "lastmod": "2026-12-14"
+    "hash": "f73a8aeac2a5bbbbcbcca2a10970578de1b712f450b984f86b9f73f8572c2ab4",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/tsh": {
-    "hash": "c7a1580e9bd162bfd26af7925882779cd7faaf9f109fd60e372a96f6a89861b2",
-    "lastmod": "2026-12-14"
+    "hash": "809a16651172e63cb394283dc1e7cb612c9e6afec417240f219c449ea3404ba4",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/serbest-t4": {
-    "hash": "30d9762b74e6075cec29a6e6516dd3e158bec79f394a7d4f46e438de779d1260",
-    "lastmod": "2026-12-14"
+    "hash": "9fddfcfc03f96a4d92129ee54a0d430d57b730814bf1c0c306096114a75bc3b3",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/serbest-t3": {
-    "hash": "4370c126765ad7dc1a96ac0c066691b3706751ee05bb380c1d3d067c3322dddf",
-    "lastmod": "2026-12-14"
+    "hash": "78809473e4d3cc1b12b6b3152e5d518f6de23975a7f19bf5fd55f842dfb4fae7",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/prolaktin": {
-    "hash": "e9b7f75c341bbfb3374e6509fc1db8b5a0ae7768fb1336634ed498c34a46a78a",
-    "lastmod": "2026-12-14"
+    "hash": "42618f7909395407eb8b3f940e53f1652b7507b43df1bbb213aaed4bfca16d36",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/kortizol": {
-    "hash": "b9fae3d9263a057fef82726153b83afed6c68e99e355cda03c7ee0576c1a720e",
-    "lastmod": "2026-12-14"
+    "hash": "2d852f83daa155bfc98acef1336159ecf25e076c1720300f1e5758c0b810de44",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/d-vitamini-25-oh": {
-    "hash": "cacb608a21d4a09eab0a6621a5a71e46cd164fbb760acb94fd4e56ab097bfed1",
-    "lastmod": "2026-12-14"
+    "hash": "17bbc65912dfd8c5162ad63da4e56e79b089e6dcbdf7b1c8f4cad8b92dadd7a2",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/testosteron": {
-    "hash": "74dccd81498724898c22f566b7675862f3125e766152390e62eda240e43ef602",
-    "lastmod": "2026-12-14"
+    "hash": "02e0cf8ce3d8d77bb8f61ee35e6e30e9b3e0f06875ceb70c6f5f0f0abfdf2886",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/estradiol": {
-    "hash": "2106235374e2dd0901fe8d61871ab5a07e0599a45581acc816a6b59f119bd693",
-    "lastmod": "2026-12-14"
+    "hash": "25a59cf61716783e2afc86e632401773a53474dc50105e12df180644cfe2e067",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/glukoz": {
-    "hash": "70ba91ea2e0adb90209ddbd99211373818d31a326d3a8736ffc6ac679a1facd2",
-    "lastmod": "2026-12-14"
+    "hash": "9b0a717d7836503b74196fce4d951f23c510d0aee2a79e684788af0a0bfad834",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/insulin": {
-    "hash": "e1b938339f6bcd0948329909b34b2bfc42f97f0c99d16c9ecef59c47fb200ba6",
-    "lastmod": "2026-12-14"
+    "hash": "47e9476567a5a383f19c8ed5a3fd86f30aab57f21e8f342fb35076b43d33bb35",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/hba1c": {
-    "hash": "26e457ac8a6c7fbefb8521057bab773d35a1389d6592ff228e8871765ce2b2b6",
-    "lastmod": "2026-12-14"
+    "hash": "b9dc643f2f5cd1144a5553a4721d2226faeaf296676432cf29e617607aa7b550",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/ldl-kolesterol": {
-    "hash": "92025db5f9ebac4b64108a82c80745bb4a74e3b6a60d750a3acba7e5f4b8a1f4",
-    "lastmod": "2026-12-14"
+    "hash": "37a1050f6fd618516d57fee209b69266f172354995728fa111c201094f4c8ce6",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/hdl-kolesterol": {
-    "hash": "00f43c4aa1636fe03c652db073195f6633d9c5a3cd2e20f6cb3c434ad8d2d83e",
-    "lastmod": "2026-12-14"
+    "hash": "c26ef88f0aa9690514dc35aafe608c8086325df83a48bff40ee75a115355db42",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/trigliseridler": {
-    "hash": "3bc1a4c47601f03c758aa13308763b050915feb0a01d0a288b45f65cd8839ddf",
-    "lastmod": "2026-12-14"
+    "hash": "9a6b55772432997b321fb491c960672e1c0e7a93b8a9bb8b667c91d8cb26685d",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/total-kolesterol": {
-    "hash": "27ba8ae6a9bee65e0e25dfd850ce3ab61f1ac60b2f1362839f4fc69bfcc02afa",
-    "lastmod": "2026-12-14"
+    "hash": "c340a43ed462f8ae27577c6a7495d8a6dee3fb894f948eab3376d4f418f1fb9a",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/kreatinin": {
-    "hash": "278803ebe87baca324ca3b9f3f303fc3dd711a731a13603f6d1a4587aaf1f44e",
-    "lastmod": "2026-12-14"
+    "hash": "09df0dba875de1ec2ecf4b0aa22aada8712bb04577194d56cf8dbc9ebf22075b",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/ure-bun": {
-    "hash": "d6dd8594d53744cf7e7bce7e7f5be81021a2f26ea11b3f7cd23ca026549c1461",
-    "lastmod": "2026-12-14"
+    "hash": "fd9d2cbded8abf504eece812bafad6cfa1ef72929fcbbf6cb2991f9ada810e81",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/egfr": {
-    "hash": "e0fcf5813d5495f640558e5e20acc413cae491b1e9865c6f4b1d05ce930ed593",
-    "lastmod": "2026-12-14"
+    "hash": "1717ed04df468af5997e8b9a091a23fbe9474982d6379e9fe5b758e517bb4b4b",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/sistatin-c": {
-    "hash": "a20ad239add5a6aa942d723767e56cbda9cc3f2e70a27f81e1d95ca26ab5874d",
-    "lastmod": "2026-12-14"
+    "hash": "789a67c1a7865ba07149d8b0a1541e51e7f534af31cacffe0f609bf2467ccd55",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/sodyum": {
-    "hash": "afa25f30e524d32554a6f1a5072af6380e100dd84f3989e263b43f2b639b7df9",
-    "lastmod": "2026-12-14"
+    "hash": "ef18e298450e245049d747b26e579b7709e4ec204f1b7d93a58fd1b636d44857",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/potasyum": {
-    "hash": "f7f5678555e5a5f9b41873e662c4eceaf9b6648e351add2d7238fd166edea893",
-    "lastmod": "2026-12-14"
+    "hash": "aec2e45176442d0708a2bf65919bb7b90267670c049ec22a6609ffc923b93ad7",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/kalsiyum": {
-    "hash": "adf4e4da9592e905e03cf78a044aa032821c34a20f058cd4ce3ecafbc36018c4",
-    "lastmod": "2026-12-14"
+    "hash": "e458732eec9efab366ff1577e802afc83216e4bdb55be3dcda4dee9d6bfc6e6b",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/magnezyum": {
-    "hash": "057db890f524316c97007aaf7ec526849e5774513f4af4e2ac12e3a4ff13b08d",
-    "lastmod": "2026-12-14"
+    "hash": "86857f9f23e4b604b3ba6edf45449093cdaefaffa2d5650adec42febb762d328",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/fosfat": {
-    "hash": "4919eaeefd3a27933768f107441e4739cb1ff75e7e018c3eccfc17ff4235f50f",
-    "lastmod": "2026-12-14"
+    "hash": "8d5beef821f19439b2b58926ee3d7d66165ea40d10ea792178be4f7d86c3fc1d",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/klorur": {
-    "hash": "ff0cf37cc1270b187a813ae8bf521c6c1d0cde192c604618329ca04a696605a0",
-    "lastmod": "2026-12-14"
+    "hash": "80729dce7406f4f1718b42966dde4c46c9b83bda774441ee1c9d3de9e0a68433",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/bikarbonat": {
-    "hash": "3f7c811404a0b86fff2c5323995f3666b6b2472efebfa501e064e80d206e6aef",
-    "lastmod": "2026-12-14"
+    "hash": "01b20eb7d5972c4ad02cb4a09ac0e80f1ed5eaa441e18684e7dcb4df2e02ba52",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/ast": {
-    "hash": "c30eb4758a7755e71a564c0f7d505bb0299b3750c30c3881e3b5a945f0711dc7",
-    "lastmod": "2026-12-14"
+    "hash": "5f64bedaabc9c1b7a1c705151b9b2f23542434f6db6dae5a27f4108e830d4c56",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/alt": {
-    "hash": "54040ad94adb0a251fe6f7c81819d6af09e684013d42e54d54f5549aa126bb89",
-    "lastmod": "2026-12-14"
+    "hash": "2eb92fc9676cfce587ac8e8692b8b744a7755435b594b293615a1148e0687c0a",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/ggt": {
-    "hash": "d63f29b2ecb275ca0549126bbbe9619d81ecdea51995d3311fc5c4d50fd7dc75",
-    "lastmod": "2026-12-14"
+    "hash": "d9ba0f5f242104844d09fabcf65f746cbf26188e0fe8a85a8a5cbf4d3868b66c",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/alp": {
-    "hash": "73add24e1dfa87dc147d632191e530d6c7fcc0d2f3f581774caeca3a6eaa3c32",
-    "lastmod": "2026-12-14"
+    "hash": "36fa4cebdc5375abe057d03777c67518dde45a71c9f90952a193188ae726ed8f",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/bilirubin": {
-    "hash": "391648635065bb7926b62c5a7ecf317f58f69e00b924b9023d8bdd99eb94d3f6",
-    "lastmod": "2026-12-14"
+    "hash": "ca94a095596673a90d88e6e66dc9137fa141f1217cae3c5c197dfc47a38af53b",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/albumin": {
-    "hash": "20c5b390d3e4698d70ec96b1985f1656deb038dc5a35b7ad5fb7276414d712e1",
-    "lastmod": "2026-12-14"
+    "hash": "cdd010660fa21ce7925cff8da455085c00a78927be9cbac0840b95412510b620",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/inr": {
-    "hash": "a073c3cf3275b687aefe64ab08578ae97c476bbb245d14c2c319768e4d84983e",
-    "lastmod": "2026-12-14"
+    "hash": "60d159d2920c114efc94af0f7bc481f2050e344bfae71d209533105c956c8a96",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/crp": {
-    "hash": "4ab9ae7403295a4ff0be8a4954a121415c5b95fec3db88e1afd71617149c3135",
-    "lastmod": "2026-12-14"
+    "hash": "d20cc15ff2a55c21284d000edf20efc4a3be1254c758c959d7dfc0512ac1ec53",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/sedimentasyon-esr": {
-    "hash": "da9aba52764f6a781acd32bcbd88d894acfdf93570038c3478a0145291242b8d",
-    "lastmod": "2026-12-14"
+    "hash": "1108cbdb0012a5abfcedec2d61b0738144c9b9c9d3c36776f4d9bd807c46c96c",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/lityum-duzeyi": {
-    "hash": "c2340f8e6cbc84e071ac135713388ff140ffeb73e72b30b4d69962045edbec36",
-    "lastmod": "2026-12-14"
+    "hash": "434f76be0ae29121cc8b11ba452fbb61d66b1ccd8bae1bfb1c763f03e00305e5",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/valproat-duzeyi": {
-    "hash": "630c650cdf4ff90f98b3834c2c82bb53bcc77ef100c832c7babb851cc428d09c",
-    "lastmod": "2026-12-14"
+    "hash": "55884476ba57bb9cfe387327ff6ac6b7d4101e2b1d6e49d6980c2834c10c0367",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/karbamazepin-duzeyi": {
-    "hash": "edabd7fdf032c0ea9100431bd3f963e756a4eebf7454436e2a9b32452eb79211",
-    "lastmod": "2026-12-14"
+    "hash": "d98ff7069c66633eefee3b976cdc00f9148db570b13c62cb09fd956f7554a83e",
+    "lastmod": "2026-12-17"
   },
   "/klinik/laboratuvar/klozapin-duzeyi": {
-    "hash": "e220b8c78a42d82994634343daca8b0f2483db71c76b3e72d76137e50131c500",
-    "lastmod": "2026-12-14"
+    "hash": "9a06d7af4f3456f28b609dfd7f1c5375315b9af055490769f821173f3cdcab6b",
+    "lastmod": "2026-12-17"
   },
   "/klinik/sistemik-tip/hipotiroidi": {
     "hash": "74a6c0af40e5def09de7f6a95b98a6f9b4ac0f7dc499551e00a53061b44afe0b",
@@ -4078,8 +4101,8 @@
     "lastmod": "2026-12-14"
   },
   "/merak": {
-    "hash": "8bd983c1cc1b8fcab5c0ceb5fe493ee8e1ab56ed39c19aca07bc78e203fb370b",
-    "lastmod": "2026-12-16"
+    "hash": "7a050941b7449e8de739c7c046905789ccfb899131b7966ee7482a4f56a75dee",
+    "lastmod": "2026-12-17"
   },
   "/merak/arsiv": {
     "hash": "0dca52772981c3e5dd36e1260c42bfedfd5bf3f37f63baedbb0659fbe1a61b96",
@@ -4518,8 +4541,8 @@
     "lastmod": "2026-12-16"
   },
   "/noropsikiyatri": {
-    "hash": "ad212321ee7b91294de9f003ecc477e0cce94da3751384242d102056e3cdbb9e",
-    "lastmod": "2026-12-16"
+    "hash": "2a73f88211ae496b1e5d0c33495be0e782ad0198397e18016bf0d65fe68b8d05",
+    "lastmod": "2026-12-17"
   },
   "/noropsikiyatri/alzheimer-hastaligi-noropsikiyatrik-belirtiler": {
     "hash": "a95bab0aa4c52b2eecf74b4d8f31d41c9e944d1f735eae15f414feef08e699d8",
@@ -4906,8 +4929,8 @@
     "lastmod": "2026-12-16"
   },
   "/en": {
-    "hash": "ed565b1cdd7a9a6ca896a2a0cb5f73370ce1d70a4586cefdd521b6d3b37aace9",
-    "lastmod": "2026-12-14"
+    "hash": "e79d4c8504d2e2776d0da58781ba9b5d4ce5537227d7c45279862cc504fd8f35",
+    "lastmod": "2026-12-17"
   },
   "/en/explore": {
     "hash": "16eaf55b2848a14087403095cc2871c5f2867d3001f7c17704ab4001f2fcff36",
@@ -4927,7 +4950,8 @@
     "lastmod": "2026-12-12"
   },
   "/en/resources": {
-    "hash": "2456a3ff80abe45e5af34c087ee1ff21f19b050333d5d1eeec03e1b7e0dd75dd"
+    "hash": "b008b59409f5de2535d3a1b0fc58e8af6bda79ccb079e4d7cbf8be451aba9b44",
+    "lastmod": "2026-12-17"
   },
   "/en/child-adolescent-psychiatry": {
     "hash": "b0c724e75755d21cd3cd81b51f08417e079f30e6e97accb4114b3c2638af59ed"
@@ -4937,32 +4961,32 @@
     "lastmod": "2026-12-13"
   },
   "/en/sexuality-and-psychology/module/psychosexual-foundations": {
-    "hash": "d4d373e79efe9deedd3f606e60fab595241def78ed27423c0bafc8e880266599",
-    "lastmod": "2026-12-13"
+    "hash": "64d0e02db0c5a9158f4f644a3558773342b576e4391a8dcf3ad97b01351f9345",
+    "lastmod": "2026-12-17"
   },
   "/en/sexuality-and-psychology/module/sexual-dysfunctions": {
-    "hash": "6f7dde1b1fa03859a2910651b46774a77b223eb7d056f6de2308c3ab25e74ca5",
-    "lastmod": "2026-12-13"
+    "hash": "124eb19530bec9fc6cf5d4af963df75073c2ed4cd8b42da362cdd59dc3d14c60",
+    "lastmod": "2026-12-17"
   },
   "/en/sexuality-and-psychology/module/psychiatry-and-sexuality": {
-    "hash": "e025ac499344fb66c49a2a15eebda48e6cf506e561da4e8a8494323a3e9c4c24",
-    "lastmod": "2026-12-13"
+    "hash": "7a7881643da02c28df3e134e2b53094f386f854fdd800f15596ab84a103aabff",
+    "lastmod": "2026-12-17"
   },
   "/en/sexuality-and-psychology/module/psychopharmacology-and-sexual-health": {
-    "hash": "8b5f8ab755968b2018a6a2a11721adf7082dfd91273ea0e9d78a979997921f98",
-    "lastmod": "2026-12-13"
+    "hash": "cf8ccb8d365eb083986503bded9988e355b801c4103b074fa8a31674265d5db8",
+    "lastmod": "2026-12-17"
   },
   "/en/sexuality-and-psychology/module/sex-therapy": {
-    "hash": "3afceaedb0ec4bf751c81756fea11e8186fb1537f140d5be9650e391e3407aff",
-    "lastmod": "2026-12-13"
+    "hash": "614cf845cc9632c6fc323b4b42ddade35c8d9fdb083cfc8ee61966ec9578ae9c",
+    "lastmod": "2026-12-17"
   },
   "/en/sexuality-and-psychology/module/relationships-and-intimacy": {
     "hash": "2399c3a9276290e87bc2ec67cc0c7176afc03ea00a43992b48419722bf04282e",
     "lastmod": "2026-12-13"
   },
   "/en/sexuality-and-psychology/module/special-clinical-topics": {
-    "hash": "292d0a10e2e85f95c295454ab6efceb3f1f5efeb9310cb75c90808effb2fd908",
-    "lastmod": "2026-12-13"
+    "hash": "367ae5a75aacba745ed3ead6979d7d61257f0e155e9c9356a6eb6918c6dd366b",
+    "lastmod": "2026-12-17"
   },
   "/en/sexuality-and-psychology/module/clinical-assessment": {
     "hash": "9ace51b42a40bd0d2d53d84589dac94b4460c7c90864a89f639b33ff553d0937",
@@ -4985,47 +5009,54 @@
     "lastmod": "2026-12-13"
   },
   "/en/everyone": {
-    "hash": "d821c15507c55de63ff448689a24089987bc703b3392628e7cf0275a89aef782"
+    "hash": "5b79c053da19369ca7dea4bbcd7fb7398ee88d996fdc85c7f006ca048b39b323",
+    "lastmod": "2026-12-17"
   },
   "/en/everyone/conditions": {
-    "hash": "eaed1134327f60577de301fd613014df3df3328180ef3ddb86dc72fc96163891"
+    "hash": "de658c1ddca789437b0b174933a8588a173e7b353da8cf335baa24f30e349cbf",
+    "lastmod": "2026-12-17"
   },
   "/en/everyone/symptoms": {
-    "hash": "0fa22cd4287f30c8106f60477b7b1588f414375a7fbef6abc141c448b2274fc9",
-    "lastmod": "2026-12-12"
+    "hash": "211aabd564bbfc7d092b1f409678773b639026b62e279438b9776068c6981700",
+    "lastmod": "2026-12-17"
   },
   "/en/everyone/therapies": {
     "hash": "b5066370f970714a121a31a1decd64d2ac6f3c6cabe57f20117d90ddff60e47c"
   },
   "/en/everyone/medications-faq": {
-    "hash": "5ede4a0fd90ba799813ab08a87e07a4064e05934a936533df721f30935405412"
+    "hash": "ef5d2703779f61e2828c2617bad89e24ebf75120edbfdac5d7366e2344e8356f",
+    "lastmod": "2026-12-17"
   },
   "/en/everyone/facts-myths": {
-    "hash": "8fcde5828bdc8901f66e56549d668599a74bf4b6f242f2a6d32d0cccc56fa897"
+    "hash": "d4a55f7e54ae9042cd97f434216dd43cb7ff24e933f58199cc5962a7d358ca41",
+    "lastmod": "2026-12-17"
   },
   "/en/everyone/emergency": {
     "hash": "04e9cde297fcfdd9cc7fe529efa9cf9d6d5bab337d09120941362220cd28e917"
   },
   "/en/clinical": {
-    "hash": "eae18cf2bd8037481330e4d051442a8e39df24d2782e93a11005a7788752a850",
-    "lastmod": "2026-12-13"
+    "hash": "250b069e056a2e6502ebf18fcdea717a02064cec3546eb65efcc35464394bac8",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/calculators": {
     "hash": "efdb03c39aa6d8ae0263692c280c24c80fc06a15caed3d967c0170fdc38a0ec0",
     "lastmod": "2026-12-16"
   },
   "/en/clinical/assessment": {
-    "hash": "e44a16c830b77694b821046e5dac3560ce79474dd70fb6d9bbe4fe81a74cc53f"
+    "hash": "e30fca3719c3d6b09e453d370c160862596266258a1f6991efee5eba8e777a65",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/scales": {
-    "hash": "8db33b0e3d19c1693632b0506e08b21e0a1acc59b94418ee557469a6330a99e9",
-    "lastmod": "2026-12-13"
+    "hash": "8237a3fd0273d8b73967935900c57e616fdb0485f2ace439e4b65e0bf794db5b",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/disorders": {
-    "hash": "8e714570e5250154382ca72bf3216ba1fddd5065a3d4ac79ebcaf709abf2ae5e"
+    "hash": "878a689bd6c844a76d7a87924d7291eda7e900d0901608904205e807cbef0098",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/medications": {
-    "hash": "d0b062375034c33366379a62a28aa806c891fadab9bf3343d04ffc03c1d29533"
+    "hash": "0f0874d9934062f79e9d0d4c6f3dd873742250a544251ec45721bcebf0893377",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/emergency": {
     "hash": "10c56269c2f263eb1e9b3a094fa9937ef986d21892e8a1e0b70b7cb9e5ad846e"
@@ -5038,10 +5069,12 @@
     "lastmod": "2026-12-14"
   },
   "/en/psychodynamic": {
-    "hash": "aecca02c02a00b35c0e86359bcd9970d4138591830369d5e51c74b2a603c29e1"
+    "hash": "1f0546328462ca53615714bf568d4b6c5d5dc9f087c6f7c89ab6d80a7114e563",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental": {
-    "hash": "0bfbcc3b89f0f79c020730cda7dcad0878e75c7def7bdfa82277872cbd4946e2"
+    "hash": "fd2fb18fee0e5552c5872aaf5372fd7f4d372bc25f990ea77d7771eb855db2d4",
+    "lastmod": "2026-12-17"
   },
   "/en/everyone/condition/depression": {
     "hash": "8d78546326390a8a0f6c4b96823169ed23cb5ea36b8e5435a647b8861dca5bd9",
@@ -6994,34 +7027,44 @@
     "hash": "35aad2d1a5fe6be2c22214217b6a21e4cd43cff808a950bef0d880147d161ec7"
   },
   "/en/experimental/drug-interactions": {
-    "hash": "b18aa816d4c7b2a0304e34dd4cf030d6c58bfa6ee2fe2788bf2d439c93264590"
+    "hash": "8bc87d07d9400f19e1089eb5a5d2d3209f6dcea6e5c35e8a4f4c204ca1c2c883",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/synapse": {
-    "hash": "3ce050e95fb0c46235cf14fef0967a700de6e0e3ac7b624c124d979a248f8ef0"
+    "hash": "f6a91daf9b879914498831e519b9add7bcebb97a9bdd1236b541858211d8cc20",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/pharmacokinetics": {
-    "hash": "cdede72c4d35636031968e6f6a675cc0937de1a3e3a5b02b8e5b686dd283f446"
+    "hash": "06a631b394cbe1865e82fe13ddad71bafa8f3b9bc93e5e754c768c19c8b99800",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/brain-circuits": {
-    "hash": "a498c60c419df380714acf7efe601152e26c0728f39410d80ddc0a80cd8d1f81"
+    "hash": "93be7aaeb0f7ccb481c9cb0df75bf0287bc142420104833b88d24e1ceb1fed6b",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/sleep-architecture": {
-    "hash": "2ad620714fee1936dfd0edb7ef4a66afa0112e468cd4bddf0f42590eef1abcdf"
+    "hash": "a3b4e553ec589b3d6b439eaf3b1cc92d5648311c15e82ef2f2a85ec76bc25c8f",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/hpa-stress": {
-    "hash": "4c997adcbef2c8ef8fd5854180c2c2c3d7360e057dbdef6269a6db923e2320d1"
+    "hash": "701db6441021e37a72c8bc9139120bc029a20dd6d6f4b740826234604cc4b976",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/autonomic-vagus": {
-    "hash": "01f155c862d51ec3bf9f9995bec5065deb7c5d71fa39dfafc3dcd2a506a33855"
+    "hash": "93972cbdad0535e9cc0cc3096dce9347e4a2dfb2d96987f32132070b9adcf437",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/neuromodulation": {
-    "hash": "7e3d6e29a8e7d2e7efe9496d108c157aa955a4a796ff904131d714d8bb81ed86"
+    "hash": "2a183e03a1cfc6f5f1eeb21dac5d2c88f3b0315e82ee2eb896f42d42983b364a",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/mind-map": {
-    "hash": "9eb17c3f6427d930dbf721a802b4d7a7a3449f125a8f62e97b288815fa0d56e0"
+    "hash": "5f0b08b6d683b26e2627f06854b1d6e888932919964531fbbcd55208cfbd5fd0",
+    "lastmod": "2026-12-17"
   },
   "/en/experimental/defense-mechanisms": {
-    "hash": "c79ebee46547a624ad484213299b42f801259e831bf328f1660971581f8c8049"
+    "hash": "a02554d1f8a8f547aa472ed54ae7ee6a0df13438dbee56c834aae8d952c61977",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/disorders/mdd": {
     "hash": "96733f5237bdc5ca31c562f58fa4c27899adc49b1861cb89f2414a87f14a9909",
@@ -8047,46 +8090,60 @@
     "lastmod": "2026-12-16"
   },
   "/en/clinical/emergency/agitation-violence": {
-    "hash": "a8fa613ef453111b02338d94586ecf5bb60a57590a815e021eb4cdef76ca98bc"
+    "hash": "a2efedba7fdf430f67c396e246e94639b543a6179eb5b1259662b6d83b0a68d9",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/emergency/catatonia-emergency": {
-    "hash": "8a83a03e8471a21d972a2780abdb2584a902816d532eb45423bb25519d804283"
+    "hash": "7e7577ebf1df07497c94633bad03f41b619de0f78677f0f1619f4f1d9b77f274",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/emergency/delirium-acute": {
-    "hash": "d87706a556cead8f30c9a0a1aa0a304918e826d164d29360028dde2d52525b0e"
+    "hash": "b34dd5d056fe084f71e923354d8f6e94a81c91b9f44e794c60113fd40c2d1421",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/emergency/suicide-crisis": {
-    "hash": "3c80d39099f87095db826cf3fa551b0021c7e977c7a5908e5e5b7138a8f8ac06"
+    "hash": "ecea06074760fb50e289ceb7dfdc9dc0cfb26af26ec3e55fbf0d9cc7097f9b09",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/emergency/withdrawal-syndromes": {
-    "hash": "056bc78aecbac76bfe6d742829f216b184ee5556ca750e941dc7358c00c972b1"
+    "hash": "eb3cf892ae484022b542af44c2f852b1122ca810513b04dfe13cc5b25cf5e825",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/emergency/toxicities-poisoning": {
-    "hash": "43e0632197a95d8edb0fe4f3d002e33fcb4ceb8970e68d00eef7c9dad00d5c8c"
+    "hash": "6ecd3baab5ecc67f859fc500bf71a1a9f73d29a2197994326bed8f3ab8c8e28c",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/special-areas/clp-medicine": {
-    "hash": "648e7c8c8667519a22f79ed1e799eaf052c2776f40979d672c39ccd132b8926f"
+    "hash": "a8ffa4e77256f0a6989912bd153b1e3427326322e9f64cbaf9ef0fe7e63a102a",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/special-areas/addiction-psychiatry": {
-    "hash": "07904feaf6ded13e097e22b25f3f3c6d1f3ac785794b27a7c7bbcc2cf9a122f7"
+    "hash": "4720b1b996595d423b676f093f3eeec3962d997c5d2036f4af86f0e81f19e455",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/special-areas/child-adolescent": {
-    "hash": "4cc3a55a7235b9361ccbe72e18f17c1740782142b594ad585a39e9ad7cb93e07"
+    "hash": "a53cf179fd7ae88c8cf5ef0240ce1d1d94a436b597e68a2f16450c8d4d93662f",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/special-areas/geriatric-psychiatry": {
-    "hash": "718504d0e96baf95302e2764691ce7354083c7f84331edff1710ffab1b2bc6b0"
+    "hash": "55601297142bed73314073a6d009feaedae26ece7a950441e3cd8591bc7053b4",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/special-areas/perinatal-pregnancy": {
-    "hash": "605db484d94965f8b01b102d004bee22d48d9836438352fbe676103082bd92f5"
+    "hash": "afad7f23b0a55f5a1a343910be8784194f9fd5425a455da1b61fb97b9fa7ddd7",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/special-areas/sleep-disorders": {
-    "hash": "6f41efe4da26f685fcb2f3ccc856075f9320662ad18fdcc79d370907d79d1140"
+    "hash": "f4e4c8629b21f0e233cf6c51c4da6d7fd68ce24c6e7325411b657d39c4373bba",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/special-areas/neuropsychiatry": {
-    "hash": "1e88c64d94b6fb85d384fc8b1966fa249057017d9d409e79a860ef21e9580f73"
+    "hash": "ae590eb921abe3418931edeeab86415f96671490c670cfd7e2b6a2903939517c",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/special-areas/forensic-psychiatry": {
-    "hash": "787626179e92678a06918182b3cf3d3f595061e44e51ebff11f86692940a5450"
+    "hash": "2553495ce8f589522fac225661a73d2cbf46658a21d3b3d40f866fa91ab8d77c",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/scales/bfcrs": {
     "hash": "f67d464d72ba43591267de9163c41c39e82cfba4baa3512135ed011d9b781262",
@@ -8545,16 +8602,16 @@
     "lastmod": "2026-12-14"
   },
   "/en/clinical/medcalc": {
-    "hash": "e532dfb4c102dbbc5949e288784d47f6031ce13e8b84a6d3949c1ff41f6c3d6c",
-    "lastmod": "2026-12-14"
+    "hash": "5adeb83c18247af7c2d154ef7650ed901fa75238bfce4df5656803ea8a1d4148",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory": {
-    "hash": "8a9ec26b0631ba37076c2e43fb3c0acd0abd091b31075df3ca6ab915af47c382",
-    "lastmod": "2026-12-14"
+    "hash": "0c81c74f37a33cb839cd8021bb2efb0531455869d806ebfbedf0eb802dd20d59",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/systemic-medicine": {
-    "hash": "b5932b0be62d41b6f1b6923f63b3714f92f0c6c50613eb6783b9d9dc50e99bfe",
-    "lastmod": "2026-12-14"
+    "hash": "2e6db6a3d5024b4d60679c7a9fd91822685851589546008d8aa8ede67405fef0",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/medcalc/ckd-epi-2021-egfr": {
     "hash": "1b972111927ff69dd8cd6a01a1776c58cddb900d6ad97ec0681b7cc9b42f9cbc",
@@ -8637,204 +8694,204 @@
     "lastmod": "2026-12-14"
   },
   "/en/clinical/laboratory/hemoglobin": {
-    "hash": "8fffb94e1758fb8150dc1f204afe3fbe990038a3b66618a1869d6be688415902",
-    "lastmod": "2026-12-14"
+    "hash": "f5f4b8d7363f693380a00309849148398161155d305c1511c57c7686f9b65f87",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/hematocrit": {
-    "hash": "7ff58870d4826a499c32025bb9891155bbf05c2b8e0ad3697f668f89033b1682",
-    "lastmod": "2026-12-14"
+    "hash": "1bd4d1a572bcc6366fb61d66bcf32ef0944b4dd5deb2990b9c099829aed053d1",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/mcv": {
-    "hash": "c803a5968c22f01bd338b47f2ebbc309d583a4b060e68a3d80ac5295755a1e3e",
-    "lastmod": "2026-12-14"
+    "hash": "840ca0df935193f77672916559d3ff829f1fa23cc13d7e41b8758c16b757cb73",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/white-blood-cell-count": {
-    "hash": "012494202370eb8d3364deddadf832c74389d466927842f84b1e19f0cdde337b",
-    "lastmod": "2026-12-14"
+    "hash": "af12e62a043ff20157d2101871430fc00ae3f1fd4c4eaf8598e616f8309ff565",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/absolute-neutrophil-count": {
-    "hash": "8abed6489f2453037ee5bab7ea1b44ff37ca49370253c13711e9c20b4cb94135",
-    "lastmod": "2026-12-14"
+    "hash": "abe70f1f3832976efdb28b9f962e6d5961c4e7957883094068c9dd92220568b9",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/platelets": {
-    "hash": "02e1ccb08d5954c07342bc120656a439d8c22700e42384fb0fc2cb541189d0df",
-    "lastmod": "2026-12-14"
+    "hash": "d4f11e1b6bb89761806bfffde5cd33fa9508ba3750e9a4566dd33c98a8c5e3dd",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/ferritin": {
-    "hash": "a73143597aea726f537bb2d2e4cef067092a714e41bf33974c43f37285c5680c",
-    "lastmod": "2026-12-14"
+    "hash": "30d10bb4281a840ff6435011b30d3ca2aa5ac6f401e5fecd60b24d1d9e47356c",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/serum-iron": {
-    "hash": "e3ba9e77766471724b8fbba9c952256c78f85c21cb8c2a03bc33d4d6f3e2c7ec",
-    "lastmod": "2026-12-14"
+    "hash": "3c0a4a99dff32d1aa4656c0bf69df4060879afb8f33c75da99b9444831450712",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/transferrin-saturation": {
-    "hash": "7abc596bfbdd47d5446529fdc6b6f637a67b94358a87f273b97bed91ac1cbb88",
-    "lastmod": "2026-12-14"
+    "hash": "b0483111cc4e496f9960dd1a73a7cddbcdb8d10beb0ca05db5c94b8fef2aabcb",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/vitamin-b12": {
-    "hash": "88456583358547ba3f3274ff0325fc4b75636c75aa6d40b6aeee512dc9696cf8",
-    "lastmod": "2026-12-14"
+    "hash": "edba463d6f8e1d772cd08fcec466887f5c0be10d196c75d103756aaec3930dfc",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/folate": {
-    "hash": "9fe989360e89936875352003dc78ffd8e846ee4f1334c8e4428bf983b6c3b43a",
-    "lastmod": "2026-12-14"
+    "hash": "a50ed828502c5188172d6774b4ffee4319e2843c28ce426c81de975e07bcf1f5",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/tsh": {
-    "hash": "da974c5d4f612dc669a54b39f943e8cd7fc2832864be0f110abc0f757a47942a",
-    "lastmod": "2026-12-14"
+    "hash": "21d1ce57d1d2e94b5cabec59a688559eefb8429aa01e7d0363e9399b2ea18c50",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/free-t4": {
-    "hash": "10cbcdd99b6e69d3edde20e435f3a840ba8c3f9963f0573b12a643cab25e88f8",
-    "lastmod": "2026-12-14"
+    "hash": "3ba2acdb28e78e142d1cb168333e25a00f1df4dce0d0f561b662e345559b368c",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/free-t3": {
-    "hash": "a5d2253ff33ba30900b24e0b1d0ecada8ed256a9a7850c8e0608e69a41e589a9",
-    "lastmod": "2026-12-14"
+    "hash": "b1b0472397574b55e615008178e42eca28ac22edb934310e41a15b608e997f30",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/prolactin": {
-    "hash": "1478ab3a4cacc83fcf6f2d0662030a2b4e676eca71b6ddc76f65ba3202eb057c",
-    "lastmod": "2026-12-14"
+    "hash": "cf6358cd51a01946465900baf3ee2391b36a484c1491cefe15b94ebfd8a535e9",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/cortisol": {
-    "hash": "da7878070f4ea1fd53e9d37fae1535810efaf189ec4d2a201325abf8fce45bc4",
-    "lastmod": "2026-12-14"
+    "hash": "5f40bf2669097fc0f8d8e30a568ac1838830d64ea3304e4aef49baf6d4158b81",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/25-oh-vitamin-d": {
-    "hash": "77a6b8d6daaf777558c2bc803fcb1d8c015bcb5bfcbaf48932691d87753e78aa",
-    "lastmod": "2026-12-14"
+    "hash": "8a466b7ddb163b367e4022a5ad5df4bdb01bdfa424a8f13ead30c30c2e036bc9",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/testosterone": {
-    "hash": "099b6cbc272701987f58e9cd26c8cdae24c72558c3744c3773d96a0fdbbf71b3",
-    "lastmod": "2026-12-14"
+    "hash": "70ede14fc1c88589106e2337c23d9574c65fd7e33253305d7cd8befbc48e1c1b",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/estradiol": {
-    "hash": "ab845d99c7f3cd76ba36b238bdb2cc6d67a8b1d4f117f8a5467357c9025108ed",
-    "lastmod": "2026-12-14"
+    "hash": "bc32376caca6176acd6eea7f80fb2675c2edd895f4f232f9c6f4f0bb366c9206",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/glucose": {
-    "hash": "6d2e6acc5d4bb8dc25efd532e1dc60e9ac26866bc78ba6ea2a6d36610d8db593",
-    "lastmod": "2026-12-14"
+    "hash": "3df8fe0583269994f9569eeb54ed638bd2d1b2f8f9bb0b2c25e882b1660eccef",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/insulin": {
-    "hash": "e312ad23b103464b2301fa8fa9d1a0904094015baaff82a81eb6172f8b8d6312",
-    "lastmod": "2026-12-14"
+    "hash": "f7cb1d70f4280abbcc5ec80fdce4817ce81085e02c2e8ac901bee7be3f33365e",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/hba1c": {
-    "hash": "4af8006d7f635b83edee67cdeefbd88aeab9cb230d949ed1cd1a71371b6e8d99",
-    "lastmod": "2026-12-14"
+    "hash": "dfbe91c711687530b99fd659d410058bb3fa8143a165ab024260cd1737c8d17f",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/ldl-cholesterol": {
-    "hash": "cee0bbc869637e01c8097c027a5b48574f835b844e76fec83a320b74c815dab7",
-    "lastmod": "2026-12-14"
+    "hash": "98938cf454ffe1bc4753b867a8dfbd8ec6418d340b688b48707e465f6f24339b",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/hdl-cholesterol": {
-    "hash": "13753573c2616dbf21063a639f084640949b9c318dfe89a651339844d17bef29",
-    "lastmod": "2026-12-14"
+    "hash": "b08dbf20af297f466e4ff6c3d4a88941fb115cf8503980417058855807c0c026",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/triglycerides": {
-    "hash": "580c5f05edec0565831ca59b047548b1ebe38e095fd23864bf6c105bb69edf24",
-    "lastmod": "2026-12-14"
+    "hash": "dccdd854c3356ea7cc56e1ca8b5115e56966614e996d97f82f81c9e64dc22068",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/total-cholesterol": {
-    "hash": "a7b88b7276a44c4b1708d1c751c3d91cefb9114f6ab3a5a10c6b5fb2ba851d6a",
-    "lastmod": "2026-12-14"
+    "hash": "a15e98227f9c8bce7eb349d5bda05c56d33c0abbe0105312cbbb37217b064cad",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/creatinine": {
-    "hash": "4dea97b346d8c226d8fccc1a985a658e18f91655f2138f412eb8e5ed6264b6b2",
-    "lastmod": "2026-12-14"
+    "hash": "bcef7f704033f30bef30827a3b73d770e6234ae058af25594b5678f8d860ffe3",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/urea-bun": {
-    "hash": "3e401f48741d8e255c22ba98ee3a8369048f30fc186acc70b0623c5d0577049c",
-    "lastmod": "2026-12-14"
+    "hash": "4ab27ea0d1070e8650f02e99c4d5b00d1f53cc20d3ad064d52098af5c58cfbb6",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/egfr": {
-    "hash": "9ff866c9451d48671fee4d8b14ca3355546642228df41a851b4661bd8ed58606",
-    "lastmod": "2026-12-14"
+    "hash": "ed5282be9aa54014441243f9519b61ec3a0f75120546499976170e2ca1d6d377",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/cystatin-c": {
-    "hash": "3e8b6759c31026fa14371119636bd2a92e3cca55ec91f7b996a8b6bd2d441d6f",
-    "lastmod": "2026-12-14"
+    "hash": "44e2adb29193ad30810bda1389041664f6e5c7bf518e097b826e6fe2abe24b9f",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/sodium": {
-    "hash": "2b9b503ac683dae5b498a7c88b80c92455f773599904eeda9ae4eb89bd70e832",
-    "lastmod": "2026-12-14"
+    "hash": "06cdcb94bf88c8d61574cd41344b94c6e4f1947678d1c770b66aee9561c417cf",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/potassium": {
-    "hash": "fbe0f8b7bef6898104d35b81955ed4e56ad46efce55305542119d0ad8a3a2d19",
-    "lastmod": "2026-12-14"
+    "hash": "ceba946184d2b281a08edc401c3de27b14750e43e3dd4157927f2463e840d146",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/calcium": {
-    "hash": "dc9d0d6e2dde6c89a8a2ade00ee55967c18a6d9464b348c34cde7876b8d28a95",
-    "lastmod": "2026-12-14"
+    "hash": "583a85c03eb46e5ac5c0acb819df2681eea28b3ea4d59a57f4a29ccc98af0c1d",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/magnesium": {
-    "hash": "9ccbd3d13d574c3fa16e07811aa31617473406b8d922ec5d28af288533af4ae4",
-    "lastmod": "2026-12-14"
+    "hash": "f944dec0497a1762fb34195aea9a95b044ceab7bd65de74ab053fd3fc71cec43",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/phosphate": {
-    "hash": "d57d69a3d370f42c1c388d2e0c3865a5c44988a2ed195b48c6c2cde32347f3fd",
-    "lastmod": "2026-12-14"
+    "hash": "f1cdc248533cf5a6c201ce82bf065ca89da19316c484fe3848d1b64953eed3a2",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/chloride": {
-    "hash": "2e697294636347e602f0de43c58d66a31f75afe3cef2b24555fb49f588d67460",
-    "lastmod": "2026-12-14"
+    "hash": "c47c61bef33ac7a66be426f66a7b216d34f7ed8ec9b26cf707368ad881a37a2d",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/bicarbonate": {
-    "hash": "05b194efb5d73285928404f74b0d71c2fe0719cef7942fc5ddb7bbdb80970c25",
-    "lastmod": "2026-12-14"
+    "hash": "490d585939e0d89d4ec6f7390b4f400d981b42452f064bf234524af5820f4ee5",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/ast": {
-    "hash": "9330deb0ef5d187894c8d0cdf95d00367d36430afde57605bb6b7bcc0bd20a20",
-    "lastmod": "2026-12-14"
+    "hash": "466e76650bc28d4a1cba9ec15e7fc5403aa5a5b612b67f12ce8096722d44eb43",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/alt": {
-    "hash": "c3e50d4464a8790cc99bd33f039465dc7a67a536b644510b97b199dc0f4d494b",
-    "lastmod": "2026-12-14"
+    "hash": "ee8ce38a422663b1460e7ee6a119d286c257d1ec45731f0b4c23d7a6353a0ac5",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/ggt": {
-    "hash": "4e3bd7a6b59333911534ff502ba9f264be74642df6279e365f35e1d430c45a3e",
-    "lastmod": "2026-12-14"
+    "hash": "c3dd0458a08a65e38e3cc8a6d37593f7c795f58f4104941af24e0e404aa2f30e",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/alp": {
-    "hash": "addec119ec4b4d18eb88ce8b6ebe3452147df27a5ba618fdf3bdd26b254ce7d1",
-    "lastmod": "2026-12-14"
+    "hash": "25691d4ccb01a35719e7fcaf3d0dca749ed1109c3224f493e1e1bcc385389bbe",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/bilirubin": {
-    "hash": "5e3e97681f372b99fb9501b76b3086d6eeedef60c24e3de959f6c23c5b995851",
-    "lastmod": "2026-12-14"
+    "hash": "b18370209f7cf622043c5f348c7f453a38047fee439a9c53c9b86ae9bdaf6599",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/albumin": {
-    "hash": "29b6665d6236503eeca3aabed8a7aff77fb81db0482559a4f1885c54fbd53f2d",
-    "lastmod": "2026-12-14"
+    "hash": "d9b64a6a094e965391fbdc4bf878883b53d27fcd9cc108a30cf48c068b50d503",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/inr": {
-    "hash": "482f3534aaac34ef3ecad042ee77064556261d8e934d1b5e0cec2b0b39c16c23",
-    "lastmod": "2026-12-14"
+    "hash": "f2695bdf778ffa4fad5d656dee669f994985ce4c9290e6f951ec65e088dfd4ce",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/crp": {
-    "hash": "cac6af4d925ca22a1ce8fb983fe430296c6dbd5743046ae5ea43631a53473511",
-    "lastmod": "2026-12-14"
+    "hash": "3af24bb29ab9d35d3229d757f9488d6199955584ba6826f50f6cb1866fbafc00",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/esr": {
-    "hash": "190529ae937af52bdc5d4c94822d6e38205d0c81e6c5d2b99c4297ff10d0bcf0",
-    "lastmod": "2026-12-14"
+    "hash": "5200ee4eb8f2dbf42e6605f98390eb367274ef986b8e9b29f879745abb88da5b",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/lithium-level": {
-    "hash": "9183e186f0ed5f4957ed36ee82b97fffda4f76e00f3abce9f4e082d06ca4297a",
-    "lastmod": "2026-12-14"
+    "hash": "98ace255d78f2c3d8810a0231416aa7b7dddfa8b7b4083d03264ba6a4c9804b7",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/valproate-level": {
-    "hash": "69b7b168ff939cfcc4941937dcb538cdeecd58a93d03bb4d3896f45e20a5b715",
-    "lastmod": "2026-12-14"
+    "hash": "3b5d7e0156c14f6c7c2532656109c10423edee01d5a50b9a1e277b80a0219229",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/carbamazepine-level": {
-    "hash": "195fb047ba528ee94210e646478def7507456eb133d75a96b7e8a9ed05fdff93",
-    "lastmod": "2026-12-14"
+    "hash": "1b370b4c007c9adc61a555349e2d24ad1263cf3c7d205494adc22421cc2dfab3",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/laboratory/clozapine-level": {
-    "hash": "123830b26f4daec966ecf2049be30312efb1b6b4769ab12d6b8e32f5abc26af0",
-    "lastmod": "2026-12-14"
+    "hash": "668924bd6724067852e732db937da62858e0ef6b685bd1e9af3e1831a9f8bdc3",
+    "lastmod": "2026-12-17"
   },
   "/en/clinical/systemic-medicine/hypothyroidism": {
     "hash": "95b96d87bd6a59a970f0fb10f2a7843834c9061df7f8b98a168362827e97be15",
@@ -8997,8 +9054,8 @@
     "lastmod": "2026-12-14"
   },
   "/en/curiosity": {
-    "hash": "211b9a29d2d0a5837e66941a41b8a1b1d2468f9a395b65d5513626ae951f9ca4",
-    "lastmod": "2026-12-16"
+    "hash": "816913948f804860fc45bb472f19c7d7305201849d729e26f72b4fbc01268f4f",
+    "lastmod": "2026-12-17"
   },
   "/en/curiosity/archive": {
     "hash": "bfd2a5aaceef2d12b0a368cf0bb9f896416c54dfa3ba627fd95d45140ccc848d",
@@ -9437,8 +9494,8 @@
     "lastmod": "2026-12-16"
   },
   "/en/neuropsychiatry": {
-    "hash": "de3437db2b753d9d0fe8f642bb9e7666dc32b8deb5cf7ca65814bf16aeae2de9",
-    "lastmod": "2026-12-16"
+    "hash": "2d28a809f2050a13a291659c241f0aa7a482ce8046ea345d6582d2df14503884",
+    "lastmod": "2026-12-17"
   },
   "/en/neuropsychiatry/neuropsychiatric-symptoms-alzheimer-disease": {
     "hash": "28d102c644dfa8b0634dbe49d6cb39a78b30d4f638f03224c0b86d326fa6182e",

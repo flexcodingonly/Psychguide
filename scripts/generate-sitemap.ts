@@ -80,10 +80,17 @@ import {
   ENGLISH_EMERGENCY_META,
   ENGLISH_SPECIAL_AREA_META,
   ENGLISH_THERAPIES_DATA,
+  ENGLISH_MYTHS_DATA,
+  ENGLISH_MEDICATION_FAQS,
   cleanEnglishBrandList
 } from '../src/i18n/enContentMap';
 import { CLINICAL_GUIDELINES_DATA_EN } from '../src/i18n/enGuidelinesData';
-import { OFFICIAL_GUIDELINES_REGISTRY_EN } from '../src/i18n/enOfficialRegistryAndRefs';
+import {
+  ACADEMIC_REFERENCES_DATA_EN,
+  OFFICIAL_GUIDELINES_REGISTRY_EN
+} from '../src/i18n/enOfficialRegistryAndRefs';
+import { PSYCHIATRIC_FACTS_50 } from '../src/data/psychiatricFactsData';
+import { ACADEMIC_REFERENCES_DATA } from '../src/data/referencesData';
 import { MSE_DATA_EN } from '../src/i18n/enMseGroups';
 import { DISORDERS_PATIENT_DATA, type DisorderKey } from '../src/data/patientGuidesData';
 import {
@@ -242,6 +249,101 @@ const CORE_PILLAR_LINKS_EN: PrerenderLink[] = [
 const activeScales = SCALES_DATA.filter(s => s.scoringEnabled !== false);
 const disabledScales = SCALES_DATA.filter(s => s.scoringEnabled === false);
 
+const TR_MEDICATION_FAQS: Array<{ q: string; a: string }> = [
+  {
+    q: 'Antidepresanlar bağımlılık yapar mı?',
+    a: 'Hayır. Antidepresanlar, antipsikotikler ve duygudurum dengeleyiciler aşerme veya öfori arama ile giden tipik madde bağımlılığı örüntüsü oluşturmaz. İlaç aniden kesildiğinde görülebilen baş dönmesi, elektrik çarpması hissi veya huzursuzluk fizyolojik uyum tepkisidir (kesilme sendromu). Hekim kontrolünde haftalara yayılarak kademeli azaltıldığında bu belirtiler belirgin biçimde hafifletilir.'
+  },
+  {
+    q: 'Psikiyatri ilaçları ne kadar sürede etki göstermeye başlar?',
+    a: 'Uyku düzenleyiciler ve anksiyolitikler ilk saatlerde, stimülanlar aynı gün etki gösterirken; antidepresanların klinik belirtilerde belirgin düzelme sağlaması genellikle 2 ila 6 hafta sürer. İlk günlerde görülebilen hafif uyum belirtileri sıklıkla 1–2 haftada yatışır.'
+  },
+  {
+    q: 'Antidepresanlar duygusal küntleşmeye neden olur mu?',
+    a: 'Bazı bireylerde özellikle yüksek doz SSRI kullanımında duygusal düzleşme görülebilir; kalıcı kişilik değişimi değildir. Hekim değerlendirmesiyle doz ayarı veya molekül değişikliği ile yönetilebilir.'
+  },
+  {
+    q: 'Bir doz ilacımı almayı unutursam ne yapmalıyım?',
+    a: 'Çoğu günlük ilaçta hatırladığınızda alın; bir sonraki doz saati yaklaşmışsa unutulan dozu atlayın ve ASLA çift doz almayın. Klozapin (>48 saat ara) veya lamotrijin (~5 gün ara) gibi ilaçlarda tam doza hekime danışmadan yeniden başlanmamalıdır.'
+  },
+  {
+    q: 'Cinsel yan etkiler yaşarsam ne yapmalıyım?',
+    a: 'SSRI/SNRI grubunda libido azalması veya orgazm gecikmesi sık görülür ve hekim eşliğinde doz ayarı ya da molekül değişikliği ile çoğunlukla yönetilir. Nadiren kesilme sonrası uzayan cinsel belirtiler bildirilmiştir; ilacı aniden bırakmadan hekiminizle görüşün.'
+  },
+  {
+    q: 'Psikiyatrik ilaç tedavisi ne kadar sürmelidir?',
+    a: 'İlk depresyon veya panik atağında tam düzelme sonrası nüksü önlemek için genellikle en az 6–9 ay koruyucu tedavi önerilir; yineleyen ataklarda veya bipolar bozukluk ile şizofrenide daha uzun süreli koruyucu izlem gerekir.'
+  },
+  {
+    q: 'İlaç güvenli şekilde nasıl bırakılır?',
+    a: 'Hekim değerlendirmesi olmadan aniden kesilmemelidir. Haftalara veya aylara yayılan kademeli azaltma (tapering) kesilme belirtilerini azaltır ve nüks izlemini güvenceye alır.'
+  },
+  {
+    q: 'Psikiyatri ilaçları kilo aldırır mı?',
+    a: 'Risk ilaca göre belirgin biçimde değişir; bazı ajanlar iştah ve metabolik yükü artırırken bazıları kilo açısından daha nötrdür. Tedavi planı metabolik risk profiline göre bireyselleştirilir.'
+  },
+  {
+    q: 'İlaç kullanırken alkol tüketebilir miyim?',
+    a: 'Alkol merkezi sinir sistemini baskılayarak sedasyonu, uyku bozulmasını, ertesi gün kaygısını ve hepatik/ilaç etkileşimlerini artırır; tedavi süresince alkolden kaçınılmalıdır.'
+  },
+  {
+    q: 'Hafif ve orta düzey durumlarda terapi mi yoksa ilaç mı daha etkilidir?',
+    a: 'Hafif-orta depresyon ve anksiyetede kanıta dayalı BDT temel ilk basamak seçeneklerdendir. Şiddetli depresyon, bipolar bozukluk ve psikotik bozukluklarda ise farmakoterapi psikososyal destekle birlikte temel tedavidir.'
+  }
+];
+
+const HOME_PORTAL_LINKS_TR: PrerenderLink[] = dedupeLinks([
+  ...CORE_PILLAR_LINKS_TR,
+  { label: 'Keşfet Panosu', href: '/kesfet' },
+  { label: 'Herkes İçin Psikiyatri', href: '/bireysel' },
+  { label: 'Ruh Sağlığı Durumları (30 Rehber)', href: '/bireysel/hastaliklar' },
+  { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' },
+  { label: 'Psikiyatri İlaçları SSS', href: '/bireysel/ilaclar-sss' },
+  { label: '50 Ruh Sağlığı Gerçeği & Yanlışlar', href: '/bireysel/yaklasimlar-ve-bilgiler' },
+  { label: 'Acil Destek Hatları (112 / 115 / 182)', href: '/bireysel/acil-durumlar' },
+  { label: 'Çocuk ve Ergen Psikiyatrisi', href: '/cocuk-ergen-psikiyatrisi' },
+  { label: 'Cinsellik & Psikoloji (8 Modül)', href: '/cinsellik-ve-psikoloji' },
+  { label: 'Klinik Nöropsikiyatri (12 Alan · 96 Başlık)', href: '/noropsikiyatri' },
+  { label: 'Evidence Hub — Bilimsel Kanıt Merkezi', href: '/kanit-merkezi' },
+  { label: 'Kanıt Ağı — Bilimsel Bilgi Ağı', href: '/kanit-agi' },
+  { label: 'Reçeteleme Asistanı (Renal / Hepatik / Kardiyak)', href: '/receteleme-asistani' },
+  { label: 'Araştırmalar & Bilimsel Yenilikler', href: '/arastirmalar' },
+  { label: 'Akademik Kaynaklar Merkezi', href: '/kaynaklar' },
+  { label: 'Deneysel 3D Laboratuvar (10 Simülasyon)', href: '/deneysel' },
+  { label: 'Psikodinamik İçgörüler (20 Okuma)', href: '/psikodinamik' },
+  { label: 'Merak · Fenomenoloji Arşivi (100 Kavram)', href: '/merak' },
+  { label: 'Hakkında · TRPsych Labs', href: '/hakkinda' },
+  { label: 'Hikâyemiz', href: '/hikayemiz' },
+  { label: 'İletişim & Geri Bildirim', href: '/iletisim' },
+  { label: 'Kullanım Koşulları & Gizlilik', href: '/kullanim-kosullari' }
+]);
+
+const HOME_PORTAL_LINKS_EN: PrerenderLink[] = dedupeLinks([
+  ...CORE_PILLAR_LINKS_EN,
+  { label: 'Explore Dashboard', href: '/en/explore' },
+  { label: 'Psychiatry for Everyone', href: '/en/everyone' },
+  { label: 'Mental Health Conditions (30 Guides)', href: '/en/everyone/conditions' },
+  { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' },
+  { label: 'Psychiatric Medications FAQ', href: '/en/everyone/medications-faq' },
+  { label: '50 Mental Health Facts & Myths', href: '/en/everyone/facts-myths' },
+  { label: 'Emergency & Crisis Helplines', href: '/en/everyone/emergency' },
+  { label: 'Child & Adolescent Psychiatry', href: '/en/child-adolescent-psychiatry' },
+  { label: 'Sexuality & Psychology (8 Modules)', href: '/en/sexuality-and-psychology' },
+  { label: 'Clinical Neuropsychiatry (12 Domains · 96 Topics)', href: '/en/neuropsychiatry' },
+  { label: 'Evidence Hub', href: '/en/evidence-hub' },
+  { label: 'Evidence Constellation', href: '/en/evidence-constellation' },
+  { label: 'Prescribing Assistant (Renal / Hepatic / Cardiac)', href: '/en/prescribing-assistant' },
+  { label: 'Research & Scientific Innovation Hub', href: '/en/research' },
+  { label: 'Clinical Resources Center', href: '/en/resources' },
+  { label: 'Experimental 3D Lab (10 Simulations)', href: '/en/experimental' },
+  { label: 'Psychodynamic Readings (20 Essays)', href: '/en/psychodynamic' },
+  { label: 'Merak · The Curiosity Lab (100 Concepts)', href: '/en/curiosity' },
+  { label: 'About · TRPsych Labs', href: '/en/about' },
+  { label: 'Our Journey', href: '/en/journey' },
+  { label: 'Contact & Editorial Feedback', href: '/en/contact' },
+  { label: 'Terms of Use & Privacy', href: '/en/terms' }
+]);
+
 const routeSpecs: RoutePairSpec[] = [
   // 1. Core Hubs
   {
@@ -268,8 +370,8 @@ const routeSpecs: RoutePairSpec[] = [
       `Clinical Portal: ${DISORDERS_DATA.length} DSM-5-TR/ICD-11 disorder guides, ${MEDICATIONS_DATA.length} psychotropic monographs, and QTc/CrCl/CYP450 calculators`,
       `${activeScales.length} validated interactive psychiatric rating scales (PHQ-9, GAD-7, EPDS, ASRS, CGI, FTND)`
     ],
-    relatedTr: CORE_PILLAR_LINKS_TR,
-    relatedEn: CORE_PILLAR_LINKS_EN
+    relatedTr: HOME_PORTAL_LINKS_TR,
+    relatedEn: HOME_PORTAL_LINKS_EN
   },
   {
     routeBase: { portal: 'explore' },
@@ -428,12 +530,72 @@ const routeSpecs: RoutePairSpec[] = [
     changefreq: 'weekly',
     h1Tr: 'Klinik Kaynaklar Merkezi | TRPsikiyatri',
     h1En: 'Clinical Resources Center | TRPsikiyatri',
-    leadTr: 'Uluslararası psikiyatri kılavuzları, psikotrop ilaç monografları, valide klinik ölçekler ve psikoterapi yaklaşımlarına hızlı erişim merkezi.',
-    leadEn: 'Central directory for international psychiatry guidelines, psychotropic monographs, validated clinical rating scales, and psychotherapy frameworks.',
-    bulletsTr: ['CANMAT, APA, NICE, Maudsley, Stahl ve TPD kılavuz haritası', 'Klinik ölçekler ve ilaç güvenliği araçları'],
-    bulletsEn: ['CANMAT, APA, NICE, Maudsley, Stahl, and WHO guideline matrix', 'Validated clinical scales and medication safety tools'],
-    relatedTr: [{ label: 'Klinik Kılavuzlar', href: '/klinik/kilavuzlar' }, { label: 'İlaç Monografları', href: '/klinik/tedaviler' }],
-    relatedEn: [{ label: 'Clinical Guidelines', href: '/en/clinical/guidelines' }, { label: 'Medication Monographs', href: '/en/clinical/medications' }]
+    leadTr: 'Uluslararası psikiyatri kılavuzları, temel ders kitapları, psikotrop ilaç monografları, valide klinik ölçekler ve psikoterapi yaklaşımlarına tek merkezden erişin.',
+    leadEn: 'Central directory for international psychiatry guidelines, foundational textbooks, psychotropic monographs, validated clinical rating scales, and landmark studies.',
+    bulletsTr: [
+      'CANMAT, APA, NICE, Maudsley, Stahl, DSM-5-TR, ICD-11 ve TPD kaynak haritası',
+      `${ACADEMIC_REFERENCES_DATA.length} birincil akademik kaynak, kılavuz ve dönüm noktası çalışması`
+    ],
+    bulletsEn: [
+      'CANMAT, APA, NICE, Maudsley, Stahl, DSM-5-TR, ICD-11, and WHO guideline matrix',
+      `${ACADEMIC_REFERENCES_DATA_EN.length} primary textbooks, guidelines, and landmark clinical trials`
+    ],
+    relatedTr: [
+      { label: 'Klinik Kılavuzlar', href: '/klinik/kilavuzlar' },
+      { label: 'İlaç Monografları', href: '/klinik/tedaviler' },
+      { label: 'Evidence Hub — Bilimsel Kanıt Merkezi', href: '/kanit-merkezi' },
+      { label: 'Kanıt Ağı — Bilimsel Bilgi Ağı', href: '/kanit-agi' },
+      { label: 'Araştırmalar & Bilimsel Yenilikler', href: '/arastirmalar' }
+    ],
+    relatedEn: [
+      { label: 'Clinical Guidelines', href: '/en/clinical/guidelines' },
+      { label: 'Medication Monographs', href: '/en/clinical/medications' },
+      { label: 'Evidence Hub', href: '/en/evidence-hub' },
+      { label: 'Evidence Constellation', href: '/en/evidence-constellation' },
+      { label: 'Research & Scientific Innovation Hub', href: '/en/research' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Kayıtlı Birincil Kaynak', value: `${ACADEMIC_REFERENCES_DATA.length} Kitap, Kılavuz & RKÇ` },
+        { label: 'Kapsam', value: 'Psikofarmakoloji · Tanısal Sınıflandırma · Acil Protokoller' }
+      ],
+      editorialNote:
+        'Bu merkezdeki birincil akademik kaynaklar, kılavuzlar ve dönüm noktası çalışmaları klinik kararlarda güncel KÜB/SmPC, TİTCK, EMA ve FDA bilgileriyle birlikte değerlendirilmelidir.',
+      tables: [
+        {
+          caption: `Temel Akademik Kaynaklar ve Kılavuz Dizini (${ACADEMIC_REFERENCES_DATA.length})`,
+          headers: ['Kaynak / Kitap / Kılavuz', 'Kategori', 'Yıl', 'Klinik Kapsam'],
+          rows: ACADEMIC_REFERENCES_DATA.map((ref) => [
+            ref.title,
+            ref.category,
+            String(ref.year),
+            ref.relevance
+          ])
+        }
+      ],
+      citations: ACADEMIC_REFERENCES_DATA.slice(0, 12).map((ref) => `${ref.authors} (${ref.year}). ${ref.title}. ${ref.journalOrPublisher}.`)
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Indexed Primary Sources', value: `${ACADEMIC_REFERENCES_DATA_EN.length} Textbooks, Guidelines & Trials` },
+        { label: 'Coverage', value: 'Psychopharmacology · Classification · Emergency & Perinatal Care' }
+      ],
+      editorialNote:
+        'Primary textbooks, guidelines, and landmark clinical studies should always be interpreted alongside current regulatory labeling (FDA, EMA, MHRA, TITCK).',
+      tables: [
+        {
+          caption: `Foundational Academic References & Clinical Guidelines (${ACADEMIC_REFERENCES_DATA_EN.length})`,
+          headers: ['Title', 'Category', 'Year', 'Clinical Scope'],
+          rows: ACADEMIC_REFERENCES_DATA_EN.map((ref) => [
+            ref.title,
+            ref.category === 'Kılavuz' ? 'Guideline' : ref.category === 'Temel Kitap' ? 'Textbook' : 'Landmark Study',
+            String(ref.year),
+            ref.relevance
+          ])
+        }
+      ],
+      citations: ACADEMIC_REFERENCES_DATA_EN.slice(0, 12).map((ref) => `${ref.authors} (${ref.year}). ${ref.title}. ${ref.journalOrPublisher}.`)
+    }
   },
   {
     routeBase: { portal: 'child_psychiatry' },
@@ -627,14 +789,14 @@ const routeSpecs: RoutePairSpec[] = [
       bulletsEn: modTopics.map((t) => `${t.number}. ${t.titleEn}`),
       relatedTr: [
         { label: 'Cinsellik & Psikoloji Ana Sayfası', href: '/cinsellik-ve-psikoloji' },
-        ...modTopics.slice(0, 6).map((t) => ({
+        ...modTopics.map((t) => ({
           label: t.titleTr,
           href: `/cinsellik-ve-psikoloji/${t.trSlug}`
         }))
       ],
       relatedEn: [
         { label: 'Sexuality & Psychology Overview', href: '/en/sexuality-and-psychology' },
-        ...modTopics.slice(0, 6).map((t) => ({
+        ...modTopics.map((t) => ({
           label: t.titleEn,
           href: `/en/sexuality-and-psychology/${t.enSlug}`
         }))
@@ -1005,8 +1167,26 @@ const routeSpecs: RoutePairSpec[] = [
       `${TOTAL_ENCYCLOPEDIA_COUNT}-entry Symptoms & Psychiatry A–Z Encyclopedia (${COMMON_SYMPTOMS_DATA.length} published + ${EXPANDED_AZ_ENTRIES.length} expanded entries)`,
       `${THERAPIES_DATA.length} evidence-based psychotherapy overviews and psychiatric medication FAQs`
     ],
-    relatedTr: CORE_PILLAR_LINKS_TR,
-    relatedEn: CORE_PILLAR_LINKS_EN
+    relatedTr: dedupeLinks([
+      { label: 'Ruh Sağlığı Durumları (30 Rehber)', href: '/bireysel/hastaliklar' },
+      { label: 'Belirtiler & Psikiyatri A–Z (458 Kavram)', href: '/bireysel/belirtiler' },
+      { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' },
+      { label: 'Psikiyatri İlaçları SSS', href: '/bireysel/ilaclar-sss' },
+      { label: '50 Ruh Sağlığı Gerçeği & Yanlışlar', href: '/bireysel/yaklasimlar-ve-bilgiler' },
+      { label: 'Acil Destek Hatları (112 / 115 / 182)', href: '/bireysel/acil-durumlar' },
+      { label: 'Çocuk ve Ergen Psikiyatrisi', href: '/cocuk-ergen-psikiyatrisi' },
+      ...CORE_PILLAR_LINKS_TR
+    ]),
+    relatedEn: dedupeLinks([
+      { label: 'Mental Health Conditions (30 Guides)', href: '/en/everyone/conditions' },
+      { label: 'Symptoms & Psychiatry A–Z (458 Concepts)', href: '/en/everyone/symptoms' },
+      { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' },
+      { label: 'Psychiatric Medications FAQ', href: '/en/everyone/medications-faq' },
+      { label: '50 Mental Health Facts & Myths', href: '/en/everyone/facts-myths' },
+      { label: 'Emergency & Crisis Helplines', href: '/en/everyone/emergency' },
+      { label: 'Child & Adolescent Psychiatry', href: '/en/child-adolescent-psychiatry' },
+      ...CORE_PILLAR_LINKS_EN
+    ])
   },
   {
     routeBase: { portal: 'patient', targetId: 'hastaliklar' },
@@ -1015,14 +1195,72 @@ const routeSpecs: RoutePairSpec[] = [
     intent: 'patient_education',
     priority: '0.9',
     changefreq: 'weekly',
-    h1Tr: 'Sık Görülen Ruh Sağlığı Durumları ve Belirtileri',
-    h1En: 'Common Mental Health Conditions & Symptoms',
-    leadTr: 'Depresyon, yaygın anksiyete, panik atak, bipolar bozukluk, OKB, yetişkin DEHB, TSSB, sosyal kaygı, insomni ve şizofreni hakkında hasta ve aile rehberleri.',
-    leadEn: `Accessible, medically reviewed guides explaining symptoms, causes, treatments, and family support across ${ACTIVE_PATIENT_CONDITION_PAIRS.length} published common mental health conditions.`,
-    bulletsTr: ['Belirtiler, ayırıcı tanı uyarıları, kanıtlı terapiler ve aile yaklaşım rehberi'],
-    bulletsEn: ['Emotional, physical, and cognitive signs, evidence-based care, and family support guidance'],
-    relatedTr: ACTIVE_PATIENT_CONDITION_PAIRS.slice(0, 8).map(p => ({ label: p.tr, href: `/bireysel/hastalik/${p.tr}` })),
-    relatedEn: ACTIVE_PATIENT_CONDITION_PAIRS.slice(0, 8).map(p => ({ label: ENGLISH_DISORDER_GUIDES[p.guideKey].name, href: `/en/everyone/condition/${p.en}` }))
+    h1Tr: 'Sık Görülen Ruh Sağlığı Durumları ve Belirtileri (30 Rehber)',
+    h1En: 'Common Mental Health Conditions & Symptoms (30 Guides)',
+    leadTr: `Depresyon, yaygın anksiyete, panik atak, bipolar bozukluk, OKB, yetişkin ve çocuk DEHB, TSSB, sosyal kaygı, insomni, yeme bozuklukları ve şizofreni dahil ${PATIENT_GUIDE_REGISTRY.length} hasta ve aile rehberi.`,
+    leadEn: `Accessible, physician-edited guides explaining symptoms, biological/psychosocial causes, evidence-based treatments, and family support across all ${PATIENT_GUIDE_REGISTRY.length} mental health condition topics.`,
+    bulletsTr: [
+      `${ACTIVE_PATIENT_CONDITION_PAIRS.length} tam hekim onaylı + ${DRAFT_PATIENT_GUIDES.length} genişletilmiş aile ve hasta rehberi`,
+      'Duygusal, bedensel ve zihinsel belirtiler, ayırıcı tanı uyarıları ve aile iletişim kılavuzu'
+    ],
+    bulletsEn: [
+      `${ACTIVE_PATIENT_CONDITION_PAIRS.length} physician-reviewed + ${DRAFT_PATIENT_GUIDES.length} expanded educational condition guides`,
+      'Emotional, physical, and cognitive signs, evidence-based care, and family support guidance'
+    ],
+    relatedTr: dedupeLinks([
+      ...PATIENT_GUIDE_REGISTRY.map(p => ({ label: p.trName, href: `/bireysel/hastalik/${p.trSlug}` })),
+      { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' },
+      { label: 'Psikiyatri İlaçları SSS', href: '/bireysel/ilaclar-sss' }
+    ]),
+    relatedEn: dedupeLinks([
+      ...PATIENT_GUIDE_REGISTRY.map(p => ({
+        label: ENGLISH_DISORDER_GUIDES[p.enGuideKey as keyof typeof ENGLISH_DISORDER_GUIDES]?.name || p.trName,
+        href: `/en/everyone/condition/${p.enSlug}`
+      })),
+      { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' },
+      { label: 'Psychiatric Medications FAQ', href: '/en/everyone/medications-faq' }
+    ]),
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Toplam Hasta Rehberi', value: `${PATIENT_GUIDE_REGISTRY.length} Konu` },
+        { label: 'Kapsam', value: 'Belirtiler · Ayırıcı Tanı · Terapi · İlaç · Aile İletişimi' }
+      ],
+      editorialNote:
+        'Bu dizindeki her rehber hasta ve yakınları için bilimsel bilgilendirme amacıyla sunulur; bireysel tıbbi tanı veya reçete yerine geçmez.',
+      tables: [
+        {
+          caption: `Ruh Sağlığı Durumları Dizini (${PATIENT_GUIDE_REGISTRY.length} Başlık)`,
+          headers: ['Durum', 'Editöryal Durum', 'Kısa Açıklama'],
+          rows: PATIENT_GUIDE_REGISTRY.map((p) => [
+            p.trName,
+            p.isIndexable ? 'Hekim Gözden Geçirmeli' : 'Eğitsel Referans',
+            p.trSeoDesc
+          ])
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Total Condition Guides', value: `${PATIENT_GUIDE_REGISTRY.length} Topics` },
+        { label: 'Scope', value: 'Symptoms · Rule-Outs · Psychotherapy · Medication · Family Support' }
+      ],
+      editorialNote:
+        'All condition guides provide accessible educational information for patients and families and never replace professional medical evaluation.',
+      tables: [
+        {
+          caption: `Mental Health Conditions Directory (${PATIENT_GUIDE_REGISTRY.length} Guides)`,
+          headers: ['Condition', 'Editorial Status', 'Overview'],
+          rows: PATIENT_GUIDE_REGISTRY.map((p) => {
+            const enG = ENGLISH_DISORDER_GUIDES[p.enGuideKey as keyof typeof ENGLISH_DISORDER_GUIDES];
+            return [
+              enG?.name || p.enSlug,
+              p.isIndexable ? 'Physician Reviewed' : 'Educational Reference',
+              enG?.warmIntro || `${enG?.name || p.enSlug} patient and family mental health guide.`
+            ];
+          })
+        }
+      ]
+    }
   },
   {
     routeBase: { portal: 'patient', targetId: 'belirtiler' },
@@ -1046,8 +1284,16 @@ const routeSpecs: RoutePairSpec[] = [
       `${CLINICAL_COMPARISONS_DATA.length} structured clinical & psychological comparisons`,
       `${NEUROSCIENCE_CONCEPTS_DATA.length} brain-circuit, neurotransmitter, plasticity, and biomarker literacy topics`
     ],
-    relatedTr: CORE_PILLAR_LINKS_TR,
-    relatedEn: CORE_PILLAR_LINKS_EN,
+    relatedTr: dedupeLinks([
+      ...CORE_PILLAR_LINKS_TR,
+      ...COMMON_SYMPTOMS_DATA.map((s) => ({ label: s.label, href: `/bireysel/belirtiler/${s.slug}` })),
+      ...EXPANDED_AZ_ENTRIES.map((e) => ({ label: e.labelTr, href: `/bireysel/belirtiler/${e.slug}` }))
+    ]),
+    relatedEn: dedupeLinks([
+      ...CORE_PILLAR_LINKS_EN,
+      ...COMMON_SYMPTOMS_DATA.map((s) => ({ label: getLocalizedSymptom(s, 'en').label, href: `/en/everyone/symptoms/${getSymptomEnSlug(s)}` })),
+      ...EXPANDED_AZ_ENTRIES.map((e) => ({ label: e.labelEn, href: `/en/everyone/symptoms/${e.enSlug}` }))
+    ]),
     semanticTr: {
       summaryMeta: [
         { label: 'Psikiyatri A–Z Toplamı', value: `${TOTAL_ENCYCLOPEDIA_COUNT} Kavram (${COMMON_SYMPTOMS_DATA.length} Çekirdek + ${EXPANDED_AZ_ENTRIES.length} Genişletilmiş Referans)` },
@@ -1149,10 +1395,46 @@ const routeSpecs: RoutePairSpec[] = [
     h1En: 'Psychiatric Medications: Frequently Asked Questions',
     leadTr: 'Antidepresanlar bağımlılık yapar mı, ne zaman etki eder, yan etkiler nasıl yönetilir ve ilaç bırakma süreci nasıl planlanır? Bilimsel ve net yanıtlar.',
     leadEn: 'Evidence-based answers on antidepressant onset, non-addiction vs. gradual tapering, side-effect management, and maintenance duration.',
-    bulletsTr: ['SSRI/SNRI etki başlangıcı (2–4 hafta)', 'Bağımlılık ile kesilme belirtisi arasındaki bilimsel fark', 'Hekim kontrolünde kademeli azaltma'],
-    bulletsEn: ['SSRI/SNRI onset timeline (2–4 weeks)', 'Scientific distinction between addiction and discontinuation symptoms', 'Clinician-guided tapering'],
-    relatedTr: [{ label: `${MEDICATIONS_DATA.length} Psikotrop İlaç Monografı (Klinik)`, href: '/klinik/tedaviler' }, { label: 'Doğrular ve Yanlışlar', href: '/bireysel/yaklasimlar-ve-bilgiler' }],
-    relatedEn: [{ label: `${MEDICATIONS_DATA.length} Psychotropic Drug Monographs (Clinical)`, href: '/en/clinical/medications' }, { label: 'Mental Health Facts & Myths', href: '/en/everyone/facts-myths' }]
+    bulletsTr: ['SSRI/SNRI etki başlangıcı (2–6 hafta)', 'Bağımlılık ile kesilme belirtisi arasındaki bilimsel fark', 'Hekim kontrolünde kademeli azaltma'],
+    bulletsEn: ['SSRI/SNRI onset timeline (2–6 weeks)', 'Scientific distinction between addiction and discontinuation symptoms', 'Clinician-guided tapering'],
+    relatedTr: [
+      { label: `${MEDICATIONS_DATA.length} Psikotrop İlaç Monografı (Klinik)`, href: '/klinik/tedaviler' },
+      { label: 'Doğrular ve Yanlışlar', href: '/bireysel/yaklasimlar-ve-bilgiler' },
+      { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' }
+    ],
+    relatedEn: [
+      { label: `${MEDICATIONS_DATA.length} Psychotropic Drug Monographs (Clinical)`, href: '/en/clinical/medications' },
+      { label: 'Mental Health Facts & Myths', href: '/en/everyone/facts-myths' },
+      { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Soru Sayısı', value: `${TR_MEDICATION_FAQS.length} Temel Soru-Yanıt` },
+        { label: 'Klinik Dayanak', value: 'NICE NG222 · Maudsley · TPD Uzlaşı İlkeleri' }
+      ],
+      editorialNote:
+        'Psikiyatri ilaçlarına başlama, doz artırma, değiştirme veya bırakma kararları daima takip eden hekimle birlikte planlanmalıdır; ilaçları aniden kesmeyiniz.',
+      sections: [
+        {
+          heading: 'Sıkça Sorulan Sorular ve Bilimsel Yanıtlar',
+          definitionList: TR_MEDICATION_FAQS.map((item) => ({ term: item.q, description: item.a }))
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'FAQ Entries', value: `${ENGLISH_MEDICATION_FAQS.length} Evidence-Based Q&As` },
+        { label: 'Clinical Basis', value: 'NICE NG222 · Maudsley Deprescribing · APA Guidance' }
+      ],
+      editorialNote:
+        'Decisions to start, adjust, switch, or taper psychiatric medications should always be made collaboratively with your prescribing clinician.',
+      sections: [
+        {
+          heading: 'Common Questions & Evidence-Based Answers',
+          definitionList: ENGLISH_MEDICATION_FAQS.map((item) => ({ term: item.q, description: item.a }))
+        }
+      ]
+    }
   },
   {
     routeBase: { portal: 'patient', targetId: 'yaklasimlar-ve-bilgiler' },
@@ -1165,10 +1447,52 @@ const routeSpecs: RoutePairSpec[] = [
     h1En: '50 Key Mental Health Facts & Common Myths',
     leadTr: 'Ruh sağlığı, psikiyatrik tanılar, psikoterapi ve ilaç tedavileri hakkında toplumda sık görülen yanlış inanışların bilimsel açıklamaları.',
     leadEn: 'Evidence-based clarifications countering common public myths about psychiatric diagnoses, psychotherapy, and psychotropic medications.',
-    bulletsTr: ['DSÖ, APA, NICE ve Maudsley klinik uzlaşılarıyla uyumlu 50 temel bilgi'],
-    bulletsEn: ['50 core clarifications aligned with WHO, APA, NICE, and Maudsley clinical consensus'],
-    relatedTr: CORE_PILLAR_LINKS_TR.slice(0, 4),
-    relatedEn: CORE_PILLAR_LINKS_EN.slice(0, 4)
+    bulletsTr: ['DSÖ, APA, NICE ve Maudsley klinik uzlaşılarıyla uyumlu 50 temel bilgi', 'Damgalama karşıtı bilimsel psikoeğitim'],
+    bulletsEn: ['Core clarifications aligned with WHO, APA, NICE, and Maudsley clinical consensus', 'Anti-stigma evidence-based psychoeducation'],
+    relatedTr: dedupeLinks([
+      ...CORE_PILLAR_LINKS_TR.slice(0, 4),
+      { label: 'Psikiyatri İlaçları SSS', href: '/bireysel/ilaclar-sss' },
+      { label: 'Psikoterapi Rehberi', href: '/bireysel/terapiler' }
+    ]),
+    relatedEn: dedupeLinks([
+      ...CORE_PILLAR_LINKS_EN.slice(0, 4),
+      { label: 'Psychiatric Medications FAQ', href: '/en/everyone/medications-faq' },
+      { label: 'Psychotherapy Guide', href: '/en/everyone/therapies' }
+    ]),
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Kapsam', value: `${PSYCHIATRIC_FACTS_50.length} Bilimsel Gerçek & Doğru Bilinen Yanlışlar` },
+        { label: 'Kaynak Kurumlar', value: 'WHO · APA · TPD · NICE' }
+      ],
+      editorialNote:
+        'Ruhsal bozukluklara ilişkin yanlış inanışlar tedavi başvurusunu yıllarca geciktirebilir. Aşağıdaki veriler uluslararası kurumların bilimsel uzlaşılarından derlenmiştir.',
+      tables: [
+        {
+          caption: `50 Bilimsel Ruh Sağlığı Gerçeği (WHO / APA / TPD) — Seçilmiş Özet (${PSYCHIATRIC_FACTS_50.length} Kayıt)`,
+          headers: ['Alan', 'Bilimsel Gerçek', 'Kurum', 'Klinik Çıkarım'],
+          rows: PSYCHIATRIC_FACTS_50.map((f) => [f.category, f.title, f.org, f.implication])
+        }
+      ],
+      citations: ['WHO World Mental Health Report', 'APA Clinical Practice Guidelines', 'Türkiye Psikiyatri Derneği (TPD) Uzlaşı Metinleri']
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Scope', value: `${ENGLISH_MYTHS_DATA.length} Clarified Myths & 50 Mental Health Facts` },
+        { label: 'Sources', value: 'WHO · APA · NICE · Maudsley · FDA / EMA' }
+      ],
+      editorialNote:
+        'Misconceptions and stigma delay mental health care by years. These evidence-based clarifications separate clinical science from common myths.',
+      sections: [
+        {
+          heading: `Common Myths vs. Scientific Facts (${ENGLISH_MYTHS_DATA.length} Core Clarifications)`,
+          definitionList: ENGLISH_MYTHS_DATA.map((m) => ({
+            term: m.myth,
+            description: `${m.truth} Clinical takeaway: ${m.doctorNote} (${m.source})`
+          }))
+        }
+      ],
+      citations: ['WHO World Mental Health Report', 'NICE NG222', 'American Psychiatric Association Guidelines', 'Maudsley Deprescribing Guidelines']
+    }
   },
   {
     routeBase: { portal: 'patient', targetId: 'acil-durumlar' },
@@ -1224,15 +1548,37 @@ const routeSpecs: RoutePairSpec[] = [
       { label: `Psikiyatrik Tanılar (${DISORDERS_DATA.length})`, href: '/klinik/tanilar' },
       { label: `İlaç Monografları (${MEDICATIONS_DATA.length})`, href: '/klinik/tedaviler' },
       { label: 'Klinik Hesaplayıcılar (QTc/CYP)', href: '/klinik/tablolar' },
-      { label: 'Klinik Ölçekler', href: '/klinik/olcekler' },
-      { label: 'Acil Psikiyatri Protokolleri', href: '/klinik/acil' }
+      { label: 'Klinik Değerlendirme (MSE)', href: '/klinik/degerlendirme' },
+      { label: 'Klinik Ölçekler (41 Ölçek)', href: '/klinik/olcekler' },
+      { label: 'Acil Psikiyatri Protokolleri', href: '/klinik/acil' },
+      { label: 'Özel Klinik Alanlar (CLP)', href: '/klinik/ozel-alanlar' },
+      { label: 'Uluslararası Klinik Kılavuzlar', href: '/klinik/kilavuzlar' },
+      { label: 'MedCalc Hub (20 Hesaplayıcı)', href: '/klinik/hesaplayicilar' },
+      { label: 'LabAtlas (50 Parametre)', href: '/klinik/laboratuvar' },
+      { label: 'MedPsych Nexus (40 Sistemik Konu)', href: '/klinik/sistemik-tip' },
+      { label: 'Klinik Nöropsikiyatri', href: '/noropsikiyatri' },
+      { label: 'Reçeteleme Asistanı', href: '/receteleme-asistani' },
+      { label: 'Evidence Hub', href: '/kanit-merkezi' },
+      { label: 'Kanıt Ağı', href: '/kanit-agi' },
+      { label: 'Akademik Kaynaklar', href: '/kaynaklar' }
     ],
     relatedEn: [
       { label: `Psychiatric Disorders (${DISORDERS_DATA.length})`, href: '/en/clinical/disorders' },
       { label: `Psychotropic Monographs (${MEDICATIONS_DATA.length})`, href: '/en/clinical/medications' },
       { label: 'Clinical Calculators (QTc/CYP)', href: '/en/clinical/calculators' },
-      { label: 'Clinical Scales', href: '/en/clinical/scales' },
-      { label: 'Emergency Psychiatry Protocols', href: '/en/clinical/emergency' }
+      { label: 'Clinical Assessment (MSE)', href: '/en/clinical/assessment' },
+      { label: 'Clinical Scales (41 Scales)', href: '/en/clinical/scales' },
+      { label: 'Emergency Psychiatry Protocols', href: '/en/clinical/emergency' },
+      { label: 'Special Populations (CLP)', href: '/en/clinical/special-areas' },
+      { label: 'International Clinical Guidelines', href: '/en/clinical/guidelines' },
+      { label: 'MedCalc Hub (20 Calculators)', href: '/en/clinical/medcalc' },
+      { label: 'LabAtlas (50 Parameters)', href: '/en/clinical/laboratory' },
+      { label: 'MedPsych Nexus (40 Topics)', href: '/en/clinical/systemic-medicine' },
+      { label: 'Clinical Neuropsychiatry', href: '/en/neuropsychiatry' },
+      { label: 'Prescribing Assistant', href: '/en/prescribing-assistant' },
+      { label: 'Evidence Hub', href: '/en/evidence-hub' },
+      { label: 'Evidence Constellation', href: '/en/evidence-constellation' },
+      { label: 'Clinical Resources Center', href: '/en/resources' }
     ]
   },
   {
@@ -1376,6 +1722,9 @@ const routeSpecs: RoutePairSpec[] = [
       sections: [
         {
           heading: `Ruhsal Durum Muayenesi (MSE) Alanları (${MSE_DATA.length} Modül)`,
+          paragraphs: [
+            'Ruhsal Durum Muayenesi; görünüm, davranış, konuşma, duygudurum, duygulanım, düşünce süreci ve içeriği, algı, biliş, içgörü ve yargılama alanlarının sistematik klinik kaydını sağlar.'
+          ],
           definitionList: MSE_DATA.map((grp) => ({
             term: grp.title,
             description: `${grp.description} — Örnek bulgular: ${grp.options.slice(0, 4).map((o) => o.term).join(' · ')}`
@@ -1387,6 +1736,9 @@ const routeSpecs: RoutePairSpec[] = [
       sections: [
         {
           heading: `Mental Status Examination (MSE) Structured Domains (${MSE_DATA_EN.length} Modules)`,
+          paragraphs: [
+            'The Mental Status Examination provides a systematic clinical record across appearance, behavior, speech, mood, affect, thought process and content, perception, cognition, insight, and judgment.'
+          ],
           definitionList: MSE_DATA_EN.map((grp) => ({
             term: grp.title,
             description: `${grp.description} — Key terms: ${grp.options.slice(0, 4).map((o) => o.term).join(' · ')}`
@@ -1408,8 +1760,14 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: `${activeScales.length} validated interactive psychiatric rating scales with automated scoring and cutoffs, alongside structured clinical reference summaries for ${disabledScales.length} additional instruments.`,
     bulletsTr: activeScales.map(s => `${s.code} — ${s.name}`),
     bulletsEn: activeScales.map(s => `${s.code} — ${ENGLISH_SCALE_TITLES[s.id] || s.officialName || s.name}`),
-    relatedTr: activeScales.map(s => ({ label: `${s.code} — ${s.name}`, href: `/klinik/olcekler/${s.id}` })),
-    relatedEn: activeScales.map(s => ({ label: `${s.code} — ${ENGLISH_SCALE_TITLES[s.id] || s.name}`, href: `/en/clinical/scales/${s.id}` }))
+    relatedTr: [
+      ...activeScales.map(s => ({ label: `${s.code} — ${s.name}`, href: `/klinik/olcekler/${s.id}` })),
+      ...disabledScales.map(s => ({ label: `${s.code} — ${s.name} [Referans]`, href: `/klinik/olcekler/${s.id}` }))
+    ],
+    relatedEn: [
+      ...activeScales.map(s => ({ label: `${ENGLISH_SCALE_CODES[s.id] || s.code} — ${ENGLISH_SCALE_TITLES[s.id] || s.name}`, href: `/en/clinical/scales/${s.id}` })),
+      ...disabledScales.map(s => ({ label: `${ENGLISH_SCALE_CODES[s.id] || s.code} — ${ENGLISH_SCALE_TITLES[s.id] || s.name} [Reference]`, href: `/en/clinical/scales/${s.id}` }))
+    ]
   },
   {
     routeBase: { portal: 'professional', section: 'disorders' },
@@ -1424,8 +1782,54 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: `DSM-5-TR and ICD-11 diagnostic criteria, differential diagnosis, red flags, and first-line evidence-based treatment algorithms across ${DISORDERS_DATA.length} psychiatric disorders.`,
     bulletsTr: ['Duygudurum, psikotik, anksiyete, OKB, travma, dissosiyatif, kişilik, nörogelişimsel, uyku, yeme ve madde kullanım bozuklukları'],
     bulletsEn: ['Mood, psychotic, anxiety, OCD-related, trauma, dissociative, personality, neurodevelopmental, sleep, eating, and substance-use disorders'],
-    relatedTr: DISORDERS_DATA.slice(0, 8).map(d => ({ label: d.name, href: `/klinik/tanilar/${d.id}` })),
-    relatedEn: DISORDERS_DATA.slice(0, 8).map(d => ({ label: ENGLISH_DISORDER_NAMES[d.id]?.name || d.name, href: `/en/clinical/disorders/${d.id}` }))
+    relatedTr: DISORDERS_DATA.map(d => ({ label: `${d.name} (${d.dsmCode})`, href: `/klinik/tanilar/${d.id}` })),
+    relatedEn: DISORDERS_DATA.map(d => ({ label: `${ENGLISH_DISORDER_NAMES[d.id]?.name || d.name} (${d.dsmCode})`, href: `/en/clinical/disorders/${d.id}` })),
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Toplam Tanı Monografı', value: `${DISORDERS_DATA.length} Bozukluk` },
+        { label: 'Sınıflandırma', value: 'DSM-5-TR ve ICD-11 Çift Kodlama' }
+      ],
+      editorialNote:
+        'Her tanı sayfası süre ölçütleri, tıbbi/toksikolojik dışlama kriterleri, ayırıcı tanı tabloları ve birinci basamak tedavi algoritmalarını içerir; telifli ölçütlerin tam metni yerine klinik sentez sunar.',
+      tables: [
+        {
+          caption: `Klinik Tanı Kategorileri Özeti (${DISORDERS_DATA.length} Tanı)`,
+          headers: ['Kategori', 'Tanı Sayısı', 'Örnek Başlıklar'],
+          rows: Array.from(
+            DISORDERS_DATA.reduce<Map<string, string[]>>((acc, d) => {
+              const list = acc.get(d.category) || [];
+              list.push(d.name);
+              acc.set(d.category, list);
+              return acc;
+            }, new Map())
+          ).map(([cat, names]) => [cat, String(names.length), names.slice(0, 4).join(' · ')])
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Disorder Monographs', value: `${DISORDERS_DATA.length} Conditions` },
+        { label: 'Classification', value: 'Dual DSM-5-TR & ICD-11 Framework' }
+      ],
+      editorialNote:
+        'Each disorder dossier provides structured duration thresholds, medical/toxicological exclusions, differential diagnosis tables, and first-line evidence hierarchies.',
+      tables: [
+        {
+          caption: `Psychiatric Disorder Categories Overview (${DISORDERS_DATA.length} Conditions)`,
+          headers: ['Clinical Category', 'Count', 'Representative Disorders'],
+          rows: Array.from(
+            DISORDERS_DATA.reduce<Map<string, string[]>>((acc, d) => {
+              const enCat = ENGLISH_DISORDER_NAMES[d.id]?.category || 'Psychiatric Disorders';
+              const enName = ENGLISH_DISORDER_NAMES[d.id]?.name || d.name;
+              const list = acc.get(enCat) || [];
+              list.push(enName);
+              acc.set(enCat, list);
+              return acc;
+            }, new Map())
+          ).map(([cat, names]) => [cat, String(names.length), names.slice(0, 4).join(' · ')])
+        }
+      ]
+    }
   },
   {
     routeBase: { portal: 'professional', section: 'treatments' },
@@ -1440,8 +1844,54 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: `Comprehensive psychopharmacology monographs covering starting/target dosing, receptor binding, half-life, CYP450 interactions, perinatal safety, and monitoring across ${MEDICATIONS_DATA.length} agents.`,
     bulletsTr: ['SSRI, SNRI, Atipik Antidepresanlar, Duygudurum Dengeleyiciler, Antipsikotikler (oral & LAI), DEHB, Bağımlılık ve Demans ilaçları'],
     bulletsEn: ['SSRIs, SNRIs, Atypical Antidepressants, Mood Stabilizers, Oral & LAI Antipsychotics, ADHD, Addiction, and Dementia pharmacotherapy'],
-    relatedTr: MEDICATIONS_DATA.slice(0, 8).map(m => ({ label: m.genericName, href: `/klinik/tedaviler/${m.id}` })),
-    relatedEn: MEDICATIONS_DATA.slice(0, 8).map(m => ({ label: ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName, href: `/en/clinical/medications/${m.id}` }))
+    relatedTr: MEDICATIONS_DATA.map(m => ({ label: `${m.genericName} (${m.drugClass})`, href: `/klinik/tedaviler/${m.id}` })),
+    relatedEn: MEDICATIONS_DATA.map(m => ({ label: `${ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName} (${ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass})`, href: `/en/clinical/medications/${m.id}` })),
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Toplam İlaç Monografı', value: `${MEDICATIONS_DATA.length} Psikotrop Ajan` },
+        { label: 'Kapsam', value: 'Dozaj · CYP450 · Reseptör · Gebelik/Emzirme · İzlem' }
+      ],
+      editorialNote:
+        'Dozaj ve kontrendikasyon bilgileri Maudsley, Stahl, FDA, EMA ve TİTCK KÜB kaynaklarına dayanır; klinik reçeteleme öncesinde güncel yerel ruhsat metinleri doğrulanmalıdır.',
+      tables: [
+        {
+          caption: `Psikotrop İlaç Sınıfları Özeti (${MEDICATIONS_DATA.length} Monograf)`,
+          headers: ['İlaç Sınıfı', 'Ajan Sayısı', 'Örnek İlaçlar'],
+          rows: Array.from(
+            MEDICATIONS_DATA.reduce<Map<string, string[]>>((acc, m) => {
+              const list = acc.get(m.drugClass) || [];
+              list.push(m.genericName);
+              acc.set(m.drugClass, list);
+              return acc;
+            }, new Map())
+          ).map(([cls, names]) => [cls, String(names.length), names.slice(0, 5).join(' · ')])
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Medication Monographs', value: `${MEDICATIONS_DATA.length} Psychotropic Agents` },
+        { label: 'Scope', value: 'Dosing · CYP450 · Receptors · Perinatal · Lab Monitoring' }
+      ],
+      editorialNote:
+        'Prescribing ranges and safety profiles are synthesized from Maudsley, Stahl, FDA, EMA, and TITCK regulatory labeling; confirm local official SmPC/package inserts prior to prescribing.',
+      tables: [
+        {
+          caption: `Psychotropic Drug Classes Overview (${MEDICATIONS_DATA.length} Monographs)`,
+          headers: ['Pharmacologic Class', 'Agents', 'Representative Medications'],
+          rows: Array.from(
+            MEDICATIONS_DATA.reduce<Map<string, string[]>>((acc, m) => {
+              const enCls = ENGLISH_DRUG_CLASS[m.drugClass] || 'Psychotropic Agent';
+              const enName = ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName;
+              const list = acc.get(enCls) || [];
+              list.push(enName);
+              acc.set(enCls, list);
+              return acc;
+            }, new Map())
+          ).map(([cls, names]) => [cls, String(names.length), names.slice(0, 5).join(' · ')])
+        }
+      ]
+    }
   },
   {
     routeBase: { portal: 'professional', section: 'emergency' },
@@ -1540,8 +1990,8 @@ const routeSpecs: RoutePairSpec[] = [
       `20 structured psychodynamic essays · ${DEFENSE_MECHANISMS_DATA.length} ego defense mechanisms`,
       `${PSYCHODYNAMIC_SCHOOLS_DATA.length} theoretical schools and ${PSYCHOLOGY_EXPANDED_CONCEPTS.length} clinical psychology concepts`
     ],
-    relatedTr: [1, 2, 3, 4, 5].map(id => ({ label: PSYCHODYNAMIC_TITLES[id].title, href: `/psikodinamik/makale/${id}` })),
-    relatedEn: [1, 2, 3, 4, 5].map(id => ({ label: ENGLISH_PSYCHODYNAMIC_ARTICLES[id].title, href: `/en/psychodynamic/article/${id}` })),
+    relatedTr: PSYCHODYNAMIC_INSIGHTS_TR.map(t => ({ label: `#${t.id} ${t.title}`, href: `/psikodinamik/makale/${t.id}` })),
+    relatedEn: PSYCHODYNAMIC_INSIGHTS_TR.map(t => ({ label: `#${t.id} ${ENGLISH_PSYCHODYNAMIC_ARTICLES[t.id].title}`, href: `/en/psychodynamic/article/${t.id}` })),
     semanticTr: {
       tables: [
         {
@@ -1600,8 +2050,38 @@ const routeSpecs: RoutePairSpec[] = [
     leadEn: '10 interactive 3D visualizations covering psychotropic drug interactions, synaptic receptors, pharmacokinetics, brain circuits, sleep architecture, HPA stress axis, autonomic/vagus, and neuromodulation.',
     bulletsTr: ['Tıp öğrencileri, asistan hekimler ve görsel psikoeğitim için 10 interaktif 3D model'],
     bulletsEn: ['10 interactive WebGL 3D models built for medical education and visual psychoeducation'],
-    relatedTr: ENGLISH_EXPERIMENTAL_META.slice(0, 5).map(e => ({ label: e.label, href: `/deneysel/${e.trSlug}` })),
-    relatedEn: ENGLISH_EXPERIMENTAL_META.slice(0, 5).map(e => ({ label: e.label, href: `/en/experimental/${e.enSlug}` }))
+    relatedTr: ENGLISH_EXPERIMENTAL_META.map(e => ({ label: e.label, href: `/deneysel/${e.trSlug}` })),
+    relatedEn: ENGLISH_EXPERIMENTAL_META.map(e => ({ label: e.label, href: `/en/experimental/${e.enSlug}` })),
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Modül Sayısı', value: `${ENGLISH_EXPERIMENTAL_META.length} İnteraktif 3D Simülasyon` },
+        { label: 'Kapsam', value: 'Nörobiyoloji · Psikofarmakoloji · Otonom & Psikodinamik Modeller' }
+      ],
+      editorialNote:
+        'Deneysel 3D Laboratuvar tıp eğitimi ve görsel psikoeğitim için tasarlanmış kavramsal modeller içerir; bireysel doz veya tedavi kararı amacıyla kullanılmaz.',
+      tables: [
+        {
+          caption: `TRPsych Labs — ${ENGLISH_EXPERIMENTAL_META.length} İnteraktif 3D Model`,
+          headers: ['Model', 'Odak Parametreleri', 'Klinik & Eğitsel Amaç'],
+          rows: ENGLISH_EXPERIMENTAL_META.map((e) => [e.label, e.badge, e.seoDesc])
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Lab Modules', value: `${ENGLISH_EXPERIMENTAL_META.length} Interactive 3D Simulations` },
+        { label: 'Coverage', value: 'Neurobiology · Psychopharmacology · Autonomic & Neuromodulation' }
+      ],
+      editorialNote:
+        'Interactive 3D simulations are conceptual educational tools for students, residents, and visual psychoeducation; they do not replace individualized prescribing.',
+      tables: [
+        {
+          caption: `TRPsych Labs — ${ENGLISH_EXPERIMENTAL_META.length} Interactive 3D Simulations`,
+          headers: ['Module', 'Key Parameters', 'Educational Objective'],
+          rows: ENGLISH_EXPERIMENTAL_META.map((e) => [e.label, e.badge, e.caption])
+        }
+      ]
+    }
   }
 ];
 
@@ -2298,12 +2778,62 @@ for (const exp of ENGLISH_EXPERIMENTAL_META) {
     changefreq: 'monthly',
     h1Tr: `Deneysel 3D: ${exp.label}`,
     h1En: `Experimental 3D: ${exp.label}`,
-    leadTr: exp.seoDesc,
+    leadTr: `${exp.seoDesc} (${exp.badge})`,
     leadEn: exp.caption,
-    bulletsTr: [`Etkileşimli 3D nörobiyoloji ve psikofarmakoloji modeli (${exp.badge})`],
-    bulletsEn: [`Interactive 3D neurobiology & pharmacology simulation (${exp.badge})`],
-    relatedTr: [{ label: 'Tüm 3D Laboratuvarlar', href: '/deneysel' }, { label: 'Klinik Portal', href: '/klinik' }],
-    relatedEn: [{ label: 'All 3D Laboratories', href: '/en/experimental' }, { label: 'Clinical Portal', href: '/en/clinical' }]
+    bulletsTr: [
+      `Etkileşimli 3D nörobiyoloji ve psikofarmakoloji modeli (${exp.badge})`,
+      'Gerçek zamanlı parametre kontrolü ve kavramsal görselleştirme'
+    ],
+    bulletsEn: [
+      `Interactive 3D neurobiology & pharmacology simulation (${exp.badge})`,
+      'Real-time conceptual parameter controls for medical education and visual learning'
+    ],
+    relatedTr: [
+      { label: 'Tüm 3D Laboratuvarlar', href: '/deneysel' },
+      { label: 'Klinik Portal', href: '/klinik' },
+      { label: 'Psikofarmakoloji Monografları', href: '/klinik/tedaviler' }
+    ],
+    relatedEn: [
+      { label: 'All 3D Laboratories', href: '/en/experimental' },
+      { label: 'Clinical Portal', href: '/en/clinical' },
+      { label: 'Psychotropic Monographs', href: '/en/clinical/medications' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Laboratuvar Modülü', value: exp.label },
+        { label: 'Biyolojik Odak', value: exp.badge },
+        { label: 'Kapsam', value: 'Eğitim & Görsel Psikoeğitim Simülasyonu' }
+      ],
+      editorialNote:
+        'Bu etkileşimli 3D model karmaşık psikofarmakolojik ve nörobiyolojik süreçleri görselleştirmek üzere kavramsal olarak tasarlanmıştır; klinik kararlarda resmi kılavuz ve prospektüsler esas alınmalıdır.',
+      sections: [
+        {
+          heading: 'Simülasyon Çerçevesi ve Eğitsel Amaç',
+          paragraphs: [
+            exp.seoDesc,
+            `${exp.label} simülasyonu, temel biyolojik mekanizmaları (${exp.badge}) üç boyutlu dinamik uzayda inceleyerek tıp öğrencileri, asistan hekimler ve görsel öğrenenler için kavramsal içgörü sunar.`
+          ]
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Simulation Module', value: exp.label },
+        { label: 'Primary Parameters', value: exp.badge },
+        { label: 'Format', value: 'Interactive WebGL 3D Educational Model' }
+      ],
+      editorialNote:
+        'This 3D module is a conceptual educational visualization designed for medical students, trainees, and clinicians; it does not predict individual patient dosing or clinical outcomes.',
+      sections: [
+        {
+          heading: 'Conceptual Architecture & Learning Objectives',
+          paragraphs: [
+            exp.caption,
+            `By adjusting core parameters (${exp.badge}), learners observe qualitative neurobiological, pharmacokinetic, or physiological dynamics in real time alongside canonical clinical references.`
+          ]
+        }
+      ]
+    }
   });
 }
 
@@ -2752,9 +3282,80 @@ for (const e of EMERGENCY_TOPICS_DATA) {
     leadTr: e.quickSummary,
     leadEn: enEm?.desc || e.quickSummary,
     bulletsTr: (e.coreChecklist || []).slice(0, 4),
-    bulletsEn: ['Rapid medical/toxicologic differential, stabilization steps, and evidence-based acute management'],
-    relatedTr: [{ label: 'Tüm Acil Psikiyatri Protokolleri', href: '/klinik/acil' }],
-    relatedEn: [{ label: 'All Emergency Psychiatry Protocols', href: '/en/clinical/emergency' }]
+    bulletsEn: [
+      'Immediate ABCDE airway, breathing, circulation, capillary glucose, and SpO2 stabilization',
+      'Rapid medical, toxicological, and neurological differential diagnosis before attributing symptoms to primary psychiatric illness',
+      'Structured hospital monitoring, dosing safety boundaries, and international emergency guideline references'
+    ],
+    relatedTr: [
+      { label: 'Tüm Acil Psikiyatri Protokolleri', href: '/klinik/acil' },
+      { label: 'Klinik Değerlendirme (MSE)', href: '/klinik/degerlendirme' },
+      { label: 'QTc & CYP450 Hesaplayıcıları', href: '/klinik/tablolar' }
+    ],
+    relatedEn: [
+      { label: 'All Emergency Psychiatry Protocols', href: '/en/clinical/emergency' },
+      { label: 'Clinical Assessment (MSE)', href: '/en/clinical/assessment' },
+      { label: 'QTc & CYP450 Calculators', href: '/en/clinical/calculators' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Acil Kategori', value: e.category },
+        { label: 'Öncelik Düzeyi', value: e.urgencyLevel }
+      ],
+      editorialNote:
+        'Acil psikiyatri protokolleri hastane ve acil servis koşullarında hekim klinik değerlendirmesini desteklemek içindir; bireysel acil müdahale daima ABCDE stabilizasyonu ile başlar.',
+      warnings: e.contraindicationsAndTraps?.length
+        ? [{ title: 'Kontrendikasyonlar ve Kritik Klinik Tuzaklar', items: e.contraindicationsAndTraps }]
+        : undefined,
+      sections: [
+        { heading: 'Tanısal Çerçeve ve Triyaj Ölçütleri', listType: 'ul', items: e.diagnosticCriteria },
+        {
+          heading: 'Birinci Basamak Acil Yönetim Adımları',
+          definitionList: e.firstLineManagement.map((step) => ({
+            term: step.step,
+            description: step.cautionNote ? `${step.action} Uyarı: ${step.cautionNote}` : step.action
+          }))
+        },
+        { heading: 'Klinik ve Laboratuvar İzlem Parametreleri', listType: 'ul', items: e.monitoringParameters }
+      ],
+      tables: e.pharmacotherapyDosing?.length
+        ? [
+            {
+              caption: 'Acil Farmakoterapi Doz ve Güvenlik Özeti',
+              headers: ['Ajan', 'Yol', 'Doz Aralığı', 'Klinik Not'],
+              rows: e.pharmacotherapyDosing.map((d) => [d.drug, d.route, d.dose, d.pearl])
+            }
+          ]
+        : undefined
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Emergency Protocol', value: enEm?.title || e.id },
+        { label: 'Urgency Tier', value: 'High-Priority Acute Clinical Protocol' }
+      ],
+      editorialNote:
+        'Emergency psychiatry protocols support hospital and emergency-department clinicians; immediate stabilization begins with ABCDE, vital signs, oxygen saturation, and point-of-care glucose.',
+      sections: [
+        {
+          heading: 'Acute Clinical Approach & Safety Framework',
+          paragraphs: [
+            enEm?.desc || 'Structured emergency triage and stabilization protocol.',
+            'Clinicians should systematically exclude reversible medical, metabolic, infectious, and toxicological emergencies while applying non-pharmacologic de-escalation, minimum effective pharmacotherapy where indicated, and continuous physiological monitoring.'
+          ],
+          listType: 'ul',
+          items: [
+            'Prioritize airway, breathing, circulation, vital signs, pulse oximetry, and rapid glucose check',
+            'Review concomitant medications, substance/alcohol history, QTc risk, and organ impairment',
+            'Verify local emergency department dosing protocols and regulatory labeling (FDA/EMA/MHRA/TITCK)'
+          ]
+        }
+      ],
+      citations: [
+        'NICE Guideline NG225 & NG103 Emergency Mental Health Guidance',
+        'British Association for Psychopharmacology (BAP) Consensus Guidelines',
+        'Project BETA / ASAM / EXTRIP Acute Clinical Consensus References'
+      ]
+    }
   });
 }
 
@@ -2773,9 +3374,67 @@ for (const sp of SPECIAL_AREAS_DATA) {
     leadTr: sp.summary,
     leadEn: enSp?.desc || sp.summary,
     bulletsTr: (sp.corePrinciples || []).slice(0, 4),
-    bulletsEn: ['Subspecialty clinical pearls, risk-benefit assessment, and safety monitoring'],
-    relatedTr: [{ label: 'Tüm Özel Klinik Alanlar', href: '/klinik/ozel-alanlar' }],
-    relatedEn: [{ label: 'All Special Populations', href: '/en/clinical/special-areas' }]
+    bulletsEn: [
+      'Subspecialty organic differential diagnosis and organ-function screening',
+      'Individualized benefit-risk assessment and minimum effective dosing',
+      'Cross-specialty clinical coordination and structured safety monitoring'
+    ],
+    relatedTr: [
+      { label: 'Tüm Özel Klinik Alanlar', href: '/klinik/ozel-alanlar' },
+      { label: 'Reçeteleme Asistanı', href: '/receteleme-asistani' },
+      { label: 'MedPsych Nexus (Sistemik Tıp)', href: '/klinik/sistemik-tip' }
+    ],
+    relatedEn: [
+      { label: 'All Special Populations', href: '/en/clinical/special-areas' },
+      { label: 'Prescribing Assistant', href: '/en/prescribing-assistant' },
+      { label: 'MedPsych Nexus (Systemic Medicine)', href: '/en/clinical/systemic-medicine' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Özel Alan', value: sp.category },
+        { label: 'Referans Çerçeve', value: sp.legalOrProtocolReference }
+      ],
+      editorialNote:
+        'Özel popülasyonlarda farmakokinetik değişiklikler, teratojenik/perinatal riskler, antikolinerjik yük ve yasal mevzuat yerel kılavuzlarla birlikte değerlendirilmelidir.',
+      sections: [
+        { heading: 'Temel Klinik İlkeler', listType: 'ul', items: sp.corePrinciples },
+        { heading: 'Yüksek Verimli Klinik İnciler', listType: 'ul', items: sp.highYieldPearls }
+      ],
+      tables: sp.clinicalMatrix?.length
+        ? [
+            {
+              caption: 'Klinik Karar Matrisi',
+              headers: ['Klinik Durum', 'Özellikler', 'Klinik Yaklaşım'],
+              rows: sp.clinicalMatrix.map((row) => [row.label, row.description, row.recommendation])
+            }
+          ]
+        : undefined,
+      citations: [sp.legalOrProtocolReference]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Subspecialty Focus', value: enSp?.title || sp.id },
+        { label: 'Clinical Basis', value: sp.legalOrProtocolReference.replace(/[çğıöşüÇĞİÖŞÜ]/g, '') || 'International Clinical Consensus' }
+      ],
+      editorialNote:
+        'Subspecialty psychiatric care requires heightened vigilance for altered pharmacokinetics, organ dysfunction, drug-disease interactions, and reproductive or developmental safety.',
+      sections: [
+        {
+          heading: 'Clinical Focus & Prescribing Safeguards',
+          paragraphs: [
+            enSp?.desc || 'Subspecialty clinical psychiatry guidance.',
+            'Decisions integrate medical comorbidities, polypharmacy checks, laboratory baseline/follow-up parameters, and multidisciplinary care coordination tailored to vulnerable patient populations.'
+          ],
+          listType: 'ul',
+          items: [
+            'Screen medical, metabolic, hepatic, renal, and neurological contributors before finalizing diagnosis',
+            'Prefer monotherapy at the lowest effective dose while avoiding unnecessary anticholinergic burden',
+            'Document informed benefit-risk counseling and local regulatory safety requirements'
+          ]
+        }
+      ],
+      citations: ['Maudsley Prescribing Guidelines (14th Ed.)', 'ACOG / AGS Beers / ASAM / AACAP Clinical Standards']
+    }
   });
 }
 
@@ -3123,6 +3782,66 @@ for (const hub of expansionHubConfigs) {
     const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
     if (indexableRoutesByPath[routePath]) continue;
     const seo = getSeoMetadataForRoute(state);
+
+    const childLinks: PrerenderLink[] =
+      hub.portal === 'medcalc_hub'
+        ? MEDCALC_META_ITEMS.map((c) => ({
+            label: lang === 'en' ? c.titleEn : c.titleTr,
+            href: getRoutePath('medcalc_hub', undefined, lang === 'en' ? c.enSlug : c.trSlug, lang)
+          }))
+        : hub.portal === 'lab_atlas'
+          ? LAB_ATLAS_META_ITEMS.map((l) => ({
+              label: lang === 'en' ? l.nameEn : l.nameTr,
+              href: getRoutePath('lab_atlas', undefined, lang === 'en' ? l.enSlug : l.trSlug, lang)
+            }))
+          : MEDPSYCH_META_ITEMS.map((t) => ({
+              label: lang === 'en' ? t.titleEn : t.titleTr,
+              href: getRoutePath('medpsych_nexus', undefined, lang === 'en' ? t.enSlug : t.trSlug, lang)
+            }));
+
+    const hubTables: SemanticTableBlock[] =
+      hub.portal === 'medcalc_hub'
+        ? [
+            {
+              caption:
+                lang === 'en'
+                  ? `MedCalc Hub Directory (${MEDCALC_META_ITEMS.length} Clinical Calculators)`
+                  : `MedCalc Hub Dizini (${MEDCALC_META_ITEMS.length} Klinik Hesaplayıcı)`,
+              headers: lang === 'en' ? ['Calculator', 'Scope'] : ['Hesaplayıcı', 'Klinik Kapsam'],
+              rows: MEDCALC_META_ITEMS.map((c) => [
+                lang === 'en' ? c.titleEn : c.titleTr,
+                lang === 'en' ? c.shortDescEn : c.shortDescTr
+              ])
+            }
+          ]
+        : hub.portal === 'lab_atlas'
+          ? [
+              {
+                caption:
+                  lang === 'en'
+                    ? `LabAtlas Directory (${LAB_ATLAS_META_ITEMS.length} Laboratory Markers)`
+                    : `LabAtlas Dizini (${LAB_ATLAS_META_ITEMS.length} Laboratuvar Parametresi)`,
+                headers: lang === 'en' ? ['Marker', 'Clinical Summary'] : ['Parametre', 'Klinik Özet'],
+                rows: LAB_ATLAS_META_ITEMS.map((l) => [
+                  lang === 'en' ? l.nameEn : l.nameTr,
+                  lang === 'en' ? l.shortSummaryEn : l.shortSummaryTr
+                ])
+              }
+            ]
+          : [
+              {
+                caption:
+                  lang === 'en'
+                    ? `MedPsych Nexus Directory (${MEDPSYCH_META_ITEMS.length} Systemic Topics)`
+                    : `MedPsych Nexus Dizini (${MEDPSYCH_META_ITEMS.length} Sistemik Tıp Konusu)`,
+                headers: lang === 'en' ? ['Condition / Topic', 'Psychiatric Interface'] : ['Hastalık / Konu', 'Psikiyatrik Kesişim'],
+                rows: MEDPSYCH_META_ITEMS.map((t) => [
+                  lang === 'en' ? t.titleEn : t.titleTr,
+                  lang === 'en' ? t.shortSummaryEn : t.shortSummaryTr
+                ])
+              }
+            ];
+
     const entry: SerializedSeoRoute = {
       path: routePath,
       lang,
@@ -3140,13 +3859,23 @@ for (const hub of expansionHubConfigs) {
       alternateUrls: seo.alternateUrls,
       h1: lang === 'en' ? hub.enTitle : hub.trTitle,
       lead: lang === 'en' ? hub.enLead : hub.trLead,
-      bullets: [],
+      bullets:
+        lang === 'en'
+          ? [
+              'Bilingual physician-oriented clinical reference across internal medicine and psychiatry',
+              'Structured cross-links to medication monographs, QTc/CYP450 tables, and clinical scales'
+            ]
+          : [
+              'Dahili tıp ve psikiyatri kesişiminde iki dilli hekim odaklı klinik başvuru',
+              'İlaç monografları, QTc/CYP450 tabloları ve klinik ölçeklerle çapraz bağlantılar'
+            ],
       editorialNote:
         lang === 'en'
           ? 'Educational clinical decision-support reference; verify local institutional protocols and patient-specific labs.'
           : 'Sağlık profesyonelleri için eğitici klinik karar desteği başvurusu; yerel kurum protokollerini ve hasta laboratuvarlarını doğrulayın.',
-      relatedLinks:
-        lang === 'en'
+      tables: hubTables,
+      relatedLinks: dedupeLinks([
+        ...(lang === 'en'
           ? [
               { label: 'Clinical Portal', href: '/en/clinical' },
               { label: 'MedCalc Hub (20 Calculators)', href: '/en/clinical/medcalc' },
@@ -3160,7 +3889,9 @@ for (const hub of expansionHubConfigs) {
               { label: 'LabAtlas (50 Parametre)', href: '/klinik/laboratuvar' },
               { label: 'MedPsych Nexus (40 Konu)', href: '/klinik/sistemik-tip' },
               { label: 'Reçeteleme Asistanı', href: '/receteleme-asistani' }
-            ],
+            ]),
+        ...childLinks
+      ]),
       breadcrumbs: seo.breadcrumbs || [],
       dateModified: seo.dateModified,
       jsonLd: seo.jsonLd
@@ -3259,6 +3990,11 @@ for (const lab of LAB_ATLAS_META_ITEMS) {
       ? [
           {
             heading: lang === 'en' ? 'Reference Intervals, Thresholds & Clinical Interpretation' : 'Referans Aralıkları, Eşikler ve Klinik Yorum',
+            paragraphs: [
+              lang === 'en'
+                ? `${lab.nameEn} (${lab.abbreviation}) evaluation for psychiatric differential diagnosis, baseline medical screening, and psychotropic safety monitoring.`
+                : `${lab.nameTr} (${lab.abbreviation}) parametresi psikiyatrik ayırıcı tanı, bazal tıbbi tarama ve psikotrop ilaç güvenliği izleminde değerlendirilir.`
+            ],
             definitionList: [
               { term: lang === 'en' ? 'Specimen & Units' : 'Örnek ve Birim Dönüşümü', description: `${lang === 'en' ? detail.sampleSpecimenEn : detail.sampleSpecimenTr} — ${lang === 'en' ? detail.unitsAndConversionEn : detail.unitsAndConversionTr}` },
               { term: lang === 'en' ? 'Physiological Reference Intervals' : 'Fizyolojik Referans Aralıkları', description: lang === 'en' ? detail.referenceIntervalsEn : detail.referenceIntervalsTr },
@@ -3272,7 +4008,16 @@ for (const lab of LAB_ATLAS_META_ITEMS) {
             ]
           }
         ]
-      : [];
+      : [
+          {
+            heading: lang === 'en' ? 'Clinical Psychiatric Laboratory Overview' : 'Psikiyatrik Laboratuvar Klinik Özeti',
+            paragraphs: [
+              lang === 'en'
+                ? `${lab.nameEn} (${lab.abbreviation}) is assessed in psychiatric care to rule out systemic, metabolic, hepatic, renal, endocrine, or hematologic contributors to neuropsychiatric symptoms and monitor psychotropic pharmacotherapy.`
+                : `${lab.nameTr} (${lab.abbreviation}) testi psikiyatri pratiğinde nöropsikiyatrik belirtilerin sistemik, metabolik, hepatik, renal, endokrin veya hematolojik nedenlerini dışlamak ve psikotrop güvenliğini izlemek amacıyla kullanılır.`
+            ]
+          }
+        ];
     const entry: SerializedSeoRoute = {
       path: routePath,
       lang,
@@ -3394,6 +4139,13 @@ for (const lang of ['tr', 'en'] as const) {
       label: c.name[lang],
       href: getRoutePath('merak', undefined, lang === 'en' ? c.slugEn : c.slugTr, lang)
     }));
+    const archivePageLinks: PrerenderLink[] = Array.from({ length: MERAK_ARCHIVE_TOTAL_PAGES }, (_, idx) => {
+      const p = idx + 1;
+      return {
+        label: lang === 'en' ? `Curiosity Archive · Page ${p}` : `Merak Arşivi · Sayfa ${p}`,
+        href: getRoutePath('merak', undefined, getMerakArchiveTargetId(p), lang)
+      };
+    });
     const discoveryEntry: SerializedSeoRoute = {
       path: discoveryPath,
       lang,
@@ -3419,11 +4171,18 @@ for (const lang of ['tr', 'en'] as const) {
           ? ['100 curated concepts across 10 domains', '62 mapped academic sources', 'Alphabetical bilingual archive (12 per page)']
           : ['10 alanda 100 kavram', '62 eşleştirilmiş akademik kaynak', 'Sayfa başına 12 kavramlı alfabetik arşiv'],
       editorialNote: MERAK_EDITORIAL_NOTE[lang],
-      relatedLinks: dedupeLinks([
+      tables: [
         {
-          label: lang === 'en' ? 'Open Full Archive (100 Concepts)' : 'Tam Arşivi Aç (100 Kavram)',
-          href: getRoutePath('merak', undefined, 'archive', lang)
-        },
+          caption: lang === 'en' ? 'Merak Phenomenology Categories' : 'Merak Fenomenoloji Alanları',
+          headers: lang === 'en' ? ['Domain', 'Concept Count'] : ['Alan', 'Kavram Sayısı'],
+          rows: Object.entries(MERAK_CATEGORIES_MAP).map(([catId, cat]) => [
+            cat[lang],
+            String(MERAK_ENTRIES.filter((m) => m.categoryId === catId).length)
+          ])
+        }
+      ],
+      relatedLinks: dedupeLinks([
+        ...archivePageLinks,
         ...spotlightLinks
       ]),
       breadcrumbs: discoverySeo.breadcrumbs || [],
@@ -3686,6 +4445,10 @@ for (const lang of ['tr', 'en'] as const) {
       ],
       relatedLinks: dedupeLinks([
         ...domainLeadLinks,
+        ...NEUROPSYCHIATRY_TOPICS.map((t) => ({
+          label: `${t.code} · ${lang === 'en' ? t.titleEn : t.titleTr}`,
+          href: getRoutePath('neuropsychiatry', undefined, lang === 'en' ? t.enSlug : t.trSlug, lang)
+        })),
         {
           label: lang === 'en' ? 'Clinical Psychiatry Portal' : 'Klinik Psikiyatri Portalı',
           href: getRoutePath('professional', undefined, undefined, lang)

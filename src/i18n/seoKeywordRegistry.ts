@@ -47,7 +47,10 @@ export interface ConversationalQueryMapping {
     | 'prescribing_assistant'
     | 'evidence_hub'
     | 'evidence_constellation'
-    | 'merak';
+    | 'merak'
+    | 'neuropsychiatry'
+    | 'research'
+    | 'child_psychiatry';
   targetSection?: 'tables' | 'assessment' | 'scales' | 'disorders' | 'treatments' | 'emergency' | 'special_areas' | 'references';
   targetId?: string;
   titleTr: string;
@@ -144,7 +147,21 @@ export const INTERNAL_SEARCH_SYNONYM_MAP: Record<string, string[]> = {
   olanzapin: ['olanzapin', 'olanzapine', 'zyprexa', 'metabolik'],
   valproat: ['valproat', 'valproate', 'depakin', 'depakote', 'trombosit'],
   libido: ['cinsel istek', 'libido', 'hipoaktif cinsel istek', 'cinsellik', 'ssri cinsel'],
-  sirkadiyen: ['sirkadiyen ritim', 'circadian rhythm', 'uykusuzluk', 'uyku mimarisi']
+  sirkadiyen: ['sirkadiyen ritim', 'circadian rhythm', 'uykusuzluk', 'uyku mimarisi'],
+  noropsikiyatri: ['noropsikiyatri', 'neuropsychiatry', 'fnd', 'demans', 'epilepsi', 'parkinson'],
+  neuropsychiatry: ['neuropsychiatry', 'noropsikiyatri', 'fnd', 'autoimmune encephalitis', 'dementia'],
+  'otoimmun ensefalit': ['otoimmun ensefalit', 'nmdar', 'lgi1', 'otoimmun psikoz', 'autoimmune encephalitis'],
+  'autoimmune encephalitis': ['autoimmune encephalitis', 'nmdar', 'lgi1', 'otoimmun ensefalit'],
+  akatizi: ['akatizi', 'akathisia', 'huzursuzluk', 'propranolol', 'aripiprazol'],
+  akathisia: ['akathisia', 'akatizi', 'restlessness', 'propranolol', 'eps'],
+  'tardiv diskinezi': ['tardiv diskinezi', 'tardive dyskinesia', 'valbenazin', 'deutetrabenazin', 'aims'],
+  'tardive dyskinesia': ['tardive dyskinesia', 'tardiv diskinezi', 'valbenazine', 'aims'],
+  'serotonin sendromu': ['serotonin sendromu', 'serotonin syndrome', 'klonus', 'hiperrefleksi', 'hunter'],
+  'serotonin syndrome': ['serotonin syndrome', 'serotonin sendromu', 'clonus', 'hunter criteria'],
+  cobenfy: ['cobenfy', 'karxt', 'xanomeline', 'trospium', 'muskarinik'],
+  fnd: ['fnd', 'fonksiyonel norolojik bozukluk', 'functional neurological disorder', 'hoover sign'],
+  psikoseksuel: ['psikoseksuel', 'cinsellik', 'vajinismus', 'erektil', 'ssri cinsel'],
+  psychosexual: ['psychosexual', 'sexual medicine', 'erectile dysfunction', 'vaginismus']
 };
 
 /**
@@ -1009,6 +1026,152 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
     synonyms: ['curiosity lab', 'phenomenology discovery', 'rare psychiatric phenomena'],
     naturalLanguageQuestions: ['What are rare psychiatric phenomena, perceptual anomalies, and cognitive illusions?'],
     relatedEntities: ['capgras', 'jamais-vu', 'mythomania']
+  },
+  {
+    id: 'neuropsychiatry-tr',
+    category: 'NEUROPSYCHIATRY',
+    language: 'tr',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/noropsikiyatri',
+    primaryKeyword: 'klinik nöropsikiyatri merkezi 12 alan 96 başlık',
+    secondaryKeywords: [
+      'nörodejeneratif demans davranışsal belirtiler',
+      'otoimmün ensefalit ve organik psikoz ayırıcı tanısı',
+      'fonksiyonel nörolojik bozukluk ve epilepsi psikiyatrisi',
+      'EEG MRI PET nöropsikiyatrik biyobelirteçler'
+    ],
+    abbreviations: ['FND', 'PNES', 'NMDAR', 'EEG', 'FDG-PET', 'DSM-5-TR'],
+    synonyms: ['nöropsikiyatri portali', 'organik psikiyatri rehberi'],
+    naturalLanguageQuestions: ['Otoimmün ensefalit, epilepsi ve nörodejeneratif hastalıklarda psikiyatrik ayırıcı tanı nasıl yapılır?'],
+    relatedEntities: ['otoimmun-ensefalit', 'deliryum', 'katatoni']
+  },
+  {
+    id: 'neuropsychiatry-en',
+    category: 'NEUROPSYCHIATRY',
+    language: 'en',
+    audience: 'clinician',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/en/neuropsychiatry',
+    primaryKeyword: 'clinical neuropsychiatry 12 domains and 96 dossiers',
+    secondaryKeywords: [
+      'neurodegenerative disorders behavioral neurology psychiatry',
+      'autoimmune encephalitis psychosis organic differential',
+      'functional neurological disorder and epilepsy psychiatry',
+      'neuroimaging EEG CSF biomarkers clinical reference'
+    ],
+    abbreviations: ['FND', 'PNES', 'NMDAR', 'EEG', 'FDG-PET', 'ICD-11'],
+    synonyms: ['behavioral neurology psychiatry reference', 'neuropsychiatry clinical atlas'],
+    naturalLanguageQuestions: ['How should clinicians evaluate autoimmune encephalitis, FND, and neuropsychiatric syndromes?'],
+    relatedEntities: ['delirium', 'catatonia', 'autoimmune-encephalitis']
+  },
+  {
+    id: 'sexual-health-tr',
+    category: 'PSYCHOSEXUAL_MEDICINE',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'patient_education',
+    canonicalPath: '/cinsellik-ve-psikoloji',
+    primaryKeyword: 'psikoseksüel tıp ve cinsel sağlık psikiyatri rehberi',
+    secondaryKeywords: [
+      'antidepresanlara bağlı cinsel yan etkiler ve yönetim',
+      'performans kaygısı vajinismus ve erektil disfonksiyon psikiyatrisi',
+      'bağlanma travma ve cinsel işlev bozuklukları'
+    ],
+    abbreviations: ['PED', 'PSSD', 'SSRI'],
+    synonyms: ['cinsellik ve psikoloji merkezi', 'cinsel işlev bozuklukları rehberi'],
+    naturalLanguageQuestions: ['Psikiyatrik ilaçların cinsel yan etkileri ve psikoseksüel bozukluklar nasıl değerlendirilir?'],
+    relatedEntities: ['ssri-cinsel-yan-etki', 'anksiyete', 'depresyon']
+  },
+  {
+    id: 'sexual-health-en',
+    category: 'PSYCHOSEXUAL_MEDICINE',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'patient_education',
+    canonicalPath: '/en/sexuality-and-psychology',
+    primaryKeyword: 'psychosexual medicine and sexual health psychiatry',
+    secondaryKeywords: [
+      'SSRI sexual side effects clinical management',
+      'performance anxiety erectile dysfunction vaginismus psychiatry',
+      'attachment trauma and sexual function disorders'
+    ],
+    abbreviations: ['PED', 'PSSD', 'SSRI'],
+    synonyms: ['sexuality and psychology hub', 'psychosexual psychiatry reference'],
+    naturalLanguageQuestions: ['How are antidepressant-associated sexual side effects and psychosexual concerns evaluated?'],
+    relatedEntities: ['ssri', 'anxiety', 'depression']
+  },
+  {
+    id: 'psychodynamic-tr',
+    category: 'PSYCHODYNAMIC_CONCEPT',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'general_informational',
+    canonicalPath: '/psikodinamik',
+    primaryKeyword: 'psikodinamik psikiyatri savunma mekanizmaları ve kuramlar',
+    secondaryKeywords: [
+      'bilinçdışı aktarım karşı aktarım ve nesne ilişkileri',
+      'olgun nevrotik ve ilkel savunma mekanizmaları',
+      'Freud Klein Winnicott Kohut Jung psikodinamik formülasyon'
+    ],
+    abbreviations: ['OPD', 'PDM-2'],
+    synonyms: ['psikodinamik içgörüler', 'ego savunma mekanizmaları rehberi'],
+    naturalLanguageQuestions: ['Psikodinamik savunma mekanizmaları, aktarım ve nesne ilişkileri klinikte ne anlama gelir?'],
+    relatedEntities: ['bolme', 'yansitma', 'aktarim']
+  },
+  {
+    id: 'psychodynamic-en',
+    category: 'PSYCHODYNAMIC_CONCEPT',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'general_informational',
+    canonicalPath: '/en/psychodynamic',
+    primaryKeyword: 'psychodynamic psychiatry ego defenses and clinical formulation',
+    secondaryKeywords: [
+      'transference countertransference object relations attachment',
+      'mature neurotic and primitive ego defense mechanisms',
+      'Freud Klein Winnicott Kohut psychodynamic theory'
+    ],
+    abbreviations: ['OPD', 'PDM-2'],
+    synonyms: ['psychodynamic insights archive', 'ego defence mechanisms guide'],
+    naturalLanguageQuestions: ['How do psychodynamic defense mechanisms, transference, and object relations inform care?'],
+    relatedEntities: ['splitting', 'projection', 'transference']
+  },
+  {
+    id: 'child-psychiatry-tr',
+    category: 'SPECIAL_POPULATION',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/cocuk-ergen-psikiyatrisi',
+    primaryKeyword: 'çocuk ve ergen ruh sağlığı gelişimsel psikiyatri rehberi',
+    secondaryKeywords: [
+      'çocuklarda DEHB otizm spektrum bozukluğu ve öğrenme güçlüğü',
+      'ergen depresyonu okul reddi ve gelişimsel psikopatoloji',
+      'pediatrik psikofarmakoloji güvenlik ve aile rehberliği'
+    ],
+    abbreviations: ['DEHB', 'OSB', 'DSM-5-TR'],
+    synonyms: ['çocuk ergen psikiyatri portali', 'gelişimsel psikiyatri merkezi'],
+    naturalLanguageQuestions: ['Çocuk ve ergenlerde DEHB, otizm ve duygudurum belirtileri nasıl değerlendirilir?'],
+    relatedEntities: ['dehb', 'otizm', 'ergenlik']
+  },
+  {
+    id: 'child-psychiatry-en',
+    category: 'SPECIAL_POPULATION',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'physician_clinical_reference',
+    canonicalPath: '/en/child-adolescent-psychiatry',
+    primaryKeyword: 'child and adolescent psychiatry developmental reference',
+    secondaryKeywords: [
+      'pediatric ADHD autism spectrum disorder paediatric psychopharmacology',
+      'adolescent mood anxiety school refusal assessment',
+      'developmental psychopathology and family psychoeducation'
+    ],
+    abbreviations: ['ADHD', 'ASD', 'DSM-5-TR'],
+    synonyms: ['pediatric psychiatry portal', 'paediatric child and adolescent mental health'],
+    naturalLanguageQuestions: ['How are pediatric ADHD, autism spectrum, and adolescent mood presentations assessed?'],
+    relatedEntities: ['adhd', 'autism', 'adolescent']
   }
 ];
 
@@ -1622,5 +1785,63 @@ export const CONVERSATIONAL_QUERY_MAPPINGS: ConversationalQueryMapping[] = [
     clinicalCautionEn: 'Educational academic reference; not intended for self-diagnosis or clinical triage.',
     canonicalTr: '/merak',
     canonicalEn: '/en/curiosity'
+  },
+  {
+    id: 'conv-neuropsychiatry-fnd-autoimmune',
+    language: 'tr',
+    expressions: [
+      'otoimmün ensefalit psikoz belirtileri',
+      'fonksiyonel nörolojik bozukluk nedir',
+      'organik psikoz ayırıcı tanısı',
+      'autoimmune encephalitis psychosis red flags',
+      'functional neurological disorder hoover sign'
+    ],
+    targetPortal: 'neuropsychiatry',
+    titleTr: 'Klinik Nöropsikiyatri — Otoimmün Ensefalit, FND ve Nörolojik Ayırıcı Tanı',
+    titleEn: 'Clinical Neuropsychiatry — Autoimmune Encephalitis, FND & Differential Diagnosis',
+    subtitleTr: '12 nöropsikiyatri alanında EEG, MRI, otoantikorlar ve fonksiyonel nörolojik bulgular.',
+    subtitleEn: 'EEG, MRI, autoantibody red flags, and functional neurological workup across 12 clinical domains.',
+    clinicalCautionTr: 'Akut bilinç değişikliği, nöbet veya fokal nörolojik defisit acil tıbbi değerlendirme gerektirir.',
+    clinicalCautionEn: 'Acute encephalopathy, seizures, or focal deficits require urgent medical and neurological evaluation.',
+    canonicalTr: '/noropsikiyatri',
+    canonicalEn: '/en/neuropsychiatry'
+  },
+  {
+    id: 'conv-prescribing-organ-safety',
+    language: 'en',
+    expressions: [
+      'psikotrop renal hepatik doz ayarı',
+      'qtc uzaması antipsikotik seçimi',
+      'psychiatric medication renal hepatic qtc safety',
+      'clozapine agranulocytosis myocarditis monitoring'
+    ],
+    targetPortal: 'prescribing_assistant',
+    titleTr: 'Psikotrop Reçeteleme Asistanı — Organ Güvenliği ve Etkileşimler',
+    titleEn: 'Psychotropic Prescribing Assistant — Organ Safety & Interactions',
+    subtitleTr: 'Renal/hepatik klirens, QTc profili, CYP450 etkileşimleri ve özel popülasyon güvenliği.',
+    subtitleEn: 'Renal/hepatic dosing precautions, QTc risk stratification, CYP450 profiles, and special populations.',
+    clinicalCautionTr: 'Nihai reçeteleme kararı güncel KÜB/SmPC ve hasta kliniği ile hekime aittir.',
+    clinicalCautionEn: 'Final prescribing decisions must follow verified product labeling and individualized clinical assessment.',
+    canonicalTr: '/receteleme-asistani',
+    canonicalEn: '/en/prescribing-assistant'
+  },
+  {
+    id: 'conv-child-adolescent-guidance',
+    language: 'tr',
+    expressions: [
+      'çocuklarda dehb ve otizm belirtileri',
+      'ergenlerde depresyon ve kaygı',
+      'pediatric adhd autism assessment',
+      'child and adolescent psychiatry guide'
+    ],
+    targetPortal: 'child_psychiatry',
+    titleTr: 'Çocuk ve Ergen Psikiyatrisi — Gelişimsel Ruh Sağlığı Rehberi',
+    titleEn: 'Child & Adolescent Psychiatry — Developmental Mental Health Reference',
+    subtitleTr: 'DEHB, otizm spektrumu, ergen duygudurum bozuklukları ve aileler için kanıta dayalı rehberlik.',
+    subtitleEn: 'Evidence-based clinical and family guidance for pediatric ADHD, autism spectrum, and mood disorders.',
+    clinicalCautionTr: 'Çocuk ve ergen değerlendirmesinde yaşa özgü çoklu bilgi kaynağı (aile, okul, hekim) esastır.',
+    clinicalCautionEn: 'Pediatric assessment requires multi-informant developmental evaluation by qualified specialists.',
+    canonicalTr: '/cocuk-ergen-psikiyatrisi',
+    canonicalEn: '/en/child-adolescent-psychiatry'
   }
 ];
