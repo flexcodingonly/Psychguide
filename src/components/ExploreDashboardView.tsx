@@ -260,6 +260,21 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         variant: 'lab',
         onActivate: () => onNavigatePortal('evidence_hub')
       },
+      {
+        id: 'evidence-constellation',
+        colSpan: 'md:col-span-6 lg:col-span-12',
+        kicker: 'ACADEMIX 2.0 · SCIENTIFIC NETWORK',
+        title: isEn ? 'Evidence Constellation' : 'Kanıt Ağı — Bilimsel Bilgi ve Klinik İlişkiler',
+        description: isEn
+          ? 'Explore verified relationships across disorders, symptoms, medications, neurobiology, clinical tools, guidelines and references.'
+          : 'Bozukluklar, belirtiler, ilaçlar, nörobiyoloji devreleri, klinik araçlar, kılavuzlar ve akademik kaynaklar arasındaki doğrulanmış bağlantıları keşfedin.',
+        metric: isEn ? '8 knowledge domains' : '8 bilgi katmanı',
+        subMetric: isEn ? 'Interactive constellation explorer' : 'Etkileşimli bilimsel ilişki ağı',
+        href: getRoutePath('evidence_constellation', undefined, undefined, lang),
+        icon: <Compass className="w-4 h-4 text-[#22D3EE]" />,
+        variant: 'lab',
+        onActivate: () => onNavigatePortal('evidence_constellation')
+      },
 
       // Row 1b — Sexual Medicine & Neuropsychiatry Independent Portals (6 + 6)
       {

@@ -70,6 +70,10 @@
     "hash": "57635df38b3013da2188ec19081d8a11a4c21a6b2f2b7c4f9baa6e6b369b0686",
     "lastmod": "2026-12-13"
   },
+  "/kanit-agi": {
+    "hash": "f2e7b0f5484371a29a46998d94109192927d59d34123d83c2a23291165d739a9",
+    "lastmod": "2026-12-17"
+  },
   "/receteleme-asistani": {
     "hash": "ca47aa5d1c20b5db952a53aee34cc37902d65e25d9baab69f134fcdf02f881fb",
     "lastmod": "2026-12-13"
@@ -4971,6 +4975,10 @@
   "/en/evidence-hub": {
     "hash": "27aac4e2e14a15e16223aafe62a5ab652a589038005f7457b5665c627a12ecff",
     "lastmod": "2026-12-13"
+  },
+  "/en/evidence-constellation": {
+    "hash": "a2b430d1ca761fc6ee6e89647e391f9f8f43721fda7aa008aa8b333c7989601e",
+    "lastmod": "2026-12-17"
   },
   "/en/prescribing-assistant": {
     "hash": "cf5a4accf5c69bcf81116d378f8ab16b56f68ea94698f867377f920c9f9cf5ff",

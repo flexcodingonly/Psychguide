@@ -181,6 +181,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/kanit-merkezi" />
   </url>
   <url>
+    <loc>https://trpsikiyatri.com/kanit-agi</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/kanit-agi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/evidence-constellation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/kanit-agi" />
+  </url>
+  <url>
     <loc>https://trpsikiyatri.com/receteleme-asistani</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -11503,6 +11512,15 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/kanit-merkezi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/evidence-hub" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/kanit-merkezi" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/evidence-constellation</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/kanit-agi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/evidence-constellation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/kanit-agi" />
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en/prescribing-assistant</loc>

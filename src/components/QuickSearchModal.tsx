@@ -97,6 +97,7 @@ interface SupplementalSearchEntry {
     | 'resources'
     | 'child_psychiatry'
     | 'evidence_hub'
+    | 'evidence_constellation'
     | 'prescribing_assistant'
     | 'medcalc_hub'
     | 'lab_atlas'

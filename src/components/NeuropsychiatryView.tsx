@@ -34,11 +34,13 @@ import { getRoutePath, syncSeoMetadata, updateRouteUrl, type RouteState } from '
 import { isFavorite, toggleFavorite } from '../utils/userPreferences';
 import { normalizeSearchText } from '../utils/searchNormalization';
 import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
+import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 
 interface NeuropsychiatryViewProps {
   initialTarget?: string;
   onSyncTarget?: (target: string | undefined) => void;
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 const ACCENT_CLASSES: Record<
@@ -740,6 +742,18 @@ export const NeuropsychiatryView: React.FC<NeuropsychiatryViewProps> = ({
                     );
                   })}
                 </ul>
+                <div className="mt-4">
+                  <EvidenceLensDrawer
+                    theme="dark"
+                    compactLabel
+                    contextTitle={isEn ? activeTopic.titleEn : activeTopic.titleTr}
+                    references={activeTopic.references}
+                    constellationNodeId={`neuropsych:${activeTopic.id}`}
+                    onOpenConstellation={(nodeId) =>
+                      onNavigatePortal('evidence_constellation', undefined, nodeId)
+                    }
+                  />
+                </div>
               </section>
             </div>
 

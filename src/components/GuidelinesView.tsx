@@ -26,19 +26,22 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 import { AcademicCitationLinks } from './AcademicCitationBadge';
 import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
+import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 
 interface GuidelinesViewProps {
   selectedGuidelineId?: string;
   bookmarkedIds?: string[];
   onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
   onSelectGuideline?: (id: string) => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
   selectedGuidelineId,
   bookmarkedIds = [],
   onToggleBookmark = (_id: string, _type?: string) => {},
-  onSelectGuideline
+  onSelectGuideline,
+  onOpenConstellation
 }) => {
   const { isEn } = useLanguage();
   const [activeGuidelineId, setActiveGuidelineId] = useState<string>(
@@ -308,11 +311,22 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             </h2>
             {(() => {
               const verifiedLinks = extractVerifiedAcademicLinks([activeGuideline.sourceReference, activeGuideline.title], isEn);
-              return verifiedLinks.length > 0 ? (
-                <div className="mt-2.5">
-                  <AcademicCitationLinks extraLinks={verifiedLinks} />
+              return (
+                <div className="mt-2.5 space-y-2.5">
+                  {verifiedLinks.length > 0 && (
+                    <AcademicCitationLinks extraLinks={verifiedLinks} />
+                  )}
+                  <EvidenceLensDrawer
+                    compactLabel
+                    contextTitle={activeGuideline.shortTitle || activeGuideline.title}
+                    references={[activeGuideline.sourceReference, activeGuideline.title]}
+                    explicitEvidenceCertainty={activeGuideline.evidenceCertainty}
+                    explicitRecommendationStrength={activeGuideline.recommendationStrength}
+                    constellationNodeId={`guideline:alg:${activeGuideline.id}`}
+                    onOpenConstellation={onOpenConstellation}
+                  />
                 </div>
-              ) : null;
+              );
             })()}
 
             {(activeGuideline.evidenceCertainty || activeGuideline.recommendationStrength || activeGuideline.regionalDifferences) && (

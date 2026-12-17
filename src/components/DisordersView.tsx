@@ -26,6 +26,7 @@ import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
 import { getLocalizedDisorder } from '../i18n/enClinicalData';
 import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 import { AcademicCitationLinks } from './AcademicCitationBadge';
+import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
 
 const EN_DISORDER_CATEGORIES: Record<string, string> = {
@@ -60,12 +61,14 @@ interface DisordersViewProps {
   selectedDisorderId?: string;
   bookmarkedIds?: string[];
   onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 export const DisordersView: React.FC<DisordersViewProps> = ({
   selectedDisorderId,
   bookmarkedIds = [],
-  onToggleBookmark = (_id: string, _type: 'disorder' | 'medication' | 'guideline') => {}
+  onToggleBookmark = (_id: string, _type: 'disorder' | 'medication' | 'guideline') => {},
+  onOpenConstellation
 }) => {
   const { isEn, lang } = useLanguage();
   const [activeDisorderId, setActiveDisorderId] = useState<string>(
@@ -723,6 +726,14 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
                       {verifiedLinks.length > 0 && (
                         <AcademicCitationLinks extraLinks={verifiedLinks} />
                       )}
+                      <EvidenceLensDrawer
+                        compactLabel
+                        contextTitle={getDisorderName(activeDisorder)}
+                        references={activeDisorder.references}
+                        explicitEvidenceCertainty={activeDisorder.firstLineTreatments?.[0]?.levelOfEvidence}
+                        constellationNodeId={`disorder:${activeDisorder.id}`}
+                        onOpenConstellation={onOpenConstellation}
+                      />
                     </div>
                   );
                 })()}

@@ -20,6 +20,7 @@ import { AcademicCitationLinks, SourceStatusBadges } from './AcademicCitationBad
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { SourcePublicationStatus, SourceVerificationStatus } from '../types';
+import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 
 function resolveGuidelineVerificationStatus(item: OfficialDiseaseGuideline): SourceVerificationStatus {
   if (item.verificationStatus) return item.verificationStatus;
@@ -40,7 +41,13 @@ function inferGuidelinePubStatus(item: OfficialDiseaseGuideline): SourcePublicat
   return 'active';
 }
 
-export const OfficialGuidelinesMatrix: React.FC = () => {
+interface OfficialGuidelinesMatrixProps {
+  onOpenConstellation?: (nodeId?: string) => void;
+}
+
+export const OfficialGuidelinesMatrix: React.FC<OfficialGuidelinesMatrixProps> = ({
+  onOpenConstellation
+}) => {
   const { isEn } = useLanguage();
   const [activeSubTab, setActiveSubTab] = useState<'comparison_map' | 'full_list'>('comparison_map');
   const [selectedCategory, setSelectedCategory] = useState<string>('Hepsi');
@@ -355,6 +362,14 @@ export const OfficialGuidelinesMatrix: React.FC = () => {
                         </div>
                       )}
                     </div>
+
+                    <EvidenceLensDrawer
+                      compactLabel
+                      guidelineIds={[item.id]}
+                      references={[`${item.organizationAcronym} ${item.guidelineName} ${item.year}`]}
+                      constellationNodeId={`guideline:${item.id}`}
+                      onOpenConstellation={onOpenConstellation}
+                    />
                   </div>
 
                   {/* Bottom Actions */}

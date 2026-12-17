@@ -503,6 +503,14 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'evidence_constellation') {
+    const hubUrl = `${PRODUCTION_DOMAIN}${getRoutePath('evidence_hub', undefined, undefined, route.lang)}`;
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('evidence_constellation', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Evidence Hub' : 'Bilimsel Kanıt Merkezi', url: hubUrl });
+    crumbs.push({ name: isEn ? 'Evidence Constellation' : 'Kanıt Ağı', url: base });
+    return crumbs;
+  }
+
   if (route.portal === 'prescribing_assistant') {
     const clinUrl = `${PRODUCTION_DOMAIN}${getRoutePath('professional', undefined, undefined, route.lang)}`;
     const base = `${PRODUCTION_DOMAIN}${getRoutePath('prescribing_assistant', undefined, undefined, route.lang)}`;
@@ -645,6 +653,7 @@ function buildRouteJsonLd(
     route.portal === 'professional' ||
     route.portal === 'prescribing_assistant' ||
     route.portal === 'evidence_hub' ||
+    route.portal === 'evidence_constellation' ||
     route.portal === 'experimental';
 
   const normalizedExtraNodes = extraNodes.map((node) => {
@@ -699,6 +708,7 @@ function buildRouteJsonLd(
       route.portal === 'professional' ||
       route.portal === 'prescribing_assistant' ||
       route.portal === 'evidence_hub' ||
+      route.portal === 'evidence_constellation' ||
       route.portal === 'medcalc_hub' ||
       route.portal === 'lab_atlas' ||
       route.portal === 'medpsych_nexus'
@@ -777,6 +787,10 @@ export function getRoutePath(
 
   if (portal === 'evidence_hub') {
     return isEn ? '/en/evidence-hub' : '/kanit-merkezi';
+  }
+
+  if (portal === 'evidence_constellation') {
+    return isEn ? '/en/evidence-constellation' : '/kanit-agi';
   }
 
   if (portal === 'prescribing_assistant') {
@@ -1021,6 +1035,11 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   if (first === 'kanit-merkezi' || first === 'evidence-hub') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'evidence_hub', lang };
+  }
+
+  if (first === 'kanit-agi' || first === 'kanit-takimyildizi' || first === 'evidence-constellation') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'evidence_constellation', lang };
   }
 
   if (first === 'receteleme-asistani' || first === 'prescribing-assistant') {
@@ -1499,6 +1518,23 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         'APA Clinical Practice Guidelines',
         'NICE Mental Health Guidelines',
         'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)'
+      ]
+    );
+  }
+
+  if (route.portal === 'evidence_constellation') {
+    return finalize(
+      'Kanıt Ağı — Bilimsel Bilgi ve Klinik İlişki Ağı | TRPsikiyatri',
+      'Psikiyatrik bozukluklar, belirtiler, psikotrop ilaçlar, nörobiyoloji devreleri, klinik araçlar, kılavuzlar ve akademik kaynaklar arasındaki doğrulanmış ilişkileri etkileşimli ağ olarak keşfedin.',
+      'website',
+      'Kanıt Ağı',
+      [],
+      undefined,
+      [
+        'DSM-5-TR (American Psychiatric Association, 2022)',
+        'ICD-11 Clinical Descriptions and Diagnostic Requirements (WHO)',
+        'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)',
+        'Stahl SM. Essential Psychopharmacology (5th Ed.)'
       ]
     );
   }
@@ -2497,6 +2533,23 @@ function getEnglishSeoMetadata(
         'APA Clinical Practice Guidelines',
         'NICE Mental Health Guidelines',
         'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)'
+      ]
+    );
+  }
+
+  if (route.portal === 'evidence_constellation') {
+    return finalize(
+      'Evidence Constellation — Psychiatric Knowledge Network | TRPsikiyatri',
+      'Explore verified connections across psychiatric disorders, symptoms, psychotropic medications, neurobiology circuits, clinical tools, guidelines, and academic references.',
+      'website',
+      'Evidence Constellation',
+      [],
+      undefined,
+      [
+        'DSM-5-TR (American Psychiatric Association, 2022)',
+        'ICD-11 Clinical Descriptions and Diagnostic Requirements (WHO)',
+        'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)',
+        'Stahl SM. Essential Psychopharmacology (5th Ed.)'
       ]
     );
   }

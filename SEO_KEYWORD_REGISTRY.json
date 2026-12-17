@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "engineVersion": "4.0-global-intelligence",
   "brand": {
     "primaryName": "TRPsikiyatri",
@@ -17,19 +17,19 @@
   "summary": {
     "categoriesCovered": 15,
     "totalCategoriesTarget": 15,
-    "coreStrategicClusters": 30,
+    "coreStrategicClusters": 32,
     "conversationalQueryGroups": 34,
-    "entityKeywordEntries": 3442,
+    "entityKeywordEntries": 3444,
     "internalSearchSynonymKeys": 80,
-    "totalCandidatesGenerated": 57067,
-    "uniqueMappedQueries": 40387,
-    "distinctSearchIntents": 38305,
-    "duplicatesRemoved": 11344,
+    "totalCandidatesGenerated": 57076,
+    "uniqueMappedQueries": 40393,
+    "distinctSearchIntents": 38311,
+    "duplicatesRemoved": 11347,
     "editorialPendingReviewCount": 214,
     "measuredDemandAvailable": false,
     "coverageByLanguage": {
-      "tr": 19893,
-      "enUsAndCanonical": 20494,
+      "tr": 19896,
+      "enUsAndCanonical": 20497,
       "enGbVariants": 910
     },
     "coverageByCategory": [
@@ -119,16 +119,16 @@
       },
       {
         "category": "ACADEMIC_RESOURCE",
-        "entitiesTr": 144,
-        "entitiesEn": 147,
-        "uniqueQueries": 1316
+        "entitiesTr": 145,
+        "entitiesEn": 148,
+        "uniqueQueries": 1322
       }
     ],
     "contentGapsCount": 396,
-    "supplementalSearchIndexEntriesTr": 1410,
-    "supplementalSearchIndexEntriesEn": 1410,
+    "supplementalSearchIndexEntriesTr": 1411,
+    "supplementalSearchIndexEntriesEn": 1411,
     "destinationAudit": {
-      "published_indexable": 2518,
+      "published_indexable": 2520,
       "shared_canonical": 924,
       "internal_search_alias": 80,
       "unreviewed_draft_noindex": 0,
@@ -139,7 +139,7 @@
   },
   "destinationAudit": {
     "counts": {
-      "published_indexable": 2518,
+      "published_indexable": 2520,
       "shared_canonical": 924,
       "internal_search_alias": 80,
       "unreviewed_draft_noindex": 0,
@@ -1426,6 +1426,69 @@
         "research"
       ],
       "canonicalUrl": "https://trpsikiyatri.com/en/evidence-hub"
+    },
+    {
+      "id": "evidence-constellation-tr",
+      "category": "ACADEMIC_EVIDENCE",
+      "language": "tr",
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "canonicalPath": "/kanit-agi",
+      "primaryKeyword": "psikiyatri kanıt ağı ve bilimsel ilişki haritası",
+      "secondaryKeywords": [
+        "psikiyatrik bozukluk ilaç nörobiyoloji bağlantı haritası",
+        "academix kanıt ağı ve kılavuz ilişkileri"
+      ],
+      "abbreviations": [
+        "DSM-5-TR",
+        "ICD-11",
+        "CYP450"
+      ],
+      "synonyms": [
+        "kanıt ağı",
+        "bilimsel kanıt ağı",
+        "psikiyatri bilgi ağı"
+      ],
+      "naturalLanguageQuestions": [
+        "Psikiyatrik bozukluklar, ilaçlar, nörobiyoloji ve kılavuzlar birbirine nasıl bağlanır?"
+      ],
+      "relatedEntities": [
+        "mdd",
+        "lithium",
+        "sertraline"
+      ],
+      "canonicalUrl": "https://trpsikiyatri.com/kanit-agi"
+    },
+    {
+      "id": "evidence-constellation-en",
+      "category": "ACADEMIC_EVIDENCE",
+      "language": "en",
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "canonicalPath": "/en/evidence-constellation",
+      "primaryKeyword": "psychiatry evidence constellation and scientific knowledge network",
+      "secondaryKeywords": [
+        "psychiatric disorder medication neurobiology knowledge graph",
+        "academix evidence constellation and guideline links"
+      ],
+      "abbreviations": [
+        "DSM-5-TR",
+        "ICD-11",
+        "CYP450"
+      ],
+      "synonyms": [
+        "evidence constellation",
+        "psychiatry knowledge network"
+      ],
+      "naturalLanguageQuestions": [
+        "How are psychiatric disorders, medications, neurobiology, and guidelines connected?"
+      ],
+      "relatedEntities": [
+        "mdd",
+        "lithium",
+        "sertraline"
+      ],
+      "canonicalUrl": "https://trpsikiyatri.com/en/evidence-constellation"
     }
   ],
   "conversationalQueryMappings": [
@@ -108783,6 +108846,57 @@
       "relatedEntities": [
         "references",
         "research"
+      ]
+    },
+    {
+      "id": "evidence-constellation-tr",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/kanit-agi",
+      "primaryKeyword": "kanıt ağı psikiyatri bilimsel ilişki ağı",
+      "secondaryKeywords": [
+        "bozukluk ilaç nörobiyoloji bağlantı ağı",
+        "psikiyatri kılavuz ve kaynak ilişkileri"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "mdd",
+        "lithium",
+        "sertraline",
+        "evidence-hub"
+      ]
+    },
+    {
+      "id": "evidence-constellation-en",
+      "category": "ACADEMIC_RESOURCE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "academic",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/evidence-constellation",
+      "primaryKeyword": "evidence constellation psychiatric scientific knowledge network",
+      "secondaryKeywords": [
+        "psychiatric disorder medication neurobiology link explorer",
+        "clinical guideline and academic reference network"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "mdd",
+        "lithium",
+        "sertraline",
+        "evidence-hub"
       ]
     },
     {

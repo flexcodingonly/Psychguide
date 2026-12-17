@@ -844,6 +844,76 @@ const routeSpecs: RoutePairSpec[] = [
     }
   },
   {
+    routeBase: { portal: 'evidence_constellation' },
+    cluster: 'evidence_hub',
+    audience: 'clinician',
+    intent: 'academic_research',
+    priority: '0.88',
+    changefreq: 'weekly',
+    h1Tr: 'Kanıt Ağı — Bilimsel Bilgi ve Klinik İlişki Ağı',
+    h1En: 'Evidence Constellation — Psychiatric Knowledge Network',
+    leadTr:
+      'Psikiyatrik bozukluklar, belirtiler, psikotrop ilaçlar, nörobiyoloji modülleri, klinik araçlar, kılavuzlar ve akademik kaynaklar arasındaki doğrulanmış ilişkileri bütüncül ağ görünümünde inceleyin.',
+    leadEn:
+      'Explore verified relationships across psychiatric disorders, clinical symptoms, psychotropic medications, neurobiology, clinical tools, treatment guidelines, and academic references.',
+    bulletsTr: [
+      '8 bilimsel katman: Bozukluklar, Belirtiler, İlaçlar, Nörobiyoloji, Tedavi, Klinik Araçlar, Kılavuzlar, Akademik Kaynaklar',
+      'Kanonik sayfalara doğrudan erişim ve erişilebilir yapılandırılmış ilişki dizini'
+    ],
+    bulletsEn: [
+      '8 scientific layers: Disorders, Symptoms, Medications, Neurobiology, Treatment, Clinical Tools, Guidelines, Academic References',
+      'Direct links to canonical pages alongside an accessible structured relationship directory'
+    ],
+    relatedTr: [
+      { label: 'Evidence Hub — Bilimsel Kanıt Merkezi', href: '/kanit-merkezi' },
+      { label: 'DSM-5-TR / ICD-11 Tanı Rehberleri', href: '/klinik/tanilar' },
+      { label: 'Psikofarmakoloji Monografları', href: '/klinik/tedaviler' },
+      { label: 'Klinik Nöropsikiyatri', href: '/noropsikiyatri' }
+    ],
+    relatedEn: [
+      { label: 'Evidence Hub', href: '/en/evidence-hub' },
+      { label: 'DSM-5-TR / ICD-11 Disorder Guides', href: '/en/clinical/disorders' },
+      { label: 'Psychotropic Medication Monographs', href: '/en/clinical/medications' },
+      { label: 'Clinical Neuropsychiatry', href: '/en/neuropsychiatry' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Katmanlar', value: '8 Doğrulanmış Bilgi Alanı' },
+        { label: 'Kapsam', value: 'Klinik Bağlantılar · Nörobiyoloji · Kılavuzlar' }
+      ],
+      editorialNote:
+        'Kanıt Ağı yalnızca mevcut platform veri setlerindeki küratörlü bağlantıları ve doğrulanmış kaynak eşleşmelerini görselleştirir; doğrulanmamış nedensellik üretmez.',
+      sections: [
+        {
+          heading: 'Bilgi Ağı Katmanları',
+          definitionList: [
+            { term: 'Klinik & Tanısal', description: 'DSM-5-TR / ICD-11 bozuklukları, belirtiler A–Z ve sistemik ayırıcı tanılar.' },
+            { term: 'Farmakoloji & Araçlar', description: 'Psikotrop ilaçlar, Reçeteleme Asistanı, MedCalc, LabAtlas ve ölçekler.' },
+            { term: 'Akademik & Nörobiyoloji', description: 'Nöropsikiyatri, 3D Nörobilim Laboratuvarı, kılavuzlar ve birincil kaynaklar.' }
+          ]
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Layers', value: '8 Verified Knowledge Domains' },
+        { label: 'Scope', value: 'Clinical Connections · Neurobiology · Guidelines' }
+      ],
+      editorialNote:
+        'Evidence Constellation visualizes only curated connections and validated citation links across existing datasets without inferring unverified causal links.',
+      sections: [
+        {
+          heading: 'Knowledge Network Layers',
+          definitionList: [
+            { term: 'Clinical & Diagnostic', description: 'DSM-5-TR / ICD-11 disorders, Symptoms A–Z, and systemic differentials.' },
+            { term: 'Pharmacology & Tools', description: 'Psychotropic medications, Prescribing Assistant, MedCalc, LabAtlas, and clinical scales.' },
+            { term: 'Academic & Neurobiology', description: 'Neuropsychiatry, 3D Neuroscience Lab, clinical guidelines, and primary literature.' }
+          ]
+        }
+      ]
+    }
+  },
+  {
     routeBase: { portal: 'prescribing_assistant' },
     cluster: 'prescribing_assistant',
     audience: 'clinician',
@@ -4106,6 +4176,8 @@ ${approvedRouteMarkdown('/cocuk-ergen-psikiyatrisi', 'Çocuk ve Ergen Psikiyatri
 ${approvedRouteMarkdown('/cinsellik-ve-psikoloji', 'Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp (TR)')}
 ${approvedRouteMarkdown('/noropsikiyatri', `Klinik Nöropsikiyatri — 12 Alan & ${counts.neuropsychiatryTopics} Başlık (TR)`)}
 ${approvedRouteMarkdown('/kaynaklar')}
+${approvedRouteMarkdown('/kanit-merkezi', 'Evidence Hub — Bilimsel Kanıt Merkezi (TR)')}
+${approvedRouteMarkdown('/kanit-agi', 'Kanıt Ağı — Bilimsel Bilgi ve Klinik İlişki Ağı (TR)')}
 ${approvedRouteMarkdown('/arastirmalar', `Araştırmalar & Bilimsel Yenilikler Merkezi (${RESEARCH_STUDIES_DATA.length} Çalışma)`)}
 ${approvedRouteMarkdown('/deneysel', `Deneysel 3D Nörobiyoloji Laboratuvarı (${counts.experimental3DLabs})`)}
 ${approvedRouteMarkdown('/psikodinamik', `Psikodinamik İçgörüler (${counts.psychodynamicArticles} Makale)`)}
@@ -4133,6 +4205,8 @@ ${approvedRouteMarkdown('/en/child-adolescent-psychiatry', 'Child & Adolescent P
 ${approvedRouteMarkdown('/en/sexuality-and-psychology', 'Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine (EN)')}
 ${approvedRouteMarkdown('/en/neuropsychiatry', `Clinical Neuropsychiatry — 12 Domains & ${counts.neuropsychiatryTopics} Topics (EN)`)}
 ${approvedRouteMarkdown('/en/resources')}
+${approvedRouteMarkdown('/en/evidence-hub', 'Evidence Hub — Clinical Guidelines, Trials & Regulatory (EN)')}
+${approvedRouteMarkdown('/en/evidence-constellation', 'Evidence Constellation — Psychiatric Knowledge Network (EN)')}
 ${approvedRouteMarkdown('/en/research', `Research & Scientific Innovation Hub (${RESEARCH_STUDIES_DATA.length} Entries)`)}
 ${approvedRouteMarkdown('/en/experimental', `Experimental 3D Neurobiology Lab (${counts.experimental3DLabs})`)}
 ${approvedRouteMarkdown('/en/psychodynamic', `Psychodynamic Insights (${counts.psychodynamicArticles} Articles)`)}

@@ -216,7 +216,7 @@ export function getConnectionLabel(link: ClinicalConnectionLink, lang: AppLangua
   return lang === 'en' ? link.labelEn : link.labelTr;
 }
 
-const SYMPTOM_DISCOVERY_CONNECTIONS: Record<string, ClinicalConnectionLink[]> = {
+export const SYMPTOM_DISCOVERY_CONNECTIONS: Record<string, ClinicalConnectionLink[]> = {
   'anhedoni-nedir': [
     buildDisorderLink('mdd', 'Ayırıcı Değerlendirme: Majör Depresif Bozukluk', 'Differential Context: Major Depressive Disorder', 'differential_diagnosis'),
     buildDisorderLink('bipolar', 'Bipolar Depresyon Ayırıcı Tanısı', 'Bipolar Depression Differential Diagnosis', 'differential_diagnosis'),
@@ -325,7 +325,7 @@ const SYMPTOM_DISCOVERY_CONNECTIONS: Record<string, ClinicalConnectionLink[]> = 
   ]
 };
 
-const DISORDER_CLINICAL_CONNECTIONS: Record<string, ClinicalConnectionLink[]> = {
+export const DISORDER_CLINICAL_CONNECTIONS: Record<string, ClinicalConnectionLink[]> = {
   mdd: [
     buildScaleLink('phq9', 'PHQ-9 Depresyon Şiddet Ölçeği', 'PHQ-9 Depression Severity Scale', 'clinical_monitoring'),
     buildLabAtlasLink('tsh', 'tsh', 'tsh', 'LabAtlas: TSH (Tiroid Dışlaması)', 'LabAtlas: TSH (Thyroid Rule-Out)', 'differential_diagnosis'),
@@ -392,7 +392,7 @@ const DISORDER_CLINICAL_CONNECTIONS: Record<string, ClinicalConnectionLink[]> = 
   ]
 };
 
-const MEDICATION_CLINICAL_CONNECTIONS: Record<string, ClinicalConnectionLink[]> = {
+export const MEDICATION_CLINICAL_CONNECTIONS: Record<string, ClinicalConnectionLink[]> = {
   lithium: [
     buildPrescribingLink('lithium', 'Reçeteleme Asistanı: Lityum Böbrek & Tiroid Güvenliği', 'Prescribing Assistant: Lithium Renal & Thyroid Safety', 'drug_safety'),
     buildLabAtlasLink('lithium', 'lityum-duzeyi', 'lithium-level', 'LabAtlas: Serum Lityum Düzeyi (TDM)', 'LabAtlas: Serum Lithium Level (TDM)', 'clinical_monitoring'),

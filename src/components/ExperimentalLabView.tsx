@@ -389,14 +389,24 @@ export const ExperimentalLabView: React.FC<ExperimentalLabViewProps> = ({
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigatePortal('home')}
-                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-[#B5BEC9] hover:text-[#F5F7FA] text-xs font-medium rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] cursor-pointer self-start sm:self-auto"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5 text-[#AABDD1]" />
-                  <span>{isEn ? 'Platform Home' : 'Ana Sayfa'}</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePortal('evidence_constellation')}
+                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#111C33] hover:bg-[#172542] border border-[#29354B] hover:border-[#22D3EE] text-[#22D3EE] text-xs font-medium rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] cursor-pointer"
+                  >
+                    <Network className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{isEn ? 'Evidence Constellation' : 'Kanıt Ağı'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePortal('home')}
+                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#171C23] hover:bg-[#1B222C] border border-[#303640] hover:border-[#394758] text-[#B5BEC9] hover:text-[#F5F7FA] text-xs font-medium rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AABDD1] cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5 text-[#AABDD1]" />
+                    <span>{isEn ? 'Platform Home' : 'Ana Sayfa'}</span>
+                  </button>
+                </div>
               </div>
             </div>
 

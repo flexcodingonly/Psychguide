@@ -357,6 +357,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
     userMode === 'experimental' ||
     userMode === 'research' ||
     userMode === 'evidence_hub' ||
+    userMode === 'evidence_constellation' ||
     (userMode === 'professional' && activeSection === 'references');
 
   const academicHubLinks: {
@@ -373,6 +374,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           label: 'Evidence Hub · Scientific Intelligence',
           desc: 'Treatment guidelines, guideline compare, research, regulatory & summaries',
           icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'evidence_constellation',
+          label: 'Evidence Constellation · Knowledge Network',
+          desc: 'Interactive graph of disorders, medications, neurobiology & guidelines',
+          icon: <Compass className="w-4 h-4 text-[#22D3EE]" />
         },
         {
           portal: 'experimental',
@@ -407,6 +414,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           label: 'Evidence Hub · Bilimsel Kanıt Merkezi',
           desc: 'Tedavi kılavuzları, kılavuz karşılaştırma, araştırma & düzenleyici güncellemeler',
           icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          portal: 'evidence_constellation',
+          label: 'Kanıt Ağı · Bilimsel İlişki Ağı',
+          desc: 'Bozukluk, ilaç, nörobiyoloji, araç ve kılavuz bağlantılarının etkileşimli ağı',
+          icon: <Compass className="w-4 h-4 text-[#22D3EE]" />
         },
         {
           portal: 'experimental',

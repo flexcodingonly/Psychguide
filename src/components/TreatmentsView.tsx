@@ -26,13 +26,15 @@ interface TreatmentsViewProps {
   selectedGuidelineId?: string;
   bookmarkedIds?: string[];
   onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
   selectedMedicationId,
   selectedGuidelineId,
   bookmarkedIds = [],
-  onToggleBookmark = () => {}
+  onToggleBookmark = () => {},
+  onOpenConstellation
 }) => {
   const { isEn } = useLanguage();
   const [activeTab, setActiveTab] = useState<'medications' | 'algorithms' | 'psychotherapy' | 'neuromodulation' | 'side_effects'>('medications');
@@ -74,6 +76,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
             selectedMedicationId={selectedMedicationId}
             bookmarkedIds={bookmarkedIds}
             onToggleBookmark={onToggleBookmark}
+            onOpenConstellation={onOpenConstellation}
           />
         </div>
       )}
@@ -85,6 +88,7 @@ export const TreatmentsView: React.FC<TreatmentsViewProps> = ({
             selectedGuidelineId={selectedGuidelineId}
             bookmarkedIds={bookmarkedIds}
             onToggleBookmark={onToggleBookmark}
+            onOpenConstellation={onOpenConstellation}
           />
         </div>
       )}

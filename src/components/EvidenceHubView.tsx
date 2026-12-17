@@ -10,6 +10,8 @@ import {
   FlaskConical,
   GitCompare,
   Layers,
+  ListTree,
+  Network,
   Pill,
   Scale,
   Search,
@@ -34,6 +36,9 @@ import { SCIENTIFIC_EVIDENCE_DESCRIPTORS } from '../data/evidenceClassification'
 import { RESEARCH_METHODOLOGY_DATA } from '../data/researchMethodologyData';
 import { normalizeSearchText } from '../utils/searchNormalization';
 import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
+import { EvidenceLensDrawer } from './EvidenceLensDrawer';
+import { AcademixAZIndex } from './AcademixAZIndex';
+import { EvidenceConstellationView } from './EvidenceConstellationView';
 
 export type EvidenceHubModuleId =
   | 'guidelines'
@@ -43,12 +48,21 @@ export type EvidenceHubModuleId =
   | 'evidence_summaries'
   | 'reference_library';
 
+export type AcademixPillarId =
+  | 'hub_modules'
+  | 'academic_library'
+  | 'official_guidelines'
+  | 'methodology'
+  | 'az_index'
+  | 'constellation';
+
 interface EvidenceHubViewProps {
   initialModule?: EvidenceHubModuleId;
   initialTargetId?: string;
   onSyncState?: (state: { module: EvidenceHubModuleId; id?: string }) => void;
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
   onOpenPrescribingMedication: (medId?: string) => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
@@ -56,9 +70,11 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
   initialTargetId,
   onSyncState,
   onNavigatePortal,
-  onOpenPrescribingMedication
+  onOpenPrescribingMedication,
+  onOpenConstellation
 }) => {
   const { lang, isEn } = useLanguage();
+  const [academixPillar, setAcademixPillar] = useState<AcademixPillarId>('hub_modules');
   const [activeModule, setActiveModule] = useState<EvidenceHubModuleId>(
     initialModule || 'guidelines'
   );
@@ -79,6 +95,15 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
   const [summarySearch, setSummarySearch] = useState('');
   const [referenceSubMode, setReferenceSubMode] = useState<AcademicReferencesViewMode>('textbooks');
   const [showTaxonomyDrawer, setShowTaxonomyDrawer] = useState(false);
+  const [constellationPreviewNode, setConstellationPreviewNode] = useState<string>('disorder:mdd');
+
+  const openConstellation = (nodeId?: string) => {
+    if (onOpenConstellation) {
+      onOpenConstellation(nodeId);
+    } else {
+      onNavigatePortal('evidence_constellation', undefined, nodeId);
+    }
+  };
 
   useEffect(() => {
     if (initialModule) {
@@ -97,6 +122,13 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
 
   const selectModule = (modId: EvidenceHubModuleId, targetId?: string) => {
     setActiveModule(modId);
+    if (modId === 'guideline_compare') {
+      setAcademixPillar('official_guidelines');
+    } else if (modId === 'reference_library') {
+      setAcademixPillar(referenceSubMode === 'methodology' ? 'methodology' : 'academic_library');
+    } else {
+      setAcademixPillar('hub_modules');
+    }
     const nextId =
       targetId !== undefined
         ? targetId
@@ -321,6 +353,88 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
             </div>
           </div>
 
+          {/* Academix 2.0 Compact 6-Section Switcher */}
+          <nav
+            aria-label={isEn ? 'Academix Hub 2.0 Sections' : 'Academix Hub 2.0 Bölümleri'}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"
+          >
+            {([
+              {
+                id: 'hub_modules' as const,
+                tr: 'Kanıt Merkezi',
+                en: 'Evidence Hub',
+                icon: <Scale className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                onPick: () => {
+                  setAcademixPillar('hub_modules');
+                }
+              },
+              {
+                id: 'academic_library' as const,
+                tr: 'Akademik Kütüphane',
+                en: 'Academic Library',
+                icon: <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                onPick: () => {
+                  setAcademixPillar('academic_library');
+                  setReferenceSubMode('textbooks');
+                  setActiveModule('reference_library');
+                }
+              },
+              {
+                id: 'official_guidelines' as const,
+                tr: 'Resmî Kılavuzlar',
+                en: 'Official Guidelines',
+                icon: <GitCompare className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                onPick: () => {
+                  setAcademixPillar('official_guidelines');
+                  setActiveModule('guideline_compare');
+                }
+              },
+              {
+                id: 'methodology' as const,
+                tr: 'Araştırma Metodolojisi',
+                en: 'Research Methodology',
+                icon: <FlaskConical className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                onPick: () => {
+                  setAcademixPillar('methodology');
+                  setReferenceSubMode('methodology');
+                  setActiveModule('reference_library');
+                }
+              },
+              {
+                id: 'az_index' as const,
+                tr: 'A–Z Akademik Dizin',
+                en: 'A–Z Academic Index',
+                icon: <ListTree className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                onPick: () => setAcademixPillar('az_index')
+              },
+              {
+                id: 'constellation' as const,
+                tr: 'Kanıt Ağı',
+                en: 'Evidence Constellation',
+                icon: <Network className="w-3.5 h-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />,
+                onPick: () => setAcademixPillar('constellation')
+              }
+            ]).map((pillar) => {
+              const active = academixPillar === pillar.id;
+              return (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={pillar.onPick}
+                  className={`min-h-[40px] px-3 py-2 rounded-xl border text-xs font-medium flex items-center gap-2 transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+                    active
+                      ? 'bg-[#172542] border-[#22D3EE] text-[#F5F7FA]'
+                      : 'bg-[#171C23] border-[#303640] text-[#B5BEC9] hover:text-[#F5F7FA] hover:border-[#4B5563]'
+                  }`}
+                >
+                  {pillar.icon}
+                  <span className="truncate">{isEn ? pillar.en : pillar.tr}</span>
+                </button>
+              );
+            })}
+          </nav>
+
           {/* Uniform 6-Card Bento Module Selector: 3 cols desktop, 2 cols >=360px mobile, 1 col ultra-narrow */}
           <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3 gap-3">
             {modules.map((mod) => {
@@ -413,7 +527,55 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
           </div>
         </section>
 
-        {/* Active Module Workspace */}
+        {/* Academix 2.0 Specialized Views (A-Z Index & Embedded Constellation) */}
+        {academixPillar === 'az_index' ? (
+          <section className="rounded-2xl bg-[#111318] border border-[#303640] p-4 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#303640] pb-3">
+              <div>
+                <h2 className="font-serif font-semibold text-xl text-[#F5F7FA]">
+                  {isEn ? 'A–Z Academic Index' : 'A–Z Akademik Dizin'}
+                </h2>
+                <p className="text-xs text-[#B5BEC9]">
+                  {isEn
+                    ? 'Editorial alphabetical navigator across disorders, medications, A–Z concepts, neuropsychiatry, and academic references.'
+                    : 'Bozukluklar, ilaçlar, A–Z kavramlar, nöropsikiyatri ve akademik kaynaklar için kompakt alfabetik dizin.'}
+                </p>
+              </div>
+            </div>
+            <AcademixAZIndex
+              onNavigatePortal={onNavigatePortal}
+              onOpenConstellation={(nodeId) => openConstellation(nodeId)}
+            />
+          </section>
+        ) : academixPillar === 'constellation' ? (
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <p className="text-xs text-[#B5BEC9]">
+                {isEn
+                  ? 'Interactive preview embedded inside Academix Hub. Open the dedicated workspace for full-screen network exploration.'
+                  : 'Academix Hub içine yerleştirilmiş etkileşimli önizleme. Tam ekran ağ keşfi için müstakil sayfayı açabilirsiniz.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => openConstellation(constellationPreviewNode)}
+                className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[#172542] border border-[#22D3EE] text-xs font-medium text-[#22D3EE] hover:bg-[#1E3156] transition-colors motion-reduce:transition-none cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <Network className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>
+                  {isEn
+                    ? 'Open Dedicated Evidence Constellation'
+                    : 'Tam Kanıt Ağı Sayfasını Aç'}
+                </span>
+              </button>
+            </div>
+            <EvidenceConstellationView
+              embedded
+              initialNodeId={constellationPreviewNode}
+              onSyncNodeId={setConstellationPreviewNode}
+              onNavigatePortal={onNavigatePortal}
+            />
+          </section>
+        ) : (
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
             <div className="flex items-center gap-2.5">
@@ -437,6 +599,7 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
                   setSelectedGuidelineId(id);
                   onSyncState?.({ module: 'guidelines', id });
                 }}
+                onOpenConstellation={openConstellation}
               />
             </div>
           )}
@@ -444,7 +607,7 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
           {/* 02 — Guideline Compare */}
           {activeModule === 'guideline_compare' && (
             <div className="rounded-2xl bg-[#111318] border border-[#303640] p-3 sm:p-5 academix-dark-scope">
-              <OfficialGuidelinesMatrix />
+              <OfficialGuidelinesMatrix onOpenConstellation={openConstellation} />
             </div>
           )}
 
@@ -614,6 +777,18 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
                             </a>
                           )}
                         </div>
+                      </div>
+
+                      <div onClick={(e) => e.stopPropagation()}>
+                        <EvidenceLensDrawer
+                          theme="dark"
+                          compactLabel
+                          regulatoryUpdates={[item]}
+                          constellationNodeId={
+                            item.medicationId ? `medication:${item.medicationId}` : undefined
+                          }
+                          onOpenConstellation={openConstellation}
+                        />
                       </div>
                     </article>
                   );
@@ -809,6 +984,25 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
                             </button>
                           )}
                         </div>
+
+                        <div onClick={(e) => e.stopPropagation()}>
+                          <EvidenceLensDrawer
+                            theme="dark"
+                            compactLabel
+                            references={card.references}
+                            studyIds={card.linkedStudyId ? [card.linkedStudyId] : undefined}
+                            guidelineIds={card.linkedGuidelineId ? [card.linkedGuidelineId] : undefined}
+                            explicitEvidenceCertainty={pick(card.evidenceType, lang)}
+                            constellationNodeId={
+                              card.linkedMedicationIds?.[0]
+                                ? `medication:${card.linkedMedicationIds[0]}`
+                                : card.linkedGuidelineId
+                                ? `guideline:alg:${card.linkedGuidelineId}`
+                                : undefined
+                            }
+                            onOpenConstellation={openConstellation}
+                          />
+                        </div>
                       </div>
                     </article>
                   );
@@ -820,10 +1014,15 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
           {/* 06 — Reference Library */}
           {activeModule === 'reference_library' && (
             <div className="rounded-2xl bg-[#111318] border border-[#303640] p-3 sm:p-5 academix-dark-scope">
-              <AcademicReferencesView initialViewMode={referenceSubMode} />
+              <AcademicReferencesView
+                initialViewMode={referenceSubMode}
+                onNavigatePortal={onNavigatePortal}
+                onOpenConstellation={openConstellation}
+              />
             </div>
           )}
         </section>
+        )}
 
         {/* Restrained Academix Editorial Footer Signature */}
         <div className="pt-4 border-t border-[#303640] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-[#8995A5]">

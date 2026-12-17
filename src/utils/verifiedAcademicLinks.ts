@@ -14,13 +14,51 @@ export interface VerifiedExternalLink {
   url: string;
   kind?: 'doi' | 'pmid' | 'publisher';
   sourceKind?: AcademicLinkSourceKind;
+  refId?: string;
+  guidelineId?: string;
+  /**
+   * Explicitly marks link matching as bibliographic identifier / portal resolution only;
+   * never implies clinical evidence verification or certainty grading.
+   */
+  bibliographicOnly?: boolean;
 }
 
 const REF_BY_ID = new Map(ACADEMIC_REFERENCES_DATA.map((r) => [r.id, r]));
 const GUIDELINE_BY_ID = new Map(OFFICIAL_GUIDELINES_REGISTRY.map((g) => [g.id, g]));
 
+function normalizeTitleKey(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[’'`]/g, "'")
+    .replace(/[^a-z0-9çğıöşü]+/gi, ' ')
+    .trim();
+}
+
+const EXACT_REF_BY_NORMALIZED_TITLE = new Map<string, (typeof ACADEMIC_REFERENCES_DATA)[number]>();
+for (const ref of ACADEMIC_REFERENCES_DATA) {
+  const norm = normalizeTitleKey(ref.title);
+  if (norm.length >= 12) {
+    EXACT_REF_BY_NORMALIZED_TITLE.set(norm, ref);
+  }
+}
+
+const EXACT_GUIDELINE_BY_NORMALIZED_NAME = new Map<
+  string,
+  (typeof OFFICIAL_GUIDELINES_REGISTRY)[number]
+>();
+for (const g of OFFICIAL_GUIDELINES_REGISTRY) {
+  const norm = normalizeTitleKey(g.guidelineName);
+  if (norm.length >= 12) {
+    EXACT_GUIDELINE_BY_NORMALIZED_NAME.set(norm, g);
+  }
+}
+
 interface KeywordSourceRule {
   pattern: RegExp;
+  excludePattern?: RegExp;
+  family?: string;
+  orgPortalHost?: string;
+  orgPortalHosts?: string[];
   refId?: string;
   guidelineId?: string;
   labelTr: string;
@@ -30,11 +68,13 @@ interface KeywordSourceRule {
 
 /**
  * Specific publication, textbook, trial, and numbered guideline rules.
- * Never maps bare organization names to a single disease guideline.
+ * Never maps bare organization names or bare publication years to a single disease guideline,
+ * and prevents overlapping generic vs. specific textbook/guideline matches via exclusive families.
  */
 const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   {
     pattern: /\bDSM-5(?:-TR)?\b/i,
+    family: 'dsm5',
     refId: 'dsm5tr',
     labelTr: 'APA DSM-5-TR (DOI)',
     labelEn: 'APA DSM-5-TR (DOI)',
@@ -42,27 +82,34 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bICD-11\b/i,
+    family: 'icd11',
     refId: 'who_icd11',
     labelTr: 'WHO ICD-11',
     labelEn: 'WHO ICD-11',
     sourceKind: 'guideline'
   },
+  // Maudsley family: specific Deprescribing before general Prescribing Guidelines
   {
-    pattern: /\bMaudsley\b.*\bDeprescribing\b/i,
+    pattern: /\bMaudsley\b.*\bDeprescribing\b|\bDeprescribing\b.*\bMaudsley\b/i,
+    family: 'maudsley',
     refId: 'maudsley_deprescribing_2024',
-    labelTr: 'Maudsley Deprescribing Guidelines',
-    labelEn: 'Maudsley Deprescribing Guidelines',
+    labelTr: 'Maudsley Deprescribing Guidelines (2024)',
+    labelEn: 'Maudsley Deprescribing Guidelines (2024)',
     sourceKind: 'textbook'
   },
   {
     pattern: /\bMaudsley\b/i,
+    excludePattern: /\bDeprescribing\b/i,
+    family: 'maudsley',
     refId: 'maudsley',
     labelTr: 'Maudsley Prescribing Guidelines',
     labelEn: 'Maudsley Prescribing Guidelines',
     sourceKind: 'textbook'
   },
+  // Stahl family: Prescriber's Guide before Essential Psychopharmacology textbook
   {
-    pattern: /\bStahl\b.*\bPrescriber/i,
+    pattern: /\bStahl(?:'s)?\b.*\bPrescriber/i,
+    family: 'stahl',
     refId: 'stahl_prescribers_guide',
     labelTr: "Stahl's Prescriber's Guide",
     labelEn: "Stahl's Prescriber's Guide",
@@ -70,27 +117,35 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bStahl\b/i,
+    excludePattern: /\bPrescriber/i,
+    family: 'stahl',
     refId: 'stahl',
     labelTr: "Stahl's Essential Psychopharmacology",
     labelEn: "Stahl's Essential Psychopharmacology",
     sourceKind: 'textbook'
   },
+  // Kaplan & Sadock family: Synopsis before Comprehensive Textbook
   {
     pattern: /\bKaplan\b.*\bSynopsis\b/i,
+    family: 'kaplan',
     refId: 'kaplan_sadock_synopsis',
-    labelTr: 'Kaplan & Sadock Synopsis',
-    labelEn: 'Kaplan & Sadock Synopsis',
+    labelTr: "Kaplan & Sadock's Synopsis of Psychiatry",
+    labelEn: "Kaplan & Sadock's Synopsis of Psychiatry",
     sourceKind: 'textbook'
   },
   {
     pattern: /\bKaplan\b/i,
+    excludePattern: /\bSynopsis\b/i,
+    family: 'kaplan',
     refId: 'kaplan_sadock',
-    labelTr: 'Kaplan & Sadock Comprehensive Textbook',
-    labelEn: 'Kaplan & Sadock Comprehensive Textbook',
+    labelTr: "Kaplan & Sadock's Comprehensive Textbook",
+    labelEn: "Kaplan & Sadock's Comprehensive Textbook",
     sourceKind: 'textbook'
   },
+  // Oxford family: Shorter Oxford before New Oxford Textbook
   {
     pattern: /\bShorter Oxford\b/i,
+    family: 'oxford',
     refId: 'shorter_oxford_psychiatry',
     labelTr: 'Shorter Oxford Textbook of Psychiatry',
     labelEn: 'Shorter Oxford Textbook of Psychiatry',
@@ -98,6 +153,8 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\b(?:New )?Oxford Textbook of Psychiatry\b/i,
+    excludePattern: /\bShorter Oxford\b/i,
+    family: 'oxford',
     refId: 'oxford_psychiatry',
     labelTr: 'New Oxford Textbook of Psychiatry',
     labelEn: 'New Oxford Textbook of Psychiatry',
@@ -105,6 +162,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bKandel\b|\bPrinciples of Neural Science\b/i,
+    family: 'kandel',
     refId: 'kandel_neural_science',
     labelTr: 'Kandel Principles of Neural Science',
     labelEn: 'Kandel Principles of Neural Science',
@@ -112,6 +170,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bSims'? Symptoms in the Mind\b/i,
+    family: 'sims',
     refId: 'sims_symptoms',
     labelTr: "Sims' Symptoms in the Mind",
     labelEn: "Sims' Symptoms in the Mind",
@@ -119,6 +178,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bFish'?s Clinical Psychopathology\b/i,
+    family: 'fish',
     refId: 'fish_psychopathology',
     labelTr: "Fish's Clinical Psychopathology",
     labelEn: "Fish's Clinical Psychopathology",
@@ -126,27 +186,58 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bGabbard\b/i,
+    family: 'gabbard',
     refId: 'gabbard_psychodynamic',
     labelTr: "Gabbard's Psychodynamic Psychiatry",
     labelEn: "Gabbard's Psychodynamic Psychiatry",
     sourceKind: 'textbook'
   },
-  {
-    pattern: /\bCANMAT\b.*\b(?:MDD|Major Depressive|Depres|2023|2024)\b/i,
-    refId: 'canmat_mdd',
-    labelTr: 'CANMAT MDD Kılavuzu (DOI)',
-    labelEn: 'CANMAT MDD Guideline (DOI)',
-    sourceKind: 'guideline'
-  },
+  // CANMAT family: Bipolar / Anxiety / Perimenopausal strictly separated from MDD; NEVER match year-only 2023/2024
   {
     pattern: /\b(?:CANMAT|ISBD)\b.*\bBipolar\b|\bCANMAT\/ISBD\b/i,
+    family: 'canmat_disorder',
+    orgPortalHosts: ['canmat.org', 'isbd.org'],
     refId: 'canmat_isbd_bipolar',
     labelTr: 'CANMAT/ISBD Bipolar Kılavuzu (DOI)',
     labelEn: 'CANMAT/ISBD Bipolar Guideline (DOI)',
     sourceKind: 'guideline'
   },
   {
+    pattern: /\bCANMAT\b.*\b(?:Anxiety|Anksiyete|Panic|Social Anxiety|OCD)\b/i,
+    excludePattern: /\bBipolar\b/i,
+    family: 'canmat_disorder',
+    orgPortalHost: 'canmat.org',
+    guidelineId: 'anx-canmat-2012',
+    labelTr: 'CANMAT Anksiyete Kılavuzu',
+    labelEn: 'CANMAT Anxiety Guideline',
+    sourceKind: 'guideline'
+  },
+  {
+    pattern: /\bCANMAT\b.*\b(?:Perimenopaus|Perimenopozal|Women'?s Health)\b/i,
+    excludePattern: /\bBipolar\b/i,
+    family: 'canmat_disorder',
+    orgPortalHost: 'canmat.org',
+    guidelineId: 'peri-canmat-2016',
+    labelTr: 'CANMAT Perimenopozal Depresyon Kılavuzu',
+    labelEn: 'CANMAT Perimenopausal Depression Guideline',
+    sourceKind: 'guideline'
+  },
+  {
+    pattern:
+      /\bCANMAT\b.*\b(?:MDD|Major Depressive(?: Disorder)?|Maj[öo]r Depresif(?: Bozukluk)?|Unipolar Depress|Depression Guidelines?)\b/i,
+    excludePattern: /\b(?:Bipolar|Manic|Hypoman|Anxiety|Anksiyete|Perimenopaus|Perimenopozal)\b/i,
+    family: 'canmat_disorder',
+    orgPortalHost: 'canmat.org',
+    refId: 'canmat_mdd',
+    labelTr: 'CANMAT MDD Kılavuzu (DOI)',
+    labelEn: 'CANMAT MDD Guideline (DOI)',
+    sourceKind: 'guideline'
+  },
+  // NICE numbered guidelines (strict disorder/code guardrails)
+  {
     pattern: /\bNG222\b|\bNICE\b.*\bDepression in Adults\b/i,
+    excludePattern: /\bBipolar\b/i,
+    orgPortalHost: 'nice.org.uk',
     refId: 'nice_ng222',
     labelTr: 'NICE NG222 (Erişkin Depresyonu)',
     labelEn: 'NICE NG222 (Depression in Adults)',
@@ -154,13 +245,15 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bNG225\b|\bNICE\b.*\bSelf-harm\b/i,
+    orgPortalHost: 'nice.org.uk',
     refId: 'nice_ng225',
     labelTr: 'NICE NG225 (Kendine Zarar Verme)',
     labelEn: 'NICE NG225 (Self-harm)',
     sourceKind: 'guideline'
   },
   {
-    pattern: /\bCG185\b/i,
+    pattern: /\bCG185\b|\bNICE\b.*\bBipolar\b/i,
+    orgPortalHost: 'nice.org.uk',
     guidelineId: 'bip-nice-2014',
     labelTr: 'NICE CG185 (Bipolar Bozukluk)',
     labelEn: 'NICE CG185 (Bipolar Disorder)',
@@ -168,6 +261,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bCG178\b/i,
+    orgPortalHost: 'nice.org.uk',
     guidelineId: 'scz-nice-2014',
     labelTr: 'NICE CG178 (Psikoz ve Şizofreni)',
     labelEn: 'NICE CG178 (Psychosis & Schizophrenia)',
@@ -175,6 +269,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bCG113\b/i,
+    orgPortalHost: 'nice.org.uk',
     guidelineId: 'anx-nice-gad-panic-2011',
     labelTr: 'NICE CG113 (YAB ve Panik Bozukluk)',
     labelEn: 'NICE CG113 (GAD & Panic Disorder)',
@@ -182,6 +277,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bCG159\b/i,
+    orgPortalHost: 'nice.org.uk',
     guidelineId: 'anx-nice-social-2013',
     labelTr: 'NICE CG159 (Sosyal Anksiyete)',
     labelEn: 'NICE CG159 (Social Anxiety Disorder)',
@@ -189,6 +285,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bCG31\b/i,
+    orgPortalHost: 'nice.org.uk',
     guidelineId: 'ocd-nice-2005',
     labelTr: 'NICE CG31 (OKB ve BDB)',
     labelEn: 'NICE CG31 (OCD & BDD)',
@@ -196,6 +293,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bNG116\b/i,
+    orgPortalHost: 'nice.org.uk',
     guidelineId: 'ptsd-nice-2018',
     labelTr: 'NICE NG116 (TSSB)',
     labelEn: 'NICE NG116 (PTSD)',
@@ -203,6 +301,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bCG115\b/i,
+    orgPortalHost: 'nice.org.uk',
     guidelineId: 'aud-nice-2011',
     labelTr: 'NICE CG115 (Alkol Kullanım Bozukluğu)',
     labelEn: 'NICE CG115 (Alcohol-Use Disorders)',
@@ -210,13 +309,15 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bBAP\b.*\b(?:Catatonia|Katatoni)\b/i,
+    orgPortalHost: 'bap.org.uk',
     refId: 'bap_catatonia_2023',
     labelTr: 'BAP Katatoni Uzlaşı Kılavuzu (2023)',
     labelEn: 'BAP Catatonia Consensus (2023)',
     sourceKind: 'guideline'
   },
   {
-    pattern: /\bVA\/DoD\b.*\b(?:PTSD|TSSB|Posttraumatic|2023)\b/i,
+    pattern: /\bVA\/DoD\b.*\b(?:PTSD|TSSB|Posttraumatic)\b/i,
+    orgPortalHost: 'healthquality.va.gov',
     refId: 'va_dod_ptsd_2023',
     labelTr: 'VA/DoD TSSB Kılavuzu (2023)',
     labelEn: 'VA/DoD PTSD Guideline (2023)',
@@ -224,6 +325,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bASAM\b.*\b(?:BZD|Benzodiazepin|Tapering|Azalt)\b/i,
+    orgPortalHost: 'asam.org',
     refId: 'asam_bzd_tapering',
     labelTr: 'ASAM Benzodiazepin Azaltma Kılavuzu',
     labelEn: 'ASAM Benzodiazepine Tapering Guideline',
@@ -231,6 +333,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\b(?:ASAM|BCCSU)\b.*\b(?:OUD|Opioid)\b/i,
+    orgPortalHost: 'asam.org',
     guidelineId: 'oud-bccsu-asam-2020',
     labelTr: 'ASAM / BCCSU Opioid Kullanım Bozukluğu',
     labelEn: 'ASAM / BCCSU OUD Guideline',
@@ -329,6 +432,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bFDA\b.*\bClozapine\b.*\b(?:REMS|2025)\b/i,
+    orgPortalHost: 'fda.gov',
     refId: 'fda_clozapine_2025',
     labelTr: 'FDA Klozapin Güvenlik Güncellemesi (2025)',
     labelEn: 'FDA Clozapine Safety Update (2025)',
@@ -336,6 +440,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   },
   {
     pattern: /\bEMA\b.*\bValproate\b/i,
+    orgPortalHost: 'ema.europa.eu',
     refId: 'ema_mhra_valproate_2024',
     labelTr: 'EMA Valproat Güvenlik Değerlendirmesi',
     labelEn: 'EMA Valproate Referral',
@@ -346,6 +451,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
 interface PortalFallbackRule {
   pattern: RegExp;
   url: string;
+  hostKey: string;
   labelTr: string;
   labelEn: string;
   sourceKind: 'portal' | 'regulatory_portal';
@@ -353,12 +459,13 @@ interface PortalFallbackRule {
 
 /**
  * Official institutional portals used ONLY as explicitly labeled portal links
- * when a citation names the organization/regulator without a specific code or DOI.
+ * when a citation names the organization/regulator without a specific code, title, or DOI.
  */
 const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bTPD\b|Türkiye Psikiyatri Derneği/i,
     url: 'https://www.psikiyatri.org.tr',
+    hostKey: 'psikiyatri.org.tr',
     labelTr: 'TPD Resmî Portalı',
     labelEn: 'TPD Official Portal',
     sourceKind: 'portal'
@@ -366,6 +473,7 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bNICE\b/i,
     url: 'https://www.nice.org.uk/guidance',
+    hostKey: 'nice.org.uk',
     labelTr: 'NICE Kılavuz Portalı',
     labelEn: 'NICE Guidance Portal',
     sourceKind: 'portal'
@@ -373,13 +481,23 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bCANMAT\b/i,
     url: 'https://www.canmat.org/guidelines/',
+    hostKey: 'canmat.org',
     labelTr: 'CANMAT Kılavuz Portalı',
     labelEn: 'CANMAT Guidelines Portal',
     sourceKind: 'portal'
   },
   {
+    pattern: /\bISBD\b/i,
+    url: 'https://www.isbd.org',
+    hostKey: 'isbd.org',
+    labelTr: 'ISBD Resmî Portalı',
+    labelEn: 'ISBD Official Portal',
+    sourceKind: 'portal'
+  },
+  {
     pattern: /\bAPA\b.*\b(?:Guideline|Practice|Kılavuz|American Psychiatric Association)\b/i,
     url: 'https://psychiatryonline.org/guidelines',
+    hostKey: 'psychiatryonline.org',
     labelTr: 'APA Kılavuz Portalı',
     labelEn: 'APA Guidelines Portal',
     sourceKind: 'portal'
@@ -387,6 +505,7 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bWFSBP\b/i,
     url: 'https://www.wfsbp.org/educational-activities/wfsbp-treatment-guidelines/',
+    hostKey: 'wfsbp.org',
     labelTr: 'WFSBP Kılavuz Portalı',
     labelEn: 'WFSBP Guidelines Portal',
     sourceKind: 'portal'
@@ -394,6 +513,7 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bVA\/DoD\b/i,
     url: 'https://www.healthquality.va.gov/',
+    hostKey: 'healthquality.va.gov',
     labelTr: 'VA/DoD Kılavuz Portalı',
     labelEn: 'VA/DoD Guidelines Portal',
     sourceKind: 'portal'
@@ -401,6 +521,7 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bASAM\b/i,
     url: 'https://www.asam.org/quality-care/clinical-guidelines',
+    hostKey: 'asam.org',
     labelTr: 'ASAM Kılavuz Portalı',
     labelEn: 'ASAM Guidelines Portal',
     sourceKind: 'portal'
@@ -408,6 +529,7 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bBAP\b|British Association for Psychopharmacology/i,
     url: 'https://www.bap.org.uk/guidelines',
+    hostKey: 'bap.org.uk',
     labelTr: 'BAP Kılavuz Portalı',
     labelEn: 'BAP Guidelines Portal',
     sourceKind: 'portal'
@@ -415,6 +537,7 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bRANZCP\b/i,
     url: 'https://www.ranzcp.org/clinical-guidelines-publications/clinical-guidelines-list',
+    hostKey: 'ranzcp.org',
     labelTr: 'RANZCP Kılavuz Portalı',
     labelEn: 'RANZCP Guidelines Portal',
     sourceKind: 'portal'
@@ -422,6 +545,7 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bFDA\b/i,
     url: 'https://www.fda.gov/drugs',
+    hostKey: 'fda.gov',
     labelTr: 'FDA Drugs@FDA Portalı',
     labelEn: 'FDA Drugs@FDA Portal',
     sourceKind: 'regulatory_portal'
@@ -429,6 +553,7 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bEMA\b/i,
     url: 'https://www.ema.europa.eu/en/medicines',
+    hostKey: 'ema.europa.eu',
     labelTr: 'EMA İlaç / KÜB Portalı',
     labelEn: 'EMA Medicines / SmPC Portal',
     sourceKind: 'regulatory_portal'
@@ -436,11 +561,21 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
   {
     pattern: /\bTİTCK\b|\bTITCK\b|\bKÜB\b/i,
     url: 'https://www.titck.gov.tr',
+    hostKey: 'titck.gov.tr',
     labelTr: 'TİTCK KÜB/KT Portalı',
     labelEn: 'TITCK Regulatory Portal',
     sourceKind: 'regulatory_portal'
   }
 ];
+
+function inferRefSourceKind(category?: string, id?: string): AcademicLinkSourceKind {
+  if (id === 'nih_lactmed' || id === 'nih_livertox' || id === 'crediblemeds_qt' || id === 'fda_clozapine_2025' || id === 'ema_mhra_valproate_2024') {
+    return 'regulatory_portal';
+  }
+  if (category === 'Temel Kitap') return 'textbook';
+  if (category === 'Meta-Analiz' || category === 'Dönüm Noktası Klinik Çalışma (RCT)') return 'trial_review';
+  return 'guideline';
+}
 
 export function extractVerifiedAcademicLinks(
   references: string[] = [],
@@ -454,19 +589,21 @@ export function extractVerifiedAcademicLinks(
   const pushSpecific = (link: VerifiedExternalLink) => {
     if (!link.url || seenUrls.has(link.url) || specificResults.length >= maxLinks) return;
     seenUrls.add(link.url);
-    specificResults.push(link);
+    specificResults.push({ ...link, bibliographicOnly: true });
   };
 
   const pushPortal = (link: VerifiedExternalLink) => {
     if (!link.url || seenUrls.has(link.url)) return;
     seenUrls.add(link.url);
-    portalResults.push(link);
+    portalResults.push({ ...link, bibliographicOnly: true });
   };
 
   for (const rawRef of references) {
     if (!rawRef) continue;
+    const matchedOrgsOnLine = new Set<string>();
+    const matchedFamiliesOnLine = new Set<string>();
 
-    // 1. Extract explicit DOI strings if already present in the reference text
+    // 1. Prioritize explicit DOI identifiers already present in citation text
     const doiMatches = rawRef.match(/\b10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/g);
     if (doiMatches) {
       for (const rawDoi of doiMatches) {
@@ -480,7 +617,7 @@ export function extractVerifiedAcademicLinks(
       }
     }
 
-    // 2. Extract explicit PMIDs if already present in the reference text
+    // 2. Prioritize explicit PMID identifiers already present in citation text
     const pmidMatches = rawRef.match(/PMID[:\s]+(\d{6,9})/gi);
     if (pmidMatches) {
       for (const m of pmidMatches) {
@@ -496,42 +633,81 @@ export function extractVerifiedAcademicLinks(
       }
     }
 
-    // 3. Match specific validated publication / numbered guideline rules
-    let matchedSpecificRuleForText = false;
-    for (const rule of KEYWORD_SOURCE_RULES) {
-      if (!rule.pattern.test(rawRef)) continue;
-      let url: string | undefined;
-      if (rule.refId) {
-        url = REF_BY_ID.get(rule.refId)?.doiOrLink?.trim();
-      } else if (rule.guidelineId) {
-        const g = GUIDELINE_BY_ID.get(rule.guidelineId);
-        url = g?.doi ? formatDoiHref(g.doi) : g?.websiteUrl?.trim();
+    // 3. Exact publication title matching against repository references and official guideline names
+    const normalizedLine = normalizeTitleKey(rawRef);
+    let exactMatchedOnLine = false;
+    if (normalizedLine.length >= 16) {
+      const exactRef = EXACT_REF_BY_NORMALIZED_TITLE.get(normalizedLine);
+      if (exactRef) {
+        const url = (exactRef.publisherUrl || exactRef.doiOrLink || '').trim();
+        if (url && /^https?:\/\//i.test(url)) {
+          exactMatchedOnLine = true;
+          pushSpecific({
+            label: exactRef.title,
+            url,
+            kind: url.includes('doi.org/') ? 'doi' : 'publisher',
+            sourceKind: inferRefSourceKind(exactRef.category, exactRef.id),
+            refId: exactRef.id
+          });
+        }
       }
-      if (url && /^https?:\/\//i.test(url)) {
-        matchedSpecificRuleForText = true;
-        pushSpecific({
-          label: isEn ? rule.labelEn : rule.labelTr,
-          url,
-          kind: url.includes('doi.org/') ? 'doi' : 'publisher',
-          sourceKind: rule.sourceKind
-        });
+
+      const exactGuideline = EXACT_GUIDELINE_BY_NORMALIZED_NAME.get(normalizedLine);
+      if (exactGuideline) {
+        const url = exactGuideline.doi
+          ? formatDoiHref(exactGuideline.doi)
+          : exactGuideline.websiteUrl?.trim();
+        if (url && /^https?:\/\//i.test(url)) {
+          exactMatchedOnLine = true;
+          pushSpecific({
+            label: exactGuideline.guidelineName,
+            url,
+            kind: exactGuideline.doi ? 'doi' : 'publisher',
+            sourceKind: 'guideline',
+            guidelineId: exactGuideline.id
+          });
+        }
       }
     }
 
-    // 4. Only if no specific guideline/textbook match resolved that org, map explicit organizational portals
-    for (const portal of PORTAL_FALLBACK_RULES) {
-      if (!portal.pattern.test(rawRef)) continue;
-      // Avoid emitting generic NICE/CANMAT/ASAM/VA-DoD portal if a specific guideline for that same org already matched in this citation line
-      if (
-        matchedSpecificRuleForText &&
-        (portal.url.includes('nice.org.uk/guidance') ||
-          portal.url.includes('canmat.org') ||
-          portal.url.includes('asam.org') ||
-          portal.url.includes('healthquality.va.gov') ||
-          portal.url.includes('bap.org.uk'))
-      ) {
-        continue;
+    // 4. Match specific validated publication / numbered guideline rules (ordered specific -> general, family-guarded)
+    if (!exactMatchedOnLine) {
+      for (const rule of KEYWORD_SOURCE_RULES) {
+        if (rule.family && matchedFamiliesOnLine.has(rule.family)) continue;
+        if (!rule.pattern.test(rawRef)) continue;
+        if (rule.excludePattern && rule.excludePattern.test(rawRef)) continue;
+
+        let url: string | undefined;
+        if (rule.refId) {
+          const refRecord = REF_BY_ID.get(rule.refId);
+          url = (refRecord?.publisherUrl || refRecord?.doiOrLink)?.trim();
+        } else if (rule.guidelineId) {
+          const g = GUIDELINE_BY_ID.get(rule.guidelineId);
+          url = g?.doi ? formatDoiHref(g.doi) : g?.websiteUrl?.trim();
+        }
+
+        if (url && /^https?:\/\//i.test(url)) {
+          if (rule.family) matchedFamiliesOnLine.add(rule.family);
+          if (rule.orgPortalHost) matchedOrgsOnLine.add(rule.orgPortalHost);
+          if (rule.orgPortalHosts) {
+            for (const h of rule.orgPortalHosts) matchedOrgsOnLine.add(h);
+          }
+          pushSpecific({
+            label: isEn ? rule.labelEn : rule.labelTr,
+            url,
+            kind: url.includes('doi.org/') ? 'doi' : 'publisher',
+            sourceKind: rule.sourceKind,
+            refId: rule.refId,
+            guidelineId: rule.guidelineId
+          });
+        }
       }
+    }
+
+    // 5. Institutional portals ONLY when citation names an organization without a specific resolved publication for that org
+    for (const portal of PORTAL_FALLBACK_RULES) {
+      if (matchedOrgsOnLine.has(portal.hostKey)) continue;
+      if (!portal.pattern.test(rawRef)) continue;
       pushPortal({
         label: isEn ? portal.labelEn : portal.labelTr,
         url: portal.url,

@@ -200,6 +200,7 @@ export interface ClientSearchIndexRecord {
     | 'medpsych_nexus'
     | 'prescribing_assistant'
     | 'evidence_hub'
+    | 'evidence_constellation'
     | 'merak'
     | 'neuropsychiatry';
   section?: string;
@@ -3615,6 +3616,42 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         relatedEntities: ['references', 'research']
       },
       stats
+    ),
+    buildRecord(
+      {
+        id: 'evidence-constellation-tr',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'tr',
+        audience: 'academic',
+        searchIntent: 'academic_research',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/kanit-agi`,
+        primaryKeyword: 'kanıt ağı psikiyatri bilimsel ilişki ağı',
+        secondaryKeywords: [
+          'bozukluk ilaç nörobiyoloji bağlantı ağı',
+          'psikiyatri kılavuz ve kaynak ilişkileri'
+        ],
+        relatedEntities: ['mdd', 'lithium', 'sertraline', 'evidence-hub']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'evidence-constellation-en',
+        category: 'ACADEMIC_RESOURCE',
+        language: 'en',
+        audience: 'academic',
+        searchIntent: 'academic_research',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/evidence-constellation`,
+        primaryKeyword: 'evidence constellation psychiatric scientific knowledge network',
+        secondaryKeywords: [
+          'psychiatric disorder medication neurobiology link explorer',
+          'clinical guideline and academic reference network'
+        ],
+        relatedEntities: ['mdd', 'lithium', 'sertraline', 'evidence-hub']
+      },
+      stats
     )
   );
 
@@ -3643,6 +3680,18 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       approved: true,
       reviewStatus: 'approved',
       terms: buildCompactTerms(['kanit merkezi', 'evidence hub', 'apa', 'canmat', 'nice', 'wfsbp', 'fda', 'ema'])
+    },
+    {
+      id: 'hub-evidence-constellation',
+      cat: 'guidelines',
+      catLabel: 'Kanıt Ağı',
+      title: 'Kanıt Ağı — Bilimsel Bilgi ve Klinik İlişki Ağı',
+      sub: 'Bozukluk, belirti, ilaç, nörobiyoloji, klinik araç, kılavuz ve akademik kaynak ağı.',
+      badge: 'Academix 2.0',
+      portal: 'evidence_constellation',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['kanit agi', 'evidence constellation', 'bilimsel iliski agi', 'academix', 'norobiyoloji'])
     },
     {
       id: 'hub-medcalc',
@@ -3703,6 +3752,18 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       approved: true,
       reviewStatus: 'approved',
       terms: buildCompactTerms(['evidence hub', 'guidelines', 'apa', 'canmat', 'nice', 'wfsbp', 'fda', 'ema', 'mhra'])
+    },
+    {
+      id: 'hub-evidence-constellation',
+      cat: 'guidelines',
+      catLabel: 'Evidence Constellation',
+      title: 'Evidence Constellation — Psychiatric Knowledge Network',
+      sub: 'Explore verified relationships across disorders, symptoms, medications, neurobiology, tools and guidelines.',
+      badge: 'Academix 2.0',
+      portal: 'evidence_constellation',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['evidence constellation', 'knowledge network', 'academix', 'neurobiology', 'guidelines'])
     },
     {
       id: 'hub-medcalc',

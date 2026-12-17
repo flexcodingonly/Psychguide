@@ -28,6 +28,7 @@ import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContent
 import { getLocalizedMedication, AFFINITY_EN_MAP } from '../i18n/enClinicalData';
 import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 import { AcademicCitationLinks } from './AcademicCitationBadge';
+import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
 
 const getClinicalStatusMeta = (status: MedicationClinicalStatus | undefined, isEn: boolean) => {
@@ -76,12 +77,14 @@ interface MedicationsViewProps {
   selectedMedicationId?: string;
   bookmarkedIds?: string[];
   onToggleBookmark?: (id: string, type: 'disorder' | 'medication' | 'guideline') => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 export const MedicationsView: React.FC<MedicationsViewProps> = ({
   selectedMedicationId,
   bookmarkedIds = [],
-  onToggleBookmark = (_id: string, _type?: string) => {}
+  onToggleBookmark = (_id: string, _type?: string) => {},
+  onOpenConstellation
 }) => {
   const { isEn, lang } = useLanguage();
   const [activeMedId, setActiveMedId] = useState<string>(
@@ -848,6 +851,17 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                           <AcademicCitationLinks extraLinks={verifiedLinks} />
                         </div>
                       )}
+                      <EvidenceLensDrawer
+                        compactLabel
+                        contextTitle={getMedName(activeMed)}
+                        references={[
+                          ...(activeMed.references || []),
+                          activeMed.regionalApprovals || '',
+                          activeMed.regulatoryNotes || ''
+                        ]}
+                        constellationNodeId={`medication:${activeMed.id}`}
+                        onOpenConstellation={onOpenConstellation}
+                      />
                     </div>
                   );
                 })()}

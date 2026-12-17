@@ -45,7 +45,8 @@ export interface ConversationalQueryMapping {
     | 'medpsych_nexus'
     | 'sexual_health'
     | 'prescribing_assistant'
-    | 'evidence_hub';
+    | 'evidence_hub'
+    | 'evidence_constellation';
   targetSection?: 'tables' | 'assessment' | 'scales' | 'disorders' | 'treatments' | 'emergency' | 'special_areas' | 'references';
   targetId?: string;
   titleTr: string;
@@ -929,6 +930,40 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
     synonyms: ['evidence-based psychiatry synthesis hub'],
     naturalLanguageQuestions: ['How do APA, CANMAT, NICE, and WFSBP clinical guidelines compare?'],
     relatedEntities: ['references', 'research']
+  },
+  {
+    id: 'evidence-constellation-tr',
+    category: 'ACADEMIC_EVIDENCE',
+    language: 'tr',
+    audience: 'academic',
+    searchIntent: 'academic_research',
+    canonicalPath: '/kanit-agi',
+    primaryKeyword: 'psikiyatri kanıt ağı ve bilimsel ilişki haritası',
+    secondaryKeywords: [
+      'psikiyatrik bozukluk ilaç nörobiyoloji bağlantı haritası',
+      'academix kanıt ağı ve kılavuz ilişkileri'
+    ],
+    abbreviations: ['DSM-5-TR', 'ICD-11', 'CYP450'],
+    synonyms: ['kanıt ağı', 'bilimsel kanıt ağı', 'psikiyatri bilgi ağı'],
+    naturalLanguageQuestions: ['Psikiyatrik bozukluklar, ilaçlar, nörobiyoloji ve kılavuzlar birbirine nasıl bağlanır?'],
+    relatedEntities: ['mdd', 'lithium', 'sertraline']
+  },
+  {
+    id: 'evidence-constellation-en',
+    category: 'ACADEMIC_EVIDENCE',
+    language: 'en',
+    audience: 'academic',
+    searchIntent: 'academic_research',
+    canonicalPath: '/en/evidence-constellation',
+    primaryKeyword: 'psychiatry evidence constellation and scientific knowledge network',
+    secondaryKeywords: [
+      'psychiatric disorder medication neurobiology knowledge graph',
+      'academix evidence constellation and guideline links'
+    ],
+    abbreviations: ['DSM-5-TR', 'ICD-11', 'CYP450'],
+    synonyms: ['evidence constellation', 'psychiatry knowledge network'],
+    naturalLanguageQuestions: ['How are psychiatric disorders, medications, neurobiology, and guidelines connected?'],
+    relatedEntities: ['mdd', 'lithium', 'sertraline']
   }
 ];
 

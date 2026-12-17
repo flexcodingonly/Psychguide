@@ -72,9 +72,9 @@ export const AcademicCitationLinks: React.FC<AcademicCitationLinksProps> = ({
               href={doiHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 min-h-[28px] px-2 py-0.5 rounded bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40"
+              className="inline-flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-md bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/60"
             >
-              <ExternalLink className="w-3 h-3 shrink-0" />
+              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
               <span>DOI{doi && !/^https?:/i.test(doi) ? `: ${doi}` : ''}</span>
             </a>
           )}
@@ -84,9 +84,9 @@ export const AcademicCitationLinks: React.FC<AcademicCitationLinksProps> = ({
               href={pmidHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 min-h-[28px] px-2 py-0.5 rounded bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40"
+              className="inline-flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-md bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] font-mono transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/60"
             >
-              <ExternalLink className="w-3 h-3 shrink-0" />
+              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
               <span>PMID: {pmid.replace(/[^0-9]/g, '')}</span>
             </a>
           )}
@@ -96,9 +96,9 @@ export const AcademicCitationLinks: React.FC<AcademicCitationLinksProps> = ({
               href={normalizedUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 min-h-[28px] text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40 rounded"
+              className="inline-flex items-center gap-1 min-h-[36px] text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/60 rounded"
             >
-              <ExternalLink className="w-3 h-3 shrink-0" />
+              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
               <span>
                 {urlLabel ||
                   (isEn ? 'Open Publisher / Official Source' : 'Resmî Yayıncı / Kurum Kaynağı')}
@@ -112,9 +112,9 @@ export const AcademicCitationLinks: React.FC<AcademicCitationLinksProps> = ({
               href={lnk.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 min-h-[28px] text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40 rounded"
+              className="inline-flex items-center gap-1 min-h-[36px] text-[#1B2A41] hover:underline underline-offset-4 font-medium transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/60 rounded"
             >
-              <ExternalLink className="w-3 h-3 shrink-0" />
+              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
               <span>{lnk.label}</span>
             </a>
           ))}
@@ -138,9 +138,9 @@ export const AcademicCitationLinks: React.FC<AcademicCitationLinksProps> = ({
               href={lnk.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 min-h-[28px] text-[#3B4E5C] hover:text-[#1B2A41] hover:underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/40 rounded"
+              className="inline-flex items-center gap-1 min-h-[36px] text-[#3B4E5C] hover:text-[#1B2A41] hover:underline underline-offset-4 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]/60 rounded"
             >
-              <ExternalLink className="w-3 h-3 shrink-0" />
+              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
               <span>{lnk.label}</span>
             </a>
           ))}

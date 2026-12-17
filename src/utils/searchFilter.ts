@@ -61,6 +61,7 @@ export function buildStaticRoutePath(
   if (portal === 'legal') return isEn ? '/en/terms' : '/kullanim-kosullari';
   if (portal === 'child_psychiatry') return isEn ? '/en/child-adolescent-psychiatry' : '/cocuk-ergen-psikiyatrisi';
   if (portal === 'evidence_hub') return isEn ? '/en/evidence-hub' : '/kanit-merkezi';
+  if (portal === 'evidence_constellation') return isEn ? '/en/evidence-constellation' : '/kanit-agi';
   if (portal === 'prescribing_assistant') {
     const base = isEn ? '/en/prescribing-assistant' : '/receteleme-asistani';
     return targetId ? `${base}?drug=${encodeURIComponent(targetId)}` : base;

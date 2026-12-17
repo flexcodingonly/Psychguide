@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T16:29:33.724Z",
+  "generatedAt": "2026-12-17T09:09:01.169Z",
   "primaryCanonicalDomain": "https://trpsikiyatri.com",
   "secondaryActiveDomain": "https://psikiyatri.io",
   "indexabilityBoundary": {
@@ -21,12 +21,12 @@
     "reportedContentGaps": 305
   },
   "afterCounts": {
-    "sitemapUrlsTotal": 2548,
-    "indexableTrUrls": 1274,
-    "indexableEnUrls": 1274,
+    "sitemapUrlsTotal": 2550,
+    "indexableTrUrls": 1275,
+    "indexableEnUrls": 1275,
     "noIndexStandaloneRoutesTotal": 0,
-    "totalPrerenderedStaticPages": 2548,
-    "uniqueMappedQueries": 40387,
+    "totalPrerenderedStaticPages": 2550,
+    "uniqueMappedQueries": 40393,
     "disorders": 120,
     "medications": 159,
     "azCanonicalStandaloneIndexable": 176,
@@ -42,11 +42,11 @@
     "sexualHealthModulesIndexable": 8,
     "sexualHealthTopicsPendingReview": 64,
     "distPrerenderVerified": true,
-    "auditedEntityRecords": 3029
+    "auditedEntityRecords": 3031
   },
   "keywordAuditSummary": {
     "counts": {
-      "published_indexable": 2518,
+      "published_indexable": 2520,
       "shared_canonical": 924,
       "internal_search_alias": 80,
       "unreviewed_draft_noindex": 0,
@@ -102,13 +102,13 @@
   },
   "summaryByEntityType": {
     "PORTAL_OR_AUTHORITY_HUB": {
-      "total": 60,
-      "published_indexable": 60,
+      "total": 62,
+      "published_indexable": 62,
       "shared_canonical_hub_entity": 0,
       "editorial_draft_noindex": 0,
       "disabled_licensed_noindex": 0,
-      "sitemapIncluded": 60,
-      "httpBuildAvailable": 60
+      "sitemapIncluded": 62,
+      "httpBuildAvailable": 62
     },
     "CLINICAL_DISORDER": {
       "total": 240,
@@ -1046,6 +1046,34 @@
       "url": "https://trpsikiyatri.com/en/evidence-hub",
       "destinationKind": "standalone",
       "keywordCount": 4,
+      "publicationStatus": "published_indexable",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": true,
+      "noIndex": false,
+      "exclusionReason": null
+    },
+    {
+      "contentId": "portal-evidence-constellation-tr",
+      "entityType": "PORTAL_OR_AUTHORITY_HUB",
+      "language": "tr",
+      "url": "https://trpsikiyatri.com/kanit-agi",
+      "destinationKind": "standalone",
+      "keywordCount": 3,
+      "publicationStatus": "published_indexable",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": true,
+      "noIndex": false,
+      "exclusionReason": null
+    },
+    {
+      "contentId": "portal-evidence-constellation-en",
+      "entityType": "PORTAL_OR_AUTHORITY_HUB",
+      "language": "en",
+      "url": "https://trpsikiyatri.com/en/evidence-constellation",
+      "destinationKind": "standalone",
+      "keywordCount": 3,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,

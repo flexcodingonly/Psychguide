@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "primaryDomain": "https://trpsikiyatri.com",
   "summary": {
-    "indexableTotal": 2548,
-    "indexableTr": 1274,
-    "indexableEn": 1274,
+    "indexableTotal": 2550,
+    "indexableTr": 1275,
+    "indexableEn": 1275,
     "noIndexTotal": 0,
     "disorders": 120,
     "medications": 159,
@@ -89,8 +89,8 @@
     },
     {
       "cluster": "evidence_hub",
-      "trCount": 1,
-      "enCount": 1,
+      "trCount": 2,
+      "enCount": 2,
       "sampleTr": "/kanit-merkezi",
       "sampleEn": "/en/evidence-hub"
     },
@@ -608,6 +608,19 @@
       "alternateEn": "https://trpsikiyatri.com/en/evidence-hub",
       "priority": "0.92",
       "relatedLinksCount": 3
+    },
+    {
+      "path": "/kanit-agi",
+      "lang": "tr",
+      "cluster": "evidence_hub",
+      "audience": "clinician",
+      "intent": "academic_research",
+      "title": "Kanıt Ağı — Bilimsel Bilgi ve Klinik İlişki Ağı | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/kanit-agi",
+      "alternateTr": "https://trpsikiyatri.com/kanit-agi",
+      "alternateEn": "https://trpsikiyatri.com/en/evidence-constellation",
+      "priority": "0.88",
+      "relatedLinksCount": 4
     },
     {
       "path": "/receteleme-asistani",
@@ -17170,6 +17183,19 @@
       "alternateEn": "https://trpsikiyatri.com/en/evidence-hub",
       "priority": "0.92",
       "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/evidence-constellation",
+      "lang": "en",
+      "cluster": "evidence_hub",
+      "audience": "clinician",
+      "intent": "academic_research",
+      "title": "Evidence Constellation — Psychiatric Knowledge Network | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/evidence-constellation",
+      "alternateTr": "https://trpsikiyatri.com/kanit-agi",
+      "alternateEn": "https://trpsikiyatri.com/en/evidence-constellation",
+      "priority": "0.88",
+      "relatedLinksCount": 4
     },
     {
       "path": "/en/prescribing-assistant",

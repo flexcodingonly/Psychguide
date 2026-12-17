@@ -69,6 +69,11 @@ const ResearchHubView = React.lazy(() =>
 const EvidenceHubView = React.lazy(() =>
   import('./components/EvidenceHubView').then((m) => ({ default: m.EvidenceHubView }))
 );
+const EvidenceConstellationView = React.lazy(() =>
+  import('./components/EvidenceConstellationView').then((m) => ({
+    default: m.EvidenceConstellationView
+  }))
+);
 const PrescribingAssistantView = React.lazy(() =>
   import('./components/PrescribingAssistantView').then((m) => ({ default: m.PrescribingAssistantView }))
 );
@@ -198,6 +203,13 @@ export default function App() {
   const [merakTarget, setMerakTarget] = useState<string | undefined>(() =>
     initialRoute?.portal === 'merak' ? initialRoute.targetId : undefined
   );
+  const [constellationNodeId, setConstellationNodeId] = useState<string | undefined>(() => {
+    if (initialRoute?.portal === 'evidence_constellation' && typeof window !== 'undefined') {
+      const nodeParam = new URLSearchParams(window.location.search).get('node');
+      return nodeParam || undefined;
+    }
+    return undefined;
+  });
 
   const [initialEvidenceQuery] = useState(() => {
     if (initialRoute?.portal === 'evidence_hub' && typeof window !== 'undefined') {
@@ -339,6 +351,12 @@ export default function App() {
         setLabAtlasTargetSlug(route.portal === 'lab_atlas' ? route.targetId : undefined);
         setMedPsychTargetSlug(route.portal === 'medpsych_nexus' ? route.targetId : undefined);
         setMerakTarget(route.portal === 'merak' ? route.targetId : undefined);
+        if (route.portal === 'evidence_constellation' && typeof window !== 'undefined') {
+          const nodeParam = new URLSearchParams(window.location.search).get('node');
+          setConstellationNodeId(nodeParam || undefined);
+        } else if (route.portal !== 'evidence_constellation') {
+          setConstellationNodeId(undefined);
+        }
         if (route.portal === 'evidence_hub') {
           const eq =
             typeof window !== 'undefined'
@@ -542,6 +560,9 @@ export default function App() {
         setEvidenceQueryActive(false);
       }
     }
+    if (portal === 'evidence_constellation') {
+      setConstellationNodeId(targetId || undefined);
+    }
     try {
       localStorage.setItem('psychds_user_mode', portal);
     } catch {
@@ -560,6 +581,11 @@ export default function App() {
     setEvidenceHubTargetId(targetId);
     setEvidenceQueryActive(Boolean(module || targetId));
     handleNavigatePortal('evidence_hub', undefined, undefined, { preserveSearch: true });
+  };
+
+  const handleOpenConstellation = (nodeId?: string) => {
+    setConstellationNodeId(nodeId || undefined);
+    handleNavigatePortal('evidence_constellation', undefined, nodeId);
   };
 
   const handleOpenPrescribingAssistant = (medId?: string, organ?: PrescribingOrganTab) => {
@@ -661,6 +687,23 @@ export default function App() {
             : 'Kılavuzlar, Karşılaştırma, Araştırma & Düzenleyici Güncellemeler',
         category: 'portal',
         portal: 'evidence_hub'
+      });
+    } else if (userMode === 'evidence_constellation') {
+      const routeState: RouteState = { portal: 'evidence_constellation', lang };
+      const nodeQuery = constellationNodeId
+        ? `?node=${encodeURIComponent(constellationNodeId)}`
+        : '';
+      updateRouteUrl(routeState, useReplace || Boolean(nodeQuery), nodeQuery);
+      syncSeoMetadata(routeState, undefined, undefined, nodeQuery);
+      addRecentlyViewed({
+        id: 'evidence-constellation-portal',
+        title: lang === 'en' ? 'Evidence Constellation' : 'Kanıt Ağı',
+        subtitle:
+          lang === 'en'
+            ? 'Scientific Knowledge Network Across Psychiatry'
+            : 'Bozukluk, İlaç, Nörobiyoloji ve Kılavuz Bilgi Ağı',
+        category: 'portal',
+        portal: 'evidence_constellation'
       });
     } else if (userMode === 'prescribing_assistant') {
       const routeState: RouteState = { portal: 'prescribing_assistant', lang };
@@ -969,7 +1012,9 @@ export default function App() {
               ? 'pb-0 bg-[#050507]'
               : !isNotFound && userMode === 'evidence_hub'
                 ? 'pb-0 bg-[#111318]'
-                : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
+                : !isNotFound && userMode === 'evidence_constellation'
+                  ? 'pb-0 bg-[#080E1A]'
+                  : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
           }`}
         >
           {isNotFound ? (
@@ -1134,6 +1179,41 @@ export default function App() {
                       }}
                       onNavigatePortal={handleNavigatePortal}
                       onOpenPrescribingMedication={handleOpenPrescribingAssistant}
+                      onOpenConstellation={handleOpenConstellation}
+                    />
+                  </Suspense>
+                </ErrorBoundary>
+              )}
+
+              {userMode === 'evidence_constellation' && (
+                <ErrorBoundary
+                  resetKey={`evidence-constellation-${lang}`}
+                  lang={lang}
+                  compact
+                  onReturnHome={() => handleNavigatePortal('home')}
+                >
+                  <Suspense
+                    fallback={
+                      <div className="w-full bg-[#080E1A] text-[#F8FAFC] py-16 px-4">
+                        <div className="max-w-[1280px] mx-auto bg-[#0B1221] border border-[#1E293B] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#22D3EE]">
+                            {lang === 'en'
+                              ? 'ACADEMIX · SCIENTIFIC KNOWLEDGE CONSTELLATION'
+                              : 'ACADEMIX · BİLİMSEL KANIT AĞI'}
+                          </div>
+                          <p className="text-sm font-medium text-[#F8FAFC]">
+                            {lang === 'en'
+                              ? 'Loading Evidence Constellation...'
+                              : 'Kanıt Ağı yükleniyor...'}
+                          </p>
+                        </div>
+                      </div>
+                    }
+                  >
+                    <EvidenceConstellationView
+                      initialNodeId={constellationNodeId}
+                      onSyncNodeId={(nid) => setConstellationNodeId(nid)}
+                      onNavigatePortal={handleNavigatePortal}
                     />
                   </Suspense>
                 </ErrorBoundary>
@@ -1670,10 +1750,16 @@ export default function App() {
                   {activeSection === 'assessment' && <AssessmentMSEView />}
                   {activeSection === 'scales' && <ScalesView selectedScaleId={selectedScaleId} />}
                   {activeSection === 'disorders' && (
-                    <DisordersView selectedDisorderId={selectedDisorderId} />
+                    <DisordersView
+                      selectedDisorderId={selectedDisorderId}
+                      onOpenConstellation={handleOpenConstellation}
+                    />
                   )}
                   {activeSection === 'treatments' && (
-                    <TreatmentsView selectedMedicationId={selectedMedicationId} />
+                    <TreatmentsView
+                      selectedMedicationId={selectedMedicationId}
+                      onOpenConstellation={handleOpenConstellation}
+                    />
                   )}
                   {activeSection === 'emergency' && (
                     <EmergencyPsychiatryView
@@ -1688,7 +1774,12 @@ export default function App() {
                       onOpenChildPsychiatryCenter={() => handleNavigatePortal('child_psychiatry')}
                     />
                   )}
-                  {activeSection === 'references' && <AcademicReferencesView />}
+                  {activeSection === 'references' && (
+                    <AcademicReferencesView
+                      onNavigatePortal={handleNavigatePortal}
+                      onOpenConstellation={handleOpenConstellation}
+                    />
+                  )}
                 </Suspense>
               </ErrorBoundary>
             </div>
@@ -1700,7 +1791,7 @@ export default function App() {
         {/* Institutional Pure Black TRPsych Labs Footer */}
         <footer
           className={`relative z-10 bg-black border-t border-white/15 text-[#AAB7C4] ${
-            !isNotFound && (userMode === 'journey' || userMode === 'evidence_hub') ? 'mt-0' : 'mt-14'
+            !isNotFound && (userMode === 'journey' || userMode === 'evidence_hub' || userMode === 'evidence_constellation') ? 'mt-0' : 'mt-14'
           }`}
         >
           <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-8">
@@ -1883,6 +1974,19 @@ export default function App() {
                       className="hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Academix Hub (Evidence Hub)' : 'Academix Hub (Bilimsel Kanıt Merkezi)'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('evidence_constellation', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('evidence_constellation');
+                      }}
+                      className="hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {lang === 'en' ? 'Evidence Constellation' : 'Kanıt Ağı'}
                     </a>
                   </li>
                   <li>

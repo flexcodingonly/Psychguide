@@ -1,6 +1,6 @@
 # TRPsikiyatri — Expanded Bilingual Route Directory (llms-full.txt)
 
-> Directory Scope: This file is an expanded bilingual route directory listing approved indexable routes (1274 Turkish + 1274 English = 2548 total) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here.
+> Directory Scope: This file is an expanded bilingual route directory listing approved indexable routes (1275 Turkish + 1275 English = 2550 total) derived from the canonical route registry. Full clinical sections, diagnostic criteria tables, pharmacological warnings, and peer-reviewed citations are published inside each linked HTML page and are not reproduced in full text here.
 
 # TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Reference
 
@@ -12,7 +12,7 @@
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 2548 approved indexable routes (1274 TR + 1274 EN)
+- Languages: Turkish (default: /) and English (/en) across 2550 approved indexable routes (1275 TR + 1275 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)
@@ -48,6 +48,8 @@
 - [Cinsellik & Psikoloji — Psikoseksüel Sağlık ve Cinsel Tıp (TR)](https://trpsikiyatri.com/cinsellik-ve-psikoloji)
 - [Klinik Nöropsikiyatri — 12 Alan & 96 Başlık (TR)](https://trpsikiyatri.com/noropsikiyatri)
 - [Klinik Kaynaklar Merkezi](https://trpsikiyatri.com/kaynaklar)
+- [Evidence Hub — Bilimsel Kanıt Merkezi (TR)](https://trpsikiyatri.com/kanit-merkezi)
+- [Kanıt Ağı — Bilimsel Bilgi ve Klinik İlişki Ağı (TR)](https://trpsikiyatri.com/kanit-agi)
 - [Araştırmalar & Bilimsel Yenilikler Merkezi (25 Çalışma)](https://trpsikiyatri.com/arastirmalar)
 - [Deneysel 3D Nörobiyoloji Laboratuvarı (10)](https://trpsikiyatri.com/deneysel)
 - [Psikodinamik İçgörüler (20 Makale)](https://trpsikiyatri.com/psikodinamik)
@@ -75,6 +77,8 @@
 - [Sexuality & Psychology — Psychosexual Health & Clinical Sexual Medicine (EN)](https://trpsikiyatri.com/en/sexuality-and-psychology)
 - [Clinical Neuropsychiatry — 12 Domains & 96 Topics (EN)](https://trpsikiyatri.com/en/neuropsychiatry)
 - [Clinical Resources Center](https://trpsikiyatri.com/en/resources)
+- [Evidence Hub — Clinical Guidelines, Trials & Regulatory (EN)](https://trpsikiyatri.com/en/evidence-hub)
+- [Evidence Constellation — Psychiatric Knowledge Network (EN)](https://trpsikiyatri.com/en/evidence-constellation)
 - [Research & Scientific Innovation Hub (25 Entries)](https://trpsikiyatri.com/en/research)
 - [Experimental 3D Neurobiology Lab (10)](https://trpsikiyatri.com/en/experimental)
 - [Psychodynamic Insights (20 Articles)](https://trpsikiyatri.com/en/psychodynamic)
@@ -96,7 +100,7 @@
 
 ---
 
-## Expanded Directory by Content Cluster (2548 Approved Indexable Routes)
+## Expanded Directory by Content Cluster (2550 Approved Indexable Routes)
 
 ### Patient & Family Condition Guides — Turkish (30)
 - [Depresyon Nedir, Belirtileri Nelerdir ve Nasıl Tedavi Edilir?](https://trpsikiyatri.com/bireysel/hastalik/depresyon)

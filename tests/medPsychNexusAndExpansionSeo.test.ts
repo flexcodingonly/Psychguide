@@ -139,7 +139,7 @@ test('SEO manifest indexes all 2,134 bilingual routes including all 226 expansio
     noIndexRoutes: Record<string, { path: string; noIndex: boolean; cluster: string }>;
   };
 
-  assert.equal(payload.counts.indexableTotal, 2548);
+  assert.equal(payload.counts.indexableTotal, 2550);
   assert.equal(payload.counts.neuropsychiatryTopics, 96);
   assert.equal(payload.counts.noIndexTotal, 0);
   assert.equal(payload.counts.medCalcNoIndex, 0);

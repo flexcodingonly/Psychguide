@@ -11,6 +11,7 @@ import {
   History,
   ChevronDown,
   ChevronUp,
+  Network,
   ShieldCheck
 } from 'lucide-react';
 import { ACADEMIC_REFERENCES_DATA } from '../data/referencesData';
@@ -24,14 +25,18 @@ import {
 import {
   AcademicReference,
   AcademicSourceType,
+  NavSection,
   SourcePublicationStatus,
-  SourceVerificationStatus
+  SourceVerificationStatus,
+  UserPortalMode
 } from '../types';
 import { OfficialGuidelinesMatrix } from './OfficialGuidelinesMatrix';
 import { ResearchMethodologyPanel } from './ResearchMethodologyPanel';
 import { AcademicCitationLinks, SourceStatusBadges } from './AcademicCitationBadge';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getConstellationSnapshot } from '../data/evidenceConstellationData';
+import { getRoutePath } from '../utils/seoConfig';
 import {
   ACADEMIC_REFERENCES_DATA_EN,
   OFFICIAL_GUIDELINES_REGISTRY_EN,
@@ -53,6 +58,8 @@ export type AcademicReferencesViewMode =
 
 interface AcademicReferencesViewProps {
   initialViewMode?: AcademicReferencesViewMode;
+  onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 const SOURCE_TYPE_LABELS: Record<'ALL' | AcademicSourceType, { tr: string; en: string }> = {
@@ -131,11 +138,14 @@ function inferGuidelineStatus(item: OfficialDiseaseGuideline): {
 }
 
 export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
-  initialViewMode = 'guidelines_matrix'
+  initialViewMode = 'guidelines_matrix',
+  onNavigatePortal,
+  onOpenConstellation
 }) => {
-  const { isEn } = useLanguage();
+  const { lang, isEn } = useLanguage();
   const references = isEn ? ACADEMIC_REFERENCES_DATA_EN : ACADEMIC_REFERENCES_DATA;
   const guidelinesRegistry = isEn ? OFFICIAL_GUIDELINES_REGISTRY_EN : OFFICIAL_GUIDELINES_REGISTRY;
+  const constellationSnapshot = useMemo(() => getConstellationSnapshot(), []);
 
   const [viewMode, setViewMode] = useState<AcademicReferencesViewMode>(initialViewMode);
 
@@ -605,6 +615,18 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
                         {isEn ? EN_REF_CATEGORIES[ref.category] || ref.category : ref.category}
                       </span>
                       <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
+                      <span className="text-[#4E616E]">
+                        {isEn
+                          ? SOURCE_TYPE_LABELS[inferRefSourceType(ref)].en
+                          : SOURCE_TYPE_LABELS[inferRefSourceType(ref)].tr}
+                      </span>
+                      {ref.specialty && (
+                        <>
+                          <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
+                          <span className="text-[#566A77]">{ref.specialty}</span>
+                        </>
+                      )}
+                      <span aria-hidden="true" className="text-[#AAB7C4]">·</span>
                       <span className="font-mono tabular-nums">{ref.year}</span>
                       {ref.editionOrVersion && (
                         <>
@@ -684,6 +706,54 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
                     )}
                   </div>
 
+                  {/* Related Clinical Content from Evidence Constellation */}
+                  {(() => {
+                    const relNeighbors = (
+                      constellationSnapshot.adjacency.get(`reference:${ref.id}`) || []
+                    )
+                      .filter((n) => n.node.group !== 'reference')
+                      .slice(0, 4);
+                    if (relNeighbors.length === 0 && !onOpenConstellation) return null;
+                    return (
+                      <div className="pt-2 flex flex-wrap items-center gap-2 text-[11.5px]">
+                        {relNeighbors.length > 0 && (
+                          <>
+                            <span className="font-mono uppercase tracking-wider text-[10.5px] text-[#566A77]">
+                              {isEn ? 'Related Clinical Content:' : 'İlişkili Klinik İçerik:'}
+                            </span>
+                            {relNeighbors.map(({ node }) => {
+                              const href = getRoutePath(
+                                node.portal,
+                                node.section,
+                                node.targetId,
+                                lang
+                              );
+                              return (
+                                <a
+                                  key={node.id}
+                                  href={href}
+                                  onClick={(e) => {
+                                    if (onNavigatePortal) {
+                                      e.preventDefault();
+                                      onNavigatePortal(
+                                        node.portal,
+                                        node.section,
+                                        node.targetId
+                                      );
+                                    }
+                                  }}
+                                  className="inline-flex items-center px-2 py-0.5 rounded bg-[#F7F8F6] border border-[#D5DEE7] text-[#1B2A41] hover:bg-[#E9EEF3] transition-colors motion-reduce:transition-none"
+                                >
+                                  {isEn ? node.labelEn : node.labelTr}
+                                </a>
+                              );
+                            })}
+                          </>
+                        )}
+                      </div>
+                    );
+                  })()}
+
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <AcademicCitationLinks
                       doi={ref.doi}
@@ -693,26 +763,39 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
                       urlLabel={isEn ? 'Open Academic Source' : 'Akademik Kaynağa Git'}
                     />
 
-                    <button
-                      type="button"
-                      onClick={() => handleCopyCitation(ref)}
-                      className="min-h-[36px] flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] text-[11.5px] font-medium rounded-lg transition-colors cursor-pointer"
-                      title={isEn ? 'Copy Citation' : 'Alıntıyı Kopyala'}
-                    >
-                      {copiedId === ref.id ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
-                          <span className="text-[#1B2A41] font-semibold">
-                            {isEn ? 'Copied' : 'Kopyalandı'}
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5 text-[#566A77]" />
-                          <span>{isEn ? 'Copy Citation' : 'Atfı Kopyala'}</span>
-                        </>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {onOpenConstellation && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenConstellation(`reference:${ref.id}`)}
+                          className="min-h-[36px] flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#1B2A41] border border-[#D5DEE7] text-[11.5px] font-medium rounded-lg transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]"
+                        >
+                          <Network className="w-3.5 h-3.5 text-[#1B2A41]" aria-hidden="true" />
+                          <span>{isEn ? 'Constellation' : 'Kanıt Ağı'}</span>
+                        </button>
                       )}
-                    </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleCopyCitation(ref)}
+                        className="min-h-[36px] flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#0F1C2E] border border-[#D5DEE7] text-[11.5px] font-medium rounded-lg transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B2A41]"
+                        title={isEn ? 'Copy Citation' : 'Alıntıyı Kopyala'}
+                      >
+                        {copiedId === ref.id ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#1B2A41]" />
+                            <span className="text-[#1B2A41] font-semibold">
+                              {isEn ? 'Copied' : 'Kopyalandı'}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5 text-[#566A77]" />
+                            <span>{isEn ? 'Copy Citation' : 'Atfı Kopyala'}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </article>
               );

@@ -221,6 +221,9 @@ export function hasFilterOrWorkspaceQuery(portal: UserPortalMode, search: string
     const parsed = parseEvidenceHubQuery(search);
     return Boolean(parsed.module || parsed.id);
   }
+  if (portal === 'evidence_constellation') {
+    return search.includes('node=');
+  }
   if (portal === 'patient') {
     return search.includes('term=') || search.includes('tab=');
   }

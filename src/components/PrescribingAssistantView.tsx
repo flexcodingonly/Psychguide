@@ -49,6 +49,7 @@ import { calculateQtcMetrics } from '../utils/qtcCalculator';
 import { getRoutePath } from '../utils/seoConfig';
 import { isFavorite, toggleFavorite } from '../utils/userPreferences';
 import type { EvidenceHubModuleId } from './EvidenceHubView';
+import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 
 export interface PrescribingSyncPayload {
   drug: string;
@@ -69,6 +70,7 @@ interface PrescribingAssistantViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
   onOpenClinicalTool: (toolId: string) => void;
   onOpenEvidenceHub: (module?: EvidenceHubModuleId, targetId?: string) => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 type CardIconKey = 'dose' | 'monitoring' | 'elimination' | 'interactions';
@@ -1882,6 +1884,19 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                   )}
                 </div>
               )}
+
+              <EvidenceLensDrawer
+                compactLabel
+                contextTitle={selectedMedication.genericName}
+                references={activeSourceMetadata.map((s) => s.title)}
+                studyIds={sharedEvidence.studies.map((s) => s.id)}
+                guidelineIds={sharedEvidence.guidelines.map((g) => g.id)}
+                regulatoryUpdates={sharedEvidence.regulatoryUpdates}
+                constellationNodeId={`medication:${selectedMedication.id}`}
+                onOpenConstellation={(nodeId) =>
+                  onNavigatePortal('evidence_constellation', undefined, nodeId)
+                }
+              />
 
               {sharedEvidence.interactionsCount > 0 && (
                 <div>

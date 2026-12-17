@@ -1,0 +1,727 @@
+import type { AppLanguage, NavSection, UserPortalMode } from '../types';
+import { DISORDERS_DATA } from './disordersData';
+import { MEDICATIONS_DATA } from './medicationsData';
+import { COMMON_SYMPTOMS_DATA } from './commonSymptomsData';
+import { SCALES_DATA } from './scalesData';
+import { THERAPIES_DATA } from './patientTherapiesData';
+import { CLINICAL_GUIDELINES_DATA } from './guidelinesData';
+import { OFFICIAL_GUIDELINES_REGISTRY } from './officialGuidelinesRegistry';
+import { ACADEMIC_REFERENCES_DATA } from './referencesData';
+import { RESEARCH_STUDIES_DATA } from './researchHubData';
+import { MEDCALC_META_ITEMS } from './medCalcMeta';
+import { LAB_ATLAS_META_ITEMS } from './labAtlasMeta';
+import { MEDPSYCH_META_ITEMS } from './medPsychNexusMeta';
+import { NEUROPSYCHIATRY_TOPICS, resolveNeuropsychTopicRef } from './neuropsychiatry';
+import {
+  DISORDER_CLINICAL_CONNECTIONS,
+  MEDICATION_CLINICAL_CONNECTIONS,
+  SYMPTOM_DISCOVERY_CONNECTIONS,
+  type ClinicalConnectionLink,
+  type SemanticRelationClass
+} from './clinicalConnections';
+import { getSharedEvidenceForMedication } from './prescribingEvidenceAdapter';
+import {
+  EN_EXP_BY_KEY,
+  ENGLISH_DISORDER_NAMES,
+  ENGLISH_DRUG_CLASS,
+  ENGLISH_GENERIC_MED_NAMES,
+  ENGLISH_SCALE_TITLES
+} from '../i18n/enContentMap';
+import { CLINICAL_GUIDELINES_DATA_EN } from '../i18n/enGuidelinesData';
+import {
+  ACADEMIC_REFERENCES_DATA_EN,
+  OFFICIAL_GUIDELINES_REGISTRY_EN
+} from '../i18n/enOfficialRegistryAndRefs';
+import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
+import { getLocalizedSymptom } from '../i18n/enSymptomsData';
+import { normalizeSearchText } from '../utils/searchNormalization';
+
+export type ConstellationCategory =
+  | 'disorder'
+  | 'symptom'
+  | 'medication'
+  | 'neurobiology'
+  | 'treatment'
+  | 'tool'
+  | 'guideline'
+  | 'reference';
+
+export type ConstellationRelationType =
+  | SemanticRelationClass
+  | 'guideline_basis'
+  | 'academic_source'
+  | 'neurobiology_link';
+
+export interface ConstellationNode {
+  id: string;
+  group: ConstellationCategory;
+  labelTr: string;
+  labelEn: string;
+  subtitleTr: string;
+  subtitleEn: string;
+  portal: UserPortalMode;
+  section?: NavSection;
+  targetId?: string;
+  searchBlob: string;
+}
+
+export interface ConstellationEdge {
+  id: string;
+  source: string;
+  target: string;
+  relationType: ConstellationRelationType;
+  relationLabelTr: string;
+  relationLabelEn: string;
+  sourceDataset: string;
+}
+
+export interface ConstellationNeighbor {
+  node: ConstellationNode;
+  edge: ConstellationEdge;
+}
+
+export const CONSTELLATION_CATEGORY_META: Record<
+  ConstellationCategory,
+  {
+    id: ConstellationCategory;
+    labelTr: string;
+    labelEn: string;
+    accentHex: string;
+  }
+> = {
+  disorder: {
+    id: 'disorder',
+    labelTr: 'Bozukluklar',
+    labelEn: 'Disorders',
+    accentHex: '#818CF8'
+  },
+  symptom: {
+    id: 'symptom',
+    labelTr: 'Belirtiler',
+    labelEn: 'Symptoms',
+    accentHex: '#A78BFA'
+  },
+  medication: {
+    id: 'medication',
+    labelTr: 'İlaçlar',
+    labelEn: 'Medications',
+    accentHex: '#22D3EE'
+  },
+  neurobiology: {
+    id: 'neurobiology',
+    labelTr: 'Nörobiyoloji',
+    labelEn: 'Neurobiology',
+    accentHex: '#38BDF8'
+  },
+  treatment: {
+    id: 'treatment',
+    labelTr: 'Tedavi',
+    labelEn: 'Treatment',
+    accentHex: '#60A5FA'
+  },
+  tool: {
+    id: 'tool',
+    labelTr: 'Klinik Araçlar',
+    labelEn: 'Clinical Tools',
+    accentHex: '#2DD4BF'
+  },
+  guideline: {
+    id: 'guideline',
+    labelTr: 'Kılavuzlar',
+    labelEn: 'Guidelines',
+    accentHex: '#C084FC'
+  },
+  reference: {
+    id: 'reference',
+    labelTr: 'Akademik Kaynaklar',
+    labelEn: 'Academic References',
+    accentHex: '#94A3B8'
+  }
+};
+
+const RELATION_LABELS: Record<
+  ConstellationRelationType,
+  { tr: string; en: string }
+> = {
+  associated_condition: { tr: 'İlişkili Klinik Durum', en: 'Associated Condition' },
+  differential_diagnosis: { tr: 'Ayırıcı Tanı', en: 'Differential Diagnosis' },
+  clinical_monitoring: { tr: 'Klinik & Lab İzlem', en: 'Clinical & Lab Monitoring' },
+  educational_relevance: { tr: 'Kavramsal İlişki', en: 'Conceptual Relevance' },
+  treatment_relationship: { tr: 'Tedavi Seçeneği / İlişkisi', en: 'Treatment Relationship' },
+  drug_safety: { tr: 'İlaç & Organ Güvenliği', en: 'Drug & Organ Safety' },
+  established_causal: { tr: 'Organik / Doğrulanmış Etken', en: 'Established Organic Link' },
+  guideline_basis: { tr: 'Kılavuz Dayanağı', en: 'Guideline Basis' },
+  academic_source: { tr: 'Akademik Referans', en: 'Academic Reference' },
+  neurobiology_link: { tr: 'Nörobiyolojik Bağlantı', en: 'Neurobiology Link' }
+};
+
+export interface ConstellationSnapshot {
+  nodesById: Map<string, ConstellationNode>;
+  allNodes: ConstellationNode[];
+  edges: ConstellationEdge[];
+  adjacency: Map<string, ConstellationNeighbor[]>;
+}
+
+let cachedSnapshot: ConstellationSnapshot | null = null;
+
+function mapConnectionToNodeId(link: ClinicalConnectionLink): string {
+  if (link.module === 'disorder') return `disorder:${link.id}`;
+  if (link.module === 'medication') return `medication:${link.id}`;
+  if (link.module === 'prescribing') return `treatment:prescribing:${link.id}`;
+  if (link.module === 'symptom') return `symptom:${link.id}`;
+  if (link.module === 'scale') return `tool:scale:${link.id}`;
+  if (link.module === 'lab') return `tool:lab:${link.id}`;
+  if (link.module === 'medcalc') return `tool:medcalc:${link.id}`;
+  if (link.module === 'medpsych') return `disorder:medpsych:${link.id}`;
+  return `tool:${link.id}`;
+}
+
+export function getConstellationSnapshot(): ConstellationSnapshot {
+  if (cachedSnapshot) return cachedSnapshot;
+
+  const nodesById = new Map<string, ConstellationNode>();
+  const edges: ConstellationEdge[] = [];
+  const edgeKeys = new Set<string>();
+
+  const registerNode = (node: ConstellationNode) => {
+    if (!nodesById.has(node.id)) {
+      nodesById.set(node.id, node);
+    }
+  };
+
+  const addEdge = (
+    aId: string,
+    bId: string,
+    relationType: ConstellationRelationType,
+    sourceDataset: string,
+    customTr?: string,
+    customEn?: string
+  ) => {
+    if (aId === bId || !nodesById.has(aId) || !nodesById.has(bId)) return;
+    const sortedPair = aId < bId ? `${aId}<->${bId}` : `${bId}<->${aId}`;
+    const dedupeKey = `${sortedPair}|${relationType}`;
+    if (edgeKeys.has(dedupeKey)) return;
+    edgeKeys.add(dedupeKey);
+    const meta = RELATION_LABELS[relationType];
+    edges.push({
+      id: `${sortedPair}:${relationType}`,
+      source: aId,
+      target: bId,
+      relationType,
+      relationLabelTr: customTr || meta.tr,
+      relationLabelEn: customEn || meta.en,
+      sourceDataset
+    });
+  };
+
+  // 1. Disorders
+  for (const d of DISORDERS_DATA) {
+    const enName = ENGLISH_DISORDER_NAMES[d.id]?.name || d.name;
+    registerNode({
+      id: `disorder:${d.id}`,
+      group: 'disorder',
+      labelTr: d.name,
+      labelEn: enName,
+      subtitleTr: `${d.dsmCode} · ${d.category}`,
+      subtitleEn: `${d.dsmCode} · ${d.icd11Code}`,
+      portal: 'professional',
+      section: 'disorders',
+      targetId: d.id,
+      searchBlob: normalizeSearchText(`${d.id} ${d.name} ${enName} ${d.dsmCode} ${d.icd11Code} ${d.category}`)
+    });
+  }
+
+  // 2. MedPsych Nexus (systemic organic psychiatric interfaces)
+  for (const mp of MEDPSYCH_META_ITEMS) {
+    registerNode({
+      id: `disorder:medpsych:${mp.id}`,
+      group: 'disorder',
+      labelTr: mp.titleTr,
+      labelEn: mp.titleEn,
+      subtitleTr: 'MedPsych Nexus · Sistemik Ayırıcı Tanı',
+      subtitleEn: 'MedPsych Nexus · Systemic Interface',
+      portal: 'medpsych_nexus',
+      targetId: mp.trSlug,
+      searchBlob: normalizeSearchText(`${mp.id} ${mp.titleTr} ${mp.titleEn} ${mp.keywordsTr.join(' ')} ${mp.keywordsEn.join(' ')}`)
+    });
+  }
+
+  // 3. Symptoms (A-Z)
+  for (const s of COMMON_SYMPTOMS_DATA) {
+    const enSym = getLocalizedSymptom(s, 'en');
+    registerNode({
+      id: `symptom:${s.slug}`,
+      group: 'symptom',
+      labelTr: s.medicalTerm || s.label,
+      labelEn: enSym.medicalTerm || enSym.label,
+      subtitleTr: 'Psikiyatri A–Z · Klinik Kavram',
+      subtitleEn: 'Psychiatry A–Z · Clinical Concept',
+      portal: 'patient',
+      targetId: `belirtiler/${s.slug}`,
+      searchBlob: normalizeSearchText(`${s.slug} ${s.label} ${s.medicalTerm} ${enSym.label} ${enSym.medicalTerm}`)
+    });
+  }
+
+  // 4. Medications & Prescribing Assistant Profiles
+  for (const m of MEDICATIONS_DATA) {
+    const enName = ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName;
+    const enClass = ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass;
+    registerNode({
+      id: `medication:${m.id}`,
+      group: 'medication',
+      labelTr: m.genericName,
+      labelEn: enName,
+      subtitleTr: m.drugClass,
+      subtitleEn: enClass,
+      portal: 'professional',
+      section: 'treatments',
+      targetId: m.id,
+      searchBlob: normalizeSearchText(`${m.id} ${m.genericName} ${enName} ${m.drugClass} ${enClass} ${m.brandNamesTR.join(' ')}`)
+    });
+
+    registerNode({
+      id: `treatment:prescribing:${m.id}`,
+      group: 'treatment',
+      labelTr: `Reçeteleme Güvenliği: ${m.genericName.split('(')[0].trim()}`,
+      labelEn: `Prescribing Safety: ${enName.split('(')[0].trim()}`,
+      subtitleTr: 'Reçeteleme Asistanı · Renal / Hepatik / Kardiyak',
+      subtitleEn: 'Prescribing Assistant · Organ Safety',
+      portal: 'prescribing_assistant',
+      targetId: m.id,
+      searchBlob: normalizeSearchText(`${m.id} prescribing receteleme ${m.genericName} ${enName}`)
+    });
+  }
+
+  // 5. Psychotherapies
+  for (const th of THERAPIES_DATA) {
+    registerNode({
+      id: `treatment:therapy:${th.id}`,
+      group: 'treatment',
+      labelTr: th.name,
+      labelEn: th.id.toUpperCase(),
+      subtitleTr: 'Psikoterapi Yaklaşımı',
+      subtitleEn: 'Psychotherapy Modality',
+      portal: 'patient',
+      targetId: 'terapiler',
+      searchBlob: normalizeSearchText(`${th.id} ${th.name} ${th.summary}`)
+    });
+  }
+
+  // 6. Neurobiology (3D Lab Modules + Neuropsychiatry Topics)
+  for (const [expKey, exp] of Object.entries(EN_EXP_BY_KEY)) {
+    registerNode({
+      id: `neurobiology:${expKey}`,
+      group: 'neurobiology',
+      labelTr: exp.label,
+      labelEn: exp.label,
+      subtitleTr: `Nörobilim 3D Laboratuvarı · ${exp.badge}`,
+      subtitleEn: `3D Neuroscience Lab · ${exp.badge}`,
+      portal: 'experimental',
+      targetId: exp.trSlug,
+      searchBlob: normalizeSearchText(`${expKey} ${exp.trSlug} ${exp.enSlug} ${exp.label} ${exp.badge}`)
+    });
+  }
+
+  const NEUROBIOLOGY_CATS = new Set(['E', 'G', 'H', 'I', 'K']);
+  for (const np of NEUROPSYCHIATRY_TOPICS) {
+    const group: ConstellationCategory =
+      np.categoryId === 'J'
+        ? 'tool'
+        : NEUROBIOLOGY_CATS.has(np.categoryId)
+        ? 'neurobiology'
+        : 'disorder';
+    registerNode({
+      id: `neuropsych:${np.id}`,
+      group,
+      labelTr: np.titleTr,
+      labelEn: np.titleEn,
+      subtitleTr: `Nöropsikiyatri · ${np.code}`,
+      subtitleEn: `Neuropsychiatry · ${np.code}`,
+      portal: 'neuropsychiatry',
+      targetId: np.trSlug,
+      searchBlob: normalizeSearchText(`${np.id} ${np.code} ${np.titleTr} ${np.titleEn} ${np.subtitleTr} ${np.subtitleEn}`)
+    });
+  }
+
+  // 7. Clinical Tools (Scales, LabAtlas, MedCalc, Built-in Calculators)
+  for (const sc of SCALES_DATA) {
+    const enTitle = ENGLISH_SCALE_TITLES[sc.id] || sc.name;
+    registerNode({
+      id: `tool:scale:${sc.id}`,
+      group: 'tool',
+      labelTr: `${sc.code} · ${sc.name}`,
+      labelEn: `${sc.code} · ${enTitle}`,
+      subtitleTr: 'Klinik Değerlendirme Ölçeği',
+      subtitleEn: 'Clinical Rating Scale',
+      portal: 'professional',
+      section: 'scales',
+      targetId: sc.id,
+      searchBlob: normalizeSearchText(`${sc.id} ${sc.code} ${sc.name} ${enTitle}`)
+    });
+  }
+
+  for (const lab of LAB_ATLAS_META_ITEMS) {
+    registerNode({
+      id: `tool:lab:${lab.id}`,
+      group: 'tool',
+      labelTr: `LabAtlas: ${lab.nameTr}`,
+      labelEn: `LabAtlas: ${lab.nameEn}`,
+      subtitleTr: 'Laboratuvar Referans Parametresi',
+      subtitleEn: 'Laboratory Reference Parameter',
+      portal: 'lab_atlas',
+      targetId: lab.trSlug,
+      searchBlob: normalizeSearchText(`${lab.id} ${lab.nameTr} ${lab.nameEn} ${lab.aliasesTr.join(' ')} ${lab.aliasesEn.join(' ')}`)
+    });
+  }
+
+  for (const mc of MEDCALC_META_ITEMS) {
+    registerNode({
+      id: `tool:medcalc:${mc.id}`,
+      group: 'tool',
+      labelTr: `MedCalc: ${mc.titleTr}`,
+      labelEn: `MedCalc: ${mc.titleEn}`,
+      subtitleTr: 'Klinik Hesaplayıcı',
+      subtitleEn: 'Clinical Calculator',
+      portal: 'medcalc_hub',
+      targetId: mc.trSlug,
+      searchBlob: normalizeSearchText(`${mc.id} ${mc.titleTr} ${mc.titleEn} ${mc.keywordsTr.join(' ')} ${mc.keywordsEn.join(' ')}`)
+    });
+  }
+
+  const BUILTIN_CALCS = [
+    { id: 'qtc', tr: 'QTc Hesaplayıcı (Bazett / Fridericia)', en: 'QTc Calculator (Bazett / Fridericia)' },
+    { id: 'crcl', tr: 'Cockcroft-Gault CrCl Hesaplayıcı', en: 'Cockcroft-Gault CrCl Calculator' },
+    { id: 'lithium', tr: 'Lityum Klinik Güvenlik Monitörü', en: 'Lithium Clinical Safety Monitor' },
+    { id: 'cyp', tr: 'CYP450 Etkileşim Matrisi', en: 'CYP450 Interaction Matrix' },
+    { id: 'interactions', tr: 'İlaç Etkileşim Radarı', en: 'Drug Interaction Radar' }
+  ];
+  for (const c of BUILTIN_CALCS) {
+    registerNode({
+      id: `tool:medcalc:${c.id}`,
+      group: 'tool',
+      labelTr: c.tr,
+      labelEn: c.en,
+      subtitleTr: 'Klinik Güvenlik Aracı',
+      subtitleEn: 'Clinical Safety Tool',
+      portal: 'professional',
+      section: 'tables',
+      searchBlob: normalizeSearchText(`${c.id} ${c.tr} ${c.en}`)
+    });
+  }
+
+  // 8. Guidelines & Academic References
+  const enGuidelineById = new Map(CLINICAL_GUIDELINES_DATA_EN.map((g) => [g.id, g]));
+  for (const g of CLINICAL_GUIDELINES_DATA) {
+    const enG = enGuidelineById.get(g.id);
+    registerNode({
+      id: `guideline:alg:${g.id}`,
+      group: 'guideline',
+      labelTr: g.shortTitle || g.title,
+      labelEn: enG?.shortTitle || enG?.title || g.title,
+      subtitleTr: `Tedavi Kılavuzu · ${g.sourceReference}`,
+      subtitleEn: `Treatment Guideline · ${enG?.sourceReference || g.sourceReference}`,
+      portal: 'evidence_hub',
+      targetId: g.id,
+      searchBlob: normalizeSearchText(`${g.id} ${g.title} ${enG?.title || ''} ${g.sourceReference}`)
+    });
+  }
+
+  const enOffById = new Map(OFFICIAL_GUIDELINES_REGISTRY_EN.map((g) => [g.id, g]));
+  for (const og of OFFICIAL_GUIDELINES_REGISTRY) {
+    const enOg = enOffById.get(og.id);
+    registerNode({
+      id: `guideline:${og.id}`,
+      group: 'guideline',
+      labelTr: `${og.organizationAcronym} (${og.year}) · ${og.guidelineName}`,
+      labelEn: `${enOg?.organizationAcronym || og.organizationAcronym} (${enOg?.year || og.year}) · ${enOg?.guidelineName || og.guidelineName}`,
+      subtitleTr: `Resmî Kılavuz · ${og.category}`,
+      subtitleEn: `Official Guideline · ${og.organizationAcronym}`,
+      portal: 'evidence_hub',
+      targetId: undefined,
+      searchBlob: normalizeSearchText(`${og.id} ${og.organizationAcronym} ${og.guidelineName} ${og.category}`)
+    });
+  }
+
+  const enRefById = new Map(ACADEMIC_REFERENCES_DATA_EN.map((r) => [r.id, r]));
+  for (const ref of ACADEMIC_REFERENCES_DATA) {
+    const enRef = enRefById.get(ref.id);
+    registerNode({
+      id: `reference:${ref.id}`,
+      group: 'reference',
+      labelTr: ref.title,
+      labelEn: enRef?.title || ref.title,
+      subtitleTr: `${ref.authors} (${ref.year})`,
+      subtitleEn: `${enRef?.authors || ref.authors} (${ref.year})`,
+      portal: 'evidence_hub',
+      searchBlob: normalizeSearchText(`${ref.id} ${ref.title} ${enRef?.title || ''} ${ref.authors} ${ref.journalOrPublisher}`)
+    });
+  }
+
+  for (const st of RESEARCH_STUDIES_DATA) {
+    registerNode({
+      id: `reference:${st.id}`,
+      group: 'reference',
+      labelTr: st.title.tr,
+      labelEn: st.title.en,
+      subtitleTr: `${st.journalOrAuthority} (${st.year})`,
+      subtitleEn: `${st.journalOrAuthority} (${st.year})`,
+      portal: 'research',
+      targetId: st.id,
+      searchBlob: normalizeSearchText(`${st.id} ${st.title.tr} ${st.title.en} ${st.journalOrAuthority} ${st.tags.join(' ')}`)
+    });
+  }
+
+  // =========================================================================
+  // BUILD SUPPORTED EDGES ONLY (Reusing existing repository relationships)
+  // =========================================================================
+
+  // A. Disorder -> Clinical Connections + Verified Academic References + Prescribing
+  for (const [disorderId, links] of Object.entries(DISORDER_CLINICAL_CONNECTIONS)) {
+    const srcId = `disorder:${disorderId}`;
+    for (const lnk of links) {
+      const dstId = mapConnectionToNodeId(lnk);
+      addEdge(srcId, dstId, lnk.relationClass || 'associated_condition', 'clinicalConnections', lnk.labelTr, lnk.labelEn);
+    }
+  }
+
+  for (const d of DISORDERS_DATA) {
+    const srcId = `disorder:${d.id}`;
+    if (d.references && d.references.length > 0) {
+      const resolved = extractVerifiedAcademicLinks(d.references, false, 6);
+      for (const v of resolved) {
+        if (v.refId) addEdge(srcId, `reference:${v.refId}`, 'academic_source', 'disordersData');
+        if (v.guidelineId) addEdge(srcId, `guideline:${v.guidelineId}`, 'guideline_basis', 'disordersData');
+      }
+    }
+  }
+
+  // B. Symptom -> Clinical Connections
+  for (const [symSlug, links] of Object.entries(SYMPTOM_DISCOVERY_CONNECTIONS)) {
+    const srcId = `symptom:${symSlug}`;
+    for (const lnk of links) {
+      const dstId = mapConnectionToNodeId(lnk);
+      addEdge(srcId, dstId, lnk.relationClass || 'educational_relevance', 'clinicalConnections');
+    }
+  }
+
+  // C. Medication -> Clinical Connections + Shared Evidence + Verified References
+  for (const [medId, links] of Object.entries(MEDICATION_CLINICAL_CONNECTIONS)) {
+    const srcId = `medication:${medId}`;
+    for (const lnk of links) {
+      const dstId = mapConnectionToNodeId(lnk);
+      addEdge(srcId, dstId, lnk.relationClass || 'clinical_monitoring', 'clinicalConnections');
+    }
+  }
+
+  for (const m of MEDICATIONS_DATA) {
+    const srcId = `medication:${m.id}`;
+    addEdge(srcId, `treatment:prescribing:${m.id}`, 'drug_safety', 'prescribingEvidenceAdapter');
+
+    const shared = getSharedEvidenceForMedication(m.id, 'en');
+    for (const g of shared.guidelines) {
+      addEdge(srcId, `guideline:alg:${g.id}`, 'guideline_basis', 'prescribingEvidenceAdapter');
+    }
+    for (const s of shared.studies) {
+      addEdge(srcId, `reference:${s.id}`, 'academic_source', 'prescribingEvidenceAdapter');
+    }
+    for (const r of shared.references) {
+      addEdge(srcId, `reference:${r.id}`, 'academic_source', 'prescribingEvidenceAdapter');
+    }
+    if (m.references && m.references.length > 0) {
+      const resolved = extractVerifiedAcademicLinks(m.references, false, 5);
+      for (const v of resolved) {
+        if (v.refId) addEdge(srcId, `reference:${v.refId}`, 'academic_source', 'medicationsData');
+        if (v.guidelineId) addEdge(srcId, `guideline:${v.guidelineId}`, 'guideline_basis', 'medicationsData');
+      }
+    }
+  }
+
+  // D. Guidelines -> Linked Academic References
+  for (const g of CLINICAL_GUIDELINES_DATA) {
+    const srcId = `guideline:alg:${g.id}`;
+    const resolved = extractVerifiedAcademicLinks([g.sourceReference, g.title], false, 5);
+    for (const v of resolved) {
+      if (v.refId) addEdge(srcId, `reference:${v.refId}`, 'academic_source', 'guidelinesData');
+      if (v.guidelineId) addEdge(srcId, `guideline:${v.guidelineId}`, 'guideline_basis', 'guidelinesData');
+    }
+  }
+
+  // E. Neuropsychiatry Topics -> CrossLinks + Verified References
+  for (const np of NEUROPSYCHIATRY_TOPICS) {
+    const srcId = `neuropsych:${np.id}`;
+    for (const cl of np.crossLinks) {
+      if (cl.portal === 'neuropsychiatry' && cl.targetId) {
+        const resolvedNp = resolveNeuropsychTopicRef(cl.targetId);
+        if (resolvedNp) {
+          addEdge(srcId, `neuropsych:${resolvedNp.id}`, 'neurobiology_link', 'neuropsychiatry');
+        }
+      } else if (cl.portal === 'professional' && cl.section === 'disorders' && cl.targetId) {
+        addEdge(srcId, `disorder:${cl.targetId}`, 'differential_diagnosis', 'neuropsychiatry');
+      } else if (cl.portal === 'professional' && cl.section === 'treatments' && cl.targetId) {
+        addEdge(srcId, `medication:${cl.targetId}`, 'treatment_relationship', 'neuropsychiatry');
+      } else if (cl.portal === 'professional' && cl.section === 'scales' && cl.targetId) {
+        addEdge(srcId, `tool:scale:${cl.targetId}`, 'clinical_monitoring', 'neuropsychiatry');
+      } else if (cl.portal === 'medpsych_nexus' && cl.targetId) {
+        const mp = MEDPSYCH_META_ITEMS.find((x) => x.trSlug === cl.targetId || x.id === cl.targetId);
+        if (mp) addEdge(srcId, `disorder:medpsych:${mp.id}`, 'differential_diagnosis', 'neuropsychiatry');
+      } else if (cl.portal === 'lab_atlas' && cl.targetId) {
+        const lab = LAB_ATLAS_META_ITEMS.find((x) => x.trSlug === cl.targetId || x.id === cl.targetId);
+        if (lab) addEdge(srcId, `tool:lab:${lab.id}`, 'clinical_monitoring', 'neuropsychiatry');
+      } else if (cl.portal === 'medcalc_hub' && cl.targetId) {
+        const mc = MEDCALC_META_ITEMS.find((x) => x.trSlug === cl.targetId || x.id === cl.targetId);
+        if (mc) addEdge(srcId, `tool:medcalc:${mc.id}`, 'clinical_monitoring', 'neuropsychiatry');
+      } else if (cl.portal === 'prescribing_assistant' && cl.targetId) {
+        addEdge(srcId, `treatment:prescribing:${cl.targetId}`, 'drug_safety', 'neuropsychiatry');
+      } else if (cl.portal === 'experimental' && cl.targetId) {
+        addEdge(srcId, `neurobiology:${cl.targetId}`, 'neurobiology_link', 'neuropsychiatry');
+      }
+    }
+
+    const resolvedRefs = extractVerifiedAcademicLinks(np.references, false, 4);
+    for (const v of resolvedRefs) {
+      if (v.refId) addEdge(srcId, `reference:${v.refId}`, 'academic_source', 'neuropsychiatry');
+      if (v.guidelineId) addEdge(srcId, `guideline:${v.guidelineId}`, 'guideline_basis', 'neuropsychiatry');
+    }
+  }
+
+  // F. Connect core 3D Neurobiology modules to key disorders/medications using exact domain entities
+  const LAB_TO_CLINICAL_PAIRS: Array<[string, string, ConstellationRelationType]> = [
+    ['synapse', 'disorder:mdd', 'neurobiology_link'],
+    ['synapse', 'medication:sertraline', 'neurobiology_link'],
+    ['interactions', 'tool:medcalc:cyp', 'drug_safety'],
+    ['interactions', 'medication:fluoxetine', 'drug_safety'],
+    ['pk', 'medication:lithium', 'neurobiology_link'],
+    ['pk', 'medication:valproate', 'neurobiology_link'],
+    ['circuits', 'neuropsych:np-g1', 'neurobiology_link'],
+    ['circuits', 'disorder:schizophrenia', 'neurobiology_link'],
+    ['sleep', 'disorder:insomnia', 'neurobiology_link'],
+    ['autonomic', 'disorder:panic', 'neurobiology_link'],
+    ['autonomic', 'disorder:gad', 'neurobiology_link'],
+    ['neuromodulation', 'disorder:mdd', 'neurobiology_link'],
+    ['hpa', 'disorder:ptsd', 'neurobiology_link']
+  ];
+  for (const [expKey, targetNodeId, rel] of LAB_TO_CLINICAL_PAIRS) {
+    addEdge(`neurobiology:${expKey}`, targetNodeId, rel, 'neuroscienceEducationData');
+  }
+
+  // Build adjacency list
+  const adjacency = new Map<string, ConstellationNeighbor[]>();
+  for (const edge of edges) {
+    const srcNode = nodesById.get(edge.source);
+    const dstNode = nodesById.get(edge.target);
+    if (!srcNode || !dstNode) continue;
+    if (!adjacency.has(edge.source)) adjacency.set(edge.source, []);
+    if (!adjacency.has(edge.target)) adjacency.set(edge.target, []);
+    adjacency.get(edge.source)!.push({ node: dstNode, edge });
+    adjacency.get(edge.target)!.push({ node: srcNode, edge });
+  }
+
+  // Retain all nodes that have >=1 supported relationship for central discovery + searchable directory
+  const connectedNodes = Array.from(nodesById.values()).filter(
+    (n) => (adjacency.get(n.id)?.length || 0) > 0
+  );
+
+  cachedSnapshot = {
+    nodesById,
+    allNodes: connectedNodes,
+    edges,
+    adjacency
+  };
+  return cachedSnapshot;
+}
+
+export function resolveConstellationNodeId(rawRef?: string | null): string {
+  const snapshot = getConstellationSnapshot();
+  if (!rawRef) return 'disorder:mdd';
+  const clean = rawRef.trim();
+  if (snapshot.nodesById.has(clean) && (snapshot.adjacency.get(clean)?.length || 0) > 0) {
+    return clean;
+  }
+
+  const strippedRef = clean.startsWith('ref:') ? clean.slice(4) : clean;
+  const candidates = [
+    `disorder:${clean}`,
+    `medication:${clean}`,
+    `neuropsych:${clean}`,
+    `symptom:${clean}`,
+    `guideline:${strippedRef}`,
+    `guideline:alg:${clean}`,
+    `reference:${strippedRef}`,
+    `tool:scale:${clean}`,
+    `neurobiology:${clean}`
+  ];
+
+  for (const c of candidates) {
+    if (snapshot.nodesById.has(c) && (snapshot.adjacency.get(c)?.length || 0) > 0) {
+      return c;
+    }
+  }
+  return 'disorder:mdd';
+}
+
+export function getConstellationEgoNetwork(
+  centerNodeId: string,
+  options?: {
+    allowedGroups?: Set<ConstellationCategory>;
+    limit?: number;
+  }
+): {
+  centerNode: ConstellationNode;
+  visibleNeighbors: ConstellationNeighbor[];
+  totalFilteredCount: number;
+  totalAllNeighborsCount: number;
+  hasMore: boolean;
+} {
+  const snapshot = getConstellationSnapshot();
+  const resolvedId = resolveConstellationNodeId(centerNodeId);
+  const centerNode =
+    snapshot.nodesById.get(resolvedId) || snapshot.allNodes[0];
+
+  const allNeighbors = snapshot.adjacency.get(centerNode.id) || [];
+  const filtered = options?.allowedGroups
+    ? allNeighbors.filter((item) => options.allowedGroups!.has(item.node.group))
+    : allNeighbors;
+
+  const limit = options?.limit ?? 16;
+  const visibleNeighbors = filtered.slice(0, limit);
+
+  return {
+    centerNode,
+    visibleNeighbors,
+    totalFilteredCount: filtered.length,
+    totalAllNeighborsCount: allNeighbors.length,
+    hasMore: filtered.length > visibleNeighbors.length
+  };
+}
+
+export function searchConstellationNodes(
+  query: string,
+  lang: AppLanguage,
+  groupFilter: ConstellationCategory | 'ALL' = 'ALL',
+  limit = 24
+): ConstellationNode[] {
+  const snapshot = getConstellationSnapshot();
+  const q = normalizeSearchText(query);
+  const pool =
+    groupFilter === 'ALL'
+      ? snapshot.allNodes
+      : snapshot.allNodes.filter((n) => n.group === groupFilter);
+
+  if (!q) {
+    // Prioritize flagship clinical central nodes first
+    return [...pool]
+      .sort(
+        (a, b) =>
+          (snapshot.adjacency.get(b.id)?.length || 0) -
+          (snapshot.adjacency.get(a.id)?.length || 0)
+      )
+      .slice(0, limit);
+  }
+
+  return pool
+    .filter((n) => {
+      const label = normalizeSearchText(lang === 'en' ? n.labelEn : n.labelTr);
+      return label.includes(q) || n.searchBlob.includes(q);
+    })
+    .slice(0, limit);
+}
