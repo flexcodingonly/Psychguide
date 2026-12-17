@@ -101,7 +101,8 @@ interface SupplementalSearchEntry {
     | 'prescribing_assistant'
     | 'medcalc_hub'
     | 'lab_atlas'
-    | 'medpsych_nexus';
+    | 'medpsych_nexus'
+    | 'merak';
   section?: NavSection;
   targetId?: string;
   terms: string;

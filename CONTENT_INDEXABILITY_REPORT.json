@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T09:09:01.169Z",
+  "generatedAt": "2026-12-17T15:08:23.524Z",
   "primaryCanonicalDomain": "https://trpsikiyatri.com",
   "secondaryActiveDomain": "https://psikiyatri.io",
   "indexabilityBoundary": {
@@ -26,7 +26,7 @@
     "indexableEnUrls": 1275,
     "noIndexStandaloneRoutesTotal": 0,
     "totalPrerenderedStaticPages": 2550,
-    "uniqueMappedQueries": 40393,
+    "uniqueMappedQueries": 40407,
     "disorders": 120,
     "medications": 159,
     "azCanonicalStandaloneIndexable": 176,
@@ -1059,7 +1059,7 @@
       "language": "tr",
       "url": "https://trpsikiyatri.com/kanit-agi",
       "destinationKind": "standalone",
-      "keywordCount": 3,
+      "keywordCount": 5,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,
@@ -1073,7 +1073,7 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/evidence-constellation",
       "destinationKind": "standalone",
-      "keywordCount": 3,
+      "keywordCount": 5,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,

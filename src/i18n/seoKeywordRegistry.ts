@@ -46,7 +46,8 @@ export interface ConversationalQueryMapping {
     | 'sexual_health'
     | 'prescribing_assistant'
     | 'evidence_hub'
-    | 'evidence_constellation';
+    | 'evidence_constellation'
+    | 'merak';
   targetSection?: 'tables' | 'assessment' | 'scales' | 'disorders' | 'treatments' | 'emergency' | 'special_areas' | 'references';
   targetId?: string;
   titleTr: string;
@@ -906,10 +907,12 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
     secondaryKeywords: [
       'APA CANMAT NICE WFSBP kılavuz karşılaştırması',
       'FDA EMA TİTCK psikotrop güvenlik güncellemeleri',
-      'psikiyatri klinik araştırma özetleri'
+      'psikiyatri klinik araştırma özetleri',
+      'Academix 2.0 kanıt merceği ve A-Z akademik dizin',
+      'psikiyatrik araştırma metodolojisi ve GRADE kanıt düzeyleri'
     ],
-    abbreviations: ['APA', 'CANMAT', 'NICE', 'WFSBP', 'FDA', 'EMA'],
-    synonyms: ['kanıta dayalı psikiyatri merkezi'],
+    abbreviations: ['APA', 'CANMAT', 'NICE', 'WFSBP', 'FDA', 'EMA', 'GRADE', 'CEBM'],
+    synonyms: ['kanıta dayalı psikiyatri merkezi', 'academix hub', 'kanıt merceği', 'akademik dizin'],
     naturalLanguageQuestions: ['APA, CANMAT ve NICE psikiyatri kılavuzları arasındaki temel farklar nelerdir?'],
     relatedEntities: ['references', 'research']
   },
@@ -924,10 +927,12 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
     secondaryKeywords: [
       'APA CANMAT NICE WFSBP guideline comparison',
       'FDA EMA MHRA psychiatric medication safety alerts',
-      'clinical trial synthesis psychiatry'
+      'clinical trial synthesis psychiatry',
+      'Academix 2.0 evidence lens and A-Z academic index',
+      'psychiatric research methodology and GRADE certainty levels'
     ],
-    abbreviations: ['APA', 'CANMAT', 'NICE', 'WFSBP', 'FDA', 'EMA', 'MHRA'],
-    synonyms: ['evidence-based psychiatry synthesis hub'],
+    abbreviations: ['APA', 'CANMAT', 'NICE', 'WFSBP', 'FDA', 'EMA', 'MHRA', 'GRADE', 'CEBM'],
+    synonyms: ['evidence-based psychiatry synthesis hub', 'academix hub', 'evidence lens', 'academic index'],
     naturalLanguageQuestions: ['How do APA, CANMAT, NICE, and WFSBP clinical guidelines compare?'],
     relatedEntities: ['references', 'research']
   },
@@ -941,10 +946,12 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
     primaryKeyword: 'psikiyatri kanıt ağı ve bilimsel ilişki haritası',
     secondaryKeywords: [
       'psikiyatrik bozukluk ilaç nörobiyoloji bağlantı haritası',
-      'academix kanıt ağı ve kılavuz ilişkileri'
+      'academix kanıt ağı ve kılavuz ilişkileri',
+      'psikofarmakoloji literatür ve kaynak doğrulama ağı',
+      'DSM-5-TR ICD-11 nörobilim kılavuz bağlantıları'
     ],
-    abbreviations: ['DSM-5-TR', 'ICD-11', 'CYP450'],
-    synonyms: ['kanıt ağı', 'bilimsel kanıt ağı', 'psikiyatri bilgi ağı'],
+    abbreviations: ['DSM-5-TR', 'ICD-11', 'CYP450', 'DOI', 'PMID'],
+    synonyms: ['kanıt ağı', 'bilimsel kanıt ağı', 'psikiyatri bilgi ağı', 'kanıt merceği ağı'],
     naturalLanguageQuestions: ['Psikiyatrik bozukluklar, ilaçlar, nörobiyoloji ve kılavuzlar birbirine nasıl bağlanır?'],
     relatedEntities: ['mdd', 'lithium', 'sertraline']
   },
@@ -958,12 +965,50 @@ export const CORE_SEO_KEYWORD_CLUSTERS: KeywordCluster[] = [
     primaryKeyword: 'psychiatry evidence constellation and scientific knowledge network',
     secondaryKeywords: [
       'psychiatric disorder medication neurobiology knowledge graph',
-      'academix evidence constellation and guideline links'
+      'academix evidence constellation and guideline links',
+      'psychopharmacology citation and evidence lens network',
+      'DSM-5-TR ICD-11 neurobiology clinical linkage map'
     ],
-    abbreviations: ['DSM-5-TR', 'ICD-11', 'CYP450'],
-    synonyms: ['evidence constellation', 'psychiatry knowledge network'],
+    abbreviations: ['DSM-5-TR', 'ICD-11', 'CYP450', 'DOI', 'PMID'],
+    synonyms: ['evidence constellation', 'psychiatry knowledge network', 'evidence graph'],
     naturalLanguageQuestions: ['How are psychiatric disorders, medications, neurobiology, and guidelines connected?'],
     relatedEntities: ['mdd', 'lithium', 'sertraline']
+  },
+  {
+    id: 'merak-tr',
+    category: 'PSYCHIATRY_AZ',
+    language: 'tr',
+    audience: 'both',
+    searchIntent: 'general_informational',
+    canonicalPath: '/merak',
+    primaryKeyword: 'merak psikiyatri fenomenoloji ve nadir sendrom keşfi',
+    secondaryKeywords: [
+      'nadir nöropsikiyatrik sendromlar ve algı fenomenleri',
+      'bellek yanılsamaları bilişsel anomaliler',
+      'kültürel psikiyatri kavramları ve psikopatoloji terimleri'
+    ],
+    abbreviations: ['DSM-5-TR', 'ICD-11'],
+    synonyms: ['merak laboratuvarı', 'psikopatoloji keşif alanı', 'fenomenoloji sözlüğü'],
+    naturalLanguageQuestions: ['Nadir psikiyatrik fenomenler, algı yanılsamaları ve bilişsel sendromlar nelerdir?'],
+    relatedEntities: ['capgras', 'jamais-vu', 'mythomania']
+  },
+  {
+    id: 'merak-en',
+    category: 'PSYCHIATRY_AZ',
+    language: 'en',
+    audience: 'both',
+    searchIntent: 'general_informational',
+    canonicalPath: '/en/curiosity',
+    primaryKeyword: 'the curiosity lab psychiatric phenomenology discovery',
+    secondaryKeywords: [
+      'rare neuropsychiatric syndromes and perceptual phenomena',
+      'memory illusions cognitive anomalies and psychopathology',
+      'culture-bound psychiatric concepts and clinical phenomenology'
+    ],
+    abbreviations: ['DSM-5-TR', 'ICD-11'],
+    synonyms: ['curiosity lab', 'phenomenology discovery', 'rare psychiatric phenomena'],
+    naturalLanguageQuestions: ['What are rare psychiatric phenomena, perceptual anomalies, and cognitive illusions?'],
+    relatedEntities: ['capgras', 'jamais-vu', 'mythomania']
   }
 ];
 
@@ -1537,5 +1582,45 @@ export const CONVERSATIONAL_QUERY_MAPPINGS: ConversationalQueryMapping[] = [
     clinicalCautionEn: 'PHQ-9 is a screening and severity-tracking tool, not a standalone diagnostic substitute.',
     canonicalTr: '/klinik/olcekler/phq9',
     canonicalEn: '/en/clinical/scales/phq9'
+  },
+  {
+    id: 'conv-academix-evidence',
+    language: 'tr',
+    expressions: [
+      'kanıt ağı nasıl çalışır',
+      'kanıt merceği kaynak doğrulama',
+      'psikiyatri kılavuz karşılaştırması',
+      'psychiatry evidence network',
+      'evidence lens citation check'
+    ],
+    targetPortal: 'evidence_constellation',
+    titleTr: 'Kanıt Ağı & Academix Bilimsel İlişki Haritası',
+    titleEn: 'Evidence Constellation — Psychiatric Knowledge Network',
+    subtitleTr: 'Bozukluk, ilaç, nörobiyoloji, klinik araç ve doğrulanmış kılavuz bağlantılarının etkileşimli keşfi.',
+    subtitleEn: 'Interactive exploration of disorders, medications, neurobiology, tools, and validated guidelines.',
+    clinicalCautionTr: 'Yalnızca mevcut akademik kaynak eşleşmelerini gösterir; klinik yargının yerine geçmez.',
+    clinicalCautionEn: 'Displays curated bibliographic and clinical links only; never substitutes clinical judgment.',
+    canonicalTr: '/kanit-agi',
+    canonicalEn: '/en/evidence-constellation'
+  },
+  {
+    id: 'conv-merak-phenomenology',
+    language: 'tr',
+    expressions: [
+      'nadir psikiyatrik sendromlar',
+      'algı ve bellek yanılsamaları',
+      'merak psikopatoloji kavramları',
+      'rare psychiatric phenomena',
+      'psychiatric phenomenology archive'
+    ],
+    targetPortal: 'merak',
+    titleTr: 'MERAK — Zihin, Fenomenoloji ve 100 Kavram Arşivi',
+    titleEn: 'MERAK — The Curiosity Lab & 100-Concept Archive',
+    subtitleTr: 'Capgras, Jamais vu, Alice Harikalar Diyarında Sendromu ve 100 bilimsel psikopatoloji kavramı.',
+    subtitleEn: 'Explore Capgras, Jamais vu, Alice in Wonderland Syndrome, and 100 phenomenological concepts.',
+    clinicalCautionTr: 'Eğitsel ve akademik başvuru niteliğindedir; bireysel tanı koyma amacıyla kullanılmaz.',
+    clinicalCautionEn: 'Educational academic reference; not intended for self-diagnosis or clinical triage.',
+    canonicalTr: '/merak',
+    canonicalEn: '/en/curiosity'
   }
 ];

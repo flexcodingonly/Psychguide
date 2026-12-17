@@ -988,8 +988,14 @@ export default function App() {
 
   return (
     <LanguageProvider lang={lang} setLanguage={handleSwitchLanguage}>
-      <div className="min-h-screen bg-[#F7F8F6] text-[#0F1C2E] font-sans selection:bg-[#1B2A41] selection:text-white flex flex-col relative overflow-x-hidden">
-        <MedicalNetworkBackground />
+      <div
+        className={`min-h-screen font-sans selection:bg-[#1B2A41] selection:text-white flex flex-col relative overflow-x-hidden ${
+          !isNotFound && userMode === 'merak'
+            ? 'bg-[#120B18] text-[#F6F1EB]'
+            : 'bg-[#F7F8F6] text-[#0F1C2E]'
+        }`}
+      >
+        {!(!isNotFound && userMode === 'merak') && <MedicalNetworkBackground />}
 
         {/* Unified Top Editorial Navigation */}
         <TopNavHeader
@@ -1014,7 +1020,9 @@ export default function App() {
                 ? 'pb-0 bg-[#111318]'
                 : !isNotFound && userMode === 'evidence_constellation'
                   ? 'pb-0 bg-[#080E1A]'
-                  : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
+                  : !isNotFound && userMode === 'merak'
+                    ? 'pb-0 bg-[#120B18]'
+                    : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
           }`}
         >
           {isNotFound ? (
@@ -1367,34 +1375,36 @@ export default function App() {
               )}
 
               {userMode === 'merak' && (
-                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
-                  <ErrorBoundary
-                    resetKey={`merak-${lang}-${merakTarget || ''}`}
-                    lang={lang}
-                    compact
-                    onReturnHome={() => handleNavigatePortal('home')}
-                  >
-                    <Suspense
-                      fallback={
-                        <div className="bg-[#120B18] border border-[#3B264D] rounded-2xl p-8 text-center space-y-2">
-                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#D4AF63]">
-                            TRPSYCH LABS · MERAK
-                          </div>
-                          <p className="text-sm font-medium text-[#F6F1EB]">
-                            {lang === 'en'
-                              ? 'Loading Curiosity Lab...'
-                              : 'Merak yükleniyor...'}
-                          </p>
-                        </div>
-                      }
+                <div className="w-full min-h-full bg-[#120B18] text-[#F6F1EB] overflow-x-hidden pb-[env(safe-area-inset-bottom,0px)]">
+                  <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10">
+                    <ErrorBoundary
+                      resetKey={`merak-${lang}-${merakTarget || ''}`}
+                      lang={lang}
+                      compact
+                      onReturnHome={() => handleNavigatePortal('home')}
                     >
-                      <MerakPortalView
-                        initialTarget={merakTarget}
-                        onSyncTarget={(target) => setMerakTarget(target)}
-                        onNavigatePortal={handleNavigatePortal}
-                      />
-                    </Suspense>
-                  </ErrorBoundary>
+                      <Suspense
+                        fallback={
+                          <div className="bg-[#120B18] border border-[#3B264D] rounded-2xl p-8 text-center space-y-2">
+                            <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#D4AF63]">
+                              TRPSYCH LABS · MERAK
+                            </div>
+                            <p className="text-sm font-medium text-[#F6F1EB]">
+                              {lang === 'en'
+                                ? 'Loading Curiosity Lab...'
+                                : 'Merak yükleniyor...'}
+                            </p>
+                          </div>
+                        }
+                      >
+                        <MerakPortalView
+                          initialTarget={merakTarget}
+                          onSyncTarget={(target) => setMerakTarget(target)}
+                          onNavigatePortal={handleNavigatePortal}
+                        />
+                      </Suspense>
+                    </ErrorBoundary>
+                  </div>
                 </div>
               )}
 
@@ -1791,7 +1801,7 @@ export default function App() {
         {/* Institutional Pure Black TRPsych Labs Footer */}
         <footer
           className={`relative z-10 bg-black border-t border-white/15 text-[#AAB7C4] ${
-            !isNotFound && (userMode === 'journey' || userMode === 'evidence_hub' || userMode === 'evidence_constellation') ? 'mt-0' : 'mt-14'
+            !isNotFound && (userMode === 'journey' || userMode === 'evidence_hub' || userMode === 'evidence_constellation' || userMode === 'merak') ? 'mt-0' : 'mt-14'
           }`}
         >
           <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-8">

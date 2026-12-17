@@ -257,7 +257,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
     };
 
     return (
-      <div className="bg-[#120B18] text-[#F6F1EB] rounded-2xl border border-[#3B264D] p-5 sm:p-8 lg:p-10 space-y-6">
+      <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-6 overflow-x-hidden min-w-0">
         {/* Top Bar: Return to Discovery & Archive + Bookmark */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3B264D]">
           <div className="flex flex-wrap items-center gap-3">
@@ -377,7 +377,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
               return (
                 <div
                   key={src.id}
-                  className="rounded-xl bg-[#F7F4EE] text-[#1C1917] border border-[#C8A45D]/40 p-4 space-y-2.5"
+                  className="rounded-xl bg-[#F7F4EE] text-[#1C1917] border border-[#C8A45D]/40 p-4 space-y-2.5 min-w-0 overflow-hidden"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[11px] font-semibold text-[#5B4112] tabular-nums">
@@ -388,7 +388,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
                       publicationStatus="active"
                     />
                   </div>
-                  <p className="text-xs sm:text-sm font-medium text-[#1C1917] leading-relaxed">
+                  <p className="text-xs sm:text-sm font-medium text-[#1C1917] leading-relaxed break-words">
                     {src.title}
                   </p>
                   <AcademicCitationLinks
@@ -450,7 +450,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
     const pagesArray = Array.from({ length: archivePageCount }, (_, i) => i + 1);
 
     return (
-      <div className="bg-[#120B18] text-[#F6F1EB] rounded-2xl border border-[#3B264D] p-5 sm:p-8 lg:p-10 space-y-6">
+      <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-6 overflow-x-hidden min-w-0">
         {/* Top Navigation: Return to Discovery */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3B264D]">
           <a
@@ -728,7 +728,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
   const activeConceptHref = getRoutePath('merak', undefined, activeSlug, lang);
 
   return (
-    <div className="bg-[#120B18] text-[#F6F1EB] rounded-2xl border border-[#3B264D] p-5 sm:p-8 lg:p-10 space-y-7">
+    <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-7 overflow-x-hidden min-w-0">
       {/* Masthead with Orbital ψ Logo */}
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-[#3B264D]">
         <div className="flex items-start sm:items-center gap-4">

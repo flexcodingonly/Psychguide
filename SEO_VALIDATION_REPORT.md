@@ -1,6 +1,6 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-17T09:09:38.293Z
+- **Generated:** 2026-12-17T15:09:02.156Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **18 PASS** · **0 WARN** · **0 FAIL** (18 total checks)
 
@@ -32,11 +32,11 @@
 | CHK-10 | Noindex Directives on Draft Guides, Disabled Scales & 404.html | **PASS** | noIndexRouteErrors=0, dist/404.html exists & noindex=true |
 | CHK-11 | 4 Core Psychiatry Pillar Pages Present in Both TR & EN | **PASS** | All 8 bilingual pillar routes present and indexable. |
 | CHK-12 | Deployment Artifact Synchronization (public/ == dist/ == dist-cpanel/) | **PASS** | All 10 SEO & Apache files match byte-for-byte across public/, dist/, and dist-cpanel/. |
-| CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (40393 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=6 (disabled=35) |
+| CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (40407 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=6 (disabled=35) |
 | CHK-14 | GEO Semantic HTML, Schema Hygiene & Validated llms.txt Directory | **PASS** | pipeUrls=false, dirLabel=true, serviceSeparation=true, semanticHtml=true, cleanSchema=true |
 | CHK-15 | Dual-Domain Integrity, Robots.txt Preservation & Markdown Indexing Controls | **PASS** | robotsPreserved=true, crossDomainRedirect=false, markdownNoIndex=true |
 | CHK-16 | Dynamic Count Sync, Registry-Route Parity & Zero Turkish Leakage on EN Routes | **PASS** | staleIndexCounts=false, registryMissingRoutes=0, enTurkishLeaks=0 |
-| CHK-17 | Google Safe SEO Protection Shield & Cannibalization Guard | **PASS** | engine=4.0-global-intelligence, audit=PASS, collisions=0, invalidClusters=0, invalidConv=0, intents=38311; noHiddenKeywordDumps=true; indexable=2550; noIndex=0 |
+| CHK-17 | Google Safe SEO Protection Shield & Cannibalization Guard | **PASS** | engine=4.0-global-intelligence, audit=PASS, collisions=0, invalidClusters=0, invalidConv=0, intents=38325; noHiddenKeywordDumps=true; indexable=2550; noIndex=0 |
 | CHK-18 | Clinical Expansion Search Integrity, Review Status Honesty & Cross-Links | **PASS** | trExpansion=110/110, enExpansion=110/110, honestPendingStatus=true, enSearchClean=true, expRouteLinksOk=true |
 
 ## Re-Running This Verification Suite

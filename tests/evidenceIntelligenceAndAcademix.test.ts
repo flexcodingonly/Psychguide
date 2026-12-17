@@ -19,6 +19,7 @@ import { EvidenceLensDrawer } from '../src/components/EvidenceLensDrawer';
 import { AcademixAZIndex } from '../src/components/AcademixAZIndex';
 import { EvidenceHubView } from '../src/components/EvidenceHubView';
 import { resolveRouteFromPath, getRoutePath } from '../src/utils/seoConfig';
+import { CONVERSATIONAL_QUERY_MAPPINGS } from '../src/i18n/seoKeywordRegistry';
 
 const ROOT = process.cwd();
 
@@ -228,4 +229,16 @@ test('Evidence Constellation bilingual routes and SEO manifest entries are symme
   };
   assert.equal(payload.routes['/kanit-agi']?.noIndex, false);
   assert.equal(payload.routes['/en/evidence-constellation']?.noIndex, false);
+});
+
+test('Merak mobile layout uses full-bleed #120B18 shell and all conversational SEO mappings resolve without 404', () => {
+  const appSource = fs.readFileSync(path.resolve(ROOT, 'src/App.tsx'), 'utf-8');
+  assert.ok(appSource.includes("bg-[#120B18] text-[#F6F1EB]"));
+  assert.ok(appSource.includes("'pb-0 bg-[#120B18]'"));
+  assert.ok(appSource.includes("userMode === 'evidence_constellation' || userMode === 'merak') ? 'mt-0'"));
+
+  for (const conv of CONVERSATIONAL_QUERY_MAPPINGS) {
+    assert.notEqual(resolveRouteFromPath(conv.canonicalTr).isNotFound, true, `404 in ${conv.id} TR`);
+    assert.notEqual(resolveRouteFromPath(conv.canonicalEn).isNotFound, true, `404 in ${conv.id} EN`);
+  }
 });

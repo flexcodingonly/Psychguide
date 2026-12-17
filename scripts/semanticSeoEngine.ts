@@ -3597,7 +3597,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         indexingStatus: 'indexable',
         canonicalUrl: `${primaryDomain}/kanit-merkezi`,
         primaryKeyword: 'psikiyatri kanıt merkezi ve kılavuz karşılaştırma',
-        secondaryKeywords: ['APA CANMAT NICE WFSBP', 'FDA EMA TİTCK uyarıları', 'literatür sentezleri'],
+        secondaryKeywords: [
+          'APA CANMAT NICE WFSBP',
+          'FDA EMA TİTCK uyarıları',
+          'literatür sentezleri',
+          'Academix 2.0 kanıt merceği ve A-Z akademik dizin',
+          'araştırma metodolojisi ve GRADE kanıt sınıflandırması'
+        ],
         relatedEntities: ['references', 'research']
       },
       stats
@@ -3612,7 +3618,13 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         indexingStatus: 'indexable',
         canonicalUrl: `${primaryDomain}/en/evidence-hub`,
         primaryKeyword: 'psychiatry evidence hub and guideline matrix',
-        secondaryKeywords: ['APA CANMAT NICE WFSBP comparison', 'FDA EMA MHRA updates', 'clinical trial appraisals'],
+        secondaryKeywords: [
+          'APA CANMAT NICE WFSBP comparison',
+          'FDA EMA MHRA updates',
+          'clinical trial appraisals',
+          'Academix 2.0 evidence lens and A-Z academic index',
+          'research methodology and GRADE evidence levels'
+        ],
         relatedEntities: ['references', 'research']
       },
       stats
@@ -3629,7 +3641,9 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         primaryKeyword: 'kanıt ağı psikiyatri bilimsel ilişki ağı',
         secondaryKeywords: [
           'bozukluk ilaç nörobiyoloji bağlantı ağı',
-          'psikiyatri kılavuz ve kaynak ilişkileri'
+          'psikiyatri kılavuz ve kaynak ilişkileri',
+          'psikofarmakoloji literatür ve DOI PMID doğrulama ağı',
+          'DSM-5-TR ICD-11 klinik araç bağlantı haritası'
         ],
         relatedEntities: ['mdd', 'lithium', 'sertraline', 'evidence-hub']
       },
@@ -3647,7 +3661,9 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         primaryKeyword: 'evidence constellation psychiatric scientific knowledge network',
         secondaryKeywords: [
           'psychiatric disorder medication neurobiology link explorer',
-          'clinical guideline and academic reference network'
+          'clinical guideline and academic reference network',
+          'psychopharmacology literature and DOI PMID evidence graph',
+          'DSM-5-TR ICD-11 clinical tool knowledge network'
         ],
         relatedEntities: ['mdd', 'lithium', 'sertraline', 'evidence-hub']
       },
@@ -3679,7 +3695,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       portal: 'evidence_hub',
       approved: true,
       reviewStatus: 'approved',
-      terms: buildCompactTerms(['kanit merkezi', 'evidence hub', 'apa', 'canmat', 'nice', 'wfsbp', 'fda', 'ema'])
+      terms: buildCompactTerms(['kanit merkezi', 'evidence hub', 'academix', 'academix 2.0', 'kanit mercegi', 'akademik dizin', 'apa', 'canmat', 'nice', 'wfsbp', 'fda', 'ema', 'titck', 'grade', 'cebm'])
     },
     {
       id: 'hub-evidence-constellation',
@@ -3691,7 +3707,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       portal: 'evidence_constellation',
       approved: true,
       reviewStatus: 'approved',
-      terms: buildCompactTerms(['kanit agi', 'evidence constellation', 'bilimsel iliski agi', 'academix', 'norobiyoloji'])
+      terms: buildCompactTerms(['kanit agi', 'evidence constellation', 'bilimsel iliski agi', 'kanit mercegi', 'academix', 'norobiyoloji', 'dsm-5-tr', 'icd-11', 'psikofarmakoloji'])
     },
     {
       id: 'hub-medcalc',
@@ -3751,7 +3767,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       portal: 'evidence_hub',
       approved: true,
       reviewStatus: 'approved',
-      terms: buildCompactTerms(['evidence hub', 'guidelines', 'apa', 'canmat', 'nice', 'wfsbp', 'fda', 'ema', 'mhra'])
+      terms: buildCompactTerms(['evidence hub', 'academix', 'academix 2.0', 'evidence lens', 'academic index', 'guidelines', 'apa', 'canmat', 'nice', 'wfsbp', 'fda', 'ema', 'mhra', 'grade', 'cebm'])
     },
     {
       id: 'hub-evidence-constellation',
@@ -3763,7 +3779,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       portal: 'evidence_constellation',
       approved: true,
       reviewStatus: 'approved',
-      terms: buildCompactTerms(['evidence constellation', 'knowledge network', 'academix', 'neurobiology', 'guidelines'])
+      terms: buildCompactTerms(['evidence constellation', 'knowledge network', 'evidence graph', 'evidence lens', 'academix', 'neurobiology', 'guidelines', 'dsm-5-tr', 'icd-11'])
     },
     {
       id: 'hub-medcalc',
@@ -4002,7 +4018,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         indexingStatus: 'indexable',
         canonicalUrl: `${primaryDomain}/merak`,
         primaryKeyword: 'merak psikiyatri fenomenoloji kavram keşif alanı',
-        secondaryKeywords: ['psikiyatri fenomenolojisi', 'nadir psikiyatrik sendromlar', 'bilişsel anomaliler', 'merak laboratuvarı'],
+        secondaryKeywords: [
+          'psikiyatri fenomenolojisi',
+          'nadir psikiyatrik sendromlar',
+          'bilişsel anomaliler',
+          'merak laboratuvarı',
+          'algı ve bellek yanılsamaları',
+          'kültürel psikiyatri kavramları'
+        ],
         relatedEntities: ['belirtiler', 'psikodinamik']
       },
       stats
@@ -4017,7 +4040,14 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         indexingStatus: 'indexable',
         canonicalUrl: `${primaryDomain}/en/curiosity`,
         primaryKeyword: 'the curiosity lab psychiatric phenomenology discovery',
-        secondaryKeywords: ['psychiatric phenomenology', 'rare neuropsychiatric syndromes', 'cognitive anomalies', 'curiosity lab'],
+        secondaryKeywords: [
+          'psychiatric phenomenology',
+          'rare neuropsychiatric syndromes',
+          'cognitive anomalies',
+          'curiosity lab',
+          'perceptual and memory illusions',
+          'cultural psychiatric syndromes'
+        ],
         relatedEntities: ['symptoms', 'psychodynamic']
       },
       stats
@@ -4032,7 +4062,12 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         indexingStatus: 'indexable',
         canonicalUrl: `${primaryDomain}/merak/arsiv`,
         primaryKeyword: 'merak kavram arşivi alfabetik dizin 100 kavram',
-        secondaryKeywords: ['merak arşivi', 'alfabetik psikiyatri kavramları', 'fenomenoloji dizini'],
+        secondaryKeywords: [
+          'merak arşivi',
+          'alfabetik psikiyatri kavramları',
+          'fenomenoloji dizini',
+          '100 nadir psikiyatri terimi ve akademik kaynaklar'
+        ],
         relatedEntities: ['merak']
       },
       stats
@@ -4047,7 +4082,12 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
         indexingStatus: 'indexable',
         canonicalUrl: `${primaryDomain}/en/curiosity/archive`,
         primaryKeyword: 'curiosity lab concept archive alphabetical index 100 concepts',
-        secondaryKeywords: ['curiosity archive', 'alphabetical psychiatric phenomena', 'phenomenology index'],
+        secondaryKeywords: [
+          'curiosity archive',
+          'alphabetical psychiatric phenomena',
+          'phenomenology index',
+          '100 rare psychiatry concepts and bibliography'
+        ],
         relatedEntities: ['curiosity']
       },
       stats
@@ -4100,7 +4140,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     portal: 'merak',
     approved: false,
     reviewStatus: 'pending_physician_review',
-    terms: buildCompactTerms(['merak', 'kavram kesfi', 'arsiv', 'fenomenoloji', 'nadir sendromlar', 'noropsikiyatri'])
+    terms: buildCompactTerms(['merak', 'kavram kesfi', 'arsiv', 'fenomenoloji', 'nadir sendromlar', 'noropsikiyatri', 'bilissel yanilsamalar', 'psikopatoloji', 'capgras', 'jamais vu', 'mitomani'])
   });
   searchIndexEn.push({
     id: 'hub-merak',
@@ -4111,7 +4151,7 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     portal: 'merak',
     approved: false,
     reviewStatus: 'pending_physician_review',
-    terms: buildCompactTerms(['curiosity lab', 'merak', 'archive', 'phenomenology', 'rare syndromes', 'neuropsychiatry'])
+    terms: buildCompactTerms(['curiosity lab', 'merak', 'archive', 'phenomenology', 'rare syndromes', 'neuropsychiatry', 'cognitive anomalies', 'psychopathology', 'capgras', 'jamais vu', 'mythomania'])
   });
 
   for (const entry of MERAK_ENTRIES) {
