@@ -307,7 +307,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
           : `${counts.neuropsychCategories} alan · ${counts.neuropsychTopics} başlık`,
         subMetric: isEn ? 'Brain–Behavior Atlas' : 'Beyin–Davranış Atlası',
         href: getRoutePath('neuropsychiatry', undefined, undefined, lang),
-        icon: <Brain className="w-4 h-4 text-[#22D3EE]" />,
+        icon: <Brain className="w-4 h-4 text-[#E8EDF4]" />,
         variant: 'navy',
         onActivate: () => onNavigatePortal('neuropsychiatry')
       },

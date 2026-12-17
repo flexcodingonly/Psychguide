@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import React from 'react';
+import ReactDOMServer from 'react-dom/server';
+import { LanguageProvider } from '../src/i18n/LanguageContext';
+import { NeuropsychiatryView } from '../src/components/NeuropsychiatryView';
 import {
   NEUROPSYCHIATRY_CATEGORIES,
   NEUROPSYCHIATRY_CATEGORY_MAP,
@@ -252,5 +256,43 @@ test('Full indexability recovery: all patient guides and clinical scales are pub
     assert.equal(Boolean(enRoute.noIndex), false);
     assert.ok((trRoute.sections?.length ?? 0) >= 4, `Thin prerender sections on /noropsikiyatri/${topic.trSlug}`);
     assert.ok((enRoute.sections?.length ?? 0) >= 4, `Thin prerender sections on /en/neuropsychiatry/${topic.enSlug}`);
+  }
+});
+
+test('NeuropsychiatryView renders normalized light academic palette in Hub and Topic Detail modes (TR & EN)', () => {
+  const sampleTopic = NEUROPSYCHIATRY_TOPICS_BY_CATEGORY.J[0];
+
+  for (const lang of ['tr', 'en'] as const) {
+    const hubHtml = ReactDOMServer.renderToStaticMarkup(
+      React.createElement(
+        LanguageProvider,
+        { lang, setLanguage: () => {} },
+        React.createElement(NeuropsychiatryView, {
+          onNavigatePortal: () => {},
+          onOpenConstellation: () => {}
+        })
+      )
+    );
+    assert.ok(hubHtml.includes('bg-[#34465F]'));
+    assert.equal(hubHtml.includes('#0B1221'), false);
+    assert.equal(hubHtml.includes('#22D3EE'), false);
+    assert.equal(hubHtml.includes('#A78BFA'), false);
+    assert.ok(hubHtml.includes('role="img"'));
+
+    const detailHtml = ReactDOMServer.renderToStaticMarkup(
+      React.createElement(
+        LanguageProvider,
+        { lang, setLanguage: () => {} },
+        React.createElement(NeuropsychiatryView, {
+          initialTarget: lang === 'en' ? sampleTopic.enSlug : sampleTopic.trSlug,
+          onNavigatePortal: () => {},
+          onOpenConstellation: () => {}
+        })
+      )
+    );
+    assert.ok(detailHtml.includes(lang === 'en' ? sampleTopic.titleEn : sampleTopic.titleTr));
+    assert.ok(detailHtml.includes(lang === 'en' ? 'Evidence Lens' : 'Kanıt Merceği'));
+    assert.equal(detailHtml.includes('#0B1221'), false);
+    assert.equal(detailHtml.includes('#22D3EE'), false);
   }
 });

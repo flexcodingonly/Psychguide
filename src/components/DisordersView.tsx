@@ -21,6 +21,7 @@ import { copyToClipboard } from '../utils/clipboard';
 import { normalizeSearchText } from '../utils/searchNormalization';
 import { CoordinateGridOrnament } from './MedicalThemeDecorations';
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
+import { ClinicalDecisionPathwaySvg } from './ScientificVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
 import { getLocalizedDisorder } from '../i18n/enClinicalData';
@@ -743,6 +744,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
             {/* Differential Diagnosis Tab */}
             {activeTab === 'differential' && (
               <div className="space-y-4">
+                <ClinicalDecisionPathwaySvg compact />
                 <div className="p-4 bg-[#E9EEF3] border border-[#D5DEE7] rounded-xl">
                   <p className="text-xs sm:text-[13px] text-[#3B4E5C] leading-relaxed">
                     {isEn

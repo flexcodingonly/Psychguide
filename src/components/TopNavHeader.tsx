@@ -771,25 +771,25 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               aria-current={userMode === 'neuropsychiatry' ? 'page' : undefined}
               className={`inline-flex items-center gap-1 px-1.5 2xl:px-2 h-full text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 cursor-pointer relative ${
                 userMode === 'neuropsychiatry'
-                  ? 'text-[#0B1221] font-semibold'
-                  : 'text-[#3B4E5C] font-medium hover:text-[#0B1221]'
+                  ? 'text-[#34465F] font-semibold'
+                  : 'text-[#3B4E5C] font-medium hover:text-[#34465F]'
               }`}
             >
               <span>{ui.nav.neuropsychiatry}</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-[#AAB7C4] transition-transform duration-150 ${
-                  openDropdown === 'neuropsychiatry' ? 'rotate-180 text-[#0B1221]' : ''
+                className={`w-3.5 h-3.5 text-[#8589A6] transition-transform duration-150 ${
+                  openDropdown === 'neuropsychiatry' ? 'rotate-180 text-[#34465F]' : ''
                 }`}
               />
               {userMode === 'neuropsychiatry' && (
-                <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#0B1221]" />
+                <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#34465F]" />
               )}
             </button>
 
             {openDropdown === 'neuropsychiatry' && (
-              <div className="absolute left-0 top-full mt-1.5 w-[400px] bg-[#0B1221] border border-slate-800 rounded-xl shadow-[0_18px_40px_-14px_rgba(11,18,33,0.45)] p-2 z-50">
-                <div className="px-3 py-2 border-b border-slate-800 mb-1 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#22D3EE]">
+              <div className="absolute left-0 top-full mt-1.5 w-[400px] bg-white/95 backdrop-blur-xl border border-[#D5DEE7] rounded-xl shadow-[0_18px_40px_-14px_rgba(52,70,95,0.16)] p-2 z-50">
+                <div className="px-3 py-2 border-b border-[#E8EDF4] mb-1 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#637895]">
                     {isEn ? '12 Clinical Domains · 96 Dossiers' : '12 Klinik Alan · 96 Başlık'}
                   </span>
                   <a
@@ -800,7 +800,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                       setOpenDropdown(null);
                       onNavigatePortal('neuropsychiatry');
                     }}
-                    className="text-xs font-semibold text-[#F8FAFC] hover:text-[#22D3EE] hover:underline underline-offset-4 cursor-pointer"
+                    className="text-xs font-semibold text-[#34465F] hover:text-[#637895] hover:underline underline-offset-4 cursor-pointer"
                   >
                     {isEn ? 'Portal Overview →' : 'Ana Portal →'}
                   </a>
@@ -816,14 +816,14 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
                         setOpenDropdown(null);
                         onNavigatePortal('neuropsychiatry', undefined, `cat:${cat.id}`);
                       }}
-                      className="w-full text-left px-3 py-2 rounded-lg flex items-start gap-2.5 hover:bg-[#111C33] transition-colors cursor-pointer"
+                      className="w-full text-left px-3 py-2 rounded-lg flex items-start gap-2.5 hover:bg-[#F8F9FB] transition-colors cursor-pointer"
                     >
-                      <span className="text-[11px] font-mono text-[#22D3EE] mt-0.5 shrink-0">{cat.code}</span>
+                      <span className="text-[11px] font-mono font-semibold text-[#637895] mt-0.5 shrink-0">{cat.code}</span>
                       <div className="min-w-0">
-                        <div className="text-[13px] font-medium text-[#F8FAFC] leading-snug">
+                        <div className="text-[13px] font-medium text-[#34465F] leading-snug">
                           {isEn ? cat.nameEn : cat.nameTr}
                         </div>
-                        <div className="text-[11px] text-[#94A3B8] leading-snug line-clamp-1 mt-0.5">
+                        <div className="text-[11px] text-[#637895] leading-snug line-clamp-1 mt-0.5">
                           {isEn ? cat.shortEn : cat.shortTr}
                         </div>
                       </div>
@@ -1184,15 +1184,15 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
             }}
             className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between gap-2 border cursor-pointer transition-colors ${
               userMode === 'neuropsychiatry'
-                ? 'bg-[#0B1221] text-[#F8FAFC] border-[#22D3EE]/60'
-                : 'bg-[#111C33] text-[#F8FAFC] border-slate-800'
+                ? 'bg-[#34465F] text-[#F8F9FB] border-[#34465F]'
+                : 'bg-[#F8F9FB] text-[#34465F] border-[#D5DEE7]'
             }`}
           >
             <span className="inline-flex items-center gap-2">
-              <Brain className="w-4 h-4 text-[#22D3EE]" />
+              <Brain className="w-4 h-4" />
               <span>{ui.nav.neuropsychiatry}</span>
             </span>
-            <span className="text-[11px] font-mono text-[#94A3B8]">
+            <span className="text-[11px] font-mono opacity-80">
               {isEn ? '12 Domains · 96 Topics' : '12 Alan · 96 Başlık'}
             </span>
           </button>

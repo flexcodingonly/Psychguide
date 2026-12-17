@@ -532,18 +532,18 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
 
       {/* 3d. NEUROPSYCHIATRY SHOWCASE STRIP */}
       <section aria-labelledby="home-neuropsychiatry-heading">
-        <div className="bg-[#0B1221] border border-slate-800 rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="bg-[#34465F] border border-[#637895] rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
-            <div className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#22D3EE]">
+            <div className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#E8EDF4]/85">
               {isEn ? 'TRPSYCH LABS · CLINICAL NEUROPSYCHIATRY' : 'TRPSYCH LABS · KLİNİK NÖROPSİKİYATRİ'}
             </div>
             <h2
               id="home-neuropsychiatry-heading"
-              className="font-serif font-semibold text-2xl sm:text-[26px] text-[#F8FAFC] leading-snug"
+              className="font-serif font-semibold text-2xl sm:text-[26px] text-[#F8F9FB] leading-snug"
             >
               {isEn ? 'Neuropsychiatry' : 'Nöropsikiyatri'}
             </h2>
-            <p className="text-sm text-[#CBD5E1] leading-relaxed">
+            <p className="text-sm text-[#E8EDF4] leading-relaxed">
               {isEn
                 ? 'Clinical sciences at the intersection of neurology and psychiatry. 12 core domains (A–L) and 96 specialist dossiers covering neurodegeneration, stroke syndromes, movement and seizure disorders, autoimmune encephalitis, FND, neuroimaging biomarkers, and CNS drug toxicity.'
                 : 'Nöroloji ve psikiyatrinin kesişiminde klinik bilimler. Nörodejenerasyon, inme sendromları, hareket ve nöbet bozuklukları, otoimmün ensefalit, FND, nörogörüntüleme biyobelirteçleri ve iyatrojenik SSS toksisitesini kapsayan 12 alan (A–L) ve 96 uzmanlık başlığı.'}
@@ -552,21 +552,21 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigatePortal('neuropsychiatry', undefined, 'cat:A')}
-                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#111C33] hover:bg-[#192847] border border-slate-700 text-[#E2E8F0] transition-colors cursor-pointer"
+                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#415673] hover:bg-[#637895] border border-[#8589A6]/50 text-[#F8F9FB] transition-colors cursor-pointer"
               >
                 {isEn ? 'A · Neurodegenerative & FTD' : 'A · Nörodejeneratif & FTD'}
               </button>
               <button
                 type="button"
                 onClick={() => onNavigatePortal('neuropsychiatry', undefined, 'cat:F')}
-                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#111C33] hover:bg-[#192847] border border-slate-700 text-[#E2E8F0] transition-colors cursor-pointer"
+                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#415673] hover:bg-[#637895] border border-[#8589A6]/50 text-[#F8F9FB] transition-colors cursor-pointer"
               >
                 {isEn ? 'F · Autoimmune & Anti-NMDAR' : 'F · Otoimmün & Anti-NMDAR'}
               </button>
               <button
                 type="button"
                 onClick={() => onNavigatePortal('neuropsychiatry', undefined, 'cat:K')}
-                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#111C33] hover:bg-[#192847] border border-slate-700 text-[#E2E8F0] transition-colors cursor-pointer"
+                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#415673] hover:bg-[#637895] border border-[#8589A6]/50 text-[#F8F9FB] transition-colors cursor-pointer"
               >
                 {isEn ? 'K · EEG, MRI, PET & ARIA' : 'K · EEG, MRI, PET & ARIA'}
               </button>
@@ -577,7 +577,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigatePortal('neuropsychiatry')}
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#22D3EE] hover:bg-[#67E8F9] text-[#0B1221] text-xs sm:text-sm font-semibold rounded-xl transition-colors whitespace-nowrap cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F8F9FB] hover:bg-[#E8EDF4] text-[#34465F] text-xs sm:text-sm font-semibold rounded-xl transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>{isEn ? 'Open Neuropsychiatry Hub' : 'Nöropsikiyatri Merkezini Aç'}</span>
               <ArrowRight className="w-4 h-4" />

@@ -28,6 +28,7 @@ import { normalizeSearchText } from '../utils/searchNormalization';
 import { OrbitalGeometryOrnament } from './MedicalThemeDecorations';
 import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 import { AcademicCitationLinks } from './AcademicCitationBadge';
+import { EvidenceLensDrawer } from './EvidenceLensDrawer';
 
 const ResearchMethodologyPanel = React.lazy(() =>
   import('./ResearchMethodologyPanel').then((m) => ({ default: m.ResearchMethodologyPanel }))
@@ -37,6 +38,7 @@ interface ResearchHubViewProps {
   initialTargetId?: string;
   embedded?: boolean;
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
+  onOpenConstellation?: (nodeId?: string) => void;
 }
 
 type PracticeFilter = 'all' | 'changes_practice' | 'not_yet';
@@ -45,7 +47,8 @@ type ResearchHubSection = 'studies' | 'methodology';
 export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
   initialTargetId,
   embedded = false,
-  onNavigatePortal
+  onNavigatePortal,
+  onOpenConstellation
 }) => {
   const { lang, isEn } = useLanguage();
   const [hubTab, setHubTab] = useState<ResearchHubSection>(() =>
@@ -628,6 +631,16 @@ export const ResearchHubView: React.FC<ResearchHubViewProps> = ({
                   pmid={activeStudy.pmid}
                   url={activeStudy.officialUrl}
                 />
+                <div className="pt-1 font-sans">
+                  <EvidenceLensDrawer
+                    compactLabel
+                    contextTitle={lang === 'en' ? activeStudy.title.en : activeStudy.title.tr}
+                    studyIds={[activeStudy.id]}
+                    references={[activeStudy.citation]}
+                    constellationNodeId={`reference:${activeStudy.id}`}
+                    onOpenConstellation={onOpenConstellation}
+                  />
+                </div>
               </div>
             </div>
 

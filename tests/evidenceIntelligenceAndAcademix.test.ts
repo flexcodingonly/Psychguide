@@ -18,6 +18,17 @@ import { EvidenceConstellationView } from '../src/components/EvidenceConstellati
 import { EvidenceLensDrawer } from '../src/components/EvidenceLensDrawer';
 import { AcademixAZIndex } from '../src/components/AcademixAZIndex';
 import { EvidenceHubView } from '../src/components/EvidenceHubView';
+import { ResearchHubView } from '../src/components/ResearchHubView';
+import {
+  NeuralCircuitDiagramSvg,
+  NeurotransmitterPathwaySvg,
+  ReceptorMechanismSvg,
+  CognitiveDomainsSvg,
+  ClinicalDecisionPathwaySvg,
+  TreatmentAlgorithmDiagramSvg,
+  EvidenceHierarchySvg,
+  ResearchMethodologySvg
+} from '../src/components/ScientificVisuals';
 import { resolveRouteFromPath, getRoutePath } from '../src/utils/seoConfig';
 import { CONVERSATIONAL_QUERY_MAPPINGS } from '../src/i18n/seoKeywordRegistry';
 
@@ -111,15 +122,26 @@ test('Evidence Constellation graph indexes 8 supported categories without orphan
     assert.ok(presentGroups.has(cat as keyof typeof CONSTELLATION_CATEGORY_META), `Missing group: ${cat}`);
   }
 
-  // Every node in allNodes must have >= 1 verified edge
+  // Every node in allNodes must have >= 1 verified edge and strictly unique neighbor node IDs
   for (const node of snapshot.allNodes) {
-    assert.ok((snapshot.adjacency.get(node.id)?.length || 0) >= 1, `Orphan node: ${node.id}`);
+    const adj = snapshot.adjacency.get(node.id) || [];
+    assert.ok(adj.length >= 1, `Orphan node: ${node.id}`);
+    const neighborIds = adj.map((item) => item.node.id);
+    assert.equal(
+      new Set(neighborIds).size,
+      neighborIds.length,
+      `Duplicate neighbor node IDs on ${node.id}`
+    );
   }
 
-  // Default ego network stays compact (<= 16 visible neighbors) and expands on demand
+  // Default ego network stays compact (<= 16 visible neighbors) with unique neighbor IDs
   const mddDefault = getConstellationEgoNetwork('disorder:mdd');
   assert.equal(mddDefault.centerNode.id, 'disorder:mdd');
   assert.ok(mddDefault.visibleNeighbors.length >= 6 && mddDefault.visibleNeighbors.length <= 16);
+  assert.equal(
+    new Set(mddDefault.visibleNeighbors.map((n) => n.node.id)).size,
+    mddDefault.visibleNeighbors.length
+  );
 
   const resolvedMed = resolveConstellationNodeId('lithium');
   assert.equal(resolvedMed, 'medication:lithium');
@@ -240,5 +262,47 @@ test('Merak mobile layout uses full-bleed #120B18 shell and all conversational S
   for (const conv of CONVERSATIONAL_QUERY_MAPPINGS) {
     assert.notEqual(resolveRouteFromPath(conv.canonicalTr).isNotFound, true, `404 in ${conv.id} TR`);
     assert.notEqual(resolveRouteFromPath(conv.canonicalEn).isNotFound, true, `404 in ${conv.id} EN`);
+  }
+});
+
+test('Visual Intelligence SVGs and ResearchHubView Evidence Lens render bilingually in TR and EN', () => {
+  const visuals = [
+    NeuralCircuitDiagramSvg,
+    NeurotransmitterPathwaySvg,
+    ReceptorMechanismSvg,
+    CognitiveDomainsSvg,
+    ClinicalDecisionPathwaySvg,
+    TreatmentAlgorithmDiagramSvg,
+    EvidenceHierarchySvg,
+    ResearchMethodologySvg
+  ];
+
+  for (const lang of ['tr', 'en'] as const) {
+    const isEn = lang === 'en';
+    for (const VisualComp of visuals) {
+      const html = ReactDOMServer.renderToStaticMarkup(
+        React.createElement(
+          LanguageProvider,
+          { lang, setLanguage: () => {} },
+          React.createElement(VisualComp, { compact: true })
+        )
+      );
+      assert.ok(html.includes('<svg'));
+      assert.ok(html.includes('role="img"'));
+      assert.ok(html.includes('<figcaption'));
+    }
+
+    const researchHtml = ReactDOMServer.renderToStaticMarkup(
+      React.createElement(
+        LanguageProvider,
+        { lang, setLanguage: () => {} },
+        React.createElement(ResearchHubView, {
+          embedded: true,
+          onNavigatePortal: () => {},
+          onOpenConstellation: () => {}
+        })
+      )
+    );
+    assert.ok(researchHtml.includes(isEn ? 'Evidence Lens' : 'Kanıt Merceği'));
   }
 });

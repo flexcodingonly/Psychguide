@@ -33,6 +33,7 @@ import {
 import { OfficialGuidelinesMatrix } from './OfficialGuidelinesMatrix';
 import { ResearchMethodologyPanel } from './ResearchMethodologyPanel';
 import { AcademicCitationLinks, SourceStatusBadges } from './AcademicCitationBadge';
+import { EvidenceHierarchySvg } from './ScientificVisuals';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getConstellationSnapshot } from '../data/evidenceConstellationData';
@@ -448,7 +449,9 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
       </div>
 
       {/* View 1: Official International Guidelines Matrix */}
-      {viewMode === 'guidelines_matrix' && <OfficialGuidelinesMatrix />}
+      {viewMode === 'guidelines_matrix' && (
+        <OfficialGuidelinesMatrix onOpenConstellation={onOpenConstellation} />
+      )}
 
       {/* View 2 & 3: Textbooks / Literature / Regulatory Library */}
       {(viewMode === 'textbooks' || viewMode === 'regulatory') && (
@@ -815,6 +818,8 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
               ? 'Evidence descriptor, GRADE certainty, recommendation strength, research design, and clinical applicability are kept strictly independent. GRADE certainty is never inferred automatically from publication format, and original guideline scales (CANMAT Level 1–4, WFSBP A–F) are preserved.'
               : 'Kanıt tanımlayıcısı, GRADE kesinlik düzeyi, öneri gücü, araştırma tasarımı ve klinik uygulanabilirlik birbirinden kesin biçimde ayrılır. Yayın türünden otomatik GRADE ataması yapılmaz; özgün kılavuz skalaları korunur.'}
           </div>
+
+          <EvidenceHierarchySvg compact />
 
           {/* 9 Bilingual Descriptors */}
           <div className="space-y-3">

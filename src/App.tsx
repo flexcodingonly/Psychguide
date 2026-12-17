@@ -1148,6 +1148,7 @@ export default function App() {
                       <ResearchHubView
                         initialTargetId={researchTargetId}
                         onNavigatePortal={handleNavigatePortal}
+                        onOpenConstellation={handleOpenConstellation}
                       />
                     </Suspense>
                   </ErrorBoundary>
@@ -1571,35 +1572,36 @@ export default function App() {
           )}
 
           {userMode === 'neuropsychiatry' && (
-            <ErrorBoundary
-              resetKey={`neuropsychiatry-${lang}-${neuropsychiatryTarget || ''}`}
-              lang={lang}
-              compact
-              onReturnHome={() => handleNavigatePortal('home')}
-            >
-              <Suspense
-                fallback={
-                  <div className="min-h-screen bg-[#0B1221] flex items-center justify-center p-8 text-center">
-                    <div className="space-y-2">
-                      <div className="text-xs font-mono uppercase tracking-[0.12em] text-[#22D3EE]">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+              <ErrorBoundary
+                resetKey={`neuropsychiatry-${lang}-${neuropsychiatryTarget || ''}`}
+                lang={lang}
+                compact
+                onReturnHome={() => handleNavigatePortal('home')}
+              >
+                <Suspense
+                  fallback={
+                    <div className="bg-[#F8F9FB] border border-[#E8EDF4] rounded-2xl p-8 text-center space-y-2">
+                      <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#637895]">
                         {lang === 'en' ? 'NEUROPSYCHIATRY HUB' : 'NÖROPSİKİYATRİ MERKEZİ'}
                       </div>
-                      <p className="text-sm font-medium text-[#E2E8F0]">
+                      <p className="text-sm font-medium text-[#34465F]">
                         {lang === 'en'
                           ? 'Loading Clinical Neuropsychiatry Dossiers...'
                           : 'Klinik Nöropsikiyatri Başlıkları Yükleniyor...'}
                       </p>
                     </div>
-                  </div>
-                }
-              >
-                <NeuropsychiatryView
-                  initialTarget={neuropsychiatryTarget}
-                  onSyncTarget={(target) => setNeuropsychiatryTarget(target)}
-                  onNavigatePortal={handleNavigatePortal}
-                />
-              </Suspense>
-            </ErrorBoundary>
+                  }
+                >
+                  <NeuropsychiatryView
+                    initialTarget={neuropsychiatryTarget}
+                    onSyncTarget={(target) => setNeuropsychiatryTarget(target)}
+                    onNavigatePortal={handleNavigatePortal}
+                    onOpenConstellation={handleOpenConstellation}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            </div>
           )}
 
           {userMode === 'child_psychiatry' && (

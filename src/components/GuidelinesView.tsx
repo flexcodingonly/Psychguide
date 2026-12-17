@@ -27,6 +27,7 @@ import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 import { AcademicCitationLinks } from './AcademicCitationBadge';
 import { extractVerifiedAcademicLinks } from '../utils/verifiedAcademicLinks';
 import { EvidenceLensDrawer } from './EvidenceLensDrawer';
+import { TreatmentAlgorithmDiagramSvg } from './ScientificVisuals';
 
 interface GuidelinesViewProps {
   selectedGuidelineId?: string;
@@ -455,6 +456,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
           {/* Tab 1: Algorithm Steps */}
           {activeTab === 'algorithm' && (
             <div className="space-y-5">
+              <TreatmentAlgorithmDiagramSvg compact />
               {activeGuideline.algorithmSteps.map((step) => (
                 <div
                   key={step.stepNumber}

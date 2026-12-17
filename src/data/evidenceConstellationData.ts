@@ -199,7 +199,7 @@ export function getConstellationSnapshot(): ConstellationSnapshot {
   ) => {
     if (aId === bId || !nodesById.has(aId) || !nodesById.has(bId)) return;
     const sortedPair = aId < bId ? `${aId}<->${bId}` : `${bId}<->${aId}`;
-    const dedupeKey = `${sortedPair}|${relationType}`;
+    const dedupeKey = sortedPair;
     if (edgeKeys.has(dedupeKey)) return;
     edgeKeys.add(dedupeKey);
     const meta = RELATION_LABELS[relationType];
@@ -678,9 +678,15 @@ export function getConstellationEgoNetwork(
     snapshot.nodesById.get(resolvedId) || snapshot.allNodes[0];
 
   const allNeighbors = snapshot.adjacency.get(centerNode.id) || [];
+  const seenNeighborIds = new Set<string>();
+  const uniqueNeighbors = allNeighbors.filter((item) => {
+    if (seenNeighborIds.has(item.node.id)) return false;
+    seenNeighborIds.add(item.node.id);
+    return true;
+  });
   const filtered = options?.allowedGroups
-    ? allNeighbors.filter((item) => options.allowedGroups!.has(item.node.group))
-    : allNeighbors;
+    ? uniqueNeighbors.filter((item) => options.allowedGroups!.has(item.node.group))
+    : uniqueNeighbors;
 
   const limit = options?.limit ?? 16;
   const visibleNeighbors = filtered.slice(0, limit);

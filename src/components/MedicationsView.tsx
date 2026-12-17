@@ -23,6 +23,7 @@ import { copyToClipboard } from '../utils/clipboard';
 import { normalizeSearchText } from '../utils/searchNormalization';
 import { MolecularGeometryOrnament, MedicalDiamondCluster } from './MedicalThemeDecorations';
 import { MedicationClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
+import { ReceptorMechanismSvg } from './ScientificVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContentMap';
 import { getLocalizedMedication, AFFINITY_EN_MAP } from '../i18n/enClinicalData';
@@ -683,6 +684,9 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                     ))}
                   </tbody>
                 </table>
+              </div>
+              <div className="mt-4">
+                <ReceptorMechanismSvg compact />
               </div>
             </div>
 

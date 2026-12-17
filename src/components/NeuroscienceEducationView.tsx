@@ -14,6 +14,7 @@ import {
   NeuroscienceDomain
 } from '../data/neuroscienceEducationData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { NeuralCircuitDiagramSvg, NeurotransmitterPathwaySvg } from './ScientificVisuals';
 
 interface NeuroscienceEducationViewProps {
   onOpenLabModule?: (module: 'synapse' | 'dopamine' | 'fear' | 'plasticity' | 'circadian') => void;
@@ -130,6 +131,17 @@ export const NeuroscienceEducationView: React.FC<NeuroscienceEducationViewProps>
           })}
         </div>
       </div>
+
+      {(domainFilter === 'ALL' || domainFilter === 'circuits_networks' || domainFilter === 'neurotransmitters_receptors') && (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          {(domainFilter === 'ALL' || domainFilter === 'circuits_networks') && (
+            <NeuralCircuitDiagramSvg compact />
+          )}
+          {(domainFilter === 'ALL' || domainFilter === 'neurotransmitters_receptors') && (
+            <NeurotransmitterPathwaySvg compact />
+          )}
+        </div>
+      )}
 
       {/* Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

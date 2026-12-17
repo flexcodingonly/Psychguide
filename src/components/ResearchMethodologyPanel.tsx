@@ -13,6 +13,7 @@ import {
 } from '../data/researchMethodologyData';
 import { AcademicCitationLinks } from './AcademicCitationBadge';
 import { useLanguage } from '../i18n/LanguageContext';
+import { ResearchMethodologySvg } from './ScientificVisuals';
 
 export const ResearchMethodologyPanel: React.FC = () => {
   const { isEn } = useLanguage();
@@ -124,6 +125,8 @@ export const ResearchMethodologyPanel: React.FC = () => {
           })}
         </div>
       </div>
+
+      <ResearchMethodologySvg compact />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {filtered.map((item) => (

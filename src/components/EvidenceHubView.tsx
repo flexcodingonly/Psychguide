@@ -618,6 +618,7 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
                 initialTargetId={selectedStudyId}
                 embedded
                 onNavigatePortal={onNavigatePortal}
+                onOpenConstellation={openConstellation}
               />
             </div>
           )}
