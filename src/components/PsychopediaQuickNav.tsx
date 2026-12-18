@@ -54,7 +54,7 @@ export const PsychopediaQuickNav: React.FC<PsychopediaQuickNavProps> = ({
       icon: (
         <span
           className={`font-serif font-semibold text-[11px] leading-none tracking-tight ${
-            active === 'az' ? 'text-[#D8E6F6]' : 'text-[#8394A9]'
+            active === 'az' ? 'text-[#D8E6F6]' : 'text-[#9FB1C7]'
           }`}
           aria-hidden="true"
         >
@@ -70,7 +70,7 @@ export const PsychopediaQuickNav: React.FC<PsychopediaQuickNavProps> = ({
       activeClass: 'bg-[#2A1C37] border-[#D4AF63]/65 text-[#E8DCEF]',
       icon: (
         <Sparkles
-          className={`w-3.5 h-3.5 ${active === 'merak' ? 'text-[#D4AF63]' : 'text-[#8394A9]'}`}
+          className={`w-3.5 h-3.5 ${active === 'merak' ? 'text-[#D4AF63]' : 'text-[#9FB1C7]'}`}
         />
       )
     },
@@ -83,7 +83,7 @@ export const PsychopediaQuickNav: React.FC<PsychopediaQuickNavProps> = ({
       icon: (
         <Brain
           className={`w-3.5 h-3.5 ${
-            active === 'phenomena' ? 'text-[#A3C9C1]' : 'text-[#8394A9]'
+            active === 'phenomena' ? 'text-[#A3C9C1]' : 'text-[#9FB1C7]'
           }`}
         />
       )

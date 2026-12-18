@@ -23,6 +23,13 @@ import {
   getPhenomenaTermLabel,
   resolvePhenomenaLinkedTarget
 } from '../data/phenomenaData';
+import {
+  EXISTING20_DEEPENING_ADDENDA,
+  RARE25_CANDIDATE_CONCEPTS,
+  getExisting20ForAzSlug,
+  getExisting20ForMerakId,
+  getExisting20ForPhenomenaId
+} from '../data/psychopediaAddendumData';
 
 interface PsychopediaPortalViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -38,6 +45,7 @@ interface UnifiedSearchItem {
   portal: UserPortalMode;
   targetId?: string;
   interactive: boolean;
+  isCandidateDraft?: boolean;
 }
 
 const PsychopediaConstellationEmblem: React.FC = () => (
@@ -108,12 +116,17 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
     for (const sym of COMMON_SYMPTOMS_DATA) {
       const localized = getLocalizedSymptom(sym, lang);
       const slug = getSymptomSlug(sym, lang);
+      const addendum = getExisting20ForAzSlug(sym.slug);
       items.push({
         id: `az-core-${sym.slug}`,
         collection: 'az',
         collectionLabel: isEn ? 'A–Z Terms' : 'A–Z Terimler',
         title: localized.label,
         secondaryTitle: isEn ? sym.medicalTerm || sym.label : sym.englishTerm,
+        aliases: [
+          ...sym.laySynonyms,
+          ...(addendum ? [addendum.plainLanguageQueryTr, addendum.plainLanguageQueryEn] : [])
+        ],
         portal: 'patient',
         targetId: `${azTarget}/${slug}`,
         interactive: true
@@ -125,12 +138,14 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
         ? exp.englishTerm || exp.labelEn || exp.enSlug.replace(/-/g, ' ')
         : exp.medicalTermTr || exp.labelTr || exp.slug.replace(/-/g, ' ');
       const slug = isEn ? exp.enSlug : exp.slug;
+      const addendum = getExisting20ForAzSlug(exp.slug);
       items.push({
         id: `az-exp-${exp.slug}`,
         collection: 'az',
         collectionLabel: isEn ? 'A–Z Terms' : 'A–Z Terimler',
         title,
         secondaryTitle: isEn ? exp.medicalTermTr : exp.englishTerm,
+        aliases: addendum ? [addendum.plainLanguageQueryTr, addendum.plainLanguageQueryEn] : undefined,
         portal: 'patient',
         targetId: `${azTarget}/${slug}`,
         interactive: true
@@ -138,30 +153,74 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
     }
 
     for (const entry of MERAK_ENTRIES) {
+      const addendum = getExisting20ForMerakId(entry.id);
       items.push({
         id: `merak-${entry.id}`,
         collection: 'merak',
         collectionLabel: 'Merak',
         title: entry.name[lang],
         secondaryTitle: lang === 'en' ? entry.name.tr : entry.name.en,
+        aliases: addendum ? [addendum.plainLanguageQueryTr, addendum.plainLanguageQueryEn] : undefined,
         portal: 'merak',
         targetId: isEn ? entry.slugEn : entry.slugTr,
         interactive: true
       });
     }
 
+    for (const cand of RARE25_CANDIDATE_CONCEPTS) {
+      const overlapAz = cand.canonicalOverlapAz;
+      const resolvedPortal: UserPortalMode = overlapAz ? 'patient' : 'merak';
+      const resolvedTargetId = overlapAz
+        ? `${azTarget}/${isEn ? overlapAz.slugEn : overlapAz.slugTr}`
+        : `candidate:${isEn ? cand.slugEn : cand.slugTr}`;
+      items.push({
+        id: `rare25-${cand.id}`,
+        collection: overlapAz ? 'az' : 'merak',
+        collectionLabel: overlapAz
+          ? (isEn ? 'A–Z Terms' : 'A–Z Terimler')
+          : (isEn ? 'Merak · Emerging Concept (Review Draft)' : 'Merak · Aday Kavram (İnceleme Taslağı)'),
+        title: cand.name[lang],
+        secondaryTitle: lang === 'en' ? cand.name.tr : cand.name.en,
+        aliases: [...cand.searchIntentsTr, ...cand.searchIntentsEn, cand.slugTr],
+        portal: resolvedPortal,
+        targetId: resolvedTargetId,
+        interactive: true,
+        isCandidateDraft: !overlapAz
+      });
+    }
+
     for (const term of PHENOMENA_TERMS) {
       const linked = resolvePhenomenaLinkedTarget(term, lang);
       const cat = PHENOMENA_CATEGORIES_MAP[term.categoryId];
+      const addendum = getExisting20ForPhenomenaId(term.id);
       items.push({
         id: `phenom-${term.id}`,
         collection: 'phenomena',
         collectionLabel: `Phenomena · ${isEn ? cat.nameEn : cat.nameTr}`,
         title: getPhenomenaTermLabel(term, lang),
-        aliases: term.aliases,
+        aliases: [
+          ...(term.aliases ?? []),
+          ...(addendum ? [addendum.plainLanguageQueryTr, addendum.plainLanguageQueryEn] : [])
+        ],
         secondaryTitle: lang === 'en' ? term.nameTr : term.nameEn,
         portal: linked ? linked.portal : 'phenomena',
         targetId: linked ? linked.targetId : undefined,
+        interactive: true
+      });
+    }
+
+    // Ensure Existing20 plain-language questions always resolve even if outside Merak/AZ
+    for (const ext of EXISTING20_DEEPENING_ADDENDA) {
+      if (ext.merakIds.length > 0 || ext.azSlugsTr.length > 0 || ext.phenomenaIds.length > 0) {
+        continue;
+      }
+      items.push({
+        id: `ext20-${ext.conceptKey}`,
+        collection: 'phenomena',
+        collectionLabel: 'Phenomena',
+        title: isEn ? ext.titleEn : ext.titleTr,
+        aliases: [ext.plainLanguageQueryTr, ext.plainLanguageQueryEn],
+        portal: 'phenomena',
         interactive: true
       });
     }
@@ -201,47 +260,47 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
         <PsychopediaConstellationEmblem />
 
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.16em] text-[#8394A9]">
+          <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.16em] text-[#9FB1C7]">
             <span className="hidden sm:inline-block w-8 h-px bg-[#34465C]" aria-hidden="true" />
             <span>TRPSYCH LABS / KNOWLEDGE SERIES</span>
             <span className="hidden sm:inline-block w-8 h-px bg-[#34465C]" aria-hidden="true" />
           </div>
 
-          <h1 className="font-serif font-semibold text-4xl sm:text-5xl lg:text-[54px] tracking-[-0.02em] leading-[1.05] text-[#F3F1EA]">
+          <h1 className="font-serif font-semibold text-4xl sm:text-5xl lg:text-[54px] tracking-[-0.02em] leading-[1.06] text-[#F3F1EA]">
             Psychopedia
           </h1>
 
-          <p className="font-serif text-lg sm:text-[22px] text-[#A9BBD1] leading-snug [text-wrap:balance]">
+          <p className="font-serif text-lg sm:text-[22px] text-[#C4D3E4] leading-snug [text-wrap:balance]">
             {isEn
               ? 'The Encyclopedia of Mind & Psychopathology'
               : 'Psikiyatri ve İnsan Zihni Ansiklopedisi'}
           </p>
 
-          <p className="text-xs sm:text-sm text-[#8394A9] max-w-lg mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#9FB1C7] max-w-lg mx-auto leading-relaxed">
             {isEn
               ? 'One encyclopedia. Three ways to explore the mind.'
               : 'Tek bir ansiklopedi. Zihni keşfetmenin üç yolu.'}
           </p>
         </div>
 
-        {/* Unified Search Input across existing A–Z, Merak & Phenomena term names */}
+        {/* Unified Search Input across A–Z, Merak, Candidate Concepts & Phenomena */}
         <div className="relative max-w-xl mx-auto pt-2 text-left">
           <div className="flex items-center bg-[#0D1726]/95 border border-[#34465C] focus-within:border-[#A9BBD1] focus-within:ring-1 focus-within:ring-[#A9BBD1]/25 rounded-xl px-3.5 transition-colors">
-            <Search className="w-4 h-4 text-[#8394A9] shrink-0" />
+            <Search className="w-4 h-4 text-[#9FB1C7] shrink-0" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
                 isEn
-                  ? 'Search across A–Z Terms, Merak, and Phenomena...'
-                  : 'A–Z Terimler, Merak ve Phenomena dizinlerinde ara...'
+                  ? 'Search across A–Z Terms, Merak, Phenomena, or plain-language questions...'
+                  : 'A–Z Terimler, Merak, Phenomena veya günlük sorularla ara...'
               }
               aria-label={isEn ? 'Search Psychopedia' : 'Psychopedia içinde ara'}
-              className="w-full min-h-[48px] px-3 bg-transparent text-sm text-[#F3F1EA] placeholder-[#8394A9] focus:outline-none"
+              className="w-full min-h-[48px] px-3 bg-transparent text-sm text-[#F3F1EA] placeholder-[#9FB1C7] focus:outline-none"
             />
             {query.trim().length >= 2 && (
-              <span className="hidden sm:inline-block text-[11px] font-mono tabular-nums text-[#8394A9] pr-2 shrink-0">
+              <span className="hidden sm:inline-block text-[11px] font-mono tabular-nums text-[#9FB1C7] pr-2 shrink-0">
                 {searchResults.length}
               </span>
             )}
@@ -250,7 +309,7 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={isEn ? 'Clear search' : 'Aramayı temizle'}
-                className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#8394A9] hover:text-[#F3F1EA] cursor-pointer"
+                className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-lg text-[#9FB1C7] hover:text-[#F3F1EA] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -264,15 +323,19 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
               className="mt-2 bg-[#0D1726] border border-[#34465C] rounded-xl divide-y divide-[#34465C]/65 overflow-hidden"
             >
               {searchResults.length === 0 ? (
-                <div className="px-4 py-3.5 text-xs sm:text-sm text-[#A9BBD1]">
+                <div className="px-4 py-3.5 text-xs sm:text-sm text-[#C4D3E4]">
                   {isEn
                     ? 'No matching term names found across A–Z, Merak, or Phenomena.'
                     : 'A–Z, Merak veya Phenomena dizinlerinde eşleşen terim adı bulunamadı.'}
                 </div>
               ) : (
                 searchResults.map((item) => {
-                  const href = getRoutePath(item.portal, undefined, item.targetId, lang);
-                  const dotColor =
+                  const isCand = item.targetId?.startsWith('candidate:');
+                  const baseHref = getRoutePath(item.portal, undefined, item.targetId, lang);
+                  const href = isCand
+                    ? `${baseHref}?candidate=${encodeURIComponent(item.targetId!.slice('candidate:'.length))}`
+                    : baseHref;
+                  const markerColor =
                     item.collection === 'az'
                       ? 'bg-[#D8E6F6]'
                       : item.collection === 'merak'
@@ -282,22 +345,23 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
                     <a
                       key={item.id}
                       href={href}
+                      rel={isCand ? 'nofollow' : undefined}
                       onClick={(e) => handleLinkClick(e, item.portal, item.targetId)}
-                      className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[#17283F] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A9BBD1]"
+                      className="min-h-[48px] flex items-center justify-between gap-3 px-4 py-3 hover:bg-[#17283F] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A9BBD1]"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}`} />
+                          <span className={`w-2 h-2 rounded-[2px] shrink-0 ${markerColor}`} aria-hidden="true" />
                           <span className="text-sm font-medium text-[#F3F1EA] truncate">
                             {item.title}
                           </span>
                         </div>
-                        <div className="text-[11px] text-[#8394A9] pl-3.5 truncate">
+                        <div className="text-[11px] text-[#9FB1C7] pl-4 truncate">
                           {item.collectionLabel}
                           {item.secondaryTitle ? ` · ${item.secondaryTitle}` : ''}
                         </div>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-[#A9BBD1] shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-[#C4D3E4] shrink-0" />
                     </a>
                   );
                 })
@@ -435,7 +499,7 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
       </section>
 
       {/* 8. Compact Academic Footer */}
-      <footer className="relative px-4 sm:px-8 py-4 border-t border-[#34465C]/80 bg-[#0D1726]/90 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] text-[#8394A9]">
+      <footer className="relative px-4 sm:px-8 py-4 border-t border-[#34465C]/80 bg-[#0D1726]/90 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] text-[#9FB1C7]">
         <span className="font-mono tracking-wide">TRPsych Labs · Psychopedia Knowledge Series</span>
         <span>
           {isEn

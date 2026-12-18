@@ -127,7 +127,7 @@ export const PsychopediaDisplay: React.FC<PsychopediaDisplayProps> = ({
       >
         <BookOpen className="w-3.5 h-3.5 shrink-0" />
         <span className="font-serif font-semibold">Psychopedia</span>
-        <span className={isDark ? 'text-[#8394A9]' : 'text-[#566A77]'}>
+        <span className={isDark ? 'text-[#9FB1C7]' : 'text-[#4E616E]'}>
           · {isEn ? 'Related knowledge paths' : 'İlgili kavram dizinleri'}
         </span>
       </a>

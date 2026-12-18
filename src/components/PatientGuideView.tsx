@@ -48,6 +48,11 @@ import { findExpandedRouteMetaByAnySlug } from '../data/psychiatryAZ/expandedAZR
 import { findPatientGuideBySlugOrKey } from '../data/publicationRegistry';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { copyToClipboard } from '../utils/clipboard';
+import { normalizeSearchText } from '../utils/searchNormalization';
+import {
+  getExisting20ForAzSlug,
+  getRare25CrossLinksForAzSlug
+} from '../data/psychopediaAddendumData';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   ENGLISH_AZ_CATEGORIES,
@@ -183,15 +188,7 @@ function cleanAZSortKey(raw: string, isEn: boolean): string {
 }
 
 function normalizeTrSearch(str: string): string {
-  return (str || '')
-    .toLocaleLowerCase('tr-TR')
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .trim();
+  return normalizeSearchText(str);
 }
 
 const ENTRY_TYPE_LABELS: Record<PsychiatryAZEntryType, string> = {
@@ -620,6 +617,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       }
       if (q) {
         const extraSearch = isExpandedItem ? [...item.searchQueries, ...item.englishLaySynonyms] : [];
+        const existing20 = getExisting20ForAzSlug(item.slug);
+        const relatedRare = getRare25CrossLinksForAzSlug(item.slug);
         const haystack = [
           item.label,
           item.medicalTerm,
@@ -630,7 +629,16 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           itemCatEn,
           itemShortEn,
           ...item.laySynonyms,
-          ...extraSearch
+          ...extraSearch,
+          ...(existing20
+            ? [
+                existing20.plainLanguageQueryTr,
+                existing20.plainLanguageQueryEn,
+                existing20.titleTr,
+                existing20.titleEn
+              ]
+            : []),
+          ...relatedRare.flatMap((c) => [c.name.tr, c.name.en, ...c.searchIntentsTr, ...c.searchIntentsEn])
         ]
           .map(normalizeTrSearch)
           .join(' ');
@@ -3243,6 +3251,65 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                 </div>
               </div>
             )}
+
+            {/* Additive Existing20 Editorial Deepening (never replaces existing content) */}
+            {(() => {
+              const effectiveAzSlug = activeExpandedTerm?.slug || selectedExpandedSlug || activeSymptom.slug;
+              const azAddendum = getExisting20ForAzSlug(effectiveAzSlug);
+              const azRareCrossLinks = getRare25CrossLinksForAzSlug(effectiveAzSlug);
+              if (!azAddendum && azRareCrossLinks.length === 0) return null;
+              return (
+                <div className="space-y-4 border-t border-[#E9EEF3] pt-5">
+                  {azAddendum && (
+                    <div className="rounded-2xl border border-[#D5DEE7] bg-[#F7F8F6] p-4 sm:p-5 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span className="font-semibold uppercase tracking-wider text-[#1B2A41]">
+                          {isEn ? 'Clinical Clarification Addendum' : 'Klinik Derinleştirme Notu'}
+                        </span>
+                        <span className="text-[#566A77]">
+                          {isEn ? 'Editorial draft · Pending review' : 'Editoryal taslak · İnceleme bekliyor'}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm font-medium text-[#0F1C2E]">
+                        {isEn ? azAddendum.plainLanguageQueryEn : azAddendum.plainLanguageQueryTr}
+                      </p>
+                      <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                        {isEn ? azAddendum.proposedAddendumEn : azAddendum.proposedAddendumTr}
+                      </p>
+                    </div>
+                  )}
+
+                  {azRareCrossLinks.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
+                        {isEn ? 'Related Merak Concepts (Under Review)' : 'İlgili Merak Kavramları (İncelemede)'}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {azRareCrossLinks.map((cand) => {
+                          const candSlug = isEn ? cand.slugEn : cand.slugTr;
+                          const href = `${getRoutePath('merak', undefined, undefined, lang)}?candidate=${encodeURIComponent(candSlug)}`;
+                          return (
+                            <a
+                              key={cand.id}
+                              href={href}
+                              rel="nofollow"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handlePortalJump('merak', undefined, `candidate:${candSlug}`);
+                              }}
+                              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] inline-flex items-center gap-1.5 transition-colors"
+                            >
+                              <span>{cand.name[lang]}</span>
+                              <ChevronRight className="w-3.5 h-3.5 text-[#566A77]" />
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Primary References */}
             <div className="border-t border-[#D5DEE7] pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#566A77]">

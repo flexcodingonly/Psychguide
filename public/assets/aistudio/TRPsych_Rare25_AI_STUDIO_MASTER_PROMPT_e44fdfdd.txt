@@ -1,0 +1,18 @@
+# TRPSYCH LABS — RARE CONCEPTS CONTENT INSTALL / CLINICAL REVIEW
+Target: flexcodingonly/Psychguide. Read latest HEAD first.
+Use attached TRPsych_Rare25_TR_EN_CONTENT.json as author-supplied editorial source data. NEVER REWRITE OR EXPAND THE 25 CLINICAL ARTICLES FROM SCRATCH; insert or reconcile records using supplied fields and current repository schemas. Do not invent verification, Google search metrics, citations or publication dates.
+
+PHASE A: INVENTORY & EXACT DEDUP
+Inspect src/data/merakDataset.ts (100), src/data/phenomenaData.ts (80), and psychiatryAZ core/expanded datasets (458). Compare all 25 topics by id, Turkish and English names, synonyms, lemma, concept, topic and route. If a concept exists under a different name, expand existing record or link to it; do not create a competing canonical article. Use internal links to cross-reference overlapping collections. Preserve existing 100/80/458 and all SEO mappings.
+
+PHASE B: CONTENT & CLINICAL INTEGRITY
+Reconcile source reference URLs against primary text and source section. Each source is labeled topic-level only, NOT line-by-line verified. Do not pretend all citations are audited. Mark all new records pending_physician_review; provide full intros, differential, natural-language FAQ, scope and status fields in both TR/EN. Do not classify constructs as official DSM-5-TR diagnoses. Use practical human-readable terms and short natural H1s, not 25 hardcoded promotional numbers. No phantom content-only placeholders or fake experts. If source or claim cannot be verified, retain private editor preview and report.
+
+PHASE C: UI
+Reuse existing Psychopedia/Merak/Phenomena layouts, keep three-way navigation and existing colorful themes. Do not add a fourth portal, hero widgets, big counts or global navigation. Only insert 25 entries into existing Merak taxonomy after checking schema compatibility. Extend existing articles for 20 backlog topics only without reducing or overwriting their original content and medical caveats.
+
+PHASE D: SEO INTEGRITY, BUT NO EARLY SEO REGENERATION
+This package is an editorial content addendum to the existing 04 → 05 → 03 master sequence. Do NOT execute a separate global SEO regeneration now. Preserve all old URLs, keyword mappings, canonical, hreflang, sitemap, redirects, and robots. Gather a before/after change manifest, verify no losses with read-only checks; defer any sitemap and SEO generator modifications to the final Phase 03 of the previously approved master update. Publish new standalone routes only if physician review, source validation and SEO eligibility all pass, otherwise keep drafts non-public. Do not conflate a drafted topic with a new indexable page.
+
+PHASE E: TESTS & REPORT
+TypeScript lint and unit tests now; build and SEO validation only as needed in existing normal CI without intentionally triggering a separate global SEO regeneration. Final sitemap/SEO generation belongs to Master Update 03. Check 25 candidate integrity, no missing TR/EN, source links, no misleading clinical statuses, zero duplicate IDs/canonicals, no lost old entries or keywords. Report additions, merges, rejected/held records, editorial review limitations and real Google Trends evidence separately. Keep final implementation report concise.

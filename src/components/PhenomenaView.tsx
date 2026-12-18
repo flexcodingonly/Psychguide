@@ -4,6 +4,8 @@ import {
   ArrowUpAZ,
   ArrowUpRight,
   Brain,
+  ChevronDown,
+  ChevronUp,
   Search,
   X
 } from 'lucide-react';
@@ -20,6 +22,10 @@ import {
   resolvePhenomenaLinkedTarget,
   searchPhenomenaTerms
 } from '../data/phenomenaData';
+import {
+  getExisting20ForPhenomenaId,
+  getRare25CrossLinksForPhenomenaCategory
+} from '../data/psychopediaAddendumData';
 import { PsychopediaDisplay } from './PsychopediaDisplay';
 
 interface PhenomenaViewProps {
@@ -31,6 +37,7 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
   const [selectedCategory, setSelectedCategory] = useState<PhenomenaCategoryId | 'ALL'>('ALL');
   const [query, setQuery] = useState('');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [expandedTermId, setExpandedTermId] = useState<string | null>(null);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -48,7 +55,7 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
   const handleLinkedClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     portal: UserPortalMode,
-    targetId: string
+    targetId?: string
   ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
@@ -73,23 +80,22 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
             <h1 className="font-serif font-semibold text-3xl sm:text-4xl text-[#D5E9E3] leading-tight">
               Phenomena
             </h1>
-            <p className="text-sm sm:text-base text-[#8CB5AE] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#A3C6BF] leading-relaxed">
               {isEn ? 'Beyond the familiar mind.' : 'Alışılmış zihnin ötesinde.'}
             </p>
           </div>
         </div>
 
-        <div className="text-xs font-mono tabular-nums text-[#8CB5AE] shrink-0">
-          {PHENOMENA_TERMS.length} {isEn ? 'indexed concepts' : 'kayıtlı kavram'} ·{' '}
+        <div className="text-xs font-mono tabular-nums text-[#A3C6BF] shrink-0">
           {PHENOMENA_CATEGORIES.length} {isEn ? 'domains' : 'alan'}
         </div>
       </header>
 
       {/* Subtle Academic Scope Notice */}
-      <p className="text-xs text-[#8CB5AE] border-b border-[#305354]/70 pb-4 leading-relaxed">
+      <p className="text-xs text-[#A3C6BF] border-b border-[#305354]/70 pb-4 leading-relaxed">
         {isEn
-          ? 'This is an initial editorial inventory, not a list of recognized psychiatric diagnoses.'
-          : 'Bu bölüm, resmî bir psikiyatrik tanı listesi değil; editoryal kapsam planlamasına yönelik başlangıç dizinidir.'}
+          ? 'Conceptual and phenomenological directory for clinical curiosity, distinct from formal psychiatric diagnoses.'
+          : 'Resmî psikiyatrik tanı listesi değil; algısal, bilişsel, uyku ve kültürel fenomenleri incelemeye yönelik kavramsal dizindir.'}
       </p>
 
       {/* Search + Alphabetical Sort */}
@@ -105,14 +111,14 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
                 isEn ? 'Filter Phenomena index...' : 'Phenomena dizininde filtrele...'
               }
               aria-label={isEn ? 'Filter Phenomena index' : 'Phenomena dizininde ara'}
-              className="w-full min-h-[44px] px-3 bg-transparent text-sm text-[#D5E9E3] placeholder-[#8CB5AE] focus:outline-none"
+              className="w-full min-h-[44px] px-3 bg-transparent text-sm text-[#D5E9E3] placeholder-[#A3C6BF] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={isEn ? 'Clear search' : 'Aramayı temizle'}
-                className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center text-[#8CB5AE] hover:text-[#D5E9E3] cursor-pointer"
+                className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center text-[#A3C6BF] hover:text-[#D5E9E3] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -123,7 +129,7 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
             type="button"
             onClick={() => setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
             aria-label={isEn ? 'Toggle alphabetical sort' : 'Alfabetik sıralamayı değiştir'}
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#183B3D] hover:bg-[#28585A] border border-[#305354] inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[#D5E9E3] transition-colors cursor-pointer shrink-0"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#183B3D] hover:bg-[#28585A] border border-[#305354] inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[#D5E9E3] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A3C9C1]"
           >
             {sortDirection === 'asc' ? (
               <ArrowDownAZ className="w-4 h-4 text-[#A3C9C1]" />
@@ -137,9 +143,9 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
             <button
               type="button"
               onClick={() => setSelectedCategory('ALL')}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#28585A] hover:bg-[#305354] border border-[#A3C9C1]/40 text-xs sm:text-sm font-medium text-[#D5E9E3] transition-colors cursor-pointer shrink-0"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#28585A] hover:bg-[#305354] border border-[#A3C9C1]/40 text-xs sm:text-sm font-medium text-[#D5E9E3] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A3C9C1]"
             >
-              {isEn ? `All Domains (${PHENOMENA_TERMS.length})` : `Tümü (${PHENOMENA_TERMS.length})`}
+              {isEn ? 'All Domains' : 'Tüm Alanlar'}
             </button>
           )}
         </div>
@@ -175,7 +181,7 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
                     {count}
                   </span>
                 </div>
-                <span className="text-[11px] leading-snug text-[#8CB5AE] line-clamp-2">
+                <span className="text-[11px] leading-snug text-[#A3C6BF] line-clamp-2">
                   {isEn ? cat.subtitleEn : cat.subtitleTr}
                 </span>
               </button>
@@ -186,7 +192,7 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
 
       {/* Term Directory */}
       <section aria-label={isEn ? 'Phenomena term inventory' : 'Phenomena terim dizini'} className="space-y-3">
-        <div className="flex items-center justify-between text-xs text-[#8CB5AE] pb-1">
+        <div className="flex items-center justify-between text-xs text-[#A3C6BF] pb-1">
           <span>
             {selectedCategory === 'ALL'
               ? isEn
@@ -202,54 +208,141 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
         </div>
 
         {visibleTerms.length === 0 ? (
-          <div className="bg-[#183B3D] border border-[#305354] rounded-xl p-6 text-center text-sm text-[#8CB5AE]">
+          <div className="bg-[#183B3D] border border-[#305354] rounded-xl p-6 text-center text-sm text-[#A3C6BF]">
             {isEn
               ? 'No matching concept names in this filter.'
               : 'Bu filtreyle eşleşen kavram adı bulunamadı.'}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {visibleTerms.map((term) => {
               const primaryName = getPhenomenaTermLabel(term, lang);
               const secondaryName = getPhenomenaSecondaryLabel(term, lang);
               const cat = PHENOMENA_CATEGORIES_MAP[term.categoryId];
               const linked = resolvePhenomenaLinkedTarget(term, lang);
-
-              if (linked) {
-                const href = getRoutePath(linked.portal, undefined, linked.targetId, lang);
-                return (
-                  <a
-                    key={term.id}
-                    href={href}
-                    onClick={(e) => handleLinkedClick(e, linked.portal, linked.targetId)}
-                    className="group min-h-[68px] rounded-xl bg-[#183B3D] hover:bg-[#28585A] border border-[#305354] hover:border-[#A3C9C1]/70 px-4 py-3 flex items-center justify-between gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A3C9C1]"
-                  >
-                    <div className="min-w-0 space-y-0.5">
-                      <div className="text-sm sm:text-[15px] font-medium text-[#D5E9E3] leading-snug">
-                        {primaryName}
-                      </div>
-                      <div className="text-xs text-[#8CB5AE] truncate">
-                        {isEn ? cat.nameEn : cat.nameTr} · {secondaryName}
-                      </div>
-                    </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#A3C9C1] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none" />
-                  </a>
-                );
-              }
+              const addendum = getExisting20ForPhenomenaId(term.id);
+              const relatedCandidates = getRare25CrossLinksForPhenomenaCategory(term.categoryId).slice(0, 2);
+              const isExpanded = expandedTermId === term.id;
+              const linkedHref = linked
+                ? getRoutePath(linked.portal, undefined, linked.targetId, lang)
+                : undefined;
 
               return (
                 <div
                   key={term.id}
-                  className="min-h-[68px] rounded-xl bg-[#183B3D]/70 border border-[#305354]/80 px-4 py-3 flex items-center justify-between gap-3"
+                  className={`rounded-xl border transition-colors ${
+                    isExpanded
+                      ? 'bg-[#1D4446] border-[#A3C9C1]'
+                      : 'bg-[#183B3D] hover:bg-[#1E4749] border-[#305354]'
+                  }`}
                 >
-                  <div className="min-w-0 space-y-0.5">
-                    <div className="text-sm sm:text-[15px] font-medium text-[#D5E9E3] leading-snug">
-                      {primaryName}
-                    </div>
-                    <div className="text-xs text-[#8CB5AE] truncate">
-                      {isEn ? cat.nameEn : cat.nameTr} · {secondaryName}
-                    </div>
+                  <div className="min-h-[68px] px-4 py-3 flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedTermId((prev) => (prev === term.id ? null : term.id))}
+                      className="flex-1 min-w-0 text-left flex items-center justify-between gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A3C9C1]"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="text-sm sm:text-[15px] font-medium text-[#D5E9E3] leading-snug">
+                          {primaryName}
+                        </div>
+                        <div className="text-xs text-[#A3C6BF] truncate">
+                          {isEn ? cat.nameEn : cat.nameTr} · {secondaryName}
+                        </div>
+                      </div>
+                      {isExpanded ? (
+                        <ChevronUp className="w-4 h-4 text-[#A3C9C1] shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-[#A3C9C1] shrink-0" />
+                      )}
+                    </button>
+
+                    {linked && linkedHref && (
+                      <a
+                        href={linkedHref}
+                        onClick={(e) => handleLinkedClick(e, linked.portal, linked.targetId)}
+                        aria-label={`${primaryName} — ${isEn ? 'Open linked entry' : 'Bağlantılı maddeyi aç'}`}
+                        className="min-h-[40px] min-w-[40px] rounded-lg bg-[#10292C] hover:bg-[#28585A] border border-[#305354] hover:border-[#A3C9C1] inline-flex items-center justify-center text-[#A3C9C1] shrink-0 transition-colors"
+                      >
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
                   </div>
+
+                  {isExpanded && (
+                    <div className="px-4 pb-4 pt-3 border-t border-[#305354]/80 space-y-3 text-xs">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#A3C6BF]">
+                        <span className="px-2 py-0.5 rounded bg-[#10292C] border border-[#305354] text-[#D5E9E3]">
+                          {linked
+                            ? isEn
+                              ? 'Linked reference entry'
+                              : 'Bağlantılı kaynak maddesi'
+                            : isEn
+                            ? 'Descriptive phenomenon'
+                            : 'Fenomenolojik kavram'}
+                        </span>
+                        {term.aliases && term.aliases.length > 0 && (
+                          <span className="truncate">
+                            {isEn ? 'Also searched as:' : 'Alternatif ifadeler:'}{' '}
+                            {term.aliases.join(', ')}
+                          </span>
+                        )}
+                      </div>
+
+                      {addendum ? (
+                        <div className="rounded-lg bg-[#10292C]/80 border border-[#305354] p-3 space-y-1.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span className="font-semibold text-[#A3C9C1]">
+                              {isEn ? addendum.plainLanguageQueryEn : addendum.plainLanguageQueryTr}
+                            </span>
+                            <span className="text-[#A3C6BF]">
+                              {isEn ? 'Editorial draft' : 'Editoryal taslak'}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#D5E9E3] leading-relaxed">
+                            {isEn ? addendum.proposedAddendumEn : addendum.proposedAddendumTr}
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="text-[#D5E9E3]/90 leading-relaxed">
+                          {isEn ? cat.subtitleEn : cat.subtitleTr}
+                        </p>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {linked && linkedHref && (
+                          <a
+                            href={linkedHref}
+                            onClick={(e) => handleLinkedClick(e, linked.portal, linked.targetId)}
+                            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#A3C9C1] hover:bg-[#D5E9E3] text-[#10292C] font-semibold inline-flex items-center gap-1.5 transition-colors"
+                          >
+                            <span>{isEn ? 'Read More' : 'Daha Fazla Oku'}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+
+                        {relatedCandidates.map((cand) => {
+                          const baseMerak = getRoutePath('merak', undefined, undefined, lang);
+                          const candSlug = isEn ? cand.slugEn : cand.slugTr;
+                          return (
+                            <a
+                              key={cand.id}
+                              href={`${baseMerak}?candidate=${encodeURIComponent(candSlug)}`}
+                              rel="nofollow"
+                              onClick={(e) =>
+                                handleLinkedClick(e, 'merak', `candidate:${candSlug}`)
+                              }
+                              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#10292C] hover:bg-[#28585A] border border-[#305354] text-[#D5E9E3] inline-flex items-center gap-1.5 transition-colors"
+                            >
+                              <span>{cand.name[lang]}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-[#A3C9C1]" />
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}

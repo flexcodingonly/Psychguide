@@ -206,9 +206,16 @@ export default function App() {
   const [medPsychTargetSlug, setMedPsychTargetSlug] = useState<string | undefined>(() =>
     initialRoute?.portal === 'medpsych_nexus' ? initialRoute.targetId : undefined
   );
-  const [merakTarget, setMerakTarget] = useState<string | undefined>(() =>
-    initialRoute?.portal === 'merak' ? initialRoute.targetId : undefined
-  );
+  const [merakTarget, setMerakTarget] = useState<string | undefined>(() => {
+    if (initialRoute?.portal === 'merak') {
+      if (!initialRoute.targetId && typeof window !== 'undefined') {
+        const candidateSlug = new URLSearchParams(window.location.search).get('candidate')?.trim();
+        if (candidateSlug) return `candidate:${candidateSlug}`;
+      }
+      return initialRoute.targetId;
+    }
+    return undefined;
+  });
   const [constellationNodeId, setConstellationNodeId] = useState<string | undefined>(() => {
     if (initialRoute?.portal === 'evidence_constellation' && typeof window !== 'undefined') {
       const nodeParam = new URLSearchParams(window.location.search).get('node');
@@ -780,16 +787,23 @@ export default function App() {
         targetId: medPsychTargetSlug
       });
     } else if (userMode === 'merak') {
-      const routeState: RouteState = { portal: 'merak', targetId: merakTarget, lang };
-      updateRouteUrl(routeState, useReplace);
-      syncSeoMetadata(routeState);
+      const isCandidateTarget = Boolean(merakTarget?.startsWith('candidate:'));
+      const candidateSlug = isCandidateTarget ? merakTarget!.slice('candidate:'.length) : '';
+      const candidateSearch = candidateSlug ? `?candidate=${encodeURIComponent(candidateSlug)}` : '';
+      const routeState: RouteState = {
+        portal: 'merak',
+        targetId: isCandidateTarget ? undefined : merakTarget,
+        lang
+      };
+      updateRouteUrl(routeState, useReplace, candidateSearch);
+      syncSeoMetadata(routeState, undefined, undefined, candidateSearch);
       addRecentlyViewed({
         id: merakTarget ? `merak-${merakTarget}` : 'merak-portal',
         title: lang === 'en' ? 'Merak · The Curiosity Lab' : 'Merak · Bilim & Psikoloji Merakı',
         subtitle:
           lang === 'en'
-            ? '100 Psychiatric Concepts & 62 Sources'
-            : '100 Psikiyatrik Kavram ve 62 Kaynak',
+            ? 'Psychopedia · Phenomena & Conceptual Curiosities'
+            : 'Psychopedia · Fenomenler ve Kavram Keşif Alanı',
         category: 'portal',
         portal: 'merak',
         targetId: merakTarget

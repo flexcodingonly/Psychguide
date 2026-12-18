@@ -6,6 +6,7 @@ import {
 } from '../types.ts';
 import { normalizeSearchText } from '../utils/searchNormalization.ts';
 import { MERAK_RAW_DATASET } from './merakDataset.ts';
+import { getExisting20ForMerakId } from './psychopediaAddendumData.ts';
 
 export const MERAK_ARCHIVE_PAGE_SIZE = 12;
 
@@ -184,6 +185,7 @@ export function filterMerakArchiveEntries(params: {
     }
     if (qNorm) {
       const cat = MERAK_CATEGORIES_MAP[entry.categoryId];
+      const addendum = getExisting20ForMerakId(entry.id);
       const haystack = normalizeSearchText(
         [
           entry.name.tr,
@@ -195,7 +197,9 @@ export function filterMerakArchiveEntries(params: {
           entry.slugTr,
           entry.slugEn,
           cat?.tr || '',
-          cat?.en || ''
+          cat?.en || '',
+          addendum?.plainLanguageQueryTr || '',
+          addendum?.plainLanguageQueryEn || ''
         ].join(' ')
       );
       if (!haystack.includes(qNorm)) {

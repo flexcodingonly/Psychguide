@@ -227,5 +227,8 @@ export function hasFilterOrWorkspaceQuery(portal: UserPortalMode, search: string
   if (portal === 'patient') {
     return search.includes('term=') || search.includes('tab=');
   }
+  if (portal === 'merak') {
+    return search.includes('candidate=');
+  }
   return false;
 }

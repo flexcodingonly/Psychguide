@@ -1,4 +1,5 @@
 import type { AppLanguage, UserPortalMode } from '../types';
+import { normalizeSearchText } from '../utils/searchNormalization';
 
 export type PhenomenaCategoryId =
   | 'self-consciousness'
@@ -1074,18 +1075,13 @@ export function searchPhenomenaTerms(
   lang: AppLanguage = 'tr',
   sortDirection: 'asc' | 'desc' = 'asc'
 ): PhenomenaTerm[] {
-  const q = query.trim().toLowerCase();
+  const q = normalizeSearchText(query);
   const filtered = PHENOMENA_TERMS.filter((term) => {
     if (categoryId !== 'ALL' && term.categoryId !== categoryId) return false;
     if (!q) return true;
-    const haystack = [
-      term.nameEn,
-      term.nameTr,
-      term.id,
-      ...(term.aliases ?? [])
-    ]
-      .join(' ')
-      .toLowerCase();
+    const haystack = normalizeSearchText(
+      [term.nameEn, term.nameTr, term.id, ...(term.aliases ?? [])].join(' ')
+    );
     return haystack.includes(q);
   });
 

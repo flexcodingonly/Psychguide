@@ -835,7 +835,7 @@ export function getRoutePath(
 
   if (portal === 'merak') {
     const base = isEn ? '/en/curiosity' : '/merak';
-    if (!targetId) return base;
+    if (!targetId || targetId.startsWith('candidate:')) return base;
     const parsed = parseMerakTarget(targetId);
     if (parsed?.kind === 'archive') {
       if (parsed.page <= 1) {
