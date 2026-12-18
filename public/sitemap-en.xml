@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://trpsikiyatri.com/en</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/" />
@@ -9518,7 +9518,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en/curiosity</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak" />
@@ -10505,6 +10505,546 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/mizofoni" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/misophonia" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/mizofoni" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/limerence</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/limerence" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/limerence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/limerence" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/parasocial-relationships</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/parasocial-relationships" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/parasocial-relationships" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/parasocial-relationships" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/ai-companion-attachment</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/ai-companion-attachment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/ai-companion-attachment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/ai-companion-attachment" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/avoidant-attachment</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/avoidant-attachment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/avoidant-attachment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/avoidant-attachment" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/fearful-avoidant-attachment</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/fearful-avoidant-attachment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/fearful-avoidant-attachment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/fearful-avoidant-attachment" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/anxious-avoidant-cycle</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/anxious-avoidant-cycle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/anxious-avoidant-cycle" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/anxious-avoidant-cycle" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/emotional-flooding</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/emotional-flooding" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/emotional-flooding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/emotional-flooding" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/high-functioning-anxiety</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/high-functioning-anxiety" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/high-functioning-anxiety" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/high-functioning-anxiety" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/hyperfixation</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/hyperfixation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/hyperfixation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/hyperfixation" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/pathological-demand-avoidance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/pathological-demand-avoidance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/pathological-demand-avoidance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/pathological-demand-avoidance" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/highly-sensitive-person</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/highly-sensitive-person" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/highly-sensitive-person" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/highly-sensitive-person" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/trypophobia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/trypophobia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/trypophobia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/trypophobia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/thalassophobia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/thalassophobia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/thalassophobia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/thalassophobia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/nomophobia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/nomophobia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/nomophobia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/nomophobia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/orthosomnia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/orthosomnia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/orthosomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/orthosomnia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/revenge-bedtime-procrastination</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/revenge-bedtime-procrastination" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/revenge-bedtime-procrastination" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/revenge-bedtime-procrastination" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/misokinesia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/misokinesia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/misokinesia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/misokinesia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/asmr</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/asmr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/asmr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/asmr" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/frisson</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/frisson" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/frisson" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/frisson" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/digital-hoarding</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/digital-hoarding" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/digital-hoarding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/digital-hoarding" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/emotional-permanence</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/emotional-permanence" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/emotional-permanence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/emotional-permanence" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/curiosity/compulsive-reassurance-seeking</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.66</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/merak/compulsive-reassurance-seeking" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/curiosity/compulsive-reassurance-seeking" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/merak/compulsive-reassurance-seeking" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychopedia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/psychopedia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychopedia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/psychopedia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/ipseity-disturbance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/ipseity-disturbance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/ipseity-disturbance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/ipseity-disturbance" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/cenesthesia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/cenesthesia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/cenesthesia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/cenesthesia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/transitivism</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/transitivism" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/transitivism" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/transitivism" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/loss-of-natural-self-evidence</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/loss-of-natural-self-evidence" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/loss-of-natural-self-evidence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/loss-of-natural-self-evidence" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/anosognosia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/anosognosia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/anosognosia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/anosognosia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/utilization-behavior</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/utilization-behavior" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/utilization-behavior" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/utilization-behavior" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/echopraxia-echolalia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/echopraxia-echolalia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/echopraxia-echolalia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/echopraxia-echolalia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/dopamine-supersensitivity</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/dopamine-supersensitivity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/dopamine-supersensitivity" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/dopamine-supersensitivity" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/ssri-emotional-blunting</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/ssri-emotional-blunting" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/ssri-emotional-blunting" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/ssri-emotional-blunting" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/tardive-dysphoria</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/tardive-dysphoria" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/tardive-dysphoria" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/tardive-dysphoria" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/antidepressant-tachyphylaxis</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/antidepressant-tachyphylaxis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/antidepressant-tachyphylaxis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/antidepressant-tachyphylaxis" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/paradoxical-disinhibition</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/paradoxical-disinhibition" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/paradoxical-disinhibition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/paradoxical-disinhibition" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/neuroleptic-induced-deficit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/neuroleptic-induced-deficit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/neuroleptic-induced-deficit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/neuroleptic-induced-deficit" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/psychotropic-rebound</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/psychotropic-rebound" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/psychotropic-rebound" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/psychotropic-rebound" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/ssri-activation-syndrome</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/ssri-activation-syndrome" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/ssri-activation-syndrome" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/ssri-activation-syndrome" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/lithium-fine-tremor</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/lithium-fine-tremor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/lithium-fine-tremor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/lithium-fine-tremor" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/pharmacodynamic-kindling</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/pharmacodynamic-kindling" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/pharmacodynamic-kindling" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/pharmacodynamic-kindling" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/pareidolia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/pareidolia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/pareidolia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/pareidolia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/eidetic-imagery</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/eidetic-imagery" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/eidetic-imagery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/eidetic-imagery" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/synesthesia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/synesthesia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/synesthesia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/synesthesia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/sensory-gating-deficit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/sensory-gating-deficit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/sensory-gating-deficit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/sensory-gating-deficit" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/presque-vu</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/presque-vu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/presque-vu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/presque-vu" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/pgad</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/pgad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/pgad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/pgad" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/postcoital-dysphoria</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/postcoital-dysphoria" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/postcoital-dysphoria" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/postcoital-dysphoria" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/sexual-anhedonia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/sexual-anhedonia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/sexual-anhedonia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/sexual-anhedonia" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/spectatoring</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/spectatoring" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/spectatoring" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/spectatoring" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/dual-control-model</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/dual-control-model" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/dual-control-model" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/dual-control-model" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/erotic-plasticity</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/erotic-plasticity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/erotic-plasticity" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/erotic-plasticity" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/courtship-disorder-model</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/courtship-disorder-model" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/courtship-disorder-model" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/courtship-disorder-model" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/rem-dream-enactment</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/rem-dream-enactment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/rem-dream-enactment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/rem-dream-enactment" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/confusional-arousal</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/confusional-arousal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/confusional-arousal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/confusional-arousal" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/hikikomori</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/hikikomori" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/hikikomori" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/hikikomori" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/delusional-mood-vs-panic</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/delusional-mood-vs-panic" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/delusional-mood-vs-panic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/delusional-mood-vs-panic" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/obsessional-doubt-vs-delusion</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/obsessional-doubt-vs-delusion" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/obsessional-doubt-vs-delusion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/obsessional-doubt-vs-delusion" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/pseudohallucination-vs-hallucination</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/pseudohallucination-vs-hallucination" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/pseudohallucination-vs-hallucination" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/pseudohallucination-vs-hallucination" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/phenomena/cultural-idiom-vs-syndrome</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/phenomena/cultural-idiom-vs-syndrome" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/phenomena/cultural-idiom-vs-syndrome" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/phenomena/cultural-idiom-vs-syndrome" />
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en/neuropsychiatry</loc>

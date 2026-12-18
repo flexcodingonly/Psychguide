@@ -42,12 +42,15 @@ import {
 } from '../data/merakData';
 import {
   RARE25_CANDIDATE_CONCEPTS,
+  RARE25_STANDALONE_CONCEPTS,
   extractRare25DomainLabel,
+  findRare25StandaloneBySlug,
   getExisting20ForMerakId,
   getRare25CrossLinksForMerakId,
   parseRare25CandidateFromTarget,
   type Rare25CandidateConcept
 } from '../data/psychopediaAddendumData';
+import { PremiumTermPage } from './PremiumTermPage';
 
 interface MerakPortalViewProps {
   initialTarget?: string;
@@ -116,13 +119,25 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
 
   const parsedTarget = useMemo(() => parseMerakTarget(initialTarget), [initialTarget]);
 
-  const candidateEntry = useMemo(() => {
-    if (parsedTarget) return undefined;
+  const { candidateEntry, isStandaloneRare25 } = useMemo(() => {
+    if (parsedTarget) return { candidateEntry: undefined, isStandaloneRare25: false };
     if (initialTarget?.startsWith('candidate:')) {
-      return parseRare25CandidateFromTarget(initialTarget);
+      return {
+        candidateEntry: parseRare25CandidateFromTarget(initialTarget),
+        isStandaloneRare25: false
+      };
+    }
+    if (initialTarget) {
+      const standalone = findRare25StandaloneBySlug(initialTarget);
+      if (standalone) {
+        return { candidateEntry: standalone, isStandaloneRare25: true };
+      }
     }
     const search = !initialTarget && typeof window !== 'undefined' ? window.location.search : '';
-    return parseRare25CandidateFromTarget(initialTarget, search);
+    return {
+      candidateEntry: parseRare25CandidateFromTarget(initialTarget, search),
+      isStandaloneRare25: false
+    };
   }, [initialTarget, parsedTarget]);
 
   const [discoveryCategoryId, setDiscoveryCategoryId] = useState<string>('ALL');
@@ -244,6 +259,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
       });
     } else if (candidateEntry) {
       const cat = MERAK_CATEGORIES_MAP[candidateEntry.merakCategoryId];
+      const candSlug = isEn ? candidateEntry.slugEn : candidateEntry.slugTr;
       addRecentlyViewed({
         id: `merak-cand-${candidateEntry.id}`,
         title: candidateEntry.name[lang],
@@ -252,10 +268,10 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
           : candidateEntry.clinicalStatusLabel[lang],
         category: 'merak',
         portal: 'merak',
-        targetId: `candidate:${isEn ? candidateEntry.slugEn : candidateEntry.slugTr}`
+        targetId: isStandaloneRare25 ? candSlug : `candidate:${candSlug}`
       });
     }
-  }, [parsedTarget, candidateEntry, lang, isEn]);
+  }, [parsedTarget, candidateEntry, isStandaloneRare25, lang, isEn]);
 
   const navigateTarget = (nextTarget: string | undefined) => {
     if (onSyncTarget) {
@@ -305,11 +321,26 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
         lang
       );
     }
+    if (candidateEntry && isStandaloneRare25) {
+      return getRoutePath(
+        'merak',
+        undefined,
+        isEn ? candidateEntry.slugEn : candidateEntry.slugTr,
+        lang
+      );
+    }
     return discoveryHref;
-  }, [parsedTarget, lang, isEn, discoveryHref]);
+  }, [parsedTarget, candidateEntry, isStandaloneRare25, lang, isEn, discoveryHref]);
 
-  const getCandidateHref = (candidate: Rare25CandidateConcept) =>
-    `${discoveryHref}?candidate=${encodeURIComponent(isEn ? candidate.slugEn : candidate.slugTr)}`;
+  const getCandidateHref = (candidate: Rare25CandidateConcept) => {
+    if (!candidate.canonicalOverlapAz) {
+      return getRoutePath('merak', undefined, isEn ? candidate.slugEn : candidate.slugTr, lang);
+    }
+    const azTarget = isEn
+      ? `symptoms/${candidate.canonicalOverlapAz.slugEn}`
+      : `belirtiler/${candidate.canonicalOverlapAz.slugTr}`;
+    return getRoutePath('patient', undefined, azTarget, lang);
+  };
 
   const renderEditorialNotice = () => (
     <div
@@ -324,7 +355,101 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
   );
 
   // ---------------------------------------------------------------------------
-  // 0. RARE25 CANDIDATE PREVIEW (?candidate=<slug> · noindex, follow)
+  // 0A. STANDALONE RARE25 CONCEPT PAGE (/merak/<slugTr> | /en/curiosity/<slugEn>)
+  // ---------------------------------------------------------------------------
+  if (candidateEntry && isStandaloneRare25) {
+    const category = MERAK_CATEGORIES_MAP[candidateEntry.merakCategoryId];
+    const otherLang: AppLanguage = isEn ? 'tr' : 'en';
+    const candidateSlug = isEn ? candidateEntry.slugEn : candidateEntry.slugTr;
+    const standaloneIdx = RARE25_STANDALONE_CONCEPTS.findIndex((c) => c.id === candidateEntry.id);
+    const prevCand =
+      RARE25_STANDALONE_CONCEPTS[
+        (standaloneIdx - 1 + RARE25_STANDALONE_CONCEPTS.length) % RARE25_STANDALONE_CONCEPTS.length
+      ];
+    const nextCand =
+      RARE25_STANDALONE_CONCEPTS[(standaloneIdx + 1) % RARE25_STANDALONE_CONCEPTS.length];
+    const faqs = isEn ? candidateEntry.faqEn : candidateEntry.faqTr;
+
+    return (
+      <div className="space-y-6">
+        <PremiumTermPage
+          lang={lang}
+          collectionLabel="PSYCHOPEDIA / MERAK"
+          domainLabel={category ? category[lang] : isEn ? 'Curiosity Lab' : 'Merak'}
+          classificationLabel={candidateEntry.clinicalStatusLabel[lang]}
+          reviewStatusLabel={
+            isEn ? 'Under Development · Pending Physician Review' : 'Geliştiriliyor · Hekim İncelemesi Bekliyor'
+          }
+          indexCode={`M-${String(candidateEntry.indexNumber).padStart(2, '0')}`}
+          title={candidateEntry.name[lang]}
+          counterpartTitle={candidateEntry.name[otherLang]}
+          summaryParagraphs={[candidateEntry.intro[lang]]}
+          framingHeading={
+            isEn ? 'Differential Context & Clinical Caveat' : 'Ayırıcı Çerçeve ve Klinik Not'
+          }
+          framingBody={
+            isEn ? candidateEntry.clinicalNoteEn : candidateEntry.clinicalDifferentialAndCaveatsTr
+          }
+          faqs={faqs}
+          crossLinks={candidateEntry.crossLinks.map((link) => {
+            const targetSlug = isEn ? link.targetIdEn : link.targetIdTr;
+            return {
+              label: isEn ? link.labelEn : link.labelTr,
+              href: getRoutePath(link.portal, undefined, targetSlug || undefined, lang),
+              portal: link.portal,
+              targetId: targetSlug || undefined
+            };
+          })}
+          references={candidateEntry.references.map((ref) => ({
+            label: extractRare25DomainLabel(ref.url, lang),
+            url: ref.url
+          }))}
+          editorialNotice={MERAK_EDITORIAL_NOTE[lang]}
+          routePath={currentRoutePath}
+          bookmarkConfig={{
+            id: `merak-cand-${candidateEntry.id}`,
+            title: candidateEntry.name[lang],
+            subtitle: `${category ? category[lang] : 'Merak'} · ${candidateEntry.clinicalStatusLabel[lang]}`,
+            portal: 'merak',
+            targetId: candidateSlug
+          }}
+          breadcrumbs={[
+            {
+              label: isEn ? 'Return to Curiosity Discovery' : 'Merak Keşif Alanına Dön',
+              href: discoveryHref,
+              onNavigate: () => navigateTarget(undefined)
+            },
+            {
+              label: isEn ? 'Archive' : 'Arşiv',
+              href: archiveHref,
+              onNavigate: () => navigateTarget('archive')
+            }
+          ]}
+          prevLink={{
+            label: prevCand.name[lang],
+            href: getRoutePath('merak', undefined, isEn ? prevCand.slugEn : prevCand.slugTr, lang),
+            onNavigate: () => navigateTarget(isEn ? prevCand.slugEn : prevCand.slugTr)
+          }}
+          nextLink={{
+            label: nextCand.name[lang],
+            href: getRoutePath('merak', undefined, isEn ? nextCand.slugEn : nextCand.slugTr, lang),
+            onNavigate: () => navigateTarget(isEn ? nextCand.slugEn : nextCand.slugTr)
+          }}
+          onNavigatePortal={onNavigatePortal}
+        />
+
+        <PsychopediaDisplay
+          context="merak_concept_detail"
+          active="merak"
+          tone="dark"
+          onNavigatePortal={onNavigatePortal}
+        />
+      </div>
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 0B. RARE25 CANONICAL-OVERLAP PREVIEW (?candidate=<slug>)
   // ---------------------------------------------------------------------------
   if (candidateEntry) {
     const category = MERAK_CATEGORIES_MAP[candidateEntry.merakCategoryId];
@@ -484,9 +609,15 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
               </div>
             </div>
             <div>
-              <div className="text-[#B9A9CC]">{isEn ? 'Indexing Status' : 'Dizinleme Durumu'}</div>
+              <div className="text-[#B9A9CC]">{isEn ? 'Publication Status' : 'Yayın Durumu'}</div>
               <div className="mt-0.5 font-medium text-[#C8BBD2]">
-                {isEn ? 'Editorial Preview (noindex)' : 'Ön İzleme Taslağı (noindex)'}
+                {candidateEntry.canonicalOverlapAz
+                  ? isEn
+                    ? 'Public · Canonical A–Z Exists'
+                    : 'Yayında · Kanonik A–Z Mevcut'
+                  : isEn
+                  ? 'Public · Pending Physician Review'
+                  : 'Yayında · Hekim İncelemesi Bekliyor'}
               </div>
             </div>
           </div>
@@ -781,18 +912,35 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
               {isEn ? 'Related Concepts' : 'İlgili Kavramlar'}
             </h2>
             <div className="flex flex-wrap gap-2.5">
-              {relatedCandidates.map((cand) => (
-                <a
-                  key={cand.id}
-                  href={getCandidateHref(cand)}
-                  rel="nofollow"
-                  onClick={(e) => handleLinkClick(e, `candidate:${isEn ? cand.slugEn : cand.slugTr}`)}
-                  className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#22152E] hover:bg-[#2F1D40] border border-[#C8A45D]/40 text-xs font-medium text-[#F6F1EB] inline-flex items-center gap-2 transition-colors"
-                >
-                  <span>{cand.name[lang]}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF63]" />
-                </a>
-              ))}
+              {relatedCandidates.map((cand) => {
+                const azOverlap = cand.canonicalOverlapAz;
+                const candTarget = azOverlap
+                  ? isEn
+                    ? `symptoms/${azOverlap.slugEn}`
+                    : `belirtiler/${azOverlap.slugTr}`
+                  : isEn
+                  ? cand.slugEn
+                  : cand.slugTr;
+                return (
+                  <a
+                    key={cand.id}
+                    href={getCandidateHref(cand)}
+                    onClick={(e) => {
+                      if (!isPlainLeftClick(e)) return;
+                      e.preventDefault();
+                      if (azOverlap) {
+                        onNavigatePortal('patient', undefined, candTarget);
+                      } else {
+                        navigateTarget(candTarget);
+                      }
+                    }}
+                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#22152E] hover:bg-[#2F1D40] border border-[#C8A45D]/40 text-xs font-medium text-[#F6F1EB] inline-flex items-center gap-2 transition-colors"
+                  >
+                    <span>{cand.name[lang]}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF63]" />
+                  </a>
+                );
+              })}
             </div>
           </section>
         )}
@@ -1293,14 +1441,27 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
                 }
 
                 const cand = hit.candidate;
+                const azOverlap = cand.canonicalOverlapAz;
+                const candTarget = azOverlap
+                  ? isEn
+                    ? `symptoms/${azOverlap.slugEn}`
+                    : `belirtiler/${azOverlap.slugTr}`
+                  : isEn
+                  ? cand.slugEn
+                  : cand.slugTr;
                 return (
                   <a
                     key={cand.id}
                     href={getCandidateHref(cand)}
-                    rel="nofollow"
-                    onClick={(e) =>
-                      handleLinkClick(e, `candidate:${isEn ? cand.slugEn : cand.slugTr}`)
-                    }
+                    onClick={(e) => {
+                      if (!isPlainLeftClick(e)) return;
+                      e.preventDefault();
+                      if (azOverlap) {
+                        onNavigatePortal('patient', undefined, candTarget);
+                      } else {
+                        navigateTarget(candTarget);
+                      }
+                    }}
                     className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[#22152E] transition-colors"
                   >
                     <div className="min-w-0">
@@ -1308,7 +1469,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
                         {cand.name[lang]}
                       </div>
                       <div className="text-[11px] text-[#B9A9CC] truncate">
-                        {isEn ? 'Editorial review draft' : 'Editoryal inceleme adayı'} ·{' '}
+                        {isEn ? 'Under review' : 'Hekim incelemesinde'} ·{' '}
                         {cand.clinicalStatusLabel[lang]}
                       </div>
                     </div>
@@ -1492,14 +1653,27 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {filteredCandidates.map((cand) => {
             const cat = MERAK_CATEGORIES_MAP[cand.merakCategoryId];
+            const azOverlap = cand.canonicalOverlapAz;
+            const candTarget = azOverlap
+              ? isEn
+                ? `symptoms/${azOverlap.slugEn}`
+                : `belirtiler/${azOverlap.slugTr}`
+              : isEn
+              ? cand.slugEn
+              : cand.slugTr;
             return (
               <a
                 key={cand.id}
                 href={getCandidateHref(cand)}
-                rel="nofollow"
-                onClick={(e) =>
-                  handleLinkClick(e, `candidate:${isEn ? cand.slugEn : cand.slugTr}`)
-                }
+                onClick={(e) => {
+                  if (!isPlainLeftClick(e)) return;
+                  e.preventDefault();
+                  if (azOverlap) {
+                    onNavigatePortal('patient', undefined, candTarget);
+                  } else {
+                    navigateTarget(candTarget);
+                  }
+                }}
                 className="group bg-[#1A1023] border border-[#3B264D] hover:border-[#D4AF63]/70 hover:bg-[#22152E] rounded-xl p-4 flex flex-col justify-between space-y-3 transition-colors"
               >
                 <div className="space-y-1.5">

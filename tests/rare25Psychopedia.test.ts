@@ -226,14 +226,42 @@ test('SSR rendering covers Psychopedia Hub, Merak Discovery/Detail/Candidate, Ph
   );
   assert.ok(azOverlapHtml.includes('İlgili Merak Kavramları'));
   assert.ok(azOverlapHtml.includes('Göreve Başlayamama (Task Paralysis)'));
+  const rare25StandaloneHtml = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(
+      LanguageProvider,
+      { lang: 'tr', setLanguage: () => {} },
+      React.createElement(MerakPortalView, {
+        initialTarget: 'limerence',
+        onNavigatePortal: () => {}
+      })
+    )
+  );
+  assert.ok(rare25StandaloneHtml.includes('Geliştiriliyor'));
+  assert.ok(rare25StandaloneHtml.indexOf('<article') < rare25StandaloneHtml.indexOf('data-psychopedia-mode="minimal"'));
+
+  const phenomenaStandaloneHtml = ReactDOMServer.renderToStaticMarkup(
+    React.createElement(
+      LanguageProvider,
+      { lang: 'en', setLanguage: () => {} },
+      React.createElement(PhenomenaView, {
+        initialTarget: 'ipseity-disturbance',
+        onNavigatePortal: () => {}
+      })
+    )
+  );
+  assert.ok(phenomenaStandaloneHtml.includes('Ipseity Disturbance'));
+  assert.ok(phenomenaStandaloneHtml.includes('Under Development'));
 });
 
-test('Preserved baseline datasets and SEO route baseline remain untouched', () => {
+test('Preserved baseline datasets and expanded SEO route count remain intact', () => {
   assert.equal(MERAK_ENTRIES.length, 100);
   assert.equal(MERAK_SOURCES.length, 62);
   assert.equal(PHENOMENA_TERMS.length, 80);
 
   const seoRoutes = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/seo-routes.json'), 'utf8'));
-  assert.equal(seoRoutes.counts.indexableTotal, 2550);
-  assert.equal(Object.keys(seoRoutes.routes).length, 2550);
+  assert.equal(seoRoutes.counts.indexableTotal, 2670);
+  assert.equal(Object.keys(seoRoutes.routes).length, 2670);
+  assert.ok(seoRoutes.routes['/merak/limerence']);
+  assert.ok(seoRoutes.routes['/en/curiosity/limerence']);
+  assert.equal(Boolean(seoRoutes.routes['/merak/task-paralysis']), false);
 });

@@ -60,6 +60,12 @@ import {
   getMerakArchiveTargetId
 } from '../src/data/merakData';
 import {
+  PHENOMENA_CATEGORIES,
+  PHENOMENA_CATEGORIES_MAP,
+  PHENOMENA_STANDALONE_TERMS
+} from '../src/data/phenomenaData';
+import { RARE25_STANDALONE_CONCEPTS } from '../src/data/psychopediaAddendumData';
+import {
   NEUROPSYCHIATRY_CATEGORIES,
   NEUROPSYCHIATRY_CATEGORY_MAP,
   NEUROPSYCHIATRY_TOPICS
@@ -202,6 +208,8 @@ export interface ClientSearchIndexRecord {
     | 'evidence_hub'
     | 'evidence_constellation'
     | 'merak'
+    | 'psychopedia'
+    | 'phenomena'
     | 'neuropsychiatry';
   section?: string;
   targetId?: string;
@@ -4276,6 +4284,293 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       approved: isReviewed,
       reviewStatus: entry.clinicalReviewStatus,
       terms: buildCompactTerms([entry.name.en, entry.name.tr, entry.clinicalStatus.en, cat?.en || '', entry.slugEn])
+    });
+  }
+
+  // 22 Standalone Rare25 Emerging Concepts under Merak (pending physician review)
+  for (const cand of RARE25_STANDALONE_CONCEPTS) {
+    const cat = MERAK_CATEGORIES_MAP[cand.merakCategoryId];
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `rare25-tr-${cand.id}`,
+          category: 'PSYCHIATRY_AZ',
+          language: 'tr',
+          audience: 'both',
+          searchIntent: 'general_informational',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/merak/${cand.slugTr}`,
+          primaryKeyword: `${cand.name.tr} merak güncel kavram`,
+          secondaryKeywords: [
+            cand.name.tr,
+            cand.clinicalStatusLabel.tr,
+            cat?.tr || 'Merak',
+            ...cand.searchIntentsTr
+          ],
+          synonyms: [cand.name.en, cand.slugTr.replace(/-/g, ' ')],
+          relatedEntities: [cand.merakCategoryId]
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `rare25-en-${cand.id}`,
+          category: 'PSYCHIATRY_AZ',
+          language: 'en',
+          audience: 'both',
+          searchIntent: 'general_informational',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/curiosity/${cand.slugEn}`,
+          primaryKeyword: `${cand.name.en} curiosity emerging concept`,
+          secondaryKeywords: [
+            cand.name.en,
+            cand.clinicalStatusLabel.en,
+            cat?.en || 'Curiosity Lab',
+            ...cand.searchIntentsEn
+          ],
+          synonyms: [cand.name.tr, cand.slugEn.replace(/-/g, ' ')],
+          relatedEntities: [cand.merakCategoryId]
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `rare25-${cand.id}`,
+      cat: 'concepts',
+      catLabel: 'Merak · Güncel Kavram',
+      title: cand.name.tr,
+      sub: cand.intro.tr.slice(0, 95),
+      badge: 'İncelemede',
+      portal: 'merak',
+      targetId: cand.slugTr,
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms([
+        cand.name.tr,
+        cand.name.en,
+        cand.clinicalStatusLabel.tr,
+        ...cand.searchIntentsTr,
+        cand.slugTr
+      ])
+    });
+    searchIndexEn.push({
+      id: `rare25-${cand.id}`,
+      cat: 'concepts',
+      catLabel: 'Curiosity · Emerging Concept',
+      title: cand.name.en,
+      sub: cand.intro.en.slice(0, 95),
+      badge: 'Under Review',
+      portal: 'merak',
+      targetId: cand.slugEn,
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms([
+        cand.name.en,
+        cand.name.tr,
+        cand.clinicalStatusLabel.en,
+        ...cand.searchIntentsEn,
+        cand.slugEn
+      ])
+    });
+  }
+
+  // Psychopedia Hub & Phenomena Hub + 36 Standalone Phenomena Entries
+  entityKeywords.push(
+    buildRecord(
+      {
+        id: 'hub-psychopedia-tr',
+        category: 'PSYCHIATRY_AZ',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/psychopedia`,
+        primaryKeyword: 'psychopedia psikiyatri ve insan zihni ansiklopedisi',
+        secondaryKeywords: [
+          'psychopedia',
+          'zihin ansiklopedisi',
+          'psikiyatri a-z ve fenomenoloji',
+          'merak kavram kesfi'
+        ],
+        relatedEntities: ['belirtiler', 'merak', 'phenomena']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-psychopedia-en',
+        category: 'PSYCHIATRY_AZ',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/psychopedia`,
+        primaryKeyword: 'psychopedia encyclopedia of mind and psychopathology',
+        secondaryKeywords: [
+          'psychopedia',
+          'encyclopedia of mind',
+          'psychiatry a-z curiosity phenomena',
+          'psychopathology conceptual reference'
+        ],
+        relatedEntities: ['symptoms', 'curiosity', 'phenomena']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-phenomena-tr',
+        category: 'PSYCHIATRY_AZ',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/phenomena`,
+        primaryKeyword: 'phenomena psikopatoloji ve bilissel fenomen dizini',
+        secondaryKeywords: [
+          'phenomena dizini',
+          'psikiyatrik fenomenoloji',
+          ...PHENOMENA_CATEGORIES.map((c) => c.nameTr)
+        ],
+        relatedEntities: ['psychopedia', 'merak']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-phenomena-en',
+        category: 'PSYCHIATRY_AZ',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'general_informational',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/phenomena`,
+        primaryKeyword: 'phenomena psychopathology and cognitive phenomenology directory',
+        secondaryKeywords: [
+          'phenomena directory',
+          'psychiatric phenomenology',
+          ...PHENOMENA_CATEGORIES.map((c) => c.nameEn)
+        ],
+        relatedEntities: ['psychopedia', 'curiosity']
+      },
+      stats
+    )
+  );
+
+  searchIndexTr.push(
+    {
+      id: 'hub-psychopedia',
+      cat: 'concepts',
+      catLabel: 'Psychopedia',
+      title: 'Psychopedia · Psikiyatri ve Zihin Ansiklopedisi',
+      sub: 'A–Z Terimler, Merak ve Phenomena koleksiyonlarını birleştiren kavramsal ansiklopedi.',
+      portal: 'psychopedia',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['psychopedia', 'ansiklopedi', 'a-z', 'merak', 'phenomena'])
+    },
+    {
+      id: 'hub-phenomena',
+      cat: 'concepts',
+      catLabel: 'Phenomena',
+      title: 'Phenomena · Kavramsal ve Fenomenolojik Dizin',
+      sub: '8 psikiyatrik ve nörobilişsel alanda tanımlayıcı fenomen dizini.',
+      badge: 'Geliştiriliyor',
+      portal: 'phenomena',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['phenomena', 'fenomenoloji', 'benlik', 'uyku', 'algi', 'psychopedia'])
+    }
+  );
+  searchIndexEn.push(
+    {
+      id: 'hub-psychopedia',
+      cat: 'concepts',
+      catLabel: 'Psychopedia',
+      title: 'Psychopedia · Encyclopedia of Mind & Psychopathology',
+      sub: 'Unified conceptual encyclopedia linking A–Z Terms, Merak, and Phenomena.',
+      portal: 'psychopedia',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['psychopedia', 'encyclopedia of mind', 'a-z', 'curiosity', 'phenomena'])
+    },
+    {
+      id: 'hub-phenomena',
+      cat: 'concepts',
+      catLabel: 'Phenomena',
+      title: 'Phenomena · Conceptual & Phenomenological Directory',
+      sub: 'Descriptive phenomenology inventory across eight psychiatric and neurocognitive domains.',
+      badge: 'Under Development',
+      portal: 'phenomena',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['phenomena', 'phenomenology', 'selfhood', 'sleep', 'perception', 'psychopedia'])
+    }
+  );
+
+  for (const term of PHENOMENA_STANDALONE_TERMS) {
+    const cat = PHENOMENA_CATEGORIES_MAP[term.categoryId];
+    const aliases = term.aliases || [];
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `phenomena-tr-${term.id}`,
+          category: 'PSYCHIATRY_AZ',
+          language: 'tr',
+          audience: 'both',
+          searchIntent: 'general_informational',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/phenomena/${term.id}`,
+          primaryKeyword: `${term.nameTr} phenomena fenomenolojik kavram`,
+          secondaryKeywords: [term.nameTr, cat.nameTr, ...aliases],
+          synonyms: [term.nameEn, term.id.replace(/-/g, ' ')],
+          relatedEntities: [term.categoryId, 'phenomena']
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `phenomena-en-${term.id}`,
+          category: 'PSYCHIATRY_AZ',
+          language: 'en',
+          audience: 'both',
+          searchIntent: 'general_informational',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}/en/phenomena/${term.id}`,
+          primaryKeyword: `${term.nameEn} phenomena conceptual index`,
+          secondaryKeywords: [term.nameEn, cat.nameEn, ...aliases],
+          synonyms: [term.nameTr, term.id.replace(/-/g, ' ')],
+          relatedEntities: [term.categoryId, 'phenomena']
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `phenomena-${term.id}`,
+      cat: 'concepts',
+      catLabel: 'Phenomena',
+      title: term.nameTr,
+      sub: `${cat.nameTr} · ${cat.subtitleTr}`.slice(0, 95),
+      badge: 'Geliştiriliyor',
+      portal: 'phenomena',
+      targetId: term.id,
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms([term.nameTr, term.nameEn, cat.nameTr, ...aliases, term.id])
+    });
+    searchIndexEn.push({
+      id: `phenomena-${term.id}`,
+      cat: 'concepts',
+      catLabel: 'Phenomena',
+      title: term.nameEn,
+      sub: `${cat.nameEn} · ${cat.subtitleEn}`.slice(0, 95),
+      badge: 'Under Development',
+      portal: 'phenomena',
+      targetId: term.id,
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms([term.nameEn, term.nameTr, cat.nameEn, ...aliases, term.id])
     });
   }
 

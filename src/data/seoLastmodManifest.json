@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "e8f374d47290a3f59b78b77315a4fe0c1047403c6cb88ff4dd29f42dfc31c16b",
+    "hash": "9e920fdda34d694c62062e7ab40d3f33f77810add5c82336a670f22e1e83e90e",
     "lastmod": "2026-12-18"
   },
   "/kesfet": {
@@ -4102,8 +4102,8 @@
     "lastmod": "2026-12-14"
   },
   "/merak": {
-    "hash": "7a050941b7449e8de739c7c046905789ccfb899131b7966ee7482a4f56a75dee",
-    "lastmod": "2026-12-17"
+    "hash": "77e5ac7943fb5b80e34f348d308b7d1a24c08057cca8ae98e8c949d13407f728",
+    "lastmod": "2026-12-18"
   },
   "/merak/arsiv": {
     "hash": "0dca52772981c3e5dd36e1260c42bfedfd5bf3f37f63baedbb0659fbe1a61b96",
@@ -4541,6 +4541,246 @@
     "hash": "cf7bc6b494f1eb914e763d741794743c5a5e8b3d3664b1721ec557540df30351",
     "lastmod": "2026-12-16"
   },
+  "/merak/limerence": {
+    "hash": "f2713cb17bd1735527d9960803006692f3847562af8fc1b98ead575a809e084f",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/parasocial-relationships": {
+    "hash": "4ad71516b058b7f61993bb195bfc823d46dd6f9921a1728414655364721b7086",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/ai-companion-attachment": {
+    "hash": "2868375ded0ef9b9ab4579b2bacc48e7c01a02672430646d518ef4279b44b6b7",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/avoidant-attachment": {
+    "hash": "7f5f0caa21f81c83be2349fa7d2b079c50bc81cb7603f8043499176004c67682",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/fearful-avoidant-attachment": {
+    "hash": "6256cf0b0e0ccaf55aeeed2380f16cccc373b559af9af4d65c809a00cf2802d8",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/anxious-avoidant-cycle": {
+    "hash": "00ec2807528ee649c1b9c1ecf24d06d614c435701b326f709a268f004e9d6520",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/emotional-flooding": {
+    "hash": "2424cded7849612801cb29f79fc1bfaabdbd7b2fe9df0d7e0ae844f07fb2ad95",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/high-functioning-anxiety": {
+    "hash": "ffd9a1c0a6982c387a49e3abd267d10bac5a1a4ae4c31513d2630e6a2b61abab",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/hyperfixation": {
+    "hash": "cd3b4a69ab66ff89f93ce5a94712754d78fb25c8832bbbcae7c301cb5fb05a22",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/pathological-demand-avoidance": {
+    "hash": "d4c5698fbcab9a62f3e150b0711e6633fb8ab3921094b602100b12f388a25fe7",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/highly-sensitive-person": {
+    "hash": "b006945c1dc4ada4e2424048f69d4e141e42561697a7f16a44553c3246806d5d",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/trypophobia": {
+    "hash": "c654e8dc166bf4bcb6b499a41e0e5cc8ab2f978eca9cb24387af5cdaeb631f5d",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/thalassophobia": {
+    "hash": "fa2d463302a3d0a2f39a6cc3dde96e52004ef61e0661c27502d19f181e767d5c",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/nomophobia": {
+    "hash": "47fc45701070fb523b3c0c02faf58f5d01cc9c989747c628f4c46a681752d3ea",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/orthosomnia": {
+    "hash": "1cc7a9f621b29206c05be24c6a00f09c7d4294b4becbbfbdc10c7f515838833d",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/revenge-bedtime-procrastination": {
+    "hash": "7bceb42199ae593375987e3c6e4203790946ee5d406c5c0fb8640beb6d3b34fe",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/misokinesia": {
+    "hash": "98a7a249e33fb882bb356d1515fab39d5824a95bf27b9ded9197f3c69f309600",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/asmr": {
+    "hash": "785201fa82047969f5c6944891e0f275f3e5dacf4f45c61cbe3ec2d2dc315d81",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/frisson": {
+    "hash": "551cda8cec705bef76cfc6b9011ecb91500cc8c8114a4a5ee90e8b0746593e79",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/digital-hoarding": {
+    "hash": "20f5f65cc76533661555c56118e9686fdfa297b947fb3768df5eacbe5d3276d9",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/emotional-permanence": {
+    "hash": "e2f2261f2bbd80a4018035024d70a0d13a501513f800c2e2db03e810636823c1",
+    "lastmod": "2026-12-18"
+  },
+  "/merak/compulsive-reassurance-seeking": {
+    "hash": "adf320b1bc27ff69f51dc8ad0b36e8f22c135d1aeec9ea30752eb53360f5fd3e",
+    "lastmod": "2026-12-18"
+  },
+  "/psychopedia": {
+    "hash": "ea507be3bfd2e61867590c5e00a023b494468f3e1ca94848789ff829ac4522c4",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena": {
+    "hash": "36c7eadc7fe8ee548098313f87cd2a74979cf79a2b041f57ad6be701cc6da18f",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/ipseity-disturbance": {
+    "hash": "25e56d63a724cce0c3c507ac621e66fd816aa9a530835dbe14c022b2ff73b6b9",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/cenesthesia": {
+    "hash": "246adc18846713d0506eb13f962ab8ac302ca146152dadc496f034a49dad569a",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/transitivism": {
+    "hash": "0998934744628093e9a232bd1f684c27bc76e87649fb6597436e2541a1b17c11",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/loss-of-natural-self-evidence": {
+    "hash": "7448bd66e1a5537ff50d8595046b9e478fc1182729a1263085a082e1f4038b0e",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/anosognosia": {
+    "hash": "b26be25eeb69876cd907b21a9e659e49865f5adfff6343c11261ef76eb568a27",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/utilization-behavior": {
+    "hash": "c2fcf6c56e3254ea0400d089abb6b63b25198ee6df3617d7b28a8a71eabbc9e2",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/echopraxia-echolalia": {
+    "hash": "20f1fc366a0bcf661ff787db77cd3f0aede9342cbf29344b5dc6b2bda3589f7c",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/dopamine-supersensitivity": {
+    "hash": "9596c58e9cd6341d283b640c410d849d2283647817f98d057e93fb84f26b80b0",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/ssri-emotional-blunting": {
+    "hash": "bae2112cacfba0dc2af7721dfd7152e049acf021e66424f3cd652d8954e4dddd",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/tardive-dysphoria": {
+    "hash": "cf9d1f764e2fdb3a94c48ecd4dcc4e48edc3b8dbdc154ed7d64dab0fc5f25111",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/antidepressant-tachyphylaxis": {
+    "hash": "863748864f89afc24608c627bb6c7bcc06b61292214a6f0f8e2ab2eeb4a6495c",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/paradoxical-disinhibition": {
+    "hash": "62909a34dc2423833f896f133ca6eb72cc077a897957bbcc51f142aa2d9e2414",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/neuroleptic-induced-deficit": {
+    "hash": "03f0b16e79bd4cfdf10863969fd73ebe48266fbe85baf2e833f548202243012e",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/psychotropic-rebound": {
+    "hash": "c0a08b88722e195d88c4f84de9be6cfd2a183591933b8feacca1da7ef0b30b41",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/ssri-activation-syndrome": {
+    "hash": "b800e23ca9093b62b5549be4600945d83ac88e3902906f9f5283fe5f72a88c06",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/lithium-fine-tremor": {
+    "hash": "ae2c19f9f0d78f86a22d343126d5e27d838e910027d3dd013d124e3926d77c9e",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/pharmacodynamic-kindling": {
+    "hash": "c0dd73e3490b24d9a6e359dc1bbd8533153dc8d588a012afac890eb7495bff95",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/pareidolia": {
+    "hash": "55f9db973635fa96170cc81fb927f6e365d10856e98bd7394bb286b4159a2eef",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/eidetic-imagery": {
+    "hash": "624797f1164abbfcac5ab2f560ac12263ade46317da387b7acb80702826d5d35",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/synesthesia": {
+    "hash": "560fa618f230f2e697ca5d94e9df4de8620cdda5db41a3b22bb0b1c4799b73f4",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/sensory-gating-deficit": {
+    "hash": "c68ab4d082febb763f2a01ab5dea701414a10daef569049be90f52dc2b86d3b6",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/presque-vu": {
+    "hash": "4694fcc9c428016b63270a186a6206fd895b93bf149c96d35de03bfcc02347d9",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/pgad": {
+    "hash": "8d23a96081b15083f47a2ad92d9a3a494bde9535e380d80bd22f760cfd36d706",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/postcoital-dysphoria": {
+    "hash": "6a78b99c94d2c87d56b464cc26b0435e968c1e6804c23f46ef18f93b22240a9f",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/sexual-anhedonia": {
+    "hash": "cdf6f39c816767d6722fe9d54550d006cb1891be063c7c7eea9847d46d480dc5",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/spectatoring": {
+    "hash": "58bef17b5bc1b2618ce2228013d299be9e33eb4f0c423f26921bb91026308fc1",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/dual-control-model": {
+    "hash": "bf510010b953b11e81f78900f320ee48ee7584afcaf7108bf20eff60bee3f2bb",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/erotic-plasticity": {
+    "hash": "6e4a3d9545fff9b32a8909dfd15cde9139c9f82e93726ff8230bd78b86951c90",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/courtship-disorder-model": {
+    "hash": "948eefcf985d1bdf08859f381fa1a36fa7dc5e4701fe2f1bbe7f915bc65124fb",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/rem-dream-enactment": {
+    "hash": "66ad590c91371a40ac548849080650418f71dcf6ce251a738fd25948da8e330e",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/confusional-arousal": {
+    "hash": "5fe529e42c689ab4ee42b25e23460650b5b2e95302c9e99f7dbe97ba20f69394",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/hikikomori": {
+    "hash": "7eb2fbdff7fa4e7d88005d7da9e6e42cfdcbfcea75476df161618669c725324c",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/delusional-mood-vs-panic": {
+    "hash": "2c424207ea005d550bf3de66e7b1c2cb6e4159581da95a6922b1bd01b4570ae4",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/obsessional-doubt-vs-delusion": {
+    "hash": "9b071a54292a0f8ecbd92c84f75cab90dd73e4a2c17546e546d6473ed74ec3fa",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/pseudohallucination-vs-hallucination": {
+    "hash": "f1b83c7e9900c879954992efba97efe11e7a9c4a9e3d986d653e1c5702073800",
+    "lastmod": "2026-12-18"
+  },
+  "/phenomena/cultural-idiom-vs-syndrome": {
+    "hash": "56f49945c0ee637f02601cba64f11db4ea559f8795332c3894e99fcdd826c427",
+    "lastmod": "2026-12-18"
+  },
   "/noropsikiyatri": {
     "hash": "2a73f88211ae496b1e5d0c33495be0e782ad0198397e18016bf0d65fe68b8d05",
     "lastmod": "2026-12-17"
@@ -4930,8 +5170,8 @@
     "lastmod": "2026-12-16"
   },
   "/en": {
-    "hash": "e79d4c8504d2e2776d0da58781ba9b5d4ce5537227d7c45279862cc504fd8f35",
-    "lastmod": "2026-12-17"
+    "hash": "8efe4f4c44cb2e4b59d7b928aa9218c81849f2fb51dd982596f1ff0396eafc55",
+    "lastmod": "2026-12-18"
   },
   "/en/explore": {
     "hash": "16eaf55b2848a14087403095cc2871c5f2867d3001f7c17704ab4001f2fcff36",
@@ -9056,8 +9296,8 @@
     "lastmod": "2026-12-14"
   },
   "/en/curiosity": {
-    "hash": "816913948f804860fc45bb472f19c7d7305201849d729e26f72b4fbc01268f4f",
-    "lastmod": "2026-12-17"
+    "hash": "6afbc6cc768d9e0eedd834fd8d48b589e535f8340ce38d3a82272bd189418aba",
+    "lastmod": "2026-12-18"
   },
   "/en/curiosity/archive": {
     "hash": "bfd2a5aaceef2d12b0a368cf0bb9f896416c54dfa3ba627fd95d45140ccc848d",
@@ -9494,6 +9734,246 @@
   "/en/curiosity/misophonia": {
     "hash": "cc358c8540e98d72fedbe2520cbab6b018d099ef61a96d7de8158ac35d3166ea",
     "lastmod": "2026-12-16"
+  },
+  "/en/curiosity/limerence": {
+    "hash": "4e8255435a8c445767a55617a11285ce0d40172e4c239f0876d7de55add00655",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/parasocial-relationships": {
+    "hash": "44bd996ffd3307ea380cf5364148069581eb8d9bf7dce6df648eb2fe014f4af6",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/ai-companion-attachment": {
+    "hash": "0f4022194d84f3da6974986fab5f16f394c33c2d79569633e3fccbeea5456010",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/avoidant-attachment": {
+    "hash": "314c2aaea094e006acbf57b8e26daa0bdf05862cb1405e3f62cae144389adfb3",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/fearful-avoidant-attachment": {
+    "hash": "26436d0d187286ab9bdc4ab20c5ece99b2beaaf95a521587470b5f2d44b79039",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/anxious-avoidant-cycle": {
+    "hash": "7fbccf9cdf9b2b08bde15f11775b0ef53a1d903205b7072c33779da443ff05cd",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/emotional-flooding": {
+    "hash": "147d3fb1f492680a885b8400511ac4dd5c5606b68d3862141403ebb7bba4fd30",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/high-functioning-anxiety": {
+    "hash": "dbbfeaf9cfa9f6895d89a51480ecc26d721827b43fc223fb7292d514f9ea7f08",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/hyperfixation": {
+    "hash": "3eeb38742c18f32465c2051c9b3530d3af6c5dae330ea9200bbef61331118fc1",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/pathological-demand-avoidance": {
+    "hash": "bf1ab4be76a66e17fc914454f385c9ad96b437daedfcb3d72c3209461e204a3f",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/highly-sensitive-person": {
+    "hash": "bbfa6a1c16a8a22276c4dde0d612223ff36cad9b2ae8ff9e1c315bbff622172d",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/trypophobia": {
+    "hash": "2e4a316d1cfbf3fb56c1c7647731e66da91b566b58d62bedf4daf41c752a62dd",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/thalassophobia": {
+    "hash": "d7701555a05f22167972ca6be919a7ee403aad1eb556552525ec9a0b556a6905",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/nomophobia": {
+    "hash": "fd3dcfc6d3bf7286206796355f3b6a33430faddfbad4475a707e9cb248ddfb68",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/orthosomnia": {
+    "hash": "6daca1e6f18195e1818c2f48521db058241adea5aae3171da97f6c0d035b26ed",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/revenge-bedtime-procrastination": {
+    "hash": "b77b77e3516a77f17957a48189ca21b9c34493fcb78139c729188cf351442d0d",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/misokinesia": {
+    "hash": "007a55cef9b88cd28ffe081c1cfb142c380f2cca14fe9d9f0f389da62feccec2",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/asmr": {
+    "hash": "c2260238cb568d818585bf2d932a3919fe6934cacd63dbc4b9087a076a83f3e9",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/frisson": {
+    "hash": "86c6a265af39c626d636bcdb7a29eb0d7810851380dd7c1c4b3a026275ca3f30",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/digital-hoarding": {
+    "hash": "7ccf232fa532e5a984c185f64e736b2aada3816466ac5f3e7f4f910c2649ea22",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/emotional-permanence": {
+    "hash": "c11603e579b91088e441b3c11acb27133ec4534e89cf78d473b2ea8cebb9f313",
+    "lastmod": "2026-12-18"
+  },
+  "/en/curiosity/compulsive-reassurance-seeking": {
+    "hash": "533c9e5c74dedca48177937b3174645b1d0a68903c712dc2f2ae2ea3876e0ea9",
+    "lastmod": "2026-12-18"
+  },
+  "/en/psychopedia": {
+    "hash": "fae9f704b97b5d8cd5ed331b726a03cee57d1d5d84f6fe74df101bd4c9bc0fce",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena": {
+    "hash": "7492e8a2fdba94512d1220f12b93e7b5aee0e8e74b922827d38b18b35ea1b17d",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/ipseity-disturbance": {
+    "hash": "70cc5ac8425db05900a2fbfc0c6bb807c824e06aeabb9b55023c60a53a77526d",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/cenesthesia": {
+    "hash": "2f4b7991351737fe495bfbfd0b4c6f833bd07a9f3727a7991c07c0fa01c5807f",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/transitivism": {
+    "hash": "9d9aad1da6c72aa5b82a7a2f8d7f3dedeadd69e6ab8daa325d7c65f0b29a3523",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/loss-of-natural-self-evidence": {
+    "hash": "91802df2552b2b5bc8e0aa7acdd02c892ed4c6b7779f425c5dcc953b4e4363a2",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/anosognosia": {
+    "hash": "d6c92871018746719492c4e4772228eaaa8bc5029d4db828da6364cf4bb66647",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/utilization-behavior": {
+    "hash": "2585c193550e32507871dc6d98703dbce9b0840ef72e343b6bdda432edff5b7e",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/echopraxia-echolalia": {
+    "hash": "1d242a9a9de189a746eef7e8fbc9578431b652eaae5d5657a19aebccf81d98b5",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/dopamine-supersensitivity": {
+    "hash": "a11a9b8dd5c118687a3dfee7eff4998161a9a1efd495762a37e4484ff38c5819",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/ssri-emotional-blunting": {
+    "hash": "669ad8a06101f6e075e6f2a2a6764c070099bea8d4940a3a7d06f7f42c7b6ed1",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/tardive-dysphoria": {
+    "hash": "2664ccf45650c505eda2f27cdfa62d031d5bc64efeefebe4b787c459de68a71e",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/antidepressant-tachyphylaxis": {
+    "hash": "15a082ff10f99927fe734e961c5cc994ace89e3f5312c66f7aa3c470f7b04e57",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/paradoxical-disinhibition": {
+    "hash": "dea6a543f2556e8da4e3774377002abbbf23ef38e13a11ac90bdd9c95a440c7e",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/neuroleptic-induced-deficit": {
+    "hash": "c345507316ed26f89ab2dc024d88c992945c94adab43e3d0ea9176fcdf68bc4a",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/psychotropic-rebound": {
+    "hash": "1cd18095b309678d22ceb15c1aa38093b43343e184e1c5be021db976938b989a",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/ssri-activation-syndrome": {
+    "hash": "ee119b1ab79f6f80a334c4d7f736ff88482b981249caebb78045ddf437d3e0a5",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/lithium-fine-tremor": {
+    "hash": "9d51bef4f8eaa77a8f3ee6ebad2650297b133ee9bd4a9f600bd94c19aaa92894",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/pharmacodynamic-kindling": {
+    "hash": "76403289cca03ddd073ff9c614c55f8343f96c2398b19cb567c4293b431ebe44",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/pareidolia": {
+    "hash": "230ab317fd9a38169ef9df2820af4f322cab05698e4a569b5d36bdb025468cc6",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/eidetic-imagery": {
+    "hash": "9f19699f6621a03595275383e25b0684ff7dabed5757ef12f905ee622c5826be",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/synesthesia": {
+    "hash": "8cb741d6b650a56605766dadb547b605fdd43aa5b7b766928322c5f1577264a7",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/sensory-gating-deficit": {
+    "hash": "b6ca9bb5f6f237c4443cf07674f7282fc97d525a120073fcf6bebd2bcb56c77b",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/presque-vu": {
+    "hash": "c37c467e91c92628b6bb85483e4d1ac38e9e27209a29de08b5866e8df5e26325",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/pgad": {
+    "hash": "e60372940653c2ef9f901aec44215f988896d4abd0d4a95089ec9fcd39f74afd",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/postcoital-dysphoria": {
+    "hash": "cea3eda9ff0ba2126c195ffb589481f8f88cb2092a5fc107549804c1ac0f715b",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/sexual-anhedonia": {
+    "hash": "4e8722486dde6e2a36277a2fc165821d80e02a42a4fc6f7f9804969a78e61b13",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/spectatoring": {
+    "hash": "013bc31e6b124aadf06ae5d58aea3ce98c36bc8a28e7bef34061c7e791d9824c",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/dual-control-model": {
+    "hash": "67d5e45175782f2783b4b2b486feebfaa03cb9ca049f7d1f5a7b59d6102182e8",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/erotic-plasticity": {
+    "hash": "0d3501593733bb438ace09e6049c2634298b18b69f03ada292b71f4145f3442b",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/courtship-disorder-model": {
+    "hash": "010f949694881a7e245cbcd885e741e445a39aaa602bd4818fcb19640676d961",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/rem-dream-enactment": {
+    "hash": "ae24969dfe2f30fc24d92fa38857762c8d6228029007e08c17231e9d4b7ffa54",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/confusional-arousal": {
+    "hash": "eb8ef341318d9c55d6f46921cd3f6ea620211104dd7260dc5b54500b21c57253",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/hikikomori": {
+    "hash": "4ccdc9d705bd1e7e4b9488a9f1880c67cbe3ba70105f1b86dc117ff181710cdc",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/delusional-mood-vs-panic": {
+    "hash": "a78eba5d55353f20c97003d55dd15500ed4a3ebb0f1d3e27f00e238c88d1653e",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/obsessional-doubt-vs-delusion": {
+    "hash": "6b1243374eb7bba953950fd35e526e8f00775f82c208cc75e48b74287cc553ce",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/pseudohallucination-vs-hallucination": {
+    "hash": "60eaa659d906931d3a26e3b8070fbed065c0e03e44c7b4cb29dc8a3813745df4",
+    "lastmod": "2026-12-18"
+  },
+  "/en/phenomena/cultural-idiom-vs-syndrome": {
+    "hash": "434d7a7a878ba5eebb7bd861288917a14fe1d556752ba5b0241ab55b9625b623",
+    "lastmod": "2026-12-18"
   },
   "/en/neuropsychiatry": {
     "hash": "2d28a809f2050a13a291659c241f0aa7a482ce8046ea345d6582d2df14503884",

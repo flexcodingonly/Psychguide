@@ -4,7 +4,6 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_setenvif.c>
   SetEnvIfNoCase X-Forwarded-Proto "^https$" IS_HTTPS=1
-  SetEnvIfNoCase Request_URI "^/(en/)?phenomena/?$" IS_PHENOMENA_NOINDEX=1
 </IfModule>
 
 # Security, AI Discovery & Referrer Headers
@@ -17,7 +16,6 @@ ErrorDocument 404 /404.html
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
   Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header always set Strict-Transport-Security "max-age=31536000" env=IS_HTTPS
-  Header always set X-Robots-Tag "noindex, follow" env=IS_PHENOMENA_NOINDEX
 
   # RFC 8288 AI content discovery header on 2xx/3xx responses (non-duplicating)
   Header merge Link "</llms.txt>; rel=\"describedby\""
@@ -186,8 +184,8 @@ ErrorDocument 404 /404.html
   # 4. Return 404 for missing static asset files
   RewriteRule \.(js|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|json|xml|txt)$ - [R=404,L]
 
-  # 4b. Psychopedia & Phenomena direct URL SPA shells (HTTP 200 without inflating seo-routes/sitemap)
-  RewriteRule ^(en/)?(psychopedia|phenomena)/?$ /index.html [L]
+  # 4b. Psychopedia & Phenomena direct URL SPA shells (HTTP 200 fallback if prerendered HTML missing)
+  RewriteRule ^(en/)?(psychopedia|phenomena(?:/[a-z0-9-]+)?)/?$ /index.html [L]
 
   # 5. Return true HTTP 404 for unknown routes (served via ErrorDocument 404 /404.html)
   RewriteRule ^ - [R=404,L]

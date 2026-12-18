@@ -301,7 +301,7 @@ function resolveRouteFromCatalog(rawUrl: string): { route: SerializedSeoRoute; i
         canonicalUrl: `${PRODUCTION_DOMAIN}${resolvedAlias}`,
         ogType: 'website',
         ogLocale: isEn ? 'en_US' : 'tr_TR',
-        noIndex: isPhenomena,
+        noIndex: false,
         alternateUrls: {
           tr: `${PRODUCTION_DOMAIN}${trPath}`,
           en: `${PRODUCTION_DOMAIN}${enPath}`,

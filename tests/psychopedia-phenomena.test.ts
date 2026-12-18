@@ -106,7 +106,7 @@ test('searchPhenomenaTerms filters by category, query, and sorts alphabetically'
   assert.equal(hit[0].id, 'discontinuation-sensory-shocks');
 });
 
-test('Psychopedia & Phenomena routes resolve bilingually with Phenomena kept noindex and indexable routes intact', () => {
+test('Psychopedia & Phenomena routes resolve bilingually as indexable while invalid Phenomena slugs return 404', () => {
   assert.equal(getRoutePath('psychopedia', undefined, undefined, 'tr'), '/psychopedia');
   assert.equal(getRoutePath('psychopedia', undefined, undefined, 'en'), '/en/psychopedia');
   assert.equal(getRoutePath('phenomena', undefined, undefined, 'tr'), '/phenomena');
@@ -118,9 +118,25 @@ test('Psychopedia & Phenomena routes resolve bilingually with Phenomena kept noi
   assert.deepEqual(resolveRouteFromPath('/en/phenomena'), { portal: 'phenomena', lang: 'en' });
   assert.deepEqual(resolveRouteFromPath('/psychopedia/phenomena'), { portal: 'phenomena', lang: 'tr' });
 
-  assert.equal(isNoIndexRoute({ portal: 'phenomena', lang: 'tr' }), true);
-  assert.equal(isNoIndexRoute({ portal: 'phenomena', lang: 'en' }), true);
-  assert.equal(getSeoMetadataForRoute({ portal: 'phenomena', lang: 'en' }).noIndex, true);
+  const standaloneTerms = PHENOMENA_TERMS.filter((t) => t.publicationStatus === 'inventory_only');
+  assert.equal(standaloneTerms.length, 36);
+  for (const term of standaloneTerms) {
+    assert.deepEqual(resolveRouteFromPath(`/phenomena/${term.id}`), {
+      portal: 'phenomena',
+      targetId: term.id,
+      lang: 'tr'
+    });
+    assert.deepEqual(resolveRouteFromPath(`/en/phenomena/${term.id}`), {
+      portal: 'phenomena',
+      targetId: term.id,
+      lang: 'en'
+    });
+  }
+  assert.equal(resolveRouteFromPath('/phenomena/nonexistent-phenomenon-slug').isNotFound, true);
+
+  assert.equal(isNoIndexRoute({ portal: 'phenomena', lang: 'tr' }), false);
+  assert.equal(isNoIndexRoute({ portal: 'phenomena', lang: 'en' }), false);
+  assert.equal(getSeoMetadataForRoute({ portal: 'phenomena', lang: 'en' }).noIndex, false);
 
   assert.equal(isNoIndexRoute({ portal: 'merak', lang: 'tr' }), false);
   assert.equal(isNoIndexRoute({ portal: 'patient', targetId: 'belirtiler', lang: 'tr' }), false);
@@ -144,20 +160,25 @@ test('No "Lexicon" label appears anywhere in Psychopedia / Phenomena UI or data'
   }
 });
 
-test('Content-empty Phenomena routes stay excluded from sitemap, seo-routes, and search indexes while HTTP 200 rules exist', () => {
+test('Psychopedia, Phenomena, and 36 standalone Phenomena routes are included in sitemap, seo-routes, and .htaccess without IS_PHENOMENA_NOINDEX', () => {
   const seoRoutes = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/seo-routes.json'), 'utf-8'));
-  assert.equal(Object.keys(seoRoutes.routes).length, 2550);
+  assert.equal(Object.keys(seoRoutes.routes).length, 2670);
   assert.equal(Object.keys(seoRoutes.noIndexRoutes || {}).length, 0);
-  assert.equal(Boolean(seoRoutes.routes['/phenomena']), false);
-  assert.equal(Boolean(seoRoutes.routes['/en/phenomena']), false);
+  assert.equal(Boolean(seoRoutes.routes['/psychopedia']), true);
+  assert.equal(Boolean(seoRoutes.routes['/en/psychopedia']), true);
+  assert.equal(Boolean(seoRoutes.routes['/phenomena']), true);
+  assert.equal(Boolean(seoRoutes.routes['/en/phenomena']), true);
+  assert.equal(Boolean(seoRoutes.routes['/phenomena/ipseity-disturbance']), true);
+  assert.equal(Boolean(seoRoutes.routes['/en/phenomena/ipseity-disturbance']), true);
 
   const sitemap = fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf-8');
-  assert.equal(sitemap.includes('/phenomena'), false);
+  assert.ok(sitemap.includes('/phenomena</loc>'));
+  assert.ok(sitemap.includes('/phenomena/ipseity-disturbance</loc>'));
 
   const htaccess = fs.readFileSync(path.join(ROOT, 'public/.htaccess'), 'utf-8');
   assert.ok(htaccess.includes('psychopedia|phenomena'));
   assert.ok(htaccess.includes('RewriteRule ^psikopedi/?$ /psychopedia [R=301,L]'));
-  assert.ok(htaccess.includes('IS_PHENOMENA_NOINDEX'));
+  assert.equal(htaccess.includes('IS_PHENOMENA_NOINDEX'), false);
 
   const serverSrc = fs.readFileSync(path.join(ROOT, 'server.ts'), 'utf-8');
   assert.ok(serverSrc.includes("resolvedAlias === '/phenomena'"));

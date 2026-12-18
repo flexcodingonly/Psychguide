@@ -55,6 +55,9 @@ import {
 import { MEDCALC_META_ITEMS } from '../src/data/medCalcMeta';
 import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
+import { PHENOMENA_TERMS } from '../src/data/phenomenaData';
+import { RARE25_CANDIDATE_CONCEPTS } from '../src/data/psychopediaAddendumData';
+import { buildStaticRoutePath } from '../src/utils/searchFilter';
 import { resolveConfiguredPrimaryDomain, SECONDARY_MAIN_DOMAIN } from '../src/utils/domainConfig';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -256,6 +259,8 @@ export function generateContentIndexabilityReport() {
     { id: 'portal-child-psychiatry', trPath: '/cocuk-ergen-psikiyatrisi', enPath: '/en/child-adolescent-psychiatry', kwTrId: 'child-psychiatry-center-tr', kwEnId: 'child-psychiatry-center-en' },
     { id: 'portal-sexual-health', trPath: '/cinsellik-ve-psikoloji', enPath: '/en/sexuality-and-psychology', kwTrId: 'portal-sexual-health-tr', kwEnId: 'portal-sexual-health-en' },
     { id: 'portal-psychodynamic', trPath: '/psikodinamik', enPath: '/en/psychodynamic' },
+    { id: 'portal-psychopedia', trPath: '/psychopedia', enPath: '/en/psychopedia', kwTrId: 'hub-psychopedia-tr', kwEnId: 'hub-psychopedia-en' },
+    { id: 'portal-phenomena', trPath: '/phenomena', enPath: '/en/phenomena', kwTrId: 'hub-phenomena-tr', kwEnId: 'hub-phenomena-en' },
     { id: 'portal-research', trPath: '/arastirmalar', enPath: '/en/research' },
     { id: 'portal-evidence-hub', trPath: '/kanit-merkezi', enPath: '/en/evidence-hub', kwTrId: 'hub-evidence-tr', kwEnId: 'hub-evidence-en' },
     { id: 'portal-evidence-constellation', trPath: '/kanit-agi', enPath: '/en/evidence-constellation', kwTrId: 'evidence-constellation-tr', kwEnId: 'evidence-constellation-en' },
@@ -673,6 +678,104 @@ export function generateContentIndexabilityReport() {
       destinationKind: 'standalone',
       exclusionReason: null
     });
+  }
+
+  // 7b. Phenomena Terms (36 standalone indexable + 44 shared_canonical linked entries)
+  for (const term of PHENOMENA_TERMS) {
+    if (term.publicationStatus === 'inventory_only') {
+      pushItem({
+        contentId: `phenomena-${term.id}`,
+        entityType: 'PHENOMENA_CONCEPT',
+        language: 'tr',
+        routePath: `/phenomena/${term.id}`,
+        keywordRecordIds: [`phenomena-tr-${term.id}`],
+        publicationStatus: 'published_indexable',
+        editorialReviewStatus: 'pending_physician_review',
+        destinationKind: 'standalone',
+        exclusionReason: null
+      });
+      pushItem({
+        contentId: `phenomena-${term.id}`,
+        entityType: 'PHENOMENA_CONCEPT',
+        language: 'en',
+        routePath: `/en/phenomena/${term.id}`,
+        keywordRecordIds: [`phenomena-en-${term.id}`],
+        publicationStatus: 'published_indexable',
+        editorialReviewStatus: 'pending_physician_review',
+        destinationKind: 'standalone',
+        exclusionReason: null
+      });
+    } else if (term.linkedTarget) {
+      pushItem({
+        contentId: `phenomena-${term.id}`,
+        entityType: 'PHENOMENA_LINKED_TERM',
+        language: 'tr',
+        routePath: buildStaticRoutePath(term.linkedTarget.portal, undefined, term.linkedTarget.targetIdTr, 'tr'),
+        publicationStatus: 'shared_canonical_hub_entity',
+        editorialReviewStatus: 'linked_canonical_entry',
+        destinationKind: 'shared_canonical',
+        exclusionReason: 'linked_to_existing_canonical_entry'
+      });
+      pushItem({
+        contentId: `phenomena-${term.id}`,
+        entityType: 'PHENOMENA_LINKED_TERM',
+        language: 'en',
+        routePath: buildStaticRoutePath(term.linkedTarget.portal, undefined, term.linkedTarget.targetIdEn, 'en'),
+        publicationStatus: 'shared_canonical_hub_entity',
+        editorialReviewStatus: 'linked_canonical_entry',
+        destinationKind: 'shared_canonical',
+        exclusionReason: 'linked_to_existing_canonical_entry'
+      });
+    }
+  }
+
+  // 7c. Rare25 Concepts (22 standalone indexable + 3 canonical A-Z overlaps)
+  for (const cand of RARE25_CANDIDATE_CONCEPTS) {
+    if (!cand.canonicalOverlapAz) {
+      pushItem({
+        contentId: `rare25-${cand.id}`,
+        entityType: 'MERAK_RARE25_CONCEPT',
+        language: 'tr',
+        routePath: `/merak/${cand.slugTr}`,
+        keywordRecordIds: [`rare25-tr-${cand.id}`],
+        publicationStatus: 'published_indexable',
+        editorialReviewStatus: 'pending_physician_review',
+        destinationKind: 'standalone',
+        exclusionReason: null
+      });
+      pushItem({
+        contentId: `rare25-${cand.id}`,
+        entityType: 'MERAK_RARE25_CONCEPT',
+        language: 'en',
+        routePath: `/en/curiosity/${cand.slugEn}`,
+        keywordRecordIds: [`rare25-en-${cand.id}`],
+        publicationStatus: 'published_indexable',
+        editorialReviewStatus: 'pending_physician_review',
+        destinationKind: 'standalone',
+        exclusionReason: null
+      });
+    } else {
+      pushItem({
+        contentId: `rare25-${cand.id}`,
+        entityType: 'MERAK_RARE25_OVERLAP',
+        language: 'tr',
+        routePath: `/bireysel/belirtiler/${cand.canonicalOverlapAz.slugTr}`,
+        publicationStatus: 'shared_canonical_hub_entity',
+        editorialReviewStatus: 'pending_physician_review',
+        destinationKind: 'shared_canonical',
+        exclusionReason: 'canonical_az_overlap'
+      });
+      pushItem({
+        contentId: `rare25-${cand.id}`,
+        entityType: 'MERAK_RARE25_OVERLAP',
+        language: 'en',
+        routePath: `/en/everyone/symptoms/${cand.canonicalOverlapAz.slugEn}`,
+        publicationStatus: 'shared_canonical_hub_entity',
+        editorialReviewStatus: 'pending_physician_review',
+        destinationKind: 'shared_canonical',
+        exclusionReason: 'canonical_az_overlap'
+      });
+    }
   }
 
   // 8. Grouped / Shared-Canonical Hub Entities (rendered inside published indexable parent hubs)

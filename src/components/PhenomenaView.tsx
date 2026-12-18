@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownAZ,
   ArrowUpAZ,
@@ -12,12 +12,16 @@ import {
 import type { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getRoutePath } from '../utils/navigation';
+import { addRecentlyViewed } from '../utils/userPreferences';
 import {
   PHENOMENA_CATEGORIES,
   PHENOMENA_CATEGORIES_MAP,
+  PHENOMENA_STANDALONE_TERMS,
   PHENOMENA_TERMS,
   type PhenomenaCategoryId,
+  findPhenomenaStandaloneBySlug,
   getPhenomenaSecondaryLabel,
+  getPhenomenaStandaloneSummary,
   getPhenomenaTermLabel,
   resolvePhenomenaLinkedTarget,
   searchPhenomenaTerms
@@ -27,17 +31,56 @@ import {
   getRare25CrossLinksForPhenomenaCategory
 } from '../data/psychopediaAddendumData';
 import { PsychopediaDisplay } from './PsychopediaDisplay';
+import { PremiumTermPage, type PremiumTermCrossLink } from './PremiumTermPage';
 
 interface PhenomenaViewProps {
+  initialTarget?: string;
+  onSyncTarget?: (target: string | undefined) => void;
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
 }
 
-export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }) => {
+export const PhenomenaView: React.FC<PhenomenaViewProps> = ({
+  initialTarget,
+  onSyncTarget,
+  onNavigatePortal
+}) => {
   const { lang, isEn } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<PhenomenaCategoryId | 'ALL'>('ALL');
   const [query, setQuery] = useState('');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   const [expandedTermId, setExpandedTermId] = useState<string | null>(null);
+
+  const standaloneTerm = useMemo(
+    () => (initialTarget ? findPhenomenaStandaloneBySlug(initialTarget) : undefined),
+    [initialTarget]
+  );
+
+  useEffect(() => {
+    if (!standaloneTerm) return;
+    const cat = PHENOMENA_CATEGORIES_MAP[standaloneTerm.categoryId];
+    addRecentlyViewed({
+      id: `phenomena-${standaloneTerm.id}`,
+      title: getPhenomenaTermLabel(standaloneTerm, lang),
+      subtitle: `${isEn ? cat.nameEn : cat.nameTr} · Phenomena`,
+      category: 'merak',
+      portal: 'phenomena',
+      targetId: standaloneTerm.id
+    });
+  }, [standaloneTerm, lang, isEn]);
+
+  const navigatePhenomenaTarget = (nextTarget: string | undefined) => {
+    if (onSyncTarget) {
+      onSyncTarget(nextTarget);
+    } else {
+      onNavigatePortal('phenomena', undefined, nextTarget);
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }));
+      }
+    }
+  };
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -59,8 +102,127 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
   ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
+    if (portal === 'phenomena' && onSyncTarget) {
+      navigatePhenomenaTarget(targetId);
+      return;
+    }
     onNavigatePortal(portal, undefined, targetId);
   };
+
+  if (standaloneTerm) {
+    const cat = PHENOMENA_CATEGORIES_MAP[standaloneTerm.categoryId];
+    const summary = getPhenomenaStandaloneSummary(standaloneTerm, lang);
+    const addendum = getExisting20ForPhenomenaId(standaloneTerm.id);
+    const relatedCandidates = getRare25CrossLinksForPhenomenaCategory(standaloneTerm.categoryId).slice(0, 4);
+    const standaloneIdx = PHENOMENA_STANDALONE_TERMS.findIndex((t) => t.id === standaloneTerm.id);
+    const prevTerm =
+      PHENOMENA_STANDALONE_TERMS[
+        (standaloneIdx - 1 + PHENOMENA_STANDALONE_TERMS.length) % PHENOMENA_STANDALONE_TERMS.length
+      ];
+    const nextTerm =
+      PHENOMENA_STANDALONE_TERMS[(standaloneIdx + 1) % PHENOMENA_STANDALONE_TERMS.length];
+
+    const crossLinks: PremiumTermCrossLink[] = relatedCandidates.map((cand) => {
+      if (cand.canonicalOverlapAz) {
+        const azTarget = isEn
+          ? `symptoms/${cand.canonicalOverlapAz.slugEn}`
+          : `belirtiler/${cand.canonicalOverlapAz.slugTr}`;
+        return {
+          label: cand.name[lang],
+          href: getRoutePath('patient', undefined, azTarget, lang),
+          portal: 'patient',
+          targetId: azTarget
+        };
+      }
+      const candSlug = isEn ? cand.slugEn : cand.slugTr;
+      return {
+        label: cand.name[lang],
+        href: getRoutePath('merak', undefined, candSlug, lang),
+        portal: 'merak',
+        targetId: candSlug
+      };
+    });
+
+    const routePath = getRoutePath('phenomena', undefined, standaloneTerm.id, lang);
+
+    return (
+      <div className="space-y-6">
+        <PremiumTermPage
+          lang={lang}
+          collectionLabel="PSYCHOPEDIA / PHENOMENA"
+          domainLabel={isEn ? cat.nameEn : cat.nameTr}
+          classificationLabel={summary.classificationLabel}
+          reviewStatusLabel={
+            isEn ? 'Under Development · Pending Physician Review' : 'Geliştiriliyor · Hekim İncelemesi Bekliyor'
+          }
+          indexCode={`PH-${String(standaloneIdx + 1).padStart(2, '0')}`}
+          title={getPhenomenaTermLabel(standaloneTerm, lang)}
+          counterpartTitle={getPhenomenaSecondaryLabel(standaloneTerm, lang)}
+          aliases={standaloneTerm.aliases}
+          summaryParagraphs={summary.summaryParagraphs}
+          framingHeading={summary.framingHeading}
+          framingBody={summary.framingBody}
+          addendum={
+            addendum
+              ? {
+                  heading: isEn
+                    ? 'Clinical & Differential Addendum'
+                    : 'Klinik ve Ayırıcı Değerlendirme Notu',
+                  badge: isEn ? 'Editorial draft · Pending review' : 'Editoryal taslak · İnceleme bekliyor',
+                  query: isEn ? addendum.plainLanguageQueryEn : addendum.plainLanguageQueryTr,
+                  body: isEn ? addendum.proposedAddendumEn : addendum.proposedAddendumTr
+                }
+              : undefined
+          }
+          crossLinks={crossLinks}
+          emptyReferencesNote={summary.emptyReferencesNote}
+          editorialNotice={
+            isEn
+              ? 'This conceptual reference entry is publicly available for educational clarity and differential awareness; formal physician verification and dedicated primary citations are pending.'
+              : 'Bu kavramsal başvuru maddesi bilgilendirme ve ayırıcı çerçeve amacıyla erişime açıktır; hekim incelemesi ve özgül birincil kaynak doğrulaması geliştirme aşamasındadır.'
+          }
+          routePath={routePath}
+          bookmarkConfig={{
+            id: `phenomena-${standaloneTerm.id}`,
+            title: getPhenomenaTermLabel(standaloneTerm, lang),
+            subtitle: `${isEn ? cat.nameEn : cat.nameTr} · Phenomena`,
+            portal: 'phenomena',
+            targetId: standaloneTerm.id
+          }}
+          breadcrumbs={[
+            {
+              label: isEn ? 'Return to Phenomena Directory' : 'Phenomena Dizinine Dön',
+              href: getRoutePath('phenomena', undefined, undefined, lang),
+              onNavigate: () => navigatePhenomenaTarget(undefined)
+            },
+            {
+              label: 'Psychopedia',
+              href: getRoutePath('psychopedia', undefined, undefined, lang),
+              onNavigate: () => onNavigatePortal('psychopedia')
+            }
+          ]}
+          prevLink={{
+            label: getPhenomenaTermLabel(prevTerm, lang),
+            href: getRoutePath('phenomena', undefined, prevTerm.id, lang),
+            onNavigate: () => navigatePhenomenaTarget(prevTerm.id)
+          }}
+          nextLink={{
+            label: getPhenomenaTermLabel(nextTerm, lang),
+            href: getRoutePath('phenomena', undefined, nextTerm.id, lang),
+            onNavigate: () => navigatePhenomenaTarget(nextTerm.id)
+          }}
+          onNavigatePortal={onNavigatePortal}
+        />
+
+        <PsychopediaDisplay
+          context="phenomena_directory"
+          active="phenomena"
+          tone="dark"
+          onNavigatePortal={onNavigatePortal}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#10292C] text-[#D5E9E3] rounded-xl sm:rounded-2xl border border-[#305354] ring-1 ring-inset ring-white/[0.04] p-4 sm:p-8 lg:p-10 space-y-7 overflow-x-hidden min-w-0">
@@ -223,9 +385,9 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
               const addendum = getExisting20ForPhenomenaId(term.id);
               const relatedCandidates = getRare25CrossLinksForPhenomenaCategory(term.categoryId).slice(0, 2);
               const isExpanded = expandedTermId === term.id;
-              const linkedHref = linked
-                ? getRoutePath(linked.portal, undefined, linked.targetId, lang)
-                : undefined;
+              const destinationPortal: UserPortalMode = linked ? linked.portal : 'phenomena';
+              const destinationTargetId = linked ? linked.targetId : term.id;
+              const destinationHref = getRoutePath(destinationPortal, undefined, destinationTargetId, lang);
 
               return (
                 <div
@@ -258,16 +420,22 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
                       )}
                     </button>
 
-                    {linked && linkedHref && (
-                      <a
-                        href={linkedHref}
-                        onClick={(e) => handleLinkedClick(e, linked.portal, linked.targetId)}
-                        aria-label={`${primaryName} — ${isEn ? 'Open linked entry' : 'Bağlantılı maddeyi aç'}`}
-                        className="min-h-[40px] min-w-[40px] rounded-lg bg-[#10292C] hover:bg-[#28585A] border border-[#305354] hover:border-[#A3C9C1] inline-flex items-center justify-center text-[#A3C9C1] shrink-0 transition-colors"
-                      >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
-                    )}
+                    <a
+                      href={destinationHref}
+                      onClick={(e) => handleLinkedClick(e, destinationPortal, destinationTargetId)}
+                      aria-label={`${primaryName} — ${
+                        linked
+                          ? isEn
+                            ? 'Open linked entry'
+                            : 'Bağlantılı maddeyi aç'
+                          : isEn
+                          ? 'Open concept page'
+                          : 'Kavram sayfasını aç'
+                      }`}
+                      className="min-h-[40px] min-w-[40px] rounded-lg bg-[#10292C] hover:bg-[#28585A] border border-[#305354] hover:border-[#A3C9C1] inline-flex items-center justify-center text-[#A3C9C1] shrink-0 transition-colors"
+                    >
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
                   </div>
 
                   {isExpanded && (
@@ -279,8 +447,8 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
                               ? 'Linked reference entry'
                               : 'Bağlantılı kaynak maddesi'
                             : isEn
-                            ? 'Descriptive phenomenon'
-                            : 'Fenomenolojik kavram'}
+                            ? 'Descriptive phenomenon · Under development'
+                            : 'Fenomenolojik kavram · Geliştiriliyor'}
                         </span>
                         {term.aliases && term.aliases.length > 0 && (
                           <span className="truncate">
@@ -311,28 +479,38 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
                       )}
 
                       <div className="flex flex-wrap items-center gap-2 pt-1">
-                        {linked && linkedHref && (
-                          <a
-                            href={linkedHref}
-                            onClick={(e) => handleLinkedClick(e, linked.portal, linked.targetId)}
-                            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#A3C9C1] hover:bg-[#D5E9E3] text-[#10292C] font-semibold inline-flex items-center gap-1.5 transition-colors"
-                          >
-                            <span>{isEn ? 'Read More' : 'Daha Fazla Oku'}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
+                        <a
+                          href={destinationHref}
+                          onClick={(e) => handleLinkedClick(e, destinationPortal, destinationTargetId)}
+                          className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#A3C9C1] hover:bg-[#D5E9E3] text-[#10292C] font-semibold inline-flex items-center gap-1.5 transition-colors"
+                        >
+                          <span>{isEn ? 'Read More' : 'Daha Fazla Oku'}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
 
                         {relatedCandidates.map((cand) => {
-                          const baseMerak = getRoutePath('merak', undefined, undefined, lang);
+                          if (cand.canonicalOverlapAz) {
+                            const azTarget = isEn
+                              ? `symptoms/${cand.canonicalOverlapAz.slugEn}`
+                              : `belirtiler/${cand.canonicalOverlapAz.slugTr}`;
+                            return (
+                              <a
+                                key={cand.id}
+                                href={getRoutePath('patient', undefined, azTarget, lang)}
+                                onClick={(e) => handleLinkedClick(e, 'patient', azTarget)}
+                                className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#10292C] hover:bg-[#28585A] border border-[#305354] text-[#D5E9E3] inline-flex items-center gap-1.5 transition-colors"
+                              >
+                                <span>{cand.name[lang]}</span>
+                                <ArrowUpRight className="w-3.5 h-3.5 text-[#A3C9C1]" />
+                              </a>
+                            );
+                          }
                           const candSlug = isEn ? cand.slugEn : cand.slugTr;
                           return (
                             <a
                               key={cand.id}
-                              href={`${baseMerak}?candidate=${encodeURIComponent(candSlug)}`}
-                              rel="nofollow"
-                              onClick={(e) =>
-                                handleLinkedClick(e, 'merak', `candidate:${candSlug}`)
-                              }
+                              href={getRoutePath('merak', undefined, candSlug, lang)}
+                              onClick={(e) => handleLinkedClick(e, 'merak', candSlug)}
                               className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#10292C] hover:bg-[#28585A] border border-[#305354] text-[#D5E9E3] inline-flex items-center gap-1.5 transition-colors"
                             >
                               <span>{cand.name[lang]}</span>
@@ -352,3 +530,4 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
     </div>
   );
 };
+

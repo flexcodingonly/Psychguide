@@ -168,16 +168,16 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Erotomani (de Clérambault)',
         labelEn: 'Erotomania (de Clérambault)',
         portal: 'merak',
-        targetIdTr: 'erotomani',
-        targetIdEn: 'erotomania',
+        targetIdTr: 'de-clerambault-sendromu',
+        targetIdEn: 'clerambault',
         collection: 'merak'
       },
       {
         labelTr: 'Ruminasyon (A–Z)',
         labelEn: 'Rumination (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/ruminasyon',
-        targetIdEn: 'symptoms/rumination',
+        targetIdTr: 'belirtiler/ruminasyon-nedir',
+        targetIdEn: 'symptoms/what-is-rumination',
         collection: 'az'
       }
     ]
@@ -252,17 +252,17 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Erotomani (Merak)',
         labelEn: 'Erotomania (Merak)',
         portal: 'merak',
-        targetIdTr: 'erotomani',
-        targetIdEn: 'erotomania',
+        targetIdTr: 'de-clerambault-sendromu',
+        targetIdEn: 'clerambault',
         collection: 'merak'
       },
       {
-        labelTr: 'Sosyal Kaygı & Geri Çekilme (A–Z)',
-        labelEn: 'Social Withdrawal & Anxiety (A–Z)',
-        portal: 'patient',
-        targetIdTr: 'belirtiler/sosyal-geri-cekilme',
-        targetIdEn: 'symptoms/social-withdrawal',
-        collection: 'az'
+        labelTr: 'Hikikomori & Sosyal Çekilme (Phenomena)',
+        labelEn: 'Hikikomori & Social Withdrawal (Phenomena)',
+        portal: 'phenomena',
+        targetIdTr: 'hikikomori',
+        targetIdEn: 'hikikomori',
+        collection: 'phenomena'
       }
     ]
   },
@@ -333,19 +333,19 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
     publishIndexable: false,
     crossLinks: [
       {
-        labelTr: 'Sosyal Geri Çekilme (A–Z)',
-        labelEn: 'Social Withdrawal (A–Z)',
+        labelTr: 'Sosyal Kaygı & Sosyal Fobi (A–Z)',
+        labelEn: 'Social Anxiety (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/sosyal-geri-cekilme',
-        targetIdEn: 'symptoms/social-withdrawal',
+        targetIdTr: 'belirtiler/sosyal-fobi',
+        targetIdEn: 'symptoms/social-anxiety',
         collection: 'az'
       },
       {
         labelTr: 'Hikikomori (Phenomena)',
         labelEn: 'Hikikomori (Phenomena)',
         portal: 'phenomena',
-        targetIdTr: '',
-        targetIdEn: '',
+        targetIdTr: 'hikikomori',
+        targetIdEn: 'hikikomori',
         collection: 'phenomena'
       }
     ]
@@ -420,8 +420,8 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Bağlanma Stilleri (A–Z)',
         labelEn: 'Attachment Styles (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/baglanma-stilleri-kaygili-kacingan',
-        targetIdEn: 'symptoms/adult-attachment-styles-anxious-avoidant',
+        targetIdTr: 'belirtiler/baglanma-bicimleri',
+        targetIdEn: 'symptoms/attachment-styles',
         collection: 'az'
       }
     ]
@@ -496,8 +496,8 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Bağlanma Stilleri (A–Z)',
         labelEn: 'Attachment Styles (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/baglanma-stilleri-kaygili-kacingan',
-        targetIdEn: 'symptoms/adult-attachment-styles-anxious-avoidant',
+        targetIdTr: 'belirtiler/baglanma-bicimleri',
+        targetIdEn: 'symptoms/attachment-styles',
         collection: 'az'
       }
     ]
@@ -572,8 +572,8 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Bağlanma Stilleri (A–Z)',
         labelEn: 'Attachment Styles (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/baglanma-stilleri-kaygili-kacingan',
-        targetIdEn: 'symptoms/adult-attachment-styles-anxious-avoidant',
+        targetIdTr: 'belirtiler/baglanma-bicimleri',
+        targetIdEn: 'symptoms/attachment-styles',
         collection: 'az'
       },
       {
@@ -657,7 +657,7 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelEn: 'Emotion Dysregulation (A–Z)',
         portal: 'patient',
         targetIdTr: 'belirtiler/duygu-duzenleme-guclugu',
-        targetIdEn: 'symptoms/emotion-dysregulation',
+        targetIdEn: 'symptoms/emotional-dysregulation',
         collection: 'az'
       }
     ]
@@ -733,7 +733,7 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelEn: 'Perfectionism & Procrastination (A–Z)',
         portal: 'patient',
         targetIdTr: 'belirtiler/perfeksiyonizm-ve-erteleme-dongusu',
-        targetIdEn: 'symptoms/perfectionism-and-procrastination-cycle',
+        targetIdEn: 'symptoms/clinical-perfectionism-and-procrastination-cycle',
         collection: 'az'
       },
       {
@@ -977,7 +977,7 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelEn: 'Intolerance of Uncertainty (A–Z)',
         portal: 'patient',
         targetIdTr: 'belirtiler/kuresel-ve-gelecek-kaygisi-belirsizlik',
-        targetIdEn: 'symptoms/intolerance-of-uncertainty-and-future-anxiety',
+        targetIdEn: 'symptoms/intolerance-of-uncertainty',
         collection: 'az'
       }
     ]
@@ -1052,8 +1052,8 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Duyusal Aşırı Yüklenme (A–Z)',
         labelEn: 'Sensory Overload (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/duyusal-asiri-yuklenme',
-        targetIdEn: 'symptoms/sensory-overload',
+        targetIdTr: 'belirtiler/duyusal-asiri-yuklenme-meltdown',
+        targetIdEn: 'symptoms/sensory-overload-meltdown-vs-shutdown',
         collection: 'az'
       }
     ]
@@ -1280,8 +1280,8 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Kaygı Belirtileri & Ayrılma Kaygısı (A–Z)',
         labelEn: 'Anxiety & Separation Distress (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/ayrilma-kaygisi',
-        targetIdEn: 'symptoms/separation-anxiety',
+        targetIdTr: 'belirtiler/ayrilik-anksiyetesi-eriskin',
+        targetIdEn: 'symptoms/adult-separation-anxiety-disorder',
         collection: 'az'
       }
     ]
@@ -1928,8 +1928,8 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Biriktirme Bozukluğu / Hoarding (A–Z)',
         labelEn: 'Hoarding Disorder (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/istifleme-biriktirme-hoarding',
-        targetIdEn: 'symptoms/hoarding-disorder-symptom',
+        targetIdTr: 'belirtiler/biriktirme-bozuklugu-hoarding',
+        targetIdEn: 'symptoms/hoarding-disorder',
         collection: 'az'
       }
     ]
@@ -2004,8 +2004,8 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
         labelTr: 'Bağlanma Stilleri (A–Z)',
         labelEn: 'Attachment Styles (A–Z)',
         portal: 'patient',
-        targetIdTr: 'belirtiler/baglanma-stilleri-kaygili-kacingan',
-        targetIdEn: 'symptoms/adult-attachment-styles-anxious-avoidant',
+        targetIdTr: 'belirtiler/baglanma-bicimleri',
+        targetIdEn: 'symptoms/attachment-styles',
         collection: 'az'
       }
     ]
@@ -2088,11 +2088,26 @@ export const RARE25_CANDIDATE_CONCEPTS: readonly Rare25CandidateConcept[] = [
   }
 ] as const;
 
+export const RARE25_STANDALONE_CONCEPTS: readonly Rare25CandidateConcept[] =
+  RARE25_CANDIDATE_CONCEPTS.filter((c) => !c.canonicalOverlapAz);
+
+const RARE25_STANDALONE_BY_KEY = new Map<string, Rare25CandidateConcept>();
+for (const c of RARE25_STANDALONE_CONCEPTS) {
+  RARE25_STANDALONE_BY_KEY.set(c.id.toLowerCase(), c);
+  RARE25_STANDALONE_BY_KEY.set(c.slugTr.toLowerCase(), c);
+  RARE25_STANDALONE_BY_KEY.set(c.slugEn.toLowerCase(), c);
+}
+
 const RARE25_BY_KEY = new Map<string, Rare25CandidateConcept>();
 for (const c of RARE25_CANDIDATE_CONCEPTS) {
   RARE25_BY_KEY.set(c.id.toLowerCase(), c);
   RARE25_BY_KEY.set(c.slugTr.toLowerCase(), c);
   RARE25_BY_KEY.set(c.slugEn.toLowerCase(), c);
+}
+
+export function findRare25StandaloneBySlug(slugOrId: string | undefined): Rare25CandidateConcept | undefined {
+  if (!slugOrId) return undefined;
+  return RARE25_STANDALONE_BY_KEY.get(slugOrId.trim().toLowerCase());
 }
 
 export function findRare25CandidateBySlug(slugOrId: string | undefined): Rare25CandidateConcept | undefined {

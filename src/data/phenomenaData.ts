@@ -1050,6 +1050,144 @@ export const PHENOMENA_TERMS: readonly PhenomenaTerm[] = [
   }
 ] as const;
 
+export const PHENOMENA_STANDALONE_TERMS: readonly PhenomenaTerm[] = PHENOMENA_TERMS.filter(
+  (t) => t.publicationStatus === 'inventory_only'
+);
+
+const PHENOMENA_STANDALONE_BY_KEY = new Map<string, PhenomenaTerm>();
+for (const term of PHENOMENA_STANDALONE_TERMS) {
+  PHENOMENA_STANDALONE_BY_KEY.set(term.id.toLowerCase(), term);
+}
+
+export function findPhenomenaStandaloneBySlug(slug: string | undefined): PhenomenaTerm | undefined {
+  if (!slug) return undefined;
+  return PHENOMENA_STANDALONE_BY_KEY.get(slug.trim().toLowerCase());
+}
+
+const PHENOMENA_CATEGORY_FRAMING: Record<
+  PhenomenaCategoryId,
+  {
+    summaryTr: string;
+    summaryEn: string;
+    framingTr: string;
+    framingEn: string;
+  }
+> = {
+  'self-consciousness': {
+    summaryTr:
+      'Bu kavram, Benlik ve Bilinç ekseninde minimal benlik hissi, bedensel aidiyet ve özne-dünya sınırlarına ilişkin fenomenolojik tanımlamaları inceler.',
+    summaryEn:
+      'This entry examines a descriptive phenomenon within Self and Consciousness concerning minimal self-presence, bodily ownership, and subject-world boundaries.',
+    framingTr:
+      'Fenomenolojik terimler tek başına resmî psikiyatrik tanı koymaz; gerçeklik değerlendirmesi, içgörü, süre ve işlevsellik klinik değerlendirmede birlikte ele alınır.',
+    framingEn:
+      'Phenomenological descriptors do not constitute standalone psychiatric diagnoses; reality testing, insight, course, and functional impact must be assessed clinically.'
+  },
+  neuropsychiatry: {
+    summaryTr:
+      'Bu başlık, Nöropsikiyatri alanında bağlantı kopuşu, farkındalık, yanlış tanıma veya motor-davranışsal fenomenlerin kavramsal sınırlarını özetler.',
+    summaryEn:
+      'This entry outlines a descriptive construct in Neuropsychiatry addressing awareness, disconnection, misidentification, or motor-behavioral release phenomena.',
+    framingTr:
+      'Nöropsikiyatrik fenomenlerde organik nedenler, fokal nörolojik bulgular, bilişsel profil ve eşlik eden psikiyatrik tablolar birlikte değerlendirilmelidir.',
+    framingEn:
+      'Clinical evaluation of neuropsychiatric phenomena requires attention to medical and neurological etiologies, focal signs, cognitive context, and safety.'
+  },
+  psychopharmacology: {
+    summaryTr:
+      'Bu kavram, Psikofarmakoloji ekseninde reseptör uyumu, ilaç kesilmesi, doz geçişleri ve farmakodinamik yanıtlarla ilişkili tanımlanan bir fenomendir.',
+    summaryEn:
+      'This entry addresses a descriptive phenomenon in Psychopharmacology related to receptor adaptation, discontinuation states, or pharmacodynamic response patterns.',
+    framingTr:
+      'İlaçla ilişkili duyumlar veya adaptasyon durumları başka tıbbi ya da psikiyatrik nedenlerle karışabilir; doz değişikliği hekim değerlendirmesi olmadan yapılmamalıdır.',
+    framingEn:
+      'Medication-associated experiences require differential evaluation against medical and psychiatric causes; treatment adjustments must be guided by a prescribing clinician.'
+  },
+  'perception-cognition': {
+    summaryTr:
+      'Bu başlık, Algı ve Biliş alanında zihinsel imgelem, duyusal kapılama, örüntü algısı ve anımsama süreçlerindeki sıra dışı veya dikkat çekici deneyimleri tanımlar.',
+    summaryEn:
+      'This entry covers a concept in Perception and Cognition involving mental imagery, sensory gating, pattern apophenia, or cross-modal perceptual experiences.',
+    framingTr:
+      'Olağan bilişsel varyasyonlar ve yorgunlukla ilişkili geçici deneyimler, nörolojik ya da psikotik belirtilerle otomatik olarak özdeşleştirilmemelidir.',
+    framingEn:
+      'Normal cognitive variation and transient fatigue-related experiences should not be equated automatically with neurological disease or psychotic pathology.'
+  },
+  'psychosexual-science': {
+    summaryTr:
+      'Bu başlık, Psikoseksüel Bilim ekseninde uyarılma düzenlenmesi, duyusal disestezi ve duygulanım kesişimlerini bilimsel ve yargılamayan bir dille çerçeveler.',
+    summaryEn:
+      'This entry frames a concept in Psychosexual Science involving arousal regulation, sensory experience, or affective intersections in non-judgmental clinical terms.',
+    framingTr:
+      'Biyopsikososyal değerlendirmede pelvik, nörolojik, endokrin, ilaç ilişkili ve ilişkisel etkenler bir arada ele alınır.',
+    framingEn:
+      'A biopsychosocial perspective evaluates pelvic, neurological, endocrine, medication-related, and relational factors without stigma or unsupported assumptions.'
+  },
+  'sleep-phenomena': {
+    summaryTr:
+      'Bu başlık, Uyku Fenomenleri alanında NREM/REM durum geçişleri, uyanma eylemsizliği ve gece davranışsal deneyimleri için kullanılan kavramsal bir tanımlamadır.',
+    summaryEn:
+      'This entry examines a Sleep Phenomena construct describing NREM/REM state transitions, sleep-inertia states, or nocturnal motor and perceptual events.',
+    framingTr:
+      'Uyku geçişi olayları epileptik durumlar, uyku apnesi, ilaç etkileri ve eşlik eden yaralanma riski açısından öykü ve gerektiğinde uyku incelemesiyle ayırt edilir.',
+    framingEn:
+      'Nocturnal state-transition phenomena require clinical history—and sleep studies when indicated—to differentiate from seizures, breathing disorders, or injury risks.'
+  },
+  'cultural-psychiatry': {
+    summaryTr:
+      'Bu kavram, Kültürel Psikiyatri ekseninde toplumsal bağlam, kültürel sıkıntı ifadeleri ve uzun süreli geri çekilme örüntülerini inceler.',
+    summaryEn:
+      'This entry explores a Cultural Psychiatry construct examining culturally patterned idioms of distress or prolonged social withdrawal across clinical contexts.',
+    framingTr:
+      'Kültürel formülasyonda sosyal bağlam, destek sistemleri, eşlik eden duygudurum/kaygı belirtileri ve işlevsellik birlikte değerlendirilir.',
+    framingEn:
+      'Cultural formulation considers social context, support networks, co-occurring mood or anxiety symptoms, and functional impairment rather than reducing behavior to stereotypes.'
+  },
+  'comparative-studies': {
+    summaryTr:
+      'Bu başlık, Karşılaştırmalı Çalışmalar kapsamında psikiyatrik semptomatolojide birbirine benzeyebilen fenomenlerin kavramsal ve ayırıcı sınırlarını ele alır.',
+    summaryEn:
+      'This entry within Comparative Studies examines conceptual and phenomenological boundaries between superficially similar clinical presentations.',
+    framingTr:
+      'Ayırıcı değerlendirmede içgörü, gerçeklik değerlendirmesi, süreklilik, tetikleyici bağlam ve eşlik eden sendrom örüntüleri belirleyicidir.',
+    framingEn:
+      'Differential clarification focuses on insight, reality testing, temporal persistence, contextual triggers, and accompanying clinical syndromes.'
+  }
+};
+
+export function getPhenomenaStandaloneSummary(term: PhenomenaTerm, lang: AppLanguage): {
+  summaryParagraphs: [string, string];
+  framingHeading: string;
+  framingBody: string;
+  classificationLabel: string;
+  emptyReferencesNote: string;
+} {
+  const cat = PHENOMENA_CATEGORIES_MAP[term.categoryId];
+  const framing = PHENOMENA_CATEGORY_FRAMING[term.categoryId];
+  const isEn = lang === 'en';
+  const aliasText = term.aliases && term.aliases.length > 0 ? term.aliases.join(', ') : '';
+
+  const p1 = isEn
+    ? `${term.nameEn} is cataloged within the Psychopedia Phenomena index under ${cat.nameEn} (${cat.subtitleEn}). ${
+        aliasText ? `Commonly referenced in psychiatric and phenomenological literature alongside terms such as ${aliasText}.` : ''
+      }`.trim()
+    : `${term.nameTr}, Psychopedia Phenomena dizininde ${cat.nameTr} (${cat.subtitleTr}) alanı altında yer alan bir kavramdır. ${
+        aliasText ? `Literatürde sıklıkla ${aliasText} ifadeleriyle birlikte anılır.` : ''
+      }`.trim();
+
+  const p2 = isEn ? framing.summaryEn : framing.summaryTr;
+
+  return {
+    summaryParagraphs: [p1, p2],
+    framingHeading: isEn ? 'Phenomenological Scope & Clinical Caveat' : 'Fenomenolojik Kapsam ve Klinik Not',
+    framingBody: isEn ? framing.framingEn : framing.framingTr,
+    classificationLabel: isEn ? 'Descriptive Phenomenon (Non-Diagnostic Index)' : 'Tanımlayıcı Fenomen (Tanı Dışı Dizin)',
+    emptyReferencesNote: isEn
+      ? 'This Phenomena entry is currently under development. Dedicated primary source mapping and physician verification are pending.'
+      : 'Bu Phenomena maddesi şu anda geliştirilmektedir. Özgül birincil kaynak eşleştirmesi ve hekim doğrulaması beklenmektedir.'
+  };
+}
+
 export function getPhenomenaTermLabel(term: PhenomenaTerm, lang: AppLanguage): string {
   return lang === 'en' ? term.nameEn : term.nameTr;
 }

@@ -33,7 +33,7 @@ test('SEO Engine 4.0 integrates MedCalc, LabAtlas, MedPsych, Prescribing Assista
   assert.deepEqual(registryPayload.cannibalizationAudit.invalidClusterPaths, []);
   assert.deepEqual(registryPayload.cannibalizationAudit.invalidConversationalPaths, []);
   assert.ok(summary.distinctSearchIntents > 1000);
-  assert.equal(summary.editorialPendingReviewCount, 214);
+  assert.equal(summary.editorialPendingReviewCount, 273);
 
   const expansionEntityIds = new Set(registryPayload.entityKeywords.map(e => e.id));
   assert.ok(expansionEntityIds.has('medcalc-tr-ckd-epi-2021'));

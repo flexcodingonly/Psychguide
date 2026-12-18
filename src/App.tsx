@@ -216,6 +216,9 @@ export default function App() {
     }
     return undefined;
   });
+  const [phenomenaTarget, setPhenomenaTarget] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'phenomena' ? initialRoute.targetId : undefined
+  );
   const [constellationNodeId, setConstellationNodeId] = useState<string | undefined>(() => {
     if (initialRoute?.portal === 'evidence_constellation' && typeof window !== 'undefined') {
       const nodeParam = new URLSearchParams(window.location.search).get('node');
@@ -329,6 +332,8 @@ export default function App() {
         setMedPsychTargetSlug(currentRoute.targetId);
       } else if (currentRoute.portal === 'merak') {
         setMerakTarget(currentRoute.targetId);
+      } else if (currentRoute.portal === 'phenomena') {
+        setPhenomenaTarget(currentRoute.targetId);
       } else if (currentRoute.portal === 'professional') {
         setActiveSection(currentRoute.section);
         if (currentRoute.section === 'disorders') setSelectedDisorderId(currentRoute.targetId);
@@ -372,6 +377,7 @@ export default function App() {
         setLabAtlasTargetSlug(route.portal === 'lab_atlas' ? route.targetId : undefined);
         setMedPsychTargetSlug(route.portal === 'medpsych_nexus' ? route.targetId : undefined);
         setMerakTarget(route.portal === 'merak' ? route.targetId : undefined);
+        setPhenomenaTarget(route.portal === 'phenomena' ? route.targetId : undefined);
         if (route.portal === 'evidence_constellation' && typeof window !== 'undefined') {
           const nodeParam = new URLSearchParams(window.location.search).get('node');
           setConstellationNodeId(nodeParam || undefined);
@@ -438,6 +444,7 @@ export default function App() {
         setLabAtlasTargetSlug(undefined);
         setMedPsychTargetSlug(undefined);
         setMerakTarget(undefined);
+        setPhenomenaTarget(undefined);
         setEvidenceHubModule(undefined);
         setEvidenceHubTargetId(undefined);
         setEvidenceQueryActive(false);
@@ -558,6 +565,9 @@ export default function App() {
     }
     if (portal === 'merak') {
       setMerakTarget(targetId);
+    }
+    if (portal === 'phenomena') {
+      setPhenomenaTarget(targetId);
     }
     if (portal === 'prescribing_assistant') {
       if (targetId) {
@@ -692,6 +702,7 @@ export default function App() {
     labAtlasTargetSlug,
     medPsychTargetSlug,
     merakTarget,
+    phenomenaTarget,
     isNotFound
   ]);
 
@@ -863,15 +874,16 @@ export default function App() {
         portal: 'psychopedia'
       });
     } else if (userMode === 'phenomena') {
-      const routeState: RouteState = { portal: 'phenomena', lang };
+      const routeState: RouteState = { portal: 'phenomena', targetId: phenomenaTarget, lang };
       updateRouteUrl(routeState, useReplace);
       syncSeoMetadata(routeState);
       addRecentlyViewed({
-        id: 'phenomena-portal',
+        id: phenomenaTarget ? `phenomena-${phenomenaTarget}` : 'phenomena-portal',
         title: 'Phenomena · Psychopedia',
         subtitle: lang === 'en' ? 'Beyond the familiar mind.' : 'Alışılmış zihnin ötesinde.',
         category: 'portal',
-        portal: 'phenomena'
+        portal: 'phenomena',
+        targetId: phenomenaTarget
       });
     } else if (userMode === 'experimental') {
       const routeState: RouteState = { portal: 'experimental', targetId: experimentalTarget, lang };
@@ -1049,6 +1061,7 @@ export default function App() {
     labAtlasTargetSlug,
     medPsychTargetSlug,
     merakTarget,
+    phenomenaTarget,
     evidenceHubModule,
     evidenceHubTargetId,
     evidenceQueryActive,
@@ -1536,7 +1549,7 @@ export default function App() {
                 <div className="w-full min-h-full bg-[#10292C] text-[#D5E9E3] overflow-x-hidden pb-[env(safe-area-inset-bottom,0px)]">
                   <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-12">
                     <ErrorBoundary
-                      resetKey={`phenomena-${lang}`}
+                      resetKey={`phenomena-${lang}-${phenomenaTarget || ''}`}
                       lang={lang}
                       compact
                       onReturnHome={() => handleNavigatePortal('home')}
@@ -1555,7 +1568,11 @@ export default function App() {
                           </div>
                         }
                       >
-                        <PhenomenaView onNavigatePortal={handleNavigatePortal} />
+                        <PhenomenaView
+                          initialTarget={phenomenaTarget}
+                          onSyncTarget={(target) => setPhenomenaTarget(target)}
+                          onNavigatePortal={handleNavigatePortal}
+                        />
                       </Suspense>
                     </ErrorBoundary>
                   </div>

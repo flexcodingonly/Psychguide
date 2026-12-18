@@ -2832,7 +2832,6 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                           <a
                             key={isExpandedItem ? `exp-${item.slug}` : item.slug}
                             href={href}
-                            rel={isExpandedDraft ? 'nofollow' : undefined}
                             onClick={(e) => {
                               e.preventDefault();
                               handleSelectSymptom(item);

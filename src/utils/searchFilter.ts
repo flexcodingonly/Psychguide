@@ -78,6 +78,14 @@ export function buildStaticRoutePath(
     const base = isEn ? '/en/clinical/systemic-medicine' : '/klinik/sistemik-tip';
     return targetId ? `${base}/${encodeURIComponent(targetId)}` : base;
   }
+  if (portal === 'phenomena') {
+    const base = isEn ? '/en/phenomena' : '/phenomena';
+    const clean = targetId?.trim().replace(/^\/+|\/+$/g, '');
+    return clean ? `${base}/${encodeURIComponent(clean)}` : base;
+  }
+  if (portal === 'psychopedia') {
+    return isEn ? '/en/psychopedia' : '/psychopedia';
+  }
   if (portal === 'merak') {
     const base = isEn ? '/en/curiosity' : '/merak';
     if (!targetId) return base;

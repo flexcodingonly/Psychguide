@@ -52,6 +52,12 @@ import {
   getMerakSourcesForEntry,
   parseMerakTarget
 } from '../data/merakData';
+import {
+  PHENOMENA_CATEGORIES_MAP,
+  findPhenomenaStandaloneBySlug,
+  getPhenomenaStandaloneSummary
+} from '../data/phenomenaData';
+import { findRare25StandaloneBySlug } from '../data/psychopediaAddendumData';
 import { SEO_VERIFIED_DATES } from '../data/seoLastmodDates.generated';
 import {
   SEXUAL_HEALTH_MODULES,
@@ -573,8 +579,12 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
 
   if (route.portal === 'phenomena') {
     const hubUrl = `${PRODUCTION_DOMAIN}${getRoutePath('psychopedia', undefined, undefined, route.lang)}`;
+    const phenBaseUrl = `${PRODUCTION_DOMAIN}${getRoutePath('phenomena', undefined, undefined, route.lang)}`;
     crumbs.push({ name: 'Psychopedia', url: hubUrl });
-    crumbs.push({ name: 'Phenomena', url: canonicalUrl });
+    crumbs.push({ name: 'Phenomena', url: phenBaseUrl });
+    if (route.targetId) {
+      crumbs.push({ name: pageLabel, url: canonicalUrl });
+    }
     return crumbs;
   }
 
@@ -846,6 +856,10 @@ export function getRoutePath(
     if (parsed?.kind === 'concept') {
       return `${base}/${encodeURIComponent(isEn ? parsed.entry.slugEn : parsed.entry.slugTr)}`;
     }
+    const rare25 = findRare25StandaloneBySlug(targetId);
+    if (rare25) {
+      return `${base}/${encodeURIComponent(isEn ? rare25.slugEn : rare25.slugTr)}`;
+    }
     return `${base}/${encodeURIComponent(targetId)}`;
   }
 
@@ -854,7 +868,12 @@ export function getRoutePath(
   }
 
   if (portal === 'phenomena') {
-    return isEn ? '/en/phenomena' : '/phenomena';
+    const base = isEn ? '/en/phenomena' : '/phenomena';
+    const matched = targetId ? findPhenomenaStandaloneBySlug(targetId) : undefined;
+    if (matched) {
+      return `${base}/${encodeURIComponent(matched.id)}`;
+    }
+    return base;
   }
 
   if (portal === 'experimental') {
@@ -1076,8 +1095,17 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   }
 
   if (first === 'phenomena') {
-    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
-    return { portal: 'phenomena', lang };
+    if (segments.length === 1) {
+      return { portal: 'phenomena', lang };
+    }
+    if (segments.length === 2 && segments[1]) {
+      const matchedPhen = findPhenomenaStandaloneBySlug(segments[1]);
+      if (matchedPhen) {
+        return { portal: 'phenomena', targetId: matchedPhen.id, lang };
+      }
+      return { portal: 'phenomena', targetId: segments[1], lang, isNotFound: true };
+    }
+    return { portal: 'phenomena', targetId: segments.slice(1).join('/'), lang, isNotFound: true };
   }
 
   if (first === 'deneysel' || first === 'experimental') {
@@ -1152,6 +1180,14 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
         return {
           portal: 'merak',
           targetId: lang === 'en' ? parsedConcept.entry.slugEn : parsedConcept.entry.slugTr,
+          lang
+        };
+      }
+      const rare25 = findRare25StandaloneBySlug(segments[1]);
+      if (rare25) {
+        return {
+          portal: 'merak',
+          targetId: lang === 'en' ? rare25.slugEn : rare25.slugTr,
           lang
         };
       }
@@ -1376,10 +1412,11 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
 }
 
 /**
- * Determine whether a route should carry noindex, follow (404s, draft patient guides, disabled reference-only scales).
+ * Determine whether a route should carry noindex, follow (only true 404 routes).
+ * Pending medical review / under development status never triggers automatic noindex.
  */
 export function isNoIndexRoute(route: RouteState): boolean {
-  return Boolean(route.isNotFound || route.portal === 'phenomena');
+  return Boolean(route.isNotFound);
 }
 
 /**
@@ -1688,6 +1725,28 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
         citations
       );
     }
+    const rare25 =
+      route.targetId && !route.targetId.startsWith('candidate:')
+        ? findRare25StandaloneBySlug(route.targetId)
+        : undefined;
+    if (rare25) {
+      const cat = MERAK_CATEGORIES_MAP[rare25.merakCategoryId];
+      return finalize(
+        `${rare25.name.tr} — Merak | TRPsikiyatri`,
+        `${cat ? `${cat.tr} · ` : ''}${rare25.clinicalStatusLabel.tr}: ${rare25.intro.tr}`,
+        'article',
+        rare25.name.tr,
+        [
+          {
+            '@type': 'DefinedTerm',
+            name: rare25.name.tr,
+            alternateName: rare25.name.en,
+            description: rare25.intro.tr,
+            inDefinedTermSet: `${PRODUCTION_DOMAIN}/merak`
+          }
+        ]
+      );
+    }
     return finalize(
       'MERAK — Psikiyatri ve Zihin Bilimi Keşif Alanı | TRPsikiyatri',
       `Midnight Psychology keşif alanı: hekim incelemesi bekleyen ${MERAK_ENTRIES.length} psikopatoloji fenomeni, nöropsikiyatri sendromu ve ${MERAK_SOURCES.length} kaynak bağlantılı eğitsel kavram. ${MERAK_EDITORIAL_NOTE.tr}`,
@@ -1706,13 +1765,35 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   }
 
   if (route.portal === 'phenomena') {
+    const matchedPhen = route.targetId ? findPhenomenaStandaloneBySlug(route.targetId) : undefined;
+    if (matchedPhen) {
+      const cat = PHENOMENA_CATEGORIES_MAP[matchedPhen.categoryId];
+      const summary = getPhenomenaStandaloneSummary(matchedPhen, 'tr');
+      const titleText =
+        matchedPhen.nameTr === matchedPhen.nameEn
+          ? `${matchedPhen.nameTr} — Phenomena Kavram Dizini | TRPsych Labs`
+          : `${matchedPhen.nameTr} — Phenomena | TRPsych Labs`;
+      return finalize(
+        titleText,
+        `${cat.nameTr}: ${summary.summaryParagraphs[0]}`,
+        'article',
+        matchedPhen.nameTr,
+        [
+          {
+            '@type': 'DefinedTerm',
+            name: matchedPhen.nameTr,
+            alternateName: matchedPhen.nameEn,
+            description: summary.summaryParagraphs[0],
+            inDefinedTermSet: `${PRODUCTION_DOMAIN}/phenomena`
+          }
+        ]
+      );
+    }
     return finalize(
-      'Phenomena — Psychopedia | TRPsych Labs',
-      'Alışılmış zihnin ötesinde: bilinç, nöropsikiyatri, psikofarmakoloji, algı, uyku ve kültürel psikiyatri eksenli başlangıç fenomen dizini.',
+      'Phenomena — Psychopedia Fenomenoloji Dizini | TRPsych Labs',
+      'Alışılmış zihnin ötesinde: bilinç, nöropsikiyatri, psikofarmakoloji, algı, uyku ve kültürel psikiyatri eksenli 80 kavramlık fenomenoloji dizini.',
       'website',
-      'Phenomena',
-      [],
-      true
+      'Phenomena'
     );
   }
 
@@ -2723,6 +2804,28 @@ function getEnglishSeoMetadata(
         citations
       );
     }
+    const rare25 =
+      route.targetId && !route.targetId.startsWith('candidate:')
+        ? findRare25StandaloneBySlug(route.targetId)
+        : undefined;
+    if (rare25) {
+      const cat = MERAK_CATEGORIES_MAP[rare25.merakCategoryId];
+      return finalize(
+        `${rare25.name.en} — Curiosity Lab | TRPsikiyatri`,
+        `${cat ? `${cat.en} · ` : ''}${rare25.clinicalStatusLabel.en}: ${rare25.intro.en}`,
+        'article',
+        rare25.name.en,
+        [
+          {
+            '@type': 'DefinedTerm',
+            name: rare25.name.en,
+            alternateName: rare25.name.tr,
+            description: rare25.intro.en,
+            inDefinedTermSet: `${PRODUCTION_DOMAIN}/en/curiosity`
+          }
+        ]
+      );
+    }
     return finalize(
       'The Curiosity Lab — Psychiatry & Mind Phenomena Discovery | TRPsikiyatri',
       `Midnight Psychology discovery workspace featuring ${MERAK_ENTRIES.length} source-linked psychopathology phenomena and neuropsychiatric constructs awaiting physician review. ${MERAK_EDITORIAL_NOTE.en}`,
@@ -2741,13 +2844,31 @@ function getEnglishSeoMetadata(
   }
 
   if (route.portal === 'phenomena') {
+    const matchedPhen = route.targetId ? findPhenomenaStandaloneBySlug(route.targetId) : undefined;
+    if (matchedPhen) {
+      const cat = PHENOMENA_CATEGORIES_MAP[matchedPhen.categoryId];
+      const summary = getPhenomenaStandaloneSummary(matchedPhen, 'en');
+      return finalize(
+        `${matchedPhen.nameEn} — Phenomena | TRPsych Labs`,
+        `${cat.nameEn}: ${summary.summaryParagraphs[0]}`,
+        'article',
+        matchedPhen.nameEn,
+        [
+          {
+            '@type': 'DefinedTerm',
+            name: matchedPhen.nameEn,
+            alternateName: matchedPhen.nameTr,
+            description: summary.summaryParagraphs[0],
+            inDefinedTermSet: `${PRODUCTION_DOMAIN}/en/phenomena`
+          }
+        ]
+      );
+    }
     return finalize(
-      'Phenomena — Psychopedia | TRPsych Labs',
-      'Beyond the familiar mind. Initial editorial inventory spanning self and consciousness, neuropsychiatry, psychopharmacology, sleep, and cultural psychiatry.',
+      'Phenomena — Psychopedia Phenomenology Directory | TRPsych Labs',
+      'Beyond the familiar mind. Bilingual editorial inventory of 80 concepts spanning self and consciousness, neuropsychiatry, psychopharmacology, sleep, and cultural psychiatry.',
       'website',
-      'Phenomena',
-      [],
-      true
+      'Phenomena'
     );
   }
 

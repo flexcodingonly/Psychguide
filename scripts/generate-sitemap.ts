@@ -60,6 +60,17 @@ import {
   getMerakSourcesForEntry
 } from '../src/data/merakData';
 import {
+  PHENOMENA_CATEGORIES,
+  PHENOMENA_CATEGORIES_MAP,
+  PHENOMENA_STANDALONE_TERMS,
+  getPhenomenaStandaloneSummary
+} from '../src/data/phenomenaData';
+import {
+  RARE25_STANDALONE_CONCEPTS,
+  extractRare25DomainLabel,
+  getExisting20ForPhenomenaId
+} from '../src/data/psychopediaAddendumData';
+import {
   NEUROPSYCHIATRY_CATEGORIES,
   NEUROPSYCHIATRY_CATEGORY_MAP,
   NEUROPSYCHIATRY_TOPICS,
@@ -311,7 +322,9 @@ const HOME_PORTAL_LINKS_TR: PrerenderLink[] = dedupeLinks([
   { label: 'Akademik Kaynaklar Merkezi', href: '/kaynaklar' },
   { label: 'Deneysel 3D Laboratuvar (10 Simülasyon)', href: '/deneysel' },
   { label: 'Psikodinamik İçgörüler (20 Okuma)', href: '/psikodinamik' },
+  { label: 'Psychopedia · Zihin Ansiklopedisi', href: '/psychopedia' },
   { label: 'Merak · Fenomenoloji Arşivi (100 Kavram)', href: '/merak' },
+  { label: 'Phenomena · Kavramsal Dizin', href: '/phenomena' },
   { label: 'Hakkında · TRPsych Labs', href: '/hakkinda' },
   { label: 'Hikâyemiz', href: '/hikayemiz' },
   { label: 'İletişim & Geri Bildirim', href: '/iletisim' },
@@ -337,7 +350,9 @@ const HOME_PORTAL_LINKS_EN: PrerenderLink[] = dedupeLinks([
   { label: 'Clinical Resources Center', href: '/en/resources' },
   { label: 'Experimental 3D Lab (10 Simulations)', href: '/en/experimental' },
   { label: 'Psychodynamic Readings (20 Essays)', href: '/en/psychodynamic' },
+  { label: 'Psychopedia · Encyclopedia of Mind', href: '/en/psychopedia' },
   { label: 'Merak · The Curiosity Lab (100 Concepts)', href: '/en/curiosity' },
+  { label: 'Phenomena · Conceptual Directory', href: '/en/phenomena' },
   { label: 'About · TRPsych Labs', href: '/en/about' },
   { label: 'Our Journey', href: '/en/journey' },
   { label: 'Contact & Editorial Feedback', href: '/en/contact' },
@@ -4146,6 +4161,10 @@ for (const lang of ['tr', 'en'] as const) {
         href: getRoutePath('merak', undefined, getMerakArchiveTargetId(p), lang)
       };
     });
+    const rare25Links: PrerenderLink[] = RARE25_STANDALONE_CONCEPTS.map((c) => ({
+      label: c.name[lang],
+      href: getRoutePath('merak', undefined, lang === 'en' ? c.slugEn : c.slugTr, lang)
+    }));
     const discoveryEntry: SerializedSeoRoute = {
       path: discoveryPath,
       lang,
@@ -4183,7 +4202,8 @@ for (const lang of ['tr', 'en'] as const) {
       ],
       relatedLinks: dedupeLinks([
         ...archivePageLinks,
-        ...spotlightLinks
+        ...spotlightLinks,
+        ...rare25Links
       ]),
       breadcrumbs: discoverySeo.breadcrumbs || [],
       dateModified: discoverySeo.dateModified,
@@ -4346,6 +4366,303 @@ for (let i = 0; i < MERAK_ENTRIES.length; i++) {
         {
           label: nextConcept.name[lang],
           href: getRoutePath('merak', undefined, nextSlug, lang)
+        }
+      ]),
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+// 22 Standalone Rare25 Emerging Concepts under Merak (3 canonical A-Z overlaps stay canonicalized on A-Z)
+for (let i = 0; i < RARE25_STANDALONE_CONCEPTS.length; i++) {
+  const cand = RARE25_STANDALONE_CONCEPTS[i];
+  const prevCand = RARE25_STANDALONE_CONCEPTS[(i - 1 + RARE25_STANDALONE_CONCEPTS.length) % RARE25_STANDALONE_CONCEPTS.length];
+  const nextCand = RARE25_STANDALONE_CONCEPTS[(i + 1) % RARE25_STANDALONE_CONCEPTS.length];
+  const cat = MERAK_CATEGORIES_MAP[cand.merakCategoryId];
+
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? cand.slugEn : cand.slugTr;
+    const prevSlug = lang === 'en' ? prevCand.slugEn : prevCand.slugTr;
+    const nextSlug = lang === 'en' ? nextCand.slugEn : nextCand.slugTr;
+    const state: RouteState = { portal: 'merak', targetId: slug, lang };
+    const routePath = getRoutePath('merak', undefined, slug, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const faqs = lang === 'en' ? cand.faqEn : cand.faqTr;
+
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'curiosity_merak_pending',
+      audience: 'both',
+      intent: 'general_informational',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.66',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: cand.name[lang],
+      lead: cand.intro[lang],
+      bullets: [
+        cat ? cat[lang] : lang === 'en' ? 'Curiosity Lab' : 'Merak',
+        cand.clinicalStatusLabel[lang],
+        lang === 'en' ? 'Under Development · Pending Physician Review' : 'Geliştiriliyor · Hekim İncelemesi Bekliyor'
+      ],
+      editorialNote: MERAK_EDITORIAL_NOTE[lang],
+      sections: [
+        {
+          heading: lang === 'en' ? 'Differential Context & Clinical Caveat' : 'Ayırıcı Çerçeve ve Klinik Not',
+          paragraphs: [lang === 'en' ? cand.clinicalNoteEn : cand.clinicalDifferentialAndCaveatsTr]
+        },
+        ...(faqs.length > 0
+          ? [
+              {
+                heading: lang === 'en' ? 'Common Questions & Clinical Clarification' : 'Sık Sorulanlar ve Kavramsal Netlik',
+                definitionList: faqs.map((item) => ({ term: item.question, description: item.answer }))
+              }
+            ]
+          : [])
+      ],
+      citations: cand.references.map((ref) => `${extractRare25DomainLabel(ref.url, lang)} (${ref.url})`),
+      relatedLinks: dedupeLinks([
+        {
+          label: lang === 'en' ? 'Curiosity Lab Discovery' : 'Merak Keşif Alanı',
+          href: getRoutePath('merak', undefined, undefined, lang)
+        },
+        {
+          label: lang === 'en' ? 'Curiosity Lab Archive' : 'Merak Kavram Arşivi',
+          href: getRoutePath('merak', undefined, 'archive', lang)
+        },
+        ...cand.crossLinks.map((cl) => ({
+          label: lang === 'en' ? cl.labelEn : cl.labelTr,
+          href: getRoutePath(cl.portal, undefined, (lang === 'en' ? cl.targetIdEn : cl.targetIdTr) || undefined, lang)
+        })),
+        {
+          label: prevCand.name[lang],
+          href: getRoutePath('merak', undefined, prevSlug, lang)
+        },
+        {
+          label: nextCand.name[lang],
+          href: getRoutePath('merak', undefined, nextSlug, lang)
+        }
+      ]),
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+// Psychopedia Hub (/psychopedia | /en/psychopedia) & Phenomena Hub + 36 Standalone Pages
+for (const lang of ['tr', 'en'] as const) {
+  const psychState: RouteState = { portal: 'psychopedia', lang };
+  const psychPath = getRoutePath('psychopedia', undefined, undefined, lang);
+  if (!indexableRoutesByPath[psychPath]) {
+    const psychSeo = getSeoMetadataForRoute(psychState);
+    const psychEntry: SerializedSeoRoute = {
+      path: psychPath,
+      lang,
+      cluster: 'psychopedia_hub',
+      audience: 'both',
+      intent: 'general_informational',
+      title: psychSeo.title,
+      description: psychSeo.description,
+      canonicalUrl: psychSeo.canonicalUrl,
+      ogType: psychSeo.ogType,
+      ogLocale: psychSeo.ogLocale,
+      noIndex: false,
+      priority: '0.88',
+      changefreq: 'weekly',
+      alternateUrls: psychSeo.alternateUrls,
+      h1: lang === 'en' ? 'Psychopedia — The Encyclopedia of Mind & Psychopathology' : 'Psychopedia — Psikiyatri ve İnsan Zihni Ansiklopedisi',
+      lead: psychSeo.description,
+      bullets:
+        lang === 'en'
+          ? [
+              `Psychiatry A–Z: ${TOTAL_ENCYCLOPEDIA_COUNT} clinical concepts, symptoms, and psychiatric syndromes`,
+              `Merak · Curiosity Lab: ${MERAK_ENTRIES.length} rare phenomena + ${RARE25_STANDALONE_CONCEPTS.length} emerging concepts`,
+              `Phenomena: ${PHENOMENA_CATEGORIES.length} phenomenological and cognitive domains`
+            ]
+          : [
+              `Psikiyatri A–Z: ${TOTAL_ENCYCLOPEDIA_COUNT} klinik belirti, sendrom ve psikiyatrik kavram`,
+              `Merak · Keşif Alanı: ${MERAK_ENTRIES.length} nadir fenomen + ${RARE25_STANDALONE_CONCEPTS.length} güncel kavram`,
+              `Phenomena: ${PHENOMENA_CATEGORIES.length} fenomenolojik ve bilişsel alan dizini`
+            ],
+      relatedLinks: dedupeLinks([
+        {
+          label: lang === 'en' ? 'Psychiatry A–Z Terms' : 'Psikiyatri A–Z Terimler',
+          href: getRoutePath('patient', undefined, lang === 'en' ? 'symptoms' : 'belirtiler', lang)
+        },
+        {
+          label: lang === 'en' ? 'Merak · Curiosity Lab' : 'Merak · Keşif Alanı',
+          href: getRoutePath('merak', undefined, undefined, lang)
+        },
+        {
+          label: 'Phenomena',
+          href: getRoutePath('phenomena', undefined, undefined, lang)
+        }
+      ]),
+      breadcrumbs: psychSeo.breadcrumbs || [],
+      dateModified: psychSeo.dateModified,
+      jsonLd: psychSeo.jsonLd
+    };
+    indexableRoutesByPath[psychPath] = psychEntry;
+    if (lang === 'tr') trIndexableList.push(psychEntry);
+    else enIndexableList.push(psychEntry);
+  }
+
+  const phenState: RouteState = { portal: 'phenomena', lang };
+  const phenPath = getRoutePath('phenomena', undefined, undefined, lang);
+  if (!indexableRoutesByPath[phenPath]) {
+    const phenSeo = getSeoMetadataForRoute(phenState);
+    const standalonePhenLinks: PrerenderLink[] = PHENOMENA_STANDALONE_TERMS.map((term) => ({
+      label: lang === 'en' ? term.nameEn : term.nameTr,
+      href: getRoutePath('phenomena', undefined, term.id, lang)
+    }));
+    const phenEntry: SerializedSeoRoute = {
+      path: phenPath,
+      lang,
+      cluster: 'phenomena_hub',
+      audience: 'both',
+      intent: 'general_informational',
+      title: phenSeo.title,
+      description: phenSeo.description,
+      canonicalUrl: phenSeo.canonicalUrl,
+      ogType: phenSeo.ogType,
+      ogLocale: phenSeo.ogLocale,
+      noIndex: false,
+      priority: '0.78',
+      changefreq: 'monthly',
+      alternateUrls: phenSeo.alternateUrls,
+      h1: 'Phenomena — Psychopedia',
+      lead: phenSeo.description,
+      bullets:
+        lang === 'en'
+          ? [
+              '8 conceptual domains covering self-consciousness, time, memory, perception, psychosexual science, sleep, and culture',
+              'Distinguishes descriptive phenomenology from formal psychiatric diagnostic categories',
+              'Direct cross-links to existing Psychiatry A–Z, Merak, and Sexual Health entries plus 36 standalone phenomenon entries'
+            ]
+          : [
+              'Benlik, zaman, bellek, algı, psikoseksüel bilim, uyku ve kültürel psikiyatri ekseninde 8 kavramsal alan',
+              'Tanımlayıcı fenomenolojiyi resmî psikiyatrik tanı kategorilerinden net biçimde ayrıştırır',
+              'Mevcut Psikiyatri A–Z, Merak ve Cinsel Sağlık maddelerine bağlantılar ile 36 müstakil fenomen sayfası'
+            ],
+      editorialNote:
+        lang === 'en'
+          ? 'Under development: Conceptual inventory entries remain open for physician editorial review and primary source verification.'
+          : 'Geliştiriliyor: Kavramsal dizin maddeleri hekim editöryal incelemesi ve birincil kaynak doğrulaması için açıktır.',
+      tables: [
+        {
+          caption: lang === 'en' ? 'Phenomena Domains (8)' : 'Phenomena Alanları (8)',
+          headers: lang === 'en' ? ['Domain', 'Focus', 'Count'] : ['Alan', 'Kapsam', 'Sayı'],
+          rows: PHENOMENA_CATEGORIES.map((cat) => [
+            lang === 'en' ? cat.nameEn : cat.nameTr,
+            lang === 'en' ? cat.subtitleEn : cat.subtitleTr,
+            String(cat.expectedCount)
+          ])
+        }
+      ],
+      relatedLinks: dedupeLinks([
+        {
+          label: 'Psychopedia',
+          href: psychPath
+        },
+        {
+          label: lang === 'en' ? 'Merak · Curiosity Lab' : 'Merak · Keşif Alanı',
+          href: getRoutePath('merak', undefined, undefined, lang)
+        },
+        ...standalonePhenLinks
+      ]),
+      breadcrumbs: phenSeo.breadcrumbs || [],
+      dateModified: phenSeo.dateModified,
+      jsonLd: phenSeo.jsonLd
+    };
+    indexableRoutesByPath[phenPath] = phenEntry;
+    if (lang === 'tr') trIndexableList.push(phenEntry);
+    else enIndexableList.push(phenEntry);
+  }
+}
+
+for (let i = 0; i < PHENOMENA_STANDALONE_TERMS.length; i++) {
+  const term = PHENOMENA_STANDALONE_TERMS[i];
+  const prevTerm = PHENOMENA_STANDALONE_TERMS[(i - 1 + PHENOMENA_STANDALONE_TERMS.length) % PHENOMENA_STANDALONE_TERMS.length];
+  const nextTerm = PHENOMENA_STANDALONE_TERMS[(i + 1) % PHENOMENA_STANDALONE_TERMS.length];
+  const cat = PHENOMENA_CATEGORIES_MAP[term.categoryId];
+  const addendum = getExisting20ForPhenomenaId(term.id);
+
+  for (const lang of ['tr', 'en'] as const) {
+    const state: RouteState = { portal: 'phenomena', targetId: term.id, lang };
+    const routePath = getRoutePath('phenomena', undefined, term.id, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const summary = getPhenomenaStandaloneSummary(term, lang);
+
+    const sections: SerializedSeoRoute['sections'] = [
+      {
+        heading: summary.framingHeading,
+        paragraphs: [summary.framingBody]
+      }
+    ];
+    if (addendum) {
+      sections.push({
+        heading: lang === 'en' ? 'Clinical & Differential Addendum' : 'Klinik ve Ayırıcı Değerlendirme Notu',
+        paragraphs: [lang === 'en' ? addendum.proposedAddendumEn : addendum.proposedAddendumTr]
+      });
+    }
+
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'phenomena_concept',
+      audience: 'both',
+      intent: 'general_informational',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.64',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? term.nameEn : term.nameTr,
+      lead: summary.summaryParagraphs.join(' '),
+      bullets: [
+        lang === 'en' ? cat.nameEn : cat.nameTr,
+        summary.classificationLabel,
+        lang === 'en' ? 'Under Development · Pending Physician Review' : 'Geliştiriliyor · Hekim İncelemesi Bekliyor'
+      ],
+      editorialNote: summary.emptyReferencesNote,
+      sections,
+      relatedLinks: dedupeLinks([
+        {
+          label: 'Phenomena',
+          href: getRoutePath('phenomena', undefined, undefined, lang)
+        },
+        {
+          label: 'Psychopedia',
+          href: getRoutePath('psychopedia', undefined, undefined, lang)
+        },
+        {
+          label: lang === 'en' ? prevTerm.nameEn : prevTerm.nameTr,
+          href: getRoutePath('phenomena', undefined, prevTerm.id, lang)
+        },
+        {
+          label: lang === 'en' ? nextTerm.nameEn : nextTerm.nameTr,
+          href: getRoutePath('phenomena', undefined, nextTerm.id, lang)
         }
       ]),
       breadcrumbs: seo.breadcrumbs || [],

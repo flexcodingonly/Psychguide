@@ -28,6 +28,8 @@
 /en/psychopedia /index.html 200
 /phenomena /index.html 200
 /en/phenomena /index.html 200
+/phenomena/* /index.html 200
+/en/phenomena/* /index.html 200
 
 # Unknown routes return genuine 404 instead of 200 soft-404
 /* /404.html 404

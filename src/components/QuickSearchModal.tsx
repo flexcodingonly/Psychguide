@@ -102,7 +102,9 @@ interface SupplementalSearchEntry {
     | 'medcalc_hub'
     | 'lab_atlas'
     | 'medpsych_nexus'
-    | 'merak';
+    | 'merak'
+    | 'psychopedia'
+    | 'phenomena';
   section?: NavSection;
   targetId?: string;
   terms: string;

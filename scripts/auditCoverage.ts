@@ -1,5 +1,7 @@
 export function classifyRoute(pathname: string) {
   if (/^\/(?:merak|en\/curiosity)(?:\/|$)/.test(pathname)) return 'MERAK_ROUTE';
+  if (/^\/(?:phenomena|en\/phenomena)(?:\/|$)/.test(pathname)) return 'PHENOMENA_ROUTE';
+  if (/^\/(?:psychopedia|en\/psychopedia)(?:\/|$)/.test(pathname)) return 'PSYCHOPEDIA_ROUTE';
   if (/^\/(?:noropsikiyatri|en\/neuropsychiatry)(?:\/|$)/.test(pathname)) return 'NEUROPSYCHIATRY_ROUTE';
   if (/^\/(?:klinik\/(?:hesaplayicilar|laboratuvar|sistemik-tip)|en\/clinical\/(?:medcalc|laboratory|systemic-medicine))$/.test(pathname)) return 'CLINICAL_EXPANSION_HUB';
   return undefined;

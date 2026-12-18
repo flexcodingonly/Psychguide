@@ -19,18 +19,18 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 42,
     "conversationalQueryGroups": 39,
-    "entityKeywordEntries": 3450,
+    "entityKeywordEntries": 3570,
     "internalSearchSynonymKeys": 94,
-    "totalCandidatesGenerated": 59151,
-    "uniqueMappedQueries": 41700,
-    "distinctSearchIntents": 39427,
-    "duplicatesRemoved": 12053,
-    "editorialPendingReviewCount": 214,
+    "totalCandidatesGenerated": 60313,
+    "uniqueMappedQueries": 42427,
+    "distinctSearchIntents": 40108,
+    "duplicatesRemoved": 12330,
+    "editorialPendingReviewCount": 273,
     "measuredDemandAvailable": false,
     "coverageByLanguage": {
-      "tr": 20517,
-      "enUsAndCanonical": 21183,
-      "enGbVariants": 938
+      "tr": 20888,
+      "enUsAndCanonical": 21539,
+      "enGbVariants": 943
     },
     "coverageByCategory": [
       {
@@ -47,9 +47,9 @@
       },
       {
         "category": "PSYCHIATRY_AZ",
-        "entitiesTr": 568,
-        "entitiesEn": 569,
-        "uniqueQueries": 12004
+        "entitiesTr": 628,
+        "entitiesEn": 629,
+        "uniqueQueries": 12736
       },
       {
         "category": "PSYCHOPATHOLOGY_MSE",
@@ -125,10 +125,10 @@
       }
     ],
     "contentGapsCount": 396,
-    "supplementalSearchIndexEntriesTr": 1411,
-    "supplementalSearchIndexEntriesEn": 1411,
+    "supplementalSearchIndexEntriesTr": 1471,
+    "supplementalSearchIndexEntriesEn": 1471,
     "destinationAudit": {
-      "published_indexable": 2520,
+      "published_indexable": 2640,
       "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
@@ -139,7 +139,7 @@
   },
   "destinationAudit": {
     "counts": {
-      "published_indexable": 2520,
+      "published_indexable": 2640,
       "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
@@ -122302,6 +122302,3428 @@
       "regionalVariants": [],
       "relatedEntities": [
         "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-01",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/limerence",
+      "primaryKeyword": "Limerence (Takıntılı romantik bağlanma) merak güncel kavram",
+      "secondaryKeywords": [
+        "Limerence (Takıntılı romantik bağlanma)",
+        "Araştırma kavramı",
+        "Kültür, tarih ve araştırma kavramları",
+        "Birini sürekli düşünüyorum, bu aşk mı takıntı mı?",
+        "Limerence (Takıntılı romantik bağlanma) nedir?",
+        "Limerence (Takıntılı romantik bağlanma) belirtileri",
+        "Limerence (Takıntılı romantik bağlanma) psikoloji"
+      ],
+      "synonyms": [
+        "Limerence / obsessive romantic preoccupation",
+        "limerence"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-01",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/limerence",
+      "primaryKeyword": "Limerence / obsessive romantic preoccupation curiosity emerging concept",
+      "secondaryKeywords": [
+        "Limerence / obsessive romantic preoccupation",
+        "Research construct",
+        "Culture, history and research constructs",
+        "What is limerence / obsessive romantic preoccupation?",
+        "Is limerence / obsessive romantic preoccupation a disorder?",
+        "limerence / obsessive romantic preoccupation meaning"
+      ],
+      "synonyms": [
+        "Limerence (Takıntılı romantik bağlanma)",
+        "limerence"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-02",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/parasocial-relationships",
+      "primaryKeyword": "Parasosyal İlişki Nedir? merak güncel kavram",
+      "secondaryKeywords": [
+        "Parasosyal İlişki Nedir?",
+        "Psikolojik kavram",
+        "Kültür, tarih ve araştırma kavramları",
+        "Bir influencerı tanıyormuş gibi hissetmek normal mi?",
+        "Parasosyal ilişki belirtileri",
+        "Parasosyal ilişki psikoloji"
+      ],
+      "synonyms": [
+        "Parasocial relationships"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-02",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/parasocial-relationships",
+      "primaryKeyword": "Parasocial relationships curiosity emerging concept",
+      "secondaryKeywords": [
+        "Parasocial relationships",
+        "Psychological construct",
+        "Culture, history and research constructs",
+        "What is parasocial relationships?",
+        "Is parasocial relationships a disorder?",
+        "parasocial relationships meaning"
+      ],
+      "synonyms": [
+        "Parasosyal İlişki Nedir?"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-03",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/ai-companion-attachment",
+      "primaryKeyword": "Yapay Zekâya Duygusal Bağlanma merak güncel kavram",
+      "secondaryKeywords": [
+        "Yapay Zekâya Duygusal Bağlanma",
+        "Güncel araştırma kavramı",
+        "Kültür, tarih ve araştırma kavramları",
+        "Yapay zekâ sohbet botuna bağlanmak zararlı mı?",
+        "Yapay Zekâya Duygusal Bağlanma nedir?",
+        "Yapay Zekâya Duygusal Bağlanma belirtileri",
+        "Yapay zeka arkadaşlığı psikoloji"
+      ],
+      "synonyms": [
+        "Emotional attachment to AI companions",
+        "ai companion attachment"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-03",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/ai-companion-attachment",
+      "primaryKeyword": "Emotional attachment to AI companions curiosity emerging concept",
+      "secondaryKeywords": [
+        "Emotional attachment to AI companions",
+        "Emerging research construct",
+        "Culture, history and research constructs",
+        "What is emotional attachment to ai companions?",
+        "Is emotional attachment to ai companions a disorder?",
+        "AI companion attachment meaning"
+      ],
+      "synonyms": [
+        "Yapay Zekâya Duygusal Bağlanma",
+        "ai companion attachment"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-04",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/avoidant-attachment",
+      "primaryKeyword": "Kaçıngan Bağlanma merak güncel kavram",
+      "secondaryKeywords": [
+        "Kaçıngan Bağlanma",
+        "Psikolojik kavram",
+        "Kültür, tarih ve araştırma kavramları",
+        "Yakınlaşınca geri çekiliyorum, kaçıngan bağlanma mı?",
+        "Kaçıngan Bağlanma nedir?",
+        "Kaçıngan Bağlanma belirtileri",
+        "Kaçıngan Bağlanma psikoloji"
+      ],
+      "synonyms": [
+        "Avoidant attachment"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-04",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/avoidant-attachment",
+      "primaryKeyword": "Avoidant attachment curiosity emerging concept",
+      "secondaryKeywords": [
+        "Avoidant attachment",
+        "Psychological construct",
+        "Culture, history and research constructs",
+        "What is avoidant attachment?",
+        "Is avoidant attachment a disorder?",
+        "avoidant attachment meaning"
+      ],
+      "synonyms": [
+        "Kaçıngan Bağlanma"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-05",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/fearful-avoidant-attachment",
+      "primaryKeyword": "Korkulu-Kaçıngan Bağlanma merak güncel kavram",
+      "secondaryKeywords": [
+        "Korkulu-Kaçıngan Bağlanma",
+        "Psikolojik kavram",
+        "Kültür, tarih ve araştırma kavramları",
+        "Hem yakınlık isteyip hem uzaklaşmak neden olur?",
+        "Korkulu-Kaçıngan Bağlanma nedir?",
+        "Korkulu-Kaçıngan Bağlanma belirtileri",
+        "Korkulu-Kaçıngan Bağlanma psikoloji"
+      ],
+      "synonyms": [
+        "Fearful-avoidant attachment",
+        "fearful avoidant attachment"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-05",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/fearful-avoidant-attachment",
+      "primaryKeyword": "Fearful-avoidant attachment curiosity emerging concept",
+      "secondaryKeywords": [
+        "Fearful-avoidant attachment",
+        "Psychological construct",
+        "Culture, history and research constructs",
+        "What is fearful-avoidant attachment?",
+        "Is fearful-avoidant attachment a disorder?",
+        "fearful-avoidant attachment meaning"
+      ],
+      "synonyms": [
+        "Korkulu-Kaçıngan Bağlanma",
+        "fearful avoidant attachment"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-06",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/anxious-avoidant-cycle",
+      "primaryKeyword": "Kaygılı-Kaçıngan İlişki Döngüsü merak güncel kavram",
+      "secondaryKeywords": [
+        "Kaygılı-Kaçıngan İlişki Döngüsü",
+        "İlişkisel örüntü",
+        "Kültür, tarih ve araştırma kavramları",
+        "Biri uzaklaştıkça neden daha çok mesaj atıyorum?",
+        "Kaygılı-Kaçıngan İlişki Döngüsü nedir?",
+        "Kaygılı-Kaçıngan İlişki Döngüsü belirtileri",
+        "Kaygılı-Kaçıngan İlişki Döngüsü psikoloji"
+      ],
+      "synonyms": [
+        "Anxious–avoidant relationship cycle",
+        "anxious avoidant cycle"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-06",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/anxious-avoidant-cycle",
+      "primaryKeyword": "Anxious–avoidant relationship cycle curiosity emerging concept",
+      "secondaryKeywords": [
+        "Anxious–avoidant relationship cycle",
+        "Relationship pattern",
+        "Culture, history and research constructs",
+        "What is anxious–avoidant relationship cycle?",
+        "Is anxious–avoidant relationship cycle a disorder?",
+        "anxious–avoidant relationship cycle meaning"
+      ],
+      "synonyms": [
+        "Kaygılı-Kaçıngan İlişki Döngüsü",
+        "anxious avoidant cycle"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-07",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/emotional-flooding",
+      "primaryKeyword": "Duygusal Taşkınlık (Emotional Flooding) merak güncel kavram",
+      "secondaryKeywords": [
+        "Duygusal Taşkınlık (Emotional Flooding)",
+        "Psikolojik kavram",
+        "Kültür, tarih ve araştırma kavramları",
+        "Tartışırken neden beynim kilitleniyor?",
+        "Duygusal Taşkınlık (Emotional Flooding) nedir?",
+        "Duygusal Taşkınlık belirtileri",
+        "Emotional flooding psikoloji"
+      ],
+      "synonyms": [
+        "Emotional flooding during conflict",
+        "emotional flooding"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-07",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/emotional-flooding",
+      "primaryKeyword": "Emotional flooding during conflict curiosity emerging concept",
+      "secondaryKeywords": [
+        "Emotional flooding during conflict",
+        "Psychological construct",
+        "Culture, history and research constructs",
+        "What is emotional flooding during conflict?",
+        "Is emotional flooding during conflict a disorder?",
+        "emotional flooding during conflict meaning"
+      ],
+      "synonyms": [
+        "Duygusal Taşkınlık (Emotional Flooding)",
+        "emotional flooding"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-08",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/high-functioning-anxiety",
+      "primaryKeyword": "Yüksek İşlevli Anksiyete Nedir? merak güncel kavram",
+      "secondaryKeywords": [
+        "Yüksek İşlevli Anksiyete Nedir?",
+        "Popüler terim (resmî tanı değildir)",
+        "Beden, benlik ve nöropsikiyatri",
+        "Başarılıyım ama sürekli kaygılıyım, normal mi?",
+        "Yüksek işlevli anksiyete belirtileri",
+        "Yüksek işlevli anksiyete psikoloji"
+      ],
+      "synonyms": [
+        "High-functioning anxiety",
+        "high functioning anxiety"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-08",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/high-functioning-anxiety",
+      "primaryKeyword": "High-functioning anxiety curiosity emerging concept",
+      "secondaryKeywords": [
+        "High-functioning anxiety",
+        "Popular non-diagnostic term",
+        "Body, self and neuropsychiatry",
+        "What is high-functioning anxiety?",
+        "Is high-functioning anxiety a disorder?",
+        "high-functioning anxiety meaning"
+      ],
+      "synonyms": [
+        "Yüksek İşlevli Anksiyete Nedir?",
+        "high functioning anxiety"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-09",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/hyperfixation",
+      "primaryKeyword": "Hiperfiksasyon merak güncel kavram",
+      "secondaryKeywords": [
+        "Hiperfiksasyon",
+        "Güncel araştırma kavramı",
+        "Beden, benlik ve nöropsikiyatri",
+        "Bir şeye saatlerce takılıp kalmak DEHB belirtisi mi?",
+        "Hiperfiksasyon nedir?",
+        "Hiperfiksasyon belirtileri",
+        "Hiperfiksasyon psikoloji"
+      ],
+      "synonyms": [
+        "Hyperfixation"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-09",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/hyperfixation",
+      "primaryKeyword": "Hyperfixation curiosity emerging concept",
+      "secondaryKeywords": [
+        "Hyperfixation",
+        "Emerging research construct",
+        "Body, self and neuropsychiatry",
+        "What is hyperfixation?",
+        "Is hyperfixation a disorder?",
+        "hyperfixation meaning"
+      ],
+      "synonyms": [
+        "Hiperfiksasyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-11",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/pathological-demand-avoidance",
+      "primaryKeyword": "PDA (Yoğun Talep Kaçınması) merak güncel kavram",
+      "secondaryKeywords": [
+        "PDA (Yoğun Talep Kaçınması)",
+        "Tartışmalı tanımlayıcı profil",
+        "Beden, benlik ve nöropsikiyatri",
+        "Çocuğum her isteğe karşı çıkıyor, PDA mı?",
+        "PDA nedir?",
+        "PDA belirtileri",
+        "PDA psikoloji"
+      ],
+      "synonyms": [
+        "Pathological demand avoidance / persistent drive for autonomy",
+        "pathological demand avoidance"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-11",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/pathological-demand-avoidance",
+      "primaryKeyword": "Pathological demand avoidance / persistent drive for autonomy curiosity emerging concept",
+      "secondaryKeywords": [
+        "Pathological demand avoidance / persistent drive for autonomy",
+        "Contested profile (non-diagnostic)",
+        "Body, self and neuropsychiatry",
+        "What is pathological demand avoidance / persistent drive for autonomy?",
+        "Is pathological demand avoidance / persistent drive for autonomy a disorder?",
+        "pathological demand avoidance meaning"
+      ],
+      "synonyms": [
+        "PDA (Yoğun Talep Kaçınması)",
+        "pathological demand avoidance"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-12",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/highly-sensitive-person",
+      "primaryKeyword": "HSP (Yüksek Duyarlılığa Sahip Kişi) merak güncel kavram",
+      "secondaryKeywords": [
+        "HSP (Yüksek Duyarlılığa Sahip Kişi)",
+        "Bireysel duyarlılık özelliği",
+        "Beden, benlik ve nöropsikiyatri",
+        "Ses ve kalabalıktan çabuk yorulmam HSP olduğumu mu gösterir?",
+        "HSP nedir?",
+        "HSP belirtileri",
+        "HSP psikoloji"
+      ],
+      "synonyms": [
+        "Highly sensitive person / sensory processing sensitivity",
+        "highly sensitive person"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-12",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/highly-sensitive-person",
+      "primaryKeyword": "Highly sensitive person / sensory processing sensitivity curiosity emerging concept",
+      "secondaryKeywords": [
+        "Highly sensitive person / sensory processing sensitivity",
+        "Individual-difference trait",
+        "Body, self and neuropsychiatry",
+        "What is highly sensitive person / sensory processing sensitivity?",
+        "Is highly sensitive person / sensory processing sensitivity a disorder?",
+        "highly sensitive person meaning"
+      ],
+      "synonyms": [
+        "HSP (Yüksek Duyarlılığa Sahip Kişi)",
+        "highly sensitive person"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "06"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-13",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/trypophobia",
+      "primaryKeyword": "Tripofobi merak güncel kavram",
+      "secondaryKeywords": [
+        "Tripofobi",
+        "Belirti / özgül fobi bağlamı",
+        "Algı ve imgeleme",
+        "Delik kümelerine bakınca neden midem bulanıyor?",
+        "Tripofobi nedir?",
+        "Tripofobi belirtileri",
+        "Tripofobi psikoloji"
+      ],
+      "synonyms": [
+        "Trypophobia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-13",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/trypophobia",
+      "primaryKeyword": "Trypophobia curiosity emerging concept",
+      "secondaryKeywords": [
+        "Trypophobia",
+        "Symptom / specific-phobia descriptor",
+        "Perception and imagery",
+        "What is trypophobia?",
+        "Is trypophobia a disorder?",
+        "trypophobia meaning"
+      ],
+      "synonyms": [
+        "Tripofobi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-14",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/thalassophobia",
+      "primaryKeyword": "Talassofobi merak güncel kavram",
+      "secondaryKeywords": [
+        "Talassofobi",
+        "Özgül fobi tanımlayıcısı",
+        "Algı ve imgeleme",
+        "Denizin dibini göremeyince neden korkuyorum?",
+        "Talassofobi nedir?",
+        "Talassofobi belirtileri",
+        "Talassofobi psikoloji"
+      ],
+      "synonyms": [
+        "Thalassophobia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-14",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/thalassophobia",
+      "primaryKeyword": "Thalassophobia curiosity emerging concept",
+      "secondaryKeywords": [
+        "Thalassophobia",
+        "Specific-phobia descriptor",
+        "Perception and imagery",
+        "What is thalassophobia?",
+        "Is thalassophobia a disorder?",
+        "thalassophobia meaning"
+      ],
+      "synonyms": [
+        "Talassofobi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-15",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/nomophobia",
+      "primaryKeyword": "Nomofobi merak güncel kavram",
+      "secondaryKeywords": [
+        "Nomofobi",
+        "Araştırma kavramı",
+        "Kültür, tarih ve araştırma kavramları",
+        "Telefonum yanımda olmayınca panikliyorum, nomofobi mi?",
+        "Nomofobi nedir?",
+        "Nomofobi belirtileri",
+        "Nomofobi psikoloji"
+      ],
+      "synonyms": [
+        "Nomophobia / fear of being without a mobile phone",
+        "nomophobia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-15",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/nomophobia",
+      "primaryKeyword": "Nomophobia / fear of being without a mobile phone curiosity emerging concept",
+      "secondaryKeywords": [
+        "Nomophobia / fear of being without a mobile phone",
+        "Research construct",
+        "Culture, history and research constructs",
+        "What is nomophobia / fear of being without a mobile phone?",
+        "Is nomophobia / fear of being without a mobile phone a disorder?",
+        "nomophobia meaning"
+      ],
+      "synonyms": [
+        "Nomofobi",
+        "nomophobia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-18",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/orthosomnia",
+      "primaryKeyword": "Ortosomni merak güncel kavram",
+      "secondaryKeywords": [
+        "Ortosomni",
+        "Önerilmiş terim (resmî tanı değildir)",
+        "Uyku ve bilinç geçişleri",
+        "Saatim kötü uyudun diyor, kendimi iyi hissetsem de endişelenmeli miyim?",
+        "Ortosomni nedir?",
+        "Ortosomni belirtileri",
+        "Ortosomni psikoloji"
+      ],
+      "synonyms": [
+        "Orthosomnia / sleep-tracker perfectionism",
+        "orthosomnia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-18",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/orthosomnia",
+      "primaryKeyword": "Orthosomnia / sleep-tracker perfectionism curiosity emerging concept",
+      "secondaryKeywords": [
+        "Orthosomnia / sleep-tracker perfectionism",
+        "Proposed term (non-diagnostic)",
+        "Sleep and consciousness transitions",
+        "What is orthosomnia / sleep-tracker perfectionism?",
+        "Is orthosomnia / sleep-tracker perfectionism a disorder?",
+        "orthosomnia meaning"
+      ],
+      "synonyms": [
+        "Ortosomni",
+        "orthosomnia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-19",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/revenge-bedtime-procrastination",
+      "primaryKeyword": "İntikam Amaçlı Uyku Erteleme merak güncel kavram",
+      "secondaryKeywords": [
+        "İntikam Amaçlı Uyku Erteleme",
+        "Davranışsal örüntü",
+        "Uyku ve bilinç geçişleri",
+        "Yorgun olduğum hâlde neden gece uyumak istemiyorum?",
+        "İntikam Amaçlı Uyku Erteleme nedir?",
+        "İntikam Amaçlı Uyku Erteleme belirtileri",
+        "Uyku erteleme psikoloji"
+      ],
+      "synonyms": [
+        "Revenge bedtime procrastination"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-19",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/revenge-bedtime-procrastination",
+      "primaryKeyword": "Revenge bedtime procrastination curiosity emerging concept",
+      "secondaryKeywords": [
+        "Revenge bedtime procrastination",
+        "Behavioral pattern",
+        "Sleep and consciousness transitions",
+        "What is revenge bedtime procrastination?",
+        "Is revenge bedtime procrastination a disorder?",
+        "revenge bedtime procrastination meaning"
+      ],
+      "synonyms": [
+        "İntikam Amaçlı Uyku Erteleme"
+      ],
+      "regionalVariants": [
+        "behavioural pattern"
+      ],
+      "relatedEntities": [
+        "09"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-20",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/misokinesia",
+      "primaryKeyword": "Misokinezi merak güncel kavram",
+      "secondaryKeywords": [
+        "Misokinezi",
+        "Araştırma kavramı",
+        "Algı ve imgeleme",
+        "Birinin ayağını sallaması beni neden bu kadar sinirlendiriyor?",
+        "Misokinezi nedir?",
+        "Misokinezi belirtileri",
+        "Misokinezi psikoloji"
+      ],
+      "synonyms": [
+        "Misokinesia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-20",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/misokinesia",
+      "primaryKeyword": "Misokinesia curiosity emerging concept",
+      "secondaryKeywords": [
+        "Misokinesia",
+        "Research construct",
+        "Perception and imagery",
+        "What is misokinesia?",
+        "Is misokinesia a disorder?",
+        "misokinesia meaning"
+      ],
+      "synonyms": [
+        "Misokinezi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-21",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/asmr",
+      "primaryKeyword": "ASMR merak güncel kavram",
+      "secondaryKeywords": [
+        "ASMR",
+        "Duyusal fenomen",
+        "Algı ve imgeleme",
+        "Fısıltı duyunca neden başımda hoş bir karıncalanma oluyor?",
+        "ASMR nedir?",
+        "ASMR belirtileri",
+        "ASMR psikoloji"
+      ],
+      "synonyms": [
+        "Autonomous sensory meridian response (ASMR)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-21",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/asmr",
+      "primaryKeyword": "Autonomous sensory meridian response (ASMR) curiosity emerging concept",
+      "secondaryKeywords": [
+        "Autonomous sensory meridian response (ASMR)",
+        "Sensory phenomenon",
+        "Perception and imagery",
+        "What is autonomous sensory meridian response (asmr)?",
+        "Is autonomous sensory meridian response (asmr) a disorder?",
+        "ASMR meaning"
+      ],
+      "synonyms": [
+        "ASMR"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-22",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/frisson",
+      "primaryKeyword": "Frisson (Müzik Dinlerken Ürperme) merak güncel kavram",
+      "secondaryKeywords": [
+        "Frisson (Müzik Dinlerken Ürperme)",
+        "Duyusal fenomen",
+        "Algı ve imgeleme",
+        "Müzik dinlerken niye birden tüylerim diken diken oluyor?",
+        "Frisson nedir?",
+        "Frisson belirtileri",
+        "Frisson psikoloji"
+      ],
+      "synonyms": [
+        "Musical frisson / music-induced chills",
+        "frisson"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-22",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/frisson",
+      "primaryKeyword": "Musical frisson / music-induced chills curiosity emerging concept",
+      "secondaryKeywords": [
+        "Musical frisson / music-induced chills",
+        "Sensory phenomenon",
+        "Perception and imagery",
+        "What is musical frisson / music-induced chills?",
+        "Is musical frisson / music-induced chills a disorder?",
+        "musical frisson meaning"
+      ],
+      "synonyms": [
+        "Frisson (Müzik Dinlerken Ürperme)",
+        "frisson"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "05"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-23",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/digital-hoarding",
+      "primaryKeyword": "Dijital Biriktirme merak güncel kavram",
+      "secondaryKeywords": [
+        "Dijital Biriktirme",
+        "Güncel araştırma kavramı",
+        "Dürtüler ve davranış",
+        "Binlerce ekran görüntüm var, hiçbirini silemiyorum; bu normal mi?",
+        "Dijital Biriktirme nedir?",
+        "Dijital Biriktirme belirtileri",
+        "Dijital Biriktirme psikoloji"
+      ],
+      "synonyms": [
+        "Digital hoarding"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-23",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/digital-hoarding",
+      "primaryKeyword": "Digital hoarding curiosity emerging concept",
+      "secondaryKeywords": [
+        "Digital hoarding",
+        "Emerging research construct",
+        "Impulses and behavior",
+        "What is digital hoarding?",
+        "Is digital hoarding a disorder?",
+        "digital hoarding meaning"
+      ],
+      "synonyms": [
+        "Dijital Biriktirme"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-24",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/emotional-permanence",
+      "primaryKeyword": "Duygusal Süreklilik (Emotional Permanence) merak güncel kavram",
+      "secondaryKeywords": [
+        "Duygusal Süreklilik (Emotional Permanence)",
+        "Popüler terim (resmî tanı değildir)",
+        "Kültür, tarih ve araştırma kavramları",
+        "Partnerim yanımda olmayınca beni sevdiğine inanamıyorum, neden?",
+        "Duygusal Süreklilik nedir?",
+        "Emotional permanence nedir?",
+        "Duygusal süreklilik psikoloji"
+      ],
+      "synonyms": [
+        "Emotional permanence in relationships",
+        "emotional permanence"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-24",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/emotional-permanence",
+      "primaryKeyword": "Emotional permanence in relationships curiosity emerging concept",
+      "secondaryKeywords": [
+        "Emotional permanence in relationships",
+        "Popular non-diagnostic term",
+        "Culture, history and research constructs",
+        "What is emotional permanence in relationships?",
+        "Is emotional permanence in relationships a disorder?",
+        "emotional permanence meaning"
+      ],
+      "synonyms": [
+        "Duygusal Süreklilik (Emotional Permanence)",
+        "emotional permanence"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "10"
+      ]
+    },
+    {
+      "id": "rare25-tr-newrare2026-25",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/merak/compulsive-reassurance-seeking",
+      "primaryKeyword": "Sürekli Güvence Arama merak güncel kavram",
+      "secondaryKeywords": [
+        "Sürekli Güvence Arama",
+        "Tanılar arası süreç",
+        "Dürtüler ve davranış",
+        "Aynı soruyu defalarca soruyorum ama rahatlayamıyorum; neden?",
+        "Sürekli Güvence Arama nedir?",
+        "Güvence arama kompulsiyonu",
+        "Sürekli güvence arama psikoloji"
+      ],
+      "synonyms": [
+        "Compulsive reassurance seeking"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "rare25-en-newrare2026-25",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/curiosity/compulsive-reassurance-seeking",
+      "primaryKeyword": "Compulsive reassurance seeking curiosity emerging concept",
+      "secondaryKeywords": [
+        "Compulsive reassurance seeking",
+        "Transdiagnostic process",
+        "Impulses and behavior",
+        "What is compulsive reassurance seeking?",
+        "Is compulsive reassurance seeking a disorder?",
+        "compulsive reassurance seeking meaning"
+      ],
+      "synonyms": [
+        "Sürekli Güvence Arama"
+      ],
+      "regionalVariants": [
+        "impulses and behaviour"
+      ],
+      "relatedEntities": [
+        "01"
+      ]
+    },
+    {
+      "id": "hub-psychopedia-tr",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/psychopedia",
+      "primaryKeyword": "psychopedia psikiyatri ve insan zihni ansiklopedisi",
+      "secondaryKeywords": [
+        "psychopedia",
+        "zihin ansiklopedisi",
+        "psikiyatri a-z ve fenomenoloji",
+        "merak kavram kesfi"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "belirtiler",
+        "merak",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "hub-psychopedia-en",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychopedia",
+      "primaryKeyword": "psychopedia encyclopedia of mind and psychopathology",
+      "secondaryKeywords": [
+        "psychopedia",
+        "encyclopedia of mind",
+        "psychiatry a-z curiosity phenomena",
+        "psychopathology conceptual reference"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "symptoms",
+        "curiosity",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "hub-phenomena-tr",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena",
+      "primaryKeyword": "phenomena psikopatoloji ve bilissel fenomen dizini",
+      "secondaryKeywords": [
+        "phenomena dizini",
+        "psikiyatrik fenomenoloji",
+        "Benlik ve Bilinç",
+        "Nöropsikiyatri",
+        "Psikofarmakoloji",
+        "Algı ve Biliş",
+        "Psikoseksüel Bilim",
+        "Uyku Fenomenleri",
+        "Kültürel Psikiyatri",
+        "Karşılaştırmalı Çalışmalar"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopedia",
+        "merak"
+      ]
+    },
+    {
+      "id": "hub-phenomena-en",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena",
+      "primaryKeyword": "phenomena psychopathology and cognitive phenomenology directory",
+      "secondaryKeywords": [
+        "phenomena directory",
+        "psychiatric phenomenology",
+        "Self & Consciousness",
+        "Neuropsychiatry",
+        "Psychopharmacology",
+        "Perception & Cognition",
+        "Psychosexual Science",
+        "Sleep Phenomena",
+        "Cultural Psychiatry",
+        "Comparative Studies"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopedia",
+        "curiosity"
+      ]
+    },
+    {
+      "id": "phenomena-tr-ipseity-disturbance",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/ipseity-disturbance",
+      "primaryKeyword": "İpseite (Minimal Benlik) Bozukluğu phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "İpseite (Minimal Benlik) Bozukluğu",
+        "Benlik ve Bilinç",
+        "minimal self disturbance",
+        "basic self"
+      ],
+      "synonyms": [
+        "Ipseity Disturbance"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "self-consciousness",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-ipseity-disturbance",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/ipseity-disturbance",
+      "primaryKeyword": "Ipseity Disturbance phenomena conceptual index",
+      "secondaryKeywords": [
+        "Ipseity Disturbance",
+        "Self & Consciousness",
+        "minimal self disturbance",
+        "basic self"
+      ],
+      "synonyms": [
+        "İpseite (Minimal Benlik) Bozukluğu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "self-consciousness",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-cenesthesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/cenesthesia",
+      "primaryKeyword": "Senestezik Bedensel Yaşantılar phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Senestezik Bedensel Yaşantılar",
+        "Benlik ve Bilinç",
+        "cenesthopathy",
+        "bodily strangeness"
+      ],
+      "synonyms": [
+        "Cenesthetic Bodily Experiences",
+        "cenesthesia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "self-consciousness",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-cenesthesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/cenesthesia",
+      "primaryKeyword": "Cenesthetic Bodily Experiences phenomena conceptual index",
+      "secondaryKeywords": [
+        "Cenesthetic Bodily Experiences",
+        "Self & Consciousness",
+        "cenesthopathy",
+        "bodily strangeness"
+      ],
+      "synonyms": [
+        "Senestezik Bedensel Yaşantılar",
+        "cenesthesia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "self-consciousness",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-transitivism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/transitivism",
+      "primaryKeyword": "Transitivizm (Benlik Sınırı Geçişkenliği) phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Transitivizm (Benlik Sınırı Geçişkenliği)",
+        "Benlik ve Bilinç",
+        "self-demarcation loss",
+        "ego boundary"
+      ],
+      "synonyms": [
+        "Transitivism"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "self-consciousness",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-transitivism",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/transitivism",
+      "primaryKeyword": "Transitivism phenomena conceptual index",
+      "secondaryKeywords": [
+        "Transitivism",
+        "Self & Consciousness",
+        "self-demarcation loss",
+        "ego boundary"
+      ],
+      "synonyms": [
+        "Transitivizm (Benlik Sınırı Geçişkenliği)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "self-consciousness",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-loss-of-natural-self-evidence",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/loss-of-natural-self-evidence",
+      "primaryKeyword": "Doğal Kendiliğindenliğin Kaybı phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Doğal Kendiliğindenliğin Kaybı",
+        "Benlik ve Bilinç",
+        "Blankenburg",
+        "common sense loss"
+      ],
+      "synonyms": [
+        "Loss of Natural Self-Evidence",
+        "loss of natural self evidence"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "self-consciousness",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-loss-of-natural-self-evidence",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/loss-of-natural-self-evidence",
+      "primaryKeyword": "Loss of Natural Self-Evidence phenomena conceptual index",
+      "secondaryKeywords": [
+        "Loss of Natural Self-Evidence",
+        "Self & Consciousness",
+        "Blankenburg",
+        "common sense loss"
+      ],
+      "synonyms": [
+        "Doğal Kendiliğindenliğin Kaybı",
+        "loss of natural self evidence"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "self-consciousness",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-anosognosia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/anosognosia",
+      "primaryKeyword": "Anozognozi phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Anozognozi",
+        "Nöropsikiyatri",
+        "Babinski",
+        "unawareness of deficit"
+      ],
+      "synonyms": [
+        "Anosognosia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "neuropsychiatry",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-anosognosia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/anosognosia",
+      "primaryKeyword": "Anosognosia phenomena conceptual index",
+      "secondaryKeywords": [
+        "Anosognosia",
+        "Neuropsychiatry",
+        "Babinski",
+        "unawareness of deficit"
+      ],
+      "synonyms": [
+        "Anozognozi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "neuropsychiatry",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-utilization-behavior",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/utilization-behavior",
+      "primaryKeyword": "Kullanım Davranışı phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Kullanım Davranışı",
+        "Nöropsikiyatri",
+        "Lhermitte",
+        "frontal disinhibition"
+      ],
+      "synonyms": [
+        "Utilization Behavior"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "neuropsychiatry",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-utilization-behavior",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/utilization-behavior",
+      "primaryKeyword": "Utilization Behavior phenomena conceptual index",
+      "secondaryKeywords": [
+        "Utilization Behavior",
+        "Neuropsychiatry",
+        "Lhermitte",
+        "frontal disinhibition"
+      ],
+      "synonyms": [
+        "Kullanım Davranışı"
+      ],
+      "regionalVariants": [
+        "utilization behaviour phenomena conceptual index",
+        "utilization behaviour"
+      ],
+      "relatedEntities": [
+        "neuropsychiatry",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-echopraxia-echolalia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/echopraxia-echolalia",
+      "primaryKeyword": "Ekopraksi ve Ekolali phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Ekopraksi ve Ekolali",
+        "Nöropsikiyatri",
+        "echo phenomena",
+        "motor imitation"
+      ],
+      "synonyms": [
+        "Echopraxia & Echolalia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "neuropsychiatry",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-echopraxia-echolalia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/echopraxia-echolalia",
+      "primaryKeyword": "Echopraxia & Echolalia phenomena conceptual index",
+      "secondaryKeywords": [
+        "Echopraxia & Echolalia",
+        "Neuropsychiatry",
+        "echo phenomena",
+        "motor imitation"
+      ],
+      "synonyms": [
+        "Ekopraksi ve Ekolali"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "neuropsychiatry",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-dopamine-supersensitivity",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/dopamine-supersensitivity",
+      "primaryKeyword": "Dopamin Aşırı Duyarlılığı phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Dopamin Aşırı Duyarlılığı",
+        "Psikofarmakoloji",
+        "D2 upregulation",
+        "supersensitivity psychosis"
+      ],
+      "synonyms": [
+        "Dopamine Supersensitivity"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-dopamine-supersensitivity",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/dopamine-supersensitivity",
+      "primaryKeyword": "Dopamine Supersensitivity phenomena conceptual index",
+      "secondaryKeywords": [
+        "Dopamine Supersensitivity",
+        "Psychopharmacology",
+        "D2 upregulation",
+        "supersensitivity psychosis"
+      ],
+      "synonyms": [
+        "Dopamin Aşırı Duyarlılığı"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-ssri-emotional-blunting",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/ssri-emotional-blunting",
+      "primaryKeyword": "SSRI İlişkili Duygulanım Küntleşmesi phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "SSRI İlişkili Duygulanım Küntleşmesi",
+        "Psikofarmakoloji",
+        "affective flattening",
+        "antidepressant apathy"
+      ],
+      "synonyms": [
+        "SSRI-Associated Emotional Blunting",
+        "ssri emotional blunting"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-ssri-emotional-blunting",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/ssri-emotional-blunting",
+      "primaryKeyword": "SSRI-Associated Emotional Blunting phenomena conceptual index",
+      "secondaryKeywords": [
+        "SSRI-Associated Emotional Blunting",
+        "Psychopharmacology",
+        "affective flattening",
+        "antidepressant apathy"
+      ],
+      "synonyms": [
+        "SSRI İlişkili Duygulanım Küntleşmesi",
+        "ssri emotional blunting"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-tardive-dysphoria",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/tardive-dysphoria",
+      "primaryKeyword": "Tardif Disfori phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Tardif Disfori",
+        "Psikofarmakoloji",
+        "chronic antidepressant adaptation",
+        "El-Mallakh"
+      ],
+      "synonyms": [
+        "Tardive Dysphoria"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-tardive-dysphoria",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/tardive-dysphoria",
+      "primaryKeyword": "Tardive Dysphoria phenomena conceptual index",
+      "secondaryKeywords": [
+        "Tardive Dysphoria",
+        "Psychopharmacology",
+        "chronic antidepressant adaptation",
+        "El-Mallakh"
+      ],
+      "synonyms": [
+        "Tardif Disfori"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-antidepressant-tachyphylaxis",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/antidepressant-tachyphylaxis",
+      "primaryKeyword": "Antidepresan Taşifilaksisi phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Antidepresan Taşifilaksisi",
+        "Psikofarmakoloji",
+        "loss of response",
+        "poop-out"
+      ],
+      "synonyms": [
+        "Antidepressant Tachyphylaxis"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-antidepressant-tachyphylaxis",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/antidepressant-tachyphylaxis",
+      "primaryKeyword": "Antidepressant Tachyphylaxis phenomena conceptual index",
+      "secondaryKeywords": [
+        "Antidepressant Tachyphylaxis",
+        "Psychopharmacology",
+        "loss of response",
+        "poop-out"
+      ],
+      "synonyms": [
+        "Antidepresan Taşifilaksisi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-paradoxical-disinhibition",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/paradoxical-disinhibition",
+      "primaryKeyword": "Paradoksal Disinhibisyon phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Paradoksal Disinhibisyon",
+        "Psikofarmakoloji",
+        "benzodiazepine paradoxical reaction"
+      ],
+      "synonyms": [
+        "Paradoxical Disinhibition"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-paradoxical-disinhibition",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/paradoxical-disinhibition",
+      "primaryKeyword": "Paradoxical Disinhibition phenomena conceptual index",
+      "secondaryKeywords": [
+        "Paradoxical Disinhibition",
+        "Psychopharmacology",
+        "benzodiazepine paradoxical reaction"
+      ],
+      "synonyms": [
+        "Paradoksal Disinhibisyon"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-neuroleptic-induced-deficit",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/neuroleptic-induced-deficit",
+      "primaryKeyword": "Nöroleptik İlişkili Defisit Sendromu (NIDS) phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Nöroleptik İlişkili Defisit Sendromu (NIDS)",
+        "Psikofarmakoloji",
+        "secondary negative symptoms",
+        "NIDS"
+      ],
+      "synonyms": [
+        "Neuroleptic-Induced Deficit Syndrome",
+        "neuroleptic induced deficit"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-neuroleptic-induced-deficit",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/neuroleptic-induced-deficit",
+      "primaryKeyword": "Neuroleptic-Induced Deficit Syndrome phenomena conceptual index",
+      "secondaryKeywords": [
+        "Neuroleptic-Induced Deficit Syndrome",
+        "Psychopharmacology",
+        "secondary negative symptoms",
+        "NIDS"
+      ],
+      "synonyms": [
+        "Nöroleptik İlişkili Defisit Sendromu (NIDS)",
+        "neuroleptic induced deficit"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-psychotropic-rebound",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/psychotropic-rebound",
+      "primaryKeyword": "Psikotrop Rebound Fenomeni phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Psikotrop Rebound Fenomeni",
+        "Psikofarmakoloji",
+        "rebound insomnia",
+        "rebound anxiety"
+      ],
+      "synonyms": [
+        "Psychotropic Rebound Phenomenon",
+        "psychotropic rebound"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-psychotropic-rebound",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/psychotropic-rebound",
+      "primaryKeyword": "Psychotropic Rebound Phenomenon phenomena conceptual index",
+      "secondaryKeywords": [
+        "Psychotropic Rebound Phenomenon",
+        "Psychopharmacology",
+        "rebound insomnia",
+        "rebound anxiety"
+      ],
+      "synonyms": [
+        "Psikotrop Rebound Fenomeni",
+        "psychotropic rebound"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-ssri-activation-syndrome",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/ssri-activation-syndrome",
+      "primaryKeyword": "Erken Dönem Aktivasyon Sendromu phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Erken Dönem Aktivasyon Sendromu",
+        "Psikofarmakoloji",
+        "jitteriness syndrome",
+        "early activation"
+      ],
+      "synonyms": [
+        "Early SSRI Activation Syndrome",
+        "ssri activation syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-ssri-activation-syndrome",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/ssri-activation-syndrome",
+      "primaryKeyword": "Early SSRI Activation Syndrome phenomena conceptual index",
+      "secondaryKeywords": [
+        "Early SSRI Activation Syndrome",
+        "Psychopharmacology",
+        "jitteriness syndrome",
+        "early activation"
+      ],
+      "synonyms": [
+        "Erken Dönem Aktivasyon Sendromu",
+        "ssri activation syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-lithium-fine-tremor",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/lithium-fine-tremor",
+      "primaryKeyword": "Postüral Lityum Tremoru phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Postüral Lityum Tremoru",
+        "Psikofarmakoloji",
+        "fine postural tremor"
+      ],
+      "synonyms": [
+        "Postural Lithium Tremor",
+        "lithium fine tremor"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-lithium-fine-tremor",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/lithium-fine-tremor",
+      "primaryKeyword": "Postural Lithium Tremor phenomena conceptual index",
+      "secondaryKeywords": [
+        "Postural Lithium Tremor",
+        "Psychopharmacology",
+        "fine postural tremor"
+      ],
+      "synonyms": [
+        "Postüral Lityum Tremoru",
+        "lithium fine tremor"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-pharmacodynamic-kindling",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/pharmacodynamic-kindling",
+      "primaryKeyword": "Davranışsal Duyarlılaşma ve Kindling phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Davranışsal Duyarlılaşma ve Kindling",
+        "Psikofarmakoloji",
+        "kindling",
+        "episode sensitization"
+      ],
+      "synonyms": [
+        "Behavioral Sensitization & Kindling",
+        "pharmacodynamic kindling"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-pharmacodynamic-kindling",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/pharmacodynamic-kindling",
+      "primaryKeyword": "Behavioral Sensitization & Kindling phenomena conceptual index",
+      "secondaryKeywords": [
+        "Behavioral Sensitization & Kindling",
+        "Psychopharmacology",
+        "kindling",
+        "episode sensitization"
+      ],
+      "synonyms": [
+        "Davranışsal Duyarlılaşma ve Kindling",
+        "pharmacodynamic kindling"
+      ],
+      "regionalVariants": [
+        "behavioural sensitization & kindling phenomena conceptual index",
+        "behavioural sensitization & kindling"
+      ],
+      "relatedEntities": [
+        "psychopharmacology",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-pareidolia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/pareidolia",
+      "primaryKeyword": "Pareidoli phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Pareidoli",
+        "Algı ve Biliş",
+        "pattern apophenia",
+        "face pareidolia"
+      ],
+      "synonyms": [
+        "Pareidolia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-pareidolia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/pareidolia",
+      "primaryKeyword": "Pareidolia phenomena conceptual index",
+      "secondaryKeywords": [
+        "Pareidolia",
+        "Perception & Cognition",
+        "pattern apophenia",
+        "face pareidolia"
+      ],
+      "synonyms": [
+        "Pareidoli"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-eidetic-imagery",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/eidetic-imagery",
+      "primaryKeyword": "Eidetik İmgelem phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Eidetik İmgelem",
+        "Algı ve Biliş",
+        "photographic trace"
+      ],
+      "synonyms": [
+        "Eidetic Imagery"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-eidetic-imagery",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/eidetic-imagery",
+      "primaryKeyword": "Eidetic Imagery phenomena conceptual index",
+      "secondaryKeywords": [
+        "Eidetic Imagery",
+        "Perception & Cognition",
+        "photographic trace"
+      ],
+      "synonyms": [
+        "Eidetik İmgelem"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-synesthesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/synesthesia",
+      "primaryKeyword": "Sinestezi phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Sinestezi",
+        "Algı ve Biliş",
+        "cross-modal perception"
+      ],
+      "synonyms": [
+        "Synesthesia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-synesthesia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/synesthesia",
+      "primaryKeyword": "Synesthesia phenomena conceptual index",
+      "secondaryKeywords": [
+        "Synesthesia",
+        "Perception & Cognition",
+        "cross-modal perception"
+      ],
+      "synonyms": [
+        "Sinestezi"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-sensory-gating-deficit",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/sensory-gating-deficit",
+      "primaryKeyword": "Duyusal Kapılama Defisiti phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Duyusal Kapılama Defisiti",
+        "Algı ve Biliş",
+        "P50 suppression",
+        "sensory flooding"
+      ],
+      "synonyms": [
+        "Sensory Gating Deficit"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-sensory-gating-deficit",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/sensory-gating-deficit",
+      "primaryKeyword": "Sensory Gating Deficit phenomena conceptual index",
+      "secondaryKeywords": [
+        "Sensory Gating Deficit",
+        "Perception & Cognition",
+        "P50 suppression",
+        "sensory flooding"
+      ],
+      "synonyms": [
+        "Duyusal Kapılama Defisiti"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-presque-vu",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/presque-vu",
+      "primaryKeyword": "Presque Vu (\"Dilimin Ucunda\") phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Presque Vu (\"Dilimin Ucunda\")",
+        "Algı ve Biliş",
+        "tip-of-the-tongue state"
+      ],
+      "synonyms": [
+        "Presque Vu"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-presque-vu",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/presque-vu",
+      "primaryKeyword": "Presque Vu phenomena conceptual index",
+      "secondaryKeywords": [
+        "Presque Vu",
+        "Perception & Cognition",
+        "tip-of-the-tongue state"
+      ],
+      "synonyms": [
+        "Presque Vu (\"Dilimin Ucunda\")"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "perception-cognition",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-pgad",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/pgad",
+      "primaryKeyword": "Sürekli Genital Uyarılma Bozukluğu (PGAD) phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Sürekli Genital Uyarılma Bozukluğu (PGAD)",
+        "Psikoseksüel Bilim",
+        "PGAD",
+        "unwanted genital arousal"
+      ],
+      "synonyms": [
+        "Persistent Genital Arousal Disorder (PGAD)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-pgad",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/pgad",
+      "primaryKeyword": "Persistent Genital Arousal Disorder (PGAD) phenomena conceptual index",
+      "secondaryKeywords": [
+        "Persistent Genital Arousal Disorder (PGAD)",
+        "Psychosexual Science",
+        "PGAD",
+        "unwanted genital arousal"
+      ],
+      "synonyms": [
+        "Sürekli Genital Uyarılma Bozukluğu (PGAD)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-postcoital-dysphoria",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/postcoital-dysphoria",
+      "primaryKeyword": "Koitus Sonrası Disfori phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Koitus Sonrası Disfori",
+        "Psikoseksüel Bilim",
+        "post-sex blues",
+        "PCD"
+      ],
+      "synonyms": [
+        "Postcoital Dysphoria"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-postcoital-dysphoria",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/postcoital-dysphoria",
+      "primaryKeyword": "Postcoital Dysphoria phenomena conceptual index",
+      "secondaryKeywords": [
+        "Postcoital Dysphoria",
+        "Psychosexual Science",
+        "post-sex blues",
+        "PCD"
+      ],
+      "synonyms": [
+        "Koitus Sonrası Disfori"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-sexual-anhedonia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/sexual-anhedonia",
+      "primaryKeyword": "Cinsel Anhedoni phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Cinsel Anhedoni",
+        "Psikoseksüel Bilim",
+        "pleasure dissociative orgasmic dysfunction"
+      ],
+      "synonyms": [
+        "Sexual Anhedonia"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-sexual-anhedonia",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/sexual-anhedonia",
+      "primaryKeyword": "Sexual Anhedonia phenomena conceptual index",
+      "secondaryKeywords": [
+        "Sexual Anhedonia",
+        "Psychosexual Science",
+        "pleasure dissociative orgasmic dysfunction"
+      ],
+      "synonyms": [
+        "Cinsel Anhedoni"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-spectatoring",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/spectatoring",
+      "primaryKeyword": "Bilişsel Gözlemcilik (Spectatoring) phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Bilişsel Gözlemcilik (Spectatoring)",
+        "Psikoseksüel Bilim",
+        "Masters & Johnson",
+        "self-monitoring"
+      ],
+      "synonyms": [
+        "Cognitive Spectatoring",
+        "spectatoring"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-spectatoring",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/spectatoring",
+      "primaryKeyword": "Cognitive Spectatoring phenomena conceptual index",
+      "secondaryKeywords": [
+        "Cognitive Spectatoring",
+        "Psychosexual Science",
+        "Masters & Johnson",
+        "self-monitoring"
+      ],
+      "synonyms": [
+        "Bilişsel Gözlemcilik (Spectatoring)",
+        "spectatoring"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-dual-control-model",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/dual-control-model",
+      "primaryKeyword": "İkili Kontrol Modeli (SES / SIS) phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "İkili Kontrol Modeli (SES / SIS)",
+        "Psikoseksüel Bilim",
+        "Bancroft",
+        "Janssen",
+        "sexual excitation inhibition"
+      ],
+      "synonyms": [
+        "Dual Control Model (SES / SIS)",
+        "dual control model"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-dual-control-model",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/dual-control-model",
+      "primaryKeyword": "Dual Control Model (SES / SIS) phenomena conceptual index",
+      "secondaryKeywords": [
+        "Dual Control Model (SES / SIS)",
+        "Psychosexual Science",
+        "Bancroft",
+        "Janssen",
+        "sexual excitation inhibition"
+      ],
+      "synonyms": [
+        "İkili Kontrol Modeli (SES / SIS)",
+        "dual control model"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-erotic-plasticity",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/erotic-plasticity",
+      "primaryKeyword": "Erotik Esneklik (Plastisite) phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Erotik Esneklik (Plastisite)",
+        "Psikoseksüel Bilim",
+        "Baumeister",
+        "context responsiveness"
+      ],
+      "synonyms": [
+        "Erotic Plasticity"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-erotic-plasticity",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/erotic-plasticity",
+      "primaryKeyword": "Erotic Plasticity phenomena conceptual index",
+      "secondaryKeywords": [
+        "Erotic Plasticity",
+        "Psychosexual Science",
+        "Baumeister",
+        "context responsiveness"
+      ],
+      "synonyms": [
+        "Erotik Esneklik (Plastisite)"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-courtship-disorder-model",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/courtship-disorder-model",
+      "primaryKeyword": "Kur Yapma Bozukluğu Modeli phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Kur Yapma Bozukluğu Modeli",
+        "Psikoseksüel Bilim",
+        "Freund",
+        "ethological phases"
+      ],
+      "synonyms": [
+        "Courtship Disorder Model"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-courtship-disorder-model",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/courtship-disorder-model",
+      "primaryKeyword": "Courtship Disorder Model phenomena conceptual index",
+      "secondaryKeywords": [
+        "Courtship Disorder Model",
+        "Psychosexual Science",
+        "Freund",
+        "ethological phases"
+      ],
+      "synonyms": [
+        "Kur Yapma Bozukluğu Modeli"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "psychosexual-science",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-rem-dream-enactment",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/rem-dream-enactment",
+      "primaryKeyword": "REM Uykusu Davranışsal Canlandırma Fenomenleri phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "REM Uykusu Davranışsal Canlandırma Fenomenleri",
+        "Uyku Fenomenleri",
+        "REM without atonia",
+        "RBD phenomenon"
+      ],
+      "synonyms": [
+        "REM Dream Enactment Phenomena",
+        "rem dream enactment"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "sleep-phenomena",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-rem-dream-enactment",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/rem-dream-enactment",
+      "primaryKeyword": "REM Dream Enactment Phenomena phenomena conceptual index",
+      "secondaryKeywords": [
+        "REM Dream Enactment Phenomena",
+        "Sleep Phenomena",
+        "REM without atonia",
+        "RBD phenomenon"
+      ],
+      "synonyms": [
+        "REM Uykusu Davranışsal Canlandırma Fenomenleri",
+        "rem dream enactment"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "sleep-phenomena",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-confusional-arousal",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/confusional-arousal",
+      "primaryKeyword": "Konfüzyonel Uyanma phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Konfüzyonel Uyanma",
+        "Uyku Fenomenleri",
+        "sleep drunkenness",
+        "NREM inertia"
+      ],
+      "synonyms": [
+        "Confusional Arousal"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "sleep-phenomena",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-confusional-arousal",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/confusional-arousal",
+      "primaryKeyword": "Confusional Arousal phenomena conceptual index",
+      "secondaryKeywords": [
+        "Confusional Arousal",
+        "Sleep Phenomena",
+        "sleep drunkenness",
+        "NREM inertia"
+      ],
+      "synonyms": [
+        "Konfüzyonel Uyanma"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "sleep-phenomena",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-hikikomori",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/hikikomori",
+      "primaryKeyword": "Hikikomori phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Hikikomori",
+        "Kültürel Psikiyatri",
+        "prolonged social withdrawal"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "cultural-psychiatry",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-hikikomori",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/hikikomori",
+      "primaryKeyword": "Hikikomori phenomena conceptual index",
+      "secondaryKeywords": [
+        "Hikikomori",
+        "Cultural Psychiatry",
+        "prolonged social withdrawal"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "cultural-psychiatry",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-delusional-mood-vs-panic",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/delusional-mood-vs-panic",
+      "primaryKeyword": "Sanrısal Duygudurum (Wahnstimmung) ve Panik Beklentisi phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Sanrısal Duygudurum (Wahnstimmung) ve Panik Beklentisi",
+        "Karşılaştırmalı Çalışmalar",
+        "Wahnstimmung",
+        "Jaspers",
+        "uncanny atmosphere"
+      ],
+      "synonyms": [
+        "Delusional Mood (Wahnstimmung) vs. Panic Anticipation",
+        "delusional mood vs panic"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "comparative-studies",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-delusional-mood-vs-panic",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/delusional-mood-vs-panic",
+      "primaryKeyword": "Delusional Mood (Wahnstimmung) vs. Panic Anticipation phenomena conceptual index",
+      "secondaryKeywords": [
+        "Delusional Mood (Wahnstimmung) vs. Panic Anticipation",
+        "Comparative Studies",
+        "Wahnstimmung",
+        "Jaspers",
+        "uncanny atmosphere"
+      ],
+      "synonyms": [
+        "Sanrısal Duygudurum (Wahnstimmung) ve Panik Beklentisi",
+        "delusional mood vs panic"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "comparative-studies",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-obsessional-doubt-vs-delusion",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/obsessional-doubt-vs-delusion",
+      "primaryKeyword": "Obsesyonel Kuşku ve Sabit Sanrı Ayrımı phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Obsesyonel Kuşku ve Sabit Sanrı Ayrımı",
+        "Karşılaştırmalı Çalışmalar",
+        "insight continuum",
+        "overvalued idea"
+      ],
+      "synonyms": [
+        "Obsessional Doubt vs. Fixed Delusion",
+        "obsessional doubt vs delusion"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "comparative-studies",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-obsessional-doubt-vs-delusion",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/obsessional-doubt-vs-delusion",
+      "primaryKeyword": "Obsessional Doubt vs. Fixed Delusion phenomena conceptual index",
+      "secondaryKeywords": [
+        "Obsessional Doubt vs. Fixed Delusion",
+        "Comparative Studies",
+        "insight continuum",
+        "overvalued idea"
+      ],
+      "synonyms": [
+        "Obsesyonel Kuşku ve Sabit Sanrı Ayrımı",
+        "obsessional doubt vs delusion"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "comparative-studies",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-pseudohallucination-vs-hallucination",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/pseudohallucination-vs-hallucination",
+      "primaryKeyword": "Psödohalüsinasyon ve Gerçek Halüsinasyon phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Psödohalüsinasyon ve Gerçek Halüsinasyon",
+        "Karşılaştırmalı Çalışmalar",
+        "inner space vs outer space",
+        "Kandinsky"
+      ],
+      "synonyms": [
+        "Pseudohallucination vs. True Hallucination",
+        "pseudohallucination vs hallucination"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "comparative-studies",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-pseudohallucination-vs-hallucination",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/pseudohallucination-vs-hallucination",
+      "primaryKeyword": "Pseudohallucination vs. True Hallucination phenomena conceptual index",
+      "secondaryKeywords": [
+        "Pseudohallucination vs. True Hallucination",
+        "Comparative Studies",
+        "inner space vs outer space",
+        "Kandinsky"
+      ],
+      "synonyms": [
+        "Psödohalüsinasyon ve Gerçek Halüsinasyon",
+        "pseudohallucination vs hallucination"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "comparative-studies",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-tr-cultural-idiom-vs-syndrome",
+      "category": "PSYCHIATRY_AZ",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/phenomena/cultural-idiom-vs-syndrome",
+      "primaryKeyword": "Kültürel Sıkıntı İfadesi ve Klinik Sendrom phenomena fenomenolojik kavram",
+      "secondaryKeywords": [
+        "Kültürel Sıkıntı İfadesi ve Klinik Sendrom",
+        "Karşılaştırmalı Çalışmalar",
+        "Cultural Formulation Interview",
+        "DSM-5-TR"
+      ],
+      "synonyms": [
+        "Cultural Idiom of Distress vs. Formal Disorder",
+        "cultural idiom vs syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "comparative-studies",
+        "phenomena"
+      ]
+    },
+    {
+      "id": "phenomena-en-cultural-idiom-vs-syndrome",
+      "category": "PSYCHIATRY_AZ",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "general_informational",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/phenomena/cultural-idiom-vs-syndrome",
+      "primaryKeyword": "Cultural Idiom of Distress vs. Formal Disorder phenomena conceptual index",
+      "secondaryKeywords": [
+        "Cultural Idiom of Distress vs. Formal Disorder",
+        "Comparative Studies",
+        "Cultural Formulation Interview",
+        "DSM-5-TR"
+      ],
+      "synonyms": [
+        "Kültürel Sıkıntı İfadesi ve Klinik Sendrom",
+        "cultural idiom vs syndrome"
+      ],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "comparative-studies",
+        "phenomena"
       ]
     },
     {
