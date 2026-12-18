@@ -121,6 +121,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
         },
         {
+          label: 'Psychopedia · Encyclopedia Portal',
+          desc: 'A–Z Terms, Merak, and Phenomena under one roof',
+          portal: 'psychopedia' as UserPortalMode,
+          icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
           label: 'Crisis Helplines (988 / 112)',
           desc: '24/7 emergency mental health support and urgent intervention paths',
           targetId: 'emergency',
@@ -170,6 +176,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
           desc: '100 nadir klinik, nöropsikiyatrik ve fenomenolojik kavram',
           portal: 'merak' as UserPortalMode,
           icon: <Compass className="w-4 h-4 text-[#1B2A41]" />
+        },
+        {
+          label: 'Psychopedia · Ansiklopedi Portalı',
+          desc: 'A–Z Terimler, Merak ve Phenomena tek çatı altında',
+          portal: 'psychopedia' as UserPortalMode,
+          icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />
         },
         {
           label: 'Acil Destek Hatları (112)',
@@ -349,7 +361,12 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         }
       ];
 
-  const isPatientActive = userMode === 'patient' || userMode === 'psychodynamic' || userMode === 'merak';
+  const isPatientActive =
+    userMode === 'patient' ||
+    userMode === 'psychodynamic' ||
+    userMode === 'merak' ||
+    userMode === 'psychopedia' ||
+    userMode === 'phenomena';
   const isClinicalActive =
     (userMode === 'professional' && activeSection !== 'references') ||
     userMode === 'prescribing_assistant';

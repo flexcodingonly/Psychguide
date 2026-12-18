@@ -89,6 +89,12 @@ const MedPsychNexusView = React.lazy(() =>
 const MerakPortalView = React.lazy(() =>
   import('./components/MerakPortalView').then((m) => ({ default: m.MerakPortalView }))
 );
+const PsychopediaPortalView = React.lazy(() =>
+  import('./components/PsychopediaPortalView').then((m) => ({ default: m.PsychopediaPortalView }))
+);
+const PhenomenaView = React.lazy(() =>
+  import('./components/PhenomenaView').then((m) => ({ default: m.PhenomenaView }))
+);
 import type { EvidenceHubModuleId } from './components/EvidenceHubView';
 import type { PrescribingOrganTab, SafetyFilterId } from './data/prescribingEvidenceAdapter';
 import {
@@ -788,6 +794,31 @@ export default function App() {
         portal: 'merak',
         targetId: merakTarget
       });
+    } else if (userMode === 'psychopedia') {
+      const routeState: RouteState = { portal: 'psychopedia', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: 'psychopedia-portal',
+        title: 'Psychopedia',
+        subtitle:
+          lang === 'en'
+            ? 'The Encyclopedia of Mind & Psychopathology'
+            : 'Psikiyatri ve İnsan Zihni Ansiklopedisi',
+        category: 'portal',
+        portal: 'psychopedia'
+      });
+    } else if (userMode === 'phenomena') {
+      const routeState: RouteState = { portal: 'phenomena', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: 'phenomena-portal',
+        title: 'Phenomena · Psychopedia',
+        subtitle: lang === 'en' ? 'Beyond the familiar mind.' : 'Alışılmış zihnin ötesinde.',
+        category: 'portal',
+        portal: 'phenomena'
+      });
     } else if (userMode === 'experimental') {
       const routeState: RouteState = { portal: 'experimental', targetId: experimentalTarget, lang };
       updateRouteUrl(routeState, useReplace);
@@ -992,10 +1023,14 @@ export default function App() {
         className={`min-h-screen font-sans selection:bg-[#1B2A41] selection:text-white flex flex-col relative overflow-x-hidden ${
           !isNotFound && userMode === 'merak'
             ? 'bg-[#120B18] text-[#F6F1EB]'
-            : 'bg-[#F7F8F6] text-[#0F1C2E]'
+            : !isNotFound && userMode === 'psychopedia'
+              ? 'bg-[#101C2D] text-[#F3F1EA]'
+              : !isNotFound && userMode === 'phenomena'
+                ? 'bg-[#10292C] text-[#D5E9E3]'
+                : 'bg-[#F7F8F6] text-[#0F1C2E]'
         }`}
       >
-        {!(!isNotFound && userMode === 'merak') && <MedicalNetworkBackground />}
+        {!(!isNotFound && (userMode === 'merak' || userMode === 'psychopedia' || userMode === 'phenomena')) && <MedicalNetworkBackground />}
 
         {/* Unified Top Editorial Navigation */}
         <TopNavHeader
@@ -1022,7 +1057,11 @@ export default function App() {
                   ? 'pb-0 bg-[#080E1A]'
                   : !isNotFound && userMode === 'merak'
                     ? 'pb-0 bg-[#120B18]'
-                    : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
+                    : !isNotFound && userMode === 'psychopedia'
+                      ? 'pb-0 bg-[#101C2D]'
+                      : !isNotFound && userMode === 'phenomena'
+                        ? 'pb-0 bg-[#10292C]'
+                        : 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
           }`}
         >
           {isNotFound ? (
@@ -1409,6 +1448,66 @@ export default function App() {
                 </div>
               )}
 
+              {userMode === 'psychopedia' && (
+                <div className="w-full min-h-full bg-[#101C2D] text-[#F3F1EA] overflow-x-hidden pb-[env(safe-area-inset-bottom,0px)]">
+                  <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-12">
+                    <ErrorBoundary
+                      resetKey={`psychopedia-${lang}`}
+                      lang={lang}
+                      compact
+                      onReturnHome={() => handleNavigatePortal('home')}
+                    >
+                      <Suspense
+                        fallback={
+                          <div className="bg-[#101C2D] border border-[#34465C] rounded-2xl p-8 text-center space-y-2">
+                            <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#A9BBD1]">
+                              TRPSYCH LABS · KNOWLEDGE SERIES
+                            </div>
+                            <p className="text-sm font-medium text-[#F3F1EA]">
+                              {lang === 'en'
+                                ? 'Loading Psychopedia...'
+                                : 'Psychopedia yükleniyor...'}
+                            </p>
+                          </div>
+                        }
+                      >
+                        <PsychopediaPortalView onNavigatePortal={handleNavigatePortal} />
+                      </Suspense>
+                    </ErrorBoundary>
+                  </div>
+                </div>
+              )}
+
+              {userMode === 'phenomena' && (
+                <div className="w-full min-h-full bg-[#10292C] text-[#D5E9E3] overflow-x-hidden pb-[env(safe-area-inset-bottom,0px)]">
+                  <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-12">
+                    <ErrorBoundary
+                      resetKey={`phenomena-${lang}`}
+                      lang={lang}
+                      compact
+                      onReturnHome={() => handleNavigatePortal('home')}
+                    >
+                      <Suspense
+                        fallback={
+                          <div className="bg-[#183B3D] border border-[#305354] rounded-2xl p-8 text-center space-y-2">
+                            <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#A3C9C1]">
+                              PSYCHOPEDIA / PHENOMENA
+                            </div>
+                            <p className="text-sm font-medium text-[#D5E9E3]">
+                              {lang === 'en'
+                                ? 'Loading Phenomena index...'
+                                : 'Phenomena dizini yükleniyor...'}
+                            </p>
+                          </div>
+                        }
+                      >
+                        <PhenomenaView onNavigatePortal={handleNavigatePortal} />
+                      </Suspense>
+                    </ErrorBoundary>
+                  </div>
+                </div>
+              )}
+
               {userMode === 'experimental' && (
                 <div className="w-full bg-[#0C0E12] text-[#F5F7FA] border-b border-[#303640]">
                   <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
@@ -1533,6 +1632,7 @@ export default function App() {
                     onOpenExperimentalLab={(scene) => handleNavigatePortal('experimental', undefined, scene)}
                     onOpenPsychodynamic={() => handleNavigatePortal('psychodynamic')}
                     onNavigateHome={() => handleNavigatePortal('home')}
+                    onNavigatePortal={handleNavigatePortal}
                   />
                 </Suspense>
               </ErrorBoundary>
@@ -1803,7 +1903,7 @@ export default function App() {
         {/* Institutional Pure Black TRPsych Labs Footer */}
         <footer
           className={`relative z-10 bg-black border-t border-white/15 text-[#AAB7C4] ${
-            !isNotFound && (userMode === 'journey' || userMode === 'evidence_hub' || userMode === 'evidence_constellation' || userMode === 'merak') ? 'mt-0' : 'mt-14'
+            !isNotFound && (userMode === 'psychopedia' || userMode === 'phenomena' || userMode === 'journey' || userMode === 'evidence_hub' || userMode === 'evidence_constellation' || userMode === 'merak') ? 'mt-0' : 'mt-14'
           }`}
         >
           <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-8">

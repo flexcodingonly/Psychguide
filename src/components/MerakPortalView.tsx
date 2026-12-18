@@ -18,6 +18,7 @@ import { getRoutePath } from '../utils/navigation';
 import { addRecentlyViewed, isFavorite, toggleFavorite } from '../utils/userPreferences';
 import { AcademicCitationLinks, SourceStatusBadges } from './AcademicCitationBadge';
 import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
+import { PsychopediaQuickNav } from './PsychopediaQuickNav';
 import {
   MERAK_ARCHIVE_PAGE_SIZE,
   MERAK_ARCHIVE_TOTAL_PAGES,
@@ -258,6 +259,8 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
 
     return (
       <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-6 overflow-x-hidden min-w-0">
+        <PsychopediaQuickNav active="merak" onNavigatePortal={onNavigatePortal} />
+
         {/* Top Bar: Return to Discovery & Archive + Bookmark */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3B264D]">
           <div className="flex flex-wrap items-center gap-3">
@@ -451,6 +454,8 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
 
     return (
       <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-6 overflow-x-hidden min-w-0">
+        <PsychopediaQuickNav active="merak" onNavigatePortal={onNavigatePortal} />
+
         {/* Top Navigation: Return to Discovery */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3B264D]">
           <a
@@ -729,6 +734,8 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
 
   return (
     <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-7 overflow-x-hidden min-w-0">
+      <PsychopediaQuickNav active="merak" onNavigatePortal={onNavigatePortal} />
+
       {/* Masthead with Orbital ψ Logo */}
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-[#3B264D]">
         <div className="flex items-start sm:items-center gap-4">

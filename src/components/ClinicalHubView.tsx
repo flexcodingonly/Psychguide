@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
+import { PsychopediaWidget } from './PsychopediaWidget';
 import { getClinicalSectionMeta } from '../i18n/uiStrings';
 import heroClinicalBooksWebp from '../assets/images/hero_clinical_books_1794669479336.webp';
 import heroClinicalBooks800 from '../assets/images/hero_clinical_books_1794669479336-800w.webp';
@@ -386,6 +387,9 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           </button>
         </div>
       </section>
+
+      {/* 3b. CLINICAL PSYCHOPEDIA MODULE */}
+      <PsychopediaWidget variant="clinical" onNavigatePortal={onNavigatePortal} />
 
       {/* 4. ALL 8 CLINICAL MODULES QUICK INDEX */}
       <section className="space-y-4">

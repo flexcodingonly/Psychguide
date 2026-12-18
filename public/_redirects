@@ -17,5 +17,11 @@
 /en/clinical/special_areas/* /en/clinical/special-areas/:splat 301
 /en/clinical/references /en/clinical/guidelines 301
 
+# Psychopedia & Phenomena SPA routes (HTTP 200)
+/psychopedia /index.html 200
+/en/psychopedia /index.html 200
+/phenomena /index.html 200
+/en/phenomena /index.html 200
+
 # Unknown routes return genuine 404 instead of 200 soft-404
 /* /404.html 404

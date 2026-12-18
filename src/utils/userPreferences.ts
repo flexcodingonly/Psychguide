@@ -7,7 +7,7 @@ export interface UserSavedItem {
   title: string;
   subtitle?: string;
   category: string;
-  portal: 'patient' | 'professional' | 'prescribing_assistant' | 'evidence_hub' | 'evidence_constellation' | 'medcalc_hub' | 'lab_atlas' | 'medpsych_nexus' | 'merak' | 'psychodynamic' | 'sexual_health' | 'neuropsychiatry' | 'child_psychiatry' | 'resources' | 'experimental' | 'research' | 'explore';
+  portal: 'patient' | 'professional' | 'prescribing_assistant' | 'evidence_hub' | 'evidence_constellation' | 'medcalc_hub' | 'lab_atlas' | 'medpsych_nexus' | 'merak' | 'psychopedia' | 'phenomena' | 'psychodynamic' | 'sexual_health' | 'neuropsychiatry' | 'child_psychiatry' | 'resources' | 'experimental' | 'research' | 'explore';
   section?: string;
   targetId?: string;
   timestamp: number;
@@ -27,6 +27,8 @@ const ALLOWED_PORTALS = new Set<UserSavedItem['portal']>([
   'lab_atlas',
   'medpsych_nexus',
   'merak',
+  'psychopedia',
+  'phenomena',
   'psychodynamic',
   'sexual_health',
   'neuropsychiatry',

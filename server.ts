@@ -122,6 +122,10 @@ const LEGACY_PATH_ALIASES: Record<string, string> = {
   '/arastirma': '/arastirmalar',
   '/en/child-psychiatry': '/en/child-adolescent-psychiatry',
   '/kanit-takimyildizi': '/kanit-agi',
+  '/psikopedi': '/psychopedia',
+  '/en/psikopedi': '/en/psychopedia',
+  '/psychopedia/phenomena': '/phenomena',
+  '/en/psychopedia/phenomena': '/en/phenomena',
   '/bireysel/belirtiler/avolisyon-nedir': '/bireysel/belirtiler/avolisiyon-nedir',
   '/bireysel/yaygin-sikayetler': '/bireysel/belirtiler',
   '/bireysel/disorders': '/bireysel/hastaliklar',
@@ -261,6 +265,62 @@ function resolveRouteFromCatalog(rawUrl: string): { route: SerializedSeoRoute; i
   const noIndexHit = SEO_ROUTES_DATA.noIndexRoutes[resolvedAlias];
   if (noIndexHit) {
     return { route: noIndexHit, is404: false };
+  }
+
+  if (
+    resolvedAlias === '/psychopedia' ||
+    resolvedAlias === '/en/psychopedia' ||
+    resolvedAlias === '/phenomena' ||
+    resolvedAlias === '/en/phenomena'
+  ) {
+    const isEn = resolvedAlias.startsWith('/en/');
+    const isPhenomena = resolvedAlias.endsWith('/phenomena');
+    const langCode: 'tr' | 'en' = isEn ? 'en' : 'tr';
+    const trPath = isPhenomena ? '/phenomena' : '/psychopedia';
+    const enPath = isPhenomena ? '/en/phenomena' : '/en/psychopedia';
+    const title = isPhenomena
+      ? 'Phenomena — Psychopedia | TRPsych Labs'
+      : isEn
+      ? 'Psychopedia — The Encyclopedia of Mind & Psychopathology | TRPsych Labs'
+      : 'Psychopedia — Psikiyatri ve İnsan Zihni Ansiklopedisi | TRPsych Labs';
+    const description = isPhenomena
+      ? isEn
+        ? 'Beyond the familiar mind. Initial editorial inventory across eight psychiatric and neurocognitive domains.'
+        : 'Alışılmış zihnin ötesinde. Sekiz psikiyatrik ve nörobilişsel alanda başlangıç fenomen dizini.'
+      : isEn
+      ? 'One encyclopedia. Three ways to explore the mind: A–Z Terms, Merak, and Phenomena.'
+      : 'Tek bir ansiklopedi. A–Z Terimler, Merak ve Phenomena üzerinden insan zihnini keşfedin.';
+
+    return {
+      route: {
+        path: resolvedAlias,
+        lang: langCode,
+        cluster: isPhenomena ? 'phenomena' : 'psychopedia',
+        title,
+        description,
+        canonicalUrl: `${PRODUCTION_DOMAIN}${resolvedAlias}`,
+        ogType: 'website',
+        ogLocale: isEn ? 'en_US' : 'tr_TR',
+        noIndex: isPhenomena,
+        alternateUrls: {
+          tr: `${PRODUCTION_DOMAIN}${trPath}`,
+          en: `${PRODUCTION_DOMAIN}${enPath}`,
+          xDefault: `${PRODUCTION_DOMAIN}${trPath}`
+        },
+        h1: isPhenomena ? 'Phenomena' : 'Psychopedia',
+        lead: description,
+        bullets: [],
+        relatedLinks: [
+          { label: isEn ? 'A–Z Terms' : 'A–Z Terimler', href: isEn ? '/en/everyone/symptoms' : '/bireysel/belirtiler' },
+          { label: 'Merak', href: isEn ? '/en/curiosity' : '/merak' }
+        ],
+        breadcrumbs: [
+          { name: isEn ? 'Home' : 'Ana Sayfa', url: `${PRODUCTION_DOMAIN}${isEn ? '/en' : '/'}` },
+          { name: isPhenomena ? 'Phenomena' : 'Psychopedia', url: `${PRODUCTION_DOMAIN}${resolvedAlias}` }
+        ]
+      },
+      is404: false
+    };
   }
 
   const isEn = cleanPath === '/en' || cleanPath.startsWith('/en/');
@@ -1360,6 +1420,9 @@ async function startServer() {
 
       if (!is404) {
         res.setHeader('Link', '</llms.txt>; rel="describedby"');
+        if (route.noIndex) {
+          res.setHeader('X-Robots-Tag', 'noindex, follow');
+        }
       } else {
         res.setHeader('X-Robots-Tag', 'noindex, follow');
       }

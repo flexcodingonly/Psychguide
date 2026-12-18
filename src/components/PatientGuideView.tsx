@@ -32,6 +32,9 @@ import { PsychiatricFactsExplorer } from './PsychiatricFactsExplorer';
 import { updateRouteUrl, syncSeoMetadata, getRoutePath, RouteState } from '../utils/navigation';
 import { DisorderClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
 import { NeuralNetworkOrnament } from './MedicalThemeDecorations';
+import { PsychopediaWidget } from './PsychopediaWidget';
+import { PsychopediaQuickNav } from './PsychopediaQuickNav';
+import type { NavSection, UserPortalMode } from '../types';
 import {
   COMMON_SYMPTOMS_DATA,
   CommonSymptomTerm,
@@ -115,6 +118,7 @@ interface PatientGuideViewProps {
   onOpenExperimentalLab?: (scene?: string) => void;
   onOpenPsychodynamic?: () => void;
   onNavigateHome?: () => void;
+  onNavigatePortal?: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
   onSyncTarget?: (target: string | undefined) => void;
   initialTarget?: string;
 }
@@ -225,10 +229,28 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   onOpenExperimentalLab,
   onOpenPsychodynamic,
   onNavigateHome,
+  onNavigatePortal,
   onSyncTarget,
   initialTarget
 }) => {
   const { lang, isEn } = useLanguage();
+
+  const handlePortalJump = (portal: UserPortalMode, section?: NavSection, targetId?: string) => {
+    if (onNavigatePortal) {
+      onNavigatePortal(portal, section, targetId);
+      return;
+    }
+    if (portal === 'home' && onNavigateHome) {
+      onNavigateHome();
+    } else if (portal === 'professional') {
+      onSwitchToProfessional();
+    } else if (portal === 'psychodynamic' && onOpenPsychodynamic) {
+      onOpenPsychodynamic();
+    } else if (portal === 'patient') {
+      const nextTab = getInitialTab(targetId);
+      setActiveTab(nextTab);
+    }
+  };
 
   // 6 Main Tabs:
   // 1. disorders -> "Hastalıklar & Belirtiler"
@@ -1125,6 +1147,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               })}
             </div>
           </section>
+
+          {/* Public Discovery Psychopedia Module */}
+          <PsychopediaWidget variant="public" onNavigatePortal={handlePortalJump} />
 
           {/* Active Disease Comprehensive Editorial Guide Card */}
           {(() => {
@@ -2326,6 +2351,8 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           ======================================================== */}
       {activeTab === 'symptoms' && (
         <main className="space-y-6">
+          <PsychopediaQuickNav active="az" onNavigatePortal={handlePortalJump} />
+
           {/* Sub-module Switcher: A–Z Encyclopedia (428) | Comparisons (39) | Neuroscience (38) */}
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
             {[

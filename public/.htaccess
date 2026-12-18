@@ -180,6 +180,9 @@ ErrorDocument 404 /404.html
   # 4. Return 404 for missing static asset files
   RewriteRule \.(js|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|json|xml|txt)$ - [R=404,L]
 
+  # 4b. Psychopedia & Phenomena direct URL SPA shells (HTTP 200 without inflating seo-routes/sitemap)
+  RewriteRule ^(en/)?(psychopedia|psikopedi|phenomena|psychopedia/phenomena)/?$ /index.html [L]
+
   # 5. Return true HTTP 404 for unknown routes (served via ErrorDocument 404 /404.html)
   RewriteRule ^ - [R=404,L]
 </IfModule>

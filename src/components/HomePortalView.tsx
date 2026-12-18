@@ -11,6 +11,7 @@ import heroWarmStudy800 from '../assets/images/hero_warm_study_1794669477320-800
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getUiStrings } from '../i18n/uiStrings';
+import { PsychopediaWidget } from './PsychopediaWidget';
 
 interface HomePortalViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -585,6 +586,9 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 3e. PSYCHOPEDIA SIGNATURE MODULE */}
+      <PsychopediaWidget variant="homepage" onNavigatePortal={onNavigatePortal} />
 
       {/* 4. CLINICAL TOOLS QUICK STRIP */}
       <section>

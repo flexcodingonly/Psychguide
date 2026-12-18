@@ -566,6 +566,18 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'psychopedia') {
+    crumbs.push({ name: 'Psychopedia', url: canonicalUrl });
+    return crumbs;
+  }
+
+  if (route.portal === 'phenomena') {
+    const hubUrl = `${PRODUCTION_DOMAIN}${getRoutePath('psychopedia', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: 'Psychopedia', url: hubUrl });
+    crumbs.push({ name: 'Phenomena', url: canonicalUrl });
+    return crumbs;
+  }
+
   if (route.portal === 'child_psychiatry') {
     crumbs.push({ name: isEn ? 'Child & Adolescent Psychiatry' : 'Çocuk & Ergen Psikiyatrisi', url: canonicalUrl });
     return crumbs;
@@ -837,6 +849,14 @@ export function getRoutePath(
     return `${base}/${encodeURIComponent(targetId)}`;
   }
 
+  if (portal === 'psychopedia') {
+    return isEn ? '/en/psychopedia' : '/psychopedia';
+  }
+
+  if (portal === 'phenomena') {
+    return isEn ? '/en/phenomena' : '/phenomena';
+  }
+
   if (portal === 'experimental') {
     const expSlug = getExperimentalSlug(targetId, lang);
     if (isEn) {
@@ -1045,6 +1065,19 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   if (first === 'receteleme-asistani' || first === 'prescribing-assistant') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'prescribing_assistant', lang };
+  }
+
+  if (first === 'psychopedia' || first === 'psikopedi') {
+    if (segments.length === 2 && segments[1]?.toLowerCase() === 'phenomena') {
+      return { portal: 'phenomena', lang };
+    }
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'psychopedia', lang };
+  }
+
+  if (first === 'phenomena') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'phenomena', lang };
   }
 
   if (first === 'deneysel' || first === 'experimental') {
@@ -1346,7 +1379,7 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
  * Determine whether a route should carry noindex, follow (404s, draft patient guides, disabled reference-only scales).
  */
 export function isNoIndexRoute(route: RouteState): boolean {
-  return Boolean(route.isNotFound);
+  return Boolean(route.isNotFound || route.portal === 'phenomena');
 }
 
 /**
@@ -1660,6 +1693,26 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       `Midnight Psychology keşif alanı: hekim incelemesi bekleyen ${MERAK_ENTRIES.length} psikopatoloji fenomeni, nöropsikiyatri sendromu ve ${MERAK_SOURCES.length} kaynak bağlantılı eğitsel kavram. ${MERAK_EDITORIAL_NOTE.tr}`,
       'website',
       'Merak'
+    );
+  }
+
+  if (route.portal === 'psychopedia') {
+    return finalize(
+      'Psychopedia — Psikiyatri ve İnsan Zihni Ansiklopedisi | TRPsych Labs',
+      'TRPsych Labs Knowledge Series çatısı altında A–Z Terimler, Merak ve Phenomena bölümlerini bir araya getiren Psychopedia portalı.',
+      'website',
+      'Psychopedia'
+    );
+  }
+
+  if (route.portal === 'phenomena') {
+    return finalize(
+      'Phenomena — Psychopedia | TRPsych Labs',
+      'Alışılmış zihnin ötesinde: bilinç, nöropsikiyatri, psikofarmakoloji, algı, uyku ve kültürel psikiyatri eksenli başlangıç fenomen dizini.',
+      'website',
+      'Phenomena',
+      [],
+      true
     );
   }
 
@@ -2675,6 +2728,26 @@ function getEnglishSeoMetadata(
       `Midnight Psychology discovery workspace featuring ${MERAK_ENTRIES.length} source-linked psychopathology phenomena and neuropsychiatric constructs awaiting physician review. ${MERAK_EDITORIAL_NOTE.en}`,
       'website',
       'The Curiosity Lab'
+    );
+  }
+
+  if (route.portal === 'psychopedia') {
+    return finalize(
+      'Psychopedia — The Encyclopedia of Mind & Psychopathology | TRPsych Labs',
+      'One encyclopedia. Three ways to explore the mind: A–Z Terms, Merak, and Phenomena within TRPsych Labs Knowledge Series.',
+      'website',
+      'Psychopedia'
+    );
+  }
+
+  if (route.portal === 'phenomena') {
+    return finalize(
+      'Phenomena — Psychopedia | TRPsych Labs',
+      'Beyond the familiar mind. Initial editorial inventory spanning self and consciousness, neuropsychiatry, psychopharmacology, sleep, and cultural psychiatry.',
+      'website',
+      'Phenomena',
+      [],
+      true
     );
   }
 
