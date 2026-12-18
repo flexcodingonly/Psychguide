@@ -18,7 +18,9 @@ import { getRoutePath } from '../utils/navigation';
 import { addRecentlyViewed, isFavorite, toggleFavorite } from '../utils/userPreferences';
 import { AcademicCitationLinks, SourceStatusBadges } from './AcademicCitationBadge';
 import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
-import { PsychopediaQuickNav } from './PsychopediaQuickNav';
+import {
+  PsychopediaDisplay
+} from './PsychopediaDisplay';
 import {
   MERAK_ARCHIVE_PAGE_SIZE,
   MERAK_ARCHIVE_TOTAL_PAGES,
@@ -111,6 +113,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
   const [archiveCategoryId, setArchiveCategoryId] = useState<string>('ALL');
   const [filteredPage, setFilteredPage] = useState<number>(1);
   const [favTick, setFavTick] = useState<number>(0);
+  const [showAllSources, setShowAllSources] = useState<boolean>(false);
 
   const discoveryPool = useMemo(() => {
     if (discoveryCategoryId === 'ALL') return MERAK_ENTRIES;
@@ -157,6 +160,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
   }, [archiveEntries, currentArchivePage]);
 
   useEffect(() => {
+    setShowAllSources(false);
     if (parsedTarget?.kind === 'concept') {
       const entry = parsedTarget.entry;
       const cat = MERAK_CATEGORIES_MAP[entry.categoryId];
@@ -238,6 +242,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
     const entry = parsedTarget.entry;
     const category = MERAK_CATEGORIES_MAP[entry.categoryId];
     const sources = getMerakSourcesForEntry(entry);
+    const visibleSources = showAllSources ? sources : sources.slice(0, 5);
     const otherLang: AppLanguage = isEn ? 'tr' : 'en';
     const conceptSlug = isEn ? entry.slugEn : entry.slugTr;
     const favKey = `merak-${entry.id}`;
@@ -259,7 +264,6 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
 
     return (
       <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-6 overflow-x-hidden min-w-0">
-        <PsychopediaQuickNav active="merak" onNavigatePortal={onNavigatePortal} />
 
         {/* Top Bar: Return to Discovery & Archive + Bookmark */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3B264D]">
@@ -375,7 +379,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
           </div>
 
           <div className="space-y-3">
-            {sources.map((src) => {
+            {visibleSources.map((src) => {
               const cite = extractMerakSourceCitationProps(src, lang);
               return (
                 <div
@@ -404,7 +408,29 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
               );
             })}
           </div>
+          {sources.length > 5 && (
+            <button
+              type="button"
+              onClick={() => setShowAllSources((v) => !v)}
+              className="min-h-[40px] px-4 py-2 rounded-lg bg-[#22152E] border border-[#C8A45D]/40 hover:border-[#D4AF63] text-xs font-medium text-[#E8CC88] transition-colors cursor-pointer"
+            >
+              {showAllSources
+                ? isEn
+                  ? 'Show fewer sources'
+                  : 'Daha az kaynak göster'
+                : isEn
+                ? `View all (${sources.length})`
+                : `Tümünü gör (${sources.length})`}
+            </button>
+          )}
         </section>
+
+        <PsychopediaDisplay
+          context="merak_concept_detail"
+          active="merak"
+          tone="dark"
+          onNavigatePortal={onNavigatePortal}
+        />
 
         {/* Prev / Next Concept Links */}
         <nav
@@ -454,7 +480,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
 
     return (
       <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-6 overflow-x-hidden min-w-0">
-        <PsychopediaQuickNav active="merak" onNavigatePortal={onNavigatePortal} />
+        <PsychopediaDisplay context="merak_archive" active="merak" onNavigatePortal={onNavigatePortal} />
 
         {/* Top Navigation: Return to Discovery */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3B264D]">
@@ -734,7 +760,7 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
 
   return (
     <div className="bg-[#120B18] text-[#F6F1EB] rounded-xl sm:rounded-2xl border border-[#3B264D] p-4 sm:p-8 lg:p-10 space-y-7 overflow-x-hidden min-w-0">
-      <PsychopediaQuickNav active="merak" onNavigatePortal={onNavigatePortal} />
+      <PsychopediaDisplay context="merak_discovery" active="merak" onNavigatePortal={onNavigatePortal} />
 
       {/* Masthead with Orbital ψ Logo */}
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-[#3B264D]">
@@ -917,35 +943,6 @@ export const MerakPortalView: React.FC<MerakPortalViewProps> = ({
             );
           })}
         </div>
-      </section>
-
-      {/* Compact Archive Card Banner */}
-      <section className="bg-[#1A1023] border border-[#C8A45D]/35 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#D4AF63]">
-            <Compass className="w-3.5 h-3.5" />
-            <span>{MERAK_ENTRIES.length} {isEn ? 'CONCEPTS' : 'KAVRAM'} · {MERAK_SOURCES.length} {isEn ? 'SOURCES' : 'KAYNAK'}</span>
-          </div>
-          <h2 className="font-serif text-lg font-semibold text-[#F6F1EB]">
-            {isEn
-              ? 'Dedicated Alphabetical & Bilingual Archive'
-              : 'Özel Alfabetik ve Çift Dilli Kavram Arşivi'}
-          </h2>
-          <p className="text-xs text-[#C8BBD2]">
-            {isEn
-              ? '12 concepts per page, Turkish & English search, alphabetical index, and direct links to every concept.'
-              : 'Sayfa başına 12 kavram, Türkçe/İngilizce arama, alfabetik dizin ve her kavrama doğrudan bağlantılar.'}
-          </p>
-        </div>
-
-        <a
-          href={archiveHref}
-          onClick={(e) => handleLinkClick(e, 'archive')}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#22152E] border border-[#D4AF63]/60 hover:bg-[#D4AF63] hover:text-[#120B18] text-[#E8CC88] text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
-        >
-          <span>{isEn ? 'Open Archive' : 'Arşivi Aç'}</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </a>
       </section>
 
       <div className="space-y-3">

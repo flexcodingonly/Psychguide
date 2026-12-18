@@ -1,0 +1,38 @@
+TRPSIKIYATRI / TRPSYCH LABS — UPDATE 02C
+EDITORIAL HUMANIZATION + PREMIUM JOURNEY POLISH (TR/EN)
+
+Repo: flexcodingonly/Psychguide
+Reviewed base: 17fd642d913eff4367813b033066fc792a6e4db8; always recheck actual HEAD.
+Attached: TRPsych_Editorial_02C_DATA.json and TRPsych_Editorial_02C_Apply.mjs.
+
+MANDATORY SCOPE LOCK: DO NOT TOUCH ACADEMIX OR PSYCHOPEDIA IN THIS UPDATE.
+Do not change EvidenceHubView.tsx, PsychopediaWidget.tsx, PsychopediaPortalView.tsx, PsychopediaQuickNav.tsx, ClinicalHubView.tsx, PatientGuideView.tsx, or Psychopedia widget placements in HomePortalView.tsx. No new three-card Academix navigation, no Psychopedia strip or deletion. Those are reserved for a separate release. In HomePortalView.tsx edit only the existing Cinsellik & Psikoloji promotional description from supplied data. Do NOT make other changes there.
+
+OBJECTIVE: Implement supplied exact bilingual wording fixes; remove AI-ish numerical sales copy and corporate buzzwords from in-scope public UI; replace founder-specific 'uzman' with 'psikiyatri doktoru'; completely polish Hikâyemiz while retaining its high-quality dark cinematography, genuine historical images and truthful provenance. No clinical content, SEO or functionality loss.
+
+0. INSTALL SAFELY
+Save attachments unchanged at repo root. Execute `node TRPsych_Editorial_02C_Apply.mjs` dry-run. If all anchors match, execute `node TRPsych_Editorial_02C_Apply.mjs --apply`. Exact-match integrity guard intentionally aborts on mismatches. Never bypass by overwriting full files. If HEAD differs, reconcile conflicting passages manually while preserving newer code. Installer performs bilingual copy replacements plus a safe Journey stats/placeholder/provenance structural patch. The JSON is canonical for what is in scope; do not import 02B's Academix/Psychopedia tasks.
+
+1. FOUNDER TITLES — P0
+In AboutStudioView.tsx and other IN-SCOPE founder-facing biography/visible titles, label Dr. Mehmet Doğuş Sönmez 'Psikiyatri Doktoru', not 'Psikiyatri Uzmanı' or 'Ruh Sağlığı ve Hastalıkları Uzmanı'. English use 'Medical Doctor · Psychiatry' (avoid claiming specialty certification). Do not invent psychotherapy certification, formal qualifications, professional title or regulatory status. Do not bulk replace all words 'uzman' anywhere. Correct named founder only and natural patient-facing referrals from the JSON. SEO synonym 'psikiyatri uzmanı' stays in keyword registry and valid medically accurate general educational context. Preserve legal title requirements; report any uncertain formal identity statement instead of falsifying it. In SmartEpikrizGenerator.tsx change hardcoded 'Kaşe / İmza: Psikiyatri Uzmanı Dr.' to neutral editable 'Hekim adı / Mesleki unvan / Kaşe / İmza'.
+
+2. HIKÂYEMİZ — FULL VISUAL POLISH, NOT JUST TEXT
+Modify JourneyView.tsx, journeyData.ts, journey.css only as needed.
+KEEP: black cinematic atmosphere, restrained slate/steel blue and warm gold accents, real historical screenshot assets, modal image viewer, accessibility, genuine 2026 dates, chronology (Clinical Pearls DS → PsikiyatriDB → PSYCHDS Cyan → PSYCHDS Monochrome → TRPsych Labs → future work). Do not invent dates, founder emotions, memories, endorsements, measurements or external credentials.
+CHANGE: replace robotic slogans with exact supplied professional TR/EN narratives. Remove platform-statistics grid and the three promotional cards embedded in journey chapter 04; those metrics remain available in underlying datasets for other areas. Do not show a blank image placeholder for an unavailable current-platform capture or user-visible developer/provenance path labels. Maintain archive authenticity/safety notice with a single accessible understated explanatory note, not repeated lengthy technical banners. Avoid literal marketing 'CHAPTER 00 / 01' dominating the page; dates + milestone names should lead, with small optional navigation ticks. Keep timeline scroll/navigation functional and chapter IDs stable. Refine typography, spacing and image proportions for a premium editorial story; no over-designed floating shapes or excessive parallax. Respect prefers-reduced-motion; maintain contrast, focus, keyboard and mobile 375px/768px/desktop. Keep an appropriate quiet closing statement: 'Geliştirmeye devam ediyoruz.' No unprofessional 'Bitti mi? Hayır...' or fabricated confessional prose.
+
+3. OTHER IN-SCOPE HUMANIZATION — ONLY THESE
+AboutStudioView.tsx: remove promotional 'studio/ekosistem' copy, preserve truthful founder and site purpose.
+SexualHealthView.tsx: eliminate '8 yapılandırılmış modül · 64 konu' hero advertising and buzzword paragraphs, retain all eight actual modules and 64 real topics; make browsing effortless. Keep important clinical qualifiers and sources.
+HomePortalView.tsx: change ONLY the textual Sexual Health promo from JSON; do not alter Psychopedia or anything else.
+ContactView.tsx: make hero copy human and concise; preserve privacy and emergency notices.
+commonSymptomsData.ts, patientGuidesData.ts and psychiatryAZ/encyclopediaTypes.ts: apply exact patient-facing referral wording substitutions ONLY. Keep all medical advice and risks untouched.
+Any additional copy edits beyond the 02C data are allowed only within these same in-scope files and must be individually reported, not speculative mass-rewrites.
+
+4. SEO / DISCOVERABILITY HARD LOCK — ZERO LOSS
+Capture BEFORE and AFTER from repository artifacts. No modifications to: public URLs, route slugs, content keys, 41,679 baseline keyword mappings (verify current real count), search indexes, sitemap config, canonical/hreflang, robots/noindex, JSON-LD schema, content inventories, internal navigation routes, metadata page titles/meta descriptions, public SEO pre-render scripts. No removal of medically meaningful semantic content or references. Existing heading structure and discoverable anchor text must retain their meaning. Visible humanized copy is permitted; measure exact diff and ensure appropriate topic coverage. Keyword synonyms such as 'psikiyatri uzmanı' stay in registries, though founder-facing copy uses 'psikiyatri doktoru'. No new noindex. No URL removals. Preserve trpsikiyatri.com primary canonical and psikiyatri.io independently reachable. Avoid changing crawlability.
+
+5. VALIDATION
+Run actual package.json scripts `npm run lint`, `npm test`, `npm run build:cpanel`, `npm run seo:validate`, `npm run seo:audit` where available; record actual results not invented passes. Compare git diff against strict scope and confirm ZERO touched Academix or Psychopedia component files. Check TR and EN About, Journey, Sexual Health, Contact, home Sexual Health promo; ensure clinician bio, clinical safety, existing history screenshots, lightbox, timeline navigation, and 375px/768px/desktop. Confirm 0 keyword and 0 URL regressions via before/after artifacts. If source-baseline generation is unavailable, say 'NOT VERIFIED' and do not claim zero loss.
+
+DELIVERABLE: A concise report: affected files, exact applied replacements, journey design polish, excluded modules untouched, tests and SEO-diff results, unresolved conflicts. Under 160 words. No new dependencies, broad refactor, redesign of other modules, or PR merges. Focus on implementation, minimum AI tokens.

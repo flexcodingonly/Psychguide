@@ -108,8 +108,8 @@ export const ContactView: React.FC<ContactViewProps> = ({
         </h1>
         <p className="text-sm text-[#3B4E5C] leading-relaxed max-w-[68ch]">
           {isEn
-            ? 'Contact channels for scientific content suggestions, guideline updates, technical feedback, and the TRPsych Labs domain ecosystem.'
-            : 'Bilimsel içerik katkıları, literatür güncelleme bildirimleri, teknik geri bildirimler ve TRPsych Labs proje ekosistemine dair iletişim kanalları.'}
+            ? 'Send a suggestion, report a mistake, or get in touch about a possible collaboration.'
+            : 'Bir öneriniz mi var, bir hata mı fark ettiniz veya iş birliği için mi ulaşmak istiyorsunuz? Buradan yazabilirsiniz.'}
         </p>
       </header>
 

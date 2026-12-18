@@ -11,7 +11,7 @@ import heroWarmStudy800 from '../assets/images/hero_warm_study_1794669477320-800
 import { DisorderClinicalGlyph } from './ClinicalVisuals';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getUiStrings } from '../i18n/uiStrings';
-import { PsychopediaWidget } from './PsychopediaWidget';
+import { PsychopediaDisplay } from './PsychopediaDisplay';
 
 interface HomePortalViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -470,8 +470,8 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             </h2>
             <p className="text-sm text-[#E2D9DF] leading-relaxed">
               {isEn
-                ? 'Eight structured clinical modules covering sexual response neurobiology, DSM-5-TR/ICD-11 sexual dysfunctions, psychiatric comorbidities, SSRI/antipsychotic sexual side effects, psychosexual therapy, and biopsychosocial assessment.'
-                : 'Cinsel yanıt nörobiyolojisi, DSM-5-TR/ICD-11 cinsel işlev bozuklukları, psikiyatrik eş tanılar, SSRI ve antipsikotik ilişkili cinsel yan etkiler, cinsel terapi ve biyopsikososyal değerlendirmeyi kapsayan 8 modüllü bilimsel portal.'}
+                ? 'Understand sexual health, sexual difficulties, the possible effects of psychiatric medication, and available therapy approaches.'
+                : 'Cinsel sağlık, cinsel işlev sorunları, psikiyatrik ilaçların olası etkileri ve terapi yaklaşımları hakkında bilgi edinin.'}
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-xs">
               <button
@@ -587,8 +587,8 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
         </div>
       </section>
 
-      {/* 3e. PSYCHOPEDIA SIGNATURE MODULE */}
-      <PsychopediaWidget variant="homepage" onNavigatePortal={onNavigatePortal} />
+      {/* 3e. PSYCHOPEDIA SIGNATURE MODULE (Full Homepage Context) */}
+      <PsychopediaDisplay context="homepage" variant="homepage" onNavigatePortal={onNavigatePortal} />
 
       {/* 4. CLINICAL TOOLS QUICK STRIP */}
       <section>
@@ -781,7 +781,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             </a>{' '}
             {ui.home.emergencyLineSuffix}
           </p>
-          <span className="text-xs font-medium text-[#8c2d29] inline-flex items-center gap-1 shrink-0">
+          <span className="min-h-[44px] text-xs font-medium text-[#8c2d29] inline-flex items-center gap-1 shrink-0">
             <span>{ui.home.emergencyBtn}</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </span>

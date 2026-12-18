@@ -1,0 +1,332 @@
+// Save as trpsych01b.mjs beside TRPsych_01B.json at the repository root. Run node trpsych01b.mjs
+// No network, dependencies, commits, or deployment. Source files must match the audited revision.
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+const sha=s=>createHash('sha256').update(s).digest('hex');
+const spec={
+ "files": {
+  "scripts/audit-content-indexability.ts": {
+   "before": "e4a8fcae8ae8505c606254952a56bbfdd5c44302cd78edda4e4031c91bf4775a",
+   "after": "f802457c30f5cbd74b876fd36dba4e5ca85d779e4ca798949a73a5e266057d34",
+   "edits": [
+    [
+     1243,
+     4,
+     [
+      "        medCalcCountPerLanguage: items.filter(i => i.entityType === 'MEDCALC_HUB_CALCULATOR' && i.language === 'tr' && i.editorialReviewStatus === 'pending_physician_review').length,",
+      "        labAtlasCountPerLanguage: items.filter(i => i.entityType === 'LAB_ATLAS_PARAMETER' && i.language === 'tr' && i.editorialReviewStatus === 'pending_physician_review').length,",
+      "        medPsychCountPerLanguage: items.filter(i => i.entityType === 'MEDPSYCH_NEXUS_TOPIC' && i.language === 'tr' && i.editorialReviewStatus === 'pending_physician_review').length,",
+      "        status: 'Manifest-indexable clinical reference URLs; awaiting physician review sign-off'"
+     ]
+    ],
+    [
+     1240,
+     1,
+     [
+      "        status: 'scoringEnabled=false preserved; Manifest-indexable educational reference shells'"
+     ]
+    ],
+    [
+     1235,
+     1,
+     [
+      "        status: 'Manifest-indexable educational reference URLs; awaiting clinical review sign-off'"
+     ]
+    ],
+    [
+     1229,
+     2,
+     [
+      "        keys: PATIENT_GUIDE_REGISTRY.filter((g) => g.clinicalReviewStatus === 'pending_review').map((g) => g.key),",
+      "        status: 'Manifest-indexable patient education URLs; awaiting clinical review and extended localization pass'"
+     ]
+    ],
+    [
+     1224,
+     1,
+     [
+      "        status: 'Manifest-indexable educational reference URLs; awaiting full physician editorial review sign-off'"
+     ]
+    ],
+    [
+     1210,
+     1,
+     [
+      "      scalesScoringDisabled: disabledScalesCount,",
+      "      scalesDisabledLicensedNoIndex: items.filter(i => i.language === 'tr' && i.entityType === 'CLINICAL_SCALE' && i.noIndex && i.editorialReviewStatus === 'licensed_scoring_disabled').length,"
+     ]
+    ],
+    [
+     1208,
+     1,
+     [
+      "      patientGuidesAwaitingReview: draftPatientCount,",
+      "      patientGuidesDraftNoIndex: items.filter(i => i.language === 'tr' && i.entityType === 'PATIENT_CONDITION_GUIDE' && i.noIndex && i.editorialReviewStatus === 'pending_review').length,"
+     ]
+    ],
+    [
+     1204,
+     1,
+     [
+      "      azExpandedAwaitingReview: unreviewedExpandedCount,",
+      "      azExpandedUnreviewedNoIndex: items.filter(i => i.language === 'tr' && i.entityType === 'PSYCHIATRY_AZ_EXPANDED' && i.noIndex && /unreviewed|pending/.test(i.editorialReviewStatus)).length,"
+     ]
+    ],
+    [
+     1169,
+     0,
+     [
+      "    coverage,"
+     ]
+    ],
+    [
+     1163,
+     2,
+     [
+      "  const draftPatientCount = PATIENT_GUIDE_REGISTRY.filter((g) => g.clinicalReviewStatus === 'pending_review').length;",
+      "  const activePatientCount = indexedTr('PATIENT_CONDITION_GUIDE');"
+     ]
+    ],
+    [
+     1127,
+     0,
+     [
+      "  // Add only recognized standalone families. Unknown URLs must fail reconciliation.",
+      "  const known = new Set(items.filter(it => it.destinationKind === 'standalone').map(it => it.url));",
+      "  for (const url of sitemapLocSet) {",
+      "    if (known.has(url)) continue;",
+      "    const routePath = new URL(url).pathname;",
+      "    const entityType = classifyRoute(routePath);",
+      "    const route = seoRoutesPayload.routes[routePath];",
+      "    if (!entityType || !route || route.canonicalUrl !== url || route.noIndex) continue;",
+      "    pushItem({",
+      "      contentId: 'coverage-' + routePath, entityType, language: route.lang, routePath,",
+      "      publicationStatus: 'published_indexable', editorialReviewStatus: 'not_assessed',",
+      "      destinationKind: 'standalone', exclusionReason: null",
+      "    });",
+      "  }",
+      "  const coverage = checkCoverage(items, sitemapLocSet);",
+      "  const indexedTr = (kind:string) => items.filter(i => i.entityType === kind && i.language === 'tr' &&",
+      "    i.sitemapIncluded && !i.noIndex).length;"
+     ]
+    ],
+    [
+     0,
+     0,
+     [
+      "import { classifyRoute, checkCoverage } from './auditCoverage.ts';"
+     ]
+    ]
+   ]
+  },
+  "scripts/auditCoverage.ts": {
+   "body": "export function classifyRoute(pathname: string) {\n  if (/^\\/(?:merak|en\\/curiosity)(?:\\/|$)/.test(pathname)) return 'MERAK_ROUTE';\n  if (/^\\/(?:noropsikiyatri|en\\/neuropsychiatry)(?:\\/|$)/.test(pathname)) return 'NEUROPSYCHIATRY_ROUTE';\n  if (/^\\/(?:klinik\\/(?:hesaplayicilar|laboratuvar|sistemik-tip)|en\\/clinical\\/(?:medcalc|laboratory|systemic-medicine))$/.test(pathname)) return 'CLINICAL_EXPANSION_HUB';\n  return undefined;\n}\n\ntype AuditRow = {url:string; destinationKind:string; editorialReviewStatus:string;\n  httpBuildAvailable:boolean; noIndex:boolean; sitemapIncluded:boolean};\nexport function checkCoverage(rows:AuditRow[], sitemap:Set<string>) {\n  if (!sitemap.size) throw Error('Empty sitemap');\n  const seen = new Set<string>();\n  const missing:string[] = [], invalid:string[] = [];\n  let pending = 0, unclassified = 0, disabled = 0;\n  for (const r of rows) {\n    if (r.destinationKind !== 'standalone') continue;\n    if (!sitemap.has(r.url)) { if (r.sitemapIncluded || !r.noIndex) invalid.push(r.url); continue; }\n    if (seen.has(r.url) || !r.sitemapIncluded || !r.httpBuildAvailable || r.noIndex) invalid.push(r.url);\n    seen.add(r.url);\n    if (/pending|unreviewed/.test(r.editorialReviewStatus)) pending++;\n    if (r.editorialReviewStatus === 'not_assessed') unclassified++;\n    if (r.editorialReviewStatus === 'licensed_scoring_disabled') disabled++;\n  }\n  for (const url of sitemap) if (!seen.has(url)) missing.push(url);\n  if (invalid.length || missing.length) throw Error(JSON.stringify({invalid:invalid.slice(0,8),missing:missing.slice(0,8)}));\n  return {matched:seen.size, pending, unclassified, disabled};\n}\n"
+  },
+  "scripts/keepSeo01b.mjs": {
+   "body": "import fs from 'node:fs';\nimport {createHash} from 'node:crypto';\nconst read=p=>fs.readFileSync(p,'utf8');\nconst registry=JSON.parse(read('SEO_KEYWORD_REGISTRY.json'));\nconst routes=JSON.parse(read('public/seo-routes.json'));\nconst hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');\nconst capture={\n urls:[...read('public/sitemap.xml').matchAll(/<loc>(.*?)<\\/loc>/g)].map(m=>m[1]),\n pairs:registry.entityKeywords.flatMap(r=>Object.entries(r).flatMap(([k,v])=>\n   (Array.isArray(v)?v:[v]).filter(t=>typeof t==='string').map(t=>hash([r.language,r.canonicalUrl,k,t])))),\n routeMetadata:[...Object.values(routes.routes),...Object.values(routes.noIndexRoutes)].map(r=>hash([r.path,r.lang,r.canonicalUrl,r.noIndex,r.alternateUrls,r.hreflang,r.alternates,r.trPath,r.enPath])),\n count:registry.summary.uniqueMappedQueries\n};\nconst file='.trpsych01b-baseline.json';\nif (!capture.urls.length || !capture.pairs.length || !capture.routeMetadata.length || !Number.isFinite(capture.count)) throw Error('Incomplete SEO baseline');\nif(process.argv[2]==='before')fs.writeFileSync(file,JSON.stringify(capture),{flag:'wx'});\nelse if(process.argv[2]==='after'){\n const before=JSON.parse(read(file));\n for(const key of ['urls','pairs','routeMetadata']){\n  const current=new Set(capture[key]);\n  const losses=before[key].filter(x=>!current.has(x));\n  if(losses.length)throw Error(key+' changed or lost: '+losses.length+' '+losses.slice(0,3).join(', '));\n }\n if(capture.count<before.count)throw Error('Unique query loss');\n console.log('SEO comparison passed');fs.unlinkSync(file);\n} else throw Error('Use before or after');\nconsole.log({urls:capture.urls.length,queries:capture.count});\n"
+  },
+  "scripts/validate-seo.ts": {
+   "before": "50ace276fe981018efa2d6165d70f71368c6bdac818e62d530710957fd1d3a82",
+   "after": "4c847e052a45bbf2e82ac8ec55636d526e1cac82507e622f04aa704d9fc4934c",
+   "edits": [
+    [
+     775,
+     1,
+     [
+      "| Reference-Only Scales (\\`scoringEnabled: false\\`) | ${disabledScalesCount} |"
+     ]
+    ],
+    [
+     770,
+     1,
+     [
+      "| Excluded \\`noindex, follow\\` Routes | ${noIndexRoutes.length} |"
+     ]
+    ],
+    [
+     300,
+     5,
+     [
+      "  'Sitemap and route eligibility parity, independent of scoring and review',",
+      "  routes.length > 0 && allLocSet.size === routes.length && allLocs.length === routes.length &&",
+      "    distinctCanonicals.size === routes.length && indexedConflicts.length === 0 && leakedNoIndex.length === 0,",
+      "  `indexable=${routes.length}, sitemap=${allLocSet.size}, conflicts=${indexedConflicts.length}, excluded=${noIndexRoutes.length}, leaked=${leakedNoIndex.length}`"
+     ]
+    ],
+    [
+     298,
+     0,
+     [
+      "const indexedConflicts = routes.filter(r => r.noIndex || !allLocSet.has(r.canonicalUrl));",
+      "const distinctCanonicals = new Set(routes.map(r => r.canonicalUrl));"
+     ]
+    ]
+   ]
+  },
+  "src/components/OrganEvidencePreview.tsx": {
+   "body": "import React from 'react';\nimport { candidateEvidence } from '../data/organCandidates01b';\nexport default function OrganEvidencePreview({med,organ,en}:{med:string;organ:string;en:boolean}) {\n  const row = candidateEvidence.profiles.find(p=>p.medicationId===med && p.organ===organ);\n  if(!row) return null;\n  const ref = candidateEvidence.sources[row.sourceId];\n  const lang = en ? 'en' : 'tr';\n  return <aside className=\"rounded-xl border border-[#D5DEE7] bg-white p-4 text-sm leading-relaxed text-[#152438]\">\n    <strong>{en?'Editorial preview · No clinical sign-off':'Editör önizlemesi · Klinik onay yok'}</strong>\n    <p className=\"mt-2 font-semibold\">{ref.title} · {row.formulation} · US</p>\n    {Object.entries(row.fields).map(([key,text])=><p className=\"mt-2\" key={key}>{text[lang]}</p>)}\n    <a className=\"underline\" href={ref.url} target=\"_blank\" rel=\"noopener noreferrer\">DailyMed § {row.section}</a>\n    <p className=\"mt-2\">{en?'Check local product information. Do not use for automated dosing.':'Yerel KÜB ile karşılaştırın. Otomatik doz hesabında kullanmayın.'}</p>\n  </aside>\n}\n"
+  },
+  "src/components/PrescribingAssistantView.tsx": {
+   "before": "3f32f6605ff882e058d6dbc5d735156ec5d1b5a9501a9c0ff6efc907bbd3594b",
+   "after": "2d36fd5a9ac3ceff5cbd7f9ea77745c5f5f17d9221dd9104b7342cffa37aeb2a",
+   "edits": [
+    [
+     1414,
+     0,
+     [
+      "          {EvidencePreview01B && !activeOrganProfile.hasVerifiedData && (",
+      "            <React.Suspense fallback={null}>",
+      "              <EvidencePreview01B med={selectedMedication.id} organ={activeTab} en={isEn} />",
+      "            </React.Suspense>",
+      "          )}"
+     ]
+    ],
+    [
+     1332,
+     2,
+     [
+      "                  ? 'Select 2 or 3 medications to view side-by-side organ function profiles.'",
+      "                  : 'Yan yana organ profili karşılaştırması için 2 veya 3 ilaç seçiniz.'}"
+     ]
+    ],
+    [
+     1230,
+     2,
+     [
+      "                    ? 'Organ Profile Comparison'",
+      "                    : 'Organ Profillerini Karşılaştır'}"
+     ]
+    ],
+    [
+     1148,
+     0,
+     [
+      "              medOrganStatus === 'source_listed' ||"
+     ]
+    ],
+    [
+     1037,
+     1,
+     [
+      "                            {status === 'source_listed' || status === 'primary_source_verified' || status === 'organ_info_available'"
+     ]
+    ],
+    [
+     674,
+     0,
+     [
+      "    if (status === 'source_listed') {",
+      "      return <span className=\"font-mono text-[11px] font-medium text-[#52677F]\">",
+      "        {isEn ? 'Sources listed · clinical review unconfirmed' : 'Kaynak mevcut · klinik onay bilgisi yok'}",
+      "      </span>;",
+      "    }"
+     ]
+    ],
+    [
+     83,
+     0,
+     [
+      "",
+      "const EvidencePreview01B = (import.meta as ImportMeta & {env?:{DEV?:boolean}}).env?.DEV",
+      "  ? React.lazy(() => import('./OrganEvidencePreview')) : null;"
+     ]
+    ]
+   ]
+  },
+  "src/components/PsychopediaPortalView.tsx": {
+   "before": "55e5948a5ce0105175c1f08c9c6da36f42dd8156c344009b1a0623a07d8de279",
+   "after": "f85f4d6dea38aa5bc63076a06b82ae0251964b017af5285769311eeb159d718c",
+   "edits": [
+    [
+     168,
+     13,
+     [
+      "  const searchResults = useMemo(() => rankPsychopedia(searchIndex, query), [query, searchIndex]);"
+     ]
+    ],
+    [
+     158,
+     0,
+     [
+      "        aliases: term.aliases,"
+     ]
+    ],
+    [
+     35,
+     0,
+     [
+      "  aliases?: readonly string[];"
+     ]
+    ],
+    [
+     0,
+     0,
+     [
+      "import { rankPsychopedia } from '../utils/psychopediaRank';"
+     ]
+    ]
+   ]
+  },
+  "src/data/prescribingEvidenceAdapter.ts": {
+   "before": "1e955f7a7066f609efa0dc0fc95d3773d79772bd943c66de850b3084cb12edcc",
+   "after": "f8369f797f436a50d55cb968517d698ff4ee72b8001533be803be327b7583a5e",
+   "edits": [
+    [
+     2472,
+     4,
+     [
+      "    // Legacy citations establish availability only. A title is never a clinical sign-off.",
+      "    return refs.some(r => r.trim().length > 0) ? 'source_listed' : 'organ_info_available';"
+     ]
+    ],
+    [
+     28,
+     0,
+     [
+      "  | 'source_listed'"
+     ]
+    ]
+   ]
+  },
+  "src/utils/psychopediaRank.ts": {
+   "body": "import { normalizeSearchText } from './searchNormalization.ts';\n\ntype Entry = { title:string; secondaryTitle?:string; aliases?:readonly string[];\n  collection:string; collectionLabel:string; portal:string; targetId?:string };\nexport function rankPsychopedia<T extends Entry>(items: readonly T[], query: string): T[] {\n  const q = normalizeSearchText(query);\n  if (q.length < 2) return [];\n  const score = (value:string) => value === q ? 0 : value.startsWith(q) ? 2 :\n    value.includes(' ' + q) ? 4 : value.includes(q) ? 6 : 99;\n  const ranked = items.map((item,i) => {\n    const texts = [item.title, item.secondaryTitle || '', ...(item.aliases || [])];\n    const points = Math.min(...texts.map((s,j) => score(normalizeSearchText(s)) + (j ? 1 : 0)),\n      normalizeSearchText(item.collectionLabel).includes(q) ? 10 : 99);\n    return {item, i, points};\n  }).filter(r => r.points < 99).sort((a,b) => a.points-b.points || a.i-b.i);\n  const targets = new Set<string>();\n  const unique = ranked.filter(({item}) => {\n    if (!item.targetId) return true;\n    const key = item.portal + '/' + item.targetId;\n    if (targets.has(key)) return false;\n    targets.add(key);\n    return true;\n  });\n  const selected = new Set(unique.filter(r => r.points <= 1).slice(0,12));\n  const used = new Set([...selected].map(r=>r.item.collection));\n  for (const row of unique) {\n    if (selected.size >= 12) break;\n    if (!used.has(row.item.collection)) {\n      selected.add(row);\n      used.add(row.item.collection);\n    }\n  }\n  for (const row of unique) {\n    if (selected.size >= 12) break;\n    selected.add(row);\n  }\n  return unique.filter(r=>selected.has(r)).map(r=>r.item);\n}\n"
+  },
+  "tests/organEvidence01b.test.ts": {
+   "body": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {candidateEvidence} from '../src/data/organCandidates01b.ts';\ntest('All supplied profiles have bilateral copy, US labels and no inferred approvals',()=>{\n  const ids = new Set<string>();\n  for(const p of candidateEvidence.profiles){\n    const key=p.medicationId+'.'+p.organ;\n    assert.equal(p.profileId,key);\n    assert.ok(!ids.has(key));ids.add(key);\n    assert.equal(p.autoDosing,false);\n    assert.equal(p.editorialReviewStatus,'pending_physician_review');\n    assert.equal(p.verificationStatus,'listed');\n    assert.ok(p.section && p.formulation);\n    const label=candidateEvidence.sources[p.sourceId];\n    assert.ok(['dailymed.nlm.nih.gov','www.dailymed.nlm.nih.gov'].includes(new URL(label.url).hostname));\n    assert.ok(Object.values(p.fields).every(x=>x.tr && x.en));\n  }\n  assert.equal(ids.size,54);\n});\n"
+  },
+  "tests/organStatus01b.test.ts": {
+   "body": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {getMedicationOrganStatus, getOrganPrescribingProfile} from '../src/data/prescribingEvidenceAdapter';\ntest('Legacy reference titles are not sign-off and existing profiles are retained',()=>{\n assert.equal(getMedicationOrganStatus('lithium','renal'),'source_listed');\n assert.equal(getOrganPrescribingProfile('lithium','renal').hasVerifiedData,true);\n assert.equal(getMedicationOrganStatus('no-such-medication-01b','renal'),'info_unavailable');\n});\n"
+  },
+  "tests/trpsych01b.test.ts": {
+   "body": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {rankPsychopedia} from '../src/utils/psychopediaRank.ts';\nimport {classifyRoute,checkCoverage} from '../scripts/auditCoverage.ts';\nconst entry=(title:string,collection='az',targetId=title)=>({title,collection,targetId,portal:collection,collectionLabel:collection});\ntest('Turkish ASCII, dotted and dotless letters',()=>{\n for(const [label,q] of [['İçgörü','icgoru'],['Sanrı','sanri'],['İÇGÖRÜ','İçgörü']])\n  assert.equal(rankPsychopedia([entry(label)],q).length,1);\n});\ntest('Ranking, aliases, diversity and stable destination deduplication',()=>{\n const list=[...Array.from({length:25},(_,i)=>entry('Capgras '+i)),entry('Capgras','merak'),{...entry('Yanlış tanıma','phenomena'),aliases:['Capgras delusion']}];\n const out=rankPsychopedia([...list,...list],'capgras');\n assert.equal(out.length,12);assert.equal(out[0].title,'Capgras');\n assert.equal(new Set(out.map(x=>x.collection)).size,3);\n assert.equal(new Set(out.map(x=>x.targetId)).size,12);\n assert.equal(rankPsychopedia(list,' ').length,0);\n});\ntest('Only audited route families can be added',()=>{\n assert.equal(classifyRoute('/en/neuropsychiatry/test'),'NEUROPSYCHIATRY_ROUTE');\n assert.equal(classifyRoute('/merak/arsiv'),'MERAK_ROUTE');\n assert.equal(classifyRoute('/klinik/hesaplayicilar'),'CLINICAL_EXPANSION_HUB');\n assert.equal(classifyRoute('/merak-extra'),undefined);\n});\ntest('Coverage rejects missing, duplicate, unavailable and noindex rows',()=>{\n const urls=new Set(['/a']);\n const r={url:'/a',destinationKind:'standalone',editorialReviewStatus:'pending_review',httpBuildAvailable:true,noIndex:false,sitemapIncluded:true};\n assert.equal(checkCoverage([r],urls).pending,1);\n for(const items of [[],[r,r],[{...r,noIndex:true}],[{...r,httpBuildAvailable:false}]])assert.throws(()=>checkCoverage(items,urls));\n assert.throws(()=>checkCoverage([],new Set()));\n});\n"
+  }
+ },
+ "dataHash": "1266a39553b9951c47fe69f2d154bef5b46f9c2cd9bcb7b116fdc5d22a9b6d56"
+};
+const read=p=>fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n');
+const source=read('TRPsych_01B.json');
+if(sha(source)!==spec.dataHash)throw Error('Expected original TRPsych_01B.json');
+const data=JSON.parse(source);
+const typeDef='type Packet = {sources:Record<string,{title:string;url:string}>;profiles:Array<{profileId:string;medicationId:string;organ:string;section:string;formulation:string;sourceId:string;verificationStatus:string;editorialReviewStatus:string;autoDosing:boolean;fields:Record<string,{tr:string;en:string}>}>};\n';
+const candidate='src/data/organCandidates01b.ts';
+spec.files[candidate]={body:typeDef+'export const candidateEvidence: Packet = '+JSON.stringify({sources:data.sources,profiles:data.profiles})+';\n'};
+const edits=[];
+for(const [p,v] of Object.entries(spec.files)){
+ const existing=fs.existsSync(p)?read(p):null;
+ if(existing!==null && (existing===v.body || sha(existing)===v.after)) continue;
+ if(v.body!==undefined){
+  if(existing!==null)throw Error('New file already exists with different contents: '+p);
+  edits.push([p,v.body]);continue;
+ }
+ if(existing===null||sha(existing)!==v.before)throw Error('Base changed, no writes: '+p);
+ const lines=existing.split('\n');
+ for(const [from,count,insert] of v.edits)lines.splice(from,count,...insert);
+ const result=lines.join('\n');
+ if(sha(result)!==v.after)throw Error('Patch integrity failure: '+p);
+ edits.push([p,result]);
+}
+if(!process.argv.includes('--check'))for(const [p,body] of edits){
+ fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,body);
+}
+console.log({files:edits.map(e=>e[0]),profiles:data.profiles.length,check:process.argv.includes('--check')});

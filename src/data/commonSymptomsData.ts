@@ -289,7 +289,7 @@ export const CORE_COMMON_SYMPTOMS: CommonSymptomTerm[] = [
     },
     comparisonWithSimilar: 'Normal üzüntüde olumlu anlar hala neşe verebilir ve benlik saygısı tamamen çökmez; depresyonda ise haz alma kapasitesi silinir, değersizlik/suçluluk yerleşir.',
     evaluationProcess: 'Fizik muayene, TSH/tam kan/metabolik tarama yanında geçmişte hipomani/mani dönemi olup olmadığı mutlaka araştırılır.',
-    whenToSeekHelp: 'Belirtiler 2 haftayı aşmışsa ve iş, okul ya da aile işlevini aksatıyorsa psikiyatri uzmanı veya aile hekimiyle görüşülmelidir.',
+    whenToSeekHelp: 'Belirtiler 2 haftayı aşmışsa ve iş, okul ya da aile işlevini aksatıyorsa psikiyatri doktoru veya aile hekimiyle görüşülmelidir.',
     emergencySigns: ['Yaşamına son verme düşüncesi, planı veya ağır özbakım kaybında acil 112 / Acil Servis'],
     relatedSlugs: ['anhedoni-nedir', 'disfori-nedir', 'psikomotor-retardasyon', 'melankoli-nedir'],
     targetDisorderKey: 'depression',

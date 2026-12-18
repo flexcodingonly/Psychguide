@@ -51,16 +51,16 @@ export const HISTORICAL_ARCHIVE_DISCLAIMER: BilingualText = {
 
 export const JOURNEY_OPENING = {
   eyebrow: {
-    tr: 'TRPSYCH LABS SUNAR',
-    en: 'TRPSYCH LABS PRESENTS'
+    tr: 'TRPSYCH LABS · HİKÂYEMİZ',
+    en: 'TRPSYCH LABS · OUR STORY'
   },
   headline: {
     tr: 'Her şey bir klinik notla başladı.',
     en: 'It started with a clinical pearl.'
   },
   subtitle: {
-    tr: 'Klinik notlardan bağımsız bir bilimsel dijital psikiyatri platformuna.',
-    en: 'From clinical notes to an independent scientific digital platform.'
+    tr: 'Önce çalışma notları vardı. Sonra onları daha kolay kullanabilmek için ilk dijital araçlar geliştirildi.',
+    en: 'It began with working notes. Digital tools followed as the collection became harder to navigate.'
   },
   scrollIndicator: {
     tr: 'Keşfetmek için kaydır',
@@ -70,12 +70,12 @@ export const JOURNEY_OPENING = {
 
 export const JOURNEY_CLOSING = {
   headline: {
-    tr: 'Hikâyemiz yazılmaya devam ediyor.',
-    en: 'The journey is still being written.'
+    tr: 'Geliştirmeye devam ediyoruz.',
+    en: 'Work on the project continues.'
   },
   body: {
-    tr: 'Güncel klinik kaynakları ve bilimsel modülleri keşfedin.',
-    en: 'Explore the clinical references and scientific modules across the platform.'
+    tr: 'Yeni içerikler eklenirken mevcut sayfaların doğruluğu, açıklığı ve kullanım kolaylığı da gözden geçiriliyor.',
+    en: 'Alongside new content, we keep reviewing the clarity, accuracy, and usability of existing pages.'
   }
 } as const;
 
@@ -90,8 +90,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       en: 'BEFORE THE CODE'
     },
     dateDisplay: {
-      tr: 'Tarihi Kayıtsız Arşiv',
-      en: 'Undated Archive'
+      tr: 'İlk çalışma notları',
+      en: 'Early working notes'
     },
     title: {
       tr: 'Clinical Pearls DS',
@@ -193,8 +193,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     index: 2,
     ambientBg: '#050912',
     eraTag: {
-      tr: 'BAŞVURUNUN ÖTESİNE GEÇİŞ',
-      en: 'BEYOND THE REFERENCE'
+      tr: 'İÇERİK GENİŞLİYOR',
+      en: 'ADDING NEW AREAS'
     },
     dateDisplay: {
       tr: '6 Eylül 2026',
@@ -209,8 +209,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       en: 'Expansion into guidelines, emergency psychiatry, and psychodynamics'
     },
     narrative: {
-      tr: 'Platform; tedavi algoritmaları, acil müdahale protokolleri ve psikodinamik kuramla çok katmanlı bir klinik ortama dönüştü.',
-      en: 'A single reference tool expanded into a multi-domain clinical workspace covering guidelines, emergency care, and psychodynamics.'
+      tr: 'İlk sürüme tedavi kılavuzları, acil psikiyatri başlıkları ve psikodinamik içerikler eklendi. Her yeni bölümle birlikte menülerin ve aramanın da yeniden düzenlenmesi gerekti.',
+      en: 'Guidelines, emergency psychiatry, and psychodynamic topics were added to the early version. Keeping the growing collection easy to navigate became a new challenge.'
     },
     artifact: {
       id: 'psychds-cyan-2026-09-06',
@@ -260,8 +260,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       en: 'Evolution toward a minimal black-and-white scientific interface'
     },
     narrative: {
-      tr: 'Renk kalabalığı geri çekildi; geriye yalnızca net tipografi, yüksek kontrast ve saf klinik odak kaldı.',
-      en: 'Visual noise stepped aside, distilling the experience to typography, proportion, and pure clinical clarity.'
+      tr: 'Bu sürümde renkleri azalttık, yazıları ve sayfa düzenini sadeleştirdik. Amaç bilgiyi daha rahat okumak ve bulmaktı.',
+      en: 'This version used fewer colors and a simpler layout. The aim was to make reading and finding information easier.'
     },
     artifact: {
       id: 'psychds-mono-2026-09-07',
@@ -295,8 +295,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     index: 4,
     ambientBg: '#070A10',
     eraTag: {
-      tr: 'BİLİM TASARIMLA BULUŞUYOR',
-      en: 'SCIENCE MEETS DESIGN'
+      tr: 'TRPSYCH LABS',
+      en: 'TRPSYCH LABS'
     },
     dateDisplay: {
       tr: 'Aralık 2026',
@@ -311,8 +311,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       en: 'Bilingual clinical reference, psychopharmacology, research, and 3D education'
     },
     narrative: {
-      tr: 'Bugün TRPsikiyatri ve TRPsych Labs; klinik referansları, psikofarmakoloji monograflarını, Araştırmalar Merkezi’ni, Psikodinamik kütüphaneyi ve Deneysel 3D Laboratuvarı çift dilli tek çatıda buluşturuyor.',
-      en: 'Today, TRPsych Labs brings clinical references, psychopharmacology, research appraisal, psychodynamics, and our 3D Neurobiology Lab together in one bilingual platform.'
+      tr: 'TRPsych Labs bugün Türkçe ve İngilizce psikiyatri içeriklerini, ilaç başvuru bilgilerini, araştırma kaynaklarını ve etkileşimli araçları aynı projede topluyor. Henüz geliştirilmesi gereken bölümler de var.',
+      en: 'TRPsych Labs now includes psychiatry resources, medication references, research material, and interactive tools in Turkish and English. Some areas still need further work.'
     },
     artifact: {
       id: 'trpsych-labs-current',
@@ -401,20 +401,20 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       en: 'THE NEXT CHAPTER'
     },
     dateDisplay: {
-      tr: 'Gelecek Ufku',
-      en: 'Aspirations'
+      tr: 'Bundan sonra',
+      en: 'Next steps'
     },
     title: {
-      tr: 'Gelecek Hedeflerimiz',
-      en: 'What Lies Ahead'
+      tr: 'Sıradaki çalışmalar',
+      en: 'What we are working on next'
     },
     subtitle: {
       tr: 'Klinik güncellemeler ve bilimsel içerik geliştirme süreci',
       en: 'Ongoing clinical updates and editorial refinement'
     },
     narrative: {
-      tr: 'Platform; güncel kılavuzlar, hekim gözden geçirmeleri ve bilimsel görselleştirme çalışmalarıyla düzenli olarak güncellenmeye devam ediyor.',
-      en: 'The platform continues to grow through guideline updates, ongoing physician reviews, and scientific visualization tools.'
+      tr: 'Önceliklerimiz mevcut klinik bilgileri gözden geçirmek, kaynakları daha açık göstermek ve aradığını bulmayı kolaylaştırmak.',
+      en: 'The priorities are to review existing clinical information, make references easier to inspect, and improve navigation.'
     },
     isAspirational: true
   }

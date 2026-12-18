@@ -319,8 +319,8 @@ export const SexualHealthView: React.FC<SexualHealthViewProps> = ({
             )}
             <p className="text-sm text-[#E2D9DF] leading-relaxed">
               {isEn
-                ? 'A scientific, biopsychosocial knowledge center connecting clinical psychiatry, psychopharmacology, sexual dysfunction assessment, relationship dynamics, and evidence-based psychosexual therapy.'
-                : 'Klinik psikiyatri, psikofarmakoloji, cinsel işlev bozukluklarının değerlendirilmesi, ilişki dinamikleri ve kanıta dayalı psikoseksüel terapiyi bir araya getiren bilimsel başvuru merkezi.'}
+                ? 'Explore sexual health, common sexual difficulties, medication-related effects, relationships, and approaches to therapy.'
+                : 'Cinsel sağlık, cinsel işlev sorunları, ilaçların olası etkileri, ilişkiler ve terapi yaklaşımları hakkında bilgi edinin.'}
             </p>
           </div>
 
@@ -333,7 +333,7 @@ export const SexualHealthView: React.FC<SexualHealthViewProps> = ({
               className="min-h-[42px] px-4 py-2 rounded-xl bg-[#514156] hover:bg-[#80677E] text-[#F7F5F2] text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <Library className="w-4 h-4" />
-              <span>{isEn ? 'Sources & Guidelines (15)' : 'Kaynakça & Kılavuzlar (15)'}</span>
+              <span>{isEn ? 'Sources & Guidelines' : 'Kaynakça ve Kılavuzlar'}</span>
             </button>
 
             {(activeModule || activeTopic) && (
@@ -359,8 +359,8 @@ export const SexualHealthView: React.FC<SexualHealthViewProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 isEn
-                  ? 'Filter 64 topics (e.g. SSRI, PSSD, vaginismus, CSBD, ASEX)...'
-                  : '64 başlık içinde ara (örn. SSRI, PSSD, vajinismus, CSBD, ASEX)...'
+                  ? 'Search topics (e.g. SSRI, PSSD, vaginismus, CSBD, ASEX)...'
+                  : 'Konularda ara (örn. SSRI, PSSD, vajinismus, CSBD, ASEX)...'
               }
               aria-label={isEn ? 'Filter sexuality & psychology topics' : 'Cinsellik ve psikoloji başlıklarını filtrele'}
               className="w-full min-h-[42px] pl-10 pr-3 rounded-xl bg-[#1E1926] border border-[#514156] focus:border-[#B1A0AE] text-sm text-[#F7F5F2] placeholder:text-[#B1A0AE] outline-none transition-colors"
@@ -457,22 +457,21 @@ export const SexualHealthView: React.FC<SexualHealthViewProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#E2D9DF] pb-3">
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#80677E]">
-                  {isEn ? '8 STRUCTURED MODULES · 64 TOPICS' : '8 YAPILANDIRILMIŞ MODÜL · 64 KONU BAŞLIĞI'}
+                  {isEn ? 'EXPLORE BY SUBJECT' : 'KONULARA GÖZ ATIN'}
                 </div>
                 <h2 className="font-serif font-semibold text-2xl text-[#292333] mt-0.5">
-                  {isEn ? 'Curriculum & Clinical Modules' : 'Modüller ve Kapsam Dizini'}
+                  {isEn ? 'Browse by Topic' : 'Konu Seçin'}
                 </h2>
               </div>
               <span className="text-xs text-[#514156]">
                 {isEn
-                  ? 'Grounded in clinical sexual medicine & current guidelines'
-                  : 'Klinik cinsel tıp ve güncel uluslararası kılavuzlar temelinde'}
+                  ? 'Read the topics that interest you'
+                  : 'İlgilendiğiniz konudan başlayın'}
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {SEXUAL_HEALTH_MODULES.map((mod) => {
-                const modTopics = moduleTopicsMap[mod.id] || [];
                 const modHref = getRoutePath(
                   'sexual_health',
                   undefined,
@@ -490,13 +489,7 @@ export const SexualHealthView: React.FC<SexualHealthViewProps> = ({
                     }}
                     className="group bg-white hover:bg-[#F7F5F2] border border-[#E2D9DF] hover:border-[#80677E] rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors"
                   >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between text-xs font-mono text-[#80677E]">
-                        <span>{isEn ? `MODULE ${mod.number}` : `MODÜL ${mod.number}`}</span>
-                        <span className="tabular-nums">
-                          {modTopics.length} {isEn ? 'topics' : 'konu'}
-                        </span>
-                      </div>
+                    <div className="space-y-2">
                       <h3 className="font-serif font-semibold text-lg text-[#292333] leading-snug group-hover:text-[#514156] transition-colors">
                         {isEn ? mod.titleEn : mod.titleTr}
                       </h3>
@@ -569,10 +562,10 @@ export const SexualHealthView: React.FC<SexualHealthViewProps> = ({
             </div>
           </section>
 
-          {/* Complete 64-Topic Structured Index by Module */}
+          {/* Complete Structured Index by Module */}
           <section className="space-y-4">
             <h2 className="font-serif font-semibold text-xl text-[#292333]">
-              {isEn ? 'Complete 64-Topic Directory' : '64 Konuluk Tam İçerik Dizini'}
+              {isEn ? 'Complete Topic Directory' : 'Tam İçerik Dizini'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {SEXUAL_HEALTH_MODULES.map((mod) => {

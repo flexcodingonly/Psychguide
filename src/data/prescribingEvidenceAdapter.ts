@@ -26,6 +26,7 @@ export type SafetyFilterId =
 
 export type OrganVerificationStatus =
   | 'organ_info_available'
+  | 'source_listed'
   | 'primary_source_verified'
   | 'clinical_review_pending'
   | 'info_unavailable';
@@ -2470,10 +2471,8 @@ export function getMedicationOrganStatus(
   const prof = getOrganPrescribingProfile(medId, organ);
   if (prof.hasVerifiedData) {
     const refs = (prof as { clinicalReferences?: string[] }).clinicalReferences || [];
-    const hasPrimaryLabel = refs.some((r) =>
-      /\b(FDA|EMA|MHRA|TİTCK|TITCK|DailyMed|SmPC|KÜB|EXTRIP|CPIC)\b/i.test(r)
-    );
-    return hasPrimaryLabel ? 'primary_source_verified' : 'organ_info_available';
+    // Legacy citations establish availability only. A title is never a clinical sign-off.
+    return refs.some(r => r.trim().length > 0) ? 'source_listed' : 'organ_info_available';
   }
   const summary = getMedicationSafetySummary(medId);
   return summary.hasAnyOrganData ? 'clinical_review_pending' : 'info_unavailable';

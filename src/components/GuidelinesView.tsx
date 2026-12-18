@@ -197,10 +197,32 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
         </p>
       </div>
 
-      {/* Main Grid: Sidebar + Details */}
+      {/* Main Grid: Detail Content First on Mobile, Sidebar List on Desktop */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Guidelines List & Filter */}
-        <div className="lg:col-span-4 bg-[#F7F8F6] border border-[#D5DEE7] p-4 space-y-4 rounded-2xl">
+        {/* Mobile Quick Guideline Switcher */}
+        <div className="lg:hidden order-1 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl p-3 flex items-center gap-2">
+          <label htmlFor="mobile-guideline-select" className="text-[11px] font-mono uppercase text-[#566A77] shrink-0">
+            {isEn ? 'Guideline:' : 'Kılavuz:'}
+          </label>
+          <select
+            id="mobile-guideline-select"
+            value={activeGuideline.id}
+            onChange={(e) => {
+              setActiveGuidelineId(e.target.value);
+              onSelectGuideline?.(e.target.value);
+            }}
+            className="w-full min-h-[40px] px-2.5 py-1.5 bg-white border border-[#D5DEE7] rounded-lg text-xs font-medium text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
+          >
+            {filteredGuidelines.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.shortTitle} ({g.lastUpdated})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Left Column: Compact Guidelines List & Filter */}
+        <div className="lg:col-span-4 order-3 lg:order-1 bg-[#F7F8F6] border border-[#D5DEE7] p-4 space-y-3 rounded-2xl">
           {/* Search box */}
           <div className="relative">
             <Search className="w-4 h-4 text-[#566A77] absolute left-3 top-3" />
@@ -209,19 +231,19 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
               placeholder={isEn ? 'Search guideline or drug (e.g. Lithium, Mania)...' : 'Kılavuz veya ilaç ara (örn. Lityum, Mani)...'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-[#D5DEE7] pl-9 pr-3 py-2 text-xs sm:text-sm text-[#0F1C2E] placeholder-[#566A77] focus:outline-none focus:border-[#1B2A41] transition-colors rounded-lg"
+              className="w-full min-h-[40px] bg-white border border-[#D5DEE7] pl-9 pr-3 py-2 text-xs sm:text-sm text-[#0F1C2E] placeholder-[#566A77] focus:outline-none focus:border-[#1B2A41] transition-colors rounded-lg"
             />
           </div>
 
           {/* Category Chips */}
-          <div className="flex flex-wrap gap-1.5 pt-1">
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer border rounded-lg ${
+                  className={`min-h-[34px] px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer border rounded-lg ${
                     isSelected
                       ? 'bg-[#1B2A41] text-white border-[#1B2A41] font-semibold'
                       : 'bg-white text-[#3B4E5C] hover:text-[#1B2A41] hover:bg-[#E9EEF3] border-[#D5DEE7]'
@@ -233,16 +255,21 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
             })}
           </div>
 
-          {/* Guidelines list */}
-          <div className="space-y-2 max-h-[640px] overflow-y-auto pr-1 scrollbar-thin">
+          {/* Compact Guidelines list rows: source, clinical subject, year, review status */}
+          <div className="divide-y divide-[#D5DEE7] border border-[#D5DEE7] bg-white rounded-xl max-h-[640px] overflow-y-auto scrollbar-thin">
             {filteredGuidelines.length === 0 ? (
-              <div className="p-6 text-center text-xs text-[#566A77] bg-white rounded-xl border border-[#D5DEE7]">
+              <div className="p-6 text-center text-xs text-[#566A77]">
                 {isEn ? 'No clinical guidelines matched your search.' : 'Aramanızla eşleşen klinik rehber bulunamadı.'}
               </div>
             ) : (
               filteredGuidelines.map((guideline) => {
                 const isSelected = guideline.id === activeGuideline.id;
                 const bookmarked = bookmarkedIds.includes(guideline.id);
+                const reviewStatus = guideline.evidenceCertainty
+                  ? guideline.evidenceCertainty.split('(')[0].trim()
+                  : isEn
+                    ? 'Curated Summary'
+                    : 'Derleme Özeti';
 
                 return (
                   <button
@@ -251,32 +278,38 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
                       setActiveGuidelineId(guideline.id);
                       onSelectGuideline?.(guideline.id);
                     }}
-                    className={`w-full text-left p-3.5 border transition-colors cursor-pointer rounded-xl ${
+                    className={`w-full text-left px-3.5 py-2.5 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                        : 'bg-white hover:bg-[#E9EEF3]/60 border-[#D5DEE7] text-[#3B4E5C]'
+                        ? 'bg-[#1B2A41] text-white'
+                        : 'hover:bg-[#E9EEF3]/60 text-[#3B4E5C]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 mb-1">
-                          <span className={`text-[10px] uppercase font-semibold tracking-wider px-1.5 py-0.5 border font-mono rounded ${
-                            isSelected ? 'bg-white/10 text-white border-white/20' : 'bg-[#F7F8F6] text-[#3B4E5C] border-[#D5DEE7]'
-                          }`}>
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10.5px] font-mono">
+                          <span className={`truncate ${isSelected ? 'text-[#DCE4ED]' : 'text-[#566A77]'}`}>
                             {getCategoryLabel(guideline.category)}
                           </span>
+                          <span className={`tabular-nums shrink-0 ${isSelected ? 'text-white/90' : 'text-[#1B2A41]'}`}>
+                            {guideline.lastUpdated}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <h3 className={`text-[13.5px] font-serif font-semibold truncate ${
+                            isSelected ? 'text-white' : 'text-[#1B2A41]'
+                          }`}>
+                            {guideline.shortTitle}
+                          </h3>
                           {bookmarked && (
                             <BookmarkCheck className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-[#1B2A41]'}`} />
                           )}
                         </div>
-                        <h3 className={`text-sm font-serif font-semibold truncate ${
-                          isSelected ? 'text-white' : 'text-[#1B2A41]'
-                        }`}>
-                          {guideline.shortTitle}
-                        </h3>
-                        <p className={`text-[11px] line-clamp-2 mt-0.5 ${isSelected ? 'text-[#DCE4ED]' : 'text-[#566A77]'}`}>
+                        <div className={`text-[11px] truncate ${isSelected ? 'text-[#DCE4ED]' : 'text-[#566A77]'}`}>
                           {guideline.sourceReference}
-                        </p>
+                        </div>
+                        <div className={`text-[10px] font-mono truncate ${isSelected ? 'text-white/75' : 'text-[#566A77]'}`}>
+                          {reviewStatus}
+                        </div>
                       </div>
                       <ChevronRight className={`w-4 h-4 shrink-0 mt-1 ${
                         isSelected ? 'text-white' : 'text-[#566A77]'
@@ -290,7 +323,7 @@ export const GuidelinesView: React.FC<GuidelinesViewProps> = ({
         </div>
 
         {/* Right Column: Active Guideline Details */}
-        <div className="lg:col-span-8 bg-white border border-[#D5DEE7] p-6 sm:p-8 space-y-6 rounded-2xl">
+        <div className="lg:col-span-8 order-2 lg:order-2 bg-white border border-[#D5DEE7] p-5 sm:p-8 space-y-6 rounded-2xl">
           {/* Header & Meta */}
           <div className="relative overflow-hidden border-b border-[#E9EEF3] pb-5">
             <GeometricDiamondCornerOrnament className="absolute -right-2 -top-2 w-20 h-20 text-[#1B2A41]/[0.06]" />

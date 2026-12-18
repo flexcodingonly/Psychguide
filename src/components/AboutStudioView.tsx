@@ -69,24 +69,24 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
             <div className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#AAB7C4]">
               <Sparkles className="w-3.5 h-3.5 text-white/80" />
               <span>
-                {isEn ? 'SCIENTIFIC DIGITAL PSYCHIATRY STUDIO' : 'BİLİMSEL DİJİTAL PSİKİYATRİ STÜDYOSU'}
+                {isEn ? 'ABOUT THE PROJECT' : 'PROJE HAKKINDA'}
               </span>
             </div>
 
             <h1 className="font-serif font-semibold text-2xl sm:text-3xl lg:text-[32px] text-white leading-tight [text-wrap:balance]">
               {isEn
-                ? 'TRPsych Labs: Psychiatric Knowledge & Clinical Decision Support Under One Roof'
-                : 'TRPsych Labs: Psikiyatri Bilgisi ve Klinik Karar Desteği Tek Çatıda'}
+                ? 'TRPsych Labs — Psychiatry Resources and Clinical Tools'
+                : 'TRPsych Labs — Psikiyatri Kaynakları ve Klinik Araçlar'}
             </h1>
 
             <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed max-w-[64ch]">
               {isEn ? (
                 <>
-                  <strong className="text-white font-semibold">TRPsych Labs</strong> is an independent scientific publishing and software studio uniting clinical psychiatry, psychopharmacology, psychodynamic theory, and public mental health education through modern digital tools. Our platform produces reliable, plain-language, guideline-aligned reference resources for patients, families, and mental health professionals.
+                  <strong className="text-white font-semibold">TRPsych Labs</strong> brings together psychiatry information, psychopharmacology resources, and practical clinical tools. It includes material for clinicians as well as plain-language information for patients and families.
                 </>
               ) : (
                 <>
-                  <strong className="text-white font-semibold">TRPsych Labs</strong>; klinik psikiyatri, psikofarmakoloji, psikodinamik kuram ve halk sağlığı eğitimini modern dijital araçlarla buluşturan bağımsız bilimsel yayın ve yazılım stüdyosudur. Platformumuz; hastalar, aileler ve ruh sağlığı profesyonelleri için güvenilir, sade ve güncel kılavuzlara dayalı başvuru kaynakları üretir.
+                  <strong className="text-white font-semibold">TRPsych Labs</strong>; psikiyatri bilgilerini, psikofarmakoloji kaynaklarını ve klinik araçları bir araya getiren bağımsız bir projedir. Hekimler için pratik başvuru içerikleri, hastalar ve yakınları için de anlaşılır bilgiler sunar.
                 </>
               )}
             </p>
@@ -125,12 +125,12 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
       <section className="bg-white border border-[#D5DEE7] rounded-2xl px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-0.5">
           <div className="text-xs font-semibold text-[#0F1C2E]">
-            {isEn ? 'TRPsych Labs Ecosystem' : 'TRPsych Labs Ekosistemi'}
+            {isEn ? 'TRPsych Labs Websites' : 'TRPsych Labs Siteleri'}
           </div>
           <p className="text-xs text-[#4E616E]">
             {isEn
-              ? 'All 4 official domains connect to the same unified platform.'
-              : 'Tüm resmi alan adları aynı ortak platforma bağlanır.'}
+              ? 'You can reach the project through these addresses.'
+              : 'Projeye bu adreslerden ulaşabilirsiniz.'}
           </p>
         </div>
 
@@ -153,7 +153,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
         </div>
       </section>
 
-      {/* PART 2: ABOUT DR. MEHMET DOĞUŞ SÖNMEZ (PSYCHIATRIST & PSYCHOTHERAPIST) */}
+      {/* PART 2: ABOUT DR. MEHMET DOĞUŞ SÖNMEZ */}
       <section className="bg-white border border-[#D5DEE7]/85 rounded-3xl p-7 sm:p-9 space-y-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[#E9EEF3] pb-5">
           <div className="space-y-1.5">
@@ -162,13 +162,13 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
             </span>
             <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#0F1C2E]">
               {isEn
-                ? 'Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez'
-                : 'Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez'}
+                ? 'Dr. Mehmet Doğuş Sönmez · Medical Doctor · Psychiatry'
+                : 'Dr. Mehmet Doğuş Sönmez · Psikiyatri Doktoru'}
             </h2>
             <p className="text-xs sm:text-sm text-[#4E616E]">
               {isEn
-                ? 'Specialist in Mental Health & Psychiatry · Founder of TRPsych Labs'
-                : 'Ruh Sağlığı ve Hastalıkları Uzmanı · TRPsych Labs Kurucusu'}
+                ? 'Medical Doctor · Psychiatry · Founder of TRPsych Labs'
+                : 'Psikiyatri Doktoru · TRPsych Labs Kurucusu'}
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
             <VerifiedFreshnessTag portal="about" />
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41]">
               <Stethoscope className="w-4 h-4" />
-              <span>{isEn ? 'Clinical Psychiatry & Psychotherapy' : 'Klinik Psikiyatri & Psikoterapi'}</span>
+              <span>{isEn ? 'Clinical Psychiatry' : 'Klinik Psikiyatri'}</span>
             </div>
           </div>
         </div>
@@ -185,7 +185,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
           {isEn ? (
             <>
               <p>
-                <strong className="text-[#0F1C2E] font-semibold">Dr. Mehmet Doğuş Sönmez</strong> is a specialist in psychiatry and psychotherapy integrating evidence-based medicine, rational psychopharmacology, and psychodynamic as well as cognitive-behavioral psychotherapy perspectives in clinical care.
+                <strong className="text-[#0F1C2E] font-semibold">Dr. Mehmet Doğuş Sönmez</strong> is a medical doctor working in psychiatry, drawing on evidence-based medicine, rational psychopharmacology, and psychodynamic as well as cognitive-behavioral perspectives in clinical education and reference work.
               </p>
               <p>
                 <strong className="text-[#0F1C2E] font-semibold">TRPsych Labs</strong> (accessible via <em>trpsikiyatri.com, psikiyatri.io, trpsikiyatri.org, trpsikiyatri.online</em>) was created under Dr. Sönmez&apos;s scientific editorship to counter online health misinformation and stigma, give patients and families clear medical facts, and equip clinicians with rapid point-of-care reference tools.
@@ -197,7 +197,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
           ) : (
             <>
               <p>
-                <strong className="text-[#0F1C2E] font-semibold">Dr. Mehmet Doğuş Sönmez</strong>, psikiyatri ve psikoterapi pratiğinde kanıta dayalı tıbbı, bütüncül psikofarmakolojiyi ve psikodinamik/bilişsel psikoterapi perspektiflerini bir arada ele alan bir psikiyatri uzmanı ve psikoterapisttir.
+                <strong className="text-[#0F1C2E] font-semibold">Dr. Mehmet Doğuş Sönmez</strong>, klinik psikiyatri alanında kanıta dayalı tıbbı, rasyonel psikofarmakolojiyi ve psikodinamik/bilişsel yaklaşımları bir arada ele alan bir psikiyatri doktorudur.
               </p>
               <p>
                 <strong className="text-[#0F1C2E] font-semibold">TRPsych Labs</strong> (<em>trpsikiyatri.com, psikiyatri.io, trpsikiyatri.org, trpsikiyatri.online</em>); Türkçe konuşan toplumun internette karşılaştığı bilgi kirliliğini ve damgalamayı azaltmak, hasta ve ailelerin tıbbi gerçeklere yalın bir dille ulaşmasını sağlamak ve meslektaşlara günlük pratikte hızlı klinik başvuru araçları sunmak amacıyla Dr. Sönmez’in bilimsel editörlüğünde geliştirilmiştir.
@@ -257,8 +257,8 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
 
               <p className="text-sm sm:text-base text-[#AAB7C4] leading-relaxed">
                 {isEn
-                  ? 'From a clinical pearl to a digital scientific studio.'
-                  : 'Bir klinik nottan dijital bir bilim stüdyosuna.'}
+                  ? 'How a collection of clinical notes became TRPsych Labs.'
+                  : 'Klinik notlardan TRPsych Labs’e uzanan yol.'}
               </p>
             </div>
 

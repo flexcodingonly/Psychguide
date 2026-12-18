@@ -61,7 +61,7 @@ ${diagnosis}
 • Kontrol Planı: [Kontrol randevusu ve izlem sıklığı hekimce belirlenmelidir]
 
 NOT: Eğitim ve dokümantasyon taslağıdır; tüm bulgu ve kararlar değerlendirmeyi yapan hekim sorumluluğundadır.
-Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
+Hekim adı / Mesleki unvan / Kaşe / İmza:`;
     }
 
     if (selectedTemplate === 'followup') {
@@ -83,7 +83,7 @@ ${clinicalNotes}
 ${treatmentPlan}
 
 NOT: Eğitim ve dokümantasyon taslağıdır; tüm bulgu ve kararlar değerlendirmeyi yapan hekim sorumluluğundadır.
-Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
+Hekim adı / Mesleki unvan / Kaşe / İmza:`;
     }
 
     if (selectedTemplate === 'suicide_safet') {
@@ -108,7 +108,7 @@ Hasta Kodu (Anonim): ${patientInitials} (${patientAgeGender})
 4. Tedavi ve İzlem: ${treatmentPlan}
 
 NOT: Eğitim ve dokümantasyon taslağıdır; tüm risk ve güvenlik adımları değerlendirmeyi yapan hekim sorumluluğundadır.
-Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
+Hekim adı / Mesleki unvan / Kaşe / İmza:`;
     }
 
     if (selectedTemplate === 'consultation_clp') {
@@ -133,7 +133,7 @@ ${diagnosis}
 • Vital bulgular ve elektrolit (Na, K, Mg) dengesi: [İsteyen servisle eşgüdüm içinde takip edilmelidir]
 
 NOT: Eğitim ve dokümantasyon taslağıdır; tüm bulgu ve öneriler değerlendirmeyi yapan hekim sorumluluğundadır.
-Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
+Hekim adı / Mesleki unvan / Kaşe / İmza:`;
     }
 
     // Involuntary admission (TMK 432)
@@ -152,7 +152,7 @@ Ruhsal Durum Muayenesi (MSE): [Muayenede saptanan gerçeği değerlendirme, duyg
 Türk Medeni Kanunu'nun 432. maddesi kapsamında koruma amaçlı özgürlüğün kısıtlanması (yerleştirme) hukuki karar yetkisi Sulh Hukuk Mahkemesi'ne aittir. Bu taslak yalnızca hekimin/sağlık kurulunun tıbbi değerlendirme ve acil koruyucu müdahale kanaatini belgelemek amacıyla hekim kontrolünde düzenlenmelidir.
 
 NOT: Eğitim ve dokümantasyon taslağıdır; klinik ve medikolegal sorumluluk değerlendirmeyi yapan hekime aittir.
-Kaşe / İmza: Psikiyatri Uzmanı Dr.`;
+Hekim adı / Mesleki unvan / Kaşe / İmza:`;
   };
 
   const handleCopy = async () => {

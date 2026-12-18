@@ -100,7 +100,7 @@ export const UI_STRINGS = {
       contact: 'İletişim',
       legal: 'Kullanım Koşulları & Gizlilik',
       copyright: '© 2026 TRPsych Labs (psikiyatri.io · trpsikiyatri.com · trpsikiyatri.org · trpsikiyatri.online). Bilgilendirme ve klinik karar destek başvuru kaynağıdır. Acil durumlarda 112\'yi arayınız.',
-      author: 'Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez · TRPsych Labs',
+      author: 'Psikiyatri Doktoru Dr. Mehmet Doğuş Sönmez · TRPsych Labs',
       aboutBtn: 'TRPsych Labs Hakkında'
     },
     clinicalSections: {
@@ -244,7 +244,7 @@ export const UI_STRINGS = {
       contact: 'Contact',
       legal: 'Terms & Privacy',
       copyright: '© 2026 TRPsych Labs (psikiyatri.io · trpsikiyatri.com · trpsikiyatri.org · trpsikiyatri.online). Educational & clinical decision-support resource. In emergencies call 988 / 112 / 911.',
-      author: 'Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez · TRPsych Labs',
+      author: 'Medical Doctor · Psychiatry · Dr. Mehmet Doğuş Sönmez · TRPsych Labs',
       aboutBtn: 'About TRPsych Labs'
     },
     clinicalSections: {

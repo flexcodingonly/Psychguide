@@ -207,7 +207,8 @@ test('EvidenceConstellationView, EvidenceLensDrawer, AcademixAZIndex, and Eviden
       )
     );
     assert.ok(hubHtml.includes('01'));
-    assert.ok(hubHtml.includes('06'));
+    assert.ok(hubHtml.includes('02'));
+    assert.ok(hubHtml.includes('03'));
     assert.ok(hubHtml.includes(isEn ? 'A–Z Academic Index' : 'A–Z Akademik Dizin'));
     assert.ok(hubHtml.includes(isEn ? 'Evidence Constellation' : 'Kanıt Ağı'));
   }

@@ -296,13 +296,14 @@ record(
   `sitemap.xml=${allLocs.length} URLs (tr=${trLocs.length}, en=${enLocs.length}), manifest=${manifestExists}, dated=${datedCount}/${routes.length} (omitted=${routes.length - datedCount}, todayUpdates=${todayStampedCount}, hashMismatches=${hashMismatchCount}, mismatches=${manifestMismatchCount}, segmentedMismatches=${segmentedSitemapDateMismatchCount}, jsonLdMismatches=${jsonLdDateMismatchCount}, invalidDates=${invalidOrFutureDates}, bulkToday=${fabricatedBulkToday}), competingSitemap=${competingSecondarySitemapExists}, missing=${missingFromSitemap.length}, xhtml:link=${hasXhtmlLinks}`
 );
 
+const indexedConflicts = routes.filter(r => r.noIndex || !allLocSet.has(r.canonicalUrl));
+const distinctCanonicals = new Set(routes.map(r => r.canonicalUrl));
 record(
   'CHK-07',
-  'Zero Draft Patient Guides or Disabled Scales in Sitemaps',
-  leakedNoIndex.length === 0,
-  leakedNoIndex.length === 0
-    ? `Verified all ${noIndexRoutes.length} draft/disabled-scale routes are excluded from sitemaps.`
-    : `Leaked noIndex URLs: ${leakedNoIndex.slice(0, 5).map(r => r.path).join(', ')}`
+  'Sitemap and route eligibility parity, independent of scoring and review',
+  routes.length > 0 && allLocSet.size === routes.length && allLocs.length === routes.length &&
+    distinctCanonicals.size === routes.length && indexedConflicts.length === 0 && leakedNoIndex.length === 0,
+  `indexable=${routes.length}, sitemap=${allLocSet.size}, conflicts=${indexedConflicts.length}, excluded=${noIndexRoutes.length}, leaked=${leakedNoIndex.length}`
 );
 
 // 5. Internal Link Integrity in Prerendered Snapshots
@@ -768,12 +769,12 @@ const reportMd = `# TRPsikiyatri — Automated SEO Validation Report
 | Total Indexable URLs (\`sitemap.xml\`) | ${allLocs.length} |
 | Turkish Indexable URLs (\`sitemap-tr.xml\`) | ${trLocs.length} |
 | English Indexable URLs (\`sitemap-en.xml\`) | ${enLocs.length} |
-| Excluded \`noindex, follow\` Routes (Draft Guides + Reference-Only Scales) | ${noIndexRoutes.length} |
+| Excluded \`noindex, follow\` Routes | ${noIndexRoutes.length} |
 | Clinical Disorders (DSM-5-TR / ICD-11) | ${DISORDERS_DATA.length} |
 | Psychotropic Medication Monographs | ${MEDICATIONS_DATA.length} |
 | Psychiatry A–Z Entries (incl. 4 Pillar Pages) | ${COMMON_SYMPTOMS_DATA.length} |
 | Interactive Validated Scales (Indexable) | ${activeScalesCount} |
-| Reference-Only Scales (\`scoringEnabled: false\`, \`noindex\`) | ${disabledScalesCount} |
+| Reference-Only Scales (\`scoringEnabled: false\`) | ${disabledScalesCount} |
 
 ## Validation Suite Results
 | Check ID | Verification Check | Status | Measured Result |

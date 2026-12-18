@@ -1,0 +1,567 @@
+{
+  "package": "TRPsych_Editorial_02C_Journey_Polish",
+  "source": {
+    "repository": "flexcodingonly/Psychguide",
+    "observed_default_commit": "17fd642d913eff4367813b033066fc792a6e4db8",
+    "observed_on": "2026-12-18",
+    "mode": "prepared, not deployed"
+  },
+  "scope": {
+    "clinical_data": "preserve",
+    "official_credentials": "do not fabricate specialist qualifications",
+    "seo": "zero URL/keyword/meta loss",
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "explicit_exclusions": [
+      "Academix Hub / EvidenceHubView.tsx",
+      "Psychopedia / PsychopediaWidget.tsx / PsychopediaPortalView.tsx / PsychopediaQuickNav.tsx",
+      "Psychopedia placement in ClinicalHubView.tsx, PatientGuideView.tsx, HomePortalView.tsx",
+      "Academix or Psychopedia navigation/UI"
+    ]
+  },
+  "replacements": [
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez'",
+      "replace": "'Dr. Mehmet Doğuş Sönmez · Psychiatry Doctor'",
+      "reason": "Founder heading without unverified specialist or psychotherapy credential",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez'",
+      "replace": "'Dr. Mehmet Doğuş Sönmez · Psikiyatri Doktoru'",
+      "reason": "Founder heading correctly labeled as psychiatry doctor",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'Ruh Sağlığı ve Hastalıkları Uzmanı · TRPsych Labs Kurucusu'",
+      "replace": "'Psikiyatri Doktoru · TRPsych Labs Kurucusu'",
+      "reason": "Founder title must say psychiatry doctor; not specialist",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'Specialist in Mental Health & Psychiatry · Founder of TRPsych Labs'",
+      "replace": "'Psychiatry Doctor · Founder of TRPsych Labs'",
+      "reason": "English founder title matches Turkish",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "bir psikiyatri uzmanı ve psikoterapisttir.",
+      "replace": "bir psikiyatri doktoru ve psikoterapisttir.",
+      "reason": "Founder bio terminology",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "is a specialist in psychiatry and psychotherapy integrating",
+      "replace": "is a psychiatry doctor working with clinical psychiatry and psychotherapy, drawing on",
+      "reason": "Avoid false specialist language and awkward English",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'TRPsych Labs Ecosystem' : 'TRPsych Labs Ekosistemi'",
+      "replace": "'TRPsych Labs Websites' : 'TRPsych Labs Siteleri'",
+      "reason": "Plain-language domain naming",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'All 4 official domains connect to the same unified platform.'",
+      "replace": "'You can reach the project through these addresses.'",
+      "reason": "Avoid technical boast and unverified same platform claim",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'Tüm resmi alan adları aynı ortak platforma bağlanır.'",
+      "replace": "'Projeye bu adreslerden ulaşabilirsiniz.'",
+      "reason": "Avoid technical boast",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'SCIENTIFIC DIGITAL PSYCHIATRY STUDIO' : 'BİLİMSEL DİJİTAL PSİKİYATRİ STÜDYOSU'",
+      "replace": "'ABOUT THE PROJECT' : 'PROJE HAKKINDA'",
+      "reason": "Remove contrived studio label",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'TRPsych Labs: Psychiatric Knowledge & Clinical Decision Support Under One Roof'",
+      "replace": "'TRPsych Labs — Psychiatry Resources and Clinical Tools'",
+      "reason": "Plain title",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'TRPsych Labs: Psikiyatri Bilgisi ve Klinik Karar Desteği Tek Çatıda'",
+      "replace": "'TRPsych Labs — Psikiyatri Kaynakları ve Klinik Araçlar'",
+      "reason": "Plain title",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "is an independent scientific publishing and software studio uniting clinical psychiatry, psychopharmacology, psychodynamic theory, and public mental health education through modern digital tools. Our platform produces reliable, plain-language, guideline-aligned reference resources for patients, families, and mental health professionals.",
+      "replace": "brings together psychiatry information, psychopharmacology resources, and practical clinical tools. It includes material for clinicians as well as plain-language information for patients and families.",
+      "reason": "Remove self-praise and unsupported quality assertions",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "; klinik psikiyatri, psikofarmakoloji, psikodinamik kuram ve halk sağlığı eğitimini modern dijital araçlarla buluşturan bağımsız bilimsel yayın ve yazılım stüdyosudur. Platformumuz; hastalar, aileler ve ruh sağlığı profesyonelleri için güvenilir, sade ve güncel kılavuzlara dayalı başvuru kaynakları üretir.",
+      "replace": "; psikiyatri bilgilerini, psikofarmakoloji kaynaklarını ve klinik araçları bir araya getiren bağımsız bir projedir. Hekimler için pratik başvuru içerikleri, hastalar ve yakınları için de anlaşılır bilgiler sunar.",
+      "reason": "Human, natural tone without invented scientific vetting",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'From a clinical pearl to a digital scientific studio.'",
+      "replace": "'How a collection of clinical notes became TRPsych Labs.'",
+      "reason": "Story link should be grounded",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "find": "'Bir klinik nottan dijital bir bilim stüdyosuna.'",
+      "replace": "'Klinik notlardan TRPsych Labs’e uzanan yol.'",
+      "reason": "Story link should be grounded",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'TRPSYCH LABS SUNAR'",
+      "replace": "tr: 'TRPSYCH LABS · HİKÂYEMİZ'",
+      "reason": "Avoid cinema trailer language",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'TRPSYCH LABS PRESENTS'",
+      "replace": "en: 'TRPSYCH LABS · OUR STORY'",
+      "reason": "Avoid cinema trailer language",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Klinik notlardan bağımsız bir bilimsel dijital psikiyatri platformuna.'",
+      "replace": "tr: 'Önce çalışma notları vardı. Sonra onları daha kolay kullanabilmek için ilk dijital araçlar geliştirildi.'",
+      "reason": "Concrete story setup",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'From clinical notes to an independent scientific digital platform.'",
+      "replace": "en: 'It began with working notes. Digital tools followed as the collection became harder to navigate.'",
+      "reason": "Concrete story setup",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Hikâyemiz yazılmaya devam ediyor.'",
+      "replace": "tr: 'Geliştirmeye devam ediyoruz.'",
+      "reason": "Professional modest ending",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'The journey is still being written.'",
+      "replace": "en: 'Work on the project continues.'",
+      "reason": "Professional modest ending",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Güncel klinik kaynakları ve bilimsel modülleri keşfedin.'",
+      "replace": "tr: 'Yeni içerikler eklenirken mevcut sayfaların doğruluğu, açıklığı ve kullanım kolaylığı da gözden geçiriliyor.'",
+      "reason": "Replace sales CTA with editorial commitment",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'Explore the clinical references and scientific modules across the platform.'",
+      "replace": "en: 'Alongside new content, we keep reviewing the clarity, accuracy, and usability of existing pages.'",
+      "reason": "Replace sales CTA with editorial commitment",
+      "priority": "P0",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Tarihi Kayıtsız Arşiv'",
+      "replace": "tr: 'İlk çalışma notları'",
+      "reason": "Avoid internal archiving jargon",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'Undated Archive'",
+      "replace": "en: 'Early working notes'",
+      "reason": "Avoid internal archiving jargon",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'BAŞVURUNUN ÖTESİNE GEÇİŞ'",
+      "replace": "tr: 'İÇERİK GENİŞLİYOR'",
+      "reason": "Replace buzzword",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'BEYOND THE REFERENCE'",
+      "replace": "en: 'ADDING NEW AREAS'",
+      "reason": "Replace buzzword",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Platform; tedavi algoritmaları, acil müdahale protokolleri ve psikodinamik kuramla çok katmanlı bir klinik ortama dönüştü.'",
+      "replace": "tr: 'İlk sürüme tedavi kılavuzları, acil psikiyatri başlıkları ve psikodinamik içerikler eklendi. Her yeni bölümle birlikte menülerin ve aramanın da yeniden düzenlenmesi gerekti.'",
+      "reason": "Concrete explanation",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'A single reference tool expanded into a multi-domain clinical workspace covering guidelines, emergency care, and psychodynamics.'",
+      "replace": "en: 'Guidelines, emergency psychiatry, and psychodynamic topics were added to the early version. Keeping the growing collection easy to navigate became a new challenge.'",
+      "reason": "Concrete explanation",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Renk kalabalığı geri çekildi; geriye yalnızca net tipografi, yüksek kontrast ve saf klinik odak kaldı.'",
+      "replace": "tr: 'Bu sürümde renkleri azalttık, yazıları ve sayfa düzenini sadeleştirdik. Amaç bilgiyi daha rahat okumak ve bulmaktı.'",
+      "reason": "Plain process",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'Visual noise stepped aside, distilling the experience to typography, proportion, and pure clinical clarity.'",
+      "replace": "en: 'This version used fewer colors and a simpler layout. The aim was to make reading and finding information easier.'",
+      "reason": "Plain process",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'BİLİM TASARIMLA BULUŞUYOR'",
+      "replace": "tr: 'TRPSYCH LABS'",
+      "reason": "Remove stereotypical tagline",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'SCIENCE MEETS DESIGN'",
+      "replace": "en: 'TRPSYCH LABS'",
+      "reason": "Remove stereotypical tagline",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Bugün TRPsikiyatri ve TRPsych Labs; klinik referansları, psikofarmakoloji monograflarını, Araştırmalar Merkezi’ni, Psikodinamik kütüphaneyi ve Deneysel 3D Laboratuvarı çift dilli tek çatıda buluşturuyor.'",
+      "replace": "tr: 'TRPsych Labs bugün Türkçe ve İngilizce psikiyatri içeriklerini, ilaç başvuru bilgilerini, araştırma kaynaklarını ve etkileşimli araçları aynı projede topluyor. Henüz geliştirilmesi gereken bölümler de var.'",
+      "reason": "Avoid product feature list and exaggerated finality",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'Today, TRPsych Labs brings clinical references, psychopharmacology, research appraisal, psychodynamics, and our 3D Neurobiology Lab together in one bilingual platform.'",
+      "replace": "en: 'TRPsych Labs now includes psychiatry resources, medication references, research material, and interactive tools in Turkish and English. Some areas still need further work.'",
+      "reason": "Grounded present description",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Gelecek Ufku'",
+      "replace": "tr: 'Bundan sonra'",
+      "reason": "Remove unprofessional roadmap hype",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'Aspirations'",
+      "replace": "en: 'Next steps'",
+      "reason": "Remove unprofessional roadmap hype",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Gelecek Hedeflerimiz'",
+      "replace": "tr: 'Sıradaki çalışmalar'",
+      "reason": "Simple heading",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'What Lies Ahead'",
+      "replace": "en: 'What we are working on next'",
+      "reason": "Simple heading",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "tr: 'Platform; güncel kılavuzlar, hekim gözden geçirmeleri ve bilimsel görselleştirme çalışmalarıyla düzenli olarak güncellenmeye devam ediyor.'",
+      "replace": "tr: 'Önceliklerimiz mevcut klinik bilgileri gözden geçirmek, kaynakları daha açık göstermek ve aradığını bulmayı kolaylaştırmak.'",
+      "reason": "Precise modest statement",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/journeyData.ts",
+      "find": "en: 'The platform continues to grow through guideline updates, ongoing physician reviews, and scientific visualization tools.'",
+      "replace": "en: 'The priorities are to review existing clinical information, make references easier to inspect, and improve navigation.'",
+      "reason": "Precise modest statement",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "find": "'A scientific, biopsychosocial knowledge center connecting clinical psychiatry, psychopharmacology, sexual dysfunction assessment, relationship dynamics, and evidence-based psychosexual therapy.'",
+      "replace": "'Explore sexual health, common sexual difficulties, medication-related effects, relationships, and approaches to therapy.'",
+      "reason": "User-oriented introduction",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "find": "'Klinik psikiyatri, psikofarmakoloji, cinsel işlev bozukluklarının değerlendirilmesi, ilişki dinamikleri ve kanıta dayalı psikoseksüel terapiyi bir araya getiren bilimsel başvuru merkezi.'",
+      "replace": "'Cinsel sağlık, cinsel işlev sorunları, ilaçların olası etkileri, ilişkiler ve terapi yaklaşımları hakkında bilgi edinin.'",
+      "reason": "User-oriented introduction",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "find": "'8 STRUCTURED MODULES · 64 TOPICS' : '8 YAPILANDIRILMIŞ MODÜL · 64 KONU BAŞLIĞI'",
+      "replace": "'EXPLORE BY SUBJECT' : 'KONULARA GÖZ ATIN'",
+      "reason": "Remove count headline",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "find": "'Curriculum & Clinical Modules' : 'Modüller ve Kapsam Dizini'",
+      "replace": "'Browse by Topic' : 'Konu Seçin'",
+      "reason": "Simpler heading",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "find": "'Grounded in clinical sexual medicine & current guidelines'",
+      "replace": "'Read the topics that interest you'",
+      "reason": "Unverified quality claims removed",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "find": "'Klinik cinsel tıp ve güncel uluslararası kılavuzlar temelinde'",
+      "replace": "'İlgilendiğiniz konudan başlayın'",
+      "reason": "Unverified quality claims removed",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "find": "'Sources & Guidelines (15)' : 'Kaynakça & Kılavuzlar (15)'",
+      "replace": "'Sources & Guidelines' : 'Kaynakça ve Kılavuzlar'",
+      "reason": "Avoid arbitrary count in navigation",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/HomePortalView.tsx",
+      "find": "'Eight structured clinical modules covering sexual response neurobiology, DSM-5-TR/ICD-11 sexual dysfunctions, psychiatric comorbidities, SSRI/antipsychotic sexual side effects, psychosexual therapy, and biopsychosocial assessment.'",
+      "replace": "'Understand sexual health, sexual difficulties, the possible effects of psychiatric medication, and available therapy approaches.'",
+      "reason": "Remove module counts and marketing speak",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/HomePortalView.tsx",
+      "find": "'Cinsel yanıt nörobiyolojisi, DSM-5-TR/ICD-11 cinsel işlev bozuklukları, psikiyatrik eş tanılar, SSRI ve antipsikotik ilişkili cinsel yan etkiler, cinsel terapi ve biyopsikososyal değerlendirmeyi kapsayan 8 modüllü bilimsel portal.'",
+      "replace": "'Cinsel sağlık, cinsel işlev sorunları, psikiyatrik ilaçların olası etkileri ve terapi yaklaşımları hakkında bilgi edinin.'",
+      "reason": "Remove module counts and marketing speak",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/ContactView.tsx",
+      "find": "'Contact channels for scientific content suggestions, guideline updates, technical feedback, and the TRPsych Labs domain ecosystem.'",
+      "replace": "'Send a suggestion, report a mistake, or get in touch about a possible collaboration.'",
+      "reason": "Natural contact instructions",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/components/ContactView.tsx",
+      "find": "'Bilimsel içerik katkıları, literatür güncelleme bildirimleri, teknik geri bildirimler ve TRPsych Labs proje ekosistemine dair iletişim kanalları.'",
+      "replace": "'Bir öneriniz mi var, bir hata mı fark ettiniz veya iş birliği için mi ulaşmak istiyorsunuz? Buradan yazabilirsiniz.'",
+      "reason": "Natural contact instructions",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/commonSymptomsData.ts",
+      "find": "psikiyatri uzmanı veya aile hekimiyle görüşülmelidir.",
+      "replace": "psikiyatri doktoru veya aile hekimiyle görüşülmelidir.",
+      "reason": "Patient-friendly terminology",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/patientGuidesData.ts",
+      "find": "gecikmeden psikiyatri uzmanına danışılmalıdır.",
+      "replace": "gecikmeden psikiyatri doktoruna danışılmalıdır.",
+      "reason": "Patient-friendly terminology",
+      "priority": "P1",
+      "match": "exactly_one"
+    },
+    {
+      "file": "src/data/psychiatryAZ/encyclopediaTypes.ts",
+      "find": "psikiyatri uzmanına başvurulmalıdır.",
+      "replace": "psikiyatri doktoruna başvurulmalıdır.",
+      "reason": "Default patient-facing referral",
+      "priority": "P1",
+      "match": "exactly_one"
+    }
+  ],
+  "structural_tasks": [
+    {
+      "file": "src/components/JourneyView.tsx",
+      "task": "Remove entire verifiedStats sales/stat grid and 3 CTA card cluster between exact comments Verified Platform Snapshot and Closing Statement; preserve story chapters, archives and clinically required disclaimers."
+    },
+    {
+      "file": "src/components/JourneyView.tsx",
+      "task": "Hide optional_preview artifacts with no src; do not display vacant image slots or private developer provenance notes; preserve existing genuine historic artifacts and real provenance."
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "task": "Hide `MODÜL N` and `N konu` decorative card badges where duplicated; keep filtered-result count and useful result totals in actual search UI."
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "task": "Replace unsupported founder specialization and psychotherapy credentials in ALL TR/EN founder-specific visible labels; use Psychiatry Doctor/Psikiyatri Doktoru for named founder, preserve actual legal qualifications only if independently verified."
+    },
+    {
+      "file": "src/components/SmartEpikrizGenerator.tsx",
+      "task": "Signature block must NOT hardcode Psikiyatri Uzmanı Dr. as default; use Nitelik/Unvan/İmza blank editable field, preserving clinician ability to enter correct legal qualification."
+    },
+    {
+      "file": "src/components/JourneyView.tsx",
+      "task": "Premium polish only Journey: simplify repeated CHAPTER numbering as front-facing copy (keep ids and component hooks), retain dark cinematic aesthetic, subtly refine typography, comfortable rhythm, image alignment, timeline, no gratuitous orbit animation, respect reduced motion; preserve historical images and milestone ordering."
+    },
+    {
+      "file": "src/components/JourneyView.tsx",
+      "task": "Replace optional archive placeholder UI with nothing when no real image; keep image provenance metadata in code; use quiet archival caption and a single accessible historical-image disclaimer, not lengthy repeated notices."
+    },
+    {
+      "file": "src/components/JourneyView.tsx",
+      "task": "Preserve hero, milestone chronology, real dates, functional image viewer and a single unobtrusive end-link, but eliminate giant platform metrics and triple CTAs inside story; ensure mobile 375px no horizontal scroll."
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "task": "Founder title shown as Dr. Mehmet Doğuş Sönmez · Psikiyatri Doktoru (English Medical Doctor · Psychiatry preferred), all visible founder-specific credential labels should not say specialist without confirmation. Preserve legal safety and truthful career information."
+    },
+    {
+      "file": "src/components/SmartEpikrizGenerator.tsx",
+      "task": "Remove hardcoded `Kaşe / İmza: Psikiyatri Uzmanı Dr.` default; change to neutral editable `Hekim adı / Mesleki unvan / Kaşe / İmza` without changing clinical report content."
+    },
+    {
+      "file": "src/components/SexualHealthView.tsx",
+      "task": "Remove repeated number badges from cards only when decorative; preserve module numbering when essential for navigation and filtered-result totals."
+    },
+    {
+      "file": "src/components/AboutStudioView.tsx",
+      "task": "Use only truthfully supported identity claims; if specialization status not verified avoid asserting it; preserve important About identity and trust signals with no fake accreditation."
+    }
+  ],
+  "editorial_policy": {
+    "banned_in_public_UI_unless_justified": [
+      "X yapılandırılmış modül",
+      "Y konu başlığı",
+      "bilim tasarımla buluşuyor",
+      "ekosistem",
+      "bilimsel dijital stüdyo",
+      "gelecek ufku",
+      "bitti mi? hayır",
+      "bitmeyecek",
+      "verified (without source verification)"
+    ],
+    "allow_counts_in": [
+      "actual search result count",
+      "pagination",
+      "clinical score",
+      "clinically meaningful dose or thresholds",
+      "filtered data tables",
+      "technical admin-only audit"
+    ],
+    "protect": [
+      "legal disclaimer",
+      "patient safety warning",
+      "evidence status",
+      "public title/H1 semantic intent",
+      "canonical",
+      "hreflang",
+      "keyword registry",
+      "existing routes",
+      "linked research sources"
+    ],
+    "founder": {
+      "tr": "Dr. Mehmet Doğuş Sönmez — Psikiyatri Doktoru",
+      "en": "Dr. Mehmet Doğuş Sönmez — Psychiatry Doctor",
+      "not_use_without_verified": "Ruh Sağlığı ve Hastalıkları Uzmanı / Specialist Psychiatrist"
+    },
+    "excluded_modules_this_release": [
+      "Academix Hub",
+      "Psychopedia"
+    ],
+    "journey_design": "dark cinematic refined editorial archive; no sci-fi pitch-deck; original artifacts/dates kept",
+    "seo_lock": "Keep 100% public route IDs, original keyword maps, canonical, hreflang, robots, indexability and structured data. Copy polishing can change visible UX strings; do not change metadata titles/descriptions unless approved separately."
+  }
+}

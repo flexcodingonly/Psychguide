@@ -236,7 +236,7 @@ export function buildCompactAZEntry(input: CompactAZInput): ExpandedAZEntry {
       'A clinician evaluates symptom duration, functional impairment, medical/medication contributors, and differential diagnoses via structured interview.',
     whenToSeekHelpTr:
       input.seekTr ||
-      'Belirtiler haftalarca sürüyor, günlük işlevselliği bozuyor veya güvenlik kaygısı oluşturuyorsa psikiyatri uzmanına başvurulmalıdır.',
+      'Belirtiler haftalarca sürüyor, günlük işlevselliği bozuyor veya güvenlik kaygısı oluşturuyorsa psikiyatri doktoruna başvurulmalıdır.',
     whenToSeekHelpEn:
       input.seekEn ||
       'Seek psychiatric evaluation if symptoms persist for weeks, impair daily functioning, or raise safety concerns.',

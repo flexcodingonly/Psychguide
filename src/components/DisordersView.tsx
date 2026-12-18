@@ -447,9 +447,33 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
           VIEW MODE 2: KLİNİK TANI ÖLÇÜTLERİ & DETAY (MASTER-DETAIL)
           ======================================================== */}
       {viewMode === 'detail' && (
+      <div className="space-y-4">
+        {filteredDisorders.length > 0 && (
+          <div className="lg:hidden bg-white border border-[#D5DEE7] rounded-xl p-3 flex items-center gap-2.5">
+            <label
+              htmlFor="mobile-disorder-select"
+              className="text-xs font-medium text-[#4E616E] shrink-0"
+            >
+              {isEn ? 'Disorder:' : 'Tanı:'}
+            </label>
+            <select
+              id="mobile-disorder-select"
+              value={activeDisorder.id}
+              onChange={(e) => setActiveDisorderId(e.target.value)}
+              className="w-full min-h-[44px] px-3 py-2 bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg text-xs font-semibold text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
+            >
+              {filteredDisorders.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {getDisorderName(d)} ({d.dsmCode})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Disorders Sidebar List */}
-        <div className="lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1">
+        {/* Left Column: Disorders Sidebar List (below detail on mobile) */}
+        <div className="order-2 lg:order-1 lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1">
           {filteredDisorders.length === 0 ? (
             <div className="p-6 text-center text-[#566A77] bg-white border border-[#D5DEE7] text-xs rounded-xl">
               {isEn ? 'No diagnostic criteria matched your search.' : 'Aramanızla eşleşen tanı ölçütü bulunamadı.'}
@@ -503,8 +527,8 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
           )}
         </div>
 
-        {/* Right Column: Full Detail Card */}
-        <div className="lg:col-span-8 bg-white border border-[#D5DEE7] overflow-hidden rounded-2xl">
+        {/* Right Column: Full Detail Card (content-first on mobile) */}
+        <div className="order-1 lg:order-2 lg:col-span-8 bg-white border border-[#D5DEE7] overflow-hidden rounded-2xl">
           {/* Header of Active Disorder */}
           <div className="relative overflow-hidden p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
             <CoordinateGridOrnament className="absolute -right-3 -top-3 w-36 h-36 text-[#1B2A41]/[0.07]" />
@@ -829,6 +853,7 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
             )}
           </div>
         </div>
+      </div>
       </div>
       )}
     </div>

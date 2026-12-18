@@ -153,8 +153,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               <span> (psikiyatri.io · trpsikiyatri.com · trpsikiyatri.org · trpsikiyatri.online) · </span>
               <strong className="text-[#1B2A41] font-semibold">
                 {isEn
-                  ? 'Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez'
-                  : 'Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez'}
+                  ? 'Medical Doctor · Psychiatry · Dr. Mehmet Doğuş Sönmez'
+                  : 'Psikiyatri Doktoru · Dr. Mehmet Doğuş Sönmez'}
               </strong>
             </div>
 

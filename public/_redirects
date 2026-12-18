@@ -17,6 +17,12 @@
 /en/clinical/special_areas/* /en/clinical/special-areas/:splat 301
 /en/clinical/references /en/clinical/guidelines 301
 
+# Legacy Psychopedia & Phenomena 301 redirects
+/psikopedi /psychopedia 301
+/en/psikopedi /en/psychopedia 301
+/psychopedia/phenomena /phenomena 301
+/en/psychopedia/phenomena /en/phenomena 301
+
 # Psychopedia & Phenomena SPA routes (HTTP 200)
 /psychopedia /index.html 200
 /en/psychopedia /index.html 200

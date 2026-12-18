@@ -82,6 +82,9 @@ interface FieldSectionDef {
   fields: { key: string; label: string }[];
 }
 
+const EvidencePreview01B = (import.meta as ImportMeta & {env?:{DEV?:boolean}}).env?.DEV
+  ? React.lazy(() => import('./OrganEvidencePreview')) : null;
+
 export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> = ({
   initialMedicationId,
   initialOrgan,
@@ -672,6 +675,11 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
   };
 
   const renderVerificationStatusText = (status: OrganVerificationStatus) => {
+    if (status === 'source_listed') {
+      return <span className="font-mono text-[11px] font-medium text-[#52677F]">
+        {isEn ? 'Sources listed · clinical review unconfirmed' : 'Kaynak mevcut · klinik onay bilgisi yok'}
+      </span>;
+    }
     if (status === 'primary_source_verified') {
       return (
         <span className="font-mono text-[11px] font-semibold text-[#152438]">
@@ -1035,7 +1043,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                             </div>
                           </div>
                           <span className="shrink-0 font-mono text-[10px] text-[#52677F]">
-                            {status === 'primary_source_verified' || status === 'organ_info_available'
+                            {status === 'source_listed' || status === 'primary_source_verified' || status === 'organ_info_available'
                               ? `${activeOrganTitle} ${isEn ? 'available' : 'mevcut'}`
                               : isEn
                               ? 'Unverified'
@@ -1146,6 +1154,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
             const isSelected = activeTab === card.id;
             const medOrganStatus = getMedicationOrganStatus(selectedMedication.id, card.id);
             const hasMedOrganData =
+              medOrganStatus === 'source_listed' ||
               medOrganStatus === 'primary_source_verified' ||
               medOrganStatus === 'organ_info_available';
 
@@ -1228,8 +1237,8 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                 </div>
                 <h2 className="font-sans font-bold text-lg text-[#152438]">
                   {isEn
-                    ? 'Side-by-Side Verified Organ Comparison'
-                    : 'Yan Yana Doğrulanmış Organ Profili Karşılaştırması'}
+                    ? 'Organ Profile Comparison'
+                    : 'Organ Profillerini Karşılaştır'}
                 </h2>
               </div>
 
@@ -1330,8 +1339,8 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
             {compareMedications.length < 2 ? (
               <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] p-4 text-xs text-[#52677F]">
                 {isEn
-                  ? 'Select 2 or 3 medications to view side-by-side verified organ function profiles.'
-                  : 'Yan yana doğrulanmış organ profili karşılaştırması için 2 veya 3 ilaç seçiniz.'}
+                  ? 'Select 2 or 3 medications to view side-by-side organ function profiles.'
+                  : 'Yan yana organ profili karşılaştırması için 2 veya 3 ilaç seçiniz.'}
               </div>
             ) : (
               <div className="overflow-x-auto border border-[#D5DEE7] rounded-xl">
@@ -1412,6 +1421,11 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
             {renderVerificationStatusText(activeOrganStatus)}
           </div>
 
+          {EvidencePreview01B && !activeOrganProfile.hasVerifiedData && (
+            <React.Suspense fallback={null}>
+              <EvidencePreview01B med={selectedMedication.id} organ={activeTab} en={isEn} />
+            </React.Suspense>
+          )}
           {!activeOrganProfile.hasVerifiedData ? (
             <div className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(21,36,56,0.03)] space-y-2">
               <div className="flex items-start gap-2.5">

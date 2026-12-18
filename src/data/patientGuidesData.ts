@@ -303,7 +303,7 @@ export const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
         '“İyileştin artık, ilacı bırakabilirsin.” (En tehlikeli yaklaşımdır; yeni bir atağı tetikler)'
       ]
     },
-    whenToDoctor: 'Uyku ihtiyacında ani azalma, aşırı hızlı konuşma, riskli harcamalar ya da derin çökkünlük fark edildiğinde gecikmeden psikiyatri uzmanına danışılmalıdır.',
+    whenToDoctor: 'Uyku ihtiyacında ani azalma, aşırı hızlı konuşma, riskli harcamalar ya da derin çökkünlük fark edildiğinde gecikmeden psikiyatri doktoruna danışılmalıdır.',
     faqs: [
       {
         q: 'Bipolar tanısı alan kişiler evlenebilir ve çalışabilir mi?',

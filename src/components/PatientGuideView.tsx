@@ -32,8 +32,7 @@ import { PsychiatricFactsExplorer } from './PsychiatricFactsExplorer';
 import { updateRouteUrl, syncSeoMetadata, getRoutePath, RouteState } from '../utils/navigation';
 import { DisorderClinicalGlyph, DraftEditorialPlaceholder } from './ClinicalVisuals';
 import { NeuralNetworkOrnament } from './MedicalThemeDecorations';
-import { PsychopediaWidget } from './PsychopediaWidget';
-import { PsychopediaQuickNav } from './PsychopediaQuickNav';
+import { PsychopediaDisplay } from './PsychopediaDisplay';
 import type { NavSection, UserPortalMode } from '../types';
 import {
   COMMON_SYMPTOMS_DATA,
@@ -375,6 +374,22 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const [symptomTypeFilter, setSymptomTypeFilter] = useState<'ALL' | 'symptom' | 'terminology' | 'treatment'>('ALL');
   const [symptomLetterFilter, setSymptomLetterFilter] = useState<string>('ALL');
   const [expandedAzFaqIndex, setExpandedAzFaqIndex] = useState<number | null>(0);
+  const [showAllRelatedClinical, setShowAllRelatedClinical] = useState<boolean>(false);
+  const [showAllRelatedSlugs, setShowAllRelatedSlugs] = useState<boolean>(false);
+
+  const isSpecificDisorderDetail = Boolean(
+    initialTarget &&
+      initialTarget !== 'hastaliklar' &&
+      initialTarget !== 'disorders' &&
+      initialTarget !== 'conditions'
+  );
+  const isSpecificSymptomDetail =
+    (Boolean(
+      initialTarget &&
+        (initialTarget.startsWith('belirtiler/') || initialTarget.startsWith('symptoms/'))
+    ) ||
+      Boolean(selectedExpandedSlug)) &&
+    azSubMode === 'encyclopedia';
 
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
   const [expandedMythIndex, setExpandedMythIndex] = useState<number | null>(0);
@@ -483,6 +498,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   const handleSelectDisorder = (key: DisorderKey) => {
     setSelectedDisorder(key);
     setSelectedExpandedSlug(null);
+    setShowAllRelatedClinical(false);
     const route: RouteState = { portal: 'patient', targetId: key, lang };
     onSyncTarget?.(key);
     updateRouteUrl(route, true);
@@ -490,6 +506,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
   };
 
   const handleSelectSymptom = (term: CommonSymptomTerm | HydratedEncyclopediaTerm) => {
+    setShowAllRelatedSlugs(false);
     if ('enSlug' in term) {
       const localizedSlug = isEn ? term.enSlug : term.slug;
       const nextTarget = `${isEn ? 'symptoms' : 'belirtiler'}/${localizedSlug}`;
@@ -988,7 +1005,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
       </nav>
 
       {/* Editorial Header + Primary Navigation Tabs */}
-      <header className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-5">
+      <header className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-3xl p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1.5">
             <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#1B2A41] block">
@@ -1111,45 +1128,78 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               )}
             </section>
           )}
-          {/* Friendly Disease Selector Tabs */}
-          <section aria-label={isEn ? 'Condition Selector' : 'Hastalık Seçimi'} className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
-                {isEn ? 'Choose a Condition or Topic' : 'Bilgi Almak İstediğiniz Konuyu Seçin'}
-              </span>
-              <span className="text-xs text-[#4E616E]">
-                {isEn ? `${patientTopicsList.length} Topics` : `${patientTopicsList.length} Konu Başlığı`}
-              </span>
+          {/* Quick Condition Selector: Full chip grid on directory landing; compact switcher before content on detail views */}
+          {isSpecificDisorderDetail ? (
+            <div className="bg-white border border-[#D5DEE7] rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <label
+                htmlFor="patient-disorder-quick-select"
+                className="text-xs font-medium text-[#4E616E] shrink-0"
+              >
+                {isEn ? 'Switch Condition Guide:' : 'Hastalık Rehberi Değiştir:'}
+              </label>
+              <div className="flex items-center gap-2 flex-1 sm:max-w-sm">
+                <select
+                  id="patient-disorder-quick-select"
+                  value={selectedDisorder}
+                  onChange={(e) => handleSelectDisorder(e.target.value as DisorderKey)}
+                  className="w-full min-h-[44px] px-3 py-2 bg-[#F7F8F6] border border-[#D5DEE7] rounded-xl text-xs sm:text-sm font-medium text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
+                >
+                  {patientTopicsList.map((d) => {
+                    const chipLabel = isEn
+                      ? ENGLISH_DISORDER_GUIDES[d.key]?.shortTag || d.shortTag
+                      : d.shortTag;
+                    return (
+                      <option key={d.key} value={d.key}>
+                        {chipLabel}
+                      </option>
+                    );
+                  })}
+                </select>
+                <a
+                  href="#patient-all-topics"
+                  className="min-h-[44px] px-3 py-2 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] inline-flex items-center whitespace-nowrap shrink-0"
+                >
+                  {isEn ? `All (${patientTopicsList.length})` : `Tümü (${patientTopicsList.length})`}
+                </a>
+              </div>
             </div>
+          ) : (
+            <section aria-label={isEn ? 'Condition Selector' : 'Hastalık Seçimi'} className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
+                  {isEn ? 'Choose a Condition or Topic' : 'Bilgi Almak İstediğiniz Konuyu Seçin'}
+                </span>
+                <span className="text-xs text-[#4E616E]">
+                  {isEn ? `${patientTopicsList.length} Topics` : `${patientTopicsList.length} Konu Başlığı`}
+                </span>
+              </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap scrollbar-none pb-1">
-              {patientTopicsList.map((d) => {
-                const chipLabel = isEn
-                  ? ENGLISH_DISORDER_GUIDES[d.key]?.shortTag || d.shortTag
-                  : d.shortTag;
-                return (
-                  <a
-                    key={d.key}
-                    href={getRoutePath('patient', undefined, d.key, lang)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleSelectDisorder(d.key);
-                    }}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer select-none inline-flex items-center gap-1.5 border ${
-                      selectedDisorder === d.key
-                        ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
-                        : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] hover:text-[#0F1C2E] border-[#D5DEE7]'
-                    }`}
-                  >
-                    <span>{chipLabel}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Public Discovery Psychopedia Module */}
-          <PsychopediaWidget variant="public" onNavigatePortal={handlePortalJump} />
+              <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap scrollbar-none pb-1">
+                {patientTopicsList.map((d) => {
+                  const chipLabel = isEn
+                    ? ENGLISH_DISORDER_GUIDES[d.key]?.shortTag || d.shortTag
+                    : d.shortTag;
+                  return (
+                    <a
+                      key={d.key}
+                      href={getRoutePath('patient', undefined, d.key, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectDisorder(d.key);
+                      }}
+                      className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer select-none inline-flex items-center gap-1.5 border ${
+                        selectedDisorder === d.key
+                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                          : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] hover:text-[#0F1C2E] border-[#D5DEE7]'
+                      }`}
+                    >
+                      <span>{chipLabel}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
           {/* Active Disease Comprehensive Editorial Guide Card */}
           {(() => {
@@ -1570,7 +1620,7 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                       {isEn ? 'Related Professional References' : 'İlgili Profesyonel Klinik Tanı Rehberleri'}
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {relatedClinicalRecords.map((rec) => {
+                      {(showAllRelatedClinical ? relatedClinicalRecords : relatedClinicalRecords.slice(0, 4)).map((rec) => {
                         if (!rec) return null;
                         const label = isEn
                           ? ENGLISH_DISORDER_NAMES[rec.id]?.name || rec.name
@@ -1583,13 +1633,24 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                               e.preventDefault();
                               onOpenClinicalDisorder(rec.id);
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] transition-colors"
+                            className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] transition-colors"
                           >
                             <Stethoscope className="w-3.5 h-3.5 text-[#566A77] shrink-0" />
                             <span>{label}</span>
                           </a>
                         );
                       })}
+                      {relatedClinicalRecords.length > 4 && (
+                        <button
+                          type="button"
+                          onClick={() => setShowAllRelatedClinical((v) => !v)}
+                          className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-semibold text-[#1B2A41] cursor-pointer"
+                        >
+                          {showAllRelatedClinical
+                            ? isEn ? 'Show fewer' : 'Daha az göster'
+                            : isEn ? `View all (${relatedClinicalRecords.length})` : `Tümünü gör (${relatedClinicalRecords.length})`}
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
@@ -1622,6 +1683,57 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           </article>
             );
           })()}
+
+          {/* Context-aware minimal Psychopedia footer strip */}
+          <PsychopediaDisplay
+            context="patient_disorder_detail"
+            active="az"
+            tone="light"
+            onNavigatePortal={handlePortalJump}
+          />
+
+          {/* Crawlable Full Topic Index below content on detail views */}
+          {isSpecificDisorderDetail && (
+            <section
+              id="patient-all-topics"
+              aria-label={isEn ? 'All Mental Health Condition Guides' : 'Tüm Ruh Sağlığı Rehberleri'}
+              className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
+                  {isEn ? 'Browse All Condition Guides' : 'Diğer Hastalık & Konu Rehberleri'}
+                </span>
+                <span className="text-xs text-[#4E616E]">
+                  {isEn ? `${patientTopicsList.length} Topics` : `${patientTopicsList.length} Konu Başlığı`}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {patientTopicsList.map((d) => {
+                  const chipLabel = isEn
+                    ? ENGLISH_DISORDER_GUIDES[d.key]?.shortTag || d.shortTag
+                    : d.shortTag;
+                  return (
+                    <a
+                      key={d.key}
+                      href={getRoutePath('patient', undefined, d.key, lang)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectDisorder(d.key);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center border ${
+                        selectedDisorder === d.key
+                          ? 'bg-[#1B2A41] text-white border-[#1B2A41]'
+                          : 'bg-[#F7F8F6] hover:bg-[#E9EEF3] text-[#3B4E5C] hover:text-[#0F1C2E] border-[#D5DEE7]'
+                      }`}
+                    >
+                      <span>{chipLabel}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </main>
       )}
 
@@ -2351,7 +2463,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           ======================================================== */}
       {activeTab === 'symptoms' && (
         <main className="space-y-6">
-          <PsychopediaQuickNav active="az" onNavigatePortal={handlePortalJump} />
+          {!isSpecificSymptomDetail && (
+            <PsychopediaDisplay context="az_directory" active="az" onNavigatePortal={handlePortalJump} />
+          )}
 
           {/* Sub-module Switcher: A–Z Encyclopedia (428) | Comparisons (39) | Neuroscience (38) */}
           <div className="bg-white border border-[#D5DEE7] rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
@@ -2455,10 +2569,12 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             </Suspense>
           )}
 
-          {azSubMode === 'encyclopedia' && (
-          <>
-          {/* Psychiatry A-Z Header & 4 Entry Bridges */}
-          <section className="relative overflow-hidden bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-5">
+          {azSubMode === 'encyclopedia' && (() => {
+            const directoryNode = (
+          <section
+            id="az-directory-section"
+            className="relative overflow-hidden bg-white border border-[#D5DEE7] rounded-3xl p-5 sm:p-7 space-y-5"
+          >
             <NeuralNetworkOrnament className="absolute right-0 top-0 w-60 h-40 text-[#1B2A41]/[0.07]" />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D5DEE7] pb-4">
               <div className="space-y-1.5 max-w-2xl">
@@ -2749,8 +2865,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             )}
           </section>
+            );
 
-          {/* Selected Psychiatry A-Z Comprehensive Encyclopedia Article */}
+            const articleNode = (
           <article className="bg-white border border-[#D5DEE7]/85 rounded-3xl p-6 sm:p-9 space-y-6">
             {activeExpandedTerm?.relatedLabModule && onOpenExperimentalLab && (
               <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#0F1C2E]">
@@ -3075,14 +3192,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </div>
             )}
 
-            {/* Related A-Z Slugs */}
+            {/* Related A-Z Slugs (capped to 5 initially with optional toggle) */}
             {activeSymptom.relatedSlugs && activeSymptom.relatedSlugs.length > 0 && (
               <div className="border-t border-[#D5DEE7] pt-4 space-y-2">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-[#566A77]">
                   {isEn ? 'Related Psychiatry A–Z Concepts' : 'İlişkili Psikiyatri A–Z Kavramları'}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {activeSymptom.relatedSlugs.map((relSlug) => {
+                  {(showAllRelatedSlugs ? activeSymptom.relatedSlugs : activeSymptom.relatedSlugs.slice(0, 5)).map((relSlug) => {
                     const relItem = allEncyclopediaEntries.find(
                       s => s.slug === relSlug || ('enSlug' in s && s.enSlug === relSlug)
                     );
@@ -3105,13 +3222,24 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                           handleSelectSymptom(relItem);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] transition-colors inline-flex items-center gap-1"
+                        className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] transition-colors inline-flex items-center gap-1"
                       >
                         <span>{relLabel}</span>
                         <ChevronRight className="w-3 h-3 text-[#AAB7C4]" />
                       </a>
                     );
                   })}
+                  {activeSymptom.relatedSlugs.length > 5 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllRelatedSlugs((v) => !v)}
+                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-semibold text-[#1B2A41] cursor-pointer"
+                    >
+                      {showAllRelatedSlugs
+                        ? isEn ? 'Show fewer' : 'Daha az göster'
+                        : isEn ? `View all (${activeSymptom.relatedSlugs.length})` : `Tümünü gör (${activeSymptom.relatedSlugs.length})`}
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -3128,8 +3256,62 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
               </span>
             </div>
           </article>
-          </>
-          )}
+            );
+
+            if (isSpecificSymptomDetail) {
+              return (
+                <div className="space-y-6">
+                  <div className="bg-white border border-[#D5DEE7] rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-1.5 text-[#4E616E] min-w-0">
+                      <a
+                        href={getRoutePath('patient', undefined, isEn ? 'symptoms' : 'belirtiler', lang)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          const baseTarget = isEn ? 'symptoms' : 'belirtiler';
+                          setSelectedExpandedSlug(null);
+                          onSyncTarget?.(baseTarget);
+                          updateRouteUrl({ portal: 'patient', targetId: baseTarget, lang }, true);
+                        }}
+                        className="hover:text-[#1B2A41] font-medium shrink-0"
+                      >
+                        {isEn ? 'Psychiatry A–Z' : 'Psikiyatri A–Z'}
+                      </a>
+                      <span className="text-[#AAB7C4]">/</span>
+                      <span className="font-semibold text-[#0F1C2E] truncate">
+                        {activeExpandedTerm
+                          ? (isEn ? activeExpandedTerm.englishLabel : activeExpandedTerm.label)
+                          : (isEn ? activeSymptomEn.label : activeSymptom.label)}
+                      </span>
+                    </div>
+                    <a
+                      href="#az-directory-section"
+                      className="min-h-[36px] px-3 py-1 rounded-lg bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-[#1B2A41] font-medium inline-flex items-center gap-1.5 shrink-0"
+                    >
+                      <Search className="w-3.5 h-3.5" />
+                      <span>
+                        {isEn ? `Search A–Z (${allEncyclopediaEntries.length})` : `A–Z Dizinde Ara (${allEncyclopediaEntries.length})`}
+                      </span>
+                    </a>
+                  </div>
+                  {articleNode}
+                  <PsychopediaDisplay
+                    context="az_term_detail"
+                    active="az"
+                    tone="light"
+                    onNavigatePortal={handlePortalJump}
+                  />
+                  {directoryNode}
+                </div>
+              );
+            }
+
+            return (
+              <div className="space-y-6">
+                {directoryNode}
+                {articleNode}
+              </div>
+            );
+          })()}
         </main>
       )}
 

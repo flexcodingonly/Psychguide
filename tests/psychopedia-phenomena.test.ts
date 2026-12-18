@@ -155,7 +155,9 @@ test('Content-empty Phenomena routes stay excluded from sitemap, seo-routes, and
   assert.equal(sitemap.includes('/phenomena'), false);
 
   const htaccess = fs.readFileSync(path.join(ROOT, 'public/.htaccess'), 'utf-8');
-  assert.ok(htaccess.includes('psychopedia|psikopedi|phenomena'));
+  assert.ok(htaccess.includes('psychopedia|phenomena'));
+  assert.ok(htaccess.includes('RewriteRule ^psikopedi/?$ /psychopedia [R=301,L]'));
+  assert.ok(htaccess.includes('IS_PHENOMENA_NOINDEX'));
 
   const serverSrc = fs.readFileSync(path.join(ROOT, 'server.ts'), 'utf-8');
   assert.ok(serverSrc.includes("resolvedAlias === '/phenomena'"));

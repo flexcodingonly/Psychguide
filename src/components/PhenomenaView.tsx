@@ -20,7 +20,7 @@ import {
   resolvePhenomenaLinkedTarget,
   searchPhenomenaTerms
 } from '../data/phenomenaData';
-import { PsychopediaQuickNav } from './PsychopediaQuickNav';
+import { PsychopediaDisplay } from './PsychopediaDisplay';
 
 interface PhenomenaViewProps {
   onNavigatePortal: (portal: UserPortalMode, section?: NavSection, targetId?: string) => void;
@@ -57,8 +57,8 @@ export const PhenomenaView: React.FC<PhenomenaViewProps> = ({ onNavigatePortal }
 
   return (
     <div className="bg-[#10292C] text-[#D5E9E3] rounded-xl sm:rounded-2xl border border-[#305354] ring-1 ring-inset ring-white/[0.04] p-4 sm:p-8 lg:p-10 space-y-7 overflow-x-hidden min-w-0">
-      {/* Shared QuickNav */}
-      <PsychopediaQuickNav active="phenomena" onNavigatePortal={onNavigatePortal} />
+      {/* Context-Aware Compact Psychopedia Strip */}
+      <PsychopediaDisplay context="phenomena_directory" active="phenomena" onNavigatePortal={onNavigatePortal} />
 
       {/* Masthead */}
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#305354]">

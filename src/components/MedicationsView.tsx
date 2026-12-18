@@ -414,9 +414,33 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
 
       {/* Master-Detail Layout */}
       {medViewMode === 'browser' && (
+      <div className="space-y-4">
+        {filteredMeds.length > 0 && (
+          <div className="lg:hidden bg-white border border-[#D5DEE7] rounded-xl p-3 flex items-center gap-2.5">
+            <label
+              htmlFor="mobile-medication-select"
+              className="text-xs font-medium text-[#4E616E] shrink-0"
+            >
+              {isEn ? 'Medication:' : 'İlaç:'}
+            </label>
+            <select
+              id="mobile-medication-select"
+              value={activeMed.id}
+              onChange={(e) => setActiveMedId(e.target.value)}
+              className="w-full min-h-[44px] px-3 py-2 bg-[#F7F8F6] border border-[#D5DEE7] rounded-lg text-xs font-semibold text-[#0F1C2E] focus:outline-none focus:border-[#1B2A41]"
+            >
+              {filteredMeds.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {getMedName(m)} — {getDrugClassLabel(m.drugClass)}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left List */}
-        <div className="lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1">
+        {/* Left List (below monograph on mobile) */}
+        <div className="order-2 lg:order-1 lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1">
           {filteredMeds.length === 0 ? (
             <div className="p-6 text-center text-[#566A77] bg-white rounded-xl border border-[#D5DEE7] text-xs">
               {isEn ? 'No psychotropic medications matched your search.' : 'Aramanızla eşleşen psikotrop ilaç bulunamadı.'}
@@ -495,8 +519,8 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
           )}
         </div>
 
-        {/* Right Detail Card */}
-        <div className="lg:col-span-8 bg-white rounded-2xl border border-[#D5DEE7] overflow-hidden text-[#0F1C2E]">
+        {/* Right Detail Card (content-first on mobile) */}
+        <div className="order-1 lg:order-2 lg:col-span-8 bg-white rounded-2xl border border-[#D5DEE7] overflow-hidden text-[#0F1C2E]">
           {/* Header */}
           <div className="relative overflow-hidden p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
             <MolecularGeometryOrnament className="absolute -right-4 -top-4 w-44 h-36 text-[#1B2A41]/[0.07]" />
@@ -885,6 +909,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
             </>
           )}
         </div>
+      </div>
       </div>
       )}
     </div>

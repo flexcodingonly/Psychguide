@@ -1,3 +1,4 @@
+import { classifyRoute, checkCoverage } from './auditCoverage.ts';
 // scripts/audit-content-indexability.ts
 // Generates CONTENT_INDEXABILITY_REPORT.json covering every platform entity across TR & EN,
 // verifying standalone/shared-canonical destinations, sitemap inclusion, dist/ HTML prerendering,
@@ -1125,6 +1126,23 @@ export function generateContentIndexabilityReport() {
     });
   }
 
+  // Add only recognized standalone families. Unknown URLs must fail reconciliation.
+  const known = new Set(items.filter(it => it.destinationKind === 'standalone').map(it => it.url));
+  for (const url of sitemapLocSet) {
+    if (known.has(url)) continue;
+    const routePath = new URL(url).pathname;
+    const entityType = classifyRoute(routePath);
+    const route = seoRoutesPayload.routes[routePath];
+    if (!entityType || !route || route.canonicalUrl !== url || route.noIndex) continue;
+    pushItem({
+      contentId: 'coverage-' + routePath, entityType, language: route.lang, routePath,
+      publicationStatus: 'published_indexable', editorialReviewStatus: 'not_assessed',
+      destinationKind: 'standalone', exclusionReason: null
+    });
+  }
+  const coverage = checkCoverage(items, sitemapLocSet);
+  const indexedTr = (kind:string) => items.filter(i => i.entityType === kind && i.language === 'tr' &&
+    i.sitemapIncluded && !i.noIndex).length;
   // Summaries by entity type & publication status
   const byEntityType: Record<
     string,
@@ -1161,12 +1179,13 @@ export function generateContentIndexabilityReport() {
   const unreviewedExpandedCount = EXPANDED_AZ_ENTRIES.filter(
     (e) => e.editorialReviewStatus !== 'physician_reviewed'
   ).length;
-  const draftPatientCount = PATIENT_GUIDE_REGISTRY.filter((g) => !g.isIndexable).length;
-  const activePatientCount = PATIENT_GUIDE_REGISTRY.filter((g) => g.isIndexable).length;
+  const draftPatientCount = PATIENT_GUIDE_REGISTRY.filter((g) => g.clinicalReviewStatus === 'pending_review').length;
+  const activePatientCount = indexedTr('PATIENT_CONDITION_GUIDE');
   const activeScalesCount = SCALES_DATA.filter((s) => s.scoringEnabled !== false).length;
   const disabledScalesCount = SCALES_DATA.filter((s) => s.scoringEnabled === false).length;
 
   const report = {
+    coverage,
     generatedAt: new Date().toISOString(),
     primaryCanonicalDomain: primaryDomain,
     secondaryActiveDomain: SECONDARY_MAIN_DOMAIN,
@@ -1202,13 +1221,16 @@ export function generateContentIndexabilityReport() {
       azCanonicalStandaloneIndexable: COMMON_SYMPTOMS_DATA.length,
       azExpandedStandaloneTotal: EXPANDED_AZ_ENTRIES.length,
       azExpandedReviewedIndexable: EXPANDED_AZ_ENTRIES.length - unreviewedExpandedCount,
-      azExpandedUnreviewedNoIndex: unreviewedExpandedCount,
+      azExpandedAwaitingReview: unreviewedExpandedCount,
+      azExpandedUnreviewedNoIndex: items.filter(i => i.language === 'tr' && i.entityType === 'PSYCHIATRY_AZ_EXPANDED' && i.noIndex && /unreviewed|pending/.test(i.editorialReviewStatus)).length,
       azCatalogTotal: TOTAL_ENCYCLOPEDIA_COUNT,
       patientGuidesTotal: PATIENT_GUIDE_REGISTRY.length,
       patientGuidesIndexable: activePatientCount,
-      patientGuidesDraftNoIndex: draftPatientCount,
+      patientGuidesAwaitingReview: draftPatientCount,
+      patientGuidesDraftNoIndex: items.filter(i => i.language === 'tr' && i.entityType === 'PATIENT_CONDITION_GUIDE' && i.noIndex && i.editorialReviewStatus === 'pending_review').length,
       scalesActiveIndexable: activeScalesCount,
-      scalesDisabledLicensedNoIndex: disabledScalesCount,
+      scalesScoringDisabled: disabledScalesCount,
+      scalesDisabledLicensedNoIndex: items.filter(i => i.language === 'tr' && i.entityType === 'CLINICAL_SCALE' && i.noIndex && i.editorialReviewStatus === 'licensed_scoring_disabled').length,
       sexualHealthModulesIndexable: SEXUAL_HEALTH_MODULES.length,
       sexualHealthTopicsPendingReview: SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus !== 'physician_reviewed').length,
       distPrerenderVerified: distExists,
@@ -1222,29 +1244,29 @@ export function generateContentIndexabilityReport() {
       expandedAzUnreviewedDrafts: {
         countPerLanguage: unreviewedExpandedCount,
         totalBilingualRoutes: unreviewedExpandedCount * 2,
-        status: 'HTTP 200 indexable educational reference URLs; awaiting full physician editorial review sign-off'
+        status: 'Manifest-indexable educational reference URLs; awaiting full physician editorial review sign-off'
       },
       patientConditionDrafts: {
         countPerLanguage: draftPatientCount,
         totalBilingualRoutes: draftPatientCount * 2,
-        keys: PATIENT_GUIDE_REGISTRY.filter((g) => !g.isIndexable).map((g) => g.key),
-        status: 'HTTP 200 indexable patient education URLs; awaiting clinical review and extended localization pass'
+        keys: PATIENT_GUIDE_REGISTRY.filter((g) => g.clinicalReviewStatus === 'pending_review').map((g) => g.key),
+        status: 'Manifest-indexable patient education URLs; awaiting clinical review and extended localization pass'
       },
       sexualHealthTopicsPendingReview: {
         countPerLanguage: SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus !== 'physician_reviewed').length,
         totalBilingualRoutes: SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus !== 'physician_reviewed').length * 2,
-        status: 'HTTP 200 indexable educational reference URLs; awaiting clinical review sign-off'
+        status: 'Manifest-indexable educational reference URLs; awaiting clinical review sign-off'
       },
       disabledLicensedScales: {
         countPerLanguage: disabledScalesCount,
         totalBilingualRoutes: disabledScalesCount * 2,
-        status: 'scoringEnabled=false preserved; HTTP 200 indexable educational reference shells'
+        status: 'scoringEnabled=false preserved; Manifest-indexable educational reference shells'
       },
       clinicalExpansionPendingReview: {
-        medCalcCountPerLanguage: MEDCALC_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
-        labAtlasCountPerLanguage: LAB_ATLAS_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
-        medPsychCountPerLanguage: MEDPSYCH_META_ITEMS.filter((m) => !m.publicationGate.isIndexable).length,
-        status: 'HTTP 200 indexable clinical reference URLs; awaiting physician review sign-off'
+        medCalcCountPerLanguage: items.filter(i => i.entityType === 'MEDCALC_HUB_CALCULATOR' && i.language === 'tr' && i.editorialReviewStatus === 'pending_physician_review').length,
+        labAtlasCountPerLanguage: items.filter(i => i.entityType === 'LAB_ATLAS_PARAMETER' && i.language === 'tr' && i.editorialReviewStatus === 'pending_physician_review').length,
+        medPsychCountPerLanguage: items.filter(i => i.entityType === 'MEDPSYCH_NEXUS_TOPIC' && i.language === 'tr' && i.editorialReviewStatus === 'pending_physician_review').length,
+        status: 'Manifest-indexable clinical reference URLs; awaiting physician review sign-off'
       },
       totalStandaloneNoIndexRoutesBilingual: seoRoutesPayload.counts.noIndexTotal
     },

@@ -438,8 +438,8 @@ test('Our Journey chronicle covers Chapters 00-05, preserves archival image asse
   assert.equal(JOURNEY_MILESTONES[0].artifact?.isHistoricalUnreviewed, true);
   assert.ok(JOURNEY_OPENING.headline.en.includes('clinical pearl'));
   assert.ok(JOURNEY_OPENING.headline.tr.includes('klinik notla'));
-  assert.ok(JOURNEY_CLOSING.headline.en.includes('still being written'));
-  assert.ok(JOURNEY_CLOSING.headline.tr.includes('yazılmaya devam ediyor'));
+  assert.ok(JOURNEY_CLOSING.headline.en.includes('Work on the project continues'));
+  assert.ok(JOURNEY_CLOSING.headline.tr.includes('Geliştirmeye devam ediyoruz'));
 
   // Verify Chapter 01-03 historical WebP renders exist on disk with explicit dimensions
   for (const milestone of JOURNEY_MILESTONES.slice(1, 4)) {

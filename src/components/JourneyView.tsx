@@ -11,10 +11,7 @@ import {
   Play,
   ZoomIn,
   ZoomOut,
-  Compass,
-  BookOpen,
-  Microscope,
-  Sparkles
+  Compass
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -73,32 +70,6 @@ const DarkWordDocumentCover: React.FC<{ isEn: boolean }> = ({ isEn }) => (
           <div className="h-1.5 w-2/3 rounded-full bg-[#1C2028]" />
         </div>
       </div>
-    </div>
-  </div>
-);
-
-const OptionalArchiveSlotFrame: React.FC<{ artifact: JourneyArtifact; isEn: boolean }> = ({
-  artifact,
-  isEn
-}) => (
-  <div className="w-full aspect-[2160/1500] max-h-[540px] bg-[#050507] px-6 py-10 flex flex-col items-center justify-center text-center gap-3.5">
-    <div className="w-11 h-11 rounded-xl bg-[#101218] border border-[#292E36] flex items-center justify-center">
-      <Sparkles className="w-4 h-4 text-[#9AB4CE]" />
-    </div>
-    <div className="space-y-1.5 max-w-md">
-      <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B0A18A]">
-        {artifact.versionLabel}
-      </div>
-      <p className="text-xs sm:text-sm text-[#AAB7C4] leading-relaxed">
-        {isEn
-          ? 'Reserved optional archive slot for an authentic current TRPsych Labs platform capture.'
-          : 'Güncel TRPsych Labs platform ekran görüntüsü için ayrılmış isteğe bağlı arşiv yuvası.'}
-      </p>
-      {artifact.optionalSlotPath && (
-        <div className="font-mono text-[11px] text-[#9AB4CE]/85">
-          public{artifact.optionalSlotPath}
-        </div>
-      )}
     </div>
   </div>
 );
@@ -560,24 +531,7 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
       </div>
 
       {/* CHRONICLE TIMELINE BODY */}
-      <div className="relative max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        <div
-          className="journey-parallax-layer hidden lg:block absolute right-0 top-24 pointer-events-none select-none opacity-[0.08]"
-          aria-hidden="true"
-          style={{
-            transform: prefersReducedMotion
-              ? undefined
-              : `translate3d(0, ${parallaxY * 1.15}px, 0)`
-          }}
-        >
-          <svg width="340" height="340" viewBox="0 0 340 340" fill="none">
-            <circle cx="170" cy="170" r="140" stroke="#9AB4CE" strokeWidth="1" strokeDasharray="4 6" />
-            <circle cx="170" cy="170" r="90" stroke="#B0A18A" strokeWidth="0.9" />
-            <line x1="170" y1="10" x2="170" y2="330" stroke="#9AB4CE" strokeWidth="0.7" />
-            <line x1="10" y1="170" x2="330" y2="170" stroke="#9AB4CE" strokeWidth="0.7" />
-          </svg>
-        </div>
-
+      <div className="relative max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* DESKTOP STICKY CHAPTER RAIL & ILLUMINATED TIMELINE SPINE */}
           <aside className="hidden lg:block lg:col-span-3 sticky top-24">
@@ -623,12 +577,20 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                         }`}
                         aria-hidden="true"
                       />
-                      <div
-                        className={`font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
-                          isActive ? 'text-[#9AB4CE]' : 'text-[#AAB7C4]/70 group-hover:text-[#AAB7C4]'
-                        }`}
-                      >
-                        {milestone.chapterCode}
+                      <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase">
+                        <span
+                          className={`tabular-nums transition-colors ${
+                            isActive ? 'text-[#9AB4CE]' : 'text-[#AAB7C4]/70 group-hover:text-[#AAB7C4]'
+                          }`}
+                        >
+                          {milestone.chapterCode.replace('CHAPTER ', '')}
+                        </span>
+                        <span className="text-[#292E36]" aria-hidden="true">
+                          /
+                        </span>
+                        <span className="text-[#B0A18A]/90 truncate">
+                          {l(milestone.dateDisplay)}
+                        </span>
                       </div>
                       <div
                         className={`text-xs font-medium leading-snug transition-colors ${
@@ -636,9 +598,6 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                         }`}
                       >
                         {l(milestone.title)}
-                      </div>
-                      <div className="text-[11px] text-[#AAB7C4]/65 truncate">
-                        {l(milestone.dateDisplay)}
                       </div>
                     </button>
                   );
@@ -648,7 +607,7 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
           </aside>
 
           {/* CHAPTERS COLUMN */}
-          <div className="lg:col-span-9 space-y-20 sm:space-y-28">
+          <div className="lg:col-span-9 min-w-0 space-y-16 sm:space-y-24">
             {JOURNEY_MILESTONES.map((milestone) => {
               const isVisible = prefersReducedMotion || Boolean(visibleChapters[milestone.id]);
               const artifact = milestone.artifact;
@@ -667,20 +626,22 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                   } border-b border-[#292E36]/80 pb-16 sm:pb-24 last:border-b-0 last:pb-0`}
                 >
                   <div className="space-y-6">
-                    {/* Concise Chapter Header */}
+                    {/* Concise Milestone Header */}
                     <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em]">
-                        <span className="text-[#9AB4CE] font-semibold">
-                          {milestone.chapterCode}
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em]">
+                        <span className="text-[#B0A18A] font-semibold">
+                          {l(milestone.dateDisplay)}
                         </span>
-                        <span className="text-[#292E36]" aria-hidden="true">
-                          /
-                        </span>
-                        <span className="text-[#B0A18A]">{l(milestone.dateDisplay)}</span>
                         <span className="text-[#292E36]" aria-hidden="true">
                           ·
                         </span>
-                        <span className="text-[#AAB7C4]">{l(milestone.eraTag)}</span>
+                        <span className="text-[#9AB4CE]">{l(milestone.eraTag)}</span>
+                        <span className="text-[#292E36]" aria-hidden="true">
+                          ·
+                        </span>
+                        <span className="text-[#AAB7C4]/60 tabular-nums">
+                          {milestone.chapterCode.replace('CHAPTER ', '')}
+                        </span>
                       </div>
 
                       <h2 className="font-serif font-semibold text-3xl sm:text-4xl lg:text-[42px] text-[#F4F4F5] tracking-tight leading-[1.12]">
@@ -704,7 +665,7 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                     )}
 
                     {/* Historical Browser / Archival Word Cover / Optional Reserved Preview Frame */}
-                    {artifact && (
+                    {artifact && !(artifact.kind === 'optional_preview' && !artifact.src) && (
                       <figure className="journey-frame-reveal rounded-2xl bg-[#101218] border border-[#292E36] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                         {/* Minimal Frame Top Bar */}
                         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#17191E] border-b border-[#292E36]">
@@ -743,8 +704,6 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
 
                         {artifact.kind === 'word_cover' && !artifact.src ? (
                           <DarkWordDocumentCover isEn={isEn} />
-                        ) : artifact.kind === 'optional_preview' && !artifact.src ? (
-                          <OptionalArchiveSlotFrame artifact={artifact} isEn={isEn} />
                         ) : !artifact.src || isImageFailed ? (
                           <UnavailableArtifactImageState artifact={artifact} isEn={isEn} />
                         ) : (
@@ -771,109 +730,10 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                           </button>
                         )}
 
-                        <figcaption className="px-4 sm:px-5 py-3.5 bg-[#101218] border-t border-[#292E36] space-y-2 text-xs text-[#AAB7C4]">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <span className="text-[#F4F4F5]/90">{l(artifact.caption)}</span>
-                            <span className="font-mono text-[10px] text-[#9AB4CE]/85 shrink-0">
-                              {l(artifact.provenanceNote)}
-                            </span>
-                          </div>
-                          {(artifact.kind === 'image' || artifact.isHistoricalUnreviewed) && (
-                            <p className="text-[11px] text-[#B0A18A]/90 border-t border-[#292E36]/70 pt-2 leading-relaxed">
-                              {l(HISTORICAL_ARCHIVE_DISCLAIMER)}
-                            </p>
-                          )}
+                        <figcaption className="px-4 sm:px-5 py-3.5 bg-[#101218] border-t border-[#292E36] text-xs text-[#F4F4F5]/90 leading-relaxed">
+                          {l(artifact.caption)}
                         </figcaption>
                       </figure>
-                    )}
-
-                    {/* Verified Platform Snapshot (Chapter 04) */}
-                    {milestone.verifiedStats && (
-                      <div className="space-y-4 pt-1">
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                          {milestone.verifiedStats.map((stat) => (
-                            <div
-                              key={stat.label.en}
-                              className="rounded-xl bg-[#101218] border border-[#292E36] p-4 space-y-1"
-                            >
-                              <div className="font-serif text-2xl sm:text-3xl font-semibold text-[#F4F4F5] tabular-nums">
-                                {stat.value}
-                              </div>
-                              <div className="text-xs font-medium text-[#9AB4CE]">
-                                {l(stat.label)}
-                              </div>
-                              <div className="font-mono text-[10px] text-[#AAB7C4]/80">
-                                {l(stat.detail)}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-
-                        {milestone.indexSummaryNote && (
-                          <p className="text-xs text-[#AAB7C4]/85 leading-relaxed">
-                            {l(milestone.indexSummaryNote)}
-                          </p>
-                        )}
-
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                          <a
-                            href={getRoutePath('professional', undefined, undefined, lang)}
-                            onClick={(e) => {
-                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
-                                return;
-                              e.preventDefault();
-                              onNavigatePortal('professional', undefined);
-                            }}
-                            className="group rounded-xl bg-[#17191E] hover:bg-[#1E222A] border border-[#292E36] hover:border-[#9AB4CE]/45 p-4 flex items-center justify-between gap-3 transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <BookOpen className="w-4 h-4 text-[#9AB4CE] shrink-0" />
-                              <span className="text-xs font-medium text-[#F4F4F5] truncate">
-                                {isEn ? 'Clinical Portal' : 'Klinik Portal'}
-                              </span>
-                            </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#AAB7C4] group-hover:text-[#F4F4F5] shrink-0" />
-                          </a>
-
-                          <a
-                            href={getRoutePath('research', undefined, undefined, lang)}
-                            onClick={(e) => {
-                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
-                                return;
-                              e.preventDefault();
-                              onNavigatePortal('research');
-                            }}
-                            className="group rounded-xl bg-[#17191E] hover:bg-[#1E222A] border border-[#292E36] hover:border-[#9AB4CE]/45 p-4 flex items-center justify-between gap-3 transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <Microscope className="w-4 h-4 text-[#9AB4CE] shrink-0" />
-                              <span className="text-xs font-medium text-[#F4F4F5] truncate">
-                                {isEn ? 'Research Hub' : 'Araştırmalar Merkezi'}
-                              </span>
-                            </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#AAB7C4] group-hover:text-[#F4F4F5] shrink-0" />
-                          </a>
-
-                          <a
-                            href={getRoutePath('experimental', undefined, undefined, lang)}
-                            onClick={(e) => {
-                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
-                                return;
-                              e.preventDefault();
-                              onNavigatePortal('experimental');
-                            }}
-                            className="group rounded-xl bg-[#17191E] hover:bg-[#1E222A] border border-[#292E36] hover:border-[#9AB4CE]/45 p-4 flex items-center justify-between gap-3 transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <Sparkles className="w-4 h-4 text-[#9AB4CE] shrink-0" />
-                              <span className="text-xs font-medium text-[#F4F4F5] truncate">
-                                {isEn ? 'Experimental 3D Lab' : 'Deneysel 3D Laboratuvar'}
-                              </span>
-                            </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#AAB7C4] group-hover:text-[#F4F4F5] shrink-0" />
-                          </a>
-                        </div>
-                      </div>
                     )}
 
                     {/* Closing Statement inside Chapter 05 */}
@@ -925,6 +785,13 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
                 </section>
               );
             })}
+            {/* Single understated archival authenticity note */}
+            <aside
+              aria-label={isEn ? 'Archival authenticity note' : 'Arşiv bilgilendirme notu'}
+              className="rounded-2xl bg-[#101218]/65 border border-[#292E36] px-5 py-4 text-xs text-[#AAB7C4] leading-relaxed"
+            >
+              {l(HISTORICAL_ARCHIVE_DISCLAIMER)}
+            </aside>
           </div>
         </div>
       </div>
@@ -1016,9 +883,6 @@ export const JourneyView: React.FC<JourneyViewProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-xs sm:text-sm text-[#F4F4F5]">{l(lightboxArtifact.caption)}</p>
-            <p className="font-mono text-[11px] text-[#9AB4CE]/85">
-              {l(lightboxArtifact.provenanceNote)}
-            </p>
             <p className="text-[11px] text-[#B0A18A]/90 leading-relaxed">
               {l(HISTORICAL_ARCHIVE_DISCLAIMER)}
             </p>

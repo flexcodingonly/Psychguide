@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PsychopediaWidget } from './PsychopediaWidget';
+import { PsychopediaDisplay } from './PsychopediaDisplay';
 import { getClinicalSectionMeta } from '../i18n/uiStrings';
 import heroClinicalBooksWebp from '../assets/images/hero_clinical_books_1794669479336.webp';
 import heroClinicalBooks800 from '../assets/images/hero_clinical_books_1794669479336-800w.webp';
@@ -216,7 +216,7 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
             <button
               type="button"
               onClick={() => openTool('interactions')}
-              className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
               <span>{isEn ? 'Open Safety Tools' : 'İlaç Güvenliği Araçlarını Aç'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -231,14 +231,6 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           <span className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#4E616E]">
             {isEn ? 'FEATURED CLINICAL TOOLS' : 'ÖNE ÇIKAN KLİNİK ARAÇLAR'}
           </span>
-          <button
-            type="button"
-            onClick={() => onNavigatePortal('professional', 'tables')}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#1B2A41] hover:underline underline-offset-4 cursor-pointer"
-          >
-            <span>{isEn ? 'View All Tools' : 'Tüm Araçları Gör'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-white border border-[#D5DEE7] rounded-2xl overflow-hidden [&>button]:border-b [&>button]:border-[#D5DEE7] sm:[&>button:nth-child(odd)]:border-r lg:[&>button:nth-child(odd)]:border-r-0 lg:[&>button:not(:nth-child(3n))]:border-r lg:[&>button:nth-last-child(-n+3)]:border-b-0 sm:[&>button:nth-last-child(-n+2)]:border-b-0 [&>button:last-child]:border-b-0">
@@ -388,8 +380,8 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
         </div>
       </section>
 
-      {/* 3b. CLINICAL PSYCHOPEDIA MODULE */}
-      <PsychopediaWidget variant="clinical" onNavigatePortal={onNavigatePortal} />
+      {/* 3b. CLINICAL PSYCHOPEDIA MODULE (Full Clinical Hub Context) */}
+      <PsychopediaDisplay context="clinical_hub" variant="clinical" onNavigatePortal={onNavigatePortal} />
 
       {/* 4. ALL 8 CLINICAL MODULES QUICK INDEX */}
       <section className="space-y-4">

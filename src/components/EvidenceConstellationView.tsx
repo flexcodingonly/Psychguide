@@ -81,7 +81,9 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
     () => new Set(CATEGORY_ORDER)
   );
   const [neighborLimit, setNeighborLimit] = useState<number>(16);
-  const [showListOnlyOnMobile, setShowListOnlyOnMobile] = useState(false);
+  const [viewMode, setViewMode] = useState<'list' | 'graph'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'list' : 'graph'
+  );
 
   useEffect(() => {
     if (initialNodeId) {
@@ -312,6 +314,38 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
             </div>
 
             <div className="lg:col-span-3 flex flex-wrap items-center justify-end gap-2">
+              <div
+                role="group"
+                aria-label={isEn ? 'Constellation display mode' : 'Görünüm modu'}
+                className="inline-flex p-0.5 rounded-lg bg-[#080E1A] border border-[#29354B]"
+              >
+                <button
+                  type="button"
+                  aria-pressed={viewMode === 'list'}
+                  onClick={() => setViewMode('list')}
+                  className={`min-h-[38px] px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+                    viewMode === 'list'
+                      ? 'bg-[#172542] text-[#22D3EE]'
+                      : 'text-[#94A3B8] hover:text-white'
+                  }`}
+                >
+                  <List className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isEn ? 'List' : 'Liste'}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={viewMode === 'graph'}
+                  onClick={() => setViewMode('graph')}
+                  className={`min-h-[38px] px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+                    viewMode === 'graph'
+                      ? 'bg-[#172542] text-[#22D3EE]'
+                      : 'text-[#94A3B8] hover:text-white'
+                  }`}
+                >
+                  <Network className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isEn ? 'Graph' : 'Ağ'}</span>
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={resetView}
@@ -319,22 +353,6 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{isEn ? 'Reset Filters' : 'Sıfırla'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowListOnlyOnMobile((v) => !v)}
-                className="sm:hidden min-h-[40px] px-3 py-1.5 rounded-lg bg-[#111C33] border border-[#29354B] text-xs text-[#22D3EE] inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <List className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>
-                  {showListOnlyOnMobile
-                    ? isEn
-                      ? 'Show Orbit'
-                      : 'Ağı Göster'
-                    : isEn
-                    ? 'List View'
-                    : 'Liste Görünümü'}
-                </span>
               </button>
             </div>
           </div>
@@ -453,12 +471,9 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
 
         {/* Main Split: Lightweight SVG Constellation + Node Inspector */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* SVG Canvas */}
-          <div
-            className={`lg:col-span-8 rounded-2xl border border-[#1E293B] bg-[#0B1221] overflow-hidden ${
-              showListOnlyOnMobile ? 'hidden sm:block' : 'block'
-            }`}
-          >
+          {/* SVG Canvas (Graph mode) */}
+          {viewMode === 'graph' && (
+          <div className="lg:col-span-8 rounded-2xl border border-[#1E293B] bg-[#0B1221] overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#1E293B] text-xs">
               <div className="flex items-center gap-2 min-w-0">
                 <span
@@ -670,9 +685,14 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
               </svg>
             </div>
           </div>
+          )}
 
-          {/* Right Inspector Card */}
-          <aside className="lg:col-span-4 rounded-2xl border border-[#1E293B] bg-[#0B1221] p-5 space-y-4">
+          {/* Right Inspector Card (spans full width in List mode so Directory & Inspector sit cleanly) */}
+          <aside
+            className={`${
+              viewMode === 'list' ? 'lg:col-span-12' : 'lg:col-span-4'
+            } rounded-2xl border border-[#1E293B] bg-[#0B1221] p-5 space-y-4`}
+          >
             <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider">
               <span
                 className="inline-flex items-center gap-1.5 font-semibold"

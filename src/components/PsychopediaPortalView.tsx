@@ -1,3 +1,4 @@
+import { rankPsychopedia } from '../utils/psychopediaRank';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
@@ -33,6 +34,7 @@ interface UnifiedSearchItem {
   collectionLabel: string;
   title: string;
   secondaryTitle?: string;
+  aliases?: readonly string[];
   portal: UserPortalMode;
   targetId?: string;
   interactive: boolean;
@@ -156,6 +158,7 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
         collection: 'phenomena',
         collectionLabel: `Phenomena · ${isEn ? cat.nameEn : cat.nameTr}`,
         title: getPhenomenaTermLabel(term, lang),
+        aliases: term.aliases,
         secondaryTitle: lang === 'en' ? term.nameTr : term.nameEn,
         portal: linked ? linked.portal : 'phenomena',
         targetId: linked ? linked.targetId : undefined,
@@ -166,19 +169,7 @@ export const PsychopediaPortalView: React.FC<PsychopediaPortalViewProps> = ({
     return items;
   }, [lang, isEn, azTarget]);
 
-  const searchResults = useMemo(() => {
-    const clean = query.trim().toLowerCase();
-    if (clean.length < 2) return [];
-    const matched: UnifiedSearchItem[] = [];
-    for (const item of searchIndex) {
-      const text = `${item.title} ${item.secondaryTitle ?? ''} ${item.collectionLabel}`.toLowerCase();
-      if (text.includes(clean)) {
-        matched.push(item);
-        if (matched.length >= 12) break;
-      }
-    }
-    return matched;
-  }, [query, searchIndex]);
+  const searchResults = useMemo(() => rankPsychopedia(searchIndex, query), [query, searchIndex]);
 
   return (
     <div className="relative bg-[#101C2D] text-[#F3F1EA] rounded-xl sm:rounded-2xl border border-[#34465C] ring-1 ring-inset ring-white/[0.04] overflow-hidden">
