@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://trpsikiyatri.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/" />
@@ -30,6 +30,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/hakkinda</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/hakkinda" />
@@ -352,7 +353,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/klinik/kilavuzlar</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/kilavuzlar" />
@@ -11386,6 +11387,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en/about</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/hakkinda" />
@@ -11708,7 +11710,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en/clinical/guidelines</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/klinik/kilavuzlar" />

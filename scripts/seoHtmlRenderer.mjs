@@ -223,8 +223,8 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
       : '';
 
   const disclaimer = isEn
-    ? 'Independent physician-led scientific and educational reference curated by Dr. Mehmet Doğuş Sönmez (TRPsych Labs). Not intended for individual diagnosis, prescribing, or emergency medical care. Emergencies: 112 (Turkey/EU), 999 (UK), 911 (US/Canada). Crisis helplines: 988 (US/Canada), NHS 111 (UK), 115 YEDAM (Turkey addiction counseling). Public hospital appointments (Turkey): 182 MHRS.'
-    : 'Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız bilimsel ve eğitici başvuru platformudur. Bireysel tanı, reçete, randevu veya acil müdahale yerine geçmez. Acil durumlar: 112 · Bağımlılık danışma: 115 YEDAM · Kamu hastanesi randevu: 182 MHRS.';
+    ? 'Independent physician-led scientific and educational reference curated by Dr. Mehmet Doğuş Sönmez — Medical Doctor Working in Psychiatry (TRPsych Labs). Not intended for individual diagnosis, prescribing, or emergency medical care. Emergencies: 112 (Turkey/EU), 999 (UK), 911 (US/Canada). Crisis helplines: 988 (US/Canada), NHS 111 (UK), 115 YEDAM (Turkey addiction counseling). Public hospital appointments (Turkey): 182 MHRS.'
+    : 'Psikiyatri Doktoru Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız bilimsel ve eğitici başvuru platformudur. Bireysel tanı, reçete, randevu veya acil müdahale yerine geçmez. Acil durumlar: 112 · Bağımlılık danışma: 115 YEDAM · Kamu hastanesi randevu: 182 MHRS.';
 
   return `
       <header style="max-width:1120px;margin:0 auto;padding:24px 20px;border-bottom:1px solid #D5DEE7;">

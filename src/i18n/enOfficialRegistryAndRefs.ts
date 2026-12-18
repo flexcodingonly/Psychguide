@@ -35,7 +35,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'CANMAT Official Portal',
     firstLineTherapy: 'Moderate-to-severe MDD 1st-line: Second-generation antidepressant (SSRI, SNRI, vortioxetine, bupropion, mirtazapine) and/or evidence-based psychotherapy (CBT, IPT, behavioral activation).',
     scopeAndRecommendations: '2023 update (published 2024) to the 2016 guideline: updates Level 1–4 evidence across pharmacotherapy, psychotherapy, digital interventions, lifestyle, neurostimulation (rTMS/ECT), and TRD algorithms.',
-    keyNotes: 'At 4–6 weeks of non-response, recommends dose optimization, augmentation (aripiprazole, brexpiprazole, quetiapine, lithium), or switching; emphasizes psychotherapy access and measurement-based care (MBC).'
+    keyNotes: 'At 4–6 weeks of non-response, recommends dose optimization, augmentation (aripiprazole, brexpiprazole, quetiapine, lithium), or switching; emphasizes psychotherapy access and measurement-based care (MBC).',
+    specialty: 'Mood Disorders / Adult Psychiatry',
+    editionOrVersion: 'CANMAT (2023 Update (Published 2024))',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'dep-apa-2010',
@@ -53,7 +57,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'Antidepressant monotherapy (SSRI/SNRI/bupropion/mirtazapine) or evidence-based psychotherapy alone (CBT, IPT) in mild-to-moderate cases.',
     scopeAndRecommendations: 'Three-phase management: acute phase (6–12 weeks to remission), continuation phase (≥4–9 months to prevent relapse), and maintenance phase (multi-year in chronic/recurrent illness).',
-    keyNotes: 'HISTORICAL NOTE: This 2010 APA edition has been superseded in modern treatment algorithms by CANMAT 2023/2024 and NICE NG222 (2022); retained here for historical reference.'
+    keyNotes: 'HISTORICAL NOTE: This 2010 APA edition has been superseded in modern treatment algorithms by CANMAT 2023/2024 and NICE NG222 (2022); retained here for historical reference.',
+    specialty: 'Mood Disorders / Adult Psychiatry',
+    editionOrVersion: 'APA Archive Edition',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'historical_archive'
   },
   {
     id: 'dep-nice-2022',
@@ -71,7 +79,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official NG222 Link',
     firstLineTherapy: 'Less severe depression: guided self-help, group CBT, behavioral activation, or exercise; antidepressants are not recommended routinely as first-line. More severe depression: CBT + SSRI or either per patient preference.',
     scopeAndRecommendations: 'NG222 covers adults (≥18 years) only (separate NICE NG134 applies to children and young people). Provides a choice-driven, relapse-prevention stepped-care framework.',
-    keyNotes: 'Strongly emphasizes proportional, gradual tapering when stopping antidepressants to minimize withdrawal symptoms, and prioritizes psychological therapy.'
+    keyNotes: 'Strongly emphasizes proportional, gradual tapering when stopping antidepressants to minimize withdrawal symptoms, and prioritizes psychological therapy.',
+    specialty: 'Mood Disorders / Adult Psychiatry',
+    editionOrVersion: 'NICE (2022 (NG222; CG90 yerine))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'dep-ranzcp-2020',
@@ -89,7 +101,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'RANZCP Clinical Portal',
     firstLineTherapy: 'Integrated psychotherapy and pharmacotherapy grounded in lifestyle foundations (sleep, exercise, diet).',
     scopeAndRecommendations: 'Detailed phenomenological differentiation between unipolar and bipolar depression, longitudinal course monitoring, and metabolic comorbidity care.',
-    keyNotes: 'Highlights chronobiological interventions (bright light therapy, social rhythm therapy) and high-level evidence for lithium augmentation.'
+    keyNotes: 'Highlights chronobiological interventions (bright light therapy, social rhythm therapy) and high-level evidence for lithium augmentation.',
+    specialty: 'Mood Disorders / Adult Psychiatry',
+    editionOrVersion: 'RANZCP (2020)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'dep-glad-pc-2018',
@@ -107,7 +123,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'AAP Pediatrics Official Publication',
     firstLineTherapy: 'In moderate-to-severe adolescent depression, FDA-approved fluoxetine (10–20 mg) or escitalopram + CBT / Interpersonal Therapy for Adolescents (IPT-A).',
     scopeAndRecommendations: 'Annual universal depression screening for all adolescents ≥12 years (PHQ-A), integrating family and school stakeholders.',
-    keyNotes: 'Weekly safety monitoring during the first 4 weeks after medication initiation (boxed warning surveillance for emergent suicidality).'
+    keyNotes: 'Weekly safety monitoring during the first 4 weeks after medication initiation (boxed warning surveillance for emergent suicidality).',
+    specialty: 'Mood Disorders / Adult Psychiatry',
+    editionOrVersion: 'AAP (GLAD-PC) (2018)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'peri-canmat-2016',
@@ -125,7 +145,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'CANMAT Official Webpage',
     firstLineTherapy: 'SSRIs / SNRIs (desvenlafaxine, venlafaxine, escitalopram) are first-line for both depressive and vasomotor symptoms (hot flashes).',
     scopeAndRecommendations: 'Assessment and management of perimenopausal depression driven by neurobiological sensitivity to estrogen fluctuations.',
-    keyNotes: 'Estrogen replacement alone is not recommended as standalone MDD therapy; coordinate with gynecology when vasomotor symptoms predominate.'
+    keyNotes: 'Estrogen replacement alone is not recommended as standalone MDD therapy; coordinate with gynecology when vasomotor symptoms predominate.',
+    specialty: 'Women’s Mental Health & Perimenopause',
+    editionOrVersion: 'CANMAT (2016)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'peri-nams-2018',
@@ -143,7 +167,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'North American Menopause Society',
     firstLineTherapy: 'Evidence-based antidepressants (SSRI/SNRI) and CBT; adjunctive transdermal estrogen when severe vasomotor symptoms co-occur.',
     scopeAndRecommendations: 'Joint clinical consensus statement from the North American Menopause Society and Women & Mood Disorders Task Force.',
-    keyNotes: 'Women with prior depression history face markedly elevated perimenopausal relapse risk; sleep disruption further amplifies depressive severity.'
+    keyNotes: 'Women with prior depression history face markedly elevated perimenopausal relapse risk; sleep disruption further amplifies depressive severity.',
+    specialty: 'Women’s Mental Health & Perimenopause',
+    editionOrVersion: 'NAMS / NNDC (2018)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-canmat-isbd-2018',
@@ -161,7 +189,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'CANMAT Guidelines Link',
     firstLineTherapy: 'Acute Mania: lithium, divalproex, quetiapine, aripiprazole, or risperidone (mono or combo). Bipolar Depression: quetiapine, lurasidone, lithium, lamotrigine.',
     scopeAndRecommendations: 'Globally adopted evidence-based bipolar guideline grading interventions across acute mania, bipolar depression, and maintenance.',
-    keyNotes: 'Lithium is first-line in maintenance with strong observational suicide-reduction evidence (though RCT/meta-analytic certainty varies). Antidepressant monotherapy is avoided in Bipolar I depression due to manic switch/cycle acceleration; Bipolar II requires careful clinical judgment.'
+    keyNotes: 'Lithium is first-line in maintenance with strong observational suicide-reduction evidence (though RCT/meta-analytic certainty varies). Antidepressant monotherapy is avoided in Bipolar I depression due to manic switch/cycle acceleration; Bipolar II requires careful clinical judgment.',
+    specialty: 'Mood Disorders / Bipolar Spectrum',
+    editionOrVersion: 'CANMAT / ISBD (2018)',
+    doi: '10.1111/bdi.12609',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-apa-2002',
@@ -179,7 +212,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines',
     firstLineTherapy: 'Mood stabilizers (lithium, valproate) and atypical antipsychotics.',
     scopeAndRecommendations: 'Phase-specific pharmacotherapy, psychosocial interventions (social rhythm therapy), suicide risk management, and ECT indications.',
-    keyNotes: 'HISTORICAL NOTE: This 2002/2005 guideline has been superseded by CANMAT/ISBD 2018 and NICE CG185 (including 2020–2025 valproate restrictions); preserved as a foundational historical entry.'
+    keyNotes: 'HISTORICAL NOTE: This 2002/2005 guideline has been superseded by CANMAT/ISBD 2018 and NICE CG185 (including 2020–2025 valproate restrictions); preserved as a foundational historical entry.',
+    specialty: 'Mood Disorders / Bipolar Spectrum',
+    editionOrVersion: 'APA Archive Edition',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'historical_archive'
   },
   {
     id: 'bip-nice-2014',
@@ -197,7 +234,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG185 Link',
     firstLineTherapy: 'Acute mania: haloperidol, olanzapine, risperidone, or quetiapine; maintenance: lithium (or olanzapine, quetiapine, or restricted valproate if lithium is unsuitable).',
     scopeAndRecommendations: 'Primary and specialist care assessment, risky-behavior management, and strict valproate prescribing controls in reproductive-age patients.',
-    keyNotes: 'Valproate is prohibited in females of childbearing potential without a Pregnancy Prevention Program (PPP); UK MHRA/NICE uniquely mandate two-specialist sign-off for initiating <55 years, while EMA and TITCK enforce PPP plus >=3-month male contraception/no sperm donation precautions.'
+    keyNotes: 'Valproate is prohibited in females of childbearing potential without a Pregnancy Prevention Program (PPP); UK MHRA/NICE uniquely mandate two-specialist sign-off for initiating <55 years, while EMA and TITCK enforce PPP plus >=3-month male contraception/no sperm donation precautions.',
+    specialty: 'Mood Disorders / Bipolar Spectrum',
+    editionOrVersion: 'NICE (2014 (Updated 2020/2023/2025))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-bap-2016',
@@ -215,7 +256,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'British Association for Psychopharmacology',
     firstLineTherapy: 'Evidence-based pharmacotherapy, combination strategies for rapid cycling, and long-term lithium prophylaxis.',
     scopeAndRecommendations: 'BAP expert consensus addressing pharmacodynamic synergies and long-term organ toxicity monitoring.',
-    keyNotes: 'Incorporates BALANCE trial data confirming superiority of lithium + valproate combination in refractory relapse prevention.'
+    keyNotes: 'Incorporates BALANCE trial data confirming superiority of lithium + valproate combination in refractory relapse prevention.',
+    specialty: 'Mood Disorders / Bipolar Spectrum',
+    editionOrVersion: 'BAP (2016)',
+    doi: '10.1177/0269881116644544',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-ranzcp-2020',
@@ -233,7 +279,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'RANZCP Mood Guidelines',
     firstLineTherapy: 'Tailored Bipolar I vs II algorithms anchored on lithium maintenance.',
     scopeAndRecommendations: 'Biopsychosocial care integrating sleep hygiene, shift-work avoidance, family psychoeducation, and substance exclusion.',
-    keyNotes: 'Highlights lamotrigine and quetiapine monotherapy efficacy in Bipolar II depression.'
+    keyNotes: 'Highlights lamotrigine and quetiapine monotherapy efficacy in Bipolar II depression.',
+    specialty: 'Mood Disorders / Bipolar Spectrum',
+    editionOrVersion: 'RANZCP (2020)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-consensus-parker-2017',
@@ -251,7 +301,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Acta Psychiatrica Scandinavica Link',
     firstLineTherapy: 'Broad global agreement: antipsychotics/lithium for acute mania and lithium as the #1 maintenance standard.',
     scopeAndRecommendations: 'Comparative meta-review across CANMAT, APA, NICE, BAP, RANZCP, and WFSBP guidelines (Acta Psychiatr Scand, 135: 515–526).',
-    keyNotes: 'Greatest divergence concerns antidepressant use in bipolar depression, with CANMAT and ISBD imposing the strictest restrictions.'
+    keyNotes: 'Greatest divergence concerns antidepressant use in bipolar depression, with CANMAT and ISBD imposing the strictest restrictions.',
+    specialty: 'Mood Disorders / Bipolar Spectrum',
+    editionOrVersion: 'Consensus Study (2017)',
+    doi: '10.1111/acps.12727',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-canadian-2017',
@@ -269,7 +324,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Journal of Psychiatry Link',
     firstLineTherapy: 'Second-generation (atypical) antipsychotics (aripiprazole, risperidone, olanzapine, quetiapine, ziprasidone).',
     scopeAndRecommendations: 'Low-dose initiation in first-episode psychosis, metabolic syndrome prevention, and prompt clozapine initiation in Treatment-Resistant Schizophrenia (TRS).',
-    keyNotes: 'After 2 failed adequate antipsychotic trials, do not cycle to a 3rd standard antipsychotic—move directly to clozapine.'
+    keyNotes: 'After 2 failed adequate antipsychotic trials, do not cycle to a 3rd standard antipsychotic—move directly to clozapine.',
+    specialty: 'Psychotic Disorders',
+    editionOrVersion: 'Canadian Guidelines (2017)',
+    doi: '10.1177/0706743717723827',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-nice-2014',
@@ -287,7 +347,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG178 Portal',
     firstLineTherapy: 'Oral antipsychotic pharmacotherapy + individual Cognitive Behavioral Therapy for Psychosis (CBTp) and family intervention.',
     scopeAndRecommendations: 'Early Intervention in Psychosis (EIP) teams and proactive discussion of Long-Acting Injectable (LAI) depots when adherence is vulnerable.',
-    keyNotes: 'Mandatory physical health surveillance (weight, waist circumference, fasting glucose, lipids, ECG/QTc).'
+    keyNotes: 'Mandatory physical health surveillance (weight, waist circumference, fasting glucose, lipids, ECG/QTc).',
+    specialty: 'Psychotic Disorders',
+    editionOrVersion: 'NICE (2014)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-sign-2013',
@@ -305,7 +369,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'SIGN Official Website',
     firstLineTherapy: 'Individualized atypical antipsychotic selection matched to metabolic and extrapyramidal vulnerability.',
     scopeAndRecommendations: 'Relapse prevention, cognitive remediation, supported employment, and social rehabilitation.',
-    keyNotes: 'Documents proven efficacy of clozapine in reducing suicidality and persistent aggression.'
+    keyNotes: 'Documents proven efficacy of clozapine in reducing suicidality and persistent aggression.',
+    specialty: 'Psychotic Disorders',
+    editionOrVersion: 'SIGN (2013)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-apa-2021',
@@ -323,7 +391,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA PsychiatryOnline Guideline',
     firstLineTherapy: 'Antipsychotic pharmacotherapy combined with an evidence-based psychosocial care plan.',
     scopeAndRecommendations: 'Comprehensive assessment, balancing sedation/metabolic burden, structured Tardive Dyskinesia screening (AIMS), and VMAT2 inhibitor guidance.',
-    keyNotes: 'If tardive dyskinesia develops, consider adding a VMAT2 inhibitor (valbenazine, deutetrabenazine) or switching to clozapine rather than abrupt withdrawal.'
+    keyNotes: 'If tardive dyskinesia develops, consider adding a VMAT2 inhibitor (valbenazine, deutetrabenazine) or switching to clozapine rather than abrupt withdrawal.',
+    specialty: 'Psychotic Disorders',
+    editionOrVersion: 'APA (2021)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-ranzcp-2016',
@@ -341,7 +413,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'RANZCP Clinical Guidelines',
     firstLineTherapy: 'Second-generation antipsychotics anchored in shared decision-making and quality-of-life goals.',
     scopeAndRecommendations: 'Physical health monitoring, smoking cessation support, and comorbid cannabis/amphetamine risk management.',
-    keyNotes: 'Recommends openly discussing monthly or 3-monthly LAI options early in treatment to support continuity.'
+    keyNotes: 'Recommends openly discussing monthly or 3-monthly LAI options early in treatment to support continuity.',
+    specialty: 'Psychotic Disorders',
+    editionOrVersion: 'RANZCP (2016)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-canadian-2014',
@@ -359,7 +435,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Journal of Psychiatry Link',
     firstLineTherapy: 'GAD: escitalopram, sertraline, venlafaxine XR, duloxetine, pregabalin. Panic & Social Anxiety: SSRI, SNRI, CBT.',
     scopeAndRecommendations: 'Systematic 1st-, 2nd-, and 3rd-line pharmacotherapy and CBT hierarchy across all anxiety subtypes.',
-    keyNotes: 'Medication is not recommended for specific phobia—in vivo exposure therapy is the definitive treatment. Restrict benzodiazepines to short-term crisis use.'
+    keyNotes: 'Medication is not recommended for specific phobia—in vivo exposure therapy is the definitive treatment. Restrict benzodiazepines to short-term crisis use.',
+    specialty: 'Anxiety Disorders',
+    editionOrVersion: 'Canadian Guidelines (2014)',
+    doi: '10.1177/070674371405900602',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-canmat-2012',
@@ -377,7 +458,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'CANMAT Guidelines Link',
     firstLineTherapy: 'SSRI / SNRI or pregabalin monotherapy.',
     scopeAndRecommendations: 'Neurobiological targeting of somatic anxiety, muscle tension, and chronic worry loops.',
-    keyNotes: 'Pregabalin provides rapid anxiolytic relief particularly in GAD with prominent somatic tension and sleep disturbance.'
+    keyNotes: 'Pregabalin provides rapid anxiolytic relief particularly in GAD with prominent somatic tension and sleep disturbance.',
+    specialty: 'Anxiety Disorders',
+    editionOrVersion: 'CANMAT (2012)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-nice-gad-panic-2011',
@@ -395,7 +480,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG113 Guidance',
     firstLineTherapy: 'Sertraline (1st-choice SSRI for cost-effectiveness and safety) or individual CBT.',
     scopeAndRecommendations: 'Stepped-care model strictly advising AGAINST long-term benzodiazepine prescribing in GAD due to dependence.',
-    keyNotes: 'Panic management centers on psychoeducation, paced breathing, and dismantling agoraphobic avoidance.'
+    keyNotes: 'Panic management centers on psychoeducation, paced breathing, and dismantling agoraphobic avoidance.',
+    specialty: 'Anxiety Disorders',
+    editionOrVersion: 'NICE (2011 (Updated 2019))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-apa-panic-2009',
@@ -413,7 +502,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'SSRI, SNRI, or Panic-Focused Cognitive Behavioral Therapy (CBT).',
     scopeAndRecommendations: 'Acute panic stabilization and reduction of anticipatory anxiety with or without agoraphobia.',
-    keyNotes: 'HISTORICAL NOTE: This 2009 guideline has been updated by NICE CG113 (2019), RANZCP 2018, and Canadian guidelines; starting at half the depression dose to limit activation remains clinically valid.'
+    keyNotes: 'HISTORICAL NOTE: This 2009 guideline has been updated by NICE CG113 (2019), RANZCP 2018, and Canadian guidelines; starting at half the depression dose to limit activation remains clinically valid.',
+    specialty: 'Anxiety Disorders',
+    editionOrVersion: 'APA Archive Edition',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'historical_archive'
   },
   {
     id: 'anx-nice-social-2013',
@@ -431,7 +524,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG159 Portal',
     firstLineTherapy: 'Individual CBT (Clark & Wells or Heimberg protocol); if pharmacotherapy is preferred, escitalopram or sertraline.',
     scopeAndRecommendations: 'Identification across children, adolescents, and adults, separating performance-only from generalized social anxiety.',
-    keyNotes: 'Individual CBT outperforms group therapy in clinical efficacy for social anxiety disorder.'
+    keyNotes: 'Individual CBT outperforms group therapy in clinical efficacy for social anxiety disorder.',
+    specialty: 'Anxiety Disorders',
+    editionOrVersion: 'NICE (2013)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-ranzcp-2018',
@@ -449,7 +546,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'RANZCP Anxiety Portal',
     firstLineTherapy: 'Evidence-based CBT and SSRI/SNRI pharmacotherapy.',
     scopeAndRecommendations: 'Australian and New Zealand consensus covering comorbid depression and alcohol misuse risk.',
-    keyNotes: 'Continue pharmacotherapy for at least 12 months following remission to prevent relapse.'
+    keyNotes: 'Continue pharmacotherapy for at least 12 months following remission to prevent relapse.',
+    specialty: 'Anxiety Disorders',
+    editionOrVersion: 'RANZCP (2018)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'ocd-canadian-2014',
@@ -467,7 +568,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Journal of Psychiatry Link',
     firstLineTherapy: 'High-dose SSRI (sertraline 200 mg, escitalopram 20–30 mg, fluoxetine 60–80 mg, fluvoxamine 300 mg) + CBT with Exposure and Response Prevention (ERP).',
     scopeAndRecommendations: 'Emphasizes slower response onset (8–12 weeks) and higher SSRI target doses in OCD compared with MDD.',
-    keyNotes: 'Low-dose atypical antipsychotic augmentation (aripiprazole or risperidone) has Level 1 evidence in SSRI-refractory OCD.'
+    keyNotes: 'Low-dose atypical antipsychotic augmentation (aripiprazole or risperidone) has Level 1 evidence in SSRI-refractory OCD.',
+    specialty: 'OCD & Related Disorders',
+    editionOrVersion: 'Canadian Guidelines (2014)',
+    doi: '10.1177/070674371405900602',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'ocd-nice-2005',
@@ -485,7 +591,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG31 Guidance',
     firstLineTherapy: 'ERP-based CBT for mild functional impairment; combined CBT + SSRI for moderate-to-severe impairment.',
     scopeAndRecommendations: 'Diagnostic pathways across children and adults, plus clomipramine positioning in treatment-resistant OCD/BDD.',
-    keyNotes: 'Clomipramine (TCA) is highly potent but reserved as 2nd-line after SSRIs due to anticholinergic and cardiotoxic risks.'
+    keyNotes: 'Clomipramine (TCA) is highly potent but reserved as 2nd-line after SSRIs due to anticholinergic and cardiotoxic risks.',
+    specialty: 'OCD & Related Disorders',
+    editionOrVersion: 'NICE (2005)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'ocd-apa-2007',
@@ -503,7 +613,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'Cognitive Behavioral Therapy (ERP) and/or SSRI monotherapy.',
     scopeAndRecommendations: 'Treatment duration, resistance steps, and last-resort neurosurgical / Deep Brain Stimulation (DBS) criteria.',
-    keyNotes: 'HISTORICAL NOTE: Retained for historical context; modern algorithms incorporate high-dose SSRI + ERP, atypical antipsychotic augmentation, and rTMS updates from Canadian/NICE CG31 guidance.'
+    keyNotes: 'HISTORICAL NOTE: Retained for historical context; modern algorithms incorporate high-dose SSRI + ERP, atypical antipsychotic augmentation, and rTMS updates from Canadian/NICE CG31 guidance.',
+    specialty: 'OCD & Related Disorders',
+    editionOrVersion: 'APA Archive Edition',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'historical_archive'
   },
   {
     id: 'tricho-apa-2016',
@@ -521,7 +635,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American Psychiatric Association',
     firstLineTherapy: 'Habit Reversal Training (HRT) and N-Acetylcysteine (NAC: 1200–2400 mg/day).',
     scopeAndRecommendations: 'Evidence-based management of impulse-control and body-focused repetitive behaviors (BFRBs).',
-    keyNotes: 'SSRI monotherapy shows limited efficacy in pure trichotillomania; behavioral HRT and glutamatergic NAC hold the strongest evidence.'
+    keyNotes: 'SSRI monotherapy shows limited efficacy in pure trichotillomania; behavioral HRT and glutamatergic NAC hold the strongest evidence.',
+    specialty: 'OCD & Related Disorders',
+    editionOrVersion: 'APA (2016)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'ptsd-canadian-2014',
@@ -539,7 +657,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Journal of Psychiatry Link',
     firstLineTherapy: 'Trauma-Focused CBT (TF-CBT), EMDR, and paroxetine, sertraline, venlafaxine, or fluoxetine.',
     scopeAndRecommendations: 'Comprehensive trauma pharmacotherapy and psychotherapy hierarchy; includes Level 2 evidence for prazosin in trauma nightmares.',
-    keyNotes: 'Benzodiazepines are strictly NOT recommended in PTSD because they impair emotional trauma processing and carry dependence risk.'
+    keyNotes: 'Benzodiazepines are strictly NOT recommended in PTSD because they impair emotional trauma processing and carry dependence risk.',
+    specialty: 'Trauma & Stressor-Related Disorders',
+    editionOrVersion: 'Canadian Guidelines (2014)',
+    doi: '10.1177/070674371405900602',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'ptsd-nice-2018',
@@ -557,7 +680,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official NG116 Portal',
     firstLineTherapy: 'Trauma-focused psychotherapy (TF-CBT, EMDR); pharmacotherapy offered when patients prefer medication or cannot access therapy.',
     scopeAndRecommendations: 'Routine single-session psychological debriefing immediately after trauma is CONTRAINDICATED due to potential harm/re-traumatization.',
-    keyNotes: 'Active monitoring ("watchful waiting") and practical safety stabilization are prioritized during the first month.'
+    keyNotes: 'Active monitoring ("watchful waiting") and practical safety stabilization are prioritized during the first month.',
+    specialty: 'Trauma & Stressor-Related Disorders',
+    editionOrVersion: 'NICE (2018)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'ptsd-apa-2004',
@@ -575,7 +702,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'SSRIs (sertraline and paroxetine are FDA-approved) and exposure-based CBT protocols.',
     scopeAndRecommendations: 'Targeting intrusion, avoidance, and hyperarousal clusters via integrated psychotherapy and pharmacotherapy.',
-    keyNotes: 'HISTORICAL NOTE: Superseded by VA/DoD 2023 and NICE NG116; rely on VA/DoD 2023 for trauma-focused psychotherapy hierarchy and the nightmare vs global PTSD prazosin distinction.'
+    keyNotes: 'HISTORICAL NOTE: Superseded by VA/DoD 2023 and NICE NG116; rely on VA/DoD 2023 for trauma-focused psychotherapy hierarchy and the nightmare vs global PTSD prazosin distinction.',
+    specialty: 'Trauma & Stressor-Related Disorders',
+    editionOrVersion: 'APA Archive Edition',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'superseded'
   },
   {
     id: 'ptsd-va-dod-2023',
@@ -593,7 +724,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Veterans Affairs Health Quality Portal',
     firstLineTherapy: 'Individual trauma-focused psychotherapies (CPT, PE, EMDR) are strongly prioritized over pharmacotherapy. Medications if needed: paroxetine, sertraline, or venlafaxine.',
     scopeAndRecommendations: '2023 update to the 2017 guideline: reaffirms psychotherapy superiority and downgrades prazosin for nightmares to weak/conditional following mixed large-trial data.',
-    keyNotes: 'Recommends AGAINST benzodiazepines and cannabis/cannabinoids for PTSD due to lack of efficacy and potential harm.'
+    keyNotes: 'Recommends AGAINST benzodiazepines and cannabis/cannabinoids for PTSD due to lack of efficacy and potential harm.',
+    specialty: 'Trauma & Stressor-Related Disorders',
+    editionOrVersion: 'VA / DoD (2023 Update)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'did-isstd-2011',
@@ -611,7 +746,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'International Society for the Study of Trauma and Dissociation',
     firstLineTherapy: 'Phase-oriented psychotherapy: 1) Safety, symptom stabilization, psychoeducation; 2) Trauma memory processing; 3) Identity integration and rehabilitation.',
     scopeAndRecommendations: 'Primary international clinical guideline for severe childhood trauma-related dissociation, amnesia, and identity fragmentation.',
-    keyNotes: 'No specific medication cures DID; pharmacotherapy targets comorbid depression, anxiety, or intrusive trauma symptoms. Hypnosis should be used only by trained specialists for stabilization.'
+    keyNotes: 'No specific medication cures DID; pharmacotherapy targets comorbid depression, anxiety, or intrusive trauma symptoms. Hypnosis should be used only by trained specialists for stabilization.',
+    specialty: 'Dissociative Disorders & Trauma',
+    editionOrVersion: 'ISSTD (2011)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-canadian-2023',
@@ -629,7 +768,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Medical Association Journal (CMAJ)',
     firstLineTherapy: 'Naltrexone (50 mg/day) or acamprosate (1st-line for craving and relapse prevention), plus clinical guidance regarding sertraline in comorbid depression.',
     scopeAndRecommendations: 'Canada’s latest national AUD guideline covering benzodiazepine withdrawal protocols (diazepam/lorazepam) and motivational interviewing.',
-    keyNotes: 'Naltrexone blunts alcohol reward and craving (CONTRAINDICATED in active opioid use); acamprosate stabilizes glutamatergic hyperactivity to sustain abstinence.'
+    keyNotes: 'Naltrexone blunts alcohol reward and craving (CONTRAINDICATED in active opioid use); acamprosate stabilizes glutamatergic hyperactivity to sustain abstinence.',
+    specialty: 'Addiction Psychiatry',
+    editionOrVersion: 'Canadian Guidelines (2023)',
+    doi: '10.1503/cmaj.230777',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-canadian-older-2020',
@@ -647,7 +791,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Centre on Substance Use and Addiction',
     firstLineTherapy: 'Age-adapted psychosocial care, renally/hepatically adjusted pharmacotherapy, and acamprosate.',
     scopeAndRecommendations: 'Addresses reduced hepatic clearance, fall/fracture risk, polypharmacy interactions, and Wernicke-Korsakoff cognitive prevention in older adults.',
-    keyNotes: 'Prefer short-acting agents (e.g., lorazepam) over long-acting benzodiazepines in older adults and monitor closely for sedation and delirium.'
+    keyNotes: 'Prefer short-acting agents (e.g., lorazepam) over long-acting benzodiazepines in older adults and monitor closely for sedation and delirium.',
+    specialty: 'Addiction Psychiatry',
+    editionOrVersion: 'Canadian Guidelines (Older Adults) (2020)',
+    doi: '10.1177/0706743720970860',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-bccsu-2019',
@@ -665,7 +814,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'British Columbia Centre on Substance Use',
     firstLineTherapy: 'Symptom-triggered diazepam/lorazepam protocol guided by CIWA-Ar in acute withdrawal.',
     scopeAndRecommendations: 'Mild-to-severe withdrawal stratification, outpatient vs inpatient detox criteria, and relapse-prevention medications.',
-    keyNotes: 'Covers gabapentin/topiramate outpatient alternatives and high-dose oral/parenteral thiamine supplementation.'
+    keyNotes: 'Covers gabapentin/topiramate outpatient alternatives and high-dose oral/parenteral thiamine supplementation.',
+    specialty: 'Addiction Psychiatry',
+    editionOrVersion: 'BCCSU (2019)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-nice-2011',
@@ -683,7 +836,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG115 Portal',
     firstLineTherapy: 'Chlordiazepoxide/diazepam for assisted withdrawal; acamprosate or oral naltrexone + CBT/motivational therapy for maintenance.',
     scopeAndRecommendations: 'NHS stepped-care model, hepatic complication screening, and emergency delirium tremens management.',
-    keyNotes: 'Disulfiram is reserved as 2nd-line for motivated patients targeting total abstinence, ideally with supervised administration.'
+    keyNotes: 'Disulfiram is reserved as 2nd-line for motivated patients targeting total abstinence, ideally with supervised administration.',
+    specialty: 'Addiction Psychiatry',
+    editionOrVersion: 'NICE (2011 (Updated))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-apa-2018',
@@ -701,7 +858,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines Portal',
     firstLineTherapy: 'Naltrexone (oral or monthly IM depot) and acamprosate are first-line medications.',
     scopeAndRecommendations: 'Pharmacotherapy selection aligned with patient goals (abstinence or reduced heavy drinking) in moderate-to-severe AUD.',
-    keyNotes: 'Topiramate and gabapentin are evidence-based second-line alternatives when first-line agents fail or are poorly tolerated.'
+    keyNotes: 'Topiramate and gabapentin are evidence-based second-line alternatives when first-line agents fail or are poorly tolerated.',
+    specialty: 'Addiction Psychiatry',
+    editionOrVersion: 'APA (2018)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-efns-wernicke-2010',
@@ -719,7 +880,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'European Academy of Neurology',
     firstLineTherapy: 'High-dose parenteral thiamine (Vitamin B1): 200–500 mg IV TID for 3–5 days in suspected Wernicke; 100–200 mg/day IV/IM for prophylaxis.',
     scopeAndRecommendations: 'The classic triad (ophthalmoplegia/nystagmus, ataxia, confusion) appears fully in only a minority of cases—initiate empirically on clinical suspicion.',
-    keyNotes: 'CRITICAL RULE: Always administer parenteral thiamine alongside glucose-containing fluids in malnourished/AUD patients; HOWEVER, in life-threatening hypoglycemia, NEVER delay dextrose administration while waiting for thiamine (give concurrently or immediately after).'
+    keyNotes: 'CRITICAL RULE: Always administer parenteral thiamine alongside glucose-containing fluids in malnourished/AUD patients; HOWEVER, in life-threatening hypoglycemia, NEVER delay dextrose administration while waiting for thiamine (give concurrently or immediately after).',
+    specialty: 'Addiction Psychiatry',
+    editionOrVersion: 'EFNS (2010)',
+    doi: '10.1111/j.1468-1331.2010.03153.x',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'oud-bccsu-asam-2020',
@@ -737,7 +903,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American Society of Addiction Medicine',
     firstLineTherapy: 'Opioid Agonist Therapy (OAT): buprenorphine/naloxone first choice, methadone, and slow-release oral morphine (SROM).',
     scopeAndRecommendations: 'Harm reduction, community take-home naloxone overdose kits, and safe fentanyl-era induction protocols.',
-    keyNotes: 'Standalone withdrawal management ("cold detox") sharply increases relapse and fatal overdose risk; long-term OAT maintenance is first-line evidence-based care.'
+    keyNotes: 'Standalone withdrawal management ("cold detox") sharply increases relapse and fatal overdose risk; long-term OAT maintenance is first-line evidence-based care.',
+    specialty: 'Addiction Psychiatry',
+    editionOrVersion: 'BCCSU / ASAM (2020 (Updated 2023))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'rls-aasm-2025',
@@ -755,7 +925,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American Academy of Sleep Medicine',
     firstLineTherapy: 'Alpha-2-delta ligands (gabapentin, gabapentin enacarbil, pregabalin — strong recommendation, moderate certainty) plus iron repletion.',
     scopeAndRecommendations: 'Measure morning fasting serum ferritin and transferrin saturation (TSAT) regardless of anemia: ferritin <=75 ng/mL or TSAT <20% warrants oral or IV iron; ferritin 75–100 ng/mL warrants IV iron ONLY (ferric carboxymaltose).',
-    keyNotes: 'Standard dopamine agonists (pramipexole, ropinirole, rotigotine) carry a conditional recommendation AGAINST standard use due to high augmentation risk.'
+    keyNotes: 'Standard dopamine agonists (pramipexole, ropinirole, rotigotine) carry a conditional recommendation AGAINST standard use due to high augmentation risk.',
+    specialty: 'Sleep Medicine & Neuropsychiatry',
+    editionOrVersion: 'AASM (2025 (JCSM Jan 2025))',
+    doi: '10.5664/jcsm.11390',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'pmdd-acog-2023',
@@ -773,7 +948,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American College of Obstetricians & Gynecologists',
     firstLineTherapy: 'Continuous or luteal-phase (~14 days premenstrual) SSRI therapy (strong recommendation, moderate certainty) or drospirenone/ethinyl estradiol COCs + CBT.',
     scopeAndRecommendations: 'Diagnostic confirmation requires >=2 consecutive cycles of prospective daily symptom charting (e.g., DRSP) to differentiate PMDD from premenstrual exacerbation of MDD.',
-    keyNotes: 'SSRIs act within hours to days in PMDD via allopregnanolone modulation, making luteal-phase dosing clinically effective.'
+    keyNotes: 'SSRIs act within hours to days in PMDD via allopregnanolone modulation, making luteal-phase dosing clinically effective.',
+    specialty: 'Women’s Mental Health & Reproductive Psychiatry',
+    editionOrVersion: 'ACOG (2023 (Obstet Gynecol Dec 2023))',
+    doi: '10.1097/AOG.0000000000005426',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'cat-bap-2023',
@@ -791,7 +971,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'British Association for Psychopharmacology',
     firstLineTherapy: 'High-dose lorazepam (or diazepam/zolpidem), and early Electroconvulsive Therapy (ECT) for lorazepam non-response or malignant catatonia.',
     scopeAndRecommendations: 'Structured Bush-Francis Catatonia Rating Scale assessment, avoiding D2 antagonists in malignant catatonia/NMS, and screening for organic causes such as anti-NMDAR encephalitis.',
-    keyNotes: 'A negative lorazepam challenge does NOT rule out catatonia or underlying autoimmune/neurological etiologies.'
+    keyNotes: 'A negative lorazepam challenge does NOT rule out catatonia or underlying autoimmune/neurological etiologies.',
+    specialty: 'Emergency Psychiatry & Crisis Management',
+    editionOrVersion: 'BAP (2023)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'selfharm-nice-ng225-2022',
@@ -809,7 +993,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official NG225 Portal',
     firstLineTherapy: 'Comprehensive individualized psychosocial assessment, collaborative safety planning, lethal-means restriction, and structured psychological therapies (CBT/DBT).',
     scopeAndRecommendations: 'Non-judgmental emergency, primary care, and specialist assessment and follow-up following self-harm or suicidal crises.',
-    keyNotes: 'CORE RULE: Do NOT use risk assessment tools or numeric scales alone to predict repeat self-harm/suicide or determine admission or discharge decisions.'
+    keyNotes: 'CORE RULE: Do NOT use risk assessment tools or numeric scales alone to predict repeat self-harm/suicide or determine admission or discharge decisions.',
+    specialty: 'Emergency Psychiatry & Crisis Management',
+    editionOrVersion: 'NICE (2022)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'bzd-asam-2025',
@@ -1112,6 +1300,68 @@ export const OFFICIAL_GUIDELINES_REGISTRY_EN: OfficialDiseaseGuideline[] = [
     editionOrVersion: 'mhGAP 2023 Update',
     verificationStatus: 'bibliographic_verified',
     publicationStatus: 'active'
+  },
+  {
+    id: 'eau-sexual-reproductive-2024',
+    category: 'Konsültasyon-Liyezon & Tıbbi Kılavuzlar',
+    subCategory: 'Sexual Dysfunctions & Urological Differential Diagnosis',
+    guidelineName: 'EAU Sexual and Reproductive Health Guidelines',
+    organizationAcronym: 'EAU',
+    location: 'Europe / International',
+    locationFlag: '🇪🇺 🌐',
+    year: '2024–2025 (Living Guideline)',
+    hasPdf: false,
+    websiteUrl: 'https://uroweb.org/guidelines/sexual-and-reproductive-health',
+    websiteLabel: 'European Association of Urology (EAU)',
+    firstLineTherapy: 'Cardiovascular/endocrine screening + lifestyle optimization and PDE5 inhibitors for erectile dysfunction (contraindicated with nitrates); behavioral techniques + on-demand dapoxetine or daily SSRI/topical agents for premature ejaculation.',
+    scopeAndRecommendations: 'Defines multidisciplinary diagnosis and psychosexual therapy integration across urological, vascular, neurogenic, and drug-induced sexual dysfunctions.',
+    keyNotes: 'Distinguish psychotropic-induced sexual dysfunction (SSRIs/SNRIs, prolactin-raising antipsychotics) from primary organic urological pathology.',
+    specialty: 'Sexual Medicine & Consultation-Liaison Psychiatry',
+    editionOrVersion: 'EAU Living Guidelines',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
+  },
+  {
+    id: 'isswsh-hsdd-2021',
+    category: 'Kadın Ruh Sağlığı & PMDB',
+    subCategory: 'Female Hypoactive Sexual Desire Disorder (HSDD)',
+    guidelineName: 'ISSWSH Clinical Practice Guideline for the Use of Systemic Testosterone for Hypoactive Sexual Desire Disorder in Women',
+    organizationAcronym: 'ISSWSH',
+    location: 'International',
+    locationFlag: '🌐',
+    year: '2021',
+    hasPdf: false,
+    websiteUrl: 'https://pubmed.ncbi.nlm.nih.gov/33792440/',
+    websiteLabel: 'PubMed Record (PMID: 33792440)',
+    firstLineTherapy: 'Biopsychosocial assessment (excluding depression, relationship strain, and SSRI/SNRI exposure) + psychosexual therapy; physiological-range transdermal testosterone may be considered only in postmenopausal HSDD.',
+    scopeAndRecommendations: 'Defines evidence limits, baseline/serial serum testosterone monitoring, androgenic adverse-event surveillance, and off-label regulatory boundaries for systemic testosterone.',
+    keyNotes: 'Systemic testosterone is not routinely recommended in premenopausal women due to insufficient long-term safety evidence.',
+    specialty: 'Sexual Medicine & Women’s Mental Health',
+    editionOrVersion: 'ISSWSH 2021 Consensus',
+    pmid: '33792440',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
+  },
+  {
+    id: 'acog-fsd-213-2019',
+    category: 'Kadın Ruh Sağlığı & PMDB',
+    subCategory: 'Female Sexual Dysfunctions',
+    guidelineName: 'ACOG Practice Bulletin No. 213: Female Sexual Dysfunction',
+    organizationAcronym: 'ACOG',
+    location: 'USA',
+    locationFlag: '🇺🇸',
+    year: '2019',
+    hasPdf: false,
+    websiteUrl: 'https://pubmed.ncbi.nlm.nih.gov/31241598/',
+    websiteLabel: 'PubMed Record (PMID: 31241598)',
+    firstLineTherapy: 'Structured psychosexual history, pelvic pain and psychiatric comorbidity screening, psychological interventions (sex/couples therapy, CBT), local vaginal estrogen (GSM), and shared decision-making on pharmacotherapy.',
+    scopeAndRecommendations: 'Outlines integrated gynecologic, endocrine, and psychiatric management (including SSRI-related dysfunction) across desire, arousal, orgasm, and genito-pelvic pain disorders.',
+    keyNotes: 'Account for regional regulatory availability (e.g., flibanserin/bremelanotide carry US FDA approval only and are not approved across Europe/Turkey).',
+    specialty: 'Women’s Mental Health & Sexual Medicine',
+    editionOrVersion: 'ACOG Practice Bulletin No. 213',
+    pmid: '31241598',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   }
 ];
 
@@ -1132,7 +1382,13 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Leading global evidence-based prescribing reference used by psychiatrists for drug selection, dose equivalence, side-effect management, lab monitoring, and interaction safety.',
     doiOrLink: 'https://www.wiley.com/en-us/The+Maudsley+Prescribing+Guidelines+in+Psychiatry',
-    relevance: 'Clozapine ANC protocol, lithium monitoring, QTc thresholds, antipsychotic equivalents, and switching algorithms.'
+    relevance: 'Clozapine ANC protocol, lithium monitoring, QTc thresholds, antipsychotic equivalents, and switching algorithms.',
+    sourceType: 'psychopharmacology',
+    specialty: 'Clinical Psychopharmacology',
+    editionOrVersion: '14th Edition',
+    publisherUrl: 'https://www.wiley.com/en-us/The+Maudsley+Prescribing+Guidelines+in+Psychiatry',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'stahl',
@@ -1143,7 +1399,13 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Temel Kitap',
     summary: 'Foundational reference on psychotropic mechanisms of action, synaptic neurotransmission, neural circuits, receptor binding affinities, and pharmacodynamic principles.',
     doiOrLink: 'https://www.cambridge.org/stahl',
-    relevance: 'Mechanisms of action, receptor profiles, and clinical psychopharmacology fundamentals.'
+    relevance: 'Mechanisms of action, receptor profiles, and clinical psychopharmacology fundamentals.',
+    sourceType: 'psychopharmacology',
+    specialty: 'Psychopharmacology & Neuroscience',
+    editionOrVersion: '5th Edition',
+    publisherUrl: 'https://www.cambridge.org/stahl',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'kaplan_sadock',
@@ -1154,7 +1416,13 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Temel Kitap',
     summary: 'Two-volume authoritative encyclopedia of psychiatry covering etiology, epidemiology, phenomenology, differential diagnosis, and comprehensive treatment protocols.',
     doiOrLink: 'https://shop.lww.com/Kaplan-and-Sadock-s-Comprehensive-Textbook-of-Psychiatry/p/9781451100471',
-    relevance: 'Primary reference for etiology, diagnostic criteria, differential diagnosis, and biopsychosocial frameworks.'
+    relevance: 'Primary reference for etiology, diagnostic criteria, differential diagnosis, and biopsychosocial frameworks.',
+    sourceType: 'textbook',
+    specialty: 'Comprehensive Psychiatry',
+    editionOrVersion: '10th Edition',
+    publisherUrl: 'https://shop.lww.com/Kaplan-and-Sadock-s-Comprehensive-Textbook-of-Psychiatry/p/9781451100471',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'oxford_psychiatry',
@@ -1165,7 +1433,13 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Temel Kitap',
     summary: 'Internationally acclaimed academic psychiatry textbook anchored in evidence-based medicine and modern clinical neuroscience.',
     doiOrLink: 'https://global.oup.com/academic/product/new-oxford-textbook-of-psychiatry-9780198713005',
-    relevance: 'Evidence-based clinical assessment, cognitive domains, and global psychiatric standards.'
+    relevance: 'Evidence-based clinical assessment, cognitive domains, and global psychiatric standards.',
+    sourceType: 'textbook',
+    specialty: 'General & Evidence-Based Psychiatry',
+    editionOrVersion: '3rd Edition',
+    publisherUrl: 'https://global.oup.com/academic/product/new-oxford-textbook-of-psychiatry-9780198713005',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'dsm5tr',
@@ -1176,7 +1450,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Temel Kitap',
     summary: 'International diagnostic criteria, prevalence, differential diagnosis, and coding manual featuring text revisions across >70 disorders and Prolonged Grief Disorder.',
     doiOrLink: 'https://doi.org/10.1176/appi.books.9780890425787',
-    relevance: 'Primary authority for diagnostic criteria, specifiers, duration thresholds, and differential diagnosis.'
+    relevance: 'Primary authority for diagnostic criteria, specifiers, duration thresholds, and differential diagnosis.',
+    sourceType: 'textbook',
+    specialty: 'Psychiatric Nosology & Diagnosis',
+    editionOrVersion: 'DSM-5-TR (2022)',
+    organization: 'APA',
+    doi: '10.1176/appi.books.9780890425787',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'who_icd11',
@@ -1187,7 +1468,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'WHO global diagnostic classification and primary/secondary care mental health intervention manual underpinning international disease-burden metrics.',
     doiOrLink: 'https://icd.who.int/en',
-    relevance: 'Global diagnostic requirements, epidemiology, primary care, and community mental health standards.'
+    relevance: 'Global diagnostic requirements, epidemiology, primary care, and community mental health standards.',
+    sourceType: 'guideline',
+    specialty: 'Global Classification & Mental Health',
+    editionOrVersion: 'ICD-11 CDDR',
+    organization: 'WHO',
+    publisherUrl: 'https://icd.who.int/en',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'tpd_guidelines',
@@ -1198,7 +1486,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Evidence-based national clinical consensus guidelines covering depression, bipolar disorder, schizophrenia, anxiety, substance use, and emergency psychiatry aligned with international literature.',
     doiOrLink: 'https://www.psikiyatri.org.tr',
-    relevance: 'National treatment pathways, Turkish medico-legal framework, continuation durations, and clinical ethics.'
+    relevance: 'National treatment pathways, Turkish medico-legal framework, continuation durations, and clinical ethics.',
+    sourceType: 'guideline',
+    specialty: 'National Clinical Psychiatry',
+    editionOrVersion: 'PAT Scientific Working Units',
+    organization: 'TPD / PAT',
+    publisherUrl: 'https://www.psikiyatri.org.tr',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'canmat_mdd',
@@ -1209,7 +1504,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Updates acute, maintenance, and treatment-resistant MDD pathways across psychotherapy, pharmacotherapy (SSRI/SNRI/vortioxetine/bupropion), augmentation (aripiprazole, brexpiprazole, quetiapine, lithium), and neurostimulation (rTMS, ECT).',
     doiOrLink: 'https://doi.org/10.1177/07067437241245384',
-    relevance: 'Current 1st- and 2nd-line depression pharmacotherapy, augmentation, and TRD algorithms (Can J Psychiatry 2024;69(9):641–687; prior 2016 DOI: 10.1177/0706743716659418).'
+    relevance: 'Current 1st- and 2nd-line depression pharmacotherapy, augmentation, and TRD algorithms (Can J Psychiatry 2024;69(9):641–687; prior 2016 DOI: 10.1177/0706743716659418).',
+    sourceType: 'guideline',
+    specialty: 'Major Depressive Disorder',
+    editionOrVersion: 'CANMAT 2023 (Published 2024)',
+    organization: 'CANMAT',
+    doi: '10.1177/07067437241245384',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'canmat_isbd_bipolar',
@@ -1220,7 +1522,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'First-, second-, and third-line pharmacotherapy hierarchies across acute mania, acute bipolar depression, and maintenance in Bipolar I and II disorders.',
     doiOrLink: 'https://doi.org/10.1111/bdi.12609',
-    relevance: 'Lithium, valproate, quetiapine, and atypical antipsychotic sequencing in bipolar disorder.'
+    relevance: 'Lithium, valproate, quetiapine, and atypical antipsychotic sequencing in bipolar disorder.',
+    sourceType: 'guideline',
+    specialty: 'Bipolar Disorder',
+    editionOrVersion: 'CANMAT/ISBD 2018',
+    organization: 'CANMAT / ISBD',
+    doi: '10.1111/bdi.12609',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'nice_ng222',
@@ -1231,7 +1540,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Covers adult depression (≥18 years) exclusively; prioritizes non-pharmacological interventions in less severe depression and details gradual antidepressant tapering and relapse prevention (NICE NG134 applies to youth).',
     doiOrLink: 'https://www.nice.org.uk/guidance/ng222',
-    relevance: 'Stepped-care adult depression pathways and safe antidepressant discontinuation.'
+    relevance: 'Stepped-care adult depression pathways and safe antidepressant discontinuation.',
+    sourceType: 'guideline',
+    specialty: 'Adult Depression',
+    editionOrVersion: 'NICE NG222 (2022)',
+    organization: 'NICE',
+    publisherUrl: 'https://www.nice.org.uk/guidance/ng222',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'nice_ng225',
@@ -1242,7 +1558,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Explicitly advises AGAINST using risk-assessment tools or numeric scores alone to predict suicide or determine admission/discharge, mandating individualized psychosocial assessment and safety planning.',
     doiOrLink: 'https://www.nice.org.uk/guidance/ng225',
-    relevance: 'Safe crisis triage in self-harm/suicidality and limits of score-based stratification.'
+    relevance: 'Safe crisis triage in self-harm/suicidality and limits of score-based stratification.',
+    sourceType: 'guideline',
+    specialty: 'Self-Harm & Suicide Prevention',
+    editionOrVersion: 'NICE NG225 (2022)',
+    organization: 'NICE',
+    publisherUrl: 'https://www.nice.org.uk/guidance/ng225',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'extrip_lithium',
@@ -1253,7 +1576,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Defines hemodialysis/extracorporeal clearance indications in lithium poisoning: recommended if kidney function is impaired with Li >4.0 mEq/L, or regardless of level if decreased consciousness, seizures, or life-threatening dysrhythmias occur; suggested if Li >5.0 mEq/L, significant confusion, or expected >36h to fall <1.0 mEq/L.',
     doiOrLink: 'https://www.extrip-workgroup.org/lithium',
-    relevance: 'Emergency lithium toxicity and dialysis decision thresholds.'
+    relevance: 'Emergency lithium toxicity and dialysis decision thresholds.',
+    sourceType: 'guideline',
+    specialty: 'Emergency Toxicology / Lithium',
+    editionOrVersion: 'EXTRIP 2015 Consensus',
+    organization: 'EXTRIP',
+    publisherUrl: 'https://www.extrip-workgroup.org/lithium',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'asam_bzd_tapering',
@@ -1264,7 +1594,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Details collaborative, gradual multi-week/month tapering (commonly 5–10% every 2–4 weeks) when benzodiazepine risks outweigh benefits, avoiding abrupt cessation and managing withdrawal, bipolar, and perinatal risks.',
     doiOrLink: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
-    relevance: 'Benzodiazepine dependence and structured safe tapering protocols.'
+    relevance: 'Benzodiazepine dependence and structured safe tapering protocols.',
+    sourceType: 'guideline',
+    specialty: 'Addiction & Deprescribing',
+    editionOrVersion: 'ASAM 2025 Joint Guideline',
+    organization: 'ASAM',
+    publisherUrl: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'fda_clozapine_2025',
@@ -1275,7 +1612,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'FDA paused Clozapine REMS enforcement on Feb 24, 2025 and formally eliminated the centralized Clozapine REMS program on June 13, 2025 while retaining the boxed warning and clinical requirement for regular ANC monitoring.',
     doiOrLink: 'https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-clozapine',
-    relevance: 'Clozapine hematologic monitoring, >=48h interruption re-titration, and US vs EMA/TITCK regional differences.'
+    relevance: 'Clozapine hematologic monitoring, >=48h interruption re-titration, and US vs EMA/TITCK regional differences.',
+    sourceType: 'regulatory_database',
+    specialty: 'Regulatory Pharmacovigilance',
+    editionOrVersion: 'FDA 2025 REMS Removal',
+    organization: 'U.S. FDA',
+    publisherUrl: 'https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-clozapine',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'bap_catatonia_2023',
@@ -1286,7 +1630,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Establishes that the lorazepam challenge is supportive (non-response does not exclude catatonia or underlying autoimmune/neurological causes), distinguishes malignant catatonia/NMS and anti-NMDAR encephalitis, and defines ECT timing.',
     doiOrLink: 'https://www.bap.org.uk/guidelines',
-    relevance: 'Emergency catatonia, malignant catatonia, and autoimmune encephalitis differential diagnosis.'
+    relevance: 'Emergency catatonia, malignant catatonia, and autoimmune encephalitis differential diagnosis.',
+    sourceType: 'guideline',
+    specialty: 'Catatonia & Emergency Psychiatry',
+    editionOrVersion: 'BAP 2023 Consensus',
+    organization: 'BAP',
+    publisherUrl: 'https://www.bap.org.uk/guidelines',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'acog_perinatal_2023',
@@ -1297,7 +1648,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Evidence-based screening, psychotherapy, and psychopharmacology recommendations for perinatal depression, anxiety, bipolar disorder, and psychosis grounded in individualized benefit–risk rather than legacy FDA letter categories.',
     doiOrLink: 'https://www.acog.org/clinical',
-    relevance: 'Perinatal psychopharmacology and pregnancy/postpartum psychiatric emergencies.'
+    relevance: 'Perinatal psychopharmacology and pregnancy/postpartum psychiatric emergencies.',
+    sourceType: 'guideline',
+    specialty: 'Perinatal Psychiatry',
+    editionOrVersion: 'ACOG CPG No. 5 (2023)',
+    organization: 'ACOG',
+    publisherUrl: 'https://www.acog.org/clinical',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'nih_lactmed',
@@ -1308,7 +1666,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Continuously updated open-access database detailing relative infant dose (RID), infant serum concentrations, and clinical monitoring recommendations for psychotropics during breastfeeding.',
     doiOrLink: 'https://www.ncbi.nlm.nih.gov/books/NBK501922/',
-    relevance: 'Lactation medication selection (e.g., sertraline, lithium, lamotrigine, clozapine monitoring).'
+    relevance: 'Lactation medication selection (e.g., sertraline, lithium, lamotrigine, clozapine monitoring).',
+    sourceType: 'regulatory_database',
+    specialty: 'Lactation Pharmacology',
+    editionOrVersion: 'NIH LactMed Living Database',
+    organization: 'NIH / NICHD',
+    publisherUrl: 'https://www.ncbi.nlm.nih.gov/books/NBK501922/',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'stard_trial',
@@ -1319,7 +1684,13 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Dönüm Noktası Klinik Çalışma (RCT)',
     summary: 'Large-scale pragmatic trial evaluating sequential antidepressant steps across levels 2–4 (sertraline, bupropion, venlafaxine, buspirone, lithium, T3, mirtazapine, tranylcypromine; note: aripiprazole was not included in STAR*D).',
     doiOrLink: 'https://doi.org/10.1176/ajp.2006.163.11.1905',
-    relevance: 'Sequential antidepressant strategies and stepped-care remission rates.'
+    relevance: 'Sequential antidepressant strategies and stepped-care remission rates.',
+    sourceType: 'landmark_trial',
+    specialty: 'Major Depression / Sequential Care',
+    editionOrVersion: 'STAR*D Pragmatic RCT',
+    doi: '10.1176/ajp.2006.163.11.1905',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'catie_trial',
@@ -1330,7 +1701,13 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Dönüm Noktası Klinik Çalışma (RCT)',
     summary: 'Independent landmark trial comparing first-generation (perphenazine) and second-generation (olanzapine, quetiapine, risperidone, ziprasidone) antipsychotics on all-cause discontinuation and metabolic profiles.',
     doiOrLink: 'https://doi.org/10.1056/NEJMoa051688',
-    relevance: 'Real-world antipsychotic effectiveness and metabolic discontinuation trade-offs.'
+    relevance: 'Real-world antipsychotic effectiveness and metabolic discontinuation trade-offs.',
+    sourceType: 'landmark_trial',
+    specialty: 'Schizophrenia / Antipsychotic Effectiveness',
+    editionOrVersion: 'CATIE Phase 1–3 RCT',
+    doi: '10.1056/NEJMoa051688',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'balance_trial',
@@ -1341,7 +1718,13 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Dönüm Noktası Klinik Çalışma (RCT)',
     summary: 'Landmark RCT demonstrating superiority of lithium monotherapy over valproate monotherapy for Bipolar I relapse prevention, with lithium + valproate combination offering further benefit.',
     doiOrLink: 'https://doi.org/10.1016/S0140-6736(09)61828-6',
-    relevance: 'Evidence base establishing lithium’s central role in bipolar maintenance.'
+    relevance: 'Evidence base establishing lithium’s central role in bipolar maintenance.',
+    sourceType: 'landmark_trial',
+    specialty: 'Bipolar I Maintenance Therapy',
+    editionOrVersion: 'BALANCE RCT',
+    doi: '10.1016/S0140-6736(09)61828-6',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'aasm_rls_2025',
@@ -1352,7 +1735,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Deprecates standard dopamine agonists due to augmentation risk, strongly recommends alpha-2-delta ligands (gabapentin, gabapentin enacarbil, pregabalin) as first-line therapy, and establishes mandatory morning fasting ferritin and TSAT thresholds (ferritin <=75 ng/mL or TSAT <20% oral/IV iron; 75–100 ng/mL IV iron ONLY).',
     doiOrLink: 'https://doi.org/10.5664/jcsm.11390',
-    relevance: 'RLS iron thresholds (ferritin/TSAT) and current first-line pharmacotherapy.'
+    relevance: 'RLS iron thresholds (ferritin/TSAT) and current first-line pharmacotherapy.',
+    sourceType: 'guideline',
+    specialty: 'Sleep Medicine / Restless Legs Syndrome',
+    editionOrVersion: 'AASM 2025 Guideline',
+    organization: 'AASM',
+    doi: '10.5664/jcsm.11390',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'acog_pmdd_2023',
@@ -1363,7 +1753,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Mandates >=2 consecutive cycles of prospective daily symptom charting for PMDD diagnosis and provides graded recommendations for continuous or luteal-phase SSRIs, drospirenone-containing COCs, and CBT.',
     doiOrLink: 'https://doi.org/10.1097/AOG.0000000000005426',
-    relevance: 'PMDD diagnostic verification, luteal/continuous SSRI regimens, and hormonal options.'
+    relevance: 'PMDD diagnostic verification, luteal/continuous SSRI regimens, and hormonal options.',
+    sourceType: 'guideline',
+    specialty: 'Women’s Mental Health / PMDD',
+    editionOrVersion: 'ACOG CPG No. 7 (2023)',
+    organization: 'ACOG',
+    doi: '10.1097/AOG.0000000000005426',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'maudsley_deprescribing_2024',
@@ -1374,7 +1771,13 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Establishes hyperbolic proportional tapering schedules grounded in SERT/GABA receptor occupancy curves for safely stopping antidepressants, benzodiazepines, gabapentinoids, and Z-drugs while distinguishing withdrawal from relapse.',
     doiOrLink: 'https://www.wiley.com/en-us/The+Maudsley+Deprescribing+Guidelines%3A+Antidepressants%2C+Benzodiazepines%2C+Gabapentinoids+and+Z-drugs-p-9781119823025',
-    relevance: 'Hyperbolic antidepressant tapering and evidence-based deprescribing protocols.'
+    relevance: 'Hyperbolic antidepressant tapering and evidence-based deprescribing protocols.',
+    sourceType: 'psychopharmacology',
+    specialty: 'Psychotropic Tapering & Deprescribing',
+    editionOrVersion: '1st Edition (2024)',
+    publisherUrl: 'https://www.wiley.com/en-us/The+Maudsley+Deprescribing+Guidelines%3A+Antidepressants%2C+Benzodiazepines%2C+Gabapentinoids+and+Z-drugs-p-9781119823025',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'ema_mhra_valproate_2024',
@@ -1385,7 +1788,14 @@ export const ACADEMIC_REFERENCES_DATA_EN: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Requires Pregnancy Prevention Programme (PPP) in females plus >=3 months effective male contraception and no sperm donation post-cessation, while emphasizing patients must NEVER abruptly discontinue valproate without specialist consultation.',
     doiOrLink: 'https://www.ema.europa.eu/en/medicines/human/referrals/valproate-containing-medicines-0',
-    relevance: 'EMA/TITCK PPP and >=3-month male contraception safeguards, UK MHRA <55 two-specialist sign-off, and non-abrupt cessation.'
+    relevance: 'EMA/TITCK PPP and >=3-month male contraception safeguards, UK MHRA <55 two-specialist sign-off, and non-abrupt cessation.',
+    sourceType: 'regulatory_database',
+    specialty: 'Teratogenicity & Pharmacovigilance',
+    editionOrVersion: 'EMA PRAC / MHRA 2024',
+    organization: 'EMA / MHRA',
+    publisherUrl: 'https://www.ema.europa.eu/en/medicines/human/referrals/valproate-containing-medicines-0',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'va_dod_ptsd_2023',

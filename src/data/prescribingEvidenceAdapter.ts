@@ -14,6 +14,12 @@ import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContent
 import { CLINICAL_GUIDELINES_DATA_EN } from '../i18n/enGuidelinesData';
 import { ACADEMIC_REFERENCES_DATA_EN } from '../i18n/enOfficialRegistryAndRefs';
 import { normalizeSearchText } from '../utils/searchNormalization';
+import {
+  buildCandidateValidationTable04,
+  type CandidateDisposition,
+  type CandidateValidationRow,
+  type CandidateValidationSummary04
+} from './organCandidatesValidation04';
 
 export type PrescribingOrganTab = 'renal' | 'hepatic' | 'cardiac';
 
@@ -130,12 +136,12 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'Excreted unchanged primarily via renal glomerular filtration with competitive proximal tubular reabsorption alongside sodium.'
       ),
       renalDoseConsiderations: b(
-        'Azalmış eGFR/CrCl durumunda belirgin birikim gelişir. Hafif-orta renal bozulmada düşük başlangıç dozu ve sık 12 saatlik vadi (trough) düzeyi izlemi gerekir.',
-        'Marked accumulation occurs in reduced eGFR/CrCl. Mild-to-moderate renal impairment requires lower starting doses and frequent 12-hour trough TDM.'
+        'Azalmış Cockcroft-Gault CrCl (mL/dk) veya mutlak/de-endekslenmiş eGFR durumunda belirgin birikim gelişir. Hafif-orta renal bozulmada düşük başlangıç dozu ve sık 12 saatlik vadi (trough) düzeyi izlemi gerekir.',
+        'Marked accumulation occurs in reduced renal clearance (Cockcroft-Gault CrCl mL/min or de-indexed eGFR). Mild-to-moderate renal impairment requires lower starting doses and frequent 12-hour trough TDM.'
       ),
       crclEgfrRequirements: b(
-        'Başlangıçta ve düzenli aralıklarla eGFR / serum kreatinin izlenir. Ağır veya son dönem böbrek yetmezliğinde genellikle kontrendikedir (yalnızca nefrolog ortak diyaliz protokolüyle değerlendirilir).',
-        'Baseline and serial eGFR / serum creatinine required. Generally contraindicated in severe or end-stage renal disease unless managed with specialist nephrology dialysis protocol.'
+        'Başlangıçta ve düzenli aralıklarla serum kreatinin ve eGFR (mL/dk/1.73 m²) izlenir; uç vücut kitlelerinde ilaç klirensi için mutlak eGFR veya CrCl (mL/dk) birimleri birbirinin yerine otomatik konmaz. Ağır/son dönem böbrek yetmezliğinde genellikle kontrendikedir (yalnızca nefrolog ortak diyaliz protokolüyle değerlendirilir).',
+        'Baseline and serial serum creatinine and eGFR (mL/min/1.73 m²) required; do not interchange indexed eGFR with Cockcroft-Gault CrCl (mL/min) in extreme body sizes. Generally contraindicated in severe or end-stage renal disease unless managed with specialist nephrology dialysis protocol.'
       ),
       activeMetaboliteAccumulation: b(
         'Metabolize edilmez; ana iyon doğrudan böbrek fonksiyonuna bağımlıdır.',
@@ -421,8 +427,8 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'Reduce total daily dose progressively per official label when CrCl <60 mL/min (tiered across CrCl 30–60, 15–30, and <15 mL/min).'
       ),
       crclEgfrRequirements: b(
-        'Doz uyarlaması Cockcroft-Gault CrCl değerine dayanır; kreatinin düzeyi yüksek yaşlılarda eGFR/CrCl kontrolü kritik önem taşır.',
-        'Renal dosing relies on Cockcroft-Gault CrCl; always calculate CrCl in older adults or reduced muscle mass before titrating.'
+        'Doz uyarlaması doğrudan Cockcroft-Gault CrCl (mL/dk) değerine dayanır; vücut yüzey alanına endeksli eGFR (mL/dk/1.73 m²) ile otomatik olarak değiştirilmez — özellikle düşük kas kütleli veya yaşlı hastalarda CrCl hesaplanmalıdır.',
+        'Renal dosing relies strictly on Cockcroft-Gault CrCl (mL/min), NOT indexed eGFR (mL/min/1.73 m²); calculate Cockcroft-Gault CrCl explicitly in older adults or reduced muscle mass before titrating.'
       ),
       dialysisConsiderations: b(
         'Hemodiyaliz hastalarında günlük düşürülmüş idame dozuna ek olarak her 4 saatlik hemodiyaliz seansının ardından ek doz uygulanır.',
@@ -1036,8 +1042,8 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'Approximately 70% of risperidone and its active 9-hydroxyrisperidone moiety is excreted in urine.'
       ),
       renalDoseConsiderations: b(
-        'Ağır böbrek yetmezliğinde (CrCl <30 mL/dk) aktif fraksiyon klirensi azalır; ürün bilgisine göre düşük dozla (0.5 mg BID) başlanıp yavaş titre edilir.',
-        'Active moiety clearance decreases in severe renal impairment (CrCl <30 mL/min); start at lower doses (e.g., 0.5 mg BID) and titrate slowly.'
+        'Ağır böbrek yetmezliğinde (Cockcroft-Gault CrCl <30 mL/dk) aktif fraksiyon klirensi azalır; oral formülasyonda düşük dozla (örn. 0.5 mg BID) başlanıp yavaş titre edilir. Oral doz kuralları uzun etkili enjeksiyon (LAI; Risperdal Consta vb.) formlarına doğrudan uygulanmaz.',
+        'Active moiety clearance decreases in severe renal impairment (Cockcroft-Gault CrCl <30 mL/min); start oral risperidone at lower doses (e.g., 0.5 mg BID) and titrate slowly. Do not apply oral titration schedules directly to long-acting injectable (LAI) formulations.'
       ),
       activeMetaboliteAccumulation: b(
         'Aktif metabolit 9-hidroksirisperidon (paliperidon) ağırlıklı böbrekten atıldığı için renal yetmezlikte birikir.',
@@ -1087,8 +1093,8 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'Metabolized in liver via CYP2D6 and CYP3A4 to active dehydro-aripiprazole.'
       ),
       cypPathways: b(
-        'CYP2D6 ve CYP3A4 substratıdır. Güçlü CYP2D6 (fluoksetin/paroksetin) veya CYP3A4 inhibitörleriyle doz azaltımı (%50), karbamazepinle doz artışı gerekebilir.',
-        'CYP2D6 and CYP3A4 substrate. Reduce dose (~50%) with strong CYP2D6 or CYP3A4 inhibitors; double dose with strong CYP3A4 inducers per label.'
+        'CYP2D6 ve CYP3A4 substratıdır. Oral formülasyonda güçlü CYP2D6 (fluoksetin/paroksetin) veya CYP3A4 inhibitörleriyle doz ~%50 azaltılır, güçlü CYP3A4 indükleyicilerle artırılır; uzun etkili enjeksiyon (LAI) formlarında ürün bilgisine özgü ayrı kesme/aralık kuralları geçerlidir.',
+        'CYP2D6 and CYP3A4 substrate. Reduce oral dose (~50%) with strong CYP2D6 or CYP3A4 inhibitors and adjust with strong CYP3A4 inducers; long-acting injectable (LAI) formulations follow separate product-specific interaction schedules.'
       ),
       clinicalReferences: ['FDA DailyMed: Abilify', 'CYP_MATRIX_DATA (TRPsikiyatri)'],
       flags: { doseAdjustment: true, enhancedMonitoring: false, contraindicatedOrRestricted: false }
@@ -1335,8 +1341,8 @@ const VERIFIED_ORGAN_PROFILES: Record<string, VerifiedMedicationOrganProfile> = 
         'Minimal hepatic metabolism; eliminated primarily unchanged in urine.'
       ),
       renalDoseConsiderations: b(
-        'Azalmış böbrek fonksiyonunda (eGFR/CrCl düşüklüğünde) birikimi önlemek için doz azaltımı veya aralık uzatımı gerekir.',
-        'Dose reduction or extended dosing intervals required in reduced renal function to prevent accumulation.'
+        'Azalmış böbrek fonksiyonunda (kreatinin klirensi CrCl mL/dk düzeyine göre TR KÜB basamakları: CrCl <60 mL/dk) birikimi önlemek için doz azaltımı veya aralık uzatımı gerekir; endeksli eGFR ile karıştırılmamalıdır.',
+        'Dose reduction or extended dosing intervals required in reduced renal clearance (CrCl mL/min bands per SmPC) to prevent accumulation; distinguish CrCl from indexed eGFR.'
       ),
       clinicalReferences: ['TR KÜB: Sulpirid', 'Maudsley Prescribing Guidelines'],
       flags: { doseAdjustment: true, enhancedMonitoring: true, contraindicatedOrRestricted: false }
@@ -2516,30 +2522,119 @@ export function getOrganSourceMetadata(
   });
 }
 
+export const CANDIDATE_VALIDATION_TABLE_04: CandidateValidationRow[] =
+  buildCandidateValidationTable04((medicationId, organ) =>
+    Boolean(VERIFIED_ORGAN_PROFILES[medicationId]?.[organ])
+  );
+
+export type { CandidateDisposition, CandidateValidationRow, CandidateValidationSummary04 };
+
+export function getCandidateOrganProfile(
+  medId: string,
+  organ: PrescribingOrganTab
+): CandidateValidationRow | undefined {
+  return CANDIDATE_VALIDATION_TABLE_04.find(
+    (row) =>
+      row.medicationId === medId &&
+      row.organ === organ &&
+      row.disposition === 'accepted_as_source_supported_candidate'
+  );
+}
+
+export function hasCandidateOrganData(medId: string, organ: PrescribingOrganTab): boolean {
+  return Boolean(getCandidateOrganProfile(medId, organ));
+}
+
+export function getCandidateValidationSummary04(): CandidateValidationSummary04 {
+  const byDisposition: Record<CandidateDisposition, number> = {
+    accepted_as_source_supported_candidate: 0,
+    needs_review: 0,
+    conflicts_with_existing: 0,
+    source_unavailable: 0,
+    duplicate: 0,
+    rejected: 0
+  };
+  const byOrgan: Record<PrescribingOrganTab, number> = {
+    renal: 0,
+    hepatic: 0,
+    cardiac: 0
+  };
+  const meds = new Set<string>();
+  for (const row of CANDIDATE_VALIDATION_TABLE_04) {
+    byDisposition[row.disposition] += 1;
+    byOrgan[row.organ] += 1;
+    meds.add(row.medicationId);
+  }
+  return {
+    totalCandidates: CANDIDATE_VALIDATION_TABLE_04.length,
+    uniqueMedications: meds.size,
+    byDisposition,
+    byOrgan
+  };
+}
+
 export function getOrganCoverageCounts(): {
   totalLibrary: number;
   anyOrganCount: number;
   renalCount: number;
   hepaticCount: number;
   cardiacCount: number;
+  curatedTotalProfiles: number;
+  candidateProfileCount: number;
+  candidateMedicationCount: number;
+  combinedAnyOrganCount: number;
+  combinedRenalCount: number;
+  combinedHepaticCount: number;
+  combinedCardiacCount: number;
+  totalStructuredProfiles: number;
 } {
   let anyOrganCount = 0;
   let renalCount = 0;
   let hepaticCount = 0;
   let cardiacCount = 0;
+  let combinedAnyOrganCount = 0;
+  let combinedRenalCount = 0;
+  let combinedHepaticCount = 0;
+  let combinedCardiacCount = 0;
+
   for (const med of MEDICATIONS_DATA) {
     const summary = getMedicationSafetySummary(med.id);
+    const hasRenal = summary.verifiedOrgans.includes('renal');
+    const hasHepatic = summary.verifiedOrgans.includes('hepatic');
+    const hasCardiac = summary.verifiedOrgans.includes('cardiac');
+    const candRenal = hasCandidateOrganData(med.id, 'renal');
+    const candHepatic = hasCandidateOrganData(med.id, 'hepatic');
+    const candCardiac = hasCandidateOrganData(med.id, 'cardiac');
+
     if (summary.hasAnyOrganData) anyOrganCount += 1;
-    if (summary.verifiedOrgans.includes('renal')) renalCount += 1;
-    if (summary.verifiedOrgans.includes('hepatic')) hepaticCount += 1;
-    if (summary.verifiedOrgans.includes('cardiac')) cardiacCount += 1;
+    if (hasRenal) renalCount += 1;
+    if (hasHepatic) hepaticCount += 1;
+    if (hasCardiac) cardiacCount += 1;
+
+    if (summary.hasAnyOrganData || candRenal || candHepatic || candCardiac) combinedAnyOrganCount += 1;
+    if (hasRenal || candRenal) combinedRenalCount += 1;
+    if (hasHepatic || candHepatic) combinedHepaticCount += 1;
+    if (hasCardiac || candCardiac) combinedCardiacCount += 1;
   }
+
+  const candSummary = getCandidateValidationSummary04();
+  const curatedTotalProfiles = renalCount + hepaticCount + cardiacCount;
+  const candidateProfileCount = candSummary.byDisposition.accepted_as_source_supported_candidate;
+
   return {
     totalLibrary: MEDICATIONS_DATA.length,
     anyOrganCount,
     renalCount,
     hepaticCount,
-    cardiacCount
+    cardiacCount,
+    curatedTotalProfiles,
+    candidateProfileCount,
+    candidateMedicationCount: candSummary.uniqueMedications,
+    combinedAnyOrganCount,
+    combinedRenalCount,
+    combinedHepaticCount,
+    combinedCardiacCount,
+    totalStructuredProfiles: curatedTotalProfiles + candidateProfileCount
   };
 }
 

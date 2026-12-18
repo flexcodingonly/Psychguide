@@ -604,6 +604,153 @@ export function getConstellationSnapshot(): ConstellationSnapshot {
     addEdge(`neurobiology:${expKey}`, targetNodeId, rel, 'neuroscienceEducationData');
   }
 
+  // G. Connect all Research Hub Studies to their explicit clinical/medication/guideline targets
+  const STUDY_CLINICAL_LINKS: Array<[string, string, ConstellationRelationType]> = [
+    ['emergent-2-karxt', 'disorder:schizophrenia', 'treatment_relationship'],
+    ['emergent-2-karxt', 'medication:xanomeline_trospium', 'academic_source'],
+    ['emergent-2-karxt', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['emergent-3-karxt', 'disorder:schizophrenia', 'treatment_relationship'],
+    ['emergent-3-karxt', 'medication:xanomeline_trospium', 'academic_source'],
+    ['emergent-3-karxt', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['stanford-saint-itbs', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['stanford-saint-itbs', 'neurobiology:neuromodulation', 'neurobiology_link'],
+    ['stanford-saint-itbs', 'disorder:mdd', 'treatment_relationship'],
+    ['compass-comp360-psilocybin', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['compass-comp360-psilocybin', 'disorder:mdd', 'treatment_relationship'],
+    ['fda-crl-lykos-mdma-2024', 'disorder:ptsd', 'treatment_relationship'],
+    ['fda-crl-lykos-mdma-2024', 'guideline:alg:ptsd-cptsd-guideline', 'guideline_basis'],
+    ['autoimmune-nmdar-psychiatry-boundaries', 'disorder:catatonia_syndrome', 'differential_diagnosis'],
+    ['autoimmune-nmdar-psychiatry-boundaries', 'guideline:alg:catatonia-guideline', 'guideline_basis'],
+    ['autoimmune-nmdar-psychiatry-boundaries', 'guideline:alg:schizophrenia-guideline', 'differential_diagnosis'],
+    ['rejoyn-ct152-mirai-2024', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['rejoyn-ct152-mirai-2024', 'disorder:mdd', 'treatment_relationship'],
+    ['who-clinical-ai-ethics-2024', 'guideline:global-who-mhgap-2023', 'guideline_basis'],
+    ['who-clinical-ai-ethics-2024', 'guideline:alg:mdd-guideline', 'educational_relevance'],
+    ['cpic-ssri-pgx-2023', 'medication:sertraline', 'drug_safety'],
+    ['cpic-ssri-pgx-2023', 'medication:escitalopram', 'drug_safety'],
+    ['cpic-ssri-pgx-2023', 'reference:cpic_guidelines', 'academic_source'],
+    ['stard-rush-2006', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['stard-rush-2006', 'reference:stard_trial', 'academic_source'],
+    ['stard-rush-2006', 'medication:sertraline', 'treatment_relationship'],
+    ['balance-geddes-2010', 'disorder:bipolar', 'treatment_relationship'],
+    ['balance-geddes-2010', 'guideline:alg:bipolar-guideline', 'guideline_basis'],
+    ['balance-geddes-2010', 'medication:lithium', 'treatment_relationship'],
+    ['balance-geddes-2010', 'medication:valproate', 'treatment_relationship'],
+    ['balance-geddes-2010', 'reference:balance_trial', 'academic_source']
+  ];
+  for (const [studyId, targetNodeId, rel] of STUDY_CLINICAL_LINKS) {
+    addEdge(`reference:${studyId}`, targetNodeId, rel, 'researchHubData');
+  }
+
+  // H. Connect Official Guidelines Registry & Core References to supported clinical entities
+  const OFFICIAL_GUIDELINE_LINKS: Array<[string, string, ConstellationRelationType]> = [
+    ['dep-canmat-2023', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['dep-canmat-2023', 'disorder:mdd', 'guideline_basis'],
+    ['dep-apa-2010', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['dep-nice-2022', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['dep-nice-2022', 'disorder:mdd', 'guideline_basis'],
+    ['dep-ranzcp-2020', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['dep-ranzcp-2020', 'guideline:alg:bipolar-guideline', 'guideline_basis'],
+    ['dep-glad-pc-2018', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['peri-canmat-2016', 'guideline:alg:perinatal-depression-guideline', 'guideline_basis'],
+    ['peri-nams-2018', 'guideline:alg:perinatal-depression-guideline', 'guideline_basis'],
+    ['bip-canmat-isbd-2018', 'guideline:alg:bipolar-guideline', 'guideline_basis'],
+    ['bip-canmat-isbd-2018', 'disorder:bipolar', 'guideline_basis'],
+    ['bip-apa-2002', 'guideline:alg:bipolar-guideline', 'guideline_basis'],
+    ['bip-bap-2016', 'guideline:alg:bipolar-guideline', 'guideline_basis'],
+    ['bip-ranzcp-2020', 'guideline:alg:bipolar-guideline', 'guideline_basis'],
+    ['bip-consensus-parker-2017', 'disorder:bipolar2', 'guideline_basis'],
+    ['scz-canadian-2017', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['scz-sign-2013', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['scz-apa-2021', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['scz-apa-2021', 'disorder:schizophrenia', 'guideline_basis'],
+    ['scz-ranzcp-2016', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['anx-canadian-2014', 'guideline:alg:anxiety-panic-guideline', 'guideline_basis'],
+    ['anx-apa-panic-2009', 'disorder:panic', 'guideline_basis'],
+    ['anx-ranzcp-2018', 'guideline:alg:anxiety-panic-guideline', 'guideline_basis'],
+    ['ocd-canadian-2014', 'guideline:alg:ocd-guideline', 'guideline_basis'],
+    ['ocd-apa-2007', 'disorder:ocd', 'guideline_basis'],
+    ['tricho-apa-2016', 'disorder:ocd', 'guideline_basis'],
+    ['ptsd-canadian-2014', 'guideline:alg:ptsd-cptsd-guideline', 'guideline_basis'],
+    ['ptsd-apa-2004', 'disorder:ptsd', 'guideline_basis'],
+    ['ptsd-va-dod-2023', 'guideline:alg:ptsd-cptsd-guideline', 'guideline_basis'],
+    ['ptsd-va-dod-2023', 'disorder:ptsd', 'guideline_basis'],
+    ['did-isstd-2011', 'disorder:dissociative_amnesia', 'guideline_basis'],
+    ['aud-canadian-2023', 'guideline:alg:alcohol-withdrawal-guideline', 'guideline_basis'],
+    ['aud-canadian-2023', 'disorder:alcohol_use', 'guideline_basis'],
+    ['aud-canadian-older-2020', 'disorder:alcohol_use', 'guideline_basis'],
+    ['aud-bccsu-2019', 'disorder:alcohol_use', 'guideline_basis'],
+    ['aud-apa-2018', 'guideline:alg:alcohol-withdrawal-guideline', 'guideline_basis'],
+    ['aud-efns-wernicke-2010', 'guideline:alg:alcohol-withdrawal-guideline', 'guideline_basis'],
+    ['rls-aasm-2025', 'guideline:alg:restless-legs-guideline', 'guideline_basis'],
+    ['rls-aasm-2025', 'tool:lab:ferritin', 'clinical_monitoring'],
+    ['pmdd-acog-2023', 'disorder:pmdd', 'guideline_basis'],
+    ['pmdd-acog-2023', 'medication:sertraline', 'treatment_relationship'],
+    ['cat-bap-2023', 'guideline:alg:catatonia-guideline', 'guideline_basis'],
+    ['cat-bap-2023', 'disorder:catatonia_syndrome', 'guideline_basis'],
+    ['selfharm-nice-ng225-2022', 'guideline:alg:self-harm-guideline', 'guideline_basis'],
+    ['bzd-asam-2025', 'guideline:alg:benzodiazepine-tapering-guideline', 'guideline_basis'],
+    ['bzd-asam-2025', 'medication:lorazepam', 'drug_safety'],
+    ['scz-wfsbp-biological', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['dep-wfsbp-unipolar', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['scz-epa-guidance', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['child-aacap-adhd', 'guideline:alg:adhd-guideline', 'guideline_basis'],
+    ['child-aacap-adhd', 'disorder:childhood_adhd', 'guideline_basis'],
+    ['tr-tpd-guidelines', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['tr-tpd-guidelines', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['sleep-esrs-insomnia-2023', 'guideline:alg:chronic-insomnia-guideline', 'guideline_basis'],
+    ['sleep-esrs-insomnia-2023', 'disorder:insomnia', 'guideline_basis'],
+    ['ptsd-istss-2018', 'guideline:alg:ptsd-cptsd-guideline', 'guideline_basis'],
+    ['cl-kdigo-ckd-2024', 'tool:lab:egfr', 'clinical_monitoring'],
+    ['cl-kdigo-ckd-2024', 'medication:lithium', 'drug_safety'],
+    ['cl-easl-dili-2019', 'tool:lab:alt', 'clinical_monitoring'],
+    ['cl-aasld-dili-2023', 'tool:lab:ast', 'clinical_monitoring'],
+    ['cl-esc-arrhythmia', 'tool:medcalc:qtc', 'clinical_monitoring'],
+    ['cl-ada-diabetes', 'tool:lab:hba1c', 'clinical_monitoring'],
+    ['cl-endocrine-prolactin', 'tool:lab:prolactin', 'clinical_monitoring'],
+    ['global-who-mhgap-2023', 'guideline:alg:mdd-guideline', 'guideline_basis'],
+    ['global-who-mhgap-2023', 'guideline:alg:schizophrenia-guideline', 'guideline_basis'],
+    ['eau-sexual-reproductive-2024', 'disorder:sexual_dysfunctions_overview', 'guideline_basis'],
+    ['eau-sexual-reproductive-2024', 'tool:scale:asex', 'clinical_monitoring'],
+    ['isswsh-hsdd-2021', 'disorder:sexual_dysfunctions_overview', 'guideline_basis'],
+    ['isswsh-hsdd-2021', 'medication:sertraline', 'drug_safety'],
+    ['acog-fsd-213-2019', 'disorder:sexual_dysfunctions_overview', 'guideline_basis'],
+    ['acog-fsd-213-2019', 'medication:risperidone', 'drug_safety']
+  ];
+  for (const [ogId, targetNodeId, rel] of OFFICIAL_GUIDELINE_LINKS) {
+    addEdge(`guideline:${ogId}`, targetNodeId, rel, 'officialGuidelinesRegistry');
+  }
+
+  const ACADEMIC_REF_LINKS: Array<[string, string, ConstellationRelationType]> = [
+    ['maudsley', 'guideline:alg:schizophrenia-guideline', 'academic_source'],
+    ['stahl', 'neurobiology:synapse', 'academic_source'],
+    ['kaplan_sadock', 'disorder:mdd', 'academic_source'],
+    ['oxford_psychiatry', 'disorder:schizophrenia', 'academic_source'],
+    ['dsm5tr', 'disorder:mdd', 'academic_source'],
+    ['who_icd11', 'disorder:complex_ptsd', 'academic_source'],
+    ['tpd_guidelines', 'guideline:tr-tpd-guidelines', 'academic_source'],
+    ['canmat_mdd', 'guideline:dep-canmat-2023', 'academic_source'],
+    ['canmat_isbd_bipolar', 'guideline:bip-canmat-isbd-2018', 'academic_source'],
+    ['nice_ng222', 'guideline:dep-nice-2022', 'academic_source'],
+    ['nice_ng225', 'guideline:selfharm-nice-ng225-2022', 'academic_source'],
+    ['asam_bzd_tapering', 'guideline:bzd-asam-2025', 'academic_source'],
+    ['fda_clozapine_2025', 'medication:clozapine', 'drug_safety'],
+    ['bap_catatonia_2023', 'guideline:cat-bap-2023', 'academic_source'],
+    ['acog_perinatal_2023', 'guideline:alg:perinatal-depression-guideline', 'academic_source'],
+    ['stard_trial', 'guideline:alg:mdd-guideline', 'academic_source'],
+    ['catie_trial', 'guideline:alg:schizophrenia-guideline', 'academic_source'],
+    ['balance_trial', 'guideline:alg:bipolar-guideline', 'academic_source'],
+    ['aasm_rls_2025', 'guideline:rls-aasm-2025', 'academic_source'],
+    ['acog_pmdd_2023', 'guideline:pmdd-acog-2023', 'academic_source'],
+    ['maudsley_deprescribing_2024', 'guideline:alg:benzodiazepine-tapering-guideline', 'academic_source'],
+    ['ema_mhra_valproate_2024', 'medication:valproate', 'drug_safety'],
+    ['va_dod_ptsd_2023', 'guideline:ptsd-va-dod-2023', 'academic_source'],
+    ['agnp_tdm_consensus', 'tool:lab:lithium', 'clinical_monitoring']
+  ];
+  for (const [refId, targetNodeId, rel] of ACADEMIC_REF_LINKS) {
+    addEdge(`reference:${refId}`, targetNodeId, rel, 'referencesData');
+  }
+
   // Build adjacency list
   const adjacency = new Map<string, ConstellationNeighbor[]>();
   for (const edge of edges) {

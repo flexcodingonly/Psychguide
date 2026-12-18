@@ -468,6 +468,9 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     category: 'Anksiyete & Travma',
     sourceReference: 'NICE Guidelines & Oxford / Maudsley Clinical Practice Guide',
     lastUpdated: '2024 Update',
+    evidenceCertainty: 'High (Level 1 for SSRI/SNRI and CBT in GAD and Panic Disorder)',
+    recommendationStrength: 'Strong Recommendation For (SSRI/SNRI + CBT First-Line; Against Chronic BZD Maintenance)',
+    regionalDifferences: 'Pregabalin holds first-line European/EMA and WFSBP endorsement for GAD, whereas US FDA labeling centers on SSRIs/SNRIs and buspirone (pregabalin off-label for GAD). NICE CG113 emphasizes stepped-care CBT.',
     executiveSummary:
       'First-line treatment for Generalized Anxiety Disorder (GAD) and Panic Disorder is SSRI/SNRI pharmacotherapy and Cognitive Behavioral Therapy (CBT). Benzodiazepines should be restricted to short-term bridging (first 2–4 weeks) or acute crises and are not recommended for chronic maintenance due to dependence risk.',
     diagnosticWorkup: [
@@ -563,6 +566,9 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     category: 'Acil Psikiyatri & Kriz',
     sourceReference: 'Project BETA (Best Practices in Evaluation and Treatment of Agitation) & APA / Maudsley',
     lastUpdated: '2024 Consensus',
+    evidenceCertainty: 'Moderate-to-High (Project BETA Consensus + Acute Agitation RCTs)',
+    recommendationStrength: 'Strong Recommendation For (Verbal De-Escalation & Oral First; Strong Against Simultaneous IM Olanzapine + Parenteral BZD)',
+    regionalDifferences: 'US FDA warns against co-administering IM olanzapine and parenteral benzodiazepines; EMA and TITCK SmPCs require >=1 hour separation under monitoring if unavoidable (many emergency protocols enforce >=2 hours). No IV olanzapine formulation exists.',
     executiveSummary:
       'Acute agitation is a medical and psychiatric emergency. The primary intervention is verbal de-escalation and environmental safety. When medication is required, collaborate to offer oral agents first; reserve parenteral (IM) protocols for refusal accompanied by imminent danger to self or others.',
     diagnosticWorkup: [
@@ -687,6 +693,9 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     category: 'Bağımlılık & Toksikoloji',
     sourceReference: 'ASAM (American Society of Addiction Medicine) & WHO / PAT Guidelines',
     lastUpdated: '2024 Update',
+    evidenceCertainty: 'High (ASAM 2020 & Cochrane Benzodiazepine Trials; Parenteral Thiamine Consensus)',
+    recommendationStrength: 'Strong Recommendation For (Symptom-Triggered BZD in Eligible Patients; LOT Benzodiazepines in Cirrhosis)',
+    regionalDifferences: 'ASAM 2020 defines severe withdrawal at CIWA-Ar >=19 and specifies objective scales (RASS/mMINDS) when delirium prevents self-report. Phenobarbital rescue protocols are more widely adopted in North American acute care, whereas European/Turkish practice centers on titrated benzodiazepines plus parenteral thiamine.',
     executiveSummary:
       'Alcohol withdrawal is a potentially fatal medical emergency. Treatment rests on symptom-triggered benzodiazepines guided by CIWA-Ar in communicative patients (ASAM severe threshold ≥19) and parenteral thiamine (vitamin B1) to prevent Wernicke encephalopathy—never delaying dextrose infusion in life-threatening hypoglycemia while waiting for thiamine.',
     diagnosticWorkup: [

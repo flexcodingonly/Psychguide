@@ -19,17 +19,17 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 42,
     "conversationalQueryGroups": 39,
-    "entityKeywordEntries": 3444,
+    "entityKeywordEntries": 3450,
     "internalSearchSynonymKeys": 94,
-    "totalCandidatesGenerated": 59109,
-    "uniqueMappedQueries": 41679,
-    "distinctSearchIntents": 39406,
-    "duplicatesRemoved": 12041,
+    "totalCandidatesGenerated": 59151,
+    "uniqueMappedQueries": 41700,
+    "distinctSearchIntents": 39427,
+    "duplicatesRemoved": 12053,
     "editorialPendingReviewCount": 214,
     "measuredDemandAvailable": false,
     "coverageByLanguage": {
-      "tr": 20507,
-      "enUsAndCanonical": 21172,
+      "tr": 20517,
+      "enUsAndCanonical": 21183,
       "enGbVariants": 938
     },
     "coverageByCategory": [
@@ -71,9 +71,9 @@
       },
       {
         "category": "TREATMENT_GUIDELINE",
-        "entitiesTr": 85,
-        "entitiesEn": 92,
-        "uniqueQueries": 873
+        "entitiesTr": 88,
+        "entitiesEn": 95,
+        "uniqueQueries": 895
       },
       {
         "category": "PSYCHOTHERAPY_APPROACH",
@@ -129,7 +129,7 @@
     "supplementalSearchIndexEntriesEn": 1411,
     "destinationAudit": {
       "published_indexable": 2520,
-      "shared_canonical": 924,
+      "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
       "missing_or_invalid_destination": 0
@@ -140,7 +140,7 @@
   "destinationAudit": {
     "counts": {
       "published_indexable": 2520,
-      "shared_canonical": 924,
+      "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
       "missing_or_invalid_destination": 0
@@ -77165,6 +77165,159 @@
       "relatedEntities": [
         "WHO",
         "Depresyon"
+      ]
+    },
+    {
+      "id": "official-gl-tr-eau-sexual-reproductive-2024",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "EAU Konsültasyon-Liyezon & Tıbbi Kılavuzlar resmi kılavuzu (2024–2025 (Living Guideline))",
+      "secondaryKeywords": [
+        "EAU Sexual and Reproductive Health Guidelines",
+        "EAU",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Cinsel İşlev Bozuklukları & Ürolojik Ayırıcı Tanı"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "EAU",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-en-eau-sexual-reproductive-2024",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "EAU Konsültasyon-Liyezon & Tıbbi Kılavuzlar official guideline (2024–2025 (Living Guideline))",
+      "secondaryKeywords": [
+        "EAU Sexual and Reproductive Health Guidelines",
+        "EAU",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar",
+        "Sexual Dysfunctions & Urological Differential Diagnosis"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "EAU",
+        "Konsültasyon-Liyezon & Tıbbi Kılavuzlar"
+      ]
+    },
+    {
+      "id": "official-gl-tr-isswsh-hsdd-2021",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "ISSWSH Kadın Ruh Sağlığı & PMDB resmi kılavuzu (2021)",
+      "secondaryKeywords": [
+        "ISSWSH Clinical Practice Guideline for the Use of Systemic Testosterone for Hypoactive Sexual Desire Disorder in Women",
+        "ISSWSH",
+        "Kadın Ruh Sağlığı & PMDB",
+        "Kadın Hipoaktif Cinsel İstek Bozukluğu (HSDD)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ISSWSH",
+        "Kadın Ruh Sağlığı & PMDB"
+      ]
+    },
+    {
+      "id": "official-gl-en-isswsh-hsdd-2021",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "ISSWSH Kadın Ruh Sağlığı & PMDB official guideline (2021)",
+      "secondaryKeywords": [
+        "ISSWSH Clinical Practice Guideline for the Use of Systemic Testosterone for Hypoactive Sexual Desire Disorder in Women",
+        "ISSWSH",
+        "Kadın Ruh Sağlığı & PMDB",
+        "Female Hypoactive Sexual Desire Disorder (HSDD)"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ISSWSH",
+        "Kadın Ruh Sağlığı & PMDB"
+      ]
+    },
+    {
+      "id": "official-gl-tr-acog-fsd-213-2019",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "primaryKeyword": "ACOG Kadın Ruh Sağlığı & PMDB resmi kılavuzu (2019)",
+      "secondaryKeywords": [
+        "ACOG Practice Bulletin No. 213: Female Sexual Dysfunction",
+        "ACOG",
+        "Kadın Ruh Sağlığı & PMDB",
+        "Kadın Cinsel İşlev Bozuklukları"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ACOG",
+        "Kadın Ruh Sağlığı & PMDB"
+      ]
+    },
+    {
+      "id": "official-gl-en-acog-fsd-213-2019",
+      "category": "TREATMENT_GUIDELINE",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "academic_research",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "primaryKeyword": "ACOG Kadın Ruh Sağlığı & PMDB official guideline (2019)",
+      "secondaryKeywords": [
+        "ACOG Practice Bulletin No. 213: Female Sexual Dysfunction",
+        "ACOG",
+        "Kadın Ruh Sağlığı & PMDB",
+        "Female Sexual Dysfunctions"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "ACOG",
+        "Kadın Ruh Sağlığı & PMDB"
       ]
     },
     {

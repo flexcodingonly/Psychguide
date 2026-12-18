@@ -57,7 +57,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'CANMAT Official Portal',
     firstLineTherapy: 'Orta-ağır MDB\'de 1. basamak: İkinci kuşak antidepresan (SSRI, SNRI, Vortioksetin, Bupropion, Mirtazapin) ve/veya kanıta dayalı psikoterapi (BDT, KİT, Davranışsal Aktivasyon).',
     scopeAndRecommendations: '2016 kılavuzunun 2023 güncellemesi (2024 yayını): Farmakoterapi, psikoterapi, dijital müdahaleler, yaşam tarzı, nörostimülasyon (rTMS/EKT) ve TRD basamaklarını Düzey 1-4 kanıtlarla günceller.',
-    keyNotes: '4-6 haftada yanıtsızlıkta doz optimizasyonu, güçlendirme (Aripiprazol, Brekspiprazol, Ketiapin, Lityum) veya değişim; psikoterapide erişim ve ölçüm-temelli bakım (MBC) vurgulanır.'
+    keyNotes: '4-6 haftada yanıtsızlıkta doz optimizasyonu, güçlendirme (Aripiprazol, Brekspiprazol, Ketiapin, Lityum) veya değişim; psikoterapide erişim ve ölçüm-temelli bakım (MBC) vurgulanır.',
+    specialty: 'Duygudurum Bozuklukları / Erişkin Psikiyatri',
+    editionOrVersion: 'CANMAT (2023 Update (Yayın: 2024))',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'dep-apa-2010',
@@ -75,7 +79,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'Antidepresan monoterapisi (SSRI/SNRI/Bupropion/Mirtazapin) veya hafif-orta vakalarda tek başına kanıta dayalı psikoterapi (BDT, IPT).',
     scopeAndRecommendations: 'Akut faz (remisyona kadar 6-12 hafta), sürdürüm fazı (nüksü önlemek için en az 4-9 ay) ve idame fazı (kronik veya rekürran vakalarda yıllarca) olarak 3 evreli yönetim.',
-    keyNotes: 'TARİHSEL NOT: 2010 tarihli bu kılavuz günümüz klinik algoritmalarında CANMAT 2023/2024 ve NICE NG222 (2022) ile güncellenmiştir; tarihsel referans olarak korunur.'
+    keyNotes: 'TARİHSEL NOT: 2010 tarihli bu kılavuz günümüz klinik algoritmalarında CANMAT 2023/2024 ve NICE NG222 (2022) ile güncellenmiştir; tarihsel referans olarak korunur.',
+    specialty: 'Duygudurum Bozuklukları / Erişkin Psikiyatri',
+    editionOrVersion: 'APA Arşiv Sürümü',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'historical_archive'
   },
   {
     id: 'dep-nice-2022',
@@ -93,7 +101,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official NG222 Link',
     firstLineTherapy: 'Daha hafif depresyonda: rehberli öz-yardım, grup BDT, davranışsal aktivasyon veya egzersiz; rutin olarak ilk basamakta antidepresan önerilmez. Daha ağır depresyonda: BDT + SSRI veya hasta tercihine göre her biri.',
     scopeAndRecommendations: 'NG222 yalnızca erişkinleri (≥18 yaş) kapsar (çocuk ve ergenler için ayrı NICE NG134 kılavuzu geçerlidir). Seçim temelli ve nüks önleyici basamaklı bakım yaklaşımı sunar.',
-    keyNotes: 'Antidepresanların güvenli şekilde azaltılıp kesilmesi (withdrawal semptomları için kademeli/orantılı azaltım) ve psikoterapi önceliği vurgulanır.'
+    keyNotes: 'Antidepresanların güvenli şekilde azaltılıp kesilmesi (withdrawal semptomları için kademeli/orantılı azaltım) ve psikoterapi önceliği vurgulanır.',
+    specialty: 'Duygudurum Bozuklukları / Erişkin Psikiyatri',
+    editionOrVersion: 'NICE (2022 (NG222; CG90 yerine))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'dep-ranzcp-2020',
@@ -111,7 +123,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'RANZCP Clinical Portal',
     firstLineTherapy: 'Yaşam tarzı düzenlemeleri (uyku, egzersiz, diyet) temelinde psikoterapi + farmakoterapi entegrasyonu.',
     scopeAndRecommendations: 'Unipolar depresyon ile bipolar depresyon ayırımında detaylı fenomenolojik analiz. Yaşam boyu seyrin ve metabolik komorbiditelerin izlemi.',
-    keyNotes: 'Kronobiyolojik müdahaleler (parlak ışık terapisi, sosyal ritim terapisi) ve Lityum augmentasyonunun yüksek kanıt düzeyi.'
+    keyNotes: 'Kronobiyolojik müdahaleler (parlak ışık terapisi, sosyal ritim terapisi) ve Lityum augmentasyonunun yüksek kanıt düzeyi.',
+    specialty: 'Duygudurum Bozuklukları / Erişkin Psikiyatri',
+    editionOrVersion: 'RANZCP (2020)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'dep-glad-pc-2018',
@@ -129,7 +145,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'AAP Pediatrics Official Publication',
     firstLineTherapy: 'Orta-ağır ergen depresyonunda FDA onaylı ilk ajan Fluoksetin (10-20 mg) veya Essitalopram + BDT/Kişilerarası Terapi (IPT-A).',
     scopeAndRecommendations: '12 yaş üstü tüm adölesanlarda yıllık evrensel depresyon taraması (PHQ-9 modified for Adolescents). Aile ve okulun tedaviye entegrasyonu.',
-    keyNotes: 'İlaç başlangıcında ilk 4 hafta haftalık güvenlik kontrolü (Black Box intihar düşüncesi uyarısı takibi).'
+    keyNotes: 'İlaç başlangıcında ilk 4 hafta haftalık güvenlik kontrolü (Black Box intihar düşüncesi uyarısı takibi).',
+    specialty: 'Duygudurum Bozuklukları / Erişkin Psikiyatri',
+    editionOrVersion: 'AAP (GLAD-PC) (2018)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
 
   // ==========================================
@@ -151,7 +171,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'CANMAT Official Webpage',
     firstLineTherapy: 'SSRI / SNRI (Desvenlafaksin, Venlafaksin, Essitalopram) hem duygudurum hem de vazomotor semptomlar (sıcak basmaları) için ilk tercihtir.',
     scopeAndRecommendations: 'Östrojen dalgalanmalarının beyin nörotransmiterleri üzerindeki hassasiyetine bağlı perimenopozal depresyonun tanı ve yönetimi.',
-    keyNotes: 'Hormon replasman tedavisi (östrojen) tek başına majör depresyon tedavisi olarak önerilmez; vazomotor semptomlar ön plandaysa jinekoloji ile kombine düşünülür.'
+    keyNotes: 'Hormon replasman tedavisi (östrojen) tek başına majör depresyon tedavisi olarak önerilmez; vazomotor semptomlar ön plandaysa jinekoloji ile kombine düşünülür.',
+    specialty: 'Kadın Ruh Sağlığı & Perimenopoz',
+    editionOrVersion: 'CANMAT (2016)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'peri-nams-2018',
@@ -169,7 +193,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'North American Menopause Society',
     firstLineTherapy: 'Kanıta dayalı antidepresanlar (SSRI/SNRI) ve BDT. Eşlik eden şiddetli vazomotor semptomlarda transdermal östrojen desteği.',
     scopeAndRecommendations: 'North American Menopause Society ve Women & Mood Disorders Task Force ortak klinik uzlaşı raporu.',
-    keyNotes: 'Önceden depresyon öyküsü olan kadınlarda perimenopoz döneminde nüks riski belirgin artar; uyku bozuklukları depresyonu alevlendirebilir.'
+    keyNotes: 'Önceden depresyon öyküsü olan kadınlarda perimenopoz döneminde nüks riski belirgin artar; uyku bozuklukları depresyonu alevlendirebilir.',
+    specialty: 'Kadın Ruh Sağlığı & Perimenopoz',
+    editionOrVersion: 'NAMS / NNDC (2018)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
 
   // ==========================================
@@ -191,7 +219,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'CANMAT Guidelines Link',
     firstLineTherapy: 'Akut Mani: Lityum, Divalproex, Ketiyapin, Aripiprazol, Risperidon monoterapisi veya kombinasyon. Bipolar Depresyon: Ketiyapin, Lurasidon, Lityum, Lamotrijin.',
     scopeAndRecommendations: 'Dünya çapında kabul gören önde gelen kanıta dayalı bipolar kılavuzudur. Akut mani, bipolar depresyon ve idame evrelerini ayrıntılı derecelendirir.',
-    keyNotes: 'İdame fazında Lityum 1. basamaktır ve gözlemsel verilerde intihar riskini azaltmayla güçlü ilişki gösterir (RKÇ/meta-analizlerde kanıt heterojenliği bulunsa da temel profilaktik ajanlardandır). Bipolar I depresyonda tek başına antidepresan monoterapisi manik kayma ve siklus hızlandırma riskiyle önerilmez; Bipolar II\'de kılavuzlar arası yaklaşım farkları nedeniyle yakın klinik değerlendirme gerekir.'
+    keyNotes: 'İdame fazında Lityum 1. basamaktır ve gözlemsel verilerde intihar riskini azaltmayla güçlü ilişki gösterir (RKÇ/meta-analizlerde kanıt heterojenliği bulunsa da temel profilaktik ajanlardandır). Bipolar I depresyonda tek başına antidepresan monoterapisi manik kayma ve siklus hızlandırma riskiyle önerilmez; Bipolar II\'de kılavuzlar arası yaklaşım farkları nedeniyle yakın klinik değerlendirme gerekir.',
+    specialty: 'Duygudurum Bozuklukları / Bipolar Spektrum',
+    editionOrVersion: 'CANMAT / ISBD (2018)',
+    doi: '10.1111/bdi.12609',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-apa-2002',
@@ -209,7 +242,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines',
     firstLineTherapy: 'Duygudurum dengeleyiciler (Lityum, Valproat) ve atipik antipsikotikler.',
     scopeAndRecommendations: 'Hastalık evrelerine göre farmakoterapi, psikososyal müdahaleler (sosyal ritim terapisi), intihar risk yönetimi ve EKT endikasyonları.',
-    keyNotes: 'TARİHSEL NOT: 2002/2005 tarihli eski baskı güncel pratikte CANMAT/ISBD 2018 ve NICE CG185 (2020–2025 valproat kısıtlamaları) tarafından aşılmıştır; temel tarihsel çerçeve olarak listelenir.'
+    keyNotes: 'TARİHSEL NOT: 2002/2005 tarihli eski baskı güncel pratikte CANMAT/ISBD 2018 ve NICE CG185 (2020–2025 valproat kısıtlamaları) tarafından aşılmıştır; temel tarihsel çerçeve olarak listelenir.',
+    specialty: 'Duygudurum Bozuklukları / Bipolar Spektrum',
+    editionOrVersion: 'APA Arşiv Sürümü',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'historical_archive'
   },
   {
     id: 'bip-nice-2014',
@@ -227,7 +264,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG185 Link',
     firstLineTherapy: 'Akut manide Haloperidol, Olanzapin, Risperidon veya Ketiyapin; idame için Lityum (Lityum tolere edilemezse veya yetersizse Olanzapin, Ketiyapin ya da Valproat kısıtlamalara tabi olarak).',
     scopeAndRecommendations: 'Birinci ve ikinci basamak değerlendirme, riskli davranış yönetimi ve üreme çağındaki bireylerde Valproat kısıtlamaları.',
-    keyNotes: 'Valproat teratojenik/nörogelişimsel risk nedeniyle doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmadan kullanılmaz; Birleşik Krallık MHRA/NICE güncellemeleri 55 yaş altı kadın ve erkek başlangıçlarında iki uzman imzalı onay şartı eklerken, EMA ve TİTCK PPP ile birlikte erkek hastalarda ≥3 ay kontrasepsiyon/sperm bağışı yasağı öngörür.'
+    keyNotes: 'Valproat teratojenik/nörogelişimsel risk nedeniyle doğurganlık çağındaki kadınlarda Gebelik Önleme Programı (PPP) olmadan kullanılmaz; Birleşik Krallık MHRA/NICE güncellemeleri 55 yaş altı kadın ve erkek başlangıçlarında iki uzman imzalı onay şartı eklerken, EMA ve TİTCK PPP ile birlikte erkek hastalarda ≥3 ay kontrasepsiyon/sperm bağışı yasağı öngörür.',
+    specialty: 'Duygudurum Bozuklukları / Bipolar Spektrum',
+    editionOrVersion: 'NICE (2014 (Güncelleme: 2020/2023/2025))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-bap-2016',
@@ -245,7 +286,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'British Association for Psychopharmacology',
     firstLineTherapy: 'Kanıta dayalı farmakoterapi, hızlı sikluslu olgularda kombinasyon, lityum koruyuculuğu.',
     scopeAndRecommendations: 'BAP uzman paneli konsensüsü. İlaçların farmakodinamik sinerjileri ve uzun dönem organ toksisitesi izlemi.',
-    keyNotes: 'BALANCE çalışması verileri doğrultusunda Lityum + Valproat kombinasyonunun dirençli nükslerdeki üstün etkinliği onaylanmıştır.'
+    keyNotes: 'BALANCE çalışması verileri doğrultusunda Lityum + Valproat kombinasyonunun dirençli nükslerdeki üstün etkinliği onaylanmıştır.',
+    specialty: 'Duygudurum Bozuklukları / Bipolar Spektrum',
+    editionOrVersion: 'BAP (2016)',
+    doi: '10.1177/0269881116644544',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-ranzcp-2020',
@@ -263,7 +309,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'RANZCP Mood Guidelines',
     firstLineTherapy: 'Bipolar I ve II ayrımında özelleşmiş algoritma; Lityum temelinde idame yönetimi.',
     scopeAndRecommendations: 'Biyopsikososyal entegrasyon, uyku hijyeni, vardiyalı çalışmanın riskleri, aile eğitimi ve madde kötüye kullanımının dışlanması.',
-    keyNotes: 'Bipolar II depresyonunda Lamotrijin ve Ketiyapinin monoterapi etkinliği vurgulanmıştır.'
+    keyNotes: 'Bipolar II depresyonunda Lamotrijin ve Ketiyapinin monoterapi etkinliği vurgulanmıştır.',
+    specialty: 'Duygudurum Bozuklukları / Bipolar Spektrum',
+    editionOrVersion: 'RANZCP (2020)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'bip-consensus-parker-2017',
@@ -281,7 +331,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Acta Psychiatrica Scandinavica Link',
     firstLineTherapy: 'Uluslararası kılavuzlar arası tam uzlaşı: Akut manide antipsikotik/lityum, idame fazında tartışmasız 1. ajan Lityum.',
     scopeAndRecommendations: 'CANMAT, APA, NICE, BAP, RANZCP, WFSBP kılavuzlarını karşılaştıran meta-analitik konsensüs çalışması (Acta Psychiatr Scand, 135: 515–526).',
-    keyNotes: 'Farklılıklar en çok bipolar depresyon tedavisinde antidepresan kullanımına izin verilme derecesinde görülmektedir; CANMAT ve ISBD en sıkı sınırlamayı koymaktadır.'
+    keyNotes: 'Farklılıklar en çok bipolar depresyon tedavisinde antidepresan kullanımına izin verilme derecesinde görülmektedir; CANMAT ve ISBD en sıkı sınırlamayı koymaktadır.',
+    specialty: 'Duygudurum Bozuklukları / Bipolar Spektrum',
+    editionOrVersion: 'Consensus Study (2017)',
+    doi: '10.1111/acps.12727',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
 
   // ==========================================
@@ -303,7 +358,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Journal of Psychiatry Link',
     firstLineTherapy: 'İkinci Kuşak (Atipik) Antipsikotikler (Aripiprazol, Risperidon, Olanzapin, Ketiyapin, Ziprasidon).',
     scopeAndRecommendations: 'İlk atak psikozda düşük doz prensibi, metabolik sendrom önleme protokolü ve Tedaviye Dirençli Şizofrenide (TRS) gecikmeden Klozapin başlanması.',
-    keyNotes: '2 farklı antipsikotik yeterli süre ve dozda denenip başarısız olduğunda 3. bir standart antipsikotik denenmemeli; DOĞRUDAN Klozapin protokolüne geçilmelidir.'
+    keyNotes: '2 farklı antipsikotik yeterli süre ve dozda denenip başarısız olduğunda 3. bir standart antipsikotik denenmemeli; DOĞRUDAN Klozapin protokolüne geçilmelidir.',
+    specialty: 'Psikotik Bozukluklar',
+    editionOrVersion: 'Canadian Guidelines (2017)',
+    doi: '10.1177/0706743717723827',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-nice-2014',
@@ -321,7 +381,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG178 Portal',
     firstLineTherapy: 'Oral antipsikotik ilaç + Bireysel Bilişsel Davranışçı Terapi (CBTp) ve Aile Müdahaleleri.',
     scopeAndRecommendations: 'Erken tanı ve erken müdahale ekipleri (EIP). Uyumsuzluk riskinde Uzun Etkili Enjektabl (LAI) depo formların proaktif değerlendirilmesi.',
-    keyNotes: 'Kardiyovasküler ve metabolik risk izlemi (kilo, bel çevresi, açlık şekeri, lipitler, EKG/QTc) zorunludur.'
+    keyNotes: 'Kardiyovasküler ve metabolik risk izlemi (kilo, bel çevresi, açlık şekeri, lipitler, EKG/QTc) zorunludur.',
+    specialty: 'Psikotik Bozukluklar',
+    editionOrVersion: 'NICE (2014)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-sign-2013',
@@ -339,7 +403,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'SIGN Official Website',
     firstLineTherapy: 'Atipik antipsikotik seçimi hastanın metabolik ve ekstrapiramidal yatkınlığına göre kişiselleştirilir.',
     scopeAndRecommendations: 'Nüks önleme, bilişsel iyileştirme, istihdam ve sosyal rehabilitasyon entegrasyonu.',
-    keyNotes: 'Klozapinin intihar düşüncelerini ve saldırganlığı azaltmadaki kanıtlanmış rolü.'
+    keyNotes: 'Klozapinin intihar düşüncelerini ve saldırganlığı azaltmadaki kanıtlanmış rolü.',
+    specialty: 'Psikotik Bozukluklar',
+    editionOrVersion: 'SIGN (2013)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-apa-2021',
@@ -357,7 +425,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA PsychiatryOnline Guideline',
     firstLineTherapy: 'Antipsikotik farmakoterapi + Kanıta dayalı psikososyal tedavi planı.',
     scopeAndRecommendations: 'Bütüncül kanıta dayalı değerlendirme, sedasyon ve metabolik yük dengesi, Tardiv Diskinezi takibi (AIMS ölçeği) ve VMAT2 inhibitörleri kullanımı.',
-    keyNotes: 'Tardiv diskinezi geliştiğinde antipsikotiği aniden kesmek yerine VMAT2 inhibitörü (Valbenazin, Dötotetrabenazin) eklenmesi veya Klozapine geçiş önerilir.'
+    keyNotes: 'Tardiv diskinezi geliştiğinde antipsikotiği aniden kesmek yerine VMAT2 inhibitörü (Valbenazin, Dötotetrabenazin) eklenmesi veya Klozapine geçiş önerilir.',
+    specialty: 'Psikotik Bozukluklar',
+    editionOrVersion: 'APA (2021)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'scz-ranzcp-2016',
@@ -375,7 +447,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'RANZCP Clinical Guidelines',
     firstLineTherapy: 'İkinci kuşak antipsikotikler; hasta katılımı ve yaşam kalitesi merkezli yaklaşım.',
     scopeAndRecommendations: 'Fiziksel sağlık kontrolleri, sigara bırakma desteği, madde kullanım komorbiditeleri (kenevir ve amfetamin riskleri).',
-    keyNotes: 'Tedaviye uyumu artırmak için erken evrede LAI (aylık veya 3 aylık enjeksiyonlar) seçeneği hasta ile açıkça tartışılmalıdır.'
+    keyNotes: 'Tedaviye uyumu artırmak için erken evrede LAI (aylık veya 3 aylık enjeksiyonlar) seçeneği hasta ile açıkça tartışılmalıdır.',
+    specialty: 'Psikotik Bozukluklar',
+    editionOrVersion: 'RANZCP (2016)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
 
   // ==========================================
@@ -397,7 +473,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Journal of Psychiatry Link',
     firstLineTherapy: 'GAD: Essitalopram, Sertralin, Venlafaksin XR, Duloksetin, Pregabalin. Panik: SSRI, SNRI, BDT. Sosyal Anksiyete: SSRI, SNRI, BDT.',
     scopeAndRecommendations: 'Anksiyete bozukluklarının tüm alt tiplerinde 1., 2. ve 3. basamak farmakoterapi ve BDT basamaklarını sistematik sunar.',
-    keyNotes: 'Özgül fobide ilaç tedavisi önerilmez, tek geçerli kanıt maruz bırakma (in vivo exposure) terapisidir. Benzodiazepinler yalnızca kısa süreli kriz yatıştırma amaçlıdır.'
+    keyNotes: 'Özgül fobide ilaç tedavisi önerilmez, tek geçerli kanıt maruz bırakma (in vivo exposure) terapisidir. Benzodiazepinler yalnızca kısa süreli kriz yatıştırma amaçlıdır.',
+    specialty: 'Anksiyete Bozuklukları',
+    editionOrVersion: 'Canadian Guidelines (2014)',
+    doi: '10.1177/070674371405900602',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-canmat-2012',
@@ -415,7 +496,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'CANMAT Guidelines Link',
     firstLineTherapy: 'SSRI / SNRI veya Pregabalin monoterapisi.',
     scopeAndRecommendations: 'Somatik anksiyete, kas gerginliği ve endişe döngüsünün nörobiyolojik kontrolü.',
-    keyNotes: 'Pregabalin özellikle uyku bozukluğu ve somatik gerginliği yüksek olan GAD olgularında hızlı anksiyolitik etki sunar.'
+    keyNotes: 'Pregabalin özellikle uyku bozukluğu ve somatik gerginliği yüksek olan GAD olgularında hızlı anksiyolitik etki sunar.',
+    specialty: 'Anksiyete Bozuklukları',
+    editionOrVersion: 'CANMAT (2012)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-nice-gad-panic-2011',
@@ -433,7 +518,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG113 Guidance',
     firstLineTherapy: 'Sertralin (maliyet-etkinlik ve güvenlik nedeniyle 1. seçenek SSRI) veya bireysel BDT.',
     scopeAndRecommendations: 'Basamaklı bakım. Benzodiazepinlerin bağımlılık riski nedeniyle GAD\'da uzun süreli kullanımına KESİNLİKLE karşı çıkılır.',
-    keyNotes: 'Panik bozuklukta hasta atağın öldürücü olmadığını anlamalı, hiperventilasyon kontrolü ve agorafobik kaçınmaların kırılması hedeflenmelidir.'
+    keyNotes: 'Panik bozuklukta hasta atağın öldürücü olmadığını anlamalı, hiperventilasyon kontrolü ve agorafobik kaçınmaların kırılması hedeflenmelidir.',
+    specialty: 'Anksiyete Bozuklukları',
+    editionOrVersion: 'NICE (2011 (Updated 2019))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-apa-panic-2009',
@@ -451,7 +540,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'SSRI, SNRI veya Panik Odaklı Bilişsel Davranışçı Terapi (CBT).',
     scopeAndRecommendations: 'Agorafobili veya agorafobisiz panik bozuklukta akut semptom kontrolü ve beklenti kaygısının (anticipatory anxiety) giderilmesi.',
-    keyNotes: 'TARİHSEL NOT: 2009 baskısı günümüzde NICE CG113 (2019), RANZCP 2018 ve Kanada kılavuzları ile güncellenmiştir. "İlk doz anksiyetesi"ne karşı yarım başlangıç dozu ilkesi geçerlidir.'
+    keyNotes: 'TARİHSEL NOT: 2009 baskısı günümüzde NICE CG113 (2019), RANZCP 2018 ve Kanada kılavuzları ile güncellenmiştir. "İlk doz anksiyetesi"ne karşı yarım başlangıç dozu ilkesi geçerlidir.',
+    specialty: 'Anksiyete Bozuklukları',
+    editionOrVersion: 'APA Arşiv Sürümü',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'historical_archive'
   },
   {
     id: 'anx-nice-social-2013',
@@ -469,7 +562,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG159 Portal',
     firstLineTherapy: 'Bireysel BDT (Clark & Wells veya Heimberg modeli). Farmakoterapi tercih edilirse Essitalopram veya Sertralin.',
     scopeAndRecommendations: 'Çocuk, ergen ve yetişkinlerde sosyal fobinin tespiti ve performans anksiyetesinden yaygın sosyal anksiyeteye ayrımı.',
-    keyNotes: 'Sosyal anksiyetede grup terapisindense bireysel BDT\'nin daha üstün olduğu kanıtlanmıştır.'
+    keyNotes: 'Sosyal anksiyetede grup terapisindense bireysel BDT\'nin daha üstün olduğu kanıtlanmıştır.',
+    specialty: 'Anksiyete Bozuklukları',
+    editionOrVersion: 'NICE (2013)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'anx-ranzcp-2018',
@@ -487,7 +584,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'RANZCP Anxiety Portal',
     firstLineTherapy: 'Kanıta dayalı BDT ve SSRI/SNRI farmakoterapisi.',
     scopeAndRecommendations: 'Avustralya ve Yeni Zelanda uzman konsensüsü; komorbid depresyon ve alkol kullanım riski yönetimi.',
-    keyNotes: 'Remisyon sağlandıktan sonra ilaç tedavisi nüks riskine karşı en az 12 ay sürdürülmelidir.'
+    keyNotes: 'Remisyon sağlandıktan sonra ilaç tedavisi nüks riskine karşı en az 12 ay sürdürülmelidir.',
+    specialty: 'Anksiyete Bozuklukları',
+    editionOrVersion: 'RANZCP (2018)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
 
   // ==========================================
@@ -509,7 +610,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Journal of Psychiatry Link',
     firstLineTherapy: 'Yüksek doz SSRI (Sertralin 200 mg, Essitalopram 20-30 mg, Fluoksetin 60-80 mg, Fluvoksamin 300 mg) + Maruz Bırakma ve Tepkiyi Önleme (ERP) BDT\'si.',
     scopeAndRecommendations: 'OKB\'de antidepresan yanıtının depresyona göre daha geç (8-12 hafta) ve daha yüksek dozlarda ortaya çıktığı vurgulanır.',
-    keyNotes: 'Yanıt alınamayan olgularda Aripiprazol veya Risperidon gibi düşük doz atipik antipsikotik augmentasyonu Düzey 1 kanıta sahiptir.'
+    keyNotes: 'Yanıt alınamayan olgularda Aripiprazol veya Risperidon gibi düşük doz atipik antipsikotik augmentasyonu Düzey 1 kanıta sahiptir.',
+    specialty: 'OKB ve İlişkili Bozukluklar',
+    editionOrVersion: 'Canadian Guidelines (2014)',
+    doi: '10.1177/070674371405900602',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'ocd-nice-2005',
@@ -527,7 +633,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG31 Guidance',
     firstLineTherapy: 'Hafif işlev kaybında ERP temelli BDT; orta-ağır işlev kaybında BDT + SSRI kombine tedavisi.',
     scopeAndRecommendations: 'OKB ve BDD tanı basamakları, çocuk ve erişkin tedavi algoritmaları, tedaviye direnç durumunda Klomipramin kullanımı.',
-    keyNotes: 'Klomipramin (TCA) çok etkilidir ancak kardiyotoksisite ve antikolinerjik yan etkiler nedeniyle SSRI\'lardan sonra 2. basamaktır.'
+    keyNotes: 'Klomipramin (TCA) çok etkilidir ancak kardiyotoksisite ve antikolinerjik yan etkiler nedeniyle SSRI\'lardan sonra 2. basamaktır.',
+    specialty: 'OKB ve İlişkili Bozukluklar',
+    editionOrVersion: 'NICE (2005)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'ocd-apa-2007',
@@ -545,7 +655,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'Bilişsel Davranışçı Terapi (ERP) ve/veya SSRI monoterapisi.',
     scopeAndRecommendations: 'Tedavi süresi, direnç basamakları, nöroşirürjikal ve derin beyin stimülasyonu (DBS) son çare endikasyonları.',
-    keyNotes: 'TARİHSEL NOT: Tarihsel APA baskısıdır; modern yaklaşımda yüksek doz SSRI + ERP, atipik antipsikotik augmentasyonu ve rTMS güncellemeleri (CANMAT/Kanada & NICE CG31) esas alınır.'
+    keyNotes: 'TARİHSEL NOT: Tarihsel APA baskısıdır; modern yaklaşımda yüksek doz SSRI + ERP, atipik antipsikotik augmentasyonu ve rTMS güncellemeleri (CANMAT/Kanada & NICE CG31) esas alınır.',
+    specialty: 'OKB ve İlişkili Bozukluklar',
+    editionOrVersion: 'APA Arşiv Sürümü',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'historical_archive'
   },
   {
     id: 'tricho-apa-2016',
@@ -563,7 +677,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American Psychiatric Association',
     firstLineTherapy: 'Alışkanlığı Tersine Çevirme Eğitimi (Habit Reversal Training - HRT) ve N-Asetilsistein (NAC: 1200-2400 mg/gün).',
     scopeAndRecommendations: 'Dürtü kontrolü ve beden odaklı tekrarlayıcı davranışlar (BFRB) yönetimi.',
-    keyNotes: 'SSRI\'ların tek başına trikotillomanide etkinliği sınırlıdır; glutamaterjik modülatör NAC ve davranışçı HRT en güçlü kanıta sahiptir.'
+    keyNotes: 'SSRI\'ların tek başına trikotillomanide etkinliği sınırlıdır; glutamaterjik modülatör NAC ve davranışçı HRT en güçlü kanıta sahiptir.',
+    specialty: 'OKB ve İlişkili Bozukluklar',
+    editionOrVersion: 'APA (2016)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
 
   // ==========================================
@@ -585,7 +703,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Journal of Psychiatry Link',
     firstLineTherapy: 'Travma Odaklı BDT (TF-CBT), EMDR ve Paroksetin, Sertralin, Venlafaksin veya Fluoksetin.',
     scopeAndRecommendations: 'Travma sonrası kabuslar için Prazosin (alfa-1 bloker) kullanımı Düzey 2 kanıtla önerilir.',
-    keyNotes: 'Benzodiazepinler TSSB\'de travmanın doğal duygusal işlenmesini engellediği ve bağımlılık yarattığı için KESİNLİKLE önerilmez.'
+    keyNotes: 'Benzodiazepinler TSSB\'de travmanın doğal duygusal işlenmesini engellediği ve bağımlılık yarattığı için KESİNLİKLE önerilmez.',
+    specialty: 'Travma ve Stresle İlişkili Bozukluklar',
+    editionOrVersion: 'Canadian Guidelines (2014)',
+    doi: '10.1177/070674371405900602',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'ptsd-nice-2018',
@@ -603,7 +726,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official NG116 Portal',
     firstLineTherapy: 'Travma odaklı psikoterapi (TF-CBT, EMDR). İlaç tedavisi psikoterapiyi istemeyen veya erişemeyen hastalarda önerilir.',
     scopeAndRecommendations: 'Travmadan hemen sonra herkese rutin psikolojik debriefing (zorunlu travma anlattırma) KONTRENDİKEDİR; sekonder travmatizasyona yol açabilir.',
-    keyNotes: 'İlk 1 ayda Akut Stres Belirtileri için "aktif izlem" (watchful waiting) ve güvenlik sağlama esastır.'
+    keyNotes: 'İlk 1 ayda Akut Stres Belirtileri için "aktif izlem" (watchful waiting) ve güvenlik sağlama esastır.',
+    specialty: 'Travma ve Stresle İlişkili Bozukluklar',
+    editionOrVersion: 'NICE (2018)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'ptsd-apa-2004',
@@ -621,7 +748,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines & Quick Reference',
     firstLineTherapy: 'SSRI (Sertralin ve Paroksetin FDA onaylı) ve BDT maruz bırakma protokolleri.',
     scopeAndRecommendations: 'Yeniden yaşantılama, kaçınma ve aşırı uyarılmışlık küme semptomlarının farmakoterapi ve psikoterapi ile tedavisi.',
-    keyNotes: 'TARİHSEL NOT: 2004/2009 baskısı VA/DoD 2023 ve NICE NG116 tarafından aşılmıştır; güncel klinik kararlarda travma odaklı psikoterapi önceliği ve prazosin ayrımı için VA/DoD 2023 esas alınmalıdır.'
+    keyNotes: 'TARİHSEL NOT: 2004/2009 baskısı VA/DoD 2023 ve NICE NG116 tarafından aşılmıştır; güncel klinik kararlarda travma odaklı psikoterapi önceliği ve prazosin ayrımı için VA/DoD 2023 esas alınmalıdır.',
+    specialty: 'Travma ve Stresle İlişkili Bozukluklar',
+    editionOrVersion: 'APA Arşiv Sürümü',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'superseded'
   },
   {
     id: 'ptsd-va-dod-2023',
@@ -639,7 +770,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Veterans Affairs Health Quality Portal',
     firstLineTherapy: 'Bireysel travma odaklı psikoterapiler (CPT, PE, EMDR) farmakoterapiye göre güçlü biçimde önceliklidir. İlaç gereğinde Paroksetin, Sertralin veya Venlafaksin.',
     scopeAndRecommendations: '2017 kılavuzunun 2023 güncellemesi: travma psikoterapilerinin üstünlüğünü korur; Prazosin önerisi büyük negatif/karışık çalışmalarla birlikte kabuslar için zayıf/koşullu düzeye çekilmiştir.',
-    keyNotes: 'Benzodiazepinler ve esrar/kannabinoidler TSSB tedavisi için önerilmez (zarar ve etkisizlik nedeniyle karşı öneri).'
+    keyNotes: 'Benzodiazepinler ve esrar/kannabinoidler TSSB tedavisi için önerilmez (zarar ve etkisizlik nedeniyle karşı öneri).',
+    specialty: 'Travma ve Stresle İlişkili Bozukluklar',
+    editionOrVersion: 'VA / DoD (2023 Update)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
 
   // ==========================================
@@ -661,7 +796,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'International Society for the Study of Trauma and Dissociation',
     firstLineTherapy: '3 Evreli Psikoterapi: 1) Güvenlik, semptom stabilizasyonu ve psiko-eğitim; 2) Travmatik anıların işlenmesi; 3) Kimlik entegrasyonu ve rehabilitasyon.',
     scopeAndRecommendations: 'Kronik çocukluk çağı ağır travmalarına bağlı disosiyasyon, amnezi ve kimlik parçalanması tedavisinin uluslararası tek resmi kılavuzudur.',
-    keyNotes: 'Disosiyatif kimlik bozukluğunun doğrudan "ilacı" yoktur; komorbid depresyon, anksiyete ve travma intruzyonları için semptomatik farmakoterapi verilir. Hipnoz yalnızca deneyimli uzmanlarca stabilizasyon amacıyla kullanılabilir.'
+    keyNotes: 'Disosiyatif kimlik bozukluğunun doğrudan "ilacı" yoktur; komorbid depresyon, anksiyete ve travma intruzyonları için semptomatik farmakoterapi verilir. Hipnoz yalnızca deneyimli uzmanlarca stabilizasyon amacıyla kullanılabilir.',
+    specialty: 'Disosiyatif Bozukluklar & Travma',
+    editionOrVersion: 'ISSTD (2011)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
 
   // ==========================================
@@ -683,7 +822,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Medical Association Journal (CMAJ)',
     firstLineTherapy: 'Naltrekson (50 mg/gün) veya Akamprosat (aşerme ve nüks önleme için 1. basamak). Eşlik eden depresyonda Sertralin kullanımına ilişkin klinik rehberlik.',
     scopeAndRecommendations: 'Kanada\'nın en güncel yüksek riskli alkol tüketimi ve AUD kılavuzudur. Yoksunluk tedavisinde Benzodiazepin (diazepam/lorazepam) protokolleri ve motivasyonel görüşme.',
-    keyNotes: 'Naltrekson alkolün ödüllendirici etkisini bloke ederek aşermeyi azaltır (opioid kullananlarda KONTRENDİKEDİR). Akamprosat ise glutamat hiperaktivitesini yatıştırarak tam ayıklığı destekler.'
+    keyNotes: 'Naltrekson alkolün ödüllendirici etkisini bloke ederek aşermeyi azaltır (opioid kullananlarda KONTRENDİKEDİR). Akamprosat ise glutamat hiperaktivitesini yatıştırarak tam ayıklığı destekler.',
+    specialty: 'Bağımlılık Psikiyatrisi',
+    editionOrVersion: 'Canadian Guidelines (2023)',
+    doi: '10.1503/cmaj.230777',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-canadian-older-2020',
@@ -701,7 +845,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'Canadian Centre on Substance Use and Addiction',
     firstLineTherapy: 'Düşük doz psikososyal müdahaleler, metabolik düşüşe bağlı doz ayarlamaları ve Akamprosat.',
     scopeAndRecommendations: 'Yaşlı bireylerde hepatik klerens düşüklüğü, düşme ve kırık riskleri, polifarmasi etkileşimleri ve kognitif yıkım (Wernicke-Korsakoff) önleme.',
-    keyNotes: 'Yaşlılarda Benzodiazepinler yerine kısa etkili ajanlar tercih edilmeli; aşırı sedasyon ve deliryum riski yakından izlenmelidir.'
+    keyNotes: 'Yaşlılarda Benzodiazepinler yerine kısa etkili ajanlar tercih edilmeli; aşırı sedasyon ve deliryum riski yakından izlenmelidir.',
+    specialty: 'Bağımlılık Psikiyatrisi',
+    editionOrVersion: 'Canadian Guidelines (Older Adults) (2020)',
+    doi: '10.1177/0706743720970860',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-bccsu-2019',
@@ -719,7 +868,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'British Columbia Centre on Substance Use',
     firstLineTherapy: 'Akut yoksunlukta CIWA-Ar skoru temelli semptom tetiklemeli (symptom-triggered) Diazepam/Lorazepam protokolü.',
     scopeAndRecommendations: 'Hafif, orta ve şiddetli yoksunluk yönetimi; ayaktan vs. yatarak detoksifikasyon kriterleri; nüks önleyici idame ilaçları.',
-    keyNotes: 'Ayaktan detoksta gabapentin veya topiramat alternatifleri ve yüksek doz oral/parenteral Tiamin desteği.'
+    keyNotes: 'Ayaktan detoksta gabapentin veya topiramat alternatifleri ve yüksek doz oral/parenteral Tiamin desteği.',
+    specialty: 'Bağımlılık Psikiyatrisi',
+    editionOrVersion: 'BCCSU (2019)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-nice-2011',
@@ -737,7 +890,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official CG115 Portal',
     firstLineTherapy: 'Asiste çekilme (detoks) için Klordiazepoksit/Diazepam; idame fazında Akamprosat veya oral Naltrekson + BDT/motivasyonel terapi.',
     scopeAndRecommendations: 'Birleşik Krallık NHS çerçevesinde basamaklı bakım, hepatik komplikasyonların tespiti ve deliryum tremens acil yönetimi.',
-    keyNotes: 'Disülfiram (Antabus) yalnızca hastanın bilinçli olarak tam ayıklık istediği ve ilacı bir yakınının veya sağlık çalışanının gözetiminde içtiği durumlarda 2. basamaktır.'
+    keyNotes: 'Disülfiram (Antabus) yalnızca hastanın bilinçli olarak tam ayıklık istediği ve ilacı bir yakınının veya sağlık çalışanının gözetiminde içtiği durumlarda 2. basamaktır.',
+    specialty: 'Bağımlılık Psikiyatrisi',
+    editionOrVersion: 'NICE (2011 (Updated))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-apa-2018',
@@ -755,7 +912,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'APA Practice Guidelines Portal',
     firstLineTherapy: 'Naltrekson (oral veya aylık depo IM) ve Akamprosat birinci basamak ilaçlardır.',
     scopeAndRecommendations: 'Orta-ağır AUD hastalarında tedavi hedefleri (tam ayıklık veya tüketimi azaltma) doğrultusunda farmakoterapi seçimi.',
-    keyNotes: 'Topiramat ve Gabapentin, birinci basamak ilaçları tolere edemeyen veya yanıt vermeyen hastalarda kılavuz tarafından önerilen kanıta dayalı alternatiflerdir.'
+    keyNotes: 'Topiramat ve Gabapentin, birinci basamak ilaçları tolere edemeyen veya yanıt vermeyen hastalarda kılavuz tarafından önerilen kanıta dayalı alternatiflerdir.',
+    specialty: 'Bağımlılık Psikiyatrisi',
+    editionOrVersion: 'APA (2018)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'aud-efns-wernicke-2010',
@@ -773,7 +934,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'European Academy of Neurology',
     firstLineTherapy: 'Yüksek Doz Parenteral Tiamin (Vitamin B1): Şüpheli Wernicke\'de günde 3 kez 200-500 mg IV infüzyon (3-5 gün); profilakside 100-200 mg/gün IV/IM.',
     scopeAndRecommendations: 'Klasik triad (oftalmopleji/nistagmus, ataksi, konfüzyon) vakaların azınlığında tam görülür; şüphe anında derhal tedaviye başlanmalıdır.',
-    keyNotes: 'KRİTİK UYARI: Alkol/malnütrisyonlu hastada glukoz içeren sıvılarla birlikte parenteral tiamin mutlaka verilmelidir; ANCAK ciddi hipoglisemide hayatı koruma önceliği nedeniyle glukoz uygulaması tiamin beklenerek GECİKTİRİLMEZ (tiamin eşzamanlı veya hemen ardından verilir).'
+    keyNotes: 'KRİTİK UYARI: Alkol/malnütrisyonlu hastada glukoz içeren sıvılarla birlikte parenteral tiamin mutlaka verilmelidir; ANCAK ciddi hipoglisemide hayatı koruma önceliği nedeniyle glukoz uygulaması tiamin beklenerek GECİKTİRİLMEZ (tiamin eşzamanlı veya hemen ardından verilir).',
+    specialty: 'Bağımlılık Psikiyatrisi',
+    editionOrVersion: 'EFNS (2010)',
+    doi: '10.1111/j.1468-1331.2010.03153.x',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'oud-bccsu-asam-2020',
@@ -791,7 +957,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American Society of Addiction Medicine',
     firstLineTherapy: 'Opioid Agonist Tedavisi (OAT): Buprenorfin/Nalokson (Suboxone) ilk tercih, Metadon ve Yavaş Salınımlı Oral Morfin (SROM).',
     scopeAndRecommendations: 'Zarar azaltma (harm reduction), aşırı doz (overdose) önleme için toplumsal Nalokson kitleri temini, Fentanil dönemi güvenli indüksiyon protokolleri.',
-    keyNotes: 'Opioid bağımlılığında tek başına "kuru detoks" nüks ve ölümcül aşırı doz riskini belirgin artırır; uzun dönem OAT idamesi birinci basamak kanıta dayalı yaklaşımdır.'
+    keyNotes: 'Opioid bağımlılığında tek başına "kuru detoks" nüks ve ölümcül aşırı doz riskini belirgin artırır; uzun dönem OAT idamesi birinci basamak kanıta dayalı yaklaşımdır.',
+    specialty: 'Bağımlılık Psikiyatrisi',
+    editionOrVersion: 'BCCSU / ASAM (2020 (Updated 2023))',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'rls-aasm-2025',
@@ -809,7 +979,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American Academy of Sleep Medicine',
     firstLineTherapy: 'Alfa-2-delta ligandları (gabapentin, gabapentin enakarbil, pregabalin — güçlü öneri, orta kesinlik) + demir replasmanı.',
     scopeAndRecommendations: 'Tüm HBS hastalarında anemi olsun olmasın sabah açlık serum ferritin ve transferrin satürasyonu (TSAT) ölçülür: ferritin ≤75 ng/mL veya TSAT <%20 ise oral/IV demir; ferritin 75–100 ng/mL ise YALNIZCA IV demir (ferrik karboksimaltoz) önerilir.',
-    keyNotes: 'Pramipeksol, ropinirol ve rotigotin gibi standart dopamin agonistleri yüksek augmentasyon riski nedeniyle standart ilk basamaktan çıkarılmıştır ("conditional against standard use").'
+    keyNotes: 'Pramipeksol, ropinirol ve rotigotin gibi standart dopamin agonistleri yüksek augmentasyon riski nedeniyle standart ilk basamaktan çıkarılmıştır ("conditional against standard use").',
+    specialty: 'Uyku Bozuklukları & Nöropsikiyatri',
+    editionOrVersion: 'AASM (2025 (JCSM Jan 2025))',
+    doi: '10.5664/jcsm.11390',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'pmdd-acog-2023',
@@ -827,7 +1002,12 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'American College of Obstetricians & Gynecologists',
     firstLineTherapy: 'Sürekli veya luteal faz (~14 gün premenstrüel) SSRI tedavisi (güçlü öneri, orta kesinlik) veya drospirenon/etinil estradiol kombine oral kontraseptifler + BDT.',
     scopeAndRecommendations: 'Kesin tanı için en az 2 ardışık siklus prospektif günlük semptom takibi (DRSP) şarttır; depresyon ve premenstrüel alevlenmeden ayırır.',
-    keyNotes: 'PMDB\'de SSRI yanıtı major depresyondan çok daha hızlı (saatler-günler içinde allopregnanolon modülasyonuyla) ortaya çıktığından luteal faz dozlama etkilidir.'
+    keyNotes: 'PMDB\'de SSRI yanıtı major depresyondan çok daha hızlı (saatler-günler içinde allopregnanolon modülasyonuyla) ortaya çıktığından luteal faz dozlama etkilidir.',
+    specialty: 'Kadın Ruh Sağlığı & Üreme Psikiyatrisi',
+    editionOrVersion: 'ACOG (2023 (Obstet Gynecol Dec 2023))',
+    doi: '10.1097/AOG.0000000000005426',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'cat-bap-2023',
@@ -845,7 +1025,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'British Association for Psychopharmacology',
     firstLineTherapy: 'Yüksek doz Lorazepam (veya diazepam/zolpidem) ve lorazepam yanıtı yetersizliğinde veya malign katatonide erken Elektrokonvülsif Terapi (EKT).',
     scopeAndRecommendations: 'Bush-Francis Katatoni Ölçeği taraması, D2 antagonistlerinden (özellikle malign katatoni/NMS şüphesinde) kaçınma ve anti-NMDAR ensefaliti gibi organik nedenlerin dışlanması.',
-    keyNotes: 'Lorazepam testine yanıt alınamaması katatoni tanısını veya altta yatan otoimmün/nörolojik etiyolojiyi DIŞLAMAZ.'
+    keyNotes: 'Lorazepam testine yanıt alınamaması katatoni tanısını veya altta yatan otoimmün/nörolojik etiyolojiyi DIŞLAMAZ.',
+    specialty: 'Acil Psikiyatri & Kriz Yönetimi',
+    editionOrVersion: 'BAP (2023)',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'selfharm-nice-ng225-2022',
@@ -863,7 +1047,11 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     websiteLabel: 'NICE Official NG225 Portal',
     firstLineTherapy: 'Kapsamlı bireysel psikososyal değerlendirme, işbirlikçi güvenlik planlaması, öldürücü araç kısıtlaması ve yapılandırılmış psikolojik müdahaleler (BDT/DBT).',
     scopeAndRecommendations: 'Acil servis, birinci basamak ve psikiyatri kliniklerinde özkıyım ve kendine zarar verme başvurularının yargılayıcı olmayan değerlendirmesi ve izlemi.',
-    keyNotes: 'KRİTİK İLKE: Sayısal risk tahmin araçları veya skorlama ölçekleri özkıyım tekrarı öngörmek, yatış ya da taburculuk kararı vermek için TEK BAŞINA KULLANILMAMALIDIR.'
+    keyNotes: 'KRİTİK İLKE: Sayısal risk tahmin araçları veya skorlama ölçekleri özkıyım tekrarı öngörmek, yatış ya da taburculuk kararı vermek için TEK BAŞINA KULLANILMAMALIDIR.',
+    specialty: 'Acil Psikiyatri & Kriz Yönetimi',
+    editionOrVersion: 'NICE (2022)',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'bzd-asam-2025',
@@ -1167,6 +1355,68 @@ export const OFFICIAL_GUIDELINES_REGISTRY: OfficialDiseaseGuideline[] = [
     keyNotes: 'WHO’nun resmi GRADE kanıt-karar tabloları birincil kılavuz portalında yayımlanır.',
     specialty: 'Küresel Ruh Sağlığı / Toplum Psikiyatrisi',
     editionOrVersion: 'mhGAP 2023 Update',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
+  },
+  {
+    id: 'eau-sexual-reproductive-2024',
+    category: 'Konsültasyon-Liyezon & Tıbbi Kılavuzlar',
+    subCategory: 'Cinsel İşlev Bozuklukları & Ürolojik Ayırıcı Tanı',
+    guidelineName: 'EAU Sexual and Reproductive Health Guidelines',
+    organizationAcronym: 'EAU',
+    location: 'Europe / International',
+    locationFlag: '🇪🇺 🌐',
+    year: '2024–2025 (Living Guideline)',
+    hasPdf: false,
+    websiteUrl: 'https://uroweb.org/guidelines/sexual-and-reproductive-health',
+    websiteLabel: 'European Association of Urology (EAU)',
+    firstLineTherapy: 'Erektil disfonksiyonda kardiyovasküler/endokrin tarama + yaşam tarzı optimizasyonu ve PDE5 inhibitörleri (nitratlarla kontrendike); erken boşalmada davranışsal teknikler + talep üzerine dapoksetin veya günlük SSRI/topikal ajanlar.',
+    scopeAndRecommendations: 'Ürolojik, vasküler, nörojenik ve ilaç ilişkili cinsel işlev bozukluklarında multidisipliner tanı ve psikoseksüel terapi entegrasyonunu düzenler.',
+    keyNotes: 'Psikotrop kaynaklı cinsel yan etkiler (SSRI/SNRI, hiperprolaktinemi yapan antipsikotikler) primer organik ürolojik nedenlerden ayırt edilmelidir.',
+    specialty: 'Cinsel Tıp & Konsültasyon-Liyezon Psikiyatrisi',
+    editionOrVersion: 'EAU Living Guidelines',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
+  },
+  {
+    id: 'isswsh-hsdd-2021',
+    category: 'Kadın Ruh Sağlığı & PMDB',
+    subCategory: 'Kadın Hipoaktif Cinsel İstek Bozukluğu (HSDD)',
+    guidelineName: 'ISSWSH Clinical Practice Guideline for the Use of Systemic Testosterone for Hypoactive Sexual Desire Disorder in Women',
+    organizationAcronym: 'ISSWSH',
+    location: 'International',
+    locationFlag: '🌐',
+    year: '2021',
+    hasPdf: false,
+    websiteUrl: 'https://pubmed.ncbi.nlm.nih.gov/33792440/',
+    websiteLabel: 'PubMed Record (PMID: 33792440)',
+    firstLineTherapy: "Biyopsikososyal değerlendirme (depresyon, ilişki dinamikleri, SSRI/SNRI maruziyeti dışlanması) + psikoseksüel terapi; yalnızca postmenopozal doğrulanmış HSDD'de fizyolojik kadın aralığında transdermal testosteron değerlendirilebilir.",
+    scopeAndRecommendations: 'Sistemik testosteron için kanıt sınırlarını, bazal ve seri serum testosteron izlemini, androjenik yan etki kontrolünü ve onay/ruhsat kısıtlılıklarını (birçok ülkede endikasyon dışı) belirler.',
+    keyNotes: 'Premenopozal kadınlarda sistemik testosteron yeterli uzun dönem güvenlik kanıtı bulunmadığından rutin olarak önerilmez.',
+    specialty: 'Cinsel Sağlık & Kadın Ruh Sağlığı',
+    editionOrVersion: 'ISSWSH 2021 Consensus',
+    pmid: '33792440',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
+  },
+  {
+    id: 'acog-fsd-213-2019',
+    category: 'Kadın Ruh Sağlığı & PMDB',
+    subCategory: 'Kadın Cinsel İşlev Bozuklukları',
+    guidelineName: 'ACOG Practice Bulletin No. 213: Female Sexual Dysfunction',
+    organizationAcronym: 'ACOG',
+    location: 'USA',
+    locationFlag: '🇺🇸',
+    year: '2019',
+    hasPdf: false,
+    websiteUrl: 'https://pubmed.ncbi.nlm.nih.gov/31241598/',
+    websiteLabel: 'PubMed Record (PMID: 31241598)',
+    firstLineTherapy: 'Yapılandırılmış psikoseksüel öykü, ağrı/pelvik taban ve psikiyatrik eşlik eden durumların taranması; psikolojik müdahaleler (çift/seksterapi, BDT), vajinal östrojen (GSM) ve seçilmiş farmakolojik seçeneklerin ortak karar ile değerlendirilmesi.',
+    scopeAndRecommendations: 'İstek, uyarılma, orgazm ve genito-pelvik ağrı bozukluklarında jinekolojik, endokrin ve psikiyatrik (SSRI kaynaklı disfonksiyon dahil) bütüncül yönetimi tanımlar.',
+    keyNotes: "Bölgesel ruhsat durumu (ör. flibanserin/bremelanotid yalnızca ABD FDA onaylıdır; Avrupa/Türkiye'de ruhsatlı değildir) mutlaka gözetilmelidir.",
+    specialty: 'Kadın Ruh Sağlığı & Cinsel Sağlık',
+    editionOrVersion: 'ACOG Practice Bulletin No. 213',
+    pmid: '31241598',
     verificationStatus: 'bibliographic_verified',
     publicationStatus: 'active'
   }

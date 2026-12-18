@@ -356,7 +356,7 @@ const routeSpecs: RoutePairSpec[] = [
     includeImageInSitemap: true,
     h1Tr: 'TRPsikiyatri — Psikiyatriye dair güvenilir, güncel ve bilimsel bilgiler',
     h1En: 'TRPsikiyatri — Physician-Led Psychiatry & Psychopharmacology Reference',
-    leadTr: `TRPsikiyatri (${PRIMARY_HOST}), Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel ve eğitici psikiyatri platformudur. ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, ${TOTAL_ENCYCLOPEDIA_COUNT} Psikiyatri A–Z kavramı (${COMMON_SYMPTOMS_DATA.length} çekirdek kavram + ${EXPANDED_AZ_ENTRIES.length} genişletilmiş referans kavramı) ve klinik araçlar sunar.`,
+    leadTr: `TRPsikiyatri (${PRIMARY_HOST}), Psikiyatri Doktoru Dr. Mehmet Doğuş Sönmez ve TRPsych Labs tarafından yürütülen bağımsız, hekim liderliğinde bilimsel ve eğitici psikiyatri platformudur. ${DISORDERS_DATA.length} tanı rehberi, ${MEDICATIONS_DATA.length} psikotrop ilaç monografı, ${TOTAL_ENCYCLOPEDIA_COUNT} Psikiyatri A–Z kavramı (${COMMON_SYMPTOMS_DATA.length} çekirdek kavram + ${EXPANDED_AZ_ENTRIES.length} genişletilmiş referans kavramı) ve klinik araçlar sunar.`,
     leadEn: `TRPsikiyatri (${PRIMARY_HOST}) is an independent, physician-led bilingual scientific psychiatry and psychopharmacology platform curated by Dr. Mehmet Doğuş Sönmez and TRPsych Labs, featuring ${DISORDERS_DATA.length} diagnostic guides, ${MEDICATIONS_DATA.length} medication monographs, ${TOTAL_ENCYCLOPEDIA_COUNT} Psychiatry A–Z concepts (${COMMON_SYMPTOMS_DATA.length} core concepts + ${EXPANDED_AZ_ENTRIES.length} expanded reference entries), and validated clinical tools.`,
     bulletsTr: [
       'Herkes İçin Psikiyatri: Depresyon, anksiyete, panik atak, bipolar, OKB, DEHB, TSSB ve psikoterapi rehberleri',
@@ -418,8 +418,8 @@ const routeSpecs: RoutePairSpec[] = [
     includeImageInSitemap: true,
     h1Tr: 'Hakkında · TRPsych Labs ve Dr. Mehmet Doğuş Sönmez',
     h1En: 'About · TRPsych Labs & Dr. Mehmet Doğuş Sönmez',
-    leadTr: 'TRPsikiyatri, Psikiyatrist ve Psikoterapist Dr. Mehmet Doğuş Sönmez tarafından kurulan TRPsych Labs çatısı altındaki bağımsız bilimsel psikiyatri bilgi ve eğitim girişimidir.',
-    leadEn: 'TRPsikiyatri is an independent physician-led scientific psychiatry education and clinical reference initiative developed under TRPsych Labs by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez.',
+    leadTr: 'TRPsikiyatri, Psikiyatri Doktoru Dr. Mehmet Doğuş Sönmez tarafından kurulan TRPsych Labs çatısı altındaki bağımsız bilimsel psikiyatri bilgi ve eğitim girişimidir.',
+    leadEn: 'TRPsikiyatri is an independent physician-led scientific psychiatry education and clinical reference initiative developed under TRPsych Labs by Dr. Mehmet Doğuş Sönmez — Medical Doctor Working in Psychiatry.',
     bulletsTr: [
       'Bağımsız bilimsel yayın ve eğitim girişimi (kamu kurumu, hastane veya üniversite bağlılığı iddiası taşımaz)',
       `Birincil kanonik alan adı: ${PRIMARY_HOST} (ikincil aktif alan adı: psikiyatri.io)`,
@@ -4900,7 +4900,7 @@ const llmsTxt = `# TRPsikiyatri — Bilingual Psychiatry & Psychopharmacology Re
 
 ## Core Identity & Scope
 - Brand: TRPsikiyatri (TRPsych Labs)
-- Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
+- Editor / Founder: Dr. Mehmet Doğuş Sönmez (Medical Doctor Working in Psychiatry)
 - Primary Canonical Domain: ${PRIMARY_DOMAIN}
 - Secondary Active Main Domain: ${SECONDARY_MAIN_DOMAIN}
 - Languages: Turkish (default: /) and English (/en) across ${counts.indexableTotal} approved indexable routes (${counts.indexableTr} TR + ${counts.indexableEn} EN)

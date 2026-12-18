@@ -1,14 +1,15 @@
 {
   "/": {
-    "hash": "04f49e8a64c60e3ceb4d361ff39e5498d22085761b9277772860010bdc4177d3",
-    "lastmod": "2026-12-17"
+    "hash": "e8f374d47290a3f59b78b77315a4fe0c1047403c6cb88ff4dd29f42dfc31c16b",
+    "lastmod": "2026-12-18"
   },
   "/kesfet": {
     "hash": "6251b94ec44e06a6aa01ef4672379426a4a58e12c38d494e9552748dfaceec84",
     "lastmod": "2026-12-13"
   },
   "/hakkinda": {
-    "hash": "022f547cecf9947381aa19fb2bae2e947012dd2c5f29a33ca054fca19f39049e"
+    "hash": "e5f594e8c5cc7eea54ebb22ed9bd71ba2f177be8a8980345103b4ddeca9ba3b0",
+    "lastmod": "2026-12-18"
   },
   "/hikayemiz": {
     "hash": "099aea35a24908cc568f770db0955a9096a9a4dcaf6c97f5d6f8760be31ba570"
@@ -136,8 +137,8 @@
     "hash": "21b3ad339e91d3269cbe1cfc33f3dabfceebf0bd5c2430a620db51970e27d3bb"
   },
   "/klinik/kilavuzlar": {
-    "hash": "7c87eec98558fa0863fcf06fff127e6a993b5b31f0536fda6af417bcb8311646",
-    "lastmod": "2026-12-14"
+    "hash": "74a7f89612f761c11468f8e0ca3f14cdd58b90b23245cf7288e1d8f46ca960a8",
+    "lastmod": "2026-12-18"
   },
   "/psikodinamik": {
     "hash": "422b8fe7a5a885238d48e284c4ca0192ee8f38d877b9590ece8ed49bb545d4f7",
@@ -4937,7 +4938,8 @@
     "lastmod": "2026-12-13"
   },
   "/en/about": {
-    "hash": "cd78cae83be20c5c6eead06b208327dcfc8827fd333511e29d44af915714242f"
+    "hash": "9a2c3e95322c13408949849692a85b1c569db593adaa3da0a14f03cf8ab2f4b3",
+    "lastmod": "2026-12-18"
   },
   "/en/journey": {
     "hash": "cc6f0af84659f4d0e016aec4702c7a83dbb371905fabdaac1fde04bc8bd54841"
@@ -5065,8 +5067,8 @@
     "hash": "b8e331e4861d63ccd0bb1f4be043969e03e29a98a841dbec97330c42fa945ae8"
   },
   "/en/clinical/guidelines": {
-    "hash": "02799707eccb0845b1b8d4fd08a9b2509ceb6604f2ced2ffaa315f279474ba4f",
-    "lastmod": "2026-12-14"
+    "hash": "5dbb8b8459c0ba4f432e4f4328105daf2020dd4d4c6cd648300fa477c9d8b072",
+    "lastmod": "2026-12-18"
   },
   "/en/psychodynamic": {
     "hash": "1f0546328462ca53615714bf568d4b6c5d5dc9f087c6f7c89ab6d80a7114e563",

@@ -5,7 +5,7 @@
 
 ## Core Identity & Scope
 - Brand: TRPsikiyatri (TRPsych Labs)
-- Editor / Founder: Dr. Mehmet Doğuş Sönmez (Psychiatrist & Psychotherapist)
+- Editor / Founder: Dr. Mehmet Doğuş Sönmez (Medical Doctor Working in Psychiatry)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
 - Languages: Turkish (default: /) and English (/en) across 2550 approved indexable routes (1275 TR + 1275 EN)

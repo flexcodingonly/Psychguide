@@ -5,7 +5,7 @@
     "unclassified": 420,
     "disabled": 70
   },
-  "generatedAt": "2026-12-18T13:30:22.064Z",
+  "generatedAt": "2026-12-18T16:55:50.511Z",
   "primaryCanonicalDomain": "https://trpsikiyatri.com",
   "secondaryActiveDomain": "https://psikiyatri.io",
   "indexabilityBoundary": {
@@ -32,7 +32,7 @@
     "indexableEnUrls": 1275,
     "noIndexStandaloneRoutesTotal": 0,
     "totalPrerenderedStaticPages": 2550,
-    "uniqueMappedQueries": 41679,
+    "uniqueMappedQueries": 41700,
     "disorders": 120,
     "medications": 159,
     "azCanonicalStandaloneIndexable": 176,
@@ -51,12 +51,12 @@
     "sexualHealthModulesIndexable": 8,
     "sexualHealthTopicsPendingReview": 64,
     "distPrerenderVerified": true,
-    "auditedEntityRecords": 3451
+    "auditedEntityRecords": 3457
   },
   "keywordAuditSummary": {
     "counts": {
       "published_indexable": 2520,
-      "shared_canonical": 924,
+      "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
       "missing_or_invalid_destination": 0
@@ -363,13 +363,13 @@
       "httpBuildAvailable": 50
     },
     "OFFICIAL_GUIDELINE_REGISTRY": {
-      "total": 118,
+      "total": 124,
       "published_indexable": 0,
-      "shared_canonical_hub_entity": 118,
+      "shared_canonical_hub_entity": 124,
       "editorial_draft_noindex": 0,
       "disabled_licensed_noindex": 0,
       "sitemapIncluded": 0,
-      "httpBuildAvailable": 118
+      "httpBuildAvailable": 124
     },
     "MSE_DOMAIN": {
       "total": 20,
@@ -871,7 +871,7 @@
       "language": "tr",
       "url": "https://trpsikiyatri.com/klinik/kilavuzlar",
       "destinationKind": "standalone",
-      "keywordCount": 495,
+      "keywordCount": 510,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,
@@ -885,7 +885,7 @@
       "language": "en",
       "url": "https://trpsikiyatri.com/en/clinical/guidelines",
       "destinationKind": "standalone",
-      "keywordCount": 549,
+      "keywordCount": 564,
       "publicationStatus": "published_indexable",
       "editorialReviewStatus": "published",
       "httpBuildAvailable": true,
@@ -39871,6 +39871,90 @@
     },
     {
       "contentId": "official-guideline-global-who-mhgap-2023",
+      "entityType": "OFFICIAL_GUIDELINE_REGISTRY",
+      "language": "en",
+      "url": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "destinationKind": "shared_canonical",
+      "keywordCount": 5,
+      "publicationStatus": "shared_canonical_hub_entity",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": false,
+      "noIndex": false,
+      "exclusionReason": "shared_canonical_hub_entity"
+    },
+    {
+      "contentId": "official-guideline-eau-sexual-reproductive-2024",
+      "entityType": "OFFICIAL_GUIDELINE_REGISTRY",
+      "language": "tr",
+      "url": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "destinationKind": "shared_canonical",
+      "keywordCount": 5,
+      "publicationStatus": "shared_canonical_hub_entity",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": false,
+      "noIndex": false,
+      "exclusionReason": "shared_canonical_hub_entity"
+    },
+    {
+      "contentId": "official-guideline-eau-sexual-reproductive-2024",
+      "entityType": "OFFICIAL_GUIDELINE_REGISTRY",
+      "language": "en",
+      "url": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "destinationKind": "shared_canonical",
+      "keywordCount": 5,
+      "publicationStatus": "shared_canonical_hub_entity",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": false,
+      "noIndex": false,
+      "exclusionReason": "shared_canonical_hub_entity"
+    },
+    {
+      "contentId": "official-guideline-isswsh-hsdd-2021",
+      "entityType": "OFFICIAL_GUIDELINE_REGISTRY",
+      "language": "tr",
+      "url": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "destinationKind": "shared_canonical",
+      "keywordCount": 5,
+      "publicationStatus": "shared_canonical_hub_entity",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": false,
+      "noIndex": false,
+      "exclusionReason": "shared_canonical_hub_entity"
+    },
+    {
+      "contentId": "official-guideline-isswsh-hsdd-2021",
+      "entityType": "OFFICIAL_GUIDELINE_REGISTRY",
+      "language": "en",
+      "url": "https://trpsikiyatri.com/en/clinical/guidelines",
+      "destinationKind": "shared_canonical",
+      "keywordCount": 5,
+      "publicationStatus": "shared_canonical_hub_entity",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": false,
+      "noIndex": false,
+      "exclusionReason": "shared_canonical_hub_entity"
+    },
+    {
+      "contentId": "official-guideline-acog-fsd-213-2019",
+      "entityType": "OFFICIAL_GUIDELINE_REGISTRY",
+      "language": "tr",
+      "url": "https://trpsikiyatri.com/klinik/kilavuzlar",
+      "destinationKind": "shared_canonical",
+      "keywordCount": 5,
+      "publicationStatus": "shared_canonical_hub_entity",
+      "editorialReviewStatus": "published",
+      "httpBuildAvailable": true,
+      "sitemapIncluded": false,
+      "noIndex": false,
+      "exclusionReason": "shared_canonical_hub_entity"
+    },
+    {
+      "contentId": "official-guideline-acog-fsd-213-2019",
       "entityType": "OFFICIAL_GUIDELINE_REGISTRY",
       "language": "en",
       "url": "https://trpsikiyatri.com/en/clinical/guidelines",

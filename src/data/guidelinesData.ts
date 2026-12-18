@@ -422,6 +422,9 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Anksiyete & Travma',
     sourceReference: 'NICE Guidelines & Oxford / Maudsley Clinical Practice Guide',
     lastUpdated: '2024 Güncellemesi',
+    evidenceCertainty: 'Yüksek (Düzey 1 YAB ve Panik Bozuklukta SSRI/SNRI ve BDT)',
+    recommendationStrength: 'Güçlü Öneri (SSRI/SNRI + BDT 1. Basamak; Kısa Köprüleme Dışında Kronik BZD Aleyhine)',
+    regionalDifferences: 'Avrupa/EMA ve WFSBP kılavuzlarında Pregabalin YAB için 1. basamak onaylıyken, ABD FDA YAB ruhsatı SSRI/SNRI ve buspiron odaklıdır (pregabalin YAB off-label). NICE CG113 basamaklı bakım ve BDT önceliğini vurgular.',
     executiveSummary: 'Yaygın Anksiyete Bozukluğu (YAB) ve Panik Bozuklukta birinci basamak tedavi SSRI/SNRI grubu antidepresanlar ve Bilişsel Davranışçı Terapidir (BDT). Benzodiazepinler yalnızca ilk 2-4 haftalık köprüleme döneminde veya akut krizde kullanılmalı; bağımlılık riski nedeniyle kronik idame olarak önerilmemektedir.',
     diagnosticWorkup: [
       'Kardiyolojik Değerlendirme (Panik atakta göğüs ağrısı, taşikardi, mitral kapak prolapsusu veya aritmi dışlanması)',
@@ -512,6 +515,9 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Acil Psikiyatri & Kriz',
     sourceReference: 'Project BETA (Best practices in Evaluation and Treatment of Agitation) & APA / Maudsley',
     lastUpdated: '2024 Konsensüsü',
+    evidenceCertainty: 'Orta-Yüksek (Project BETA Uzlaşı + Akut Ajitasyon RKÇ\'leri)',
+    recommendationStrength: 'Güçlü Öneri (Sözel De-eskalasyon & Oral Öncelik; Eşzamanlı İM Olanzapin + Parenteral BZD Güçlü Aleyhine)',
+    regionalDifferences: 'FDA İM olanzapin ile parenteral benzodiazepinin eşzamanlı kullanımına karşı uyarır; EMA ve TİTCK KÜB\'leri zorunluysa en az 1 saat ara (pek çok acil protokolü ≥2 saat) öngörür. Olanzapinin IV formu yoktur.',
     executiveSummary: 'Akut ajitasyon acil bir tıbbi ve psikiyatrik durumdur. İlk ve en önemli kural sözel de-eskalasyon (verbal de-escalation) ve güvenli ortam sağlamaktır. Farmakolojik müdahale gerektiğinde hasta ile işbirliği yapılarak oral ilaçlar öncelenmeli; reddedilmesi ve kendine/çevreye zarar riski halinde parenteral (IM) protokol uygulanmalıdır.',
     diagnosticWorkup: [
       'Hayati Bulguların Hızlı Ölçümü: Nabız, Kan Basıncı, Oksijen Satürasyonu, Ateş',
@@ -632,6 +638,9 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Bağımlılık & Toksikoloji',
     sourceReference: 'ASAM (American Society of Addiction Medicine) & WHO / TPD Kılavuzları',
     lastUpdated: '2024 Güncellemesi',
+    evidenceCertainty: 'Yüksek (ASAM 2020 & Cochrane Benzodiazepin Protokolleri; Parenteral Tiamin Konsensüsü)',
+    recommendationStrength: 'Güçlü Öneri (Uygun Hastada Semptom-Tetiklemeli BZD; Siroz/KC Yetmezliğinde LOT Grubu)',
+    regionalDifferences: 'ASAM 2020 şiddetli yoksunlukta CIWA-Ar ≥19 eşiği ile yatarak izlemi tanımlar ve deliryumda nesnel skalaları (RASS/mMINDS) önceler. Dirençli olgularda fenobarbital kurtarma Kuzey Amerika acil protokollerinde daha yaygınken, Avrupa ve Türkiye pratiğinde titre edilen BZD ve tiamin omurgası temel alınır.',
     executiveSummary: 'Alkol yoksunluğu potansiyel olarak ölümcül bir tıbbi acildir. Tedavinin temel taşı uygun hastada CIWA-Ar eşliğinde semptom-tetiklemeli benzodiazepin protokolü (ASAM şiddetli eşik ≥19) ve Wernicke ensefalopatisini önlemek için parenteral Tiamin (B1) desteğidir; ancak hayatı tehdit eden hipoglisemi saptanırsa dekstroz infüzyonu tiamin beklenerek GECİKTİRİLMEZ.',
     diagnosticWorkup: [
       'CIWA-Ar (Clinical Institute Withdrawal Assessment for Alcohol) Skorlaması (işbirliği kurabilen hastalarda)',

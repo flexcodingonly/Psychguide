@@ -10,7 +10,13 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Dünya çapında psikiyatristlerin klinik pratikte ilaç seçimi, eşdeğer dozlar, yan etki yönetimi, laboratuvar izlemi ve ilaç etkileşimlerinde başvurduğu önde gelen kanıta dayalı reçeteleme rehberidir.',
     doiOrLink: 'https://www.wiley.com/en-us/The+Maudsley+Prescribing+Guidelines+in+Psychiatry',
-    relevance: 'Klozapin ANC protokolü, Lityum yönetimi, QTc aralıkları, antipsikotik eşdeğerlikleri ve ilaç değişim algoritmaları.'
+    relevance: 'Klozapin ANC protokolü, Lityum yönetimi, QTc aralıkları, antipsikotik eşdeğerlikleri ve ilaç değişim algoritmaları.',
+    sourceType: 'psychopharmacology',
+    specialty: 'Klinik Psikofarmakoloji',
+    editionOrVersion: '14. Baskı',
+    publisherUrl: 'https://www.wiley.com/en-us/The+Maudsley+Prescribing+Guidelines+in+Psychiatry',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'stahl',
@@ -21,7 +27,13 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Temel Kitap',
     summary: 'Psikotrop ilaçların etki mekanizmaları, sinaptik iletim, nörotransmiter devreleri, reseptör bağlanma afiniteleri ve farmakodinamik ilkelerin küresel başucu kaynağıdır.',
     doiOrLink: 'https://www.cambridge.org/stahl',
-    relevance: 'İlaç etki mekanizmaları, reseptör profilleri ve klinik farmakoloji temeli.'
+    relevance: 'İlaç etki mekanizmaları, reseptör profilleri ve klinik farmakoloji temeli.',
+    sourceType: 'psychopharmacology',
+    specialty: 'Psikofarmakoloji & Nörobilim',
+    editionOrVersion: '5. Baskı',
+    publisherUrl: 'https://www.cambridge.org/stahl',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'kaplan_sadock',
@@ -32,7 +44,13 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Temel Kitap',
     summary: 'Dünya psikiyatri eğitiminin ve klinik uygulamasının en kapsamlı, iki ciltlik temel başvuru ansiklopedisidir. Tüm klinik tabloların etiyolojisi, epidemiyolojisi, fenomenolojisi, ayırıcı tanısı ve tedavi protokollerini ayrıntılı olarak sunar.',
     doiOrLink: 'https://shop.lww.com/Kaplan-and-Sadock-s-Comprehensive-Textbook-of-Psychiatry/p/9781451100471',
-    relevance: 'Etiyoloji, klinik tanı ölçütleri, ayırıcı tanı ve biyopsikososyal yaklaşımların ana referansı.'
+    relevance: 'Etiyoloji, klinik tanı ölçütleri, ayırıcı tanı ve biyopsikososyal yaklaşımların ana referansı.',
+    sourceType: 'textbook',
+    specialty: 'Genel Psikiyatri',
+    editionOrVersion: '10. Baskı',
+    publisherUrl: 'https://shop.lww.com/Kaplan-and-Sadock-s-Comprehensive-Textbook-of-Psychiatry/p/9781451100471',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'oxford_psychiatry',
@@ -43,7 +61,13 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Temel Kitap',
     summary: 'Uluslararası saygınlığa sahip, kanıta dayalı tıp prensipleri ve modern nörobiyolojik temeller üzerine yapılandırılmış en üst düzey akademik psikiyatri ders kitabıdır.',
     doiOrLink: 'https://global.oup.com/academic/product/new-oxford-textbook-of-psychiatry-9780198713005',
-    relevance: 'Kanıta dayalı klinik değerlendirme, kognitif işlevler ve küresel psikiyatri standartları.'
+    relevance: 'Kanıta dayalı klinik değerlendirme, kognitif işlevler ve küresel psikiyatri standartları.',
+    sourceType: 'textbook',
+    specialty: 'Genel & Kanıta Dayalı Psikiyatri',
+    editionOrVersion: '3. Baskı',
+    publisherUrl: 'https://global.oup.com/academic/product/new-oxford-textbook-of-psychiatry-9780198713005',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'dsm5tr',
@@ -54,7 +78,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Temel Kitap',
     summary: 'Psikiyatrik tanıların uluslararası standart tanı ölçütleri, prevalans, ayırıcı tanı ve kodlama rehberidir. DSM-5-TR, 70\'ten fazla bozukluk için metin güncellemeleri ve yeni Uzamış Yas Bozukluğu tanısını içerir.',
     doiOrLink: 'https://doi.org/10.1176/appi.books.9780890425787',
-    relevance: 'Tüm tanı kriterleri, alt tipler, süre şartları ve ayırıcı tanı maddelerinin birincil kaynağı.'
+    relevance: 'Tüm tanı kriterleri, alt tipler, süre şartları ve ayırıcı tanı maddelerinin birincil kaynağı.',
+    sourceType: 'textbook',
+    specialty: 'Psikiyatrik Nozoloji & Tanı',
+    editionOrVersion: 'DSM-5-TR (2022)',
+    organization: 'APA',
+    doi: '10.1176/appi.books.9780890425787',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'who_icd11',
@@ -65,7 +96,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Dünya Sağlık Örgütü\'nün küresel hastalık sınıflandırması ve birinci/ikinci basamak ruh sağlığı klinik uygulama kılavuzu. Küresel yeti yitimi ve hastalık yükü analizlerinin temelidir.',
     doiOrLink: 'https://icd.who.int/en',
-    relevance: 'Küresel tanı ölçütleri, epidemiyoloji, birinci basamak ve toplum ruh sağlığı ilkeleri.'
+    relevance: 'Küresel tanı ölçütleri, epidemiyoloji, birinci basamak ve toplum ruh sağlığı ilkeleri.',
+    sourceType: 'guideline',
+    specialty: 'Küresel Sınıflandırma & Ruh Sağlığı',
+    editionOrVersion: 'ICD-11 CDDR',
+    organization: 'WHO',
+    publisherUrl: 'https://icd.who.int/en',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'tpd_guidelines',
@@ -76,7 +114,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Depresyon, bipolar bozukluk, şizofreni, anksiyete, alkol-madde ve acil psikiyatri alanlarında Türkiye koşullarına ve kanıta dayalı uluslararası literatüre uygun klinik konsensüs rehberleri.',
     doiOrLink: 'https://www.psikiyatri.org.tr',
-    relevance: 'Ulusal tedavi basamakları, yasal mevzuat, koruyucu faz süreleri ve klinik etik ilkeler.'
+    relevance: 'Ulusal tedavi basamakları, yasal mevzuat, koruyucu faz süreleri ve klinik etik ilkeler.',
+    sourceType: 'guideline',
+    specialty: 'Ulusal Klinik Psikiyatri',
+    editionOrVersion: 'TPD Çalışma Birimleri',
+    organization: 'TPD / PAT',
+    publisherUrl: 'https://www.psikiyatri.org.tr',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'canmat_mdd',
@@ -87,7 +132,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Major depresif bozukluğun akut, sürdürüm ve tedaviye dirençli evrelerinde psikoterapi, farmakoterapi (SSRI/SNRI/Vortioksetin/Bupropion), augmentasyon (Aripiprazol, Brekspiprazol, Ketiapin, Lityum) ve nörostimülasyon (rTMS, EKT) basamaklarını günceller.',
     doiOrLink: 'https://doi.org/10.1177/07067437241245384',
-    relevance: 'Depresyonda güncel 1. ve 2. basamak farmakoterapi, güçlendirme ve direnç algoritmaları (Can J Psychiatry 2024;69(9):641-687; önceki 2016 basımı DOI: 10.1177/0706743716659418).'
+    relevance: 'Depresyonda güncel 1. ve 2. basamak farmakoterapi, güçlendirme ve direnç algoritmaları (Can J Psychiatry 2024;69(9):641-687; önceki 2016 basımı DOI: 10.1177/0706743716659418).',
+    sourceType: 'guideline',
+    specialty: 'Majör Depresif Bozukluk',
+    editionOrVersion: 'CANMAT 2023 (2024 Yayını)',
+    organization: 'CANMAT',
+    doi: '10.1177/07067437241245384',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'canmat_isbd_bipolar',
@@ -98,7 +150,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Bipolar I ve II bozukluğun akut mani, akut depresyon ve idame evreleri için birinci, ikinci ve üçüncü basamak farmakoterapi önerileri.',
     doiOrLink: 'https://doi.org/10.1111/bdi.12609',
-    relevance: 'Bipolar bozuklukta Lityum, Valproat, Ketiapin ve atipik antipsikotik basamakları.'
+    relevance: 'Bipolar bozuklukta Lityum, Valproat, Ketiapin ve atipik antipsikotik basamakları.',
+    sourceType: 'guideline',
+    specialty: 'Bipolar Bozukluk',
+    editionOrVersion: 'CANMAT/ISBD 2018',
+    organization: 'CANMAT / ISBD',
+    doi: '10.1111/bdi.12609',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'nice_ng222',
@@ -109,7 +168,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Yalnızca erişkinler (≥18 yaş) için depresyon tanı ve tedavisini kapsar; daha hafif depresyonda ilaç dışı yaklaşımları önceler, antidepresanların kademeli kesilmesi ve nüks önleme ilkelerini tanımlar (gençler için ayrı NG134 uygulanır).',
     doiOrLink: 'https://www.nice.org.uk/guidance/ng222',
-    relevance: 'Erişkin depresyonunda basamaklı bakım ve antidepresan kesim güvenliği.'
+    relevance: 'Erişkin depresyonunda basamaklı bakım ve antidepresan kesim güvenliği.',
+    sourceType: 'guideline',
+    specialty: 'Erişkin Depresyonu',
+    editionOrVersion: 'NICE NG222 (2022)',
+    organization: 'NICE',
+    publisherUrl: 'https://www.nice.org.uk/guidance/ng222',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'nice_ng225',
@@ -120,7 +186,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Kendine zarar verme ve özkıyım krizi değerlendirmesinde risk tahmin araçlarının veya sayısal skorların tek başına yatış/taburculuk veya özkıyımı öngörme kararında KULLANILMAMASINI, bunun yerine bireysel psikososyal değerlendirme ve güvenlik planlaması yapılmasını şart koşar.',
     doiOrLink: 'https://www.nice.org.uk/guidance/ng225',
-    relevance: 'İntihar/kendine zarar krizinde güvenli triyaj ve skor-tabanlı kararların sınırlandırılması.'
+    relevance: 'İntihar/kendine zarar krizinde güvenli triyaj ve skor-tabanlı kararların sınırlandırılması.',
+    sourceType: 'guideline',
+    specialty: 'Özkıyım & Kendine Zarar',
+    editionOrVersion: 'NICE NG225 (2022)',
+    organization: 'NICE',
+    publisherUrl: 'https://www.nice.org.uk/guidance/ng225',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'extrip_lithium',
@@ -131,7 +204,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Lityum toksisitesinde hemodiyaliz/ekstrakorporeal tedavi endikasyonlarını netleştirir: böbrek yetmezliği ile birlikte >4.0 mEq/L veya düzeyden bağımsız olarak bilinç azalması/nöbet/hayatı tehdit eden aritmi varlığında diyaliz önerilir; >5.0 mEq/L, belirgin konfüzyon veya >36 saatte <1.0 mEq/L bekleniyorsa öneri olarak sunulur.',
     doiOrLink: 'https://www.extrip-workgroup.org/lithium',
-    relevance: 'Acil lityum zehirlenmesi ve ekstrakorporeal tedavi karar eşikleri.'
+    relevance: 'Acil lityum zehirlenmesi ve ekstrakorporeal tedavi karar eşikleri.',
+    sourceType: 'guideline',
+    specialty: 'Acil Toksikoloji / Lityum',
+    editionOrVersion: 'EXTRIP 2015 Konsensüsü',
+    organization: 'EXTRIP',
+    publisherUrl: 'https://www.extrip-workgroup.org/lithium',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'asam_bzd_tapering',
@@ -142,7 +222,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Uzun süreli benzodiazepin kullanımında yarar-risk dengesi bozulduğunda ani kesmeden kaçınmayı, hasta işbirliği ile çok haftalı-aylı kademeli doz azaltımını (genellikle her 2-4 haftada %5-%10) ve yoksunluk/bipolar/gebelik risk yönetimini tanımlar.',
     doiOrLink: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
-    relevance: 'Benzodiazepin bağımlılığı ve güvenli kademeli azaltım protokolleri.'
+    relevance: 'Benzodiazepin bağımlılığı ve güvenli kademeli azaltım protokolleri.',
+    sourceType: 'guideline',
+    specialty: 'Bağımlılık & Deprescribing',
+    editionOrVersion: 'ASAM 2025 Ortak Kılavuz',
+    organization: 'ASAM',
+    publisherUrl: 'https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'fda_clozapine_2025',
@@ -153,7 +240,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'FDA 24 Şubat 2025\'te Clozapine REMS yaptırımını durdurmuş ve 13 Haziran 2025 itibarıyla merkezi Clozapine REMS programını resmen kaldırmış; ancak ciddi nötropeni/agranülositoz kutu uyarısı ile düzenli ANC izleminin klinik gerekliliğini korumuştur.',
     doiOrLink: 'https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-clozapine',
-    relevance: 'Klozapin hematolojik izlem rejimi, kesinti sonrası re-titrasyon ve ABD vs EMA/TİTCK bölgesel farkları.'
+    relevance: 'Klozapin hematolojik izlem rejimi, kesinti sonrası re-titrasyon ve ABD vs EMA/TİTCK bölgesel farkları.',
+    sourceType: 'regulatory_database',
+    specialty: 'Düzenleyici Farmakovijilans',
+    editionOrVersion: 'FDA 2025 REMS Güncellemesi',
+    organization: 'U.S. FDA',
+    publisherUrl: 'https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-clozapine',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'bap_catatonia_2023',
@@ -164,7 +258,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Katatoni tanı ve yönetiminde lorazepam testinin destekleyici olduğunu (yanıtsızlığın katatoniyi veya altta yatan otoimmün/nörolojik nedenleri dışlamadığını), malign katatoni/NMS ve anti-NMDAR ensefaliti ayırımını ve EKT zamanlamasını ortaya koyar.',
     doiOrLink: 'https://www.bap.org.uk/guidelines',
-    relevance: 'Acil katatoni, malign katatoni ve otoimmün ensefalit ayırıcı tanısı.'
+    relevance: 'Acil katatoni, malign katatoni ve otoimmün ensefalit ayırıcı tanısı.',
+    sourceType: 'guideline',
+    specialty: 'Katatoni & Acil Psikiyatri',
+    editionOrVersion: 'BAP 2023 Konsensüsü',
+    organization: 'BAP',
+    publisherUrl: 'https://www.bap.org.uk/guidelines',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'acog_perinatal_2023',
@@ -175,7 +276,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Gebelik ve postpartum dönemde depresyon, anksiyete, bipolar bozukluk ve psikozun tarama, psikoterapi ve psikofarmakoloji yönetimini kanıta dayalı olarak sunar; eski FDA harf kategorileri yerine bireysel yarar-risk değerlendirmesi esas alınır.',
     doiOrLink: 'https://www.acog.org/clinical',
-    relevance: 'Perinatal psikofarmakoloji, gebelik ve postpartum psikiyatrik aciller.'
+    relevance: 'Perinatal psikofarmakoloji, gebelik ve postpartum psikiyatrik aciller.',
+    sourceType: 'guideline',
+    specialty: 'Perinatal Psikiyatri',
+    editionOrVersion: 'ACOG CPG No. 5 (2023)',
+    organization: 'ACOG',
+    publisherUrl: 'https://www.acog.org/clinical',
+    verificationStatus: 'pending_verification',
+    publicationStatus: 'active'
   },
   {
     id: 'nih_lactmed',
@@ -186,7 +294,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Emzirme döneminde psikotrop ilaçların anne sütüne geçiş oranları (RID), bebek serum düzeyleri ve klinik izlem önerileri için sürekli güncellenen ücretsiz referans veritabanıdır.',
     doiOrLink: 'https://www.ncbi.nlm.nih.gov/books/NBK501922/',
-    relevance: 'Laktasyonda ilaç seçimi (ör. Sertralin, Lityum, Lamotrijin, Klozapin izlemi).'
+    relevance: 'Laktasyonda ilaç seçimi (ör. Sertralin, Lityum, Lamotrijin, Klozapin izlemi).',
+    sourceType: 'regulatory_database',
+    specialty: 'Laktasyon Farmakolojisi',
+    editionOrVersion: 'NIH LactMed Güncel Veritabanı',
+    organization: 'NIH / NICHD',
+    publisherUrl: 'https://www.ncbi.nlm.nih.gov/books/NBK501922/',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'stard_trial',
@@ -197,7 +312,13 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Dönüm Noktası Klinik Çalışma (RCT)',
     summary: 'Majör depresyonda ardışık tedavi adımlarını inceleyen büyük ölçekli pratik klinik çalışma. 2-4. basamaklarda sertralin, bupropion, venlafaksin, buspiron, lityum, T3, mirtazapin ve tranilsipromin karşılaştırılmıştır (not: aripiprazol STAR*D kollarında yer almamıştır).',
     doiOrLink: 'https://doi.org/10.1176/ajp.2006.163.11.1905',
-    relevance: 'Antidepresan tedavi basamakları ve ardışık strateji verileri.'
+    relevance: 'Antidepresan tedavi basamakları ve ardışık strateji verileri.',
+    sourceType: 'landmark_trial',
+    specialty: 'Majör Depresyon / Ardışık Tedavi',
+    editionOrVersion: 'STAR*D Pragmatik RKÇ',
+    doi: '10.1176/ajp.2006.163.11.1905',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'catie_trial',
@@ -208,7 +329,13 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Dönüm Noktası Klinik Çalışma (RCT)',
     summary: 'Tipik (Perfenazin) ve atipik (Olanzapin, Ketiapin, Risperidon, Ziprasidon) antipsikotiklerin etkinlik, devamlılık ve metabolik yan etki profillerini karşılaştıran bağımsız dönüm noktası çalışması.',
     doiOrLink: 'https://doi.org/10.1056/NEJMoa051688',
-    relevance: 'Antipsikotik ilaçların etkinlik ve metabolik bırakma oranları.'
+    relevance: 'Antipsikotik ilaçların etkinlik ve metabolik bırakma oranları.',
+    sourceType: 'landmark_trial',
+    specialty: 'Şizofreni / Antipsikotik Karşılaştırma',
+    editionOrVersion: 'CATIE Faz 1–3 RKÇ',
+    doi: '10.1056/NEJMoa051688',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'balance_trial',
@@ -219,7 +346,13 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Dönüm Noktası Klinik Çalışma (RCT)',
     summary: 'Bipolar I bozukluk idame tedavisinde Lityum monoterapisinin Valproat monoterapisinden relapsı önlemede üstün olduğunu ve kombinasyon tedavisinin daha da etkili olduğunu gösteren dönüm noktası RKÇ.',
     doiOrLink: 'https://doi.org/10.1016/S0140-6736(09)61828-6',
-    relevance: 'Bipolar idame tedavisinde Lityumun yeri.'
+    relevance: 'Bipolar idame tedavisinde Lityumun yeri.',
+    sourceType: 'landmark_trial',
+    specialty: 'Bipolar I İdame Tedavisi',
+    editionOrVersion: 'BALANCE RKÇ',
+    doi: '10.1016/S0140-6736(09)61828-6',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'aasm_rls_2025',
@@ -230,7 +363,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Huzursuz Bacak Sendromunda (HBS) dopamin agonistlerini augmentasyon riski nedeniyle standart ilk basamaktan çıkarır; alfa-2-delta ligandlarını (gabapentin, enakarbil, pregabalin) güçlü ilk basamak önerir ve açlık serum ferritin (≤75 ng/mL veya TSAT <%20 oral/IV demir; 75-100 ng/mL YALNIZCA IV demir) kurallarını tanımlar.',
     doiOrLink: 'https://doi.org/10.5664/jcsm.11390',
-    relevance: 'Huzursuz Bacak Sendromu demir eşikleri (ferritin/TSAT) ve güncel ilk basamak farmakoterapi.'
+    relevance: 'Huzursuz Bacak Sendromu demir eşikleri (ferritin/TSAT) ve güncel ilk basamak farmakoterapi.',
+    sourceType: 'guideline',
+    specialty: 'Uyku Tıbbı / Huzursuz Bacak',
+    editionOrVersion: 'AASM 2025 Kılavuzu',
+    organization: 'AASM',
+    doi: '10.5664/jcsm.11390',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'acog_pmdd_2023',
@@ -241,7 +381,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Premenstrüel Disforik Bozukluk (PMDB) tanısı için en az 2 siklus prospektif günlük semptom kaydını vurgular; sürekli veya luteal faz SSRI tedavisi ile drospirenon içeren kombine oral kontraseptifler ve BDT için kanıta dayalı öneri derecelerini sunar.',
     doiOrLink: 'https://doi.org/10.1097/AOG.0000000000005426',
-    relevance: 'PMDB tanısal doğrulama, luteal/sürekli SSRI ve hormonal tedavi kanıtları.'
+    relevance: 'PMDB tanısal doğrulama, luteal/sürekli SSRI ve hormonal tedavi kanıtları.',
+    sourceType: 'guideline',
+    specialty: 'Kadın Ruh Sağlığı / PMDB',
+    editionOrVersion: 'ACOG CPG No. 7 (2023)',
+    organization: 'ACOG',
+    doi: '10.1097/AOG.0000000000005426',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'maudsley_deprescribing_2024',
@@ -252,7 +399,13 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Antidepresan, benzodiazepin, gabapentinoid ve Z-ilaçlarının kesilmesinde hiperbolik reseptör doluluğu eğrilerine dayalı orantılı doz azaltım protokollerini ve kesilme-relaps ayrımını sunar.',
     doiOrLink: 'https://www.wiley.com/en-us/The+Maudsley+Deprescribing+Guidelines%3A+Antidepressants%2C+Benzodiazepines%2C+Gabapentinoids+and+Z-drugs-p-9781119823025',
-    relevance: 'Hiperbolik antidepresan azaltımı ve güvenli deprescribing algoritmaları.'
+    relevance: 'Hiperbolik antidepresan azaltımı ve güvenli deprescribing algoritmaları.',
+    sourceType: 'psychopharmacology',
+    specialty: 'Psikotrop Kesme & Deprescribing',
+    editionOrVersion: '1. Baskı (2024)',
+    publisherUrl: 'https://www.wiley.com/en-us/The+Maudsley+Deprescribing+Guidelines%3A+Antidepressants%2C+Benzodiazepines%2C+Gabapentinoids+and+Z-drugs-p-9781119823025',
+    verificationStatus: 'pending_full_text_review',
+    publicationStatus: 'active'
   },
   {
     id: 'ema_mhra_valproate_2024',
@@ -263,7 +416,14 @@ export const ACADEMIC_REFERENCES_DATA: AcademicReference[] = [
     category: 'Kılavuz',
     summary: 'Kadınlarda Gebelik Önleme Programına (PPP) ek olarak erkek hastalarda tedavi süresince ve kesildikten sonraki en az 3 ay etkili kontrasepsiyon + sperm bağışı yapmama tedbirlerini ve hiçbir hastanın uzmana danışmadan valproatı aniden kesmemesi uyarısını getirir.',
     doiOrLink: 'https://www.ema.europa.eu/en/medicines/human/referrals/valproate-containing-medicines-0',
-    relevance: 'EMA/TİTCK PPP ve erkek ≥3 ay kontrasepsiyon tedbirleri, Birleşik Krallık MHRA <55 yaş iki uzman onayı ve ani kesim yasağı uyarısı.'
+    relevance: 'EMA/TİTCK PPP ve erkek ≥3 ay kontrasepsiyon tedbirleri, Birleşik Krallık MHRA <55 yaş iki uzman onayı ve ani kesim yasağı uyarısı.',
+    sourceType: 'regulatory_database',
+    specialty: 'Teratojenite & Farmakovijilans',
+    editionOrVersion: 'EMA PRAC / MHRA 2024',
+    organization: 'EMA / MHRA',
+    publisherUrl: 'https://www.ema.europa.eu/en/medicines/human/referrals/valproate-containing-medicines-0',
+    verificationStatus: 'bibliographic_verified',
+    publicationStatus: 'active'
   },
   {
     id: 'va_dod_ptsd_2023',

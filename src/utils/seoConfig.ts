@@ -312,7 +312,7 @@ function getCanonicalAuthorNode(lang: AppLanguage) {
     '@id': `${PRODUCTION_DOMAIN}/#author`,
     name: 'Dr. Mehmet Doğuş Sönmez',
     alternateName: ['Dr. Doğuş Sönmez'],
-    jobTitle: lang === 'en' ? 'Psychiatrist & Psychotherapist' : 'Psikiyatrist ve Psikoterapist',
+    jobTitle: lang === 'en' ? 'Medical Doctor Working in Psychiatry' : 'Psikiyatri Doktoru',
     url: `${PRODUCTION_DOMAIN}${lang === 'en' ? '/en/about' : '/hakkinda'}`,
     description:
       lang === 'en'
@@ -1719,7 +1719,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
   if (route.portal === 'about') {
     return finalize(
       'Hakkında · TRPsych Labs & Dr. Mehmet Doğuş Sönmez | TRPsikiyatri',
-      `TRPsikiyatri ve TRPsych Labs çatısı altındaki bağımsız, hekim liderliğinde bilimsel psikiyatri platformu (${PRIMARY_DOMAIN_HOST}) ile Psikiyatrist & Psikoterapist Dr. Mehmet Doğuş Sönmez hakkında.`,
+      `TRPsikiyatri ve TRPsych Labs çatısı altındaki bağımsız, hekim liderliğinde bilimsel psikiyatri platformu (${PRIMARY_DOMAIN_HOST}) ile Psikiyatri Doktoru Dr. Mehmet Doğuş Sönmez hakkında.`,
       'website',
       'Hakkında'
     );
@@ -2754,7 +2754,7 @@ function getEnglishSeoMetadata(
   if (route.portal === 'about') {
     return finalize(
       'About · TRPsych Labs & Dr. Mehmet Doğuş Sönmez | TRPsikiyatri',
-      `About TRPsikiyatri and TRPsych Labs (${PRIMARY_DOMAIN_HOST}) — an independent physician-led scientific psychiatry initiative founded by Psychiatrist & Psychotherapist Dr. Mehmet Doğuş Sönmez.`,
+      `About TRPsikiyatri and TRPsych Labs (${PRIMARY_DOMAIN_HOST}) — an independent physician-led scientific psychiatry initiative founded by Dr. Mehmet Doğuş Sönmez — Medical Doctor Working in Psychiatry.`,
       'website',
       'About'
     );

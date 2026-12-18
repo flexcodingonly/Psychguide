@@ -43,6 +43,11 @@ import {
   OFFICIAL_GUIDELINES_REGISTRY_EN,
   REFERENCE_CATEGORY_EN
 } from '../i18n/enOfficialRegistryAndRefs';
+import {
+  ACADEMIX_AUDIT_STATE_META,
+  getAcademixAuditSummary,
+  type AcademixAuditState
+} from '../utils/academixAudit';
 
 const EN_REF_CATEGORIES: Record<string, string> = {
   Hepsi: 'All',
@@ -257,6 +262,8 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
 
     return [...glItems, ...refItems];
   }, [guidelinesRegistry, references]);
+
+  const fullAuditSummary = useMemo(() => getAcademixAuditSummary(isEn), [isEn]);
 
   const auditCounts = useMemo(() => {
     let verified = 0;
@@ -978,6 +985,35 @@ export const AcademicReferencesView: React.FC<AcademicReferencesViewProps> = ({
               <div className="text-[11px] text-[#566A77]">
                 {isEn ? 'Retained for historical context' : 'Tarihsel bağlam için korunur'}
               </div>
+            </div>
+          </div>
+
+          {/* Separated 6-State Academic Integrity Breakdown across all Academix collections */}
+          <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[#0F1C2E]">
+                {isEn
+                  ? `Separated Academic Audit (${fullAuditSummary.totalRecords} records across Guidelines, Registry, Literature & Studies)`
+                  : `Ayrıştırılmış Akademik Denetim (${fullAuditSummary.totalRecords} kayıt · Kılavuzlar, Dizin, Literatür ve Çalışmalar)`}
+              </span>
+              <span className="font-mono text-[11px] text-[#566A77]">
+                {isEn ? `Unclassified: ${fullAuditSummary.unclassifiedCount}` : `Sınıflandırılmamış: ${fullAuditSummary.unclassifiedCount}`}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              {(Object.keys(ACADEMIX_AUDIT_STATE_META) as AcademixAuditState[]).map((stateKey) => {
+                const meta = ACADEMIX_AUDIT_STATE_META[stateKey];
+                return (
+                  <div key={stateKey} className="bg-white border border-[#D5DEE7] rounded-xl p-2.5">
+                    <div className="text-[10.5px] font-medium text-[#3B4E5C] leading-snug">
+                      {isEn ? meta.labelEn : meta.labelTr}
+                    </div>
+                    <div className="text-lg font-serif font-semibold text-[#0F1C2E] tabular-nums mt-0.5">
+                      {fullAuditSummary.byAuditState[stateKey]}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

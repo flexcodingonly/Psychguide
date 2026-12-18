@@ -27,6 +27,7 @@ import { MEDICATIONS_DATA } from '../data/medicationsData';
 import { ENGLISH_DRUG_CLASS, ENGLISH_GENERIC_MED_NAMES } from '../i18n/enContentMap';
 import {
   BilingualString,
+  CandidateValidationRow,
   CardiacOrganData,
   HepaticOrganData,
   NOT_VERIFIED_CELL_LABEL,
@@ -35,6 +36,7 @@ import {
   RenalOrganData,
   SafetyFilterId,
   UNVERIFIED_ORGAN_NOTICE,
+  getCandidateOrganProfile,
   getMedicationAtcCode,
   getMedicationOrganStatus,
   getMedicationSafetySummary,
@@ -81,9 +83,6 @@ interface FieldSectionDef {
   title: string;
   fields: { key: string; label: string }[];
 }
-
-const EvidencePreview01B = (import.meta as ImportMeta & {env?:{DEV?:boolean}}).env?.DEV
-  ? React.lazy(() => import('./OrganEvidencePreview')) : null;
 
 export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> = ({
   initialMedicationId,
@@ -246,6 +245,14 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
   const activeOrganProfile = useMemo(
     () => getOrganPrescribingProfile(selectedMedication.id, activeTab),
     [selectedMedication.id, activeTab]
+  );
+
+  const activeCandidateProfile = useMemo<CandidateValidationRow | undefined>(
+    () =>
+      !activeOrganProfile.hasVerifiedData
+        ? getCandidateOrganProfile(selectedMedication.id, activeTab)
+        : undefined,
+    [activeOrganProfile.hasVerifiedData, selectedMedication.id, activeTab]
   );
 
   const activeSourceMetadata = useMemo(
@@ -674,7 +681,10 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
     return <RefreshCw className="w-4 h-4 text-[#52677F]" />;
   };
 
-  const renderVerificationStatusText = (status: OrganVerificationStatus) => {
+  const renderVerificationStatusText = (
+    status: OrganVerificationStatus,
+    candidate?: CandidateValidationRow
+  ) => {
     if (status === 'source_listed') {
       return <span className="font-mono text-[11px] font-medium text-[#52677F]">
         {isEn ? 'Sources listed · clinical review unconfirmed' : 'Kaynak mevcut · klinik onay bilgisi yok'}
@@ -691,6 +701,15 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
       return (
         <span className="font-mono text-[11px] font-medium text-[#152438]">
           {isEn ? 'Organ Profile Available' : 'Organ Profili Mevcut'}
+        </span>
+      );
+    }
+    if (candidate) {
+      return (
+        <span className="font-mono text-[11px] font-medium text-[#724e10]">
+          {isEn
+            ? 'US DailyMed candidate · Pending physician review'
+            : 'ABD DailyMed adayı · Hekim incelemesi bekliyor'}
         </span>
       );
     }
@@ -1045,6 +1064,10 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                           <span className="shrink-0 font-mono text-[10px] text-[#52677F]">
                             {status === 'source_listed' || status === 'primary_source_verified' || status === 'organ_info_available'
                               ? `${activeOrganTitle} ${isEn ? 'available' : 'mevcut'}`
+                              : getCandidateOrganProfile(med.id, activeTab)
+                              ? isEn
+                                ? 'US label candidate'
+                                : 'ABD KÜB adayı'
                               : isEn
                               ? 'Unverified'
                               : 'Doğrulanmadı'}
@@ -1157,6 +1180,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
               medOrganStatus === 'source_listed' ||
               medOrganStatus === 'primary_source_verified' ||
               medOrganStatus === 'organ_info_available';
+            const hasCandData = !hasMedOrganData && Boolean(getCandidateOrganProfile(selectedMedication.id, card.id));
 
             return (
               <button
@@ -1168,6 +1192,10 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                     ? isEn
                       ? 'profile available'
                       : 'profil mevcut'
+                    : hasCandData
+                    ? isEn
+                      ? 'US label candidate pending review'
+                      : 'ABD KÜB adayı (inceleme bekliyor)'
                     : isEn
                     ? 'unverified'
                     : 'doğrulanmadı'
@@ -1388,6 +1416,17 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                         {compareMedications.map((med) => {
                           const prof = getOrganPrescribingProfile(med.id, activeTab);
                           const cellVal = readFieldText(prof, row.key);
+                          const cand = !prof.hasVerifiedData
+                            ? getCandidateOrganProfile(med.id, activeTab)
+                            : undefined;
+                          const candPreview =
+                            !cellVal &&
+                            cand &&
+                            (row.key === 'renalDoseConsiderations' ||
+                              row.key === 'hepaticDoseRestrictions' ||
+                              row.key === 'qtcProlongation')
+                              ? cand.structuredSummary.mainConsideration[lang]
+                              : undefined;
                           return (
                             <td
                               key={med.id}
@@ -1395,6 +1434,15 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                             >
                               {cellVal ? (
                                 <span>{cellVal}</span>
+                              ) : candPreview ? (
+                                <div className="space-y-1">
+                                  <span>{candPreview}</span>
+                                  <div className="font-mono text-[10px] text-[#724e10]">
+                                    {isEn
+                                      ? `US DailyMed § ${cand!.section} · Pending physician review`
+                                      : `ABD DailyMed § ${cand!.section} · Hekim incelemesi bekliyor`}
+                                  </div>
+                                </div>
                               ) : (
                                 <span className="text-[#52677F] italic">
                                   {isEn ? NOT_VERIFIED_CELL_LABEL.en : NOT_VERIFIED_CELL_LABEL.tr}
@@ -1418,15 +1466,84 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
             <h2 className="font-sans font-bold text-xl sm:text-2xl text-[#152438] tracking-tight">
               {isEn ? `${activeOrganTitle} Profile` : `${activeOrganTitle} Profili`}
             </h2>
-            {renderVerificationStatusText(activeOrganStatus)}
+            {renderVerificationStatusText(activeOrganStatus, activeCandidateProfile)}
           </div>
 
-          {EvidencePreview01B && !activeOrganProfile.hasVerifiedData && (
-            <React.Suspense fallback={null}>
-              <EvidencePreview01B med={selectedMedication.id} organ={activeTab} en={isEn} />
-            </React.Suspense>
-          )}
-          {!activeOrganProfile.hasVerifiedData ? (
+          {!activeOrganProfile.hasVerifiedData && activeCandidateProfile ? (
+            <article className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(21,36,56,0.03)] space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6ECF2] pb-2.5">
+                <div className="flex items-center gap-2">
+                  <Info className="w-4 h-4 text-[#724e10] shrink-0" />
+                  <h3 className="font-sans font-bold text-sm text-[#152438]">
+                    {isEn
+                      ? `US Regulatory Label Candidate (${activeCandidateProfile.formulation})`
+                      : `ABD Ürün Bilgisi Adayı (${activeCandidateProfile.formulation})`}
+                  </h3>
+                </div>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#f6ecd6] border border-[#e6d5ad] font-mono text-[10.5px] font-medium text-[#724e10]">
+                  {isEn ? 'Pending physician review' : 'Hekim incelemesi bekliyor'}
+                </span>
+              </div>
+
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] leading-relaxed">
+                <div className="space-y-1">
+                  <dt className="text-[11px] font-semibold text-[#52677F]">
+                    {isEn ? '1. Main clinical consideration' : '1. Ana klinik değerlendirme'}
+                  </dt>
+                  <dd className="text-[#152438]">
+                    {activeCandidateProfile.structuredSummary.mainConsideration[lang]}
+                  </dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="text-[11px] font-semibold text-[#52677F]">
+                    {isEn ? '2. Dose adjustment or restriction (labeled)' : '2. Doz ayarı veya kısıtlama (etiket)'}
+                  </dt>
+                  <dd className="text-[#152438]">
+                    {activeCandidateProfile.structuredSummary.doseAdjustmentOrRestriction[lang]}
+                  </dd>
+                </div>
+
+                <div className="space-y-1 sm:col-span-2">
+                  <dt className="text-[11px] font-semibold text-[#52677F]">
+                    {isEn ? '3. Monitoring, precautions & scope limitations' : '3. İzlem, önlemler ve kapsam sınırları'}
+                  </dt>
+                  <dd className="text-[#52677F]">
+                    {activeCandidateProfile.structuredSummary.monitoringAndPrecautions[lang]}
+                  </dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="text-[11px] font-semibold text-[#52677F]">
+                    {isEn ? '4. Source & regulatory jurisdiction' : '4. Kaynak ve düzenleyici yetki alanı'}
+                  </dt>
+                  <dd className="text-[#152438] space-y-1">
+                    <div>{activeCandidateProfile.structuredSummary.sourceAndJurisdiction[lang]}</div>
+                    <a
+                      href={activeCandidateProfile.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#152438] underline hover:text-[#52677F]"
+                    >
+                      DailyMed § {activeCandidateProfile.section} ↗
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="text-[11px] font-semibold text-[#52677F]">
+                    {isEn ? '5. Verification / review state' : '5. Doğrulama / inceleme durumu'}
+                  </dt>
+                  <dd className="text-[#52677F] space-y-1">
+                    <div>{activeCandidateProfile.structuredSummary.reviewState[lang]}</div>
+                    <div className="text-[11px] italic">
+                      {isEn ? UNVERIFIED_ORGAN_NOTICE.en : UNVERIFIED_ORGAN_NOTICE.tr}
+                    </div>
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          ) : !activeOrganProfile.hasVerifiedData ? (
             <div className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(21,36,56,0.03)] space-y-2">
               <div className="flex items-start gap-2.5">
                 <Info className="w-4 h-4 text-[#52677F] shrink-0 mt-0.5" />
@@ -1767,11 +1884,11 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                         </div>
                       </div>
                     </div>
-                    {qtcResult.riskTier !== 'unknown' && (
+                    {qtcResult.severity !== 'invalid' && (
                       <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] px-3.5 py-2 text-[11px] text-[#52677F]">
                         {isEn
-                          ? `Selected tier (${qtcResult.riskTier.toUpperCase()}): QTc ≥500 ms or ΔQTc ≥60 ms carries elevated Torsades de Pointes risk; verify QRS width & electrolytes.`
-                          : `Değerlendirme (${qtcResult.riskTier.toUpperCase()}): QTc ≥500 ms veya ΔQTc ≥60 ms TdP riskini artırır; QRS süresi ve K⁺/Mg²⁺ düzeylerini doğrulayın.`}
+                          ? `QTc severity (${qtcResult.severity.toUpperCase()}): QTc >500 ms or ΔQTc ≥60 ms carries elevated Torsades de Pointes risk; verify QRS width & electrolytes.`
+                          : `QTc değerlendirmesi (${qtcResult.severity.toUpperCase()}): QTc >500 ms veya ΔQTc ≥60 ms TdP riskini artırır; QRS süresi ve K⁺/Mg²⁺ düzeylerini doğrulayın.`}
                       </div>
                     )}
                   </div>
@@ -1936,13 +2053,13 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
         <footer className="pt-2 pb-1 text-center space-y-1 text-xs text-[#52677F] tabular-nums">
           <p className="font-medium text-[#52677F]">
             {isEn
-              ? `${coverageCounts.totalLibrary} medications · ${coverageCounts.anyOrganCount} organ-specific profiles`
-              : `${coverageCounts.totalLibrary} ilaç monografı · ${coverageCounts.anyOrganCount} organ odaklı profil`}
+              ? `${coverageCounts.totalLibrary} medications · ${coverageCounts.anyOrganCount} curated (${coverageCounts.curatedTotalProfiles} profiles) · ${coverageCounts.combinedAnyOrganCount} with US DailyMed candidates (+${coverageCounts.candidateProfileCount})`
+              : `${coverageCounts.totalLibrary} ilaç monografı · ${coverageCounts.anyOrganCount} yapılandırılmış (${coverageCounts.curatedTotalProfiles} profil) · ABD DailyMed adaylarıyla ${coverageCounts.combinedAnyOrganCount} (+${coverageCounts.candidateProfileCount})`}
           </p>
           <p className="text-[10.5px] font-mono text-[#52677F]/85">
             {isEn
-              ? `Renal ${coverageCounts.renalCount} · Hepatic ${coverageCounts.hepaticCount} · Cardiac ${coverageCounts.cardiacCount} — structured entries, not exhaustive label validation.`
-              : `Renal ${coverageCounts.renalCount} · Hepatic ${coverageCounts.hepaticCount} · Cardiac ${coverageCounts.cardiacCount} — yapılandırılmış kayıtlar, tam ruhsat onayı yerine geçmez.`}
+              ? `Curated: Renal ${coverageCounts.renalCount} · Hepatic ${coverageCounts.hepaticCount} · Cardiac ${coverageCounts.cardiacCount} | Combined (+pending review): R ${coverageCounts.combinedRenalCount} · H ${coverageCounts.combinedHepaticCount} · C ${coverageCounts.combinedCardiacCount}`
+              : `Yapılandırılmış: Renal ${coverageCounts.renalCount} · Hepatic ${coverageCounts.hepaticCount} · Cardiac ${coverageCounts.cardiacCount} | Adaylar dahil (inceleme bekliyor): R ${coverageCounts.combinedRenalCount} · H ${coverageCounts.combinedHepaticCount} · C ${coverageCounts.combinedCardiacCount}`}
           </p>
         </footer>
       </div>

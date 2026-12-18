@@ -202,7 +202,7 @@ export function buildEvidenceLensItems(input: EvidenceLensInput): EvidenceLensIt
       verificationStatus: verState,
       verificationScopeNoteTr: stMeta.detailTr,
       verificationScopeNoteEn: stMeta.detailEn,
-      constellationNodeId: `ref:${g.id}`
+      constellationNodeId: `guideline:${g.id}`
     });
   }
 
@@ -349,9 +349,9 @@ export function buildEvidenceLensItems(input: EvidenceLensInput): EvidenceLensIt
       verificationScopeNoteTr: stMeta.detailTr,
       verificationScopeNoteEn: stMeta.detailEn,
       constellationNodeId: linkedRef
-        ? `ref:${linkedRef.id}`
+        ? `reference:${linkedRef.id}`
         : linkedGuideline
-        ? `ref:${linkedGuideline.id}`
+        ? `guideline:${linkedGuideline.id}`
         : undefined
     });
   });
