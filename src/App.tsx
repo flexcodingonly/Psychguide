@@ -1,4 +1,4 @@
-import React, { Suspense, useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { TopNavHeader } from './components/TopNavHeader';
 import { HomePortalView } from './components/HomePortalView';
 import { ResourcesPortalView } from './components/ResourcesPortalView';
@@ -286,6 +286,14 @@ export default function App() {
   const [searchInitialQuery, setSearchInitialQuery] = useState('');
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
+  const pendingScrollTopRef = useRef(false);
+
+  const scrollToTopInstant = () => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  };
 
   const handleSwitchLanguage = (nextLang: AppLanguage) => {
     if (nextLang === lang) return;
@@ -485,7 +493,8 @@ export default function App() {
     } catch {
       // ignore
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    pendingScrollTopRef.current = true;
+    scrollToTopInstant();
   };
 
   const handleNavigatePortal = (
@@ -581,7 +590,8 @@ export default function App() {
     } catch {
       // ignore
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    pendingScrollTopRef.current = true;
+    scrollToTopInstant();
   };
 
   const handleOpenClinicalTool = (toolId: string) => {
@@ -654,6 +664,36 @@ export default function App() {
       icon: <Compass className="w-3.5 h-3.5" />
     }
   };
+
+  // Ensure every portal/section/route transition lands cleanly at top (0, 0) after commit & next frame
+  useLayoutEffect(() => {
+    if (!pendingScrollTopRef.current) return;
+    pendingScrollTopRef.current = false;
+    scrollToTopInstant();
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      const raf = window.requestAnimationFrame(() => scrollToTopInstant());
+      return () => window.cancelAnimationFrame(raf);
+    }
+  }, [
+    userMode,
+    activeSection,
+    selectedDisorderId,
+    selectedScaleId,
+    selectedMedicationId,
+    selectedEmergencyId,
+    selectedSpecialAreaId,
+    patientTarget,
+    sexualHealthTarget,
+    neuropsychiatryTarget,
+    selectedPsychArticleId,
+    experimentalTarget,
+    researchTargetId,
+    medCalcTargetSlug,
+    labAtlasTargetSlug,
+    medPsychTargetSlug,
+    merakTarget,
+    isNotFound
+  ]);
 
   // Synchronize URL, SEO metadata, and recently viewed history
   useEffect(() => {
@@ -1034,7 +1074,7 @@ export default function App() {
   return (
     <LanguageProvider lang={lang} setLanguage={handleSwitchLanguage}>
       <div
-        className={`min-h-screen font-sans selection:bg-[#1B2A41] selection:text-white flex flex-col relative overflow-x-hidden ${
+        className={`min-h-screen font-sans selection:bg-[#1B2A41] selection:text-white flex flex-col relative overflow-x-clip ${
           !isNotFound && userMode === 'merak'
             ? 'bg-[#120B18] text-[#F6F1EB]'
             : !isNotFound && userMode === 'psychopedia'
@@ -1062,7 +1102,7 @@ export default function App() {
 
         {/* Main Content */}
         <main
-          className={`flex-1 relative z-10 w-full ${
+          className={`flex-1 min-h-[75vh] relative z-10 w-full ${
             !isNotFound && userMode === 'journey'
               ? 'pb-0 bg-[#050507]'
               : !isNotFound && userMode === 'evidence_hub'
