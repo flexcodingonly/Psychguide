@@ -163,6 +163,29 @@ function extractYear(text: string): string | undefined {
   return m ? m[1] : undefined;
 }
 
+export function classifyStudyPublicationType(designText: string): EvidencePublicationType {
+  if (!designText || !designText.trim()) return 'unclassified_reference';
+  if (/meta[- ]?anal|systematic\s+review/i.test(designText)) {
+    return 'systematic_review_meta';
+  }
+  if (/\bguideline\b|pharmacogenomics\s+guideline/i.test(designText)) {
+    return 'clinical_guideline';
+  }
+  if (/\brct\b|randomized|double-blind|sham-controlled|placebo-controlled|effectiveness\s+trial/i.test(designText)) {
+    return 'rct';
+  }
+  if (/\bcohort\b|\bobservational\b|\bregistry\b|\bcase-control\b/i.test(designText)) {
+    return 'observational';
+  }
+  if (/\bregulatory\b|methodological\s+appraisal|ethics\s+guidance/i.test(designText)) {
+    return 'regulatory_source';
+  }
+  if (/\bconsensus\b|\bsynthesis\b|\btextbook\b/i.test(designText)) {
+    return 'textbook_consensus';
+  }
+  return 'unclassified_reference';
+}
+
 export function buildEvidenceLensItems(input: EvidenceLensInput): EvidenceLensItem[] {
   const isEn = Boolean(input.isEn);
   const refsSource = isEn ? ACADEMIC_REFERENCES_DATA_EN : ACADEMIC_REFERENCES_DATA;
@@ -236,18 +259,12 @@ export function buildEvidenceLensItems(input: EvidenceLensInput): EvidenceLensIt
   for (const studyId of input.studyIds || []) {
     const s = studyById.get(studyId);
     if (!s) continue;
-    const designText = `${s.publicationType.en} ${s.studyDesign.en} ${s.category}`;
-    const pubType: EvidencePublicationType =
-      /meta|systematic/i.test(designText)
-        ? 'systematic_review_meta'
-        : /cohort|observational|registry/i.test(designText)
-        ? 'observational'
-        : /guideline/i.test(designText)
-        ? 'clinical_guideline'
-        : 'rct';
+    const designText = `${s.publicationType?.en || ''} ${s.studyDesign?.en || ''} ${s.category || ''}`;
+    const pubType = classifyStudyPublicationType(designText);
     const hasDoiOrPmid = Boolean(s.doi || s.pmid);
+    // Identifier string alone never establishes verified bibliographic/clinical status.
     const verState: EvidenceVerificationState = hasDoiOrPmid
-      ? 'bibliographic_verified'
+      ? 'pending_full_text_review'
       : 'pending_verification';
     const stMeta = VERIFICATION_STATE_LABELS[verState];
     pushItem({
@@ -270,8 +287,9 @@ export function buildEvidenceLensItems(input: EvidenceLensInput): EvidenceLensIt
 
   // 4. Regulatory authority updates
   for (const reg of input.regulatoryUpdates || []) {
+    // URL string presence alone only yields bibliographic_match_only until primary catalog verification.
     const verState: EvidenceVerificationState = reg.source.url
-      ? 'bibliographic_verified'
+      ? 'bibliographic_match_only'
       : 'pending_verification';
     const stMeta = VERIFICATION_STATE_LABELS[verState];
     pushItem({

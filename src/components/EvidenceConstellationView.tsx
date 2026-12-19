@@ -20,6 +20,7 @@ import {
   ConstellationCategory,
   ConstellationNeighbor,
   ConstellationNode,
+  DEFAULT_CONSTELLATION_NODE_ID,
   getConstellationEgoNetwork,
   getConstellationSnapshot,
   resolveConstellationNodeId,
@@ -71,10 +72,21 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
   const { lang, isEn } = useLanguage();
   const snapshot = useMemo(() => getConstellationSnapshot(), []);
 
-  const [centerNodeId, setCenterNodeId] = useState<string>(() =>
-    resolveConstellationNodeId(initialNodeId || 'disorder:mdd')
+  const initialResolution = useMemo(() => {
+    if (!initialNodeId || !initialNodeId.trim()) {
+      return { nodeId: DEFAULT_CONSTELLATION_NODE_ID, unresolvedRef: null as string | null };
+    }
+    const resolved = resolveConstellationNodeId(initialNodeId);
+    return resolved
+      ? { nodeId: resolved, unresolvedRef: null as string | null }
+      : { nodeId: DEFAULT_CONSTELLATION_NODE_ID, unresolvedRef: initialNodeId.trim() };
+  }, [initialNodeId]);
+
+  const [centerNodeId, setCenterNodeId] = useState<string>(initialResolution.nodeId);
+  const [unresolvedNodeRef, setUnresolvedNodeRef] = useState<string | null>(
+    initialResolution.unresolvedRef
   );
-  const [selectedNeighborId, setSelectedNeighborId] = useState<string | null>(null);
+  const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchCatFilter, setSearchCatFilter] = useState<ConstellationCategory | 'ALL'>('ALL');
   const [activeGroups, setActiveGroups] = useState<Set<ConstellationCategory>>(
@@ -86,18 +98,34 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
   );
 
   useEffect(() => {
-    if (initialNodeId) {
-      const resolved = resolveConstellationNodeId(initialNodeId);
-      setCenterNodeId(resolved);
-      setSelectedNeighborId(null);
+    if (!initialNodeId || !initialNodeId.trim()) {
+      setCenterNodeId(DEFAULT_CONSTELLATION_NODE_ID);
+      setUnresolvedNodeRef(null);
+      setSelectedEdgeId(null);
       setNeighborLimit(16);
+      return;
     }
+    const resolved = resolveConstellationNodeId(initialNodeId);
+    if (resolved) {
+      setCenterNodeId(resolved);
+      setUnresolvedNodeRef(null);
+    } else {
+      setUnresolvedNodeRef(initialNodeId.trim());
+    }
+    setSelectedEdgeId(null);
+    setNeighborLimit(16);
   }, [initialNodeId]);
 
   const handleSelectCenter = (nextId: string) => {
     const resolved = resolveConstellationNodeId(nextId);
+    if (!resolved) {
+      setUnresolvedNodeRef(nextId);
+      setSelectedEdgeId(null);
+      return;
+    }
+    setUnresolvedNodeRef(null);
     setCenterNodeId(resolved);
-    setSelectedNeighborId(null);
+    setSelectedEdgeId(null);
     setNeighborLimit(16);
     onSyncNodeId?.(resolved);
   };
@@ -163,10 +191,10 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
 
   const inspectedNeighbor = useMemo(
     () =>
-      selectedNeighborId
-        ? ego.visibleNeighbors.find((n) => n.node.id === selectedNeighborId) || null
+      selectedEdgeId
+        ? ego.visibleNeighbors.find((n) => n.edge.id === selectedEdgeId) || null
         : null,
-    [selectedNeighborId, ego.visibleNeighbors]
+    [selectedEdgeId, ego.visibleNeighbors]
   );
 
   const inspectedNode: ConstellationNode = inspectedNeighbor
@@ -188,7 +216,7 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
   const resetView = () => {
     setActiveGroups(new Set(CATEGORY_ORDER));
     setNeighborLimit(16);
-    setSelectedNeighborId(null);
+    setSelectedEdgeId(null);
   };
 
   const getNodeLabel = (node: ConstellationNode) => (isEn ? node.labelEn : node.labelTr);
@@ -469,6 +497,34 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
           })}
         </div>
 
+        {unresolvedNodeRef && (
+          <div
+            role="status"
+            className="rounded-xl border border-[#7C2D12] bg-[#1E1410] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#FDE68A]"
+          >
+            <div>
+              <span className="font-semibold">
+                {isEn
+                  ? 'Requested node reference not found:'
+                  : 'İstenen kanıt ağı düğümü bulunamadı:'}
+              </span>{' '}
+              <code className="font-mono text-[#FCA5A5]">{unresolvedNodeRef}</code>
+              <span className="text-[#CBD5E1] ml-1.5">
+                {isEn
+                  ? 'Select a node above or return to the default focus.'
+                  : 'Yukarıdan bir düğüm seçin veya varsayılan odağa dönün.'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleSelectCenter(DEFAULT_CONSTELLATION_NODE_ID)}
+              className="min-h-[34px] px-3 py-1 rounded-lg bg-[#172542] border border-[#334155] text-[#22D3EE] hover:border-[#22D3EE] cursor-pointer font-medium"
+            >
+              {isEn ? 'Open Default Focus' : 'Varsayılan Odağı Aç'}
+            </button>
+          </div>
+        )}
+
         {/* Main Split: Lightweight SVG Constellation + Node Inspector */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* SVG Canvas (Graph mode) */}
@@ -548,10 +604,10 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
                 {/* Connecting Lines */}
                 {positionedNeighbors.map(({ item, x, y }) => {
                   const accent = CONSTELLATION_CATEGORY_META[item.node.group].accentHex;
-                  const isSelected = selectedNeighborId === item.node.id;
+                  const isSelected = selectedEdgeId === item.edge.id;
                   return (
                     <line
-                      key={item.edge.id + item.node.id}
+                      key={`line-${item.edge.id}`}
                       x1={380}
                       y1={230}
                       x2={x}
@@ -566,7 +622,7 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
                 {/* Neighbor Nodes */}
                 {positionedNeighbors.map(({ item, x, y }) => {
                   const accent = CONSTELLATION_CATEGORY_META[item.node.group].accentHex;
-                  const isSelected = selectedNeighborId === item.node.id;
+                  const isSelected = selectedEdgeId === item.edge.id;
                   const rawLabel = getNodeLabel(item.node);
                   const shortLabel =
                     rawLabel.length > 22 ? `${rawLabel.slice(0, 20)}…` : rawLabel;
@@ -577,18 +633,18 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
 
                   return (
                     <g
-                      key={item.node.id}
+                      key={item.edge.id}
                       role="button"
                       tabIndex={0}
                       aria-label={`${rawLabel} — ${
                         isEn ? item.edge.relationLabelEn : item.edge.relationLabelTr
                       }`}
-                      onClick={() => setSelectedNeighborId(item.node.id)}
+                      onClick={() => setSelectedEdgeId(item.edge.id)}
                       onDoubleClick={() => handleSelectCenter(item.node.id)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setSelectedNeighborId(item.node.id);
+                          setSelectedEdgeId(item.edge.id);
                         }
                       }}
                       className="cursor-pointer focus:outline-none"
@@ -627,11 +683,11 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
                 <g
                   role="button"
                   tabIndex={0}
-                  onClick={() => setSelectedNeighborId(null)}
+                  onClick={() => setSelectedEdgeId(null)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setSelectedNeighborId(null);
+                      setSelectedEdgeId(null);
                     }
                   }}
                   className="cursor-pointer focus:outline-none"
@@ -820,10 +876,10 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
 
                 <ul className="space-y-1.5">
                   {items.map(({ node, edge }) => {
-                    const isFocused = selectedNeighborId === node.id;
+                    const isFocused = selectedEdgeId === edge.id;
                     return (
                       <li
-                        key={node.id}
+                        key={edge.id}
                         className={`rounded-lg border px-2.5 py-2 transition-colors motion-reduce:transition-none ${
                           isFocused
                             ? 'bg-[#172542] border-[#22D3EE]'
@@ -833,7 +889,7 @@ export const EvidenceConstellationView: React.FC<EvidenceConstellationViewProps>
                         <div className="flex items-start justify-between gap-2">
                           <button
                             type="button"
-                            onClick={() => setSelectedNeighborId(node.id)}
+                            onClick={() => setSelectedEdgeId(edge.id)}
                             className="text-left text-xs font-medium text-[#F8FAFC] hover:text-[#22D3EE] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] rounded"
                           >
                             {getNodeLabel(node)}

@@ -249,10 +249,10 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
 
   const activeCandidateProfile = useMemo<CandidateValidationRow | undefined>(
     () =>
-      !activeOrganProfile.hasVerifiedData
+      !activeOrganProfile.hasOrganData
         ? getCandidateOrganProfile(selectedMedication.id, activeTab)
         : undefined,
-    [activeOrganProfile.hasVerifiedData, selectedMedication.id, activeTab]
+    [activeOrganProfile.hasOrganData, selectedMedication.id, activeTab]
   );
 
   const activeSourceMetadata = useMemo(
@@ -699,8 +699,8 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
     }
     if (status === 'organ_info_available') {
       return (
-        <span className="font-mono text-[11px] font-medium text-[#152438]">
-          {isEn ? 'Organ Profile Available' : 'Organ Profili Mevcut'}
+        <span className="font-mono text-[11px] font-medium text-[#724e10]">
+          {isEn ? 'Organ Info Available · Verification Pending' : 'Organ Bilgisi Mevcut · Doğrulama Bekliyor'}
         </span>
       );
     }
@@ -732,7 +732,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
     const prof = organScope ? getOrganPrescribingProfile(medId, organScope) : null;
     const summary = getMedicationSafetySummary(medId);
 
-    const hasData = prof ? prof.hasVerifiedData : summary.hasAnyOrganData;
+    const hasData = prof ? prof.hasOrganData : summary.hasAnyOrganData;
     if (!hasData) {
       return (
         <span className="inline-flex items-center gap-1.5 text-xs text-[#52677F]">
@@ -1417,7 +1417,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                         {compareMedications.map((med) => {
                           const prof = getOrganPrescribingProfile(med.id, activeTab);
                           const cellVal = readFieldText(prof, row.key);
-                          const cand = !prof.hasVerifiedData
+                          const cand = !prof.hasOrganData
                             ? getCandidateOrganProfile(med.id, activeTab)
                             : undefined;
                           const candPreview =
@@ -1470,7 +1470,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
             {renderVerificationStatusText(activeOrganStatus, activeCandidateProfile)}
           </div>
 
-          {!activeOrganProfile.hasVerifiedData && activeCandidateProfile ? (
+          {!activeOrganProfile.hasOrganData && activeCandidateProfile ? (
             <article className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(21,36,56,0.03)] space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6ECF2] pb-2.5">
                 <div className="flex items-center gap-2">
@@ -1544,7 +1544,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                 </div>
               </dl>
             </article>
-          ) : !activeOrganProfile.hasVerifiedData ? (
+          ) : !activeOrganProfile.hasOrganData ? (
             <div className="bg-white border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(21,36,56,0.03)] space-y-2">
               <div className="flex items-start gap-2.5">
                 <Info className="w-4 h-4 text-[#52677F] shrink-0 mt-0.5" />
@@ -1888,8 +1888,8 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                     {qtcResult.severity !== 'invalid' && (
                       <div className="rounded-xl bg-[#F2F3F5] border border-[#D5DEE7] px-3.5 py-2 text-[11px] text-[#52677F]">
                         {isEn
-                          ? `QTc severity (${qtcResult.severity.toUpperCase()}): QTc >500 ms or ΔQTc ≥60 ms carries elevated Torsades de Pointes risk; verify QRS width & electrolytes.`
-                          : `QTc değerlendirmesi (${qtcResult.severity.toUpperCase()}): QTc >500 ms veya ΔQTc ≥60 ms TdP riskini artırır; QRS süresi ve K⁺/Mg²⁺ düzeylerini doğrulayın.`}
+                          ? `QTc severity (${qtcResult.severity.toUpperCase()}): QTc ≥500 ms or ΔQTc ≥60 ms carries elevated Torsades de Pointes risk; verify QRS width & electrolytes.`
+                          : `QTc değerlendirmesi (${qtcResult.severity.toUpperCase()}): QTc ≥500 ms veya ΔQTc ≥60 ms TdP riskini artırır; QRS süresi ve K⁺/Mg²⁺ düzeylerini doğrulayın.`}
                       </div>
                     )}
                   </div>

@@ -122,24 +122,25 @@ test('Evidence Constellation graph indexes 8 supported categories without orphan
     assert.ok(presentGroups.has(cat as keyof typeof CONSTELLATION_CATEGORY_META), `Missing group: ${cat}`);
   }
 
-  // Every node in allNodes must have >= 1 verified edge and strictly unique neighbor node IDs
+  // Every node in allNodes must have >= 1 verified edge and strictly unique edge IDs (distinct relation types between the same pair survive)
   for (const node of snapshot.allNodes) {
     const adj = snapshot.adjacency.get(node.id) || [];
     assert.ok(adj.length >= 1, `Orphan node: ${node.id}`);
-    const neighborIds = adj.map((item) => item.node.id);
+    const edgeIds = adj.map((item) => item.edge.id);
     assert.equal(
-      new Set(neighborIds).size,
-      neighborIds.length,
-      `Duplicate neighbor node IDs on ${node.id}`
+      new Set(edgeIds).size,
+      edgeIds.length,
+      `Duplicate edge IDs on ${node.id}`
     );
   }
 
-  // Default ego network stays compact (<= 16 visible neighbors) with unique neighbor IDs
+  // Default ego network stays compact (<= 16 visible neighbors) with unique edge IDs
   const mddDefault = getConstellationEgoNetwork('disorder:mdd');
   assert.equal(mddDefault.centerNode.id, 'disorder:mdd');
+  assert.equal(mddDefault.notFound, false);
   assert.ok(mddDefault.visibleNeighbors.length >= 6 && mddDefault.visibleNeighbors.length <= 16);
   assert.equal(
-    new Set(mddDefault.visibleNeighbors.map((n) => n.node.id)).size,
+    new Set(mddDefault.visibleNeighbors.map((n) => n.edge.id)).size,
     mddDefault.visibleNeighbors.length
   );
 

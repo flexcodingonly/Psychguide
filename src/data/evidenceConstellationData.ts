@@ -176,6 +176,28 @@ function mapConnectionToNodeId(link: ClinicalConnectionLink): string {
   return `tool:${link.id}`;
 }
 
+export const DEFAULT_CONSTELLATION_NODE_ID = 'disorder:mdd';
+
+export const DIRECTED_CONSTELLATION_RELATIONS = new Set<ConstellationRelationType>([
+  'guideline_basis',
+  'academic_source',
+  'established_causal'
+]);
+
+export function buildConstellationEdgeKey(
+  aId: string,
+  bId: string,
+  relationType: ConstellationRelationType,
+  contextKey?: string
+): string {
+  const basePair = DIRECTED_CONSTELLATION_RELATIONS.has(relationType)
+    ? `${aId}->${bId}`
+    : aId < bId
+    ? `${aId}<->${bId}`
+    : `${bId}<->${aId}`;
+  return contextKey ? `${basePair}:${relationType}:${contextKey}` : `${basePair}:${relationType}`;
+}
+
 export function getConstellationSnapshot(): ConstellationSnapshot {
   if (cachedSnapshot) return cachedSnapshot;
 
@@ -198,13 +220,12 @@ export function getConstellationSnapshot(): ConstellationSnapshot {
     customEn?: string
   ) => {
     if (aId === bId || !nodesById.has(aId) || !nodesById.has(bId)) return;
-    const sortedPair = aId < bId ? `${aId}<->${bId}` : `${bId}<->${aId}`;
-    const dedupeKey = sortedPair;
+    const dedupeKey = buildConstellationEdgeKey(aId, bId, relationType);
     if (edgeKeys.has(dedupeKey)) return;
     edgeKeys.add(dedupeKey);
     const meta = RELATION_LABELS[relationType];
     edges.push({
-      id: `${sortedPair}:${relationType}`,
+      id: dedupeKey,
       source: aId,
       target: bId,
       relationType,
@@ -777,9 +798,9 @@ export function getConstellationSnapshot(): ConstellationSnapshot {
   return cachedSnapshot;
 }
 
-export function resolveConstellationNodeId(rawRef?: string | null): string {
+export function resolveConstellationNodeId(rawRef?: string | null): string | null {
   const snapshot = getConstellationSnapshot();
-  if (!rawRef) return 'disorder:mdd';
+  if (!rawRef || !rawRef.trim()) return null;
   const clean = rawRef.trim();
   if (snapshot.nodesById.has(clean) && (snapshot.adjacency.get(clean)?.length || 0) > 0) {
     return clean;
@@ -803,43 +824,68 @@ export function resolveConstellationNodeId(rawRef?: string | null): string {
       return c;
     }
   }
-  return 'disorder:mdd';
+  return null;
 }
 
 export function getConstellationEgoNetwork(
-  centerNodeId: string,
+  centerNodeId?: string | null,
   options?: {
     allowedGroups?: Set<ConstellationCategory>;
     limit?: number;
   }
 ): {
   centerNode: ConstellationNode;
+  resolvedNodeId: string | null;
+  notFound: boolean;
+  requestedNodeId?: string;
   visibleNeighbors: ConstellationNeighbor[];
   totalFilteredCount: number;
   totalAllNeighborsCount: number;
   hasMore: boolean;
 } {
   const snapshot = getConstellationSnapshot();
-  const resolvedId = resolveConstellationNodeId(centerNodeId);
+  const hasExplicitRef = Boolean(centerNodeId && centerNodeId.trim());
+  const resolvedId = hasExplicitRef
+    ? resolveConstellationNodeId(centerNodeId)
+    : DEFAULT_CONSTELLATION_NODE_ID;
+
+  if (hasExplicitRef && !resolvedId) {
+    const fallbackNode =
+      snapshot.nodesById.get(DEFAULT_CONSTELLATION_NODE_ID) || snapshot.allNodes[0];
+    return {
+      centerNode: fallbackNode,
+      resolvedNodeId: null,
+      notFound: true,
+      requestedNodeId: centerNodeId!.trim(),
+      visibleNeighbors: [],
+      totalFilteredCount: 0,
+      totalAllNeighborsCount: 0,
+      hasMore: false
+    };
+  }
+
+  const targetId = resolvedId || DEFAULT_CONSTELLATION_NODE_ID;
   const centerNode =
-    snapshot.nodesById.get(resolvedId) || snapshot.allNodes[0];
+    snapshot.nodesById.get(targetId) || snapshot.allNodes[0];
 
   const allNeighbors = snapshot.adjacency.get(centerNode.id) || [];
-  const seenNeighborIds = new Set<string>();
-  const uniqueNeighbors = allNeighbors.filter((item) => {
-    if (seenNeighborIds.has(item.node.id)) return false;
-    seenNeighborIds.add(item.node.id);
+  const seenEdgeIds = new Set<string>();
+  const uniqueEdges = allNeighbors.filter((item) => {
+    if (seenEdgeIds.has(item.edge.id)) return false;
+    seenEdgeIds.add(item.edge.id);
     return true;
   });
   const filtered = options?.allowedGroups
-    ? uniqueNeighbors.filter((item) => options.allowedGroups!.has(item.node.group))
-    : uniqueNeighbors;
+    ? uniqueEdges.filter((item) => options.allowedGroups!.has(item.node.group))
+    : uniqueEdges;
 
   const limit = options?.limit ?? 16;
   const visibleNeighbors = filtered.slice(0, limit);
 
   return {
     centerNode,
+    resolvedNodeId: centerNode.id,
+    notFound: false,
     visibleNeighbors,
     totalFilteredCount: filtered.length,
     totalAllNeighborsCount: allNeighbors.length,

@@ -135,6 +135,7 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
   });
   const crclError = cgResult.errorMessage;
   const crcl = cgResult.crclMlMin;
+  const rawCrcl = cgResult.rawCrclMlMin;
 
   // ==========================================
   // 3. LITHIUM DOSE PREDICTOR (WITH CLINICAL GUARDRAILS)
@@ -452,9 +453,9 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                           }`}
                         >
                           {qtcSeverity === 'danger' && isDeltaDanger ? (
-                            <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'QTc >500 ms and ΔQTc >=60 ms' : 'QTc >500 ms ve ΔQTc >=60 ms'}</span></>
+                            <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'QTc ≥500 ms and ΔQTc >=60 ms' : 'QTc ≥500 ms ve ΔQTc >=60 ms'}</span></>
                           ) : qtcSeverity === 'danger' ? (
-                            <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'Absolute QTc >500 ms' : 'Mutlak QTc >500 ms'}</span></>
+                            <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'Absolute QTc ≥500 ms' : 'Mutlak QTc ≥500 ms'}</span></>
                           ) : isDeltaDanger ? (
                             <><AlertTriangle className="w-3.5 h-3.5" /><span>{isEn ? 'Baseline Increase ΔQTc >=60 ms' : 'Bazalden Artış ΔQTc >=60 ms'}</span></>
                           ) : qtcSeverity === 'prolonged' ? (
@@ -500,8 +501,8 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                       <p className="text-xs text-[#3B4E5C] leading-relaxed">
                         {qtcSeverity === 'danger' || isDeltaDanger
                           ? isEn
-                            ? 'Absolute QTc >500 ms or an increase >=60 ms from baseline is associated with Torsades de Pointes risk. Urgent clinician risk-benefit review, K+/Mg2+ checks, review of concomitant QT-prolonging drugs, and cardiology evaluation are indicated.'
-                            : 'Mutlak QTc >500 ms veya bazalden >=60 ms artış Torsades de Pointes riskiyle ilişkilidir. Hekim tarafından acil risk-fayda değerlendirmesi, K+/Mg2+ düzeyi kontrolü, eşlik eden QTc uzatıcı ilaçların gözden geçirilmesi ve kardiyoloji değerlendirmesi planlanmalıdır.'
+                            ? 'Absolute QTc ≥500 ms or an increase >=60 ms from baseline is associated with Torsades de Pointes risk. Urgent clinician risk-benefit review, K+/Mg2+ checks, review of concomitant QT-prolonging drugs, and cardiology evaluation are indicated.'
+                            : 'Mutlak QTc ≥500 ms veya bazalden >=60 ms artış Torsades de Pointes riskiyle ilişkilidir. Hekim tarafından acil risk-fayda değerlendirmesi, K+/Mg2+ düzeyi kontrolü, eşlik eden QTc uzatıcı ilaçların gözden geçirilmesi ve kardiyoloji değerlendirmesi planlanmalıdır.'
                           : qtcSeverity === 'prolonged'
                           ? isEn
                             ? `${gender === 'male' ? 'Male threshold (>450 ms)' : 'Female threshold (>470 ms)'} exceeded. Risk factors, electrolytes, and concomitant medications must be reviewed before dose escalation.`
@@ -720,15 +721,15 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                   </li>
                   <li>
                     <strong className="font-medium text-[#0F1C2E]">
-                      {isEn ? 'Absolute >500 ms or ΔQTc >=60 ms:' : 'Mutlak >500 ms veya ΔQTc >=60 ms:'}
+                      {isEn ? 'Absolute ≥500 ms or ΔQTc >=60 ms:' : 'Mutlak ≥500 ms veya ΔQTc >=60 ms:'}
                     </strong>{' '}
                     {isEn ? 'Two independent high-risk thresholds; meeting either increases risk.' : 'İki ayrı yüksek risk eşiğidir; biri sağlandığında risk artar.'}
                   </li>
                   <li>
                     <strong className="font-medium text-[#0F1C2E]">{isEn ? 'Limitation:' : 'Sınırlılık:'}</strong>{' '}
                     {isEn
-                      ? 'Manual QT measurement (tangent method excluding U wave) is preferred over automated ECG reads.'
-                      : 'Manuel QT ölçümü (U dalgasını dahil etmeden teğet yöntemi) otomatik EKG okumasına tercih edilmelidir.'}
+                      ? 'Manual QT measurement (tangent method excluding U wave) is preferred over automated ECG reads. In wide QRS (≥120 ms) or paced rhythms, raw QT/QTc overestimates repolarization; assess JTc / cardiology consult.'
+                      : 'Manuel QT ölçümü (U dalgasını dahil etmeden teğet yöntemi) otomatik EKG okumasına tercih edilmelidir. Geniş QRS (≥120 ms) veya pace ritimlerinde QTc repolarizasyonu olduğundan uzun gösterebilir; JTc ve kardiyoloji değerlendirmesi dikkate alınmalıdır.'}
                   </li>
                 </ul>
               </div>
@@ -777,9 +778,9 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
               </div>
               <div
                 className={`px-4 py-2 border text-xs font-medium rounded-lg ${
-                  crcl >= 60
+                  (rawCrcl ?? crcl) >= 60
                     ? 'bg-white text-[#1B2A41] border-[#D5DEE7]'
-                    : crcl >= 30
+                    : (rawCrcl ?? crcl) >= 30
                     ? 'bg-[#f8efe0] text-[#7a4b12] border-[#e7d3ae]'
                     : 'bg-[#fdf3f2] text-[#8c2d29] border-[#ebcbc7]'
                 }`}
@@ -829,11 +830,11 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                   <tr>
                     <td className="px-4 py-3 font-medium text-[#0F1C2E]">{isEn ? 'Lithium' : 'Lityum'}</td>
                     <td className="px-4 py-3">
-                      {crcl >= 60
+                      {(rawCrcl ?? crcl) >= 60
                         ? isEn
                           ? 'Standard initiation + serum level monitoring'
                           : 'Standart başlangıç + serum düzeyi izlemi'
-                        : crcl >= 30
+                        : (rawCrcl ?? crcl) >= 30
                         ? isEn
                           ? 'Requires reduced dose and frequent TDM/renal monitoring'
                           : 'Azaltılmış doz ve sık TDM/renal izlem gerektirir'
@@ -850,11 +851,11 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                   <tr>
                     <td className="px-4 py-3 font-medium text-[#0F1C2E]">Gabapentin</td>
                     <td className="px-4 py-3">
-                      {crcl >= 60
+                      {(rawCrcl ?? crcl) >= 60
                         ? isEn
                           ? 'Standard renal clearance (900–3600 mg/day labeled range)'
                           : 'Standart böbrek klerensi (900–3600 mg/gün KÜB aralığı)'
-                        : crcl >= 30
+                        : (rawCrcl ?? crcl) >= 30
                         ? isEn
                           ? 'Dose reduction required (~200–1400 mg/day range)'
                           : 'Doz azaltımı gerekir (~200–1400 mg/gün aralığı)'
@@ -871,11 +872,11 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                   <tr>
                     <td className="px-4 py-3 font-medium text-[#0F1C2E]">Pregabalin</td>
                     <td className="px-4 py-3">
-                      {crcl >= 60
+                      {(rawCrcl ?? crcl) >= 60
                         ? isEn
                           ? '150–600 mg/day labeled range'
                           : '150–600 mg/gün KÜB aralığı'
-                        : crcl >= 30
+                        : (rawCrcl ?? crcl) >= 30
                         ? isEn
                           ? 'Maximum 300 mg/day (dose reduction)'
                           : 'Maksimum 300 mg/gün (doz azaltımı)'
@@ -892,15 +893,15 @@ export const ClinicalCalculators: React.FC<ClinicalCalculatorsProps> = ({ reques
                   <tr>
                     <td className="px-4 py-3 font-medium text-[#0F1C2E]">{isEn ? 'Paliperidone' : 'Paliperidon'}</td>
                     <td className="px-4 py-3">
-                      {crcl >= 80
+                      {(rawCrcl ?? crcl) >= 80
                         ? isEn
                           ? 'Standard range (3–12 mg/day)'
                           : 'Standart aralık (3–12 mg/gün)'
-                        : crcl >= 50
+                        : (rawCrcl ?? crcl) >= 50
                         ? isEn
                           ? 'Mild impairment: labeled max 6 mg/day'
                           : 'Hafif yetmezlik: KÜB önerilen maks 6 mg/gün'
-                        : crcl >= 10
+                        : (rawCrcl ?? crcl) >= 10
                         ? isEn
                           ? 'Moderate-severe: max 3 mg/day (restricted use)'
                           : 'Orta-ağır: maks 3 mg/gün (kullanım kısıtlı)'

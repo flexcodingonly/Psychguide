@@ -88,7 +88,7 @@ export function calculateQtcMetrics(
   const hodges = Math.round(qtMs + 1.75 * (heartRateBpm - 60));
 
   let severity: QtcSeverity = 'normal';
-  if (fridericia > 500) severity = 'danger';
+  if (fridericia >= 500) severity = 'danger';
   else if (fridericia > borderlineLimit) severity = 'prolonged';
   else if (fridericia > upperLimitNormal) severity = 'borderline';
 

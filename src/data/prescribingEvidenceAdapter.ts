@@ -61,8 +61,19 @@ export const NOT_VERIFIED_CELL_LABEL: BilingualString = {
   en: 'Not verified'
 };
 
+export interface OrganVerificationMeta {
+  dataAvailable: boolean;
+  bibliographicMatched: boolean;
+  primarySourceReviewed: boolean;
+  clinicianSignoff: boolean;
+  genericReferenceOnly: boolean;
+}
+
 export interface RenalOrganData {
+  /** Legacy availability alias kept equal to hasOrganData; never indicates primary-source or clinician signoff. */
   hasVerifiedData: boolean;
+  hasOrganData: boolean;
+  verificationMeta: OrganVerificationMeta;
   renalElimination?: BilingualString;
   renalDoseConsiderations?: BilingualString;
   crclEgfrRequirements?: BilingualString;
@@ -81,7 +92,10 @@ export interface RenalOrganData {
 }
 
 export interface HepaticOrganData {
+  /** Legacy availability alias kept equal to hasOrganData; never indicates primary-source or clinician signoff. */
   hasVerifiedData: boolean;
+  hasOrganData: boolean;
+  verificationMeta: OrganVerificationMeta;
   hepaticMetabolism?: BilingualString;
   cypPathways?: BilingualString;
   activeMetabolites?: BilingualString;
@@ -100,7 +114,10 @@ export interface HepaticOrganData {
 }
 
 export interface CardiacOrganData {
+  /** Legacy availability alias kept equal to hasOrganData; never indicates primary-source or clinician signoff. */
   hasVerifiedData: boolean;
+  hasOrganData: boolean;
+  verificationMeta: OrganVerificationMeta;
   qtcProlongation?: BilingualString;
   tdpRisk?: BilingualString;
   prQrsConductionEffects?: BilingualString;
@@ -118,9 +135,9 @@ export interface CardiacOrganData {
 }
 
 export interface VerifiedMedicationOrganProfile {
-  renal?: Omit<RenalOrganData, 'hasVerifiedData'>;
-  hepatic?: Omit<HepaticOrganData, 'hasVerifiedData'>;
-  cardiac?: Omit<CardiacOrganData, 'hasVerifiedData'>;
+  renal?: Omit<RenalOrganData, 'hasVerifiedData' | 'hasOrganData' | 'verificationMeta'>;
+  hepatic?: Omit<HepaticOrganData, 'hasVerifiedData' | 'hasOrganData' | 'verificationMeta'>;
+  cardiac?: Omit<CardiacOrganData, 'hasVerifiedData' | 'hasOrganData' | 'verificationMeta'>;
 }
 
 const b = (tr: string, en: string): BilingualString => ({ tr, en });
@@ -2403,36 +2420,99 @@ export const EVIDENCE_SUMMARY_CARDS: EvidenceSummaryCard[] = [
   }
 ];
 
+const GENERIC_ORGAN_REF_TITLES = new Set<string>([
+  'fda',
+  'ema',
+  'mhra',
+  'titck',
+  'ti̇tck',
+  'who',
+  'nice',
+  'apa',
+  'canmat',
+  'wfsbp',
+  'bap',
+  'asam',
+  'cpic',
+  'fda dailymed',
+  'dailymed',
+  'ema smpc',
+  'tr küb',
+  'tr kub',
+  'maudsley',
+  'maudsley prescribing guidelines',
+  'stahl',
+  "stahl's prescriber's guide",
+  'crediblemeds',
+  'crediblemeds qt list',
+  'trpsikiyatri monograph'
+]);
+
+export function isSpecificOrganCitation(ref: string): boolean {
+  const clean = ref.trim();
+  if (!clean) return false;
+  const lower = clean.toLowerCase();
+  if (GENERIC_ORGAN_REF_TITLES.has(lower)) return false;
+  if (clean.length < 6) return false;
+  // Requires drug/section/guideline/table specificity (colon, identifier, year, or multi-term title)
+  return /[:()]|\b(?:19|20)\d{2}\b|\b(?:ng|cg)\d{2,3}\b|\bdoi\b|\bpmid\b|\bdata\b/i.test(clean);
+}
+
+export function buildOrganVerificationMeta(
+  dataAvailable: boolean,
+  refs?: string[]
+): OrganVerificationMeta {
+  const nonEmptyRefs = (refs || []).map((r) => r.trim()).filter(Boolean);
+  const hasSpecificRef = nonEmptyRefs.some((r) => isSpecificOrganCitation(r));
+  return {
+    dataAvailable,
+    bibliographicMatched: dataAvailable && hasSpecificRef,
+    primarySourceReviewed: false,
+    clinicianSignoff: false,
+    genericReferenceOnly: dataAvailable && nonEmptyRefs.length > 0 && !hasSpecificRef
+  };
+}
+
 export function getOrganPrescribingProfile(
   medId: string,
   organ: PrescribingOrganTab
 ): RenalOrganData | HepaticOrganData | CardiacOrganData {
   const entry = VERIFIED_ORGAN_PROFILES[medId];
+  const emptyFlags = { doseAdjustment: false, enhancedMonitoring: false, contraindicatedOrRestricted: false };
   if (organ === 'renal') {
     if (!entry?.renal) {
       return {
         hasVerifiedData: false,
-        flags: { doseAdjustment: false, enhancedMonitoring: false, contraindicatedOrRestricted: false }
+        hasOrganData: false,
+        verificationMeta: buildOrganVerificationMeta(false),
+        flags: emptyFlags
       };
     }
-    return { hasVerifiedData: true, ...entry.renal };
+    const meta = buildOrganVerificationMeta(true, entry.renal.clinicalReferences);
+    return { hasVerifiedData: true, hasOrganData: true, verificationMeta: meta, ...entry.renal };
   }
   if (organ === 'hepatic') {
     if (!entry?.hepatic) {
       return {
         hasVerifiedData: false,
-        flags: { doseAdjustment: false, enhancedMonitoring: false, contraindicatedOrRestricted: false }
+        hasOrganData: false,
+        verificationMeta: buildOrganVerificationMeta(false),
+        flags: emptyFlags
       };
     }
-    return { hasVerifiedData: true, ...entry.hepatic };
+    const meta = buildOrganVerificationMeta(true, entry.hepatic.clinicalReferences);
+    return { hasVerifiedData: true, hasOrganData: true, verificationMeta: meta, ...entry.hepatic };
   }
   if (!entry?.cardiac) {
     return {
       hasVerifiedData: false,
-      flags: { doseAdjustment: false, enhancedMonitoring: false, contraindicatedOrRestricted: false }
+      hasOrganData: false,
+      verificationMeta: buildOrganVerificationMeta(false),
+      flags: emptyFlags
     };
   }
-  return { hasVerifiedData: true, ...entry.cardiac };
+  const meta = buildOrganVerificationMeta(true, entry.cardiac.clinicalReferences);
+  return { hasVerifiedData: true, hasOrganData: true, verificationMeta: meta, ...entry.cardiac };
 }
 
 export function getMedicationSafetySummary(medId: string): {
@@ -2475,10 +2555,12 @@ export function getMedicationOrganStatus(
   organ: PrescribingOrganTab
 ): OrganVerificationStatus {
   const prof = getOrganPrescribingProfile(medId, organ);
-  if (prof.hasVerifiedData) {
-    const refs = (prof as { clinicalReferences?: string[] }).clinicalReferences || [];
-    // Legacy citations establish availability only. A title is never a clinical sign-off.
-    return refs.some(r => r.trim().length > 0) ? 'source_listed' : 'organ_info_available';
+  if (prof.hasOrganData) {
+    if (prof.verificationMeta.primarySourceReviewed && prof.verificationMeta.clinicianSignoff) {
+      return 'primary_source_verified';
+    }
+    // Generic regulator/guideline title alone or uncited record remains organ_info_available.
+    return prof.verificationMeta.bibliographicMatched ? 'source_listed' : 'organ_info_available';
   }
   const summary = getMedicationSafetySummary(medId);
   return summary.hasAnyOrganData ? 'clinical_review_pending' : 'info_unavailable';

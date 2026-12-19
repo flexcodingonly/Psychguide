@@ -15,10 +15,39 @@ export interface CrclCalculationResult {
   errorCode: 'invalid_age' | 'invalid_weight' | 'invalid_creatinine' | null;
   errorMessage: string | null;
   crclMlMin: number | null;
+  rawCrclMlMin: number | null;
   unitLabel: 'mL/min' | 'mL/dk';
   category: CrclCategory;
   interpretation: string | null;
   limitationsNote: string;
+}
+
+const CRCL_CLINICAL_BOUNDARIES = [10, 30, 50, 60, 80, 90] as const;
+
+function formatCrclDisplay(raw: number): number {
+  const nearestInt = Math.round(raw);
+  if (Math.abs(raw - nearestInt) < 1e-6) {
+    return nearestInt;
+  }
+  const nearBoundary = CRCL_CLINICAL_BOUNDARIES.some((b) => Math.abs(raw - b) <= 1);
+  if (!nearBoundary) {
+    return nearestInt;
+  }
+  const oneDecimal = Math.round(raw * 10) / 10;
+  const crossesBoundaryAtOneDecimal = CRCL_CLINICAL_BOUNDARIES.some(
+    (b) => (raw < b && oneDecimal >= b) || (raw >= b && oneDecimal < b)
+  );
+  if (!crossesBoundaryAtOneDecimal) {
+    return oneDecimal;
+  }
+  const twoDecimal = Math.round(raw * 100) / 100;
+  const crossesAtTwo = CRCL_CLINICAL_BOUNDARIES.some(
+    (b) => (raw < b && twoDecimal >= b) || (raw >= b && twoDecimal < b)
+  );
+  if (!crossesAtTwo) {
+    return twoDecimal;
+  }
+  return Math.floor(raw * 100) / 100;
 }
 
 const parseFiniteNumber = (raw: string): number | null => {
@@ -51,6 +80,7 @@ export function calculateCockcroftGaultCrCl({
         ? 'Age must be between 18 and 120 years (pediatric Schwartz equation is separate).'
         : 'Yaş 18–120 aralığında girilmelidir (pediyatrik Schwartz denklemi ayrıdır).',
       crclMlMin: null,
+      rawCrclMlMin: null,
       unitLabel,
       category: 'invalid',
       interpretation: null,
@@ -66,6 +96,7 @@ export function calculateCockcroftGaultCrCl({
         ? 'Weight must be between 25 and 280 kg.'
         : 'Ağırlık 25–280 kg arasında olmalıdır.',
       crclMlMin: null,
+      rawCrclMlMin: null,
       unitLabel,
       category: 'invalid',
       interpretation: null,
@@ -81,6 +112,7 @@ export function calculateCockcroftGaultCrCl({
         ? 'Serum creatinine must be between 0.2 and 15 mg/dL.'
         : 'Serum kreatinin 0.2–15 mg/dL aralığında olmalıdır.',
       crclMlMin: null,
+      rawCrclMlMin: null,
       unitLabel,
       category: 'invalid',
       interpretation: null,
@@ -88,24 +120,24 @@ export function calculateCockcroftGaultCrCl({
     };
   }
 
-  const crclMlMin = Math.round(
-    (((140 - age) * weight) / (72 * creatinine)) * (sex === 'female' ? 0.85 : 1)
-  );
+  const rawCrclMlMin =
+    (((140 - age) * weight) / (72 * creatinine)) * (sex === 'female' ? 0.85 : 1);
+  const crclMlMin = formatCrclDisplay(rawCrclMlMin);
 
   let category: CrclCategory = 'normal';
   let interpretation = isEn ? 'CrCl >= 90 mL/min (Normal range)' : 'CrCl >= 90 mL/dk (Normal aralık)';
 
-  if (crclMlMin < 30) {
+  if (rawCrclMlMin < 30) {
     category = 'severe';
     interpretation = isEn
       ? 'CrCl < 30 mL/min (Severely reduced — check renal contraindications)'
       : 'CrCl < 30 mL/dk (Ağır azalma — Renal kontrendikasyon/kısıt kontrolü)';
-  } else if (crclMlMin < 60) {
+  } else if (rawCrclMlMin < 60) {
     category = 'moderate';
     interpretation = isEn
       ? 'CrCl 30–59 mL/min (Moderately reduced — check labeling)'
       : 'CrCl 30–59 mL/dk (Orta azalma — KÜB doz kontrolü)';
-  } else if (crclMlMin < 90) {
+  } else if (rawCrclMlMin < 90) {
     category = 'mild';
     interpretation = isEn
       ? 'CrCl 60–89 mL/min (Mildly reduced)'
@@ -117,6 +149,7 @@ export function calculateCockcroftGaultCrCl({
     errorCode: null,
     errorMessage: null,
     crclMlMin,
+    rawCrclMlMin,
     unitLabel,
     category,
     interpretation,

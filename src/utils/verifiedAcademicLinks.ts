@@ -74,7 +74,7 @@ interface KeywordSourceRule {
  */
 const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
   {
-    pattern: /\bDSM-5(?:-TR)?\b/i,
+    pattern: /\bDSM-5-TR\b/i,
     family: 'dsm5',
     refId: 'dsm5tr',
     labelTr: 'APA DSM-5-TR (DOI)',
@@ -89,7 +89,7 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
     labelEn: 'WHO ICD-11',
     sourceKind: 'guideline'
   },
-  // Maudsley family: specific Deprescribing before general Prescribing Guidelines
+  // Maudsley family: specific Deprescribing before general 14th Edition Prescribing Guidelines
   {
     pattern: /\bMaudsley\b.*\bDeprescribing\b|\bDeprescribing\b.*\bMaudsley\b/i,
     family: 'maudsley',
@@ -99,17 +99,18 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
     sourceKind: 'textbook'
   },
   {
-    pattern: /\bMaudsley\b/i,
-    excludePattern: /\bDeprescribing\b/i,
+    pattern: /\bMaudsley\b.*\b(?:Prescribing\s+Guidelines?|Reçeteleme\s+Kılavuzu)\b.*\b(?:14th|14\.|2021)\b/i,
+    excludePattern: /\bDeprescribing\b|\b(?:10th|11th|12th|13th|15th)\b/i,
     family: 'maudsley',
     refId: 'maudsley',
-    labelTr: 'Maudsley Prescribing Guidelines',
-    labelEn: 'Maudsley Prescribing Guidelines',
+    labelTr: 'Maudsley Prescribing Guidelines (14th Ed.)',
+    labelEn: 'Maudsley Prescribing Guidelines (14th Ed.)',
     sourceKind: 'textbook'
   },
-  // Stahl family: Prescriber's Guide before Essential Psychopharmacology textbook
+  // Stahl family: Prescriber's Guide (7th/8th) before Essential Psychopharmacology (5th)
   {
-    pattern: /\bStahl(?:'s)?\b.*\bPrescriber/i,
+    pattern: /\bStahl(?:'s)?\b.*\bPrescriber(?:'s)?\s+Guide\b.*\b(?:7th|8th|7\.|8\.|2024)\b/i,
+    excludePattern: /\b(?:1st|2nd|3rd|4th|5th|6th|9th)\b/i,
     family: 'stahl',
     refId: 'stahl_prescribers_guide',
     labelTr: "Stahl's Prescriber's Guide",
@@ -117,12 +118,12 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
     sourceKind: 'textbook'
   },
   {
-    pattern: /\bStahl\b/i,
-    excludePattern: /\bPrescriber/i,
+    pattern: /\bStahl(?:'s)?\b.*\b(?:Essential\s+Psychopharmacology|Temel\s+Psikofarmakoloji)\b.*\b(?:5th|5\.|2021)\b/i,
+    excludePattern: /\bPrescriber\b|\b(?:1st|2nd|3rd|4th|6th)\b/i,
     family: 'stahl',
     refId: 'stahl',
-    labelTr: "Stahl's Essential Psychopharmacology",
-    labelEn: "Stahl's Essential Psychopharmacology",
+    labelTr: "Stahl's Essential Psychopharmacology (5th Ed.)",
+    labelEn: "Stahl's Essential Psychopharmacology (5th Ed.)",
     sourceKind: 'textbook'
   },
   // Kaplan & Sadock family: Synopsis before Comprehensive Textbook
@@ -362,7 +363,8 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
     sourceKind: 'guideline'
   },
   {
-    pattern: /\bEXTRIP\b/i,
+    pattern: /\bEXTRIP\b.*\b(?:Lithium|Lityum)\b|\b(?:Lithium|Lityum)\b.*\bEXTRIP\b/i,
+    orgPortalHost: 'extrip-workgroup.org',
     refId: 'extrip_lithium',
     labelTr: 'EXTRIP Lityum Uzlaşı Kılavuzu',
     labelEn: 'EXTRIP Lithium Workgroup',
@@ -573,6 +575,14 @@ const PORTAL_FALLBACK_RULES: PortalFallbackRule[] = [
     labelTr: 'TİTCK KÜB/KT Portalı',
     labelEn: 'TITCK Regulatory Portal',
     sourceKind: 'regulatory_portal'
+  },
+  {
+    pattern: /\bEXTRIP\b/i,
+    url: 'https://www.extrip-workgroup.org',
+    hostKey: 'extrip-workgroup.org',
+    labelTr: 'EXTRIP Çalışma Grubu Portalı',
+    labelEn: 'EXTRIP Workgroup Portal',
+    sourceKind: 'portal'
   }
 ];
 
