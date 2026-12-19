@@ -300,7 +300,7 @@ function buildVariedSeoTitleEn(input: CompactAZInput): string {
   return `${term} | Clinical Psychiatry Reference | TRPsikiyatri`;
 }
 
-function buildCompleteSeoDescription(raw: string, maxLen = 175): string {
+function buildCompleteSeoDescription(raw: string, maxLen = 450): string {
   const clean = (raw || '').replace(/\s+/g, ' ').trim();
   if (!clean) return '';
   const ensured = /[.!?]$/.test(clean) ? clean : `${clean}.`;
@@ -308,11 +308,21 @@ function buildCompleteSeoDescription(raw: string, maxLen = 175): string {
 
   const sentences: string[] = [];
   let start = 0;
+  let parenDepth = 0;
   for (let i = 0; i < ensured.length; i++) {
     const ch = ensured[i];
-    if ((ch === '.' || ch === '!' || ch === '?') && (i === ensured.length - 1 || /\s/.test(ensured[i + 1]))) {
-      const before = ensured.slice(Math.max(0, i - 6), i + 1).toLowerCase();
-      if (/\d\.$/.test(before) || /(örn|vb|vs|dr|prof|e\.g|i\.e|et al|etc|no|fig|u\.s)\.$/.test(before)) {
+    if (ch === '(') parenDepth++;
+    else if (ch === ')' && parenDepth > 0) parenDepth--;
+    if (
+      parenDepth === 0 &&
+      (ch === '.' || ch === '!' || ch === '?') &&
+      (i === ensured.length - 1 || /\s/.test(ensured[i + 1]))
+    ) {
+      const before = ensured.slice(Math.max(0, i - 8), i + 1).toLowerCase();
+      if (
+        /\d\.$/.test(before) ||
+        /(?:^|[\s(])(ör|örn|vb|vs|dr|prof|bkz|vd|s|e\.g|i\.e|et al|etc|no|fig|u\.s)\.$/.test(before)
+      ) {
         continue;
       }
       sentences.push(ensured.slice(start, i + 1).trim());
@@ -320,40 +330,22 @@ function buildCompleteSeoDescription(raw: string, maxLen = 175): string {
       while (start < ensured.length && /\s/.test(ensured[start])) start++;
     }
   }
+  if (start < ensured.length) {
+    const tail = ensured.slice(start).trim();
+    if (tail) sentences.push(tail);
+  }
   if (sentences.length === 0) sentences.push(ensured);
 
-  if (sentences[0].length <= maxLen) {
-    let out = sentences[0];
-    for (let j = 1; j < sentences.length; j++) {
-      if ((`${out} ${sentences[j]}`).length <= maxLen) {
-        out = `${out} ${sentences[j]}`;
-      } else {
-        break;
-      }
-    }
-    return out;
-  }
-
-  const noParens = sentences[0]
-    .replace(/\s*\([^)]{8,}\)/g, '')
-    .replace(/\s+/g, ' ')
-    .replace(/\s+([.,;:])/g, '$1')
-    .trim();
-  if (noParens.length <= maxLen && noParens.length >= 60) {
-    return /[.!?]$/.test(noParens) ? noParens : `${noParens}.`;
-  }
-
-  for (const sep of ['; ', ' — ', '—', ': ']) {
-    const idx = sentences[0].indexOf(sep);
-    if (idx >= 75 && idx <= maxLen - 1) {
-      const prefix = sentences[0].slice(0, idx).replace(/[,;:\s—-]+$/, '').trim();
-      if (prefix.length >= 75) {
-        return /[.!?]$/.test(prefix) ? prefix : `${prefix}.`;
-      }
+  let out = sentences[0];
+  for (let j = 1; j < sentences.length; j++) {
+    const candidate = `${out} ${sentences[j]}`;
+    if (candidate.length <= maxLen) {
+      out = candidate;
+    } else {
+      break;
     }
   }
-
-  return sentences[0];
+  return out;
 }
 
 export function buildCompactAZEntry(input: CompactAZInput): ExpandedAZEntry {

@@ -554,6 +554,14 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
     );
   }, [selectedExpandedSlug, expandedTerms]);
 
+  const pendingExpandedMeta = useMemo(
+    () =>
+      selectedExpandedSlug && !activeExpandedTerm
+        ? findExpandedRouteMetaByAnySlug(selectedExpandedSlug)
+        : undefined,
+    [selectedExpandedSlug, activeExpandedTerm]
+  );
+
   // Synchronize clean standalone URL and SEO metadata (including editorial noindex status) across language switches
   useEffect(() => {
     if (activeTab === 'symptoms' && activeExpandedTerm) {
@@ -2879,8 +2887,136 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
           </section>
             );
 
-            const articleNode = (
-          <article className="bg-white border border-[#D5DEE7]/85 rounded-3xl p-6 sm:p-9 space-y-6">
+            const articleNode = pendingExpandedMeta ? (
+          <article
+            key={`pending-${pendingExpandedMeta.slug}`}
+            className="bg-white border border-[#D5DEE7]/85 rounded-3xl p-6 sm:p-9 space-y-6 min-h-[900px]"
+            aria-busy="true"
+          >
+            <header className="space-y-3 border-b border-[#E9EEF3] pb-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566A77]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg bg-[#E9EEF3] text-[#1B2A41] font-medium border border-[#D5DEE7]">
+                    {isEn ? 'Psychiatry A–Z' : 'Psikiyatri A–Z'}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-lg bg-[#fdf8ee] text-[#6d4b0f] font-medium border border-[#e7d8b5]">
+                    {pendingExpandedMeta.editorialReviewStatus === 'physician_reviewed'
+                      ? (isEn ? 'Clinical Reference' : 'Klinik Başvuru')
+                      : (isEn ? 'Editorial Draft' : 'Editoryal Taslak')}
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <h3 className="font-serif font-semibold text-2xl sm:text-[30px] text-[#0F1C2E] leading-tight">
+                  {isEn ? pendingExpandedMeta.labelEn : pendingExpandedMeta.labelTr}
+                </h3>
+                <div className="text-xs sm:text-sm text-[#4E616E] flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-medium text-[#1B2A41]">
+                    {isEn ? pendingExpandedMeta.englishTerm : pendingExpandedMeta.medicalTermTr}
+                  </span>
+                  <span className="text-[#AAB7C4]">·</span>
+                  <span className="italic">
+                    {isEn ? pendingExpandedMeta.medicalTermTr : pendingExpandedMeta.englishTerm}
+                  </span>
+                </div>
+              </div>
+            </header>
+
+            <div className="bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 max-w-[74ch] space-y-3">
+              <p className="text-[15px] sm:text-base text-[#0F1C2E] leading-relaxed">
+                {isEn ? pendingExpandedMeta.shortAnswerEn : pendingExpandedMeta.shortAnswerTr}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[420px]">
+              <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-3">
+                <div className="h-3.5 w-36 rounded bg-[#E9EEF3]" />
+                <div className="h-3 w-full rounded bg-[#E9EEF3]/80" />
+                <div className="h-3 w-5/6 rounded bg-[#E9EEF3]/80" />
+                <div className="h-3 w-4/5 rounded bg-[#E9EEF3]/80" />
+              </div>
+              <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 sm:p-5 space-y-3">
+                <div className="h-3.5 w-40 rounded bg-[#E9EEF3]" />
+                <div className="h-3 w-full rounded bg-[#E9EEF3]/80" />
+                <div className="h-3 w-11/12 rounded bg-[#E9EEF3]/80" />
+                <div className="h-3 w-3/4 rounded bg-[#E9EEF3]/80" />
+              </div>
+            </div>
+
+            {(() => {
+              const azAddendum = getExisting20ForAzSlug(pendingExpandedMeta.slug);
+              const azRareCrossLinks = getRare25CrossLinksForAzSlug(pendingExpandedMeta.slug);
+              if (!azAddendum && azRareCrossLinks.length === 0) return null;
+              return (
+                <div className="space-y-4 border-t border-[#E9EEF3] pt-5">
+                  {azAddendum && (
+                    <div className="rounded-2xl border border-[#D5DEE7] bg-[#F7F8F6] p-4 sm:p-5 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span className="font-semibold uppercase tracking-wider text-[#1B2A41]">
+                          {isEn ? 'Clinical Clarification Addendum' : 'Klinik Derinleştirme Notu'}
+                        </span>
+                        <span className="text-[#566A77]">
+                          {isEn ? 'Editorial draft · Pending review' : 'Editoryal taslak · İnceleme bekliyor'}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm font-medium text-[#0F1C2E]">
+                        {isEn ? azAddendum.plainLanguageQueryEn : azAddendum.plainLanguageQueryTr}
+                      </p>
+                      <p className="text-xs sm:text-sm text-[#2D3E4A] leading-relaxed">
+                        {isEn ? azAddendum.proposedAddendumEn : azAddendum.proposedAddendumTr}
+                      </p>
+                    </div>
+                  )}
+
+                  {azRareCrossLinks.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#1B2A41]">
+                        {isEn ? 'Related Merak Concepts (Under Review)' : 'İlgili Merak Kavramları (İncelemede)'}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {azRareCrossLinks.map((cand) => {
+                          const candSlug = isEn ? cand.slugEn : cand.slugTr;
+                          const href = `${getRoutePath('merak', undefined, undefined, lang)}?candidate=${encodeURIComponent(candSlug)}`;
+                          return (
+                            <a
+                              key={cand.id}
+                              href={href}
+                              rel="nofollow"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handlePortalJump('merak', undefined, `candidate:${candSlug}`);
+                              }}
+                              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F7F8F6] hover:bg-[#E9EEF3] border border-[#D5DEE7] text-xs font-medium text-[#1B2A41] inline-flex items-center gap-1.5 transition-colors"
+                            >
+                              <span>{cand.name[lang]}</span>
+                              <ChevronRight className="w-3.5 h-3.5 text-[#566A77]" />
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
+            {pendingExpandedMeta.references.length > 0 && (
+              <div className="border-t border-[#D5DEE7] pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#566A77]">
+                <span>
+                  <strong className="text-[#0F1C2E]">
+                    {isEn ? 'Topic References (General Bibliography):' : 'Konu Kaynakçası (Genel Referanslar):'}
+                  </strong>{' '}
+                  {pendingExpandedMeta.references.join(' · ')}
+                </span>
+              </div>
+            )}
+          </article>
+            ) : (
+          <article
+            key={activeExpandedTerm ? `exp-${activeExpandedTerm.slug}` : `core-${rawActiveSymptom.slug}`}
+            className="bg-white border border-[#D5DEE7]/85 rounded-3xl p-6 sm:p-9 space-y-6"
+          >
             {activeExpandedTerm?.relatedLabModule && onOpenExperimentalLab && (
               <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#0F1C2E]">
                 <span className="font-medium text-[#0F1C2E]">
@@ -3352,7 +3488,9 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
                       </a>
                       <span className="text-[#AAB7C4]">/</span>
                       <span className="font-semibold text-[#0F1C2E] truncate">
-                        {activeExpandedTerm
+                        {pendingExpandedMeta
+                          ? (isEn ? pendingExpandedMeta.labelEn : pendingExpandedMeta.labelTr)
+                          : activeExpandedTerm
                           ? (isEn ? activeExpandedTerm.englishLabel : activeExpandedTerm.label)
                           : (isEn ? activeSymptomEn.label : activeSymptom.label)}
                       </span>

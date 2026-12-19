@@ -248,7 +248,7 @@ export function buildSemanticSnapshot(route, primaryDomain, is404 = false) {
         </article>
         <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #D5DEE7;font-size:13px;color:#4E616E;">
           <p>${escapeHtmlText(disclaimer)}</p>
-          ${!is404 && route.dateModified ? `<p style="margin-top:6px;">${isEn ? 'Last Verified Content Update:' : 'Son Doğrulanan İçerik Güncellemesi:'} <time datetime="${escapeHtmlAttr(route.dateModified)}">${escapeHtmlText(route.dateModified)}</time></p>` : ''}
+          ${!is404 && route.dateModified ? `<p style="margin-top:6px;">${isEn ? 'Last content update:' : 'Son içerik güncellemesi:'} <time datetime="${escapeHtmlAttr(route.dateModified)}">${escapeHtmlText(route.dateModified)}</time></p>` : ''}
           <nav aria-label="${isEn ? 'Footer Links' : 'Alt Bilgi Bağlantıları'}" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
             <a href="${isEn ? '/en/about' : '/hakkinda'}">${isEn ? 'About' : 'Hakkımızda'}</a>
             <a href="${isEn ? '/en/evidence-hub' : '/kanit-merkezi'}">${isEn ? 'Academix Hub' : 'Academix Hub'}</a>
@@ -507,7 +507,7 @@ export function renderRouteMarkdown(route, primaryDomain, is404 = false) {
   }
   lines.push(`- **Language:** ${isEn ? 'en-US' : 'tr-TR'}`);
   if (!is404 && route.dateModified) {
-    lines.push(`- **${isEn ? 'Last Verified Update' : 'Son Doğrulanan Güncelleme'}:** ${route.dateModified}`);
+    lines.push(`- **${isEn ? 'Last content update' : 'Son içerik güncellemesi'}:** ${route.dateModified}`);
   }
   if (route.alternateUrls?.tr && route.alternateUrls?.en) {
     lines.push(`- **Alternates:** [Turkish](${route.alternateUrls.tr}) | [English](${route.alternateUrls.en})`);

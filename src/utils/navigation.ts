@@ -281,6 +281,27 @@ export function syncSeoMetadata(
       document.title = customTitle;
     }
 
+    const canonicalHref = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+    const expectedHomePath = syncLang === 'en' ? '/en' : '/';
+    let staticHomeMetaAlreadySynced = false;
+    if (
+      route.portal === 'home' &&
+      !route.isNotFound &&
+      !customTitle &&
+      !customDesc &&
+      !effectiveSearch &&
+      canonicalHref
+    ) {
+      try {
+        staticHomeMetaAlreadySynced = new URL(canonicalHref).pathname === expectedHomePath;
+      } catch {
+        staticHomeMetaAlreadySynced = false;
+      }
+    }
+    if (staticHomeMetaAlreadySynced) {
+      return;
+    }
+
     void import('./seoConfig')
       .then(({ getSeoMetadataForRoute }) => {
         if (currentSeq !== seoSyncSequence || typeof document === 'undefined') return;

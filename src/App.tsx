@@ -1179,7 +1179,7 @@ export default function App() {
 
         {/* Main Content */}
         <main
-          className={`flex-1 min-h-[75vh] relative z-10 w-full ${
+          className={`flex-1 min-h-[100dvh] relative z-10 w-full ${
             !isNotFound && userMode === 'journey'
               ? 'pb-0 bg-[#050507]'
               : !isNotFound && userMode === 'evidence_hub'

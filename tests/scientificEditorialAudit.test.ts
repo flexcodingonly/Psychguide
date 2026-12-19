@@ -148,6 +148,26 @@ test('EDIT-001, EDIT-002, EDIT-003: Expanded A–Z titles varied, descriptions u
       /[.!?]$/.test(item.seoDescriptionEn),
       `EN description must end with terminal punctuation on ${item.slug}: ${item.seoDescriptionEn}`
     );
+    for (const [langCode, desc] of [
+      ['TR', item.seoDescriptionTr],
+      ['EN', item.seoDescriptionEn]
+    ] as const) {
+      const withoutListNums = desc.replace(/(?:^|\s)[1-9]\)/g, '');
+      let depth = 0;
+      for (const ch of withoutListNums) {
+        if (ch === '(') depth++;
+        else if (ch === ')') depth--;
+        assert.ok(depth >= 0, `Unmatched closing paren in ${langCode} description on ${item.slug}: ${desc}`);
+      }
+      assert.equal(depth, 0, `Unclosed parenthesis in ${langCode} description on ${item.slug}: ${desc}`);
+      assert.equal(
+        /\b(ör|vb|vs|bkz|vd|e\.g|i\.e|and|or|while|where|cessation|kişi|bozulduğu|bağlayan|davranışın|hazırladığı|bulanıklaştığı|olduğu|edildiği)\.?$/i.test(
+          desc.replace(/[.!?]+$/, '').trim()
+        ),
+        false,
+        `Truncated/dangling ending in ${langCode} description on ${item.slug}: ${desc}`
+      );
+    }
   }
 
   const atypical = EXPANDED_AZ_ROUTE_META_LIST.find((e) => e.slug === 'atipik-depresyon-ozellikleri');
@@ -164,6 +184,23 @@ test('PUB-001, PUB-002, PUB-004, PUB-005, SRC-001, SRC-003 & preserved inventory
   assert.equal(freshnessSrc.includes('Son doğrulanan güncelleme'), false);
   assert.ok(freshnessSrc.includes('Last content update:'));
   assert.ok(freshnessSrc.includes('Son içerik güncellemesi:'));
+
+  const htmlRendererSrc = fs.readFileSync(path.join(ROOT_DIR, 'scripts/seoHtmlRenderer.mjs'), 'utf-8');
+  assert.equal(htmlRendererSrc.includes('Son Doğrulanan İçerik Güncellemesi'), false);
+  assert.equal(htmlRendererSrc.includes('Last Verified Content Update'), false);
+  assert.equal(htmlRendererSrc.includes('Son Doğrulanan Güncelleme'), false);
+  assert.equal(htmlRendererSrc.includes('Last Verified Update'), false);
+  assert.ok(htmlRendererSrc.includes('Son içerik güncellemesi:'));
+  assert.ok(htmlRendererSrc.includes('Last content update:'));
+
+  const indexHtmlSrc = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf-8');
+  const bodyTagMatch = indexHtmlSrc.match(/<body\b[^>]*>/i);
+  assert.ok(bodyTagMatch, 'index.html must contain <body> tag');
+  assert.equal(
+    /style\s*=\s*"[^"]*font-family\s*:/i.test(bodyTagMatch[0]),
+    false,
+    'index.html <body> inline style must not override Manrope font-family'
+  );
 
   const sitemapScript = fs.readFileSync(path.join(ROOT_DIR, 'scripts/generate-sitemap.ts'), 'utf-8');
   assert.equal(sitemapScript.includes('Hekim Gözden Geçirmeli'), false);
