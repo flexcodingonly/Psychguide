@@ -1,6 +1,6 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-19T13:34:29.801Z
+- **Generated:** 2026-12-19T17:11:14.853Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **18 PASS** · **0 WARN** · **0 FAIL** (18 total checks)
 
@@ -25,7 +25,7 @@
 | CHK-03 | Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes) | **PASS** | All 2694 indexable titles use TRPsikiyatri branding. |
 | CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 2694 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
 | CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 2694 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
-| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=2694 URLs (tr=1347, en=1347), manifest=true, dated=2396/2694 (omitted=298, todayUpdates=44, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
+| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=2694 URLs (tr=1347, en=1347), manifest=true, dated=2399/2694 (omitted=295, todayUpdates=775, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
 | CHK-07 | Sitemap and route eligibility parity, independent of scoring and review | **PASS** | indexable=2694, sitemap=2694, conflicts=0, excluded=0, leaked=0 |
 | CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 2694 routes resolve to valid paths. |
 | CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 2694 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |

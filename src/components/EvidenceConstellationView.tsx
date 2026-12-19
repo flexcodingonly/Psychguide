@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import type { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 import {
   CONSTELLATION_CATEGORY_META,
   ConstellationCategory,

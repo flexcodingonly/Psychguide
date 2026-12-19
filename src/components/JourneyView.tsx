@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 import {
   JOURNEY_MILESTONES,
   JOURNEY_OPENING,

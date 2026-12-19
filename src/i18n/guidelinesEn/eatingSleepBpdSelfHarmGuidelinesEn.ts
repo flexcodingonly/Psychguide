@@ -31,7 +31,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: Evidence-Based Structured Psychotherapy',
         indication: 'Adult or adolescent Borderline Personality Disorder',
         recommendation: 'Referral to DBT, MBT, TFP, or Schema Therapy grounded in Good Psychiatric Management (GPM).',
-        evidenceGrade: 'Level 1 (Cochrane & NICE CG78 Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (Cochrane & NICE CG78)',
         options: [
           {
             name: 'Dialectical Behavior Therapy (DBT)',
@@ -56,7 +56,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Brief Symptom/Crisis Pharmacotherapy & Deprescribing',
         indication: 'True comorbid Major Depressive Disorder, acute stress-induced micropsychotic symptoms, or brief crisis',
         recommendation: 'Targeted single-agent, overdose-safer pharmacotherapy with scheduled review and deprescribing.',
-        evidenceGrade: 'Level 2 / Guideline Consensus (NICE CG78)',
+        evidenceGrade: 'Guideline Consensus / Short-Term Crisis Option (NICE CG78)',
         options: [
           {
             name: 'Overdose-Safer SSRI (Strictly for Comorbid MDD/Anxiety)',
@@ -125,7 +125,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Acute Psychosocial Formulation & Collaborative Safety Planning',
         indication: 'Active suicidal ideation or acute self-harm presentation',
         recommendation: 'Perform narrative psychosocial formulation and co-create a 6-step Stanley-Brown Safety Plan.',
-        evidenceGrade: 'Level 1 / Guideline Mandate (NICE NG225)',
+        evidenceGrade: 'Guideline Mandate (NICE NG225)',
         options: [
           {
             name: 'Comprehensive Psychosocial Formulation',
@@ -150,7 +150,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Recurrence Prevention: Therapy & Underlying Disorder Care',
         indication: 'Post-discharge or outpatient self-harm follow-up',
         recommendation: 'CBT-informed self-harm therapy (adults), DBT-A (adolescents), rapid outreach, and safer prescribing.',
-        evidenceGrade: 'Level 1 (NICE NG225 & Cochrane)',
+        evidenceGrade: 'Strong Guideline Recommendation (NICE NG225 & Cochrane)',
         options: [
           {
             name: 'Self-Harm-Focused CBT / Problem-Solving Therapy',
@@ -220,7 +220,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Medical Triage, Nutritional Rehabilitation & Psychotherapy',
         indication: 'Diagnosed Anorexia Nervosa (restricting or binge-eating/purging subtype)',
         recommendation: 'Medical stabilization (outpatient vs. inpatient) + FBT in youth; CBT-ED, MANTRA, or SSCM in adults.',
-        evidenceGrade: 'Level 1 (Pediatric FBT) / Level 2 (Adult Therapies)',
+        evidenceGrade: 'Strong Guideline Recommendation (Pediatric FBT & Adult CBT-ED/MANTRA/SSCM — NICE NG69 / APA 2023)',
         options: [
           {
             name: 'Family-Based Treatment (FBT — Maudsley Model)',
@@ -245,7 +245,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Selected Off-Label Adjunctive Pharmacotherapy',
         indication: 'Persistent severe weight phobia and obsessive rigidity despite nutritional program',
         recommendation: 'Consider low-dose olanzapine (off-label) with ECG/metabolic monitoring.',
-        evidenceGrade: 'Level 2 (Attia et al. 2019 Outpatient RCT — Modest Weight Gain; Off-Label)',
+        evidenceGrade: 'Limited / Off-Label Option (Attia et al. 2019 Outpatient RCT — Modest Weight Gain)',
         options: [
           {
             name: 'Olanzapine (Low-Dose — Off-Label)',
@@ -308,7 +308,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: CBT-ED / Guided Self-Help & High-Dose Fluoxetine',
         indication: 'Adult or adolescent Bulimia Nervosa',
         recommendation: 'Initiate CBT-ED (or BN-adapted FBT in adolescents) and/or fluoxetine 60 mg/day.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (NICE NG69 / APA 2023)',
         options: [
           {
             name: 'CBT-ED (Eating-Disorder CBT)',
@@ -377,7 +377,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: CBT-ED / Guided Self-Help or IPT',
         indication: 'Adult Binge Eating Disorder',
         recommendation: 'Initiate guided CBT-ED self-help, individual/group CBT-ED, or IPT.',
-        evidenceGrade: 'Level 1 (NICE NG69 & APA 2023 Strong Recommendation)',
+        evidenceGrade: 'Strong Guideline Recommendation (NICE NG69 & APA 2023)',
         options: [
           {
             name: 'CBT-ED / Guided CBT Self-Help',
@@ -402,7 +402,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Pharmacotherapy Options (Respecting Regional Licensing)',
         indication: 'Inadequate psychotherapy response or comorbid psychiatric indications',
         recommendation: 'Lisdexamfetamine (where BED-approved) OR high-dose SSRI / carefully selected topiramate (off-label).',
-        evidenceGrade: 'Level 1 (Lisdexamfetamine) / Level 2 (SSRI & Topiramate)',
+        evidenceGrade: 'Guideline Option (FDA-Approved Lisdexamfetamine / Off-Label SSRI & Topiramate)',
         options: [
           {
             name: 'Lisdexamfetamine (FDA-Approved BED Regions)',
@@ -454,7 +454,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
     category: 'Yeme & Uyku Bozuklukları',
     sourceReference: 'ESRS European Insomnia Guideline 2023 (DOI: 10.1111/jsr.14035), AASM & VA/DoD',
     lastUpdated: '2024 (ESRS 2023 Update)',
-    evidenceCertainty: 'High (CBT-I Level 1A First-Line Across Adults)',
+    evidenceCertainty: 'High (CBT-I First-Line Across Adults — ESRS 2023 Grade A / AASM Strong)',
     recommendationStrength: 'Strong Recommendation (CBT-I First-Line; Avoid Chronic BZDs & Off-Label Antipsychotics)',
     regionalDifferences: 'ESRS 2023 added daridorexant for ≤3 months (extendable on clinical benefit) as a 2nd-line option in Europe; US AASM covers suvorexant/lemborexant/daridorexant (DORAs), low-dose doxepin (3–6 mg), eszopiclone, zolpidem, and ramelteon. DORA availability in Turkey remains limited.',
     executiveSummary:
@@ -477,7 +477,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: Cognitive Behavioral Therapy for Insomnia (CBT-I)',
         indication: 'Chronic Insomnia (≥3 months), including comorbid psychiatric/medical illness',
         recommendation: 'Deliver structured face-to-face, group, or validated digital CBT-I.',
-        evidenceGrade: 'Level 1A (ESRS 2023 & AASM Strong Recommendation)',
+        evidenceGrade: 'Strong Guideline Recommendation (ESRS 2023 Grade A & AASM Strong)',
         options: [
           {
             name: 'CBT-I (Sleep Restriction + Stimulus Control + Cognitive Therapy)',
@@ -496,7 +496,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Second-Line: Short-Term or Targeted Pharmacotherapy',
         indication: 'Chronic insomnia refractory to CBT-I or acute disabling crisis',
         recommendation: 'Per regional availability: DORA (daridorexant/lemborexant/suvorexant), short-term Z-drug (≤4 weeks), low-dose doxepin, or PR melatonin (≥55y).',
-        evidenceGrade: 'Level 1 / Level 2 (ESRS 2023 & AASM)',
+        evidenceGrade: 'Second-Line Guideline Options (ESRS 2023 & AASM)',
         options: [
           {
             name: 'Dual Orexin Receptor Antagonists (Daridorexant / Lemborexant)',
@@ -575,7 +575,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Step 1: Remove Exacerbators & Correct Iron Stores',
         indication: 'All patients diagnosed with RLS',
         recommendation: 'Measure fasting ferritin + TSAT; treat below threshold with oral or IV iron and stop offending antihistamines/antidopaminergics.',
-        evidenceGrade: 'Level 1 / AASM 2025 Strong/Conditional Recommendation',
+        evidenceGrade: 'AASM 2025 Strong/Conditional Recommendation (Iron Repletion & Exacerbator Removal)',
         options: [
           {
             name: 'Oral Iron (Ferritin ≤75 ng/mL or TSAT <20%)',

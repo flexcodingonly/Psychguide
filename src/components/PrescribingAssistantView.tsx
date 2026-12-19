@@ -48,7 +48,7 @@ import {
 } from '../data/prescribingEvidenceAdapter';
 import { calculateCockcroftGaultCrCl } from '../utils/crclCalculator';
 import { calculateQtcMetrics } from '../utils/qtcCalculator';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 import { isFavorite, toggleFavorite } from '../utils/userPreferences';
 import type { EvidenceHubModuleId } from './EvidenceHubView';
 import { EvidenceLensDrawer } from './EvidenceLensDrawer';
@@ -1225,6 +1225,7 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                     src={card.image}
                     alt={`${card.title} anatomy`}
                     referrerPolicy="no-referrer"
+                    decoding="async"
                     className={`w-full h-full object-contain select-none transition-transform duration-200 ${
                       isSelected ? 'scale-[1.05]' : 'opacity-90 group-hover:opacity-100'
                     }`}

@@ -37,7 +37,7 @@ import { EvidenceHierarchySvg } from './ScientificVisuals';
 import { copyToClipboard } from '../utils/clipboard';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getConstellationSnapshot } from '../data/evidenceConstellationData';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 import {
   ACADEMIC_REFERENCES_DATA_EN,
   OFFICIAL_GUIDELINES_REGISTRY_EN,

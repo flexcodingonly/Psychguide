@@ -11,16 +11,17 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Duygudurum Bozuklukları',
     sourceReference: 'CANMAT 2023 Update (Lam et al., Can J Psychiatry 2024; DOI: 10.1177/07067437241245384) / NICE NG222 & TPD Konsensüsü',
     lastUpdated: '2024 (CANMAT 2023 Güncellemesi)',
-    evidenceCertainty: 'Yüksek (Düzey 1 Çoklu RKÇ ve Meta-Analiz)',
+    evidenceCertainty: 'Yüksek (Çoklu RKÇ ve Meta-Analiz — Kılavuz Birinci Basamak)',
     recommendationStrength: 'Güçlü Öneri (Psikoterapi / 2. Kuşak Antidepresan)',
     regionalDifferences: 'NICE NG222 hafif depresyonda ilaç dışı yaklaşımları öncelerken CANMAT 2023/2024 orta-ağır depresyonda eşdeğer 1. basamak antidepresan/psikoterapi sunar; esketamin ruhsat ve erişim koşulları ülkeye göre değişir.',
     executiveSummary: 'Majör depresyon tedavisinde orta-ağır olgularda birinci basamak kanıta dayalı psikoterapi (BDT/KİT) ve/veya ikinci kuşak antidepresan monoterapisidir (SSRI/SNRI/Vortioksetin/Bupropion). Hafif depresyonda NICE psikoeğitim, aktif izlem ve düşük yoğunluklu psikoterapiyi ilaçtan önce değerlendirir. 4-6 haftalık yeterli dozda yetersiz yanıtta doz optimizasyonu, güçlendirme (atipik antipsikotik veya lityum) ya da antidepresan değişimi uygulanır.',
     diagnosticWorkup: [
-      'Tam Kan Sayımı (CBC) ve Sedimentasyon / CRP',
-      'Tiroid Fonksiyon Testleri (TSH, Serbest T4) - Gizli hipotiroidi ekarte edilmeli',
-      'Serum B12 Vitamini ve Folat düzeyi',
-      'Açlık Kan Şekeri, Serum Elektrolitleri (Na, K, Ca) ve Karaciğer/Böbrek Fonksiyonları',
-      'Gerekirse EKG (Özellikle QTc takibi, 50 yaş üstü veya kardiyovasküler risk taşıyan hastalar)'
+      'Not: Aşağıdaki laboratuvar ve EKG incelemeleri tüm sunumlarda zorunlu evrensel tarama değildir; klinik öykü, fizik muayene, yaş/risk profili ve ayırıcı tanı endikasyonuna göre seçilir.',
+      'Tam Kan Sayımı (CBC) ve Sedimentasyon / CRP (organik veya inflamatuar kuşku varsa)',
+      'Tiroid Fonksiyon Testleri (TSH, Serbest T4 — gizli hipotiroidi kuşkusu/taraması)',
+      'Serum B12 Vitamini ve Folat düzeyi (risk veya nöropsikiyatrik kuşku varsa)',
+      'Açlık Kan Şekeri, Serum Elektrolitleri (Na, K, Ca) ve Karaciğer/Böbrek Fonksiyonları (bazal/farmakoterapi planına göre)',
+      'EKG (özellikle QTc takibi, 50 yaş üstü veya kardiyovasküler risk taşıyan hastalar)'
     ],
     corePrinciples: [
       'Antidepresan etkinliğini değerlendirmek için genellikle en az 4-6 hafta terapötik hedef dozda beklenmelidir; ilaç uyumu doğrulanmadan erken kesilmemelidir.',
@@ -34,7 +35,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'İlk Basamak: Monoterapi Başlangıcı',
         indication: 'Orta ve ağır şiddette unipolar majör depresyon',
         recommendation: 'Birinci basamak SSRI, SNRI, Vortioksetin veya Bupropion monoterapisi başlanması.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (CANMAT 2023 / NICE NG222)',
         options: [
           {
             name: 'Essitalopram / Sertralin',
@@ -73,13 +74,13 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak: Doz Artırımı veya Güçlendirme (Augmentasyon)',
         indication: 'Terapötik dozda 4-6 hafta denenmesine rağmen kısmi yanıt veren olgular',
         recommendation: 'Atipik antipsikotik (Aripiprazol, Ketiapin, Brekspiprazol) veya Lityum ile güçlendirme yapılması.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (CANMAT 2023 — Kaynak-özgül derece)',
         options: [
           {
             name: 'Aripiprazol Augmentasyonu',
             classType: 'D2 Parsiyel Agonist',
             dosageGuide: '2 - 5 mg/gün (Maks 10-15 mg/gün; depresyon ek tedavisinde düşük doz)',
-            clinicalNote: 'CANMAT 2023 ve çoklu RKÇ meta-analizlerinde Düzey 1 kanıta sahip güçlü bir güçlendirme seçeneğidir (not: Aripiprazol STAR*D çalışmasında yer almamıştır; STAR*D basamaklarında bupropion, buspiron, lityum ve T3 değerlendirilmiştir). Akatizi izlenmelidir.'
+            clinicalNote: 'CANMAT 2023 kendi kanıt ölçeğinde yüksek destekli ve çoklu RKÇ meta-analizlerinde güçlü bir güçlendirme seçeneğidir (not: Aripiprazol STAR*D çalışmasında yer almamıştır; STAR*D basamaklarında bupropion, buspiron, lityum ve T3 değerlendirilmiştir). Akatizi izlenmelidir.'
           },
           {
             name: 'Lityum Karbonat Augmentasyonu',
@@ -105,7 +106,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'Üçüncü Basamak: Tedaviye Dirençli Depresyon (TRD) Protokolü',
         indication: 'En az iki farklı antidepresanın yeterli doz, süre ve uyumda denenmesine rağmen remisyon/yanıt sağlanamaması',
         recommendation: 'Esketamin nazal sprey, EKT (Elektrokonvülsif Terapi) veya rTMS değerlendirmesi.',
-        evidenceGrade: 'Düzey 1 (Yüksek Klinik Etkinlik)',
+        evidenceGrade: 'Yüksek Klinik Etkinlik / Kılavuz Önerisi',
         options: [
           {
             name: 'Elektrokonvülsif Terapi (EKT)',
@@ -167,7 +168,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Duygudurum Bozuklukları',
     sourceReference: 'CANMAT / ISBD 2018 & 2023 Bipolar II Güncellemesi (PMC11058959), NICE CG185 & EMA/MHRA/TİTCK Valproat Önlemleri',
     lastUpdated: '2024 Güncellemesi',
-    evidenceCertainty: 'Yüksek (Düzey 1 Akut Mani, Bipolar I/II Depresyon ve İdame Kanıtları)',
+    evidenceCertainty: 'Yüksek (Akut Mani, Bipolar I/II Depresyon ve İdame İçin Birinci Basamak Kılavuz Kanıtları)',
     recommendationStrength: 'Güçlü Öneri (Lityum / Atipik Antipsikotik / Lamotrijin İdame)',
     regionalDifferences: 'Kadınlarda PPP tüm Avrupa ve Türkiye\'de (EMA/MHRA/TİTCK) zorunludur; Birleşik Krallık MHRA ek olarak <55 yaş kadın ve erkek başlangıçlarında iki uzman imzalı onay uygular. EMA, TİTCK ve MHRA erkeklerde gözlemsel potansiyel baba maruziyeti sinyali nedeniyle kesim sonrası ≥3 ay kontrasepsiyon + sperm bağışı yasağı öngörür; ABD FDA temel olarak gebelik teratojenitesi/migren kontrendikasyonunu vurgular.',
     executiveSummary: 'Bipolar I ve Bipolar II ayrı klinik stratejiler gerektirir: Bipolar I bozuklukta antidepresan monoterapisi manik kayma ve hızlı döngülülük riski nedeniyle kontrendikedir; Bipolar II akut depresyonunda ise CANMAT/ISBD 2023 güncellemesine (https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/) göre tek birinci basamak ajan ketiapindir (ikinci basamakta lityum, lamotrijin, EKT, seçilmiş non-mikst sertralin/venlafaksin, ek bupropion ve lumateperon yer alır). Akut manide birinci basamak Lityum, Valproat veya Atipik Antipsikotiklerdir; idamede Lityum, Ketiapin veya Lamotrijin standart seçeneklerdir.',
@@ -189,7 +190,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'Akut Mani ve Mikst Epizod Tedavisi',
         indication: 'DSM-5 kriterlerine göre mani veya hipomani epizodu',
         recommendation: 'Antidepresanları kes; Lityum veya Valproat + Atipik Antipsikotik (Olanzapin, Risperidon, Ketiapin veya Aripiprazol) başla.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (CANMAT / NICE / APA)',
         options: [
           {
             name: 'Lityum Karbonat',
@@ -221,7 +222,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'Bipolar Depresyon Tedavisi',
         indication: 'Bipolar I veya Bipolar II bozukluk zemininde majör depresif epizod',
         recommendation: 'Ketiapin monoterapi, Lurasidon, Kariprazin veya Lityum; idamede/nüks önlemede Lamotrijin eklenmesi.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (CANMAT/ISBD)',
         options: [
           {
             name: 'Ketiapin (Seroquel / XR)',
@@ -252,7 +253,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'Uzun Dönem İdame Fazı',
         indication: 'Epizod sonrası profilaksi ve nükslerin önlenmesi',
         recommendation: 'Lityum monoterapisi (Hedef serum: genellikle 0.6 - 0.8 mEq/L) veya tolere edilen başarılı akut rejimin devamı.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (İdame Standardı)',
         options: [
           {
             name: 'Lityum Karbonat',
@@ -297,7 +298,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Psikotik Bozukluklar',
     sourceReference: 'APA Schizophrenia Guideline (2020), NICE CG178 & Maudsley 14th Ed.',
     lastUpdated: '2025 (FDA REMS Kaldırımı & EMA Eylül 2025 DHPC Dahil)',
-    evidenceCertainty: 'Yüksek (Düzey 1 Antipsikotik / Dirençte 1A Klozapin)',
+    evidenceCertainty: 'Yüksek (FEP Antipsikotik Monoterapi / TRS’de Klozapin Birinci Basamak Standardı)',
     recommendationStrength: 'Güçlü Öneri (FEP Düşük Doz SGA / TRS Klozapin)',
     regionalDifferences: 'ABD FDA 13 Haziran 2025\'te merkezi Clozapine REMS\'i kaldırmıştır (ABD etiketi: ilk 6 ay haftalık, 6-12 ay 2 haftada bir, sonra aylık ANC). EMA PRAC/CHMP Eylül 2025 DHPC ise nötropenisiz hastalarda 18 hafta haftalık -> 19-52. haftalar 4 haftada bir -> 2. yıl 12 haftada bir -> 2 yıl sonrası yıllık izlemi tanımlamıştır; yerel TİTCK ve MHRA kuralları bağımsız geçerlidir.',
     executiveSummary: 'Şizofreni tedavisinde temel amaç semptom remisyonu, nükslerin önlenmesi ve işlevselliğin korunmasıdır. İlk atak psikozda düşük doz 2. Kuşak Antipsikotik başlanır. Uyumsuzluk durumunda Uzun Etkili Enjekte Edilebilirler (LAI) hızla devreye sokulmalı; 2 başarısız antipsikotik denemesinden sonra vakit kaybetmeden KLOZAPİN başlanmalıdır.',
@@ -321,7 +322,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'İlk Atak Psikoz (FEP): İkinci Kuşak Antipsikotik Monoterapisi',
         indication: 'İlk kez psikotik atak geçiren hasta',
         recommendation: 'Metabolik ve nörolojik yan etki profili dengeli bir 2. Kuşak Antipsikotik başlanması.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (APA / NICE)',
         options: [
           {
             name: 'Aripiprazol (Abilify)',
@@ -353,7 +354,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak: Alternatif Antipsikotik veya Uzun Etkili Enjekte Edilebilir (LAI)',
         indication: 'İlk antipsikotiğe yanıtsızlık, tolere edilememe veya nüks',
         recommendation: 'Farklı bir mekanizmaya sahip antipsikotiğe geçiş veya uyum sorununda LAI uygulanması.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (APA / NICE)',
         options: [
           {
             name: 'Paliperidon Palmitat (Xeplion / Trevicta)',
@@ -378,7 +379,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'Üçüncü Basamak: Tedaviye Dirençli Şizofrenide Klozapin',
         indication: 'En az 2 farklı antipsikotiğe dirençli şizofreni, inatçı intihar riski',
         recommendation: 'Zaman kaybetmeden KLOZAPİN başlanması.',
-        evidenceGrade: 'Düzey 1A (TRS\'de en güçlü kanıta sahip ajan)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (TRS\'de en güçlü kanıta sahip ajan)',
         options: [
           {
             name: 'Klozapin (Leponex)',
@@ -422,7 +423,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
     category: 'Anksiyete & Travma',
     sourceReference: 'NICE Guidelines & Oxford / Maudsley Clinical Practice Guide',
     lastUpdated: '2024 Güncellemesi',
-    evidenceCertainty: 'Yüksek (Düzey 1 YAB ve Panik Bozuklukta SSRI/SNRI ve BDT)',
+    evidenceCertainty: 'Yüksek (YAB ve Panik Bozuklukta SSRI/SNRI ve BDT Birinci Basamak)',
     recommendationStrength: 'Güçlü Öneri (SSRI/SNRI + BDT 1. Basamak; Kısa Köprüleme Dışında Kronik BZD Aleyhine)',
     regionalDifferences: 'Avrupa/EMA ve WFSBP kılavuzlarında Pregabalin YAB için 1. basamak onaylıyken, ABD FDA YAB ruhsatı SSRI/SNRI ve buspiron odaklıdır (pregabalin YAB off-label). NICE CG113 basamaklı bakım ve BDT önceliğini vurgular.',
     executiveSummary: 'Yaygın Anksiyete Bozukluğu (YAB) ve Panik Bozuklukta birinci basamak tedavi SSRI/SNRI grubu antidepresanlar ve Bilişsel Davranışçı Terapidir (BDT). Benzodiazepinler yalnızca ilk 2-4 haftalık köprüleme döneminde veya akut krizde kullanılmalı; bağımlılık riski nedeniyle kronik idame olarak önerilmemektedir.',
@@ -443,7 +444,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'İlk Basamak: SSRI / SNRI ve Bilişsel Davranışçı Terapi',
         indication: 'Yaygın Anksiyete Bozukluğu, Panik Bozukluk veya Sosyal Anksiyete',
         recommendation: 'Yarım doz SSRI/SNRI ile başlanıp 1 hafta sonra tam doza çıkılması + BDT.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (NICE / WFSBP)',
         options: [
           {
             name: 'Sertralin / Essitalopram',
@@ -468,7 +469,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak: Pregabalin veya Buspiron Eklemesi / Değişimi',
         indication: 'İlk basamak SSRI/SNRI ile yetersiz yanıt veya tolere edememe',
         recommendation: 'Pregabalin başlanması (YAB için Avrupa kılavuzlarında 1. basamak) veya Buspiron eklenmesi.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Kılavuz Önerisi (Bölgesel ruhsata göre; EMA/WFSBP YAB\'da güçlü kanıt)',
         options: [
           {
             name: 'Pregabalin (Lyrica)',
@@ -536,7 +537,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'Birinci Aşama: Sözel De-Eskalasyon ve Güvenlik',
         indication: 'Hafif-orta düzeyde huzursuzluk, ajitasyon başlangıcı',
         recommendation: 'Sakin tonlama, kişisel alan bırakma, tehditkar olmayan beden dili ve hastanın öfkesini doğrulama.',
-        evidenceGrade: 'Düzey 1 (Project BETA Birinci Basamak İlkesi)',
+        evidenceGrade: 'Uzlaşı Standardı (Project BETA Birinci Basamak İlkesi)',
         options: [
           {
             name: 'Sözel İkna & Ortam Değişimi',
@@ -555,26 +556,26 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepNumber: 2,
         stepTitle: 'İkinci Aşama: Oral / Ağızda Dağılan Sakinleştirici Tedavi',
         indication: 'Sözel iletişime yanıt vermeyen ancak oral ilacı kabul eden ajite hasta',
-        recommendation: 'Ağızda dağılan tablet (ODT) veya oral solüsyon formunda atipik antipsikotik veya lorazepam.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        recommendation: 'Ağızda dağılan tablet (ODT) veya oral solüsyon formunda atipik antipsikotik veya etiyolojiye uygun lorazepam.',
+        evidenceGrade: 'Kılavuz / Uzlaşı Önerisi (Kaynak-özgül derece ve yerel protokoller gözetilmelidir)',
         options: [
           {
             name: 'Olanzapin ODT (Zydis)',
-            classType: 'Atipik Antipsikotik ODT',
-            dosageGuide: '5 - 10 mg oral/dil altı',
-            clinicalNote: 'Hızlı emilir, sedatif ve anksiyolitik etkisi yüksektir. Ekstrapiramidal yan etki riski çok düşüktür.'
+            classType: 'Atipik Antipsikotik ODT (Oral Yol)',
+            dosageGuide: '5 - 10 mg ağızda dağılan oral tablet (tükürükte dağılır ve yutulur)',
+            clinicalNote: 'Standart oral olanzapin tabletiyle biyoeşdeğerdir (dil altı/parenteral hızda emilim sağlamaz; yutmayı ve işbirliğini kolaylaştırır). Sedatif ve anksiyolitik etkisi vardır; haloperidole göre akut ekstrapiramidal yan etki riski düşüktür.'
           },
           {
             name: 'Lorazepam Oral / Dil altı',
             classType: 'Benzodiazepin',
-            dosageGuide: '1 - 2 mg sublingual',
-            clinicalNote: 'Madde yoksunluğu veya belirsiz etiyolojili ajitasyonda en güvenli tercihtir.'
+            dosageGuide: '1 - 2 mg oral veya sublingual (yerel formülasyon ve protokole göre)',
+            clinicalNote: 'Alkol/sedatif yoksunluğu veya psikotik olmayan akut anksiyete kaynaklı ajitasyonda sık tercih edilir; ancak belirsiz etiyolojili her olguda "en güvenli" genel seçenek değildir. Deliryum (paradoksal kötüleşme), solunum yetmezliği/KOAH, akut alkol-sedatif intoksikasyonu, travma/organik nedenler ve yaşlı/frajil hastalarda (düşme/deliryum/solunum depresyonu) kaçınılmalı veya yakın izlem uygulanmalıdır.'
           },
           {
             name: 'Haloperidol + Lorazepam Oral',
             classType: 'Kombine Tedavi',
             dosageGuide: 'Haloperidol 5 mg + Lorazepam 2 mg oral',
-            clinicalNote: 'Klasik sinerjik kombinasyon; antipsikotik etki ile sedasyonu birleştirir, EPS riskini düşürür.'
+            clinicalNote: 'Klasik sinerjik kombinasyon; antipsikotik etki ile sedasyonu birleştirir, EPS riskini düşürür (deliryum/alkol intoksikasyonunda lorazepam riskleri ayrıca değerlendirilir).'
           }
         ],
         durationBeforeSwitch: '30 - 45 Dakika',
@@ -586,25 +587,25 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepNumber: 3,
         stepTitle: 'Üçüncü Aşama: Parenteral (IM) Acil Sedasyon Protokolü',
         indication: 'Kendine veya başkalarına fiziksel zarar verme riski olan, oral tedaviyi reddeden ağır ajite hasta',
-        recommendation: 'İntramüsküler Haloperidol + Lorazepam veya İM Olanzapin uygulanması.',
-        evidenceGrade: 'Düzey 1 (Kanıtlanmış Acil Protokol)',
+        recommendation: 'Etiyoloji ve komorbidite dışlamasından sonra İM Haloperidol ± Lorazepam veya tek başına İM Olanzapin uygulanması.',
+        evidenceGrade: 'Yerleşik Acil Uzlaşı Protokolü (Kurumsal/ülke KÜB sınırları doğrulanmalıdır)',
         options: [
           {
             name: 'Haloperidol 5 mg IM + Lorazepam 2 mg IM',
             classType: 'Kanıta Dayalı Parenteral Protokol',
-            dosageGuide: 'Ayrı enjektörlerde IM uygulanır (Gerekirse 30-60 dk sonra tekrarlanabilir, 24 saatte maks 20 mg Halo)',
-            clinicalNote: 'Dünyada en yaygın test edilmiş acil kombinasyonudur. Akut distoni gelişirse Biperiden (Akineton) 5 mg IM hazır bulundurulmalıdır.'
+            dosageGuide: 'Ayrı enjektörlerde IM uygulanır (gerekirse 30-60 dk sonra tekrar; yerel KÜB ve kurumsal maksimum dozlar doğrulanmalıdır — kaynak protokolde 24 saatte maks 20 mg Haloperidol belirtilir, yaşlıda çok daha düşüktür)',
+            clinicalNote: 'Dünyada yaygın incelenmiş acil kombinasyondur. Uygulama öncesi önceki/kümülatif antipsikotik dozları, bazal EKG/QTc, solunum durumu, ileri yaş/kırılganlık, deliryum ve akut alkol/sedatif intoksikasyonu mutlaka kontrol edilmelidir; akut distonide Biperiden 5 mg IM hazır bulundurulur.'
           },
           {
             name: 'Olanzapin 10 mg IM',
             classType: 'Atipik Antipsikotik İM',
-            dosageGuide: '10 mg tek doz IM (Yaşlı veya zayıf hastalarda 5 mg)',
-            clinicalNote: '⚠️ ASLA parenteral Benzodiazepin ile kombine edilmez! Solunum depresyonu riski.'
+            dosageGuide: '10 mg tek doz IM (Yaşlı veya zayıf hastalarda 2.5 - 5 mg)',
+            clinicalNote: '⚠️ Eşzamanlı IM olanzapin ve parenteral benzodiazepin uygulanması önerilmez (FDA uyarısı): aşırı sedasyon, ortostatik hipotansiyon ve kardiyorespiratuvar depresyon riski taşır. EMA/TR KÜB\'leri zorunluysa en az 1 saat ara (pek çok acil protokolü ≥2 saat) ve kesintisiz vital/SpO2 monitörizasyonu öngörür.'
           }
         ],
         durationBeforeSwitch: '30 Dakika (Hayati bulgular ve bilinç düzeyi sürekli monitörize edilmelidir)',
         decisionPoints: [
-          'Solunum sayısı <10/dk veya SpO2 <%92 düşerse oksijen desteği ve hava yolu güvenliği sağlanır.'
+          'Her parenteral doz sonrası solunum, sedasyon derinliği, kan basıncı ve QTc/EPS izlemi sürdürülür; solunum sayısı <10/dk veya SpO2 <%92 düşerse oksijen desteği ve hava yolu güvenliği sağlanır.'
         ]
       }
     ],
@@ -659,7 +660,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'İlk Basamak: Tiamin Desteği ve Değerlendirme',
         indication: 'Son alım üzerinden 6-24 saat geçmiş, titreme, terleme, taşikardi başlayan hasta',
         recommendation: 'Tiamin IV/IM başla (profilaksi 100-200 mg/gün; şüpheli Wernicke 500 mg IV 3x1) + uygun hastada CIWA-Ar skorlaması yap.',
-        evidenceGrade: 'Düzey 1 (Hayati Önemde)',
+        evidenceGrade: 'Hayati Klinik Standart (ASAM / WHO / TPD)',
         options: [
           {
             name: 'Tiamin (B1 Vitamini)',
@@ -679,7 +680,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak: Semptom-Tetiklemeli Benzodiazepin Tedavisi',
         indication: 'CIWA-Ar skoru ≥ 10 (≥ 19 ağır), deliryum tremens veya yoksunluk nöbeti riski',
         recommendation: 'Diazepam veya Klordiazepoksit; Karaciğer yetmezliğinde Lorazepam verilmesi.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (ASAM / Cochrane)',
         options: [
           {
             name: 'Diazepam (Diazem)',
@@ -691,7 +692,7 @@ export const CLINICAL_GUIDELINES_DATA: ClinicalGuideline[] = [
             name: 'Lorazepam (Ativan)',
             classType: 'Orta Etkili Benzodiazepin (LOT Grubu)',
             dosageGuide: '1 - 4 mg oral/IM/IV (klinik yanıta göre)',
-            clinicalNote: 'Karaciğer fonksiyon testleri bozuk, sirotik veya yaşlı hastalarda glukuronidasyon ile atıldığından en güvenli tercihtir.'
+            clinicalNote: 'Karaciğer fonksiyon testleri bozuk, sirotik veya yaşlı hastalarda glukuronidasyon ile atıldığından aktif metabolit birikimi olmadan tercih edilen LOT seçeneklerindendir.'
           }
         ],
         durationBeforeSwitch: 'Yoksunluk semptomları yatışana kadar (genellikle 3-5 gün)',

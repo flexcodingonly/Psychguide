@@ -1,4 +1,4 @@
-import { getRoutePath, isNoIndexRoute, PRODUCTION_DOMAIN, resolveRouteFromPath } from './seoConfig';
+import { getRoutePath, isNoIndexRoute, PRODUCTION_DOMAIN, resolveRouteFromPath } from './routeCore';
 import { calculateQtcMetrics, type QtcGender } from './qtcCalculator';
 import {
   expandSearchTermsStructured,

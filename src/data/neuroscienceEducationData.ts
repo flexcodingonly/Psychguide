@@ -553,7 +553,7 @@ export const NEUROSCIENCE_CONCEPTS_DATA: NeuroscienceConcept[] = [
     titleEn: 'Slow-Wave Sleep, Synaptic Homeostasis & Glymphatic Clearance',
     summaryTr: 'Gün boyu öğrenmeyle doygunlaşan sinapslar derin NREM yavaş dalga uykusunda yeniden kalibre edilir (Tononi SHY); aynı dönemde interstisyel sıvı akışının metabolik atıkları temizlemesi incelenmektedir.',
     summaryEn: 'Slow-wave sleep downscales waking synaptic potentiation to conserve energy and learning capacity (SHY), while interstitial fluid dynamics support metabolic clearance.',
-    clinicalLinkTr: 'Kronik uykusuzluk yalnızca ertesi gün yorgunluk yapmaz; duygusal bellek ayıklamasını, prefrontal dürtü kontrolünü ve uzun dönem bilişsel rezervi bozar.',
+    clinicalLinkTr: 'Kronik uyku bozulması ertesi gün amigdala–prefrontal duygu düzenlemesini ve dikkat/bellek pekiştirmesini olumsuz etkileyebilir; gözlemsel çalışmalarda uzun süreli uyku bozuklukları uzun dönem bilişsel gerileme riskiyle ilişkilendirilmiştir.',
     clinicalLinkEn: 'Sleep fragmentation disrupts next-day amygdala–PFC emotion regulation and cognitive consolidation.',
     scientificLimitationTr: 'Glimfatik sistemin insanlardaki kesin hız ve mekanizması halen aktif araştırma konusudur.',
     scientificLimitationEn: 'Human glymphatic clearance dynamics remain under active neuroimaging investigation.',

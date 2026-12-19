@@ -106,7 +106,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
     category: 'Bağımlılık & Toksikoloji',
     sourceReference: 'ASAM National Practice Guideline for OUD (2020 Update), NICE TA114 & SAMHSA',
     lastUpdated: '2024 Update',
-    evidenceCertainty: 'High (Level 1A Mortality Reduction for Buprenorphine & Methadone)',
+    evidenceCertainty: 'High (Mortality-Reducing First-Line Evidence for Buprenorphine & Methadone)',
     recommendationStrength: 'Strong Recommendation (Maintenance MOUD > Detoxification Alone)',
     regionalDifferences: 'In Turkey, buprenorphine/naloxone (Suboxone) and naltrexone in specialized AMATEM centers are the mainstays; methadone maintenance availability is restricted, whereas US/EU standards utilize buprenorphine (SL & monthly depot), methadone, and XR IM naltrexone.',
     executiveSummary:
@@ -127,7 +127,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'First-Line: Maintenance Medications for Opioid Use Disorder (MOUD)',
         indication: 'Moderate-to-severe Opioid Use Disorder',
         recommendation: 'Initiate Buprenorphine/Naloxone (SL or monthly depot) or Methadone (licensed clinics).',
-        evidenceGrade: 'Level 1A (Mortality-Reducing Standard)',
+        evidenceGrade: 'Mortality-Reducing Standard of Care (ASAM / NICE TA114)',
         options: [
           {
             name: 'Buprenorphine / Naloxone (Sublingual)',
@@ -191,7 +191,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
       'Screen HIV/HCV/HBV in injection use and counsel on fentanyl contamination of street stimulants (supply naloxone!)'
     ],
     corePrinciples: [
-      'Contingency Management (immediate tangible or voucher reinforcement for confirmed negative urine screens) holds the strongest Level 1 evidence base.',
+      'Contingency Management (immediate tangible or voucher reinforcement for confirmed negative urine screens) holds the strongest empirical evidence base in stimulant use disorder.',
       'Be explicit that no medication carries regulatory approval; treat acute stimulant agitation/psychosis with benzodiazepines ± antipsychotics.',
       'Provide naloxone harm-reduction education to all stimulant users due to pervasive street fentanyl contamination.'
     ],
@@ -201,7 +201,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'First-Line: Contingency Management (CM) & CBT / CRA',
         indication: 'Cocaine or Amphetamine/Methamphetamine Use Disorder',
         recommendation: 'Structured Contingency Management paired with CBT or Community Reinforcement Approach.',
-        evidenceGrade: 'Level 1 (ASAM/AAAP Strong Recommendation)',
+        evidenceGrade: 'Strong Guideline Recommendation (ASAM / AAAP)',
         options: [
           {
             name: 'Contingency Management (CM)',
@@ -226,7 +226,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'Selected Off-Label Pharmacotherapy (Transparent Evidence Bounds)',
         indication: 'Moderate-to-severe stimulant use disorder alongside psychosocial care',
         recommendation: 'XR Naltrexone + Bupropion XL (ADAPT-2) or mirtazapine for methamphetamine; specialist evaluation for comorbid ADHD.',
-        evidenceGrade: 'Level 2 (Modest Effect Size — Unapproved/Off-Label)',
+        evidenceGrade: 'Conditional / Off-Label Option (Modest Effect Size — Unapproved)',
         options: [
           {
             name: 'XR Naltrexone + Bupropion XL (ADAPT-2 Regimen)',
@@ -272,7 +272,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
     category: 'Bağımlılık & Toksikoloji',
     sourceReference: 'NICE NG209, USPSTF, ATS Guideline & Maudsley CYP1A2 Safety',
     lastUpdated: '2024 Update',
-    evidenceCertainty: 'High (Level 1A Varenicline, Combination NRT & Cytisine)',
+    evidenceCertainty: 'High (Strong Guideline Evidence for Varenicline, Combination NRT & Cytisine)',
     recommendationStrength: 'Strong Recommendation (Varenicline or Combination NRT + Behavioral Support)',
     regionalDifferences: 'Following the EAGLES trial, FDA and EMA removed neuropsychiatric boxed warnings on varenicline, affirming safe first-line use even in psychiatric patients; cytisine is an effective licensed option in Turkey/Europe.',
     executiveSummary:
@@ -293,7 +293,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'First-Line: Varenicline, Combination NRT, or Cytisine + Behavioral Support',
         indication: 'All adults smoking tobacco ready to quit or reduce to quit',
         recommendation: 'Offer varenicline, combination NRT, or cytisine alongside brief structured counseling.',
-        evidenceGrade: 'Level 1A (ATS / NICE NG209 Strong Recommendation)',
+        evidenceGrade: 'Strong Guideline Recommendation (ATS / NICE NG209)',
         options: [
           {
             name: 'Varenicline',
@@ -371,7 +371,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'Mild-to-Moderate: Perinatal CBT or Interpersonal Therapy (IPT)',
         indication: 'Mild-to-moderate antenatal or postpartum depression',
         recommendation: 'Initiate structured perinatal CBT or IPT.',
-        evidenceGrade: 'Level 1 (ACOG No. 5 & NICE CG192 Strong Recommendation)',
+        evidenceGrade: 'Strong Guideline Recommendation (ACOG No. 5 & NICE CG192)',
         options: [
           {
             name: 'Perinatal IPT / CBT',
@@ -390,7 +390,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'Moderate-to-Severe: SSRI (Sertraline/Escitalopram) or Zuranolone (PPD)',
         indication: 'Moderate-to-severe perinatal depression (bipolarity excluded!)',
         recommendation: 'Sertraline or escitalopram during pregnancy/lactation; 14-day oral zuranolone in severe PPD where available.',
-        evidenceGrade: 'Level 1 (ACOG No. 5 / SKYLARK & ROBIN RCTs)',
+        evidenceGrade: 'Guideline Recommendation / RCT Evidence (ACOG No. 5 / SKYLARK & ROBIN RCTs)',
         options: [
           {
             name: 'Sertraline',
@@ -464,7 +464,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'Emergency Safety, Organic Rule-Out & Antipsychotic + Benzodiazepine',
         indication: 'Acute postpartum psychosis, profound insomnia, perplexity/confusion, mania, or delusions',
         recommendation: 'Immediate psychiatric admission + 2nd-generation antipsychotic (olanzapine/risperidone) or haloperidol + short-term lorazepam for sleep restoration.',
-        evidenceGrade: 'Level 2 (Bergink et al. Standardized Protocol)',
+        evidenceGrade: 'Clinical Consensus Protocol (Bergink et al. Standard Care)',
         options: [
           {
             name: 'Olanzapine / Risperidone / Haloperidol',
@@ -489,7 +489,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'Lithium Addition or Urgent Electroconvulsive Therapy (ECT)',
         indication: 'Incomplete antipsychotic response, prominent bipolar/mixed state, catatonia, or severe risk',
         recommendation: 'Add lithium (acute target 0.8–1.0 mEq/L) or initiate urgent ECT.',
-        evidenceGrade: 'Level 1/2 (Bergink AJP 2015 Remission & Prevention Protocol)',
+        evidenceGrade: 'Clinical Remission & Prevention Protocol (Bergink AJP 2015 / NICE CG192)',
         options: [
           {
             name: 'Lithium Carbonate',
@@ -559,7 +559,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'First-Line: Lorazepam Challenge, High-Dose Titration & Etiology Search',
         indication: 'DSM-5-TR / BFCRS catatonia (stupor, mutism, posturing, waxy flexibility, negativism, or catatonic excitement)',
         recommendation: 'Stop D2 blockers; give lorazepam 1–2 mg IV/IM test and titrate to 6–16 mg/day divided.',
-        evidenceGrade: 'Level 1/2 (BAP 2023 Gold Standard)',
+        evidenceGrade: 'Guideline Consensus Standard (BAP 2023)',
         options: [
           {
             name: 'Lorazepam (Challenge & Titration)',
@@ -584,7 +584,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'Second-Line (First-Line if Malignant): Urgent ECT & Amantadine',
         indication: 'Lorazepam-refractory catatonia, malignant catatonia, or life-threatening fluid/food refusal',
         recommendation: 'Bilateral Electroconvulsive Therapy (ECT); NMDA antagonist (amantadine/memantine) while awaiting ECT.',
-        evidenceGrade: 'Level 1/2 (BAP 2023 Strong Recommendation)',
+        evidenceGrade: 'Strong Guideline Recommendation (BAP 2023)',
         options: [
           {
             name: 'Electroconvulsive Therapy (Preferably Bilateral)',
@@ -657,7 +657,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'Cognitive Standard Care & Non-Pharmacologic DICE Protocol for BPSD',
         indication: 'Mild-to-severe dementia and BPSD',
         recommendation: 'Treat medical triggers (pain/UTI/delirium) + structured DICE caregiver/environmental care + ChEI/Memantine for AD/DLB.',
-        evidenceGrade: 'Level 1 (NICE NG97 & APA Strong Recommendation)',
+        evidenceGrade: 'Strong Guideline Recommendation (NICE NG97 & APA)',
         options: [
           {
             name: 'Donepezil / Rivastigmine / Galantamine (± Memantine)',
@@ -682,7 +682,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES_EN: ClinicalGuideline[] =
         stepTitle: 'Time-Limited Pharmacotherapy for Severe BPSD (Non-DLB)',
         indication: 'Dangerous aggression or severe distressing psychosis refractory to non-pharmacologic care',
         recommendation: 'After documented mortality-risk discussion, use lowest-dose risperidone (or brexpiprazole where FDA-licensed) with a 6–12 week taper plan.',
-        evidenceGrade: 'Level 1/2 (NICE NG97 / APA Conditional)',
+        evidenceGrade: 'Strict Conditional Guideline Option (NICE NG97 / APA)',
         options: [
           {
             name: 'Risperidone (Non-DLB Severe Aggression)',

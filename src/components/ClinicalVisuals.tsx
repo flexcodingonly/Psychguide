@@ -379,24 +379,24 @@ export const DraftEditorialPlaceholder: React.FC<{
       </div>
 
       <div className="space-y-2 min-w-0">
-        <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.09em] text-[#1B2A41] block">
+        <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.09em] text-[#4E616E] block">
           {kind === 'medication'
             ? isEn
-              ? 'MONOGRAPH STATUS'
-              : 'MONOGRAF DURUMU'
+              ? 'CLINICAL REVIEW STATUS'
+              : 'KLİNİK İNCELEME DURUMU'
             : isEn
-              ? 'CONTENT STATUS'
-              : 'İÇERİK DURUMU'}
+              ? 'EDITORIAL STATUS'
+              : 'EDİTORYAL DURUM'}
         </span>
         <h3 className="font-serif font-semibold text-xl text-[#0F1C2E]">
-          {isEn ? 'Pending physician review' : 'Hekim incelemesi bekliyor'}
+          {isEn ? 'Pending clinical review' : 'Klinik inceleme bekliyor'}
         </h3>
         <p className="text-sm text-[#3B4E5C] leading-relaxed">
           <strong className="font-semibold text-[#0F1C2E]">{title}</strong>
           {subtitle ? ` (${subtitle})` : ''}{' '}
           {isEn
-            ? 'clinical details are scheduled for physician review prior to full publication.'
-            : 'başlığına ait klinik detaylar hekim incelemesi sürecindedir.'}
+            ? 'monograph details are awaiting physician review.'
+            : 'için ayrıntılı klinik monograf verileri hekim incelemesi beklemektedir.'}
         </p>
       </div>
     </div>

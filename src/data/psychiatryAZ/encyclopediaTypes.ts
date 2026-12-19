@@ -23,6 +23,9 @@ export interface ExpandedAZEntry {
   entryType: PsychiatryAZEntryType;
   clinicalStatus: ScientificTermStatus;
   editorialReviewStatus: EditorialReviewStatus;
+  clinicalReviewedAt?: string | null;
+  reviewedContentHash?: string | null;
+  reviewerIdOrRole?: string | null;
   laySynonymsTr: string[];
   laySynonymsEn: string[];
   seoTitleTr: string;
@@ -179,9 +182,183 @@ const DEFAULT_TARGET_LABELS: Record<string, { tr: string; en: string }> = {
   'acil-durumlar': { tr: 'Acil Kriz Destek Rehberi', en: 'Emergency Crisis Support' }
 };
 
+function formatEnglishEncyclopediaLabel(englishTerm: string): string {
+  const t = (englishTerm || '').trim();
+  if (!t) return '';
+  if (/^why\s+bipolar\s+ii\s+hypomania\s+is\s+often\s+missed$/i.test(t)) {
+    return 'Why Is Bipolar II Hypomania Often Missed?';
+  }
+  if (/^(why|how|when|what)\b/i.test(t)) {
+    return t.endsWith('?') ? t : `${t}?`;
+  }
+
+  const core = t.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const mainClause = core.split(/\s*[:—]\s*/)[0].trim();
+  const headBeforePrep = mainClause.split(/\s+(?:in|of|for|with|during|beyond|under|on|after|before)\s+/i)[0].trim();
+
+  const pluralLastWordRe =
+    /\b(features|experiences|thoughts|symptoms|behaviors|behaviours|hallucinations|associations|boundaries|triggers|flags|defenses|defences|distortions|limits|options|factors|domains|determinants|pathways|antipsychotics|syndromes|outbursts|effects|mannerisms|disorders|terrors|compulsions|medications|drugs|studies|trials|scales|criteria|myths|mimics|strategies|concepts|models|dementias)\s*$/i;
+
+  const explicitPluralSubjects = [
+    'Four Major Dopamine Pathways',
+    'Neuropsychiatric Effects of Chronic Sleep Deprivation',
+    'Social Determinants of Mental Health',
+    'NREM Disorders of Arousal',
+    'Medical Red Flags Mimicking Psychiatric Illness',
+    'Non-Psychiatric Medications Causing Psychiatric Symptoms',
+    'Glutamate & GABA',
+    'Oxytocin & Vasopressin',
+    'Chorea & Myoclonus',
+    'Micropsia, Macropsia & Metamorphopsia',
+    'Long-Term Potentiation (LTP) & Long-Term Depression (LTD)',
+    'NNT (Number Needed to Treat) & NNH (Number Needed to Harm)',
+    'Odds Ratio (OR), Risk Ratio (RR) & Hazard Ratio (HR)',
+    'Automatic Obedience & Mitgehen'
+  ];
+
+  if (explicitPluralSubjects.some((prefix) => t.startsWith(prefix))) {
+    if (
+      t.startsWith('Four Major Dopamine Pathways') ||
+      t.startsWith('Neuropsychiatric Effects of Chronic Sleep Deprivation')
+    ) {
+      return `What are the ${t}?`;
+    }
+    return `What are ${t}?`;
+  }
+
+  if (/\s+vs\.?\s+/i.test(core)) {
+    const rhs = core.split(/\s+vs\.?\s+/i).slice(-1)[0].trim();
+    if (pluralLastWordRe.test(rhs)) {
+      return `What are ${t}?`;
+    }
+    return `What is ${t}?`;
+  }
+
+  if (pluralLastWordRe.test(headBeforePrep)) {
+    return `What are ${t}?`;
+  }
+
+  return `What is ${t}?`;
+}
+
+function buildVariedSeoTitleTr(input: CompactAZInput): string {
+  const term = input.medicalTermTr.trim();
+  if (/\bvs\.?\b|farkı|ayrımı|karşılaştırması/i.test(term)) {
+    return `${term} — Klinik Ayrım ve Değerlendirme | TRPsikiyatri`;
+  }
+  switch (input.clinicalStatus) {
+    case 'popular_lay_term':
+      return `${term}: Bilimsel Karşılığı ve Klinik Çerçeve | TRPsikiyatri`;
+    case 'psychodynamic_model':
+      return `${term} — Psikodinamik Kuram ve Kavram | TRPsikiyatri`;
+    case 'neuroscience_concept':
+      return `${term} — Nörobilim ve Beyin Mekanizması | TRPsikiyatri`;
+    case 'research_concept':
+      return `${term} — Kanıt ve Metodoloji Rehberi | TRPsikiyatri`;
+    case 'cognitive_behavioral_construct':
+      return `${term} — Bilişsel ve Davranışçı Yaklaşım | TRPsikiyatri`;
+    default:
+      break;
+  }
+  if (input.entryType === 'treatment') {
+    return `${term}: Klinik Kullanım ve Güvenlik | TRPsikiyatri`;
+  }
+  if (input.entryType === 'syndrome') {
+    return `${term}: Tanı Ölçütleri ve Klinik Seyir | TRPsikiyatri`;
+  }
+  if (input.entryType === 'symptom') {
+    return `${term} Nedir? Belirtileri ve Nedenleri | TRPsikiyatri`;
+  }
+  return `${term}: Klinik Tanım ve Değerlendirme | TRPsikiyatri`;
+}
+
+function buildVariedSeoTitleEn(input: CompactAZInput): string {
+  const term = input.englishTerm.trim();
+  if (/\bvs\.?\b|difference|compared/i.test(term)) {
+    return `${term} | Clinical Differential | TRPsikiyatri`;
+  }
+  switch (input.clinicalStatus) {
+    case 'popular_lay_term':
+      return `${term} | Clinical Context | TRPsikiyatri`;
+    case 'psychodynamic_model':
+      return `${term} | Psychodynamic Theory | TRPsikiyatri`;
+    case 'neuroscience_concept':
+      return `${term} | Clinical Neuroscience | TRPsikiyatri`;
+    case 'research_concept':
+      return `${term} | Evidence & Research Methods | TRPsikiyatri`;
+    case 'cognitive_behavioral_construct':
+      return `${term} | CBT & Psychotherapy | TRPsikiyatri`;
+    default:
+      break;
+  }
+  if (input.entryType === 'treatment') {
+    return `${term} | Clinical Care & Safety | TRPsikiyatri`;
+  }
+  if (input.entryType === 'syndrome') {
+    return `${term} | Clinical Syndrome Guide | TRPsikiyatri`;
+  }
+  return `${term} | Clinical Psychiatry Reference | TRPsikiyatri`;
+}
+
+function buildCompleteSeoDescription(raw: string, maxLen = 175): string {
+  const clean = (raw || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const ensured = /[.!?]$/.test(clean) ? clean : `${clean}.`;
+  if (ensured.length <= maxLen) return ensured;
+
+  const sentences: string[] = [];
+  let start = 0;
+  for (let i = 0; i < ensured.length; i++) {
+    const ch = ensured[i];
+    if ((ch === '.' || ch === '!' || ch === '?') && (i === ensured.length - 1 || /\s/.test(ensured[i + 1]))) {
+      const before = ensured.slice(Math.max(0, i - 6), i + 1).toLowerCase();
+      if (/\d\.$/.test(before) || /(örn|vb|vs|dr|prof|e\.g|i\.e|et al|etc|no|fig|u\.s)\.$/.test(before)) {
+        continue;
+      }
+      sentences.push(ensured.slice(start, i + 1).trim());
+      start = i + 1;
+      while (start < ensured.length && /\s/.test(ensured[start])) start++;
+    }
+  }
+  if (sentences.length === 0) sentences.push(ensured);
+
+  if (sentences[0].length <= maxLen) {
+    let out = sentences[0];
+    for (let j = 1; j < sentences.length; j++) {
+      if ((`${out} ${sentences[j]}`).length <= maxLen) {
+        out = `${out} ${sentences[j]}`;
+      } else {
+        break;
+      }
+    }
+    return out;
+  }
+
+  const noParens = sentences[0]
+    .replace(/\s*\([^)]{8,}\)/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:])/g, '$1')
+    .trim();
+  if (noParens.length <= maxLen && noParens.length >= 60) {
+    return /[.!?]$/.test(noParens) ? noParens : `${noParens}.`;
+  }
+
+  for (const sep of ['; ', ' — ', '—', ': ']) {
+    const idx = sentences[0].indexOf(sep);
+    if (idx >= 75 && idx <= maxLen - 1) {
+      const prefix = sentences[0].slice(0, idx).replace(/[,;:\s—-]+$/, '').trim();
+      if (prefix.length >= 75) {
+        return /[.!?]$/.test(prefix) ? prefix : `${prefix}.`;
+      }
+    }
+  }
+
+  return sentences[0];
+}
+
 export function buildCompactAZEntry(input: CompactAZInput): ExpandedAZEntry {
   const labelTr = input.labelTr || `${input.medicalTermTr} nedir?`;
-  const labelEn = input.labelEn || `What is ${input.englishTerm}?`;
+  const labelEn = input.labelEn || formatEnglishEncyclopediaLabel(input.englishTerm);
   const targetMeta = DEFAULT_TARGET_LABELS[input.disorderKey] || {
     tr: 'İlgili Klinik Rehber',
     en: 'Related Clinical Guide'
@@ -200,10 +377,10 @@ export function buildCompactAZEntry(input: CompactAZInput): ExpandedAZEntry {
     editorialReviewStatus: 'editorial_draft_unreviewed',
     laySynonymsTr: input.synonymsTr,
     laySynonymsEn: input.synonymsEn,
-    seoTitleTr: `${input.medicalTermTr} Nedir? Bilimsel Çerçeve | TRPsikiyatri`,
-    seoTitleEn: `${input.englishTerm} | Psychiatry Encyclopedia | TRPsikiyatri`,
-    seoDescriptionTr: input.shortTr.slice(0, 155),
-    seoDescriptionEn: input.shortEn.slice(0, 155),
+    seoTitleTr: buildVariedSeoTitleTr(input),
+    seoTitleEn: buildVariedSeoTitleEn(input),
+    seoDescriptionTr: buildCompleteSeoDescription(input.shortTr),
+    seoDescriptionEn: buildCompleteSeoDescription(input.shortEn),
     shortAnswerTr: input.shortTr,
     shortAnswerEn: input.shortEn,
     professionalExplanationTr: input.profTr,

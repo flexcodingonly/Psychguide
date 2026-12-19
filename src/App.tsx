@@ -1,15 +1,30 @@
 import React, { Suspense, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { TopNavHeader } from './components/TopNavHeader';
 import { HomePortalView } from './components/HomePortalView';
-import { ResourcesPortalView } from './components/ResourcesPortalView';
-import { ClinicalHubView } from './components/ClinicalHubView';
-import { AboutModal } from './components/AboutModal';
-import { BookmarksDrawer } from './components/BookmarksDrawer';
-import { AboutStudioView } from './components/AboutStudioView';
-import { ContactView } from './components/ContactView';
-import { LegalTermsView } from './components/LegalTermsView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppLanguage, NavSection, UserPortalMode } from './types';
+
+const ResourcesPortalView = React.lazy(() =>
+  import('./components/ResourcesPortalView').then((m) => ({ default: m.ResourcesPortalView }))
+);
+const ClinicalHubView = React.lazy(() =>
+  import('./components/ClinicalHubView').then((m) => ({ default: m.ClinicalHubView }))
+);
+const AboutModal = React.lazy(() =>
+  import('./components/AboutModal').then((m) => ({ default: m.AboutModal }))
+);
+const BookmarksDrawer = React.lazy(() =>
+  import('./components/BookmarksDrawer').then((m) => ({ default: m.BookmarksDrawer }))
+);
+const AboutStudioView = React.lazy(() =>
+  import('./components/AboutStudioView').then((m) => ({ default: m.AboutStudioView }))
+);
+const ContactView = React.lazy(() =>
+  import('./components/ContactView').then((m) => ({ default: m.ContactView }))
+);
+const LegalTermsView = React.lazy(() =>
+  import('./components/LegalTermsView').then((m) => ({ default: m.LegalTermsView }))
+);
 
 const JourneyView = React.lazy(() =>
   import('./components/JourneyView').then((m) => ({ default: m.JourneyView }))
@@ -113,7 +128,7 @@ import {
   serializeEvidenceHubQuery,
   RouteState
 } from './utils/navigation';
-import { getRoutePath } from './utils/seoConfig';
+import { getRoutePath } from './utils/routeCore';
 import { addRecentlyViewed } from './utils/userPreferences';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { getUiStrings } from './i18n/uiStrings';
@@ -294,6 +309,8 @@ export default function App() {
   // Modals state
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
+  const [hasOpenedBookmarks, setHasOpenedBookmarks] = useState(false);
+  const [hasOpenedAbout, setHasOpenedAbout] = useState(false);
   const [searchInitialQuery, setSearchInitialQuery] = useState('');
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
@@ -1150,8 +1167,14 @@ export default function App() {
             setHasOpenedSearch(true);
             setIsSearchOpen(true);
           }}
-          onOpenBookmarks={() => setIsBookmarksOpen(true)}
-          onOpenAbout={() => setIsAboutOpen(true)}
+          onOpenBookmarks={() => {
+            setHasOpenedBookmarks(true);
+            setIsBookmarksOpen(true);
+          }}
+          onOpenAbout={() => {
+            setHasOpenedAbout(true);
+            setIsAboutOpen(true);
+          }}
         />
 
         {/* Main Content */}
@@ -1254,7 +1277,10 @@ export default function App() {
                           setIsSearchOpen(true);
                         }}
                         onSearchWithQuery={handleSearchWithQuery}
-                        onOpenBookmarks={() => setIsBookmarksOpen(true)}
+                        onOpenBookmarks={() => {
+                          setHasOpenedBookmarks(true);
+                          setIsBookmarksOpen(true);
+                        }}
                       />
                     </Suspense>
                   </ErrorBoundary>
@@ -1263,10 +1289,19 @@ export default function App() {
 
               {userMode === 'resources' && (
                 <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-                  <ResourcesPortalView
-                    onNavigatePortal={handleNavigatePortal}
-                    onSearchWithQuery={handleSearchWithQuery}
-                  />
+                  <ErrorBoundary
+                    resetKey={`resources-${lang}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense fallback={<div className="py-12 text-center text-sm text-[#4E616E]">{lang === 'en' ? 'Loading resources...' : 'Kaynaklar yükleniyor...'}</div>}>
+                      <ResourcesPortalView
+                        onNavigatePortal={handleNavigatePortal}
+                        onSearchWithQuery={handleSearchWithQuery}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
                 </div>
               )}
 
@@ -1689,10 +1724,14 @@ export default function App() {
 
           {userMode === 'about' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-              <AboutStudioView
-                onNavigatePortal={handleNavigatePortal}
-                onNavigateHome={() => handleNavigatePortal('home')}
-              />
+              <ErrorBoundary resetKey={`about-${lang}`} lang={lang} compact onReturnHome={() => handleNavigatePortal('home')}>
+                <Suspense fallback={<div className="py-12 text-center text-sm text-[#4E616E]">{lang === 'en' ? 'Loading...' : 'Yükleniyor...'}</div>}>
+                  <AboutStudioView
+                    onNavigatePortal={handleNavigatePortal}
+                    onNavigateHome={() => handleNavigatePortal('home')}
+                  />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           )}
 
@@ -1731,19 +1770,27 @@ export default function App() {
 
           {userMode === 'contact' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-              <ContactView
-                onNavigatePortal={handleNavigatePortal}
-                onNavigateHome={() => handleNavigatePortal('home')}
-              />
+              <ErrorBoundary resetKey={`contact-${lang}`} lang={lang} compact onReturnHome={() => handleNavigatePortal('home')}>
+                <Suspense fallback={<div className="py-12 text-center text-sm text-[#4E616E]">{lang === 'en' ? 'Loading...' : 'Yükleniyor...'}</div>}>
+                  <ContactView
+                    onNavigatePortal={handleNavigatePortal}
+                    onNavigateHome={() => handleNavigatePortal('home')}
+                  />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           )}
 
           {userMode === 'legal' && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-              <LegalTermsView
-                onNavigatePortal={handleNavigatePortal}
-                onNavigateHome={() => handleNavigatePortal('home')}
-              />
+              <ErrorBoundary resetKey={`legal-${lang}`} lang={lang} compact onReturnHome={() => handleNavigatePortal('home')}>
+                <Suspense fallback={<div className="py-12 text-center text-sm text-[#4E616E]">{lang === 'en' ? 'Loading...' : 'Yükleniyor...'}</div>}>
+                  <LegalTermsView
+                    onNavigatePortal={handleNavigatePortal}
+                    onNavigateHome={() => handleNavigatePortal('home')}
+                  />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           )}
 
@@ -1915,10 +1962,14 @@ export default function App() {
 
           {userMode === 'professional' && !activeSection && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-              <ClinicalHubView
-                onNavigatePortal={handleNavigatePortal}
-                onOpenClinicalTool={handleOpenClinicalTool}
-              />
+              <ErrorBoundary resetKey={`clinical-hub-${lang}`} lang={lang} compact onReturnHome={() => handleNavigatePortal('home')}>
+                <Suspense fallback={<div className="py-12 text-center text-sm text-[#4E616E]">{lang === 'en' ? 'Loading Clinical Hub...' : 'Klinik Portal yükleniyor...'}</div>}>
+                  <ClinicalHubView
+                    onNavigatePortal={handleNavigatePortal}
+                    onOpenClinicalTool={handleOpenClinicalTool}
+                  />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           )}
 
@@ -2065,6 +2116,10 @@ export default function App() {
                 <img
                   src="/assets/aistudio/16FE1B8A-1D3C-4E8C-94F1-E2B8C0A100A4_84b5423c.png"
                   alt="TRPsych Labs"
+                  width={2172}
+                  height={724}
+                  loading="lazy"
+                  decoding="async"
                   className="h-9 sm:h-11 w-auto object-contain select-none"
                 />
               </a>
@@ -2076,7 +2131,7 @@ export default function App() {
                 <h2 className="text-sm font-semibold text-[#F4F4F5] tracking-tight">
                   Platform
                 </h2>
-                <ul className="space-y-2.5 text-sm text-[#AAB7C4]">
+                <ul className="space-y-1 text-sm text-[#AAB7C4]">
                   <li>
                     <a
                       href={getRoutePath('explore', undefined, undefined, lang)}
@@ -2085,7 +2140,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('explore');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.explore}
                     </a>
@@ -2098,7 +2153,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('patient', undefined, lang === 'en' ? 'conditions' : 'hastaliklar');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.everyone}
                     </a>
@@ -2111,7 +2166,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('professional', undefined);
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.clinical}
                     </a>
@@ -2124,7 +2179,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('patient', undefined, lang === 'en' ? 'symptoms' : 'belirtiler');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Psychiatry A–Z' : 'Psikiyatri A–Z'}
                     </a>
@@ -2137,7 +2192,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('sexual_health');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.sexualHealth}
                     </a>
@@ -2150,7 +2205,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('neuropsychiatry');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.neuropsychiatry}
                     </a>
@@ -2163,7 +2218,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('child_psychiatry');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.childPsychiatry}
                     </a>
@@ -2176,7 +2231,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('experimental');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       Experimental Lab
                     </a>
@@ -2189,7 +2244,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('merak');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Merak · The Curiosity Lab' : 'Merak · Kavram Keşfi'}
                     </a>
@@ -2206,7 +2261,7 @@ export default function App() {
                     ? 'Dr. Mehmet Doğuş Sönmez — Founder and Scientific Editor'
                     : 'Dr. Mehmet Doğuş Sönmez — Kurucu ve Bilimsel Editör'}
                 </p>
-                <ul className="space-y-2 text-sm text-[#AAB7C4]">
+                <ul className="space-y-1 text-sm text-[#AAB7C4]">
                   <li>
                     <a
                       href={getRoutePath('about', undefined, undefined, lang)}
@@ -2215,7 +2270,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('about');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'About' : 'Hakkımızda'}
                     </a>
@@ -2228,7 +2283,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('evidence_hub');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Academix Hub (Evidence Hub)' : 'Academix Hub (Bilimsel Kanıt Merkezi)'}
                     </a>
@@ -2241,7 +2296,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('evidence_constellation');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Evidence Constellation' : 'Kanıt Ağı'}
                     </a>
@@ -2254,7 +2309,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('resources');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Academic guideline & textbook library' : 'Akademik kılavuz ve ders kitabı kütüphanesi'}
                     </a>
@@ -2267,7 +2322,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('research', undefined, 'methodology');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Editorial methodology & evidence classification' : 'Editoryal metodoloji ve kanıt sınıflandırması'}
                     </a>
@@ -2280,12 +2335,12 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('legal');
                       }}
-                      className="hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {lang === 'en' ? 'Terms and Privacy' : 'Kullanım Koşulları ve Gizlilik'}
                     </a>
                   </li>
-                  <li className="space-y-1">
+                  <li className="space-y-0.5">
                     <a
                       href={getRoutePath('contact', undefined, undefined, lang)}
                       onClick={(e) => {
@@ -2293,16 +2348,18 @@ export default function App() {
                         e.preventDefault();
                         handleNavigatePortal('contact');
                       }}
-                      className="block hover:text-[#F4F4F5] transition-colors"
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.contact}
                     </a>
-                    <a
-                      href="mailto:dogussonmez@trpsikiyatri.com"
-                      className="block text-xs text-[#9AB4CE] hover:text-[#F4F4F5] transition-colors break-all"
-                    >
-                      dogussonmez@trpsikiyatri.com
-                    </a>
+                    <div>
+                      <a
+                        href="mailto:dogussonmez@trpsikiyatri.com"
+                        className="inline-flex items-center min-h-[26px] text-xs text-[#9AB4CE] hover:text-[#F4F4F5] transition-colors break-all"
+                      >
+                        dogussonmez@trpsikiyatri.com
+                      </a>
+                    </div>
                   </li>
                 </ul>
               </div>
@@ -2353,7 +2410,7 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-4 text-xs">
                 <a
                   href="mailto:dogussonmez@trpsikiyatri.com"
-                  className="text-[#9AB4CE] hover:text-[#F4F4F5] transition-colors"
+                  className="inline-flex items-center min-h-[26px] text-[#9AB4CE] hover:text-[#F4F4F5] transition-colors"
                 >
                   dogussonmez@trpsikiyatri.com
                 </a>
@@ -2364,7 +2421,7 @@ export default function App() {
                     e.preventDefault();
                     handleSwitchLanguage(lang === 'tr' ? 'en' : 'tr');
                   }}
-                  className="px-2.5 py-1 bg-[#101820] hover:bg-[#182331] border border-[#293341] text-[#F4F4F5] font-medium transition-colors cursor-pointer rounded-md"
+                  className="inline-flex items-center min-h-[28px] px-2.5 py-1 bg-[#101820] hover:bg-[#182331] border border-[#293341] text-[#F4F4F5] font-medium transition-colors cursor-pointer rounded-md"
                 >
                   {lang === 'tr' ? 'English (/en)' : 'Türkçe (/)'}
                 </a>
@@ -2415,17 +2472,29 @@ export default function App() {
           </ErrorBoundary>
         )}
 
-        <BookmarksDrawer
-          isOpen={isBookmarksOpen}
-          onClose={() => setIsBookmarksOpen(false)}
-          onNavigate={handleNavigate}
-          onNavigatePortal={handleNavigatePortal}
-        />
+        {hasOpenedBookmarks && (
+          <ErrorBoundary compact lang={lang} resetKey={`bookmarks-${lang}`} onReturnHome={() => setIsBookmarksOpen(false)}>
+            <Suspense fallback={null}>
+              <BookmarksDrawer
+                isOpen={isBookmarksOpen}
+                onClose={() => setIsBookmarksOpen(false)}
+                onNavigate={handleNavigate}
+                onNavigatePortal={handleNavigatePortal}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
 
-        <AboutModal
-          isOpen={isAboutOpen}
-          onClose={() => setIsAboutOpen(false)}
-        />
+        {hasOpenedAbout && (
+          <ErrorBoundary compact lang={lang} resetKey={`about-modal-${lang}`} onReturnHome={() => setIsAboutOpen(false)}>
+            <Suspense fallback={null}>
+              <AboutModal
+                isOpen={isAboutOpen}
+                onClose={() => setIsAboutOpen(false)}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
       </div>
     </LanguageProvider>
   );

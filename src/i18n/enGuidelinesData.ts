@@ -23,17 +23,18 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     category: 'Duygudurum Bozuklukları',
     sourceReference: 'CANMAT 2023 Update (Lam et al., Can J Psychiatry 2024; DOI: 10.1177/07067437241245384) / NICE NG222 & PAT Consensus',
     lastUpdated: '2024 (CANMAT 2023 Update)',
-    evidenceCertainty: 'High (Level 1 Multiple RCTs & Meta-Analyses)',
+    evidenceCertainty: 'High (Multiple RCTs & Meta-Analyses — Guideline First-Line Standard)',
     recommendationStrength: 'Strong Recommendation (Psychotherapy / 2nd-Generation Antidepressants)',
     regionalDifferences: 'NICE NG222 prioritizes non-pharmacological care first in less severe adult depression, whereas CANMAT 2023/2024 positions psychotherapy and second-generation antidepressants as co-equal first-line options in moderate-to-severe MDD; intranasal esketamine access/licensing varies across jurisdictions.',
     executiveSummary:
       'For moderate-to-severe major depressive disorder (MDD), first-line treatment consists of evidence-based psychotherapy (CBT/IPT) and/or second-generation antidepressant monotherapy (SSRI, SNRI, vortioxetine, or bupropion). For less severe depression, NICE recommends psychoeducation, active monitoring, and low-intensity psychotherapy before medication. If response is inadequate after 4–6 weeks at a therapeutic dose, optimize the dose, augment (atypical antipsychotic or lithium), or switch agents.',
     diagnosticWorkup: [
-      'Complete Blood Count (CBC) and ESR / CRP',
-      'Thyroid Function Tests (TSH, Free T4) — rule out occult hypothyroidism',
-      'Serum Vitamin B12 and Folate levels',
-      'Fasting Blood Glucose, Serum Electrolytes (Na, K, Ca), and Hepatic/Renal Panel',
-      'ECG if indicated (especially for QTc monitoring, age >50, or cardiovascular risk factors)'
+      'Note: Laboratory and ECG tests are not universally mandatory for every depression presentation; select investigations based on history, physical exam, age/risk profile, and differential diagnosis.',
+      'Complete Blood Count (CBC) and ESR / CRP (when organic or inflammatory illness is suspected)',
+      'Thyroid Function Tests (TSH, Free T4) — rule out occult hypothyroidism when clinically indicated',
+      'Serum Vitamin B12 and Folate levels (when nutritional risk or neuropsychiatric mimic is suspected)',
+      'Fasting Blood Glucose, Serum Electrolytes (Na, K, Ca), and Hepatic/Renal Panel (baseline/pharmacotherapy planning)',
+      'ECG when indicated (especially for QTc monitoring, age >50, or cardiovascular risk factors)'
     ],
     corePrinciples: [
       'Allow at least 4–6 weeks at a therapeutic target dose to evaluate antidepressant efficacy; confirm adherence before stopping prematurely.',
@@ -47,7 +48,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: Monotherapy Initiation',
         indication: 'Moderate-to-severe unipolar major depressive disorder',
         recommendation: 'Initiate first-line SSRI, SNRI, vortioxetine, or bupropion monotherapy.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (CANMAT 2023 / NICE NG222)',
         options: [
           {
             name: 'Escitalopram / Sertraline',
@@ -90,14 +91,14 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'Second-Line: Dose Optimization or Augmentation',
         indication: 'Partial response despite 4–6 weeks at a therapeutic antidepressant dose',
         recommendation: 'Augment with an atypical antipsychotic (aripiprazole, quetiapine, brexpiprazole) or lithium.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (CANMAT 2023 — Source-Specific Grade)',
         options: [
           {
             name: 'Aripiprazole Augmentation',
             classType: 'D2 Partial Agonist',
             dosageGuide: '2–5 mg/day (Max 10–15 mg/day; low-dose adjunctive use in MDD)',
             clinicalNote:
-              'Level 1 evidence in CANMAT 2023 and multiple RCT meta-analyses (note: aripiprazole was not an arm in STAR*D, which evaluated bupropion, buspirone, lithium, and T3). Monitor closely for akathisia.'
+              'High-grade evidence within CANMAT 2023’s own grading system and multiple RCT meta-analyses (note: aripiprazole was not an arm in STAR*D, which evaluated bupropion, buspirone, lithium, and T3). Monitor closely for akathisia.'
           },
           {
             name: 'Lithium Carbonate Augmentation',
@@ -125,7 +126,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'Third-Line: Treatment-Resistant Depression (TRD) Protocol',
         indication: 'Failure to respond/remit after at least two different antidepressants of adequate dose, duration, and adherence',
         recommendation: 'Evaluate for esketamine nasal spray, Electroconvulsive Therapy (ECT), or rTMS.',
-        evidenceGrade: 'Level 1 (High Clinical Efficacy)',
+        evidenceGrade: 'High Clinical Efficacy / Guideline Standard',
         options: [
           {
             name: 'Electroconvulsive Therapy (ECT)',
@@ -194,7 +195,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     category: 'Duygudurum Bozuklukları',
     sourceReference: 'CANMAT / ISBD 2018 & 2023 Bipolar II Update (PMC11058959), NICE CG185 & EMA/MHRA/TITCK Valproate Precautions',
     lastUpdated: '2024 Update',
-    evidenceCertainty: 'High (Level 1 Acute Mania, Bipolar I/II Depression & Maintenance Evidence)',
+    evidenceCertainty: 'High (First-Line Guideline Evidence for Acute Mania, Bipolar I/II Depression & Maintenance)',
     recommendationStrength: 'Strong Recommendation (Lithium / Atypical Antipsychotic / Lamotrigine Maintenance)',
     regionalDifferences: 'Female PPP is mandatory across Europe and Turkey (EMA/MHRA/TITCK); UK MHRA uniquely enforces two-specialist sign-off for <55-year-old females and males. EMA, TITCK, and MHRA mandate >=3-month male contraception + no sperm donation post-cessation based on observational paternal signals (causality unestablished); US FDA primarily emphasizes pregnancy/migraine contraindications and boxed teratogenicity warnings.',
     executiveSummary:
@@ -218,7 +219,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         indication: 'DSM-5-TR manic or hypomanic episode',
         recommendation:
           'Stop antidepressants; initiate lithium or valproate ± an atypical antipsychotic (olanzapine, risperidone, quetiapine, or aripiprazole).',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (CANMAT / NICE / APA)',
         options: [
           {
             name: 'Lithium Carbonate',
@@ -253,7 +254,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         indication: 'Major depressive episode in Bipolar I or Bipolar II disorder',
         recommendation:
           'Quetiapine monotherapy, lurasidone, cariprazine, or lithium; add lamotrigine for maintenance/depressive relapse prevention.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (CANMAT/ISBD)',
         options: [
           {
             name: 'Quetiapine (IR / XR)',
@@ -287,7 +288,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         indication: 'Post-episode prophylaxis and relapse prevention',
         recommendation:
           'Lithium monotherapy (target serum level typically 0.6–0.8 mEq/L) or continuation of the well-tolerated effective acute regimen.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (Maintenance Standard)',
         options: [
           {
             name: 'Lithium Carbonate',
@@ -336,7 +337,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     category: 'Psikotik Bozukluklar',
     sourceReference: 'APA Schizophrenia Guideline (2020), NICE CG178 & Maudsley 14th Ed.',
     lastUpdated: '2025 (Including FDA REMS Removal & EMA Sept 2025 DHPC)',
-    evidenceCertainty: 'High (Level 1 Antipsychotics / Level 1A Clozapine in TRS)',
+    evidenceCertainty: 'High (Antipsychotic Monotherapy in FEP / Clozapine First-Line Standard in TRS)',
     recommendationStrength: 'Strong Recommendation (Low-Dose SGA in FEP / Clozapine in TRS)',
     regionalDifferences: 'US FDA eliminated centralized Clozapine REMS on June 13, 2025 (US label: weekly 6 mo -> biweekly 6–12 mo -> monthly ANC). The Sept 2025 EMA PRAC/CHMP DHPC updates European non-neutropenic monitoring to weekly weeks 1–18 -> every 4 weeks in weeks 19–52 -> every 12 weeks in year 2 -> annually after year 2, while local TITCK and MHRA schedules remain independently binding.',
     executiveSummary:
@@ -361,7 +362,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Episode Psychosis (FEP): Second-Generation Antipsychotic Monotherapy',
         indication: 'Patient presenting with a first psychotic episode',
         recommendation: 'Initiate a second-generation antipsychotic with a balanced metabolic and neurological profile.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (APA / NICE)',
         options: [
           {
             name: 'Aripiprazole',
@@ -395,7 +396,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'Second-Line: Alternative Antipsychotic or Long-Acting Injectable (LAI)',
         indication: 'Non-response, intolerability, or relapse on first antipsychotic',
         recommendation: 'Switch to an agent with a distinct receptor profile or transition to an LAI for adherence.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (APA / NICE)',
         options: [
           {
             name: 'Paliperidone Palmitate (1-month / 3-month)',
@@ -420,7 +421,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'Third-Line: Clozapine for Treatment-Resistant Schizophrenia',
         indication: 'Schizophrenia refractory to ≥2 adequate antipsychotic trials, or persistent suicidality',
         recommendation: 'Initiate CLOZAPINE without delay.',
-        evidenceGrade: 'Level 1A (Strongest Evidence in TRS)',
+        evidenceGrade: 'Strong Guideline Recommendation (Strongest Evidence in TRS)',
         options: [
           {
             name: 'Clozapine',
@@ -468,7 +469,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
     category: 'Anksiyete & Travma',
     sourceReference: 'NICE Guidelines & Oxford / Maudsley Clinical Practice Guide',
     lastUpdated: '2024 Update',
-    evidenceCertainty: 'High (Level 1 for SSRI/SNRI and CBT in GAD and Panic Disorder)',
+    evidenceCertainty: 'High (First-Line SSRI/SNRI and CBT in GAD and Panic Disorder)',
     recommendationStrength: 'Strong Recommendation For (SSRI/SNRI + CBT First-Line; Against Chronic BZD Maintenance)',
     regionalDifferences: 'Pregabalin holds first-line European/EMA and WFSBP endorsement for GAD, whereas US FDA labeling centers on SSRIs/SNRIs and buspirone (pregabalin off-label for GAD). NICE CG113 emphasizes stepped-care CBT.',
     executiveSummary:
@@ -490,7 +491,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: SSRI / SNRI and Cognitive Behavioral Therapy',
         indication: 'Generalized Anxiety Disorder, Panic Disorder, or Social Anxiety Disorder',
         recommendation: 'Start SSRI/SNRI at half dose and advance after 1 week + structured CBT.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (NICE / WFSBP)',
         options: [
           {
             name: 'Sertraline / Escitalopram',
@@ -516,7 +517,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'Second-Line: Pregabalin or Buspirone Switch / Augmentation',
         indication: 'Inadequate response or intolerability to first-line SSRI/SNRI',
         recommendation: 'Initiate pregabalin (first-line for GAD in European guidelines) or add buspirone.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Guideline Recommendation (Per regional licensing; strong EMA/WFSBP support in GAD)',
         options: [
           {
             name: 'Pregabalin',
@@ -588,7 +589,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'Stage 1: Verbal De-Escalation & Safety',
         indication: 'Mild-to-moderate restlessness or escalating agitation',
         recommendation: 'Use calm voice tone, maintain personal space, non-threatening posture, and validate feelings.',
-        evidenceGrade: 'Level 1 (Project BETA First-Line Principle)',
+        evidenceGrade: 'Consensus Standard (Project BETA First-Line Principle)',
         options: [
           {
             name: 'Verbal De-Escalation & Environmental Modification',
@@ -607,26 +608,26 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepNumber: 2,
         stepTitle: 'Stage 2: Oral / Orally Disintegrating Calming Agents',
         indication: 'Agitation unresponsive to verbal de-escalation in a patient willing to take oral medication',
-        recommendation: 'Orally disintegrating tablet (ODT) or oral solution of an atypical antipsychotic or lorazepam.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        recommendation: 'Orally disintegrating tablet (ODT) or oral solution of an atypical antipsychotic or etiology-appropriate lorazepam.',
+        evidenceGrade: 'Guideline / Consensus Recommendation (Verify source-specific grade and local protocol)',
         options: [
           {
             name: 'Olanzapine ODT (Zydis)',
-            classType: 'Atypical Antipsychotic ODT',
-            dosageGuide: '5–10 mg oral/sublingual',
-            clinicalNote: 'Rapid absorption with strong calming and anxiolytic properties and minimal EPS risk.'
+            classType: 'Atypical Antipsychotic ODT (Oral Route)',
+            dosageGuide: '5–10 mg orally disintegrating tablet (disperses in saliva and swallowed)',
+            clinicalNote: 'Bioequivalent to standard oral olanzapine tablets (not sublingual or parenteral-speed absorption; facilitates swallowing and adherence in cooperative patients). Provides calming/antipsychotic efficacy with lower acute EPS risk than haloperidol.'
           },
           {
             name: 'Lorazepam Oral / Sublingual',
             classType: 'Benzodiazepine',
-            dosageGuide: '1–2 mg sublingual/oral',
-            clinicalNote: 'Safest first choice in substance withdrawal or agitation of uncertain etiology.'
+            dosageGuide: '1–2 mg oral or sublingual (per local formulation and protocol)',
+            clinicalNote: 'Frequently favored in alcohol/sedative withdrawal or non-psychotic acute anxiety-driven agitation, NOT a blanket "safest" choice for undifferentiated agitation. Exercise caution or avoid in delirium (paradoxical worsening), respiratory insufficiency/COPD, acute alcohol/sedative intoxication, trauma/organic etiologies, and older/frail adults (falls/delirium/respiratory depression).'
           },
           {
             name: 'Haloperidol + Lorazepam Oral',
             classType: 'Combination Therapy',
             dosageGuide: 'Haloperidol 5 mg + Lorazepam 2 mg oral',
-            clinicalNote: 'Classic synergistic combination pairing antipsychotic efficacy with sedation while reducing EPS risk.'
+            clinicalNote: 'Classic synergistic combination pairing antipsychotic efficacy with sedation while reducing EPS risk (apply lorazepam exclusions in delirium or intoxication).'
           }
         ],
         durationBeforeSwitch: '30–45 Minutes',
@@ -638,26 +639,26 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepNumber: 3,
         stepTitle: 'Stage 3: Parenteral (IM) Emergency Tranquilization',
         indication: 'Severe agitation with imminent physical danger to self/others refusing oral therapy',
-        recommendation: 'Administer IM Haloperidol + Lorazepam OR IM Olanzapine (monotherapy).',
-        evidenceGrade: 'Level 1 (Established Emergency Protocol)',
+        recommendation: 'After medical/intoxication screening, administer IM Haloperidol ± Lorazepam OR IM Olanzapine (monotherapy).',
+        evidenceGrade: 'Established Emergency Consensus Protocol (Verify local SmPC & hospital ceilings)',
         options: [
           {
             name: 'Haloperidol 5 mg IM + Lorazepam 2 mg IM',
             classType: 'Evidence-Based Parenteral Protocol',
-            dosageGuide: 'Administer in separate syringes IM (repeat after 30–60 min if needed; max 20 mg haloperidol/24h)',
+            dosageGuide: 'Administer in separate syringes IM (repeat after 30–60 min if needed; verify local SmPC and hospital maximums — legacy reference notes max 20 mg haloperidol/24h, much lower in older adults)',
             clinicalNote:
-              'Most extensively studied emergency combination worldwide. Keep biperiden 5 mg IM (or diphenhydramine/benztropine) ready for acute dystonia.'
+              'Widely studied emergency combination. Before dosing, verify prior/cumulative antipsychotic exposure, baseline ECG/QTc, respiratory status, frailty/older age, delirium, and acute alcohol/sedative intoxication; keep biperiden 5 mg IM (or diphenhydramine/benztropine) ready for acute dystonia.'
           },
           {
             name: 'Olanzapine 10 mg IM',
             classType: 'Atypical Antipsychotic IM',
-            dosageGuide: '10 mg single IM dose (5 mg in older or frail patients)',
-            clinicalNote: '⚠️ NEVER combine with parenteral benzodiazepines! Maintain ≥2h separation due to respiratory depression risk.'
+            dosageGuide: '10 mg single IM dose (2.5–5 mg in older or frail patients)',
+            clinicalNote: '⚠️ Co-administration of IM olanzapine and parenteral benzodiazepines is NOT recommended (FDA labeling) due to severe sedation, orthostatic hypotension, and cardiorespiratory depression. EMA/TR SmPC specifies at least a 1-hour gap (many ED protocols enforce >=2h) with continuous vital/SpO2 monitoring if unavoidable.'
           }
         ],
         durationBeforeSwitch: '30 Minutes (continuous vital sign and level-of-consciousness monitoring required)',
         decisionPoints: [
-          'If respiratory rate <10/min or SpO2 <92%, immediately provide oxygen support and airway management.'
+          'Monitor respiratory rate, sedation depth, blood pressure, and QTc/EPS after every parenteral dose; if respiratory rate <10/min or SpO2 <92%, immediately provide oxygen support and airway management.'
         ]
       }
     ],
@@ -716,7 +717,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         indication: '6–24 hours post-last drink with tremor, diaphoresis, and tachycardia',
         recommendation:
           'Give IV/IM thiamine (prophylaxis 100–200 mg/day; suspected Wernicke 500 mg IV TID) + CIWA-Ar scoring in communicative patients.',
-        evidenceGrade: 'Level 1 (Life-Saving)',
+        evidenceGrade: 'Standard of Care (ASAM / EFNS Urgent Thiamine Protocol)',
         options: [
           {
             name: 'Thiamine (Vitamin B1)',
@@ -737,7 +738,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
         stepTitle: 'Second-Line: Symptom-Triggered Benzodiazepine Protocol',
         indication: 'CIWA-Ar ≥10 (≥19 severe), delirium tremens, or withdrawal seizure risk',
         recommendation: 'Diazepam or chlordiazepoxide; lorazepam in hepatic dysfunction.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'First-Line Guideline Recommendation (ASAM / NICE CG100)',
         options: [
           {
             name: 'Diazepam',
@@ -751,7 +752,7 @@ export const CLINICAL_GUIDELINES_DATA_EN: ClinicalGuideline[] = [
             classType: 'Intermediate-Acting Benzodiazepine (LOT Group)',
             dosageGuide: '1–4 mg PO/IM/IV (titrated to clinical response)',
             clinicalNote:
-              'Safest choice in cirrhosis, elevated LFTs, or advanced age due to direct glucuronidation without active metabolites.'
+              'Preferred benzodiazepine in cirrhosis, elevated LFTs, or advanced age due to direct glucuronidation without active metabolites; monitor closely for sedation and respiratory depression, particularly with hepatic encephalopathy risk or concurrent CNS depressants.'
           }
         ],
         durationBeforeSwitch: 'Until withdrawal symptoms resolve (typically 3–5 days)',

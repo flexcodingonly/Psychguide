@@ -3,17 +3,16 @@
 // for Prescribing Assistant and Evidence Hub workspaces.
 // Never persists patient parameters, laboratory values, or unverified IDs.
 
-import { MEDICATIONS_DATA } from '../data/medicationsData';
-import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
-import { OFFICIAL_GUIDELINES_REGISTRY } from '../data/officialGuidelinesRegistry';
-import { RESEARCH_STUDIES_DATA } from '../data/researchHubData';
-import { ACADEMIC_REFERENCES_DATA } from '../data/referencesData';
 import {
-  EVIDENCE_SUMMARY_CARDS,
-  PrescribingOrganTab,
-  SafetyFilterId,
-  VERIFIED_REGULATORY_UPDATES
-} from '../data/prescribingEvidenceAdapter';
+  ACADEMIC_REFERENCE_ROUTE_IDS,
+  CLINICAL_GUIDELINE_ROUTE_IDS,
+  EVIDENCE_SUMMARY_ROUTE_IDS,
+  MEDICATION_ROUTE_IDS,
+  OFFICIAL_GUIDELINE_ROUTE_IDS,
+  REGULATORY_UPDATE_ROUTE_IDS,
+  RESEARCH_STUDY_ROUTE_IDS
+} from '../data/routeLookup.generated';
+import type { PrescribingOrganTab, SafetyFilterId } from '../data/prescribingEvidenceAdapter';
 import type { UserPortalMode } from '../types';
 
 export type EvidenceHubModuleId =
@@ -61,9 +60,17 @@ const MODULE_ALIAS_MAP: Record<string, EvidenceHubModuleId> = {
   references: 'reference_library'
 };
 
+const MEDICATION_ID_SET = new Set(MEDICATION_ROUTE_IDS);
+const CLINICAL_GUIDELINE_ID_SET = new Set(CLINICAL_GUIDELINE_ROUTE_IDS);
+const OFFICIAL_GUIDELINE_ID_SET = new Set(OFFICIAL_GUIDELINE_ROUTE_IDS);
+const RESEARCH_STUDY_ID_SET = new Set(RESEARCH_STUDY_ROUTE_IDS);
+const ACADEMIC_REFERENCE_ID_SET = new Set(ACADEMIC_REFERENCE_ROUTE_IDS);
+const EVIDENCE_SUMMARY_ID_SET = new Set(EVIDENCE_SUMMARY_ROUTE_IDS);
+const REGULATORY_UPDATE_ID_SET = new Set(REGULATORY_UPDATE_ROUTE_IDS);
+
 function isValidMedicationId(id: string | null | undefined): id is string {
   if (!id) return false;
-  return MEDICATIONS_DATA.some((m) => m.id === id);
+  return MEDICATION_ID_SET.has(id);
 }
 
 export function isValidEvidenceRecordId(
@@ -73,28 +80,25 @@ export function isValidEvidenceRecordId(
   if (!id) return false;
   switch (module) {
     case 'guidelines':
-      return CLINICAL_GUIDELINES_DATA.some((g) => g.id === id);
+      return CLINICAL_GUIDELINE_ID_SET.has(id);
     case 'guideline_compare':
-      return OFFICIAL_GUIDELINES_REGISTRY.some((g) => g.id === id);
+      return OFFICIAL_GUIDELINE_ID_SET.has(id);
     case 'research_library':
-      return id === 'methodology' || RESEARCH_STUDIES_DATA.some((s) => s.id === id);
+      return id === 'methodology' || RESEARCH_STUDY_ID_SET.has(id);
     case 'regulatory_updates':
-      return VERIFIED_REGULATORY_UPDATES.some((u) => u.id === id);
+      return REGULATORY_UPDATE_ID_SET.has(id);
     case 'evidence_summaries':
-      return EVIDENCE_SUMMARY_CARDS.some((c) => c.id === id);
+      return EVIDENCE_SUMMARY_ID_SET.has(id);
     case 'reference_library':
-      return (
-        ACADEMIC_REFERENCES_DATA.some((r) => r.id === id) ||
-        OFFICIAL_GUIDELINES_REGISTRY.some((g) => g.id === id)
-      );
+      return ACADEMIC_REFERENCE_ID_SET.has(id) || OFFICIAL_GUIDELINE_ID_SET.has(id);
     default:
       return (
-        CLINICAL_GUIDELINES_DATA.some((g) => g.id === id) ||
-        RESEARCH_STUDIES_DATA.some((s) => s.id === id) ||
-        VERIFIED_REGULATORY_UPDATES.some((u) => u.id === id) ||
-        EVIDENCE_SUMMARY_CARDS.some((c) => c.id === id) ||
-        OFFICIAL_GUIDELINES_REGISTRY.some((g) => g.id === id) ||
-        ACADEMIC_REFERENCES_DATA.some((r) => r.id === id)
+        CLINICAL_GUIDELINE_ID_SET.has(id) ||
+        RESEARCH_STUDY_ID_SET.has(id) ||
+        REGULATORY_UPDATE_ID_SET.has(id) ||
+        EVIDENCE_SUMMARY_ID_SET.has(id) ||
+        OFFICIAL_GUIDELINE_ID_SET.has(id) ||
+        ACADEMIC_REFERENCE_ID_SET.has(id)
       );
   }
 }

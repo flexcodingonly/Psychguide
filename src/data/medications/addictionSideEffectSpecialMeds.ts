@@ -83,7 +83,7 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
     brandNamesTR: ['Suboxone (dil altı film/tablet — Türkiye AMATEM’lerde kırmızı/özel protokol reçeteli)'],
     drugClass: 'Bağımlılık Tedavisi / Antidot',
     indications: ['Opioid Kullanım Bozukluğu idame ve detoksifikasyon tedavisi (1. basamak)'],
-    startingDose: 'İndüksiyon yalnızca hastada OBJEKTİF ORTA YOKSUNLUK (COWS ≥8–12) başladıktan sonra 2–4 mg dil altı ile başlatılır!',
+    startingDose: 'Geleneksel (standart) indüksiyonda hastada OBJEKTİF ORTA YOKSUNLUK (tipik olarak COWS ≥8–12) başladıktan sonra 2–4 mg dil altı ile başlatılır; uzun etkili/lipofilik opioidlerden (örn. metadon veya fentanil) geçişte seçilmiş olgularda yalnızca bağımlılık uzmanı gözetiminde düşük doz (mikro-indüksiyon) protokolleri uygulanabilir.',
     targetDose: '8–16 mg/gün (çoğu hastada idame aralığı)',
     maxDose: '24 mg/gün (buprenorfin eşdeğeri; tavan etki nedeniyle >24 mg ek yarar sağlamaz)',
     halfLife: '24–42 saat (dil altı)',
@@ -96,7 +96,7 @@ export const ADDICTION_SIDEEFFECT_SPECIAL_MEDS: Medication[] = [
     monitoringLabs: ['Başlangıç ve düzenli karaciğer enzimleri (LFT), idrar toksikolojisi, COWS skoru ve Türkiye AMATEM/e-reçete uyum kontrolleri.'],
     pregnancyLactation: 'Gebelikte opioid kullanım bozukluğunun tedavisinde standart kabul edilen ajanlardandır (monoterapi buprenorfin veya metadon — annede yoksunluk/tekrar eroin kullanımını önlemek fetüsü korur); emzirmede süt geçişi minimaldir (anne stabilse desteklenir).',
     clinicalPearls: [
-      'Parsiyel agonist olmasına karşın mü reseptörüne afinitesi morfin/eroin/metadondan YÜKSEKTİR; bu nedenle hasta tam opioid etkisi altındayken verilirse diğer opioidleri yerinden söküp şiddetli presipite yoksunluk yaratır!',
+      'Parsiyel agonist olmasına karşın mü reseptörüne afinitesi morfin/eroin/metadondan YÜKSEKTİR; bu nedenle geleneksel indüksiyonda hasta tam opioid etkisi altındayken verilirse diğer opioidleri yerinden söküp şiddetli presipite yoksunluk yaratır (bu yüzden standart indüksiyonda COWS ≥8–12 beklenir; özel düşük doz/mikro-indüksiyon protokolleri uzman merkezlerle sınırlıdır).',
       'Dil altı tablet/film YUTULMAZ ve ezilmez; dil altında tamamen erimesi beklenir (yutulursa ilk geçişte etkisizleşir).'
     ],
     formulationsTR: 'Türkiye’de Suboxone dil altı formları yetkili bağımlılık tedavi merkezleri (AMATEM) ve özel mevzuat protokolüyle kırmızı reçeteli olarak uygulanır.',

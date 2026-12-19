@@ -177,7 +177,7 @@ export const EMERGENCY_TOPICS_DATA: EmergencyTopic[] = [
       {
         step: '3. Seçilmiş Ağır Ajitasyon / Güvenlik Riskinde Kısa Süreli Farmakoterapi',
         action: 'NICE/kılavuzlar uyarınca antipsikotikler deliryum süresini kısaltmaz ve rutin verilmez! Yalnızca non-farmakolojik önlemlere rağmen hastanın kendisine/tedaviye (damar yolu çekme vb.) ciddi tehlikesi veya yoğun psikotik distresi varsa en düşük etkin dozda ve mümkün en kısa sürede kullanılır.',
-        cautionNote: 'Parkinson hastalığı veya Lewy cisimcikli demansı (LBD) olan hastalarda haloperidol başta olmak üzere yüksek D2 blokajı yapan antipsikotikler CİDDİ NÖROLEPTİK DUYARLILIK REAKSİYONUNA yol açar ve KONTRENDİKEDİR!'
+        cautionNote: 'Parkinson hastalığı veya Lewy cisimcikli demansı (LBD) olan hastalarda haloperidol resmi ürün bilgisinde KONTRENDİKEDİR; risperidon gibi yüksek potensli D2 antagonistleri ve (NICE NG71 uyarınca) olanzapin dahil motor durumu/nöroleptik duyarlılığı kötüleştiren antipsikotiklerden de kaçınılmalıdır.'
       }
     ],
     pharmacotherapyDosing: [

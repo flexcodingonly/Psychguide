@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "TRPSYCH_PAGESPEED_ZERO_REGRESSION_2026_12_19",
+  "input_reports": [
+    {
+      "name": "PageSpeed Insights(1).pdf",
+      "platform": "mobile",
+      "date_local": "2026-12-19 19:45+03:00",
+      "performance": 88,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "agent_crawl": "2/3",
+      "fcp_ms": 1500,
+      "lcp_ms": 1500,
+      "tbt_ms": 120,
+      "cls": 0.195,
+      "speed_index_ms": 3500,
+      "field_data": "unavailable"
+    },
+    {
+      "name": "PageSpeed Insights 2.pdf",
+      "platform": "desktop",
+      "date_local": "2026-12-19 19:45+03:00",
+      "performance": 90,
+      "accessibility": 97,
+      "best_practices": 100,
+      "seo": 100,
+      "agent_crawl": "3/3",
+      "fcp_ms": 400,
+      "lcp_ms": 1500,
+      "tbt_ms": 170,
+      "cls": 0.001,
+      "speed_index_ms": 1300,
+      "field_data": "unavailable"
+    }
+  ],
+  "repository": {
+    "full_name": "flexcodingonly/Psychguide",
+    "branch": "main",
+    "observed_head": "35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26",
+    "observed_head_date_utc": "2026-12-19T14:48:07Z",
+    "last_verified_tool_check": "2026-12-19",
+    "notes": "Base SHA observed via connected GitHub; do not assume AI Studio's last requested fixes have been pushed."
+  },
+  "measurement_uncertainty": "PageSpeed lab/one-run metrics only, not CrUX or proof of universal user experience. A score gain cannot be promised. Desktop accessibility 97 should not be flattened to 100.",
+  "preserve": {
+    "domains": [
+      "trpsikiyatri.com",
+      "psikiyatri.io"
+    ],
+    "canonical_primary": "trpsikiyatri.com",
+    "do_not_global_redirect_or_noindex_secondary": true,
+    "must_keep": [
+      "all TR and EN paths and direct URL SPA fallback",
+      "all existing medical articles, facts, safety notes, drug doses and warnings",
+      "complete content indexes and metadata",
+      "existing 159 meds, 120 disorders/conditions, 458 A-Z concepts when current inventory agrees",
+      "Psychopedia, Merak, Phenomena, Academix, Evidence Hub, Sexual Health, Prescribing Assistant, Adverse Effects, calculators, labs and 3D content",
+      "homepage/nav/footer visual identity, fonts, logos, icons, search, bookmarks",
+      "indexed SEO snapshots, canonical, hreflang, robots, sitemap, JSON-LD, llms and MCP endpoints",
+      "clinical review statuses and safe scoring restrictions; no auto approval"
+    ]
+  },
+  "findings": [
+    {
+      "id": "PSI-001",
+      "priority": "P0",
+      "category": "mobile_cls_initial_render",
+      "status": "confirmed_code_and_report_root_cause_hypothesis",
+      "measurement": {
+        "mobile_cls": 0.195,
+        "desktop_cls": 0.001,
+        "target_mobile_cls": "<=0.10"
+      },
+      "evidence": [
+        "Mobile PageSpeed report: layout shift score 0.195, shifted main selector <main style='max-width:1120px...'>.",
+        "index.html: #root contains SEO_SNAPSHOT_START/END with a full header, <main>, footer.",
+        "src/main.tsx: createRoot(...).render(<App/>); static markup is replaced, not hydrated.",
+        "scripts/seoHtmlRenderer.mjs generates the same semantic snapshot for deep routes."
+      ],
+      "files": [
+        "index.html",
+        "src/main.tsx",
+        "scripts/seoHtmlRenderer.mjs",
+        "scripts/prerender-dist.mjs",
+        "src/App.tsx"
+      ],
+      "safe_fix": "Diagnose with Lighthouse trace and PerformanceObserver layout-shift entries. Preserve indexable server HTML and content; make SSR snapshot-to-SPA transition visually stable. Consider true route-aware React SSR/hydration only if fully supported, or a tested visually equivalent SEO shell. Do not hide/remove semantic text, replace content with only noscript, or force hydration of mismatched markup.",
+      "validation": [
+        "JS enabled/disabled renders correct meaningful content",
+        "no hydration errors",
+        "no shift in mobile first viewport",
+        "all deep-link HTML, canonical, hreflang, JSON-LD, 404 preserved"
+      ]
+    },
+    {
+      "id": "PSI-002",
+      "priority": "P0",
+      "category": "mobile_logo_dimensions",
+      "status": "confirmed_in_report_and_source",
+      "measurement": {
+        "mobile_implicated_img": "/assets/aistudio/16FE1B8A-1D3C-4E8C-94F1-E2B8C0A100A4_84b5423c.png"
+      },
+      "evidence": [
+        "Mobile report: logo <img> identified as unsized image contributing to layout shift.",
+        "src/App.tsx: footer image uses h-9 sm:h-11 w-auto with no explicit width/height."
+      ],
+      "files": [
+        "src/App.tsx",
+        "src/components/AboutStudioView.tsx"
+      ],
+      "safe_fix": "Read actual file dimensions and natural aspect ratio, then add correct intrinsic width and height attributes (or aspect-ratio container) while preserving responsive CSS and existing image, alt, placement.",
+      "validation": [
+        "logo dimensions correct at 360/393/768/1280 CSS px",
+        "no logo distortion or UI layout regression"
+      ]
+    },
+    {
+      "id": "PSI-003",
+      "priority": "P1",
+      "category": "render_blocking_webfonts",
+      "status": "confirmed_in_report_and_source",
+      "measurement": {
+        "estimated_mobile_render_blocking_savings_ms": 730,
+        "google_fonts_request_duration_ms": 750
+      },
+      "evidence": [
+        "Mobile PageSpeed: fonts.googleapis.com stylesheet request and font files on render critical path.",
+        "index.html: synchronous Google Fonts CSS for Manrope, Source Serif 4 and JetBrains Mono; src/index.css uses all three."
+      ],
+      "files": [
+        "index.html",
+        "src/index.css",
+        "src/components/HomePortalView.tsx"
+      ],
+      "safe_fix": "Audit actual above-the-fold weights/glyph subsets. Prefer tested critical-font subset preload, local licensed WOFF2 if legally available, appropriate font-display and fallback metrics matching. Preserve typography, Turkish letters and English text; do not blanket-preload all fonts or aggressively strip weights.",
+      "validation": [
+        "layout stable while fonts load/are blocked",
+        "Turkish İ ı Ş ş Ğ ğ Ö ö Ü ü Ç ç look correct",
+        "no FOIT/CLS/LCP regression"
+      ]
+    },
+    {
+      "id": "PSI-004",
+      "priority": "P1",
+      "category": "initial_javascript_bundle",
+      "status": "confirmed_report_size_architecture_risk_not_proven_exact_dependency",
+      "measurement": {
+        "mobile_index_js_transfer_kib": 1921.3,
+        "reported_total_js_transfer_kib": 1985.7,
+        "estimated_unused_js_savings_kib": 120.7
+      },
+      "evidence": [
+        "Mobile report: /assets/index-BQEpHmpr.js 1,921.3 KiB transferred, React vendor 64.4 KiB.",
+        "src/utils/seoConfig.ts eagerly imports full medications/disorders/A-Z, i18n, neuropsychiatry and other content modules.",
+        "src/App.tsx lazy-loads many page views but seoConfig used synchronously by startup navigation."
+      ],
+      "files": [
+        "src/utils/seoConfig.ts",
+        "src/utils/navigation.ts",
+        "src/App.tsx",
+        "src/components/TopNavHeader.tsx",
+        "vite.config.ts"
+      ],
+      "safe_fix": "Use Vite bundle visualization/rollup metafile or stats to identify actual inclusion. Extract lightweight route/name/SEO metadata into fast initial-route index while retaining synchronous direct URL routing and dynamic SEO synchronization. Move detailed clinical content behind route-level dynamic imports without changing data or IDs. Avoid speculative manualChunks or replacing route data with stubs.",
+      "validation": [
+        "same route matches for all TR+EN slugs",
+        "smaller homepage initial transferred JS without another performance regression",
+        "same diagnosis/medication/term data and functions on demand"
+      ]
+    },
+    {
+      "id": "PSI-005",
+      "priority": "P1",
+      "category": "early_webmcp_initialization",
+      "status": "confirmed_in_code_unmeasured_performance_impact",
+      "measurement": {
+        "mobile_agent_crawl_passed": "2/3",
+        "desktop_agent_crawl_passed": "3/3"
+      },
+      "evidence": [
+        "src/main.tsx calls initWebMcpTools() synchronously before React root rendering.",
+        "src/utils/webMcp.ts imports seoConfig and additional search logic."
+      ],
+      "files": [
+        "src/main.tsx",
+        "src/utils/webMcp.ts"
+      ],
+      "safe_fix": "Profile blocking cost; if material, dynamically import/initialize safely after app bootstrap with non-blocking load and an agent-readiness safeguard. Do not remove any registered tools, schemas, routes, structured data, or agent functionality.",
+      "validation": [
+        "all existing WebMCP tools register correctly on eligible clients",
+        "agent crawl at least 2/3 mobile and 3/3 desktop, ideally higher",
+        "app renders despite WebMCP unsupported browser"
+      ]
+    },
+    {
+      "id": "PSI-006",
+      "priority": "P1",
+      "category": "css_render_blocking",
+      "status": "confirmed_in_report",
+      "measurement": {
+        "index_css_transfer_kib": 21.62,
+        "css_request_duration_ms": 260
+      },
+      "evidence": [
+        "Mobile report: /assets/index-BB7nvTOn.css in render-blocking requests."
+      ],
+      "files": [
+        "index.html",
+        "src/index.css",
+        "vite.config.ts"
+      ],
+      "safe_fix": "Profile critical CSS rather than remove stylesheet. Inline only small measured essential above-fold CSS if beneficial; keep complete Tailwind compiled stylesheet loading deterministically. No content flash or unstyled nav.",
+      "validation": [
+        "no FOUC",
+        "same responsive layout in light/dark supported modes",
+        "no missing style for lazy routes"
+      ]
+    },
+    {
+      "id": "PSI-007",
+      "priority": "P2",
+      "category": "cache_lifetime_unversioned_logo",
+      "status": "confirmed_in_report_and_source",
+      "measurement": {
+        "estimated_savings_kib": 2,
+        "current_ttl_days": 1
+      },
+      "evidence": [
+        "Mobile report: /trpsych-mark.png has 1 day TTL.",
+        "public/.htaccess gives unversioned PNG 1-day expiry while content-hashed asset names get immutable caching."
+      ],
+      "files": [
+        "public/.htaccess",
+        "src/components/MedicalThemeDecorations.tsx"
+      ],
+      "safe_fix": "Keep short TTL for stable unversioned path, or use content-hashed, versioned URL if deliberately changing long caching. Do not set immutable on mutable /trpsych-mark.png unversioned URL.",
+      "validation": [
+        "image cache invalidates after updates",
+        "correct logo after subsequent deployments",
+        "no stale image URLs"
+      ]
+    },
+    {
+      "id": "PSI-008",
+      "priority": "P2",
+      "category": "image_delivery_desktop",
+      "status": "confirmed_in_desktop_report",
+      "measurement": {
+        "estimated_desktop_image_savings_kib": 17
+      },
+      "evidence": [
+        "Desktop report: 'Improve image delivery' estimated savings ~17 KiB."
+      ],
+      "files": [
+        "src/components/HomePortalView.tsx",
+        "src/components/ResourcesPortalView.tsx",
+        "src/components/ClinicalHubView.tsx",
+        "src/assets/images"
+      ],
+      "safe_fix": "Identify exact nominated asset in full Lighthouse output before changing anything; use existing responsive source sets and actual display sizes. Avoid recompressing already-efficient assets that may degrade quality.",
+      "validation": [
+        "same visible images, responsive variants and alt text",
+        "no image dimension loss",
+        "no blurring"
+      ]
+    },
+    {
+      "id": "PSI-009",
+      "priority": "P1",
+      "category": "long_main_thread_tasks",
+      "status": "confirmed_in_report",
+      "measurement": {
+        "mobile_long_tasks": 3,
+        "desktop_long_tasks": 4,
+        "mobile_tbt_ms": 120,
+        "desktop_tbt_ms": 170
+      },
+      "evidence": [
+        "Both reports identify long main-thread tasks; mobile /assets/index...js accounts for one 167ms entry."
+      ],
+      "files": [
+        "src/App.tsx",
+        "src/utils/seoConfig.ts",
+        "src/i18n/enContentMap.ts",
+        "src/data/psychiatryAZ/expandedAZRouteIndex.ts"
+      ],
+      "safe_fix": "Use browser performance profile to locate tasks before implementing. Defer non-critical parsing/index generation, memoize stable lookups, lazy load expensive displays. Preserve search exactness and route resolution.",
+      "validation": [
+        "same search results/order",
+        "no delayed route rendering",
+        "no new interaction jank"
+      ]
+    },
+    {
+      "id": "PSI-010",
+      "priority": "P2",
+      "category": "desktop_touch_targets",
+      "status": "confirmed_in_desktop_report",
+      "measurement": {
+        "desktop_accessibility": 97,
+        "mobile_accessibility": 100
+      },
+      "evidence": [
+        "Desktop PageSpeed report: 'Touch targets do not have sufficient size or spacing'."
+      ],
+      "files": [
+        "src/components/TopNavHeader.tsx",
+        "src/components/HomePortalView.tsx",
+        "src/index.css"
+      ],
+      "safe_fix": "Use Lighthouse element-level target list (not provided by PDF) to alter only flagged clickable elements, ideally >=24 CSS px with sufficient separation and >=44 px on primary touch controls when possible. Do not globally pad buttons or redesign the nav.",
+      "validation": [
+        "no horizontal overflow",
+        "desktop header still fits",
+        "keyboard and pointer interactions unaffected"
+      ]
+    },
+    {
+      "id": "PSI-011",
+      "priority": "P2",
+      "category": "small_js_minification",
+      "status": "confirmed_in_reports",
+      "measurement": {
+        "estimated_savings_kib": 4
+      },
+      "evidence": [
+        "Reports show JS minification potential roughly 4 KiB, including icons vendor bundle."
+      ],
+      "files": [
+        "vite.config.ts"
+      ],
+      "safe_fix": "Confirm production minifier actually runs and whether icons-vendor chunk is necessary. Preserve tree shaking. No drastic production minifier change for tiny saving.",
+      "validation": [
+        "all SVG icons present and click targets work"
+      ]
+    },
+    {
+      "id": "PSI-012",
+      "priority": "P2",
+      "category": "agent_based_crawl",
+      "status": "needs_detailed_audit_not_enough_pdf_information",
+      "measurement": {
+        "mobile": "2/3",
+        "desktop": "3/3"
+      },
+      "evidence": [
+        "PageSpeed summary reports agent-based crawl 2/3 mobile and 3/3 desktop, without naming failed subtest."
+      ],
+      "files": [
+        "src/utils/webMcp.ts",
+        "public/.well-known/mcp/server-card.json",
+        "scripts/prerender-dist.mjs"
+      ],
+      "safe_fix": "Retrieve exact agent audit ID and impact from raw Lighthouse JSON. Preserve successful checks; correct only confirmed failure. Do not remove MCP.",
+      "validation": [
+        "all previous agent checks preserved"
+      ]
+    },
+    {
+      "id": "PSI-013",
+      "priority": "P2",
+      "category": "security_and_sourcemaps",
+      "status": "audits_are_advisory_not_confirmed_failures",
+      "measurement": {
+        "best_practices_both": 100
+      },
+      "evidence": [
+        "Both reports score Best Practices 100; desktop mentions HSTS, Trusted Types and missing source maps as advisory/informational details."
+      ],
+      "files": [
+        "public/.htaccess",
+        "server.ts",
+        "vite.config.ts"
+      ],
+      "safe_fix": "Do not force stricter CSP, Trusted Types or HSTS preload without cross-domain testing. Public source maps are not mandatory. Treat as separate security review only if exact failure is observed.",
+      "validation": [
+        "no new CSP errors",
+        "domain SSL and headers retained",
+        "all scripts/styles/fonts load"
+      ]
+    },
+    {
+      "id": "PSI-014",
+      "priority": "P0",
+      "category": "strict_zero_regression",
+      "status": "required_guardrail_not_a_defect",
+      "measurement": {
+        "audit_base_sha": "35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26"
+      },
+      "evidence": [
+        "Earlier scientific editorial audit has 33 findings under /mnt/data/TRPsikiyatri_2026-12-19_Bilimsel_Editoriyal_Denetim.json.",
+        "SEO critical routes depend on server-side route snapshots and content registries."
+      ],
+      "files": [
+        "scripts/generate-sitemap.ts",
+        "scripts/prerender-dist.mjs",
+        "src/utils/seoConfig.ts",
+        "tests/",
+        "public/.htaccess"
+      ],
+      "safe_fix": "Do not delete, merge or truncate clinical data or SEO content. Compare before/after full repo route inventory and critical content hashes. Never claim a regression-free result before passing checks.",
+      "validation": [
+        "git diff --stat + file deletions report",
+        "npm run lint",
+        "npm test",
+        "npm run build",
+        "npm run seo:validate",
+        "npm run seo:audit",
+        "direct URL TR+EN/404/manual flows"
+      ]
+    }
+  ],
+  "workflow": [
+    "Read all original PDFs plus previous editorial JSON/MD and master prompt.",
+    "Create a review branch with zero modifications to production/main until tests pass.",
+    "Snapshot route counts/indexability statuses/content hashes, bundle graph and screencaps before changes.",
+    "Fix mobile CLS main/snapshot mechanism first; then logo intrinsic sizing; then webfont strategy.",
+    "Profile and safely split initial JS dependencies; never delete or replace source data with stub.",
+    "Tune modest cache/minification/image/touch target warnings only after tracing exact elements.",
+    "Run full compile/test/build/SEO audit, DOM diff, bundle size and browser before/after visual regression.",
+    "Publish only tested set; report unresolved risks transparently."
+  ],
+  "success_criteria": {
+    "hard_must_pass": [
+      "No clinical/metadata content loss, no route count drop without documented approved reasons",
+      "No regression in current indexability/canonicals/hreflang and no new 404s",
+      "No verified-good SEO/structured data removed or duplicated",
+      "No mobile or desktop UI regression, no broken deep links/search/controls",
+      "All available tests green; no lint/type/build failures"
+    ],
+    "performance_targets_not_guaranteed": [
+      "mobile CLS <= 0.10, ideally <0.05 in repeated runs",
+      "maintain or improve mobile LCP <= 1.5s and desktop <= 1.5s",
+      "maintain or improve mobile overall score >=88 and desktop >=90",
+      "move mobile 88 toward 95 only when reproducible without content loss"
+    ],
+    "required_report": [
+      "head SHA before/after",
+      "file list and diff stats",
+      "before/after route counts",
+      "before/after main JS/CSS transfer and chunks",
+      "before/after mobile CLS trace",
+      "pass/fail of each test",
+      "SEO snapshot DOM/js vs no-js validation",
+      "remaining unresolved/blocked issues"
+    ]
+  }
+}

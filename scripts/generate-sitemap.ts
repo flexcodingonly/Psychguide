@@ -110,7 +110,8 @@ import {
   getLocalizedMedication,
   getLocalizedScale
 } from '../src/i18n/enClinicalData';
-import { findAnyAZEntryBySlug, getLocalizedSymptom, getSymptomEnSlug } from '../src/i18n/enSymptomsData';
+import { findAnyAZEntryBySlug, getLocalizedSymptom, getSymptomEnSlug, toKebabSlug } from '../src/i18n/enSymptomsData';
+import { EXPANDED_AZ_ROUTE_META_LIST, EXPANDED_AZ_ROUTE_ALIASES } from '../src/data/psychiatryAZ/expandedAZRouteIndex';
 import { buildUniversalSemanticSeo } from './semanticSeoEngine';
 import {
   reconcileSeoLastmodManifest,
@@ -130,6 +131,7 @@ import {
   ADVERSE_EFFECT_CATEGORY_LABELS,
   ADVERSE_EFFECTS_BIBLIOGRAPHY_57,
   ADVERSE_EFFECTS_EVIDENCE_METHOD,
+  ADVERSE_EFFECTS_LEGACY_SLUG_MAP,
   PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES,
   mapConfidenceLabel
 } from '../src/data/psychiatricAdverseEffectsData';
@@ -143,6 +145,10 @@ import {
   getContextualRelatedLinksForDisorder,
   getContextualRelatedLinksForMedication
 } from '../src/data/clinicalConnections';
+import {
+  EVIDENCE_SUMMARY_CARDS,
+  VERIFIED_REGULATORY_UPDATES
+} from '../src/data/prescribingEvidenceAdapter';
 
 import { resolveConfiguredPrimaryDomain, SECONDARY_MAIN_DOMAIN } from '../src/utils/domainConfig';
 
@@ -1128,7 +1134,7 @@ const routeSpecs: RoutePairSpec[] = [
     ],
     semanticTr: {
       summaryMeta: [
-        { label: 'Aranabilir Monograf', value: `${MEDICATIONS_DATA.length} Psikotrop İlaç` },
+        { label: 'Aranabilir Monograf', value: `${MEDICATIONS_DATA.length} Psikiyatrik ve Nöropsikiyatrik İlaç` },
         { label: 'Organ Sekmeleri', value: 'Böbrek · Karaciğer · Kalp' },
         { label: 'Karşılaştırma', value: '2–3 İlaç Yan Yana Tablo' }
       ],
@@ -1147,7 +1153,7 @@ const routeSpecs: RoutePairSpec[] = [
     },
     semanticEn: {
       summaryMeta: [
-        { label: 'Searchable Monographs', value: `${MEDICATIONS_DATA.length} Psychotropic Agents` },
+        { label: 'Searchable Monographs', value: `${MEDICATIONS_DATA.length} Psychiatric & Related Neuropsychiatric Agents` },
         { label: 'Organ Tabs', value: 'Renal · Hepatic · Cardiac' },
         { label: 'Drug Compare', value: '2–3 Medications Side by Side' }
       ],
@@ -1255,7 +1261,11 @@ const routeSpecs: RoutePairSpec[] = [
           headers: ['Durum', 'Editöryal Durum', 'Kısa Açıklama'],
           rows: PATIENT_GUIDE_REGISTRY.map((p) => [
             p.trName,
-            p.isIndexable ? 'Hekim Gözden Geçirmeli' : 'Eğitsel Referans',
+            p.clinicalReviewedAt && p.reviewerIdOrRole && p.clinicalReviewStatus === 'reviewed'
+              ? 'Hekim İncelemesinden Geçmiş'
+              : p.isIndexable
+                ? 'Yayında · İmza Kaydı Bekliyor'
+                : 'Eğitsel Referans (Klinik İnceleme Sürecinde)',
             p.trSeoDesc
           ])
         }
@@ -1276,7 +1286,11 @@ const routeSpecs: RoutePairSpec[] = [
             const enG = ENGLISH_DISORDER_GUIDES[p.enGuideKey as keyof typeof ENGLISH_DISORDER_GUIDES];
             return [
               enG?.name || p.enSlug,
-              p.isIndexable ? 'Physician Reviewed' : 'Educational Reference',
+              p.clinicalReviewedAt && p.reviewerIdOrRole && p.clinicalReviewStatus === 'reviewed'
+                ? 'Physician Reviewed'
+                : p.isIndexable
+                  ? 'Published · Formal Sign-Off Pending'
+                  : 'Educational Reference (In Clinical Review Queue)',
               enG?.warmIntro || `${enG?.name || p.enSlug} patient and family mental health guide.`
             ];
           })
@@ -1872,14 +1886,14 @@ const routeSpecs: RoutePairSpec[] = [
     relatedEn: MEDICATIONS_DATA.map(m => ({ label: `${ENGLISH_GENERIC_MED_NAMES[m.id] || m.genericName} (${ENGLISH_DRUG_CLASS[m.drugClass] || m.drugClass})`, href: `/en/clinical/medications/${m.id}` })),
     semanticTr: {
       summaryMeta: [
-        { label: 'Toplam İlaç Monografı', value: `${MEDICATIONS_DATA.length} Psikotrop Ajan` },
+        { label: 'Toplam İlaç Monografı', value: `${MEDICATIONS_DATA.length} Psikiyatrik ve Nöropsikiyatrik Ajan` },
         { label: 'Kapsam', value: 'Dozaj · CYP450 · Reseptör · Gebelik/Emzirme · İzlem' }
       ],
       editorialNote:
         'Dozaj ve kontrendikasyon bilgileri Maudsley, Stahl, FDA, EMA ve TİTCK KÜB kaynaklarına dayanır; klinik reçeteleme öncesinde güncel yerel ruhsat metinleri doğrulanmalıdır.',
       tables: [
         {
-          caption: `Psikotrop İlaç Sınıfları Özeti (${MEDICATIONS_DATA.length} Monograf)`,
+          caption: `Psikofarmakoloji ve Nöropsikiyatrik İlaç Sınıfları Özeti (${MEDICATIONS_DATA.length} Monograf)`,
           headers: ['İlaç Sınıfı', 'Ajan Sayısı', 'Örnek İlaçlar'],
           rows: Array.from(
             MEDICATIONS_DATA.reduce<Map<string, string[]>>((acc, m) => {
@@ -1894,7 +1908,7 @@ const routeSpecs: RoutePairSpec[] = [
     },
     semanticEn: {
       summaryMeta: [
-        { label: 'Medication Monographs', value: `${MEDICATIONS_DATA.length} Psychotropic Agents` },
+        { label: 'Medication Monographs', value: `${MEDICATIONS_DATA.length} Psychiatric & Neuropsychiatric Agents` },
         { label: 'Scope', value: 'Dosing · CYP450 · Receptors · Perinatal · Lab Monitoring' }
       ],
       editorialNote:
@@ -2227,10 +2241,19 @@ const buildPatientGuideSemanticPayload = (
         sections: fallbackDesc ? [{ heading: 'Overview', paragraphs: [fallbackDesc] }] : undefined
       };
     }
+    const regGuide = PATIENT_GUIDE_REGISTRY.find((g) => g.enGuideKey === guideKey || g.key === guideKey);
+    const hasFormalSignoff = Boolean(regGuide?.clinicalReviewedAt && regGuide?.reviewerIdOrRole && trSource?.clinicalReviewStatus === 'reviewed');
     return {
       summaryMeta: [
         { label: 'Audience', value: 'Patients, Families & Caregivers' },
-        { label: 'Editorial Status', value: trSource?.clinicalReviewStatus === 'reviewed' ? 'Physician-Reviewed Educational Guide' : 'Educational Reference (In Clinical Review Queue)' },
+        {
+          label: 'Editorial Status',
+          value: hasFormalSignoff
+            ? 'Physician-Reviewed Educational Guide'
+            : trSource?.clinicalReviewStatus === 'reviewed'
+              ? 'Published Educational Guide (Formal Sign-Off Pending)'
+              : 'Educational Reference (In Clinical Review Queue)'
+        },
         { label: 'Clinical Basis', value: 'DSM-5-TR / ICD-11 / NICE / NHS Consensus' }
       ],
       editorialNote:
@@ -2296,12 +2319,18 @@ const buildPatientGuideSemanticPayload = (
     };
   }
 
+  const regGuide = PATIENT_GUIDE_REGISTRY.find((g) => g.enGuideKey === guideKey || g.key === guideKey);
+  const hasFormalSignoff = Boolean(regGuide?.clinicalReviewedAt && regGuide?.reviewerIdOrRole && trGuide.clinicalReviewStatus === 'reviewed');
   return {
     summaryMeta: [
       { label: 'Hedef Kitle', value: 'Hasta, Aile ve Yakınlar İçin Rehber' },
       {
         label: 'Editöryal Durum',
-        value: trGuide.clinicalReviewStatus === 'reviewed' ? 'Hekim Gözden Geçirmeli Bilimsel Rehber' : 'Eğitsel Referans (Klinik İnceleme Sürecinde)'
+        value: hasFormalSignoff
+          ? 'Hekim İncelemesinden Geçmiş Bilimsel Rehber'
+          : trGuide.clinicalReviewStatus === 'reviewed'
+            ? 'Yayınlanmış Eğitsel Rehber (İmza Kaydı Bekliyor)'
+            : 'Eğitsel Referans (Klinik İnceleme Sürecinde)'
       },
       { label: 'Bilimsel Dayanak', value: 'DSM-5-TR / ICD-11 / NICE / NHS İlkeleri' }
     ],
@@ -2563,7 +2592,7 @@ for (const sym of COMMON_SYMPTOMS_DATA) {
 }
 
 // 7B. All Expanded Psychiatry A–Z Entries (Part 1–10 + Part 4B = 282 entries)
-// Standalone localized routes emitted for every valid unique entry; unreviewed entries stay noindex, follow until physician review.
+// Standalone localized routes emitted for every valid unique entry; clinical signoff is tracked separately via editorialReviewStatus and never inferred from indexability.
 for (const exp of EXPANDED_AZ_ENTRIES) {
   const isReviewed = exp.editorialReviewStatus === 'physician_reviewed';
 
@@ -2603,8 +2632,8 @@ for (const exp of EXPANDED_AZ_ENTRIES) {
       { label: 'Tıbbi / İngilizce Terim', value: `${exp.medicalTermTr} · ${exp.englishTerm}` }
     ],
     editorialNote: isReviewed
-      ? 'Hekim tarafından gözden geçirilmiş bilimsel Psikiyatri A–Z başvurusu. Bilgilendirme amaçlıdır; tanı ve tedavi hekim değerlendirmesi gerektirir.'
-      : 'Bilimsel Psikiyatri A–Z referans girişi. Eğitim ve bilgilendirme amaçlıdır; bireysel tanı ve tedavi için hekim değerlendirmesi gereklidir.',
+      ? 'Hekim tarafından gözden geçirilmiş bilimsel Psikiyatri A–Z başvurusu. Listelenen kaynakça konu düzeyinde genel referans niteliğindedir; tanı ve tedavi hekim değerlendirmesi gerektirir.'
+      : 'Bilimsel Psikiyatri A–Z referans girişi. Listelenen kaynakça konu düzeyinde genel bibliyografya olup bireysel iddia bazlı doğrulama yerine geçmez; tanı ve tedavi için hekim değerlendirmesi gereklidir.',
     warnings:
       exp.emergencySignsTr && exp.emergencySignsTr.length > 0
         ? [{ title: 'Acil Uyarı İşaretleri', items: exp.emergencySignsTr }]
@@ -2666,8 +2695,8 @@ for (const exp of EXPANDED_AZ_ENTRIES) {
       { label: 'Clinical Term', value: exp.englishTerm }
     ],
     editorialNote: isReviewed
-      ? 'Physician-reviewed scientific Psychiatry A–Z reference entry. Educational use only; individualized diagnosis requires clinical evaluation.'
-      : 'Scientific Psychiatry A–Z reference entry for educational purposes; individualized diagnosis requires qualified clinical evaluation.',
+      ? 'Physician-reviewed scientific Psychiatry A–Z reference entry. Listed references reflect topic-level bibliography; individualized diagnosis requires clinical evaluation.'
+      : 'Scientific Psychiatry A–Z reference entry for educational purposes. Listed references reflect general topic bibliography rather than individual claim verification; clinical diagnosis requires qualified evaluation.',
     warnings:
       exp.emergencySignsEn && exp.emergencySignsEn.length > 0
         ? [{ title: 'Emergency Warning Signs', items: exp.emergencySignsEn }]
@@ -3644,8 +3673,9 @@ for (const draft of DRAFT_PATIENT_GUIDES) {
 
 for (const topic of SEXUAL_HEALTH_TOPICS) {
   const mod = SEXUAL_HEALTH_MODULES.find((m) => m.id === topic.moduleId);
-  const isTopicNoIndex = topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
-  if (!isTopicNoIndex) continue;
+  const isPendingOrDevelopingTopic =
+    topic.clinicalReviewStatus !== 'physician_reviewed' || topic.contentStatus !== 'substantive';
+  if (!isPendingOrDevelopingTopic) continue;
 
   for (const lang of ['tr', 'en'] as const) {
     const slug = lang === 'en' ? topic.enSlug : topic.trSlug;
@@ -3697,7 +3727,7 @@ for (const topic of SEXUAL_HEALTH_TOPICS) {
         : {
             summaryMeta: [
               { label: 'Modül', value: mod ? `${mod.number} · ${mod.titleTr}` : 'Cinsellik & Psikoloji' },
-              { label: 'Editöryal Durum', value: 'Bilimsel Referans (Klinik İnceleme Sürecinde)' }
+              { label: 'Editöryal Durum', value: 'Eğitsel Referans (Klinik İnceleme Sürecinde)' }
             ],
             editorialNote:
               topic.contentStatus === 'developing'
@@ -5210,6 +5240,100 @@ export const SYMPTOM_SLUG_PAIRS: ReadonlyArray<[string, string]> = ${JSON.string
 fs.writeFileSync(
   path.resolve(ROOT_DIR, 'src/data/symptomSlugPairs.generated.ts'),
   generatedSymptomPairsSource,
+  'utf-8'
+);
+
+const generatedRouteLookupSource = `// Auto-generated by scripts/generate-sitemap.ts.
+// Compact, prose-free route & slug lookup tables so navigation/routeCore avoids bundling heavy clinical datasets.
+
+export const DISORDER_ROUTE_IDS: readonly string[] = ${JSON.stringify(DISORDERS_DATA.map((d) => d.id))};
+export const MEDICATION_ROUTE_IDS: readonly string[] = ${JSON.stringify(MEDICATIONS_DATA.map((m) => m.id))};
+export const SCALE_ROUTE_IDS: readonly string[] = ${JSON.stringify(SCALES_DATA.map((s) => s.id))};
+export const EMERGENCY_ROUTE_IDS: readonly string[] = ${JSON.stringify(EMERGENCY_TOPICS_DATA.map((e) => e.id))};
+export const SPECIAL_AREA_ROUTE_IDS: readonly string[] = ${JSON.stringify(SPECIAL_AREAS_DATA.map((sp) => sp.id))};
+
+export const EXPERIMENTAL_ROUTE_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  ENGLISH_EXPERIMENTAL_META.map((item) => [item.key, item.trSlug, item.enSlug])
+)};
+
+export const CANONICAL_AZ_ROUTE_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  COMMON_SYMPTOMS_DATA.map((sym) => [sym.slug, getSymptomEnSlug(sym), toKebabSlug(sym.englishTerm)])
+)};
+
+export const EXPANDED_AZ_ROUTE_TUPLES: ReadonlyArray<readonly [string, string]> = ${JSON.stringify(
+  EXPANDED_AZ_ROUTE_META_LIST.map((exp) => [exp.slug, exp.enSlug])
+)};
+
+export const EXPANDED_AZ_ROUTE_ALIASES_COMPACT: Record<string, string> = ${JSON.stringify(EXPANDED_AZ_ROUTE_ALIASES)};
+
+export const SEXUAL_HEALTH_TOPIC_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  SEXUAL_HEALTH_TOPICS.map((t) => [t.id, t.trSlug, t.enSlug])
+)};
+
+export const NEUROPSYCH_TOPIC_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  NEUROPSYCHIATRY_TOPICS.map((t) => [t.id, t.trSlug, t.enSlug])
+)};
+
+export const MEDCALC_ROUTE_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  MEDCALC_META_ITEMS.map((item) => [item.id, item.trSlug, item.enSlug])
+)};
+
+export const LAB_ATLAS_ROUTE_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  LAB_ATLAS_META_ITEMS.map((item) => [item.id, item.trSlug, item.enSlug])
+)};
+
+export const MEDPSYCH_ROUTE_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  MEDPSYCH_META_ITEMS.map((item) => [item.id, item.trSlug, item.enSlug])
+)};
+
+export const ADVERSE_EFFECT_ROUTE_TUPLES: ReadonlyArray<readonly [string, string]> = ${JSON.stringify(
+  PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.map((a) => [a.slug, a.slugEN])
+)};
+
+export const ADVERSE_EFFECTS_LEGACY_SLUGS_COMPACT: Record<string, string> = ${JSON.stringify(ADVERSE_EFFECTS_LEGACY_SLUG_MAP)};
+
+export const MERAK_ARCHIVE_TOTAL_PAGES_COMPACT: number = ${MERAK_ARCHIVE_TOTAL_PAGES};
+
+export const MERAK_CONCEPT_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  MERAK_ENTRIES.map((e) => [e.id, e.slugTr, e.slugEn])
+)};
+
+export const RARE25_STANDALONE_TUPLES: ReadonlyArray<readonly [string, string, string]> = ${JSON.stringify(
+  RARE25_STANDALONE_CONCEPTS.map((c) => [c.id, c.slugTr, c.slugEn])
+)};
+
+export const PHENOMENA_STANDALONE_ROUTE_IDS: readonly string[] = ${JSON.stringify(
+  PHENOMENA_STANDALONE_TERMS.map((t) => t.id)
+)};
+
+export const CLINICAL_GUIDELINE_ROUTE_IDS: readonly string[] = ${JSON.stringify(
+  CLINICAL_GUIDELINES_DATA.map((g) => g.id)
+)};
+
+export const OFFICIAL_GUIDELINE_ROUTE_IDS: readonly string[] = ${JSON.stringify(
+  OFFICIAL_GUIDELINES_REGISTRY.map((g) => g.id)
+)};
+
+export const RESEARCH_STUDY_ROUTE_IDS: readonly string[] = ${JSON.stringify(
+  RESEARCH_STUDIES_DATA.map((s) => s.id)
+)};
+
+export const ACADEMIC_REFERENCE_ROUTE_IDS: readonly string[] = ${JSON.stringify(
+  ACADEMIC_REFERENCES_DATA.map((r) => r.id)
+)};
+
+export const EVIDENCE_SUMMARY_ROUTE_IDS: readonly string[] = ${JSON.stringify(
+  EVIDENCE_SUMMARY_CARDS.map((c) => c.id)
+)};
+
+export const REGULATORY_UPDATE_ROUTE_IDS: readonly string[] = ${JSON.stringify(
+  VERIFIED_REGULATORY_UPDATES.map((u) => u.id)
+)};
+`;
+
+fs.writeFileSync(
+  path.resolve(ROOT_DIR, 'src/data/routeLookup.generated.ts'),
+  generatedRouteLookupSource,
   'utf-8'
 );
 

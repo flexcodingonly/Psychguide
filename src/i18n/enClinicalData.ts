@@ -756,7 +756,7 @@ const CURATED_EN_DISORDERS: Record<string, EnDisorderDetail> = {
       'Borderline Personality Disorder (reactive mood shifts lasting hours vs multi-day episodes)'
     ],
     firstLineTreatments: [
-      'Bipolar II Depression: Quetiapine monotherapy (Level 1 in CANMAT/ISBD 2018); second-line options include lithium, lamotrigine, or carefully monitored adjunctive antidepressants paired with mood stabilization where appropriate.',
+      'Bipolar II Depression: Quetiapine monotherapy (CANMAT/ISBD 2018 native Level 1); second-line options include lithium, lamotrigine, or carefully monitored adjunctive antidepressants paired with mood stabilization where appropriate.',
       'Hypomania & Maintenance: Lithium, lamotrigine, or quetiapine + Interpersonal and Social Rhythm Therapy (IPSRT).',
       'Avoid unopposed antidepressant monotherapy in patients with mixed features or rapid cycling.'
     ],
@@ -1177,7 +1177,7 @@ function toStructuredTreatments(items: string[]): Disorder['firstLineTreatments'
     return {
       category: category as Disorder['firstLineTreatments'][number]['category'],
       recommendation: entry,
-      levelOfEvidence: 'Guideline Consensus (Level 1 / First-Line)'
+      levelOfEvidence: 'Guideline Consensus (First-Line)'
     };
   });
 }

@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { DISORDERS_DATA } from '../data/disordersData';
 import { useLanguage } from '../i18n/LanguageContext';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 import { NavSection, UserPortalMode } from '../types';
 
 interface ChildPsychiatryViewProps {

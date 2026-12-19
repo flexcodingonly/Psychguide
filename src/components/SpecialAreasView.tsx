@@ -14,7 +14,7 @@ import {
 import { SPECIAL_AREAS_DATA } from '../data/specialAreasData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SPECIAL_AREAS_DATA_EN } from '../i18n/enProtocolsPart1';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 
 const EN_SPECIAL_CATEGORIES: Record<string, { full: string; short: string }> = {
   'Konsültasyon-Liyezon (CLP)': { full: 'Consultation-Liaison (CLP)', short: 'CLP Medicine' },

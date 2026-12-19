@@ -1,0 +1,113 @@
+TRPSIKIYATRI / TRPSYCH LABS — PAGESPEED ZERO-REGRESSION REPAIR
+ONE-PROMPT IMPLEMENTATION — 19 DECEMBER 2026
+READ ALL ATTACHED FILES FIRST. DO NOT SIMPLY REPORT OR SAY "DONE".
+
+ROLE
+Act as a cautious senior React/TypeScript/Vite performance engineer with knowledge of SPA prerendering, web accessibility, SEO, scientific medical content and PHP/cPanel/Apache deployment constraints. Work in the ACTUAL flexcodingonly/Psychguide repository, not a demo or regenerated project.
+
+ATTACHED EVIDENCE
+- PageSpeed Insights(1).pdf = MOBILE Lighthouse run 19 Dec 2026, 19:45 Istanbul
+- PageSpeed Insights 2.pdf = DESKTOP Lighthouse same timestamp
+- TRPsikiyatri_PageSpeed_Koruyucu_Duzeltme_2026-12-19.json = 14 issues with source targets, risks and acceptance tests
+- The previous 33-issue TRPsikiyatri_2026-12-19_Bilimsel_Editoriyal_Denetim.json, previous detailed scientific audit and ZEN master prompt (if accessible): do not overwrite or undo the scientific/editorial corrections. Reconcile with them.
+
+OBSERVED BASELINE FROM PDF
+- Mobile Lighthouse: Performance 88, Accessibility 100, Best Practices 100, SEO 100, Agent Crawl 2/3. FCP 1.5 s, LCP 1.5 s, TBT 120 ms, CLS 0.195, Speed Index 3.5 s.
+- Desktop Lighthouse: Performance 90, Accessibility 97, Best Practices 100, SEO 100, Agent Crawl 3/3. FCP 0.4 s, LCP 1.5 s, TBT 170 ms, CLS 0.001, Speed Index 1.3 s.
+- No real-user CrUX data on these URLs. These are ONE-RUN lab results, not guaranteed subsequent scores.
+- Mobile render blocking: estimated 730 ms; CSS 21.6 KiB, Google Fonts CSS 750 ms. Main index JS approximately 1,921.3 KiB transferred; total measured JS approximately 1,985.7 KiB, 120.7 KiB estimated unused. Logo without declared intrinsic dimensions. 3 long mobile tasks, 4 desktop tasks. Desktop touch-target audit reduces accessibility to 97.
+- Primary goals: mobile CLS <=0.10 (ideally <=0.05), smaller initial JS & stable page, while maintaining/improving FCP/LCP/TBT and zero regressions.
+
+BASE HEAD
+The last connector-verified main HEAD was 35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26 (19 Dec 2026 14:48 UTC), but this may have changed after the user sent the earlier editorial prompt.
+BEFORE ANY PATCH: read current HEAD and git status; do not overwrite concurrent AI Studio changes. If changes are in progress, integrate on a separate branch without discarding them.
+
+NON-NEGOTIABLE PROTECTION
+A. Do NOT remove, replace with placeholders, abridge, summarize, deduplicate by deleting or truncate any pages, sections, medical records, drugs, scales, treatment algorithms, warnings, research papers, sources, clinical datasets, search indices, metadata, or translations.
+B. Preserve original route names and direct deep-link access in both TR and EN, canonical to trpsikiyatri.com, both trpsikiyatri.com and psikiyatri.io active, current 301/404 behavior where correct, hreflang, JSON-LD, public sitemaps, robots, llms, WebMCP, search/filter behavior, all SEO keywords and any existing noindex/review rules.
+C. Preserve all components/experiences: Home, Explore, Patient, Professional, Psychopedia, Merak, Phenomena, Academix/Evidence Hub, Prescribing Assistant, Adverse Effects Atlas, 3D Lab, Sex/Psychology, Neuropsychiatry, scales, calculators, search, bookmarks, TR/EN toggles and footer.
+D. Preserve premium color scheme, design, font appearance, logo, responsive card geometry, icons, footer, interactivity, keyboard focus and accessible semantics. No broad redesign.
+E. NEVER downgrade clinical safety, invent verification, label drafts as reviewed, or turn off necessary tests to make scores pass.
+F. Do not delete the SEO semantic static HTML/route snapshot or hide content solely from users while presenting it to crawlers. Avoid cloaking or blank client-first pages. Do not replace rich route-specific SSR content with an empty SPA root/noscript-only solution. Do not use hydrateRoot on non-matching HTML. Keep meaningful HTML and no-JS content for crawlers and real users.
+G. No blind cache-control immutable for /trpsych-mark.png or other mutable unhashed paths. No hasty HSTS preload, restrictive CSP/Trusted Types or unneeded sourcemaps that could break functionality/security.
+H. Change only performance-related code plus supporting tests and reports. Do not change clinical copy, diagnoses, doses, numeric thresholds, references, guidelines or legal wording in this task.
+
+STEP 0 — CAPTURE BASELINES
+1) Verify repository HEAD and whether previous editorial updates exist. Do not reuse stale base patch locations.
+2) Inventory ALL source data files and serialized route counts, indexable/noindex counts, canonical/hreflang/metadata and keywords before edits. Save a machine-readable baseline to a locally generated artifact or test fixture. Do not commit enormous generated baseline unnecessarily.
+3) Build once in a clean state, record dist asset sizes (main JS, React vendor, CSS, fonts/images), module graph, console errors and all test results. If build is already broken, isolate current failures rather than attributing them to edits.
+4) Capture stable mobile screenshots and screen recordings at 360x800 and 393x852 CSS pixels plus desktop 1365x768; record first painted DOM and shift attribution from Chromium Performance panel / PerformanceObserver({type:'layout-shift'}). JS-on and JS-off routes required.
+5) Audit home and representative direct TR/EN deep links: condition, A-Z term, medication, guide, sexual health, Merak/Psychopedia, experimental, invalid 404. Use ACTUAL route registry paths.
+
+STEP 1 — P0 MOBILE CLS: REPAIR THE REAL SOURCE
+Important code facts to check:
+- index.html #root holds a long SEO_SNAPSHOT header, <main style='max-width:1120px;margin:0 auto;padding:32px 20px;'> and footer.
+- scripts/seoHtmlRenderer.mjs creates the same structure for prerendered deep routes.
+- src/main.tsx runs createRoot(...).render(<App/>), replacing the above server HTML.
+- Lighthouse 0.195 shift attributes the initial <main> and an unsized TRPsych Labs footer image, plus font loading.
+Therefore investigate the large snapshot-to-SPA DOM replacement as the PRINCIPAL CLS hypothesis; do not assume the logo is the only cause.
+
+Find a technically correct, SEO-safe strategy:
+- Prefer keeping meaningful route-specific prerendered HTML and implementing a visually stable initial UI shell/true route-appropriate rendering if feasible.
+- Preserve crawlable no-JS content and client URL links; avoid sudden global hide/blank FCP tricks, incompatible hydration, duplicate hidden copies or click-blocking overlays.
+- Maintain content parity and semantics between initial response and client-rendered page.
+- Capture actual LayoutShift sources before and after; fix root cause, not by hiding Lighthouse markers or manipulating scores.
+
+STEP 2 — P0 FOOTER LOGO, IMAGE DIMENSIONS
+- src/App.tsx footer approximately line 2066 uses `/assets/aistudio/16FE1B8A-1D3C-4E8C-94F1-E2B8C0A100A4_84b5423c.png` with `h-9 sm:h-11 w-auto` but no width/height.
+- Read actual pixel size from the PNG (never guess aspect ratio). Add intrinsic width and height attributes or aspect-ratio-reserved wrapper while keeping same rendered CSS size, responsive breakpoints, alt and image file. Check other visible images lacking dimensions.
+- Existing MedicalBrandLogo uses intrinsic width/height; preserve.
+
+STEP 3 — RENDER-BLOCKING FONTS/CSS
+- index.html currently synchronously imports a Google Fonts stylesheet for Manrope, Source Serif 4, JetBrains Mono. src/index.css defines the design system families.
+- Profile the actual font CSS and WOFF2 download waterfall. If there is a provably better non-breaking option, use lawful subsetted self-hosted fonts with only required weights/scripts, font-display strategy, size-adjust fallback metrics, selective preload. Otherwise retain existing visuals and improve priority conservatively.
+- Ensure glyphs İ ı Ş ş Ğ ğ Ü ü Ö ö Ç ç and both languages render correctly.
+- DO NOT remove Source Serif 4 or replace with generic fonts in a way that changes brand typography. Do not preload every font or defer core CSS to produce FOUC.
+- Consider small verified critical CSS only; preserve full production Tailwind CSS and lazy view styles.
+
+STEP 4 — ANALYZE 1.9MB STARTUP JS WITHOUT DATA LOSS
+- Inspect production Vite/Rollup module graph first: DO NOT merely modify manualChunks randomly.
+- src/utils/seoConfig.ts imports heavy DISORDERS_DATA, MEDICATIONS_DATA, ENGLISH_DISORDER_GUIDES, COMMON_SYMPTOMS_DATA, expanded A-Z route index, adverse effects and many other feature modules; imported by initial route/navigation. This is a strong architecture hypothesis for initial payload.
+- src/main.tsx initializes WebMCP immediately and that module imports seoConfig; verify whether it adds synchronous work.
+- Keep the FIRST ROUTE RESOLUTION synchronous, accurate, and complete. Create a LIGHTWEIGHT read-only route metadata lookup, or split heavy modules from route lookup using canonical typed shared registries. Load full clinical content only on the relevant page via async import.
+- Preserve every one of the current data records and associations; do not create simplified fake records. Do not break deep links, browser back/forward, lazy-loaded sections, SEO title/description, search index, contextual links, error boundaries, or WebMCP.
+- Keep professional calculators, emergency tools, drugs, SEO generation and 3D Lab functioning after split.
+- Record before/after INITIAL network transfer for index JS and all chunks; shifting 1.9MB into a still eagerly-loaded vendor chunk is NOT a win.
+- No needless library or React major version upgrade. No large architectural rewrite unless tests support it.
+
+STEP 5 — SMALLER FINDINGS
+- Cache: /trpsych-mark.png 1-day caching only saves ~2KiB; preserve freshness. If moving to long cache, use a hashed filename and update all references.
+- Images: ~17KiB desktop improvement only if identified asset and no visible quality loss. Existing WebP/srcSet should be preserved.
+- JavaScript minification: ~4KiB estimated. A low-priority optimization; avoid fragile bundler changes.
+- Desktop accessibility 97 due to insufficient touch-target size/spacing; identify exact offending element and fix only those targets. Don't degrade mobile 100 or make header overflow.
+- Mobile agent-based crawl 2/3 vs desktop 3/3: retrieve exact failed subtest before action; NEVER remove functional WebMCP or structured SEO content to pass PageSpeed.
+- Desktop Best Practices 100 and SEO 100: don't classify HSTS/Trusted Types/source-map advisory lines as proven critical faults. Any header change requires dual-domain compatibility check.
+- Run repeated measurement to distinguish score noise.
+
+STEP 6 — REQUIRED TEST SUITE + ACCEPTANCE GATES
+Run ALL these from a clean checkout:
+  npm run lint
+  npm test
+  npm run seo:generate
+  npm run seo:validate
+  npm run build
+  npm run seo:audit
+If a script fails, show actual terminal error and root cause; don't say it passed without logs. Confirm cPanel/Hostinger deploy profile and .htaccess are still valid.
+
+Mandatory before/after diffs:
+- Source-level count and hash inventory for all medical content files; every deleted/truncated record must cause a FAIL.
+- Route count and lists across indexable/noindex, TR/EN, all sitemaps, JSON-LD, robots.txt, SEO keywords and search indexes. SEO 100 on homepage alone is NOT proof that pages are indexed.
+- HTTP 200 correct HTML on real deep URLs, proper 404 for invalid, correct canonical/hreflang and alternate.
+- No React console errors, no broken dynamic imports, no hydration mismatches, no increased HTML/JS duplicate processing.
+- DOM click/keyboard tests for home, nav dropdowns, search, patient guides, Prescribing Assistant, calculator, Psychopedia, 3D Lab, EN switch, cookies/bookmarks, footer.
+- 360/393 mobile and 1365 desktop screenshot diffs. Visually inspect the result. Report differences before merging.
+- Lighthouse mobile/desktop 3 repeated runs on the same baseline conditions. Include actual CLS causes and median values. Target mobile CLS <=0.10 ideally <0.05; mobile score should not fall below 88, desktop below 90, mobile LCP not worse than baseline 1.5 seconds; if performance goals conflict with preservation, do NOT claim success, keep safe improvements only.
+- Avoid regressions in all 100-rated categories, and avoid worsening desktop accessibility 97/mobile accessibility 100.
+
+STEP 7 — COMPLETION
+Provide an actual file-by-file summary with exact diff lines, repository branch/commit SHA, preserved contents/counts, asset size before/after, Lighthouse mobile/desktop before/after, tests passed/failed, and unresolved items. DO NOT deploy or merge a failing change. If a change cannot be validated, leave it on a review branch and explicitly mark it unverified. No generic "fixed all issues" statements.
+
+EFFICIENCY
+Apply compact, targeted, idempotent edits. Do not regenerate 159 medication or 458 concept texts; do not rewrite dozens of content files. Use existing valid code. Preserve the previous clinical/editorial work and avoid recomputing huge content datasets unless necessary for tested dependency splitting.
+
+START NOW: first inspect HEAD, baseline, root SEO snapshot swap and main JS dependency graph; then implement safe changes in isolated commits and validate.

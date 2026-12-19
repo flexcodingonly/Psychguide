@@ -52,7 +52,7 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
       year: '2023/2024 Güncellemesi',
       firstLine: 'SSRI, SNRI, Vortioksetin, Bupropion XL, Mirtazapin ve/veya BDT/KİT.',
       psychotherapy: 'BDT, Kişilerarası Terapi (KİT), Davranışsal Aktivasyon.',
-      augmentation: 'Aripiprazol, Brekspiprazol, Ketiapin veya Lityum (Düzey 1/yüksek kanıt).',
+      augmentation: 'Aripiprazol, Brekspiprazol, Ketiapin veya Lityum (CANMAT Düzey 1 önerisi).',
       specialHighlight: '2023/2024 güncellemesi yaşam tarzı, dijital terapi ve ölçüm-temelli bakımı içerir.'
     },
     apa: {
@@ -85,7 +85,7 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
     category: 'Duygudurum Bozuklukları',
     canmat: {
       year: '2018 (ISBD)',
-      firstLine: 'Mani: Lityum, Divalproex, Ketiyapin, Aripiprazol. İdame: Lityum (Düzey 1).',
+      firstLine: 'Mani: Lityum, Divalproex, Ketiyapin, Aripiprazol. İdame: Lityum (CANMAT/ISBD Düzey 1).',
       psychotherapy: 'Sosyal Ritim Terapisi (IPSRT), Aile Odaklı Terapi, BDT.',
       augmentation: 'Lityum + Divalproex veya Lityum + Atipik Antipsikotik.',
       specialHighlight: 'Bipolar I depresyonda tek başına antidepresan monoterapisi KESİNLİKLE önerilmez.'
@@ -227,7 +227,7 @@ const COMPARISON_MAP_DATA: GuidelineComparisonData[] = [
       year: '2014',
       firstLine: 'Yüksek doz SSRI (Sertralin 200 mg, Essitalopram 20-30 mg) + ERP (Maruz Bırakma ve Tepkiyi Önleme).',
       psychotherapy: 'ERP (Exposure and Response Prevention) BDT altın standardı.',
-      augmentation: 'Aripiprazol (Düzey 1) veya Risperidon gibi atipik antipsikotik ekleme.',
+      augmentation: 'Aripiprazol (Kanada kılavuzu Düzey 1) veya Risperidon gibi atipik antipsikotik ekleme.',
       specialHighlight: 'OKB\'de ilaç yanıt süresi en az 8-12 hafta hedef dozda beklenmelidir.'
     },
     apa: {

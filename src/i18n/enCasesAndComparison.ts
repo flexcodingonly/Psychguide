@@ -375,7 +375,7 @@ export const COMPARISON_MAP_DATA_EN: GuidelineComparisonDataEn[] = [
       year: '2023/2024 Update',
       firstLine: 'SSRI, SNRI, vortioxetine, bupropion XL, mirtazapine and/or CBT/IPT.',
       psychotherapy: 'CBT, Interpersonal Therapy (IPT), Behavioral Activation.',
-      augmentation: 'Aripiprazole, brexpiprazole, quetiapine, or lithium (Level 1 / strong evidence).',
+      augmentation: 'Aripiprazole, brexpiprazole, quetiapine, or lithium (CANMAT native Level 1).',
       specialHighlight: '2023/2024 update integrates lifestyle, digital therapies, and measurement-based care.'
     },
     apa: {
@@ -410,7 +410,7 @@ export const COMPARISON_MAP_DATA_EN: GuidelineComparisonDataEn[] = [
     category: 'Mood Disorders',
     canmat: {
       year: '2018 (ISBD)',
-      firstLine: 'Mania: lithium, divalproex, quetiapine, aripiprazole. Maintenance: lithium (Level 1).',
+      firstLine: 'Mania: lithium, divalproex, quetiapine, aripiprazole. Maintenance: lithium (CANMAT/ISBD native Level 1).',
       psychotherapy: 'Interpersonal & Social Rhythm Therapy (IPSRT), Family-Focused Therapy, CBT.',
       augmentation: 'Lithium + divalproex or lithium + atypical antipsychotic.',
       specialHighlight: 'Strictly advises AGAINST antidepressant monotherapy in Bipolar I depression.'
@@ -560,7 +560,7 @@ export const COMPARISON_MAP_DATA_EN: GuidelineComparisonDataEn[] = [
       year: '2014',
       firstLine: 'High-dose SSRI (sertraline 200 mg, escitalopram 20–30 mg) + ERP.',
       psychotherapy: 'Exposure and Response Prevention (ERP) CBT gold standard.',
-      augmentation: 'Aripiprazole (Level 1) or risperidone augmentation.',
+      augmentation: 'Aripiprazole (Canadian guideline Level 1) or risperidone augmentation.',
       specialHighlight: 'Allow at least 8–12 weeks at target dose before judging SSRI efficacy in OCD.'
     },
     apa: {

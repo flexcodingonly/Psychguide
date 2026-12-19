@@ -397,7 +397,7 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
                         <div className="flex items-center gap-2 shrink-0">
                           <span className="hidden sm:inline text-[11px] font-mono tabular-nums text-[#566A77]">
                             {med.isDraft
-                              ? (isEn ? 'Editorial review' : 'Düzenleniyor')
+                              ? (isEn ? 'Pending review' : 'İnceleme bekliyor')
                               : `${med.targetDose.split(' ')[0]} mg`}
                           </span>
                           <ArrowRight className="w-4 h-4 text-[#AAB7C4] group-hover:text-[#1B2A41] group-hover:translate-x-0.5 transition-all" />

@@ -270,8 +270,8 @@ export const UI_STRINGS = {
       },
       treatments: {
         short: 'Medications & Care',
-        title: 'Treatments & Psychotropic Monographs',
-        subtitle: '159 psychotropic drug profiles, dosing, psychotherapy, ECT/rTMS, and side-effect management.'
+        title: 'Treatments & Psychopharmacology Monographs',
+        subtitle: '159 psychiatric and related neuropsychiatric drug profiles, dosing, psychotherapy, ECT/rTMS, and side-effect management.'
       },
       emergency: {
         short: 'Emergency Care',

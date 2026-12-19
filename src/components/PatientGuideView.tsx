@@ -3318,7 +3318,10 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             {/* Primary References */}
             <div className="border-t border-[#D5DEE7] pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#566A77]">
               <span>
-                <strong className="text-[#0F1C2E]">{isEn ? 'References:' : 'Kaynaklar:'}</strong> {activeSymptom.references.join(' · ')}
+                <strong className="text-[#0F1C2E]">
+                  {isEn ? 'Topic References (General Bibliography):' : 'Konu Kaynakçası (Genel Referanslar):'}
+                </strong>{' '}
+                {activeSymptom.references.join(' · ')}
               </span>
               <span>
                 {isEn

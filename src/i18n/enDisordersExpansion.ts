@@ -790,7 +790,7 @@ export const CURATED_EN_DISORDERS_EXPANSION: Record<string, CuratedEnDisorderDet
     ],
     firstLineTreatments: [
       'Cognition: Oral or transdermal Rivastigmine is the primary evidence-based/approved cholinesterase inhibitor for Parkinson’s Disease Dementia.',
-      'Parkinson’s Psychosis: FIRST audit and stepwise reduce offending medications (stop anticholinergics, amantadine, MAO-B inhibitors, dopamine agonists while preserving levodopa!). If severe psychosis persists: Clozapine (low dose 6.25–50 mg with ANC monitoring — strongest efficacy without worsening motor PD), Quetiapine (widely used pragmatically though RCT data mixed), or Pimavanserin (5-HT2A inverse agonist, FDA-approved in US). AVOID haloperidol, risperidone, olanzapine, aripiprazole — catastrophic motor worsening!'
+      'Parkinson’s Psychosis: FIRST audit and stepwise reduce offending medications (stop anticholinergics, amantadine, MAO-B inhibitors, dopamine agonists while preserving levodopa!). If severe psychosis persists: Clozapine (low dose 6.25–50 mg with ANC monitoring — strongest efficacy without worsening motor PD), Quetiapine (widely used pragmatically though RCT data mixed), or Pimavanserin (5-HT2A inverse agonist, FDA-approved in US). Haloperidol is CONTRAINDICATED per SmPC/labeling in Parkinson disease and DLB; AVOID risperidone, fluphenazine, aripiprazole, and (per NICE NG71) olanzapine due to severe motor worsening and akinetic crisis risk.'
     ],
     clinicalPearls: [
       'Even tiny doses of high-potency D2 blockers (haloperidol, risperidone) can trigger severe akinesia, aspiration, or NMS-like crises in Parkinson’s disease and DLB.'

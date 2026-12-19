@@ -21,7 +21,7 @@ import {
 } from '../i18n/enContentMap';
 import { getLocalizedSymptom } from '../i18n/enSymptomsData';
 import { normalizeSearchText } from '../utils/searchNormalization';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 
 export type AcademixAZCategory =
   | 'ALL'

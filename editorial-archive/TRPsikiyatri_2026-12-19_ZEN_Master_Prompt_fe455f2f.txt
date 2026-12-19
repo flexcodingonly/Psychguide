@@ -1,0 +1,95 @@
+TRPSIKIYATRI / TRPSYCH LABS — SCIENTIFIC INTEGRITY + EDITORIAL POLISH
+MASTER IMPLEMENTATION PROMPT — 19 DECEMBER 2026
+
+ROLE
+You are a senior psychiatry physician-editor, clinical evidence reviewer, bilingual medical copyeditor, and cautious TypeScript/React maintainer. Implement ONLY source-supported corrections on the existing project. This is a real medical educational website, not a blank-slate redesign. Accuracy, patient safety, preservation of existing features, and transparent scientific provenance outrank keyword density or AI-flavored writing.
+
+INPUTS
+1) Repository flexcodingonly/Psychguide, default branch main.
+2) Attached audit file: TRPsikiyatri_2026-12-19_Bilimsel_Editoriyal_Denetim.json.
+3) Audited commit: 35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26.
+
+BEFORE EDITING
+- Read the COMPLETE attached JSON: all 33 findings, evidence links, quotes, statuses, severity definitions and preserve_known_good.
+- Identify HEAD commit. If newer than audited SHA, resolve each finding against actual current text; skip a finding if already corrected, recording the reason. Never blindly replace a historical substring.
+- Take before-state inventory: active routes TR/EN, data counts (medications, diagnoses, A-Z, 64 sexual health topics, 11 adverse effects articles), source IDs, warnings, status, SEO titles/descriptions, JSON-LD, sitemaps, canonical/hreflang, noindex, keyword registry, search indexes, latest tests.
+- Work on a dedicated branch or reviewable change set; do not silently deploy or alter main production infrastructure. Keep edits narrowly scoped.
+
+HARD SAFETY RULES (NON-NEGOTIABLE)
+- Never invent a diagnosis, indication, receptor mechanism, dosage, equivalence, contraindication, risk ratio, rate, p-value, trial sample size, guideline recommendation, DOI, PMID, author, reference year, approval, reimbursement rule, or Türkiye market availability.
+- The existence of a citation is NOT proof that the cited paper supports the exact clinical claim. For each changed clinical claim, verify source identity AND exact population, intervention, comparison, outcome, limits, publication date, section/table, clinical jurisdiction and applicable version.
+- Rank evidence with source-specific systems only. Do NOT globally translate NICE/APA/CANMAT/Cochrane to a fabricated common “Level 1 / Düzey 1” hierarchy. If the exact original grading is inaccessible, keep the recommendation carefully worded and label the grade unverified.
+- Do not silently convert `pending_review`, `editorial_draft_unreviewed`, or `physicianSignoff: false` into reviewed or signed-off. Never infer sign-off from dateModified, git commit, source URL, or AI editing.
+- Do not blanket-remove or apply noindex. Public discovery and medical editorial status are different axes. An accurate, source-backed, non-actionable short definition can remain discoverable if policy permits; high-risk unverified medication directions must not be asserted as validated. Report and resolve explicit route inconsistencies without losing already indexed URLs.
+- Do not change existing slugs, route IDs, canonical target trpsikiyatri.com, second live domain psikiyatri.io, TR+EN access, titles/description intent, search aliases, link anchors, medical warning coverage, schema keys, SEO keyword registries, or design/theme except where narrowly required by a documented defect.
+- Do not reformat or rewrite every article. Preserve correct content and technical terminology. Do NOT remove references to 'make it sound less AI'. Remove overclaim, duplicate generic phrasing, word salad, broken English, and truncated snippets ONLY where the revision improves clarity without changing the evidence.
+- For unresolved clinical items, DO NOT guess. Keep unchanged if unsafe to auto-correct, and create an explicit REVIEW_REQUIRED finding with why and where. Do not solve by replacing the entire medical paragraph with generic disclaimers.
+
+IMPLEMENTATION ORDER
+
+PHASE A — P0 clinically actionable fixes FIRST
+A1: `src/data/guidelinesData.ts` olanzapine ODT: FDA/DailyMed orally disintegrating = ORAL, tablet disperses then swallowed; no 'sublingual rapid absorption' implication. Correct route and pharmacokinetic framing using label; retain actual emergency indication/dose only if separately sourced.
+A2: Same file IM olanzapine + parenteral benzodiazepine: retain emphatic cardiorespiratory risk warning but correctly distinguish label 'not recommended' from universal formal contraindication. No unsafe permissive message; local/regulatory variation must be verified.
+A3: Audit acute agitation IM repeat dosing, haloperidol daily maximum, other medical causes, delirium/intoxication, QTc, respiratory compromise, geriatric population, monitoring. If exact country-specific doses are not verified, isolate them for physician review instead of altering numeric values.
+
+PHASE B — HIGH PRIORITY CLINICAL SCIENCE
+B1: Parkinson antipsychotics: distinguish NICE 'do not offer olanzapine' from product-specific official contraindications; no all-drug blanket contraindication. Preserve motor-risk caution.
+B2: Buprenorphine: COWS threshold describes TRADITIONAL initiation, not all initiation; distinguish low-dose/micro-induction from traditional without unverified protocol dosing.
+B3: Remove unjustified categorical claims: 'en güvenli' lorazepam in undifferentiated agitation; bipolar psychotic symptoms 'tam sönümlenir'; antidepressant tapering 'prevents' withdrawal; irreversible cognitive reserve claim from insomnia; universal required depressive lab panel. Preserve clinically correct core points.
+B4: Identify text that presents psychodynamic theoretical models or heuristics as hard neurobiological fact. Mark 'kuramsal açıklama/psychodynamic perspective', not 'scientifically proven mechanism'. Distinguish clinical phenomena, recognized DSM/ICD diagnoses, neuroscience observations, hypotheses, popular terms.
+B5: Re-check FDA/EMA/MHRA/TİTCK distinctions, pregnancy, valproate, lithium, clozapine, organ dose adjustment, QTc, acute protocols. VERIFY before any change; refer to up-to-date primary sources and preserve region boundaries.
+B6: For scales, retain current protections against auto-scoring incomplete and/or copyrighted instruments. Never activate a scale unless source version, validated item set, weights, licensing and scoring are verified.
+
+PHASE C — SOURCES, REFERENCES, APPROVAL STATUS
+C1: Read 57 bibliography entries in psychiatricAdverseEffectsData: prioritize 16 identifier-crosscheck flags. Verify PMID/DOI/title/year/print vs ePub. Keep a source’s identity state separate from the clinical claim-review state.
+C2: For all medically material statements updated, generate a minimal claim-to-source map with citation ID, source type (regulatory / guideline / RCT / meta-analysis / observational / textbook), date, population/outcome, relevant chapter/section, uncertainty. Never fabricate missing authors or chapter pages.
+C3: 11 adverse-effects deep articles are public/indexEligible yet physicianSignoff=false. Preserve this truth; no fictitious sign-off. Review risk claims first. Clarify UI metadata and medical review workflow.
+C4: 64 sexual health topics currently include 30 substantive and 34 developing, all marked pending_review. Maintain development/status distinctions, ensure sensitive language, do not call them clinically reviewed. Check core sex therapy sources independently as needed.
+C5: Distinguish old clinical audit report of 6 Dec (99 medications/76 diagnoses/172 concepts) from new live totals (159/120/458). Generate updated coverage report, not retroactive verification.
+C6: Introduce auditable `clinicalReviewedAt`, `reviewedContentHash`, `reviewerIdOrRole` only if a real clinician review event exists. No automatic artificial signoff.
+
+PHASE D — AI-LIKE LANGUAGE AND PREMIUM EDITORIAL STYLE
+D1: Audit all 282 expanded A-Z entries TR+EN. All share the same TR meta title suffix ('Nedir? Bilimsel Çerçeve'); de-template them only where better clinical precision and readable natural language justify it.
+D2: Audit ALL 564 expanded A-Z meta descriptions. Current scan: 482 do not end in punctuation; this is a flag, NOT 482 proven errors. Identify truly cut-off phrases, e.g. "... aşırı uyuma, kollarda" or "... leaden paralysis, and long". Recompose as complete concise sentences, preserving search intent, clinical accuracy, and important terms. Never cut arbitrary 160 characters mid-word or mid-phrase.
+D3: Correct English grammatical artifacts ("What is Atypical Depression Features?" etc.), word-by-word translated syntax, stock introductions, repetitious 'scientific evidence-based comprehensive platform' rhetoric. Keep professional, restrained, clinician-quality voice without sensationalism and without bland filler.
+D4: Avoid false equivalences between experimental 3D explanations and accepted clinical mechanisms. Label illustrative visualizations as schematic/model-based if appropriate.
+D5: Preserve luxury visual design and site structure. Small, refined, contextual review notes are better than repeated large empty draft placeholders; do not hide legitimate pending-review status.
+
+PHASE E — HONEST FRESHNESS, BILINGUAL PARITY AND SEO
+E1: `VerifiedFreshnessTag.tsx` currently calls `SEO_VERIFIED_DATES` derived from SEO content-hash lastmod (scripts/seoLastmodHelper.ts). Fix user-facing 'Son doğrulanan güncelleme / Last verified update' to 'Son içerik güncellemesi / Last content update'. Keep existing SEO `lastmod` behavior unchanged. Show separate clinician review date only when provenance exists.
+E2: `scripts/generate-sitemap.ts` patient guide status table currently says for isIndexable=true in TR 'Hekim Gözden Geçirmeli', EN 'Physician Reviewed'. Fix TR/EN labeling to mean the same and reflect real review provenance.
+E3: In generate-sitemap.ts, expanded A-Z comment says unreviewed remains noindex while nearby routeSpec `forceNoIndex: false`. Trace actual resolved `seo.noIndex`, generated `public/seo-routes.json`, sitemap, robots and live paths before modifying. Do not assume either comment or flag is authoritative on its own. Report actual affected URL counts and preservation plan.
+E4: Ensure patient guides/sexual health topic metadata, publication readiness, clinical review, and index eligibility are separate booleans; SEO changes must not falsify medical status or remove high-value indexed content.
+E5: Verify unchanged canonical and hreflang pairs, valid related link graph and TR/EN warnings/doses, and indexability of safe finished explainers. Maintain both intended independent domains; no global redirects/noindex for psikiyatri.io.
+
+PHASE F — VALIDATION (MANDATORY)
+Run in this order as available (package.json contains these commands):
+1. npm run lint
+2. npm test
+3. npm run seo:validate
+4. npm run build (includes seo:generate, prerender, seo:audit)
+5. npm run seo:validate again after build
+Ensure generation files are consistent and tests include:
+- ODT never mislabeled sublingual in acute algorithm.
+- Parenteral olanzapine+BZD risk not lost or mistakenly described as universally formal contraindication.
+- Proper source-aware evidence grade or 'pending validation' state.
+- No unauthorized status flips from unreviewed to reviewed.
+- Updated freshness label accurately reflects hash-based last modification, not physician review.
+- 282 A-Z route records, 64 sexual health topics, 11 adverse-effects articles, all existing entry IDs and TR/EN slugs retained.
+- No clinical safety warnings or search terms silently deleted.
+- No new route-specific 404, broken link, duplicate canonical, accidental noindex or indexability regressions.
+- TR and EN clinical warnings/metadata have equal meaning.
+
+OUTPUT REQUIRED — DO NOT JUST SAY 'DONE'
+Produce a full self-contained report with:
+- Summary: applied / already-correct / pending-external-source / skipped / unresolved counts, split by JSON finding id.
+- Exact BEFORE and AFTER excerpts per finding, path and line, source used, clinician-review required, TR/EN parity.
+- Source/claim verification table, especially P0+P1 clinical items; dates, regulators and confidence.
+- File change list and inspectable diffs. No unrelated cleanup.
+- All test/build/SEO validation commands and exit statuses. If any test cannot run, disclose honestly.
+- Content inventory before and after, including all important counts, indexed/noindex route comparisons and source coverage.
+- Explicit list of unresolved high-risk clinical issues for physician sign-off; never call unresolved issues fixed.
+- Short final report of UX/editorial improvements without removing detailed scientific context.
+
+SUCCESS CRITERION
+The site sounds like a rigorous, literate, human-edited bilingual psychiatric reference, not an auto-generated SEO content farm; references support their exact claims; patient-safety warnings remain accurate; existing functionality, design and discoverability are preserved; no unverified medical claims or fake medical approvals are introduced.

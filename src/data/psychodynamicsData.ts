@@ -481,7 +481,7 @@ export const PSYCHODYNAMIC_INSIGHTS_TR: PsychInsight[] = [
     title: 'Bilinçdışı ve Buzdağı: Bizi Yöneten Görünmez Akıntılar',
     concept: 'Bilinçdışı Zihin (Freud)',
     category: 'İç Dünya & Ego',
-    summary: 'Gündelik kararlarımızın, ani öfkelerimizin ve ısrarlı tercihlerimizin büyük bir kısmı bilincimizin farkında olmadığı arzu, korku ve anılardan beslenir. Buzdağının suyun üstündeki kısmı günlük mantığımız, altındaki devasa kütle ise bilinçdışımızdır.',
+    summary: 'Gündelik kararlarımızın, ani öfkelerimizin ve ısrarlı tercihlerimizin bir kısmı bilincimizin farkında olmadığı süreçlerden etkilenebilir. Freud’un klasik buzdağı benzetmesi, beyin anatomisinin harfiyen bir bölümü değil, bilinçli farkındalık ile bilinçdışı ruhsal süreçleri anlatan kuramsal bir psikodinamik metafordur.',
     realLifeExample: 'Mantıken size çok iyi davranan birinden sebepsizce soğumanız veya size zarar vereceğini bildiğiniz kişilere açıklanamaz bir çekim duymanız.',
     practicalInsight: '"Neden böyle hissettim?" sorusunu hemen mantığa büründürmek yerine, geçmişte bu duygunun size kimi veya neyi hatırlattığını sorgulayın.'
   },

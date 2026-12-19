@@ -22,7 +22,8 @@ import {
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
-import { getRoutePath, resolveRouteFromPath, ACTIVE_PATIENT_CONDITION_PAIRS } from '../utils/seoConfig';
+import { getRoutePath, resolveRouteFromPath } from '../utils/routeCore';
+import { ACTIVE_PATIENT_CONDITION_PAIRS_FROM_REGISTRY as ACTIVE_PATIENT_CONDITION_PAIRS } from '../data/publicationRegistry';
 import {
   getFavorites,
   getRecentlyViewed,

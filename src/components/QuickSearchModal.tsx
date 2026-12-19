@@ -41,7 +41,7 @@ import {
   normalizeSearchText,
   generateEnRegionalVariants
 } from '../utils/searchNormalization';
-import { PSYCHODYNAMIC_TITLES, getRoutePath } from '../utils/seoConfig';
+import { PSYCHODYNAMIC_TITLES, getRoutePath } from '../utils/routeCore';
 import type { ConversationalQueryMapping } from '../i18n/seoKeywordRegistry';
 import type { ExpandedAZEntry } from '../data/psychiatryAZ/encyclopediaTypes';
 import type { ClinicalComparisonItem } from '../data/clinicalComparisonsData';

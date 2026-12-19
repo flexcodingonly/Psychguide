@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 import { OrbitalGeometryOrnament } from './MedicalThemeDecorations';
 import { VerifiedFreshnessTag } from './VerifiedFreshnessTag';
 
@@ -42,7 +42,7 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
         <button
           type="button"
           onClick={() => (onNavigateHome ? onNavigateHome() : onNavigatePortal('home'))}
-          className="hover:text-[#1B2A41] transition-colors cursor-pointer"
+          className="inline-flex items-center min-h-[26px] hover:text-[#1B2A41] transition-colors cursor-pointer"
         >
           {isEn ? 'Home' : 'Ana Sayfa'}
         </button>
@@ -60,6 +60,9 @@ export const AboutStudioView: React.FC<AboutStudioViewProps> = ({
             <img
               src={TRPSYCH_LOGO_SRC}
               alt={isEn ? 'TRPsych Labs official logo' : 'TRPsych Labs resmi logosu'}
+              width={2172}
+              height={724}
+              decoding="async"
               className="w-full max-w-[290px] h-auto object-contain select-none"
             />
           </div>

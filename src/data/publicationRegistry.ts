@@ -19,8 +19,14 @@ export interface PatientGuideRegistryItem {
   contentStatusEn: GuideContentCompletion;
   clinicalReviewStatus: GuideClinicalReviewStatus;
   /**
+   * Optional provenance metadata for formal physician sign-off (never inferred from build/SEO dates).
+   */
+  clinicalReviewedAt?: string | null;
+  reviewedContentHash?: string | null;
+  reviewerIdOrRole?: string | null;
+  /**
    * Derived readiness: a patient guide enters public sitemaps and static indexable builds
-   * ONLY when both TR and EN guides are complete AND physician clinical review is marked 'reviewed'.
+   * ONLY when both TR and EN guides are complete AND registry review marker is set to 'reviewed'.
    */
   isIndexable: boolean;
   publicationStatus: PublicationState;

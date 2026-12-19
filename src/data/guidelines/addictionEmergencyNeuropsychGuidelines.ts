@@ -106,7 +106,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
     category: 'Bağımlılık & Toksikoloji',
     sourceReference: 'ASAM National Practice Guideline for OUD (2020 Update), NICE TA114 & SAMHSA',
     lastUpdated: '2024 Güncellemesi',
-    evidenceCertainty: 'Yüksek (Buprenorfin ve Metadon İçin Mortalite Azaltıcı 1A Kanıt)',
+    evidenceCertainty: 'Yüksek (Buprenorfin ve Metadon İçin Mortalite Azaltıcı Birinci Basamak Kanıtları)',
     recommendationStrength: 'Güçlü Öneri (MOUD İdame Tedavisi > Yalnızca Detoksifikasyon)',
     regionalDifferences: 'Türkiye’de AMATEM merkezlerinde Buprenorfin/Nalokson (Suboxone) ve Naltrekson yaygın temel ajanlardır; metadon idamesi düzenlemesi sınırlıyken ABD/AB’de metadon, buprenorfin (oral ve aylık depo) ve uzun etkili IM naltrekson standarttır.',
     executiveSummary:
@@ -127,7 +127,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Opioid Agonist/Parsiyel Agonist İdame Tedavisi (MOUD)',
         indication: 'Orta-ağır Opioid Kullanım Bozukluğu',
         recommendation: 'Buprenorfin/Nalokson (sublingual veya depo) ya da Metadon (yetkili programlarda) başlanması.',
-        evidenceGrade: 'Düzey 1A (Mortalite Azaltıcı Güçlü Kanıt)',
+        evidenceGrade: 'Mortalite Azaltıcı Birinci Basamak Standardı (ASAM / NICE TA114)',
         options: [
           {
             name: 'Buprenorfin / Nalokson (Suboxone — Dilaltı)',
@@ -202,7 +202,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Kontinjans Yönetimi (CM) ve BDT / CRA',
         indication: 'Kokain veya Amfetamin/Metamfetamin Kullanım Bozukluğu',
         recommendation: 'Kontinjans Yönetimi programı (mümkünse BDT veya Toplum Pekiştirme Yaklaşımı ile kombine) uygulanması.',
-        evidenceGrade: 'Düzey 1 (ASAM/AAAP Güçlü Öneri)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (ASAM / AAAP)',
         options: [
           {
             name: 'Kontinjans Yönetimi (Contingency Management)',
@@ -227,7 +227,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Seçilmiş Etiket Dışı Farmakoterapi (Şeffaf Kanıt Sınırlarıyla)',
         indication: 'Yüksek yoğunluklu psikososyal müdahaleye ek destek arayan orta-ağır olgular',
         recommendation: 'Metamfetaminde Naltrekson + Bupropion XL (ADAPT-2) veya Mirtazapin; kokainde topiramat/psikostimülan (komorbid DEHB varsa uzman takibinde).',
-        evidenceGrade: 'Düzey 2 (Mütevazı Etki Büyüklüğü — Resmi Onay Yok)',
+        evidenceGrade: 'Koşullu / Etiket Dışı Seçenek (Mütevazı Etki Büyüklüğü — Resmi Onay Yok)',
         options: [
           {
             name: 'Uzatılmış Salınımlı Naltrekson + Bupropion XL (ADAPT-2 Protokolü)',
@@ -273,7 +273,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
     category: 'Bağımlılık & Toksikoloji',
     sourceReference: 'NICE NG209, USPSTF, ATS Guideline & Maudsley CYP1A2 Safety',
     lastUpdated: '2024 Güncellemesi',
-    evidenceCertainty: 'Yüksek (Vareniklin, Kombine NRT ve Sitizin İçin 1A Kanıt)',
+    evidenceCertainty: 'Yüksek (Vareniklin, Kombine NRT ve Sitizin İçin Güçlü Kılavuz Kanıtı)',
     recommendationStrength: 'Güçlü Öneri (Vareniklin veya Kombine NRT + Davranışsal Destek)',
     regionalDifferences: 'Vareniklin EAGLES çalışması sonrasında FDA ve EMA kara kutu nöropsikiyatrik uyarısı kaldırılmış olup psikiyatrik hastalarda dahi birinci basamak en etkin tek ajandır; Sitizin (Cytisine) Türkiye/AB’de (Tabex vb.) ruhsatlı etkin bir bitkisel-kökenli alfa4-beta2 parsiyel agonistidir.',
     executiveSummary:
@@ -294,7 +294,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Vareniklin, Kombine NRT veya Sitizin + Davranışsal Destek',
         indication: 'Sigara / tütün bırakmak isteyen veya zarar azaltmaya hazır tüm erişkinler',
         recommendation: 'Vareniklin veya kombine NRT (bant + hızlı form) ya da sitizin + kısa davranışsal destek.',
-        evidenceGrade: 'Düzey 1A (ATS / NICE NG209 Güçlü Öneri)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (ATS / NICE NG209)',
         options: [
           {
             name: 'Vareniklin (Champix)',
@@ -372,7 +372,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Hafif-Orta Perinatal Depresyon: BDT / Kişilerarası Terapi (KİT)',
         indication: 'Hafif veya orta şiddette antenatal/postnatal depresyon',
         recommendation: 'Yapılandırılmış perinatal BDT veya KİT başlanması.',
-        evidenceGrade: 'Düzey 1 (ACOG No. 5 & NICE CG192 Güçlü Öneri)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (ACOG No. 5 & NICE CG192)',
         options: [
           {
             name: 'Perinatal KİT (Kişilerarası Terapi) / BDT',
@@ -391,7 +391,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Orta-Ağır Olgular: SSRI (Sertralin/Essitalopram) veya PPD’de Zuranolon',
         indication: 'Orta-ağır gebelik/doğum sonrası depresyonu (bipolarite dışlanmış!)',
         recommendation: 'Gebelik ve emzirmede Sertralin/Essitalopram; ağır PPD’de erişilebilen ülkelerde oral Zuranolon.',
-        evidenceGrade: 'Düzey 1 (ACOG No. 5 / SKYLARK & ROBIN RKÇ)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi / RKÇ Kanıtı (ACOG No. 5 / SKYLARK & ROBIN RKÇ)',
         options: [
           {
             name: 'Sertralin',
@@ -465,7 +465,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Acil Güvenlik, Medikal Dışlama & Antipsikotik + Kısa BZD Başlangıcı',
         indication: 'Doğum sonrası ani başlayan psikoz, ağır uykusuzluk, konfüzyon, mani veya hezeyanlar',
         recommendation: 'Acil psikiyatrik yatış + 2. kuşak antipsikotik (Olanzapin, Haloperidol veya Risperidon) + akut uykusuzluk/ajitasyon için Lorazepam.',
-        evidenceGrade: 'Düzey 2 (Bergink et al. Standart Klinik Algoritma)',
+        evidenceGrade: 'Klinik Uzlaşı Algoritması (Bergink et al. Standart Klinik Protokol)',
         options: [
           {
             name: 'Olanzapin / Risperidon / Haloperidol',
@@ -490,7 +490,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Lityum Kombinasyonu veya Acil Elektrokonvülsif Terapi (EKT)',
         indication: 'Antipsikotiklere kısmi yanıt, ağır bipolar/karma epizod, katatoni veya yüksek intihar/infantisid riski',
         recommendation: 'Lityum eklenmesi (hedef serum 0.8–1.0 mEq/L akut) veya acil EKT.',
-        evidenceGrade: 'Düzey 1/2 (Bergink AJP 2015 Remisyon & Nüks Önleme Protokolü)',
+        evidenceGrade: 'Klinik Remisyon & Nüks Önleme Protokolü (Bergink AJP 2015 / NICE CG192)',
         options: [
           {
             name: 'Lityum Karbonat',
@@ -560,7 +560,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Lorazepam Testi, Yüksek Doz Titrasyonu & Etiyoloji Araştırması',
         indication: 'BFCRS/DSM-5-TR katatoni tanısı (stupor, mutizm, postür alma, balmumu esnekliği, negativizm veya katatonik eksitasyon)',
         recommendation: 'D2 blokörlerini kes; Lorazepam 1–2 mg IV/IM test yap ve yanıt/kısmi yanıtta 6–16 mg/gün bölünmüş doza titre et.',
-        evidenceGrade: 'Düzey 1/2 (BAP 2023 Gold Standart)',
+        evidenceGrade: 'Kılavuz Standartı (BAP 2023 Uzlaşı Önerisi)',
         options: [
           {
             name: 'Lorazepam (Test & Titrasyon)',
@@ -585,7 +585,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak (Malign Katatonide İlk Basamak): Acil EKT ve Amantadin',
         indication: 'Benzodiazepin-dirençli katatoni, malign katatoni veya hayati sıvı/besin reddi',
         recommendation: 'Bilateral Elektrokonvülsif Terapi (EKT); EKT beklerken veya destek olarak NMDA antagonisti (amantadin/memantin).',
-        evidenceGrade: 'Düzey 1/2 (BAP 2023 Güçlü Öneri)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (BAP 2023)',
         options: [
           {
             name: 'Elektrokonvülsif Terapi (EKT — Tercihen Bilateral)',
@@ -658,7 +658,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Kognitif Standart Tedavi & BPSD İçin DICE Non-Farmakolojik Yaklaşımı',
         indication: 'Hafif-ağır Demans ve BPSD (ajitasyon, uykusuzluk, psikoz)',
         recommendation: 'Altta yatan ağrı/enfeksiyon/deliryumu düzelt; DICE yapılandırılmış çevre + bakımveren müdahalesi + Alzheimer/DLB’de ChEI/Memantin.',
-        evidenceGrade: 'Düzey 1 (NICE NG97 & APA Güçlü Öneri)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (NICE NG97 & APA)',
         options: [
           {
             name: 'Donepezil / Rivastigmin / Galantamin (± Memantin)',
@@ -683,7 +683,7 @@ export const ADDICTION_EMERGENCY_NEUROPSYCH_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Ağır BPSD’de Sıkı Sınırlı Farmakoterapi (Risperidon / Brekspiprazol / SSRI)',
         indication: 'Diğer yöntemlerin başarısız olduğu ağır psikotik ajitasyon ve distres (DLB dışı!)',
         recommendation: 'Hasta/aile ile mortalite riski onamından sonra en düşük doz risperidon (veya FDA bölgelerinde brekspiprazol) + 6–12 haftada azaltarak kesme planı.',
-        evidenceGrade: 'Düzey 1/2 (NICE NG97 / APA Sıkı Koşullu)',
+        evidenceGrade: 'Sıkı Koşullu Kılavuz Seçeneği (NICE NG97 / APA)',
         options: [
           {
             name: 'Risperidon (DLB Dışı Ağır Saldırganlıkta)',

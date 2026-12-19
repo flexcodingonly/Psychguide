@@ -352,7 +352,7 @@ export const ADVERSE_EFFECTS_BIBLIOGRAPHY_57: Record<string, AdverseEffectsBibli
     "verifiedAt": null,
     "bibliographyType": "peer_reviewed",
     "authorList": [],
-    "noteOnMetadata": "Author list intentionally absent when not independently verified; never invent it."
+    "noteOnMetadata": "Author list intentionally absent when not independently verified; never invent it. Pending manual PubMed crosscheck between entry ID year (2013) and citation year (2012)."
   },
   "eszopiclone_2018_cochrane": {
     "id": "eszopiclone_2018_cochrane",
@@ -457,7 +457,7 @@ export const ADVERSE_EFFECTS_BIBLIOGRAPHY_57: Record<string, AdverseEffectsBibli
     "verifiedAt": null,
     "bibliographyType": "peer_reviewed",
     "authorList": [],
-    "noteOnMetadata": "Author list intentionally absent when not independently verified; never invent it."
+    "noteOnMetadata": "Author list intentionally absent when not independently verified; never invent it. Pending manual PubMed crosscheck of ePub vs print publication year (2006 vs 2007)."
   },
   "dexmp_2009_child": {
     "id": "dexmp_2009_child",

@@ -1,0 +1,812 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "TRPSYCH_CONTENT_EDITORIAL_SCIENCE_2026-12-19",
+  "snapshot": {
+    "date": "2026-12-19",
+    "timezone": "Europe/Istanbul",
+    "repository": "flexcodingonly/Psychguide",
+    "branch": "main",
+    "commit": "35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26",
+    "site": "https://trpsikiyatri.com",
+    "repo_files": 383,
+    "repo_tree_entries": 411
+  },
+  "scope": {
+    "technique": [
+      "GitHub recursive tree inventory",
+      "targeted source file reading and phrase/count scanning",
+      "live website public HTML spot check",
+      "selected first-party official guidance cross-check"
+    ],
+    "not_performed": [
+      "complete line-by-line verification of every claim in 383 files",
+      "functional browser interactions or mobile visual QA",
+      "cross-check of all Turkey TİTCK/KÜB market authorizations",
+      "paywalled textbook chapter-by-chapter verification",
+      "official physician sign-off"
+    ],
+    "live_reported_counts": {
+      "medication_monographs": 159,
+      "diagnosis_and_clinical_records": 120,
+      "psychiatry_az_concepts": 458
+    },
+    "repository_counts": {
+      "expanded_az_entries": 282,
+      "expanded_az_unreviewed": 282,
+      "expanded_az_same_turkish_title_template": 282,
+      "expanded_az_meta_description_count_tr_en": 564,
+      "meta_descriptions_without_terminal_punctuation": 482,
+      "sexual_health_topics": 64,
+      "sexual_health_substantive": 30,
+      "sexual_health_developing": 34,
+      "sexual_health_pending_review": 64,
+      "patient_guides_reviewed_marker": 15,
+      "patient_guides_pending_review_marker": 15,
+      "adverse_effect_deep_articles": 11,
+      "adverse_effect_articles_public_index_eligible_unsigned": 11,
+      "adverse_effect_bibliography_entries": 57,
+      "adverse_effect_bib_identity_needs_crosscheck": 16,
+      "adverse_effect_bib_identity_checked_via_web": 41
+    }
+  },
+  "severity_definitions": {
+    "P0": "High-risk clinical text to correct or verify before promoting treatment instructions",
+    "P1": "Material scientific/editorial credibility or clinical nuance gap",
+    "P2": "Polish, traceability, coverage, or wording improvement"
+  },
+  "confidence_definitions": {
+    "primary_source_verified": "Code wording compared with identified authoritative guidance/label",
+    "confirmed_in_code": "Direct code/config observation, not proof of clinical validity",
+    "confirmed_live": "Public site claim observed",
+    "repository_own_open_issue": "Existing repo document explicitly identifies unresolved item",
+    "editorial_judgment": "Reasoned language/causal precision concern, not a confirmed factual error",
+    "clinical_review_needed": "Clinical context/official sources needed before applying a medical change",
+    "requires_manual_validation": "Potential metadata inconsistency, no firm error claim"
+  },
+  "summary": {
+    "finding_count": 33,
+    "by_priority": {
+      "P0": 2,
+      "P1": 20,
+      "P2": 11
+    },
+    "by_confidence": {
+      "primary_source_verified": 4,
+      "clinical_review_needed": 3,
+      "editorial_judgment": 4,
+      "confirmed_in_code": 17,
+      "repository_own_open_issue": 2,
+      "confirmed_live": 2,
+      "requires_manual_validation": 1
+    },
+    "main_assessment": "Strong foundation with repetitive AI-style template problems and several clinical regulatory/route wording concerns; no assertion of complete clinical validation."
+  },
+  "findings": [
+    {
+      "id": "CLIN-001",
+      "priority": "P0",
+      "category": "clinical_route_pharmacokinetics",
+      "confidence": "primary_source_verified",
+      "path": "src/data/guidelinesData.ts",
+      "lines": [
+        559,
+        567
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/guidelinesData.ts#L559-L567",
+      "observed_excerpt": "Olanzapin ODT (Zydis) ... 5 - 10 mg oral/dil altı; Hızlı emilir",
+      "finding": "ODT ağızda dağılan oral tablettir; sublingual uygulama/IM kadar hızlı emilim izlenimi hatalıdır. Ürün belgeleri oral kullanım ve normal tablet ile biyoeşdeğerlik belirtir.",
+      "revision_guidance": "\"Ağızda dağılan oral tablet (ODT); tükürükte dağılır ve yutulur\" olarak yaz. \"Dil altı\" route ve hızlı farmakokinetik üstünlük iddiasını kaldır. Akut ajitasyon bakımında oral/IM yolun seçimine ilişkin güvenlik bağlamını koru.",
+      "primary_sources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b418946a-1ab4-4d89-a012-d94fc361a3c4"
+      ],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-002",
+      "priority": "P0",
+      "category": "regulatory_warning_misclassification",
+      "confidence": "primary_source_verified",
+      "path": "src/data/guidelinesData.ts",
+      "lines": [
+        590,
+        605
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/guidelinesData.ts#L590-L605",
+      "observed_excerpt": "Olanzapin 10 mg IM ... ⚠️ ASLA parenteral Benzodiazepin ile kombine edilmez!",
+      "finding": "FDA/DailyMed dili birlikte kullanımın önerilmediği, yüksek sedasyon ve kardiyorespiratuvar depresyon riskine yönelik uyarıdır; \"mutlak kontrendike\" şeklinde eşitlenmemeli. Güçlü klinik uyarı korunmalı.",
+      "revision_guidance": "\"IM olanzapin ile parenteral benzodiazepin eşzamanlı kullanımı önerilmez; aşırı sedasyon/kardiyorespiratuvar depresyon riski vardır. Klinik durum, yerel protokol ve monitörizasyon gözetilir.\" şeklinde düzenle. Ülke KÜB ifadeleriyle ayrıca teyit et.",
+      "primary_sources": [
+        "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=66ef201f-85eb-44f0-9ef0-1b618c6e0bff&type=display"
+      ],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-003",
+      "priority": "P1",
+      "category": "unsafe_overgeneralization",
+      "confidence": "clinical_review_needed",
+      "path": "src/data/guidelinesData.ts",
+      "lines": [
+        569,
+        579
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/guidelinesData.ts#L569-L579",
+      "observed_excerpt": "Lorazepam Oral / Dil altı ... Madde yoksunluğu veya belirsiz etiyolojili ajitasyonda en güvenli tercihtir.",
+      "finding": "Belirsiz etiyolojili ajitasyonda tek bir ajan tüm etiyolojilerde \"en güvenli\" değildir. Deliryum, solunum yetmezliği, alkol/sedatif intoksikasyonu, yaşlılık, travma gibi ayrımlar gerekir.",
+      "revision_guidance": "Etiyolojiye göre seçimi, kontrendikasyon/önlemleri, yaşlılık ve solunum durumunu ekle; öznel \"en güvenli\" sıfatını kaldır.",
+      "primary_sources": [],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-004",
+      "priority": "P1",
+      "category": "acute_dosing_protocol",
+      "confidence": "clinical_review_needed",
+      "path": "src/data/guidelinesData.ts",
+      "lines": [
+        594,
+        615
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/guidelinesData.ts#L594-L615",
+      "observed_excerpt": "Haloperidol 5 mg IM + Lorazepam 2 mg IM ... Gerekirse 30-60 dk sonra tekrarlanabilir, 24 saatte maks 20 mg Halo",
+      "finding": "Sabitleştirilmiş tekrarlama ve 24 saat sınırı, yaş/komorbidite/önceki antipsikotik dozlar/QTc/solunum monitorizasyonundan bağımsız öneri gibi okunabilir.",
+      "revision_guidance": "Dozları ancak kaynak ve yerel protokol eşleştirmesiyle koru; olası yeniden dozlamada kümülatif doz, EKG/QTc, solunum, yaş, delirium/intoksikasyon ve gözlem gereksinimlerini açıkça belirt.",
+      "primary_sources": [],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-005",
+      "priority": "P1",
+      "category": "regulatory_terminology",
+      "confidence": "primary_source_verified",
+      "path": "src/data/disorders/neuropsychSexualPerinatalDisorders.ts",
+      "lines": [
+        29,
+        35
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/disorders/neuropsychSexualPerinatalDisorders.ts#L29-L35",
+      "observed_excerpt": "Parkinson hastalığında haloperidol, risperidon, olanzapin ve flufenazin ... KONTRENDİKEDİR!",
+      "finding": "Parkinson psikozunda motor kötüleşme riski gerçektir ancak bir grup ilaç tek bir resmi mutlak kontrendikasyon etiketiyle homojen gösteriliyor. NICE olanzapini önermeme ve diğer antidopaminerjik ajanların motor riski ayrımını yapar.",
+      "revision_guidance": "İlaç bazında \"önerilmez/kaçınılır/ruhsat KÜB kontrendikasyonu\" ayrımı yap. Hekim düzeyinde klozapin/ketiapin gibi özel seçenekleri kaynak ve izlem koşullarıyla ayır.",
+      "primary_sources": [
+        "https://www.nice.org.uk/guidance/ng71/chapter/Recommendations"
+      ],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-006",
+      "priority": "P1",
+      "category": "outdated_universal_treatment_path",
+      "confidence": "primary_source_verified",
+      "path": "src/data/medications/addictionSideEffectSpecialMeds.ts",
+      "lines": [
+        80,
+        89
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/medications/addictionSideEffectSpecialMeds.ts#L80-L89",
+      "observed_excerpt": "Buprenorfin ... İndüksiyon yalnızca ... COWS ≥8–12 ... başlatılır!",
+      "finding": "Orta yoksunluk önkoşulu geleneksel indüksiyon için doğrudur; düşük doz/mikroindüksiyon alternatif protokolleri dışlayan \"yalnızca\" ifadesi kapsam hatasıdır.",
+      "revision_guidance": "\"Geleneksel indüksiyonda ...\" diye sınırla; mikroindüksiyonu uzman denetiminde, seçilmiş koşullarda ve kanıt sınırlarıyla ayrı not olarak an.",
+      "primary_sources": [
+        "https://www.suguidelinesnys.org/guideline/opioid-use-disorder/",
+        "https://journals.sagepub.com/doi/full/10.1177/02698811251399593"
+      ],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-007",
+      "priority": "P1",
+      "category": "diagnostic_absolute",
+      "confidence": "editorial_judgment",
+      "path": "src/data/clinicalComparisonsData.ts",
+      "lines": [
+        725,
+        732
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/clinicalComparisonsData.ts#L725-L732",
+      "observed_excerpt": "Psikotik bipolarda psikoz yalnızca mani/depresyon dönemi içinde ortaya çıkar; duygudurum düzelince psikoz da tam sönümlenir.",
+      "finding": "Ayırıcı tanıyı öğretmek için yararlı ancak \"tam sönümlenir\" ifadesi klinik zamanlamayı fazla kesinleştiriyor; değerlendirme boylamsal yapılmalı.",
+      "revision_guidance": "Psikotik belirtilerin duygudurum dönemleriyle zamansal ilişkisini ve şizoaffektif/şizofreni ayırıcı tanısının boylamsal öykü gerektirdiğini ifade et; anında düzelme garantisini kaldır.",
+      "primary_sources": [],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-008",
+      "priority": "P1",
+      "category": "treatment_outcome_absolute",
+      "confidence": "editorial_judgment",
+      "path": "src/i18n/enContentMap.ts",
+      "lines": [
+        433,
+        438
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/i18n/enContentMap.ts#L433-L438",
+      "observed_excerpt": "gradual physician-guided tapering prevents discontinuation discomfort",
+      "finding": "Doz azaltma kesilme semptomu riskini azaltabilir fakat bütün kesilme belirtilerini önlemez.",
+      "revision_guidance": "\"may reduce the likelihood or severity of discontinuation symptoms, although symptoms may still occur\" biçiminde kalibre et; Türkçe eşdeğerini de kontrol et.",
+      "primary_sources": [],
+      "language_scope": "en",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-009",
+      "priority": "P2",
+      "category": "diagnostic_workup_overreach",
+      "confidence": "clinical_review_needed",
+      "path": "src/data/guidelinesData.ts",
+      "lines": [
+        17,
+        29
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/guidelinesData.ts#L17-L29",
+      "observed_excerpt": "MDB diagnosticWorkup: CBC, sedim/CRP, TSH, B12/folat, metabolik panel, vb.",
+      "finding": "Liste bütün depresyon başvurularında zorunlu rutini ima edebilir. Laboratuvarlar klinik öykü, muayene, risk ve ayırıcı tanıya göre seçilmeli.",
+      "revision_guidance": "\"Öykü/muayene ve risk bazlı değerlendirilebilecek tetkikler\" başlığına al; evrensel zorunluluk gibi sunma.",
+      "primary_sources": [],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-010",
+      "priority": "P1",
+      "category": "grade_mapping",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/guidelinesData.ts",
+      "lines": [
+        10,
+        39
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/guidelinesData.ts#L10-L39",
+      "observed_excerpt": "evidenceCertainty: Yüksek (Düzey 1...) / evidenceGrade: Düzey 1 (Güçlü Kanıt)",
+      "finding": "NICE, CANMAT, APA ve Cochrane sistemlerinin özgün dereceleri tek bir \"Düzey 1\" etiketiyle toplanıyor gibi görünüyor. Önceki audit dokümanı sentetik derecelerin temizlendiğini söylese de mevcut kodda 21 kez \"Düzey 1\" var.",
+      "revision_guidance": "Kanıt düzeyi etiketini her özgün kılavuza özgü metodoloji, öneri gücü, yıl, tablo/bölüm ve kaynak ID ile doğrula; eşleştirme yoksa \"kılavuz önerisi / kanıt kesinliği ayrıca doğrulanacak\" diye değiştir, uydurma seviye kullanma.",
+      "primary_sources": [],
+      "language_scope": "tr",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-011",
+      "priority": "P1",
+      "category": "theory_misrepresented_as_fact",
+      "confidence": "editorial_judgment",
+      "path": "src/i18n/enContentMap.ts",
+      "lines": [
+        177,
+        185
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/i18n/enContentMap.ts#L177-L185",
+      "observed_excerpt": "Many of our everyday choices ... shaped by wishes, fears, and memories outside conscious awareness ... vast emotional archive operates underneath.",
+      "finding": "Psikodinamik metafor, nörobilimsel kesin mekanizma gibi anlatılmış; kuramsal çerçeve ile kanıta dayalı nedenselliği ayırmak gerekiyor.",
+      "revision_guidance": "\"From a psychodynamic perspective...\" ve \"a useful metaphor, not a literal neuroanatomical model\" çerçevesini kullan; aynı yaklaşımı psychodynamicsData/expandedData boyunca uygula.",
+      "primary_sources": [],
+      "language_scope": "en",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-012",
+      "priority": "P2",
+      "category": "causality_overstatement",
+      "confidence": "editorial_judgment",
+      "path": "src/data/neuroscienceEducationData.ts",
+      "lines": [
+        550,
+        558
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/neuroscienceEducationData.ts#L550-L558",
+      "observed_excerpt": "Kronik uykusuzluk ... uzun dönem bilişsel rezervi bozar.",
+      "finding": "Uyku ve bilişsel sonuçlara ilişkin gözlemsel ilişki/olası mekanizmalardan nedensel ve tüm bireyler için geçerli sonuç çıkarılmamalı.",
+      "revision_guidance": "\"İlişkili bulunmuştur / bilişsel işlevleri olumsuz etkileyebilir; nedensellik ve kişisel risk değişir\" şeklinde kalibre et.",
+      "primary_sources": [],
+      "language_scope": "tr",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-013",
+      "priority": "P1",
+      "category": "country_specific_regulatory_verification",
+      "confidence": "repository_own_open_issue",
+      "path": "UNRESOLVED_CLINICAL_ISSUES.md",
+      "lines": [
+        5,
+        18
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/UNRESOLVED_CLINICAL_ISSUES.md#L5-L18",
+      "observed_excerpt": "TİTCK / SUT ruhsat, formülasyon ve SGK geri ödeme doğrulaması bekleyen ilaçlar",
+      "finding": "KÜB/SUT aktif piyasa durumu depoda güncel otomatik resmi teyide sahip değil. FDA/EMA varlığı Türkiye ruhsatını kanıtlamaz.",
+      "revision_guidance": "Her ilaç için country:TR availability/authorization/reimbursement/strength ayrı ve zaman damgalı doğrulama alanları tut; teyitsiz durumda iddia üretme.",
+      "primary_sources": [],
+      "language_scope": "tr",
+      "action_gate": "regulatory_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "CLIN-014",
+      "priority": "P2",
+      "category": "category_label_accuracy",
+      "confidence": "confirmed_live",
+      "path": "src/data/medicationsData.ts",
+      "lines": [
+        1,
+        15
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/medicationsData.ts#L1-L15",
+      "observed_excerpt": "Canlı rota \"159 Psikotrop Ajan\" başlığı altında Demans/Kognitif ajanları da içeriyor.",
+      "finding": "Geniş nörolojik/kognitif ilaç içeriğine rağmen tümünü \"psikotrop ajan\" olarak isimlendirmek sınıflama açısından fazla kapsayıcı.",
+      "revision_guidance": "\"Psikiyatride kullanılan ilaçlar ve ilişkili nöropsikiyatrik ajanlar\" gibi doğru kapsamı açıklayan başlıkla güncelle; 159 sayısını kaynak veriden türet.",
+      "primary_sources": [
+        "https://trpsikiyatri.com/klinik/tedaviler"
+      ],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "EDIT-001",
+      "priority": "P1",
+      "category": "templated_ai_tone",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/psychiatryAZ/expandedAZRouteIndex.ts",
+      "lines": [
+        22,
+        57
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/psychiatryAZ/expandedAZRouteIndex.ts#L22-L57",
+      "observed_excerpt": "282/282 TR title: \"Nedir? Bilimsel Çerçeve | TRPsikiyatri\"",
+      "finding": "İçeriklerin tümü aynı SEO başlığı ve aynı bölüm ritmiyle sunulduğundan seri üretilmiş AI ansiklopedisi hissi veriyor.",
+      "revision_guidance": "Başlığı tanım türüne göre özgül hale getir; gerçek klinik farkı ve arama amacını yansıt. H1/slug değişimi yapmadan, klinik iddia eklemeden meta başlık revize et.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "EDIT-002",
+      "priority": "P1",
+      "category": "truncated_metadata",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/psychiatryAZ/expandedAZRouteIndex.ts",
+      "lines": [
+        29,
+        78
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/psychiatryAZ/expandedAZRouteIndex.ts#L29-L78",
+      "observed_excerpt": "564 TR+EN meta description; 482 noktalama işareti olmadan bitiyor; örnek sonlar \"... uyuma, kollarda\" / \"... lysis, and long\"",
+      "finding": "Birçok meta açıklama keyfi karakter sınırıyla cümle ortasından kesilmiş; okur ve bot için eksik cümle oluşuyor. Noktalama bitmemesi her zaman hata değildir, tek tek test gerekir.",
+      "revision_guidance": "Kesilmiş açıklamaları klinik anlamı koruyarak tam cümle halinde yeniden yaz; karakter sayısında sözcük bazlı truncation değil, editoryal kısa özet üret. TR/EN semantik eşdeğerliği koru.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "EDIT-003",
+      "priority": "P2",
+      "category": "english_unidiomatic",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/psychiatryAZ/expandedAZRouteIndex.ts",
+      "lines": [
+        26,
+        36
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/psychiatryAZ/expandedAZRouteIndex.ts#L26-L36",
+      "observed_excerpt": "\"What is Atypical Depression Features?\"",
+      "finding": "Terim başlığı çoğulken \"What is\" kullanımı doğal İngilizce değil, otomatik şablon göstergesi.",
+      "revision_guidance": "\"What are atypical features in depression?\" veya bağlama uygun doğal başlık üret; diğer 281 İngilizce başlığı da dilbilgisel taramadan geçir.",
+      "primary_sources": [],
+      "language_scope": "en",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "EDIT-004",
+      "priority": "P2",
+      "category": "ui_editorial_placeholder",
+      "confidence": "confirmed_in_code",
+      "path": "src/components/ClinicalVisuals.tsx",
+      "lines": [
+        341,
+        405
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/components/ClinicalVisuals.tsx#L341-L405",
+      "observed_excerpt": "MONOGRAF DURUMU / Hekim incelemesi bekliyor / ... başlığına ait klinik detaylar ...",
+      "finding": "Yer yer işlevsel içerik yerine kurumsal taslak izlenimi veren statü metni var; çok tekrarlandığında yapay ve bitmemiş site hissi yaratır.",
+      "revision_guidance": "Klinik doğrulama durumu metadata olarak korunsun; ziyaretçi için kısa, dürüst, nötr durum bilgisi kullan. Gerçek metin yoksa boş klinik iddia uydurma.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "EDIT-005",
+      "priority": "P2",
+      "category": "visible_draft_badge",
+      "confidence": "confirmed_in_code",
+      "path": "src/components/MedicationsView.tsx",
+      "lines": [
+        393,
+        404
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/components/MedicationsView.tsx#L393-L404",
+      "observed_excerpt": "Editorial review / Düzenleniyor",
+      "finding": "Düzenleniyor rozeti tamamlanmış sayfalarda güven zedeleyebilir; medikolegal olarak gereken şeffaflık gizlenmemeli.",
+      "revision_guidance": "Tamamlanan ve gerçekten incelemede olan içerik ayrımı yap; durum rozetini bağlama göre kısa ve profesyonel hale getir, yanlış \"onaylandı\" demezsin.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "PUB-001",
+      "priority": "P1",
+      "category": "misleading_verification_badge",
+      "confidence": "confirmed_in_code",
+      "path": "src/components/VerifiedFreshnessTag.tsx",
+      "lines": [
+        1,
+        57
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/components/VerifiedFreshnessTag.tsx#L1-L57",
+      "observed_excerpt": "Son doğrulanan güncelleme / Last verified update ; SEO_VERIFIED_DATES[path]",
+      "finding": "Gösterilen tarih bilimsel/klinik inceleme tarihi değil; scripts/seoLastmodHelper.ts içerik hash değişimine göre tarih üretiyor. \"Verified\" sözcüğü doğrulanmamış klinik otorite ima eder.",
+      "revision_guidance": "UI etiketini \"Son içerik güncellemesi / Last content update\" yap; ayrıca gerçek clinicalReviewedAt+reviewer provenance ayrıysa ancak o zaman \"Bilimsel inceleme\" göster. SEO lastmod sistemini bozma.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "PUB-002",
+      "priority": "P1",
+      "category": "localization_status_mismatch",
+      "confidence": "confirmed_in_code",
+      "path": "scripts/generate-sitemap.ts",
+      "lines": [
+        1253,
+        1282
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/scripts/generate-sitemap.ts#L1253-L1282",
+      "observed_excerpt": "TR p.isIndexable ? 'Hekim Gözden Geçirmeli' : 'Eğitsel Referans'; EN p.isIndexable ? 'Physician Reviewed' : 'Educational Reference'",
+      "finding": "Aynı kayıt Türkçede hekim tarafından gözden geçirilmeli, İngilizcede hekim gözden geçirmiş gibi etiketleniyor. Kullanıcı açısından çelişkili.",
+      "revision_guidance": "TR isIndexable=true etiketi \"Hekim incelemesinden geçti\" olacak şekilde gerçek record review statüsüne bağla; eğer gerçek signoff yoksa her iki dilde de review belirsizliğini aynı tut.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "PUB-003",
+      "priority": "P1",
+      "category": "route_review_policy_inconsistency",
+      "confidence": "confirmed_in_code",
+      "path": "scripts/generate-sitemap.ts",
+      "lines": [
+        2566,
+        2572,
+        2731
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/scripts/generate-sitemap.ts#L2566-L2731",
+      "observed_excerpt": "Yorum: unreviewed entries stay noindex / Aynı blokta forceNoIndex: false",
+      "finding": "282 expanded AZ kaydı editorial_draft_unreviewed olmasına rağmen üretici yorumuyla yapılandırma birbiriyle uyuşmuyor. Etkili seo.noIndex başka yerden gelebilir; canlı index durumunu teyit etmeden kesin yargı kurulamaz.",
+      "revision_guidance": "Gerçek route noIndex/sitemap/robots/canonical kararını çıktı JSON üzerinden test et; tekil ve güvenilir index politikası yaz. İnceleme durumu ile dizin erişimini ayrı modellendir; otomatik toplu noindex veya force-index yapma.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "technical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "PUB-004",
+      "priority": "P1",
+      "category": "sexual_health_publication_review_gap",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/sexualHealthData.ts",
+      "lines": [
+        1,
+        84
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/sexualHealthData.ts#L1-L84",
+      "observed_excerpt": "64 topics = 30 substantive + 34 developing; 64 clinicalReviewStatus: pending_review, 0 physician_reviewed",
+      "finding": "Geniş cinsel sağlık/psikoseksüel veri kümesinde içerik derinliği ve klinik inceleme statüsü ayrışmış; yayın/SEO uyarısı ve claim doğruluğu sayfa bazında yönetilmeli.",
+      "revision_guidance": "Her topic için contentStatus/reviewStatus/evidence map oluştur. 34 developing içeriği gerçekte tamamlanmış gibi sunma; 30 substantive içeriği de hekim imzası varmış gibi işaretleme. Bilimsel kaynakları koru.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "PUB-005",
+      "priority": "P1",
+      "category": "published_unsigned_evidence",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/psychiatricAdverseEffectsData.ts",
+      "lines": [
+        1109,
+        1120
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/psychiatricAdverseEffectsData.ts#L1109-L1120",
+      "observed_excerpt": "11/11 articles publication.public=true, indexEligible=true, physicianSignoff=false",
+      "finding": "Genç ve ayrıntılı farmakolojik yan etki içerikleri kamuya açık/dizine uygun ancak hekim signoff false. Bu doğrudan tıbbi hata değildir fakat doğrulama şeffaflığı ve editörlük iş akışı uyuşmazlığıdır.",
+      "revision_guidance": "Riskli doz, intihar, teratojenite, uyarı ve nedensellik iddiaları için claim-level review/sources ekle; physicianSignoff yalnız gerçek belgeyle true olur. Tamamlanmış ve güvenli kısa özetleri koru.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "PUB-006",
+      "priority": "P2",
+      "category": "patient_guide_gating",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/publicationRegistry.ts",
+      "lines": [
+        20,
+        30,
+        540,
+        567
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/publicationRegistry.ts#L20-L567",
+      "observed_excerpt": "15 reviewed, 15 pending; diğerleri editorial_draft_noindex, TR+EN complete olsa bile",
+      "finding": "Hasta rehberlerinin yayın ve dizin politikası editoryal onayla bağlı; tüm sayfalar için içerik doluluğunu ve taranabilirliği aynı anda sağlamak üzere ayrıntılı durum matrisi gerekir.",
+      "revision_guidance": "Her sayfa için TR/EN complete, doğru temel bilgi, clinical safety, indexed/accessible ayrı sütunlar tut. Gerektiğinde güvenli tanım sayfası yayımla; sırf SEO için onay uydurma.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "technical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "PUB-007",
+      "priority": "P2",
+      "category": "stale_audit_docs",
+      "confidence": "confirmed_in_code",
+      "path": "CLINICAL_AUDIT_REPORT.md",
+      "lines": [
+        1,
+        7
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/CLINICAL_AUDIT_REPORT.md#L1-L7",
+      "observed_excerpt": "2026-12-06: 99 ilaç / 76 tanı / 172 A–Z; canlı 19 Aralık: 159 / 120 / 458",
+      "finding": "Önceki geniş kapsamlı denetim yeni eklenen içeriklerin tamamını kapsamıyor; eski rapordaki \"doğrulandı\" ifadesi son 13 gündeki eklemelere taşınamaz.",
+      "revision_guidance": "Kaynak bazlı güncel kapsam envanteri üret; her değişiklikte reviewed-at ve hash bazlı coverage kontrolü ekle; eski raporu tarihsel arşiv olarak tut.",
+      "primary_sources": [
+        "https://trpsikiyatri.com/klinik/tedaviler",
+        "https://trpsikiyatri.com/klinik/tanilar"
+      ],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "SRC-001",
+      "priority": "P1",
+      "category": "citation_identity_vs_claim",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/psychiatricAdverseEffectsData.ts",
+      "lines": [
+        1,
+        87,
+        452,
+        462
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/psychiatricAdverseEffectsData.ts#L1-L462",
+      "observed_excerpt": "57 bibliography records; 16 verificationStatus existing_registry_citation_requires_identifier_crosscheck; 41 identity_checked_via_web",
+      "finding": "Kaynağın URL/PMID kimlik kontrolü metindeki sayısal sonuç, klinik öneri, popülasyon veya nedensellik iddiasının o kaynakça ile doğrulandığı anlamına gelmez.",
+      "revision_guidance": "Reference id -> citation metadata -> claim id -> exact outcome/population -> evidential strength -> limitations zinciri kur; kimliği doğrulanmamış 16 kaydı önceliklendir.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "SRC-002",
+      "priority": "P1",
+      "category": "generic_citations_untraceable",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/psychiatryAZ/expandedAZRouteIndex.ts",
+      "lines": [
+        34,
+        43,
+        55,
+        62
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/psychiatryAZ/expandedAZRouteIndex.ts#L34-L62",
+      "observed_excerpt": "references: [\"DSM-5-TR (APA)\", \"CANMAT Depression Guidelines\"]",
+      "finding": "Künye/yıl/bölüm/tablo/bağlantı verilmediğinde spesifik klinik iddia ile atıf arasında denetlenebilir bağ kurulamıyor.",
+      "revision_guidance": "Her spesifik iddia için kaynak id, orijinal yayın yılı, gerektiğinde bölüm/tavsiye no ve erişilebilir URL/DOI/PMID ekle; genel bibliyografyayı \"genel okuma\" olarak ayrı tut.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "medical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "SRC-003",
+      "priority": "P2",
+      "category": "bibliography_year_and_status",
+      "confidence": "requires_manual_validation",
+      "path": "src/data/psychiatricAdverseEffectsData.ts",
+      "lines": [
+        443,
+        466
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/psychiatricAdverseEffectsData.ts#L443-L466",
+      "observed_excerpt": "dexmp_2006_adult PMID 17137560: registry year 2006; pending identifier crosscheck",
+      "finding": "E-publication ve basılı dergi yılı farklı olabileceğinden atıfta tarihin hangi sürümü ifade ettiğini netleştirmek gerekiyor; yanlış kayıt demek için tek başına yeterli değil.",
+      "revision_guidance": "PubMed orijinal kaydını kontrol et; e-pub ve print yılını ayrı tut; PMID/DOI doğrulamadan kaynak değiştirme.",
+      "primary_sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/17137560/"
+      ],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "SRC-004",
+      "priority": "P2",
+      "category": "book_chapter_traceability",
+      "confidence": "repository_own_open_issue",
+      "path": "UNRESOLVED_CLINICAL_ISSUES.md",
+      "lines": [
+        51,
+        70
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/UNRESOLVED_CLINICAL_ISSUES.md#L51-L70",
+      "observed_excerpt": "Maudsley / Stahl / Kaplan-Sadock/ Oxford tam metin chapter/edition eşleşmesi dış erişim nedeniyle kontrol edilemedi",
+      "finding": "Telifli klinik ders kitapları bibliyografyası geçerli olabilir, ancak bu başlıklarla spesifik doz veya önerinin doğrulandığı iddiası daha güçlü kanıt gerektirir.",
+      "revision_guidance": "Erişilebilir resmi SmPC, FDA, EMA, NICE ve birincil yayınlarla çapraz doğrula; kitaplara bölüm/sayfa atıfını yalnız gerçekten erişilmişse yaz.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "SRC-005",
+      "priority": "P1",
+      "category": "review_status_provenance",
+      "confidence": "confirmed_in_code",
+      "path": "src/data/publicationRegistry.ts",
+      "lines": [
+        3,
+        25,
+        55,
+        65
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/publicationRegistry.ts#L3-L65",
+      "observed_excerpt": "15 items clinicalReviewStatus: 'reviewed'",
+      "finding": "Durum alanı tek başına kim, ne zaman ve hangi içerik hashini klinik olarak inceledi bilgisini kanıtlamaz. Harici imza yoksa \"physician-reviewed\" etiketi aşırı iddialı olabilir.",
+      "revision_guidance": "reviewerId (gizlilik kurallarına uygun), reviewedAt, reviewedContentHash ve claimsReviewed ayrı alanları varsa kullan; yoksa imza iddiasını otomatik genelleme.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "editorial_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "QA-001",
+      "priority": "P1",
+      "category": "bilingual_parity",
+      "confidence": "confirmed_in_code",
+      "path": "scripts/generate-sitemap.ts",
+      "lines": [
+        1258,
+        1280
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/scripts/generate-sitemap.ts#L1258-L1280",
+      "observed_excerpt": "Aynı hasta rehberine TR/EN farklı değerlendirme durumu yazılması",
+      "finding": "Bilimsel güvenlik metinlerinde dil eşitliği test edilmezse bir dil doğru uyarıyı içerse bile diğerinde yanıltıcı olabilir.",
+      "revision_guidance": "Karşılıklı TR/EN: ana iddia, uyarı, endikasyon, doz, ülke, kanıt gücü, doktor kontrolü ve status eşleşme testi yaz.",
+      "primary_sources": [],
+      "language_scope": "both",
+      "action_gate": "technical_review",
+      "applied": false,
+      "clinical_signoff": false
+    },
+    {
+      "id": "QA-002",
+      "priority": "P2",
+      "category": "taxonomy_duplicates",
+      "confidence": "confirmed_live",
+      "path": "src/data/disordersData.ts",
+      "lines": [
+        1,
+        14
+      ],
+      "code_url": "https://github.com/flexcodingonly/Psychguide/blob/35f9fdbb8e3e8821ae9b8b424692d51dddbe4e26/src/data/disordersData.ts#L1-L14",
+      "observed_excerpt": "Canlı dizinde \"Bipolar I ve II\" ile ayrıca \"Bipolar II\"; \"Panik Bozukluk ve Agorafobi\" ve ayrı agorafobi başlıkları",
+      "finding": "Birleştirilmiş başlıklar ile ayrı monograflar çakışabilir; hata olduğuna karar vermeden farklı id ve içerik kapsamı kontrol edilmeli.",
+      "revision_guidance": "No duplicate diagnoses count assertion without ID mapping; başlık/konu kapsamlarını ayır, canonical ve related links koru.",
+      "primary_sources": [
+        "https://trpsikiyatri.com/klinik/tanilar"
+      ],
+      "language_scope": "both",
+      "action_gate": "technical_review",
+      "applied": false,
+      "clinical_signoff": false
+    }
+  ],
+  "preserve_known_good": [
+    "Disabled scoring for incomplete or licensed scales",
+    "Clinical distinction between FDA Clozapine REMS removal and continuing ANC monitoring",
+    "Nuanced lithium/EXTRIP toxicity notes; verify before altering",
+    "Risk stratification not based on score alone",
+    "Existing evidence limitations for emerging treatments",
+    "TITCK market availability uncertainty statements",
+    "All verified citations, URLs, SEO keywords, slugs, clinical content and bilingual pages unless specific defect confirmed"
+  ],
+  "strict_implementation_rules": [
+    "Do not mutate source clinical doses or clinical algorithm without exact source and human medical review",
+    "Do not infer physician signoff from SEO freshness",
+    "Do not invent PMIDs, DOIs, guidelines, study results, authors or Turkey approvals",
+    "Do not globally noindex unreviewed pages, and do not claim unreviewed clinical algorithms reviewed",
+    "Do not change existing slugs/canonical/route keys or strip keywords for stylistic polish",
+    "Every change must retain old excerpt and exact diff plus confidence and evidence links",
+    "Where no verified correction is available, leave clinical text unchanged and add review-needed issue",
+    "Source identity verification is not claim-level verification"
+  ],
+  "primary_source_links": {
+    "IM_olanzapine_bzd": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=66ef201f-85eb-44f0-9ef0-1b618c6e0bff&type=display",
+    "olanzapine_ODT": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b418946a-1ab4-4d89-a012-d94fc361a3c4",
+    "parkinson_NICE_NG71": "https://www.nice.org.uk/guidance/ng71/chapter/Recommendations",
+    "buprenorphine_NewYork": "https://www.suguidelinesnys.org/guideline/opioid-use-disorder/",
+    "buprenorphine_BAP_2026": "https://journals.sagepub.com/doi/full/10.1177/02698811251399593",
+    "live_medications": "https://trpsikiyatri.com/klinik/tedaviler",
+    "live_diagnoses": "https://trpsikiyatri.com/klinik/tanilar",
+    "live_home": "https://trpsikiyatri.com/"
+  },
+  "completion_acceptance": [
+    "Review each P0 with clinician and primary label",
+    "No false clinical verification badges",
+    "No route/metadata language conflict",
+    "Every affected claim mapped to ref + section + version",
+    "All 282 title templates and 564 descriptions audited without losing SEO intent",
+    "All treatment dosage/contraindication source text independently checked",
+    "TR/EN parity check pass",
+    "All existing automated tests pass and a before/after diff report exists"
+  ]
+}

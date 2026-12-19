@@ -2,7 +2,7 @@ import React from 'react';
 import { Clock } from 'lucide-react';
 import { AppLanguage, NavSection, UserPortalMode } from '../types';
 import { SEO_VERIFIED_DATES } from '../data/seoLastmodDates.generated';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function getVerifiedDateForRoute(
@@ -49,7 +49,7 @@ export const VerifiedFreshnessTag: React.FC<VerifiedFreshnessTagProps> = ({
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-mono tabular-nums ${baseTone} ${className}`}
     >
       <Clock className="w-3 h-3 shrink-0 opacity-80" aria-hidden="true" />
-      <span>{isEn ? 'Last verified update:' : 'Son doğrulanan güncelleme:'}</span>
+      <span>{isEn ? 'Last content update:' : 'Son içerik güncellemesi:'}</span>
       <time dateTime={verifiedDate} className="font-semibold">
         {verifiedDate}
       </time>

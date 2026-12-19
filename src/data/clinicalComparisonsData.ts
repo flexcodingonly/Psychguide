@@ -726,7 +726,7 @@ export const CLINICAL_COMPARISONS_DATA: ClinicalComparisonItem[] = [
     overlapTr: 'Hepsinde işitsel halüsinasyonlar, büyüklük/perseküsyon sanrıları ve akut dönem davranış dağınıklığı görülebilir.',
     overlapEn: 'All can present acutely with hallucinations, delusions, and disorganized behavior.',
     distinctionsTr: [
-      'Psikotik bipolarda psikoz yalnızca mani/depresyon dönemi içinde ortaya çıkar; duygudurum düzelince psikoz da tam sönümlenir.',
+      'Psikotik özellikli bipolar bozuklukta psikotik belirtiler duygudurum epizodları süresince ortaya çıkar ve duygudurum atağıyla sınırlıdır; şizoaffektif bozukluk veya şizofreniden kesin ayrım için boylamsal klinik izlem gerekir.',
       'Şizoaffektifte duygudurum tamamen normalken en az 2 hafta tek başına psikoz yaşanması gerekir; şizofrenide ise duygudurum epizodu toplam sürenin azınlığında kalır ve negatif/bilişsel belirtiler sürer.'
     ],
     distinctionsEn: [

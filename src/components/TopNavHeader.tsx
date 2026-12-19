@@ -30,8 +30,8 @@ import { MedicalBrandLogo } from './MedicalThemeDecorations';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getUiStrings } from '../i18n/uiStrings';
 import { getRoutePath } from '../utils/navigation';
-import { SEXUAL_HEALTH_MODULES } from '../data/sexualHealthData';
-import { NEUROPSYCHIATRY_CATEGORIES } from '../data/neuropsychiatry';
+import { SEXUAL_HEALTH_MODULES } from '../data/sexualHealthMeta';
+import { NEUROPSYCHIATRY_CATEGORIES } from '../data/neuropsychiatry/categories';
 
 interface TopNavHeaderProps {
   userMode: UserPortalMode;
@@ -240,7 +240,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         {
           section: 'treatments',
           label: '5. Treatments & Monographs',
-          desc: '159 psychotropic drug profiles, ECT/rTMS, therapies & algorithms',
+          desc: '159 psychiatric & neuropsychiatric drug profiles, ECT/rTMS, therapies & algorithms',
           icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
         },
         {

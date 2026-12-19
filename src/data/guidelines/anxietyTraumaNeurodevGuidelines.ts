@@ -8,7 +8,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
     category: 'Anksiyete & Travma',
     sourceReference: 'APA OCD Guideline, NICE CG31 & Maudsley 14th Ed.',
     lastUpdated: '2024 Güncellemesi',
-    evidenceCertainty: 'Yüksek (Düzey 1 ERP/BDT ve Yüksek Doz SSRI Kanıtları)',
+    evidenceCertainty: 'Yüksek (ERP/BDT ve Yüksek Doz SSRI İçin Kılavuz Birinci Basamak Kanıtları)',
     recommendationStrength: 'Güçlü Öneri (BDT-ERP ve/veya Yüksek Doz SSRI)',
     regionalDifferences: 'NICE CG31 hafif-orta işlev kaybında düşük/orta yoğunluklu ERP ile başlangıcı öncelerken, APA şiddetli olgularda başlangıçtan itibaren SSRI + BDT-ERP kombinasyonunu güçlü biçimde destekler.',
     executiveSummary:
@@ -32,7 +32,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: BDT (ERP) ve/veya Yüksek Hedef Doz SSRI',
         indication: 'Erişkin veya ergen OKB (orta-ağır işlev bozukluğu)',
         recommendation: 'ERP temelli BDT ve birinci basamak SSRI monoterapisi (şiddetli olgularda kombinasyon).',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (APA / NICE CG31)',
         options: [
           {
             name: 'Fluoksetin / Sertralin / Fluvoksamin',
@@ -64,7 +64,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak: İkinci SSRI / Klomipramin Geçişi veya Antipsikotik Güçlendirme',
         indication: 'Tolere edilen yüksek doz SSRI + ERP’ye rağmen Y-BOCS azalması <%25–35 olan hastalar',
         recommendation: 'İkinci bir SSRI veya klomipramine geçiş ya da düşük doz atipik antipsikotik (özellikle risperidon/aripiprazol) eklenmesi.',
-        evidenceGrade: 'Düzey 1 / Düzey 2 (Antipsikotik Güçlendirme & Klomipramin)',
+        evidenceGrade: 'İkinci Basamak Kılavuz Seçeneği (Antipsikotik Güçlendirme & Klomipramin)',
         options: [
           {
             name: 'Düşük Doz Risperidon veya Aripiprazol Güçlendirmesi',
@@ -138,7 +138,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Bireysel Travma Odaklı Psikoterapi',
         indication: 'Erişkin ve ergen TSSB veya C-PTSD',
         recommendation: 'Uzamış Maruz Bırakma (PE), Bilişsel İşleme Terapisi (CPT), EMDR veya Travma Odaklı BDT başlanması.',
-        evidenceGrade: 'Düzey 1 (VA/DoD 2023 & NICE NG116 Güçlü Öneri)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (VA/DoD 2023 & NICE NG116)',
         options: [
           {
             name: 'Uzamış Maruz Bırakma (PE) / CPT',
@@ -163,7 +163,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Farmakoterapi (Terapiye Erişim Kısıtlıysa, Hasta Tercihi veya Ek Tedavi)',
         indication: 'Orta-ağır TSSB, eşlik eden majör depresyon veya psikoterapiye yetersiz yanıt',
         recommendation: 'Sertralin, Paroksetin veya Venlafaksin XR monoterapisi.',
-        evidenceGrade: 'Düzey 1 (VA/DoD 2023 Önerilen Ajanlar)',
+        evidenceGrade: 'Kılavuz Önerisi (VA/DoD 2023 Önerilen Ajanlar)',
         options: [
           {
             name: 'Sertralin / Paroksetin',
@@ -242,7 +242,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Bireysel Sosyal Anksiyete BDT’si ve/veya SSRI/SNRI',
         indication: 'Yaygın Sosyal Anksiyete Bozukluğu',
         recommendation: 'Clark & Wells / Heimberg BDT modeli veya essitalopram/sertralin/paroksetin/venlafaksin XR.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (NICE CG159 / CANMAT)',
         options: [
           {
             name: 'Sosyal Anksiyeteye Özgü Bireysel BDT',
@@ -273,7 +273,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak: Sınıf Değişimi, Pregabalin veya Moklobemid / Fenelzin',
         indication: 'İlk SSRI ve BDT’ye yanıt alınamayan olgular',
         recommendation: 'Başka bir SSRI veya venlafaksine geçiş, kombinasyon (SSRI + BDT) veya pregabalin/MAOI düşünülmesi.',
-        evidenceGrade: 'Düzey 1 / Düzey 2',
+        evidenceGrade: 'İkinci Basamak Kılavuz Seçeneği (WFSBP / Uzman Değerlendirmesi)',
         options: [
           {
             name: 'Pregabalin',
@@ -343,7 +343,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Yaşa Göre Davranışsal Müdahale ve Stimülan Monoterapisi',
         indication: 'Okul çağı (≥6 yaş), ergen veya erişkin DEHB',
         recommendation: 'Eğitim/çevresel düzenlemeler + metilfenidat (OROS/uzun salınımlı) veya amfetamin sınıfı (lisdeksamfetamin).',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (NICE NG87 / AAP)',
         options: [
           {
             name: 'Metilfenidat (IR / XR / OROS — Concerta, Ritalin, Medikinet)',
@@ -374,7 +374,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak: Stimülan-Dışı Seçenekler (Atomoksetin, Guanfasin, Viloksazin)',
         indication: 'Stimülanlara yanıtsızlık, şiddetli tik/anksiyete/uykusuzluk, aktif stimülan kötüye kullanım riski',
         recommendation: 'Atomoksetin, guanfasin XR veya (erişilebilen ülkelerde) viloksazin ER başlanması.',
-        evidenceGrade: 'Düzey 1 (Stimülan-Dışı Kanıtlı Seçenekler)',
+        evidenceGrade: 'Kılavuz Önerisi (Stimülan-Dışı Kanıtlı Seçenekler)',
         options: [
           {
             name: 'Atomoksetin (Strattera)',

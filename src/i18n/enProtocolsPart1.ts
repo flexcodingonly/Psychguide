@@ -191,7 +191,7 @@ export const EMERGENCY_TOPICS_DATA_EN: EmergencyTopic[] = [
       {
         step: '3. Short-Term Pharmacotherapy Only for Severe Agitation / Imminent Safety Risk',
         action: 'Per NICE/clinical guidelines, antipsychotics do not shorten delirium duration and are NOT given routinely. Use only at the lowest effective dose for the shortest duration if severe safety risk or intense psychotic distress persists despite non-pharmacologic measures.',
-        cautionNote: 'In Parkinson disease or Dementia with Lewy Bodies (LBD), high-potency D2-blocking antipsychotics such as haloperidol trigger SEVERE NEUROLEPTIC SENSITIVITY REACTIONS and are CONTRAINDICATED!'
+        cautionNote: 'In Parkinson disease or Dementia with Lewy Bodies (LBD), haloperidol is CONTRAINDICATED per official SmPC/labeling due to severe neuroleptic sensitivity; high-potency D2 antagonists (e.g., risperidone) and olanzapine (per NICE NG71) should likewise be avoided.'
       }
     ],
     pharmacotherapyDosing: [

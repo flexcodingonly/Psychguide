@@ -5,9 +5,9 @@ import {
   SLUG_TO_SECTION,
   getRoutePath,
   resolveRouteFromPath,
-  getSeoMetadataForRoute,
+  isNoIndexRoute,
   PRODUCTION_DOMAIN
-} from './seoConfig';
+} from './routeCore';
 import {
   parsePrescribingQuery,
   serializePrescribingQuery,
@@ -28,7 +28,6 @@ export type {
 export {
   getRoutePath,
   resolveRouteFromPath,
-  getSeoMetadataForRoute,
   PRODUCTION_DOMAIN,
   parsePrescribingQuery,
   serializePrescribingQuery,
@@ -243,18 +242,20 @@ export function syncDocumentTitle(title: string, _lang: AppLanguage = 'tr'): voi
 }
 
 export function getRobotsDirectiveForRoute(route: RouteState, search: string = ''): string {
-  const seo = getSeoMetadataForRoute(route);
   const shouldNoIndex = Boolean(
-    seo.is404 || seo.noIndex || hasFilterOrWorkspaceQuery(route.portal, search)
+    isNoIndexRoute(route) || hasFilterOrWorkspaceQuery(route.portal, search)
   );
   return shouldNoIndex
     ? 'noindex, follow'
     : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 }
 
+let seoSyncSequence = 0;
+
 /**
  * Update complete SEO metadata (html[lang], title, description, robots, canonical,
  * reciprocal hreflang alternates, OpenGraph, Twitter, and route-level JSON-LD).
+ * Synchronously updates lang & robots while lazy-loading full seoConfig metadata off the critical startup path.
  */
 export function syncSeoMetadata(
   route: RouteState,
@@ -265,62 +266,83 @@ export function syncSeoMetadata(
   try {
     if (typeof document === 'undefined') return;
 
-    const seo = getSeoMetadataForRoute(route);
-    const title = customTitle || seo.title;
-    const description = customDesc || seo.description;
-    const ogImageUrl = `${PRODUCTION_DOMAIN}/og-cover.jpg`;
+    const currentSeq = ++seoSyncSequence;
+    const syncLang: AppLanguage = route.lang === 'en' ? 'en' : 'tr';
     const effectiveSearch =
       activeSearch !== undefined
         ? activeSearch
         : typeof window !== 'undefined'
         ? window.location.search
         : '';
-    const robotsDirective = getRobotsDirectiveForRoute(route, effectiveSearch);
 
-    // 0. Document lang attribute
-    document.documentElement.lang = seo.lang;
-
-    // 1. Document Title
-    document.title = title;
-
-    // 2. Meta Description & Robots (clean canonicals; noindex on query/filter workspace states)
-    upsertMetaTag('name', 'description', description);
-    upsertMetaTag('name', 'robots', robotsDirective);
-
-    // 3. Canonical URL & Bilingual hreflang Alternates (omitted on 404 routes)
-    if (seo.is404) {
-      removeLinkTag('canonical');
-      removeLinkTag('alternate', 'tr');
-      removeLinkTag('alternate', 'en');
-      removeLinkTag('alternate', 'x-default');
-    } else {
-      upsertLinkTag('canonical', seo.canonicalUrl);
-      upsertLinkTag('alternate', seo.alternateUrls.tr, 'tr');
-      upsertLinkTag('alternate', seo.alternateUrls.en, 'en');
-      upsertLinkTag('alternate', seo.alternateUrls.xDefault, 'x-default');
+    document.documentElement.lang = syncLang;
+    upsertMetaTag('name', 'robots', getRobotsDirectiveForRoute(route, effectiveSearch));
+    if (customTitle) {
+      document.title = customTitle;
     }
 
-    // 4. OpenGraph Tags
-    upsertMetaTag('property', 'og:type', seo.ogType);
-    upsertMetaTag('property', 'og:site_name', seo.siteName);
-    upsertMetaTag('property', 'og:locale', seo.ogLocale);
-    upsertMetaTag('property', 'og:locale:alternate', seo.lang === 'en' ? 'tr_TR' : 'en_US');
-    upsertMetaTag('property', 'og:title', title);
-    upsertMetaTag('property', 'og:description', description);
-    upsertMetaTag(
-      'property',
-      'og:url',
-      seo.is404 ? window.location.href : seo.canonicalUrl
-    );
-    upsertMetaTag('property', 'og:image', ogImageUrl);
+    void import('./seoConfig')
+      .then(({ getSeoMetadataForRoute }) => {
+        if (currentSeq !== seoSyncSequence || typeof document === 'undefined') return;
 
-    // 5. Twitter Card Tags
-    upsertMetaTag('name', 'twitter:title', title);
-    upsertMetaTag('name', 'twitter:description', description);
-    upsertMetaTag('name', 'twitter:image', ogImageUrl);
+        const seo = getSeoMetadataForRoute(route);
+        const title = customTitle || seo.title;
+        const description = customDesc || seo.description;
+        const ogImageUrl = `${PRODUCTION_DOMAIN}/og-cover.jpg`;
+        const robotsDirective = Boolean(
+          seo.is404 || seo.noIndex || hasFilterOrWorkspaceQuery(route.portal, effectiveSearch)
+        )
+          ? 'noindex, follow'
+          : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
-    // 6. Dynamic Route-Level Schema.org JSON-LD (removes #static-seo-jsonld when runtime takes over)
-    upsertJsonLdScript(seo.jsonLd);
+        // 0. Document lang attribute
+        document.documentElement.lang = seo.lang;
+
+        // 1. Document Title
+        document.title = title;
+
+        // 2. Meta Description & Robots (clean canonicals; noindex on query/filter workspace states)
+        upsertMetaTag('name', 'description', description);
+        upsertMetaTag('name', 'robots', robotsDirective);
+
+        // 3. Canonical URL & Bilingual hreflang Alternates (omitted on 404 routes)
+        if (seo.is404) {
+          removeLinkTag('canonical');
+          removeLinkTag('alternate', 'tr');
+          removeLinkTag('alternate', 'en');
+          removeLinkTag('alternate', 'x-default');
+        } else {
+          upsertLinkTag('canonical', seo.canonicalUrl);
+          upsertLinkTag('alternate', seo.alternateUrls.tr, 'tr');
+          upsertLinkTag('alternate', seo.alternateUrls.en, 'en');
+          upsertLinkTag('alternate', seo.alternateUrls.xDefault, 'x-default');
+        }
+
+        // 4. OpenGraph Tags
+        upsertMetaTag('property', 'og:type', seo.ogType);
+        upsertMetaTag('property', 'og:site_name', seo.siteName);
+        upsertMetaTag('property', 'og:locale', seo.ogLocale);
+        upsertMetaTag('property', 'og:locale:alternate', seo.lang === 'en' ? 'tr_TR' : 'en_US');
+        upsertMetaTag('property', 'og:title', title);
+        upsertMetaTag('property', 'og:description', description);
+        upsertMetaTag(
+          'property',
+          'og:url',
+          seo.is404 ? window.location.href : seo.canonicalUrl
+        );
+        upsertMetaTag('property', 'og:image', ogImageUrl);
+
+        // 5. Twitter Card Tags
+        upsertMetaTag('name', 'twitter:title', title);
+        upsertMetaTag('name', 'twitter:description', description);
+        upsertMetaTag('name', 'twitter:image', ogImageUrl);
+
+        // 6. Dynamic Route-Level Schema.org JSON-LD (removes #static-seo-jsonld when runtime takes over)
+        upsertJsonLdScript(seo.jsonLd);
+      })
+      .catch(() => {
+        // Ignore dynamic SEO chunk failures offline
+      });
   } catch {
     // ignore
   }

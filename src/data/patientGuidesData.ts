@@ -125,7 +125,7 @@ export const DISORDERS_PATIENT_DATA: Record<DisorderKey, DisorderInfo> = {
       },
       {
         q: 'Antidepresanlar bağımlılık yapar mı?',
-        a: 'Hayır. Antidepresanlar aşerme ve doz tırmandırma ile giden tipik madde bağımlılığı örüntüsü oluşturmaz. Ancak ilaç kesilirken fizyolojik adaptasyona bağlı kesilme belirtilerini önlemek için hekim kontrolünde kademeli azaltım yapılır.'
+        a: 'Hayır. Antidepresanlar aşerme ve doz tırmandırma ile giden tipik madde bağımlılığı örüntüsü oluşturmaz. Ancak ilaç kesilirken fizyolojik adaptasyona bağlı kesilme belirtisi olasılığını ve şiddetini azaltmaya yardımcı olmak üzere hekim kontrolünde kademeli azaltım yapılır (yine de geçici belirtiler görülebilir).'
       },
       {
         q: 'İlaç tedavisi ne kadar sürer?',

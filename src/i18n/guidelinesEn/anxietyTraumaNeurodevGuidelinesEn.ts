@@ -8,7 +8,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
     category: 'Anksiyete & Travma',
     sourceReference: 'APA OCD Guideline, NICE CG31 & Maudsley 14th Ed.',
     lastUpdated: '2024 Update',
-    evidenceCertainty: 'High (Level 1 ERP/CBT and High-Dose SSRI Evidence)',
+    evidenceCertainty: 'High (First-Line Guideline Evidence for ERP/CBT & High-Dose SSRI)',
     recommendationStrength: 'Strong Recommendation (CBT-ERP and/or High-Dose SSRI)',
     regionalDifferences: 'NICE CG31 prioritizes low/moderate-intensity ERP first for mild-to-moderate impairment, whereas APA strongly supports combined SSRI + CBT-ERP from initiation in severe OCD.',
     executiveSummary:
@@ -32,7 +32,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: CBT with ERP and/or High-Dose SSRI',
         indication: 'Adult or adolescent OCD with moderate-to-severe functional impairment',
         recommendation: 'ERP-based CBT and first-line SSRI monotherapy (combined from the outset in severe OCD).',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (APA / NICE CG31)',
         options: [
           {
             name: 'Fluoxetine / Sertraline / Fluvoxamine',
@@ -64,7 +64,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Second-Line: Second SSRI / Clomipramine Switch or Antipsychotic Augmentation',
         indication: 'Inadequate response (<25–35% Y-BOCS reduction) despite high-dose SSRI + ERP',
         recommendation: 'Switch to a second SSRI or clomipramine, OR add low-dose risperidone or aripiprazole.',
-        evidenceGrade: 'Level 1 / Level 2 (Antipsychotic Augmentation & Clomipramine)',
+        evidenceGrade: 'Second-Line Guideline Option (Antipsychotic Augmentation & Clomipramine)',
         options: [
           {
             name: 'Low-Dose Risperidone or Aripiprazole Augmentation',
@@ -138,7 +138,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: Individual Trauma-Focused Psychotherapy',
         indication: 'Adult or adolescent PTSD and Complex PTSD',
         recommendation: 'Initiate Prolonged Exposure (PE), Cognitive Processing Therapy (CPT), EMDR, or TF-CBT.',
-        evidenceGrade: 'Level 1 (VA/DoD 2023 & NICE NG116 Strong Recommendation)',
+        evidenceGrade: 'Strong Guideline Recommendation (VA/DoD 2023 & NICE NG116)',
         options: [
           {
             name: 'Prolonged Exposure (PE) / CPT',
@@ -163,7 +163,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Pharmacotherapy (When Therapy Unavailable, Declined, or Adjunctive)',
         indication: 'Moderate-to-severe PTSD, comorbid MDD, or incomplete psychotherapy response',
         recommendation: 'Monotherapy with sertraline, paroxetine, or venlafaxine XR.',
-        evidenceGrade: 'Level 1 (VA/DoD 2023 Recommended Agents)',
+        evidenceGrade: 'Guideline Recommendation (VA/DoD 2023 Recommended Agents)',
         options: [
           {
             name: 'Sertraline / Paroxetine',
@@ -242,7 +242,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: Individual Social Anxiety CBT and/or SSRI/SNRI',
         indication: 'Generalized Social Anxiety Disorder',
         recommendation: 'Clark & Wells / Heimberg individual CBT OR escitalopram, sertraline, paroxetine, or venlafaxine XR.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (NICE CG159 / CANMAT)',
         options: [
           {
             name: 'Social-Anxiety-Specific Individual CBT',
@@ -273,7 +273,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Second-Line: Alternative SSRI/SNRI, Pregabalin, or MAOI',
         indication: 'Non-response to initial SSRI and CBT',
         recommendation: 'Switch SSRI/SNRI, combine CBT + SSRI, or consider pregabalin or moclobemide/phenelzine.',
-        evidenceGrade: 'Level 1 / Level 2',
+        evidenceGrade: 'Second-Line Guideline Option (WFSBP / Specialist Review)',
         options: [
           {
             name: 'Pregabalin',
@@ -343,7 +343,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'First-Line: Age-Specific Behavioral Therapy & Stimulant Monotherapy',
         indication: 'School-age (≥6 years), adolescent, or adult ADHD',
         recommendation: 'Psychoeducation/accommodations + methylphenidate (OROS/XR) or amphetamine/lisdexamfetamine.',
-        evidenceGrade: 'Level 1 (Strong Evidence)',
+        evidenceGrade: 'Strong Guideline Recommendation (NICE NG87 / AAP)',
         options: [
           {
             name: 'Methylphenidate (IR / XR / OROS)',
@@ -374,7 +374,7 @@ export const ANXIETY_TRAUMA_NEURODEV_GUIDELINES_EN: ClinicalGuideline[] = [
         stepTitle: 'Second-Line: Non-Stimulant Options (Atomoxetine, Guanfacine XR, Viloxazine)',
         indication: 'Stimulant non-response/intolerance, prominent tics/anxiety/insomnia, or diversion risk',
         recommendation: 'Atomoxetine, guanfacine XR, or viloxazine ER (where licensed).',
-        evidenceGrade: 'Level 1 (Evidence-Based Non-Stimulants)',
+        evidenceGrade: 'Guideline Recommendation (Evidence-Based Non-Stimulants)',
         options: [
           {
             name: 'Atomoxetine',

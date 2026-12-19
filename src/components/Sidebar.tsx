@@ -20,7 +20,7 @@ import {
   Bookmark
 } from 'lucide-react';
 import { NavSection, UserPortalMode } from '../types';
-import { getRoutePath } from '../utils/seoConfig';
+import { getRoutePath } from '../utils/routeCore';
 import { MedicalBrandLogo } from './MedicalThemeDecorations';
 import { ThemeToggle } from './ThemeToggle';
 

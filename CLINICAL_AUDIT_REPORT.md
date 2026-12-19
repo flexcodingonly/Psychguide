@@ -2,6 +2,7 @@
 
 - **Denetim Tarihi:** 6 Aralık 2026
 - **Kapsam:** `src/data/` altındaki tüm **40** veri dosyası (**99** ilaç monografı, **76** tanı/özel sendrom kaydı [73 tanı + 3 özel klinik tablo], **41** ölçek [7 `active`, 34 `informational_only`], **6** acil protokol, **18** ilaç etkileşim kaydı + 4 CYP profili, **40** kılavuz matrisi, **20** birincil akademik kaynak, **172** Psikiyatri A–Z kavramı [24 temel + 148 terim/fenomen/sendrom], **6** ana klinik kılavuz, klinik tablolar, MSE, psikodinamik [17 savunma + 4 ekol], **8** özel alan, **50** psikiyatri gerçeği) ve tüm klinik hesaplayıcı/etkileşim/simülasyon/eğitsel bileşenler (**59** TSX dosyası).
+- **19 Aralık 2026 Kapsam Notu (PUB-007):** Bu tarihsel denetim raporu 6 Aralık 2026 taban envanterini (`99 ilaç / 76 tanı / 172 A–Z`) belgeler; sonrasında eklenen genişletilmiş veri kümelerini (`159 ilaç / 120 tanı ve klinik kayıt / 458 A–Z kavramı [176 çekirdek + 282 genişletilmiş] / 64 cinsel sağlık başlığı / 11 advers etki incelemesi`) geriye dönük olarak klinik onaylı kılmaz. Güncel envanter ve açık hekim/düzenleyici onay kalemleri `UNRESOLVED_CLINICAL_ISSUES.md` (§6) dosyasında izlenmektedir.
 - **Doğrulama Etiketleri:**
   - `verified_primary`: Birincil açık erişimli FDA/EMA/WHO/NICE/ASAM/CANMAT/TPD/hakemli yayın veya yürürlükteki TR mevzuatı ile doğrudan doğrulandı.
   - `checked_only`: Kapalı erişim (paywall) ders kitabı/ölçek el kitabı veya tam Türkçe geçerlik makalesi tam metni bulunamadığından bibliyografik olarak kontrol edildi / kısıtlandı.

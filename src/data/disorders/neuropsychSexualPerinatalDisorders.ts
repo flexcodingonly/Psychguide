@@ -30,7 +30,7 @@ export const NEUROPSYCH_SEXUAL_PERINATAL_DISORDERS: Disorder[] = [
       }
     ],
     clinicalPearls: [
-      'KRİTİK UYARI: Parkinson hastalığında haloperidol, risperidon, olanzapin ve flufenazin gibi yüksek D2 blokajı yapan antipsikotikler ağır akinetik krizi tetikleyebileceği için KONTRENDİKEDİR!'
+      'KRİTİK UYARI: Parkinson hastalığında ve Lewy cisimcikli demansta haloperidol başta olmak üzere yüksek potensli D2 antagonistleri ağır akinetik kriz ve ciddi nöroleptik duyarlılık reaksiyonunu tetikleyebileceğinden resmi ürün bilgisinde (KÜB/SmPC) KONTRENDİKEDİR; risperidon, flufenazin ve aripiprazol ile (NICE NG71 uyarınca) olanzapin dahil motor durumu kötüleştiren D2 blokajı yapan antipsikotiklerden kaçınılmalıdır.'
     ],
     dsm5TrNotes: 'Olası vs Mümkün ayrımı motor belirti önceliği ve karışık vasküler etiyoloji yokluğuna dayanır.',
     icd11Notes: 'ICD-11 (6D85.0) Parkinson Hastalığına Bağlı Demans.',

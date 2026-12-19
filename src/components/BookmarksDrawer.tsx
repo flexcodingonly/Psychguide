@@ -21,7 +21,7 @@ import {
   clearAllFavorites,
   UserSavedItem
 } from '../utils/userPreferences';
-import { getRoutePath, resolveRouteFromPath } from '../utils/seoConfig';
+import { getRoutePath, resolveRouteFromPath } from '../utils/routeCore';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ENGLISH_DISORDER_NAMES } from '../i18n/enContentMap';
 

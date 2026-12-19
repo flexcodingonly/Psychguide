@@ -178,7 +178,7 @@ export const ENGLISH_PSYCHODYNAMIC_ARTICLES: Record<number, EnglishPsychInsight>
     concept: 'The Unconscious Mind (Freud)',
     category: 'İç Dünya & Ego',
     categoryLabel: 'Inner World & Ego',
-    summary: 'Many of our everyday choices, sudden flashes of anger, and recurring preferences are shaped by wishes, fears, and memories outside conscious awareness. Conscious reasoning sits above the surface while a vast emotional archive operates underneath.',
+    summary: 'Many of our everyday choices, sudden flashes of anger, and recurring preferences are shaped by wishes, fears, and memories outside conscious awareness. Freud’s classic iceberg is a theoretical psychodynamic metaphor (rather than literal brain anatomy) illustrating conscious awareness above the surface and unconscious mental processes underneath.',
     realLifeExample: 'Inexplicably cooling off toward someone who treats you kindly, or feeling repeatedly drawn to partners you rationally know will hurt you.',
     practicalInsight: 'Instead of rushing to rationalize "Why did I feel that way?", gently ask who or what in your earlier life this emotion reminds you of.'
   },
@@ -433,7 +433,7 @@ export const ENGLISH_DISORDER_GUIDES: Record<DisorderKey, EnglishDisorderGuide> 
     ],
     treatments: {
       therapy: 'Evidence-Based Psychotherapies: Cognitive Behavioral Therapy (CBT), Interpersonal Psychotherapy (IPT), and Acceptance and Commitment Therapy (ACT) help shift depressive rumination and withdrawal.',
-      meds: 'Antidepressants & Medical Care: Support synaptic plasticity and emotional regulation. They do not create typical substance-addiction patterns or alter core personality; gradual physician-guided tapering prevents discontinuation discomfort. Moderate-to-severe cases often benefit from combined therapy and medication, or neuromodulation (rTMS) when needed.',
+      meds: 'Antidepressants & Medical Care: Support synaptic plasticity and emotional regulation. They do not create typical substance-addiction patterns or alter core personality; gradual physician-guided tapering may reduce the likelihood and severity of discontinuation symptoms, although symptoms may still occur. Moderate-to-severe cases often benefit from combined therapy and medication, or neuromodulation (rTMS) when needed.',
       lifestyle: 'Consistent sleep-wake rhythms, morning daylight exposure, regular moderate physical movement, and staying gently connected with trusted people support recovery.'
     },
     differentialDiagnosis: 'Differentiating Bipolar Depression: Always tell your clinician if you have ever had periods of noticeably decreased need for sleep paired with unusually high energy, racing speech, euphoria/irritability, or impulsive spending. Antidepressants alone in bipolar depression can trigger a manic switch, requiring mood-stabilizing care instead.',

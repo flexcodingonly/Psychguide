@@ -31,7 +31,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Kanıta Dayalı Yapılandırılmış Psikoterapi',
         indication: 'Erişkin ve ergen Borderline Kişilik Bozukluğu',
         recommendation: 'DBT, MBT, TFP veya Şema Terapi programına yönlendirme + yapılandırılmış İyi Psikiyatrik Yönetim (GPM).',
-        evidenceGrade: 'Düzey 1 (Cochrane & NICE CG78 Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (Cochrane & NICE CG78)',
         options: [
           {
             name: 'Diyalektik Davranış Terapisi (DBT)',
@@ -56,7 +56,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Kısa Süreli Semptom / Kriz Farmakoterapisi ve Deprescribing',
         indication: 'Eşlik eden gerçek Majör Depresyon, akut stresle ilişkili mikropsikotik belirti veya kısa süreli kriz',
         recommendation: 'Komorbidite varsa tek hedefe yönelik minimal farmakoterapi; aşırı doz güvenliği gözetilmelidir.',
-        evidenceGrade: 'Düzey 2 / Kılavuz Konsensüsü (NICE CG78)',
+        evidenceGrade: 'Kılavuz Konsensüsü / Kısa Süreli Kriz Seçeneği (NICE CG78)',
         options: [
           {
             name: 'Komorbid Depresyon/Anksiyete İçin SSRI (Aşırı Doz Güvenli)',
@@ -125,7 +125,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Acil Psikososyal Değerlendirme ve Güvenlik Planlaması',
         indication: 'Aktif intihar düşüncesi veya yeni öz-zarar verme başvurusu',
         recommendation: 'Tıbbi stabilizasyonla eşzamanlı şefkatli psikososyal değerlendirme ve 6 adımlı Güvenlik Planı oluşturulması.',
-        evidenceGrade: 'Düzey 1 / Kılavuz Standardı (NICE NG225)',
+        evidenceGrade: 'Kılavuz Standardı (NICE NG225)',
         options: [
           {
             name: 'Kapsamlı Psikososyal Formülasyon',
@@ -150,7 +150,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Tekrarlamayı Önleme: Terapi ve Altta Yatan Tanı Tedavisi',
         indication: 'Öz-zarar sonrası ayaktan veya taburculuk sonrası takip',
         recommendation: 'Erişkinlerde BDT temelli öz-zarar müdahalesi; gençlerde DBT-A; altta yatan depresyon/bipolar/psikoz tedavisi.',
-        evidenceGrade: 'Düzey 1 (NICE NG225 & Cochrane)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (NICE NG225 & Cochrane)',
         options: [
           {
             name: 'Öz-Zarar Odaklı BDT / Problem Çözme Terapisi',
@@ -220,7 +220,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Tıbbi Risk Triyajı, Beslenme Rehabilitasyonu & Psikoterapi',
         indication: 'Tanı almış Anoreksiya Nervoza (kısıtlayıcı veya tıkınırcasına/çıkartıcı alt tip)',
         recommendation: 'Tıbbi stabilizasyon (ayakta/yataklı karar) + ergenlerde FBT; erişkinlerde CBT-ED, MANTRA veya SSCM.',
-        evidenceGrade: 'Düzey 1 (Ergen FBT) / Düzey 2 (Erişkin Terapiler)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (Ergen FBT & Erişkin CBT-ED/MANTRA/SSCM — NICE NG69 / APA 2023)',
         options: [
           {
             name: 'Aile Temelli Terapi (FBT — Maudsley Modeli)',
@@ -245,7 +245,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Seçilmiş Yardımcı Farmakoterapi (Kilo Alma / Ağır Obsesif Anksiyete)',
         indication: 'Beslenme programına rağmen aşırı kilo fobisi ve obsesif ruminasyonların direnci (etiket dışı)',
         recommendation: 'Düşük doz olanzapin (etiket dışı) değerlendirilmesi; metabolik/EKG izlemiyle.',
-        evidenceGrade: 'Düzey 2 (Attia et al. 2019 RKÇ — Ilımlı Kilo Artışı; Etiket Dışı)',
+        evidenceGrade: 'Sınırlı / Etiket Dışı Seçenek (Attia et al. 2019 RKÇ — Ilımlı Kilo Artışı)',
         options: [
           {
             name: 'Olanzapin (Düşük Doz — Etiket Dışı)',
@@ -308,7 +308,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: CBT-ED / Rehberli Öz-Yardım ve Yüksek Doz Fluoksetin',
         indication: 'Erişkin ve ergen Bulimia Nervoza',
         recommendation: 'CBT-ED (veya ergenlerde BN-odaklı FBT) başlanması; ilaç gereksiniminde Fluoksetin 60 mg/gün.',
-        evidenceGrade: 'Düzey 1 (Güçlü Kanıt)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (NICE NG69 / APA 2023)',
         options: [
           {
             name: 'CBT-ED (Yeme Bozukluğu Odaklı BDT)',
@@ -377,7 +377,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: CBT-ED / Rehberli Öz-Yardım veya KİT (IPT)',
         indication: 'Erişkin Tıkınırcasına Yeme Bozukluğu',
         recommendation: 'Rehberli CBT-ED öz-yardım veya bireysel/grup CBT-ED başlanması.',
-        evidenceGrade: 'Düzey 1 (NICE NG69 & APA 2023 Güçlü Öneri)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (NICE NG69 & APA 2023)',
         options: [
           {
             name: 'CBT-ED / Rehberli BDT Öz-Yardım',
@@ -402,7 +402,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Farmakoterapi Seçenekleri (Bölgesel Ruhsat Farklılıklarıyla)',
         indication: 'Psikoterapiye yetersiz yanıt, komorbid depresyon/DEHB veya terapi erişim kısıtlılığı',
         recommendation: 'FDA-onaylı bölgelerde lisdeksamfetamin; TR/AB’de SSRI veya dikkatli seçilmiş topiramat (etiket dışı).',
-        evidenceGrade: 'Düzey 1 (Lisdeksamfetamin) / Düzey 2 (SSRI & Topiramat)',
+        evidenceGrade: 'Kılavuz Seçeneği (FDA-Onaylı Lisdeksamfetamin / Etiket-Dışı SSRI & Topiramat)',
         options: [
           {
             name: 'Lisdeksamfetamin (Ruhsatlı Bölgelerde)',
@@ -454,7 +454,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
     category: 'Yeme & Uyku Bozuklukları',
     sourceReference: 'ESRS European Insomnia Guideline 2023 (DOI: 10.1111/jsr.14035), AASM & VA/DoD',
     lastUpdated: '2024 (ESRS 2023 Güncellemesi)',
-    evidenceCertainty: 'Yüksek (BDT-I Tüm Yaşlarda Düzey 1A Birinci Basamak)',
+    evidenceCertainty: 'Yüksek (BDT-I Tüm Yaşlarda Birinci Basamak — ESRS 2023 Grade A / AASM Strong)',
     recommendationStrength: 'Güçlü Öneri (BDT-I Birinci Basamak; Kronik BZD Önerilmez)',
     regionalDifferences: 'ESRS 2023 Avrupa’da daridoreksantı ≤3 ay (ve klinik yararla uzatılabilir) 2. basamak farmakoterapiye dahil etmiştir; ABD AASM suvoreksant/lemboreksant/daridoreksant (DORA), doksepin (3-6 mg), eszopiklon, zolpidem ve ramelteon seçeneklerini içerir. Türkiye’de DORA ajanları henüz yaygın ruhsatlı değildir.',
     executiveSummary:
@@ -477,7 +477,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Basamak: Uykusuzluk İçin Bilişsel Davranışçı Terapi (BDT-I)',
         indication: 'Kronik İnsomni (≥3 ay) — komorbid depresyon/ağrı varlığında dahi geçerlidir',
         recommendation: 'Yüz yüze, grup veya dijital yapılandırılmış BDT-I uygulanması.',
-        evidenceGrade: 'Düzey 1A (ESRS 2023 & AASM Güçlü Öneri)',
+        evidenceGrade: 'Güçlü Kılavuz Önerisi (ESRS 2023 Grade A & AASM Strong Recommendation)',
         options: [
           {
             name: 'BDT-I (Uyku Kısıtlama + Uyaran Kontrolü + Bilişsel Yeniden Yapılandırma)',
@@ -496,7 +496,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'İkinci Basamak: Kısa Süreli / Seçilmiş Farmakoterapi',
         indication: 'BDT-I’ye yetersiz yanıt veren veya akut stresle kısa süreli destek gerektiren kronik insomni',
         recommendation: 'Bölgesel erişime göre DORA (daridoreksant/lemboreksant/suvoreksant), kısa süreli Z-ilaç (≤4 hafta), düşük doz doksepin veya ≥55 yaş uzatılmış melatonin.',
-        evidenceGrade: 'Düzey 1 / Düzey 2 (ESRS 2023 & AASM)',
+        evidenceGrade: 'İkinci Basamak Kılavuz Seçenekleri (ESRS 2023 & AASM)',
         options: [
           {
             name: 'Dual Oreksin Reseptör Antagonistleri (Daridoreksant / Lemboreksant)',
@@ -575,7 +575,7 @@ export const EATING_SLEEP_BPD_SELFHARM_GUIDELINES: ClinicalGuideline[] = [
         stepTitle: 'Birinci Adım: Tetikleyicileri Kaldır & Demir Durumunu Düzelt',
         indication: 'Tüm tanı almış erişkin RLS hastaları',
         recommendation: 'Açlık ferritin ve TSAT bak; eşik altındaysa oral veya IV demir başla; alevlendiren antihistaminik/antidopaminerjikleri kes.',
-        evidenceGrade: 'Düzey 1 / AASM 2025 Güçlü/Koşullu Öneri',
+        evidenceGrade: 'AASM 2025 Güçlü/Koşullu Öneri (Demir Durumu & Tetikleyici Temizliği)',
         options: [
           {
             name: 'Oral Demir (Ferritin ≤75 ng/mL veya TSAT <%20)',
