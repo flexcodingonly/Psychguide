@@ -220,6 +220,17 @@ export const MedPsychNexusView: React.FC<MedPsychNexusViewProps> = ({
               MedCalc Hub <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
+              href={isEn ? '/en/psychiatric-side-effects-of-medications' : '/ilaclarin-psikiyatrik-yan-etkileri'}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePortal('adverse_effects');
+              }}
+              className="px-3.5 py-2 rounded-xl border border-[#344B67] bg-[#1D314A] hover:bg-[#263E5C] text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors"
+            >
+              {isEn ? 'Drug Side Effects Atlas' : 'Psikiyatrik Yan Etkiler Atlası'}{' '}
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
               href={isEn ? '/en/prescribing-assistant' : '/receteleme-asistani'}
               onClick={(e) => {
                 e.preventDefault();

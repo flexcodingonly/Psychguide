@@ -15,6 +15,7 @@ import {
   Library,
   Pill,
   Search,
+  ShieldAlert,
   Sparkles,
   Stethoscope,
   Zap
@@ -573,6 +574,22 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         icon: <Sparkles className="w-4 h-4 text-[#D4AF63]" />,
         variant: 'plum',
         onActivate: () => onNavigatePortal('merak')
+      },
+      {
+        id: 'adverse-effects-atlas',
+        colSpan: 'md:col-span-6 lg:col-span-12',
+        kicker: isEn ? 'PHARMACOVIGILANCE & SAFETY' : 'FARMAKOVİJİLANS & GÜVENLİK ATLASI',
+        title: isEn
+          ? 'Psychiatric Side Effects of Non-Psychiatric & Systemic Medications'
+          : 'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Kanıt Atlası',
+        description: isEn
+          ? 'Outcome-specific bilingual reviews covering GLP-1 agonists, finasteride, isotretinoin, montelukast, systemic corticosteroids, fluoroquinolones, hormonal contraception, levetiracetam and varenicline.'
+          : 'GLP-1 agonistleri, finasterid, izotretinoin, montelukast, sistemik kortikosteroidler, florokinolonlar, doğum kontrol hapları, levetirasetam ve vareniklin için sonlanım odaklı psikiyatrik güvenlik incelemeleri.',
+        metric: isEn ? '11 evidence reviews · 57 sources' : '11 kanıt incelemesi · 57 kaynak',
+        subMetric: isEn ? 'Tiered claims & FAQs' : 'Kanıt haritası & SSS',
+        href: getRoutePath('adverse_effects', undefined, undefined, lang),
+        icon: <ShieldAlert className="w-4 h-4 text-[#1B2A41]" />,
+        onActivate: () => onNavigatePortal('adverse_effects')
       }
     ];
   }, [counts, isEn, lang, onNavigatePortal, onOpenClinicalTool]);

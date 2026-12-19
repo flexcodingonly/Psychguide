@@ -55,6 +55,7 @@ import {
 import { MEDCALC_META_ITEMS } from '../src/data/medCalcMeta';
 import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
+import { PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES } from '../src/data/psychiatricAdverseEffectsData';
 import { PHENOMENA_TERMS } from '../src/data/phenomenaData';
 import { RARE25_CANDIDATE_CONCEPTS } from '../src/data/psychopediaAddendumData';
 import { buildStaticRoutePath } from '../src/utils/searchFilter';
@@ -675,6 +676,54 @@ export function generateContentIndexabilityReport() {
       keywordRecordIds: [`medpsych-en-${topic.id}`],
       publicationStatus: 'published_indexable',
       editorialReviewStatus: topic.publicationGate.clinicalReviewStatus,
+      destinationKind: 'standalone',
+      exclusionReason: null
+    });
+  }
+
+  pushItem({
+    contentId: 'portal-adverse-effects',
+    entityType: 'ADVERSE_EFFECTS_ROUTE',
+    language: 'tr',
+    routePath: '/ilaclarin-psikiyatrik-yan-etkileri',
+    keywordRecordIds: ['hub-adverse-effects-tr'],
+    publicationStatus: 'published_indexable',
+    editorialReviewStatus: 'pending_physician_review',
+    destinationKind: 'standalone',
+    exclusionReason: null
+  });
+  pushItem({
+    contentId: 'portal-adverse-effects',
+    entityType: 'ADVERSE_EFFECTS_ROUTE',
+    language: 'en',
+    routePath: '/en/psychiatric-side-effects-of-medications',
+    keywordRecordIds: ['hub-adverse-effects-en'],
+    publicationStatus: 'published_indexable',
+    editorialReviewStatus: 'pending_physician_review',
+    destinationKind: 'standalone',
+    exclusionReason: null
+  });
+
+  for (const art of PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES) {
+    pushItem({
+      contentId: `adverse-effect-${art.slug}`,
+      entityType: 'ADVERSE_EFFECTS_ROUTE',
+      language: 'tr',
+      routePath: art.canonicalPathTR,
+      keywordRecordIds: [`adverse-effect-tr-${art.slug}`],
+      publicationStatus: 'published_indexable',
+      editorialReviewStatus: 'pending_physician_review',
+      destinationKind: 'standalone',
+      exclusionReason: null
+    });
+    pushItem({
+      contentId: `adverse-effect-${art.slug}`,
+      entityType: 'ADVERSE_EFFECTS_ROUTE',
+      language: 'en',
+      routePath: art.canonicalPathEN,
+      keywordRecordIds: [`adverse-effect-en-${art.slug}`],
+      publicationStatus: 'published_indexable',
+      editorialReviewStatus: 'pending_physician_review',
       destinationKind: 'standalone',
       exclusionReason: null
     });

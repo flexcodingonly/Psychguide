@@ -99,18 +99,18 @@ test('Runtime seoConfig keeps valid EN patient routes indexable and invalid slug
   assert.equal(invalidMeta.noIndex, true);
 });
 
-test('Generated seo-routes.json has 2670 indexable routes, zero noindex, zero thin (<350 chars) pages, and zero unreachable orphans', () => {
+test('Generated seo-routes.json has 2694 indexable routes, zero noindex, zero thin (<350 chars) pages, and zero unreachable orphans', () => {
   const seoRoutesPath = path.resolve(ROOT, 'public/seo-routes.json');
   const payload = JSON.parse(fs.readFileSync(seoRoutesPath, 'utf-8')) as {
     counts: { indexableTotal: number; noIndexTotal: number };
     routes: Record<string, SerializedSeoRoute>;
   };
 
-  assert.equal(payload.counts.indexableTotal, 2670);
+  assert.equal(payload.counts.indexableTotal, 2694);
   assert.equal(payload.counts.noIndexTotal, 0);
 
   const routes = Object.values(payload.routes);
-  assert.equal(routes.length, 2670);
+  assert.equal(routes.length, 2694);
 
   const thinRoutes: string[] = [];
   for (const r of routes) {

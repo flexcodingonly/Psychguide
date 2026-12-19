@@ -189,7 +189,9 @@ const LEGACY_PATH_ALIASES: Record<string, string> = {
   '/legal': '/kullanim-kosullari',
   '/privacy': '/kullanim-kosullari',
   '/en/legal': '/en/terms',
-  '/en/privacy': '/en/terms'
+  '/en/privacy': '/en/terms',
+  '/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-kepprarage-irritabilite':
+    '/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite'
 };
 
 function prefersMarkdownResponse(req: Request): boolean {

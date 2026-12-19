@@ -23,6 +23,7 @@ const VALID_PORTALS = new Set<UserPortalMode>([
   'medcalc_hub',
   'lab_atlas',
   'medpsych_nexus',
+  'adverse_effects',
   'merak',
   'psychodynamic',
   'child_psychiatry',

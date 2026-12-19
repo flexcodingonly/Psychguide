@@ -1,15 +1,15 @@
 # TRPsikiyatri — Automated SEO Validation Report
 
-- **Generated:** 2026-12-18T20:45:13.732Z
+- **Generated:** 2026-12-19T13:34:29.801Z
 - **Primary Canonical Domain:** `https://trpsikiyatri.com`
 - **Summary:** **18 PASS** · **0 WARN** · **0 FAIL** (18 total checks)
 
 ## Verified Indexable & Excluded Route Counts
 | Metric | Count |
 | --- | ---: |
-| Total Indexable URLs (`sitemap.xml`) | 2670 |
-| Turkish Indexable URLs (`sitemap-tr.xml`) | 1335 |
-| English Indexable URLs (`sitemap-en.xml`) | 1335 |
+| Total Indexable URLs (`sitemap.xml`) | 2694 |
+| Turkish Indexable URLs (`sitemap-tr.xml`) | 1347 |
+| English Indexable URLs (`sitemap-en.xml`) | 1347 |
 | Excluded `noindex, follow` Routes | 0 |
 | Clinical Disorders (DSM-5-TR / ICD-11) | 120 |
 | Psychotropic Medication Monographs | 159 |
@@ -21,22 +21,22 @@
 | Check ID | Verification Check | Status | Measured Result |
 | --- | --- | :---: | --- |
 | CHK-01 | Homepage Exact Titles (TR & EN) | **PASS** | TR="TRPsikiyatri \| Psikiyatri, Ruh Sağlığı ve Klinik Rehber" \| EN="TRPsikiyatri \| Psychiatry & Psychopharmacology Reference" |
-| CHK-02 | Unique Titles & Descriptions Across All Indexable Routes | **PASS** | Checked 2670 routes: empty=0, duplicateTitles=0, duplicateDescriptions=0 |
-| CHK-03 | Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes) | **PASS** | All 2670 indexable titles use TRPsikiyatri branding. |
-| CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 2670 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
-| CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 2670 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
-| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=2670 URLs (tr=1335, en=1335), manifest=true, dated=2354/2670 (omitted=316, todayUpdates=412, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
-| CHK-07 | Sitemap and route eligibility parity, independent of scoring and review | **PASS** | indexable=2670, sitemap=2670, conflicts=0, excluded=0, leaked=0 |
-| CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 2670 routes resolve to valid paths. |
-| CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 2670 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |
+| CHK-02 | Unique Titles & Descriptions Across All Indexable Routes | **PASS** | Checked 2694 routes: empty=0, duplicateTitles=0, duplicateDescriptions=0 |
+| CHK-03 | Consistent TRPsikiyatri Brand Suffix (Zero Legacy PSİKİYATRİ / PSYCHIATRY Suffixes) | **PASS** | All 2694 indexable titles use TRPsikiyatri branding. |
+| CHK-04 | Self-Referencing Canonical URLs (https://trpsikiyatri.com) | **PASS** | All 2694 routes emit valid self-referencing canonicals on https://trpsikiyatri.com. |
+| CHK-05 | Reciprocal Bilingual Hreflang (TR <-> EN + x-default) | **PASS** | All 2694 routes have 100% symmetric TR <-> EN reciprocal hreflang pairs. |
+| CHK-06 | Bilingual Sitemap Coverage, Content-Hash Verified <lastmod> & Hreflang Annotations | **PASS** | sitemap.xml=2694 URLs (tr=1347, en=1347), manifest=true, dated=2396/2694 (omitted=298, todayUpdates=44, hashMismatches=0, mismatches=0, segmentedMismatches=0, jsonLdMismatches=0, invalidDates=0, bulkToday=false), competingSitemap=false, missing=0, xhtml:link=true |
+| CHK-07 | Sitemap and route eligibility parity, independent of scoring and review | **PASS** | indexable=2694, sitemap=2694, conflicts=0, excluded=0, leaked=0 |
+| CHK-08 | Internal Related-Link Integrity (Zero Broken Internal Targets) | **PASS** | All prerendered related links across 2694 routes resolve to valid paths. |
+| CHK-09 | Static HTML Prerendering Coverage, Language Consistency & Valid JSON-LD | **PASS** | Verified 2694 static HTML files in dist/: missing=0, invalidJsonLd=0, langMismatch=0 |
 | CHK-10 | Noindex Directives on Draft Guides, Disabled Scales & 404.html | **PASS** | noIndexRouteErrors=0, dist/404.html exists & noindex=true |
 | CHK-11 | 4 Core Psychiatry Pillar Pages Present in Both TR & EN | **PASS** | All 8 bilingual pillar routes present and indexable. |
 | CHK-12 | Deployment Artifact Synchronization (public/ == dist/ == dist-cpanel/) | **PASS** | All 10 SEO & Apache files match byte-for-byte across public/, dist/, and dist-cpanel/. |
-| CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (42427 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=6 (disabled=35) |
+| CHK-13 | SEO Deliverables, Universal 15-Category Coverage & Clinical Data Integrity | **PASS** | Deliverables missing=0; Semantic categories=15/15 (42591 unique queries); Disorders with refs=120/120; Medications with refs=159/159; A-Z terms=176; Active scales=6 (disabled=35) |
 | CHK-14 | GEO Semantic HTML, Schema Hygiene & Validated llms.txt Directory | **PASS** | pipeUrls=false, dirLabel=true, serviceSeparation=true, semanticHtml=true, cleanSchema=true |
 | CHK-15 | Dual-Domain Integrity, Robots.txt Preservation & Markdown Indexing Controls | **PASS** | robotsPreserved=true, crossDomainRedirect=false, markdownNoIndex=true |
 | CHK-16 | Dynamic Count Sync, Registry-Route Parity & Zero Turkish Leakage on EN Routes | **PASS** | staleIndexCounts=false, registryMissingRoutes=0, enTurkishLeaks=0 |
-| CHK-17 | Google Safe SEO Protection Shield & Cannibalization Guard | **PASS** | engine=4.0-global-intelligence, audit=PASS, collisions=0, invalidClusters=0, invalidConv=0, intents=40108; noHiddenKeywordDumps=true; indexable=2670; noIndex=0 |
+| CHK-17 | Google Safe SEO Protection Shield & Cannibalization Guard | **PASS** | engine=4.0-global-intelligence, audit=PASS, collisions=0, invalidClusters=0, invalidConv=0, intents=40272; noHiddenKeywordDumps=true; indexable=2694; noIndex=0 |
 | CHK-18 | Clinical Expansion Search Integrity, Review Status Honesty & Cross-Links | **PASS** | trExpansion=110/110, enExpansion=110/110, honestPendingStatus=true, enSearchClean=true, expRouteLinksOk=true |
 
 ## Re-Running This Verification Suite

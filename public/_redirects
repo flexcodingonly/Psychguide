@@ -17,19 +17,22 @@
 /en/clinical/special_areas/* /en/clinical/special-areas/:splat 301
 /en/clinical/references /en/clinical/guidelines 301
 
-# Legacy Psychopedia & Phenomena 301 redirects
+# Legacy Psychopedia, Phenomena & Adverse Effects 301 redirects
 /psikopedi /psychopedia 301
 /en/psikopedi /en/psychopedia 301
 /psychopedia/phenomena /phenomena 301
 /en/psychopedia/phenomena /en/phenomena 301
+/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-kepprarage-irritabilite /ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite 301
 
-# Psychopedia & Phenomena SPA routes (HTTP 200)
+# Psychopedia, Phenomena & Adverse Effects Atlas SPA routes (HTTP 200)
 /psychopedia /index.html 200
 /en/psychopedia /index.html 200
 /phenomena /index.html 200
 /en/phenomena /index.html 200
 /phenomena/* /index.html 200
 /en/phenomena/* /index.html 200
+/ilaclarin-psikiyatrik-yan-etkileri /index.html 200
+/en/psychiatric-side-effects-of-medications /index.html 200
 
 # Unknown routes return genuine 404 instead of 200 soft-404
 /* /404.html 404

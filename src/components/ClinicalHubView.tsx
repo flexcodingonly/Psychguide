@@ -377,6 +377,24 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               </div>
             </div>
           </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigatePortal('adverse_effects')}
+            className="p-4 sm:p-5 text-left hover:bg-[#F7F8F6] transition-colors flex items-start gap-3 cursor-pointer"
+          >
+            <FlaskConical className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#0F1C2E]">
+                {isEn ? 'Psychiatric Side Effects Atlas' : 'Psikiyatrik Yan Etkiler Atlası'}
+              </div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn
+                  ? '11 outcome-specific medication safety reviews'
+                  : 'GLP-1, steroid, retinoid & 11 güvenlik incelemesi'}
+              </div>
+            </div>
+          </button>
         </div>
       </section>
 

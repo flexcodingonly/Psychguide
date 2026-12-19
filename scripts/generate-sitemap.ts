@@ -126,6 +126,13 @@ import {
 import { MEDCALC_META_ITEMS } from '../src/data/medCalcMeta';
 import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
+import {
+  ADVERSE_EFFECT_CATEGORY_LABELS,
+  ADVERSE_EFFECTS_BIBLIOGRAPHY_57,
+  ADVERSE_EFFECTS_EVIDENCE_METHOD,
+  PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES,
+  mapConfidenceLabel
+} from '../src/data/psychiatricAdverseEffectsData';
 import { MEDCALC_DETAILS_BY_ID } from '../src/data/medCalcRegistry';
 import { LAB_ATLAS_BY_ID } from '../src/data/labAtlasData';
 import { MEDPSYCH_BY_ID } from '../src/data/medPsychNexusData';
@@ -1571,6 +1578,7 @@ const routeSpecs: RoutePairSpec[] = [
       { label: 'MedCalc Hub (20 Hesaplayıcı)', href: '/klinik/hesaplayicilar' },
       { label: 'LabAtlas (50 Parametre)', href: '/klinik/laboratuvar' },
       { label: 'MedPsych Nexus (40 Sistemik Konu)', href: '/klinik/sistemik-tip' },
+      { label: 'İlaçların Psikiyatrik Yan Etkileri (11 Atlas)', href: '/ilaclarin-psikiyatrik-yan-etkileri' },
       { label: 'Klinik Nöropsikiyatri', href: '/noropsikiyatri' },
       { label: 'Reçeteleme Asistanı', href: '/receteleme-asistani' },
       { label: 'Evidence Hub', href: '/kanit-merkezi' },
@@ -1589,6 +1597,7 @@ const routeSpecs: RoutePairSpec[] = [
       { label: 'MedCalc Hub (20 Calculators)', href: '/en/clinical/medcalc' },
       { label: 'LabAtlas (50 Parameters)', href: '/en/clinical/laboratory' },
       { label: 'MedPsych Nexus (40 Topics)', href: '/en/clinical/systemic-medicine' },
+      { label: 'Psychiatric Side Effects Atlas (11 Reviews)', href: '/en/psychiatric-side-effects-of-medications' },
       { label: 'Clinical Neuropsychiatry', href: '/en/neuropsychiatry' },
       { label: 'Prescribing Assistant', href: '/en/prescribing-assistant' },
       { label: 'Evidence Hub', href: '/en/evidence-hub' },
@@ -4134,6 +4143,201 @@ for (const topic of MEDPSYCH_META_ITEMS) {
           ? [{ label: 'MedPsych Nexus', href: '/en/clinical/systemic-medicine' }, ...connLinks]
           : [{ label: 'MedPsych Nexus', href: '/klinik/sistemik-tip' }, ...connLinks]
       ),
+      breadcrumbs: seo.breadcrumbs || [],
+      dateModified: seo.dateModified,
+      jsonLd: seo.jsonLd
+    };
+    indexableRoutesByPath[routePath] = entry;
+    if (lang === 'tr') trIndexableList.push(entry);
+    else enIndexableList.push(entry);
+  }
+}
+
+// Psychiatric Adverse Effects Atlas (1 Hub + 11 Articles in TR & EN = 24 indexable routes)
+for (const lang of ['tr', 'en'] as const) {
+  const hubState: RouteState = { portal: 'adverse_effects', lang };
+  const hubPath = getRoutePath(hubState.portal, hubState.section, hubState.targetId, lang);
+  if (!indexableRoutesByPath[hubPath]) {
+    const hubSeo = getSeoMetadataForRoute(hubState);
+    const articleLinks: PrerenderLink[] = PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.map((art) => ({
+      label: lang === 'en' ? art.titleEN : art.titleTR,
+      href: lang === 'en' ? art.canonicalPathEN : art.canonicalPathTR
+    }));
+    const hubEntry: SerializedSeoRoute = {
+      path: hubPath,
+      lang,
+      cluster: 'adverse_effects_atlas_pending',
+      audience: 'both',
+      intent: 'clinical_tool_usage',
+      title: hubSeo.title,
+      description: hubSeo.description,
+      canonicalUrl: hubSeo.canonicalUrl,
+      ogType: hubSeo.ogType,
+      ogLocale: hubSeo.ogLocale,
+      noIndex: false,
+      priority: '0.8',
+      changefreq: 'monthly',
+      alternateUrls: hubSeo.alternateUrls,
+      h1:
+        lang === 'en'
+          ? 'Psychiatric Side Effects of Non-Psychiatric & Systemic Medications'
+          : 'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Kanıt Atlası',
+      lead:
+        lang === 'en'
+          ? 'Eleven outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis and suicidality across metabolic, dermatologic, respiratory, steroid, anti-infective, hormonal and neurologic medicines.'
+          : 'Metabolik, dermatolojik, solunum, kortikosteroid, antienfektif, hormonal ve nörolojik ilaçlarda depresyon, anksiyete, mani, psikoz ve intihar düşüncesi kanıtlarını sonlanım düzeyinde inceleyen 11 yapılandırılmış rehber.',
+      bullets: PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.map((art) =>
+        lang === 'en' ? art.titleEN : art.titleTR
+      ),
+      editorialNote:
+        lang === 'en'
+          ? `Under development · Pending physician review. ${ADVERSE_EFFECTS_EVIDENCE_METHOD.interpretationEN}`
+          : `Geliştiriliyor · Hekim incelemesi bekliyor. ${ADVERSE_EFFECTS_EVIDENCE_METHOD.interpretationTR}`,
+      sections: [
+        {
+          heading:
+            lang === 'en'
+              ? 'Outcome-Specific Evidence Reviews (11 Topics)'
+              : 'Sonlanım Odaklı Kanıt İncelemeleri (11 Başlık)',
+          definitionList: PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.map((art) => ({
+            term: lang === 'en' ? art.titleEN : art.titleTR,
+            description: lang === 'en' ? art.directAnswerEN : art.directAnswerTR
+          }))
+        }
+      ],
+      tables: [
+        {
+          caption:
+            lang === 'en'
+              ? 'Psychiatric Side Effects Atlas Directory'
+              : 'Psikiyatrik Yan Etkiler Atlası Dizini',
+          headers:
+            lang === 'en'
+              ? ['Topic', 'Therapeutic Area', 'Direct Summary']
+              : ['Başlık', 'Tedavi Alanı', 'Kanıt Özeti'],
+          rows: PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.map((art) => {
+            const cat = ADVERSE_EFFECT_CATEGORY_LABELS[art.category];
+            return [
+              lang === 'en' ? art.titleEN : art.titleTR,
+              cat ? (lang === 'en' ? cat.en : cat.tr) : art.category,
+              lang === 'en' ? art.directAnswerEN : art.directAnswerTR
+            ];
+          })
+        }
+      ],
+      relatedLinks: dedupeLinks([
+        ...articleLinks,
+        {
+          label: lang === 'en' ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
+          href: lang === 'en' ? '/en/prescribing-assistant' : '/receteleme-asistani'
+        },
+        {
+          label: 'MedPsych Nexus',
+          href: lang === 'en' ? '/en/clinical/systemic-medicine' : '/klinik/sistemik-tip'
+        }
+      ]),
+      breadcrumbs: hubSeo.breadcrumbs || [],
+      dateModified: hubSeo.dateModified,
+      jsonLd: hubSeo.jsonLd
+    };
+    indexableRoutesByPath[hubPath] = hubEntry;
+    if (lang === 'tr') trIndexableList.push(hubEntry);
+    else enIndexableList.push(hubEntry);
+  }
+}
+
+for (const art of PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES) {
+  for (const lang of ['tr', 'en'] as const) {
+    const slug = lang === 'en' ? art.slugEN : art.slug;
+    const state: RouteState = { portal: 'adverse_effects', targetId: slug, lang };
+    const routePath = getRoutePath(state.portal, state.section, state.targetId, lang);
+    if (indexableRoutesByPath[routePath]) continue;
+    const seo = getSeoMetadataForRoute(state);
+    const coreSections = lang === 'en' ? art.sectionsEN : art.sectionsTR;
+    const deepSections = lang === 'en' ? art.deepSectionsEN : art.deepSectionsTR;
+    const faqs = lang === 'en' ? art.faqsEN : art.faqsTR;
+
+    const sections: SemanticSectionBlock[] = [
+      {
+        heading: lang === 'en' ? 'Direct Answer & Clinical Context' : 'Doğrudan Yanıt ve Klinik Bağlam',
+        paragraphs: [
+          lang === 'en' ? art.directAnswerEN : art.directAnswerTR,
+          lang === 'en' ? art.clinicianAbstractEN : art.clinicianAbstractTR
+        ]
+      },
+      ...coreSections.map((s) => ({
+        heading: s.heading,
+        paragraphs: [s.body]
+      })),
+      ...deepSections.map((ds) => ({
+        heading: ds.heading,
+        paragraphs: [ds.body]
+      })),
+      {
+        heading: lang === 'en' ? 'Outcome-Specific Evidence Claims' : 'Sonlanıma Özgü Kanıt İddiaları',
+        definitionList: art.claimMap.map((cm) => ({
+          term: `${lang === 'en' ? 'Tier' : 'Düzey'} ${cm.evidenceTier} (${mapConfidenceLabel(cm.confidence, lang === 'en')})`,
+          description:
+            lang === 'en'
+              ? cm.claimEN
+              : `${cm.claimTR}${cm.limitationsTR ? ` — Kısıtlılık: ${cm.limitationsTR}` : ''}`
+        }))
+      },
+      {
+        heading: lang === 'en' ? 'Frequently Asked Clinical Questions' : 'Sık Sorulan Klinik Sorular',
+        definitionList: faqs.map((f) => ({
+          term: f.question,
+          description: f.answer
+        }))
+      }
+    ];
+
+    const citations = art.referenceIds
+      .map((id) => {
+        const ref = ADVERSE_EFFECTS_BIBLIOGRAPHY_57[id];
+        if (!ref) return null;
+        return `${ref.title} (${ref.year})${ref.pmid ? ` · PMID: ${ref.pmid}` : ''}${ref.doi ? ` · DOI: ${ref.doi}` : ''}`;
+      })
+      .filter((x): x is string => Boolean(x));
+
+    const entry: SerializedSeoRoute = {
+      path: routePath,
+      lang,
+      cluster: 'adverse_effects_atlas_pending',
+      audience: 'both',
+      intent: 'clinical_tool_usage',
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: seo.ogType,
+      ogLocale: seo.ogLocale,
+      noIndex: false,
+      priority: '0.78',
+      changefreq: 'monthly',
+      alternateUrls: seo.alternateUrls,
+      h1: lang === 'en' ? art.titleEN : art.titleTR,
+      lead: lang === 'en' ? art.directAnswerEN : art.directAnswerTR,
+      bullets: (lang === 'en' ? art.seoKeywordsEN : art.seoKeywordsTR).slice(0, 5),
+      editorialNote:
+        lang === 'en'
+          ? `${art.clinicalSafety.notMedicalAdviceEN} ${art.clinicalSafety.urgentEvaluationEN}`
+          : `${art.clinicalSafety.notMedicalAdviceTR} ${art.clinicalSafety.urgentEvaluationTR}`,
+      sections,
+      citations: citations.length > 0 ? citations : undefined,
+      relatedLinks: dedupeLinks([
+        {
+          label: lang === 'en' ? 'Psychiatric Side Effects Atlas' : 'Psikiyatrik Yan Etkiler Atlası',
+          href: lang === 'en' ? '/en/psychiatric-side-effects-of-medications' : '/ilaclarin-psikiyatrik-yan-etkileri'
+        },
+        ...art.relatedMedicationIds.map((medId) => ({
+          label: medId,
+          href: lang === 'en' ? `/en/clinical/medications/${medId}` : `/klinik/tedaviler/${medId}`
+        })),
+        {
+          label: lang === 'en' ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
+          href: lang === 'en' ? '/en/prescribing-assistant' : '/receteleme-asistani'
+        }
+      ]),
       breadcrumbs: seo.breadcrumbs || [],
       dateModified: seo.dateModified,
       jsonLd: seo.jsonLd

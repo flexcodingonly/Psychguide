@@ -465,7 +465,7 @@ export const ADJUNCTIVE_EMERGENCY_NEUROPSYCH_MEDS: Medication[] = [
     ],
     formulationsTR: 'TR ve AB\'de aktif ticari bulunurluğu yoktur.',
     regulatoryNotes: 'FDA onaylı (PBA); EMA/TR onayı yoktur.',
-    references: ['FDA DailyMed: Nuedexta']
+    references: ["Dextromethorphan plus ultra low-dose quinidine reduces pseudobulbar affect (2010) · PMID: 20839238 · DOI: 10.1002/ana.22093", "Randomized, controlled trial of dextromethorphan/quinidine for pseudobulbar affect in multiple sclerosis (2006) · PMID: 16634036", "Treatment of pseudobulbar affect in ALS with dextromethorphan/quinidine: a randomized trial (2004) · PMID: 15505150"]
   },
   {
     id: 'lecanemab',

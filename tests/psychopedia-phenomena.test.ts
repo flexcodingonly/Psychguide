@@ -162,7 +162,7 @@ test('No "Lexicon" label appears anywhere in Psychopedia / Phenomena UI or data'
 
 test('Psychopedia, Phenomena, and 36 standalone Phenomena routes are included in sitemap, seo-routes, and .htaccess without IS_PHENOMENA_NOINDEX', () => {
   const seoRoutes = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/seo-routes.json'), 'utf-8'));
-  assert.equal(Object.keys(seoRoutes.routes).length, 2670);
+  assert.equal(Object.keys(seoRoutes.routes).length, 2694);
   assert.equal(Object.keys(seoRoutes.noIndexRoutes || {}).length, 0);
   assert.equal(Boolean(seoRoutes.routes['/psychopedia']), true);
   assert.equal(Boolean(seoRoutes.routes['/en/psychopedia']), true);

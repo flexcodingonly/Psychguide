@@ -1,0 +1,20 @@
+TRPSYCH LABS | 2026-12-19 | ULTRA-LOW-COST EXACT CONTENT PATCH
+
+You are implementing already-written bilingual content and a small, guarded bibliography repair into the existing flexcodingonly/Psychguide repository.
+
+INPUT FILES (ALL PROVIDED; DO NOT RESEARCH OR REWRITE):
+1. TRPsych_DEEP_Bibliography_57_2026-12-19.json
+2. TRPsych_DEEP_Medication_9_Patches_2026-12-19.json
+3. TRPsych_DEEP_Psychiatric_Adverse_Effects_11_TR_EN_2026-12-19.json
+4. TRPsych_DEEP_Integration_Contract_2026-12-19.json
+Or use TRPsych_DEEP_COMPLETE_MASTER_COMPACT_2026-12-19.json instead of the four files (preferred low-cost option), NOT both. The pretty master is for human inspection.
+
+TASK A: For the nine exact medication IDs specified by the patches, check existing references. Only when each old references array is entirely DailyMed, replace it with 2-3 scientific source entries resolved by IDs from the bibliography JSON. Delete DailyMed entries only in those nine. Do not touch the other 150 medication monographs. Preserve each record's medication ID, dose, warnings, regulatory notes, ingredients, and existing SEO. If a guard does not match, SKIP and report it.
+
+TASK B: Reuse existing React UI/theme and implement the eleven content-rich bilingual psychiatric adverse-effect articles verbatim from JSON. Render directAnswer, original sections, deepSections, claimMap evidence tier, evidence limitations, contextual warnings, references and FAQ text. Add one compact atlas index route and 22 bilingual article URLs, unless matching routes already exist; in that case update the existing route with no duplicate. Connect relevant links from clinical/patient/Academix/Prescribing Assistant areas where meaningful.
+
+TASK C: Update only the required route registry, sitemap, prerender and search-index references. Preserve original 2670 routes and 42427 search-intent mappings, all redirects, canonical domain trpsikiyatri.com and independent psikiyatri.io. Do not automatically noindex pending-physician-review educational pages. Keep true 404s for unknown routes; do not turn them into SPA HTTP 200. Never invent author bylines, physician-review claims, DOI/PMID or clinical facts.
+
+VALIDATION: npm test, npm run build:cpanel, npm run seo:validate, npm run seo:audit. Confirm 159 medication IDs preserved, 9 guarded patches reported, 11 new topics with TR/EN parity, 57 source entries reused, zero broken new source IDs, no lost original URL/keyword mapping. If a command doesn't exist, state that fact instead of inventing a pass.
+
+LIMIT TOKEN COST: Do not print article text or summarize references. Do not do web research. No redesign or additional features. Keep report under 250 words: changed files, patch IDs, new routes, test results, any skipped guard and live deployment status. IMPLEMENT NOW.

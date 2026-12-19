@@ -86,6 +86,11 @@ const LabAtlasView = React.lazy(() =>
 const MedPsychNexusView = React.lazy(() =>
   import('./components/MedPsychNexusView').then((m) => ({ default: m.MedPsychNexusView }))
 );
+const AdverseEffectsAtlasView = React.lazy(() =>
+  import('./components/AdverseEffectsAtlasView').then((m) => ({
+    default: m.AdverseEffectsAtlasView
+  }))
+);
 const MerakPortalView = React.lazy(() =>
   import('./components/MerakPortalView').then((m) => ({ default: m.MerakPortalView }))
 );
@@ -205,6 +210,9 @@ export default function App() {
   );
   const [medPsychTargetSlug, setMedPsychTargetSlug] = useState<string | undefined>(() =>
     initialRoute?.portal === 'medpsych_nexus' ? initialRoute.targetId : undefined
+  );
+  const [adverseEffectsTargetSlug, setAdverseEffectsTargetSlug] = useState<string | undefined>(() =>
+    initialRoute?.portal === 'adverse_effects' ? initialRoute.targetId : undefined
   );
   const [merakTarget, setMerakTarget] = useState<string | undefined>(() => {
     if (initialRoute?.portal === 'merak') {
@@ -330,6 +338,8 @@ export default function App() {
         setLabAtlasTargetSlug(currentRoute.targetId);
       } else if (currentRoute.portal === 'medpsych_nexus') {
         setMedPsychTargetSlug(currentRoute.targetId);
+      } else if (currentRoute.portal === 'adverse_effects') {
+        setAdverseEffectsTargetSlug(currentRoute.targetId);
       } else if (currentRoute.portal === 'merak') {
         setMerakTarget(currentRoute.targetId);
       } else if (currentRoute.portal === 'phenomena') {
@@ -376,6 +386,9 @@ export default function App() {
         setMedCalcTargetSlug(route.portal === 'medcalc_hub' ? route.targetId : undefined);
         setLabAtlasTargetSlug(route.portal === 'lab_atlas' ? route.targetId : undefined);
         setMedPsychTargetSlug(route.portal === 'medpsych_nexus' ? route.targetId : undefined);
+        setAdverseEffectsTargetSlug(
+          route.portal === 'adverse_effects' ? route.targetId : undefined
+        );
         setMerakTarget(route.portal === 'merak' ? route.targetId : undefined);
         setPhenomenaTarget(route.portal === 'phenomena' ? route.targetId : undefined);
         if (route.portal === 'evidence_constellation' && typeof window !== 'undefined') {
@@ -562,6 +575,9 @@ export default function App() {
     }
     if (portal === 'medpsych_nexus') {
       setMedPsychTargetSlug(targetId);
+    }
+    if (portal === 'adverse_effects') {
+      setAdverseEffectsTargetSlug(targetId);
     }
     if (portal === 'merak') {
       setMerakTarget(targetId);
@@ -837,6 +853,30 @@ export default function App() {
         portal: 'medpsych_nexus',
         targetId: medPsychTargetSlug
       });
+    } else if (userMode === 'adverse_effects') {
+      const routeState: RouteState = {
+        portal: 'adverse_effects',
+        targetId: adverseEffectsTargetSlug,
+        lang
+      };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: adverseEffectsTargetSlug
+          ? `adverse-effect-${adverseEffectsTargetSlug}`
+          : 'adverse-effects-atlas-portal',
+        title:
+          lang === 'en'
+            ? 'Psychiatric Side Effects Atlas'
+            : 'İlaçların Psikiyatrik Yan Etkileri Atlası',
+        subtitle:
+          lang === 'en'
+            ? 'Medication Psychiatric Safety Evidence Reviews'
+            : 'İlaçlara Bağlı Psikiyatrik Güvenlik İncelemeleri',
+        category: 'clinical',
+        portal: 'adverse_effects',
+        targetId: adverseEffectsTargetSlug
+      });
     } else if (userMode === 'merak') {
       const isCandidateTarget = Boolean(merakTarget?.startsWith('candidate:'));
       const candidateSlug = isCandidateTarget ? merakTarget!.slice('candidate:'.length) : '';
@@ -1060,6 +1100,7 @@ export default function App() {
     medCalcTargetSlug,
     labAtlasTargetSlug,
     medPsychTargetSlug,
+    adverseEffectsTargetSlug,
     merakTarget,
     phenomenaTarget,
     evidenceHubModule,
@@ -1474,6 +1515,39 @@ export default function App() {
                         onSyncTarget={(slug) => setMedPsychTargetSlug(slug)}
                         onNavigatePortal={handleNavigatePortal}
                         onOpenClinicalTool={handleOpenClinicalTool}
+                        onOpenPrescribingMedication={handleOpenPrescribingAssistant}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
+              )}
+
+              {userMode === 'adverse_effects' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                  <ErrorBoundary
+                    resetKey={`adverse-effects-${lang}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
+                            TRPSYCH LABS · ADVERSE EFFECTS ATLAS
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en'
+                              ? 'Loading Psychiatric Side Effects Atlas...'
+                              : 'Psikiyatrik Yan Etkiler Atlası yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <AdverseEffectsAtlasView
+                        initialTargetSlug={adverseEffectsTargetSlug}
+                        onSyncTarget={(slug) => setAdverseEffectsTargetSlug(slug)}
+                        onNavigatePortal={handleNavigatePortal}
                         onOpenPrescribingMedication={handleOpenPrescribingAssistant}
                       />
                     </Suspense>

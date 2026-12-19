@@ -107,8 +107,8 @@
     "hash": "c07f80f44bb0bd6b728b2ee597c2d1a0fe943f69ceb8705908ce9d81202ba582"
   },
   "/klinik": {
-    "hash": "f2faa3a624c261c45e29f2262ee67b4b41a8229bc74d83f5e14f7dee1b3651a1",
-    "lastmod": "2026-12-17"
+    "hash": "ebab72e7e0a73313e6390bf05b8b0da2615bdaa7c50eff883e35917b3d78201f",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tablolar": {
     "hash": "2a1cf1336668f8fcb5faee3a387d1b5db40515c20335a345635dd67deba1e064",
@@ -2953,7 +2953,8 @@
     "hash": "5e6b6889236a9eee2feebbe30b13610f1507957e6eef86032eda9471b784eb12"
   },
   "/klinik/tedaviler/gepirone": {
-    "hash": "747489c53107b6b5805e78ea9d97384e68e5ff3ba2e8cc8c013729bfdb7d7098"
+    "hash": "cdd35f743f8d2377d268801324e57a554548c4a2c4250c4ac3771e65e0748a99",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/olanzapine_samidorphan": {
     "hash": "b0ee970ff6426b4074830c2202db1779c4fa7f86ea88e74d4eb59fe45fce687a"
@@ -2974,7 +2975,8 @@
     "hash": "6afb06dd32a90e2733959d96b96d175d4f12f75039547b250aba2d49950acf34"
   },
   "/klinik/tedaviler/selegiline_transdermal": {
-    "hash": "3def61450e13e2b222d718687017100fb1c9528cbc5335f5137ce0c556eabe3b"
+    "hash": "8cf3ba0386e1ffc77c69e90e69bf74150f878d255dfea40cf458d85feac8520c",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/perphenazine": {
     "hash": "e2bc3972a438504948feedfcaf3f840483da14f5d48186d96874e9bd765fda9f"
@@ -2986,7 +2988,8 @@
     "hash": "d9b70f51a3288ae3eaed85aa1bd93636dc4c0b63c5061dc2322722e32be1a0e4"
   },
   "/klinik/tedaviler/thiothixene": {
-    "hash": "154ba9777c92cbf3231694888f34f76b4a80f746bc44b8a0701720985b0a7eba"
+    "hash": "6feb02b2f68633edc3e18395a4535d1f4822d70f20bfbf4a88b7b04ae02a1536",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/thioridazine": {
     "hash": "29254f3c1ac49e91644507ea562982897eefbdd3b5d269580871c5d4d389620a"
@@ -3013,13 +3016,16 @@
     "hash": "a5547af15000b1ab22dade9fb6adfcc55e37a83fb7a2d9e85984e99d84ee1bc1"
   },
   "/klinik/tedaviler/clobazam": {
-    "hash": "6f425ab695002080cb46f5f5e658a641257d62c4a5ea5e08df872aff9db41381"
+    "hash": "093082158d59e69c2d40dd4a488750157f970237eea24f07f0efc8a6f9dbdbf8",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/eszopiclone": {
-    "hash": "7ef73ee70e13947fd7b262edc0f4dc7e0658c91914e46e8f2d66efaede3bd904"
+    "hash": "b62b2f9aa9c2854ecc216aa8655c064fee9de680d724d66e5382bf81a3f58870",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/zaleplon": {
-    "hash": "38b4fef7acfba5db1a7035e3b9fecb02ac25c0a53504c72beaa2099bbd04f476"
+    "hash": "e4167ae88b4d2f4673cf8dd47c4538e76f6fd93776e205f1797ae6b55737d118",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/ramelteon": {
     "hash": "d0c616eaf942811e25c0ed95ae3b238614ea5ede403fc0b791a28b2793ef66ed"
@@ -3034,10 +3040,12 @@
     "hash": "c8ded51e69002c9134eef7c0f9ba0af0924e8b371e16602d7f64f032c4f3ac50"
   },
   "/klinik/tedaviler/dexmethylphenidate": {
-    "hash": "9d8b0cde7fc35b0a79b1d499731d4e8b96d00b38482711728c882f7132b3a0b7"
+    "hash": "8859f0409ea78beed5f2ac3edcf9d03f725387eb8d949fe106cbfe6a20fe54a2",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/viloxazine": {
-    "hash": "37944f77850e896b50949b49b6f17086f7a238a64a80b7d57c3bb4f923931d76"
+    "hash": "3e989996f88cd0731127d8209886835db3c7ca1d6485f45e92d8c20bbea5d148",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/solriamfetol": {
     "hash": "bae4d559b6f4b0215b9e45f1b8aeadd5397bdcaf7954aa06ab05851206bdbd82"
@@ -3098,7 +3106,8 @@
     "hash": "d7596787aaa2b8933d62e6c42e9ea932c4938b0d0bc885fdbd9756101cb021f1"
   },
   "/klinik/tedaviler/dextromethorphan_quinidine": {
-    "hash": "5d4d10c5b5d9af4e7c0763b9010916f725a51c4c1dd2bee898b8c9cc6f2302d8"
+    "hash": "1a20f5aada5baddff6015a3718ff0a6139ad8e1243795e4fc85d3505d105ae9a",
+    "lastmod": "2026-12-19"
   },
   "/klinik/tedaviler/lecanemab": {
     "hash": "c18953b58d759286e89d54e81c7e8c5b031e002e5a2dd248bb9a66d5f2ba9646",
@@ -4100,6 +4109,54 @@
   "/klinik/sistemik-tip/deliryum-sistemik-ayirici-tani": {
     "hash": "d750443262e02ab8054bf5fd687d0916c3b87e3b45d6e159e964e4c56f8f3331",
     "lastmod": "2026-12-14"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri": {
+    "hash": "0f55ca2c174f4b8821a92dfe18194fa5243e781fcf238dc5a963211c918ad08a",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/glp-1-psikiyatrik-guvenlik": {
+    "hash": "b509162513d2fa4483c2d6f0b43a12b15404a6faaf9c0d6de3f93fba7f9efb58",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/semaglutid-ozempic-wegovy-ruhsal-etkiler": {
+    "hash": "41fc1a07816d7c2fc7bd9c0552b2288cbcbcd3615442928f11563f60fd6fc455",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/tirzepatid-mounjaro-zepbound-psikiyatrik-etkiler": {
+    "hash": "7a74adf238c231fd3ff16eb3cc08db81f231a8e8321c32a2e5fcc21dc5ab60ad",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/finasterid-depresyon-intihar-riski": {
+    "hash": "dda819296f700cba4ca7bcb3210994d184019ff4a860cac35e11e028f8fbd5a8",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/izotretinoin-ruhsal-yan-etkiler": {
+    "hash": "3da27c435abf0ab4e9179aefc9aba63209bf916f07727b361908adc734ea47bd",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/montelukast-kabus-depresyon-anksiyete": {
+    "hash": "d0a2e0a18b0906369aed2d3a59b099feaf2b265ac40ea9538578fa6d0c799295",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/kortikosteroid-mani-psikoz-uykusuzluk": {
+    "hash": "193122fd6db69f0eb00f928822f832f660a1682906bbdeeb3d3698bb2e1697ed",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/florokinolon-anksiyete-psikoz-deliryum": {
+    "hash": "b15cb9e881120e7f1ed6e4d6cba10e6148d6ab83d91eac230660efa01240b579",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/hormonal-kontrasepsiyon-depresyon-duygudurum": {
+    "hash": "bb03ac9f0d5d5fb6acd36471f32da47a5bf983c8d2deec97a857cda20f3719db",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite": {
+    "hash": "9728b535eb306a3db72eacf1568168b32266e1f627e38a5f2bb1818494911078",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik": {
+    "hash": "634cb67542730e5d5e4e8d0ba63ce940fd75a5171a9ed2415200da6a8873e056",
+    "lastmod": "2026-12-19"
   },
   "/merak": {
     "hash": "77e5ac7943fb5b80e34f348d308b7d1a24c08057cca8ae98e8c949d13407f728",
@@ -5277,8 +5334,8 @@
     "hash": "04e9cde297fcfdd9cc7fe529efa9cf9d6d5bab337d09120941362220cd28e917"
   },
   "/en/clinical": {
-    "hash": "250b069e056a2e6502ebf18fcdea717a02064cec3546eb65efcc35464394bac8",
-    "lastmod": "2026-12-17"
+    "hash": "43516d685e7e085f659fcf35b6efadcb955853d4bc6f64e1215c8e71fbd38a7c",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/calculators": {
     "hash": "efdb03c39aa6d8ae0263692c280c24c80fc06a15caed3d967c0170fdc38a0ec0",
@@ -8147,7 +8204,8 @@
     "hash": "01f03ef00df14cc4c7d0ea01ab98355aa357854c2d9f1c15e2103047efb4925b"
   },
   "/en/clinical/medications/gepirone": {
-    "hash": "30b773eba7c1663916677f15037057d4ee3d9596f2b6486dfcc356df0c09396e"
+    "hash": "befee2b2e5f57100b09d39fdd8803c363ae0e9cacc087958f6e4bccc997b1bd7",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/olanzapine_samidorphan": {
     "hash": "30056b36f07dcf9f779d28fd8f4ab882ab753a40e8a2836e5fc5442ca1c672bc"
@@ -8168,7 +8226,8 @@
     "hash": "f101534a4423b7e3665f3c476c1beb84474b499fde2ca8ae5b25bb082b7e4133"
   },
   "/en/clinical/medications/selegiline_transdermal": {
-    "hash": "41893bf736333d1ab6b31bf365dc5283fa21968ab7f9ecb711e8d066ea712262"
+    "hash": "63a41b43197544c37ce8fa5aa31c6a6bd769d250b7d9ab60515e494076b5c147",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/perphenazine": {
     "hash": "8bc55a66702c680321446678b74b1f9652980330014fd4a064fa4a36e9297503"
@@ -8180,7 +8239,8 @@
     "hash": "f1a40ead00e1594be65b4b006ec7dbe6bb5348604b325e543c081af6422a8930"
   },
   "/en/clinical/medications/thiothixene": {
-    "hash": "baed2a6973dd31863eece96dad5be84df5dfd66bd6b3247b2f528dd1fe3e53f0"
+    "hash": "e747144880ddb0e0db369c0ed9ed049c2d34e07be6a4a5d8a3ab1d1ef80facaf",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/thioridazine": {
     "hash": "6b4234624e34f03fb63c8cf1725759af745c69342f2b3755d2916add7c6d41d2"
@@ -8207,13 +8267,16 @@
     "hash": "add4139f7259127aef4d186a35b3f8d094db50247c7ec838badd3c033504c0ab"
   },
   "/en/clinical/medications/clobazam": {
-    "hash": "3a12544db9960d50d52d86c3bfda52d88a200ed1130dc009269fc6d3f88900f7"
+    "hash": "c36bd841f3f2aa8358553af5af27d47a8ea942619367996e1f04884a57485fd7",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/eszopiclone": {
-    "hash": "972b6f0ce0c9c64b90db6f6db01afe26d5d13936cc3ba5aff01765a6ff3db13b"
+    "hash": "bfdd42c58f84b806c636e902c2436001c5985227a56b384e1f2aea482bcc2864",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/zaleplon": {
-    "hash": "cad341f7e37b78cb4fd07cff1672287ceb770595b9e125317df2bfe592209ca7"
+    "hash": "92b53cc000339080e9a51c8e8089ceade458f2948660f13a05f0fea81bd54c0d",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/ramelteon": {
     "hash": "5df1c7b6c8d782cc71ec7e2bbf662e959f3086a055f83836c61e4966b7165c86"
@@ -8228,10 +8291,12 @@
     "hash": "a8f5d54c24cd43365be7b2d7abfbf1f6f52effd8ca0adef6ddf894a755234101"
   },
   "/en/clinical/medications/dexmethylphenidate": {
-    "hash": "c8983be12a445bcb5aae4f0aec8c97e12c1da5bc94562fd33d278448d7a6b680"
+    "hash": "8c0be233897cd8a4408159c5fa6b3991de26ce393e32d0b7bce92d71936c413d",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/viloxazine": {
-    "hash": "d671dc2b157ddccae37d1904c3249cc3826c3e71ce01232377b1d2c01c90606e"
+    "hash": "bb530f53ca7cc1897fac003a1ae63fabccdcb0558c847a55d8a32ae22ba0ee45",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/solriamfetol": {
     "hash": "7a69f8767f505e811a518c0f18caacbb6862624408df818014a4c11f419b1d8f"
@@ -8292,7 +8357,8 @@
     "hash": "f1799992d32d1f18593b3b72d54a7bcc43d4bbfa3ee83fe8510403daa2d65d55"
   },
   "/en/clinical/medications/dextromethorphan_quinidine": {
-    "hash": "9e9b3393a1df0ae985f725745cde0f000694b3f8b29289b8cf8b50a3f58b2e63"
+    "hash": "355d585f0ef4d0e09a433f08708245ae800818a3acc6632c76e1f578f068b7ca",
+    "lastmod": "2026-12-19"
   },
   "/en/clinical/medications/lecanemab": {
     "hash": "b6468fb7051b5a0a9262d08c53a5550a6a90c7aa6bb70b727714d5fcf7002f76",
@@ -9294,6 +9360,54 @@
   "/en/clinical/systemic-medicine/delirium-systemic-differential-diagnosis": {
     "hash": "adf629939ebc4cbd32058868689eebdb6330c255add62c454ea81ef3642d134b",
     "lastmod": "2026-12-14"
+  },
+  "/en/psychiatric-side-effects-of-medications": {
+    "hash": "3afc573609584587dc8067ae3cf37a3e0c2cc5b875fc9c97774e587e4dd6a544",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/glp1-mental-health-suicidality": {
+    "hash": "856c4914de3765a90ad23a0dcc8048ec43d5662dd96d78577ece75e58282af2b",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/semaglutide-ozempic-wegovy-mental-health": {
+    "hash": "ad780d14516e84d4336a18318004f9af9cce6eada0e61f189136035d0b8f2ef3",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/tirzepatide-mounjaro-zepbound-mental-health": {
+    "hash": "31b08da9f28c2641f05e31228662168a855d25dd7f6f7fb0666da21de683c6b7",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/finasteride-depression-suicidal-ideation": {
+    "hash": "869ccbf42e6243be370a21b0201a98aa544d6efa1809db83747c0c400bb48d66",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/isotretinoin-depression-suicide-risk": {
+    "hash": "92080ec51fa575a698e45227792e897c012379f619128cd69503acbf2223d520",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/montelukast-nightmares-anxiety": {
+    "hash": "f0ba2c82dd9f5e5ad0e1a25f7e3c89c6bbc00d830c8815ac3f99d86048d4c9d9",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/corticosteroids-mania-psychosis": {
+    "hash": "28cd74b9afcb13c8a83fcdc26fb69d802294c2b9eae83471633eb075e3fddc42",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/fluoroquinolones-delirium-psychosis": {
+    "hash": "b9f018022590190be14d22e7c72e56bce088c1c2465afd556858589b0708eaca",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/hormonal-contraception-depression": {
+    "hash": "6b3840e7a98e1ea18bb42c55198d571ee9299b4f82a12a289822666d088e8043",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/levetiracetam-irritability-aggression": {
+    "hash": "43edb805de68cb9a40a49acc226e00ba1c54772a9a1d11e89eb5dbbacbd07a12",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/varenicline-eagles-psychiatric-safety": {
+    "hash": "9674db51cb451e41959d04c6fae1e4806b67a9e4c0b8ee9c058cb1965cb41331",
+    "lastmod": "2026-12-19"
   },
   "/en/curiosity": {
     "hash": "6afbc6cc768d9e0eedd834fd8d48b589e535f8340ce38d3a82272bd189418aba",

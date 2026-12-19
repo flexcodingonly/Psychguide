@@ -148,7 +148,7 @@ export const LEGACY_TCA_MAOI_TYPICAL_MEDS: Medication[] = [
     ],
     formulationsTR: 'Transdermal depresyon yaması TR\'de mevcut değildir (oral selegilin yalnızca Parkinson endikasyonludur).',
     regulatoryNotes: 'FDA onaylı (Emsam); EMA/TİTCK transdermal MDB onayı yoktur.',
-    references: ['FDA DailyMed: Emsam (Selegiline Transdermal)']
+    references: ["Transdermal selegiline in major depression: a double-blind, placebo-controlled, parallel-group study in outpatients (2002) · PMID: 12411221", "Selegiline transdermal system for major depressive disorder: an 8-week, double-blind placebo-controlled trial (2006) · PMID: 17017821", "Selegiline transdermal system in the prevention of relapse of major depressive disorder: a 52-week randomized trial (2006) · PMID: 17110814"]
   },
   {
     id: 'perphenazine',
@@ -259,7 +259,7 @@ export const LEGACY_TCA_MAOI_TYPICAL_MEDS: Medication[] = [
     ],
     formulationsTR: 'TR\'de mevcut değildir.',
     regulatoryNotes: 'FDA onaylı klasik 1. kuşak ajan; TR\'de ruhsatlı değildir.',
-    references: ['FDA DailyMed: Navane']
+    references: ["The assessment of thiothixene in chronic schizophrenia: a double-blind controlled trial (1975) · PMID: 1102277", "Comparison of efficacy of zotepine and thiothixene in schizophrenia in a double-blind study (1987) · PMID: 2883680"]
   },
   {
     id: 'thioridazine',

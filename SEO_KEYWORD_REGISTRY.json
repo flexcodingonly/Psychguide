@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-19",
   "engineVersion": "4.0-global-intelligence",
   "brand": {
     "primaryName": "TRPsikiyatri",
@@ -19,17 +19,17 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 42,
     "conversationalQueryGroups": 39,
-    "entityKeywordEntries": 3570,
+    "entityKeywordEntries": 3594,
     "internalSearchSynonymKeys": 94,
-    "totalCandidatesGenerated": 60313,
-    "uniqueMappedQueries": 42427,
-    "distinctSearchIntents": 40108,
-    "duplicatesRemoved": 12330,
-    "editorialPendingReviewCount": 273,
+    "totalCandidatesGenerated": 60565,
+    "uniqueMappedQueries": 42591,
+    "distinctSearchIntents": 40272,
+    "duplicatesRemoved": 12418,
+    "editorialPendingReviewCount": 285,
     "measuredDemandAvailable": false,
     "coverageByLanguage": {
-      "tr": 20888,
-      "enUsAndCanonical": 21539,
+      "tr": 20972,
+      "enUsAndCanonical": 21619,
       "enGbVariants": 943
     },
     "coverageByCategory": [
@@ -41,9 +41,9 @@
       },
       {
         "category": "MEDICATION_MONOGRAPH",
-        "entitiesTr": 170,
-        "entitiesEn": 170,
-        "uniqueQueries": 7487
+        "entitiesTr": 182,
+        "entitiesEn": 182,
+        "uniqueQueries": 7651
       },
       {
         "category": "PSYCHIATRY_AZ",
@@ -125,10 +125,10 @@
       }
     ],
     "contentGapsCount": 396,
-    "supplementalSearchIndexEntriesTr": 1471,
-    "supplementalSearchIndexEntriesEn": 1471,
+    "supplementalSearchIndexEntriesTr": 1483,
+    "supplementalSearchIndexEntriesEn": 1483,
     "destinationAudit": {
-      "published_indexable": 2640,
+      "published_indexable": 2664,
       "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
@@ -139,7 +139,7 @@
   },
   "destinationAudit": {
     "counts": {
-      "published_indexable": 2640,
+      "published_indexable": 2664,
       "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
@@ -116331,6 +116331,694 @@
       "relatedEntities": [
         "sleep_immuno_other",
         "direct_causal_organic"
+      ]
+    },
+    {
+      "id": "hub-adverse-effects-tr",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri",
+      "primaryKeyword": "ilaclarin psikiyatrik yan etkileri guvenlik atlasi",
+      "secondaryKeywords": [
+        "ilaca bagli psikiyatrik yan etkiler",
+        "psikiyatrik olmayan ilaclarin ruhsal etkileri",
+        "glp-1 finasterid izotretinoin montelukast ruhsal yan etki"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Hangi ilaçlar psikiyatrik yan etkilere yol açabilir?"
+      ],
+      "relatedEntities": [
+        "Pharmacovigilance",
+        "MedPsych Nexus"
+      ]
+    },
+    {
+      "id": "hub-adverse-effects-en",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications",
+      "primaryKeyword": "psychiatric side effects of non-psychiatric medications atlas",
+      "secondaryKeywords": [
+        "medication-induced psychiatric adverse effects",
+        "glp-1 finasteride isotretinoin montelukast psychiatric risk"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Which systemic medications carry psychiatric side effect warnings?"
+      ],
+      "relatedEntities": [
+        "Pharmacovigilance",
+        "MedPsych Nexus"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-glp-1-psikiyatrik-guvenlik",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/glp-1-psikiyatrik-guvenlik",
+      "primaryKeyword": "GLP-1 İğneleri: Depresyon, Anksiyete ve İntihar Riski",
+      "secondaryKeywords": [
+        "GLP-1 depresyon",
+        "Ozempic intihar riski",
+        "Mounjaro anksiyete",
+        "Wegovy psikiyatrik yan etki"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "GLP-1 ilaçları intihar riskini artırıyor mu?",
+        "Tirzepatid ile semaglutid aynı ilaç mı?",
+        "Yeni depresif belirti olursa ne yapılır?"
+      ],
+      "relatedEntities": [
+        "Metabolik ve Endokrin Tedaviler",
+        "olanzapine",
+        "clozapine"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-glp-1-psikiyatrik-guvenlik",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/glp1-mental-health-suicidality",
+      "primaryKeyword": "GLP-1 Medicines: Depression, Anxiety and Suicidality",
+      "secondaryKeywords": [
+        "GLP-1 psychiatric effects",
+        "GLP-1 suicidality FDA 2026",
+        "GLP-1 depression meta-analysis"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Do GLP-1 medicines raise suicide risk?",
+        "Are tirzepatide and semaglutide the same drug?",
+        "What if new depressive symptoms arise?"
+      ],
+      "relatedEntities": [
+        "Metabolic & Endocrine Therapies",
+        "olanzapine",
+        "clozapine"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-semaglutid-ozempic-wegovy-ruhsal-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/semaglutid-ozempic-wegovy-ruhsal-etkiler",
+      "primaryKeyword": "Semaglutid (Ozempic/Wegovy): Psikiyatrik Etkiler",
+      "secondaryKeywords": [
+        "Ozempic depresyon",
+        "Wegovy anksiyete",
+        "semaglutid intihar düşüncesi",
+        "semaglutide mood"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Ozempic depresyon yapar mı?",
+        "Wegovy ile Ozempic psikiyatrik bakımdan aynı mı?",
+        "Semaglutid anksiyeteyi tedavi eder mi?"
+      ],
+      "relatedEntities": [
+        "Metabolik ve Endokrin Tedaviler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-semaglutid-ozempic-wegovy-ruhsal-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/semaglutide-ozempic-wegovy-mental-health",
+      "primaryKeyword": "Semaglutide (Ozempic/Wegovy): Psychiatric Effects",
+      "secondaryKeywords": [
+        "Ozempic depression risk",
+        "Wegovy suicidal ideation",
+        "semaglutide STEP psychiatric safety"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does Ozempic cause depression?",
+        "Are Wegovy and Ozempic psychiatric evidence interchangeable?",
+        "Is semaglutide a treatment for anxiety?"
+      ],
+      "relatedEntities": [
+        "Metabolic & Endocrine Therapies"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-tirzepatid-mounjaro-zepbound-psikiyatrik-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/tirzepatid-mounjaro-zepbound-psikiyatrik-etkiler",
+      "primaryKeyword": "Tirzepatid (Mounjaro/Zepbound): Ruhsal Yan Etkiler",
+      "secondaryKeywords": [
+        "Mounjaro depresyon",
+        "Zepbound intihar düşüncesi",
+        "tirzepatid panik atak"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Mounjaro depresyona yol açar mı?",
+        "Zepbound ve Ozempic karşılaştırması doğrudan RCT mi?",
+        "Bipolar bozuklukta güvenlilik kesin mi?"
+      ],
+      "relatedEntities": [
+        "Metabolik ve Endokrin Tedaviler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-tirzepatid-mounjaro-zepbound-psikiyatrik-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/tirzepatide-mounjaro-zepbound-mental-health",
+      "primaryKeyword": "Tirzepatide (Mounjaro/Zepbound): Mental Health Outcomes",
+      "secondaryKeywords": [
+        "tirzepatide depression",
+        "Mounjaro mental health",
+        "Zepbound suicidality"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does Mounjaro cause depression?",
+        "Is a Zepbound–Ozempic psychiatric comparison a direct RCT?",
+        "Is safety established in bipolar disorder?"
+      ],
+      "relatedEntities": [
+        "Metabolic & Endocrine Therapies"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-finasterid-depresyon-intihar-riski",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/finasterid-depresyon-intihar-riski",
+      "primaryKeyword": "Finasterid: Depresyon, Anksiyete ve İntihar Düşüncesi",
+      "secondaryKeywords": [
+        "finasterid depresyon",
+        "propecia intihar riski",
+        "finasterid psikiyatrik yan etki"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Finasterid intihar düşüncesine neden olabilir mi?",
+        "Finasteridin risk yüzdesi biliniyor mu?",
+        "Topikal finasterid için de aynı karar geçerli mi?"
+      ],
+      "relatedEntities": [
+        "Dermatoloji ve 5α-Redüktaz / Retinoidler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-finasterid-depresyon-intihar-riski",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/finasteride-depression-suicidal-ideation",
+      "primaryKeyword": "Finasteride: Depression and Suicidal Ideation",
+      "secondaryKeywords": [
+        "finasteride depression risk",
+        "finasteride suicidal ideation EMA",
+        "post finasteride psychiatric symptoms"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can finasteride be linked to suicidal thoughts?",
+        "Is the absolute risk percentage known?",
+        "Does the same decision apply to topical finasteride?"
+      ],
+      "relatedEntities": [
+        "Dermatology, 5α-Reductase & Retinoids"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-izotretinoin-ruhsal-yan-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/izotretinoin-ruhsal-yan-etkiler",
+      "primaryKeyword": "İzotretinoin (Roaccutane): Depresyon ve İntihar Riski",
+      "secondaryKeywords": [
+        "roaccutane depresyon",
+        "izotretinoin intihar riski",
+        "akne ilacı ruhsal yan etkiler"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "İzotretinoin depresyon riskini artırır mı?",
+        "İzotretinoin başlanmadan psikiyatrik değerlendirme gerekir mi?",
+        "Akne depresyona katkı sağlar mı?"
+      ],
+      "relatedEntities": [
+        "Dermatoloji ve 5α-Redüktaz / Retinoidler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-izotretinoin-ruhsal-yan-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/isotretinoin-depression-suicide-risk",
+      "primaryKeyword": "Isotretinoin: Depression and Suicide Risk",
+      "secondaryKeywords": [
+        "isotretinoin depression meta-analysis",
+        "Roaccutane suicide risk",
+        "isotretinoin psychiatric safety"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does isotretinoin increase depression risk?",
+        "Should mental health be reviewed before starting isotretinoin?",
+        "Can acne itself contribute to depression?"
+      ],
+      "relatedEntities": [
+        "Dermatology, 5α-Reductase & Retinoids"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-montelukast-kabus-depresyon-anksiyete",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/montelukast-kabus-depresyon-anksiyete",
+      "primaryKeyword": "Montelukast (Singulair): Kabus, Anksiyete ve Duygudurum",
+      "secondaryKeywords": [
+        "montelukast kabus",
+        "singulair depresyon",
+        "astım ilacı psikolojik yan etkiler"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Montelukast kabus yapabilir mi?",
+        "Alerjik rinitte neden daha sınırlı öneriliyor?",
+        "Yeni davranış değişikliği olursa?"
+      ],
+      "relatedEntities": [
+        "Solunum Sistemi İlaçları"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-montelukast-kabus-depresyon-anksiyete",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/montelukast-nightmares-anxiety",
+      "primaryKeyword": "Montelukast: Nightmares, Anxiety and Mood Effects",
+      "secondaryKeywords": [
+        "montelukast nightmares",
+        "Singulair boxed warning psychiatric",
+        "montelukast anxiety insomnia"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can montelukast cause nightmares?",
+        "Why is use more restricted for allergic rhinitis?",
+        "What if behavior changes after initiation?"
+      ],
+      "relatedEntities": [
+        "Respiratory Medications"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-kortikosteroid-mani-psikoz-uykusuzluk",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/kortikosteroid-mani-psikoz-uykusuzluk",
+      "primaryKeyword": "Kortizon ve Prednizolon: Mani, Psikoz ve Uyku Bozukluğu",
+      "secondaryKeywords": [
+        "kortizon mani yapar mı",
+        "prednizolon psikoz",
+        "steroid uykusuzluk",
+        "metilprednizolon ruh hali"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Her uykusuzluk steroid psikozu mudur?",
+        "Kortizon ani kesilir mi?"
+      ],
+      "relatedEntities": [
+        "İmmünoloji ve Kortikosteroidler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-kortikosteroid-mani-psikoz-uykusuzluk",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/corticosteroids-mania-psychosis",
+      "primaryKeyword": "Systemic Corticosteroids: Mania, Psychosis and Insomnia",
+      "secondaryKeywords": [
+        "steroid induced mania",
+        "prednisone psychosis",
+        "corticosteroid insomnia mood disorder"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can corticosteroids precipitate mania?",
+        "Is all steroid-related insomnia “steroid psychosis”?",
+        "Can steroids be stopped abruptly?"
+      ],
+      "relatedEntities": [
+        "Immunology & Corticosteroids"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-florokinolon-anksiyete-psikoz-deliryum",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/florokinolon-anksiyete-psikoz-deliryum",
+      "primaryKeyword": "Siprofloksasin ve Florokinolonlar: Psikiyatrik Yan Etkiler",
+      "secondaryKeywords": [
+        "siprofloksasin psikoz",
+        "levofloksasin anksiyete",
+        "antibiyotik deliryum"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Siprofloksasin anksiyete veya halüsinasyon yapabilir mi?",
+        "Bu belirtiler her hastada görülür mü?",
+        "Deliryumla primer psikoz nasıl ayrılır?"
+      ],
+      "relatedEntities": [
+        "Antienfektifler / Florokinolonlar"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-florokinolon-anksiyete-psikoz-deliryum",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/fluoroquinolones-delirium-psychosis",
+      "primaryKeyword": "Fluoroquinolones: Anxiety, Delirium and Psychosis",
+      "secondaryKeywords": [
+        "ciprofloxacin psychiatric adverse effects",
+        "levofloxacin delirium",
+        "fluoroquinolone psychosis"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can ciprofloxacin be linked to anxiety or hallucinations?",
+        "Do these symptoms occur in every patient?",
+        "How should delirium be distinguished from primary psychosis?"
+      ],
+      "relatedEntities": [
+        "Anti-Infectives & Fluoroquinolones"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-hormonal-kontrasepsiyon-depresyon-duygudurum",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/hormonal-kontrasepsiyon-depresyon-duygudurum",
+      "primaryKeyword": "Doğum Kontrol Hapları ve Depresyon: Kanıtlar Ne Diyor?",
+      "secondaryKeywords": [
+        "doğum kontrol hapı depresyon",
+        "hormonal spiral anksiyete",
+        "progesteron ruh hali"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Doğum kontrol hapı depresyon yapar mı?",
+        "Ergenler için aynı kanıt geçerli mi?",
+        "Yeni duygudurum değişikliği olursa yöntem değişmeli mi?"
+      ],
+      "relatedEntities": [
+        "Endokrinoloji ve Hormonal Kontrasepsiyon"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-hormonal-kontrasepsiyon-depresyon-duygudurum",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/hormonal-contraception-depression",
+      "primaryKeyword": "Hormonal Contraception and Depression: What Evidence Shows",
+      "secondaryKeywords": [
+        "birth control pill depression",
+        "hormonal contraception mood meta-analysis"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Do contraceptive pills cause depression?",
+        "Does the evidence apply equally to adolescents?",
+        "Should the method be changed if mood symptoms emerge?"
+      ],
+      "relatedEntities": [
+        "Endocrinology & Hormonal Contraception"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-levetirasetam-keppra-ofke-irritabilite",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite",
+      "primaryKeyword": "Levetirasetam (Keppra): İrritabilite, Agresyon ve Depresyon",
+      "secondaryKeywords": [
+        "keppra sinirlilik",
+        "levetirasetam depresyon",
+        "epilepsi ilacı agresyon"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Keppra rage bilimsel bir tanı mıdır?",
+        "Psikiyatrik öykü riski etkiler mi?",
+        "İlaç aniden kesilebilir mi?"
+      ],
+      "relatedEntities": [
+        "Nöroloji ve Antiepileptikler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-levetirasetam-keppra-ofke-irritabilite",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levetiracetam-irritability-aggression",
+      "primaryKeyword": "Levetiracetam: Irritability, Aggression and Depression",
+      "secondaryKeywords": [
+        "Keppra rage",
+        "levetiracetam irritability",
+        "antiepileptic depression risk"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Is “Keppra rage” a formal diagnosis?",
+        "Does psychiatric history affect risk?",
+        "Can levetiracetam be stopped suddenly?"
+      ],
+      "relatedEntities": [
+        "Neurology & Antiepileptic Agents"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-vareniklin-champix-psikiyatrik-guvenlik",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik",
+      "primaryKeyword": "Vareniklin: Depresyon ve İntihar Riski — EAGLES Bulguları",
+      "secondaryKeywords": [
+        "champix depresyon",
+        "vareniklin intihar riski",
+        "sigara bırakma ilacı psikiyatrik yan etki"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Vareniklin depresyon veya intihar riskini artırır mı?",
+        "Bipolar veya şizofreni tanısı olanlarda kullanılır mı?",
+        "Sigarayı bırakmak ilaç düzeyini etkileyebilir mi?"
+      ],
+      "relatedEntities": [
+        "Bağımlılık ve Sigara Bırakma Tedavileri",
+        "varenicline"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-vareniklin-champix-psikiyatrik-guvenlik",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/varenicline-eagles-psychiatric-safety",
+      "primaryKeyword": "Varenicline: Psychiatric Safety and the EAGLES Trial",
+      "secondaryKeywords": [
+        "varenicline psychiatric safety",
+        "EAGLES study varenicline depression",
+        "Champix suicide risk"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does varenicline raise depression or suicide risk?",
+        "Can it be considered in bipolar disorder or schizophrenia?",
+        "Can stopping smoking alter medication levels?"
+      ],
+      "relatedEntities": [
+        "Addiction & Smoking Cessation",
+        "varenicline"
       ]
     },
     {

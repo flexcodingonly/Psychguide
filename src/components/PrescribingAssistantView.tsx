@@ -2029,8 +2029,8 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                 }
               />
 
-              {sharedEvidence.interactionsCount > 0 && (
-                <div>
+              <div className="flex flex-wrap items-center gap-2">
+                {sharedEvidence.interactionsCount > 0 && (
                   <button
                     type="button"
                     onClick={() => onOpenClinicalTool('interactions')}
@@ -2043,8 +2043,21 @@ export const PrescribingAssistantView: React.FC<PrescribingAssistantViewProps> =
                     </span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-                </div>
-              )}
+                )}
+                <a
+                  href={isEn ? '/en/psychiatric-side-effects-of-medications' : '/ilaclarin-psikiyatrik-yan-etkileri'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigatePortal('adverse_effects');
+                  }}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#D5DEE7] bg-white hover:bg-[#F2F3F5] text-xs font-semibold text-[#152438] transition-colors"
+                >
+                  <span>
+                    {isEn ? 'Psychiatric Side Effects Atlas' : 'Psikiyatrik Yan Etkiler Atlası'}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           )}
         </section>

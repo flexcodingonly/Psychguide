@@ -43,6 +43,10 @@ import { MEDCALC_META_ITEMS, findMedCalcBySlug } from '../data/medCalcMeta';
 import { LAB_ATLAS_META_ITEMS, findLabAtlasMetaBySlug } from '../data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS, findMedPsychMetaBySlug } from '../data/medPsychNexusMeta';
 import {
+  ADVERSE_EFFECTS_BIBLIOGRAPHY_57,
+  findAdverseEffectArticleBySlug
+} from '../data/psychiatricAdverseEffectsData';
+import {
   MERAK_ARCHIVE_TOTAL_PAGES,
   MERAK_CATEGORIES_MAP,
   MERAK_EDITORIAL_NOTE,
@@ -558,6 +562,20 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'adverse_effects') {
+    const clinUrl = `${PRODUCTION_DOMAIN}${getRoutePath('professional', undefined, undefined, route.lang)}`;
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('adverse_effects', undefined, undefined, route.lang)}`;
+    crumbs.push({ name: isEn ? 'Clinical Portal' : 'Klinik Portal', url: clinUrl });
+    crumbs.push({
+      name: isEn ? 'Psychiatric Side Effects Atlas' : 'Psikiyatrik Yan Etkiler Atlası',
+      url: base
+    });
+    if (route.targetId) {
+      crumbs.push({ name: pageLabel, url: canonicalUrl });
+    }
+    return crumbs;
+  }
+
   if (route.portal === 'merak') {
     const base = `${PRODUCTION_DOMAIN}${getRoutePath('merak', undefined, undefined, route.lang)}`;
     crumbs.push({ name: isEn ? 'The Curiosity Lab' : 'Merak Keşif Alanı', url: base });
@@ -733,7 +751,8 @@ function buildRouteJsonLd(
       route.portal === 'evidence_constellation' ||
       route.portal === 'medcalc_hub' ||
       route.portal === 'lab_atlas' ||
-      route.portal === 'medpsych_nexus'
+      route.portal === 'medpsych_nexus' ||
+      route.portal === 'adverse_effects'
         ? [{ '@type': 'MedicalAudience', audienceType: 'Clinician' }]
         : route.portal === 'patient'
           ? [{ '@type': 'MedicalAudience', audienceType: 'Patient' }]
@@ -840,6 +859,16 @@ export function getRoutePath(
     if (!targetId) return base;
     const matched = findMedPsychMetaBySlug(targetId);
     const localizedSlug = matched ? (isEn ? matched.enSlug : matched.trSlug) : targetId;
+    return `${base}/${encodeURIComponent(localizedSlug)}`;
+  }
+
+  if (portal === 'adverse_effects') {
+    const base = isEn
+      ? '/en/psychiatric-side-effects-of-medications'
+      : '/ilaclarin-psikiyatrik-yan-etkileri';
+    if (!targetId) return base;
+    const matched = findAdverseEffectArticleBySlug(targetId);
+    const localizedSlug = matched ? (isEn ? matched.slugEN : matched.slug) : targetId;
     return `${base}/${encodeURIComponent(localizedSlug)}`;
   }
 
@@ -1245,6 +1274,27 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
       };
     }
     return { portal: 'neuropsychiatry', lang, isNotFound: true };
+  }
+
+  if (
+    first === 'ilaclarin-psikiyatrik-yan-etkileri' ||
+    first === 'psychiatric-side-effects-of-medications'
+  ) {
+    if (segments.length === 1) {
+      return { portal: 'adverse_effects', lang };
+    }
+    if (segments.length === 2 && segments[1]) {
+      const matchedArticle = findAdverseEffectArticleBySlug(segments[1]);
+      if (!matchedArticle) {
+        return { portal: 'adverse_effects', targetId: segments[1], lang, isNotFound: true };
+      }
+      return {
+        portal: 'adverse_effects',
+        targetId: lang === 'en' ? matchedArticle.slugEN : matchedArticle.slug,
+        lang
+      };
+    }
+    return { portal: 'adverse_effects', lang, isNotFound: true };
   }
 
   // 1. Bireysel / Everyone / Patient Portal
@@ -1682,6 +1732,37 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
       'Endokrin, kardiyovasküler, renal, hepatik, nörolojik ve hematolojik hastalıklar ile psikiyatri/psikofarmakoloji arasındaki 40 klinik etkileşim başlığı.',
       'website',
       'MedPsych Nexus'
+    );
+  }
+
+  if (route.portal === 'adverse_effects') {
+    if (route.targetId) {
+      const art = findAdverseEffectArticleBySlug(route.targetId);
+      if (art) {
+        const citations = art.referenceIds
+          .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_57[id]?.title)
+          .filter((t): t is string => Boolean(t));
+        return finalize(
+          art.metaTitleTR,
+          art.metaDescriptionTR,
+          'article',
+          art.titleTR,
+          [],
+          undefined,
+          citations,
+          art.structuredMetadata.editorialDate
+        );
+      }
+    }
+    return finalize(
+      'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Atlası | TRPsikiyatri',
+      'GLP-1, finasterid, izotretinoin, montelukast, kortikosteroidler, florokinolonlar, doğum kontrol hapları, levetirasetam ve vareniklin için psikiyatrik güvenlik kanıt incelemeleri.',
+      'website',
+      'Psikiyatrik Yan Etkiler Atlası',
+      [],
+      undefined,
+      undefined,
+      '2026-12-19'
     );
   }
 
@@ -2761,6 +2842,37 @@ function getEnglishSeoMetadata(
       '40 consultation-liaison and systemic medical topics detailing organic differentials, medical red flags, and psychopharmacology precautions.',
       'website',
       'MedPsych Nexus'
+    );
+  }
+
+  if (route.portal === 'adverse_effects') {
+    if (route.targetId) {
+      const art = findAdverseEffectArticleBySlug(route.targetId);
+      if (art) {
+        const citations = art.referenceIds
+          .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_57[id]?.title)
+          .filter((t): t is string => Boolean(t));
+        return finalize(
+          art.metaTitleEN,
+          art.metaDescriptionEN,
+          'article',
+          art.titleEN,
+          [],
+          undefined,
+          citations,
+          art.structuredMetadata.editorialDate
+        );
+      }
+    }
+    return finalize(
+      'Psychiatric Side Effects of Medications — Evidence Atlas | TRPsikiyatri',
+      'Outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis and suicidality across GLP-1, finasteride, isotretinoin, montelukast, steroids, fluoroquinolones, hormonal contraception, levetiracetam and varenicline.',
+      'website',
+      'Psychiatric Side Effects Atlas',
+      [],
+      undefined,
+      undefined,
+      '2026-12-19'
     );
   }
 

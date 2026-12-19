@@ -1,0 +1,65 @@
+{
+  "schema": "TRPSYCH-IMPLEMENTATION-CONTRACT-2.0",
+  "date": "2026-12-19",
+  "contract": {
+    "mode": "DATA-ONLY-LOW-COST-EXACT-PATCH",
+    "sourceLocale": "TR/EN",
+    "medicationCountAtSnapshot": 159,
+    "baselineSitemapRoutes": 2670,
+    "baselineMappedQueries": 42427,
+    "medicationsToPatch": 9,
+    "newArticleGroups": 11,
+    "newLanguageRoutesIfAllAdded": 22,
+    "medicationPatchRules": {
+      "onlyNineIDs": [
+        "dextromethorphan_quinidine",
+        "selegiline_transdermal",
+        "thiothixene",
+        "gepirone",
+        "clobazam",
+        "eszopiclone",
+        "zaleplon",
+        "dexmethylphenidate",
+        "viloxazine"
+      ],
+      "guard": "patch only if existing references are exclusively DailyMed, otherwise skip + report",
+      "doNotChange": [
+        "genericName",
+        "id",
+        "dose",
+        "monitoring",
+        "contraindications",
+        "routes",
+        "existingClinicalText",
+        "originalKeywords"
+      ],
+      "referenceRender": "Convert selected registry entries to new references strings or structured references that existing UI supports; retain URL; no fake DOI"
+    },
+    "articleRules": {
+      "doNotGenerateAdditionalText": true,
+      "preferExistingComponents": true,
+      "deduplicateWithExistingRoutes": true,
+      "preserveAllExistingKeywords": true,
+      "canonicalHost": "https://trpsikiyatri.com",
+      "secondaryDomain": "https://psikiyatri.io",
+      "noCrossDomainRedirect": true,
+      "sitemapOnPublication": true,
+      "pendingPhysicianReviewIsNotNoindex": true,
+      "previewAndFilterRoutesAreNotIndexableDuplicates": true,
+      "enLanguageContentIsTrueEnglish": true,
+      "medicalClaimsRequireCitedSourceIDs": true
+    },
+    "buildChecks": [
+      "npm test",
+      "npm run build:cpanel",
+      "npm run seo:validate",
+      "npm run seo:audit",
+      "no losing original 159 medication IDs",
+      "all existing SEO URLs preserved",
+      "new atlas URLs rendered in TR+EN",
+      "404 behavior is correct",
+      "no unsupported clinical content generated"
+    ],
+    "releaseAcceptance": "All new article text must render, source URLs must be clickable, 9 patches must be guarded, all existing pages preserved; report live checks as unverified if not performed."
+  }
+}

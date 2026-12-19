@@ -123,6 +123,10 @@ import { MEDCALC_META_ITEMS } from '../src/data/medCalcMeta';
 import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
 import {
+  ADVERSE_EFFECT_CATEGORY_LABELS,
+  PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES
+} from '../src/data/psychiatricAdverseEffectsData';
+import {
   normalizeSearchText,
   generateEnRegionalVariants,
   computeQueryIntentKey
@@ -204,6 +208,7 @@ export interface ClientSearchIndexRecord {
     | 'medcalc_hub'
     | 'lab_atlas'
     | 'medpsych_nexus'
+    | 'adverse_effects'
     | 'prescribing_assistant'
     | 'evidence_hub'
     | 'evidence_constellation'
@@ -3770,6 +3775,17 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       approved: false,
       reviewStatus: 'pending_physician_review',
       terms: buildCompactTerms(['medpsych', 'sistemik tip', 'konsultasyon liyezon', 'hipotiroidi', 'organik ayirici tani'])
+    },
+    {
+      id: 'hub-adverse-effects',
+      cat: 'medications',
+      catLabel: 'Yan Etki Atlası',
+      title: 'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Atlası (11 Başlık)',
+      sub: 'GLP-1, finasterid, izotretinoin, montelukast, steroidler, florokinolonlar ve vareniklin.',
+      portal: 'adverse_effects',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['psikiyatrik yan etki', 'glp-1', 'finasterid', 'izotretinoin', 'montelukast', 'kortikosteroid', 'levetirasetam', 'vareniklin'])
     }
   );
 
@@ -3842,6 +3858,17 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       approved: false,
       reviewStatus: 'pending_physician_review',
       terms: buildCompactTerms(['medpsych', 'systemic medicine', 'consultation liaison', 'hypothyroidism', 'organic differential'])
+    },
+    {
+      id: 'hub-adverse-effects',
+      cat: 'medications',
+      catLabel: 'Safety Atlas',
+      title: 'Psychiatric Side Effects of Medications — Evidence Atlas (11 Reviews)',
+      sub: 'Outcome-specific safety reviews for GLP-1, finasteride, isotretinoin, steroids, montelukast and varenicline.',
+      portal: 'adverse_effects',
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms(['psychiatric side effects', 'glp-1', 'finasteride', 'isotretinoin', 'montelukast', 'corticosteroids', 'levetiracetam', 'varenicline'])
     }
   );
 
@@ -4060,6 +4087,120 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       approved: isReviewed,
       reviewStatus: topic.publicationGate.clinicalReviewStatus,
       terms: buildCompactTerms([topic.titleEn, ...topic.keywordsEn, topic.shortSummaryEn, topic.titleTr])
+    });
+  }
+
+  // Psychiatric Adverse Effects Atlas (1 Hub + 11 Articles — pending_physician_review, indexable)
+  entityKeywords.push(
+    buildRecord(
+      {
+        id: 'hub-adverse-effects-tr',
+        category: 'MEDICATION_MONOGRAPH',
+        language: 'tr',
+        audience: 'both',
+        searchIntent: 'clinical_tool_usage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/ilaclarin-psikiyatrik-yan-etkileri`,
+        primaryKeyword: 'ilaclarin psikiyatrik yan etkileri guvenlik atlasi',
+        secondaryKeywords: [
+          'ilaca bagli psikiyatrik yan etkiler',
+          'psikiyatrik olmayan ilaclarin ruhsal etkileri',
+          'glp-1 finasterid izotretinoin montelukast ruhsal yan etki'
+        ],
+        naturalLanguageQuestions: ['Hangi ilaçlar psikiyatrik yan etkilere yol açabilir?'],
+        relatedEntities: ['Pharmacovigilance', 'MedPsych Nexus']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-adverse-effects-en',
+        category: 'MEDICATION_MONOGRAPH',
+        language: 'en',
+        audience: 'both',
+        searchIntent: 'clinical_tool_usage',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/psychiatric-side-effects-of-medications`,
+        primaryKeyword: 'psychiatric side effects of non-psychiatric medications atlas',
+        secondaryKeywords: [
+          'medication-induced psychiatric adverse effects',
+          'glp-1 finasteride isotretinoin montelukast psychiatric risk'
+        ],
+        naturalLanguageQuestions: ['Which systemic medications carry psychiatric side effect warnings?'],
+        relatedEntities: ['Pharmacovigilance', 'MedPsych Nexus']
+      },
+      stats
+    )
+  );
+
+  for (const art of PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES) {
+    const catMeta = ADVERSE_EFFECT_CATEGORY_LABELS[art.category];
+    entityKeywords.push(
+      buildRecord(
+        {
+          id: `adverse-effect-tr-${art.slug}`,
+          category: 'MEDICATION_MONOGRAPH',
+          language: 'tr',
+          audience: 'both',
+          searchIntent: 'clinical_tool_usage',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}${art.canonicalPathTR}`,
+          primaryKeyword: art.titleTR,
+          secondaryKeywords: [
+            ...art.seoKeywordsTR,
+            ...(art.searchIntentTR?.primary || []),
+            ...(art.searchIntentTR?.secondary || [])
+          ],
+          naturalLanguageQuestions: art.searchIntentTR?.questionKeywords || [],
+          relatedEntities: [catMeta ? catMeta.tr : art.category, ...art.relatedMedicationIds]
+        },
+        stats
+      ),
+      buildRecord(
+        {
+          id: `adverse-effect-en-${art.slug}`,
+          category: 'MEDICATION_MONOGRAPH',
+          language: 'en',
+          audience: 'both',
+          searchIntent: 'clinical_tool_usage',
+          indexingStatus: 'indexable',
+          canonicalUrl: `${primaryDomain}${art.canonicalPathEN}`,
+          primaryKeyword: art.titleEN,
+          secondaryKeywords: [
+            ...art.seoKeywordsEN,
+            ...(art.searchIntentEN?.primary || []),
+            ...(art.searchIntentEN?.secondary || [])
+          ],
+          naturalLanguageQuestions: art.searchIntentEN?.questionKeywords || [],
+          relatedEntities: [catMeta ? catMeta.en : art.category, ...art.relatedMedicationIds]
+        },
+        stats
+      )
+    );
+
+    searchIndexTr.push({
+      id: `adverse-effect-${art.slug}`,
+      cat: 'medications',
+      catLabel: catMeta ? catMeta.tr : 'Yan Etki Atlası',
+      title: art.titleTR,
+      sub: art.directAnswerTR.slice(0, 95),
+      portal: 'adverse_effects',
+      targetId: art.slug,
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms([art.titleTR, ...art.seoKeywordsTR, art.directAnswerTR, art.titleEN])
+    });
+    searchIndexEn.push({
+      id: `adverse-effect-${art.slug}`,
+      cat: 'medications',
+      catLabel: catMeta ? catMeta.en : 'Safety Atlas',
+      title: art.titleEN,
+      sub: art.directAnswerEN.slice(0, 95),
+      portal: 'adverse_effects',
+      targetId: art.slugEN,
+      approved: false,
+      reviewStatus: 'pending_physician_review',
+      terms: buildCompactTerms([art.titleEN, ...art.seoKeywordsEN, art.directAnswerEN])
     });
   }
 

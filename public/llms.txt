@@ -8,7 +8,7 @@
 - Editor / Founder: Dr. Mehmet Doğuş Sönmez (Medical Doctor Working in Psychiatry)
 - Primary Canonical Domain: https://trpsikiyatri.com
 - Secondary Active Main Domain: https://psikiyatri.io
-- Languages: Turkish (default: /) and English (/en) across 2670 approved indexable routes (1335 TR + 1335 EN)
+- Languages: Turkish (default: /) and English (/en) across 2694 approved indexable routes (1347 TR + 1347 EN)
 - Referenced Evidence Literature: DSM-5-TR, ICD-11, Maudsley Prescribing Guidelines, Stahl's Essential Psychopharmacology, APA, CANMAT, NICE, WHO, and Psychiatric Association of Turkey (TPD)
 
 ## Primary Pillar Pages (Turkish)

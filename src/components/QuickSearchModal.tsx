@@ -102,6 +102,7 @@ interface SupplementalSearchEntry {
     | 'medcalc_hub'
     | 'lab_atlas'
     | 'medpsych_nexus'
+    | 'adverse_effects'
     | 'merak'
     | 'psychopedia'
     | 'phenomena';

@@ -245,7 +245,7 @@ export const NEWER_AND_ATYPICAL_MEDS: Medication[] = [
     ],
     formulationsTR: 'TR ve AB\'de ruhsatlı değildir.',
     regulatoryNotes: 'FDA onaylı (Eylül 2023); EMA/TİTCK onayı yok.',
-    references: ['FDA DailyMed: Exxua (Gepirone)']
+    references: ["Gepirone extended-release in adult outpatients with major depressive disorder: a randomized placebo-controlled study (2008) · PMID: 18373383", "Gepirone extended-release: new evidence for efficacy in major depressive disorder (2003) · PMID: 12716264", "Assessing Drug Efficacy After Multiple Negative Trials—Gepirone's Journey Through the FDA (2026) · PMID: 42340691"]
   },
   {
     id: 'olanzapine_samidorphan',

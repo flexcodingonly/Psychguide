@@ -160,7 +160,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA approved September 2023 for MDD; not approved by EMA or TITCK.',
     formulationsTR: 'Not commercially available in Turkey or EU.',
     regulatoryNotes: 'FDA approved (2023); no EMA/TITCK approval.',
-    references: ['FDA DailyMed: Exxua']
+    references: ["Gepirone extended-release in adult outpatients with major depressive disorder: a randomized placebo-controlled study (2008) · PMID: 18373383", "Gepirone extended-release: new evidence for efficacy in major depressive disorder (2003) · PMID: 12716264", "Assessing Drug Efficacy After Multiple Negative Trials—Gepirone's Journey Through the FDA (2026) · PMID: 42340691"]
   },
   olanzapine_samidorphan: {
     indications: ['Adult Schizophrenia', 'Bipolar I Disorder (Acute Manic/Mixed & Maintenance)'],
@@ -283,7 +283,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA approved for MDD; oral selegiline only (Parkinson’s) exists in Turkey/EU.',
     formulationsTR: 'Transdermal MDD patch not marketed in Turkey (oral tablets only for Parkinson’s).',
     regulatoryNotes: 'FDA approved (Emsam); no EMA/TITCK MDD patch approval.',
-    references: ['FDA DailyMed: Emsam']
+    references: ["Transdermal selegiline in major depression: a double-blind, placebo-controlled, parallel-group study in outpatients (2002) · PMID: 12411221", "Selegiline transdermal system for major depressive disorder: an 8-week, double-blind placebo-controlled trial (2006) · PMID: 17017821", "Selegiline transdermal system in the prevention of relapse of major depressive disorder: a 52-week randomized trial (2006) · PMID: 17110814"]
   },
   perphenazine: {
     indications: ['Schizophrenia (CATIE mid-potency FGA comparator)', 'Severe Nausea/Vomiting'],
@@ -351,7 +351,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA approved FGA; not marketed in Turkey.',
     formulationsTR: 'Not available in Turkey.',
     regulatoryNotes: 'FDA approved; unavailable in Turkey.',
-    references: ['FDA DailyMed: Navane']
+    references: ["The assessment of thiothixene in chronic schizophrenia: a double-blind controlled trial (1975) · PMID: 1102277", "Comparison of efficacy of zotepine and thiothixene in schizophrenia in a double-blind study (1987) · PMID: 2883680"]
   },
   thioridazine: {
     indications: ['HISTORICAL / RESTRICTED: Refractory schizophrenia only (globally withdrawn/abandoned due to fatal QTc/Torsades & pigmentary retinopathy)'],
@@ -508,7 +508,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA (Lennox-Gastaut) & EMA/UK approved; specialist neurology import/supply in Turkey.',
     formulationsTR: 'Check TITCK specialist/import availability.',
     regulatoryNotes: 'FDA / UK / EU approved 1,5-benzodiazepine.',
-    references: ['FDA DailyMed: Onfi']
+    references: ["Randomized, phase III study results of clobazam in Lennox-Gastaut syndrome (2011) · PMID: 21956725", "Are anti-seizure medications effective and safe treatments for Lennox-Gastaut syndrome? (2021) · Cochrane CD003277", "Long-term safety and efficacy of clobazam for Lennox-Gastaut syndrome: interim open-label extension results (2012) · PMID: 23141144"]
   },
   eszopiclone: {
     indications: ['Insomnia Disorder (sleep onset and maintenance — active S-isomer Z-drug)'],
@@ -525,7 +525,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA approved; not authorized by EMA (denied new active substance status) or marketed in Turkey (racemic zopiclone used instead).',
     formulationsTR: 'Unavailable in Turkey (racemic zopiclone Imovane is marketed).',
     regulatoryNotes: 'FDA approved; unavailable in EU/Turkey.',
-    references: ['FDA DailyMed: Lunesta']
+    references: ["Eszopiclone for insomnia (2018) · PMID: 30303519", "Eszopiclone for the treatment of primary insomnia: a systematic review and meta-analysis of randomized trials (2019) · PMID: 31518944", "Sustained efficacy of eszopiclone over 6 months of nightly treatment: randomized double-blind study (2003) · PMID: 14655910"]
   },
   zaleplon: {
     indications: ['Isolated Sleep-Onset Insomnia (ineffective for middle-night sleep maintenance!)'],
@@ -542,7 +542,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA approved; EU authorization previously withdrawn; unavailable in Turkey.',
     formulationsTR: 'Not available in Turkey or EU.',
     regulatoryNotes: 'FDA approved; withdrawn in EU.',
-    references: ['FDA DailyMed: Sonata']
+    references: ["Comparative effects of pharmacological interventions for insomnia: systematic review and network meta-analysis (2022) · PMID: 35843245", "Zaleplon, a novel nonbenzodiazepine hypnotic, effectively treats insomnia in elderly patients without causing rebound effects (1999) · PMID: 15014684", "Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia in Adults (2017) · PMID: 27998379 · DOI: 10.5664/jcsm.6470"]
   },
   ramelteon: {
     indications: ['Sleep-Onset Insomnia (non-scheduled MT1/MT2 melatonin receptor agonist)'],
@@ -627,7 +627,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA approved; Turkey utilizes racemic methylphenidate formulations (Ritalin, Concerta, Medikinet).',
     formulationsTR: 'Not marketed in Turkey (racemic methylphenidate equivalents available).',
     regulatoryNotes: 'FDA approved d-isomer methylphenidate.',
-    references: ['FDA DailyMed: Focalin XR']
+    references: ["Efficacy and safety of dexmethylphenidate extended-release capsules in adults with ADHD (2006) · PMID: 17137560", "Efficacy and safety of dexmethylphenidate extended-release capsules in children with ADHD (2009) · PMID: 19702487", "Double-blind, placebo-controlled trial of dexmethylphenidate and racemic methylphenidate in children with ADHD (2004) · PMID: 15502600"]
   },
   viloxazine: {
     indications: ['ADHD (ages ≥6 years and Adults — non-stimulant SNRI)'],
@@ -647,7 +647,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA approved (2021–2022, non-scheduled); not approved by EMA or TITCK.',
     formulationsTR: 'Not licensed in Turkey (US 100, 150, 200 mg sprinkle ER capsules).',
     regulatoryNotes: 'FDA approved non-stimulant ADHD agent.',
-    references: ['FDA DailyMed: Qelbree']
+    references: ["Phase III randomized trial of viloxazine extended-release capsules in adults with ADHD (2022) · PMID: 35896943 · DOI: 10.1007/s40263-022-00938-w", "Phase III randomized placebo-controlled trial of viloxazine extended-release in school-age children with ADHD (2020) · PMID: 32723670", "Efficacy and Safety of Extended-Release Viloxazine in Children and Adolescents with ADHD: systematic review and meta-analysis (2023) · PMID: 38137075"]
   },
   solriamfetol: {
     indications: ['Excessive Daytime Sleepiness (EDS) in Narcolepsy or Obstructive Sleep Apnea (OSA)'],
@@ -987,7 +987,7 @@ export const CURATED_EN_MEDICATIONS_EXPANSION: Record<string, CuratedEnMedExpans
     regionalApprovals: 'FDA approved (2010); EMA withdrawn; unavailable in Turkey.',
     formulationsTR: 'Not commercially available in Turkey or EU.',
     regulatoryNotes: 'FDA approved for PBA.',
-    references: ['FDA DailyMed: Nuedexta']
+    references: ["Dextromethorphan plus ultra low-dose quinidine reduces pseudobulbar affect (2010) · PMID: 20839238 · DOI: 10.1002/ana.22093", "Randomized, controlled trial of dextromethorphan/quinidine for pseudobulbar affect in multiple sclerosis (2006) · PMID: 16634036", "Treatment of pseudobulbar affect in ALS with dextromethorphan/quinidine: a randomized trial (2004) · PMID: 15505150"]
   },
   lecanemab: {
     indications: ['Early Alzheimer’s Disease (MCI or Mild Dementia with confirmed brain amyloid pathology by PET/CSF)'],

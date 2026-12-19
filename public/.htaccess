@@ -184,8 +184,11 @@ ErrorDocument 404 /404.html
   # 4. Return 404 for missing static asset files
   RewriteRule \.(js|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|json|xml|txt)$ - [R=404,L]
 
-  # 4b. Psychopedia & Phenomena direct URL SPA shells (HTTP 200 fallback if prerendered HTML missing)
+  # 4b. Psychopedia, Phenomena & Adverse Effects Atlas direct URL SPA shells (HTTP 200 fallback if prerendered HTML missing)
+  RewriteRule ^ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-kepprarage-irritabilite/?$ /ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite [R=301,L]
   RewriteRule ^(en/)?(psychopedia|phenomena(?:/[a-z0-9-]+)?)/?$ /index.html [L]
+  RewriteRule ^ilaclarin-psikiyatrik-yan-etkileri/?$ /index.html [L]
+  RewriteRule ^en/psychiatric-side-effects-of-medications/?$ /index.html [L]
 
   # 5. Return true HTTP 404 for unknown routes (served via ErrorDocument 404 /404.html)
   RewriteRule ^ - [R=404,L]

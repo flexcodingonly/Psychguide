@@ -192,7 +192,7 @@ export const SLEEP_ADHD_BZD_MEDS: Medication[] = [
     ],
     formulationsTR: 'TR piyasasında aktif ticari tedarik/ithalat durumu TİTCK üzerinden kontrol edilmelidir.',
     regulatoryNotes: 'FDA (LGS epilepsi) & AB/UK onaylıdır.',
-    references: ['FDA DailyMed: Onfi (Clobazam)']
+    references: ["Randomized, phase III study results of clobazam in Lennox-Gastaut syndrome (2011) · PMID: 21956725", "Are anti-seizure medications effective and safe treatments for Lennox-Gastaut syndrome? (2021) · Cochrane CD003277", "Long-term safety and efficacy of clobazam for Lennox-Gastaut syndrome: interim open-label extension results (2012) · PMID: 23141144"]
   },
   {
     id: 'eszopiclone',
@@ -219,7 +219,7 @@ export const SLEEP_ADHD_BZD_MEDS: Medication[] = [
     ],
     formulationsTR: 'TR\'de eszopiklon tek başına yoktur; bunun yerine rasemik zopiklon (Imovane) ruhsatlıdır.',
     regulatoryNotes: 'FDA onaylı; AB ve TR\'de ruhsatlı değildir.',
-    references: ['FDA DailyMed: Lunesta (Eszopiclone)']
+    references: ["Eszopiclone for insomnia (2018) · PMID: 30303519", "Eszopiclone for the treatment of primary insomnia: a systematic review and meta-analysis of randomized trials (2019) · PMID: 31518944", "Sustained efficacy of eszopiclone over 6 months of nightly treatment: randomized double-blind study (2003) · PMID: 14655910"]
   },
   {
     id: 'zaleplon',
@@ -246,7 +246,7 @@ export const SLEEP_ADHD_BZD_MEDS: Medication[] = [
     ],
     formulationsTR: 'TR ve AB\'de aktif ticari bulunurluğu yoktur.',
     regulatoryNotes: 'FDA onaylı; AB ve TR\'de pazarda değildir.',
-    references: ['FDA DailyMed: Sonata']
+    references: ["Comparative effects of pharmacological interventions for insomnia: systematic review and network meta-analysis (2022) · PMID: 35843245", "Zaleplon, a novel nonbenzodiazepine hypnotic, effectively treats insomnia in elderly patients without causing rebound effects (1999) · PMID: 15014684", "Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia in Adults (2017) · PMID: 27998379 · DOI: 10.5664/jcsm.6470"]
   },
   {
     id: 'ramelteon',
@@ -384,7 +384,7 @@ export const SLEEP_ADHD_BZD_MEDS: Medication[] = [
     ],
     formulationsTR: 'TR\'de bulunmamaktadır; rasemik metilfenidat formları kullanılır.',
     regulatoryNotes: 'FDA onaylı; TR\'de rasemik metilfenidat eşdeğerleri kullanılır.',
-    references: ['FDA DailyMed: Focalin XR']
+    references: ["Efficacy and safety of dexmethylphenidate extended-release capsules in adults with ADHD (2006) · PMID: 17137560", "Efficacy and safety of dexmethylphenidate extended-release capsules in children with ADHD (2009) · PMID: 19702487", "Double-blind, placebo-controlled trial of dexmethylphenidate and racemic methylphenidate in children with ADHD (2004) · PMID: 15502600"]
   },
   {
     id: 'viloxazine',
@@ -414,7 +414,7 @@ export const SLEEP_ADHD_BZD_MEDS: Medication[] = [
     ],
     formulationsTR: 'TR\'de ruhsatlı değildir; ABD\'de 100, 150 ve 200 mg ER kapsüller mevcuttur.',
     regulatoryNotes: 'FDA onaylı (non-scheduled); TR ve EMA onayı yoktur.',
-    references: ['FDA DailyMed: Qelbree (Viloxazine)']
+    references: ["Phase III randomized trial of viloxazine extended-release capsules in adults with ADHD (2022) · PMID: 35896943 · DOI: 10.1007/s40263-022-00938-w", "Phase III randomized placebo-controlled trial of viloxazine extended-release in school-age children with ADHD (2020) · PMID: 32723670", "Efficacy and Safety of Extended-Release Viloxazine in Children and Adolescents with ADHD: systematic review and meta-analysis (2023) · PMID: 38137075"]
   },
   {
     id: 'solriamfetol',

@@ -1,0 +1,502 @@
+{
+  "schema": "TRPSYCH-MEDICATION-PATCH-2.0",
+  "date": "2026-12-19",
+  "patchCount": 9,
+  "patches": [
+    {
+      "medicationId": "dextromethorphan_quinidine",
+      "name": "Dekstrometorfan/kinidin",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "pba_star_2010",
+        "pba_ms_2006",
+        "pba_als_2004"
+      ],
+      "evidenceSummaryTR": "Psödobulber affekt için ALS ve MS popülasyonlarında yapılmış randomize kontrollü çalışmalar epizot sıklığında iyileşme göstermiştir. Sonuçlar Alzheimer ajitasyonu veya genel duygudurum bozukluklarına otomatik genellenmemelidir.",
+      "evidenceContext": "RCT: PBA/ALS/MS; endikasyonlar arası ekstrapolasyon kısıtlı.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "Randomized evidence concerns recurrent involuntary laughing/crying in pseudobulbar affect associated with ALS and MS; it cannot be generalized to all affective lability or dementia agitation.",
+      "clinicalInterpretationTR": "Psödobulber afektin ALS ve MS bağlamında tekrarlayan, istemsiz gülme/ağlama ataklarının tedavisindeki randomize kanıtı",
+      "clinicalInterpretationEN": "Randomized evidence concerns recurrent involuntary laughing/crying in pseudobulbar affect associated with ALS and MS; it cannot be generalized to all affective lability or dementia agitation.",
+      "exactPatch": {
+        "medicationId": "dextromethorphan_quinidine",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "pba_star_2010",
+          "pba_ms_2006",
+          "pba_als_2004"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "pba_star_2010",
+          "sourceType": "peer_reviewed",
+          "pmid": "20839238",
+          "doi": "10.1002/ana.22093",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20839238/"
+        },
+        {
+          "referenceId": "pba_ms_2006",
+          "sourceType": "peer_reviewed",
+          "pmid": "16634036",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16634036/"
+        },
+        {
+          "referenceId": "pba_als_2004",
+          "sourceType": "peer_reviewed",
+          "pmid": "15505150",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15505150/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    },
+    {
+      "medicationId": "selegiline_transdermal",
+      "name": "Transdermal selegilin",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "selegiline_2002",
+        "selegiline_2006",
+        "selegiline_2006_relapse"
+      ],
+      "evidenceSummaryTR": "Transdermal selegilinin erişkin majör depresyondaki akut etkinliği ve nüks önleme verileri plasebo kontrollü çalışmalarla desteklenmektedir; tyramin ve etkileşim yönetimi formülasyona ve doza bağlıdır.",
+      "evidenceContext": "RCT; oral selegilinle veya tüm dozlarda aynı gıda kuralı olduğu varsayılmasın.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "Antidepressant efficacy derives from randomized transdermal-selegiline studies in adults with MDD. Dose-specific tyramine and drug-interaction precautions still require the current official prescribing label.",
+      "clinicalInterpretationTR": "Transdermal uygulamadaki antidepresan etkinlik kanıtı erişkin MDB randomize çalışmalarına dayanır. Doz ve tiramin/ilaç etkileşimleri için ürün etiketine dayalı klinik güvenlik kontrolleri gereklidir.",
+      "clinicalInterpretationEN": "Antidepressant efficacy derives from randomized transdermal-selegiline studies in adults with MDD. Dose-specific tyramine and drug-interaction precautions still require the current official prescribing label.",
+      "exactPatch": {
+        "medicationId": "selegiline_transdermal",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "selegiline_2002",
+          "selegiline_2006",
+          "selegiline_2006_relapse"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "selegiline_2002",
+          "sourceType": "peer_reviewed",
+          "pmid": "12411221",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12411221/"
+        },
+        {
+          "referenceId": "selegiline_2006",
+          "sourceType": "peer_reviewed",
+          "pmid": "17017821",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17017821/"
+        },
+        {
+          "referenceId": "selegiline_2006_relapse",
+          "sourceType": "peer_reviewed",
+          "pmid": "17110814",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17110814/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    },
+    {
+      "medicationId": "thiothixene",
+      "name": "Tiyotiksen",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "thiothixene_1975",
+        "thiothixene_1987"
+      ],
+      "evidenceSummaryTR": "Tiyotiksen için şizofrenide eski ve küçük karşılaştırmalı çalışmalar bulunmaktadır. Modern geniş RCT kanıtı sınırlıdır; antipsikotik sınıf verileri molekülün doğrudan kanıtı gibi sunulmamalıdır.",
+      "evidenceContext": "Tarihsel, heterojen karşılaştırmalı klinik çalışmalar; güven düşük.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "Thiothixene evidence rests on small historical studies and does not establish equivalence to modern antipsychotic regimens. Extrapyramidal and tardive movement risks remain relevant.",
+      "clinicalInterpretationTR": "Tiyotiksenin kanıt tabanı eski ve küçük çalışmalardan oluşur; modern antipsikotiklerle eşdeğerlik iddiasını desteklemez. Ekstrapiramidal yan etkiler ve geç diskinezi değerlendirmesi önemlidir.",
+      "clinicalInterpretationEN": "Thiothixene evidence rests on small historical studies and does not establish equivalence to modern antipsychotic regimens. Extrapyramidal and tardive movement risks remain relevant.",
+      "exactPatch": {
+        "medicationId": "thiothixene",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "thiothixene_1975",
+          "thiothixene_1987"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "thiothixene_1975",
+          "sourceType": "peer_reviewed",
+          "pmid": "1102277",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1102277/"
+        },
+        {
+          "referenceId": "thiothixene_1987",
+          "sourceType": "peer_reviewed",
+          "pmid": "2883680",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2883680/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    },
+    {
+      "medicationId": "gepirone",
+      "name": "Gepiron ER",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "gepirone_2008",
+        "gepirone_2003",
+        "gepirone_2026_critical"
+      ],
+      "evidenceSummaryTR": "Gepiron ER ile pozitif plasebo kontrollü MDB çalışmaları bulunmasına karşın, onay öncesi araştırma programında çok sayıda negatif çalışmanın varlığı önemli belirsizlik yaratır. 2026 eleştirel incelemesi bu sınırlılığı tartışmaktadır.",
+      "evidenceContext": "Pozitif ve negatif çalışma bütününü yansıt; seçici pozitif RCT aktarımı yapma.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "Alongside positive older MDD trials, a 2026 critical review examines the full regulatory evidence including negative trials. Selectively citing favorable trials would be misleading.",
+      "clinicalInterpretationTR": "Erken olumlu MDB çalışmalarına karşın FDA kararını değerlendiren 2026 eleştirel yayın negatif araştırmaların bütününü de tartışır. Seçici yalnız olumlu çalışma alıntısı yapılmamalıdır.",
+      "clinicalInterpretationEN": "Alongside positive older MDD trials, a 2026 critical review examines the full regulatory evidence including negative trials. Selectively citing favorable trials would be misleading.",
+      "exactPatch": {
+        "medicationId": "gepirone",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "gepirone_2008",
+          "gepirone_2003",
+          "gepirone_2026_critical"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "gepirone_2008",
+          "sourceType": "peer_reviewed",
+          "pmid": "18373383",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18373383/"
+        },
+        {
+          "referenceId": "gepirone_2003",
+          "sourceType": "peer_reviewed",
+          "pmid": "12716264",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12716264/"
+        },
+        {
+          "referenceId": "gepirone_2026_critical",
+          "sourceType": "peer_reviewed",
+          "pmid": "42340691",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42340691/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    },
+    {
+      "medicationId": "clobazam",
+      "name": "Klobazam",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "clobazam_2011",
+        "clobazam_2021_cochrane",
+        "clobazam_2013_extension"
+      ],
+      "evidenceSummaryTR": "Klobazamın Lennox–Gastaut sendromundaki ek tedavi etkinliği faz 3 RCT ile desteklenir. Cochrane değerlendirmesi etkinlik kadar tolere edilebilirlik ve advers olay nedeniyle kesilme riskine de dikkat çeker.",
+      "evidenceContext": "Lennox–Gastaut özgül kanıtı; anksiyete endikasyonu bölgesel ruhsatla ayrı değerlendirilmeli.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "Phase III randomized data target drop seizures in Lennox–Gastaut syndrome; this does not establish equivalent evidence for every anxiety indication. Sedation, tolerance and dependence require separate attention.",
+      "clinicalInterpretationTR": "Faz III randomize veri Lennox–Gastaut sendromundaki düşme nöbetlerini hedefler; bu, tüm anksiyete bozuklukları için aynı kanıt düzeyini sağlamaz. Sedasyon, tolerans ve bağımlılık dikkate alınır.",
+      "clinicalInterpretationEN": "Phase III randomized data target drop seizures in Lennox–Gastaut syndrome; this does not establish equivalent evidence for every anxiety indication. Sedation, tolerance and dependence require separate attention.",
+      "exactPatch": {
+        "medicationId": "clobazam",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "clobazam_2011",
+          "clobazam_2021_cochrane",
+          "clobazam_2013_extension"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "clobazam_2011",
+          "sourceType": "peer_reviewed",
+          "pmid": "21956725",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21956725/"
+        },
+        {
+          "referenceId": "clobazam_2021_cochrane",
+          "sourceType": "peer_reviewed",
+          "pmid": null,
+          "doi": null,
+          "url": "https://www.cochrane.org/evidence/CD003277_are-anti-seizure-medications-effective-and-safe-treatments-lennox-gastaut-syndrome"
+        },
+        {
+          "referenceId": "clobazam_2013_extension",
+          "sourceType": "peer_reviewed",
+          "pmid": "23141144",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23141144/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    },
+    {
+      "medicationId": "eszopiclone",
+      "name": "Eszopiklon",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "eszopiclone_2018_cochrane",
+        "eszopiclone_2019_meta",
+        "eszopiclone_2003_rct"
+      ],
+      "evidenceSummaryTR": "Uykuya dalma ve sürdürme parametrelerinde RCT ve Cochrane derlemesi desteği vardır; ağızda kötü tat, gündüz sedasyonu ve düşme riski klinik değerlendirmeye alınmalıdır.",
+      "evidenceContext": "Etkinlik RCT/meta; öneri gücü ve klinik fayda büyüklüğü birbirinden ayrı.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "RCTs and Cochrane synthesis report modest benefits in sleep latency, wakefulness and total sleep time in insomnia. Functional benefit and next-day impairment require separate assessment.",
+      "clinicalInterpretationTR": "Kronik insomnia için RCT ve Cochrane sentezi uykuya dalma, gece uyanıklığı ve toplam uyku süresi üzerinde ölçülü yarar bildirmiştir. İşlevsel yarar ve ertesi gün bozulma ayrı değerlendirilmelidir.",
+      "clinicalInterpretationEN": "RCTs and Cochrane synthesis report modest benefits in sleep latency, wakefulness and total sleep time in insomnia. Functional benefit and next-day impairment require separate assessment.",
+      "exactPatch": {
+        "medicationId": "eszopiclone",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "eszopiclone_2018_cochrane",
+          "eszopiclone_2019_meta",
+          "eszopiclone_2003_rct"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "eszopiclone_2018_cochrane",
+          "sourceType": "peer_reviewed",
+          "pmid": "30303519",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30303519/"
+        },
+        {
+          "referenceId": "eszopiclone_2019_meta",
+          "sourceType": "peer_reviewed",
+          "pmid": "31518944",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31518944/"
+        },
+        {
+          "referenceId": "eszopiclone_2003_rct",
+          "sourceType": "peer_reviewed",
+          "pmid": "14655910",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14655910/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    },
+    {
+      "medicationId": "zaleplon",
+      "name": "Zaleplon",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "zaleplon_2022_lancet",
+        "zaleplon_2004_older",
+        "sleep_2017_aasm"
+      ],
+      "evidenceSummaryTR": "Zaleplonun esas güçlü kullanım alanı uykuya dalma güçlüğüdür. RCT ve ağ meta-analiz verileri vardır; AASM önerisi zayıftır ve uzun dönem yarar-risk kanıtı daha sınırlıdır.",
+      "evidenceContext": "Kısa etkili uyku başlatıcı; AASM öneri gücü WEAK.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "A short-acting sleep-onset hypnotic; the AASM recommendation is weak. It should not be considered equivalent to longer-acting drugs for sleep maintenance.",
+      "clinicalInterpretationTR": "Kısa etkili bir uykuya dalma ilacıdır; AASM önerisi zayıf düzeydedir. Uykuyu sürdürme konusunda uzun etkili ajanlarla eşdeğer sayılmamalıdır.",
+      "clinicalInterpretationEN": "A short-acting sleep-onset hypnotic; the AASM recommendation is weak. It should not be considered equivalent to longer-acting drugs for sleep maintenance.",
+      "exactPatch": {
+        "medicationId": "zaleplon",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "zaleplon_2022_lancet",
+          "zaleplon_2004_older",
+          "sleep_2017_aasm"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "zaleplon_2022_lancet",
+          "sourceType": "peer_reviewed",
+          "pmid": "35843245",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35843245/"
+        },
+        {
+          "referenceId": "zaleplon_2004_older",
+          "sourceType": "peer_reviewed",
+          "pmid": "15014684",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15014684/"
+        },
+        {
+          "referenceId": "sleep_2017_aasm",
+          "sourceType": "guideline",
+          "pmid": "27998379",
+          "doi": "10.5664/jcsm.6470",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27998379/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    },
+    {
+      "medicationId": "dexmethylphenidate",
+      "name": "Deksmetilfenidat",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "dexmp_2006_adult",
+        "dexmp_2009_child",
+        "dexmp_2004_compare"
+      ],
+      "evidenceSummaryTR": "Deksmetilfenidatın DEHB’DE erişkin ve pediatrik randomize çalışma verileri mevcuttur. Uzatılmış salım ve hemen salınan formülasyonların farmakokinetik ve doz karşılıkları birbirinin yerine konmamalıdır.",
+      "evidenceContext": "Erişkin/pediatrik RCT; kontrollü stimülan güvenlik değerlendirmesi aynen korunmalı.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "Adult and pediatric dexmethylphenidate ADHD trials should be interpreted separately. Milligram-for-milligram equivalence across all methylphenidate formulations should not be assumed.",
+      "clinicalInterpretationTR": "Deksmetilfenidatın erişkin ve pediatrik DEHB çalışmaları ayrı değerlendirilmelidir. Metilfenidatın tüm formülasyonları arasında otomatik mg-mg eşdeğerlik varsayılmamalıdır.",
+      "clinicalInterpretationEN": "Adult and pediatric dexmethylphenidate ADHD trials should be interpreted separately. Milligram-for-milligram equivalence across all methylphenidate formulations should not be assumed.",
+      "exactPatch": {
+        "medicationId": "dexmethylphenidate",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "dexmp_2006_adult",
+          "dexmp_2009_child",
+          "dexmp_2004_compare"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "dexmp_2006_adult",
+          "sourceType": "peer_reviewed",
+          "pmid": "17137560",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17137560/"
+        },
+        {
+          "referenceId": "dexmp_2009_child",
+          "sourceType": "peer_reviewed",
+          "pmid": "19702487",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19702487/"
+        },
+        {
+          "referenceId": "dexmp_2004_compare",
+          "sourceType": "peer_reviewed",
+          "pmid": "15502600",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15502600/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    },
+    {
+      "medicationId": "viloxazine",
+      "name": "Viloksazin ER",
+      "matchRule": "REPLACE_ONLY_IF_CURRENT_REFERENCES_ARE_EXCLUSIVELY_DAILYMED",
+      "removeReferenceEntriesMatchingRegex": "(?i)\\b(?:FDA\\s*)?DailyMed\\b",
+      "appendReferenceIds": [
+        "vilox_2022_adults",
+        "vilox_2020_children",
+        "vilox_2023_meta"
+      ],
+      "evidenceSummaryTR": "Viloksazin ER için erişkin ve çocuk/ergen DEHB popülasyonlarında plasebo kontrollü faz 3 çalışmalar vardır; uyku bozukluğu, iştah ve eşzamanlı ilaç etkileşimleri ayrı izlenmelidir.",
+      "evidenceContext": "Erişkin ve pediatrik çalışmalar ayrılmalı; kontrollü salım formülasyonuna özgü.",
+      "preserveAllOtherFields": true,
+      "evidenceSummaryEN": "Extended-release viloxazine has adult and pediatric ADHD randomized trials. Age group and formulation-specific evidence must be distinguished from the historical antidepressant use of viloxazine.",
+      "clinicalInterpretationTR": "Uzatılmış salımlı viloksazinin yetişkin ve çocuk/ergen DEHB randomize çalışmaları bulunur. Yaş grubu ve özel formülasyon kanıtını ayrıştırmak gerekir; eski antidepresan viloksazinle aynı endikasyon varsayılmamalıdır.",
+      "clinicalInterpretationEN": "Extended-release viloxazine has adult and pediatric ADHD randomized trials. Age group and formulation-specific evidence must be distinguished from the historical antidepressant use of viloxazine.",
+      "exactPatch": {
+        "medicationId": "viloxazine",
+        "field": "references",
+        "condition": "Existing references list contains only references whose labels match /DailyMed/i",
+        "action": "REPLACE_ARRAY",
+        "newReferenceIds": [
+          "vilox_2022_adults",
+          "vilox_2020_children",
+          "vilox_2023_meta"
+        ],
+        "mustKeepUnrelatedFields": true,
+        "onMismatch": "ABORT_AND_REPORT"
+      },
+      "researchReferences": [
+        {
+          "referenceId": "vilox_2022_adults",
+          "sourceType": "peer_reviewed",
+          "pmid": "35896943",
+          "doi": "10.1007/s40263-022-00938-w",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35896943/"
+        },
+        {
+          "referenceId": "vilox_2020_children",
+          "sourceType": "peer_reviewed",
+          "pmid": "32723670",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32723670/"
+        },
+        {
+          "referenceId": "vilox_2023_meta",
+          "sourceType": "peer_reviewed",
+          "pmid": "38137075",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38137075/"
+        }
+      ],
+      "clinicianReviewRequired": true,
+      "regulatorySafetyNoteTR": "Mevcut monograftaki doz, kontrendikasyon ve resmi ruhsat uyarılarını değiştirmeyin; DailyMed kaynakça girdisinin kaldırılması resmi ürün bilgisini geçersiz kılmaz.",
+      "regulatorySafetyNoteEN": "Do not change existing dose, contraindication or regulatory statements; removal of DailyMed from this bibliography does not invalidate the need for current official labeling."
+    }
+  ]
+}

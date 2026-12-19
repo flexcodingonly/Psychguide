@@ -61,6 +61,7 @@ interface KeywordSourceRule {
   orgPortalHosts?: string[];
   refId?: string;
   guidelineId?: string;
+  directUrl?: string;
   labelTr: string;
   labelEn: string;
   sourceKind: AcademicLinkSourceKind;
@@ -445,6 +446,13 @@ const KEYWORD_SOURCE_RULES: KeywordSourceRule[] = [
     labelTr: 'EMA Valproat Güvenlik Değerlendirmesi',
     labelEn: 'EMA Valproate Referral',
     sourceKind: 'regulatory_portal'
+  },
+  {
+    pattern: /\bCD003277\b/i,
+    directUrl: 'https://www.cochrane.org/evidence/CD003277_are-anti-seizure-medications-effective-and-safe-treatments-lennox-gastaut-syndrome',
+    labelTr: 'Cochrane CD003277',
+    labelEn: 'Cochrane CD003277',
+    sourceKind: 'trial_review'
   }
 ];
 
@@ -677,11 +685,11 @@ export function extractVerifiedAcademicLinks(
         if (!rule.pattern.test(rawRef)) continue;
         if (rule.excludePattern && rule.excludePattern.test(rawRef)) continue;
 
-        let url: string | undefined;
-        if (rule.refId) {
+        let url: string | undefined = rule.directUrl;
+        if (!url && rule.refId) {
           const refRecord = REF_BY_ID.get(rule.refId);
           url = (refRecord?.publisherUrl || refRecord?.doiOrLink)?.trim();
-        } else if (rule.guidelineId) {
+        } else if (!url && rule.guidelineId) {
           const g = GUIDELINE_BY_ID.get(rule.guidelineId);
           url = g?.doi ? formatDoiHref(g.doi) : g?.websiteUrl?.trim();
         }
