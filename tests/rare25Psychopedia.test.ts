@@ -259,8 +259,8 @@ test('Preserved baseline datasets and expanded SEO route count remain intact', (
   assert.equal(PHENOMENA_TERMS.length, 80);
 
   const seoRoutes = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/seo-routes.json'), 'utf8'));
-  assert.equal(seoRoutes.counts.indexableTotal, 2694);
-  assert.equal(Object.keys(seoRoutes.routes).length, 2694);
+  assert.equal(seoRoutes.counts.indexableTotal, 2722);
+  assert.equal(Object.keys(seoRoutes.routes).length, 2722);
   assert.ok(seoRoutes.routes['/merak/limerence']);
   assert.ok(seoRoutes.routes['/en/curiosity/limerence']);
   assert.equal(Boolean(seoRoutes.routes['/merak/task-paralysis']), false);

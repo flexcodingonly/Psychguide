@@ -1,5 +1,11 @@
 // Auto-generated verbatim from TRPsych_DEEP_Bibliography_57 and TRPsych_DEEP_Psychiatric_Adverse_Effects_11_TR_EN
+// Extended with 13 bilingual reviews and 38 references from TRPsych_2026-12-19_COMPACT_MASTER
 // Date: 2026-12-19 — Do not alter clinical wording without editorial review.
+
+import {
+  ADVERSE_EFFECTS_BIBLIOGRAPHY_38_EXPANSION,
+  PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES_13_EXPANSION
+} from './psychiatricAdverseEffects13Expansion';
 
 export interface AdverseEffectsBibliographyEntry {
   id: string;
@@ -40,6 +46,7 @@ export interface AdverseEffectEvidenceClaim {
   evidenceLevel: string;
   confidence: string;
   limitationsTR: string;
+  limitationsEN?: string;
 }
 
 export interface AdverseEffectClaimMapEntry {
@@ -49,6 +56,7 @@ export interface AdverseEffectClaimMapEntry {
   evidenceTier: string;
   confidence: string;
   limitationsTR: string;
+  limitationsEN?: string;
   sourceIds: string[];
 }
 
@@ -5079,8 +5087,14 @@ export const PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES: AdverseEffectArticle[] = [
       "sourceList",
       "relatedLinks"
     ]
-  }
+  },
+  ...PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES_13_EXPANSION
 ];
+
+export const ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL: Record<string, AdverseEffectsBibliographyEntry> = {
+  ...ADVERSE_EFFECTS_BIBLIOGRAPHY_57,
+  ...ADVERSE_EFFECTS_BIBLIOGRAPHY_38_EXPANSION
+};
 
 export const ADVERSE_EFFECTS_LEGACY_SLUG_MAP: Record<string, string> = {
   'levetirasetam-kepprarage-irritabilite': 'levetirasetam-keppra-ofke-irritabilite',
@@ -5088,12 +5102,22 @@ export const ADVERSE_EFFECTS_LEGACY_SLUG_MAP: Record<string, string> = {
 
 export const ADVERSE_EFFECT_CATEGORY_LABELS: Record<string, { tr: string; en: string }> = {
   metabolic: { tr: 'Metabolik ve Endokrin Tedaviler', en: 'Metabolic & Endocrine Therapies' },
+  weight_management: { tr: 'Kilo Yönetimi ve Obezite Tedavileri', en: 'Weight Management & Obesity Therapies' },
   dermatology: { tr: 'Dermatoloji ve 5α-Redüktaz / Retinoidler', en: 'Dermatology, 5α-Reductase & Retinoids' },
   respiratory: { tr: 'Solunum Sistemi İlaçları', en: 'Respiratory Medications' },
   immunology: { tr: 'İmmünoloji ve Kortikosteroidler', en: 'Immunology & Corticosteroids' },
   antiinfective: { tr: 'Antienfektifler / Florokinolonlar', en: 'Anti-Infectives & Fluoroquinolones' },
+  infectious_travel: { tr: 'Enfeksiyon ve Seyahat Tıbbı (Antimalaryaller)', en: 'Infectious Disease & Travel Medicine' },
+  infectious_hiv: { tr: 'HIV ve Antiretroviral Tedaviler', en: 'HIV & Antiretroviral Therapies' },
   endocrinology: { tr: 'Endokrinoloji ve Hormonal Kontrasepsiyon', en: 'Endocrinology & Hormonal Contraception' },
+  endocrine: { tr: 'Tiroid ve Endokrin Tedaviler', en: 'Thyroid & Endocrine Therapies' },
   neurology: { tr: 'Nöroloji ve Antiepileptikler', en: 'Neurology & Antiepileptic Agents' },
+  epilepsy_neurology: { tr: 'Nöroloji ve Antinöbet İlaçlar', en: 'Neurology & Antiseizure Medications' },
+  parkinson_neurology: { tr: 'Parkinson Hastalığı ve Dopamin Agonistleri', en: 'Parkinson Disease & Dopamine Agonists' },
+  antiemetic_gastrointestinal: { tr: 'Gastrointestinal ve Antiemetik İlaçlar', en: 'Gastrointestinal & Antiemetic Agents' },
+  allergy_sleep_otc: { tr: 'Alerji, Uyku ve Reçetesiz Antihistaminikler', en: 'Allergy, Sleep & OTC Antihistamines' },
+  urology: { tr: 'Üroloji ve Mesane Antikolinerjikleri', en: 'Urology & Bladder Anticholinergics' },
+  cardiology: { tr: 'Kardiyoloji ve Vasküler Tedaviler', en: 'Cardiology & Vascular Therapies' },
   addiction: { tr: 'Bağımlılık ve Sigara Bırakma Tedavileri', en: 'Addiction & Smoking Cessation' },
 };
 
@@ -5128,7 +5152,7 @@ export function mapConfidenceLabel(confidence: string, isEn: boolean): string {
 }
 
 export function formatBibliographyReferenceString(id: string): string {
-  const entry = ADVERSE_EFFECTS_BIBLIOGRAPHY_57[id];
+  const entry = ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[id];
   if (!entry) {
     throw new Error(`Unknown bibliography reference ID: ${id}`);
   }

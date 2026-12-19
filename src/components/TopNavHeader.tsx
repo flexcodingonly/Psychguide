@@ -240,7 +240,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
         {
           section: 'treatments',
           label: '5. Treatments & Monographs',
-          desc: '159 psychiatric & neuropsychiatric drug profiles, ECT/rTMS, therapies & algorithms',
+          desc: 'Psychiatric & neuropsychiatric drug profiles, ECT/rTMS, therapies & algorithms',
           icon: <Pill className="w-4 h-4 text-[#1B2A41]" />
         },
         {
@@ -370,6 +370,8 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
   const isClinicalActive =
     (userMode === 'professional' && activeSection !== 'references') ||
     userMode === 'prescribing_assistant';
+  const isPharmacologyActive =
+    userMode === 'medications_hub' || userMode === 'adverse_effects';
   const isAcademicHubActive =
     userMode === 'experimental' ||
     userMode === 'research' ||
@@ -468,6 +470,7 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
 
   const homeHref = getRoutePath('home', undefined, undefined, lang);
   const exploreHref = getRoutePath('explore', undefined, undefined, lang);
+  const pharmacologyHref = getRoutePath('medications_hub', undefined, undefined, lang);
   const sexualHealthHref = getRoutePath('sexual_health', undefined, undefined, lang);
   const neuropsychiatryHref = getRoutePath('neuropsychiatry', undefined, undefined, lang);
   const resourcesHref = getRoutePath('resources', undefined, undefined, lang);
@@ -704,6 +707,29 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               </div>
             )}
           </div>
+
+          {/* 3a. Farmakoloji / Pharmacology Hub */}
+          <a
+            href={pharmacologyHref}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              setOpenDropdown(null);
+              onNavigatePortal('medications_hub');
+            }}
+            aria-current={isPharmacologyActive ? 'page' : undefined}
+            className={`px-1.5 2xl:px-2 h-full inline-flex items-center gap-1 text-[12.5px] 2xl:text-[13.5px] transition-colors whitespace-nowrap shrink-0 relative ${
+              isPharmacologyActive
+                ? 'text-[#0F1C2E] font-semibold'
+                : 'text-[#3B4E5C] font-medium hover:text-[#1B2A41]'
+            }`}
+          >
+            <Pill className="hidden 2xl:block w-3.5 h-3.5 text-[#1B2A41] shrink-0" />
+            <span>{ui.nav.pharmacology}</span>
+            {isPharmacologyActive && (
+              <span className="absolute left-1.5 right-1.5 bottom-0 h-[2px] bg-[#1B2A41]" />
+            )}
+          </a>
 
           {/* 3b. Sexuality & Psychology / Cinsellik & Psikoloji Dropdown */}
           <div className="relative h-full flex items-center">
@@ -1150,6 +1176,27 @@ export const TopNavHeader: React.FC<TopNavHeaderProps> = ({
               <span>{ui.nav.explore}</span>
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              onNavigatePortal('medications_hub');
+            }}
+            className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between gap-2 border cursor-pointer transition-colors ${
+              isPharmacologyActive
+                ? 'bg-[#101C2D] text-white border-[#101C2D]'
+                : 'bg-[#F7F8F6] text-[#0F1C2E] border-[#D5DEE7]'
+            }`}
+          >
+            <span className="inline-flex items-center gap-2">
+              <Pill className="w-4 h-4" />
+              <span>{ui.nav.pharmacology}</span>
+            </span>
+            <span className="text-[11px] opacity-80">
+              {isEn ? 'Monographs · Safety Atlas' : 'Monograflar · Güvenlik Atlası'}
+            </span>
+          </button>
 
           <button
             type="button"

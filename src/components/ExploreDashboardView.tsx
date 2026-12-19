@@ -23,31 +23,11 @@ import {
 import { NavSection, UserPortalMode } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getRoutePath, resolveRouteFromPath } from '../utils/routeCore';
-import { ACTIVE_PATIENT_CONDITION_PAIRS_FROM_REGISTRY as ACTIVE_PATIENT_CONDITION_PAIRS } from '../data/publicationRegistry';
 import {
   getFavorites,
   getRecentlyViewed,
   UserSavedItem
 } from '../utils/userPreferences';
-import { DISORDERS_DATA } from '../data/disordersData';
-import { MEDICATIONS_DATA } from '../data/medicationsData';
-import { COMMON_SYMPTOMS_DATA } from '../data/commonSymptomsData';
-import { SCALES_DATA } from '../data/scalesData';
-import { THERAPIES_DATA } from '../data/patientTherapiesData';
-import { EMERGENCY_TOPICS_DATA } from '../data/emergencyData';
-import { CLINICAL_GUIDELINES_DATA } from '../data/guidelinesData';
-import { ACADEMIC_REFERENCES_DATA } from '../data/referencesData';
-import { RESEARCH_STUDIES_DATA } from '../data/researchHubData';
-import { PSYCHODYNAMIC_INSIGHTS_TR } from '../data/psychodynamicsData';
-import { DRUG_INTERACTIONS_DATA, CYP_ENZYMES_DATA } from '../data/interactionsData';
-import {
-  ANTIPSYCHOTIC_EQUIVALENCE_DATA,
-  BENZODIAZEPINE_DATA
-} from '../data/clinicalTablesData';
-import { EN_EXP_BY_KEY } from '../i18n/enContentMap';
-import { SEXUAL_HEALTH_MODULES, SEXUAL_HEALTH_TOPICS } from '../data/sexualHealthData';
-import { NEUROPSYCHIATRY_CATEGORIES, NEUROPSYCHIATRY_TOPICS } from '../data/neuropsychiatry';
-import { MERAK_ENTRIES, MERAK_SOURCES } from '../data/merakData';
 
 interface ExploreDashboardViewProps {
   onNavigatePortal: (
@@ -158,39 +138,6 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
     };
   }, []);
 
-  const counts = useMemo(() => {
-    const activeScales = SCALES_DATA.filter((s) => s.scoringEnabled !== false).length;
-    const restrictedScales = SCALES_DATA.filter((s) => s.scoringEnabled === false).length;
-    const labCount = Object.keys(EN_EXP_BY_KEY).length;
-
-    return {
-      patientConditions: ACTIVE_PATIENT_CONDITION_PAIRS.length,
-      disorders: DISORDERS_DATA.length,
-      medications: MEDICATIONS_DATA.length,
-      symptoms: COMMON_SYMPTOMS_DATA.length,
-      therapies: THERAPIES_DATA.length,
-      activeScales,
-      restrictedScales,
-      totalScales: SCALES_DATA.length,
-      emergencies: EMERGENCY_TOPICS_DATA.length,
-      guidelines: CLINICAL_GUIDELINES_DATA.length,
-      references: ACADEMIC_REFERENCES_DATA.length,
-      studies: RESEARCH_STUDIES_DATA.length,
-      psychodynamic: PSYCHODYNAMIC_INSIGHTS_TR.length,
-      interactions: DRUG_INTERACTIONS_DATA.length,
-      cypEnzymes: CYP_ENZYMES_DATA.length,
-      apEquiv: ANTIPSYCHOTIC_EQUIVALENCE_DATA.length,
-      bzdCount: BENZODIAZEPINE_DATA.length,
-      labs: labCount,
-      sexualHealthModules: SEXUAL_HEALTH_MODULES.length,
-      sexualHealthTopics: SEXUAL_HEALTH_TOPICS.length,
-      neuropsychCategories: NEUROPSYCHIATRY_CATEGORIES.length,
-      neuropsychTopics: NEUROPSYCHIATRY_TOPICS.length,
-      merakEntries: MERAK_ENTRIES.length,
-      merakSources: MERAK_SOURCES.length
-    };
-  }, []);
-
   // Symmetric Apple-style Bento architecture:
   // Row 1 (Bookend Duo): 6 + 6 on lg (3 + 3 on md)
   // Rows 2, 3, 4 (3x3 Core Matrix): 4 + 4 + 4 on lg (2 + 2 + 2 on md)
@@ -206,9 +153,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Accessible disorder guides, medication FAQs, myths vs. evidence, and family guidance.'
           : 'Anlaşılır hastalık rehberleri, ilaç sık sorulanlar, doğru bilinen yanlışlar ve aile desteği.',
-        metric: isEn
-          ? `${counts.patientConditions} active guides`
-          : `${counts.patientConditions} aktif rehber`,
+        metric: isEn ? 'Disorder Guides' : 'Hastalık Rehberleri',
         subMetric: isEn ? 'Patients & families' : 'Hasta & yakınları',
         href: getRoutePath('patient', undefined, undefined, lang),
         icon: <Heart className="w-4 h-4 text-[#1B2A41]" />,
@@ -222,7 +167,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Unified clinician workspace spanning MSE, DSM-5-TR/ICD-11 criteria, drugs, and safety matrices.'
           : 'Ruhsal durum muayenesi, tanı ölçütleri, farmakoterapi ve klinik güvenlik araçları tek merkezde.',
-        metric: isEn ? '8 clinical modules' : '8 klinik modül',
+        metric: isEn ? 'Clinical Workspace' : 'Klinik Çalışma Alanı',
         subMetric: 'DSM-5-TR · ICD-11',
         href: getRoutePath('professional', undefined, undefined, lang),
         icon: <Stethoscope className="w-4 h-4 text-white" />,
@@ -230,15 +175,34 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         onActivate: () => onNavigatePortal('professional', undefined)
       },
 
-      // Row 1a — Dedicated Workspaces: Clinical Workspace & Academix Hub (6 + 6)
+      // Row 1a — Dedicated Workspaces: Pharmacology Hub, Prescribing Assistant & Academix Hub
+      {
+        id: 'clinical-pharmacology-hub',
+        colSpan: 'md:col-span-6 lg:col-span-12',
+        kicker: isEn ? 'CLINICAL PHARMACOLOGY & PHARMACOVIGILANCE' : 'KLİNİK FARMAKOLOJİ & FARMAKOVİJİLANS',
+        title: isEn
+          ? 'Clinical Pharmacology & Pharmacovigilance'
+          : 'Klinik Farmakoloji & Farmakovijilans',
+        description: isEn
+          ? 'Psychopharmacology, medication safety, interactions and evidence-based clinical decision support.'
+          : 'Psikofarmakoloji, tedavi güvenliği, etkileşimler ve bilimsel klinik karar desteği.',
+        metric: isEn
+          ? 'Monographs · Safety · Prescribing'
+          : 'Monograflar · Güvenlik · Reçeteleme',
+        subMetric: isEn ? 'Search · Atlas · Decision Support' : 'Arama · Atlas · Karar Desteği',
+        href: getRoutePath('medications_hub', undefined, undefined, lang),
+        icon: <Pill className="w-4 h-4 text-[#D4AF63]" />,
+        variant: 'navy',
+        onActivate: () => onNavigatePortal('medications_hub')
+      },
       {
         id: 'prescribing-assistant',
         colSpan: 'md:col-span-3 lg:col-span-6',
         kicker: isEn ? 'CLINICAL TOOLS · ORGAN SAFETY' : 'KLİNİK ARAÇLAR · ORGAN GÜVENLİĞİ',
         title: isEn ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
         description: isEn
-          ? 'Renal (CrCl), hepatic (CYP450/Child-Pugh), cardiac (QTc) safety profiles and 2–3 drug comparison.'
-          : 'Böbrek (CrCl), karaciğer (CYP450/Child-Pugh) ve kalp (QTc) ilaç güvenliği ile 2–3 ilaç karşılaştırma.',
+          ? 'Renal (CrCl), hepatic (CYP450/Child-Pugh), cardiac (QTc) safety profiles and side-by-side drug comparison.'
+          : 'Böbrek (CrCl), karaciğer (CYP450/Child-Pugh) ve kalp (QTc) ilaç güvenliği ile yan yana ilaç karşılaştırma.',
         metric: isEn ? 'Renal · Hepatic · Cardiac' : 'Böbrek · Karaciğer · Kalp',
         subMetric: isEn ? 'Compare & Safety Filters' : 'Karşılaştırma & Filtreler',
         href: getRoutePath('prescribing_assistant', undefined, undefined, lang),
@@ -253,10 +217,8 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Treatment guidelines, guideline comparisons, research library, FDA/EMA/MHRA/TITCK updates and summaries.'
           : 'Tedavi kılavuzları, kılavuz karşılaştırmaları, araştırma kütüphanesi, düzenleyici güncellemeler ve kanıt özetleri.',
-        metric: isEn ? '6 evidence modules' : '6 kanıt modülü',
-        subMetric: isEn
-          ? `${counts.guidelines} guidelines · ${counts.studies} studies`
-          : `${counts.guidelines} kılavuz · ${counts.studies} çalışma`,
+        metric: isEn ? 'Guidelines & Trials' : 'Kılavuzlar & Çalışmalar',
+        subMetric: isEn ? 'Regulatory Intelligence' : 'Ruhsat & Kanıt Özeti',
         href: getRoutePath('evidence_hub', undefined, undefined, lang),
         icon: <Compass className="w-4 h-4 text-[#AABDD1]" />,
         variant: 'lab',
@@ -270,7 +232,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Explore verified relationships across disorders, symptoms, medications, neurobiology, clinical tools, guidelines and references.'
           : 'Bozukluklar, belirtiler, ilaçlar, nörobiyoloji devreleri, klinik araçlar, kılavuzlar ve akademik kaynaklar arasındaki doğrulanmış bağlantıları keşfedin.',
-        metric: isEn ? '8 knowledge domains' : '8 bilgi katmanı',
+        metric: isEn ? 'Knowledge Domains' : 'Bilgi Katmanları',
         subMetric: isEn ? 'Interactive constellation explorer' : 'Etkileşimli bilimsel ilişki ağı',
         href: getRoutePath('evidence_constellation', undefined, undefined, lang),
         icon: <Compass className="w-4 h-4 text-[#22D3EE]" />,
@@ -287,9 +249,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Psychosexual foundations, sexual dysfunctions, psychiatric comorbidities, antidepressant sexual side effects, and sex therapy.'
           : 'Psikoseksüel temeller, cinsel işlev bozuklukları, psikiyatrik eş tanılar, ilaç yan etkileri ve cinsel terapi.',
-        metric: isEn
-          ? `${counts.sexualHealthModules} modules · ${counts.sexualHealthTopics} topics`
-          : `${counts.sexualHealthModules} modül · ${counts.sexualHealthTopics} başlık`,
+        metric: isEn ? 'Sexual Medicine' : 'Cinsel Tıp',
         subMetric: isEn ? 'Clinical & Educational' : 'Klinik & Eğitsel',
         href: getRoutePath('sexual_health', undefined, undefined, lang),
         icon: <Heart className="w-4 h-4 text-[#F7F5F2]" />,
@@ -304,9 +264,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Clinical sciences at the intersection of neurology and psychiatry: neurodegeneration, stroke, movement, seizures, FND, and imaging.'
           : 'Nöroloji ve psikiyatrinin kesişiminde klinik bilimler: nörodejenerasyon, inme, hareket, nöbet, FND ve biyobelirteçler.',
-        metric: isEn
-          ? `${counts.neuropsychCategories} domains · ${counts.neuropsychTopics} topics`
-          : `${counts.neuropsychCategories} alan · ${counts.neuropsychTopics} başlık`,
+        metric: isEn ? 'Neurosciences' : 'Nörobilim',
         subMetric: isEn ? 'Brain–Behavior Atlas' : 'Beyin–Davranış Atlası',
         href: getRoutePath('neuropsychiatry', undefined, undefined, lang),
         icon: <Brain className="w-4 h-4 text-[#E8EDF4]" />,
@@ -321,9 +279,9 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         kicker: isEn ? 'CLINICAL CALCULATORS' : 'KLİNİK HESAPLAYICILAR',
         title: 'MedCalc Hub',
         description: isEn
-          ? '20 renal, hepatic, cardiovascular, metabolic, electrolyte & smoking calculators integrated with psychiatry tools.'
+          ? 'Renal, hepatic, cardiovascular, metabolic, electrolyte & smoking calculators integrated with psychiatry tools.'
           : 'Renal, hepatoloji, kardiyovasküler, metabolik, elektrolit ve sigara paket-yılı hesaplayıcıları.',
-        metric: isEn ? '20 calculators' : '20 hesaplayıcı',
+        metric: isEn ? 'Medical Calculators' : 'Tıbbi Hesaplayıcılar',
         subMetric: 'CKD-EPI · Child-Pugh · FIB-4',
         href: getRoutePath('medcalc_hub', undefined, undefined, lang),
         icon: <Calculator className="w-4 h-4 text-[#1B2A41]" />,
@@ -335,9 +293,9 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         kicker: isEn ? 'LABORATORY REFERENCE' : 'LABORATUVAR ATLASI',
         title: 'LabAtlas',
         description: isEn
-          ? '50 lab parameters separating reference intervals, diagnostic thresholds, therapeutic targets, and TDM rules.'
-          : '50 laboratuvar parametresi: referans aralığı, tanı eşiği, terapötik hedef, kritik değer ve TDM kuralları.',
-        metric: isEn ? '50 parameters · 9 domains' : '50 parametre · 9 alan',
+          ? 'Clinical lab parameters separating reference intervals, diagnostic thresholds, therapeutic targets, and TDM rules.'
+          : 'Referans aralığı, tanı eşiği, terapötik hedef, kritik değer ve TDM kurallarıyla klinik laboratuvar rehberi.',
+        metric: isEn ? 'Lab & TDM Reference' : 'Laboratuvar & TDM',
         subMetric: 'Lithium · Clozapine · ANC',
         href: getRoutePath('lab_atlas', undefined, undefined, lang),
         icon: <FlaskConical className="w-4 h-4 text-[#1B2A41]" />,
@@ -349,9 +307,9 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         kicker: isEn ? 'CONSULTATION-LIAISON' : 'SİSTEMİK TIP & PSİKİYATRİ',
         title: 'MedPsych Nexus',
         description: isEn
-          ? '40 medical-psychiatric interfaces covering organic differentials, red flags, and drug-disease precautions.'
-          : 'Endokrin, kardiyak, renal, hepatik ve nörolojik durumlarda 40 ayırıcı tanı ve psikotrop güvenlik rehberi.',
-        metric: isEn ? '40 clinical topics' : '40 klinik başlık',
+          ? 'Medical-psychiatric interfaces covering organic differentials, red flags, and drug-disease precautions.'
+          : 'Endokrin, kardiyak, renal, hepatik ve nörolojik durumlarda ayırıcı tanı ve psikotrop güvenlik rehberi.',
+        metric: isEn ? 'Medical–Psychiatric' : 'Sistemik Tıp',
         subMetric: isEn ? 'Organic DDX · Red Flags' : 'Organik Ayırıcı Tanı',
         href: getRoutePath('medpsych_nexus', undefined, undefined, lang),
         icon: <Stethoscope className="w-4 h-4 text-[#1B2A41]" />,
@@ -367,9 +325,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Diagnostic criteria, differential tables, comorbidities, and first-line care pathways.'
           : 'DSM-5-TR ve ICD-11 ölçütleri, ayırıcı tanı tabloları ve birinci basamak tedavi.',
-        metric: isEn
-          ? `${counts.disorders} disorders`
-          : `${counts.disorders} tanı rehberi`,
+        metric: isEn ? 'Diagnostic Guides' : 'Tanı Rehberleri',
         subMetric: 'DSM-5-TR · ICD-11',
         href: getRoutePath('professional', 'disorders', undefined, lang),
         icon: <BookOpen className="w-4 h-4 text-[#1B2A41]" />,
@@ -383,9 +339,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Receptor affinities, dosing ranges, CYP metabolism, pregnancy, and tapering safety.'
           : 'Reseptör profilleri, doz aralıkları, CYP metabolizması, gebelik ve güvenli kesim.',
-        metric: isEn
-          ? `${counts.medications} monographs`
-          : `${counts.medications} ilaç monografı`,
+        metric: isEn ? 'Drug Monographs' : 'İlaç Monografları',
         subMetric: isEn ? 'ECT · rTMS' : 'EKT · rTMS',
         href: getRoutePath('professional', 'treatments', undefined, lang),
         icon: <Pill className="w-4 h-4 text-[#1B2A41]" />,
@@ -399,9 +353,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Clinical concepts, psychopathology terms, defense mechanisms, and symptom guides.'
           : 'Klinik kavramlar, psikopatoloji terimleri, belirtiler ve ayırıcı değerlendirme.',
-        metric: isEn
-          ? `${counts.symptoms} concepts`
-          : `${counts.symptoms} kavram`,
+        metric: isEn ? 'Clinical Concepts' : 'Klinik Kavramlar',
         subMetric: isEn ? 'Bilingual A–Z' : 'İki dilli dizin',
         href: getRoutePath('patient', undefined, 'belirtiler', lang),
         icon: <Compass className="w-4 h-4 text-[#1B2A41]" />,
@@ -418,9 +370,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Ego defenses, object relations, attachment styles, and everyday transference dynamics.'
           : 'Ego savunmaları, nesne ilişkileri, bağlanma örüntüleri ve aktarım okumaları.',
-        metric: isEn
-          ? `${counts.psychodynamic} essays`
-          : `${counts.psychodynamic} okuma`,
+        metric: isEn ? 'Essays & Theory' : 'Okumalar & Kuram',
         subMetric: isEn ? 'Psychodynamic series' : 'Psikodinamik dizi',
         href: getRoutePath('psychodynamic', undefined, undefined, lang),
         icon: <Brain className="w-4 h-4 text-[#1B2A41]" />,
@@ -434,9 +384,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'CBT, EMDR, Schema, ACT, DBT, and psychodynamic therapy indications and session structure.'
           : 'BDT, EMDR, Şema, ACT, DBT ve dinamik ekollerin endikasyon ve seans yapısı.',
-        metric: isEn
-          ? `${counts.therapies} modalities`
-          : `${counts.therapies} terapi ekolü`,
+        metric: isEn ? 'Therapy Modalities' : 'Terapi Ekolleri',
         subMetric: isEn ? 'Evidence-based' : 'Kanıta dayalı',
         href: getRoutePath('patient', undefined, 'terapiler', lang),
         icon: <Sparkles className="w-4 h-4 text-[#1B2A41]" />,
@@ -451,10 +399,8 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'CANMAT, APA, NICE, Maudsley, WHO & TPD guidelines, textbooks, and landmark studies.'
           : 'CANMAT, APA, NICE, Maudsley, WHO & TPD kılavuzları ve araştırma arşivi.',
-        metric: isEn
-          ? `${counts.guidelines} guidelines · ${counts.references} refs`
-          : `${counts.guidelines} kılavuz · ${counts.references} kaynak`,
-        subMetric: isEn ? `${counts.studies} trials` : `${counts.studies} çalışma`,
+        metric: isEn ? 'Guidelines & Sources' : 'Kılavuzlar & Kaynaklar',
+        subMetric: isEn ? 'Academic Archive' : 'Akademik Arşiv',
         href: getRoutePath('resources', undefined, undefined, lang),
         icon: <Library className="w-4 h-4 text-[#1B2A41]" />,
         onActivate: () => onNavigatePortal('resources')
@@ -469,10 +415,8 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Interactive validated scoring separated clearly from restricted reference-only summaries.'
           : 'Aktif puanlamalı ölçekler ile yalnızca referans özeti sunulanlar net biçimde ayrılır.',
-        metric: isEn
-          ? `${counts.activeScales} active · ${counts.restrictedScales} ref-only`
-          : `${counts.activeScales} aktif · ${counts.restrictedScales} referans`,
-        subMetric: isEn ? `${counts.totalScales} total` : `${counts.totalScales} toplam`,
+        metric: isEn ? 'Validated Instruments' : 'Doğrulanmış Ölçekler',
+        subMetric: isEn ? 'Active & Ref-Only' : 'Aktif & Referans',
         href: getRoutePath('professional', 'scales', undefined, lang),
         icon: <Activity className="w-4 h-4 text-[#1B2A41]" />,
         onActivate: () => onNavigatePortal('professional', 'scales')
@@ -485,9 +429,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'QTc formulas, Cockcroft-Gault CrCl, lithium safety monitor, and dose equivalence.'
           : 'QTc formülleri, CrCl, lityum güvenlik kontrolü, antipsikotik ve BZD eşdeğerlikleri.',
-        metric: isEn
-          ? `${counts.apEquiv} AP · ${counts.bzdCount} BZD`
-          : `${counts.apEquiv} AP · ${counts.bzdCount} BZD`,
+        metric: isEn ? 'Dosing & Equivalence' : 'Doz & Eşdeğerlik',
         subMetric: 'QTc · CrCl · CPZ',
         href: getRoutePath('professional', 'tables', undefined, lang),
         icon: <Calculator className="w-4 h-4 text-[#1B2A41]" />,
@@ -501,9 +443,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Interaction radar, contraindicated combinations, and CYP450 substrate/inhibitor matrix.'
           : 'İlaç-ilaç etkileşim radarı, kontrendike ikililer ve CYP450 enzim matrisi.',
-        metric: isEn
-          ? `${counts.interactions} pairs · ${counts.cypEnzymes} CYP`
-          : `${counts.interactions} etkileşim · ${counts.cypEnzymes} CYP`,
+        metric: isEn ? 'CYP450 & Interactions' : 'CYP450 & Etkileşim',
         subMetric: isEn ? 'Interaction radar' : 'Etkileşim radarı',
         href: getRoutePath('professional', 'tables', undefined, lang),
         icon: <Zap className="w-4 h-4 text-[#1B2A41]" />,
@@ -519,9 +459,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Rapid triage protocols for acute agitation, catatonia, delirium, NMS, serotonin syndrome, and suicide risk.'
           : 'Akut ajitasyon, katatoni, deliryum, NMS, serotonin sendromu ve intihar krizi müdahale protokolleri.',
-        metric: isEn
-          ? `${counts.emergencies} acute protocols`
-          : `${counts.emergencies} acil protokol`,
+        metric: isEn ? 'Acute Protocols' : 'Acil Protokoller',
         subMetric: isEn ? 'Rapid triage' : 'Acil müdahale',
         href: getRoutePath('professional', 'emergency', undefined, lang),
         icon: <Flame className="w-4 h-4 text-[#8c2d29]" />,
@@ -534,11 +472,9 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         kicker: 'TRPSYCH LABS · ACADEMIX HUB',
         title: isEn ? 'Academix Hub & 3D Lab' : 'Academix Hub · 3D Lab',
         description: isEn
-          ? 'Academic division uniting Evidence Hub, Visual Atlas, and 10 interactive 3D neurobiology & pharmacology simulations.'
-          : 'Bilimsel Kanıt Merkezi, Görsel Atlas ve 10 etkileşimli 3D nörobiyoloji ve farmakoloji simülasyonu tek merkezde.',
-        metric: isEn
-          ? `${counts.labs} interactive 3D labs`
-          : `${counts.labs} interaktif 3D simülasyon`,
+          ? 'Academic division uniting Evidence Hub, Visual Atlas, and interactive 3D neurobiology & pharmacology simulations.'
+          : 'Bilimsel Kanıt Merkezi, Görsel Atlas ve etkileşimli 3D nörobiyoloji ve farmakoloji simülasyonları tek merkezde.',
+        metric: isEn ? '3D Neuroscience Lab' : '3D Sinirbilim Lab',
         subMetric: 'Evidence · Atlas · WebGL',
         href: getRoutePath('experimental', undefined, undefined, lang),
         icon: <Boxes className="w-4 h-4 text-[#AABDD1]" />,
@@ -567,9 +503,7 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Curated phenomenology, rare psychiatric syndromes, cognitive anomalies, and historical neuroscience concepts with alphabetical archive.'
           : 'Nadir psikiyatrik sendromlar, fenomenoloji, bilişsel anomaliler ve tarihsel sinirbilim kavramlarını alfabetik arşivle keşfedin.',
-        metric: isEn
-          ? `${counts.merakEntries} concepts · ${counts.merakSources} sources`
-          : `${counts.merakEntries} kavram · ${counts.merakSources} kaynak`,
+        metric: isEn ? 'Phenomenology Archive' : 'Fenomenoloji Arşivi',
         subMetric: isEn ? 'Discovery & Archive' : 'Keşif & Arşiv',
         href: getRoutePath('merak', undefined, undefined, lang),
         icon: <Sparkles className="w-4 h-4 text-[#D4AF63]" />,
@@ -586,14 +520,14 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
         description: isEn
           ? 'Outcome-specific bilingual reviews covering GLP-1 agonists, finasteride, isotretinoin, montelukast, systemic corticosteroids, fluoroquinolones, hormonal contraception, levetiracetam and varenicline.'
           : 'GLP-1 agonistleri, finasterid, izotretinoin, montelukast, sistemik kortikosteroidler, florokinolonlar, doğum kontrol hapları, levetirasetam ve vareniklin için sonlanım odaklı psikiyatrik güvenlik incelemeleri.',
-        metric: isEn ? '11 evidence reviews · 57 sources' : '11 kanıt incelemesi · 57 kaynak',
+        metric: isEn ? 'Pharmacovigilance Atlas' : 'Güvenlik Kanıt Atlası',
         subMetric: isEn ? 'Tiered claims & FAQs' : 'Kanıt haritası & SSS',
         href: getRoutePath('adverse_effects', undefined, undefined, lang),
         icon: <ShieldAlert className="w-4 h-4 text-[#1B2A41]" />,
         onActivate: () => onNavigatePortal('adverse_effects')
       }
     ];
-  }, [counts, isEn, lang, onNavigatePortal, onOpenClinicalTool]);
+  }, [isEn, lang, onNavigatePortal, onOpenClinicalTool]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -628,10 +562,10 @@ export const ExploreDashboardView: React.FC<ExploreDashboardViewProps> = ({
                 ? 'Structured access to all clinical, educational, and 3D modules'
                 : 'Tüm klinik, eğitici ve 3D laboratuvar modüllerine tek merkezden erişim'}
             </h1>
-            <p className="text-sm text-[#3B4E5C] leading-relaxed max-w-2xl tabular-nums">
+            <p className="text-sm text-[#3B4E5C] leading-relaxed max-w-2xl">
               {isEn
-                ? `${counts.disorders} disorder guides, ${counts.medications} medication monographs, ${counts.symptoms} A–Z concepts, ${counts.activeScales} active clinical scales (${counts.restrictedScales} reference-only), and ${counts.labs} 3D labs.`
-                : `${counts.disorders} tanı rehberi, ${counts.medications} ilaç monografı, ${counts.symptoms} Psikiyatri A–Z kavramı, ${counts.activeScales} aktif ölçek (${counts.restrictedScales} referans özetli) ve ${counts.labs} 3D laboratuvar.`}
+                ? 'Diagnostic guides, psychotropic monographs, pharmacovigilance reviews, clinical scales, prescribing tools, and interactive 3D neuroscience labs.'
+                : 'Tanı rehberleri, psikofarmakoloji monografları, farmakovijilans incelemeleri, klinik ölçekler, reçeteleme araçları ve etkileşimli 3D nörobilim laboratuvarları.'}
             </p>
           </div>
 

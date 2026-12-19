@@ -407,7 +407,7 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             </ul>
           </div>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <button
               type="button"
               onClick={() => onNavigatePortal('patient', undefined, isEn ? 'medications-faq' : 'ilaclar-sss')}
@@ -415,6 +415,14 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             >
               <span>{ui.home.medsBtn}</span>
               <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigatePortal('medications_hub')}
+              className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-medium text-[#4E616E] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer transition-colors"
+            >
+              <span>{isEn ? 'Clinical Pharmacology Hub' : 'Klinik Farmakoloji Merkezi'}</span>
+              <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </article>
@@ -546,8 +554,8 @@ export const HomePortalView: React.FC<HomePortalViewProps> = ({
             </h2>
             <p className="text-sm text-[#E8EDF4] leading-relaxed">
               {isEn
-                ? 'Clinical sciences at the intersection of neurology and psychiatry. 12 core domains (A–L) and 96 specialist dossiers covering neurodegeneration, stroke syndromes, movement and seizure disorders, autoimmune encephalitis, FND, neuroimaging biomarkers, and CNS drug toxicity.'
-                : 'Nöroloji ve psikiyatrinin kesişiminde klinik bilimler. Nörodejenerasyon, inme sendromları, hareket ve nöbet bozuklukları, otoimmün ensefalit, FND, nörogörüntüleme biyobelirteçleri ve iyatrojenik SSS toksisitesini kapsayan 12 alan (A–L) ve 96 uzmanlık başlığı.'}
+                ? 'Clinical sciences at the intersection of neurology and psychiatry: neurodegeneration, stroke syndromes, movement and seizure disorders, autoimmune encephalitis, FND, neuroimaging biomarkers, and CNS drug toxicity.'
+                : 'Nöroloji ve psikiyatrinin kesişiminde klinik bilimler: nörodejenerasyon, inme sendromları, hareket ve nöbet bozuklukları, otoimmün ensefalit, FND, nörogörüntüleme biyobelirteçleri ve iyatrojenik SSS toksisitesi.'}
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-xs">
               <button

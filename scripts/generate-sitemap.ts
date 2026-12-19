@@ -129,7 +129,7 @@ import { LAB_ATLAS_META_ITEMS } from '../src/data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS } from '../src/data/medPsychNexusMeta';
 import {
   ADVERSE_EFFECT_CATEGORY_LABELS,
-  ADVERSE_EFFECTS_BIBLIOGRAPHY_57,
+  ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL,
   ADVERSE_EFFECTS_EVIDENCE_METHOD,
   ADVERSE_EFFECTS_LEGACY_SLUG_MAP,
   PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES,
@@ -330,6 +330,7 @@ const HOME_PORTAL_LINKS_TR: PrerenderLink[] = dedupeLinks([
   { label: 'Klinik Nöropsikiyatri (12 Alan · 96 Başlık)', href: '/noropsikiyatri' },
   { label: 'Evidence Hub — Bilimsel Kanıt Merkezi', href: '/kanit-merkezi' },
   { label: 'Kanıt Ağı — Bilimsel Bilgi Ağı', href: '/kanit-agi' },
+  { label: 'Klinik Farmakoloji & Farmakovijilans', href: '/ilaclar' },
   { label: 'Reçeteleme Asistanı (Renal / Hepatik / Kardiyak)', href: '/receteleme-asistani' },
   { label: 'Araştırmalar & Bilimsel Yenilikler', href: '/arastirmalar' },
   { label: 'Akademik Kaynaklar Merkezi', href: '/kaynaklar' },
@@ -358,6 +359,7 @@ const HOME_PORTAL_LINKS_EN: PrerenderLink[] = dedupeLinks([
   { label: 'Clinical Neuropsychiatry (12 Domains · 96 Topics)', href: '/en/neuropsychiatry' },
   { label: 'Evidence Hub', href: '/en/evidence-hub' },
   { label: 'Evidence Constellation', href: '/en/evidence-constellation' },
+  { label: 'Clinical Pharmacology & Pharmacovigilance', href: '/en/medications-hub' },
   { label: 'Prescribing Assistant (Renal / Hepatic / Cardiac)', href: '/en/prescribing-assistant' },
   { label: 'Research & Scientific Innovation Hub', href: '/en/research' },
   { label: 'Clinical Resources Center', href: '/en/resources' },
@@ -1104,6 +1106,84 @@ const routeSpecs: RoutePairSpec[] = [
     }
   },
   {
+    routeBase: { portal: 'medications_hub' },
+    cluster: 'clinical_pharmacology_hub',
+    audience: 'clinician',
+    intent: 'medication_information',
+    priority: '0.94',
+    changefreq: 'weekly',
+    h1Tr: 'Klinik Farmakoloji & Farmakovijilans',
+    h1En: 'Clinical Pharmacology & Pharmacovigilance',
+    leadTr: 'Psikofarmakoloji, tedavi güvenliği, etkileşimler ve bilimsel klinik karar desteği.',
+    leadEn: 'Psychopharmacology, medication safety, interactions and evidence-based clinical decision support.',
+    bulletsTr: [
+      `${MEDICATIONS_DATA.length} psikotrop ilaç monografı (reseptör, CYP450, doz ve özel popülasyonlar)`,
+      `Psikiyatri dışı tedavilerin ruhsal etkileri (${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} kanıt incelemesi · ${Object.keys(ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL).length} kaynak)`,
+      'Klinik Reçeteleme Asistanı, QTc/CrCl/CYP450 ve yan yana ilaç karşılaştırma'
+    ],
+    bulletsEn: [
+      `${MEDICATIONS_DATA.length} psychotropic medication monographs (receptors, CYP450, dosing and special populations)`,
+      `Psychiatric effects of non-psychiatric treatments (${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} evidence reviews · ${Object.keys(ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL).length} sources)`,
+      'Clinical Prescribing Assistant, QTc/CrCl/CYP450 tools and side-by-side medication comparison'
+    ],
+    relatedTr: [
+      { label: `Psikofarmakoloji Kütüphanesi (${MEDICATIONS_DATA.length} Monograf)`, href: '/klinik/tedaviler' },
+      { label: `Psikiyatri Dışı Tedavilerin Ruhsal Etkileri (${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} İnceleme)`, href: '/ilaclarin-psikiyatrik-yan-etkileri' },
+      { label: 'Klinik Reçeteleme Asistanı', href: '/receteleme-asistani' },
+      { label: 'Klinik Hesaplayıcılar (QTc / CrCl / CYP450)', href: '/klinik/tablolar' },
+      { label: 'MedPsych Nexus', href: '/klinik/sistemik-tip' },
+      { label: 'Bilimsel Kanıtlar (Academix)', href: '/kanit-merkezi' },
+      { label: 'Psikiyatri İlaçları SSS (Hasta & Aile)', href: '/bireysel/ilaclar-sss' }
+    ],
+    relatedEn: [
+      { label: `Psychopharmacology Library (${MEDICATIONS_DATA.length} Monographs)`, href: '/en/clinical/medications' },
+      { label: `Psychiatric Effects of Non-Psychiatric Treatments (${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} Reviews)`, href: '/en/psychiatric-side-effects-of-medications' },
+      { label: 'Clinical Prescribing Assistant', href: '/en/prescribing-assistant' },
+      { label: 'Clinical Calculators (QTc / CrCl / CYP450)', href: '/en/clinical/calculators' },
+      { label: 'MedPsych Nexus', href: '/en/clinical/systemic-medicine' },
+      { label: 'Scientific Evidence (Academix)', href: '/en/evidence-hub' },
+      { label: 'Psychiatric Medications FAQ (Patients & Families)', href: '/en/everyone/medications-faq' }
+    ],
+    semanticTr: {
+      summaryMeta: [
+        { label: 'Psikotrop Monograflar', value: `${MEDICATIONS_DATA.length} İlaç` },
+        { label: 'Yan Etki Atlası', value: `${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} Kanıt İncelemesi` },
+        { label: 'Reçeteleme Desteği', value: 'Böbrek · Karaciğer · Kalp · CYP450' }
+      ],
+      editorialNote:
+        'Bu merkez psikofarmakoloji monograflarını, psikiyatri dışı ilaçların ruhsal yan etki incelemelerini ve organ fonksiyonuna dayalı reçeteleme araçlarını tek çatı altında toplar; hekim değerlendirmesi ve resmî KÜB/SmPC bilgisinin yerini almaz.',
+      sections: [
+        {
+          heading: 'Temel Farmakoloji Bölümleri',
+          definitionList: [
+            { term: 'Psikofarmakoloji Kütüphanesi', description: `${MEDICATIONS_DATA.length} psikotrop ilaç için reseptör afinitesi, farmakokinetik, CYP450, doz ve kesme rehberi.` },
+            { term: 'Psikiyatri Dışı Tedavilerin Ruhsal Etkileri', description: `${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} sistemik tedavide depresyon, anksiyete, mani, psikoz ve özkıyım düşüncesi kanıt incelemeleri.` },
+            { term: 'Klinik Reçeteleme Asistanı', description: 'Renal (CrCl), hepatik (Child-Pugh/CYP450), kardiyak (QTc) güvenlik profilleri ve 2–3 ilaç karşılaştırma.' }
+          ]
+        }
+      ]
+    },
+    semanticEn: {
+      summaryMeta: [
+        { label: 'Psychotropic Monographs', value: `${MEDICATIONS_DATA.length} Agents` },
+        { label: 'Adverse Effects Atlas', value: `${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} Evidence Reviews` },
+        { label: 'Prescribing Support', value: 'Renal · Hepatic · Cardiac · CYP450' }
+      ],
+      editorialNote:
+        'This hub unifies psychotropic medication monographs, psychiatric adverse-effect reviews of non-psychiatric medications, and organ-function prescribing tools; it supports rather than replaces clinical judgment and official KÜB/SmPC/FDA labeling.',
+      sections: [
+        {
+          heading: 'Core Pharmacology Destinations',
+          definitionList: [
+            { term: 'Psychopharmacology Library', description: `Receptor binding, pharmacokinetics, CYP450 interactions, dosing and discontinuation guidance across ${MEDICATIONS_DATA.length} agents.` },
+            { term: 'Psychiatric Effects of Non-Psychiatric Treatments', description: `${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} outcome-specific reviews examining depression, anxiety, mania, psychosis and suicidality.` },
+            { term: 'Clinical Prescribing Assistant', description: 'Renal (CrCl), hepatic (Child-Pugh/CYP450), cardiac (QTc) safety profiling and 2–3 drug comparison.' }
+          ]
+        }
+      ]
+    }
+  },
+  {
     routeBase: { portal: 'prescribing_assistant' },
     cluster: 'prescribing_assistant',
     audience: 'clinician',
@@ -1592,7 +1672,8 @@ const routeSpecs: RoutePairSpec[] = [
       { label: 'MedCalc Hub (20 Hesaplayıcı)', href: '/klinik/hesaplayicilar' },
       { label: 'LabAtlas (50 Parametre)', href: '/klinik/laboratuvar' },
       { label: 'MedPsych Nexus (40 Sistemik Konu)', href: '/klinik/sistemik-tip' },
-      { label: 'İlaçların Psikiyatrik Yan Etkileri (11 Atlas)', href: '/ilaclarin-psikiyatrik-yan-etkileri' },
+      { label: `İlaçların Psikiyatrik Yan Etkileri (${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} Atlas)`, href: '/ilaclarin-psikiyatrik-yan-etkileri' },
+      { label: 'Klinik Farmakoloji & Farmakovijilans', href: '/ilaclar' },
       { label: 'Klinik Nöropsikiyatri', href: '/noropsikiyatri' },
       { label: 'Reçeteleme Asistanı', href: '/receteleme-asistani' },
       { label: 'Evidence Hub', href: '/kanit-merkezi' },
@@ -1611,7 +1692,8 @@ const routeSpecs: RoutePairSpec[] = [
       { label: 'MedCalc Hub (20 Calculators)', href: '/en/clinical/medcalc' },
       { label: 'LabAtlas (50 Parameters)', href: '/en/clinical/laboratory' },
       { label: 'MedPsych Nexus (40 Topics)', href: '/en/clinical/systemic-medicine' },
-      { label: 'Psychiatric Side Effects Atlas (11 Reviews)', href: '/en/psychiatric-side-effects-of-medications' },
+      { label: `Psychiatric Side Effects Atlas (${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} Reviews)`, href: '/en/psychiatric-side-effects-of-medications' },
+      { label: 'Clinical Pharmacology & Pharmacovigilance', href: '/en/medications-hub' },
       { label: 'Clinical Neuropsychiatry', href: '/en/neuropsychiatry' },
       { label: 'Prescribing Assistant', href: '/en/prescribing-assistant' },
       { label: 'Evidence Hub', href: '/en/evidence-hub' },
@@ -4183,12 +4265,13 @@ for (const topic of MEDPSYCH_META_ITEMS) {
   }
 }
 
-// Psychiatric Adverse Effects Atlas (1 Hub + 11 Articles in TR & EN = 24 indexable routes)
+// Psychiatric Adverse Effects Atlas (1 Hub + 24 Articles in TR & EN = 50 indexable routes)
 for (const lang of ['tr', 'en'] as const) {
   const hubState: RouteState = { portal: 'adverse_effects', lang };
   const hubPath = getRoutePath(hubState.portal, hubState.section, hubState.targetId, lang);
   if (!indexableRoutesByPath[hubPath]) {
     const hubSeo = getSeoMetadataForRoute(hubState);
+    const articleCount = PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length;
     const articleLinks: PrerenderLink[] = PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.map((art) => ({
       label: lang === 'en' ? art.titleEN : art.titleTR,
       href: lang === 'en' ? art.canonicalPathEN : art.canonicalPathTR
@@ -4214,8 +4297,8 @@ for (const lang of ['tr', 'en'] as const) {
           : 'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Kanıt Atlası',
       lead:
         lang === 'en'
-          ? 'Eleven outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis and suicidality across metabolic, dermatologic, respiratory, steroid, anti-infective, hormonal and neurologic medicines.'
-          : 'Metabolik, dermatolojik, solunum, kortikosteroid, antienfektif, hormonal ve nörolojik ilaçlarda depresyon, anksiyete, mani, psikoz ve intihar düşüncesi kanıtlarını sonlanım düzeyinde inceleyen 11 yapılandırılmış rehber.',
+          ? `${articleCount} outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis and suicidality across metabolic, dermatologic, respiratory, steroid, anti-infective, hormonal, cardiovascular, urologic and neurologic medicines.`
+          : `Metabolik, dermatolojik, solunum, kortikosteroid, antienfektif, hormonal, kardiyovasküler, ürolojik ve nörolojik ilaçlarda depresyon, anksiyete, mani, psikoz ve intihar düşüncesi kanıtlarını sonlanım düzeyinde inceleyen ${articleCount} yapılandırılmış rehber.`,
       bullets: PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.map((art) =>
         lang === 'en' ? art.titleEN : art.titleTR
       ),
@@ -4227,8 +4310,8 @@ for (const lang of ['tr', 'en'] as const) {
         {
           heading:
             lang === 'en'
-              ? 'Outcome-Specific Evidence Reviews (11 Topics)'
-              : 'Sonlanım Odaklı Kanıt İncelemeleri (11 Başlık)',
+              ? `Outcome-Specific Evidence Reviews (${articleCount} Topics)`
+              : `Sonlanım Odaklı Kanıt İncelemeleri (${articleCount} Başlık)`,
           definitionList: PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.map((art) => ({
             term: lang === 'en' ? art.titleEN : art.titleTR,
             description: lang === 'en' ? art.directAnswerEN : art.directAnswerTR
@@ -4257,6 +4340,13 @@ for (const lang of ['tr', 'en'] as const) {
       ],
       relatedLinks: dedupeLinks([
         ...articleLinks,
+        {
+          label:
+            lang === 'en'
+              ? 'Clinical Pharmacology & Pharmacovigilance'
+              : 'Klinik Farmakoloji & Farmakovijilans',
+          href: lang === 'en' ? '/en/medications-hub' : '/ilaclar'
+        },
         {
           label: lang === 'en' ? 'Prescribing Assistant' : 'Reçeteleme Asistanı',
           href: lang === 'en' ? '/en/prescribing-assistant' : '/receteleme-asistani'
@@ -4324,7 +4414,7 @@ for (const art of PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES) {
 
     const citations = art.referenceIds
       .map((id) => {
-        const ref = ADVERSE_EFFECTS_BIBLIOGRAPHY_57[id];
+        const ref = ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[id];
         if (!ref) return null;
         return `${ref.title} (${ref.year})${ref.pmid ? ` · PMID: ${ref.pmid}` : ''}${ref.doi ? ` · DOI: ${ref.doi}` : ''}`;
       })
@@ -4355,6 +4445,13 @@ for (const art of PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES) {
       sections,
       citations: citations.length > 0 ? citations : undefined,
       relatedLinks: dedupeLinks([
+        {
+          label:
+            lang === 'en'
+              ? 'Clinical Pharmacology & Pharmacovigilance'
+              : 'Klinik Farmakoloji & Farmakovijilans',
+          href: lang === 'en' ? '/en/medications-hub' : '/ilaclar'
+        },
         {
           label: lang === 'en' ? 'Psychiatric Side Effects Atlas' : 'Psikiyatrik Yan Etkiler Atlası',
           href: lang === 'en' ? '/en/psychiatric-side-effects-of-medications' : '/ilaclarin-psikiyatrik-yan-etkileri'

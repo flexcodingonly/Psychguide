@@ -18,7 +18,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import type { NavSection, UserPortalMode } from '../types';
 import {
   ADVERSE_EFFECT_CATEGORY_LABELS,
-  ADVERSE_EFFECTS_BIBLIOGRAPHY_57,
+  ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL,
   ADVERSE_EFFECTS_EVIDENCE_METHOD,
   findAdverseEffectArticleBySlug,
   mapConfidenceLabel,
@@ -44,16 +44,28 @@ function formatSourceTypeLabel(type: string, isEn: boolean): string {
   const map: Record<string, { tr: string; en: string }> = {
     randomized_trial: { tr: 'Randomize Kontrollü Çalışma', en: 'Randomized Trial' },
     meta_analysis: { tr: 'Meta-Analiz', en: 'Meta-Analysis' },
+    rct_meta_analysis: { tr: 'RCT Meta-Analizi', en: 'RCT Meta-Analysis' },
     network_meta_analysis: { tr: 'Ağ Meta-Analizi', en: 'Network Meta-Analysis' },
     systematic_review: { tr: 'Sistematik Derleme', en: 'Systematic Review' },
     regulatory_safety_review: { tr: 'Düzenleyici Güvenlik Değerlendirmesi', en: 'Regulatory Safety Review' },
+    regulatory_label: { tr: 'Resmî İlaç Ürün Bilgisi / Uyarı', en: 'Official Regulatory Label' },
+    government_guideline: { tr: 'Resmî Kamu Sağlık Kılavuzu', en: 'Government Health Guideline' },
     observational_cohort: { tr: 'Gözlemsel Kohort', en: 'Observational Cohort' },
+    longitudinal_cohort: { tr: 'Longitudinal Kohort', en: 'Longitudinal Cohort' },
+    prospective_cohort: { tr: 'Prospektif Kohort', en: 'Prospective Cohort' },
+    nested_case_control: { tr: 'İç İçe Olgu-Kontrol', en: 'Nested Case-Control' },
+    case_control: { tr: 'Olgu-Kontrol Çalışması', en: 'Case-Control Study' },
     pooled_rct_posthoc: { tr: 'Birleştirilmiş RCT Post-Hoc Analizi', en: 'Pooled RCT Post-Hoc Analysis' },
+    pooled_rct_analysis: { tr: 'Birleştirilmiş RCT Analizi', en: 'Pooled RCT Analysis' },
+    pooled_trial_analysis: { tr: 'Birleştirilmiş Çalışma Analizi', en: 'Pooled Trial Analysis' },
     pharmacovigilance_study: { tr: 'Farmakovijilans Çalışması', en: 'Pharmacovigilance Study' },
     rct_secondary_analysis: { tr: 'RCT İkincil Analizi', en: 'RCT Secondary Analysis' },
+    trial_secondary_analysis: { tr: 'Çalışma İkincil Analizi', en: 'Trial Secondary Analysis' },
     controlled_trial: { tr: 'Kontrollü Çalışma', en: 'Controlled Trial' },
     open_label_extension: { tr: 'Açık Etiketli Uzatma Çalışması', en: 'Open-Label Extension' },
     critical_evidence_review: { tr: 'Eleştirel Kanıt İncelemesi', en: 'Critical Evidence Review' },
+    critical_review: { tr: 'Eleştirel Derleme', en: 'Critical Review' },
+    academic_book_chapter: { tr: 'Akademik Kitap Bölümü', en: 'Academic Book Chapter' },
     professional_guideline: { tr: 'Klinik Uygulama Kılavuzu', en: 'Clinical Practice Guideline' }
   };
   const found = map[type];
@@ -146,7 +158,7 @@ export const AdverseEffectsAtlasView: React.FC<AdverseEffectsAtlasViewProps> = (
     return (
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {sourceIds.map((sid) => {
-          const entry = ADVERSE_EFFECTS_BIBLIOGRAPHY_57[sid];
+          const entry = ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[sid];
           if (!entry) return null;
           return (
             <a
@@ -183,7 +195,7 @@ export const AdverseEffectsAtlasView: React.FC<AdverseEffectsAtlasViewProps> = (
     const seenSourceIds = new Set<string>();
     const collectSourceId = (sid: string) => {
       if (seenSourceIds.has(sid)) return;
-      const entry = ADVERSE_EFFECTS_BIBLIOGRAPHY_57[sid];
+      const entry = ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[sid];
       if (entry) {
         seenSourceIds.add(sid);
         citedSourceEntries.push(entry);
@@ -344,10 +356,17 @@ export const AdverseEffectsAtlasView: React.FC<AdverseEffectsAtlasViewProps> = (
                 <p className="text-sm font-medium text-[#0F1C2E]">
                   {isEn ? ec.claimEN : ec.claimTR}
                 </p>
-                {!isEn && ec.limitationsTR && (
+                {isEn && ec.limitationsEN ? (
                   <p className="text-xs text-[#64748B]">
-                    <strong>Kısıtlılık:</strong> {ec.limitationsTR}
+                    <strong>Limitation:</strong> {ec.limitationsEN}
                   </p>
+                ) : (
+                  !isEn &&
+                  ec.limitationsTR && (
+                    <p className="text-xs text-[#64748B]">
+                      <strong>Kısıtlılık:</strong> {ec.limitationsTR}
+                    </p>
+                  )
                 )}
               </div>
             ))}
@@ -404,10 +423,17 @@ export const AdverseEffectsAtlasView: React.FC<AdverseEffectsAtlasViewProps> = (
                 <p className="text-xs text-[#475569]">
                   {getTierDescription(cm.evidenceTier, isEn)}
                 </p>
-                {!isEn && cm.limitationsTR && (
+                {isEn && cm.limitationsEN ? (
                   <p className="text-xs text-[#64748B]">
-                    <strong>Kısıtlılık:</strong> {cm.limitationsTR}
+                    <strong>Limitation:</strong> {cm.limitationsEN}
                   </p>
+                ) : (
+                  !isEn &&
+                  cm.limitationsTR && (
+                    <p className="text-xs text-[#64748B]">
+                      <strong>Kısıtlılık:</strong> {cm.limitationsTR}
+                    </p>
+                  )
                 )}
                 {renderSourceBadgeLinks(cm.sourceIds)}
               </div>
@@ -508,6 +534,17 @@ export const AdverseEffectsAtlasView: React.FC<AdverseEffectsAtlasViewProps> = (
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
+              href={isEn ? '/en/medications-hub' : '/ilaclar'}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigatePortal('medications_hub');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#1E3A5F] hover:border-[#0F1C2E] transition-colors"
+            >
+              <Pill className="w-3.5 h-3.5" />
+              {isEn ? 'Clinical Pharmacology & Pharmacovigilance' : 'Klinik Farmakoloji & Farmakovijilans'}
+            </a>
+            <a
               href={isEn ? '/en/clinical' : '/klinik'}
               onClick={(e) => {
                 e.preventDefault();
@@ -526,6 +563,21 @@ export const AdverseEffectsAtlasView: React.FC<AdverseEffectsAtlasViewProps> = (
   // ATLAS INDEX VIEW
   return (
     <div className="space-y-6 text-[#0F1C2E]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <a
+          href={isEn ? '/en/medications-hub' : '/ilaclar'}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigatePortal('medications_hub');
+          }}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E3A5F] hover:text-[#0F1C2E] transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          {isEn
+            ? 'Clinical Pharmacology & Pharmacovigilance Hub'
+            : 'Klinik Farmakoloji & Farmakovijilans Merkezi'}
+        </a>
+      </div>
       <header className="bg-gradient-to-br from-[#0F1C2E] to-[#17283C] border border-[#1E334D] rounded-2xl p-6 sm:p-8 text-white shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#AABDD1]">
@@ -545,8 +597,8 @@ export const AdverseEffectsAtlasView: React.FC<AdverseEffectsAtlasViewProps> = (
         </h1>
         <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-3xl">
           {isEn
-            ? 'Eleven outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis, sleep disturbance and suicidality across metabolic, dermatologic, respiratory, steroid, anti-infective, hormonal and neurologic agents.'
-            : 'Metabolik, dermatolojik, solunum, kortikosteroid, antienfektif, hormonal ve nörolojik ilaçlarda depresyon, anksiyete, mani, psikoz, uyku bozukluğu ve intihar düşüncesi kanıtlarını sonlanım düzeyinde inceleyen 11 yapılandırılmış rehber.'}
+            ? 'Outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis, sleep disturbance and suicidality across metabolic, dermatologic, respiratory, steroid, anti-infective, hormonal, cardiovascular, urologic and neurologic agents.'
+            : 'Metabolik, dermatolojik, solunum, kortikosteroid, antienfektif, hormonal, kardiyovasküler, ürolojik ve nörolojik ilaçlarda depresyon, anksiyete, mani, psikoz, uyku bozukluğu ve intihar düşüncesi kanıtlarını sonlanım düzeyinde inceleyen güvenlik atlası.'}
         </p>
       </header>
 
@@ -573,7 +625,9 @@ export const AdverseEffectsAtlasView: React.FC<AdverseEffectsAtlasViewProps> = (
           className="rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F1C2E] focus:outline-none focus:border-[#0F1C2E]"
         >
           <option value="all">
-            {isEn ? 'All Therapeutic Areas (11)' : 'Tüm Tedavi Alanları (11)'}
+            {isEn
+              ? 'All Therapeutic Areas'
+              : 'Tüm Tedavi Alanları'}
           </option>
           {categories.map((cat) => {
             const label = ADVERSE_EFFECT_CATEGORY_LABELS[cat];

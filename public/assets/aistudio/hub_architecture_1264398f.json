@@ -1,0 +1,162 @@
+{
+  "schema": "TRPSYCH-MEDICATION-HUB-ARCHITECTURE-1.0",
+  "date": "2026-12-19",
+  "sourceRepo": "flexcodingonly/Psychguide",
+  "baselineCommit": "d0613c7996751830a1a2f9a8a2762f0c67203fc9",
+  "existingSeoBaseline": {
+    "sitemapURLs": 2694,
+    "trURLs": 1347,
+    "enURLs": 1347,
+    "mappedSearchQueries": 42591,
+    "existingPsychotropicMonographs": 159,
+    "existingAdverseEffectTopics": 11
+  },
+  "principle": "ONE ENTRY / MANY DISTINCT CONTENT DESTINATIONS. No route deletion, no component rewrite.",
+  "proposedHub": {
+    "nameTR": "İlaçlar",
+    "nameEN": "Medications Hub",
+    "pathTR": "/ilaclar",
+    "pathEN": "/en/medications-hub",
+    "preferredPortalId": "medications_hub",
+    "note": "Use /en/medications-hub to avoid conflict with pre-existing /en/clinical/medications. Check if /ilaclar is already an independent published route; if so reuse it, do not duplicate. Both are proposed URLs, not verified live.",
+    "design": {
+      "theme": "oxford_navy_ivory",
+      "navy": "#101C2D",
+      "surface": "#18283D",
+      "border": "#34465C",
+      "ivory": "#F7F8F6",
+      "accent": "#D4AF63",
+      "layout": "compact premium bento, 3 primary destinations + expandable specialist tools, not a giant menu",
+      "hero": "prominent universal medication search with scope badges; two lines max; professional and public perspectives in same hub",
+      "mobile": "single column primary navigation, accordions for secondary modules, no horizontal overflow"
+    },
+    "primaryDestinations": [
+      {
+        "id": "psychotropics",
+        "labelTR": "Psikiyatrik İlaç Rehberi",
+        "labelEN": "Psychotropic Drug Library",
+        "existingTR": "/klinik/tedaviler",
+        "existingEN": "/en/clinical/medications",
+        "meaning": "159 existing monographs; maintain their individual deep links"
+      },
+      {
+        "id": "nonpsych_side_effects",
+        "labelTR": "Psikiyatri Dışı İlaçların Ruhsal Etkileri",
+        "labelEN": "Psychiatric Effects of Non-Psychiatric Drugs",
+        "existingTR": "/ilaclarin-psikiyatrik-yan-etkileri",
+        "existingEN": "/en/psychiatric-side-effects-of-medications",
+        "meaning": "11 existing topics + new article series; one canonical per topic"
+      },
+      {
+        "id": "prescribing",
+        "labelTR": "Reçeteleme Asistanı",
+        "labelEN": "Prescribing Assistant",
+        "existingTR": "/receteleme-asistani",
+        "existingEN": "/en/prescribing-assistant",
+        "meaning": "Renal/Hepatic/Cardiac tabs and existing evidence preserved"
+      }
+    ],
+    "secondaryTools": [
+      {
+        "id": "drug_interactions",
+        "labelTR": "Etkileşimler",
+        "action": "link existing interaction tool, do not clone"
+      },
+      {
+        "id": "medpsych_nexus",
+        "labelTR": "Sistemik Tıp ve Psikiyatri",
+        "existingTR": "/klinik/sistemik-tip",
+        "existingEN": "/en/clinical/systemic-medicine"
+      },
+      {
+        "id": "comparison",
+        "labelTR": "Karşılaştırmalar",
+        "action": "reuse existing medication comparison module"
+      },
+      {
+        "id": "academix",
+        "labelTR": "İlaçlarla İlgili Bilimsel Kanıtlar",
+        "existingTR": "/kanit-merkezi",
+        "existingEN": "/en/evidence-hub"
+      }
+    ],
+    "searchPolicy": {
+      "singleInput": true,
+      "scopeFilters": [
+        "all",
+        "psychotropics",
+        "nonpsych",
+        "clinical_tools"
+      ],
+      "showSourceOnResult": true,
+      "doNotDuplicateMedicineRecords": true,
+      "showTR_ENAliases": true,
+      "searchBothMoleculeAndPopularBrandName": true,
+      "noQueryParameterIndexing": true,
+      "resultPathMustBeCanonical": true
+    },
+    "breadcrumbTR": [
+      "Ana Sayfa",
+      "İlaçlar",
+      "İlgili Bölüm",
+      "Makale"
+    ],
+    "crosslinking": "Clinician and public crosslinks when relevant; no unrelated drug recommendations."
+  },
+  "navigationRules": [
+    "One prominent Ilaçlar entry in site header and homepage; no repeated large tiles on every page",
+    "Keep all current specialized portals live at original URLs",
+    "Existing /klinik/tedaviler remains the primary psychotropic monograph directory; hub is overview, not duplicate article registry",
+    "Adverse-effects atlas is cross-discipline educational content, not additional psychotropic medication monographs",
+    "The hub must introduce each destination with distinct text, not reprint all article bodies",
+    "For old direct links, do not redirect or change canonical",
+    "Create only two new hub landing URLs when not already existing."
+  ],
+  "newArticlePathPolicy": {
+    "pathTR": "/ilaclarin-psikiyatrik-yan-etkileri/{slugTR}",
+    "pathEN": "/en/psychiatric-side-effects-of-medications/{slugEN}",
+    "newTopicCount": 13,
+    "expectedNewArticleURLs": 26,
+    "newHubURLsIfUnoccupied": 2,
+    "existingPublishedRoutesDoNotChange": true
+  },
+  "SEO": {
+    "canonicalHost": "https://trpsikiyatri.com",
+    "secondaryActiveHost": "https://psikiyatri.io",
+    "noGlobalRedirect": true,
+    "reviewPendingNoindexByDefault": false,
+    "semanticSearchQueriesAreNotMeasuredGoogleVolume": true,
+    "needUniqueDirectAnswers": true,
+    "uniqueTitleDescription": true,
+    "hreflangReciprocal": true,
+    "staticHTMLPrerendered": true,
+    "allGenuineRoutesInSitemap": true,
+    "noDuplicateQueryUrls": true,
+    "noFabricatedFAQSchema": true
+  },
+  "techFilesToInspect": [
+    "src/utils/routeCore.ts",
+    "src/utils/seoConfig.ts",
+    "src/App.tsx",
+    "src/types.ts",
+    "src/components/ClinicalHubView.tsx",
+    "src/components/MedicationsView.tsx",
+    "src/components/AdverseEffectsAtlasView.tsx",
+    "src/data/psychiatricAdverseEffectsData.ts",
+    "scripts/generate-sitemap.ts",
+    "public/.htaccess",
+    "public/_redirects"
+  ],
+  "acceptanceTests": [
+    "All 159 existing medication IDs preserved",
+    "11 previously published adverse-effects article slugs preserved",
+    "13 added articles complete bilingual content and sourceIds",
+    "All existing SEO routes preserved; report real before and after counts",
+    "No duplicate hub/atlas pages with conflicting canonical",
+    "Existing mobile nav and existing portal routes unaffected",
+    "No live Google indexing claim without Search Console",
+    "Unknown article slug returns actual 404, not SPA shell with 200",
+    "Evidence-level annotation explicitly not formal GRADE",
+    "All source links clickable; no placeholder citations"
+  ]
+}

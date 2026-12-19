@@ -2,6 +2,7 @@ import React, { Suspense, useState, useEffect, useLayoutEffect, useRef } from 'r
 import { TopNavHeader } from './components/TopNavHeader';
 import { HomePortalView } from './components/HomePortalView';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { ReaderSurface } from './components/reader/ReaderSurface';
 import { AppLanguage, NavSection, UserPortalMode } from './types';
 
 const ResourcesPortalView = React.lazy(() =>
@@ -91,6 +92,9 @@ const EvidenceConstellationView = React.lazy(() =>
 );
 const PrescribingAssistantView = React.lazy(() =>
   import('./components/PrescribingAssistantView').then((m) => ({ default: m.PrescribingAssistantView }))
+);
+const PharmacologyHubView = React.lazy(() =>
+  import('./components/PharmacologyHubView').then((m) => ({ default: m.PharmacologyHubView }))
 );
 const MedCalcHubView = React.lazy(() =>
   import('./components/MedCalcHubView').then((m) => ({ default: m.MedCalcHubView }))
@@ -665,6 +669,12 @@ export default function App() {
     }
   };
 
+  const handleOpenPrescribingCompare = () => {
+    setPrescribingCompareMode(true);
+    setPrescribingQueryActive(true);
+    handleNavigatePortal('prescribing_assistant', undefined, undefined, { preserveSearch: true });
+  };
+
   const handleSearchWithQuery = (q: string) => {
     setSearchInitialQuery(q);
     setHasOpenedSearch(true);
@@ -801,6 +811,23 @@ export default function App() {
             : 'Bozukluk, İlaç, Nörobiyoloji ve Kılavuz Bilgi Ağı',
         category: 'portal',
         portal: 'evidence_constellation'
+      });
+    } else if (userMode === 'medications_hub') {
+      const routeState: RouteState = { portal: 'medications_hub', lang };
+      updateRouteUrl(routeState, useReplace);
+      syncSeoMetadata(routeState);
+      addRecentlyViewed({
+        id: 'medications-hub-portal',
+        title:
+          lang === 'en'
+            ? 'Clinical Pharmacology & Pharmacovigilance'
+            : 'Klinik Farmakoloji & Farmakovijilans',
+        subtitle:
+          lang === 'en'
+            ? 'Psychopharmacology, Medication Safety & Prescribing Tools'
+            : 'Psikofarmakoloji, Tedavi Güvenliği ve Klinik Karar Desteği',
+        category: 'clinical',
+        portal: 'medications_hub'
       });
     } else if (userMode === 'prescribing_assistant') {
       const routeState: RouteState = { portal: 'prescribing_assistant', lang };
@@ -1142,6 +1169,57 @@ export default function App() {
     'references'
   ];
 
+  const READER_ELIGIBLE_CLINICAL_SECTIONS = new Set<NavSection>([
+    'disorders',
+    'treatments',
+    'emergency',
+    'special_areas',
+    'references'
+  ]);
+
+  const isReaderEligible =
+    !isNotFound &&
+    (userMode === 'patient' ||
+      userMode === 'adverse_effects' ||
+      userMode === 'medpsych_nexus' ||
+      userMode === 'lab_atlas' ||
+      userMode === 'psychopedia' ||
+      userMode === 'phenomena' ||
+      userMode === 'merak' ||
+      userMode === 'psychodynamic' ||
+      userMode === 'sexual_health' ||
+      userMode === 'neuropsychiatry' ||
+      userMode === 'child_psychiatry' ||
+      userMode === 'research' ||
+      userMode === 'resources' ||
+      userMode === 'about' ||
+      userMode === 'legal' ||
+      (userMode === 'professional' &&
+        Boolean(activeSection) &&
+        READER_ELIGIBLE_CLINICAL_SECTIONS.has(activeSection!)));
+
+  const isReaderDarkPortal =
+    !isNotFound &&
+    (userMode === 'merak' || userMode === 'psychopedia' || userMode === 'phenomena');
+
+  const readerRouteKey = `${lang}:${userMode}:${activeSection || ''}:${
+    selectedDisorderId ||
+    selectedMedicationId ||
+    selectedEmergencyId ||
+    selectedSpecialAreaId ||
+    patientTarget ||
+    sexualHealthTarget ||
+    neuropsychiatryTarget ||
+    selectedPsychArticleId ||
+    researchTargetId ||
+    labAtlasTargetSlug ||
+    medPsychTargetSlug ||
+    adverseEffectsTargetSlug ||
+    merakTarget ||
+    phenomenaTarget ||
+    ''
+  }`;
+
   return (
     <LanguageProvider lang={lang} setLanguage={handleSwitchLanguage}>
       <div
@@ -1155,7 +1233,11 @@ export default function App() {
                 : 'bg-[#F7F8F6] text-[#0F1C2E]'
         }`}
       >
-        {!(!isNotFound && (userMode === 'merak' || userMode === 'psychopedia' || userMode === 'phenomena')) && <MedicalNetworkBackground />}
+        {!(!isNotFound && (userMode === 'merak' || userMode === 'psychopedia' || userMode === 'phenomena')) && (
+          <div data-network-bg="true">
+            <MedicalNetworkBackground />
+          </div>
+        )}
 
         {/* Unified Top Editorial Navigation */}
         <TopNavHeader
@@ -1235,7 +1317,12 @@ export default function App() {
               </div>
             </div>
           ) : (
-            <>
+            <ReaderSurface
+              enabled={isReaderEligible}
+              isEn={lang === 'en'}
+              isDarkPortal={isReaderDarkPortal}
+              routeKey={readerRouteKey}
+            >
               {userMode === 'home' && (
                 <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
                   <HomePortalView
@@ -1408,6 +1495,38 @@ export default function App() {
                     />
                   </Suspense>
                 </ErrorBoundary>
+              )}
+
+              {userMode === 'medications_hub' && (
+                <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
+                  <ErrorBoundary
+                    resetKey={`pharmacology-hub-${lang}`}
+                    lang={lang}
+                    compact
+                    onReturnHome={() => handleNavigatePortal('home')}
+                  >
+                    <Suspense
+                      fallback={
+                        <div className="bg-white border border-[#D5DEE7] rounded-2xl p-8 text-center space-y-2">
+                          <div className="text-xs font-mono uppercase tracking-[0.09em] text-[#52677F]">
+                            TRPSYCH LABS · CLINICAL PHARMACOLOGY
+                          </div>
+                          <p className="text-sm font-medium text-[#0F1C2E]">
+                            {lang === 'en'
+                              ? 'Loading Clinical Pharmacology & Pharmacovigilance...'
+                              : 'Klinik Farmakoloji & Farmakovijilans yükleniyor...'}
+                          </p>
+                        </div>
+                      }
+                    >
+                      <PharmacologyHubView
+                        onNavigatePortal={handleNavigatePortal}
+                        onOpenClinicalTool={handleOpenClinicalTool}
+                        onOpenPrescribingCompare={handleOpenPrescribingCompare}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
               )}
 
               {userMode === 'prescribing_assistant' && (
@@ -1976,7 +2095,7 @@ export default function App() {
           {userMode === 'professional' && activeSection && (
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-5">
               {/* Editorial Breadcrumb + Compact Module Header */}
-              <div className="space-y-3">
+              <div data-reader-peripheral="true" className="space-y-3">
                 <nav
                   aria-label={lang === 'en' ? 'Breadcrumb' : 'İçerik Yolu'}
                   className="flex items-center gap-1.5 text-xs text-[#4E616E] flex-wrap"
@@ -2092,7 +2211,7 @@ export default function App() {
               </ErrorBoundary>
             </div>
           )}
-            </>
+            </ReaderSurface>
           )}
         </main>
 
@@ -2169,6 +2288,19 @@ export default function App() {
                       className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
                     >
                       {ui.footer.clinical}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getRoutePath('medications_hub', undefined, undefined, lang)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        handleNavigatePortal('medications_hub');
+                      }}
+                      className="inline-flex items-center min-h-[26px] hover:text-[#F4F4F5] transition-colors"
+                    >
+                      {ui.nav.pharmacology}
                     </a>
                   </li>
                   <li>

@@ -19,18 +19,18 @@
     "totalCategoriesTarget": 15,
     "coreStrategicClusters": 42,
     "conversationalQueryGroups": 39,
-    "entityKeywordEntries": 3594,
+    "entityKeywordEntries": 3622,
     "internalSearchSynonymKeys": 94,
-    "totalCandidatesGenerated": 60565,
-    "uniqueMappedQueries": 42591,
-    "distinctSearchIntents": 40272,
-    "duplicatesRemoved": 12418,
-    "editorialPendingReviewCount": 285,
+    "totalCandidatesGenerated": 60849,
+    "uniqueMappedQueries": 42759,
+    "distinctSearchIntents": 40438,
+    "duplicatesRemoved": 12534,
+    "editorialPendingReviewCount": 298,
     "measuredDemandAvailable": false,
     "coverageByLanguage": {
-      "tr": 20972,
-      "enUsAndCanonical": 21619,
-      "enGbVariants": 943
+      "tr": 21055,
+      "enUsAndCanonical": 21704,
+      "enGbVariants": 945
     },
     "coverageByCategory": [
       {
@@ -41,9 +41,9 @@
       },
       {
         "category": "MEDICATION_MONOGRAPH",
-        "entitiesTr": 182,
-        "entitiesEn": 182,
-        "uniqueQueries": 7651
+        "entitiesTr": 196,
+        "entitiesEn": 196,
+        "uniqueQueries": 7819
       },
       {
         "category": "PSYCHIATRY_AZ",
@@ -125,10 +125,10 @@
       }
     ],
     "contentGapsCount": 396,
-    "supplementalSearchIndexEntriesTr": 1483,
-    "supplementalSearchIndexEntriesEn": 1483,
+    "supplementalSearchIndexEntriesTr": 1497,
+    "supplementalSearchIndexEntriesEn": 1497,
     "destinationAudit": {
-      "published_indexable": 2664,
+      "published_indexable": 2692,
       "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
@@ -139,7 +139,7 @@
   },
   "destinationAudit": {
     "counts": {
-      "published_indexable": 2664,
+      "published_indexable": 2692,
       "shared_canonical": 930,
       "internal_search_alias": 94,
       "unreviewed_draft_noindex": 0,
@@ -109489,6 +109489,57 @@
       ]
     },
     {
+      "id": "hub-pharmacology-tr",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "clinician",
+      "searchIntent": "medication_information",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclar",
+      "primaryKeyword": "klinik farmakoloji ve farmakovijilans psikiyatri",
+      "secondaryKeywords": [
+        "psikofarmakoloji monografları",
+        "ilaç güvenliği",
+        "psikiyatrik yan etkiler",
+        "reçeteleme asistanı"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Pharmacovigilance",
+        "Prescribing Assistant"
+      ]
+    },
+    {
+      "id": "hub-pharmacology-en",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "clinician",
+      "searchIntent": "medication_information",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/medications-hub",
+      "primaryKeyword": "clinical pharmacology and pharmacovigilance psychiatry",
+      "secondaryKeywords": [
+        "psychopharmacology library",
+        "medication safety",
+        "psychiatric adverse effects",
+        "prescribing assistant"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "relatedEntities": [
+        "Pharmacovigilance",
+        "Prescribing Assistant"
+      ]
+    },
+    {
       "id": "hub-prescribing-assistant-tr",
       "category": "MEDICATION_MONOGRAPH",
       "language": "tr",
@@ -117019,6 +117070,724 @@
       "relatedEntities": [
         "Addiction & Smoking Cessation",
         "varenicline"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-fentermin-topiramat-anksiyete-uykusuzluk",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk",
+      "primaryKeyword": "Fentermin/Topiramat: Anksiyete, Uykusuzluk ve Duygudurum",
+      "secondaryKeywords": [
+        "fentermin topiramat depresyon",
+        "Qsymia anksiyete",
+        "zayıflama hapı uykusuzluk"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Bu ilaç panik atak yapar mı?",
+        "Topiramatı birden kesmek doğru mu?"
+      ],
+      "relatedEntities": [
+        "Kilo Yönetimi ve Obezite Tedavileri"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-fentermin-topiramat-anksiyete-uykusuzluk",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia",
+      "primaryKeyword": "Phentermine/Topiramate: Anxiety, Insomnia and Mood",
+      "secondaryKeywords": [
+        "phentermine topiramate psychiatric side effects",
+        "Qsymia anxiety depression",
+        "weight loss pill insomnia"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can it mimic a panic attack?",
+        "Can the topiramate component be stopped suddenly?"
+      ],
+      "relatedEntities": [
+        "Weight Management & Obesity Therapies"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-naltrekson-bupropion-contrave-ruhsal-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler",
+      "primaryKeyword": "Naltrekson/Bupropion: Obezite Tedavisinde Ruhsal Etkiler",
+      "secondaryKeywords": [
+        "naltrekson bupropion depresyon",
+        "Contrave uyku bozukluğu",
+        "obezite ilacı anksiyete"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Contrave depresyonu kesin artırır mı?",
+        "Uykusuzluk başlarsa ne değerlendirilmeli?"
+      ],
+      "relatedEntities": [
+        "Kilo Yönetimi ve Obezite Tedavileri"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-naltrekson-bupropion-contrave-ruhsal-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health",
+      "primaryKeyword": "Naltrexone/Bupropion for Obesity: Psychiatric Effects",
+      "secondaryKeywords": [
+        "Contrave psychiatric side effects",
+        "naltrexone bupropion depression risk",
+        "naltrexone bupropion insomnia"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does Contrave necessarily increase depression?",
+        "What matters if insomnia develops?"
+      ],
+      "relatedEntities": [
+        "Weight Management & Obesity Therapies"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-metoklopramid-primperan-akatizi-panik",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik",
+      "primaryKeyword": "Metoklopramid (Primperan): Akatizi mi Panik Atak mı?",
+      "secondaryKeywords": [
+        "metoklopramid akatizi",
+        "Primperan panik atak",
+        "bulantı iğnesi huzursuzluk"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Primperan panik atağı gibi hissettirebilir mi?",
+        "Difenhidramin her zaman korur mu?"
+      ],
+      "relatedEntities": [
+        "Gastrointestinal ve Antiemetik İlaçlar"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-metoklopramid-primperan-akatizi-panik",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic",
+      "primaryKeyword": "Metoclopramide: Akathisia Versus Panic",
+      "secondaryKeywords": [
+        "metoclopramide akathisia",
+        "Reglan panic mimic",
+        "Primperan restlessness"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can metoclopramide feel like a panic attack?",
+        "Does prophylactic diphenhydramine always work?"
+      ],
+      "relatedEntities": [
+        "Gastrointestinal & Antiemetic Agents"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-pramipeksol-ropinirol-durtu-kontrol",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol",
+      "primaryKeyword": "Pramipeksol ve Ropinirol: Kumar, Alışveriş ve Dürtü Kontrolü",
+      "secondaryKeywords": [
+        "pramipeksol kumar bağımlılığı",
+        "ropinirol hiperseksüalite",
+        "Parkinson dürtü kontrol"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Parkinson ilacı kumar oynama davranışını başlatabilir mi?",
+        "İlaç hemen kesilmeli mi?"
+      ],
+      "relatedEntities": [
+        "Parkinson Hastalığı ve Dopamin Agonistleri"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-pramipeksol-ropinirol-durtu-kontrol",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control",
+      "primaryKeyword": "Pramipexole and Ropinirole: Impulse-Control Disorders",
+      "secondaryKeywords": [
+        "pramipexole compulsive gambling",
+        "ropinirole impulse control",
+        "dopamine agonist hypersexuality"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can a Parkinson drug trigger gambling behaviors?",
+        "Should treatment be stopped immediately?"
+      ],
+      "relatedEntities": [
+        "Parkinson Disease & Dopamine Agonists"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-perampanel-ofke-agresyon",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon",
+      "primaryKeyword": "Perampanel (Fycompa): Öfke, Agresyon ve Psikiyatrik Reaksiyonlar",
+      "secondaryKeywords": [
+        "perampanel öfke",
+        "Fycompa agresyon",
+        "epilepsi ilacı davranış"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Fycompa öfke yapabilir mi?",
+        "Tehlikeli davranışta ne yapılır?"
+      ],
+      "relatedEntities": [
+        "Nöroloji ve Antinöbet İlaçlar"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-perampanel-ofke-agresyon",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions",
+      "primaryKeyword": "Perampanel: Aggression and Behavioral Adverse Effects",
+      "secondaryKeywords": [
+        "perampanel psychiatric side effects",
+        "Fycompa aggression",
+        "perampanel behavioral changes"
+      ],
+      "synonyms": [],
+      "regionalVariants": [
+        "perampanel: aggression and behavioural adverse effects",
+        "perampanel behavioural changes"
+      ],
+      "naturalLanguageQuestions": [
+        "Can Fycompa cause anger?",
+        "What if behavior becomes dangerous?"
+      ],
+      "relatedEntities": [
+        "Neurology & Antiseizure Medications"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-alerji-ilaclari-difenhidramin-deliryum",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum",
+      "primaryKeyword": "Birinci Kuşak Antihistaminikler: Konfüzyon ve Deliryum",
+      "secondaryKeywords": [
+        "difenhidramin deliryum",
+        "antihistaminik yaşlı konfüzyon",
+        "uyku ilacı antikolinerjik"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Benadryl yaşlıda bilinç bulanıklığı yapabilir mi?",
+        "Bütün alerji ilaçları aynı mı?"
+      ],
+      "relatedEntities": [
+        "Alerji, Uyku ve Reçetesiz Antihistaminikler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-alerji-ilaclari-difenhidramin-deliryum",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium",
+      "primaryKeyword": "First-Generation Antihistamines: Confusion and Delirium",
+      "secondaryKeywords": [
+        "diphenhydramine delirium",
+        "Benadryl elderly confusion",
+        "antihistamine anticholinergic burden"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can Benadryl cause confusion in older adults?",
+        "Are all allergy medicines the same?"
+      ],
+      "relatedEntities": [
+        "Allergy, Sleep & OTC Antihistamines"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-oksibutinin-mesane-ilaci-bilissel-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler",
+      "primaryKeyword": "Oksibutinin ve Mesane Antimuskarinikleri: Bellek ve Deliryum",
+      "secondaryKeywords": [
+        "oksibutinin demans",
+        "mesane ilacı unutkanlık",
+        "antikolinerjik ilaçlar bellek"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Oksibutinin demans yapar mı?",
+        "Mesane ilacı ile uyku ilacı birlikte önemli mi?"
+      ],
+      "relatedEntities": [
+        "Üroloji ve Mesane Antikolinerjikleri"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-oksibutinin-mesane-ilaci-bilissel-etkiler",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects",
+      "primaryKeyword": "Oxybutynin and Bladder Antimuscarinics: Cognition",
+      "secondaryKeywords": [
+        "oxybutynin dementia risk",
+        "bladder medication memory problems",
+        "antimuscarinic delirium"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does oxybutynin cause dementia?",
+        "Does an OTC sleep remedy add risk?"
+      ],
+      "relatedEntities": [
+        "Urology & Bladder Anticholinergics"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-meflokin-sitma-ilaci-psikoz-kabus",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus",
+      "primaryKeyword": "Meflokin: Sıtma İlacının Psikiyatrik Uyarıları",
+      "secondaryKeywords": [
+        "meflokin kabus",
+        "sıtma ilacı depresyon",
+        "mefloquine psikoz"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Meflokin kabus yapabilir mi?",
+        "Depresyon öyküsünde kullanılır mı?"
+      ],
+      "relatedEntities": [
+        "Enfeksiyon ve Seyahat Tıbbı (Antimalaryaller)"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-meflokin-sitma-ilaci-psikoz-kabus",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects",
+      "primaryKeyword": "Mefloquine: Psychiatric Safety in Malaria Prevention",
+      "secondaryKeywords": [
+        "mefloquine depression",
+        "malaria pills nightmares",
+        "mefloquine contraindicated anxiety"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can mefloquine cause nightmares?",
+        "What if a traveler has depression history?"
+      ],
+      "relatedEntities": [
+        "Infectious Disease & Travel Medicine"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-efavirenz-hiv-ilaci-kabus-depresyon",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon",
+      "primaryKeyword": "Efavirenz: Canlı Rüyalar, Uyku ve Depresyon Tartışması",
+      "secondaryKeywords": [
+        "efavirenz depresyon",
+        "HIV ilacı canlı rüya",
+        "antiretroviral intihar riski"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Efavirenz kabus yapar mı?",
+        "HIV ilacı kesilmeli mi?"
+      ],
+      "relatedEntities": [
+        "HIV ve Antiretroviral Tedaviler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-efavirenz-hiv-ilaci-kabus-depresyon",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression",
+      "primaryKeyword": "Efavirenz: Vivid Dreams, Sleep and Depression",
+      "secondaryKeywords": [
+        "efavirenz vivid dreams",
+        "efavirenz suicide risk trial",
+        "antiretroviral neuropsychiatric effects"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does efavirenz cause vivid dreams?",
+        "Should antiretrovirals be stopped?"
+      ],
+      "relatedEntities": [
+        "HIV & Antiretroviral Therapies"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-roflumilast-koah-depresyon-uykusuzluk",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk",
+      "primaryKeyword": "Roflumilast: KOAH İlacında Uykusuzluk, Depresyon ve Güvenlik",
+      "secondaryKeywords": [
+        "roflumilast depresyon",
+        "Daliresp uykusuzluk",
+        "KOAH ilacı intihar riski"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Daliresp depresyon yapabilir mi?",
+        "Depresyon geçmişi önemli mi?"
+      ],
+      "relatedEntities": [
+        "Solunum Sistemi İlaçları"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-roflumilast-koah-depresyon-uykusuzluk",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia",
+      "primaryKeyword": "Roflumilast: Depression, Insomnia and Psychiatric Safety",
+      "secondaryKeywords": [
+        "roflumilast depression",
+        "Daliresp insomnia",
+        "COPD medicine suicidality"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can Daliresp worsen mood?",
+        "Does previous depression matter?"
+      ],
+      "relatedEntities": [
+        "Respiratory Medications"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-beta-bloker-propranolol-depresyon-kabus",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus",
+      "primaryKeyword": "Beta Blokerler: Propranolol Depresyon ve Kabus Yapar mı?",
+      "secondaryKeywords": [
+        "propranolol depresyon yapar mı",
+        "beta bloker kabus",
+        "tansiyon ilacı uykusuzluk"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Propranolol kesin depresyon yapar mı?",
+        "Beta bloker kabus yapar mı?"
+      ],
+      "relatedEntities": [
+        "Kardiyoloji ve Vasküler Tedaviler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-beta-bloker-propranolol-depresyon-kabus",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep",
+      "primaryKeyword": "Beta-Blockers: Depression, Sleep and Propranolol",
+      "secondaryKeywords": [
+        "beta blockers depression meta-analysis",
+        "propranolol nightmares evidence",
+        "beta blocker insomnia"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Does propranolol necessarily cause depression?",
+        "Can beta-blockers cause nightmares?"
+      ],
+      "relatedEntities": [
+        "Cardiology & Vascular Therapies"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-statinler-depresyon-hafiza-kaybi",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi",
+      "primaryKeyword": "Statinler: Depresyon ve Hafıza Kaybı İddiaları",
+      "secondaryKeywords": [
+        "statin depresyon",
+        "atorvastatin unutkanlık",
+        "rosuvastatin hafıza"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Statinler unutkanlık yapar mı?",
+        "Statin depresyonu tedavi eder mi?"
+      ],
+      "relatedEntities": [
+        "Kardiyoloji ve Vasküler Tedaviler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-statinler-depresyon-hafiza-kaybi",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence",
+      "primaryKeyword": "Statins: Depression and Memory Complaints",
+      "secondaryKeywords": [
+        "statins depression randomized trial",
+        "atorvastatin memory loss",
+        "rosuvastatin cognition"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Do statins cause memory loss?",
+        "Do statins treat depression?"
+      ],
+      "relatedEntities": [
+        "Cardiology & Vascular Therapies"
+      ]
+    },
+    {
+      "id": "adverse-effect-tr-levotiroksin-fazla-doz-anksiyete-uykusuzluk",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "tr",
+      "regionalLocales": [
+        "tr-TR"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk",
+      "primaryKeyword": "Levotiroksin: Fazla Hormon, Anksiyete ve Uykusuzluk",
+      "secondaryKeywords": [
+        "levotiroksin anksiyete",
+        "tiroid ilacı uykusuzluk",
+        "TSH baskılama çarpıntı"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Levotiroksin panik atağı taklit edebilir mi?",
+        "Normal TSH varsa ilaç kesin masum mu?"
+      ],
+      "relatedEntities": [
+        "Tiroid ve Endokrin Tedaviler"
+      ]
+    },
+    {
+      "id": "adverse-effect-en-levotiroksin-fazla-doz-anksiyete-uykusuzluk",
+      "category": "MEDICATION_MONOGRAPH",
+      "language": "en",
+      "regionalLocales": [
+        "en-US",
+        "en-GB"
+      ],
+      "audience": "both",
+      "searchIntent": "clinical_tool_usage",
+      "indexingStatus": "indexable",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia",
+      "primaryKeyword": "Levothyroxine: Excess Hormone, Anxiety and Insomnia",
+      "secondaryKeywords": [
+        "levothyroxine anxiety",
+        "thyroxine overtreatment insomnia",
+        "TSH suppression anxiety"
+      ],
+      "synonyms": [],
+      "regionalVariants": [],
+      "naturalLanguageQuestions": [
+        "Can levothyroxine excess mimic panic?",
+        "Does a normal TSH rule out all symptoms?"
+      ],
+      "relatedEntities": [
+        "Thyroid & Endocrine Therapies"
       ]
     },
     {

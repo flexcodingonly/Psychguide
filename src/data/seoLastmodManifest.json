@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "9e920fdda34d694c62062e7ab40d3f33f77810add5c82336a670f22e1e83e90e",
-    "lastmod": "2026-12-18"
+    "hash": "f9cd89717614b5e117f8ea87d9900dd970469fbd6e52672995474d1f8ac75bc7",
+    "lastmod": "2026-12-19"
   },
   "/kesfet": {
     "hash": "6251b94ec44e06a6aa01ef4672379426a4a58e12c38d494e9552748dfaceec84",
@@ -76,6 +76,10 @@
     "hash": "f2e7b0f5484371a29a46998d94109192927d59d34123d83c2a23291165d739a9",
     "lastmod": "2026-12-17"
   },
+  "/ilaclar": {
+    "hash": "e7eebfe8e4f48e8b634a0580d36ee1a6bfe97be1aa1e120f5f58c20aa950c525",
+    "lastmod": "2026-12-19"
+  },
   "/receteleme-asistani": {
     "hash": "c1aefa73b90b5f5bf77732d1c347cc84fa50bdbf8db21b038c0a26d7238fd4a7",
     "lastmod": "2026-12-19"
@@ -107,7 +111,7 @@
     "hash": "c07f80f44bb0bd6b728b2ee597c2d1a0fe943f69ceb8705908ce9d81202ba582"
   },
   "/klinik": {
-    "hash": "ebab72e7e0a73313e6390bf05b8b0da2615bdaa7c50eff883e35917b3d78201f",
+    "hash": "93f0452bfcbd7a036d34b888265a4875952a72a8ad215eae876cc12b330e55b5",
     "lastmod": "2026-12-19"
   },
   "/klinik/tablolar": {
@@ -4113,51 +4117,103 @@
     "lastmod": "2026-12-14"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri": {
-    "hash": "0f55ca2c174f4b8821a92dfe18194fa5243e781fcf238dc5a963211c918ad08a",
+    "hash": "bf8327aa20c05310b7a683b937dfdad25b8c61f86da179f654337e1f43a2c519",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/glp-1-psikiyatrik-guvenlik": {
-    "hash": "b509162513d2fa4483c2d6f0b43a12b15404a6faaf9c0d6de3f93fba7f9efb58",
+    "hash": "214767a181a30be031e4935cde76b3648af8038c315d6085f60657a91e7ca427",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/semaglutid-ozempic-wegovy-ruhsal-etkiler": {
-    "hash": "41fc1a07816d7c2fc7bd9c0552b2288cbcbcd3615442928f11563f60fd6fc455",
+    "hash": "4810124a868b9a371c9d7c6c313750dd0905c759d0060a5be1b47c99d325b49e",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/tirzepatid-mounjaro-zepbound-psikiyatrik-etkiler": {
-    "hash": "7a74adf238c231fd3ff16eb3cc08db81f231a8e8321c32a2e5fcc21dc5ab60ad",
+    "hash": "2c0149964f06e818a5e40b3711f6b5a39ebe9c27f8dc8539a8a7646a97040e14",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/finasterid-depresyon-intihar-riski": {
-    "hash": "dda819296f700cba4ca7bcb3210994d184019ff4a860cac35e11e028f8fbd5a8",
+    "hash": "1ed567179ec49252266d0786b3ee6694bea294be9ba60f5b38982c0d16723bbc",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/izotretinoin-ruhsal-yan-etkiler": {
-    "hash": "3da27c435abf0ab4e9179aefc9aba63209bf916f07727b361908adc734ea47bd",
+    "hash": "b321310de0e4f3c84bd025c3f04c35906128cc0348e1d78ebdc643bf66734f7b",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/montelukast-kabus-depresyon-anksiyete": {
-    "hash": "d0a2e0a18b0906369aed2d3a59b099feaf2b265ac40ea9538578fa6d0c799295",
+    "hash": "44588bc7f08a9c227daa6d6c9eba463114954ca1ee39f751e4e2717c8e046f6b",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/kortikosteroid-mani-psikoz-uykusuzluk": {
-    "hash": "193122fd6db69f0eb00f928822f832f660a1682906bbdeeb3d3698bb2e1697ed",
+    "hash": "d72790bd4357b6c29eb5d9416e018b850e008e350a3587a508e3ec3261748a40",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/florokinolon-anksiyete-psikoz-deliryum": {
-    "hash": "b15cb9e881120e7f1ed6e4d6cba10e6148d6ab83d91eac230660efa01240b579",
+    "hash": "e158ce4b09a2d85c6db71f93d903a11c209e3f1a2f25dd2c8fc7ea9ef9a94981",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/hormonal-kontrasepsiyon-depresyon-duygudurum": {
-    "hash": "bb03ac9f0d5d5fb6acd36471f32da47a5bf983c8d2deec97a857cda20f3719db",
+    "hash": "7ad338ab74779eb2f6048a3d7cdfbb4bd00d1be89b697dfd3e63f2517666167c",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite": {
-    "hash": "9728b535eb306a3db72eacf1568168b32266e1f627e38a5f2bb1818494911078",
+    "hash": "b878a7323951a6ab04e65e77cd3c6d9485c3e937e6ff4a425a30a94867e819ba",
     "lastmod": "2026-12-19"
   },
   "/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik": {
-    "hash": "634cb67542730e5d5e4e8d0ba63ce940fd75a5171a9ed2415200da6a8873e056",
+    "hash": "9399b7c87c30e2da399f316795386a4f09cc172d965aee591cf17eb0917fd91e",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk": {
+    "hash": "f79b0c7a4b633b4599d8d103eace2a28607a2a9720cc84e4105d1844d36639a4",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler": {
+    "hash": "a72efdc2a74f46605b26ade60911aa1558f5edb210224e28f3b49abbae23ab52",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik": {
+    "hash": "86742e602049d2e0bc715031b09c5b17ccad5b77bf2ad471fad813810410e618",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol": {
+    "hash": "e06984337e40b206285cb9158b1476ade963a82d6689293b961873c937783de8",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon": {
+    "hash": "40e977869b085fa4c4dd47de6ddcad3cd574e91515593eaf7eb6c01de09ad3ad",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum": {
+    "hash": "7b2e7e9b85f7226c126a864734e7169d11fb90a339aa8ba49f9fad756484a67a",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler": {
+    "hash": "68099890dbbb0ba44670435909aa406f21d6aa0200fa5ecfd0def5c8f999f1ae",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus": {
+    "hash": "07ca16c4b980bcd3cbf31cc43b265c7f82fc84903e7db51e3f044b7050d3b661",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon": {
+    "hash": "e43eaa0d4d27ad94a951335d849645b8cfaa56977f6b8a3ab6c7a78b5164efa1",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk": {
+    "hash": "1154870c5b8ed93bc3795322ae3d59842c1f02ac7bd80597a5164a77844da7de",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus": {
+    "hash": "30dd7b2670caec531d50838c2265739101101d111f37fd8651a15fe95406a021",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi": {
+    "hash": "163d23ed1f43a999ea1238dafb4f85efb108e6fa28ad4158fcba3494f7d7be9e",
+    "lastmod": "2026-12-19"
+  },
+  "/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk": {
+    "hash": "16af5e5aced6f9be5473d68cae1f1c8283853cd48d21d48292d439a6ad54cfd4",
     "lastmod": "2026-12-19"
   },
   "/merak": {
@@ -5229,8 +5285,8 @@
     "lastmod": "2026-12-16"
   },
   "/en": {
-    "hash": "8efe4f4c44cb2e4b59d7b928aa9218c81849f2fb51dd982596f1ff0396eafc55",
-    "lastmod": "2026-12-18"
+    "hash": "c4177d55c5c53b6272d77f0b6730d517c4210c77e0c8af4e24b7b0ed535a1c38",
+    "lastmod": "2026-12-19"
   },
   "/en/explore": {
     "hash": "16eaf55b2848a14087403095cc2871c5f2867d3001f7c17704ab4001f2fcff36",
@@ -5305,6 +5361,10 @@
     "hash": "a2b430d1ca761fc6ee6e89647e391f9f8f43721fda7aa008aa8b333c7989601e",
     "lastmod": "2026-12-17"
   },
+  "/en/medications-hub": {
+    "hash": "7cb350e29e83edcb9f446fff24eb6ae509bb65c6ff78cac4a4d2c46f9e6ac80c",
+    "lastmod": "2026-12-19"
+  },
   "/en/prescribing-assistant": {
     "hash": "82533c35d57f5612a23c2c8e727cb0ed67f2b766824217ac473452d70da96513",
     "lastmod": "2026-12-19"
@@ -5336,7 +5396,7 @@
     "hash": "04e9cde297fcfdd9cc7fe529efa9cf9d6d5bab337d09120941362220cd28e917"
   },
   "/en/clinical": {
-    "hash": "43516d685e7e085f659fcf35b6efadcb955853d4bc6f64e1215c8e71fbd38a7c",
+    "hash": "05f8acabca20fcfd8bb0e682945b62cd0919d3e51d5bdd8319a783c537baae11",
     "lastmod": "2026-12-19"
   },
   "/en/clinical/calculators": {
@@ -9365,51 +9425,103 @@
     "lastmod": "2026-12-14"
   },
   "/en/psychiatric-side-effects-of-medications": {
-    "hash": "3afc573609584587dc8067ae3cf37a3e0c2cc5b875fc9c97774e587e4dd6a544",
+    "hash": "5adb4c431f32224d5a85a3fcb1e3aedad0a9e48eee68f0616dc513e00d41c8cd",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/glp1-mental-health-suicidality": {
-    "hash": "856c4914de3765a90ad23a0dcc8048ec43d5662dd96d78577ece75e58282af2b",
+    "hash": "54b8f2dcfb037a49f75e55b728df337a9312d40b195429a1afaf53c6c74a484b",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/semaglutide-ozempic-wegovy-mental-health": {
-    "hash": "ad780d14516e84d4336a18318004f9af9cce6eada0e61f189136035d0b8f2ef3",
+    "hash": "5ac63a96f7b93cf39a91b5c5a55fd89f77abbdb362d4ddd42b065c4380e69819",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/tirzepatide-mounjaro-zepbound-mental-health": {
-    "hash": "31b08da9f28c2641f05e31228662168a855d25dd7f6f7fb0666da21de683c6b7",
+    "hash": "e0ae700319546db0e68b1bbd6e040d7c7f60068f2568925974aeba0dbdc6ebf8",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/finasteride-depression-suicidal-ideation": {
-    "hash": "869ccbf42e6243be370a21b0201a98aa544d6efa1809db83747c0c400bb48d66",
+    "hash": "b536e077062ffd9014f32cd4777136bb7536439fa24fec8856b97ad0da7128c6",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/isotretinoin-depression-suicide-risk": {
-    "hash": "92080ec51fa575a698e45227792e897c012379f619128cd69503acbf2223d520",
+    "hash": "851aeeb9291597a819e5815b3db00ef9e10831e3d8a3e180c1d699bab90852e9",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/montelukast-nightmares-anxiety": {
-    "hash": "f0ba2c82dd9f5e5ad0e1a25f7e3c89c6bbc00d830c8815ac3f99d86048d4c9d9",
+    "hash": "33c0227b884329af5b62ae6ea8be1752347c2c966ffae97f0bb267eadfe76cbf",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/corticosteroids-mania-psychosis": {
-    "hash": "28cd74b9afcb13c8a83fcdc26fb69d802294c2b9eae83471633eb075e3fddc42",
+    "hash": "12831dd5223a4b355291ca62c17a751b8acbb0cde72b71dc332d726ab1e53081",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/fluoroquinolones-delirium-psychosis": {
-    "hash": "b9f018022590190be14d22e7c72e56bce088c1c2465afd556858589b0708eaca",
+    "hash": "ffa53967e93d5080715d5d392086ca422258eb4157a697be3b09a7f29ecb1877",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/hormonal-contraception-depression": {
-    "hash": "6b3840e7a98e1ea18bb42c55198d571ee9299b4f82a12a289822666d088e8043",
+    "hash": "39847aba79114c709aae83d6f5aadd3859c88c62688eeece72d8efab3dc1fb5c",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/levetiracetam-irritability-aggression": {
-    "hash": "43edb805de68cb9a40a49acc226e00ba1c54772a9a1d11e89eb5dbbacbd07a12",
+    "hash": "a9ad1e83438866a63c6ffbb1a83ebf8fb1dd3f36bcf13e0d113b9bba75bd3a62",
     "lastmod": "2026-12-19"
   },
   "/en/psychiatric-side-effects-of-medications/varenicline-eagles-psychiatric-safety": {
-    "hash": "9674db51cb451e41959d04c6fae1e4806b67a9e4c0b8ee9c058cb1965cb41331",
+    "hash": "a23704dc69610f490847d7fd3cec11a55ccd4b4f289b0e3dd8760e6c56b75ab0",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia": {
+    "hash": "08fdc644497a5ec965508b78f0ba30051d9335a1f30c750c55ae9377d3532ef8",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health": {
+    "hash": "6fa68715c4702b7d87d828218026d7369830c9f827a1737def7d2effe9c815c9",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic": {
+    "hash": "74e0baa858c84089eca71141e1875ebe6fdde797b874656005e2502310c59675",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control": {
+    "hash": "8d4514f88dfd1c58d264ff36702aef139a7ee187e02bfef791800616ce1cf35a",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions": {
+    "hash": "32a8bdc0356ca7f6801568f38c686285c175c9beb0bb4313715a3c64c4c61e49",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium": {
+    "hash": "f88716f8277b61475062853c0d48af72bd9e8a310bc68a382057c0390f1195df",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects": {
+    "hash": "46baa2b3fc8398e6a9d4263ae337a8605feceeec4888929386feb6f44f8f7a38",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects": {
+    "hash": "f8f802a8bcd6c561161b54c4d8dc859b87e7f7b9ed15dc5b0830711290922b27",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression": {
+    "hash": "86bdf2e9ee698993ff2bbad69a7b788848d8fb9789e876b4d3cdca88a6084e23",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia": {
+    "hash": "69162c2aaa8466b4e0c9c2e15166a3162a099c56cc5391ae73104b90051bd0d0",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep": {
+    "hash": "34248b67b9d325459c3d78b07698d6ff424dd453cc2b8c4148e32327abf691c1",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence": {
+    "hash": "158dbc049ffa18e8f4e36a960c6d2409f2bb8e8125488841a28e3407ab585269",
+    "lastmod": "2026-12-19"
+  },
+  "/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia": {
+    "hash": "d57d782ce772eef07d655b6140d7aed36910e1418b03704a551c73373ca6cc54",
     "lastmod": "2026-12-19"
   },
   "/en/curiosity": {

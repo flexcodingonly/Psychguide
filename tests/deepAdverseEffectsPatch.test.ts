@@ -6,6 +6,7 @@ import { MEDICATIONS_DATA } from '../src/data/medicationsData';
 import { CURATED_EN_MEDICATIONS_EXPANSION } from '../src/i18n/enMedicationsExpansion';
 import {
   ADVERSE_EFFECTS_BIBLIOGRAPHY_57,
+  ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL,
   PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES,
   findAdverseEffectArticleBySlug,
   mapConfidenceLabel
@@ -47,10 +48,11 @@ test('Task A: All 159 medications preserved and 9 guarded patches replaced Daily
   }
 });
 
-test('Task B: 57 bibliography entries and 11 bilingual adverse-effect articles have zero broken sourceIds and clean EN labels', () => {
-  const bibIds = new Set(Object.keys(ADVERSE_EFFECTS_BIBLIOGRAPHY_57));
-  assert.equal(bibIds.size, 57);
-  assert.equal(PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length, 11);
+test('Task B: 95 bibliography entries (57 baseline + 38 expansion) and 24 bilingual adverse-effect articles have zero broken sourceIds and clean EN labels', () => {
+  assert.equal(Object.keys(ADVERSE_EFFECTS_BIBLIOGRAPHY_57).length, 57);
+  const bibIds = new Set(Object.keys(ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL));
+  assert.equal(bibIds.size, 95);
+  assert.equal(PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length, 24);
 
   for (const art of PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES) {
     assert.ok(art.slug && art.slugEN);
@@ -96,7 +98,7 @@ test('Task C: 24 adverse-effect routes resolve, stay indexable, and unknown sub-
   assert.equal(missingRoute.isNotFound, true);
 
   const seoRoutes = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/seo-routes.json'), 'utf8'));
-  assert.equal(seoRoutes.counts.indexableTotal, 2694);
+  assert.equal(seoRoutes.counts.indexableTotal, 2722);
   for (const art of PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES) {
     assert.ok(seoRoutes.routes[art.canonicalPathTR], `Missing TR route ${art.canonicalPathTR}`);
     assert.ok(seoRoutes.routes[art.canonicalPathEN], `Missing EN route ${art.canonicalPathEN}`);

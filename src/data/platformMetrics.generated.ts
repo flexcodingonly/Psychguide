@@ -18,8 +18,8 @@ export const PLATFORM_METRICS = {
   researchStudiesTotal: 25,
   experimental3DLabsTotal: 10,
   psychodynamicArticlesTotal: 20,
-  indexableRoutesTotal: 2694,
-  indexableRoutesTr: 1347,
-  indexableRoutesEn: 1347,
+  indexableRoutesTotal: 2722,
+  indexableRoutesTr: 1361,
+  indexableRoutesEn: 1361,
   noIndexRoutesTotal: 0
 } as const;

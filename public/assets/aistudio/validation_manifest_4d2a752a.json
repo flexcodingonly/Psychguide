@@ -1,0 +1,32 @@
+{
+  "schema": "TRPSYCH-CONTENT-VALIDATION-V1",
+  "topicCount": 13,
+  "newBilingualArticleRoutes": 26,
+  "existingTopicsToPreserve": 11,
+  "expectedTopicCountAfter": 24,
+  "scientificSourceCount": 38,
+  "publishedArticleURLs": null,
+  "newHubPagesRequested": 2,
+  "totalNewURLsIfBothHubsNew": 28,
+  "baselineSitemapRoutes": 2694,
+  "projectedSitemapURLsIfNoOverlap": 2722,
+  "sourceCrossReferencesValid": true,
+  "sourceMetadataScope": "web_search_or_read; do not label all individual identifiers fully audited",
+  "clinicalApprovalClaimed": false,
+  "liveDeploymentVerified": false,
+  "checksRequired": [
+    "unique slugTR/slugEN",
+    "sourceIds all exist",
+    "all new articles bilingual",
+    "no old 11 article replacement",
+    "all old 159 drug monographs remain",
+    "new hub navigation forwards to canonical existing URLs",
+    "only two new landing routes; no duplicate existing medical directories",
+    "all valid new routes prerender HTML and 200",
+    "all invalid article slugs genuine 404",
+    "every new article self-canonical primary host plus reciprocal hreflang",
+    "source links HTTP validation where available",
+    "build and CI green",
+    "Search Console indexing not inferred from technical build"
+  ]
+}

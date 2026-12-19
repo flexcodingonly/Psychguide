@@ -253,7 +253,7 @@ export const ClinicalTablesView: React.FC<ClinicalTablesViewProps> = ({
         {
           id: 'prescribing',
           name: isEn ? 'Organ Function & Drug Compare' : 'Organ Güvenliği & İlaç Karşılaştırma',
-          desc: isEn ? 'Renal, hepatic, cardiac prescribing safety across 159 monographs' : '159 monografta böbrek, karaciğer ve kalp reçeteleme güvenliği',
+          desc: isEn ? 'Renal, hepatic, cardiac prescribing safety across psychotropics' : 'Psikotrop ilaçlarda böbrek, karaciğer ve kalp reçeteleme güvenliği',
           icon: <Pill className="w-3.5 h-3.5" />
         }
       ]

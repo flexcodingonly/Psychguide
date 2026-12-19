@@ -1,0 +1,15 @@
+TRPsych Labs — Medication Hub and Non-Psychiatric Drug Safety Expansion
+Date: 2026-12-19
+Based on main d0613c7 (19 Dec 2026)
+
+13 evidence-based articles / 26 TR+EN content pages
+2 proposed hub pages /ilaclar and /en/medications-hub (must check collisions)
+38 unique web-identified scientific or official sources
+Existing 11 safety articles and 159 drug monographs must stay unchanged
+Baseline sitemap: 2694 / mapped search queries: 42591 (internal mappings, not measured Google demand)
+
+LOWEST COST:
+Attach only COMPACT_MASTER.json and paste AI_STUDIO_LOW_COST_PROMPT.txt.
+Do not attach individual JSONs together with master.
+
+References were matched to web search records and/or content snippets; not every PMID/DOI was independently inspected end-to-end. Clinician editorial review remains pending.

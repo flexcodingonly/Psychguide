@@ -211,7 +211,11 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-5">
       {/* View Switcher Strip */}
-      <div className="border border-[#D5DEE7] bg-white px-4 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3">
+      <div
+        data-reader-peripheral="true"
+        data-reader-ignore="true"
+        className="border border-[#D5DEE7] bg-white px-4 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3"
+      >
         <div className="flex items-center gap-2.5 text-sm text-[#3B4E5C]">
           <div className="w-8 h-8 rounded-lg bg-[#E9EEF3] flex items-center justify-center">
             <BookOpen className="w-4 h-4 text-[#1B2A41]" />
@@ -269,7 +273,11 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
       </div>
 
       {/* Filter, Search and A-Z Bar */}
-      <div className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 space-y-3">
+      <div
+        data-reader-peripheral="true"
+        data-reader-ignore="true"
+        className="bg-[#F7F8F6] border border-[#D5DEE7] rounded-2xl p-4 space-y-3"
+      >
         <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="relative w-full md:w-80">
             <Search className="w-4 h-4 text-[#566A77] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -471,9 +479,12 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
           </div>
         )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div data-reader-article-grid="true" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Disorders Sidebar List (below detail on mobile) */}
-        <div className="order-2 lg:order-1 lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1">
+        <div
+          data-reader-peripheral="true"
+          className="order-2 lg:order-1 lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1"
+        >
           {filteredDisorders.length === 0 ? (
             <div className="p-6 text-center text-[#566A77] bg-white border border-[#D5DEE7] text-xs rounded-xl">
               {isEn ? 'No diagnostic criteria matched your search.' : 'Aramanızla eşleşen tanı ölçütü bulunamadı.'}
@@ -528,7 +539,10 @@ Sınırlılık & Uyarı: Bu özet telifsiz klinik referans sentezidir; resmi DSM
         </div>
 
         {/* Right Column: Full Detail Card (content-first on mobile) */}
-        <div className="order-1 lg:order-2 lg:col-span-8 bg-white border border-[#D5DEE7] overflow-hidden rounded-2xl">
+        <div
+          data-reader-article="true"
+          className="order-1 lg:order-2 lg:col-span-8 bg-white border border-[#D5DEE7] overflow-hidden rounded-2xl"
+        >
           {/* Header of Active Disorder */}
           <div className="relative overflow-hidden p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
             <CoordinateGridOrnament className="absolute -right-3 -top-3 w-36 h-36 text-[#1B2A41]/[0.07]" />

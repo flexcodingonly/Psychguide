@@ -209,6 +209,7 @@ export interface ClientSearchIndexRecord {
     | 'lab_atlas'
     | 'medpsych_nexus'
     | 'adverse_effects'
+    | 'medications_hub'
     | 'prescribing_assistant'
     | 'evidence_hub'
     | 'evidence_constellation'
@@ -3593,6 +3594,36 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
     ),
     buildRecord(
       {
+        id: 'hub-pharmacology-tr',
+        category: 'MEDICATION_MONOGRAPH',
+        language: 'tr',
+        audience: 'clinician',
+        searchIntent: 'medication_information',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/ilaclar`,
+        primaryKeyword: 'klinik farmakoloji ve farmakovijilans psikiyatri',
+        secondaryKeywords: ['psikofarmakoloji monografları', 'ilaç güvenliği', 'psikiyatrik yan etkiler', 'reçeteleme asistanı'],
+        relatedEntities: ['Pharmacovigilance', 'Prescribing Assistant']
+      },
+      stats
+    ),
+    buildRecord(
+      {
+        id: 'hub-pharmacology-en',
+        category: 'MEDICATION_MONOGRAPH',
+        language: 'en',
+        audience: 'clinician',
+        searchIntent: 'medication_information',
+        indexingStatus: 'indexable',
+        canonicalUrl: `${primaryDomain}/en/medications-hub`,
+        primaryKeyword: 'clinical pharmacology and pharmacovigilance psychiatry',
+        secondaryKeywords: ['psychopharmacology library', 'medication safety', 'psychiatric adverse effects', 'prescribing assistant'],
+        relatedEntities: ['Pharmacovigilance', 'Prescribing Assistant']
+      },
+      stats
+    ),
+    buildRecord(
+      {
         id: 'hub-prescribing-assistant-tr',
         category: 'MEDICATION_MONOGRAPH',
         language: 'tr',
@@ -3777,15 +3808,27 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       terms: buildCompactTerms(['medpsych', 'sistemik tip', 'konsultasyon liyezon', 'hipotiroidi', 'organik ayirici tani'])
     },
     {
+      id: 'hub-pharmacology',
+      cat: 'medications',
+      catLabel: 'Farmakoloji',
+      title: 'Klinik Farmakoloji & Farmakovijilans',
+      sub: 'Psikofarmakoloji, tedavi güvenliği, etkileşimler ve bilimsel klinik karar desteği.',
+      badge: 'Farmakoloji',
+      portal: 'medications_hub',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['farmakoloji', 'farmakovijilans', 'psikofarmakoloji', 'ilac guvenligi', 'etkilesim', 'receteleme'])
+    },
+    {
       id: 'hub-adverse-effects',
       cat: 'medications',
       catLabel: 'Yan Etki Atlası',
-      title: 'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Atlası (11 Başlık)',
-      sub: 'GLP-1, finasterid, izotretinoin, montelukast, steroidler, florokinolonlar ve vareniklin.',
+      title: `İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Atlası (${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} Başlık)`,
+      sub: 'GLP-1, finasterid, izotretinoin, montelukast, steroidler, florokinolonlar, statinler, beta blokerler ve vareniklin.',
       portal: 'adverse_effects',
       approved: false,
       reviewStatus: 'pending_physician_review',
-      terms: buildCompactTerms(['psikiyatrik yan etki', 'glp-1', 'finasterid', 'izotretinoin', 'montelukast', 'kortikosteroid', 'levetirasetam', 'vareniklin'])
+      terms: buildCompactTerms(['psikiyatrik yan etki', 'glp-1', 'finasterid', 'izotretinoin', 'montelukast', 'kortikosteroid', 'levetirasetam', 'vareniklin', 'statin', 'beta bloker'])
     }
   );
 
@@ -3860,15 +3903,27 @@ export function buildUniversalSemanticSeo(primaryDomain: string, generatedAt: st
       terms: buildCompactTerms(['medpsych', 'systemic medicine', 'consultation liaison', 'hypothyroidism', 'organic differential'])
     },
     {
+      id: 'hub-pharmacology',
+      cat: 'medications',
+      catLabel: 'Pharmacology',
+      title: 'Clinical Pharmacology & Pharmacovigilance',
+      sub: 'Psychopharmacology, medication safety, interactions and evidence-based clinical decision support.',
+      badge: 'Pharmacology',
+      portal: 'medications_hub',
+      approved: true,
+      reviewStatus: 'approved',
+      terms: buildCompactTerms(['pharmacology', 'pharmacovigilance', 'psychopharmacology', 'medication safety', 'interactions', 'prescribing'])
+    },
+    {
       id: 'hub-adverse-effects',
       cat: 'medications',
       catLabel: 'Safety Atlas',
-      title: 'Psychiatric Side Effects of Medications — Evidence Atlas (11 Reviews)',
-      sub: 'Outcome-specific safety reviews for GLP-1, finasteride, isotretinoin, steroids, montelukast and varenicline.',
+      title: `Psychiatric Side Effects of Medications — Evidence Atlas (${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} Reviews)`,
+      sub: 'Outcome-specific safety reviews for GLP-1, finasteride, isotretinoin, steroids, statins, beta-blockers and varenicline.',
       portal: 'adverse_effects',
       approved: false,
       reviewStatus: 'pending_physician_review',
-      terms: buildCompactTerms(['psychiatric side effects', 'glp-1', 'finasteride', 'isotretinoin', 'montelukast', 'corticosteroids', 'levetiracetam', 'varenicline'])
+      terms: buildCompactTerms(['psychiatric side effects', 'glp-1', 'finasteride', 'isotretinoin', 'montelukast', 'corticosteroids', 'levetiracetam', 'varenicline', 'statins', 'beta-blockers'])
     }
   );
 

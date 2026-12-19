@@ -265,6 +265,7 @@ export function generateContentIndexabilityReport() {
     { id: 'portal-research', trPath: '/arastirmalar', enPath: '/en/research' },
     { id: 'portal-evidence-hub', trPath: '/kanit-merkezi', enPath: '/en/evidence-hub', kwTrId: 'hub-evidence-tr', kwEnId: 'hub-evidence-en' },
     { id: 'portal-evidence-constellation', trPath: '/kanit-agi', enPath: '/en/evidence-constellation', kwTrId: 'evidence-constellation-tr', kwEnId: 'evidence-constellation-en' },
+    { id: 'portal-pharmacology-hub', trPath: '/ilaclar', enPath: '/en/medications-hub', kwTrId: 'hub-pharmacology-tr', kwEnId: 'hub-pharmacology-en' },
     { id: 'portal-prescribing-assistant', trPath: '/receteleme-asistani', enPath: '/en/prescribing-assistant', kwTrId: 'hub-prescribing-tr', kwEnId: 'hub-prescribing-en' },
     { id: 'portal-resources', trPath: '/kaynaklar', enPath: '/en/resources' },
     { id: 'portal-experimental', trPath: '/deneysel', enPath: '/en/experimental', kwEnId: 'hub-experimental-en' },

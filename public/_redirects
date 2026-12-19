@@ -33,6 +33,8 @@
 /en/phenomena/* /index.html 200
 /ilaclarin-psikiyatrik-yan-etkileri /index.html 200
 /en/psychiatric-side-effects-of-medications /index.html 200
+/ilaclar /index.html 200
+/en/medications-hub /index.html 200
 
 # Unknown routes return genuine 404 instead of 200 soft-404
 /* /404.html 404

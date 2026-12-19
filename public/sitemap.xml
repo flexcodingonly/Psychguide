@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://trpsikiyatri.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/" />
@@ -190,6 +190,15 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/kanit-agi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/evidence-constellation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/kanit-agi" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclar</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/medications-hub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclar" />
   </url>
   <url>
     <loc>https://trpsikiyatri.com/receteleme-asistani</loc>
@@ -9612,6 +9621,123 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik" />
   </url>
   <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk" />
+  </url>
+  <url>
     <loc>https://trpsikiyatri.com/merak</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -12020,7 +12146,7 @@
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/" />
@@ -12206,6 +12332,15 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/kanit-agi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/evidence-constellation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/kanit-agi" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/medications-hub</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/medications-hub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclar" />
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en/prescribing-assistant</loc>
@@ -21649,6 +21784,123 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik" />
     <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/varenicline-eagles-psychiatric-safety" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi" />
+  </url>
+  <url>
+    <loc>https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk" />
   </url>
   <url>
     <loc>https://trpsikiyatri.com/en/curiosity</loc>

@@ -217,7 +217,7 @@ test('PUB-001, PUB-002, PUB-004, PUB-005, SRC-001, SRC-003 & preserved inventory
   assert.equal(SEXUAL_HEALTH_TOPICS.filter((t) => t.contentStatus === 'substantive').length, 30);
   assert.equal(SEXUAL_HEALTH_TOPICS.filter((t) => t.contentStatus === 'developing').length, 34);
   assert.equal(SEXUAL_HEALTH_TOPICS.filter((t) => t.clinicalReviewStatus === 'physician_reviewed').length, 0);
-  assert.equal(PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length, 11);
+  assert.equal(PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length, 24);
   assert.equal(PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.filter((a) => a.publication.physicianSignoff).length, 0);
   assert.equal(Object.keys(ADVERSE_EFFECTS_BIBLIOGRAPHY_57).length, 57);
   assert.ok(ADVERSE_EFFECTS_BIBLIOGRAPHY_57.dexmp_2006_adult.noteOnMetadata.includes('2006 vs 2007'));

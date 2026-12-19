@@ -189,6 +189,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^(en/)?(psychopedia|phenomena(?:/[a-z0-9-]+)?)/?$ /index.html [L]
   RewriteRule ^ilaclarin-psikiyatrik-yan-etkileri/?$ /index.html [L]
   RewriteRule ^en/psychiatric-side-effects-of-medications/?$ /index.html [L]
+  RewriteRule ^ilaclar/?$ /index.html [L]
+  RewriteRule ^en/medications-hub/?$ /index.html [L]
 
   # 5. Return true HTTP 404 for unknown routes (served via ErrorDocument 404 /404.html)
   RewriteRule ^ - [R=404,L]

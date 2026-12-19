@@ -38,7 +38,8 @@ import { MEDCALC_META_ITEMS, findMedCalcBySlug } from '../data/medCalcMeta';
 import { LAB_ATLAS_META_ITEMS, findLabAtlasMetaBySlug } from '../data/labAtlasMeta';
 import { MEDPSYCH_META_ITEMS, findMedPsychMetaBySlug } from '../data/medPsychNexusMeta';
 import {
-  ADVERSE_EFFECTS_BIBLIOGRAPHY_57,
+  ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL,
+  PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES,
   findAdverseEffectArticleBySlug
 } from '../data/psychiatricAdverseEffectsData';
 import {
@@ -384,10 +385,19 @@ function buildBreadcrumbs(route: RouteState, pageLabel: string, canonicalUrl: st
     return crumbs;
   }
 
+  if (route.portal === 'medications_hub') {
+    const base = `${PRODUCTION_DOMAIN}${getRoutePath('medications_hub', undefined, undefined, route.lang)}`;
+    crumbs.push({
+      name: isEn ? 'Pharmacology' : 'Farmakoloji',
+      url: base
+    });
+    return crumbs;
+  }
+
   if (route.portal === 'adverse_effects') {
-    const clinUrl = `${PRODUCTION_DOMAIN}${getRoutePath('professional', undefined, undefined, route.lang)}`;
+    const pharmUrl = `${PRODUCTION_DOMAIN}${getRoutePath('medications_hub', undefined, undefined, route.lang)}`;
     const base = `${PRODUCTION_DOMAIN}${getRoutePath('adverse_effects', undefined, undefined, route.lang)}`;
-    crumbs.push({ name: isEn ? 'Clinical Portal' : 'Klinik Portal', url: clinUrl });
+    crumbs.push({ name: isEn ? 'Pharmacology' : 'Farmakoloji', url: pharmUrl });
     crumbs.push({
       name: isEn ? 'Psychiatric Side Effects Atlas' : 'Psikiyatrik Yan Etkiler Atlası',
       url: base
@@ -513,6 +523,7 @@ function buildRouteJsonLd(
   const includeWebApp =
     route.portal === 'home' ||
     route.portal === 'professional' ||
+    route.portal === 'medications_hub' ||
     route.portal === 'prescribing_assistant' ||
     route.portal === 'evidence_hub' ||
     route.portal === 'evidence_constellation' ||
@@ -568,6 +579,7 @@ function buildRouteJsonLd(
   if (pageType === 'MedicalWebPage') {
     webpageNode.medicalAudience =
       route.portal === 'professional' ||
+      route.portal === 'medications_hub' ||
       route.portal === 'prescribing_assistant' ||
       route.portal === 'evidence_hub' ||
       route.portal === 'evidence_constellation' ||
@@ -889,12 +901,29 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     );
   }
 
+  if (route.portal === 'medications_hub') {
+    return finalize(
+      'Klinik Farmakoloji & Farmakovijilans — Psikofarmakoloji ve İlaç Güvenliği | TRPsikiyatri',
+      `Psikofarmakoloji, tedavi güvenliği, etkileşimler ve bilimsel klinik karar desteği: ${MEDICATIONS_DATA.length} psikotrop monografı, ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} yan etki incelemesi ve Reçeteleme Asistanı.`,
+      'website',
+      'Farmakoloji',
+      [],
+      undefined,
+      [
+        'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)',
+        'Stahl SM. Essential Psychopharmacology Prescriber’s Guide.',
+        'FDA / EMA / MHRA / TITCK Official Prescribing Information'
+      ],
+      '2026-12-19'
+    );
+  }
+
   if (route.portal === 'adverse_effects') {
     if (route.targetId) {
       const art = findAdverseEffectArticleBySlug(route.targetId);
       if (art) {
         const citations = art.referenceIds
-          .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_57[id]?.title)
+          .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[id]?.title)
           .filter((t): t is string => Boolean(t));
         return finalize(
           art.metaTitleTR,
@@ -910,7 +939,7 @@ export function getSeoMetadataForRoute(route: RouteState): SeoMetadata {
     }
     return finalize(
       'İlaçların Psikiyatrik Yan Etkileri ve Güvenlik Atlası | TRPsikiyatri',
-      'GLP-1, finasterid, izotretinoin, montelukast, kortikosteroidler, florokinolonlar, doğum kontrol hapları, levetirasetam ve vareniklin için psikiyatrik güvenlik kanıt incelemeleri.',
+      `GLP-1, finasterid, izotretinoin, montelukast, kortikosteroidler, florokinolonlar, statinler, beta blokerler, antihistaminikler, antinöbet ve endokrin ilaçlar için ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} psikiyatrik güvenlik incelemesi.`,
       'website',
       'Psikiyatrik Yan Etkiler Atlası',
       [],
@@ -1999,12 +2028,29 @@ function getEnglishSeoMetadata(
     );
   }
 
+  if (route.portal === 'medications_hub') {
+    return finalize(
+      'Clinical Pharmacology & Pharmacovigilance — Medication Safety Hub | TRPsikiyatri',
+      `Psychopharmacology, medication safety, interactions and evidence-based clinical decision support across ${MEDICATIONS_DATA.length} psychotropic monographs, ${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} adverse-effect reviews and Prescribing Assistant.`,
+      'website',
+      'Pharmacology',
+      [],
+      undefined,
+      [
+        'Maudsley Prescribing Guidelines in Psychiatry (14th Ed.)',
+        'Stahl SM. Essential Psychopharmacology Prescriber Guide.',
+        'FDA / EMA / MHRA / TITCK Official Prescribing Information'
+      ],
+      '2026-12-19'
+    );
+  }
+
   if (route.portal === 'adverse_effects') {
     if (route.targetId) {
       const art = findAdverseEffectArticleBySlug(route.targetId);
       if (art) {
         const citations = art.referenceIds
-          .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_57[id]?.title)
+          .map((id) => ADVERSE_EFFECTS_BIBLIOGRAPHY_ALL[id]?.title)
           .filter((t): t is string => Boolean(t));
         return finalize(
           art.metaTitleEN,
@@ -2020,7 +2066,7 @@ function getEnglishSeoMetadata(
     }
     return finalize(
       'Psychiatric Side Effects of Medications — Evidence Atlas | TRPsikiyatri',
-      'Outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis and suicidality across GLP-1, finasteride, isotretinoin, montelukast, steroids, fluoroquinolones, hormonal contraception, levetiracetam and varenicline.',
+      `${PSYCHIATRIC_ADVERSE_EFFECT_ARTICLES.length} outcome-specific bilingual evidence reviews evaluating depression, anxiety, mania, psychosis and suicidality across GLP-1, finasteride, isotretinoin, montelukast, steroids, fluoroquinolones, statins, beta-blockers and antiepileptic agents.`,
       'website',
       'Psychiatric Side Effects Atlas',
       [],

@@ -537,21 +537,34 @@ export const EvidenceHubView: React.FC<EvidenceHubViewProps> = ({
             })}
           </nav>
 
-          {/* 3. One Subtle Secondary A-Z Directory Link */}
-          <div className="pt-2 border-t border-[#303640]/80 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => setPrimarySection('az_index')}
-              aria-pressed={primarySection === 'az_index'}
-              className={`min-h-[38px] inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
-                primarySection === 'az_index'
-                  ? 'bg-[#1B222C] border border-[#7893AD] text-[#F5F7FA] font-medium'
-                  : 'text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4'
-              }`}
-            >
-              <ListTree className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{isEn ? 'A–Z Academic Index' : 'A–Z Akademik Dizin'}</span>
-            </button>
+          {/* 3. Subtle Secondary A-Z Directory & Pharmacology Crosslink */}
+          <div className="pt-2 border-t border-[#303640]/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setPrimarySection('az_index')}
+                aria-pressed={primarySection === 'az_index'}
+                className={`min-h-[38px] inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+                  primarySection === 'az_index'
+                    ? 'bg-[#1B222C] border border-[#7893AD] text-[#F5F7FA] font-medium'
+                    : 'text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4'
+                }`}
+              >
+                <ListTree className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isEn ? 'A–Z Academic Index' : 'A–Z Akademik Dizin'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigatePortal('medications_hub')}
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[#AABDD1] hover:text-[#F5F7FA] hover:underline underline-offset-4 transition-colors cursor-pointer"
+              >
+                <span>
+                  {isEn
+                    ? 'Clinical Pharmacology & Pharmacovigilance →'
+                    : 'Klinik Farmakoloji & Farmakovijilans →'}
+                </span>
+              </button>
+            </div>
             <VerifiedFreshnessTag portal="evidence_hub" tone="dark" />
           </div>
         </section>

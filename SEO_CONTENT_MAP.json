@@ -2,9 +2,9 @@
   "generatedAt": "2026-12-19",
   "primaryDomain": "https://trpsikiyatri.com",
   "summary": {
-    "indexableTotal": 2694,
-    "indexableTr": 1347,
-    "indexableEn": 1347,
+    "indexableTotal": 2722,
+    "indexableTr": 1361,
+    "indexableEn": 1361,
     "noIndexTotal": 0,
     "disorders": 120,
     "medications": 159,
@@ -93,6 +93,13 @@
       "enCount": 2,
       "sampleTr": "/kanit-merkezi",
       "sampleEn": "/en/evidence-hub"
+    },
+    {
+      "cluster": "clinical_pharmacology_hub",
+      "trCount": 1,
+      "enCount": 1,
+      "sampleTr": "/ilaclar",
+      "sampleEn": "/en/medications-hub"
     },
     {
       "cluster": "prescribing_assistant",
@@ -341,8 +348,8 @@
     },
     {
       "cluster": "adverse_effects_atlas_pending",
-      "trCount": 12,
-      "enCount": 12,
+      "trCount": 25,
+      "enCount": 25,
       "sampleTr": "/ilaclarin-psikiyatrik-yan-etkileri",
       "sampleEn": "/en/psychiatric-side-effects-of-medications"
     },
@@ -401,7 +408,7 @@
       "alternateTr": "https://trpsikiyatri.com/",
       "alternateEn": "https://trpsikiyatri.com/en",
       "priority": "1.0",
-      "relatedLinksCount": 30
+      "relatedLinksCount": 31
     },
     {
       "path": "/kesfet",
@@ -651,6 +658,19 @@
       "relatedLinksCount": 4
     },
     {
+      "path": "/ilaclar",
+      "lang": "tr",
+      "cluster": "clinical_pharmacology_hub",
+      "audience": "clinician",
+      "intent": "medication_information",
+      "title": "Klinik Farmakoloji & Farmakovijilans — Psikofarmakoloji ve İlaç Güvenliği | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclar",
+      "alternateTr": "https://trpsikiyatri.com/ilaclar",
+      "alternateEn": "https://trpsikiyatri.com/en/medications-hub",
+      "priority": "0.94",
+      "relatedLinksCount": 7
+    },
+    {
       "path": "/receteleme-asistani",
       "lang": "tr",
       "cluster": "prescribing_assistant",
@@ -765,7 +785,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik",
       "alternateEn": "https://trpsikiyatri.com/en/clinical",
       "priority": "0.95",
-      "relatedLinksCount": 17
+      "relatedLinksCount": 18
     },
     {
       "path": "/klinik/tablolar",
@@ -14285,7 +14305,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications",
       "priority": "0.8",
-      "relatedLinksCount": 13
+      "relatedLinksCount": 27
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/glp-1-psikiyatrik-guvenlik",
@@ -14298,7 +14318,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/glp-1-psikiyatrik-guvenlik",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/glp1-mental-health-suicidality",
       "priority": "0.78",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 5
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/semaglutid-ozempic-wegovy-ruhsal-etkiler",
@@ -14311,7 +14331,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/semaglutid-ozempic-wegovy-ruhsal-etkiler",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/semaglutide-ozempic-wegovy-mental-health",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/tirzepatid-mounjaro-zepbound-psikiyatrik-etkiler",
@@ -14324,7 +14344,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/tirzepatid-mounjaro-zepbound-psikiyatrik-etkiler",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/tirzepatide-mounjaro-zepbound-mental-health",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/finasterid-depresyon-intihar-riski",
@@ -14337,7 +14357,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/finasterid-depresyon-intihar-riski",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/finasteride-depression-suicidal-ideation",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/izotretinoin-ruhsal-yan-etkiler",
@@ -14350,7 +14370,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/izotretinoin-ruhsal-yan-etkiler",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/isotretinoin-depression-suicide-risk",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/montelukast-kabus-depresyon-anksiyete",
@@ -14363,7 +14383,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/montelukast-kabus-depresyon-anksiyete",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/montelukast-nightmares-anxiety",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/kortikosteroid-mani-psikoz-uykusuzluk",
@@ -14376,7 +14396,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/kortikosteroid-mani-psikoz-uykusuzluk",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/corticosteroids-mania-psychosis",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/florokinolon-anksiyete-psikoz-deliryum",
@@ -14389,7 +14409,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/florokinolon-anksiyete-psikoz-deliryum",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/fluoroquinolones-delirium-psychosis",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/hormonal-kontrasepsiyon-depresyon-duygudurum",
@@ -14402,7 +14422,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/hormonal-kontrasepsiyon-depresyon-duygudurum",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/hormonal-contraception-depression",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite",
@@ -14415,7 +14435,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levetiracetam-irritability-aggression",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik",
@@ -14427,6 +14447,175 @@
       "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik",
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/varenicline-eagles-psychiatric-safety",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Fentermin/Topiramat: Anksiyete, Uykusuzluk ve Duygudurum | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Naltrekson/Bupropion: Obezite Tedavisinde Ruhsal Etkiler | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Metoklopramid (Primperan): Akatizi mi Panik Atak mı? | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Pramipeksol ve Ropinirol: Kumar, Alışveriş ve Dürtü Kontrolü | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Perampanel (Fycompa): Öfke, Agresyon ve Psikiyatrik Reaksiyonlar | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Birinci Kuşak Antihistaminikler: Konfüzyon ve Deliryum | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Oksibutinin ve Mesane Antimuskarinikleri: Bellek ve Deliryum | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Meflokin: Sıtma İlacının Psikiyatrik Uyarıları | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Efavirenz: Canlı Rüyalar, Uyku ve Depresyon Tartışması | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Roflumilast: KOAH İlacında Uykusuzluk, Depresyon ve Güvenlik | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Beta Blokerler: Propranolol Depresyon ve Kabus Yapar mı? | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Statinler: Depresyon ve Hafıza Kaybı İddiaları | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk",
+      "lang": "tr",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Levotiroksin: Fazla Hormon, Anksiyete ve Uykusuzluk | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia",
       "priority": "0.78",
       "relatedLinksCount": 3
     },
@@ -17912,7 +18101,7 @@
       "alternateTr": "https://trpsikiyatri.com/",
       "alternateEn": "https://trpsikiyatri.com/en",
       "priority": "1.0",
-      "relatedLinksCount": 30
+      "relatedLinksCount": 31
     },
     {
       "path": "/en/explore",
@@ -18162,6 +18351,19 @@
       "relatedLinksCount": 4
     },
     {
+      "path": "/en/medications-hub",
+      "lang": "en",
+      "cluster": "clinical_pharmacology_hub",
+      "audience": "clinician",
+      "intent": "medication_information",
+      "title": "Clinical Pharmacology & Pharmacovigilance — Medication Safety Hub | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/medications-hub",
+      "alternateTr": "https://trpsikiyatri.com/ilaclar",
+      "alternateEn": "https://trpsikiyatri.com/en/medications-hub",
+      "priority": "0.94",
+      "relatedLinksCount": 7
+    },
+    {
       "path": "/en/prescribing-assistant",
       "lang": "en",
       "cluster": "prescribing_assistant",
@@ -18276,7 +18478,7 @@
       "alternateTr": "https://trpsikiyatri.com/klinik",
       "alternateEn": "https://trpsikiyatri.com/en/clinical",
       "priority": "0.95",
-      "relatedLinksCount": 17
+      "relatedLinksCount": 18
     },
     {
       "path": "/en/clinical/calculators",
@@ -31796,7 +31998,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications",
       "priority": "0.8",
-      "relatedLinksCount": 13
+      "relatedLinksCount": 27
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/glp1-mental-health-suicidality",
@@ -31809,7 +32011,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/glp-1-psikiyatrik-guvenlik",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/glp1-mental-health-suicidality",
       "priority": "0.78",
-      "relatedLinksCount": 4
+      "relatedLinksCount": 5
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/semaglutide-ozempic-wegovy-mental-health",
@@ -31822,7 +32024,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/semaglutid-ozempic-wegovy-ruhsal-etkiler",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/semaglutide-ozempic-wegovy-mental-health",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/tirzepatide-mounjaro-zepbound-mental-health",
@@ -31835,7 +32037,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/tirzepatid-mounjaro-zepbound-psikiyatrik-etkiler",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/tirzepatide-mounjaro-zepbound-mental-health",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/finasteride-depression-suicidal-ideation",
@@ -31848,7 +32050,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/finasterid-depresyon-intihar-riski",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/finasteride-depression-suicidal-ideation",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/isotretinoin-depression-suicide-risk",
@@ -31861,7 +32063,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/izotretinoin-ruhsal-yan-etkiler",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/isotretinoin-depression-suicide-risk",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/montelukast-nightmares-anxiety",
@@ -31874,7 +32076,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/montelukast-kabus-depresyon-anksiyete",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/montelukast-nightmares-anxiety",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/corticosteroids-mania-psychosis",
@@ -31887,7 +32089,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/kortikosteroid-mani-psikoz-uykusuzluk",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/corticosteroids-mania-psychosis",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/fluoroquinolones-delirium-psychosis",
@@ -31900,7 +32102,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/florokinolon-anksiyete-psikoz-deliryum",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/fluoroquinolones-delirium-psychosis",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/hormonal-contraception-depression",
@@ -31913,7 +32115,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/hormonal-kontrasepsiyon-depresyon-duygudurum",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/hormonal-contraception-depression",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/levetiracetam-irritability-aggression",
@@ -31926,7 +32128,7 @@
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levetirasetam-keppra-ofke-irritabilite",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levetiracetam-irritability-aggression",
       "priority": "0.78",
-      "relatedLinksCount": 2
+      "relatedLinksCount": 3
     },
     {
       "path": "/en/psychiatric-side-effects-of-medications/varenicline-eagles-psychiatric-safety",
@@ -31938,6 +32140,175 @@
       "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/varenicline-eagles-psychiatric-safety",
       "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/vareniklin-champix-psikiyatrik-guvenlik",
       "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/varenicline-eagles-psychiatric-safety",
+      "priority": "0.78",
+      "relatedLinksCount": 4
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Phentermine/Topiramate: Anxiety, Insomnia and Mood | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/fentermin-topiramat-anksiyete-uykusuzluk",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/phentermine-topiramate-anxiety-insomnia",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Naltrexone/Bupropion for Obesity: Psychiatric Effects | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/naltrekson-bupropion-contrave-ruhsal-etkiler",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/naltrexone-bupropion-contrave-mental-health",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Metoclopramide: Akathisia Versus Panic | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/metoklopramid-primperan-akatizi-panik",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/metoclopramide-akathisia-panic-mimic",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Pramipexole and Ropinirole: Impulse-Control Disorders | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/pramipeksol-ropinirol-durtu-kontrol",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/pramipexole-ropinirole-impulse-control",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Perampanel: Aggression and Behavioral Adverse Effects | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/perampanel-ofke-agresyon",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/perampanel-aggression-psychiatric-reactions",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "First-Generation Antihistamines: Confusion and Delirium | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/alerji-ilaclari-difenhidramin-deliryum",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/diphenhydramine-antihistamines-delirium",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Oxybutynin and Bladder Antimuscarinics: Cognition | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/oksibutinin-mesane-ilaci-bilissel-etkiler",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/oxybutynin-bladder-drug-cognitive-effects",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Mefloquine: Psychiatric Safety in Malaria Prevention | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/meflokin-sitma-ilaci-psikoz-kabus",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/mefloquine-malaria-drug-psychiatric-effects",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Efavirenz: Vivid Dreams, Sleep and Depression | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/efavirenz-hiv-ilaci-kabus-depresyon",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/efavirenz-hiv-drug-dreams-depression",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Roflumilast: Depression, Insomnia and Psychiatric Safety | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/roflumilast-koah-depresyon-uykusuzluk",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/roflumilast-copd-depression-insomnia",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Beta-Blockers: Depression, Sleep and Propranolol | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/beta-bloker-propranolol-depresyon-kabus",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/beta-blockers-propranolol-depression-sleep",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Statins: Depression and Memory Complaints | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/statinler-depresyon-hafiza-kaybi",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/statins-depression-memory-evidence",
+      "priority": "0.78",
+      "relatedLinksCount": 3
+    },
+    {
+      "path": "/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia",
+      "lang": "en",
+      "cluster": "adverse_effects_atlas_pending",
+      "audience": "both",
+      "intent": "clinical_tool_usage",
+      "title": "Levothyroxine: Excess Hormone, Anxiety and Insomnia | TRPsikiyatri",
+      "canonicalUrl": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia",
+      "alternateTr": "https://trpsikiyatri.com/ilaclarin-psikiyatrik-yan-etkileri/levotiroksin-fazla-doz-anksiyete-uykusuzluk",
+      "alternateEn": "https://trpsikiyatri.com/en/psychiatric-side-effects-of-medications/levothyroxine-overreplacement-anxiety-insomnia",
       "priority": "0.78",
       "relatedLinksCount": 3
     },

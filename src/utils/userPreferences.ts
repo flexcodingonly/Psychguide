@@ -7,7 +7,7 @@ export interface UserSavedItem {
   title: string;
   subtitle?: string;
   category: string;
-  portal: 'patient' | 'professional' | 'prescribing_assistant' | 'evidence_hub' | 'evidence_constellation' | 'medcalc_hub' | 'lab_atlas' | 'medpsych_nexus' | 'adverse_effects' | 'merak' | 'psychopedia' | 'phenomena' | 'psychodynamic' | 'sexual_health' | 'neuropsychiatry' | 'child_psychiatry' | 'resources' | 'experimental' | 'research' | 'explore';
+  portal: 'patient' | 'professional' | 'medications_hub' | 'prescribing_assistant' | 'evidence_hub' | 'evidence_constellation' | 'medcalc_hub' | 'lab_atlas' | 'medpsych_nexus' | 'adverse_effects' | 'merak' | 'psychopedia' | 'phenomena' | 'psychodynamic' | 'sexual_health' | 'neuropsychiatry' | 'child_psychiatry' | 'resources' | 'experimental' | 'research' | 'explore';
   section?: string;
   targetId?: string;
   timestamp: number;
@@ -20,6 +20,7 @@ const MAX_FAVORITE_ITEMS = 100;
 const ALLOWED_PORTALS = new Set<UserSavedItem['portal']>([
   'patient',
   'professional',
+  'medications_hub',
   'prescribing_assistant',
   'evidence_hub',
   'evidence_constellation',

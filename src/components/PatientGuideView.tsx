@@ -2275,13 +2275,28 @@ export const PatientGuideView: React.FC<PatientGuideViewProps> = ({
             ))}
           </div>
 
-          <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] max-w-[68ch]">
-            <span className="font-semibold text-[#0F1C2E]">
-              {isEn ? 'Important Reminder:' : 'Önemli Hatırlatma:'}
-            </span>{' '}
-            {isEn
-              ? 'This information is for general education only. Every individual’s physiology and clinical picture differ; starting, adjusting, or tapering medication should always be guided by your prescribing physician.'
-              : 'Buradaki bilgiler genel bilgilendirme amaçlıdır. Her bireyin bünyesi ve hastalığı kendine özeldir; ilaç dozu veya başlama/bırakma kararları mutlaka sizi takip eden psikiyatri hekiminizle verilmelidir.'}
+          <div className="p-4 sm:p-5 bg-[#E9EEF3] border border-[#D5DEE7] rounded-2xl text-xs sm:text-sm text-[#2D3E4A] max-w-[68ch] space-y-2.5">
+            <div>
+              <span className="font-semibold text-[#0F1C2E]">
+                {isEn ? 'Important Reminder:' : 'Önemli Hatırlatma:'}
+              </span>{' '}
+              {isEn
+                ? 'This information is for general education only. Every individual’s physiology and clinical picture differ; starting, adjusting, or tapering medication should always be guided by your prescribing physician.'
+                : 'Buradaki bilgiler genel bilgilendirme amaçlıdır. Her bireyin bünyesi ve hastalığı kendine özeldir; ilaç dozu veya başlama/bırakma kararları mutlaka sizi takip eden psikiyatri hekiminizle verilmelidir.'}
+            </div>
+            <div className="pt-1 border-t border-[#CBD5E1]/70">
+              <button
+                type="button"
+                onClick={() => onNavigatePortal?.('medications_hub')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B2A41] hover:text-[#0F1C2E] hover:underline underline-offset-4 cursor-pointer"
+              >
+                <span>
+                  {isEn
+                    ? 'Clinician Reference: Clinical Pharmacology & Pharmacovigilance →'
+                    : 'Klinik Başvuru: Klinik Farmakoloji & Farmakovijilans →'}
+                </span>
+              </button>
+            </div>
           </div>
         </main>
       )}

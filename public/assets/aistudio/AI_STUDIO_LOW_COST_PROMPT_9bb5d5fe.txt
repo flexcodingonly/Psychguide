@@ -1,0 +1,15 @@
+TRPSYCH LABS — ULTRA-LOW-COST CONTENT & MEDICATIONS HUB UPDATE
+
+Repo: flexcodingonly/Psychguide, latest main. Attach COMPACT_MASTER.json only; it already contains the full content, source library, hub navigation specification and checks.
+
+IMPLEMENT using the supplied exact TR/EN scientific texts and sourceId mappings, with NO additional research, autonomous rewriting, invented references, new medications or unrelated UI redesign.
+
+1. Snapshot 2694 existing sitemap URLs, 42591 search mappings, 159 medication records and 11 already published psychiatric adverse-effect articles. Keep them all.
+2. Add 13 NEW articles (26 bilingual URLs) to the existing Adverse Effects Atlas. Reuse src/data/psychiatricAdverseEffectsData.ts model, src/components/AdverseEffectsAtlasView.tsx layout and existing bilingual route/SEO architecture. Import or adapt data from the attached JSON without paraphrasing. Preserve evidence claim distinctions and clickable scientific references. Reference metadata fields must not be invented.
+3. Create ONE premium Medications Hub entry page per language if those paths are not already used: /ilaclar and /en/medications-hub. If occupied, reuse the correct current route instead of colliding. Present only THREE main cards: existing Psychotropic Drug Library, existing Psychiatric Side Effects of Non-Psychiatric Drugs, existing Prescribing Assistant. Put interactions/comparisons/MedPsych/Academix as compact secondary tools. Build unified search with scope filters and links to existing canonical URLs. Do not duplicate drug monographs or migrate/remove old pages.
+4. Keep all old URLs, canonicals, redirects, every original keyword and all 159 drugs unchanged. Preserve trpsikiyatri.com as primary canonical and psikiyatri.io as active secondary domain. Add new routes to sitemap/prerender, with proper TR/EN hreflang and no noindex just for pending physician review. Do not use Google search volume claims without data.
+5. Improve only the necessary navigation: one prominent global Ilaclar/Medications entry and contextual links on Clinical Hub, Everyone and Academix where relevant. Remove visually redundant entrance tiles ONLY after verifying navigation is preserved.
+6. Validate article data and references, source link rendering, valid URLs 200 and invalid URLs true 404; run npm test, npm run build:cpanel, npm run seo:validate, npm run seo:audit. Never alter tests merely to pass.
+7. Report actual commit SHA, changed files, exact new URLs, before/after route counts, content count, remaining citation verification and live tests separately. Do not claim Google indexing verified.
+
+No rewrite of existing 11 articles. No 13 new psychotropic drug monographs. No whole-site restyling. No token-intensive independent source research. IMPLEMENT NOW.

@@ -1,0 +1,611 @@
+TRPSYCHIATRI — PREMIUM READER & UNIFIED SHARE UPDATE
+Non-destructive, low-cost, performance-first implementation
+Repository: flexcodingonly/Psychguide
+Implement a complete premium reading, focus, typography, highlighting, printing and sharing experience across the existing website.
+This is a focused UX enhancement, NOT a redesign or new content project.
+The goal is to make the existing TRPsych Labs website feel like a premium clinical and academic reading application while keeping every existing module, page, route, content record and SEO configuration intact.
+Do not stop after creating visual mockups. Implement functional features, test them and report results.
+ 
+⸻
+ 
+0. CRITICAL PROTECTION RULES
+Before editing, inspect the latest repository HEAD, component architecture, route handling, styling system and current reading/share functionality.
+Preserve without modification or regression:
+* Homepage and all three main user pathways.
+* Psychopedia, A–Z, Merak and Phenomena.
+* Academix and Evidence Hub.
+* Prescribing Assistant.
+* Clinical calculators, apps and interactive tools.
+* All medications, diagnoses, scales and existing article text.
+* TR/EN bilingual functionality.
+* Original design system, colors, typography and responsive layout.
+* Clinical safety warnings and academic references.
+* Existing URLs, slugs, hashes, canonical tags, hreflang, sitemaps and SEO keywords.
+* Indexability settings and metadata.
+* All existing working links, navigation and search.
+Do not make any global SEO changes.
+Do not change the underlying clinical content, medication dosing, recommendations or references.
+Do not add unnecessary dependencies, server APIs, external AI calls, user authentication or database tables.
+Use the existing component system and CSS. Small reusable components are preferable to rewriting existing pages.
+ 
+⸻
+ 
+1. ARCHITECTURE: ONE READER TOOLBAR, ONE SHARE MENU
+Create reusable functionality through a small shared feature layer.
+Suggested logical components, only if compatible with the existing architecture:
+* ReaderToolbar
+* ReaderPreferences
+* ReadingMode
+* SmartTableOfContents
+* TextSelectionToolbar
+* HighlightManager
+* UnifiedShareMenu
+* PrintStyles
+Names are suggestions; reuse existing components if available.
+The main article header should contain a compact toolbar:
+Read | Focus | Appearance | Share | Print
+Adapt labels for TR/EN.
+On mobile, use a compact toolbar or one clearly accessible overflow menu.
+Do not add floating UI that obstructs clinical content or navigation.
+Do not render multiple independent share widgets.
+Reader settings should be available through one compact Appearance panel. Sharing must happen through one unified Share entry point.
+All functionality must be opt-in or non-disruptive, and must preserve existing default page appearance.
+ 
+⸻
+ 
+2. READING MODE
+Implement an immersive, distraction-reduced reading mode.
+When activated:
+* Hide nonessential secondary navigation and promotional UI.
+* Preserve the article title, content, citations and safety information.
+* Center the content with an optimal reading width.
+* Improve line length, paragraph rhythm and visual hierarchy.
+* Maintain functional internal links, tables, images, footnotes and references.
+* Keep essential controls accessible.
+* Provide an obvious Exit Reading Mode action.
+* Restore the previous page presentation without navigation or reload.
+Reading Mode must not alter content data or routing.
+Reading Mode is a presentation state, not a separate duplicate article page.
+ 
+⸻
+ 
+3. FOCUS MODE
+Implement Focus Mode separately from Reading Mode.
+Focus Mode should:
+* Minimize surrounding interface distractions.
+* Keep the current reading area visually emphasized.
+* Optionally dim nonessential peripheral elements.
+* Preserve access to article navigation and safety information.
+* Avoid excessive transitions and animations.
+* Work independently or together with Reading Mode.
+* Be easily reversible.
+Do not use aggressive line-by-line fading that makes the article difficult to read.
+Respect prefers-reduced-motion.
+No content must become inaccessible because of Focus Mode.
+ 
+⸻
+ 
+4. SMART TABLE OF CONTENTS
+Implement a compact, intelligent table of contents for long-form content.
+Required behavior:
+* Detect eligible article headings within the actual article container.
+* Use existing stable heading IDs wherever available.
+* Generate missing anchors without changing existing public URLs or anchor IDs.
+* Display a compact sticky TOC on sufficiently wide screens.
+* On mobile, provide a collapsible TOC.
+* Automatically highlight the active heading during scrolling.
+* Navigate smoothly to a selected section unless reduced motion is preferred.
+* Account for sticky header offset.
+* Ensure browser Back/Forward and existing hash links still work.
+* Do not override or replace an existing functional TOC.
+Use IntersectionObserver where suitable rather than expensive continuous scroll handlers.
+Keep observer scope limited to the active article.
+Do not generate duplicate heading IDs.
+If the page has too few meaningful headings, do not display an unnecessary TOC.
+ 
+⸻
+ 
+5. COLLAPSE / EXPAND ALL
+Provide an optional way to collapse or expand lengthy article sections.
+Required:
+* Support existing semantic collapsible sections first.
+* Add explicit section-collapse behavior only where structurally safe.
+* Provide Collapse All / Expand All within the Reader controls.
+* Never collapse the article into an empty or confusing page.
+* Preserve heading visibility.
+* Make all interactive elements keyboard accessible.
+* Do not change the DOM structure in a way that breaks React state.
+CRITICAL CLINICAL SAFETY:
+Never hide emergency warnings, contraindications, medication safety alerts, critical dosing notes or mandatory clinical disclaimers behind default-collapsed panels.
+Do not collapse the content currently targeted by a deep link.
+If a heading anchor points inside a collapsed section, expand the relevant section before navigating.
+Keep original article content fully present in the source data and safely accessible.
+ 
+⸻
+ 
+6. INFORMATION DENSITY CONTROL
+Implement three display settings:
+* Comfortable
+* Compact
+* Ultra Compact
+These settings modify presentation only:
+* Article spacing.
+* Paragraph margins.
+* Table cell padding.
+* Card density.
+* Section whitespace.
+* Selected noncritical UI spacing.
+Do not reduce text below accessible sizes.
+Do not compromise touch targets, legibility or clinical warning prominence.
+Default to the existing normal design.
+Ultra Compact should be useful especially for clinician-facing medication tables and comparison views.
+Do not apply global CSS changes to unrelated apps.
+ 
+⸻
+ 
+7. TYPOGRAPHY STUDIO
+Add typography settings inside the unified Appearance panel.
+Supported controls:
+* Font size.
+* Line height.
+* Content reading width.
+* Serif / sans-serif reading font.
+Use existing fonts already loaded by the website whenever possible.
+Do not download new font libraries.
+Apply typography changes only to eligible reading containers.
+Do not affect calculators, interactive app layouts, clinical form inputs, navigation or system dialogs.
+Set accessible minimum and maximum values.
+Provide Reset to Default.
+Persist preferences locally on the device with a versioned storage key.
+Never persist confidential clinical data inside typography preferences.
+ 
+⸻
+ 
+8. READING THEMES
+Provide four reading-specific themes:
+1. Ivory
+2. Paper
+3. Midnight
+4. OLED Black
+Important:
+* Themes apply only to the article reading surface and related reader controls.
+* Do not recolor the website’s global header, homepage, Psychopedia collection identities or app dashboards.
+* Maintain good contrast for text, links, tables, code, warnings and references.
+* Preserve appropriate semantic safety colors.
+* Respect the site’s default light/dark theme outside Reading Mode.
+* Use scoped CSS variables rather than global style overrides.
+* Avoid theme flicker during initial rendering.
+The existing site theme should remain the default until a reader theme is explicitly selected.
+ 
+⸻
+ 
+9. SMART HIGHLIGHT
+Implement user-controlled text highlighting in eligible reading content.
+Core functions:
+* Select text.
+* Highlight selection.
+* Remove highlight.
+* Copy selected text.
+* Copy with source.
+* Share selected text.
+* Optionally attach a short personal note.
+Use an unobtrusive selection toolbar near the selected text.
+No automatic AI summarization or paid API.
+Persist highlights and optional notes locally on the user’s device.
+Use stable article identifiers plus robust text anchoring, including text quote and contextual selectors where appropriate.
+Avoid unsafe HTML injection and uncontrolled innerHTML.
+Do not mutate React-managed DOM in ways that cause rerender mismatches.
+Prefer non-destructive rendering or standards-based text highlighting with safe fallbacks.
+If stored text can no longer be matched after an article update, fail gracefully without corrupting content.
+Handle multiple highlights and removal reliably.
+Keep local highlights private: never append them to share URLs, print output or network requests by default.
+Explicit user action is required to share a note or highlighted passage.
+Do not provide highlight editing for interactive medication calculators, form fields or input controls.
+Provide a small manage/remove highlights interface, not a complicated note-taking system.
+ 
+⸻
+ 
+10. PRINTABLE MODE / PRINT TO PDF
+Implement a print-friendly article experience.
+The user chooses:
+Print / Save as PDF
+Use the native browser printing mechanism (window.print) and print-specific styles.
+Support:
+* Clean A4-friendly layout with reasonable margins.
+* Legible headings and paragraph typography.
+* Article title and source URL.
+* Existing citations and references.
+* Tables formatted for printing.
+* Sensible page breaks.
+* No clipped text.
+* No hidden critical information.
+* No unnecessary navigation, controls, advertisements or decorative cards.
+* No unwanted dark theme ink-heavy backgrounds.
+All collapsible clinical sections must be fully printable.
+Preserve clinically necessary warnings and reference information.
+Avoid splitting headings from the paragraphs immediately following them when possible.
+Handle long medication tables with readable print layouts.
+Do not use screenshot-based PDF generation.
+Do not add a server-side PDF engine or heavy PDF dependency.
+Use the browser/device’s native print or PDF-save workflow.
+On iOS Safari, ensure the feature opens the available native print flow. Do not falsely claim a PDF was saved.
+Printing must not permanently change current reading preferences or section state.
+Never print personal notes, local highlights or user-entered clinical data automatically.
+ 
+⸻
+ 
+11. UNIFIED SHARE MENU — SINGLE ENTRY POINT
+Implement ONE unified Share menu accessible from the article toolbar.
+The menu must offer context-sensitive actions:
+* Share via device.
+* Copy page link.
+* Copy section link.
+* Copy selected text.
+* Copy with source.
+* Share selected text.
+Do not clutter every page with multiple Share buttons.
+Do not automatically show all options when irrelevant.
+Use the existing site’s premium aesthetic:
+* Navy / ivory styling.
+* Elegant typography.
+* Restrained borders and shadows.
+* Compact, readable menu.
+* Mobile-friendly bottom sheet or equivalent.
+* Desktop popover.
+* Clear success/error feedback.
+* Accessible keyboard and screen-reader behavior.
+Do not display fake WhatsApp, AirDrop or iMessage buttons that pretend to control apps without proper support.
+Use the device’s own share interface where possible.
+ 
+⸻
+ 
+12. NATIVE SHARE SHEET
+Use the browser Web Share API when supported.
+Important behavior:
+* Invoke native sharing synchronously from an actual user interaction.
+* Check feature availability.
+* Use the appropriate article title, public URL and short description.
+* Do not attach unsupported files.
+* On unsupported browsers, provide Copy Link fallback.
+* Handle user cancellation gracefully.
+* Do not treat cancellation as a failure that requires an alarming error message.
+* Never report success before browser sharing or copying actually completes.
+Do not attempt to detect or guarantee that WhatsApp, AirDrop, Messages or any other specific target app is installed.
+The operating system determines available destinations.
+ 
+⸻
+ 
+13. SHARE SELECTION
+When the user selects article text, show a small menu:
+Copy | Quote with Source | Share
+Behavior:
+* Copy preserves the selected text accurately.
+* Quote with Source adds the article title and public URL.
+* Share opens the native share flow when supported.
+* Selection should be contextual and must not interfere with text selection on mobile.
+* Do not show selection actions inside text inputs or app controls.
+* Dismiss appropriately when selection changes or the user navigates.
+Use the original selected text; do not rewrite or summarize medical statements.
+Avoid excessive selection text length in platform share payloads; allow Copy as a fallback.
+Never automatically capture patient information or private user-entered content.
+ 
+⸻
+ 
+14. COPY DEEP LINK TO SECTION
+For article headings, provide a subtle Copy Section Link action.
+Required:
+* Reuse existing anchor IDs whenever possible.
+* Generate a stable URL to the exact article section.
+* Preserve canonical domain and the appropriate TR/EN route.
+* Do not create duplicate articles or route aliases.
+* Copy a valid absolute public URL.
+* After opening a shared link, scroll to the correct heading.
+* Expand the relevant collapsible content if needed.
+* Honor sticky header offsets.
+* Work with direct page loads and client-side navigation.
+* Preserve existing browser history behavior.
+Do not modify sitemap structure solely to support section links.
+ 
+⸻
+ 
+15. COPY WITH SOURCE — SAFE SHARE FORMAT
+Copied sourced content should use an elegant, concise format.
+Example:
+[Selected original text]
+TRPsych Labs — [Actual article title] [Actual public article URL]
+Include original research citation only when reliably available.
+Never fabricate a DOI, author, guideline edition or publication date.
+Do not add repetitive promotional hashtags or marketing slogans.
+Keep attribution compact and natural.
+Share text should be suitable for email, WhatsApp, Messages or a professional discussion.
+ 
+⸻
+ 
+16. CONTEXT-SENSITIVE COVERAGE
+Apply features to eligible content containers throughout the site:
+* Public clinical articles.
+* Medication monographs.
+* Diagnosis pages.
+* Guides and long-form educational content.
+* Psychopedia detail content.
+* Academix reading content.
+* Public reference pages.
+Scope them appropriately.
+Do NOT inject Reader controls into:
+* Calculator inputs.
+* Patient-specific forms.
+* Interactive application canvases.
+* Search input interfaces.
+* Modals that already have their own controls.
+* Pages without meaningful article content.
+For mixed pages, apply the Reader only to the article region, not the entire React application.
+All three primary site pathways must remain functional.
+ 
+⸻
+ 
+17. PERFORMANCE & TOKEN COST
+This update must not slow down the site.
+Mandatory constraints:
+* No runtime AI requests.
+* No new third-party telemetry.
+* No heavyweight UI or PDF dependencies.
+* Prefer existing icon library and CSS.
+* Lazy-load advanced Reader functionality where appropriate.
+* * Use IntersectionObserver and scoped event listeners.
+* Avoid global MutationObservers unless absolutely necessary.
+* Remove event listeners and observers on unmount.
+* Avoid excessive rerenders.
+* Avoid saving state on every scroll frame.
+* Keep highlighting storage lightweight and bounded.
+* Use a versioned local preference schema.
+* Do not mount all article toolbars on pages that do not need them.
+* Avoid expensive global route scans.
+* Test mobile Safari and desktop interactions.
+For implementation efficiency:
+1. Inspect only the necessary files.
+2. Reuse shared components.
+3. Modify the smallest possible set of files.
+4. Avoid repeated repository-wide rewrites.
+5. Implement in logical substeps.
+6. Run targeted tests first, then final integration checks.
+7. Do not regenerate unaffected content datasets.
+ 
+⸻
+ 
+18. QUALITY & REGRESSION TESTS
+Verify at least:
+Reader
+* Reading Mode on/off.
+* Focus Mode on/off.
+* Combined Reader + Focus behavior.
+* Typography preferences and reset.
+* All four reading themes.
+* All three density levels.
+* Persistence across reload.
+* No global design corruption.
+Navigation
+* TOC heading detection.
+* Correct active section.
+* Sticky positioning.
+* Mobile TOC.
+* Existing hash navigation.
+* Deep links to collapsed sections.
+* Browser Back / Forward.
+Highlights
+* Select and highlight.
+* Remove highlight.
+* Copy selected text.
+* Copy with source.
+* Local persistence.
+* Safe behavior after article re-render.
+* Safe behavior when source text changes.
+* No private note leakage.
+Printing
+* A4 print.
+* Save as PDF through available device workflow.
+* Expanded printable content.
+* Correct citations.
+* Readable long tables.
+* No navigation/UI clutter.
+* No accidental private content.
+Sharing
+* Native share supported.
+* Copy fallback.
+* User cancellation.
+* Context-aware share menu.
+* Copy deep link.
+* Direct loading of shared section URLs.
+* TR/EN link correctness.
+* Clipboard permissions/failure handling.
+Regression
+* Existing routes unchanged.
+* Existing clinical content unchanged.
+* Existing SEO/canonical/hreflang unchanged.
+* No accidental noindex changes.
+* Calculator and interactive tool functionality unchanged.
+* No significant bundle or rendering regression.
+* TypeScript, tests and production build pass.
+Test on representative:
+* iPhone-sized viewport.
+* Desktop.
+* Long medication monograph.
+* Long clinical guideline.
+* Academix article.
+* Psychopedia article.
+* Interactive tool page that should not show Reader controls.
+If an environment cannot execute browser-based visual tests, explicitly state the limitation instead of claiming visual verification.
+ 
+⸻
+ 
+19. DELIVERY RULES
+Implement the complete requested update, not just its appearance.
+Prioritize functional correctness, preservation and performance over animations.
+If a feature cannot be safely integrated into a particular page, restrict its scope and explain why rather than breaking the page.
+Avoid unrelated formatting, refactoring and content rewrites.
+Provide a concise final report containing:
+1. Implemented features.
+2. Components and files changed.
+3. Supported content page types.
+4. Pages intentionally excluded.
+5. Native share and fallback behavior.
+6. Highlight persistence method.
+7. Print/PDF behavior.
+8. Tests executed and actual results.
+9. Any remaining browser limitations.
+10. Confirmation of existing routes, content and SEO preservation based on actual checks.
+SUCCESS CRITERION: A polished, fast, bilingual premium reading and sharing system, integrated non-destructively into the existing TRPsych Labs application.
+Do not redesign the website. Do not change clinical content. Do not change SEO architecture. Do not leave partially functional decorative controls. Do not introduce avoidable performance regressions.
+
+
+TRPSYCHIATRI — FINAL CROSS-PLATFORM SAFETY & PREMIUM POLISH ADDENDUM
+
+Apply this addendum to the previously submitted Premium Reader & Unified Share Update.
+
+Do not restart, replace or duplicate the existing implementation. Inspect the current code and complete only missing requirements.
+
+1. State Preservation & Navigation
+
+* Reader Mode, Focus Mode, typography and theme changes must preserve scroll position, active tabs and expanded sections.
+* Maintain browser Back/Forward behavior and existing hash navigation.
+* Avoid unnecessary component remounts or React state resets.
+* Ensure that opening or closing toolbars, panels and share menus never causes unwanted page jumps.
+* Preserve ongoing calculator and interactive tool states.
+* Restore the original layout correctly when exiting Reader or Focus Mode.
+
+2. Maximum Cross-Platform Compatibility
+
+Optimize for:
+
+* iOS Safari, including iPhone and iPad.
+* Android Chrome.
+* Samsung Internet.
+* Mobile Firefox and Edge.
+* Desktop Chrome, Safari, Firefox and Edge.
+
+Use progressive enhancement and feature detection instead of relying on browser-specific assumptions.
+
+Ensure consistent behavior for:
+
+* Text selection and highlighting.
+* Copy/paste and clipboard permissions.
+* Native Share Sheet and sharing fallbacks.
+* Sticky toolbars and smart table of contents.
+* Collapse/Expand All.
+* Local preference persistence.
+* Typography and reading themes.
+* Printing and saving as PDF.
+
+Mobile-specific requirements
+
+* Respect safe-area insets, notches, gesture navigation and dynamic browser toolbars.
+* Handle virtual keyboards and viewport resizing.
+* Prevent horizontal scrolling, clipped menus, accidental zoom and overlapping controls.
+* Avoid interfering with native text selection, Copy, Look Up or accessibility actions.
+* Prevent scroll locking after menus or dialogs close.
+* Maintain comfortable touch targets and readable text.
+* Support portrait and landscape orientations.
+* Optimize performance for mid-range Android devices, not only high-end phones.
+* Respect reduced-motion and screen-reader settings.
+
+Never claim browser compatibility without testing it. Clearly report untested environments.
+
+3. Highlight Privacy, Reliability & Storage
+
+* Store highlights and optional personal notes locally by default.
+* Use stable article identifiers and resilient text anchoring.
+* Add an explicit Clear Highlights option with confirmation.
+* Set reasonable storage limits.
+* Gracefully handle disabled or unavailable local storage.
+* Handle article updates without corrupting text or breaking rendering.
+* Never upload, synchronize, print or share private annotations automatically.
+* Require explicit user action before including personal notes in any exported content.
+* Avoid unsafe HTML injection or direct manipulation that conflicts with React rendering.
+
+4. Print / PDF Integrity
+
+Ensure professional, readable output across supported browsers.
+
+* Preserve complete article text, citations, references, tables and clinical safety alerts.
+* Expand relevant article sections for printing without permanently changing the on-screen state.
+* Avoid clipped tables, broken page layouts and unnecessary blank pages.
+* Use appropriate A4-friendly print CSS and readable typography.
+* Support Turkish and English characters correctly.
+* Remove navigation, decorative elements, buttons and toolbars from print output.
+* Never automatically include private notes, highlights or sensitive form data.
+* Use native browser/device print functionality without adding heavy PDF libraries.
+* On iOS and Android, use the available native printing or PDF-saving flow without promising that a file was saved.
+
+5. Performance, Stability & Rollback
+
+Measure representative pages before and after implementation.
+
+* Avoid meaningful increases in initial JavaScript bundle size.
+* Lazy-load optional Reader and Share features where beneficial.
+* Reuse existing components, styles, fonts and icons.
+* Avoid unnecessary dependencies and external API calls.
+* Prevent hydration errors, memory leaks, excessive event listeners and unnecessary rerenders.
+* Keep scroll tracking efficient using IntersectionObserver when suitable.
+* Avoid layout shifts during initial loading and theme changes.
+* Ensure all observers and event listeners are cleaned up correctly.
+* Add a feature flag or equivalent safe rollback mechanism for the new feature layer.
+* Keep existing routes, clinical content, metadata, canonical URLs, hreflang and SEO keywords unchanged.
+
+Do not claim zero regressions without running actual checks.
+
+6. Final Premium UI Requirements
+
+Maintain one elegant, compact Reader Toolbar and one Unified Share Menu.
+
+* Avoid duplicated controls, nested menu complexity and oversized floating toolbars.
+* Ensure consistent visual quality on mobile, tablet and desktop.
+* Use restrained animations, subtle shadows, refined spacing and accessible contrast.
+* Respect existing navy, ivory and dark-mode design systems.
+* Keep the reading surface content-first.
+* Maintain predictable interaction patterns.
+* Every visible action must be functional.
+* No mock buttons, placeholder behaviors or decorative-only controls.
+
+7. Mandatory Final Verification
+
+Test representative pages including:
+
+1. Long medication monograph.
+2. Clinical guideline.
+3. Academix article.
+4. Psychopedia article.
+5. Mobile page with long tables.
+6. Interactive calculator page where Reader controls should not interfere.
+
+Verify:
+
+* All Reader and Focus functions.
+* Smart TOC and section deep links.
+* Collapse/Expand behavior.
+* Density, font and theme settings.
+* Highlight creation, removal and persistence.
+* Native sharing and fallback copying.
+* Printing and PDF workflow.
+* Mobile orientation and viewport behavior.
+* Keyboard and screen-reader accessibility.
+* Browser Back/Forward navigation.
+* TR/EN consistency.
+* No unintended content, route or SEO loss.
+
+Run available TypeScript, test, production build and relevant validation commands.
+
+If browser/device tests cannot be executed, state this honestly and provide a concise manual test checklist.
+
+8. Final Report
+
+Report only verified facts:
+
+* Features completed.
+* Exact files changed.
+* Tests passed or failed.
+* Browser/device coverage actually tested.
+* Bundle size and performance comparison where measured.
+* Remaining compatibility limitations.
+* Any deferred items.
+* Confirmation of preserved clinical content, navigation and SEO based on actual validation.
+
+FINAL RULE: Complete and polish the existing implementation without redesigning or destabilizing the application. Prioritize functional reliability, lightweight performance, accessibility and consistent premium UX across iOS, Android and desktop.

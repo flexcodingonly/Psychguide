@@ -372,8 +372,8 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               <div className="text-sm font-medium text-[#0F1C2E]">MedPsych Nexus</div>
               <div className="text-xs text-[#566A77] mt-0.5">
                 {isEn
-                  ? '40 systemic medicine & psychiatry topics'
-                  : '40 sistemik tıp & psikiyatri ayırıcı tanı başlığı'}
+                  ? 'Systemic medicine & psychiatry differential guide'
+                  : 'Sistemik tıp & psikiyatri ayırıcı tanı rehberi'}
               </div>
             </div>
           </button>
@@ -390,8 +390,28 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
               </div>
               <div className="text-xs text-[#566A77] mt-0.5">
                 {isEn
-                  ? '11 outcome-specific medication safety reviews'
-                  : 'GLP-1, steroid, retinoid & 11 güvenlik incelemesi'}
+                  ? 'Psychiatric side effects of non-psychiatric medications'
+                  : 'Psikiyatri dışı ilaçların psikiyatrik yan etkileri'}
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigatePortal('medications_hub')}
+            className="p-4 sm:p-5 text-left hover:bg-[#F7F8F6] transition-colors flex items-start gap-3 cursor-pointer"
+          >
+            <Pill className="w-4 h-4 text-[#1B2A41] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#0F1C2E]">
+                {isEn
+                  ? 'Clinical Pharmacology & Pharmacovigilance'
+                  : 'Klinik Farmakoloji & Farmakovijilans'}
+              </div>
+              <div className="text-xs text-[#566A77] mt-0.5">
+                {isEn
+                  ? 'Unified hub for monographs, side effects & prescribing tools'
+                  : 'Monograflar, yan etkiler ve reçeteleme için tek merkez'}
               </div>
             </div>
           </button>
@@ -407,9 +427,6 @@ export const ClinicalHubView: React.FC<ClinicalHubViewProps> = ({
           <h2 className="font-serif font-semibold text-xl text-[#0F1C2E]">
             {isEn ? 'Clinical Modules Directory' : 'Klinik Bölümler Dizini'}
           </h2>
-          <span className="text-xs text-[#566A77] tabular-nums">
-            {isEn ? '8 Core Modules' : '8 Ana Modül'}
-          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

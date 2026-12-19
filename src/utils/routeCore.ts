@@ -484,6 +484,10 @@ export function getRoutePath(
     return isEn ? '/en/evidence-constellation' : '/kanit-agi';
   }
 
+  if (portal === 'medications_hub') {
+    return isEn ? '/en/medications-hub' : '/ilaclar';
+  }
+
   if (portal === 'prescribing_assistant') {
     return isEn ? '/en/prescribing-assistant' : '/receteleme-asistani';
   }
@@ -753,6 +757,11 @@ export function resolveRouteFromPath(rawPath: string): RouteState {
   if (first === 'kanit-agi' || first === 'kanit-takimyildizi' || first === 'evidence-constellation') {
     if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
     return { portal: 'evidence_constellation', lang };
+  }
+
+  if (first === 'ilaclar' || first === 'medications-hub') {
+    if (segments.length !== 1) return { portal: 'home', lang, isNotFound: true };
+    return { portal: 'medications_hub', lang };
   }
 
   if (first === 'receteleme-asistani' || first === 'prescribing-assistant') {

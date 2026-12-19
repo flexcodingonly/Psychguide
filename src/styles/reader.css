@@ -1,0 +1,473 @@
+/* Scoped TRPsych Labs Reader, Themes, Density, Highlights & A4 Print Stylesheet */
+
+/* 1. CSS Custom Highlight API (zero DOM mutation) */
+::highlight(trpsych-user-highlight) {
+  background-color: rgba(212, 175, 99, 0.36);
+  color: inherit;
+}
+
+[data-reader-theme="midnight"] ::highlight(trpsych-user-highlight),
+[data-reader-theme="oled"] ::highlight(trpsych-user-highlight) {
+  background-color: rgba(212, 175, 99, 0.34);
+  color: #ffffff;
+}
+
+/* 2. Reading Mode (immersive distraction-reduced presentation state) */
+body.trpsych-reading-mode > #root > div > header,
+body.trpsych-reading-mode > #root > div > footer,
+body.trpsych-reading-mode [data-reader-peripheral="true"],
+body.trpsych-reading-mode [data-network-bg="true"] {
+  display: none !important;
+}
+
+body.trpsych-reading-mode [data-reader-reading-column="true"] {
+  max-width: var(--reader-max-width, 780px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 0.75rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Center right-hand monograph/disorder detail card when sidebar is hidden in Reading Mode */
+body.trpsych-reading-mode [data-reader-article-grid="true"] {
+  display: block !important;
+}
+
+body.trpsych-reading-mode [data-reader-article-grid="true"] > [data-reader-article="true"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* 3. Focus Mode (peripheral dimming without blocking access) */
+body.trpsych-focus-mode > #root > div > header,
+body.trpsych-focus-mode > #root > div > footer,
+body.trpsych-focus-mode [data-reader-peripheral="true"] {
+  opacity: 0.42;
+  transition: opacity 180ms ease;
+}
+
+body.trpsych-focus-mode > #root > div > header:hover,
+body.trpsych-focus-mode > #root > div > header:focus-within,
+body.trpsych-focus-mode > #root > div > footer:hover,
+body.trpsych-focus-mode > #root > div > footer:focus-within,
+body.trpsych-focus-mode [data-reader-peripheral="true"]:hover,
+body.trpsych-focus-mode [data-reader-peripheral="true"]:focus-within {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.trpsych-focus-mode > #root > div > header,
+  body.trpsych-focus-mode > #root > div > footer,
+  body.trpsych-focus-mode [data-reader-peripheral="true"] {
+    transition: none !important;
+  }
+}
+
+/* 4. Scoped Typography Studio Variables */
+[data-reader-surface][data-reader-typography-custom="true"] [data-reader-article="true"] p,
+[data-reader-surface][data-reader-typography-custom="true"] [data-reader-article="true"] li:not(li li),
+[data-reader-surface][data-reader-typography-custom="true"] [data-reader-article="true"] dd,
+[data-reader-surface][data-reader-typography-custom="true"] [data-reader-article="true"] blockquote,
+[data-reader-surface][data-reader-typography-custom="true"] p:not([data-reader-ui] p),
+[data-reader-surface][data-reader-typography-custom="true"] li:not([data-reader-ui] li):not(li li) {
+  font-size: calc(1em * var(--reader-font-scale, 1));
+  line-height: var(--reader-line-height, 1.65);
+}
+
+[data-reader-surface][data-reader-font="serif"] p,
+[data-reader-surface][data-reader-font="serif"] li,
+[data-reader-surface][data-reader-font="serif"] dd,
+[data-reader-surface][data-reader-font="serif"] blockquote {
+  font-family: var(--font-serif);
+}
+
+[data-reader-surface][data-reader-font="sans"] h1,
+[data-reader-surface][data-reader-font="sans"] h2,
+[data-reader-surface][data-reader-font="sans"] h3,
+[data-reader-surface][data-reader-font="sans"] p,
+[data-reader-surface][data-reader-font="sans"] li,
+[data-reader-surface][data-reader-font="sans"] dd {
+  font-family: var(--font-sans);
+}
+
+/* Never override interactive tool inputs/controls */
+[data-reader-surface] [data-reader-ignore],
+[data-reader-surface] [data-reader-ignore] *,
+[data-reader-surface] input,
+[data-reader-surface] select,
+[data-reader-surface] textarea,
+[data-reader-surface] button {
+  font-size: revert-layer;
+}
+
+/* 5. Information Density (presentation spacing only, preserving >=40px touch targets) */
+[data-reader-surface][data-reader-density="compact"] p {
+  margin-bottom: 0.5rem;
+}
+[data-reader-surface][data-reader-density="compact"] table th,
+[data-reader-surface][data-reader-density="compact"] table td {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  padding-left: 0.7rem !important;
+  padding-right: 0.7rem !important;
+}
+[data-reader-surface][data-reader-density="compact"] .space-y-6 > :not(:last-child) {
+  margin-bottom: 1.05rem;
+}
+
+[data-reader-surface][data-reader-density="ultra"] p {
+  margin-bottom: 0.35rem;
+}
+[data-reader-surface][data-reader-density="ultra"] table th,
+[data-reader-surface][data-reader-density="ultra"] table td {
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+  padding-left: 0.55rem !important;
+  padding-right: 0.55rem !important;
+  font-size: max(13.5px, 0.85em);
+}
+[data-reader-surface][data-reader-density="ultra"] .space-y-6 > :not(:last-child),
+[data-reader-surface][data-reader-density="ultra"] .space-y-5 > :not(:last-child) {
+  margin-bottom: 0.75rem;
+}
+[data-reader-surface][data-reader-density="ultra"] section,
+[data-reader-surface][data-reader-density="ultra"] [data-reader-article="true"] > div {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+/* 6. Scoped Reading Themes (Ivory, Paper, Midnight, OLED Black) */
+[data-reader-surface][data-reader-theme="ivory"] {
+  background-color: #FAF8F3;
+  color: #132033;
+  border-radius: 1rem;
+}
+[data-reader-surface][data-reader-theme="ivory"] .bg-white,
+[data-reader-surface][data-reader-theme="ivory"] .bg-\[\#F7F8F6\] {
+  background-color: #FCFBF7 !important;
+}
+[data-reader-surface][data-reader-theme="ivory"] .bg-\[\#E9EEF3\],
+[data-reader-surface][data-reader-theme="ivory"] .bg-\[\#E9EEF3\]\/50 {
+  background-color: #F2ECE0 !important;
+}
+[data-reader-surface][data-reader-theme="ivory"] .border-\[\#D5DEE7\] {
+  border-color: #E3D9C6 !important;
+}
+[data-reader-surface][data-reader-theme="ivory"] h1,
+[data-reader-surface][data-reader-theme="ivory"] h2,
+[data-reader-surface][data-reader-theme="ivory"] h3,
+[data-reader-surface][data-reader-theme="ivory"] .text-\[\#0F1C2E\] {
+  color: #132033 !important;
+}
+[data-reader-surface][data-reader-theme="ivory"] .text-\[\#3B4E5C\],
+[data-reader-surface][data-reader-theme="ivory"] .text-\[\#4E616E\] {
+  color: #364554 !important;
+}
+
+[data-reader-surface][data-reader-theme="paper"] {
+  background-color: #F3F1EC;
+  color: #1E242B;
+  border-radius: 1rem;
+}
+[data-reader-surface][data-reader-theme="paper"] .bg-white,
+[data-reader-surface][data-reader-theme="paper"] .bg-\[\#F7F8F6\] {
+  background-color: #F8F6F2 !important;
+}
+[data-reader-surface][data-reader-theme="paper"] .bg-\[\#E9EEF3\],
+[data-reader-surface][data-reader-theme="paper"] .bg-\[\#E9EEF3\]\/50 {
+  background-color: #E8E4DA !important;
+}
+[data-reader-surface][data-reader-theme="paper"] .border-\[\#D5DEE7\] {
+  border-color: #D7D1C5 !important;
+}
+[data-reader-surface][data-reader-theme="paper"] h1,
+[data-reader-surface][data-reader-theme="paper"] h2,
+[data-reader-surface][data-reader-theme="paper"] h3,
+[data-reader-surface][data-reader-theme="paper"] .text-\[\#0F1C2E\] {
+  color: #1E242B !important;
+}
+
+[data-reader-surface][data-reader-theme="midnight"] {
+  background-color: #0F1724;
+  color: #E6ECF5;
+  border-radius: 1rem;
+}
+[data-reader-surface][data-reader-theme="midnight"] .bg-white,
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#F7F8F6\],
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#FAF9F6\] {
+  background-color: #162234 !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#E9EEF3\],
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#E9EEF3\]\/50,
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#E9EEF3\]\/70 {
+  background-color: #1C2B42 !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#fdf3f2\],
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#FDF7F2\] {
+  background-color: #2A1619 !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#fdf8ee\] {
+  background-color: #272115 !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#eff7f2\] {
+  background-color: #13251D !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .border-\[\#D5DEE7\],
+[data-reader-surface][data-reader-theme="midnight"] .border-\[\#E9EEF3\] {
+  border-color: #27374F !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .border-\[\#ebcbc8\],
+[data-reader-surface][data-reader-theme="midnight"] .border-\[\#ebcbc7\] {
+  border-color: #6B3238 !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .text-\[\#0F1C2E\],
+[data-reader-surface][data-reader-theme="midnight"] h1,
+[data-reader-surface][data-reader-theme="midnight"] h2,
+[data-reader-surface][data-reader-theme="midnight"] h3,
+[data-reader-surface][data-reader-theme="midnight"] h4,
+[data-reader-surface][data-reader-theme="midnight"] p {
+  color: #E6ECF5 !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .text-\[\#1B2A41\],
+[data-reader-surface][data-reader-theme="midnight"] a:not([data-reader-ui] a) {
+  color: #96B8DF !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .text-\[\#3B4E5C\],
+[data-reader-surface][data-reader-theme="midnight"] .text-\[\#4E616E\],
+[data-reader-surface][data-reader-theme="midnight"] .text-\[\#566A77\],
+[data-reader-surface][data-reader-theme="midnight"] li {
+  color: #B9C7DA !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .text-\[\#8c2d29\] {
+  color: #F4A3A0 !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#1B2A41\] {
+  background-color: #294163 !important;
+  color: #FFFFFF !important;
+}
+[data-reader-surface][data-reader-theme="midnight"] .bg-\[\#1B2A41\] * {
+  color: #FFFFFF !important;
+}
+
+[data-reader-surface][data-reader-theme="oled"] {
+  background-color: #000000;
+  color: #EAECEF;
+  border-radius: 1rem;
+}
+[data-reader-surface][data-reader-theme="oled"] .bg-white,
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#F7F8F6\],
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#FAF9F6\] {
+  background-color: #0B0D11 !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#E9EEF3\],
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#E9EEF3\]\/50,
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#E9EEF3\]\/70 {
+  background-color: #131820 !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#fdf3f2\],
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#FDF7F2\] {
+  background-color: #220D10 !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#fdf8ee\] {
+  background-color: #1E190F !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#eff7f2\] {
+  background-color: #0D1E17 !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .border-\[\#D5DEE7\],
+[data-reader-surface][data-reader-theme="oled"] .border-\[\#E9EEF3\] {
+  border-color: #232933 !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .border-\[\#ebcbc8\],
+[data-reader-surface][data-reader-theme="oled"] .border-\[\#ebcbc7\] {
+  border-color: #6B2C33 !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .text-\[\#0F1C2E\],
+[data-reader-surface][data-reader-theme="oled"] h1,
+[data-reader-surface][data-reader-theme="oled"] h2,
+[data-reader-surface][data-reader-theme="oled"] h3,
+[data-reader-surface][data-reader-theme="oled"] h4,
+[data-reader-surface][data-reader-theme="oled"] p {
+  color: #EAECEF !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .text-\[\#1B2A41\],
+[data-reader-surface][data-reader-theme="oled"] a:not([data-reader-ui] a) {
+  color: #8AB4F8 !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .text-\[\#3B4E5C\],
+[data-reader-surface][data-reader-theme="oled"] .text-\[\#4E616E\],
+[data-reader-surface][data-reader-theme="oled"] .text-\[\#566A77\],
+[data-reader-surface][data-reader-theme="oled"] li {
+  color: #B4BECB !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .text-\[\#8c2d29\] {
+  color: #F79D99 !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#1B2A41\] {
+  background-color: #1F3554 !important;
+  color: #FFFFFF !important;
+}
+[data-reader-surface][data-reader-theme="oled"] .bg-\[\#1B2A41\] * {
+  color: #FFFFFF !important;
+}
+
+/* Preserve safety/semantic badges and Reader UI controls from unintended recoloring */
+[data-reader-surface] [data-reader-ui="true"] {
+  font-family: var(--font-sans);
+}
+
+/* 7. Safe Section Collapse (keeps heading visible & accessible, never mutates React DOM) */
+[data-reader-collapsed="true"] > :not(h1):not(h2):not(h3):not(h4):not([data-reader-section-header="true"]) {
+  display: none !important;
+}
+[data-reader-collapsed="true"] {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+[data-reader-collapsed="true"] > h2::after,
+[data-reader-collapsed="true"] > h3::after {
+  content: "  [+]";
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  opacity: 0.65;
+}
+
+/* 8. Print Header (hidden on screen, rendered cleanly in Print/PDF) */
+.reader-print-header {
+  display: none;
+}
+
+/* 9. A4 Clinical Print Stylesheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm 14mm 17mm 14mm;
+  }
+
+  html,
+  body,
+  #root,
+  main,
+  [data-reader-surface] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide non-article chrome, controls, sidebars, decorative SVGs, and interactive widgets */
+  body > #root > div > header,
+  body > #root > div > footer,
+  nav[aria-label],
+  [data-reader-ui="true"],
+  [data-reader-peripheral="true"],
+  [data-network-bg="true"],
+  button:not([data-print-keep="true"]),
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .reader-print-header {
+    display: block !important;
+    border-bottom: 1.5pt solid #1b2a41 !important;
+    padding-bottom: 8pt !important;
+    margin-bottom: 14pt !important;
+    color: #0f172a !important;
+  }
+
+  /* Strip dark backgrounds cleanly so print never wastes toner or reduces contrast */
+  [data-reader-surface] *,
+  main * {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Preserve subtle borders on cards, callouts, and tables */
+  [data-reader-surface] .border,
+  [data-reader-surface] [class*="border-"] {
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Force expand any reader-collapsed or <details> sections for complete clinical print */
+  [data-reader-collapsed="true"] > * {
+    display: block !important;
+  }
+  details:not([open]) > *:not(summary) {
+    display: block !important;
+  }
+
+  /* Master-detail pages: print article pane cleanly without directory list */
+  [data-reader-article-grid="true"] {
+    display: block !important;
+  }
+
+  /* Typography & page-break hygiene */
+  h1, h2, h3, h4 {
+    color: #0f172a !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h1 {
+    font-size: 18pt !important;
+    margin-bottom: 8pt !important;
+  }
+  h2 {
+    font-size: 13.5pt !important;
+    margin-top: 12pt !important;
+    margin-bottom: 6pt !important;
+  }
+  h3 {
+    font-size: 11.5pt !important;
+    margin-top: 10pt !important;
+    margin-bottom: 4pt !important;
+  }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Readable clinical tables without clipping */
+  .overflow-x-auto,
+  .overflow-hidden {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9pt !important;
+    table-layout: auto !important;
+  }
+  thead {
+    display: table-header-group !important;
+  }
+  tr,
+  [data-clinical-alert="true"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  th,
+  td {
+    border: 0.75pt solid #94a3b8 !important;
+    padding: 4pt 6pt !important;
+    text-align: left !important;
+    word-break: break-word !important;
+  }
+
+  /* Never print custom CSS highlights or private notes */
+  ::highlight(trpsych-user-highlight) {
+    background-color: transparent !important;
+  }
+}

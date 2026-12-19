@@ -240,7 +240,11 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
   return (
     <div className="space-y-5">
       {/* Filter, Search and View Switcher Bar */}
-      <div className="bg-[#F7F8F6] p-4 rounded-2xl border border-[#D5DEE7] space-y-3">
+      <div
+        data-reader-peripheral="true"
+        data-reader-ignore="true"
+        className="bg-[#F7F8F6] p-4 rounded-2xl border border-[#D5DEE7] space-y-3"
+      >
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="relative w-full lg:w-80">
             <Search className="w-4 h-4 text-[#566A77] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -438,9 +442,12 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
           </div>
         )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div data-reader-article-grid="true" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left List (below monograph on mobile) */}
-        <div className="order-2 lg:order-1 lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1">
+        <div
+          data-reader-peripheral="true"
+          className="order-2 lg:order-1 lg:col-span-4 space-y-2 max-h-[750px] overflow-y-auto pr-1"
+        >
           {filteredMeds.length === 0 ? (
             <div className="p-6 text-center text-[#566A77] bg-white rounded-xl border border-[#D5DEE7] text-xs">
               {isEn ? 'No psychotropic medications matched your search.' : 'Aramanızla eşleşen psikotrop ilaç bulunamadı.'}
@@ -520,7 +527,10 @@ export const MedicationsView: React.FC<MedicationsViewProps> = ({
         </div>
 
         {/* Right Detail Card (content-first on mobile) */}
-        <div className="order-1 lg:order-2 lg:col-span-8 bg-white rounded-2xl border border-[#D5DEE7] overflow-hidden text-[#0F1C2E]">
+        <div
+          data-reader-article="true"
+          className="order-1 lg:order-2 lg:col-span-8 bg-white rounded-2xl border border-[#D5DEE7] overflow-hidden text-[#0F1C2E]"
+        >
           {/* Header */}
           <div className="relative overflow-hidden p-6 sm:p-7 border-b border-[#D5DEE7] bg-[#E9EEF3]/50">
             <MolecularGeometryOrnament className="absolute -right-4 -top-4 w-44 h-36 text-[#1B2A41]/[0.07]" />
